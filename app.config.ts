@@ -10,7 +10,7 @@ const IS_DEV = process.env.APP_VARIANT === 'development';
 const BUNDLE_ID = 'com.marcosfeliz.comefeliz';
 
 // Paste the id printed by `npx eas-cli@latest init` (docs/PUBLICAR.md, step 3).
-const EAS_PROJECT_ID = '';
+const EAS_PROJECT_ID = 'd8152fd0-b4a4-443e-a16c-11dd449dec35';
 
 // Google's sample AdMob app ids (safe for development). Replace with your own via env vars.
 const ADMOB_ANDROID_APP_ID = process.env.ADMOB_ANDROID_APP_ID ?? 'ca-app-pub-3940256099942544~3347511713';
