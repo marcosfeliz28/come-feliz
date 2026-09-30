@@ -197,6 +197,7 @@ export const es = {
     notFound: 'Este alimento ya no está disponible.',
     servingLabel: '1 porción',
     incomplete: 'A este producto le faltan datos de: {{fields}}. Se cuentan como 0 g; revisa la etiqueta si puedes.',
+    reference: 'Valores de {{table}} (registro {{id}})',
     increase: 'Aumentar cantidad',
     decrease: 'Reducir cantidad',
     source: {
@@ -475,6 +476,7 @@ export const es = {
     adPrivacy: 'Privacidad de anuncios',
     version: 'Versión {{version}}',
     shareError: 'No se pudo compartir el archivo.',
+    dataSources: 'Datos nutricionales: USDA FoodData Central (dominio público); contiene información del sector público con licencia Open Government Licence v3.0 (CoFID 2021, Reino Unido); productos de Open Food Facts (licencia ODbL). Los valores son aproximados.',
   },
   account: {
     title: 'Protege tus compras (opcional)',

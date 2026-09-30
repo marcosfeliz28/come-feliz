@@ -38,6 +38,7 @@ export function localFoodToItem(food: LocalFood, locale: Locale): FoodItem {
     source: 'local',
     name: food.name[locale],
     per100g: food.per100g,
+    ...(food.source ? { reference: food.source } : {}),
     servings: [
       ...food.servings.map((s) => ({ label: s.label[locale], grams: s.grams })),
       { label: '100 g', grams: 100 },

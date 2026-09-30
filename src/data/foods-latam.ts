@@ -44,7 +44,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Huevo frito', en: 'Fried egg' },
     aliases: ['huevo', 'huevos fritos', 'tres golpes', 'egg', 'fried eggs'],
     category: 'dominican',
-    per100g: { kcal: 196, protein: 13.6, carbs: 0.8, fat: 14.8, sodium: 207 },
+    per100g: { kcal: 196, protein: 13.6, carbs: 0.8, fat: 14.8, sugar: 0.4, sodium: 207 },
+    source: 'usda:173423',
     servings: [sv('1 huevo', '1 egg', 46), sv('2 huevos', '2 eggs', 92)],
   },
   {
@@ -126,6 +127,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['moro', 'moros y cristianos', 'congri', 'arroz con frijoles negros', 'rice and black beans'],
     category: 'dominican',
     per100g: { kcal: 151, protein: 4.5, carbs: 24.3, fat: 4, fiber: 3 },
+    source: 'usda:168064',
     servings: [sv('1 taza', '1 cup', 175), sv('1 porción de almuerzo', '1 lunch serving', 260)],
   },
   {
@@ -200,7 +202,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Pollo al horno', en: 'Roast chicken' },
     aliases: ['pollo horneado', 'pollo asado', 'pollo al carbon', 'baked chicken', 'roast chicken'],
     category: 'dominican',
-    per100g: { kcal: 230, protein: 26, carbs: 1, fat: 13.5 },
+    per100g: { kcal: 239, protein: 27.3, carbs: 0, fat: 13.6, sodium: 82 },
+    source: 'usda:171450',
     servings: [
       sv('1 presa (sin hueso)', '1 piece (boneless)', 110),
       sv('1/4 de pollo (sin hueso)', '1/4 chicken (boneless)', 200),
@@ -238,7 +241,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Chuleta frita', en: 'Fried pork chop' },
     aliases: ['chuleta', 'chuletas', 'chuleta ahumada', 'pork chop'],
     category: 'dominican',
-    per100g: { kcal: 265, protein: 26, carbs: 1, fat: 17.3 },
+    per100g: { kcal: 238, protein: 27.6, carbs: 0, fat: 13.3, sodium: 94 },
+    source: 'usda:168292',
     servings: [sv('1 chuleta (sin hueso)', '1 chop (boneless)', 110)],
   },
   {
@@ -313,7 +317,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Longaniza frita', en: 'Fried Dominican sausage (longaniza)' },
     aliases: ['longaniza', 'chorizo', 'sausage', 'pork sausage'],
     category: 'dominican',
-    per100g: { kcal: 340, protein: 20, carbs: 1.5, fat: 28.3 },
+    per100g: { kcal: 325, protein: 18.5, carbs: 1.4, fat: 27.2, sugar: 1.1, sodium: 814 },
+    source: 'usda:174578',
     servings: [sv('1 pedazo (10 cm)', '1 piece (4 in)', 60), sv('1 porción', '1 serving', 120)],
   },
   {
@@ -321,7 +326,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Tostones', en: 'Tostones (fried green plantain)' },
     aliases: ['patacones', 'tachinos', 'fritos verdes', 'platano frito', 'fried plantain'],
     category: 'dominican',
-    per100g: { kcal: 309, protein: 1.5, carbs: 49.2, fat: 11.8, fiber: 3.5 },
+    per100g: { kcal: 309, protein: 1.5, carbs: 49.2, fat: 11.8, fiber: 3.5, sugar: 3.6, sodium: 2 },
+    source: 'usda:168199',
     servings: [sv('5 tostones', '5 pieces', 110), sv('1 tostón', '1 piece', 22)],
   },
   {
@@ -329,7 +335,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Plátano maduro frito', en: 'Fried ripe plantain (maduros)' },
     aliases: ['maduros', 'platano maduro frito', 'amarillos', 'tajadas', 'sweet plantains'],
     category: 'dominican',
-    per100g: { kcal: 250, protein: 1.4, carbs: 40, fat: 9.5, fiber: 2.3 },
+    per100g: { kcal: 236, protein: 1.4, carbs: 40.8, fat: 7.5, fiber: 3.2, sugar: 21.8, sodium: 6 },
+    source: 'usda:168200',
     servings: [sv('4 tajadas', '4 slices', 100), sv('1 tajada', '1 slice', 25)],
   },
   {
@@ -337,7 +344,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Plátano verde hervido', en: 'Boiled green plantain' },
     aliases: ['platano verde', 'platano hervido', 'platano', 'green plantain', 'plantain'],
     category: 'dominican',
-    per100g: { kcal: 116, protein: 0.8, carbs: 31.2, fat: 0.2, fiber: 2.3 },
+    per100g: { kcal: 121, protein: 1.1, carbs: 29.1, fat: 0.1, fiber: 2.6, sugar: 2.2, sodium: 2 },
+    source: 'usda:168216',
     servings: [sv('1 plátano', '1 plantain', 180), sv('1/2 plátano', '1/2 plantain', 90)],
   },
   {
@@ -345,7 +353,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Plátano maduro hervido', en: 'Boiled ripe plantain' },
     aliases: ['platano maduro', 'maduro hervido', 'ripe plantain', 'sweet plantain'],
     category: 'dominican',
-    per100g: { kcal: 118, protein: 0.8, carbs: 31.5, fat: 0.2, fiber: 2.3, sugar: 14 },
+    per100g: { kcal: 122, protein: 1.3, carbs: 31.8, fat: 0.3, fiber: 1.7, sugar: 17.5, sodium: 120 },
+    source: 'usda:2709558',
     servings: [sv('1 plátano', '1 plantain', 180), sv('1/2 plátano', '1/2 plantain', 90)],
   },
   {
@@ -353,7 +362,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Yuca hervida', en: 'Boiled cassava (yuca)' },
     aliases: ['yuca', 'mandioca', 'aipim', 'cassava', 'manioc'],
     category: 'dominican',
-    per100g: { kcal: 160, protein: 1.4, carbs: 38.1, fat: 0.3, fiber: 1.8 },
+    per100g: { kcal: 130, protein: 0.5, carbs: 34.9, fat: 0.2, fiber: 1.4 },
+    source: 'cofid:13-210',
     servings: [sv('1 porción', '1 serving', 150), sv('1 pedazo mediano', '1 medium piece', 100)],
   },
   {
@@ -361,7 +371,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Batata hervida', en: 'Boiled sweet potato (batata)' },
     aliases: ['batata', 'boniato', 'camote', 'moniato', 'sweet potato'],
     category: 'dominican',
-    per100g: { kcal: 90, protein: 1.4, carbs: 21, fat: 0.2, fiber: 3 },
+    per100g: { kcal: 76, protein: 1.4, carbs: 17.7, fat: 0.1, fiber: 2.5, sugar: 5.7, sodium: 27 },
+    source: 'usda:168484',
     servings: [sv('1 batata mediana', '1 medium sweet potato', 150), sv('1 pedazo', '1 piece', 80)],
   },
   {
@@ -449,7 +460,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Casabe', en: 'Cassava bread (casabe)' },
     aliases: ['casabe', 'cazabe', 'cassava bread', 'cassava cracker'],
     category: 'dominican',
-    per100g: { kcal: 350, protein: 1.5, carbs: 84.5, fat: 0.5, fiber: 3 },
+    per100g: { kcal: 299, protein: 2.5, carbs: 71.2, fat: 0.5, fiber: 3.4, sugar: 3.2, sodium: 1185 },
+    source: 'usda:2709566',
     servings: [sv('1 pedazo (1/8 de torta)', '1 piece (1/8 round)', 25)],
   },
   {
@@ -457,7 +469,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Pan de agua', en: 'Dominican water bread roll' },
     aliases: ['pan', 'pan frances', 'pan de flauta', 'bread roll', 'french bread'],
     category: 'dominican',
-    per100g: { kcal: 272, protein: 10.8, carbs: 51.9, fat: 2.4, fiber: 2.2, sodium: 600 },
+    per100g: { kcal: 272, protein: 10.8, carbs: 51.9, fat: 2.4, fiber: 2.2, sugar: 4.6, sodium: 602 },
+    source: 'usda:172675',
     servings: [sv('1 pan', '1 roll', 60), sv('1/2 pan', '1/2 roll', 30)],
   },
   {
@@ -577,7 +590,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Yuca frita', en: 'Fried cassava' },
     aliases: ['yuca frita', 'cassava fries', 'yuca fries', 'fried yuca'],
     category: 'dominican',
-    per100g: { kcal: 280, protein: 1.4, carbs: 40, fat: 12.8 },
+    per100g: { kcal: 269, protein: 1.2, carbs: 34.7, fat: 13.9, fiber: 1.6, sugar: 1.6, sodium: 154 },
+    source: 'usda:2709565',
     servings: [sv('1 porción', '1 serving', 120), sv('1 pedazo', '1 piece', 40)],
   },
   {
@@ -643,7 +657,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Café sin azúcar', en: 'Black coffee (unsweetened)' },
     aliases: ['cafe negro', 'cafe solo', 'cafe sin azucar', 'black coffee', 'americano'],
     category: 'drink',
-    per100g: { kcal: 2, protein: 0.1, carbs: 0, fat: 0 },
+    per100g: { kcal: 1, protein: 0.1, carbs: 0, fat: 0, sodium: 2 },
+    source: 'usda:171890',
     servings: [sv('1 tacita', '1 small cup', 60), sv('1 taza', '1 cup', 240)],
   },
   {
@@ -651,7 +666,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Jugo de naranja natural', en: 'Fresh orange juice' },
     aliases: ['jugo de china', 'jugo de naranja', 'zumo de naranja', 'orange juice'],
     category: 'drink',
-    per100g: { kcal: 45, protein: 0.7, carbs: 10.4, fat: 0.2, sugar: 8.4 },
+    per100g: { kcal: 45, protein: 0.7, carbs: 10.4, fat: 0.2, fiber: 0.2, sugar: 8.4, sodium: 1 },
+    source: 'usda:169098',
     servings: [sv('1 vaso', '1 glass', 240)],
   },
   {
@@ -660,7 +676,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['cerveza', 'fria', 'presidente', 'beer', 'lager', 'pilsner'],
     category: 'drink',
     // Includes ~3.9 g alcohol per 100 ml (≈ 5% ABV), which is not part of the macros.
-    per100g: { kcal: 43, protein: 0.5, carbs: 3.6, fat: 0, sodium: 4 },
+    per100g: { kcal: 43, protein: 0.5, carbs: 3.5, fat: 0, sodium: 4 },
+    source: 'usda:168746',
     servings: [
       sv('1 botella o lata (355 ml)', '1 bottle or can (12 oz)', 355),
       sv('1 botella grande (650 ml)', '1 large bottle (650 ml)', 650),
@@ -672,7 +689,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['ron', 'trago', 'rum'],
     category: 'drink',
     // 40% ABV: all the energy comes from alcohol (~33 g per 100 ml).
-    per100g: { kcal: 231, protein: 0, carbs: 0, fat: 0 },
+    per100g: { kcal: 231, protein: 0, carbs: 0, fat: 0, sodium: 1 },
+    source: 'usda:174817',
     servings: [sv('1 trago (1.5 oz)', '1 shot (1.5 oz)', 44), sv('1 trago doble', '1 double shot', 88)],
   },
   {
@@ -680,7 +698,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Refresco de cola', en: 'Cola soda' },
     aliases: ['refresco', 'soda', 'gaseosa', 'cola', 'coca cola', 'coca-cola', 'soft drink'],
     category: 'drink',
-    per100g: { kcal: 42, protein: 0, carbs: 10.6, fat: 0, sugar: 10.6, sodium: 4 },
+    per100g: { kcal: 42, protein: 0, carbs: 10.4, fat: 0.2, sugar: 9.9, sodium: 3 },
+    source: 'usda:174852',
     servings: [
       sv('1 vaso', '1 glass', 240),
       sv('1 lata', '1 can', 355),
@@ -700,7 +719,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Limonada (con azúcar)', en: 'Limeade / lemonade (sweetened)' },
     aliases: ['limonada', 'jugo de limon', 'lemonade', 'limeade'],
     category: 'drink',
-    per100g: { kcal: 40, protein: 0.1, carbs: 10.3, fat: 0, sugar: 9.8 },
+    per100g: { kcal: 46, protein: 0, carbs: 12.1, fat: 0, sugar: 11.7, sodium: 6 },
+    source: 'usda:2710570',
     servings: [sv('1 vaso', '1 glass', 240)],
   },
   {
@@ -716,7 +736,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Agua de coco', en: 'Coconut water' },
     aliases: ['agua de coco', 'coco de agua', 'coconut water'],
     category: 'drink',
-    per100g: { kcal: 19, protein: 0.7, carbs: 3.7, fat: 0.2, sugar: 2.6, sodium: 105 },
+    per100g: { kcal: 19, protein: 0.7, carbs: 3.7, fat: 0.2, fiber: 1.1, sugar: 2.6, sodium: 105 },
+    source: 'usda:170174',
     servings: [sv('1 vaso', '1 glass', 240), sv('1 coco (el agua)', '1 coconut (the water)', 300)],
   },
 
@@ -726,7 +747,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Arepa (sin relleno)', en: 'Arepa (plain corn cake)' },
     aliases: ['arepa', 'arepa venezolana', 'arepa colombiana', 'corn cake'],
     category: 'latin',
-    per100g: { kcal: 215, protein: 4.5, carbs: 43, fat: 2.5, fiber: 3 },
+    per100g: { kcal: 219, protein: 5.5, carbs: 37.1, fat: 5.4, fiber: 2.6, sugar: 0.9, sodium: 270 },
+    source: 'usda:168070',
     servings: [sv('1 arepa', '1 arepa', 110)],
   },
   {
@@ -782,7 +804,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Tortilla de maíz', en: 'Corn tortilla' },
     aliases: ['tortilla de maiz', 'tortilla', 'corn tortilla'],
     category: 'latin',
-    per100g: { kcal: 218, protein: 5.7, carbs: 44.6, fat: 2.9, fiber: 6.3 },
+    per100g: { kcal: 218, protein: 5.7, carbs: 44.6, fat: 2.9, fiber: 6.3, sugar: 0.9, sodium: 45 },
+    source: 'usda:175036',
     servings: [sv('1 tortilla', '1 tortilla', 26), sv('3 tortillas', '3 tortillas', 78)],
   },
   {
@@ -790,7 +813,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Tortilla de harina', en: 'Flour tortilla' },
     aliases: ['tortilla de harina', 'tortilla', 'wrap', 'flour tortilla'],
     category: 'latin',
-    per100g: { kcal: 300, protein: 8, carbs: 50, fat: 7.6, fiber: 3 },
+    per100g: { kcal: 306, protein: 8.2, carbs: 49.4, fat: 8, fiber: 3.5, sugar: 3.7, sodium: 736 },
+    source: 'usda:175037',
     servings: [
       sv('1 tortilla mediana (20 cm)', '1 medium tortilla (8 in)', 45),
       sv('1 tortilla grande (burrito)', '1 large tortilla (burrito)', 70),
@@ -899,7 +923,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Huevo hervido', en: 'Hard-boiled egg' },
     aliases: ['huevo sancochado', 'huevo duro', 'huevo cocido', 'huevo', 'boiled egg', 'egg'],
     category: 'protein',
-    per100g: { kcal: 155, protein: 12.6, carbs: 1.1, fat: 10.6, sodium: 124 },
+    per100g: { kcal: 155, protein: 12.6, carbs: 1.1, fat: 10.6, sugar: 1.1, sodium: 124 },
+    source: 'usda:173424',
     servings: [sv('1 huevo', '1 egg', 50), sv('2 huevos', '2 eggs', 100)],
   },
   {
@@ -907,7 +932,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Clara de huevo', en: 'Egg white' },
     aliases: ['claras', 'claras de huevo', 'egg whites'],
     category: 'protein',
-    per100g: { kcal: 52, protein: 10.9, carbs: 0.7, fat: 0.2, sodium: 166 },
+    per100g: { kcal: 52, protein: 10.7, carbs: 2.4, fat: 0, sugar: 0.7, sodium: 281 },
+    source: 'usda:2707170',
     servings: [sv('1 clara', '1 egg white', 33), sv('1/2 taza', '1/2 cup', 120)],
   },
   {
@@ -915,7 +941,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Huevos revueltos', en: 'Scrambled eggs' },
     aliases: ['revoltillo', 'huevo revuelto', 'scrambled eggs'],
     category: 'protein',
-    per100g: { kcal: 149, protein: 10, carbs: 1.6, fat: 11, sodium: 145 },
+    per100g: { kcal: 149, protein: 10, carbs: 1.6, fat: 11, sugar: 1.4, sodium: 145 },
+    source: 'usda:172187',
     servings: [sv('2 huevos', '2 eggs', 120), sv('1 huevo', '1 egg', 60)],
   },
   {
@@ -924,6 +951,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['pechuga', 'pollo a la plancha', 'pollo sin piel', 'chicken breast'],
     category: 'protein',
     per100g: { kcal: 165, protein: 31, carbs: 0, fat: 3.6, sodium: 74 },
+    source: 'usda:171477',
     servings: [sv('1 filete', '1 fillet', 120), sv('1 pechuga entera', '1 whole breast', 170)],
   },
   {
@@ -931,7 +959,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Muslo de pollo sin piel', en: 'Skinless chicken thigh' },
     aliases: ['muslo', 'contramuslo', 'cadera de pollo', 'chicken thigh'],
     category: 'protein',
-    per100g: { kcal: 209, protein: 26, carbs: 0, fat: 10.9 },
+    per100g: { kcal: 179, protein: 24.8, carbs: 0, fat: 8.2, sodium: 106 },
+    source: 'usda:172388',
     servings: [sv('1 muslo (sin hueso)', '1 thigh (boneless)', 70)],
   },
   {
@@ -940,6 +969,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['bistec', 'filete de res', 'carne asada', 'res', 'steak', 'lean beef'],
     category: 'protein',
     per100g: { kcal: 190, protein: 29, carbs: 0, fat: 8.2 },
+    source: 'usda:173381',
     servings: [sv('1 bistec', '1 steak', 120)],
   },
   {
@@ -947,7 +977,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Carne molida 80/20 cocida', en: 'Ground beef 80/20, cooked' },
     aliases: ['carne molida', 'molida', 'ground beef', 'carne de hamburguesa'],
     category: 'protein',
-    per100g: { kcal: 270, protein: 26, carbs: 0, fat: 17.8 },
+    per100g: { kcal: 272, protein: 27, carbs: 0, fat: 17.4, sodium: 91 },
+    source: 'usda:171799',
     servings: [sv('1 porción', '1 serving', 100), sv('1 hamburguesa (carne)', '1 burger patty', 85)],
   },
   {
@@ -963,7 +994,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Pechuga de pavo asada', en: 'Roast turkey breast' },
     aliases: ['pavo', 'turkey', 'turkey breast'],
     category: 'protein',
-    per100g: { kcal: 147, protein: 30, carbs: 0, fat: 2.5 },
+    per100g: { kcal: 147, protein: 30.1, carbs: 0, fat: 2.1, sodium: 99 },
+    source: 'usda:171496',
     servings: [sv('1 porción', '1 serving', 100)],
   },
   {
@@ -971,7 +1003,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Jamón de pavo', en: 'Turkey ham (deli)' },
     aliases: ['jamon de pavo', 'jamon', 'fiambre', 'turkey ham', 'deli turkey'],
     category: 'protein',
-    per100g: { kcal: 110, protein: 17, carbs: 3, fat: 3.3, sodium: 1000 },
+    per100g: { kcal: 134, protein: 19.6, carbs: 0.9, fat: 5.8, sugar: 0.5, sodium: 1038 },
+    source: 'usda:168092',
     servings: [sv('2 lonjas', '2 slices', 40), sv('1 lonja', '1 slice', 20)],
   },
   {
@@ -996,6 +1029,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['atun', 'atun en agua', 'tuna', 'canned tuna'],
     category: 'protein',
     per100g: { kcal: 116, protein: 25.5, carbs: 0, fat: 0.8, sodium: 300 },
+    source: 'usda:171986',
     servings: [sv('1 lata escurrida', '1 can, drained', 120), sv('1/2 taza', '1/2 cup', 80)],
   },
   {
@@ -1004,6 +1038,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['atun en aceite', 'atun', 'tuna in oil'],
     category: 'protein',
     per100g: { kcal: 198, protein: 29.1, carbs: 0, fat: 8.2, sodium: 350 },
+    source: 'usda:174227',
     servings: [sv('1 lata escurrida', '1 can, drained', 120), sv('1/2 taza', '1/2 cup', 80)],
   },
   {
@@ -1012,6 +1047,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['salmon', 'salmon al horno', 'baked salmon'],
     category: 'protein',
     per100g: { kcal: 206, protein: 22.1, carbs: 0, fat: 12.4, sodium: 61 },
+    source: 'usda:175168',
     servings: [sv('1 filete', '1 fillet', 150)],
   },
   {
@@ -1019,7 +1055,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Tilapia a la plancha', en: 'Grilled tilapia' },
     aliases: ['tilapia', 'filete de pescado', 'mojarra', 'fish fillet'],
     category: 'protein',
-    per100g: { kcal: 128, protein: 26.2, carbs: 0, fat: 2.7, sodium: 56 },
+    per100g: { kcal: 128, protein: 26.1, carbs: 0, fat: 2.6, sodium: 56 },
+    source: 'usda:175177',
     servings: [sv('1 filete', '1 fillet', 110)],
   },
   {
@@ -1027,7 +1064,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Sardinas en lata (en salsa de tomate)', en: 'Canned sardines (in tomato sauce)' },
     aliases: ['sardinas', 'sardina', 'sardinas en aceite', 'sardines'],
     category: 'protein',
-    per100g: { kcal: 185, protein: 20.9, carbs: 0.7, fat: 10.5, sodium: 414 },
+    per100g: { kcal: 185, protein: 20.9, carbs: 0.5, fat: 10.4, fiber: 0.1, sugar: 0.4, sodium: 414 },
+    source: 'usda:175140',
     servings: [sv('1 porción', '1 serving', 90)],
   },
   {
@@ -1036,6 +1074,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['lentejas', 'lentils'],
     category: 'protein',
     per100g: { kcal: 116, protein: 9, carbs: 20.1, fat: 0.4, fiber: 7.9 },
+    source: 'usda:172421',
     servings: [sv('1/2 taza', '1/2 cup', 100), sv('1 taza', '1 cup', 200)],
   },
   {
@@ -1053,7 +1092,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Arroz blanco hervido (sin aceite)', en: 'Plain boiled white rice (no oil)' },
     aliases: ['arroz', 'arroz sin aceite', 'arroz cocido', 'rice', 'white rice'],
     category: 'grain',
-    per100g: { kcal: 130, protein: 2.7, carbs: 28.2, fat: 0.3, fiber: 0.4 },
+    per100g: { kcal: 130, protein: 2.7, carbs: 28.2, fat: 0.3, fiber: 0.4, sugar: 0.1, sodium: 1 },
+    source: 'usda:168878',
     servings: [sv('1 taza', '1 cup', 158), sv('1/2 taza', '1/2 cup', 79)],
   },
   {
@@ -1062,6 +1102,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['arroz integral', 'brown rice'],
     category: 'grain',
     per100g: { kcal: 123, protein: 2.7, carbs: 25.6, fat: 1, fiber: 1.6 },
+    source: 'usda:169704',
     servings: [sv('1 taza', '1 cup', 195)],
   },
   {
@@ -1069,7 +1110,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Pasta cocida', en: 'Pasta, cooked' },
     aliases: ['pasta', 'espaguetis', 'fideos', 'macarrones', 'coditos', 'tallarines', 'spaghetti', 'noodles'],
     category: 'grain',
-    per100g: { kcal: 158, protein: 5.8, carbs: 30.9, fat: 0.9, fiber: 1.8 },
+    per100g: { kcal: 158, protein: 5.8, carbs: 30.9, fat: 0.9, fiber: 1.8, sugar: 0.6, sodium: 1 },
+    source: 'usda:169737',
     servings: [sv('1 taza', '1 cup', 140)],
   },
   {
@@ -1077,7 +1119,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Avena en hojuelas (cruda)', en: 'Rolled oats (dry)' },
     aliases: ['avena', 'hojuelas de avena', 'oats', 'oatmeal', 'rolled oats'],
     category: 'grain',
-    per100g: { kcal: 379, protein: 13.2, carbs: 67.7, fat: 6.5, fiber: 10.1, sugar: 1 },
+    per100g: { kcal: 379, protein: 13.2, carbs: 67.7, fat: 6.5, fiber: 10.1, sugar: 1, sodium: 6 },
+    source: 'usda:173904',
     servings: [sv('1/2 taza', '1/2 cup', 40), sv('1 taza', '1 cup', 80)],
   },
   {
@@ -1086,6 +1129,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['pan integral', 'pan de trigo integral', 'whole wheat bread', 'whole grain bread'],
     category: 'grain',
     per100g: { kcal: 252, protein: 12.4, carbs: 42.7, fat: 3.5, fiber: 6, sugar: 4.4, sodium: 455 },
+    source: 'usda:172688',
     servings: [sv('1 rebanada', '1 slice', 30), sv('2 rebanadas', '2 slices', 60)],
   },
   {
@@ -1094,6 +1138,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['pan de molde', 'pan blanco', 'pan bimbo', 'white bread', 'sliced bread'],
     category: 'grain',
     per100g: { kcal: 266, protein: 8.9, carbs: 49.4, fat: 3.3, fiber: 2.7, sugar: 5.3, sodium: 490 },
+    source: 'usda:174924',
     servings: [sv('1 rebanada', '1 slice', 25), sv('2 rebanadas', '2 slices', 50)],
   },
   {
@@ -1109,7 +1154,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Cereal de maíz (corn flakes)', en: 'Corn flakes cereal' },
     aliases: ['corn flakes', 'cornflakes', 'cereal', 'hojuelas de maiz'],
     category: 'grain',
-    per100g: { kcal: 357, protein: 7, carbs: 84, fat: 0.9, fiber: 3.3, sugar: 9 },
+    per100g: { kcal: 365, protein: 6.4, carbs: 79.5, fat: 1.6, fiber: 3.5, sugar: 9.4, sodium: 703 },
+    source: 'usda:2708453',
     servings: [sv('1 taza', '1 cup', 30)],
   },
 
@@ -1120,6 +1166,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['leche', 'leche de vaca', 'milk', 'whole milk'],
     category: 'dairy',
     per100g: { kcal: 61, protein: 3.2, carbs: 4.8, fat: 3.3, sugar: 4.8, sodium: 43 },
+    source: 'usda:746782',
     servings: [sv('1 vaso', '1 glass', 240), sv('1 chorrito (para el café)', '1 splash (for coffee)', 30)],
   },
   {
@@ -1128,6 +1175,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['leche descremada', 'leche desnatada', 'leche light', 'skim milk', 'fat free milk'],
     category: 'dairy',
     per100g: { kcal: 34, protein: 3.4, carbs: 5, fat: 0.1, sugar: 5, sodium: 42 },
+    source: 'usda:746776',
     servings: [sv('1 vaso', '1 glass', 240)],
   },
   {
@@ -1136,6 +1184,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['yogur', 'yogurt', 'yoghurt', 'yogurt natural', 'plain yogurt'],
     category: 'dairy',
     per100g: { kcal: 61, protein: 3.5, carbs: 4.7, fat: 3.3, sugar: 4.7, sodium: 46 },
+    source: 'usda:171284',
     servings: [sv('1 envase', '1 container', 170), sv('1 taza', '1 cup', 245)],
   },
   {
@@ -1144,6 +1193,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['yogur griego', 'yogurt griego', 'greek yogurt'],
     category: 'dairy',
     per100g: { kcal: 59, protein: 10.2, carbs: 3.6, fat: 0.4, sugar: 3.2, sodium: 36 },
+    source: 'usda:2705424',
     servings: [sv('1 envase', '1 container', 170)],
   },
   {
@@ -1151,7 +1201,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Queso blanco / fresco', en: 'White fresh cheese (queso fresco)' },
     aliases: ['queso', 'queso fresco', 'queso blanco', 'queso de hoja', 'queso campesino', 'fresh cheese', 'white cheese'],
     category: 'dairy',
-    per100g: { kcal: 299, protein: 18.1, carbs: 3, fat: 23.8, sodium: 751 },
+    per100g: { kcal: 299, protein: 18.1, carbs: 3, fat: 23.8, sugar: 2.3, sodium: 751 },
+    source: 'usda:172223',
     servings: [sv('1 lonja', '1 slice', 30), sv('1 onza', '1 oz', 28)],
   },
   {
@@ -1159,7 +1210,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Queso cheddar', en: 'Cheddar cheese' },
     aliases: ['cheddar', 'queso cheddar'],
     category: 'dairy',
-    per100g: { kcal: 403, protein: 24.9, carbs: 1.3, fat: 33.1, sodium: 620 },
+    per100g: { kcal: 403, protein: 22.9, carbs: 3.4, fat: 33.3, sugar: 0.5, sodium: 653 },
+    source: 'usda:173414',
     servings: [sv('1 lonja', '1 slice', 20), sv('1 onza', '1 oz', 28)],
   },
   {
@@ -1167,7 +1219,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Queso amarillo (americano, en lonjas)', en: 'American cheese slice' },
     aliases: ['queso amarillo', 'queso americano', 'queso de sandwich', 'american cheese', 'processed cheese'],
     category: 'dairy',
-    per100g: { kcal: 370, protein: 18, carbs: 6, fat: 30.5, sodium: 1500 },
+    per100g: { kcal: 371, protein: 18.1, carbs: 3.7, fat: 31.8, sugar: 2.3, sodium: 1671 },
+    source: 'usda:171290',
     servings: [sv('1 lonja', '1 slice', 21)],
   },
 
@@ -1178,6 +1231,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['mantequilla', 'margarina', 'butter', 'margarine'],
     category: 'fat',
     per100g: { kcal: 717, protein: 0.9, carbs: 0.1, fat: 81.1, sodium: 643 },
+    source: 'usda:173430',
     servings: [sv('1 cucharadita', '1 tsp', 5), sv('1 cucharada', '1 tbsp', 14)],
   },
   {
@@ -1186,6 +1240,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['aceite', 'aceite de oliva', 'aceite vegetal', 'aceite de soya', 'aceite de maiz', 'oil', 'olive oil', 'vegetable oil'],
     category: 'fat',
     per100g: { kcal: 884, protein: 0, carbs: 0, fat: 100 },
+    source: 'usda:171411',
     servings: [sv('1 cucharada', '1 tbsp', 14), sv('1 cucharadita', '1 tsp', 5)],
   },
   {
@@ -1193,7 +1248,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Mayonesa', en: 'Mayonnaise' },
     aliases: ['mayonesa', 'mayo', 'mayonnaise'],
     category: 'fat',
-    per100g: { kcal: 680, protein: 1, carbs: 0.6, fat: 74.9, sodium: 635 },
+    per100g: { kcal: 680, protein: 1, carbs: 0.6, fat: 74.8, sugar: 0.6, sodium: 635 },
+    source: 'usda:171009',
     servings: [sv('1 cucharada', '1 tbsp', 14)],
   },
   {
@@ -1201,7 +1257,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Mantequilla de maní', en: 'Peanut butter' },
     aliases: ['mantequilla de mani', 'crema de cacahuate', 'pasta de mani', 'peanut butter'],
     category: 'fat',
-    per100g: { kcal: 588, protein: 25.1, carbs: 20, fat: 50.4, fiber: 6, sugar: 9.2 },
+    per100g: { kcal: 588, protein: 21.9, carbs: 24, fat: 49.5, fiber: 5.7, sugar: 6.5, sodium: 476 },
+    source: 'usda:174294',
     servings: [sv('1 cucharada', '1 tbsp', 16), sv('2 cucharadas', '2 tbsp', 32)],
   },
   {
@@ -1209,7 +1266,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Kétchup', en: 'Ketchup' },
     aliases: ['ketchup', 'catchup', 'catsup', 'salsa de tomate'],
     category: 'other',
-    per100g: { kcal: 105, protein: 1, carbs: 26, fat: 0.1, sugar: 21, sodium: 907 },
+    per100g: { kcal: 101, protein: 1, carbs: 27.4, fat: 0.1, fiber: 0.3, sugar: 21.3, sodium: 907 },
+    source: 'usda:168556',
     servings: [sv('1 cucharada', '1 tbsp', 17)],
   },
 
@@ -1219,7 +1277,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Azúcar blanca', en: 'White sugar' },
     aliases: ['azucar', 'azucar refinada', 'azucar crema', 'azucar morena', 'sugar'],
     category: 'sweet',
-    per100g: { kcal: 387, protein: 0, carbs: 100, fat: 0, sugar: 100 },
+    per100g: { kcal: 387, protein: 0, carbs: 100, fat: 0, sugar: 99.8, sodium: 1 },
+    source: 'usda:169655',
     servings: [sv('1 cucharadita', '1 tsp', 4), sv('1 cucharada', '1 tbsp', 12)],
   },
   {
@@ -1227,7 +1286,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Miel de abeja', en: 'Honey' },
     aliases: ['miel', 'honey'],
     category: 'sweet',
-    per100g: { kcal: 304, protein: 0.3, carbs: 82.4, fat: 0, sugar: 82.1 },
+    per100g: { kcal: 304, protein: 0.3, carbs: 82.4, fat: 0, fiber: 0.2, sugar: 82.1, sodium: 4 },
+    source: 'usda:169640',
     servings: [sv('1 cucharada', '1 tbsp', 21)],
   },
   {
@@ -1235,7 +1295,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Chocolate con leche (barra)', en: 'Milk chocolate (bar)' },
     aliases: ['chocolate', 'chocolatina', 'barra de chocolate', 'milk chocolate', 'chocolate bar'],
     category: 'sweet',
-    per100g: { kcal: 535, protein: 7.7, carbs: 59.4, fat: 29.7, sugar: 51.5 },
+    per100g: { kcal: 535, protein: 7.7, carbs: 59.4, fat: 29.7, fiber: 3.4, sugar: 51.5, sodium: 79 },
+    source: 'usda:167587',
     servings: [sv('1 barra pequeña', '1 small bar', 43), sv('2 cuadritos', '2 squares', 10)],
   },
   {
@@ -1252,6 +1313,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['helado', 'mantecado', 'nieve', 'ice cream'],
     category: 'sweet',
     per100g: { kcal: 207, protein: 3.5, carbs: 23.6, fat: 11, sugar: 21.2, sodium: 80 },
+    source: 'usda:2705630',
     servings: [sv('1 bola (1/2 taza)', '1 scoop (1/2 cup)', 66), sv('1 taza', '1 cup', 132)],
   },
   {
@@ -1259,7 +1321,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Galletas de soda', en: 'Saltine crackers' },
     aliases: ['galletas saladas', 'galleta de soda', 'galletas de sal', 'crackers', 'saltines'],
     category: 'snack',
-    per100g: { kcal: 420, protein: 9.5, carbs: 73, fat: 9.5 },
+    per100g: { kcal: 418, protein: 9.5, carbs: 74, fat: 8.6, fiber: 2.8, sugar: 1.3, sodium: 941 },
+    source: 'usda:172746',
     servings: [sv('1 paquetico', '1 small pack', 26), sv('1 galleta', '1 cracker', 6)],
   },
   {
@@ -1267,7 +1330,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Maní tostado', en: 'Roasted peanuts' },
     aliases: ['mani', 'mani salado', 'cacahuate', 'cacahuete', 'peanuts'],
     category: 'snack',
-    per100g: { kcal: 585, protein: 24, carbs: 21.5, fat: 49.7, fiber: 8 },
+    per100g: { kcal: 587, protein: 24.4, carbs: 21.3, fat: 49.7, fiber: 8.4, sugar: 4.9, sodium: 6 },
+    source: 'usda:173806',
     servings: [sv('1 puñado', '1 handful (1 oz)', 28)],
   },
   {
@@ -1276,6 +1340,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['almendra', 'almonds'],
     category: 'snack',
     per100g: { kcal: 579, protein: 21.2, carbs: 21.6, fat: 49.9, fiber: 12.5, sugar: 4.4 },
+    source: 'usda:170567',
     servings: [sv('1 puñado (23 almendras)', '1 handful (23 almonds)', 28)],
   },
   {
@@ -1283,7 +1348,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Papitas de bolsa', en: 'Potato chips' },
     aliases: ['papitas', 'papas de funda', 'chips', 'potato chips', 'crisps'],
     category: 'snack',
-    per100g: { kcal: 536, protein: 7, carbs: 53, fat: 34.6, fiber: 4.4, sodium: 525 },
+    per100g: { kcal: 532, protein: 6.4, carbs: 53.8, fat: 34, fiber: 3.1, sugar: 0.3, sodium: 527 },
+    source: 'usda:169677',
     servings: [sv('1 funda pequeña', '1 small bag', 28), sv('1 funda mediana', '1 medium bag', 45)],
   },
 
@@ -1293,7 +1359,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Papas fritas', en: 'French fries' },
     aliases: ['papitas fritas', 'papas a la francesa', 'patatas fritas', 'french fries', 'fries'],
     category: 'other',
-    per100g: { kcal: 312, protein: 3.4, carbs: 41.4, fat: 15, fiber: 3.8, sodium: 210 },
+    per100g: { kcal: 312, protein: 3.4, carbs: 41.4, fat: 14.7, fiber: 3.8, sugar: 0.3, sodium: 210 },
+    source: 'usda:170698',
     servings: [sv('1 porción mediana', '1 medium serving', 115), sv('1 porción pequeña', '1 small serving', 75)],
   },
   {
@@ -1302,6 +1369,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['pizza', 'cheese pizza'],
     category: 'other',
     per100g: { kcal: 266, protein: 11.4, carbs: 33.3, fat: 9.7, fiber: 2.3, sodium: 600 },
+    source: 'usda:2708616',
     servings: [sv('1 pedazo', '1 slice', 110), sv('2 pedazos', '2 slices', 220)],
   },
 
@@ -1311,7 +1379,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Papa hervida', en: 'Boiled potato' },
     aliases: ['papa', 'papas', 'papa sancochada', 'patata', 'potato'],
     category: 'vegetable',
-    per100g: { kcal: 86, protein: 1.7, carbs: 20, fat: 0.1, fiber: 1.8 },
+    per100g: { kcal: 86, protein: 1.7, carbs: 20, fat: 0.1, fiber: 1.8, sugar: 0.9, sodium: 5 },
+    source: 'usda:170440',
     servings: [sv('1 papa mediana', '1 medium potato', 150), sv('1 taza en cubos', '1 cup, diced', 156)],
   },
   {
@@ -1319,7 +1388,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Puré de papa', en: 'Mashed potatoes' },
     aliases: ['pure de papa', 'pure de papas', 'pure', 'papas majadas', 'mashed potatoes'],
     category: 'vegetable',
-    per100g: { kcal: 113, protein: 1.9, carbs: 16.8, fat: 4.2, fiber: 1.5 },
+    per100g: { kcal: 113, protein: 1.9, carbs: 16.8, fat: 4.2, fiber: 1.5, sugar: 1.4, sodium: 317 },
+    source: 'usda:168555',
     servings: [sv('1/2 taza', '1/2 cup', 105), sv('1 taza', '1 cup', 210)],
   },
   {
@@ -1327,7 +1397,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Lechuga', en: 'Lettuce' },
     aliases: ['lechuga', 'lechuga repollada', 'lechuga romana', 'lettuce'],
     category: 'vegetable',
-    per100g: { kcal: 14, protein: 0.9, carbs: 3, fat: 0.1, fiber: 1.2, sugar: 2 },
+    per100g: { kcal: 14, protein: 0.9, carbs: 3, fat: 0.1, fiber: 1.2, sugar: 2, sodium: 10 },
+    source: 'usda:169248',
     servings: [sv('1 taza picada', '1 cup, shredded', 55)],
   },
   {
@@ -1336,6 +1407,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['tomate', 'jitomate', 'tomato'],
     category: 'vegetable',
     per100g: { kcal: 18, protein: 0.9, carbs: 3.9, fat: 0.2, fiber: 1.2, sugar: 2.6, sodium: 5 },
+    source: 'usda:170457',
     servings: [sv('1 tomate mediano', '1 medium tomato', 120), sv('2 ruedas', '2 slices', 40)],
   },
   {
@@ -1343,7 +1415,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Pepino', en: 'Cucumber' },
     aliases: ['pepino', 'cucumber'],
     category: 'vegetable',
-    per100g: { kcal: 15, protein: 0.7, carbs: 3.6, fat: 0.1, fiber: 0.5, sugar: 1.7 },
+    per100g: { kcal: 15, protein: 0.7, carbs: 3.6, fat: 0.1, fiber: 0.5, sugar: 1.7, sodium: 2 },
+    source: 'usda:168409',
     servings: [sv('1/2 taza en ruedas', '1/2 cup, sliced', 52), sv('1 pepino', '1 cucumber', 300)],
   },
   {
@@ -1352,6 +1425,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['zanahoria', 'carrot', 'carrots'],
     category: 'vegetable',
     per100g: { kcal: 41, protein: 0.9, carbs: 9.6, fat: 0.2, fiber: 2.8, sugar: 4.7, sodium: 69 },
+    source: 'usda:170393',
     servings: [sv('1 zanahoria mediana', '1 medium carrot', 61), sv('1/2 taza rallada', '1/2 cup, grated', 55)],
   },
   {
@@ -1360,6 +1434,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['brocoli', 'brecol', 'broccoli'],
     category: 'vegetable',
     per100g: { kcal: 35, protein: 2.4, carbs: 7.2, fat: 0.4, fiber: 3.3, sugar: 1.4, sodium: 41 },
+    source: 'usda:169967',
     servings: [sv('1 taza', '1 cup', 156), sv('1/2 taza', '1/2 cup', 78)],
   },
   {
@@ -1368,6 +1443,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['repollo', 'col', 'ensalada de repollo', 'cabbage'],
     category: 'vegetable',
     per100g: { kcal: 25, protein: 1.3, carbs: 5.8, fat: 0.1, fiber: 2.5, sugar: 3.2, sodium: 18 },
+    source: 'usda:169975',
     servings: [sv('1 taza picado', '1 cup, shredded', 70)],
   },
   {
@@ -1375,7 +1451,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Cebolla', en: 'Onion' },
     aliases: ['cebolla', 'cebolla roja', 'cebolla blanca', 'onion'],
     category: 'vegetable',
-    per100g: { kcal: 40, protein: 1.1, carbs: 9.3, fat: 0.1, fiber: 1.7, sugar: 4.2 },
+    per100g: { kcal: 40, protein: 1.1, carbs: 9.3, fat: 0.1, fiber: 1.7, sugar: 4.2, sodium: 4 },
+    source: 'usda:170000',
     servings: [sv('1/2 cebolla mediana', '1/2 medium onion', 55), sv('1 cucharada picada', '1 tbsp, chopped', 10)],
   },
   {
@@ -1384,6 +1461,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['aji', 'aji morron', 'aji cubanela', 'pimiento', 'pimenton', 'chile morron', 'bell pepper', 'sweet pepper'],
     category: 'vegetable',
     per100g: { kcal: 20, protein: 0.9, carbs: 4.6, fat: 0.2, fiber: 1.7, sugar: 2.4 },
+    source: 'usda:2258588',
     servings: [sv('1 ají mediano', '1 medium pepper', 120), sv('1/4 taza picado', '1/4 cup, chopped', 37)],
   },
   {
@@ -1391,7 +1469,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Auyama hervida', en: 'Boiled West Indian pumpkin (auyama)' },
     aliases: ['auyama', 'ahuyama', 'calabaza', 'zapallo', 'pumpkin', 'squash'],
     category: 'vegetable',
-    per100g: { kcal: 30, protein: 0.9, carbs: 7, fat: 0.1, fiber: 1.5 },
+    per100g: { kcal: 20, protein: 0.7, carbs: 4.9, fat: 0.1, fiber: 1.1, sugar: 2.1, sodium: 1 },
+    source: 'usda:168449',
     servings: [sv('1 pedazo', '1 piece', 100), sv('1 taza en cubos', '1 cup, cubed', 150)],
   },
   {
@@ -1399,7 +1478,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Vainitas hervidas', en: 'Boiled green beans' },
     aliases: ['vainitas', 'habichuelas tiernas', 'ejotes', 'judias verdes', 'chauchas', 'green beans'],
     category: 'vegetable',
-    per100g: { kcal: 35, protein: 1.9, carbs: 7.9, fat: 0.3, fiber: 3.2, sugar: 1.6 },
+    per100g: { kcal: 35, protein: 1.9, carbs: 7.9, fat: 0.3, fiber: 3.2, sugar: 3.6, sodium: 1 },
+    source: 'usda:169141',
     servings: [sv('1/2 taza', '1/2 cup', 62), sv('1 taza', '1 cup', 125)],
   },
   {
@@ -1408,6 +1488,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['maiz', 'mazorca', 'elote', 'choclo', 'jojoto', 'corn', 'sweet corn'],
     category: 'vegetable',
     per100g: { kcal: 96, protein: 3.4, carbs: 21, fat: 1.5, fiber: 2.4, sugar: 4.5 },
+    source: 'usda:169999',
     servings: [sv('1 mazorca mediana (granos)', '1 medium ear (kernels)', 100), sv('1/2 taza de granos', '1/2 cup kernels', 82)],
   },
   {
@@ -1416,6 +1497,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['remolacha', 'betabel', 'betarraga', 'beet', 'beets', 'beetroot'],
     category: 'vegetable',
     per100g: { kcal: 44, protein: 1.7, carbs: 10, fat: 0.2, fiber: 2, sugar: 8, sodium: 77 },
+    source: 'usda:169146',
     servings: [sv('1/2 taza', '1/2 cup', 85)],
   },
 
@@ -1425,7 +1507,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Guineo maduro', en: 'Ripe banana' },
     aliases: ['guineo', 'banano', 'banana', 'cambur', 'platano', 'banana madura'],
     category: 'fruit',
-    per100g: { kcal: 89, protein: 1.1, carbs: 22.8, fat: 0.3, fiber: 2.6, sugar: 12.2 },
+    per100g: { kcal: 89, protein: 1.1, carbs: 22.8, fat: 0.3, fiber: 2.6, sugar: 12.2, sodium: 1 },
+    source: 'usda:173944',
     servings: [sv('1 guineo mediano', '1 medium banana', 118), sv('1 guineo pequeño', '1 small banana', 100)],
   },
   {
@@ -1433,7 +1516,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Mango', en: 'Mango' },
     aliases: ['mango', 'mangos', 'mango banilejo'],
     category: 'fruit',
-    per100g: { kcal: 60, protein: 0.8, carbs: 15, fat: 0.4, fiber: 1.6, sugar: 13.7 },
+    per100g: { kcal: 60, protein: 0.8, carbs: 15, fat: 0.4, fiber: 1.6, sugar: 13.7, sodium: 1 },
+    source: 'usda:169910',
     servings: [sv('1 mango mediano (pulpa)', '1 medium mango (flesh)', 200), sv('1 taza en trozos', '1 cup, pieces', 165)],
   },
   {
@@ -1441,7 +1525,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Lechosa', en: 'Papaya' },
     aliases: ['lechosa', 'papaya', 'fruta bomba', 'mamon'],
     category: 'fruit',
-    per100g: { kcal: 43, protein: 0.5, carbs: 10.8, fat: 0.3, fiber: 1.7, sugar: 7.8 },
+    per100g: { kcal: 43, protein: 0.5, carbs: 10.8, fat: 0.3, fiber: 1.7, sugar: 7.8, sodium: 8 },
+    source: 'usda:169926',
     servings: [sv('1 taza en trozos', '1 cup, pieces', 145), sv('1 tajada', '1 slice', 150)],
   },
   {
@@ -1449,7 +1534,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Piña', en: 'Pineapple' },
     aliases: ['pina', 'anana', 'ananas', 'pineapple'],
     category: 'fruit',
-    per100g: { kcal: 50, protein: 0.5, carbs: 13.1, fat: 0.1, fiber: 1.4, sugar: 9.9 },
+    per100g: { kcal: 50, protein: 0.5, carbs: 13.1, fat: 0.1, fiber: 1.4, sugar: 9.8, sodium: 1 },
+    source: 'usda:169124',
     servings: [sv('1 taza en trozos', '1 cup, pieces', 165), sv('1 rueda', '1 slice', 85)],
   },
   {
@@ -1457,7 +1543,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'China (naranja)', en: 'Orange' },
     aliases: ['china', 'naranja', 'naranja dulce', 'orange'],
     category: 'fruit',
-    per100g: { kcal: 47, protein: 0.9, carbs: 11.8, fat: 0.1, fiber: 2.4, sugar: 9.4 },
+    per100g: { kcal: 47, protein: 0.9, carbs: 11.8, fat: 0.1, fiber: 2.4, sugar: 9.3 },
+    source: 'usda:169097',
     servings: [sv('1 china mediana', '1 medium orange', 130)],
   },
   {
@@ -1465,7 +1552,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Sandía', en: 'Watermelon' },
     aliases: ['sandia', 'patilla', 'melon de agua', 'watermelon'],
     category: 'fruit',
-    per100g: { kcal: 30, protein: 0.6, carbs: 7.6, fat: 0.2, fiber: 0.4, sugar: 6.2 },
+    per100g: { kcal: 30, protein: 0.6, carbs: 7.5, fat: 0.1, fiber: 0.4, sugar: 6.2, sodium: 1 },
+    source: 'usda:167765',
     servings: [sv('1 tajada', '1 wedge', 280), sv('1 taza en trozos', '1 cup, pieces', 152)],
   },
   {
@@ -1474,6 +1562,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['melon', 'cantalupo', 'cantaloupe', 'muskmelon'],
     category: 'fruit',
     per100g: { kcal: 34, protein: 0.8, carbs: 8.2, fat: 0.2, fiber: 0.9, sugar: 7.9 },
+    source: 'usda:746770',
     servings: [sv('1 taza en trozos', '1 cup, pieces', 160), sv('1 tajada', '1 wedge', 70)],
   },
   {
@@ -1481,7 +1570,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Manzana', en: 'Apple' },
     aliases: ['manzana', 'apple'],
     category: 'fruit',
-    per100g: { kcal: 52, protein: 0.3, carbs: 13.8, fat: 0.2, fiber: 2.4, sugar: 10.4 },
+    per100g: { kcal: 52, protein: 0.3, carbs: 13.8, fat: 0.2, fiber: 2.4, sugar: 10.4, sodium: 1 },
+    source: 'usda:171688',
     servings: [sv('1 manzana mediana', '1 medium apple', 180)],
   },
   {
@@ -1490,6 +1580,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['uva', 'uvas', 'grape', 'grapes'],
     category: 'fruit',
     per100g: { kcal: 69, protein: 0.7, carbs: 18.1, fat: 0.2, fiber: 0.9, sugar: 15.5 },
+    source: 'usda:174683',
     servings: [sv('1 taza', '1 cup', 151), sv('10 uvas', '10 grapes', 50)],
   },
   {
@@ -1497,7 +1588,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Fresas', en: 'Strawberries' },
     aliases: ['fresa', 'fresas', 'frutilla', 'strawberry', 'strawberries'],
     category: 'fruit',
-    per100g: { kcal: 32, protein: 0.7, carbs: 7.7, fat: 0.3, fiber: 2, sugar: 4.9 },
+    per100g: { kcal: 32, protein: 0.7, carbs: 7.7, fat: 0.3, fiber: 2, sugar: 4.9, sodium: 1 },
+    source: 'usda:167762',
     servings: [sv('1 taza', '1 cup', 150)],
   },
   {
@@ -1506,6 +1598,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['chinola', 'maracuya', 'parchita', 'fruta de la pasion', 'granadilla', 'passion fruit'],
     category: 'fruit',
     per100g: { kcal: 97, protein: 2.2, carbs: 23.4, fat: 0.7, fiber: 10.4, sugar: 11.2, sodium: 28 },
+    source: 'usda:2709248',
     servings: [sv('1 chinola (pulpa)', '1 passion fruit (pulp)', 40), sv('1/4 taza de pulpa', '1/4 cup pulp', 60)],
   },
   {
@@ -1513,7 +1606,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Guanábana', en: 'Soursop' },
     aliases: ['guanabana', 'graviola', 'catuche', 'soursop'],
     category: 'fruit',
-    per100g: { kcal: 66, protein: 1, carbs: 16.8, fat: 0.3, fiber: 3.3, sugar: 13.5 },
+    per100g: { kcal: 66, protein: 1, carbs: 16.8, fat: 0.3, fiber: 3.3, sugar: 13.5, sodium: 14 },
+    source: 'usda:167761',
     servings: [sv('1 taza (pulpa)', '1 cup (pulp)', 225), sv('1/2 taza (pulpa)', '1/2 cup (pulp)', 112)],
   },
   {
@@ -1521,7 +1615,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     name: { es: 'Zapote (mamey)', en: 'Mamey sapote' },
     aliases: ['zapote', 'mamey', 'zapote mamey', 'sapote', 'mamey sapote'],
     category: 'fruit',
-    per100g: { kcal: 124, protein: 1.5, carbs: 32.1, fat: 0.5, fiber: 5.4, sugar: 20.1 },
+    per100g: { kcal: 124, protein: 1.4, carbs: 32.1, fat: 0.5, fiber: 5.4, sugar: 20.1, sodium: 7 },
+    source: 'usda:167760',
     servings: [sv('1 taza', '1 cup', 175)],
   },
   {
@@ -1531,7 +1626,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     category: 'fruit',
     // Carbs exclude most of the citric acid that USDA counts "by difference", so the macros
     // add up to the energy value.
-    per100g: { kcal: 25, protein: 0.4, carbs: 5.8, fat: 0.1, sugar: 1.7 },
+    per100g: { kcal: 25, protein: 0.4, carbs: 8.4, fat: 0.1, fiber: 0.4, sugar: 1.7, sodium: 2 },
+    source: 'usda:168156',
     servings: [sv('1 limón (jugo)', '1 lime (juice)', 30), sv('1 cucharada', '1 tbsp', 15)],
   },
   {
@@ -1540,6 +1636,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['coco', 'masa de coco', 'pulpa de coco', 'coconut'],
     category: 'fruit',
     per100g: { kcal: 354, protein: 3.3, carbs: 15.2, fat: 33.5, fiber: 9, sugar: 6.2, sodium: 20 },
+    source: 'usda:170169',
     servings: [sv('1 pedazo', '1 piece', 45), sv('1/2 taza rallado', '1/2 cup, shredded', 40)],
   },
   {
@@ -1548,7 +1645,8 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['aguacate', 'palta', 'avocado'],
     category: 'fruit',
     // Caribbean/Florida-type avocado (larger, less fatty than Hass).
-    per100g: { kcal: 120, protein: 2.2, carbs: 7.8, fat: 10.1, fiber: 5.6, sugar: 2.4 },
+    per100g: { kcal: 120, protein: 2.2, carbs: 7.8, fat: 10.1, fiber: 5.6, sugar: 2.4, sodium: 2 },
+    source: 'usda:171707',
     servings: [sv('1 tajada', '1 slice', 50), sv('1/4 de aguacate', '1/4 avocado', 125)],
   },
   {
@@ -1557,6 +1655,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['guayaba', 'guava'],
     category: 'fruit',
     per100g: { kcal: 68, protein: 2.6, carbs: 14.3, fat: 1, fiber: 5.4, sugar: 8.9 },
+    source: 'usda:2709238',
     servings: [sv('1 guayaba', '1 guava', 55)],
   },
   {
@@ -1565,6 +1664,7 @@ export const LOCAL_FOODS: LocalFood[] = [
     aliases: ['nispero', 'zapotillo', 'chicozapote', 'sapodilla', 'naseberry'],
     category: 'fruit',
     per100g: { kcal: 83, protein: 0.4, carbs: 20, fat: 1.1, fiber: 5.3 },
+    source: 'usda:167759',
     servings: [sv('1 níspero', '1 sapodilla', 170)],
   },
 ];

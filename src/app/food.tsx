@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
+import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Image, Pressable, Text, View } from 'react-native';
@@ -8,6 +9,7 @@ import { Body, Button, Card, EmptyState, Field, IconButton, Loading, Screen, Seg
 import { addEntry, cacheFood, deleteEntry, getEntry, isFavorite, setFavorite, updateEntry, type NewEntry } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
+import { parseReference } from '../lib/dataSources';
 import { entryToItem, resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
@@ -174,7 +176,7 @@ export default function FoodScreen() {
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{food.name}</Text>
           {food.brand ? <Body muted>{food.brand}</Body> : null}
-          <Small>{t(`food.source.${food.source}`)}</Small>
+          <SourceLine food={food} />
         </View>
       </View>
 
@@ -280,5 +282,21 @@ function Macro({ label, value, color }: { label: string; value: string; color: s
       <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>{value}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
     </View>
+  );
+}
+
+/** Where the values come from; an official record links to its public page. */
+function SourceLine({ food }: { food: FoodItem }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const reference = parseReference(food.reference);
+  if (!reference) return <Small>{t(`food.source.${food.source}`)}</Small>;
+  const text = t('food.reference', { table: reference.table, id: reference.id });
+  if (!reference.url) return <Small>{text}</Small>;
+  const url = reference.url;
+  return (
+    <Pressable onPress={() => WebBrowser.openBrowserAsync(url).catch(() => {})} accessibilityRole="link" hitSlop={6}>
+      <Small style={{ color: c.primary, textDecorationLine: 'underline' }}>{text}</Small>
+    </Pressable>
   );
 }

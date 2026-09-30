@@ -263,6 +263,8 @@ export default function SettingsScreen() {
         )}
       </Card>
 
+      <Small>{t('settings.dataSources')}</Small>
+
       <Small style={{ textAlign: 'center' }}>
         {`${BRAND.appName} · ${t('settings.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}`}
       </Small>

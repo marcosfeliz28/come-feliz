@@ -74,7 +74,7 @@ falta) · **Mitigado** (el riesgo sigue, pero acotado) · **Descartado** (con ev
 | C1 | Alto | Pago único que financia IA diaria sin tope | **Corregido** (decisión 1) | Créditos: 150 incluidos con Plus/Coach, paquetes de 100 y 60 por mes de coaching. Cada foto gasta 1 crédito con reserva atómica. Se mantienen el límite diario por usuario y el tope global. | `server/test/credits.test.ts` |
 | C2 | Alto | `max_tokens` alto, sin registro de uso, tiempos desalineados | **Corregido** | Se guardan en `ai_requests` los tokens, el modelo y el resultado de cada llamada, también de las fallidas. Tiempos: servidor 30 s sin reintentos, app 40 s. `max_tokens` = `CLAUDE_MAX_TOKENS` (2 000 por defecto; incluye el razonamiento, que en Opus 5.5 siempre está activo). Si en los registros aparece a menudo `ai_error:max_tokens`, subirlo. | `server/test/analyze.test.ts` |
 | C3 | Medio | Macros ausentes de Open Food Facts se vuelven 0 | **Corregido** | Se marcan como incompletos y se avisa al registrar. | `src/lib/__tests__/logic.test.ts` |
-| C4 | Medio | Sin fuente ni receta por alimento | **A VERIFICAR** | No se inventaron fuentes ni se cambiaron cifras. Necesita revisión de un nutricionista, registro por registro (fuente o FDC ID, preparación, aceite, rendimiento cocido). | — |
+| C4 | Medio | Sin fuente ni receta por alimento | **Parcial** | 100 de 187 alimentos citan ahora un registro oficial (USDA FoodData Central o CoFID 2021), visible en la ficha del alimento. Los 87 platos caseros restantes esperan al nutricionista; 45 de ellos tienen al lado, en su hoja, el registro oficial más parecido. Detalle en «Base de alimentos con fuentes oficiales». | `foods-latam.test.ts` |
 
 ## Experiencia y accesibilidad
 
@@ -105,7 +105,7 @@ falta) · **Mitigado** (el riesgo sigue, pero acotado) · **Descartado** (con ev
 | V2 | Sandbox/producción y devoluciones | Las compras de sandbox cuentan a propósito, porque Apple revisa con sandbox. Probar compra, devolución y restauración en TestFlight y en *Prueba de licencias* de Google. |
 | V3 | Privacidad declarada frente a tráfico real | Inspeccionar el tráfico con y sin consentimiento; revisar las condiciones de retención de Anthropic en su consola. |
 | V4 | Permisos, manifiestos, ATT y UMP nativos | Instalación limpia en cada sistema; aceptar, rechazar y cambiar las opciones. |
-| V5 | Yuca, aguacate y porciones domésticas | Nutricionista (ver C4). |
+| V5 | Yuca, aguacate y porciones domésticas | Yuca hervida corregida (tenía los valores de la yuca **cruda**); el aguacate usa el criollo (tipo Florida, USDA #171707). Porciones domésticas: nutricionista (ver C4). |
 | V6 | Canje de códigos oficiales | En iPhone, probar la hoja de Apple y comprobar que llega el mes de Coach. En Android, canjear en Google Play, volver a la app y comprobar que se confirma antes de 3 días. |
 | V7 | ¿Los paquetes de fotos y los meses de Coach vuelven al reinstalar? | Los planes (no consumibles) sí vuelven con «Restaurar compras». Los consumibles pueden no volver, sobre todo en Android. Si un cliente pierde fotos o días, se le compensa con un código oficial del mismo producto. |
 | V8 | Fase 5 en teléfonos | Dictado del teclado con acento dominicano y con ruido; barra de porciones; fluidez del confeti, del escaneo y del agua; «Reducir movimiento»; VoiceOver y TalkBack en Voz, Compartir y Ajustes; compartir la tarjeta en Instagram Stories y WhatsApp. |
@@ -227,7 +227,7 @@ septiembre. N5, N6 y N7 no se pueden evaluar todavía: están en el informe
 | O5 | Ingredientes filtrados por cada receta | **Corregido** | `src/db/repo.ts` (`listRecipes`) | Se agrupan una sola vez por receta. | — |
 | Listas (O5) | `ScrollView` + `.map()` | **Corregido** (60 FPS en dispositivo **A VERIFICAR**) | `src/components/ListScreen.tsx` (nuevo), `src/app/add.tsx`, `src/app/weight.tsx`, `src/app/my-foods.tsx` | `FlatList` con claves estables, filas memorizadas y cálculos por porción hechos una vez; las tarjetas largas se dibujan fila a fila sin cambiar su aspecto. | Recorrido web con 200 pesos: nunca más de 144 filas montadas a la vez; sin listas anidadas |
 | Regresión de la fase 3 | El banner de anuncios fallaba en la versión web (`adsState is not a function`): `ads.web.ts` no tenía las funciones nuevas | **Corregido** | `src/lib/ads.web.ts` | La versión web exporta las mismas funciones que la nativa; una prueba compara ambas. | `ads.test.ts` (falla con la versión anterior, pasa con la nueva); recorrido web sin errores |
-| C4 | Sin fuentes por alimento | **A VERIFICAR** (sin cambios) | `src/data/foods-latam.ts` | Los valores no se tocan sin evidencia por registro; necesita revisión profesional. | — |
+| C4 | Sin fuentes por alimento | **Parcial** (ver «Base de alimentos con fuentes oficiales») | `src/data/foods-latam.ts` | Solo se cambió un valor cuando hubo un registro oficial del mismo alimento y la misma preparación. | `foods-latam.test.ts` |
 
 ## Documento maestro: fase 5 (negocio y experiencia)
 
@@ -286,6 +286,28 @@ SDK de Android; iOS necesita una Mac o EAS).
 | Android: permisos | Cámara, internet, vibración, `AD_ID` y almacenamiento solo hasta Android 12. Micrófono quitado. **«Mostrar sobre otras apps» (`SYSTEM_ALERT_WINDOW`) venía de la plantilla y se bloqueó** (`android.blockedPermissions`) |
 | Android: respaldos del sistema | Reglas de SecureStore presentes: la clave del dispositivo no viaja en el respaldo automático de Android |
 | Android: primera compilación en EAS (perfil `preview`) | Compiló todo el código nativo y falló en la revisión final (`lintVitalRelease`, 8 errores «ExtraTranslation»): los textos de iOS de `locales/*.json` se copiaban a Android. **Corregido:** van dentro del bloque `"ios"`; Android ya no recibe esos textos e iOS los mantiene en español e inglés (comprobado con prebuild) |
+
+## Base de alimentos con fuentes oficiales
+
+Fuente: el paquete de datos que reunió el dueño (USDA FoodData Central Foundation, SR Legacy y FNDDS,
+con verificación cruzada de 649 alimentos populares contra CoFID 2021 del Reino Unido, AFCD de
+Australia y TACO de Brasil). Desde este entorno no se pudo abrir la web del USDA para contrastar
+registro por registro (la red lo bloquea); se usaron los valores del paquete y sus controles internos.
+
+Criterio para cada uno de los 187 alimentos de la app:
+
+| Caso | Alimentos | Qué se hizo |
+|---|---|---|
+| Mismo alimento y misma preparación que un registro oficial | 76 | Valores del registro USDA con su número (`source: 'usda:<FDC id>'`). 19 cambiaron de forma apreciable: por ejemplo, batata hervida 90 → 76 kcal, casabe 350 → 299, pollo al horno 230 → 239, chuleta frita 265 → 238, jamón de pavo 110 → 134, auyama hervida 30 → 20 |
+| Yuca hervida | 1 | Tenía los valores de la yuca **cruda** (160 kcal). El registro del USDA «yuca cocida» lleva grasa añadida (191 kcal), así que se usó CoFID 2021 «Cassava, boiled in unsalted water» (130 kcal), el valor central entre las tablas oficiales. Licencia OGL v3.0, con su atribución en Ajustes |
+| El valor ya era el de un registro USDA | 23 | Sin cambios; se anotó el registro de origen |
+| Plato casero con otra preparación o receta (moros, guisos, mofongo, pica pollo…) | 45 | **Sin cambios.** En la hoja del nutricionista aparece al lado el registro oficial parecido y su verificación |
+| Sin equivalente oficial (concón, habichuelas con dulce, majarete, mabí…) | 42 | Sin cambios; nutricionista |
+
+Se descartaron coincidencias casuales de números (por ejemplo, la ensalada verde coincidía con el
+calabacín). Los valores recomendados que venían de las tablas de Australia o Brasil no se usaron, porque
+sus condiciones de redistribución están sin verificar. La app muestra la fuente en la ficha de cada
+alimento, con enlace a la página pública del USDA, y la atribución de las tablas en Ajustes.
 
 ## Comandos ejecutados (30 de septiembre de 2026)
 

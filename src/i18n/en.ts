@@ -199,6 +199,7 @@ export const en: Translation = {
     notFound: 'This food is no longer available.',
     servingLabel: '1 serving',
     incomplete: 'This product is missing data for: {{fields}}. It counts as 0 g; check the label if you can.',
+    reference: 'Values from {{table}} (record {{id}})',
     increase: 'Increase quantity',
     decrease: 'Decrease quantity',
     source: {
@@ -477,6 +478,7 @@ export const en: Translation = {
     adPrivacy: 'Ad privacy',
     version: 'Version {{version}}',
     shareError: 'The file couldn’t be shared.',
+    dataSources: 'Nutrition data: USDA FoodData Central (public domain); contains public sector information licensed under the Open Government Licence v3.0 (CoFID 2021, UK); products from Open Food Facts (ODbL licence). Values are approximate.',
   },
   account: {
     title: 'Protect your purchases (optional)',

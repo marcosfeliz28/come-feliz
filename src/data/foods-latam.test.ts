@@ -1,10 +1,14 @@
 /// <reference types="jest" />
+import { parseReference } from '../lib/dataSources';
 import { LOCAL_FOODS } from './foods-latam';
 
 const ID_PATTERN = /^(do|la|b|fr|dr)-[a-z0-9-]+$/;
 
-/** Alcohol gives ~7 kcal/g that protein/carbs/fat don't account for. */
-const ALCOHOLIC = new Set(['dr-cerveza', 'dr-ron']);
+/**
+ * Foods whose official energy doesn't follow the general 4-4-9 factors: alcohol gives ~7 kcal/g,
+ * and the USDA counts the citric acid of lime juice with its own, lower factor.
+ */
+const ALCOHOLIC = new Set(['dr-cerveza', 'dr-ron', 'fr-limon']);
 
 const NUTRIENT_KEYS = ['kcal', 'protein', 'carbs', 'fat', 'fiber', 'sugar', 'sodium'] as const;
 const REQUIRED_NUTRIENTS = new Set<string>(['kcal', 'protein', 'carbs', 'fat']);
@@ -91,6 +95,20 @@ describe('LOCAL_FOODS', () => {
       .filter(({ kcal, fromMacros }) => Math.abs(fromMacros - kcal) / kcal > 0.2)
       .map(({ id, kcal, fromMacros }) => `${id}: ${kcal} kcal vs ${fromMacros.toFixed(0)} from macros`);
     expect(bad).toEqual([]);
+  });
+
+  it('cites official records in a known format', () => {
+    const bad = LOCAL_FOODS.filter((f) => f.source !== undefined && parseReference(f.source) === null).map((f) => f.id);
+    expect(bad).toEqual([]);
+    // Most basic foods, fruits and vegetables have one; home dishes wait for the nutritionist.
+    expect(LOCAL_FOODS.filter((f) => f.source).length).toBeGreaterThanOrEqual(90);
+  });
+
+  it('uses boiled values for boiled roots (the audit found raw cassava values)', () => {
+    const byId = new Map(LOCAL_FOODS.map((f) => [f.id, f]));
+    expect(byId.get('do-yuca-hervida')!.per100g.kcal).toBeLessThan(140);
+    expect(byId.get('do-yuca-hervida')!.source).toMatch(/^cofid:/);
+    expect(byId.get('do-batata-hervida')!.per100g.kcal).toBe(76);
   });
 
   it('includes at least 50 Dominican dishes', () => {

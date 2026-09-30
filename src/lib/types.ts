@@ -41,6 +41,12 @@ export type LocalFood = {
   per100g: Nutrients;
   /** First serving is the default one. */
   servings: { label: LocalizedText; grams: number }[];
+  /**
+   * Where the values per 100 g come from, when they match an official record:
+   * 'usda:<FDC id>' (USDA FoodData Central) or 'cofid:<code>' (UK CoFID 2021). No source means
+   * a typical home recipe, pending professional review.
+   */
+  source?: string;
 };
 
 export type FoodSource = 'local' | 'off' | 'custom' | 'recipe' | 'ai' | 'quick';
@@ -60,6 +66,8 @@ export type FoodItem = {
   servings: Serving[];
   /** Macros the source didn't provide (shown as 0 g, with a warning). */
   missing?: MacroKey[];
+  /** Official record the values come from (see LocalFood.source and dataSourceLabel). */
+  reference?: string;
 };
 
 export type MacroKey = 'protein' | 'carbs' | 'fat';
