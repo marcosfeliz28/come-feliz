@@ -1,0 +1,99 @@
+/// <reference types="jest" />
+import { LOCAL_FOODS } from './foods-latam';
+
+const ID_PATTERN = /^(do|la|b|fr|dr)-[a-z0-9-]+$/;
+
+/** Alcohol gives ~7 kcal/g that protein/carbs/fat don't account for. */
+const ALCOHOLIC = new Set(['dr-cerveza', 'dr-ron']);
+
+const NUTRIENT_KEYS = ['kcal', 'protein', 'carbs', 'fat', 'fiber', 'sugar', 'sodium'] as const;
+const REQUIRED_NUTRIENTS = new Set<string>(['kcal', 'protein', 'carbs', 'fat']);
+
+/** Atwater energy from macros; fiber gives ~2 kcal/g instead of the 4 counted inside carbs. */
+function macroKcal(n: (typeof LOCAL_FOODS)[number]['per100g']): number {
+  return 4 * n.protein + 4 * n.carbs + 9 * n.fat - 2 * (n.fiber ?? 0);
+}
+
+describe('LOCAL_FOODS', () => {
+  it('is not empty', () => {
+    expect(LOCAL_FOODS.length).toBeGreaterThan(100);
+  });
+
+  it('has unique ids', () => {
+    const seen = new Set<string>();
+    const duplicates = LOCAL_FOODS.map((f) => f.id).filter((id) => {
+      if (seen.has(id)) return true;
+      seen.add(id);
+      return false;
+    });
+    expect(duplicates).toEqual([]);
+  });
+
+  it('uses prefixed kebab-case ids', () => {
+    const bad = LOCAL_FOODS.map((f) => f.id).filter((id) => !ID_PATTERN.test(id));
+    expect(bad).toEqual([]);
+  });
+
+  it('has non-empty names in Spanish and English', () => {
+    const bad = LOCAL_FOODS.filter((f) => !f.name.es.trim() || !f.name.en.trim()).map((f) => f.id);
+    expect(bad).toEqual([]);
+  });
+
+  it('has lowercase, non-empty aliases', () => {
+    const bad = LOCAL_FOODS.filter((f) =>
+      (f.aliases ?? []).some((a) => !a.trim() || a !== a.toLowerCase()),
+    ).map((f) => f.id);
+    expect(bad).toEqual([]);
+  });
+
+  it('has at least one serving, each with a label and positive grams', () => {
+    const bad = LOCAL_FOODS.filter(
+      (f) =>
+        f.servings.length === 0 ||
+        f.servings.some(
+          (s) =>
+            !s.label.es.trim() || !s.label.en.trim() || !Number.isFinite(s.grams) || s.grams <= 0,
+        ),
+    ).map((f) => f.id);
+    expect(bad).toEqual([]);
+  });
+
+  it('has finite, non-negative nutrient values', () => {
+    const bad: string[] = [];
+    for (const f of LOCAL_FOODS) {
+      for (const key of NUTRIENT_KEYS) {
+        const value = f.per100g[key];
+        if (value === undefined && !REQUIRED_NUTRIENTS.has(key)) continue;
+        if (typeof value !== 'number' || !Number.isFinite(value) || value < 0) {
+          bad.push(`${f.id}.${key}=${String(value)}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+
+  it('has at most 900 kcal per 100 g', () => {
+    const bad = LOCAL_FOODS.filter((f) => f.per100g.kcal > 900).map((f) => f.id);
+    expect(bad).toEqual([]);
+  });
+
+  it('never has more fiber or sugar than carbs', () => {
+    const bad = LOCAL_FOODS.filter(
+      (f) =>
+        (f.per100g.fiber ?? 0) > f.per100g.carbs || (f.per100g.sugar ?? 0) > f.per100g.carbs,
+    ).map((f) => f.id);
+    expect(bad).toEqual([]);
+  });
+
+  it('has kcal consistent with its macros (±20%)', () => {
+    const bad = LOCAL_FOODS.filter((f) => f.per100g.kcal >= 20 && !ALCOHOLIC.has(f.id))
+      .map((f) => ({ id: f.id, kcal: f.per100g.kcal, fromMacros: macroKcal(f.per100g) }))
+      .filter(({ kcal, fromMacros }) => Math.abs(fromMacros - kcal) / kcal > 0.2)
+      .map(({ id, kcal, fromMacros }) => `${id}: ${kcal} kcal vs ${fromMacros.toFixed(0)} from macros`);
+    expect(bad).toEqual([]);
+  });
+
+  it('includes at least 50 Dominican dishes', () => {
+    expect(LOCAL_FOODS.filter((f) => f.category === 'dominican').length).toBeGreaterThanOrEqual(50);
+  });
+});

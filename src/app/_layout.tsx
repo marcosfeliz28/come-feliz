@@ -1,0 +1,96 @@
+import '../i18n';
+
+import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useColorScheme, View } from 'react-native';
+import { SafeAreaProvider } from 'react-native-safe-area-context';
+
+import { Body, Button } from '../components/ui';
+import { useStartup } from '../lib/startup';
+import { useApp } from '../store/app';
+import { palettes, spacing, useColors } from '../theme';
+
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
+export default function RootLayout() {
+  const { t } = useTranslation();
+  const scheme = useColorScheme();
+  const c = useColors();
+  const ready = useApp((s) => s.ready);
+  const hasProfile = useApp((s) => s.profile !== null);
+  const load = useApp((s) => s.load);
+  const [error, setError] = useState(false);
+
+  const start = () => {
+    setError(false);
+    load().catch((e) => {
+      console.error('Startup failed', e);
+      setError(true);
+    });
+  };
+
+  useEffect(start, [load]);
+
+  useEffect(() => {
+    if (ready || error) SplashScreen.hideAsync().catch(() => {});
+  }, [ready, error]);
+
+  useStartup(ready);
+
+  if (error) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, padding: spacing.xl, backgroundColor: c.background }}>
+        <Body center>{t('common.error')}</Body>
+        <Button title={t('common.retry')} onPress={start} />
+      </View>
+    );
+  }
+  if (!ready) return null;
+
+  const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
+  const p = scheme === 'dark' ? palettes.dark : palettes.light;
+  const navTheme = {
+    ...base,
+    colors: { ...base.colors, primary: p.primary, background: p.background, card: p.background, text: p.text, border: p.border },
+  };
+
+  return (
+    <SafeAreaProvider>
+      <ThemeProvider value={navTheme}>
+        <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
+        <Stack
+          screenOptions={{
+            headerTintColor: p.primary,
+            headerTitleStyle: { color: p.text },
+            headerStyle: { backgroundColor: p.background },
+            headerShadowVisible: false,
+            headerBackTitle: t('common.back'),
+            contentStyle: { backgroundColor: p.background },
+          }}
+        >
+          <Stack.Protected guard={hasProfile}>
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+            <Stack.Screen name="add" />
+            <Stack.Screen name="food" options={{ title: '' }} />
+            <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
+            <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
+            <Stack.Screen name="custom-food" />
+            <Stack.Screen name="recipe" />
+            <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
+            <Stack.Screen name="weight" options={{ title: t('weight.title') }} />
+            <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
+            <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
+            <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
+            <Stack.Screen name="premium" options={{ title: t('premium.title'), presentation: 'modal' }} />
+          </Stack.Protected>
+          <Stack.Protected guard={!hasProfile}>
+            <Stack.Screen name="onboarding" options={{ headerShown: false }} />
+          </Stack.Protected>
+        </Stack>
+      </ThemeProvider>
+    </SafeAreaProvider>
+  );
+}

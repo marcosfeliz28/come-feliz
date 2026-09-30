@@ -1,0 +1,6 @@
+{
+  "CFBundleDisplayName": "Come Feliz",
+  "NSCameraUsageDescription": "Come Feliz uses the camera to scan barcodes and take photos of your meals.",
+  "NSPhotoLibraryUsageDescription": "Come Feliz uses the photos you choose to analyze your meals.",
+  "NSUserTrackingUsageDescription": "This lets us show you more relevant ads in the free version. You can say no and the app works the same."
+}

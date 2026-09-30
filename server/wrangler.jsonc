@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "come-feliz-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-25",
+  // No hace falta "nodejs_compat": el SDK de Anthropic usa solo APIs web estándar
+  // (fetch), comprobado en el runtime local de Workers.
+  "observability": { "enabled": true },
+
+  // Limpieza diaria de contadores viejos (hora UTC).
+  "triggers": { "crons": ["17 8 * * *"] },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "come-feliz",
+      // IMPORTANTE: reemplaza este valor por el "database_id" que te muestra
+      // `npx wrangler d1 create come-feliz` (ver README.md).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+
+  // Variables públicas (no secretas). Los secretos se guardan con
+  // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY, REVENUECAT_SECRET_KEY,
+  // TOKEN_SECRET y ADMIN_PASSWORD.
+  "vars": {
+    "CLAUDE_MODEL": "claude-opus-5-5",
+    "CLAUDE_EFFORT": "medium",
+    "DAILY_PHOTO_LIMIT": "10",
+    "WHATSAPP_NUMBER": "18296101655",
+    "APP_NAME": "Come Feliz",
+    "COACH_NAME": "Marcos Feliz"
+  }
+}

@@ -1,0 +1,173 @@
+/**
+ * Exercises the real Anthropic SDK against a mocked fetch (no network, no API key) to check the
+ * exact request we send and how responses and errors are handled.
+ */
+import { describe, expect, it } from "vitest";
+import { AiError, analyzePhoto, buildRequest } from "../src/ai/analyze";
+import type { Env } from "../src/env";
+import type { AnalyzeInput } from "../src/lib/validation";
+
+const env = { CLAUDE_MODEL: "claude-opus-5-5", CLAUDE_EFFORT: "medium" } as Env;
+const input: AnalyzeInput = { image: "/9j/4AAQSkZJRgABAQAAAQABAAD/", mediaType: "image/jpeg", locale: "es" };
+
+interface Captured {
+  url: string;
+  headers: Headers;
+  body: Record<string, any>;
+}
+
+function mockFetch(status: number, payload: unknown, captured: Captured[] = []) {
+  const fn = async (url: RequestInfo | URL, init?: RequestInit) => {
+    captured.push({
+      url: String(url),
+      headers: new Headers(init?.headers),
+      body: JSON.parse(String(init?.body ?? "{}")),
+    });
+    return new Response(JSON.stringify(payload), {
+      status,
+      headers: { "content-type": "application/json", "request-id": "req_test" },
+    });
+  };
+  return fn as unknown as typeof fetch;
+}
+
+function message(content: unknown[], stop_reason = "end_turn", extra: Record<string, unknown> = {}) {
+  return {
+    id: "msg_test",
+    type: "message",
+    role: "assistant",
+    model: "claude-opus-5-5",
+    content,
+    stop_reason,
+    stop_sequence: null,
+    stop_details: null,
+    usage: { input_tokens: 1000, output_tokens: 200 },
+    ...extra,
+  };
+}
+
+const goodJson = JSON.stringify({
+  items: [
+    {
+      name: "Mangú",
+      portion: "1 taza",
+      grams: 220,
+      calories: 310.44,
+      protein: 3.1,
+      carbs: 62,
+      fat: 6.2,
+      confidence: "high",
+    },
+  ],
+  notes: "Incluye mantequilla típica.",
+});
+
+describe("analyzePhoto (SDK with mocked transport)", () => {
+  it("sends the expected request and parses structured output", async () => {
+    const captured: Captured[] = [];
+    const fetch = mockFetch(200, message([{ type: "thinking", thinking: "", signature: "x" }, { type: "text", text: goodJson }]), captured);
+    const result = await analyzePhoto(env, "sk-ant-test", input, { fetch, maxRetries: 0 });
+
+    expect(result.items[0]).toMatchObject({ name: "Mangú", calories: 310.4, confidence: "high" });
+    expect(result.notes).toBe("Incluye mantequilla típica.");
+
+    expect(captured).toHaveLength(1);
+    const req = captured[0]!;
+    expect(req.url).toBe("https://api.anthropic.com/v1/messages?beta=true");
+    expect(req.headers.get("anthropic-beta")).toBe("server-side-fallback-2026-07-01");
+    expect(req.headers.get("x-api-key")).toBe("sk-ant-test");
+    expect(req.body.model).toBe("claude-opus-5-5");
+    expect(req.body.max_tokens).toBe(16000);
+    expect(req.body.fallbacks).toBe("default");
+    expect(req.body.output_config.effort).toBe("medium");
+    expect(req.body.output_config.format.type).toBe("json_schema");
+    expect(req.body.output_config.format.schema.required).toEqual(["items", "notes"]);
+    for (const forbidden of ["thinking", "temperature", "top_p", "top_k", "tools", "tool_choice", "betas", "output_format"]) {
+      expect(req.body).not.toHaveProperty(forbidden);
+    }
+    expect(req.body.messages).toHaveLength(1);
+    const [image, text] = req.body.messages[0].content;
+    expect(image).toEqual({ type: "image", source: { type: "base64", media_type: "image/jpeg", data: input.image } });
+    expect(text.type).toBe("text");
+    expect(typeof req.body.system).toBe("string");
+  });
+
+  it("uses the text after a fallback switch point", async () => {
+    const fetch = mockFetch(
+      200,
+      message([
+        { type: "fallback", from: { model: "claude-opus-5-5" }, to: { model: "claude-opus-5" } },
+        { type: "text", text: goodJson },
+      ]),
+    );
+    const result = await analyzePhoto(env, "k", input, { fetch, maxRetries: 0 });
+    expect(result.items).toHaveLength(1);
+  });
+
+  it("treats a refusal as an ai error", async () => {
+    const fetch = mockFetch(
+      200,
+      message([], "refusal", { stop_details: { type: "refusal", category: null, explanation: null } }),
+    );
+    await expect(analyzePhoto(env, "k", input, { fetch, maxRetries: 0 })).rejects.toMatchObject({ detail: "refusal" });
+  });
+
+  it("treats max_tokens as an ai error", async () => {
+    const fetch = mockFetch(200, message([{ type: "text", text: '{"items":[' }], "max_tokens"));
+    await expect(analyzePhoto(env, "k", input, { fetch, maxRetries: 0 })).rejects.toMatchObject({ detail: "max_tokens" });
+  });
+
+  it("rejects unparseable output", async () => {
+    const fetch = mockFetch(200, message([{ type: "text", text: "not json" }]));
+    await expect(analyzePhoto(env, "k", input, { fetch, maxRetries: 0 })).rejects.toMatchObject({ detail: "invalid_json" });
+  });
+
+  it.each([
+    [429, "rate_limit_error", "rate_limit"],
+    [401, "authentication_error", "authentication"],
+    [400, "invalid_request_error", "bad_request"],
+    [529, "overloaded_error", "api_error_529"],
+  ])("maps HTTP %i to AiError(%s)", async (status, type, detail) => {
+    const fetch = mockFetch(status, { type: "error", error: { type, message: "boom" } });
+    const err = await analyzePhoto(env, "k", input, { fetch, maxRetries: 0 }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(AiError);
+    expect((err as AiError).detail).toBe(detail);
+    expect((err as AiError).message).toMatch(/foto|ocupado|análisis/i);
+  });
+
+  it("maps connection failures to AiError", async () => {
+    const fetch = (async () => {
+      throw new TypeError("network down");
+    }) as unknown as typeof globalThis.fetch;
+    const err = await analyzePhoto(env, "k", input, { fetch, maxRetries: 0 }).catch((e: unknown) => e);
+    expect(err).toBeInstanceOf(AiError);
+    expect((err as AiError).detail).toBe("connection");
+  });
+});
+
+describe("request shape per model", () => {
+  it("Opus 5.5 / Sonnet 5.5 use fallbacks and effort", () => {
+    for (const model of ["claude-opus-5-5", "claude-sonnet-5-5"]) {
+      const req = buildRequest(model, "high", input);
+      expect(req.betas).toEqual(["server-side-fallback-2026-07-01"]);
+      expect(req.fallbacks).toBe("default");
+      expect(req.output_config?.effort).toBe("high");
+    }
+  });
+
+  it("Haiku 4.5 gets neither fallbacks nor effort", () => {
+    const req = buildRequest("claude-haiku-4-5", "medium", input);
+    expect(req).not.toHaveProperty("betas");
+    expect(req).not.toHaveProperty("fallbacks");
+    expect(req.output_config).not.toHaveProperty("effort");
+    expect(req.output_config?.format?.type).toBe("json_schema");
+  });
+
+  it("does not send the beta header when fallbacks are off", async () => {
+    const captured: Captured[] = [];
+    const fetch = mockFetch(200, message([{ type: "text", text: goodJson }]), captured);
+    await analyzePhoto({ CLAUDE_MODEL: "claude-haiku-4-5" } as Env, "k", input, { fetch, maxRetries: 0 });
+    expect(captured[0]!.headers.get("anthropic-beta")).toBeNull();
+    expect(captured[0]!.body.model).toBe("claude-haiku-4-5");
+  });
+});

@@ -1,0 +1,122 @@
+import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Linking, StyleSheet, Text, View } from 'react-native';
+
+import { Body, Button, Card, Title } from '../components/ui';
+import { findCustomFoodByBarcode, getCachedFood } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { customFoodToItem, rememberFood } from '../lib/foods';
+import { fetchProductByBarcode } from '../lib/openfoodfacts';
+import { font, radius, spacing, useColors } from '../theme';
+
+type State = { kind: 'scanning' } | { kind: 'searching'; code: string } | { kind: 'notFound'; code: string } | { kind: 'error'; code: string };
+
+export default function ScanScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string }>();
+  const [permission, requestPermission] = useCameraPermissions();
+  const [state, setState] = useState<State>({ kind: 'scanning' });
+  const busy = useRef(false);
+
+  const lookup = async (code: string) => {
+    setState({ kind: 'searching', code });
+    try {
+      const custom = await findCustomFoodByBarcode(code);
+      const item =
+        (custom && customFoodToItem(custom)) ??
+        (await getCachedFood(`off:${code}`)) ??
+        (await fetchProductByBarcode(code, locale, t('food.servingLabel')));
+      if (!item) {
+        setState({ kind: 'notFound', code });
+        return;
+      }
+      rememberFood(item);
+      router.replace({ pathname: '/food', params: { key: item.key, meal: params.meal, date: params.date, mode: params.mode } });
+    } catch {
+      setState({ kind: 'error', code });
+    }
+  };
+
+  const onScanned = (result: BarcodeScanningResult) => {
+    if (busy.current) return;
+    const code = result.data.replace(/\D/g, '');
+    if (code.length < 6) return;
+    busy.current = true;
+    lookup(code);
+  };
+
+  const scanAgain = () => {
+    busy.current = false;
+    setState({ kind: 'scanning' });
+  };
+
+  if (!permission) return <View style={{ flex: 1, backgroundColor: c.background }} />;
+
+  if (!permission.granted) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.lg, backgroundColor: c.background }}>
+        <Title style={{ textAlign: 'center' }}>{t('scan.permissionTitle')}</Title>
+        <Body center muted>
+          {t('scan.permissionBody')}
+        </Body>
+        {permission.canAskAgain ? (
+          <Button title={t('scan.grant')} icon="camera" onPress={requestPermission} />
+        ) : (
+          <Button title={t('scan.openSettings')} icon="settings" onPress={() => Linking.openSettings()} />
+        )}
+      </View>
+    );
+  }
+
+  return (
+    <View style={{ flex: 1, backgroundColor: '#000' }}>
+      <CameraView
+        style={StyleSheet.absoluteFill}
+        facing="back"
+        barcodeScannerSettings={{ barcodeTypes: ['ean13', 'ean8', 'upc_a', 'upc_e'] }}
+        onBarcodeScanned={state.kind === 'scanning' ? onScanned : undefined}
+      />
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} pointerEvents="none">
+        <View style={{ width: '80%', height: 160, borderWidth: 3, borderColor: '#FFFFFF', borderRadius: radius.lg, opacity: 0.9 }} />
+        <Text style={{ color: '#FFFFFF', marginTop: spacing.lg, fontSize: font.body, fontWeight: '600' }}>{t('scan.hint')}</Text>
+      </View>
+
+      {state.kind !== 'scanning' && (
+        <View style={{ position: 'absolute', left: spacing.lg, right: spacing.lg, bottom: spacing.xxl }}>
+          <Card style={{ gap: spacing.md }}>
+            {state.kind === 'searching' ? (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                <ActivityIndicator color={c.primary} />
+                <Body>{t('scan.searching')}</Body>
+              </View>
+            ) : (
+              <>
+                <Title style={{ fontSize: font.large }}>{state.kind === 'notFound' ? t('scan.notFoundTitle') : t('add.networkError')}</Title>
+                {state.kind === 'notFound' && <Body muted>{t('scan.notFoundBody')}</Body>}
+                <Body muted>{state.code}</Body>
+                {state.kind === 'notFound' && (
+                  <Button
+                    title={t('scan.createWithBarcode')}
+                    icon="create-outline"
+                    onPress={() =>
+                      router.replace({
+                        pathname: '/custom-food',
+                        params: { barcode: state.code, meal: params.meal, date: params.date, mode: params.mode },
+                      })
+                    }
+                  />
+                )}
+                {state.kind === 'error' && <Button title={t('common.retry')} onPress={() => lookup(state.code)} />}
+                <Button title={t('scan.scanAgain')} variant="secondary" icon="barcode-outline" onPress={scanAgain} />
+              </>
+            )}
+          </Card>
+        </View>
+      )}
+    </View>
+  );
+}

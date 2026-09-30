@@ -1,0 +1,53 @@
+import { Ionicons } from '@expo/vector-icons';
+import { Tabs } from 'expo-router/js-tabs';
+import { useTranslation } from 'react-i18next';
+
+import { useColors } from '../../theme';
+
+export default function TabsLayout() {
+  const { t } = useTranslation();
+  const c = useColors();
+  return (
+    <Tabs
+      screenOptions={{
+        tabBarActiveTintColor: c.primary,
+        tabBarInactiveTintColor: c.textMuted,
+        tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border },
+        headerStyle: { backgroundColor: c.background },
+        headerTitleStyle: { color: c.text },
+        headerShadowVisible: false,
+        sceneStyle: { backgroundColor: c.background },
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: t('tabs.today'),
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => <Ionicons name="restaurant" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="progress"
+        options={{
+          title: t('tabs.progress'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="stats-chart" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="coach"
+        options={{
+          title: t('tabs.coach'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="chatbubbles" size={size} color={color} />,
+        }}
+      />
+      <Tabs.Screen
+        name="settings"
+        options={{
+          title: t('tabs.settings'),
+          tabBarIcon: ({ color, size }) => <Ionicons name="settings" size={size} color={color} />,
+        }}
+      />
+    </Tabs>
+  );
+}

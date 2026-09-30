@@ -1,0 +1,114 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, Linking, Text, View } from 'react-native';
+
+import { Body, Button, Card, Screen, Small, Title } from '../../components/ui';
+import { BRAND } from '../../config';
+import { getDailyTotals, getWaterRange, listWeights } from '../../db/repo';
+import { currentLocale } from '../../i18n';
+import { lastNDays, todayKey } from '../../lib/dates';
+import { formatDateFull, formatDateShort, formatNumber } from '../../lib/format';
+import { buildSummary, whatsappUrl } from '../../lib/summary';
+import { coachAccessActive, hasFeature } from '../../lib/tiers';
+import { useApp, useTier } from '../../store/app';
+import { font, spacing, useColors } from '../../theme';
+
+export default function CoachScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const tier = useTier();
+  const profile = useApp((s) => s.profile);
+  const goals = useApp((s) => s.goals);
+  const coach = useApp((s) => s.coach);
+  const [busy, setBusy] = useState<'today' | 'week' | null>(null);
+  const unlocked = hasFeature(tier, 'coachAccess');
+  const name = profile?.name?.trim() || undefined;
+
+  const greeting = name ? t('coach.greetingNamed', { coach: BRAND.coachName.split(' ')[0], name }) : t('coach.greeting', { coach: BRAND.coachName.split(' ')[0] });
+
+  const openWhatsApp = async (text: string) => {
+    try {
+      await Linking.openURL(whatsappUrl(BRAND.whatsappNumber, text));
+    } catch {
+      Alert.alert(t('coach.whatsappError'));
+    }
+  };
+
+  const sendSummary = async (period: 'today' | 'week') => {
+    if (!goals) return;
+    setBusy(period);
+    try {
+      const keys = period === 'today' ? [todayKey()] : lastNDays(todayKey(), 7);
+      const from = keys[0];
+      const to = keys[keys.length - 1];
+      const [days, water, weights] = await Promise.all([getDailyTotals(from, to), getWaterRange(from, to), listWeights(from, to)]);
+      const titleKey =
+        period === 'today' ? (name ? 'coach.summary.titleTodayNamed' : 'coach.summary.titleToday') : name ? 'coach.summary.titleNamed' : 'coach.summary.title';
+      const text = buildSummary(
+        { name, days, periodDays: keys.length, from, to, goals, water, weights, units: profile?.units ?? 'metric' },
+        {
+          title: (n, f, tt) => t(titleKey, { name: n, from: f, to: tt }),
+          avgCalories: period === 'today' ? t('coach.summary.avgCalories') : t('coach.summary.avgCaloriesWeek'),
+          goal: t('coach.summary.goal'),
+          protein: t('macros.protein'),
+          carbs: t('macros.carbs'),
+          fat: t('macros.fat'),
+          daysLogged: t('coach.summary.daysLogged'),
+          water: t('coach.summary.water'),
+          weight: t('coach.summary.weight'),
+          noWeight: t('coach.summary.noWeight'),
+          footer: t('coach.summary.footer'),
+          formatDate: (k) => formatDateShort(k, locale),
+          formatNumber: (n, d) => formatNumber(n, locale, d),
+        },
+      );
+      await openWhatsApp(text);
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <Screen>
+      <Card style={{ alignItems: 'center', gap: spacing.md, backgroundColor: c.primarySoft, borderColor: c.primarySoft }}>
+        <View style={{ backgroundColor: c.surface, borderRadius: 999, padding: spacing.lg }}>
+          <Ionicons name="barbell" size={36} color={c.primary} />
+        </View>
+        <Title style={{ textAlign: 'center' }}>{t('coach.heroTitle', { coach: BRAND.coachName })}</Title>
+        <Body center>{t('coach.heroBody', { coach: BRAND.coachName })}</Body>
+      </Card>
+
+      {unlocked ? (
+        <>
+          {coachAccessActive(coach) && coach && (
+            <Small style={{ textAlign: 'center' }}>{t('coach.codeActive', { date: formatDateFull(new Date(coach.expiresAt), locale) })}</Small>
+          )}
+          <Button title={t('coach.chat')} icon="logo-whatsapp" onPress={() => openWhatsApp(greeting)} />
+          <Button
+            title={t('coach.sendToday')}
+            icon="today-outline"
+            variant="secondary"
+            loading={busy === 'today'}
+            onPress={() => sendSummary('today')}
+          />
+          <Button
+            title={t('coach.sendWeek')}
+            icon="calendar-outline"
+            variant="secondary"
+            loading={busy === 'week'}
+            onPress={() => sendSummary('week')}
+          />
+          <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center' }}>{BRAND.whatsappDisplay}</Text>
+        </>
+      ) : (
+        <>
+          <Button title={t('common.seePlans')} icon="star" onPress={() => router.push('/premium')} />
+          <Button title={t('coach.haveCode')} icon="key-outline" variant="secondary" onPress={() => router.push({ pathname: '/premium', params: { focus: 'code' } })} />
+        </>
+      )}
+    </Screen>
+  );
+}

@@ -1,0 +1,117 @@
+export type Locale = 'es' | 'en';
+
+export type LocalizedText = { es: string; en: string };
+
+/** Nutrients. For per-100 g values, liquids use 100 ml ≈ 100 g. */
+export type Nutrients = {
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber?: number;
+  sugar?: number;
+  /** Milligrams. */
+  sodium?: number;
+};
+
+export type MacroTotals = Pick<Nutrients, 'kcal' | 'protein' | 'carbs' | 'fat'>;
+
+export type FoodCategory =
+  | 'dominican'
+  | 'latin'
+  | 'fruit'
+  | 'vegetable'
+  | 'protein'
+  | 'dairy'
+  | 'grain'
+  | 'drink'
+  | 'snack'
+  | 'fat'
+  | 'sweet'
+  | 'other';
+
+/** Entry of the built-in food list (src/data/foods-latam.ts). */
+export type LocalFood = {
+  /** Stable id, e.g. 'do-mangu'. Never change once published. */
+  id: string;
+  name: LocalizedText;
+  /** Extra search terms (either language, lowercase, accents optional). */
+  aliases?: string[];
+  category: FoodCategory;
+  per100g: Nutrients;
+  /** First serving is the default one. */
+  servings: { label: LocalizedText; grams: number }[];
+};
+
+export type FoodSource = 'local' | 'off' | 'custom' | 'recipe' | 'ai' | 'quick';
+
+export type Serving = { label: string; grams: number };
+
+/** A food ready to be logged, whatever its origin. */
+export type FoodItem = {
+  /** `${source}:${id}`, e.g. 'local:do-mangu', 'off:7501055363057', 'custom:12'. */
+  key: string;
+  source: FoodSource;
+  name: string;
+  brand?: string;
+  barcode?: string;
+  imageUrl?: string;
+  per100g: Nutrients;
+  servings: Serving[];
+};
+
+export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
+
+export const MEAL_TYPES: MealType[] = ['breakfast', 'lunch', 'dinner', 'snack'];
+
+export type LogEntry = {
+  id: number;
+  /** Local date, 'YYYY-MM-DD'. */
+  date: string;
+  meal: MealType;
+  foodKey: string;
+  name: string;
+  brand?: string | null;
+  /** Total grams eaten (serving grams × quantity). */
+  grams: number;
+  servingLabel: string;
+  quantity: number;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  createdAt: number;
+};
+
+export type Tier = 'free' | 'basic' | 'plus' | 'coach';
+
+export type Sex = 'male' | 'female';
+
+export type ActivityLevel = 'sedentary' | 'light' | 'moderate' | 'active' | 'very_active';
+
+export type GoalType = 'lose' | 'maintain' | 'gain';
+
+export type UnitSystem = 'imperial' | 'metric';
+
+export type Profile = {
+  name?: string;
+  sex: Sex;
+  birthYear: number;
+  heightCm: number;
+  weightKg: number;
+  activity: ActivityLevel;
+  goal: GoalType;
+  /** Target change per week in kg (positive number), used for lose/gain. */
+  weeklyRateKg: number;
+  units: UnitSystem;
+};
+
+export type Goals = {
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  waterMl: number;
+  /** True when the user edited the numbers by hand. */
+  custom: boolean;
+};

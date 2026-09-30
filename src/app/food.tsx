@@ -1,0 +1,273 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, Image, Pressable, Text, View } from 'react-native';
+
+import { Body, Button, Card, EmptyState, Field, IconButton, Loading, Screen, Segmented, Small } from '../components/ui';
+import { addEntry, cacheFood, deleteEntry, getEntry, isFavorite, setFavorite, updateEntry, type NewEntry } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { todayKey } from '../lib/dates';
+import { entryToItem, resolveFood } from '../lib/foods';
+import { formatNumber } from '../lib/format';
+import { isMealType } from '../lib/meals';
+import { nutrientsForGrams } from '../lib/nutrition';
+import { MEAL_TYPES, type FoodItem, type LogEntry, type MealType } from '../lib/types';
+import { parseDecimal } from '../lib/units';
+import { useApp } from '../store/app';
+import { useRecipeDraft } from '../store/recipeDraft';
+import { font, radius, spacing, useColors } from '../theme';
+
+export default function FoodScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const params = useLocalSearchParams<{ key?: string; entryId?: string; meal?: string; date?: string; mode?: string }>();
+  const recipeMode = params.mode === 'recipe';
+  const touchData = useApp((s) => s.touchData);
+  const addRecipeItem = useRecipeDraft((s) => s.addItem);
+
+  const [loading, setLoading] = useState(true);
+  const [food, setFood] = useState<FoodItem | null>(null);
+  const [entry, setEntry] = useState<LogEntry | null>(null);
+  const [servingIndex, setServingIndex] = useState(0);
+  const [quantityText, setQuantityText] = useState('1');
+  const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
+  const [favorite, setFav] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    (async () => {
+      const servingLabel = t('food.servingLabel');
+      if (params.entryId) {
+        const e = await getEntry(Number(params.entryId));
+        if (e) {
+          const resolved = (await resolveFood(e.foodKey, locale, servingLabel)) ?? entryToItem(e);
+          const item = { ...resolved, servings: [...resolved.servings] };
+          // Pick the serving used when logging (by label, then by grams), else fall back to grams.
+          const perServing = e.quantity > 0 ? e.grams / e.quantity : e.grams;
+          let idx = item.servings.findIndex((s) => s.label === e.servingLabel);
+          if (idx < 0) idx = item.servings.findIndex((s) => Math.abs(s.grams - perServing) < 0.5);
+          if (idx < 0) {
+            item.servings = [{ label: e.servingLabel, grams: perServing }, ...item.servings];
+            idx = 0;
+          }
+          setEntry(e);
+          setFood(item);
+          setServingIndex(idx);
+          setQuantityText(String(Math.round(e.quantity * 100) / 100));
+          setMeal(e.meal);
+          setFav(await isFavorite(item.key));
+        }
+      } else if (params.key) {
+        const item = await resolveFood(params.key, locale, servingLabel);
+        setFood(item);
+        if (item) setFav(await isFavorite(item.key));
+      }
+      setLoading(false);
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [params.entryId, params.key]);
+
+  const quantity = parseDecimal(quantityText);
+  const validQty = Number.isFinite(quantity) && quantity > 0 && quantity <= 100;
+  const serving = food?.servings[servingIndex];
+  const grams = serving && validQty ? serving.grams * quantity : 0;
+  const totals = useMemo(() => (food ? nutrientsForGrams(food.per100g, grams) : null), [food, grams]);
+
+  if (loading) return <Loading />;
+  if (!food || !serving || !totals) {
+    return (
+      <Screen>
+        <EmptyState icon="alert-circle-outline" text={t('food.notFound')} />
+      </Screen>
+    );
+  }
+
+  const toggleFavorite = async () => {
+    const next = !favorite;
+    setFav(next);
+    await setFavorite(food, next);
+  };
+
+  const buildEntry = (): NewEntry => ({
+    date: entry?.date ?? params.date ?? todayKey(),
+    meal,
+    foodKey: food.key,
+    name: food.name,
+    brand: food.brand ?? null,
+    grams,
+    servingLabel: serving.label,
+    quantity,
+    kcal: totals.kcal,
+    protein: totals.protein,
+    carbs: totals.carbs,
+    fat: totals.fat,
+  });
+
+  const save = async () => {
+    if (!validQty) return;
+    setSaving(true);
+    try {
+      if (recipeMode) {
+        addRecipeItem({ foodKey: food.key, name: food.name, grams, ...totals });
+        router.dismissTo('/recipe');
+        return;
+      }
+      // Network foods are cached so they can be logged again offline.
+      if (food.source === 'off' || food.source === 'ai') await cacheFood(food);
+      if (entry) {
+        await updateEntry(entry.id, buildEntry());
+        touchData();
+        router.back();
+      } else {
+        await addEntry(buildEntry());
+        touchData();
+        router.dismissTo('/');
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = () => {
+    if (!entry) return;
+    Alert.alert(t('food.deleteEntryConfirm'), undefined, [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('common.delete'),
+        style: 'destructive',
+        onPress: async () => {
+          await deleteEntry(entry.id);
+          touchData();
+          router.back();
+        },
+      },
+    ]);
+  };
+
+  const step = (delta: number) => {
+    const q = validQty ? quantity : 1;
+    const next = Math.max(0.25, Math.round((q + delta) * 4) / 4);
+    setQuantityText(String(next));
+  };
+
+  const f1 = (n: number) => formatNumber(n, locale, 1);
+
+  return (
+    <Screen>
+      <Stack.Screen
+        options={{
+          title: '',
+          headerRight: () => (
+            <IconButton icon={favorite ? 'star' : 'star-outline'} label={t('food.favorite')} onPress={toggleFavorite} />
+          ),
+        }}
+      />
+      <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
+        {food.imageUrl ? (
+          <Image source={{ uri: food.imageUrl }} style={{ width: 64, height: 64, borderRadius: radius.md, backgroundColor: c.surfaceAlt }} />
+        ) : null}
+        <View style={{ flex: 1, gap: 4 }}>
+          <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{food.name}</Text>
+          {food.brand ? <Body muted>{food.brand}</Body> : null}
+          <Small>{t(`food.source.${food.source}`)}</Small>
+        </View>
+      </View>
+
+      <Card style={{ gap: spacing.md }}>
+        <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.serving')}</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {food.servings.map((s, i) => {
+            const active = i === servingIndex;
+            return (
+              <Pressable
+                key={`${s.label}-${i}`}
+                onPress={() => setServingIndex(i)}
+                accessibilityRole="radio"
+                accessibilityState={{ checked: active }}
+                style={{
+                  paddingHorizontal: spacing.md,
+                  paddingVertical: spacing.sm,
+                  borderRadius: radius.pill,
+                  borderWidth: 1.5,
+                  borderColor: active ? c.primary : c.border,
+                  backgroundColor: active ? c.primarySoft : c.surface,
+                }}
+              >
+                <Text style={{ color: c.text, fontWeight: active ? '700' : '500' }}>
+                  {s.label}
+                  {s.label !== '100 g' ? <Text style={{ color: c.textMuted }}> · {formatNumber(s.grams, locale)} g</Text> : null}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md }}>
+          <Field
+            label={t('food.quantity')}
+            value={quantityText}
+            onChangeText={setQuantityText}
+            keyboardType="decimal-pad"
+            error={validQty ? null : t('common.invalidNumber')}
+            containerStyle={{ flex: 1 }}
+            selectTextOnFocus
+          />
+          <IconButton icon="remove-circle-outline" size={36} label="−" onPress={() => step(-0.5)} />
+          <IconButton icon="add-circle" size={36} label="+" onPress={() => step(0.5)} />
+        </View>
+
+        {!recipeMode && (
+          <>
+            <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.meal')}</Text>
+            <Segmented<MealType> value={meal} onChange={setMeal} options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
+          </>
+        )}
+      </Card>
+
+      <Card style={{ gap: spacing.md }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('food.nutrition')}</Text>
+          <Small>{t('food.forAmount', { grams: formatNumber(grams, locale) })}</Small>
+        </View>
+        <Text style={{ color: c.primary, fontSize: font.hero, fontWeight: '800' }}>
+          {formatNumber(totals.kcal, locale)} <Text style={{ fontSize: font.body, color: c.textMuted }}>{t('common.kcal')}</Text>
+        </Text>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+          <Macro label={t('macros.protein')} value={`${f1(totals.protein)} g`} color={c.protein} />
+          <Macro label={t('macros.carbs')} value={`${f1(totals.carbs)} g`} color={c.carbs} />
+          <Macro label={t('macros.fat')} value={`${f1(totals.fat)} g`} color={c.fat} />
+        </View>
+        {(food.per100g.fiber !== undefined || food.per100g.sugar !== undefined || food.per100g.sodium !== undefined) && (
+          <View style={{ gap: 4 }}>
+            {food.per100g.fiber !== undefined && <Small>{`${t('macros.fiber')}: ${f1((food.per100g.fiber * grams) / 100)} g`}</Small>}
+            {food.per100g.sugar !== undefined && <Small>{`${t('macros.sugar')}: ${f1((food.per100g.sugar * grams) / 100)} g`}</Small>}
+            {food.per100g.sodium !== undefined && (
+              <Small>{`${t('macros.sodium')}: ${formatNumber((food.per100g.sodium * grams) / 100, locale)} mg`}</Small>
+            )}
+          </View>
+        )}
+      </Card>
+
+      <Button
+        title={recipeMode ? t('food.addToRecipe') : entry ? t('food.update') : t('food.addToDiary')}
+        icon={entry ? 'checkmark' : 'add'}
+        onPress={save}
+        loading={saving}
+        disabled={!validQty}
+      />
+      {entry && <Button title={t('food.deleteEntry')} variant="ghost" icon="trash-outline" onPress={remove} />}
+    </Screen>
+  );
+}
+
+function Macro({ label, value, color }: { label: string; value: string; color: string }) {
+  const c = useColors();
+  return (
+    <View style={{ alignItems: 'center', flex: 1, gap: 2 }}>
+      <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
+      <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>{value}</Text>
+      <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
+    </View>
+  );
+}

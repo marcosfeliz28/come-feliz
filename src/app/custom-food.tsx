@@ -1,0 +1,160 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, View } from 'react-native';
+
+import { Button, Card, Field, Screen, Small } from '../components/ui';
+import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
+import { parseDecimal } from '../lib/units';
+import { spacing } from '../theme';
+
+type Form = {
+  name: string;
+  brand: string;
+  barcode: string;
+  servingLabel: string;
+  servingGrams: string;
+  kcal: string;
+  protein: string;
+  carbs: string;
+  fat: string;
+};
+
+const NUMERIC: (keyof Form)[] = ['servingGrams', 'kcal', 'protein', 'carbs', 'fat'];
+
+export default function CustomFoodScreen() {
+  const { t } = useTranslation();
+  const params = useLocalSearchParams<{ id?: string; barcode?: string; meal?: string; date?: string; mode?: string }>();
+  const editingId = params.id ? Number(params.id) : undefined;
+  const [form, setForm] = useState<Form>({
+    name: '',
+    brand: '',
+    barcode: params.barcode ?? '',
+    servingLabel: '',
+    servingGrams: '100',
+    kcal: '',
+    protein: '',
+    carbs: '',
+    fat: '',
+  });
+  const [submitted, setSubmitted] = useState(false);
+  const [saving, setSaving] = useState(false);
+
+  useEffect(() => {
+    if (!editingId) return;
+    getCustomFood(editingId).then((f) => {
+      if (!f) return;
+      setForm({
+        name: f.name,
+        brand: f.brand ?? '',
+        barcode: f.barcode ?? '',
+        servingLabel: f.servingLabel,
+        servingGrams: String(f.servingGrams),
+        kcal: String(f.kcal),
+        protein: String(f.protein),
+        carbs: String(f.carbs),
+        fat: String(f.fat),
+      });
+    });
+  }, [editingId]);
+
+  const set = (key: keyof Form) => (value: string) => setForm((f) => ({ ...f, [key]: value }));
+
+  const num = (key: keyof Form) => parseDecimal(form[key] || (key === 'kcal' || key === 'servingGrams' ? '' : '0'));
+  const errors: Partial<Record<keyof Form, string>> = {};
+  if (!form.name.trim()) errors.name = t('common.required');
+  for (const key of NUMERIC) {
+    const v = num(key);
+    if (!Number.isFinite(v) || v < 0 || (key === 'servingGrams' && v <= 0)) errors[key] = t('common.invalidNumber');
+  }
+  const valid = Object.keys(errors).length === 0;
+  const show = (key: keyof Form) => (submitted ? errors[key] : null);
+
+  const save = async () => {
+    setSubmitted(true);
+    if (!valid) return;
+    setSaving(true);
+    try {
+      const servingGrams = num('servingGrams');
+      const id = await saveCustomFood({
+        id: editingId,
+        name: form.name.trim(),
+        brand: form.brand.trim() || null,
+        barcode: form.barcode.replace(/\D/g, '') || null,
+        servingLabel: form.servingLabel.trim() || `${servingGrams} g`,
+        servingGrams,
+        kcal: num('kcal'),
+        protein: num('protein'),
+        carbs: num('carbs'),
+        fat: num('fat'),
+      });
+      if (!editingId && (params.meal || params.mode === 'recipe')) {
+        router.replace({ pathname: '/food', params: { key: `custom:${id}`, meal: params.meal, date: params.date, mode: params.mode } });
+      } else {
+        router.back();
+      }
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const remove = () => {
+    if (!editingId) return;
+    Alert.alert(t('custom.deleteConfirm'), undefined, [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('common.delete'),
+        style: 'destructive',
+        onPress: async () => {
+          await deleteCustomFood(editingId);
+          router.back();
+        },
+      },
+    ]);
+  };
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: editingId ? t('custom.titleEdit') : t('custom.titleNew') }} />
+      <Card style={{ gap: spacing.md }}>
+        <Field label={t('custom.name')} value={form.name} onChangeText={set('name')} placeholder={t('custom.namePlaceholder')} error={show('name')} />
+        <Field label={`${t('custom.brand')} (${t('common.optional')})`} value={form.brand} onChangeText={set('brand')} />
+        <Field
+          label={`${t('custom.barcode')} (${t('common.optional')})`}
+          value={form.barcode}
+          onChangeText={set('barcode')}
+          keyboardType="number-pad"
+        />
+      </Card>
+      <Card style={{ gap: spacing.md }}>
+        <Small>{t('custom.valuesPer')}</Small>
+        <View style={{ flexDirection: 'row', gap: spacing.md }}>
+          <Field
+            label={t('custom.servingLabel')}
+            value={form.servingLabel}
+            onChangeText={set('servingLabel')}
+            placeholder={t('custom.servingPlaceholder')}
+            containerStyle={{ flex: 1.3 }}
+          />
+          <Field
+            label={t('custom.servingGrams')}
+            value={form.servingGrams}
+            onChangeText={set('servingGrams')}
+            keyboardType="decimal-pad"
+            suffix="g"
+            containerStyle={{ flex: 1 }}
+            error={show('servingGrams')}
+          />
+        </View>
+        <Field label={t('macros.calories')} value={form.kcal} onChangeText={set('kcal')} keyboardType="decimal-pad" suffix="kcal" error={show('kcal')} />
+        <View style={{ flexDirection: 'row', gap: spacing.md }}>
+          <Field label={t('macros.protein')} value={form.protein} onChangeText={set('protein')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('protein')} />
+          <Field label={t('macros.carbs')} value={form.carbs} onChangeText={set('carbs')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('carbs')} />
+          <Field label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="decimal-pad" suffix="g" containerStyle={{ flex: 1 }} error={show('fat')} />
+        </View>
+      </Card>
+      <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} />
+      {editingId ? <Button title={t('common.delete')} variant="ghost" icon="trash-outline" onPress={remove} /> : null}
+    </Screen>
+  );
+}

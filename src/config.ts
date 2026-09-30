@@ -1,0 +1,64 @@
+import { Platform } from 'react-native';
+
+/**
+ * Everything brand- or account-specific lives here so it can be changed in one place.
+ * Values read from `process.env.EXPO_PUBLIC_*` are set in `.env` (see `.env.example`)
+ * or as EAS environment variables.
+ */
+export const BRAND = {
+  appName: 'Come Feliz',
+  coachName: 'Marcos Feliz',
+  /** Country code + number, digits only (wa.me format). */
+  whatsappNumber: '18296101655',
+  whatsappDisplay: '+1 (829) 610-1655',
+};
+
+/** Cloudflare Worker base URL, without trailing slash. */
+export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
+
+export const LEGAL_URLS = {
+  privacy: (lang: string) => `${API_URL}/privacy${lang === 'en' ? '?lang=en' : ''}`,
+  terms: (lang: string) => `${API_URL}/terms${lang === 'en' ? '?lang=en' : ''}`,
+  support: (lang: string) => `${API_URL}/support${lang === 'en' ? '?lang=en' : ''}`,
+};
+
+export const REVENUECAT = {
+  apiKey:
+    Platform.OS === 'ios'
+      ? (process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '')
+      : (process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? ''),
+  /** One-time (non-consumable) products. Create them with these ids in App Store Connect and Google Play. */
+  products: {
+    basic: 'comefeliz_basic',
+    plus: 'comefeliz_plus',
+    coach: 'comefeliz_coach',
+  },
+  /** Entitlement ids configured in RevenueCat. */
+  entitlements: {
+    basic: 'basic',
+    plus: 'plus',
+    coach: 'coach',
+  },
+};
+
+/** Shown if the store price can't be loaded (for example, in development). */
+export const FALLBACK_PRICES = {
+  basic: 'US$4.99',
+  plus: 'US$9.99',
+  coach: 'US$19.99',
+};
+
+/**
+ * AdMob banner unit ids. While they are empty (or in development) Google's test ids are used.
+ * The AdMob *app* ids go in app.config.ts.
+ */
+export const ADMOB = {
+  bannerIos: process.env.EXPO_PUBLIC_ADMOB_BANNER_IOS ?? '',
+  bannerAndroid: process.env.EXPO_PUBLIC_ADMOB_BANNER_ANDROID ?? '',
+};
+
+/** Days of history available on the free tier (today included). */
+export const FREE_HISTORY_DAYS = 7;
+
+/** Open Food Facts asks apps to identify themselves. */
+export const OFF_USER_AGENT = `ComeFeliz/1.0 (https://wa.me/${BRAND.whatsappNumber})`;

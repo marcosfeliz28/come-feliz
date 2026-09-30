@@ -1,0 +1,258 @@
+import { Ionicons } from '@expo/vector-icons';
+import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
+import * as ImagePicker from 'expo-image-picker';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
+
+import { LockedCard } from '../components/LockedCard';
+import { Badge, Body, Button, Card, Field, Screen, Segmented, Small, Title } from '../components/ui';
+import { addEntries } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { analyzePhoto, ApiError, type AiItem } from '../lib/api';
+import { todayKey } from '../lib/dates';
+import { formatNumber } from '../lib/format';
+import { isMealType } from '../lib/meals';
+import { getAppUserId } from '../lib/purchases';
+import { coachAccessActive, hasFeature } from '../lib/tiers';
+import { MEAL_TYPES, type MealType } from '../lib/types';
+import { parseDecimal } from '../lib/units';
+import { useApp, useTier } from '../store/app';
+import { font, radius, spacing, useColors } from '../theme';
+
+const MAX_SIDE = 1024;
+
+type Row = AiItem & { selected: boolean; gramsText: string };
+
+type Phase =
+  | { kind: 'idle' }
+  | { kind: 'analyzing'; uri: string }
+  | { kind: 'results'; uri: string; rows: Row[]; notes?: string; remaining?: number }
+  | { kind: 'error'; uri?: string; message: string };
+
+export default function PhotoScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const tier = useTier();
+  const coach = useApp((s) => s.coach);
+  const touchData = useApp((s) => s.touchData);
+  const params = useLocalSearchParams<{ meal?: string; date?: string }>();
+  const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
+  const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
+  const [saving, setSaving] = useState(false);
+
+  if (!hasFeature(tier, 'aiPhoto')) {
+    return (
+      <Screen>
+        <LockedCard title={t('photo.lockedTitle')} body={t('photo.lockedBody')} icon="camera" />
+      </Screen>
+    );
+  }
+
+  const errorMessage = (e: unknown) => {
+    if (e instanceof ApiError) {
+      if (e.code === 'daily_limit') return t('photo.errors.daily_limit', { limit: e.limit ?? 10 });
+      const known = ['not_entitled', 'network', 'not_configured', 'image_too_large'];
+      if (known.includes(e.code)) return t(`photo.errors.${e.code}`);
+    }
+    return t('photo.errors.generic');
+  };
+
+  const pick = async (source: 'camera' | 'library') => {
+    let result: ImagePicker.ImagePickerResult;
+    if (source === 'camera') {
+      const perm = await ImagePicker.requestCameraPermissionsAsync();
+      if (!perm.granted) {
+        setPhase({ kind: 'error', message: t('photo.errors.camera') });
+        return;
+      }
+      result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.8 });
+    } else {
+      result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
+    }
+    if (result.canceled || !result.assets?.[0]) return;
+    const asset = result.assets[0];
+    setPhase({ kind: 'analyzing', uri: asset.uri });
+    try {
+      // Shrink to MAX_SIDE on the longest side: faster upload and cheaper analysis.
+      let context = ImageManipulator.manipulate(asset.uri);
+      if (asset.width > MAX_SIDE || asset.height > MAX_SIDE) {
+        context = context.resize(asset.width >= asset.height ? { width: MAX_SIDE } : { height: MAX_SIDE });
+      }
+      const image = await context.renderAsync();
+      const saved = await image.saveAsync({ compress: 0.7, format: SaveFormat.JPEG, base64: true });
+      if (!saved.base64) throw new Error('no base64');
+
+      const identity = coachAccessActive(coach) ? { coachToken: coach?.token } : { appUserId: await getAppUserId() };
+      const res = await analyzePhoto(saved.base64, locale, identity);
+      setPhase({
+        kind: 'results',
+        uri: asset.uri,
+        notes: res.notes,
+        remaining: res.remainingToday,
+        rows: res.items.map((i) => ({ ...i, selected: true, gramsText: String(Math.round(i.grams)) })),
+      });
+    } catch (e) {
+      setPhase({ kind: 'error', uri: asset.uri, message: errorMessage(e) });
+    }
+  };
+
+  /** Nutrients scaled to the grams the user typed. */
+  const scaled = (row: Row) => {
+    const g = parseDecimal(row.gramsText);
+    const grams = Number.isFinite(g) && g > 0 ? g : row.grams;
+    const f = row.grams > 0 ? grams / row.grams : 1;
+    return { grams, kcal: row.calories * f, protein: row.protein * f, carbs: row.carbs * f, fat: row.fat * f };
+  };
+
+  const updateRow = (index: number, patch: Partial<Row>) => {
+    if (phase.kind !== 'results') return;
+    setPhase({ ...phase, rows: phase.rows.map((r, i) => (i === index ? { ...r, ...patch } : r)) });
+  };
+
+  const addSelected = async () => {
+    if (phase.kind !== 'results') return;
+    const date = params.date ?? todayKey();
+    const stamp = Date.now();
+    const rows = phase.rows.filter((r) => r.selected);
+    if (rows.length === 0) return;
+    setSaving(true);
+    try {
+      await addEntries(
+        rows.map((r, i) => {
+          const s = scaled(r);
+          return {
+            date,
+            meal,
+            foodKey: `ai:${stamp}-${i}`,
+            name: r.name,
+            brand: null,
+            grams: s.grams,
+            servingLabel: `${formatNumber(s.grams, locale)} g`,
+            quantity: 1,
+            kcal: s.kcal,
+            protein: s.protein,
+            carbs: s.carbs,
+            fat: s.fat,
+          };
+        }),
+      );
+      touchData();
+      router.dismissTo('/');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const selectedCount = phase.kind === 'results' ? phase.rows.filter((r) => r.selected).length : 0;
+
+  return (
+    <Screen>
+      {phase.kind === 'idle' && (
+        <Card style={{ alignItems: 'center', gap: spacing.lg }}>
+          <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.lg }}>
+            <Ionicons name="camera" size={40} color={c.primary} />
+          </View>
+          <Body center>{t('photo.intro')}</Body>
+          <Small style={{ textAlign: 'center' }}>{t('photo.tips')}</Small>
+        </Card>
+      )}
+
+      {'uri' in phase && phase.uri ? (
+        <Image source={{ uri: phase.uri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }} resizeMode="cover" />
+      ) : null}
+
+      {phase.kind === 'analyzing' && (
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, justifyContent: 'center' }}>
+          <ActivityIndicator color={c.primary} />
+          <Body>{t('photo.analyzing')}</Body>
+        </View>
+      )}
+
+      {phase.kind === 'error' && (
+        <Card style={{ borderColor: c.danger }}>
+          <Body style={{ color: c.danger }}>{phase.message}</Body>
+        </Card>
+      )}
+
+      {phase.kind === 'results' && (
+        <>
+          <Title>{t('photo.resultsTitle')}</Title>
+          {phase.rows.length === 0 ? (
+            <Body muted>{t('photo.nothingFound')}</Body>
+          ) : (
+            <>
+              <Small>{t('photo.adjust')}</Small>
+              {phase.rows.map((row, i) => {
+                const s = scaled(row);
+                return (
+                  <Card key={i} style={{ gap: spacing.sm, opacity: row.selected ? 1 : 0.55 }}>
+                    <Pressable
+                      onPress={() => updateRow(i, { selected: !row.selected })}
+                      accessibilityRole="checkbox"
+                      accessibilityState={{ checked: row.selected }}
+                      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
+                    >
+                      <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} />
+                      <View style={{ flex: 1, gap: 2 }}>
+                        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{row.name}</Text>
+                        <Text style={{ color: c.textMuted, fontSize: font.small }}>{row.portion}</Text>
+                      </View>
+                      <Badge label={t(`photo.confidence.${row.confidence}`)} color={row.confidence === 'low' ? c.warning : c.success} />
+                    </Pressable>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                      <Field
+                        value={row.gramsText}
+                        onChangeText={(v) => updateRow(i, { gramsText: v })}
+                        keyboardType="decimal-pad"
+                        suffix="g"
+                        containerStyle={{ width: 120 }}
+                        accessibilityLabel={`${row.name} g`}
+                      />
+                      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', flex: 1, textAlign: 'right' }}>
+                        {formatNumber(s.kcal, locale)} {t('common.kcal')}
+                      </Text>
+                    </View>
+                    <Small>
+                      {`${t('macros.protein')} ${formatNumber(s.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(s.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(s.fat, locale, 1)} g`}
+                    </Small>
+                  </Card>
+                );
+              })}
+            </>
+          )}
+          {phase.notes ? <Body muted>{phase.notes}</Body> : null}
+          <Small>{t('photo.disclaimer')}</Small>
+          {phase.remaining !== undefined && <Small>{t('photo.remaining', { count: phase.remaining })}</Small>}
+
+          {phase.rows.length > 0 && (
+            <>
+              <Segmented<MealType> value={meal} onChange={setMeal} options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
+              <Button
+                title={t('photo.addSelected', { count: selectedCount })}
+                icon="add"
+                onPress={addSelected}
+                loading={saving}
+                disabled={selectedCount === 0}
+              />
+            </>
+          )}
+        </>
+      )}
+
+      {phase.kind !== 'analyzing' && (
+        <View style={{ gap: spacing.md }}>
+          <Button
+            title={phase.kind === 'idle' ? t('photo.takePhoto') : t('photo.another')}
+            icon="camera"
+            variant={phase.kind === 'results' ? 'secondary' : 'primary'}
+            onPress={() => pick('camera')}
+          />
+          <Button title={t('photo.pickPhoto')} icon="images-outline" variant="secondary" onPress={() => pick('library')} />
+        </View>
+      )}
+    </Screen>
+  );
+}

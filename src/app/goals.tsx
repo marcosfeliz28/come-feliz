@@ -1,0 +1,88 @@
+import { router } from 'expo-router';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { Button, Card, Field, Screen, Small } from '../components/ui';
+import { currentLocale } from '../i18n';
+import { formatNumber } from '../lib/format';
+import { calculateGoals } from '../lib/nutrition';
+import type { Goals } from '../lib/types';
+import { parseDecimal } from '../lib/units';
+import { useApp } from '../store/app';
+import { spacing } from '../theme';
+
+type Form = { kcal: string; protein: string; carbs: string; fat: string; water: string };
+
+const toForm = (g: Goals): Form => ({
+  kcal: String(Math.round(g.kcal)),
+  protein: String(Math.round(g.protein)),
+  carbs: String(Math.round(g.carbs)),
+  fat: String(Math.round(g.fat)),
+  water: String(Math.round(g.waterMl / 100) / 10),
+});
+
+export default function GoalsScreen() {
+  const { t } = useTranslation();
+  const locale = currentLocale();
+  const profile = useApp((s) => s.profile);
+  const goals = useApp((s) => s.goals);
+  const saveGoals = useApp((s) => s.saveGoals);
+  const [form, setForm] = useState<Form>(() => toForm(goals ?? { kcal: 2000, protein: 120, carbs: 220, fat: 60, waterMl: 2000, custom: true }));
+  const [saving, setSaving] = useState(false);
+
+  const n = (k: keyof Form) => parseDecimal(form[k]);
+  const invalid = (k: keyof Form, min: number, max: number) => {
+    const v = n(k);
+    return !Number.isFinite(v) || v < min || v > max;
+  };
+  const errors = {
+    kcal: invalid('kcal', 800, 8000),
+    protein: invalid('protein', 0, 500),
+    carbs: invalid('carbs', 0, 1000),
+    fat: invalid('fat', 0, 400),
+    water: invalid('water', 0.5, 8),
+  };
+  const valid = !Object.values(errors).some(Boolean);
+  const macroKcal = (n('protein') || 0) * 4 + (n('carbs') || 0) * 4 + (n('fat') || 0) * 9;
+
+  const set = (k: keyof Form) => (v: string) => setForm((f) => ({ ...f, [k]: v }));
+
+  const save = async () => {
+    if (!valid) return;
+    setSaving(true);
+    try {
+      await saveGoals({ kcal: n('kcal'), protein: n('protein'), carbs: n('carbs'), fat: n('fat'), waterMl: n('water') * 1000, custom: true });
+      router.back();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const recalc = async () => {
+    if (!profile) return;
+    const g = calculateGoals(profile);
+    await saveGoals(g);
+    setForm(toForm(g));
+  };
+
+  const err = (bad: boolean) => (bad ? t('common.invalidNumber') : null);
+
+  return (
+    <Screen>
+      <Card style={{ gap: spacing.md }}>
+        <Field label={t('macros.calories')} value={form.kcal} onChangeText={set('kcal')} keyboardType="number-pad" suffix="kcal" error={err(errors.kcal)} />
+        <View style={{ flexDirection: 'row', gap: spacing.md }}>
+          <Field label={t('macros.protein')} value={form.protein} onChangeText={set('protein')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.protein)} />
+          <Field label={t('macros.carbs')} value={form.carbs} onChangeText={set('carbs')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.carbs)} />
+          <Field label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.fat)} />
+        </View>
+        <Small>{`${t('macros.protein')} + ${t('macros.carbs')} + ${t('macros.fat')} = ${formatNumber(macroKcal, locale)} kcal`}</Small>
+        <Field label={t('macros.water')} value={form.water} onChangeText={set('water')} keyboardType="decimal-pad" suffix="L" error={err(errors.water)} />
+      </Card>
+      <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={!valid} />
+      {profile && <Button title={t('settings.recalc')} variant="secondary" icon="calculator-outline" onPress={recalc} />}
+      <Small>{t('settings.goalsHint')}</Small>
+    </Screen>
+  );
+}

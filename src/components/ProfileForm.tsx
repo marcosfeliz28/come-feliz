@@ -1,0 +1,253 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { currentLocale } from '../i18n';
+import { formatNumber } from '../lib/format';
+import type { ActivityLevel, GoalType, Profile, Sex, UnitSystem } from '../lib/types';
+import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
+import { spacing } from '../theme';
+import { Field, OptionCard, Segmented, Small, type IconName } from './ui';
+
+export const ACTIVITIES: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
+export const GOALS: GoalType[] = ['lose', 'maintain', 'gain'];
+/** kg per week for each pace: gentle / recommended / fast. */
+export const RATES: Record<Exclude<GoalType, 'maintain'>, [number, number, number]> = {
+  lose: [0.25, 0.5, 0.75],
+  gain: [0.15, 0.25, 0.5],
+};
+
+const GOAL_ICONS: Record<GoalType, IconName> = { lose: 'trending-down', maintain: 'remove', gain: 'trending-up' };
+
+type Values = {
+  name: string;
+  sex: Sex;
+  birthYear: string;
+  units: UnitSystem;
+  heightCm: string;
+  heightFt: string;
+  heightIn: string;
+  weight: string;
+  activity: ActivityLevel;
+  goal: GoalType;
+  rateIndex: number;
+};
+
+function initialValues(p?: Profile | null): Values {
+  const units = p?.units ?? 'imperial';
+  const heightCm = p?.heightCm ?? 165;
+  const { ft, inches } = cmToFtIn(heightCm);
+  const rateIndex = p && p.goal !== 'maintain' ? Math.max(0, RATES[p.goal].indexOf(p.weeklyRateKg)) : 1;
+  return {
+    name: p?.name ?? '',
+    sex: p?.sex ?? 'female',
+    birthYear: p ? String(p.birthYear) : '',
+    units,
+    heightCm: p ? String(Math.round(heightCm)) : '',
+    heightFt: p ? String(ft) : '',
+    heightIn: p ? String(inches) : '',
+    weight: p ? String(displayWeight(p.weightKg, units)) : '',
+    activity: p?.activity ?? 'light',
+    goal: p?.goal ?? 'lose',
+    rateIndex,
+  };
+}
+
+export type ProfileFormState = ReturnType<typeof useProfileForm>;
+
+export function useProfileForm(initial?: Profile | null) {
+  const [values, setValues] = useState<Values>(() => initialValues(initial));
+  const [showErrors, setShowErrors] = useState(false);
+  const set = <K extends keyof Values>(key: K, value: Values[K]) => setValues((v) => ({ ...v, [key]: value }));
+
+  const year = new Date().getFullYear();
+  const birthYear = Number(values.birthYear);
+  const heightCm =
+    values.units === 'metric'
+      ? parseDecimal(values.heightCm)
+      : ftInToCm(parseDecimal(values.heightFt || 'x'), parseDecimal(values.heightIn || '0'));
+  const weightKg = inputWeightToKg(parseDecimal(values.weight), values.units);
+
+  const errors = {
+    birthYear: Number.isInteger(birthYear) && birthYear >= year - 100 && birthYear <= year - 13 ? null : 'birthYear',
+    height: Number.isFinite(heightCm) && heightCm >= 100 && heightCm <= 250 ? null : 'height',
+    weight: Number.isFinite(weightKg) && weightKg >= 30 && weightKg <= 300 ? null : 'weight',
+  };
+
+  const aboutValid = !errors.birthYear && !errors.height && !errors.weight;
+
+  const toProfile = (): Profile | null => {
+    if (!aboutValid) return null;
+    return {
+      name: values.name.trim() || undefined,
+      sex: values.sex,
+      birthYear,
+      heightCm: Math.round(heightCm * 10) / 10,
+      weightKg: Math.round(weightKg * 100) / 100,
+      activity: values.activity,
+      goal: values.goal,
+      weeklyRateKg: values.goal === 'maintain' ? 0 : RATES[values.goal][values.rateIndex],
+      units: values.units,
+    };
+  };
+
+  return { values, set, errors, aboutValid, showErrors, setShowErrors, toProfile };
+}
+
+export function AboutYouFields({ form }: { form: ProfileFormState }) {
+  const { t } = useTranslation();
+  const { values, set, errors, showErrors } = form;
+  const err = (e: string | null) => (showErrors && e ? t('common.invalidNumber') : null);
+
+  const switchUnits = (units: UnitSystem) => {
+    if (units === values.units) return;
+    // Convert what was already typed so the user doesn't have to retype it.
+    const w = parseDecimal(values.weight);
+    const kg = inputWeightToKg(w, values.units);
+    const cm =
+      values.units === 'metric'
+        ? parseDecimal(values.heightCm)
+        : ftInToCm(parseDecimal(values.heightFt || 'x'), parseDecimal(values.heightIn || '0'));
+    form.set('units', units);
+    if (Number.isFinite(kg)) form.set('weight', String(displayWeight(kg, units)));
+    if (Number.isFinite(cm)) {
+      const { ft, inches } = cmToFtIn(cm);
+      form.set('heightCm', String(Math.round(cm)));
+      form.set('heightFt', String(ft));
+      form.set('heightIn', String(inches));
+    }
+  };
+
+  return (
+    <View style={{ gap: spacing.lg }}>
+      <Field
+        label={`${t('profile.name')} (${t('common.optional')})`}
+        value={values.name}
+        onChangeText={(v) => set('name', v)}
+        placeholder={t('profile.namePlaceholder')}
+        autoCapitalize="words"
+        maxLength={40}
+      />
+      <View style={{ gap: spacing.xs }}>
+        <Small>{t('profile.sex')}</Small>
+        <Segmented<Sex>
+          value={values.sex}
+          onChange={(v) => set('sex', v)}
+          options={[
+            { value: 'female', label: t('profile.female') },
+            { value: 'male', label: t('profile.male') },
+          ]}
+        />
+      </View>
+      <Field
+        label={t('profile.birthYear')}
+        value={values.birthYear}
+        onChangeText={(v) => set('birthYear', v.replace(/\D/g, '').slice(0, 4))}
+        keyboardType="number-pad"
+        placeholder="1990"
+        error={err(errors.birthYear)}
+      />
+      <View style={{ gap: spacing.xs }}>
+        <Small>{t('profile.units')}</Small>
+        <Segmented<UnitSystem>
+          value={values.units}
+          onChange={switchUnits}
+          options={[
+            { value: 'imperial', label: t('profile.imperial') },
+            { value: 'metric', label: t('profile.metric') },
+          ]}
+        />
+      </View>
+      {values.units === 'metric' ? (
+        <Field
+          label={t('profile.height')}
+          value={values.heightCm}
+          onChangeText={(v) => set('heightCm', v)}
+          keyboardType="decimal-pad"
+          suffix="cm"
+          placeholder="165"
+          error={err(errors.height)}
+        />
+      ) : (
+        <View style={{ flexDirection: 'row', gap: spacing.md }}>
+          <Field
+            label={t('profile.height')}
+            value={values.heightFt}
+            onChangeText={(v) => set('heightFt', v.replace(/\D/g, '').slice(0, 1))}
+            keyboardType="number-pad"
+            suffix={t('profile.ft')}
+            placeholder="5"
+            containerStyle={{ flex: 1 }}
+            error={err(errors.height)}
+          />
+          <Field
+            label=" "
+            value={values.heightIn}
+            onChangeText={(v) => set('heightIn', v.replace(/\D/g, '').slice(0, 2))}
+            keyboardType="number-pad"
+            suffix={t('profile.in')}
+            placeholder="5"
+            containerStyle={{ flex: 1 }}
+          />
+        </View>
+      )}
+      <Field
+        label={t('profile.weight')}
+        value={values.weight}
+        onChangeText={(v) => set('weight', v)}
+        keyboardType="decimal-pad"
+        suffix={weightUnit(values.units)}
+        placeholder={values.units === 'imperial' ? '160' : '72'}
+        error={err(errors.weight)}
+      />
+    </View>
+  );
+}
+
+export function ActivityFields({ form }: { form: ProfileFormState }) {
+  const { t } = useTranslation();
+  return (
+    <View style={{ gap: spacing.md }}>
+      {ACTIVITIES.map((a) => (
+        <OptionCard
+          key={a}
+          title={t(`profile.activity.${a}`)}
+          subtitle={t(`profile.activityDesc.${a}`)}
+          selected={form.values.activity === a}
+          onPress={() => form.set('activity', a)}
+        />
+      ))}
+    </View>
+  );
+}
+
+export function GoalFields({ form }: { form: ProfileFormState }) {
+  const { t } = useTranslation();
+  const locale = currentLocale();
+  const { values } = form;
+  const rateLabel = (kg: number) => {
+    const amount = values.units === 'imperial' ? `${formatNumber(kgToLb(kg), locale, 1)} lb` : `${formatNumber(kg, locale, 2)} kg`;
+    return t('common.perWeek', { amount });
+  };
+  return (
+    <View style={{ gap: spacing.md }}>
+      {GOALS.map((g) => (
+        <OptionCard key={g} title={t(`profile.goal.${g}`)} icon={GOAL_ICONS[g]} selected={values.goal === g} onPress={() => form.set('goal', g)} />
+      ))}
+      {values.goal !== 'maintain' && (
+        <View style={{ gap: spacing.sm, marginTop: spacing.sm }}>
+          <Small>{t('profile.rateTitle')}</Small>
+          {(['slow', 'recommended', 'fast'] as const).map((key, i) => (
+            <OptionCard
+              key={key}
+              title={t(`profile.rate.${key}`)}
+              subtitle={rateLabel(RATES[values.goal as 'lose' | 'gain'][i])}
+              selected={values.rateIndex === i}
+              onPress={() => form.set('rateIndex', i)}
+            />
+          ))}
+        </View>
+      )}
+    </View>
+  );
+}
