@@ -285,6 +285,7 @@ SDK de Android; iOS necesita una Mac o EAS).
 | iPhone: SKAdNetwork | **Faltaba.** Se añadió el identificador de Google; la lista de compradores externos de AdMob se copia antes de publicar (docs/PUBLICAR.md, paso 5) |
 | Android: permisos | Cámara, internet, vibración, `AD_ID` y almacenamiento solo hasta Android 12. Micrófono quitado. **«Mostrar sobre otras apps» (`SYSTEM_ALERT_WINDOW`) venía de la plantilla y se bloqueó** (`android.blockedPermissions`) |
 | Android: respaldos del sistema | Reglas de SecureStore presentes: la clave del dispositivo no viaja en el respaldo automático de Android |
+| Android: primera compilación en EAS (perfil `preview`) | Compiló todo el código nativo y falló en la revisión final (`lintVitalRelease`, 8 errores «ExtraTranslation»): los textos de iOS de `locales/*.json` se copiaban a Android. **Corregido:** van dentro del bloque `"ios"`; Android ya no recibe esos textos e iOS los mantiene en español e inglés (comprobado con prebuild) |
 
 ## Comandos ejecutados (30 de septiembre de 2026)
 

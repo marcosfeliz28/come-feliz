@@ -32,7 +32,8 @@ La app se llama **Come Feliz** y su identificador es `com.marcosfeliz.comefeliz`
 
 - `app.config.ts`: `name` y `BUNDLE_ID`.
 - `src/config.ts`: `BRAND.appName`.
-- `locales/es.json` y `locales/en.json`: `CFBundleDisplayName` y los textos de permisos.
+- `locales/es.json` y `locales/en.json`: `CFBundleDisplayName` y los textos de permisos, dentro del
+  bloque `"ios"` (fuera de él, Expo los copia también a Android y la compilación de Android falla).
 - `src/i18n/es.ts` y `src/i18n/en.ts`: busca «Come Feliz».
 - `server/wrangler.jsonc`: `APP_NAME`.
 
