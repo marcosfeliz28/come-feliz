@@ -6,6 +6,9 @@ const config = getDefaultConfig(__dirname);
 // expo-sqlite on web loads a .wasm file.
 config.resolver.assetExts.push('wasm');
 
+// The generic food list ships as a read-only SQLite file (src/lib/genericFoods.ts).
+config.resolver.assetExts.push('db');
+
 // The Cloudflare Worker has its own package; keep it out of the app bundle.
 config.resolver.blockList = [/\/server\/.*/];
 

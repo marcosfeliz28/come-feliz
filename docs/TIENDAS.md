@@ -34,7 +34,7 @@ Come Feliz es la forma más fácil de contar calorías y macros comiendo lo que 
 Creada por el coach Marcos Feliz, con la comida dominicana y latina incluida.
 
 REGISTRA TU COMIDA EN SEGUNDOS
-• Busca entre casi 200 alimentos y platos típicos: mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado y mucho más.
+• Busca entre más de 13.000 alimentos, sin internet: casi 200 platos típicos (mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado…) y los alimentos generales de USDA FoodData Central, con porciones de casa como tazas y cucharadas.
 • Escanea el código de barras de los productos del supermercado.
 • Por voz: dicta «un mofongo y un vaso de jugo de chinola» con el micrófono de tu teclado y revisa antes de guardar.
 • Foto con IA: toma una foto de tu plato y obtén calorías y macros de cada alimento (planes Plus y Coach).
@@ -91,7 +91,7 @@ Come Feliz is the easiest way to count calories and macros while eating the food
 Created by coach Marcos Feliz, with Dominican and Latin food built in.
 
 LOG YOUR FOOD IN SECONDS
-• Search almost 200 foods and home-cooked dishes: mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken and more.
+• Search over 13,000 foods, offline: almost 200 Latin home-cooked dishes (mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken…) plus the generic foods of USDA FoodData Central, with household portions like cups and tablespoons.
 • Scan barcodes of grocery products.
 • By voice: dictate "a mofongo and a glass of passion fruit juice" with your keyboard's microphone and check it before saving.
 • AI photo: snap a picture of your plate and get calories and macros for each food (Plus and Coach plans).

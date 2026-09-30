@@ -12,6 +12,7 @@ import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
+import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType } from '../lib/meals';
 import { searchProducts } from '../lib/openfoodfacts';
 import { searchItems, searchLocalFoods } from '../lib/search';
@@ -46,6 +47,7 @@ export default function AddScreen() {
   const [favorites, setFavorites] = useState<FoodItem[]>([]);
   const [mine, setMine] = useState<FoodItem[]>([]);
   const [online, setOnline] = useState<{ query: string; items: FoodItem[] } | null>(null);
+  const [generic, setGeneric] = useState<{ query: string; items: FoodItem[] } | null>(null);
   const [onlineLoading, setOnlineLoading] = useState(false);
   const [onlineError, setOnlineError] = useState(false);
   const abortRef = useRef<AbortController | null>(null);
@@ -77,6 +79,28 @@ export default function AddScreen() {
   const searching = trimmed.length >= 2;
 
   const localResults = useMemo(() => (searching ? searchLocalFoods(LOCAL_FOODS, trimmed, locale) : []), [searching, trimmed, locale]);
+
+  // Generic foods (USDA, offline): a short pause after typing, then one query.
+  useEffect(() => {
+    if (!searching) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      genericDb()
+        .then((db) => searchGenericFoods(db, trimmed, locale))
+        .then((items) => {
+          if (!cancelled) setGeneric({ query: trimmed, items });
+        })
+        .catch((error) => console.warn('Generic foods unavailable', error));
+    }, 150);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [searching, trimmed, locale]);
+  const genericItems = useMemo(
+    () => (generic?.query === trimmed ? withoutShownNames(generic.items, localResults) : []),
+    [generic, trimmed, localResults],
+  );
   const mineResults = useMemo(() => (searching ? searchItems(mine, trimmed) : []), [searching, trimmed, mine]);
 
   const searchOnline = async () => {
@@ -111,12 +135,13 @@ export default function AddScreen() {
     const out: Row[] = [];
     if (mineResults.length > 0) out.push({ kind: 'label', key: 'label:mine', text: t('add.myResults') }, ...foodRows('mine', mineResults));
     if (localResults.length > 0) out.push({ kind: 'label', key: 'label:local', text: t('add.localResults') }, ...foodRows('local', localResults));
-    if (mineResults.length === 0 && localResults.length === 0 && !online?.items.length) {
+    if (genericItems.length > 0) out.push({ kind: 'label', key: 'label:generic', text: t('add.genericResults') }, ...foodRows('generic', genericItems));
+    if (mineResults.length === 0 && localResults.length === 0 && genericItems.length === 0 && !online?.items.length) {
       out.push({ kind: 'empty', key: 'empty', text: t('add.noResults', { query: trimmed }) });
     }
     out.push({ kind: 'label', key: 'label:online', text: t('add.onlineResults') }, ...foodRows('online', onlineItems ?? []));
     return out;
-  }, [searching, shown, favorites, mine, recent, mineResults, localResults, online, onlineItems, trimmed, t]);
+  }, [searching, shown, favorites, mine, recent, mineResults, localResults, genericItems, online, onlineItems, trimmed, t]);
 
   const renderItem = useCallback(
     ({ item: row }: ListRenderItemInfo<Row>) =>

@@ -1,0 +1,138 @@
+import { matchScore, normalizeText, singular } from './search';
+import type { FoodItem, Locale } from './types';
+
+/*
+ * 13.5 k generic foods from USDA FoodData Central (public domain), with Spanish and English names,
+ * Dominican/Latin synonyms and household portions. They ship inside the app as a read-only SQLite
+ * file (assets/data/generic-foods.db, built by scripts/build-generic-foods.js), so they work offline
+ * anywhere in the world. Keys: 'gen:<id>', e.g. 'gen:US173735'.
+ */
+
+/** Bump when assets/data/generic-foods.db changes, so installed apps copy the new file. */
+export const GENERIC_DB_VERSION = 1;
+const DB_NAME = `generic-foods-${GENERIC_DB_VERSION}.db`;
+
+/** The subset of expo-sqlite's database used here (also met by node:sqlite in tests). */
+export type Queryable = {
+  getAllAsync<T>(sql: string, ...params: (string | number)[]): Promise<T[]>;
+};
+
+type FoodRow = {
+  id: string;
+  name_es: string;
+  name_en: string;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber: number | null;
+  sugar: number | null;
+  sodium: number | null;
+  popular: number;
+};
+type PortionRow = { food_id: string; label_es: string; label_en: string; grams: number };
+
+let opening: Promise<Queryable> | null = null;
+
+/** Copies the bundled file on first use (once per version) and opens it. */
+export function genericDb(): Promise<Queryable> {
+  opening ??= (async () => {
+    /* eslint-disable @typescript-eslint/no-require-imports -- loaded on first use only (keeps tests and startup light) */
+    const SQLite = require('expo-sqlite') as typeof import('expo-sqlite');
+    const asset = require('../../assets/data/generic-foods.db') as number;
+    /* eslint-enable @typescript-eslint/no-require-imports */
+    await SQLite.importDatabaseFromAssetAsync(DB_NAME, { assetId: asset });
+    // The copies of earlier versions are not needed any more (6–7 MB each).
+    for (let v = 1; v < GENERIC_DB_VERSION; v++) await SQLite.deleteDatabaseAsync(`generic-foods-${v}.db`).catch(() => {});
+    return SQLite.openDatabaseAsync(DB_NAME);
+  })().catch((error) => {
+    opening = null;
+    throw error;
+  });
+  return opening;
+}
+
+const optional = (v: number | null) => (v === null || v === undefined ? undefined : v);
+
+function toItem(row: FoodRow, portions: PortionRow[], locale: Locale): FoodItem {
+  return {
+    key: `gen:${row.id}`,
+    source: 'generic',
+    name: locale === 'en' ? row.name_en : row.name_es,
+    per100g: {
+      kcal: row.kcal,
+      protein: row.protein,
+      carbs: row.carbs,
+      fat: row.fat,
+      ...(optional(row.fiber) !== undefined ? { fiber: row.fiber! } : {}),
+      ...(optional(row.sugar) !== undefined ? { sugar: row.sugar! } : {}),
+      ...(optional(row.sodium) !== undefined ? { sodium: row.sodium! } : {}),
+    },
+    servings: [
+      ...portions.map((p) => ({ label: locale === 'en' ? p.label_en : p.label_es, grams: p.grams })),
+      { label: '100 g', grams: 100 },
+    ],
+    reference: /^US\d+$/.test(row.id) ? `usda:${row.id.slice(2)}` : undefined,
+  };
+}
+
+async function portionsFor(db: Queryable, ids: string[]): Promise<Map<string, PortionRow[]>> {
+  const map = new Map<string, PortionRow[]>();
+  if (ids.length === 0) return map;
+  const rows = await db.getAllAsync<PortionRow>(
+    `SELECT food_id, label_es, label_en, grams FROM portions WHERE food_id IN (${ids.map(() => '?').join(',')}) ORDER BY rowid`,
+    ...ids,
+  );
+  for (const r of rows) map.set(r.food_id, [...(map.get(r.food_id) ?? []), r]);
+  return map;
+}
+
+/**
+ * Generic foods for a search, best first: every word must appear (in either language or a synonym);
+ * foods popular in the Dominican Republic and Latin America and names that start with the query rank
+ * higher.
+ */
+export async function searchGenericFoods(db: Queryable, query: string, locale: Locale, limit = 25): Promise<FoodItem[]> {
+  const words = normalizeText(query)
+    .split(' ')
+    .filter((w) => w.length >= 2)
+    .map(singular)
+    .slice(0, 6);
+  if (words.length === 0) return [];
+  const rows = await db.getAllAsync<FoodRow>(
+    `SELECT id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular FROM foods
+     WHERE ${words.map(() => 'search LIKE ?').join(' AND ')}
+     ORDER BY popular DESC, length(name_es) LIMIT 300`,
+    ...words.map((w) => `%${w}%`),
+  );
+  const other: Locale = locale === 'es' ? 'en' : 'es';
+  const ranked = rows
+    .map((row) => {
+      const name = locale === 'en' ? row.name_en : row.name_es;
+      const otherName = other === 'en' ? row.name_en : row.name_es;
+      const score = Math.max(matchScore(query, name) * 1.2, matchScore(query, otherName), 1) + (row.popular ? 25 : 0);
+      return { row, score };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, limit)
+    .map((r) => r.row);
+  const portions = await portionsFor(db, ranked.map((r) => r.id));
+  return ranked.map((row) => toItem(row, portions.get(row.id) ?? [], locale));
+}
+
+/** One generic food by id ('US173735'), or null if it isn't in the bundled list. */
+/** Generic results minus the names already shown above them (the built-in list's "Yuca frita" wins). */
+export function withoutShownNames(generic: FoodItem[], shown: FoodItem[]): FoodItem[] {
+  const names = new Set(shown.map((item) => normalizeText(item.name)));
+  return generic.filter((item) => !names.has(normalizeText(item.name)));
+}
+
+export async function getGenericFood(db: Queryable, id: string, locale: Locale): Promise<FoodItem | null> {
+  const [row] = await db.getAllAsync<FoodRow>(
+    'SELECT id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular FROM foods WHERE id = ?',
+    id,
+  );
+  if (!row) return null;
+  const portions = await portionsFor(db, [id]);
+  return toItem(row, portions.get(id) ?? [], locale);
+}

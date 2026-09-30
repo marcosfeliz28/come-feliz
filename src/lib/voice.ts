@@ -1,5 +1,7 @@
-import { localFoodToItem, matchScore, normalizeText } from './search';
+import { localFoodToItem, matchScore, normalizeText, singular } from './search';
 import type { FoodItem, Locale, LocalFood, MealType } from './types';
+
+export { singular };
 
 /*
  * «Sabor Latino»: turns what the user said ("Me comí un mofongo con chicharrón y un vaso de jugo de
@@ -127,12 +129,6 @@ const COMBOS = new Map<string, string[]>([
 
 /* ---------- helpers ---------- */
 
-/** "huevos" → "huevo", "tostones" → "toston", "habichuelas" → "habichuela" (a singular also matches plurals). */
-export function singular(word: string): string {
-  if (word.length > 4 && /[^aeiou]es$/.test(word)) return word.slice(0, -2);
-  if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1);
-  return word;
-}
 
 const singularPhrase = (phrase: string) => phrase.split(' ').map(singular).join(' ');
 

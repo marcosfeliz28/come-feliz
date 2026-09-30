@@ -298,9 +298,9 @@ Criterio para cada uno de los 187 alimentos de la app:
 
 | Caso | Alimentos | Qué se hizo |
 |---|---|---|
-| Mismo alimento y misma preparación que un registro oficial | 76 | Valores del registro USDA con su número (`source: 'usda:<FDC id>'`). 19 cambiaron de forma apreciable: por ejemplo, batata hervida 90 → 76 kcal, casabe 350 → 299, pollo al horno 230 → 239, chuleta frita 265 → 238, jamón de pavo 110 → 134, auyama hervida 30 → 20 |
+| Mismo alimento y misma preparación que un registro oficial | 75 | Valores del registro USDA con su número (`source: 'usda:<FDC id>'`). 19 cambiaron de forma apreciable: por ejemplo, batata hervida 90 → 76 kcal, casabe 350 → 299, pollo al horno 230 → 239, chuleta frita 265 → 238, jamón de pavo 110 → 134, auyama hervida 30 → 20 |
 | Yuca hervida | 1 | Tenía los valores de la yuca **cruda** (160 kcal). El registro del USDA «yuca cocida» lleva grasa añadida (191 kcal), así que se usó CoFID 2021 «Cassava, boiled in unsalted water» (130 kcal), el valor central entre las tablas oficiales. Licencia OGL v3.0, con su atribución en Ajustes |
-| El valor ya era el de un registro USDA | 23 | Sin cambios; se anotó el registro de origen |
+| El valor ya era el de un registro USDA | 24 | Sin cambios; se anotó el registro de origen |
 | Plato casero con otra preparación o receta (moros, guisos, mofongo, pica pollo…) | 45 | **Sin cambios.** En la hoja del nutricionista aparece al lado el registro oficial parecido y su verificación |
 | Sin equivalente oficial (concón, habichuelas con dulce, majarete, mabí…) | 42 | Sin cambios; nutricionista |
 
@@ -309,16 +309,36 @@ calabacín). Los valores recomendados que venían de las tablas de Australia o B
 sus condiciones de redistribución están sin verificar. La app muestra la fuente en la ficha de cada
 alimento, con enlace a la página pública del USDA, y la atribución de las tablas en Ajustes.
 
+### Alimentos generales sin internet (13.552)
+
+Para que la app sirva en cualquier país, además de los 187 platos propios se incluyen los alimentos
+genéricos del USDA (Foundation, SR Legacy y FNDDS; dominio público) con nombre en español e inglés,
+sinónimos dominicanos y latinos del paquete, y porciones de casa.
+
+| Qué | Detalle |
+|---|---|
+| Contenido | 13.552 alimentos y 29.844 porciones (el 96 % tiene al menos una, además de «100 g») |
+| Archivo | `assets/data/generic-foods.db`: SQLite de solo lectura, 6,6 MB (≈1,4 MB comprimido). Se genera con `node scripts/build-generic-foods.js <carpeta del paquete>` |
+| En el teléfono | No se toca al abrir la app. En la primera búsqueda se copia una vez (`importDatabaseFromAssetAsync`) y se abre; al cambiar el archivo hay que subir `GENERIC_DB_VERSION` y la copia anterior se borra sola |
+| Búsqueda | Palabras sin tildes y en singular, en español o en inglés; primero los alimentos populares del paquete. En Añadir, la sección «Alimentos generales (USDA, sin internet)» va después de la comida típica y no repite nombres que ya salen arriba. En Voz, como alternativas de cada tarjeta |
+| Nombres | Nombre corto popular solo cuando su valor recomendado es del USDA; si no, el del USDA traducido. Así «Yuca hervida» no queda con los valores de la «Yuca, cocida» de FNDDS (191 kcal, con grasa) |
+| Ficha | «Valores de USDA FoodData Central (registro N)» con enlace a la página pública del registro |
+| En el diario | Se guarda una copia del alimento con cada entrada (como con los demás), así que actualizar la lista no cambia lo ya anotado. Favoritos y recientes usan el número de registro del USDA: al actualizar la lista, conviene conservar los registros ya publicados |
+
+**A VERIFICAR:** tiempo de la primera búsqueda en teléfonos modestos (en la web tarda unos 2,4 s y
+las siguientes, unos 30 ms) y el aumento real del tamaño de descarga que muestren las tiendas.
+
 ## Comandos ejecutados (30 de septiembre de 2026)
 
 | Dónde | Comando | Resultado |
 |---|---|---|
 | App | `npx tsc --noEmit` | Sin errores |
-| App | `npx jest` | 16 archivos, 158 pruebas: todas pasan (incluye SQLite real con `node:sqlite`; zona horaria fija `America/New_York`) |
-| App | `npx eslint src --max-warnings=0` | Sin errores ni avisos |
+| App | `npx jest` | 17 archivos, 171 pruebas: todas pasan (incluye SQLite real con `node:sqlite`, también contra la lista de alimentos generales tal como se incluye; zona horaria fija `America/New_York`) |
+| App | `npx eslint src scripts --max-warnings=0` | Sin errores ni avisos |
 | App | `npx expo export --platform all` | Web, iOS y Android empaquetan (solo JavaScript, no es una compilación nativa) |
 | App | `npx expo-doctor` | 19 de 21 comprobaciones pasan. Las 2 restantes no se pudieron ejecutar: la red de este entorno bloquea sus servidores. Repetir en tu computadora. |
 | App | Recorrido en navegador (Playwright), español e inglés | Onboarding, Planes, Coach y canje de código sin errores en consola. En la web no hay compras, así que la tarjeta de fotos y el contador no se vieron en pantalla. |
+| App | Recorrido de alimentos generales (Playwright, exportación web) | La lista no se descarga al abrir; al buscar «habichuelas rojas» aparece la sección USDA (primera búsqueda 2,4 s, siguientes unos 30 ms); «chicken breast» encuentra la pechuga; «yuca» sin nombres repetidos; la ficha enlaza el registro del USDA; se anota y sigue en el diario al recargar. Sin errores en consola. |
 | App | Recorrido de la fase 5 (Playwright) | Voz con el ejemplo del mofongo en tres días seguidos → racha de 3, mensaje y confeti una sola vez (no se repite al recargar); anillo de macros; tanque de agua; tarjeta descargada de 1080 × 1920 con y sin cifras; interruptor de confeti en Ajustes. Sin errores en consola. |
 | Servidor | `npx tsc --noEmit` | Sin errores |
 | Servidor | `npx vitest run` | 26 archivos, 472 pruebas: todas pasan (con SQLite real y Claude/RevenueCat/Apple/Google simulados) |

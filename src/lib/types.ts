@@ -49,7 +49,7 @@ export type LocalFood = {
   source?: string;
 };
 
-export type FoodSource = 'local' | 'off' | 'custom' | 'recipe' | 'ai' | 'quick';
+export type FoodSource = 'local' | 'generic' | 'off' | 'custom' | 'recipe' | 'ai' | 'quick';
 
 export type Serving = { label: string; grams: number };
 

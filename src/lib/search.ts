@@ -11,6 +11,13 @@ export function normalizeText(text: string): string {
     .trim();
 }
 
+/** "huevos" → "huevo", "tostones" → "toston", "habichuelas" → "habichuela" (a singular also matches plurals). */
+export function singular(word: string): string {
+  if (word.length > 4 && /[^aeiou]es$/.test(word)) return word.slice(0, -2);
+  if (word.length > 3 && word.endsWith('s') && !word.endsWith('ss')) return word.slice(0, -1);
+  return word;
+}
+
 /**
  * Relevance of `haystack` for `query` (0 = no match). Every query word must appear;
  * matches at the start of the name or of a word score higher.

@@ -1,5 +1,6 @@
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getCachedFood, getCustomFood, getRecipe, listFavoriteKeys, type CustomFood, type Recipe } from '../db/repo';
+import { genericDb, getGenericFood } from './genericFoods';
 import { per100gFromTotals, sumTotals } from './nutrition';
 import { localFoodToItem } from './search';
 import type { FoodItem, Locale, LogEntry, MacroTotals } from './types';
@@ -102,6 +103,8 @@ export async function resolveFood(key: string, locale: Locale, servingLabel: str
       const recipe = await getRecipe(Number(id));
       return recipe ? recipeToItem(recipe, servingLabel) : null;
     }
+    case 'gen':
+      return getGenericFood(await genericDb(), id, locale);
     default:
       return sessionFoods.get(key) ?? (await getCachedFood(key));
   }

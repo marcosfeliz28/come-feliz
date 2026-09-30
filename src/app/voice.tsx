@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 
@@ -12,6 +12,7 @@ import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { customFoodToItem, recipeToItem, rememberFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
+import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType, suggestedMeal } from '../lib/meals';
 import { nutrientsForGrams } from '../lib/nutrition';
 import { searchItems, searchLocalFoods } from '../lib/search';
@@ -241,11 +242,31 @@ function VoiceCard({
   const grams = typedGrams(row);
   const totals = food && grams !== null ? nutrientsForGrams(food.per100g, grams) : null;
 
+  const query = row.search?.trim() ?? '';
+  // Foods of the whole generic list (USDA, offline) as well, for what the built-in list lacks.
+  const [generic, setGeneric] = useState<{ query: string; items: FoodItem[] } | null>(null);
+  useEffect(() => {
+    if (query.length < 2) return;
+    let cancelled = false;
+    const timer = setTimeout(() => {
+      genericDb()
+        .then((db) => searchGenericFoods(db, query, locale, 4))
+        .then((items) => {
+          if (!cancelled) setGeneric({ query, items });
+        })
+        .catch(() => {});
+    }, 200);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [query, locale]);
   const results = useMemo(() => {
-    const q = row.search?.trim() ?? '';
-    if (q.length < 2) return [];
-    return [...searchItems(mine, q).slice(0, 3), ...searchLocalFoods(LOCAL_FOODS, q, locale, 5)].slice(0, 6);
-  }, [row.search, mine, locale]);
+    if (query.length < 2) return [];
+    const local = searchLocalFoods(LOCAL_FOODS, query, locale, 4);
+    const extra = generic?.query === query ? withoutShownNames(generic.items, local) : [];
+    return [...searchItems(mine, query).slice(0, 3), ...local, ...extra].slice(0, 8);
+  }, [query, mine, locale, generic]);
 
   return (
     <Card style={{ gap: spacing.sm, opacity: food && !row.selected ? 0.55 : 1 }}>

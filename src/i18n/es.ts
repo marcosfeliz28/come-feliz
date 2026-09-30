@@ -168,6 +168,7 @@ export const es = {
     create: 'Crear alimento',
     createRecipe: 'Crear receta',
     searchOnline: 'Buscar «{{query}}» en productos de supermercado',
+    genericResults: 'Alimentos generales (USDA, sin internet)',
     onlineResults: 'Productos (Open Food Facts)',
     localResults: 'Comida típica y básicos',
     myResults: 'Mis alimentos y recetas',
@@ -202,6 +203,7 @@ export const es = {
     decrease: 'Reducir cantidad',
     source: {
       local: 'Base de datos Come Feliz (valores aproximados)',
+      generic: 'USDA FoodData Central',
       off: 'Open Food Facts',
       custom: 'Tu alimento',
       recipe: 'Tu receta',

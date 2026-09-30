@@ -170,6 +170,7 @@ export const en: Translation = {
     create: 'Create food',
     createRecipe: 'Create recipe',
     searchOnline: 'Search “{{query}}” in grocery products',
+    genericResults: 'General foods (USDA, offline)',
     onlineResults: 'Products (Open Food Facts)',
     localResults: 'Home cooking & basics',
     myResults: 'My foods & recipes',
@@ -204,6 +205,7 @@ export const en: Translation = {
     decrease: 'Decrease quantity',
     source: {
       local: 'Come Feliz database (approximate values)',
+      generic: 'USDA FoodData Central',
       off: 'Open Food Facts',
       custom: 'Your food',
       recipe: 'Your recipe',
