@@ -7,16 +7,22 @@
  *   3. body read with a streaming byte limit              → 413 image_too_large
  *   4. body + Idempotency-Key validation                  → 400 bad_request
  *   5. idempotency claim                                  → stored 200 replay / 409 in_progress
- *   6. atomic reservations: attempts, user quota, global  → 429 daily_limit / 503 service_busy
- *   7. Claude; reservations are released only if the API produced no billable output.
+ *   6. atomic reservations, in this order (earlier ones are released if a later one fails):
+ *      attempts → per-user daily cap → global daily cap → 1 photo credit
+ *                                                        → 429 daily_limit / 503 service_busy / 402 no_credits
+ *      With no credit left, RevenueCat is re-read once bypassing the cache (a pack may have just
+ *      been bought) before answering 402.
+ *   7. Claude; reservations (and the credit) are given back only if the API produced no billable output.
  */
 import { type AiCallInfo, AiError, analyzePhoto, type ClientOverrides } from "../ai/analyze";
 import type { Env } from "../env";
 import { dailyPhotoLimit, globalDailyPhotoLimit, secret } from "../env";
+import { type PoolSpec, poolBalance, releaseCredit, reserveCredit, upsertPools } from "../lib/credits";
 import { drDayString } from "../lib/dates";
 import { errorResponse, HttpError, json, readJsonBody } from "../lib/http";
 import { claimRequest, IDEMPOTENCY_KEY_RE, markDone, markFailed } from "../lib/idempotency";
-import { type IdentityDeps, resolveIdentity } from "../lib/identity";
+import { type Identity, type IdentityDeps, lookupRevenueCat, reserveRefresh, resolveIdentity } from "../lib/identity";
+import { allowsPhotos } from "../lib/revenuecat";
 import { getUsage, releaseUsage, reserveUsage } from "../lib/usage";
 import { MAX_IMAGE_CHARS, validateAnalyzeBody } from "../lib/validation";
 
@@ -109,13 +115,18 @@ async function run(
   if (claim.kind === "replay") {
     log.outcome = "replay";
     const used = await getUsage(db, usageKey, day);
-    return json({ ...claim.response, remainingToday: Math.max(0, limit - used) });
+    const balance = identity.kind === "revenuecat" ? await poolBalance(db, identity.rc.pools) : null;
+    return json({
+      ...claim.response,
+      remainingToday: Math.max(0, limit - used),
+      creditsRemaining: identity.kind === "revenuecat" ? (balance?.remaining ?? 0) : null,
+    });
   }
   if (claim.kind === "in_progress") {
     throw new HttpError(409, "in_progress", "Esta foto ya se está analizando. Espera unos segundos.");
   }
 
-  const fail = async (model: string | null = null, info?: AiCallInfo) => {
+  const fail = async (model: string | null = null, info?: AiCallInfo, keptPoolKey: string | null = null) => {
     try {
       await markFailed(
         db,
@@ -124,6 +135,7 @@ async function run(
         model,
         { inputTokens: info?.usage.inputTokens ?? null, outputTokens: info?.usage.outputTokens ?? null },
         clock(),
+        keptPoolKey,
       );
     } catch (err) {
       console.error("ai_requests markFailed failed", err instanceof Error ? err.message : String(err));
@@ -154,6 +166,38 @@ async function run(
     }
     globalReserved = true;
   }
+  const releaseQuota = async () => {
+    await releaseUsage(db, usageKey, day);
+    if (globalReserved) await releaseUsage(db, GLOBAL_USAGE_KEY, day);
+  };
+
+  // Photo credit (RevenueCat users; legacy coach codes have no credit pools).
+  let creditsRemaining: number | null = null;
+  let poolKey: string | null = null;
+  if (identity.kind === "revenuecat") {
+    let credit;
+    try {
+      credit = await reserveCreditFor(request, env, identity, now, deps, log);
+    } catch (err) {
+      await releaseQuota();
+      await fail();
+      throw err;
+    }
+    if (credit) {
+      poolKey = credit.poolKey;
+      creditsRemaining = credit.remaining;
+    }
+    if (poolKey === null) {
+      await releaseQuota();
+      await fail();
+      log.credits_remaining = 0;
+      throw new HttpError(402, "no_credits", "No te quedan fotos con IA. Compra un paquete para seguir.", {
+        remaining: 0,
+      });
+    }
+    log.credits_remaining = creditsRemaining;
+    log.pool = poolKey;
+  }
 
   // 7. Claude.
   let outcome;
@@ -166,13 +210,13 @@ async function run(
       log.refunded = err.refundable;
       if (err.status !== null) log.anthropic_status = err.status;
       if (err.refundable) {
-        await releaseUsage(db, usageKey, day);
-        if (globalReserved) await releaseUsage(db, GLOBAL_USAGE_KEY, day);
+        await releaseQuota();
+        if (poolKey !== null) await releaseCredit(db, poolKey, clock());
       }
-      await fail(err.info.model, err.info);
+      await fail(err.info.model, err.info, err.refundable ? null : poolKey);
       throw new HttpError(502, "ai_error", err.message);
     }
-    await fail();
+    await fail(null, undefined, poolKey);
     throw err;
   }
 
@@ -189,10 +233,50 @@ async function run(
       outcome.model,
       { inputTokens: outcome.usage.inputTokens, outputTokens: outcome.usage.outputTokens },
       clock(),
+      poolKey,
     );
   } catch (err) {
     console.error("ai_requests markDone failed", err instanceof Error ? err.message : String(err));
   }
-  return json({ ...stored, remainingToday: Math.max(0, limit - used) });
+  return json({ ...stored, remainingToday: Math.max(0, limit - used), creditsRemaining });
 }
 
+/**
+ * Uses one credit from the oldest of the user's pools that has credit left. If none is left and
+ * the lookup came from the cache, re-reads RevenueCat once (bypassing the cache; limited per user and
+ * per IP) in case a pack was just bought. Returns the pool used and the credits left afterwards,
+ * or null when there are none.
+ */
+async function reserveCreditFor(
+  request: Request,
+  env: Env,
+  identity: Extract<Identity, { kind: "revenuecat" }>,
+  now: number,
+  deps: AnalyzeDeps,
+  log: Record<string, unknown>,
+): Promise<{ poolKey: string; remaining: number } | null> {
+  const db = env.DB;
+  const take = async (pools: PoolSpec[]) => {
+    await upsertPools(db, pools, now);
+    const poolKey = await reserveCredit(db, pools, now);
+    return poolKey === null ? null : { poolKey, remaining: (await poolBalance(db, pools)).remaining };
+  };
+
+  const first = await take(identity.rc.pools);
+  if (first !== null || identity.rc.fresh) return first;
+
+  if (!(await reserveRefresh(env, identity.appUserId, now))) return null;
+  log.credit_refresh = true;
+  let rc;
+  try {
+    rc = await lookupRevenueCat(request, env, identity.appUserId, now, { forceRefresh: true, fetchImpl: deps.fetchImpl });
+  } catch (err) {
+    // Per-IP lookup limit reached: answer with what we know (no credits).
+    if (err instanceof HttpError && err.status === 429) return null;
+    throw err;
+  }
+  if (!allowsPhotos(rc.tier)) {
+    throw new HttpError(401, "not_entitled", "Esta función requiere Come Feliz Plus o el plan Coach.");
+  }
+  return take(rc.pools);
+}

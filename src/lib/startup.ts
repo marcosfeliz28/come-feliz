@@ -3,10 +3,10 @@ import { useTranslation } from 'react-i18next';
 
 import { useApp, useTier } from '../store/app';
 import { initAds } from './ads';
-import { refreshCoachAccess } from './coach';
+import { refreshCredits } from './credits';
 import { useForeground } from './foreground';
 import { applyReminders } from './notifications';
-import { initPurchases } from './purchases';
+import { initPurchases, refreshPurchases } from './purchases';
 import { hasFeature } from './tiers';
 
 /** Background work once local data is loaded: purchases, coach code refresh, ads, reminders. */
@@ -14,33 +14,35 @@ export function useStartup(ready: boolean) {
   const { t, i18n } = useTranslation();
   const tier = useTier();
 
-  const coach = useApp((st) => st.coach);
+  const coachUntil = useApp((st) => st.coachUntil);
 
-  // Purchases + coach code.
+  // Purchases (one-time plans, photo packs and Coach months).
   useEffect(() => {
     if (!ready) return;
-    const { setPurchasedTier } = useApp.getState();
-    initPurchases((purchased) => {
-      setPurchasedTier(purchased);
+    initPurchases((state) => {
+      useApp.getState().setPurchaseState(state);
+    }).then((ok) => {
+      if (ok) refreshCredits();
     });
-    refreshCoachAccess(true);
   }, [ready]);
 
-  // Coming back to the app: re-check the date-dependent plan and the coach code.
+  // Coming back to the app: codes redeemed in the store, expired Coach months, new credits.
   useForeground(() => {
     if (!ready) return;
     useApp.getState().tick();
-    refreshCoachAccess();
+    refreshPurchases().then((state) => {
+      if (state) refreshCredits();
+    });
   });
 
-  // Re-render exactly when the coach code expires while the app is open.
+  // Re-render exactly when the Coach months run out while the app is open.
   useEffect(() => {
-    if (!coach) return;
-    const ms = Date.parse(coach.expiresAt) - Date.now();
+    if (!coachUntil) return;
+    const ms = Date.parse(coachUntil) - Date.now();
     if (!Number.isFinite(ms) || ms <= 0) return;
     const id = setTimeout(() => useApp.getState().tick(), Math.min(ms + 1000, 24 * 3600 * 1000));
     return () => clearTimeout(id);
-  }, [coach]);
+  }, [coachUntil]);
 
   // Ads only for the free plan.
   useEffect(() => {

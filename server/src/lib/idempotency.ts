@@ -93,14 +93,15 @@ export async function markDone(
   model: string | null,
   usage: TokenUsage,
   now: number = Date.now(),
+  poolKey: string | null = null,
 ): Promise<void> {
   await db
     .prepare(
       `UPDATE ai_requests SET status = 'done', response = ?3, model = ?4, input_tokens = ?5, output_tokens = ?6,
-         updated_at = ?7
+         updated_at = ?7, pool_key = ?8
        WHERE usage_key = ?1 AND idem_key = ?2`,
     )
-    .bind(usageKey, idemKey, JSON.stringify(response), model, usage.inputTokens, usage.outputTokens, now)
+    .bind(usageKey, idemKey, JSON.stringify(response), model, usage.inputTokens, usage.outputTokens, now, poolKey)
     .run();
 }
 
@@ -111,13 +112,15 @@ export async function markFailed(
   model: string | null = null,
   usage: TokenUsage = { inputTokens: null, outputTokens: null },
   now: number = Date.now(),
+  /** Pool the credit came from, if it was kept (billed failure); null if released or none. */
+  poolKey: string | null = null,
 ): Promise<void> {
   await db
     .prepare(
       `UPDATE ai_requests SET status = 'failed', model = COALESCE(?3, model), input_tokens = ?4, output_tokens = ?5,
-         updated_at = ?6
+         updated_at = ?6, pool_key = ?7
        WHERE usage_key = ?1 AND idem_key = ?2`,
     )
-    .bind(usageKey, idemKey, model, usage.inputTokens, usage.outputTokens, now)
+    .bind(usageKey, idemKey, model, usage.inputTokens, usage.outputTokens, now, poolKey)
     .run();
 }

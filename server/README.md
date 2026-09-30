@@ -3,11 +3,17 @@
 Este es el "cerebro en la nube" de la app **Come Feliz**. Funciona en **Cloudflare Workers** (gratis
 para empezar) y se encarga de:
 
-- **Analizar fotos de comida** con Claude (la IA de Anthropic) para usuarios Plus y Coach.
-- **Canjear y validar los códigos de coach** (`MF-XXXX-XXXX`).
-- El **panel de administración** en `/admin`, para que Marcos cree y gestione los códigos desde el móvil.
+- **Analizar fotos de comida** con Claude (la IA de Anthropic) para usuarios Plus y Coach, gastando
+  **créditos de fotos**.
+- **Calcular los créditos y los meses de Coach** de cada usuario a partir de sus compras en RevenueCat
+  (`POST /v1/credits`).
 - Las **páginas públicas** que piden Apple y Google: `/privacy`, `/terms` y `/support`
   (en español; en inglés añadiendo `?lang=en`).
+
+Los códigos para clientes de coach ahora son **códigos oficiales de Apple y Google** (ver
+«Códigos de coach oficiales» más abajo). Los antiguos códigos `MF-XXXX-XXXX` y el panel `/admin`
+están **desactivados** (`COACH_CODES_ENABLED = "false"`); el código sigue en el proyecto por si algún
+día se quieren reactivar.
 
 Los datos del usuario (diario, peso, agua, perfil) **no** pasan por aquí: se guardan en el teléfono.
 El contrato exacto entre la app y el servidor está en [`../docs/API.md`](../docs/API.md).
@@ -79,23 +85,21 @@ Cada clave se guarda con este comando (te pedirá que pegues el valor; no se ver
 npx wrangler secret put NOMBRE_DE_LA_CLAVE
 ```
 
-Tienes que hacerlo cuatro veces:
+Tienes que hacerlo con estas dos claves:
 
 | Nombre | De dónde sale |
 |---|---|
 | `ANTHROPIC_API_KEY` | [Anthropic Console](https://console.anthropic.com) → **API keys** → **Create Key**. Copia la clave (empieza con `sk-ant-`). En **Billing** añade crédito: sin crédito la foto con IA no funciona. |
 | `REVENUECAT_SECRET_KEY` | RevenueCat → tu proyecto → **Project settings** → **API keys** → clave **secreta** (empieza con `sk_`). Si tienes que crear una nueva y te pregunta la versión de la API, elige **V1**. ¡No uses la clave pública de la app! |
-| `TOKEN_SECRET` | Una cadena larga y aleatoria que tú inventas. Puedes generarla con `openssl rand -hex 32`. Sirve para firmar los códigos canjeados. **No la cambies después**: si la cambias, todos los clientes con código tendrán que volver a escribirlo. |
-| `ADMIN_PASSWORD` | La contraseña del panel `/admin`. Usa otra cadena larga y aleatoria (por ejemplo, `openssl rand -hex 32`) y guárdala en tu gestor de contraseñas. |
-
-Ejemplo:
 
 ```bash
 npx wrangler secret put ANTHROPIC_API_KEY
 npx wrangler secret put REVENUECAT_SECRET_KEY
-npx wrangler secret put TOKEN_SECRET
-npx wrangler secret put ADMIN_PASSWORD
 ```
+
+Solo si algún día reactivas los códigos antiguos y el panel `/admin` (`COACH_CODES_ENABLED = "true"`)
+necesitarás también `TOKEN_SECRET` (una cadena larga y aleatoria, por ejemplo `openssl rand -hex 32`;
+no la cambies después) y `ADMIN_PASSWORD` (la contraseña del panel).
 
 > Si no tienes `openssl` (Windows), usa cualquier generador de contraseñas con 40 caracteres o más.
 
@@ -133,42 +137,82 @@ EXPO_PUBLIC_API_URL=https://come-feliz-server.<tu-subdominio>.workers.dev
 
 ---
 
-## Cómo usar el panel `/admin`
+## Productos en RevenueCat y créditos de fotos
 
-1. Abre `https://come-feliz-server.<tu-subdominio>.workers.dev/admin` (funciona en el móvil;
-   puedes añadirlo a la pantalla de inicio).
-2. Escribe tu `ADMIN_PASSWORD`. Se recuerda solo mientras la pestaña esté abierta.
-3. **Nuevo código**: escribe el nombre del cliente, elige la duración (1 a 12 meses), el máximo de
-   dispositivos (1 a 5, normalmente 2) y, si quieres, una nota para ti.
-4. Pulsa **Crear código**. Verás el código en grande con dos botones:
-   - **Copiar**: lo copia para pegarlo donde quieras.
-   - **Enviar por WhatsApp**: abre WhatsApp con un mensaje listo para tu cliente.
-5. En la lista de **Códigos** puedes buscar por nombre y, en cada código:
-   - **+1 mes**: alarga el código un mes (desde su vencimiento, o desde hoy si ya venció).
-   - **Revocar**: lo desactiva de inmediato (por ejemplo, si el cliente dejó de pagar).
-   - **Liberar dispositivos**: borra los teléfonos vinculados. Úsalo cuando el cliente cambie de
-     teléfono; tendrá que volver a escribir el código.
-   - **WhatsApp** / **Copiar**: para reenviar el código.
-   - **Eliminar** (solo en códigos revocados o vencidos): lo borra para siempre, por ejemplo si el
-     cliente pide que borres sus datos.
+En RevenueCat (y en App Store Connect / Play Console) tienen que existir estos productos, con estos
+identificadores exactos:
 
-Cómo funcionan los códigos:
+| Producto | Tipo | Entitlements | Qué da |
+|---|---|---|---|
+| `comefeliz_basic` | Compra única (no consumible) | `basic` | Plan Básico |
+| `comefeliz_plus` | Compra única (no consumible) | `basic` + `plus` | Plan Plus + 150 créditos |
+| `comefeliz_coach` | Compra única (no consumible) | `basic` + `plus` + `coach` | Plan Coach + 150 créditos |
+| `comefeliz_fotos_100` | **Consumible** (US$3.99) | ninguno | 100 créditos por compra |
+| `comefeliz_coach_1m` | Apple: suscripción **no renovable**; Google: producto **consumible** | ninguno | 30 días de Coach + 60 créditos por compra |
 
-- El cliente lo escribe en la app → pestaña **Coach** → **«Tengo un código»**. No importan mayúsculas,
-  espacios ni guiones.
-- Vence al final del día (hora de República Dominicana) de la fecha indicada.
-- Cada vez que el cliente abre la app con internet, la app consulta el servidor: así recibe las
-  extensiones y las revocaciones.
-- Por seguridad, cada conexión (IP) puede intentar canjear como máximo 20 códigos por hora, y el
-  panel se bloquea hasta la hora siguiente tras 20 contraseñas incorrectas (usarlo con la contraseña
-  correcta no cuenta).
-- Recomendado: protege además `/admin` con **Cloudflare Access** (Cloudflare → Zero Trust → Access →
-  Applications → añade la ruta `/admin*` de tu Worker y permite solo tu correo). Así, aunque alguien
-  adivinara la contraseña, no podría ni ver el panel.
+Importante: a `comefeliz_fotos_100` y `comefeliz_coach_1m` **no** les asignes ningún entitlement en
+RevenueCat; el servidor los cuenta leyendo la lista de compras.
+
+Cómo se calculan los créditos de cada usuario:
+
+- **Créditos** = 150 si tiene Plus o Coach de compra única + 100 por cada paquete + 60 por cada mes de
+  Coach. Las compras reembolsadas no cuentan; las compras de prueba (sandbox) sí.
+- Los créditos se llevan **por compra**, no por usuario: cada compra (identificada por su número de
+  transacción de la tienda) es una "bolsa" con sus créditos y los que ya se usaron. Así, si alguien
+  borra la app, la reinstala y pulsa «Restaurar compras», recupera **lo que le quedaba**, no un cupo
+  nuevo. Quien tiene Plus y Coach de compra única recibe 150 una sola vez. Las fotos se descuentan de
+  la bolsa más antigua que tenga créditos.
+- **Meses de Coach**: cada compra de `comefeliz_coach_1m` da 30 días desde que se canjea; si se canjea
+  otra antes de que termine, los días se suman.
+- Para usar la foto con IA hace falta el plan Plus o Coach (de compra única o por meses) **y** tener
+  créditos. Cada foto analizada gasta uno. Si la foto falla sin que Anthropic cobre, el crédito se
+  devuelve; si Claude respondió (aunque la respuesta no sirviera), el crédito se gasta.
+- Si alguien se queda sin créditos justo después de comprar un paquete, el servidor vuelve a preguntar
+  a RevenueCat antes de decir que no le quedan.
+- Los números (150, 100, 60 y 30) se cambian en `wrangler.jsonc` (ver la tabla de variables).
+
+## Códigos de coach oficiales (Apple y Google)
+
+En lugar de los antiguos códigos `MF-XXXX-XXXX`, Marcos regala meses de Coach con códigos oficiales de
+las tiendas para el producto `comefeliz_coach_1m`. Cada código = 30 días de Coach + 60 créditos.
+
+**iPhone (App Store Connect):**
+
+1. Entra en [App Store Connect](https://appstoreconnect.apple.com) → **Apps** → **Come Feliz**.
+2. Ve a las compras dentro de la app, abre **`comefeliz_coach_1m`** y busca **Códigos de oferta**
+   (*Offer Codes*).
+3. Crea una oferta: ponle un nombre (por ejemplo «Coach 1 mes gratis»), precio **gratis**, y elige
+   cuántos códigos de un solo uso quieres generar.
+4. Cuando estén listos, descarga los códigos (archivo `.csv`).
+5. Envía **un código a cada cliente** por WhatsApp. Anota en tu propia hoja de cálculo qué código le
+   diste a quién (los códigos no llevan el nombre del cliente).
+
+**Android (Google Play Console):**
+
+1. Entra en [Play Console](https://play.google.com/console) → **Come Feliz**.
+2. Ve a **Monetizar** → **Promociones** (*Promo codes*) y crea una promoción.
+3. Elige el producto **`comefeliz_coach_1m`**, el número de códigos y las fechas de validez.
+4. Descarga los códigos y envía **uno a cada cliente**. Google limita cuántos códigos se pueden crear
+   por trimestre.
+
+**El cliente** lo canjea desde la app (pestaña **Coach** → **«Tengo un código»**) o en la tienda:
+App Store → foto de perfil → «Canjear tarjeta regalo o código»; Google Play → foto de perfil →
+«Pagos y suscripciones» → «Canjear código». Al volver a la app, sus 30 días de Coach y sus 60 créditos
+aparecen en unos segundos. Para alargar el plan, dale otro código: los días se suman.
+
+> Los menús de Apple y Google cambian de nombre de vez en cuando; si no encuentras una opción,
+> busca «offer codes» o «promo codes» en la ayuda de cada consola.
+
+### Los códigos antiguos y el panel `/admin`
+
+Están desactivados: `/admin`, `/admin/api/*`, `/v1/redeem-code` y `/v1/code-status` responden
+`404`, y la cabecera `X-Coach-Token` se ignora. Para reactivarlos habría que poner
+`COACH_CODES_ENABLED` en `"true"`, configurar `TOKEN_SECRET` y `ADMIN_PASSWORD`, publicar de nuevo y
+volver a añadir la función a la app. Los códigos antiguos no usan créditos (solo el límite diario).
 
 ---
 
-## Cambiar el modelo de IA o el límite diario
+## Cambiar el modelo de IA, los créditos o los límites
 
 Estos valores están en `wrangler.jsonc`, en la sección `"vars"`. Cámbialos y vuelve a publicar con
 `npx wrangler deploy`.
@@ -177,10 +221,15 @@ Estos valores están en `wrangler.jsonc`, en la sección `"vars"`. Cámbialos y 
 |---|---|---|
 | `CLAUDE_MODEL` | Modelo de Claude que analiza las fotos. | `claude-opus-5-5` |
 | `CLAUDE_EFFORT` | Cuánto "piensa" el modelo: `low`, `medium` o `high`. Más esfuerzo = más preciso, pero más lento y caro. | `medium` |
-| `DAILY_PHOTO_LIMIT` | Fotos con IA por usuario y por día (día de República Dominicana). | `10` |
+| `DAILY_PHOTO_LIMIT` | Tope anti-abuso de fotos con IA por usuario y por día (día de República Dominicana). Las fotos se pagan con créditos; esto solo frena usos anormales. | `30` |
 | `GLOBAL_DAILY_PHOTO_LIMIT` | Tope de fotos con IA por día para **todo** el servicio (todos los usuarios juntos). Al llegar, la app muestra que el servicio llegó a su límite de hoy. `0` = sin tope. Es tu freno de emergencia de gasto. | `300` |
+| `PLUS_INCLUDED_PHOTOS` | Créditos incluidos con Plus o Coach de compra única. | `150` |
+| `PACK_PHOTOS` | Créditos por cada paquete `comefeliz_fotos_100`. | `100` |
+| `COACH_MONTH_PHOTOS` | Créditos por cada mes de Coach `comefeliz_coach_1m`. | `60` |
+| `COACH_MONTH_DAYS` | Días de Coach por cada `comefeliz_coach_1m`. | `30` |
+| `COACH_CODES_ENABLED` | `"true"` reactiva los códigos antiguos `MF-XXXX` y el panel `/admin`. | `"false"` |
 | `WHATSAPP_NUMBER` | Número de soporte (solo dígitos, con código de país). | `18296101655` |
-| `APP_NAME`, `COACH_NAME` | Nombres que aparecen en las páginas y en el mensaje de WhatsApp. | `Come Feliz`, `Marcos Feliz` |
+| `APP_NAME`, `COACH_NAME` | Nombres que aparecen en las páginas públicas. | `Come Feliz`, `Marcos Feliz` |
 
 Modelos posibles para `CLAUDE_MODEL`:
 
@@ -207,17 +256,23 @@ Una foto reducida a 1024 px más las instrucciones son unos 2.000 tokens de entr
 suele estar entre 1.000 y 3.000 tokens de salida. Como estimación **aproximada**, con Opus 5.5 eso da
 unos 3 a 7 centavos de dólar por foto; con Sonnet 5.5, más o menos la mitad; con Haiku 4.5, bastante
 menos. Revisa el gasto real en Anthropic Console → **Usage**. Cambiar a un modelo más barato reduce el
-costo a cambio de algo de precisión: la decisión es tuya. El límite diario (`DAILY_PHOTO_LIMIT`)
-y el tope global (`GLOBAL_DAILY_PHOTO_LIMIT`) sirven para controlar el gasto: con 300 fotos al día
-como máximo, el peor caso con Opus 5.5 ronda los 10–20 dólares al día. El plan gratuito de
-Cloudflare suele bastar para empezar.
+costo a cambio de algo de precisión: la decisión es tuya. Los créditos, el tope anti-abuso por
+usuario (`DAILY_PHOTO_LIMIT`) y el tope global (`GLOBAL_DAILY_PHOTO_LIMIT`) controlan el gasto: con
+300 fotos al día como máximo, el peor caso con Opus 5.5 ronda los 10–20 dólares al día. El plan
+gratuito de Cloudflare suele bastar para empezar.
+
+> **Revisa los números del paquete de fotos.** Con la estimación de arriba, 100 fotos con Opus 5.5
+> cuestan unos 3–7 dólares de Anthropic, y de un paquete de US$3.99 te llegan unos 2.80–3.40 dólares
+> después de la comisión de Apple/Google (15–30 %). Cuando tengas datos reales de tokens (ver abajo),
+> comprueba el costo por foto; si no sale a cuenta, puedes bajar `CLAUDE_EFFORT` a `low`, cambiar a
+> `claude-sonnet-5-5`, dar menos fotos por paquete (`PACK_PHOTOS`) o subir el precio.
 
 Cómo se cuentan las fotos:
 
-- El cupo se reserva **antes** de llamar a Claude, así que ni muchas peticiones a la vez pueden pasarse
-  del límite.
-- Si Claude falla sin cobrar nada (error de Anthropic o de conexión), la foto se devuelve al cupo. Si
-  Claude respondió (aunque la respuesta no sirviera) o tardó más de 60 segundos, la foto cuenta,
+- El crédito y los cupos se reservan **antes** de llamar a Claude, así que ni muchas peticiones a la vez
+  pueden gastar más créditos de los que hay ni pasarse de los límites.
+- Si Claude falla sin cobrar nada (error de Anthropic o de conexión), el crédito y el cupo se devuelven.
+  Si Claude respondió (aunque la respuesta no sirviera) o tardó más de 60 segundos, la foto cuenta,
   porque Anthropic sí la cobra.
 - Cada usuario tiene además un máximo de intentos al día (3 × `DAILY_PHOTO_LIMIT`), para que un
   teléfono que reintenta en bucle no genere gasto sin fin.
@@ -241,25 +296,31 @@ la duración y el resultado (nunca la foto ni las claves), por ejemplo:
 - Los tokens de cada análisis también se guardan 2–3 días en la tabla `ai_requests`:
   `npx wrangler d1 execute come-feliz --remote --command "SELECT model, SUM(input_tokens), SUM(output_tokens), COUNT(*) FROM ai_requests WHERE status = 'done' GROUP BY model"`
 
-`max_tokens` (el máximo de tokens que Claude puede escribir por foto) está en 16000 por seguridad.
-Cuando tengas unos días de datos reales, mira el `output_tokens` más alto en los registros: solo
-entonces conviene bajarlo (dejando margen), porque si se queda corto la foto falla y cuenta igual.
+`max_tokens` (el máximo de tokens que Claude puede escribir por foto, contando lo que "piensa") está en
+**4096** (`MAX_OUTPUT_TOKENS` en `src/ai/analyze.ts`): limita el costo máximo de salida de una foto
+(con Opus 5.5, unos 8 centavos de dólar). La respuesta JSON cabe de sobra. Si en los registros ves
+a menudo `outcome: 'ai_error:max_tokens'` (la foto falla y el crédito se gasta), súbelo un poco o baja
+`CLAUDE_EFFORT` a `low`.
 
 ---
 
 ## Mantenimiento
 
 - **Ver errores en vivo**: `npx wrangler tail` (o en Cloudflare → Workers → come-feliz-server → Logs).
-- **Copia de seguridad de la base de datos** (códigos y clientes):
+- **Copia de seguridad de la base de datos** (sobre todo las bolsas de créditos `credit_pools`):
   `npx wrangler d1 export come-feliz --remote --output respaldo.sql`
 - Una tarea automática diaria borra los datos viejos: registros de análisis (2–3 días), intentos por IP
   (48–72 horas), caché de RevenueCat vencida y contadores de fotos (45 días).
 - **Al actualizar el servidor** (por ejemplo, tras cambios en `migrations/`), aplica primero las
   migraciones nuevas y luego publica:
   `npx wrangler d1 migrations apply come-feliz --remote` y `npx wrangler deploy`.
-- Para borrar los datos de un cliente que lo pida: en `/admin`, **revoca** su código y luego pulsa
-  **Eliminar** (el botón aparece en los códigos revocados o vencidos). Se borran su nombre, la nota,
-  los dispositivos, sus contadores y sus registros de análisis.
+- **No borres la tabla `credit_pools`**: guarda cuántos créditos se gastaron de cada compra; sin ella,
+  todos volverían a tener sus créditos completos.
+- Si alguien pide borrar sus datos del servidor, necesitas su identificador de compras de RevenueCat
+  (RevenueCat → Customers). Con él (`ID`) puedes borrar sus registros de análisis, contadores y caché:
+  `npx wrangler d1 execute come-feliz --remote --command "DELETE FROM ai_requests WHERE usage_key = 'rc:ID'; DELETE FROM usage WHERE usage_key IN ('rc:ID', 'attempts:rc:ID'); DELETE FROM entitlement_cache WHERE canonical_id = 'ID' OR app_user_id = 'ID'"`.
+  Las bolsas de créditos (`credit_pools`) no guardan el identificador de la persona (solo el número de
+  transacción de la tienda); no las borres o esa compra volvería a dar sus créditos.
 
 ---
 
@@ -274,8 +335,8 @@ npm run typecheck                       # comprobación de tipos
 npx wrangler deploy --dry-run --outdir /tmp/come-feliz-dry   # comprobar que empaqueta
 ```
 
-Las pruebas de `test/quota.test.ts`, `test/idempotency.test.ts`, `test/identity.test.ts` y
-`test/limiter.test.ts` ejecutan las rutas reales con el SQL real sobre SQLite (`node:sqlite`, ver
+Las pruebas de `test/quota.test.ts`, `test/credits.test.ts`, `test/idempotency.test.ts`,
+`test/identity.test.ts`, `test/legacy.test.ts` y `test/limiter.test.ts` ejecutan las rutas reales con el SQL real sobre SQLite (`node:sqlite`, ver
 `test/helpers/d1.ts`) y un transporte falso para Claude y RevenueCat: no llaman a ninguna API externa.
 
 Prueba manual con un Claude falso: pon `ANTHROPIC_BASE_URL=http://127.0.0.1:8788` en `.dev.vars` y
@@ -286,18 +347,18 @@ debe configurarse en producción.
 Estructura:
 
 - `src/index.ts` — rutas y manejo de errores.
-- `src/routes/` — `analyze-photo`, códigos de coach y API del panel.
+- `src/routes/` — `analyze-photo`, `credits`, y los códigos antiguos y el panel (desactivados).
 - `src/ai/` — llamada a Claude (SDK oficial `@anthropic-ai/sdk`), instrucciones y limpieza de la respuesta.
 - `src/lib/revenuecat.ts` — comprobación de compras en RevenueCat (fácil de ajustar).
+- `src/lib/credits.ts` — productos, bolsas de créditos por compra (`credit_pools`) y meses de Coach.
 - `src/lib/` — tokens firmados, códigos, fechas (hora de RD), límites.
-- `src/pages/` — panel `/admin` y páginas públicas.
+- `src/pages/` — páginas públicas y el panel `/admin` (desactivado).
 - `migrations/` — esquema de la base de datos D1.
 
 Detalles que completan `docs/API.md`:
 
-- `POST /admin/api/codes/:id/delete` borra un código con sus dispositivos y contadores (botón **Eliminar**).
 - Si RevenueCat no responde, `/v1/analyze-photo` devuelve `502 { "error": "entitlement_error" }`.
 - Cliente de Claude: timeout de 60 s y sin reintentos automáticos (un reintento oculto podría cobrarse dos veces).
-- Tras **Liberar dispositivos**, los tokens de esos teléfonos dejan de valer
-  (`/v1/code-status` → `{ "valid": false, "reason": "invalid" }`) y hay que volver a canjear el código.
-- La firma del token es HMAC-SHA256 sobre el segmento base64url del payload (estilo JWT).
+- Códigos antiguos (solo con `COACH_CODES_ENABLED = "true"`): tras **Liberar dispositivos**, los tokens
+  de esos teléfonos dejan de valer; la firma del token es HMAC-SHA256 sobre el segmento base64url del
+  payload (estilo JWT); `POST /admin/api/codes/:id/delete` borra un código con sus datos.

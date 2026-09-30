@@ -63,6 +63,13 @@ export function resolveEffort(value: string | undefined): Effort {
 }
 
 /**
+ * Output cap per photo (thinking + JSON). The JSON (≤ 15 items + short notes) is far smaller; the cap
+ * bounds the worst-case output cost of one photo. A response cut at this limit is an ai_error and,
+ * being billed, keeps its credit — watch `outcome: "ai_error:max_tokens"` in the logs.
+ */
+export const MAX_OUTPUT_TOKENS = 4096;
+
+/**
  * Models that accept server-side refusal fallbacks in the `"default"` form
  * (beta header server-side-fallback-2026-07-01). Other models get neither the beta nor `fallbacks`.
  */
@@ -85,7 +92,7 @@ export function buildRequest(
 ): BetaMessageCreateParamsNonStreaming {
   return {
     model,
-    max_tokens: 16000,
+    max_tokens: MAX_OUTPUT_TOKENS,
     ...(supportsFallbacks(model)
       ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }
       : {}),

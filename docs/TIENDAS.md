@@ -56,10 +56,11 @@ Tu diario se guarda solo en tu teléfono, sin crear cuentas. Haz un respaldo cua
 
 PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
 • Básico: sin anuncios, historial completo y estadísticas avanzadas.
-• Plus: todo lo de Básico + foto con IA.
+• Plus: todo lo de Básico + foto con IA, con 150 fotos incluidas.
 • Coach: todo lo de Plus + WhatsApp directo con Marcos Feliz para enviarle tu resumen.
+• ¿Necesitas más fotos? Paquetes de 100 fotos con IA, de pago único.
 
-¿Eres cliente de coaching online de Marcos Feliz? Activa tu plan con el código que te dio.
+¿Eres cliente de coaching online de Marcos Feliz? Canjea en la app el código de la tienda que te dio.
 
 Come Feliz no sustituye la orientación de un médico o nutricionista. Los valores nutricionales son aproximados.
 ```
@@ -110,10 +111,11 @@ Your diary is stored only on your phone, no account needed. Back it up anytime.
 
 ONE-TIME PLANS, NO SUBSCRIPTIONS
 • Basic: no ads, full history and advanced stats.
-• Plus: everything in Basic + AI photo.
+• Plus: everything in Basic + AI photo, with 150 photos included.
 • Coach: everything in Plus + direct WhatsApp with Marcos Feliz to send him your summary.
+• Need more photos? One-time packs of 100 AI photos.
 
-Are you one of Marcos Feliz's online coaching clients? Unlock your plan with the code he gave you.
+Are you one of Marcos Feliz's online coaching clients? Redeem the store code he gave you in the app.
 
 Come Feliz is not a substitute for advice from a doctor or dietitian. Nutrition values are approximate.
 ```
@@ -133,24 +135,30 @@ Apple limita el nombre a 30 caracteres y la descripción a 45.
 | `comefeliz_basic` | Plan Básico | Sin anuncios y todo tu historial | Basic Plan | No ads and your full history |
 | `comefeliz_plus` | Plan Plus | Básico + calorías desde una foto | Plus Plan | Basic + calories from a photo |
 | `comefeliz_coach` | Plan Coach | Plus + WhatsApp con Marcos Feliz | Coach Plan | Plus + WhatsApp with Marcos Feliz |
+| `comefeliz_fotos_100` | 100 fotos con IA | 100 fotos más para la foto con IA | 100 AI Photos | 100 more photos for AI photo |
+| `comefeliz_coach_1m` | Coach: 1 mes | 30 días de Coach y 60 fotos con IA | Coach: 1 Month | 30 days of Coach and 60 AI photos |
+
+Las descripciones de Plus y Coach también pueden decir «incluye 150 fotos con IA» si caben en el
+límite de la tienda.
 
 ## Notas para la revisión (App Store) y acceso a la app (Google)
 
-Antes de enviar, crea en `https://TU-SERVIDOR/admin` un código de **1 mes** con el nombre «Revisión
-Apple» (y otro «Revisión Google») y ponlo donde dice `MF-XXXX-XXXX`. Revisa antes la decisión
-pendiente sobre los códigos de coach en docs/AUDITORIA.md: el texto de abajo cambia según la opción
-que elijas.
+Las compras se pueden probar sin pagar (sandbox de Apple, *Prueba de licencias* de Google). Si
+quieres que prueben el canje de códigos, crea un código de oferta de `comefeliz_coach_1m` (Apple) o
+un código promocional (Google) y ponlo donde dice `CODE-HERE`; si no, borra esa línea.
 
 ```
 Come Feliz is a calorie and macro tracker. All diary data (food, weight, water, profile) is stored on the device; there are no user accounts.
 
-Premium plans are one-time, non-consumable in-app purchases: Basic, Plus and Coach. "Restore purchases" is on the Plans screen (Settings > See plans).
+In-app purchases:
+- Basic, Plus and Coach are one-time, non-consumable plans. Plus and Coach include 150 AI photo credits.
+- "100 AI Photos" is a consumable pack of AI photo credits, offered on the Plans screen and when the credits run out.
+- "Coach: 1 Month" gives 30 days of the Coach plan and 60 AI photo credits. Marcos Feliz, the fitness coach behind the app, gives official App Store offer codes / Google Play promo codes for it to clients of his online personal-training program (a real-time, person-to-person service paid outside the app). Codes are redeemed in the app: Plans screen > "Are you an online coaching client?" > "Redeem code". The Coach plan itself is always available for purchase in the app.
+"Restore purchases" is on the Plans screen (Settings > See plans). The app does not link to, or mention prices for, any payment method outside the app.
 
-The Coach plan can also be unlocked with a time-limited code. Marcos Feliz, the fitness coach behind the app, gives these codes to clients of his online personal-training program, a real-time person-to-person service that is paid outside the app. The same plan is always available for purchase in the app. The app does not link to, or mention prices for, any payment method outside the app.
+Offer code for review (optional): CODE-HERE
 
-Demo code (Plans screen > "Are you an online coaching client?"): MF-XXXX-XXXX
-
-The AI photo feature (Plus and Coach) asks for explicit permission before the first photo is sent. It then sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
+The AI photo feature asks for explicit permission before the first photo is sent. It then sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
 ```
 
 ## Privacidad
@@ -170,17 +178,19 @@ porque cambian con sus versiones. La responsabilidad de declararlas es del dueñ
 | Identificadores → ID del dispositivo | AdMob (solo plan gratis) | Publicidad de terceros | No | Sí, si acepta ATT |
 | Datos de uso → Datos de publicidad / Interacción | AdMob | Publicidad de terceros, analítica | No | Sí, si acepta ATT |
 | Diagnóstico → Fallos / Rendimiento | AdMob | Analítica | No | No |
-| Compras → Historial de compras | RevenueCat | Funcionalidad de la app | No | No |
+| Compras → Historial de compras | RevenueCat y nuestro servidor (para contar las fotos con IA) | Funcionalidad de la app | No | No |
 | Fotos o videos → Fotos | Nuestro servidor + Anthropic (foto con IA) | Funcionalidad de la app | No | No |
-| Identificadores → ID de usuario | Nuestro servidor (código de coach: ID aleatorio del teléfono) | Funcionalidad de la app | Sí (el coach lo asocia al nombre del cliente) | No |
+| Identificadores → ID de usuario | RevenueCat y nuestro servidor (ID anónimo de compras, para las fotos con IA) | Funcionalidad de la app | No | No |
 | Salud y forma física → Salud | El usuario lo envía por WhatsApp al coach, solo si lo decide | Funcionalidad de la app | Sí | No |
 
 ### Google Play: «Seguridad de los datos»
 
 - **¿Recoge o comparte datos?** Sí.
 - **¿Cifrado en tránsito?** Sí (todo va por HTTPS).
-- **¿Se pueden eliminar los datos?** Sí: los datos locales se borran al desinstalar; los del código
-  de coach, pidiéndolo por WhatsApp (el coach los borra en `/admin`).
+- **¿Se pueden eliminar los datos?** Sí: los datos locales se borran al desinstalar. Los registros del
+  servidor asociados al ID anónimo de compras (análisis, contadores y caché) se borran pidiéndolo por
+  WhatsApp. El registro de créditos por compra no contiene ese ID y se conserva para que restaurar
+  las compras no duplique los créditos (lo explica la política de privacidad).
 
 | Categoría → dato | Recogido / compartido | Opcional | Propósito |
 |---|---|---|---|
@@ -188,5 +198,5 @@ porque cambian con sus versiones. La responsabilidad de declararlas es del dueñ
 | Identificadores del dispositivo u otros | Recogido y compartido (AdMob, RevenueCat) | No | Publicidad, funcionalidad, analítica |
 | Actividad en la app → Interacciones | Compartido (AdMob) | No | Publicidad, analítica |
 | Información de la app y rendimiento → Registros de fallos, diagnóstico | Compartido (AdMob) | No | Analítica |
-| Información financiera → Historial de compras | Recogido (RevenueCat) | Sí | Funcionalidad de la app |
+| Información financiera → Historial de compras | Recogido (RevenueCat y nuestro servidor, para contar las fotos con IA) | Sí | Funcionalidad de la app |
 | Información de salud y forma física | Recogido solo si el usuario envía su resumen al coach | Sí | Funcionalidad de la app |

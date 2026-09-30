@@ -3,7 +3,7 @@
  * exact request we send and how responses and errors are handled.
  */
 import { describe, expect, it } from "vitest";
-import { AiError, analyzePhoto, buildRequest, CLAUDE_TIMEOUT_MS, testBaseUrl } from "../src/ai/analyze";
+import { AiError, analyzePhoto, buildRequest, CLAUDE_TIMEOUT_MS, MAX_OUTPUT_TOKENS, testBaseUrl } from "../src/ai/analyze";
 import type { Env } from "../src/env";
 import type { AnalyzeInput } from "../src/lib/validation";
 
@@ -77,7 +77,8 @@ describe("analyzePhoto (SDK with mocked transport)", () => {
     expect(req.headers.get("anthropic-beta")).toBe("server-side-fallback-2026-07-01");
     expect(req.headers.get("x-api-key")).toBe("sk-ant-test");
     expect(req.body.model).toBe("claude-opus-5-5");
-    expect(req.body.max_tokens).toBe(16000);
+    expect(req.body.max_tokens).toBe(4096);
+    expect(MAX_OUTPUT_TOKENS).toBe(4096);
     expect(req.body.fallbacks).toBe("default");
     expect(req.body.output_config.effort).toBe("medium");
     expect(req.body.output_config.format.type).toBe("json_schema");

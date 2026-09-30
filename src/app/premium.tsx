@@ -3,23 +3,27 @@ import { useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, ScrollView, Text, TextInput, View } from 'react-native';
+import { Alert, Platform, ScrollView, Text, View } from 'react-native';
 
-import { Body, Button, Card, Field, Small, Title } from '../components/ui';
+import { PhotoPackCard } from '../components/PhotoPackCard';
+import { Body, Button, Card, Small, Title } from '../components/ui';
 import { BRAND, LEGAL_URLS } from '../config';
 import { currentLocale } from '../i18n';
-import { ApiError, redeemCode } from '../lib/api';
 import { formatDateFull } from '../lib/format';
+import { refreshCredits } from '../lib/credits';
+import { useForeground } from '../lib/foreground';
 import {
   loadProducts,
   PAID_TIERS,
   purchase,
   purchasesAvailable,
+  redeemStoreCode,
+  refreshPurchases,
   restore,
   type PaidTier,
   type ProductMap,
 } from '../lib/purchases';
-import { tierRank } from '../lib/tiers';
+import { coachTimeActive, hasFeature, tierRank } from '../lib/tiers';
 import { useApp, useTier } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -30,17 +34,14 @@ export default function PremiumScreen() {
   const params = useLocalSearchParams<{ focus?: string }>();
   const tier = useTier();
   const purchasedTier = useApp((s) => s.purchasedTier);
-  const setPurchasedTier = useApp((s) => s.setPurchasedTier);
-  const setCoach = useApp((s) => s.setCoach);
-  const deviceId = useApp((s) => s.deviceId);
+  const coachUntil = useApp((s) => s.coachUntil);
   const [products, setProducts] = useState<ProductMap>({});
   const [buying, setBuying] = useState<PaidTier | null>(null);
   const [restoring, setRestoring] = useState(false);
-  const [code, setCode] = useState('');
   const [redeeming, setRedeeming] = useState(false);
-  const [codeError, setCodeError] = useState<string | null>(null);
+  /** coachUntil when the user went to redeem a code; undefined when not redeeming. */
+  const redeemFrom = useRef<string | null | undefined>(undefined);
   const scrollRef = useRef<ScrollView>(null);
-  const codeRef = useRef<TextInput>(null);
 
   const [productsState, setProductsState] = useState<'loading' | 'ready' | 'error' | 'unavailable'>('loading');
 
@@ -72,13 +73,23 @@ export default function PremiumScreen() {
 
   useEffect(() => {
     if (params.focus === 'code') {
-      const id = setTimeout(() => {
-        scrollRef.current?.scrollToEnd({ animated: true });
-        codeRef.current?.focus();
-      }, 400);
+      const id = setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 400);
       return () => clearTimeout(id);
     }
   }, [params.focus]);
+
+  // The redeemed Coach month arrives through RevenueCat's listener (iOS sheet) or when the
+  // app comes back from the Play Store (Android); either way coachUntil moves forward.
+  useEffect(() => {
+    if (redeemFrom.current === undefined || coachUntil === redeemFrom.current || !coachTimeActive(coachUntil)) return;
+    redeemFrom.current = undefined;
+    refreshCredits(true);
+    Alert.alert(t('premium.codeSuccess', { date: formatDateFull(new Date(coachUntil), locale) }));
+  }, [coachUntil, locale, t]);
+
+  useForeground(() => {
+    if (redeemFrom.current !== undefined) refreshPurchases();
+  });
 
   const buy = async (plan: PaidTier) => {
     const product = products[plan];
@@ -90,7 +101,7 @@ export default function PremiumScreen() {
     try {
       const result = await purchase(product);
       if (result.status === 'success') {
-        await setPurchasedTier(result.tier);
+        refreshCredits(true);
         Alert.alert(t('premium.thanks'));
       } else if (result.status === 'error') {
         Alert.alert(t('premium.purchaseError'), result.message);
@@ -108,8 +119,9 @@ export default function PremiumScreen() {
     setRestoring(true);
     try {
       const restored = await restore();
-      if (restored) await setPurchasedTier(restored);
-      Alert.alert(restored && restored !== 'free' ? t('premium.restored') : t('premium.nothingToRestore'));
+      refreshCredits(true);
+      const hasSomething = !!restored && (restored.tier !== 'free' || coachTimeActive(restored.coachUntil));
+      Alert.alert(hasSomething ? t('premium.restored') : t('premium.nothingToRestore'));
     } catch {
       Alert.alert(t('premium.purchaseError'));
     } finally {
@@ -117,28 +129,19 @@ export default function PremiumScreen() {
     }
   };
 
+  /** Official Apple offer code / Google Play promo code for Coach months. */
   const redeem = async () => {
-    const trimmed = code.trim();
-    if (!trimmed) return;
+    if (!purchasesAvailable()) {
+      Alert.alert(t('premium.unavailable'));
+      return;
+    }
     setRedeeming(true);
-    setCodeError(null);
+    redeemFrom.current = coachUntil;
     try {
-      const res = await redeemCode(trimmed, deviceId);
-      await setCoach({ token: res.token, expiresAt: res.expiresAt, clientName: res.clientName });
-      setCode('');
-      Alert.alert(t('premium.codeSuccess', { date: formatDateFull(new Date(res.expiresAt), locale) }));
-    } catch (e) {
-      const known = [
-        'invalid_code',
-        'expired',
-        'revoked',
-        'device_limit',
-        'too_many_attempts',
-        'network',
-        'not_configured',
-      ];
-      const key = e instanceof ApiError && known.includes(e.code) ? e.code : 'generic';
-      setCodeError(t(`premium.codeErrors.${key}`));
+      if (!(await redeemStoreCode())) redeemFrom.current = undefined;
+    } catch {
+      redeemFrom.current = undefined;
+      Alert.alert(t('premium.redeemError'));
     } finally {
       setRedeeming(false);
     }
@@ -225,29 +228,16 @@ export default function PremiumScreen() {
       <Small style={{ textAlign: 'center' }}>{t('premium.separateNote')}</Small>
       <Button title={t('premium.restore')} variant="ghost" icon="refresh" loading={restoring} onPress={doRestore} />
 
+      {hasFeature(tier, 'aiPhoto') && <PhotoPackCard />}
+
       <Card style={{ gap: spacing.md }}>
         <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('premium.codeTitle')}</Text>
         <Body muted>{t('premium.codeBody', { coach: BRAND.coachName })}</Body>
-        <Field
-          ref={codeRef}
-          value={code}
-          onChangeText={(v) => {
-            setCode(v.toUpperCase());
-            setCodeError(null);
-          }}
-          placeholder={t('premium.codePlaceholder')}
-          autoCapitalize="characters"
-          autoCorrect={false}
-          error={codeError}
-          onSubmitEditing={redeem}
-        />
-        <Button
-          title={t('premium.redeem')}
-          icon="key-outline"
-          onPress={redeem}
-          loading={redeeming}
-          disabled={!code.trim()}
-        />
+        {coachUntil && coachTimeActive(coachUntil) && (
+          <Small>{t('coach.codeActive', { date: formatDateFull(new Date(coachUntil), locale) })}</Small>
+        )}
+        <Button title={t('premium.redeem')} icon="key-outline" onPress={redeem} loading={redeeming} />
+        {Platform.OS === 'android' && <Small>{t('premium.redeemAndroidHint')}</Small>}
       </Card>
 
       <Small style={{ textAlign: 'center' }}>{t('premium.legal')}</Small>

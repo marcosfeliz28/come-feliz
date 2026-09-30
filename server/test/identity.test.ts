@@ -16,6 +16,7 @@ import {
   NOW,
   photoRequest,
   plusSubscriber,
+  seedRcUser,
   usageOf,
 } from "./helpers/setup";
 
@@ -31,9 +32,9 @@ const req = (headers: Record<string, string>) =>
     headers: { "CF-Connecting-IP": "198.51.100.20", ...headers },
   });
 
-describe("both identity headers", () => {
+describe("both identity headers (legacy coach codes enabled)", () => {
   it("valid coach token wins; RevenueCat is not called", async () => {
-    const { d1, env } = makeEnv();
+    const { d1, env } = makeEnv({ COACH_CODES_ENABLED: "true" });
     const token = await addCoach(d1);
     const rc = fakeRevenueCat({ user1: plusSubscriber("user1") });
     const id = await resolveIdentity(req({ "X-Coach-Token": token, "X-App-User-Id": "user1" }), env, NOW, { fetchImpl: rc.fetch });
@@ -42,7 +43,7 @@ describe("both identity headers", () => {
   });
 
   it("invalid/revoked coach token falls back to RevenueCat", async () => {
-    const { d1, env } = makeEnv();
+    const { d1, env } = makeEnv({ COACH_CODES_ENABLED: "true" });
     const token = await addCoach(d1);
     d1.execSql("UPDATE codes SET revoked = 1");
     const rc = fakeRevenueCat({ user1: plusSubscriber("user1") });
@@ -129,13 +130,17 @@ describe("RevenueCat cache", () => {
     expect(rc.calls).toHaveLength(2);
   });
 
-  it("never caches beyond the entitlement's expiry", () => {
+  it("never caches beyond the end of access (entitlement expiry or Coach months)", () => {
     const soon = new Date(NOW + 10 * 60_000).toISOString();
-    expect(cacheExpiry(parseSubscriber(plusSubscriber("u", soon), NOW), NOW)).toBe(Date.parse(soon));
-    expect(cacheExpiry(parseSubscriber(plusSubscriber("u", null), NOW), NOW)).toBe(NOW + POSITIVE_CACHE_MS);
+    expect(cacheExpiry(parseSubscriber(plusSubscriber("u", soon), NOW), null, NOW)).toBe(Date.parse(soon));
+    expect(cacheExpiry(parseSubscriber(plusSubscriber("u", null), NOW), null, NOW)).toBe(NOW + POSITIVE_CACHE_MS);
     const far = new Date(NOW + 30 * 86_400_000).toISOString();
-    expect(cacheExpiry(parseSubscriber(plusSubscriber("u", far), NOW), NOW)).toBe(NOW + POSITIVE_CACHE_MS);
-    expect(cacheExpiry(parseSubscriber({ subscriber: { entitlements: {} } }, NOW), NOW)).toBe(NOW + NEGATIVE_CACHE_MS);
+    expect(cacheExpiry(parseSubscriber(plusSubscriber("u", far), NOW), null, NOW)).toBe(NOW + POSITIVE_CACHE_MS);
+    const none = parseSubscriber({ subscriber: { entitlements: {} } }, NOW);
+    expect(cacheExpiry(none, null, NOW)).toBe(NOW + NEGATIVE_CACHE_MS);
+    // Coach months only: capped by their end.
+    expect(cacheExpiry(none, NOW + 20 * 60_000, NOW)).toBe(NOW + 20 * 60_000);
+    expect(cacheExpiry(none, NOW - 1, NOW)).toBe(NOW + NEGATIVE_CACHE_MS);
   });
 });
 
@@ -197,11 +202,11 @@ describe("order of work in analyze-photo", () => {
 
   it("stops reading a streamed body as soon as it exceeds the byte limit", async () => {
     const { d1, env } = makeEnv();
-    const token = await addCoach(d1);
+    const who = seedRcUser(d1);
     const { stream, state } = trackedBody(50_000_000);
     const request = new Request("https://worker.test/v1/analyze-photo", {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Coach-Token": token },
+      headers: { "Content-Type": "application/json", ...who },
       body: stream,
       duplex: "half",
     } as RequestInit);

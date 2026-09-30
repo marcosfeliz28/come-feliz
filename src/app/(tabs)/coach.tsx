@@ -11,7 +11,7 @@ import { currentLocale } from '../../i18n';
 import { lastNDays, todayKey } from '../../lib/dates';
 import { formatDateFull, formatDateShort, formatNumber } from '../../lib/format';
 import { buildSummary, whatsappUrl } from '../../lib/summary';
-import { coachAccessActive, hasFeature } from '../../lib/tiers';
+import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
 import { font, spacing, useColors } from '../../theme';
 
@@ -22,7 +22,7 @@ export default function CoachScreen() {
   const tier = useTier();
   const profile = useApp((s) => s.profile);
   const goals = useApp((s) => s.goals);
-  const coach = useApp((s) => s.coach);
+  const coachUntil = useApp((s) => s.coachUntil);
   const [busy, setBusy] = useState<'today' | 'week' | null>(null);
   const unlocked = hasFeature(tier, 'coachAccess');
   const name = profile?.name?.trim() || undefined;
@@ -83,8 +83,8 @@ export default function CoachScreen() {
 
       {unlocked ? (
         <>
-          {coachAccessActive(coach) && coach && (
-            <Small style={{ textAlign: 'center' }}>{t('coach.codeActive', { date: formatDateFull(new Date(coach.expiresAt), locale) })}</Small>
+          {coachUntil && coachTimeActive(coachUntil) && (
+            <Small style={{ textAlign: 'center' }}>{t('coach.codeActive', { date: formatDateFull(new Date(coachUntil), locale) })}</Small>
           )}
           <Button title={t('coach.chat')} icon="logo-whatsapp" onPress={() => openWhatsApp(greeting)} />
           <Button
@@ -102,6 +102,13 @@ export default function CoachScreen() {
             onPress={() => sendSummary('week')}
           />
           <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center' }}>{BRAND.whatsappDisplay}</Text>
+          <Button
+            title={t('coach.redeemNext')}
+            icon="key-outline"
+            variant="ghost"
+            small
+            onPress={() => router.push({ pathname: '/premium', params: { focus: 'code' } })}
+          />
         </>
       ) : (
         <>

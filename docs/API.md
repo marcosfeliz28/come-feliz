@@ -2,44 +2,120 @@
 
 Contrato entre la app (`src/lib/api.ts`) y el Worker (`server/`). Todas las respuestas son JSON
 (`Content-Type: application/json`) salvo las páginas HTML. Los errores siempre tienen la forma
-`{ "error": "<codigo>", "message": "<texto opcional>" }`.
+`{ "error": "<codigo>", "message": "<texto opcional>", ...campos extra }`.
 
 La app envía siempre la cabecera `X-App-Version: <versión>` (informativa).
 
-## Niveles (tiers)
+## Productos, niveles y créditos
 
-`free` < `basic` < `plus` < `coach`
+Niveles (tiers): `free` < `basic` < `plus` < `coach`.
 
-- La foto con IA requiere `plus` o `coach`.
-- Las compras se gestionan con RevenueCat. Entitlements en RevenueCat: `basic`, `plus`, `coach`.
-  El producto Plus da `basic` + `plus`; el producto Coach da `basic` + `plus` + `coach`.
-- Los códigos de coach dan el nivel `coach` hasta su fecha de vencimiento.
+Productos en RevenueCat (ids fijos):
+
+| Producto | Tipo en la tienda | Entitlements | Efecto |
+|---|---|---|---|
+| `comefeliz_basic` | No consumible | `basic` | nivel `basic` |
+| `comefeliz_plus` | No consumible | `basic`, `plus` | nivel `plus` + `PLUS_INCLUDED_PHOTOS` créditos |
+| `comefeliz_coach` | No consumible | `basic`, `plus`, `coach` | nivel `coach` + `PLUS_INCLUDED_PHOTOS` créditos |
+| `comefeliz_fotos_100` | Consumible (US$3.99) | ninguno | `PACK_PHOTOS` créditos por compra |
+| `comefeliz_coach_1m` | Apple: suscripción no renovable · Google: consumible | ninguno | `COACH_MONTH_DAYS` días de `coach` + `COACH_MONTH_PHOTOS` créditos por compra |
+
+`comefeliz_coach_1m` se obtiene normalmente con códigos oficiales (Apple *Offer Codes* / Google *Promo
+codes*) que regala el coach; se canjean en la tienda (o desde la app, que abre el canje de la tienda).
+
+Cálculo (fuente: RevenueCat REST v1 `GET /subscribers/{app_user_id}`):
+
+- Nivel por entitlements: `coach` > `plus` > `basic` > `free` (un entitlement está activo si su
+  `expires_date` es `null` o futuro, o si `grace_period_expires_date` es futuro).
+- Meses de Coach: compras de `comefeliz_coach_1m` en `subscriber.non_subscriptions`, ordenadas por
+  `purchase_date`; `hasta = max(hasta, purchase_date) + COACH_MONTH_DAYS días` (se acumulan).
+- **Nivel efectivo** = el mayor entre el nivel por entitlements y `coach` si `hasta` > ahora.
+- **Créditos por compra ("bolsas")**, no por usuario. Cada bolsa se identifica por la compra:
+  `pool_key = "<store>:<store_transaction_id>"` de la entrada de `subscriber.non_subscriptions`
+  (si falta `store_transaction_id`: `"rc:<id>"`). Bolsas actuales del usuario:
+  - una bolsa "incluida" de `PLUS_INCLUDED_PHOTOS`, identificada por la compra más antigua de
+    `comefeliz_plus` / `comefeliz_coach`, solo mientras el entitlement `plus` o `coach` esté activo
+    (una sola aunque tenga los dos productos; si el entitlement está activo sin compra listada, p. ej.
+    un acceso regalado desde RevenueCat, se usa `"entitlement:<original_app_user_id>"`);
+  - una bolsa de `PACK_PHOTOS` por cada compra de `comefeliz_fotos_100`;
+  - una bolsa de `COACH_MONTH_PHOTOS` por cada compra de `comefeliz_coach_1m`.
+- Se ignoran las compras con `refunded_at` no nulo (su bolsa deja de contar). Las compras de sandbox cuentan.
+- Los créditos de una bolsa (`granted`) se fijan al crearla; `used` cuenta los gastados. Como la bolsa
+  sigue a la compra, **restaurar compras en una instalación nueva o usar un alias no duplica créditos**:
+  el nuevo id ve las mismas bolsas con su `used`.
+- Saldo = suma sobre las bolsas actuales de `max(0, granted - used)`. Cada foto gasta 1 crédito de la
+  bolsa más antigua (`purchased_at`) que tenga saldo; si falla sin cobro, se devuelve a esa misma bolsa.
+- La caché guarda la lista de bolsas; una lectura nueva de RevenueCat añade bolsas nuevas y deja de
+  contar las reembolsadas.
+- **Foto con IA**: requiere nivel efectivo `plus` o `coach` **y** saldo > 0.
+
+Caché de RevenueCat (por `X-App-User-Id`): con nivel efectivo `plus`/`coach` vale hasta 1 hora y nunca
+más allá del fin de ese acceso (vencimiento del entitlement o fin de los meses de Coach); sin acceso,
+60 segundos. `refresh: true` en `/v1/credits` la salta.
 
 ## `GET /health`
 
 `200 { "ok": true }`
 
+## `POST /v1/credits`
+
+Nivel, créditos y meses de Coach del usuario. La app lo llama al abrirse y **justo después de una
+compra o de canjear un código** (con `refresh: true`).
+
+Cabeceras: `X-App-User-Id: <app user id de RevenueCat>` (obligatoria). `X-Coach-Token` no se usa aquí.
+
+Cuerpo (opcional, puede ir vacío): `{ "refresh": true }` — también vale `?refresh=1` o `?refresh=true`.
+`refresh` salta la caché de RevenueCat; como máximo 10 por `X-App-User-Id` y hora. Pasado ese límite la
+respuesta sale de la caché con `"refreshed": false` (no es un error).
+
+Respuesta `200`:
+
+```json
+{
+  "tier": "plus",
+  "credits": { "granted": 250, "used": 12, "remaining": 238 },
+  "coachUntil": "2026-11-19T00:00:00.000Z",
+  "refreshed": true
+}
+```
+
+- `tier`: nivel efectivo `free` | `basic` | `plus` | `coach`. Un usuario sin compras recibe `free` y
+  créditos `{0, 0, 0}`.
+- `credits`: sumas sobre las bolsas actuales del usuario (`granted`, `used`, `remaining`).
+- `coachUntil`: fin de los meses de Coach si todavía están vigentes; `null` si no hay o ya terminaron
+  (un Coach de compra única no tiene fecha: `tier: "coach"` y `coachUntil: null`).
+- `refreshed`: `true` si los datos se acaban de leer de RevenueCat, `false` si salieron de la caché.
+
+Errores:
+
+| Código HTTP | `error` | Cuándo |
+|---|---|---|
+| 400 | `bad_request` | Cuerpo que no es JSON válido |
+| 401 | `not_entitled` | Falta `X-App-User-Id` (o no es válido) |
+| 413 | `payload_too_large` | Cuerpo de más de 4 KiB |
+| 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (60 por hora; la caché no cuenta) |
+| 502 | `entitlement_error` | No se pudo consultar RevenueCat |
+| 503 | `not_configured` | Falta `REVENUECAT_SECRET_KEY` |
+
 ## `POST /v1/analyze-photo`
 
-Analiza la foto de un plato con Claude y devuelve los alimentos estimados.
+Analiza la foto de un plato con Claude y devuelve los alimentos estimados. Gasta **1 crédito**.
 
-Cabeceras de identidad (una o las dos):
+Cabeceras:
 
-- `X-App-User-Id: <app user id de RevenueCat>`: el Worker comprueba con la API REST de RevenueCat que
-  tenga activo el entitlement `plus` o `coach` (las compras de sandbox también cuentan).
-- `X-Coach-Token: <token>`: token devuelto por `/v1/redeem-code`; debe ser válido, no estar vencido y su
-  dispositivo debe seguir vinculado.
-- Si llegan las dos, gana un token de coach válido; si el token no vale, se comprueba RevenueCat.
-
-Cabecera `Idempotency-Key` (opcional, recomendada):
-
-- Un UUID nuevo por foto (formato aceptado: `^[A-Za-z0-9-]{8,64}$`; si no cumple → `400 bad_request`).
-  Al reintentar la **misma** foto (por ejemplo, tras un timeout de red) la app reenvía la **misma** clave.
-- La clave es por usuario. Si esa petición ya terminó bien, se devuelve la misma respuesta `200` sin
-  volver a llamar a Claude ni gastar cupo (`remainingToday` se recalcula con el contador actual).
-- Si la petición con esa clave todavía se está procesando (menos de 3 minutos) → `409 in_progress`.
-- Si falló, o lleva más de 3 minutos sin terminar, se vuelve a procesar.
-- Los registros se guardan 2–3 días. Sin la cabecera, cada petición es independiente.
+- `X-App-User-Id: <app user id de RevenueCat>` (obligatoria para la app actual).
+- `X-Coach-Token`: solo para los códigos antiguos; se **ignora** mientras `COACH_CODES_ENABLED` sea
+  `"false"` (valor por defecto). Si estuviera activo y el token fuera válido, ganaría sobre
+  `X-App-User-Id` y esa foto no gastaría créditos (`creditsRemaining: null`).
+- `Idempotency-Key` (opcional, recomendada): un UUID nuevo por foto (formato `^[A-Za-z0-9-]{8,64}$`;
+  si no cumple → `400 bad_request`). Al reintentar la **misma** foto la app reenvía la **misma** clave.
+  - La clave es por usuario. Si esa petición ya terminó bien, se devuelve la misma respuesta `200` sin
+    volver a llamar a Claude ni gastar crédito ni cupo (`remainingToday` y `creditsRemaining` se
+    recalculan con los valores actuales).
+  - Si todavía se está procesando (menos de 3 minutos) → `409 in_progress` (reintentar en unos
+    segundos con la misma clave).
+  - Si falló, o lleva más de 3 minutos sin terminar, se vuelve a procesar.
+  - Los registros se guardan 2–3 días. Sin la cabecera, cada petición es independiente.
 
 Cuerpo:
 
@@ -55,20 +131,22 @@ Cuerpo:
 
 Orden de comprobación: configuración (`503 not_configured`) → identidad, solo con las cabeceras y sin leer
 el cuerpo (`401` / `429 too_many_requests` / `502 entitlement_error`) → tamaño del cuerpo (`413`) →
-cuerpo e `Idempotency-Key` (`400`) → idempotencia (`200` repetido / `409`) → cupos (`429 daily_limit` /
-`503 service_busy`) → Claude.
+cuerpo e `Idempotency-Key` (`400`) → idempotencia (`200` repetido / `409`) → reservas atómicas
+**en este orden**: intentos → tope diario del usuario → tope global → 1 crédito (`429 daily_limit` /
+`503 service_busy` / `402 no_credits`; si una reserva falla se liberan las anteriores, salvo los
+intentos) → Claude.
 
-Cupos (se reservan de forma atómica **antes** de llamar a Claude):
-
-- Límite diario por usuario: `DAILY_PHOTO_LIMIT` (10). "Día" = fecha de República Dominicana (UTC-4).
-  El usuario es el código de coach, o el `original_app_user_id` de RevenueCat (los alias y las compras
-  restauradas comparten el mismo cupo).
+- Sin créditos: si el dato venía de la caché, el servidor vuelve a leer RevenueCat **una vez** (quizá
+  acaba de comprar un paquete; máximo 10 lecturas así por usuario y hora) antes de responder `402`.
+- Tope anti-abuso por usuario y día: `DAILY_PHOTO_LIMIT` (30). "Día" = fecha de República Dominicana (UTC-4).
 - Intentos por usuario y día (éxitos + fallos): 3 × `DAILY_PHOTO_LIMIT`. Al superarlo → `429 daily_limit`.
 - Tope global del servicio: `GLOBAL_DAILY_PHOTO_LIMIT` (300 fotos al día entre todos; `"0"` = sin tope).
-  Al agotarse → `503 service_busy`.
-- Devolución del cupo: solo si Claude falló sin producir nada facturable (error de la API de Anthropic:
-  429, 401, 403, 400, 5xx/529, o error de conexión). Si Claude respondió (rechazo, respuesta cortada o
-  ilegible) o se agotó el tiempo de espera (60 s), la foto cuenta. Los intentos nunca se devuelven.
+- Devolución (crédito y cupos): solo si Claude falló sin producir nada facturable (error de la API de
+  Anthropic: 429, 401, 403, 400, 5xx/529, o error de conexión). Si Claude respondió (resultado,
+  rechazo, respuesta cortada o ilegible) o se agotó el tiempo de espera (60 s), el crédito se gasta.
+  Los intentos nunca se devuelven.
+- La salida de Claude está limitada a 4096 tokens por foto (`max_tokens`, incluye el razonamiento); una
+  respuesta cortada por ese límite es `502 ai_error` y gasta el crédito.
 
 Respuesta `200`:
 
@@ -87,34 +165,41 @@ Respuesta `200`:
     }
   ],
   "notes": "Texto corto opcional con advertencias (por ejemplo, aceite no visible).",
-  "remainingToday": 7
+  "remainingToday": 27,
+  "creditsRemaining": 237
 }
 ```
 
 - `confidence`: `low` | `medium` | `high`.
 - Máximo 15 alimentos; se descartan los que no tienen nombre o tienen `grams` ≤ 0.
-- `items` puede venir vacío si no se detecta comida (con `notes` explicando).
+- `items` puede venir vacío si no se detecta comida (con `notes` explicando). Esa foto también gasta crédito.
+- `remainingToday`: fotos que quedan hoy bajo el tope anti-abuso.
+- `creditsRemaining`: créditos que quedan después de esta foto (`null` solo con un código antiguo).
 
 Errores:
 
 | Código HTTP | `error` | Cuándo |
 |---|---|---|
 | 400 | `bad_request` | Cuerpo inválido, tipo de imagen no permitido o `Idempotency-Key` mal formada |
-| 401 | `not_entitled` | Sin identidad válida o sin nivel Plus/Coach |
-| 409 | `in_progress` | Ya hay una petición en curso con la misma `Idempotency-Key` (reintentar en unos segundos con la misma clave) |
+| 401 | `not_entitled` | Sin identidad válida o sin nivel efectivo Plus/Coach |
+| 402 | `no_credits` | Sin créditos (`remaining: 0` en la respuesta); ofrecer un paquete |
+| 409 | `in_progress` | Ya hay una petición en curso con la misma `Idempotency-Key` |
 | 413 | `image_too_large` | Imagen o cuerpo demasiado grande |
-| 429 | `daily_limit` | Se alcanzó el límite diario de fotos o de intentos (`limit` en la respuesta) |
-| 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (60 por hora, sin contar la caché) |
+| 429 | `daily_limit` | Se alcanzó el tope anti-abuso diario o de intentos (`limit` en la respuesta) |
+| 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (60 por hora; la caché no cuenta) |
 | 502 | `ai_error` | Falló la llamada a Claude o su respuesta no se pudo leer |
 | 502 | `entitlement_error` | No se pudo consultar RevenueCat |
 | 503 | `not_configured` | Faltan secretos en el servidor |
 | 503 | `service_busy` | Se alcanzó el tope diario global de fotos del servicio (volver a intentar mañana) |
 
-Caché de RevenueCat (por `X-App-User-Id`): un resultado con acceso (`plus`/`coach`) vale hasta 1 hora y
-nunca más allá del vencimiento del entitlement; un resultado sin acceso vale 60 segundos. Así, una
-compra nueva se nota en menos de un minuto y una cancelación en menos de una hora.
+## Códigos antiguos `MF-XXXX-XXXX` y panel `/admin` (desactivados)
 
-## `POST /v1/redeem-code`
+Sustituidos por los códigos oficiales de Apple y Google para `comefeliz_coach_1m`. Con
+`COACH_CODES_ENABLED = "false"` (por defecto), `POST /v1/redeem-code`, `POST /v1/code-status`,
+`GET /admin` y todo `/admin/api/*` responden `404 { "error": "not_found" }` con cualquier método, y
+`X-Coach-Token` se ignora. La app ya no los usa. Se documentan por si se reactivan (`"true"`):
+
+### `POST /v1/redeem-code`
 
 Canjea un código de coach en un dispositivo.
 
@@ -132,7 +217,7 @@ Respuesta `200`:
 
 Errores: `400 bad_request`, `404 invalid_code`, `410 expired`, `403 revoked`, `409 device_limit`, `429 too_many_attempts`.
 
-## `POST /v1/code-status`
+### `POST /v1/code-status`
 
 La app lo llama al abrirse (si hay internet) para refrescar el vencimiento. Así el coach puede
 extender o revocar un código.
@@ -147,14 +232,14 @@ Respuesta `200`:
 Si el coach libera los dispositivos de un código, sus tokens dejan de valer (`invalid`) y el cliente
 tiene que volver a canjear el código.
 
-## Token de coach
+### Token de coach
 
 `base64url(JSON payload) + "." + base64url(HMAC-SHA256(base64url(payload), TOKEN_SECRET))`
 
 Payload: `{ "cid": "<id del código>", "did": "<deviceId>", "tier": "coach", "exp": <epoch ms> }`.
 La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de las respuestas.
 
-## Panel de administración (para Marcos)
+### Panel de administración (para Marcos)
 
 - `GET /admin`: página HTML en español (funciona en el móvil). Pide la contraseña de administrador
   (`ADMIN_PASSWORD`) y la guarda en `sessionStorage`.
@@ -170,6 +255,24 @@ La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de la
   `id, code, clientName, note, createdAt, expiresAt, expiresOn (dd/mm/aaaa), status, devices, maxDevices`.
 - Límite de fuerza bruta: 20 contraseñas incorrectas por IP y hora; después, `429 too_many_attempts` hasta la
   hora siguiente (incluso con la contraseña correcta). Las peticiones con la contraseña correcta no cuentan.
+
+## Variables de configuración (`server/wrangler.jsonc` → `vars`)
+
+| Variable | Por defecto | Uso |
+|---|---|---|
+| `CLAUDE_MODEL` | `claude-opus-5-5` | Modelo de Claude |
+| `CLAUDE_EFFORT` | `medium` | Esfuerzo del modelo (`low`/`medium`/`high`) |
+| `DAILY_PHOTO_LIMIT` | `30` | Tope anti-abuso de fotos por usuario y día |
+| `GLOBAL_DAILY_PHOTO_LIMIT` | `300` | Tope de fotos por día de todo el servicio (`0` = sin tope) |
+| `PLUS_INCLUDED_PHOTOS` | `150` | Créditos incluidos con un entitlement `plus` o `coach` |
+| `PACK_PHOTOS` | `100` | Créditos por compra de `comefeliz_fotos_100` |
+| `COACH_MONTH_PHOTOS` | `60` | Créditos por compra de `comefeliz_coach_1m` |
+| `COACH_MONTH_DAYS` | `30` | Días de `coach` por compra de `comefeliz_coach_1m` |
+| `COACH_CODES_ENABLED` | `false` | Reactiva los códigos antiguos y `/admin` |
+| `WHATSAPP_NUMBER`, `APP_NAME`, `COACH_NAME` | — | Textos de las páginas públicas |
+
+Secretos: `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY` (y `TOKEN_SECRET`, `ADMIN_PASSWORD` solo para
+los códigos antiguos).
 
 ## Páginas públicas (para las tiendas)
 

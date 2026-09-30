@@ -33,6 +33,13 @@ export const REVENUECAT = {
     plus: 'comefeliz_plus',
     coach: 'comefeliz_coach',
   },
+  /** Consumable: 100 AI photo credits. */
+  photoPack: 'comefeliz_fotos_100',
+  /**
+   * One month of Coach (Apple: non-renewing subscription; Google: consumable). Given to coaching
+   * clients with official Apple offer codes / Google Play promo codes. Not shown in the paywall.
+   */
+  coachMonth: 'comefeliz_coach_1m',
   /** Entitlement ids configured in RevenueCat. */
   entitlements: {
     basic: 'basic',

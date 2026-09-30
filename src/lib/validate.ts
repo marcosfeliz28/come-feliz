@@ -1,6 +1,5 @@
 import type { ReminderSettings, ReminderTime } from '../store/app';
 import { isValidDateKey } from './dates';
-import type { CoachAccess } from './tiers';
 import type { ActivityLevel, Goals, GoalType, Profile, Tier, UnitSystem } from './types';
 
 /*
@@ -79,14 +78,8 @@ export const sanitizeTier = (v: unknown): Tier => (oneOf(v, TIERS) ? v : 'free')
 export const sanitizeLanguage = (v: unknown): 'system' | 'es' | 'en' =>
   oneOf(v, ['system', 'es', 'en'] as const) ? v : 'system';
 
-export function sanitizeCoach(v: unknown): CoachAccess | null {
-  if (!isObj(v) || typeof v.token !== 'string' || typeof v.expiresAt !== 'string') return null;
-  if (!Number.isFinite(Date.parse(v.expiresAt))) return null;
-  return {
-    token: v.token,
-    expiresAt: v.expiresAt,
-    ...(typeof v.clientName === 'string' ? { clientName: v.clientName } : {}),
-  };
+export function sanitizeDateTime(v: unknown): string | null {
+  return typeof v === 'string' && Number.isFinite(Date.parse(v)) ? v : null;
 }
 
 /* ---------- backup rows ---------- */

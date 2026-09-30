@@ -16,7 +16,7 @@ export type AiItem = {
   confidence: 'low' | 'medium' | 'high';
 };
 
-export type AnalyzeResult = { items: AiItem[]; notes?: string; remainingToday?: number };
+export type AnalyzeResult = { items: AiItem[]; notes?: string; remainingToday?: number; creditsRemaining?: number };
 
 export class ApiError extends Error {
   constructor(
@@ -61,39 +61,30 @@ async function request<T>(path: string, body: unknown, headers: Record<string, s
   return data as T;
 }
 
-export type Identity = { coachToken?: string | null; appUserId?: string | null };
-
-function identityHeaders(identity: Identity): Record<string, string> {
-  const headers: Record<string, string> = {};
-  if (identity.coachToken) headers['X-Coach-Token'] = identity.coachToken;
-  if (identity.appUserId) headers['X-App-User-Id'] = identity.appUserId;
-  return headers;
-}
-
 /**
  * `idempotencyKey` identifies this photo: retrying with the same key never triggers a second
  * analysis (the server returns the stored result, or `in_progress` while it's still running).
+ * The caller is identified by its RevenueCat app user id; the server checks the purchases.
  */
-export function analyzePhoto(imageBase64: string, locale: Locale, idempotencyKey: string, identity: Identity): Promise<AnalyzeResult> {
+export function analyzePhoto(imageBase64: string, locale: Locale, idempotencyKey: string, appUserId: string | null): Promise<AnalyzeResult> {
   return request<AnalyzeResult>(
     '/v1/analyze-photo',
     { image: imageBase64, mediaType: 'image/jpeg', locale },
-    { ...identityHeaders(identity), 'Idempotency-Key': idempotencyKey },
+    { ...(appUserId ? { 'X-App-User-Id': appUserId } : {}), 'Idempotency-Key': idempotencyKey },
     // A bit longer than the server's own 60 s limit for Claude, so we get its answer instead of a timeout.
     75_000,
   );
 }
 
-export type RedeemResult = { token: string; tier: 'coach'; expiresAt: string; clientName?: string };
+export type CreditsResult = {
+  tier: 'free' | 'basic' | 'plus' | 'coach';
+  credits: { granted: number; used: number; remaining: number };
+  /** false when the server served cached purchases (refresh limit reached). */
+  refreshed?: boolean;
+  coachUntil: string | null;
+};
 
-export function redeemCode(code: string, deviceId: string): Promise<RedeemResult> {
-  return request<RedeemResult>('/v1/redeem-code', { code, deviceId });
-}
-
-export type CodeStatus =
-  | { valid: true; token: string; tier: 'coach'; expiresAt: string }
-  | { valid: false; reason: 'expired' | 'revoked' | 'invalid' };
-
-export function codeStatus(token: string): Promise<CodeStatus> {
-  return request<CodeStatus>('/v1/code-status', { token }, {}, 15_000);
+/** AI photo credits for this user. `refresh` makes the server re-read purchases from RevenueCat. */
+export function getCredits(appUserId: string, refresh = false): Promise<CreditsResult> {
+  return request<CreditsResult>('/v1/credits', refresh ? { refresh: true } : {}, { 'X-App-User-Id': appUserId }, 15_000);
 }

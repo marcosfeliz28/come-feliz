@@ -1,0 +1,74 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useCallback, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, Text, View } from 'react-native';
+import type { PurchasesStoreProduct } from 'react-native-purchases';
+
+import { refreshCredits } from '../lib/credits';
+import { loadProducts, purchase, purchasesAvailable } from '../lib/purchases';
+import { font, spacing, useColors } from '../theme';
+import { Body, Button, Card, Small } from './ui';
+
+/** Offers the 100 AI photo pack (consumable). Shown when credits run out and on the Plans screen. */
+export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const [product, setProduct] = useState<PurchasesStoreProduct | null>(null);
+  const [state, setState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
+  const [buying, setBuying] = useState(false);
+
+  const showProduct = useCallback((request: ReturnType<typeof loadProducts>) => {
+    request
+      .then((map) => {
+        setProduct(map.photoPack ?? null);
+        setState(map.photoPack ? 'ready' : 'unavailable');
+      })
+      .catch(() => setState('unavailable'));
+  }, []);
+
+  useEffect(() => {
+    showProduct(loadProducts());
+  }, [showProduct]);
+
+  const buy = async () => {
+    if (!product || !purchasesAvailable()) {
+      Alert.alert(t('premium.unavailable'));
+      return;
+    }
+    setBuying(true);
+    try {
+      const result = await purchase(product);
+      if (result.status === 'success') {
+        await refreshCredits(true);
+        Alert.alert(t('credits.packThanks'));
+      } else if (result.status === 'error') {
+        Alert.alert(t('premium.purchaseError'), result.message);
+      }
+    } finally {
+      setBuying(false);
+    }
+  };
+
+  return (
+    <Card style={{ gap: spacing.md, borderColor: emphasis ? c.primary : c.border, borderWidth: emphasis ? 2 : undefined }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+        <Ionicons name="images" size={28} color={c.primary} />
+        <View style={{ flex: 1 }}>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{t('credits.packTitle')}</Text>
+          <Small>{t('credits.packBody')}</Small>
+        </View>
+      </View>
+      {state === 'unavailable' ? (
+        <Body muted>{t('premium.unavailable')}</Body>
+      ) : (
+        <Button
+          title={product ? t('credits.packBuy', { price: product.priceString }) : t('premium.priceLoading')}
+          icon="cart-outline"
+          loading={buying || state === 'loading'}
+          disabled={!product}
+          onPress={buy}
+        />
+      )}
+    </Card>
+  );
+}

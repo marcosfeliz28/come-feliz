@@ -1,12 +1,11 @@
-import { randomUUID } from 'expo-crypto';
 import { create } from 'zustand';
 
 import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { calculateGoals } from '../lib/nutrition';
-import { resolveTier, type CoachAccess } from '../lib/tiers';
+import { resolveTier } from '../lib/tiers';
 import type { Goals, Profile, Tier } from '../lib/types';
-import { sanitizeCoach, sanitizeGoals, sanitizeLanguage, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../lib/validate';
+import { sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../lib/validate';
 
 export type ReminderTime = { enabled: boolean; hour: number; minute: number };
 
@@ -30,10 +29,12 @@ type AppState = {
   goals: Goals | null;
   language: LanguageSetting;
   reminders: ReminderSettings;
-  /** Highest tier bought through the stores (cached for offline starts). */
+  /** Highest one-time plan bought through the stores (cached for offline starts). */
   purchasedTier: Tier;
-  coach: CoachAccess | null;
-  deviceId: string;
+  /** End of the Coach months redeemed with official store codes (cached for offline starts). */
+  coachUntil: string | null;
+  /** AI photo credits as last reported by the server (null = unknown). */
+  credits: { granted: number; used: number; remaining: number } | null;
   /** Increments whenever diary data changes so screens can reload. */
   dataVersion: number;
 
@@ -42,10 +43,10 @@ type AppState = {
   saveGoals: (goals: Goals) => Promise<void>;
   setLanguage: (language: LanguageSetting) => Promise<void>;
   setReminders: (reminders: ReminderSettings) => Promise<void>;
-  setPurchasedTier: (tier: Tier) => Promise<void>;
-  setCoach: (coach: CoachAccess | null) => Promise<void>;
+  setPurchaseState: (state: { tier: Tier; coachUntil: string | null }) => Promise<void>;
+  setCredits: (credits: AppState['credits']) => void;
   touchData: () => void;
-  /** Time used to decide whether a coach code is still active. */
+  /** Time used to decide whether Coach months are still active. */
   clock: number;
   tick: () => void;
 };
@@ -57,29 +58,23 @@ export const useApp = create<AppState>((set, get) => ({
   language: 'system',
   reminders: DEFAULT_REMINDERS,
   purchasedTier: 'free',
-  coach: null,
-  deviceId: '',
+  coachUntil: null,
+  credits: null,
   dataVersion: 0,
   clock: Date.now(),
 
   load: async () => {
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoach, storedDeviceId] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
       kvGet<unknown>('reminders'),
       kvGet<unknown>('purchasedTier'),
-      kvGet<unknown>('coachAccess'),
-      kvGet<unknown>('deviceId'),
+      kvGet<unknown>('coachUntil'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
     const goals = sanitizeGoals(rawGoals);
-    let deviceId = typeof storedDeviceId === 'string' && storedDeviceId.length >= 8 ? storedDeviceId : '';
-    if (!deviceId) {
-      deviceId = randomUUID();
-      await kvSet('deviceId', deviceId);
-    }
     const lang = sanitizeLanguage(rawLanguage);
     applyLanguage(lang);
     set({
@@ -89,8 +84,7 @@ export const useApp = create<AppState>((set, get) => ({
       language: lang,
       reminders: sanitizeReminders(rawReminders, DEFAULT_REMINDERS),
       purchasedTier: sanitizeTier(rawTier),
-      coach: sanitizeCoach(rawCoach),
-      deviceId,
+      coachUntil: sanitizeDateTime(rawCoachUntil),
     });
   },
 
@@ -118,16 +112,14 @@ export const useApp = create<AppState>((set, get) => ({
     set({ reminders });
   },
 
-  setPurchasedTier: async (tier) => {
-    if (tier === get().purchasedTier) return;
-    await kvSet('purchasedTier', tier);
-    set({ purchasedTier: tier });
+  setPurchaseState: async ({ tier, coachUntil }) => {
+    const current = get();
+    if (tier === current.purchasedTier && coachUntil === current.coachUntil) return;
+    await kvSetMany({ purchasedTier: tier, coachUntil });
+    set({ purchasedTier: tier, coachUntil, clock: Date.now() });
   },
 
-  setCoach: async (coach) => {
-    await kvSet('coachAccess', coach);
-    set({ coach });
-  },
+  setCredits: (credits) => set({ credits }),
 
   touchData: () => set((s) => ({ dataVersion: s.dataVersion + 1 })),
 
@@ -135,12 +127,12 @@ export const useApp = create<AppState>((set, get) => ({
 }));
 
 /**
- * The user's effective plan (purchases + coach code). Re-evaluated whenever `clock` ticks
- * (on returning to the app and when a coach code expires), not only on data changes.
+ * The user's effective plan (one-time purchases + Coach months). Re-evaluated whenever `clock`
+ * ticks (on returning to the app and when Coach months run out), not only on data changes.
  */
 export function useTier(): Tier {
   const purchasedTier = useApp((s) => s.purchasedTier);
-  const coach = useApp((s) => s.coach);
+  const coachUntil = useApp((s) => s.coachUntil);
   const clock = useApp((s) => s.clock);
-  return resolveTier(purchasedTier, coach, new Date(clock));
+  return resolveTier(purchasedTier, coachUntil, new Date(clock));
 }

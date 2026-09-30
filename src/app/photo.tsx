@@ -2,12 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { randomUUID } from 'expo-crypto';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Image, Platform, Pressable, Text, View } from 'react-native';
 
 import { LockedCard } from '../components/LockedCard';
+import { PhotoPackCard } from '../components/PhotoPackCard';
 import { Badge, Body, Button, Card, Field, Screen, Segmented, Small, Title } from '../components/ui';
 import { addEntries, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -15,8 +16,8 @@ import { analyzePhoto, ApiError, type AiItem } from '../lib/api';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
-import { getAppUserId } from '../lib/purchases';
-import { refreshCoachAccess } from '../lib/coach';
+import { getAppUserId, refreshPurchases } from '../lib/purchases';
+import { refreshCredits } from '../lib/credits';
 import { hasFeature } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
@@ -50,12 +51,19 @@ export default function PhotoScreen() {
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
-  const coach = useApp((s) => s.coach);
+  const credits = useApp((s) => s.credits);
+  const setCredits = useApp((s) => s.setCredits);
   const touchData = useApp((s) => s.touchData);
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [saving, setSaving] = useState(false);
+
+  useFocusEffect(
+    useCallback(() => {
+      refreshCredits();
+    }, []),
+  );
 
   if (!hasFeature(tier, 'aiPhoto')) {
     return (
@@ -77,6 +85,7 @@ export default function PhotoScreen() {
         'service_busy',
         'too_many_requests',
         'entitlement_error',
+        'no_credits',
       ];
       if (known.includes(e.code)) return t(`photo.errors.${e.code}`);
     }
@@ -108,11 +117,11 @@ export default function PhotoScreen() {
   const send = async (pending: Pending) => {
     setPhase({ kind: 'analyzing', uri: pending.uri });
     try {
-      // Send every identity we have: the server falls back to the purchase if the coach code no longer works.
-      const res = await analyzePhoto(pending.base64, locale, pending.key, {
-        coachToken: coach?.token,
-        appUserId: await getAppUserId(),
-      });
+      const res = await analyzePhoto(pending.base64, locale, pending.key, await getAppUserId());
+      if (typeof res.creditsRemaining === 'number') {
+        const granted = credits?.granted ?? res.creditsRemaining;
+        setCredits({ granted, used: Math.max(0, granted - res.creditsRemaining), remaining: res.creditsRemaining });
+      }
       setPhase({
         kind: 'results',
         uri: pending.uri,
@@ -121,7 +130,10 @@ export default function PhotoScreen() {
         rows: res.items.map((i) => ({ ...i, selected: true, gramsText: String(Math.round(i.grams)) })),
       });
     } catch (e) {
-      if (e instanceof ApiError && e.code === 'not_entitled') refreshCoachAccess(true);
+      if (e instanceof ApiError && (e.code === 'not_entitled' || e.code === 'no_credits')) {
+        // Purchases may have changed (refund, new pack, Coach months ended): re-read them.
+        refreshPurchases().then(() => refreshCredits(true));
+      }
       const retryable =
         e instanceof ApiError &&
         ['network', 'in_progress', 'ai_error', 'service_busy', 'entitlement_error'].includes(e.code);
@@ -210,10 +222,14 @@ export default function PhotoScreen() {
   };
 
   const selectedCount = phase.kind === 'results' ? phase.rows.filter((r) => r.selected).length : 0;
+  const outOfCredits = credits?.remaining === 0;
   const invalidRows = phase.kind === 'results' && phase.rows.some((r) => r.selected && typedGrams(r) === null);
 
   return (
     <Screen>
+      {credits && <Small style={{ textAlign: 'center' }}>{t('credits.remaining', { count: credits.remaining })}</Small>}
+      {outOfCredits && <PhotoPackCard emphasis />}
+
       {phase.kind === 'idle' && (
         <Card style={{ alignItems: 'center', gap: spacing.lg }}>
           <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.lg }}>
@@ -337,12 +353,14 @@ export default function PhotoScreen() {
             icon="camera"
             variant={phase.kind === 'results' ? 'secondary' : 'primary'}
             onPress={() => pick('camera')}
+            disabled={outOfCredits}
           />
           <Button
             title={t('photo.pickPhoto')}
             icon="images-outline"
             variant="secondary"
             onPress={() => pick('library')}
+            disabled={outOfCredits}
           />
         </View>
       )}

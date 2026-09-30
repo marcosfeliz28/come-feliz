@@ -7,7 +7,7 @@ import { entryToItem, recipeToItem } from '../foods';
 import { nutrientsForGrams } from '../nutrition';
 import { mapOffProduct } from '../openfoodfacts';
 import type { LogEntry } from '../types';
-import { MIN_AGE, sanitizeCoach, sanitizeGoals, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../validate';
+import { MIN_AGE, sanitizeDateTime, sanitizeGoals, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../validate';
 
 const NOW = new Date(2026, 8, 30);
 
@@ -32,7 +32,9 @@ describe('stored settings are validated at runtime', () => {
     expect(r.lunch).toEqual({ enabled: true, hour: DEFAULT_REMINDERS.lunch.hour, minute: 0 });
     expect(r.water.enabled).toBe(false);
     expect(sanitizeTier('platinum')).toBe('free');
-    expect(sanitizeCoach({ token: 't', expiresAt: 'not a date' })).toBeNull();
+    expect(sanitizeDateTime('not a date')).toBeNull();
+    expect(sanitizeDateTime(123)).toBeNull();
+    expect(sanitizeDateTime('2026-10-30T12:00:00.000Z')).toBe('2026-10-30T12:00:00.000Z');
   });
 });
 

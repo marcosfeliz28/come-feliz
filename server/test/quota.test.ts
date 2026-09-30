@@ -5,7 +5,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { handleAnalyzePhoto } from "../src/routes/analyze";
 import {
-  addCoach,
+  seedRcUser,
   claudeMessage,
   fakeClaude,
   makeEnv,
@@ -36,29 +36,29 @@ async function statuses(responses: Response[]): Promise<Record<string, number>> 
 describe("atomic daily quota", () => {
   it("at 9/10, 20 concurrent requests → exactly 1 reaches the AI layer", async () => {
     const { d1, env } = makeEnv();
-    const token = await addCoach(d1);
-    d1.execSql("INSERT INTO usage (usage_key, day, count) VALUES ('code:code-1', ?, 9)", TODAY);
+    const who = seedRcUser(d1);
+    d1.execSql("INSERT INTO usage (usage_key, day, count) VALUES ('rc:user-1', ?, 9)", TODAY);
     const claude = fakeClaude({ delayMs: 30 });
 
     const responses = await Promise.all(
       Array.from({ length: 20 }, () =>
-        handleAnalyzePhoto(photoRequest({ "X-Coach-Token": token }), env, { ai: { fetch: claude.fetch }, now }),
+        handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, now }),
       ),
     );
 
     expect(claude.calls.n).toBe(1);
     expect(await statuses(responses)).toEqual({ "200": 1, "429 daily_limit": 19 });
-    expect(usageOf(d1, "code:code-1")).toBe(10);
+    expect(usageOf(d1, "rc:user-1")).toBe(10);
     expect(usageOf(d1, "global")).toBe(1);
   });
 
   it("from 0/10, 25 concurrent requests → exactly 10 AI calls and remainingToday counts down", async () => {
     const { d1, env } = makeEnv();
-    const token = await addCoach(d1);
+    const who = seedRcUser(d1);
     const claude = fakeClaude({ delayMs: 10 });
     const responses = await Promise.all(
       Array.from({ length: 25 }, () =>
-        handleAnalyzePhoto(photoRequest({ "X-Coach-Token": token }), env, { ai: { fetch: claude.fetch }, now }),
+        handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, now }),
       ),
     );
     expect(claude.calls.n).toBe(10);
@@ -66,14 +66,14 @@ describe("atomic daily quota", () => {
     expect(ok).toHaveLength(10);
     const remaining = await Promise.all(ok.map(async (r) => ((await r.json()) as { remainingToday: number }).remainingToday));
     expect(remaining.sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
-    expect(usageOf(d1, "code:code-1")).toBe(10);
+    expect(usageOf(d1, "rc:user-1")).toBe(10);
   });
 
   it("the 429 carries the limit", async () => {
     const { d1, env } = makeEnv({ DAILY_PHOTO_LIMIT: "2" });
-    const token = await addCoach(d1);
-    d1.execSql("INSERT INTO usage (usage_key, day, count) VALUES ('code:code-1', ?, 2)", TODAY);
-    const res = await handleAnalyzePhoto(photoRequest({ "X-Coach-Token": token }), env, { ai: { fetch: fakeClaude().fetch }, now });
+    const who = seedRcUser(d1);
+    d1.execSql("INSERT INTO usage (usage_key, day, count) VALUES ('rc:user-1', ?, 2)", TODAY);
+    const res = await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: fakeClaude().fetch }, now });
     expect(res.status).toBe(429);
     expect(await res.json()).toMatchObject({ error: "daily_limit", limit: 2 });
   });
@@ -83,24 +83,22 @@ describe("global daily cap", () => {
   it("when exhausted → 503 service_busy and the user's reservation is released", async () => {
     const { d1, env } = makeEnv({ GLOBAL_DAILY_PHOTO_LIMIT: "300" });
     d1.execSql("INSERT INTO usage (usage_key, day, count) VALUES ('global', ?, 299)", TODAY);
-    const tokens = await Promise.all(
-      Array.from({ length: 5 }, (_, i) => addCoach(d1, { id: `code-${i}`, deviceId: `device-000${i}` })),
-    );
+    const users = Array.from({ length: 5 }, (_, i) => seedRcUser(d1, { id: `user-${i}` }));
     const claude = fakeClaude({ delayMs: 30 });
     const responses = await Promise.all(
-      tokens.map((t) => handleAnalyzePhoto(photoRequest({ "X-Coach-Token": t }), env, { ai: { fetch: claude.fetch }, now })),
+      users.map((u) => handleAnalyzePhoto(photoRequest(u), env, { ai: { fetch: claude.fetch }, now })),
     );
     expect(claude.calls.n).toBe(1);
     expect(await statuses(responses)).toEqual({ "200": 1, "503 service_busy": 4 });
     expect(usageOf(d1, "global")).toBe(300);
-    const perUser = tokens.map((_, i) => usageOf(d1, `code:code-${i}`));
+    const perUser = users.map((_, i) => usageOf(d1, `rc:user-${i}`));
     expect(perUser.reduce((a, b) => a + b, 0)).toBe(1); // losers were refunded
   });
 
   it('"0" means unlimited (no global counter)', async () => {
     const { d1, env } = makeEnv({ GLOBAL_DAILY_PHOTO_LIMIT: "0" });
-    const token = await addCoach(d1);
-    const res = await handleAnalyzePhoto(photoRequest({ "X-Coach-Token": token }), env, { ai: { fetch: fakeClaude().fetch }, now });
+    const who = seedRcUser(d1);
+    const res = await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: fakeClaude().fetch }, now });
     expect(res.status).toBe(200);
     expect(usageOf(d1, "global")).toBe(0);
   });
@@ -109,16 +107,16 @@ describe("global daily cap", () => {
 describe("refund policy", () => {
   async function runOnce(claude: ReturnType<typeof fakeClaude>) {
     const { d1, env } = makeEnv();
-    const token = await addCoach(d1);
-    d1.execSql("INSERT INTO usage (usage_key, day, count) VALUES ('code:code-1', ?, 4)", TODAY);
+    const who = seedRcUser(d1);
+    d1.execSql("INSERT INTO usage (usage_key, day, count) VALUES ('rc:user-1', ?, 4)", TODAY);
     d1.execSql("INSERT INTO usage (usage_key, day, count) VALUES ('global', ?, 40)", TODAY);
-    const res = await handleAnalyzePhoto(photoRequest({ "X-Coach-Token": token }), env, { ai: { fetch: claude.fetch }, now });
+    const res = await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, now });
     return {
       status: res.status,
       body: (await res.json()) as Record<string, unknown>,
-      user: usageOf(d1, "code:code-1"),
+      user: usageOf(d1, "rc:user-1"),
       global: usageOf(d1, "global"),
-      attempts: usageOf(d1, "attempts:code:code-1"),
+      attempts: usageOf(d1, "attempts:rc:user-1"),
     };
   }
 
@@ -166,17 +164,17 @@ describe("refund policy", () => {
 describe("attempts cap", () => {
   it("bounds failure loops at 3 × the daily limit", async () => {
     const { d1, env } = makeEnv({ DAILY_PHOTO_LIMIT: "2" });
-    const token = await addCoach(d1);
+    const who = seedRcUser(d1);
     const claude = fakeClaude({ delayMs: 0, status: 529, payload: { type: "error", error: { type: "overloaded_error", message: "x" } } });
     const results: number[] = [];
     for (let i = 0; i < 8; i++) {
-      const res = await handleAnalyzePhoto(photoRequest({ "X-Coach-Token": token }), env, { ai: { fetch: claude.fetch }, now });
+      const res = await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, now });
       results.push(res.status);
     }
     expect(results).toEqual([502, 502, 502, 502, 502, 502, 429, 429]);
     expect(claude.calls.n).toBe(6);
-    expect(usageOf(d1, "code:code-1")).toBe(0); // every failure was refunded
-    expect(usageOf(d1, "attempts:code:code-1")).toBe(6);
+    expect(usageOf(d1, "rc:user-1")).toBe(0); // every failure was refunded
+    expect(usageOf(d1, "attempts:rc:user-1")).toBe(6);
   });
 });
 
@@ -184,9 +182,9 @@ describe("telemetry", () => {
   it("logs one structured line with tokens, model and duration, and stores tokens", async () => {
     const log = vi.spyOn(console, "log").mockImplementation(() => undefined);
     const { d1, env } = makeEnv();
-    const token = await addCoach(d1);
+    const who = seedRcUser(d1);
     const res = await handleAnalyzePhoto(
-      photoRequest({ "X-Coach-Token": token, "Idempotency-Key": "abcdef12-3456" }),
+      photoRequest({ ...who, "Idempotency-Key": "abcdef12-3456" }),
       env,
       { ai: { fetch: fakeClaude().fetch }, now },
     );
@@ -197,7 +195,8 @@ describe("telemetry", () => {
       event: "analyze_photo",
       outcome: "ok",
       status: 200,
-      identity: "coach",
+      identity: "revenuecat",
+      credits_remaining: 999,
       model: "claude-opus-5-5",
       input_tokens: 1800,
       output_tokens: 950,

@@ -7,6 +7,12 @@ export interface Env {
   CLAUDE_EFFORT?: string;
   DAILY_PHOTO_LIMIT?: string;
   GLOBAL_DAILY_PHOTO_LIMIT?: string;
+  PLUS_INCLUDED_PHOTOS?: string;
+  PACK_PHOTOS?: string;
+  COACH_MONTH_PHOTOS?: string;
+  COACH_MONTH_DAYS?: string;
+  /** "true" re-enables the legacy MF-XXXX coach codes and the /admin panel. Default "false". */
+  COACH_CODES_ENABLED?: string;
   WHATSAPP_NUMBER?: string;
   APP_NAME?: string;
   COACH_NAME?: string;
@@ -25,7 +31,8 @@ export interface Env {
 }
 
 export const DEFAULT_MODEL = "claude-opus-5-5";
-export const DEFAULT_DAILY_LIMIT = 10;
+/** Per-user daily anti-abuse cap (photos are paid with credits). */
+export const DEFAULT_DAILY_LIMIT = 30;
 export const DEFAULT_GLOBAL_DAILY_LIMIT = 300;
 
 export function appName(env: Env): string {
@@ -44,6 +51,39 @@ export function whatsappNumber(env: Env): string {
 export function dailyPhotoLimit(env: Env): number {
   const n = Number.parseInt(env.DAILY_PHOTO_LIMIT ?? "", 10);
   return Number.isFinite(n) && n > 0 ? n : DEFAULT_DAILY_LIMIT;
+}
+
+/** Non-negative integer var with a default for missing/invalid values. */
+function intVar(value: string | undefined, fallback: number): number {
+  const raw = (value ?? "").trim();
+  if (raw === "") return fallback;
+  const n = Number(raw);
+  return Number.isInteger(n) && n >= 0 ? n : fallback;
+}
+
+export interface CreditConfig {
+  /** Credits included with an active plus or coach entitlement. */
+  plusIncludedPhotos: number;
+  /** Credits per comefeliz_fotos_100 purchase. */
+  packPhotos: number;
+  /** Credits per comefeliz_coach_1m purchase. */
+  coachMonthPhotos: number;
+  /** Days of Coach access per comefeliz_coach_1m purchase. */
+  coachMonthDays: number;
+}
+
+export function creditConfig(env: Env): CreditConfig {
+  return {
+    plusIncludedPhotos: intVar(env.PLUS_INCLUDED_PHOTOS, 150),
+    packPhotos: intVar(env.PACK_PHOTOS, 100),
+    coachMonthPhotos: intVar(env.COACH_MONTH_PHOTOS, 60),
+    coachMonthDays: intVar(env.COACH_MONTH_DAYS, 30),
+  };
+}
+
+/** Legacy MF-XXXX coach codes, /v1/redeem-code, /v1/code-status and /admin. Off unless "true". */
+export function coachCodesEnabled(env: Env): boolean {
+  return ["true", "1", "yes"].includes((env.COACH_CODES_ENABLED ?? "").trim().toLowerCase());
 }
 
 /**

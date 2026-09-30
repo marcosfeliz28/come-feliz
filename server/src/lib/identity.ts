@@ -1,32 +1,35 @@
 /**
- * Resolves who is calling /v1/analyze-photo, from the headers only (the body is not read yet).
- *   - X-Coach-Token: signed coach token (valid signature, not expired, code active in D1, device bound)
- *   - X-App-User-Id: RevenueCat app user id with an active `plus` or `coach` entitlement
- * The app may send both; a valid coach token wins, otherwise RevenueCat is checked.
+ * Resolves who is calling, from the headers only (the body is not read yet).
+ *   - X-App-User-Id: RevenueCat app user id. The effective tier (entitlements + Coach months) must be
+ *     plus or coach for AI photos; credits are checked separately.
+ *   - X-Coach-Token: legacy MF-XXXX coach token. Only honored when COACH_CODES_ENABLED is "true";
+ *     otherwise it is ignored. If both are sent and the token is valid, the token wins.
  */
 import type { Env } from "../env";
-import { secret } from "../env";
+import { coachCodesEnabled, creditConfig, secret } from "../env";
 import { getCodeById, isDeviceBound } from "./codeStore";
 import { hourBucket } from "./dates";
 import { clientIp, HttpError } from "./http";
-import { allowsPhotos, isValidAppUserId, RevenueCatError, resolveRevenueCat } from "./revenuecat";
+import { allowsPhotos, isValidAppUserId, type RcLookup, RevenueCatError, resolveRevenueCat } from "./revenuecat";
 import { verifyToken } from "./token";
 import { reserveAttempt } from "./usage";
 
 export type Identity =
   | { kind: "coach"; usageKey: string; codeId: string }
-  | { kind: "revenuecat"; usageKey: string; appUserId: string; canonicalId: string };
+  | { kind: "revenuecat"; usageKey: string; appUserId: string; rc: RcLookup };
 
-/** RevenueCat requests (cache misses) allowed per IP per hour. */
+/** RevenueCat requests (cache misses and refreshes) allowed per IP per hour. */
 export const RC_LOOKUPS_PER_HOUR = 60;
+/** Forced RevenueCat refreshes allowed per app user id per hour. */
+export const RC_REFRESHES_PER_HOUR = 10;
 
-const NOT_ENTITLED_MESSAGE = "Esta función requiere Come Feliz Plus o un código de coach activo.";
+const NOT_ENTITLED_MESSAGE = "Esta función requiere Come Feliz Plus o el plan Coach.";
 
 export interface IdentityDeps {
   fetchImpl?: typeof fetch;
 }
 
-/** Checks a coach token against its signature and the current state of the code in D1. */
+/** Checks a legacy coach token against its signature and the current state of the code in D1. */
 export async function checkCoachToken(
   env: Env,
   token: string,
@@ -42,13 +45,62 @@ export async function checkCoachToken(
   return { kind: "coach", usageKey: `code:${row.id}`, codeId: row.id };
 }
 
+/** Reserves one forced refresh for this app user id. Returns false when the hourly budget is spent. */
+export async function reserveRefresh(env: Env, appUserId: string, now: number): Promise<boolean> {
+  return (await reserveAttempt(env.DB, `rc-refresh:${appUserId}`, hourBucket(now), RC_REFRESHES_PER_HOUR)) !== null;
+}
+
+/**
+ * Looks up an app user id in RevenueCat (through the cache unless `forceRefresh`).
+ * Cache misses count against the per-IP limit → 429 too_many_requests.
+ * RevenueCat failures → 502 entitlement_error. Missing secret → 503 not_configured.
+ */
+export async function lookupRevenueCat(
+  request: Request,
+  env: Env,
+  appUserId: string,
+  now: number,
+  opts: { forceRefresh?: boolean; fetchImpl?: typeof fetch } = {},
+): Promise<RcLookup> {
+  if (!isValidAppUserId(appUserId)) throw new HttpError(401, "not_entitled", NOT_ENTITLED_MESSAGE);
+  const rcKey = secret(env.REVENUECAT_SECRET_KEY);
+  if (!rcKey) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
+
+  const limiterKey = `rc-lookup:${clientIp(request)}`;
+  const onCacheMiss = async () => {
+    if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), RC_LOOKUPS_PER_HOUR)) === null) {
+      throw new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
+    }
+  };
+
+  try {
+    return await resolveRevenueCat(env.DB, appUserId, rcKey, creditConfig(env), {
+      now,
+      fetchImpl: opts.fetchImpl,
+      onCacheMiss,
+      forceRefresh: opts.forceRefresh,
+    });
+  } catch (err) {
+    if (err instanceof RevenueCatError) {
+      console.error("RevenueCat check failed", { status: err.status, message: err.message });
+      throw new HttpError(
+        502,
+        "entitlement_error",
+        "No pudimos verificar tu compra en este momento. Inténtalo de nuevo en unos minutos.",
+      );
+    }
+    throw err;
+  }
+}
+
+/** Identity for AI photos: requires an effective tier of plus or coach (credits are checked later). */
 export async function resolveIdentity(
   request: Request,
   env: Env,
   now: number = Date.now(),
   deps: IdentityDeps = {},
 ): Promise<Identity> {
-  const token = request.headers.get("X-Coach-Token")?.trim();
+  const token = coachCodesEnabled(env) ? request.headers.get("X-Coach-Token")?.trim() : undefined;
   const appUserId = request.headers.get("X-App-User-Id")?.trim();
 
   if (token) {
@@ -57,38 +109,9 @@ export async function resolveIdentity(
   }
 
   if (appUserId) {
-    if (!isValidAppUserId(appUserId)) throw new HttpError(401, "not_entitled", NOT_ENTITLED_MESSAGE);
-    const rcKey = secret(env.REVENUECAT_SECRET_KEY);
-    if (!rcKey) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
-
-    const limiterKey = `rc-lookup:${clientIp(request)}`;
-    const onCacheMiss = async () => {
-      if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), RC_LOOKUPS_PER_HOUR)) === null) {
-        throw new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
-      }
-    };
-
-    let resolved;
-    try {
-      resolved = await resolveRevenueCat(env.DB, appUserId, rcKey, { now, fetchImpl: deps.fetchImpl, onCacheMiss });
-    } catch (err) {
-      if (err instanceof RevenueCatError) {
-        console.error("RevenueCat check failed", { status: err.status, message: err.message });
-        throw new HttpError(
-          502,
-          "entitlement_error",
-          "No pudimos verificar tu compra en este momento. Inténtalo de nuevo en unos minutos.",
-        );
-      }
-      throw err;
-    }
-    if (allowsPhotos(resolved.tier)) {
-      return {
-        kind: "revenuecat",
-        usageKey: `rc:${resolved.canonicalId}`,
-        appUserId,
-        canonicalId: resolved.canonicalId,
-      };
+    const rc = await lookupRevenueCat(request, env, appUserId, now, { fetchImpl: deps.fetchImpl });
+    if (allowsPhotos(rc.tier)) {
+      return { kind: "revenuecat", usageKey: `rc:${rc.canonicalId}`, appUserId, rc };
     }
   }
 

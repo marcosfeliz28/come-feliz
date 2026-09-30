@@ -13,12 +13,26 @@
  * `subscriber.original_app_user_id` is the canonical id: aliases and restored purchases share it,
  * so it is used as the quota key.
  *
+ * `subscriber.non_subscriptions` (consumables and non-renewing products) gives the photo packs and
+ * Coach months used to compute credits (see credits.ts).
+ *
  * Cache (D1 `entitlement_cache`, keyed by the id the app sent):
- *   - plus/coach: up to 1 hour, never past the entitlement's expiry;
+ *   - effective tier plus/coach: up to 1 hour, never past the end of that access;
  *   - anything else: 60 seconds (so random ids cannot hammer RevenueCat).
  */
+import type { CreditConfig } from "../env";
+import {
+  type CreditPurchases,
+  computeAccess,
+  maxTier,
+  NO_PURCHASES,
+  parseCreditPurchases,
+  parsePools,
+  type PoolSpec,
+  type Tier,
+} from "./credits";
 
-export type Tier = "free" | "basic" | "plus" | "coach";
+export type { Tier } from "./credits";
 
 /** Entitlements that unlock AI photo analysis. */
 export const PHOTO_TIERS: readonly Tier[] = ["plus", "coach"];
@@ -37,18 +51,30 @@ export class RevenueCatError extends Error {
 }
 
 export interface SubscriberInfo {
+  /** Tier from entitlements only. */
   tier: Tier;
   /** `subscriber.original_app_user_id`, or null when missing. */
   canonicalId: string | null;
-  /** When photo access ends (epoch ms); null = no expiry (lifetime) or no access. */
+  /** When entitlement photo access ends (epoch ms); null = no expiry (lifetime) or no access. */
   photoAccessUntil: number | null;
+  /** Photo packs and Coach months (non_subscriptions). */
+  purchases: CreditPurchases;
 }
 
-export interface ResolvedEntitlement {
+/** Result of a lookup (cached or fresh). */
+export interface RcLookup {
+  /** Tier from entitlements only. */
+  entitlementTier: Tier;
+  /** Effective tier: entitlements + active Coach months. */
   tier: Tier;
-  /** Id to use for quotas: the canonical id, or the id the app sent. */
+  /** Id to use for quotas and credits: the canonical id, or the id the app sent. */
   canonicalId: string;
-  cached: boolean;
+  /** The user's current credit pools (one per purchase). */
+  pools: PoolSpec[];
+  /** End of stacked Coach months (epoch ms, may be past), or null. */
+  coachUntil: number | null;
+  /** True when this result was just read from RevenueCat (not from the cache). */
+  fresh: boolean;
 }
 
 function parseDate(value: unknown): number | null {
@@ -103,12 +129,19 @@ export function parseSubscriber(body: unknown, now: number = Date.now()): Subscr
     const end = active.get(id);
     if (end !== undefined) until = Math.max(until ?? 0, end);
   }
-  const original = subscriberOf(body)?.original_app_user_id;
+  const subscriber = subscriberOf(body);
+  const original = subscriber?.original_app_user_id;
   return {
     tier,
     canonicalId: typeof original === "string" && original.trim() !== "" ? original.trim() : null,
     photoAccessUntil: until === null || until === Number.POSITIVE_INFINITY ? null : until,
+    purchases: parseCreditPurchases(subscriber),
   };
+}
+
+/** Effective tier from the entitlement tier and the end of Coach months. */
+export function effectiveTier(entitlementTier: Tier, coachUntil: number | null, now: number): Tier {
+  return maxTier(entitlementTier, coachUntil !== null && coachUntil > now ? "coach" : "free");
 }
 
 export function allowsPhotos(tier: Tier): boolean {
@@ -120,11 +153,19 @@ export function isValidAppUserId(id: string): boolean {
   return id.length > 0 && id.length <= 256 && !/[\u0000-\u001f\u007f]/.test(id);
 }
 
-/** How long a lookup result may be cached (absolute epoch ms). */
-export function cacheExpiry(info: SubscriberInfo, now: number): number {
-  if (!allowsPhotos(info.tier)) return now + NEGATIVE_CACHE_MS;
+/**
+ * How long a lookup result may be cached (absolute epoch ms): 1 hour at most while the effective
+ * tier allows photos (never past the end of that access), 60 seconds otherwise.
+ */
+export function cacheExpiry(info: SubscriberInfo, coachUntil: number | null, now: number): number {
+  const tier = effectiveTier(info.tier, coachUntil, now);
+  if (!allowsPhotos(tier)) return now + NEGATIVE_CACHE_MS;
   const max = now + POSITIVE_CACHE_MS;
-  return info.photoAccessUntil === null ? max : Math.min(max, info.photoAccessUntil);
+  const entitlementEnd = allowsPhotos(info.tier)
+    ? (info.photoAccessUntil ?? Number.POSITIVE_INFINITY)
+    : Number.NEGATIVE_INFINITY;
+  const accessEnd = Math.max(entitlementEnd, coachUntil ?? Number.NEGATIVE_INFINITY);
+  return Math.min(max, accessEnd);
 }
 
 /** Calls RevenueCat. Throws RevenueCatError on network errors or non-2xx responses. */
@@ -145,7 +186,9 @@ export async function fetchSubscriber(
   } catch (err) {
     throw new RevenueCatError(`network error: ${err instanceof Error ? err.message : String(err)}`);
   }
-  if (res.status === 404) return { tier: "free", canonicalId: null, photoAccessUntil: null };
+  if (res.status === 404) {
+    return { tier: "free", canonicalId: null, photoAccessUntil: null, purchases: NO_PURCHASES };
+  }
   if (!res.ok) {
     throw new RevenueCatError(`RevenueCat responded ${res.status}`, res.status);
   }
@@ -171,36 +214,72 @@ export async function fetchTier(
 export interface ResolveOptions {
   now?: number;
   fetchImpl?: typeof fetch;
-  /** Called before a RevenueCat request (cache miss). Throw to reject (e.g. rate limit). */
+  /** Called before a RevenueCat request (cache miss or forced refresh). Throw to reject. */
   onCacheMiss?: () => Promise<void>;
+  /** Skip the cache and read RevenueCat. */
+  forceRefresh?: boolean;
 }
 
-/** Resolves tier + canonical id for an app user id, using the D1 cache when it is still valid. */
+/**
+ * Resolves tier, canonical id, credit pools and Coach months for an app user id, using the D1
+ * cache when it is still valid (unless `forceRefresh`).
+ */
 export async function resolveRevenueCat(
   db: D1Database,
   appUserId: string,
   secretKey: string,
+  credits: CreditConfig,
   options: ResolveOptions = {},
-): Promise<ResolvedEntitlement> {
+): Promise<RcLookup> {
   const now = options.now ?? Date.now();
-  const cached = await db
-    .prepare("SELECT tier, canonical_id, expires_at FROM entitlement_cache WHERE app_user_id = ?")
-    .bind(appUserId)
-    .first<{ tier: string; canonical_id: string | null; expires_at: number }>();
-  if (cached && cached.expires_at > now) {
-    return { tier: cached.tier as Tier, canonicalId: cached.canonical_id || appUserId, cached: true };
+  if (!options.forceRefresh) {
+    const cached = await db
+      .prepare(
+        "SELECT tier, canonical_id, pools, coach_until, expires_at FROM entitlement_cache WHERE app_user_id = ?",
+      )
+      .bind(appUserId)
+      .first<{ tier: string; canonical_id: string | null; pools: string; coach_until: number | null; expires_at: number }>();
+    if (cached && cached.expires_at > now) {
+      const entitlementTier = cached.tier as Tier;
+      return {
+        entitlementTier,
+        tier: effectiveTier(entitlementTier, cached.coach_until, now),
+        canonicalId: cached.canonical_id || appUserId,
+        pools: parsePools(cached.pools),
+        coachUntil: cached.coach_until,
+        fresh: false,
+      };
+    }
   }
 
   await options.onCacheMiss?.();
   const info = await fetchSubscriber(appUserId, secretKey, options.fetchImpl ?? fetch, now);
+  const canonicalId = info.canonicalId ?? appUserId;
+  const access = computeAccess(info.tier, info.purchases, credits, now, `entitlement:${canonicalId}`);
   await db
     .prepare(
-      `INSERT INTO entitlement_cache (app_user_id, tier, canonical_id, checked_at, expires_at)
-       VALUES (?1, ?2, ?3, ?4, ?5)
+      `INSERT INTO entitlement_cache (app_user_id, tier, canonical_id, pools, coach_until, checked_at, expires_at)
+       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
        ON CONFLICT(app_user_id) DO UPDATE SET tier = excluded.tier, canonical_id = excluded.canonical_id,
+         pools = excluded.pools, coach_until = excluded.coach_until,
          checked_at = excluded.checked_at, expires_at = excluded.expires_at`,
     )
-    .bind(appUserId, info.tier, info.canonicalId, now, cacheExpiry(info, now))
+    .bind(
+      appUserId,
+      info.tier,
+      info.canonicalId,
+      JSON.stringify(access.pools),
+      access.coachUntil,
+      now,
+      cacheExpiry(info, access.coachUntil, now),
+    )
     .run();
-  return { tier: info.tier, canonicalId: info.canonicalId ?? appUserId, cached: false };
+  return {
+    entitlementTier: info.tier,
+    tier: access.tier,
+    canonicalId,
+    pools: access.pools,
+    coachUntil: access.coachUntil,
+    fresh: true,
+  };
 }

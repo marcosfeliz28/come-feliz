@@ -1,6 +1,6 @@
 /** Public pages required by the app stores: /privacy, /terms, /support (Spanish default, ?lang=en). */
 import type { Env } from "../env";
-import { appName, coachName, whatsappNumber } from "../env";
+import { appName, coachName, creditConfig, whatsappNumber } from "../env";
 import { escapeHtml } from "../lib/http";
 import { renderPage } from "./layout";
 
@@ -13,6 +13,10 @@ interface Ctx {
   phone: string; // escaped, human readable
   wa: string; // escaped https://wa.me/<number>
   q: string; // "" or "?lang=en"
+  plusPhotos: number; // credits included with Plus/Coach (one-time purchase)
+  packPhotos: number; // credits per photo pack
+  coachPhotos: number; // credits per Coach month
+  coachDays: number; // days per Coach month
 }
 
 /** 18296101655 → "+1 (829) 610-1655". */
@@ -57,26 +61,26 @@ function privacyEs(c: Ctx): string {
 <p>Cuando buscas un alimento o escaneas un código de barras, el texto buscado o el código se envían a <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, una base de datos abierta de alimentos. No enviamos datos que te identifiquen, aunque, como en cualquier conexión a internet, Open Food Facts recibe la dirección IP de tu conexión.</p>
 
 <h2>4. Compras</h2>
-<p>Las compras las procesan Apple (App Store) o Google (Google Play); nosotros no recibimos los datos de tu tarjeta. Usamos <a href="https://www.revenuecat.com/privacy">RevenueCat</a> para gestionar y restaurar las compras mediante un identificador de usuario anónimo generado por la app, que no contiene tu nombre ni tu correo. Nuestro servidor consulta a RevenueCat con ese identificador para comprobar si tienes acceso a las funciones de pago y guarda temporalmente el resultado (ver «Cuánto tiempo guardamos los datos»).</p>
+<p>Las compras las procesan Apple (App Store) o Google (Google Play); nosotros no recibimos los datos de tu tarjeta. Usamos <a href="https://www.revenuecat.com/privacy">RevenueCat</a> para gestionar y restaurar las compras mediante un identificador de usuario anónimo generado por la app, que no contiene tu nombre ni tu correo. Nuestro servidor consulta a RevenueCat, con ese identificador, tu nivel y tu lista de compras (qué productos compraste, cuándo y si fueron reembolsados) para comprobar si tienes acceso a las funciones de pago y calcular tus créditos de fotos con IA y tus meses del plan Coach. Guarda temporalmente el resultado de esa consulta y, por cada compra que da créditos (identificada por el número de transacción de la tienda), cuántos créditos da y cuántos se han usado; así, restaurar tus compras en otro teléfono no duplica los créditos (ver «Cuánto tiempo guardamos los datos»).</p>
 
 <h2>5. Anuncios</h2>
 <p>La versión gratuita muestra anuncios de Google AdMob. AdMob puede usar el identificador de publicidad de tu dispositivo (IDFA en iPhone o ID de publicidad en Android) y datos técnicos similares para mostrar y medir anuncios, siempre sujeto a tu consentimiento: en iPhone se te pide permiso mediante App Tracking Transparency (ATT) y, donde la ley lo exige, se muestra un formulario de consentimiento. Puedes cambiar estos permisos en cualquier momento en los ajustes de tu dispositivo. Más información: <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google los datos</a>.</p>
 
-<h2>6. Códigos de coach</h2>
-<p>Si tu coach te da un código, nuestro servidor guarda: el nombre del cliente que escribió el coach al crearlo, una nota opcional del coach, las fechas del código (creación y vencimiento) y un identificador aleatorio del dispositivo generado por la app (no es el identificador de publicidad ni ningún número de tu teléfono). Estos datos se usan solo para validar el código y limitar en cuántos dispositivos se usa.</p>
+<h2>6. Plan Coach y códigos de coach</h2>
+<p>Los códigos que te da tu coach son códigos oficiales de Apple (códigos de oferta) o de Google (códigos promocionales) y se canjean en la App Store o en Google Play. Cada código te da un mes del plan Coach. Apple o Google procesan el canje como cualquier compra; nosotros solo sabemos, a través de RevenueCat, que ese producto se compró y cuándo: no recibimos tu nombre ni tu correo. Los antiguos códigos propios de la app (formato MF-XXXX-XXXX) están desactivados.</p>
 <p>Con el plan Coach puedes enviarle a tu coach un resumen de tu día o de tu semana (calorías, macros, agua y peso). Solo se envía si tú lo decides: la app abre WhatsApp con el mensaje escrito y eres tú quien lo manda desde tu cuenta. El resumen no pasa por nuestro servidor; el coach lo recibe en su WhatsApp para darte seguimiento.</p>
 
 <h2>7. Datos técnicos</h2>
-<p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, contamos por dirección IP los intentos de canjear códigos, de entrar al panel del coach y de consultar compras. Nuestros registros técnicos nunca incluyen tus fotos. Todas las conexiones están cifradas (HTTPS).</p>
+<p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, contamos por dirección IP las consultas de compras a RevenueCat y, por identificador de compras, las actualizaciones que pide la app. Nuestros registros técnicos nunca incluyen tus fotos. Todas las conexiones están cifradas (HTTPS).</p>
 
 <h2>8. Cuánto tiempo guardamos los datos</h2>
 <ul>
   <li>Fotos: no se guardan.</li>
   <li>Registros de cada análisis con IA (resultado nutricional, modelo y tokens, nunca la foto): se borran entre 2 y 3 días después.</li>
   <li>Contadores diarios de fotos: se borran a los 45 días.</li>
-  <li>Resultado de la consulta a RevenueCat: vale como máximo 1 hora (60 segundos si no tienes acceso) y se borra en un máximo de 24 horas.</li>
-  <li>Contadores de intentos por dirección IP (canje de códigos, acceso al panel, consultas de compras): se borran entre 48 y 72 horas después.</li>
-  <li>Datos de un código de coach: mientras el código exista; el coach puede eliminarlo o puedes pedirnos que lo borremos.</li>
+  <li>Resultado de la consulta a RevenueCat (nivel, créditos y meses de Coach calculados): vale como máximo 1 hora (60 segundos si no tienes acceso) y se borra en un máximo de 24 horas.</li>
+  <li>Registro de créditos por compra (número de transacción de la tienda, producto, fecha, créditos que da y créditos usados; no incluye tu identificador de compras, salvo en un acceso regalado directamente desde RevenueCat): se conserva sin fecha de borrado, porque si lo borráramos, restaurar las compras volvería a dar los mismos créditos. Si una compra se reembolsa, sus créditos dejan de contar.</li>
+  <li>Contadores de consultas de compras (por dirección IP y por identificador de compras): se borran entre 48 y 72 horas después.</li>
   <li>Registros de solicitudes de Cloudflare: Cloudflare puede conservarlos unos días, según su plan.</li>
 </ul>
 
@@ -87,7 +91,7 @@ function privacyEs(c: Ctx): string {
 <p>La app está pensada para personas adultas (18 años o más). No está dirigida a menores de edad y no recopilamos a sabiendas datos de menores.</p>
 
 <h2>11. Cómo borrar tus datos</h2>
-<p>Los datos de tu dispositivo se borran al desinstalar la app (o al borrar los datos de la app en los ajustes del teléfono). Para pedir que eliminemos los datos de un código de coach, escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a> indicando tu código; también puedes pedírselo a tu coach.</p>
+<p>Los datos de tu dispositivo se borran al desinstalar la app (o al borrar los datos de la app en los ajustes del teléfono). Para pedir que eliminemos los datos que nuestro servidor asocia a tu identificador anónimo de compras (registros de análisis, contadores y caché), escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a>. El registro de créditos por compra no contiene ese identificador y se conserva para que restaurar las compras no duplique los créditos.</p>
 
 <h2>12. Cambios en esta política</h2>
 <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de vigencia. Si los cambios son importantes, también lo avisaremos en la app.</p>
@@ -119,26 +123,26 @@ function privacyEn(c: Ctx): string {
 <p>When you search for a food or scan a barcode, the search text or barcode is sent to <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, an open food database. We do not send data that identifies you, although, as with any internet connection, Open Food Facts receives your connection's IP address.</p>
 
 <h2>4. Purchases</h2>
-<p>Purchases are processed by Apple (App Store) or Google (Google Play); we never receive your card details. We use <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to manage and restore purchases through an anonymous app user ID generated by the app, which does not contain your name or email. Our server asks RevenueCat, using that ID, whether you have access to paid features and keeps the answer for a short time (see "How long we keep data").</p>
+<p>Purchases are processed by Apple (App Store) or Google (Google Play); we never receive your card details. We use <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to manage and restore purchases through an anonymous app user ID generated by the app, which does not contain your name or email. Using that ID, our server asks RevenueCat for your tier and your list of purchases (which products you bought, when, and whether they were refunded) to check whether you have access to paid features and to calculate your AI photo credits and your Coach plan months. It keeps the answer for a short time and, for each purchase that gives credits (identified by the store's transaction number), how many credits it gives and how many have been used; this way, restoring your purchases on another phone does not duplicate the credits (see "How long we keep data").</p>
 
 <h2>5. Ads</h2>
 <p>The free version shows ads from Google AdMob. AdMob may use your device's advertising identifier (IDFA on iPhone or Advertising ID on Android) and similar technical data to show and measure ads, always subject to your consent: on iPhone you are asked for permission through App Tracking Transparency (ATT) and, where required by law, a consent form is shown. You can change these permissions at any time in your device settings. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.</p>
 
-<h2>6. Coach codes</h2>
-<p>If your coach gives you a code, our server stores: the client name the coach typed when creating it, an optional note from the coach, the code's dates (creation and expiry) and a random device identifier generated by the app (it is not the advertising identifier or any number from your phone). This data is used only to validate the code and to limit how many devices can use it.</p>
+<h2>6. Coach plan and coach codes</h2>
+<p>The codes your coach gives you are official Apple codes (offer codes) or Google codes (promo codes) and are redeemed in the App Store or Google Play. Each code gives you one month of the Coach plan. Apple or Google process the redemption like any purchase; through RevenueCat we only learn that the product was purchased and when: we do not receive your name or email. The app's former own codes (format MF-XXXX-XXXX) are disabled.</p>
 <p>With the Coach plan you can send your coach a summary of your day or week (calories, macros, water and weight). It is sent only if you choose to: the app opens WhatsApp with the message ready and you send it from your own account. The summary does not go through our server; the coach receives it on WhatsApp to follow up with you.</p>
 
 <h2>7. Technical data</h2>
-<p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we count, per IP address, attempts to redeem codes, to sign in to the coach panel and to check purchases. Our technical logs never include your photos. All connections are encrypted (HTTPS).</p>
+<p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we count purchase checks sent to RevenueCat per IP address and the refreshes the app requests per purchase ID. Our technical logs never include your photos. All connections are encrypted (HTTPS).</p>
 
 <h2>8. How long we keep data</h2>
 <ul>
   <li>Photos: not stored.</li>
   <li>Records of each AI analysis (nutrition result, model and tokens, never the photo): deleted 2 to 3 days later.</li>
   <li>Daily photo counters: deleted after 45 days.</li>
-  <li>RevenueCat check result: valid for at most 1 hour (60 seconds if you have no access) and deleted within 24 hours.</li>
-  <li>Per-IP attempt counters (code redemption, panel sign-in, purchase checks): deleted 48 to 72 hours later.</li>
-  <li>Coach code data: while the code exists; the coach can delete it or you can ask us to.</li>
+  <li>RevenueCat check result (calculated tier, credits and Coach months): valid for at most 1 hour (60 seconds if you have no access) and deleted within 24 hours.</li>
+  <li>Per-purchase credit record (store transaction number, product, date, credits it gives and credits used; it does not include your purchase ID, except for access granted directly from RevenueCat): kept with no deletion date, because if we deleted it, restoring purchases would give the same credits again. If a purchase is refunded, its credits stop counting.</li>
+  <li>Purchase check counters (per IP address and per purchase ID): deleted 48 to 72 hours later.</li>
   <li>Cloudflare request logs: Cloudflare may keep them for a few days, depending on its plan.</li>
 </ul>
 
@@ -149,7 +153,7 @@ function privacyEn(c: Ctx): string {
 <p>The app is intended for adults (18 years or older). It is not directed to minors and we do not knowingly collect data from minors.</p>
 
 <h2>11. Deleting your data</h2>
-<p>The data on your device is deleted when you uninstall the app (or clear the app's data in your phone settings). To ask us to delete the data of a coach code, message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a> with your code; you can also ask your coach.</p>
+<p>The data on your device is deleted when you uninstall the app (or clear the app's data in your phone settings). To ask us to delete the data our server links to your anonymous purchase ID (analysis records, counters and cache), message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a>. The per-purchase credit record does not contain that ID and is kept so that restoring purchases does not duplicate credits.</p>
 
 <h2>12. Changes to this policy</h2>
 <p>If we change this policy, we will post the new version on this page with its effective date. If the changes are significant, we will also let you know in the app.</p>
@@ -169,13 +173,13 @@ function termsEs(c: Ctx): string {
 <p>Las calorías y los nutrientes que muestra la app, incluidas las estimaciones de la foto con IA y los datos de productos de Open Food Facts, son aproximados y pueden ser inexactos. Revísalos y ajústalos cuando haga falta.</p>
 
 <h2>3. Compras</h2>
-<p>Las compras dentro de la app son pagos únicos procesados por Apple o Google. No son reembolsables, salvo lo que establezcan las políticas de reembolso de la tienda donde compraste. Puedes restaurar tus compras en otro dispositivo usando la misma cuenta de la tienda.</p>
+<p>Las compras se procesan a través de Apple o Google. Los planes de pago único se compran una sola vez y puedes restaurarlos en otro dispositivo usando la misma cuenta de la tienda. Los paquetes de fotos con IA son productos consumibles: sus créditos se gastan al usarlos. Las compras no son reembolsables, salvo lo que establezcan las políticas de reembolso de la tienda donde compraste.</p>
 
 <h2>4. Foto con IA</h2>
-<p>La función de foto con IA tiene un límite diario de uso. Puede cambiar, fallar o no estar disponible temporalmente.</p>
+<p>Cada foto analizada con IA gasta un crédito. El crédito se gasta cuando la foto se analiza, también si la IA devuelve un resultado o se niega a analizarla; si el servicio falla sin analizarla, el crédito se devuelve. Se suman los créditos incluidos con Plus o Coach de pago único (${c.plusPhotos}), los de cada paquete (${c.packPhotos}) y los de cada mes de Coach (${c.coachPhotos}). Además hay un límite diario de fotos por persona para evitar abusos. La función puede cambiar, fallar o no estar disponible temporalmente.</p>
 
-<h2>5. Códigos de coach</h2>
-<p>Los códigos de coach son personales e intransferibles, valen hasta su fecha de vencimiento y solo se pueden usar en un número limitado de dispositivos. El coach puede extenderlos o desactivarlos. No está permitido compartirlos públicamente ni venderlos.</p>
+<h2>5. Meses del plan Coach y códigos de coach</h2>
+<p>Cada mes del plan Coach (normalmente canjeado con un código oficial de Apple o de Google que te da tu coach) te da acceso al plan Coach durante ${c.coachDays} días desde el canje, más ${c.coachPhotos} créditos de fotos. Si canjeas otro mes antes de que termine el anterior, los días se suman. Los códigos son personales y de un solo uso, y los gestionan Apple y Google según sus propias condiciones. No está permitido compartirlos públicamente ni venderlos.</p>
 
 <h2>6. Uso aceptable</h2>
 <p>No uses la app con fines ilegales ni intentes dañar, saturar o abusar del servicio (por ejemplo, enviando solicitudes automatizadas).</p>
@@ -201,13 +205,13 @@ function termsEn(c: Ctx): string {
 <p>The calories and nutrients shown in the app, including AI photo estimates and product data from Open Food Facts, are approximate and may be inaccurate. Review and adjust them when needed.</p>
 
 <h2>3. Purchases</h2>
-<p>In-app purchases are one-time payments processed by Apple or Google. They are non-refundable, except as provided by the refund policies of the store where you bought them. You can restore your purchases on another device using the same store account.</p>
+<p>Purchases are processed by Apple or Google. One-time plans are bought once and can be restored on another device using the same store account. AI photo packs are consumable products: their credits are used up as you use them. Purchases are non-refundable, except as provided by the refund policies of the store where you bought them.</p>
 
 <h2>4. AI photo</h2>
-<p>The AI photo feature has a daily usage limit. It may change, fail or be temporarily unavailable.</p>
+<p>Each photo analyzed with AI uses one credit. The credit is used when the photo is analyzed, including when the AI returns a result or declines to analyze it; if the service fails without analyzing it, the credit is given back. Credits add up: those included with one-time Plus or Coach (${c.plusPhotos}), those from each pack (${c.packPhotos}) and those from each Coach month (${c.coachPhotos}). There is also a daily per-person photo limit to prevent abuse. The feature may change, fail or be temporarily unavailable.</p>
 
-<h2>5. Coach codes</h2>
-<p>Coach codes are personal and non-transferable, valid until their expiry date and usable on a limited number of devices. The coach can extend or deactivate them. Sharing them publicly or selling them is not allowed.</p>
+<h2>5. Coach plan months and coach codes</h2>
+<p>Each Coach plan month (usually redeemed with an official Apple or Google code from your coach) gives you access to the Coach plan for ${c.coachDays} days from redemption, plus ${c.coachPhotos} photo credits. If you redeem another month before the previous one ends, the days add up. Codes are personal and single-use, and Apple and Google manage them under their own terms. Sharing them publicly or selling them is not allowed.</p>
 
 <h2>6. Acceptable use</h2>
 <p>Do not use the app for unlawful purposes or try to harm, overload or abuse the service (for example, by sending automated requests).</p>
@@ -236,10 +240,15 @@ function supportEs(c: Ctx): string {
 <p>Abre la app → Ajustes → «Ver planes» → «Restaurar compras». Usa la misma cuenta de Apple o Google con la que compraste.</p>
 
 <h3>¿Cómo canjeo un código de mi coach?</h3>
-<p>Abre la app → pestaña Coach → «Tengo un código» y escribe el código (por ejemplo, MF-AB7K-9QXZ). No importan las mayúsculas ni los guiones. Cada código funciona en un número limitado de dispositivos.</p>
+<p>Tu coach te da un código oficial de Apple o de Google. Puedes canjearlo desde la app (pestaña Coach → «Tengo un código») o directamente en la tienda:</p>
+<ul>
+  <li>iPhone: App Store → tu foto de perfil → «Canjear tarjeta regalo o código».</li>
+  <li>Android: Google Play → tu foto de perfil → «Pagos y suscripciones» → «Canjear código».</li>
+</ul>
+<p>Después abre la app con internet: tu mes de Coach (${c.coachDays} días) y tus ${c.coachPhotos} créditos de fotos aparecen en unos segundos. Si canjeas otro código antes de que termine el mes, los días se suman.</p>
 
-<h3>Mi código dice que llegó al límite de dispositivos</h3>
-<p>Pide a tu coach que libere los dispositivos del código y vuelve a escribirlo en la app.</p>
+<h3>¿Qué son los créditos de fotos?</h3>
+<p>Cada foto analizada con IA usa un crédito. Plus y Coach de pago único incluyen ${c.plusPhotos}; cada paquete de fotos suma ${c.packPhotos} y cada mes de Coach suma ${c.coachPhotos}. En la app ves cuántos te quedan. Si compraste un paquete y no aparece, abre la app con internet y espera unos segundos.</p>
 
 <h3>¿Cómo hago una copia de seguridad de mis datos?</h3>
 <p>Tus datos se guardan solo en tu teléfono. Usa la opción de exportar o copia de seguridad en los ajustes de la app y guarda el archivo en un lugar seguro (por ejemplo, tu nube o tu correo). Para recuperarlos en otro teléfono, importa ese archivo desde la app. Si desinstalas la app sin copia de seguridad, los datos se pierden.</p>
@@ -265,10 +274,15 @@ function supportEn(c: Ctx): string {
 <p>Open the app → Settings → "See plans" → "Restore purchases". Use the same Apple or Google account you bought with.</p>
 
 <h3>How do I redeem a code from my coach?</h3>
-<p>Open the app → Coach tab → "I have a code" and type the code (for example, MF-AB7K-9QXZ). Upper/lower case and dashes do not matter. Each code works on a limited number of devices.</p>
+<p>Your coach gives you an official Apple or Google code. You can redeem it from the app (Coach tab → "I have a code") or directly in the store:</p>
+<ul>
+  <li>iPhone: App Store → your profile picture → "Redeem Gift Card or Code".</li>
+  <li>Android: Google Play → your profile picture → "Payments &amp; subscriptions" → "Redeem code".</li>
+</ul>
+<p>Then open the app with an internet connection: your Coach month (${c.coachDays} days) and your ${c.coachPhotos} photo credits appear within seconds. If you redeem another code before the month ends, the days add up.</p>
 
-<h3>My code says it reached the device limit</h3>
-<p>Ask your coach to release the code's devices and enter it again in the app.</p>
+<h3>What are photo credits?</h3>
+<p>Each photo analyzed with AI uses one credit. One-time Plus and Coach include ${c.plusPhotos}; each photo pack adds ${c.packPhotos} and each Coach month adds ${c.coachPhotos}. The app shows how many you have left. If you bought a pack and it does not show up, open the app with an internet connection and wait a few seconds.</p>
 
 <h3>How do I back up my data?</h3>
 <p>Your data is stored only on your phone. Use the export or backup option in the app settings and keep the file somewhere safe (for example, your cloud storage or email). To restore it on another phone, import that file from the app. If you uninstall the app without a backup, the data is lost.</p>
@@ -288,12 +302,17 @@ const CONTENT: Record<PageKind, Record<Lang, (c: Ctx) => string>> = {
 
 export function renderLegalPage(kind: PageKind, lang: Lang, env: Env): string {
   const digits = whatsappNumber(env);
+  const credits = creditConfig(env);
   const ctx: Ctx = {
     app: escapeHtml(appName(env)),
     owner: escapeHtml(coachName(env)),
     phone: escapeHtml(formatPhone(digits)),
     wa: escapeHtml(`https://wa.me/${digits}`),
     q: lang === "en" ? "?lang=en" : "",
+    plusPhotos: credits.plusIncludedPhotos,
+    packPhotos: credits.packPhotos,
+    coachPhotos: credits.coachMonthPhotos,
+    coachDays: credits.coachMonthDays,
   };
   const labels =
     lang === "en"

@@ -5,7 +5,7 @@ import { bmr, calculateGoals, macroEnergyShare, nutrientsForGrams, per100gFromTo
 import { mapOffNutrients, mapOffProduct } from '../openfoodfacts';
 import { matchScore, normalizeText, searchLocalFoods } from '../search';
 import { buildSummary, whatsappUrl, type SummaryLabels } from '../summary';
-import { coachAccessActive, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../tiers';
+import { coachTimeActive, coachUntilFrom, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../tiers';
 import type { Profile } from '../types';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../units';
 
@@ -112,14 +112,33 @@ describe('tiers', () => {
     expect(tierFromEntitlements(['basic', 'plus'])).toBe('plus');
     expect(tierFromEntitlements(['coach'])).toBe('coach');
   });
-  it('adds coach access only while the code is valid', () => {
-    const active = { token: 't', expiresAt: '2026-12-31T23:59:59.000Z' };
-    const expired = { token: 't', expiresAt: '2026-09-01T00:00:00.000Z' };
-    expect(coachAccessActive(active, NOW)).toBe(true);
+  it('adds coach access only while the Coach months last', () => {
+    const active = '2026-12-31T23:59:59.000Z';
+    const expired = '2026-09-01T00:00:00.000Z';
+    expect(coachTimeActive(active, NOW)).toBe(true);
     expect(resolveTier('basic', active, NOW)).toBe('coach');
     expect(resolveTier('plus', expired, NOW)).toBe('plus');
     expect(resolveTier('free', null, NOW)).toBe('free');
-    expect(coachAccessActive({ token: 't', expiresAt: 'nope' }, NOW)).toBe(false);
+    expect(coachTimeActive('nope', NOW)).toBe(false);
+  });
+  it('stacks Coach months from store purchases', () => {
+    const day = 86_400_000;
+    const buy = (productIdentifier: string, date: string) => ({ productIdentifier, purchaseDate: date });
+    expect(coachUntilFrom([], 'coach_1m')).toBeNull();
+    // One month: 30 days from the purchase.
+    expect(coachUntilFrom([buy('coach_1m', '2026-09-01T00:00:00.000Z')], 'coach_1m')).toBe(
+      new Date(Date.parse('2026-09-01T00:00:00.000Z') + 30 * day).toISOString(),
+    );
+    // Two codes redeemed the same week add up (60 days from the first), other products are ignored.
+    const until = coachUntilFrom(
+      [buy('coach_1m', '2026-09-05T00:00:00.000Z'), buy('fotos_100', '2026-09-02T00:00:00.000Z'), buy('coach_1m', '2026-09-01T00:00:00.000Z')],
+      'coach_1m',
+    );
+    expect(until).toBe(new Date(Date.parse('2026-09-01T00:00:00.000Z') + 60 * day).toISOString());
+    // A month bought after the previous one ended starts again from its own date.
+    expect(
+      coachUntilFrom([buy('coach_1m', '2026-01-01T00:00:00.000Z'), buy('coach_1m', '2026-06-01T00:00:00.000Z'), buy('coach_1m', 'garbage')], 'coach_1m'),
+    ).toBe(new Date(Date.parse('2026-06-01T00:00:00.000Z') + 30 * day).toISOString());
   });
 });
 

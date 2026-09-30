@@ -1,11 +1,15 @@
+import { Linking, Platform } from 'react-native';
 import type { CustomerInfo, PurchasesStoreProduct } from 'react-native-purchases';
 
 import { REVENUECAT } from '../config';
-import { tierFromEntitlements } from './tiers';
+import { coachUntilFrom, tierFromEntitlements } from './tiers';
 import type { Tier } from './types';
 
 /**
- * In-app purchases through RevenueCat (one-time, non-consumable products).
+ * In-app purchases through RevenueCat:
+ * - one-time plans (non-consumables with entitlements basic / plus / coach),
+ * - AI photo packs (consumable),
+ * - Coach months (redeemed with official Apple offer codes / Google Play promo codes).
  * The native module isn't available in Expo Go, so it's loaded lazily and every call
  * degrades gracefully when purchases can't be used (no API key, Expo Go, web).
  */
@@ -32,13 +36,22 @@ export type PaidTier = Exclude<Tier, 'free'>;
 
 export const PAID_TIERS: PaidTier[] = ['basic', 'plus', 'coach'];
 
-export function tierFromCustomerInfo(info: CustomerInfo): Tier {
-  return tierFromEntitlements(Object.keys(info.entitlements.active), REVENUECAT.entitlements);
+/** What the store says the user owns. */
+export type PurchaseState = { tier: Tier; coachUntil: string | null };
+
+export function purchaseStateFrom(info: CustomerInfo): PurchaseState {
+  return {
+    tier: tierFromEntitlements(Object.keys(info.entitlements.active), REVENUECAT.entitlements),
+    coachUntil: coachUntilFrom(info.nonSubscriptionTransactions, REVENUECAT.coachMonth),
+  };
 }
 
-/** Configures RevenueCat once and reports tier changes. Resolves false if purchases are unavailable. */
-export function initPurchases(onTier: (tier: Tier) => void): Promise<boolean> {
-  if (!initPromise) initPromise = configure(onTier);
+let onUpdate: ((state: PurchaseState) => void) | null = null;
+
+/** Configures RevenueCat once and reports purchase changes. Resolves false if purchases are unavailable. */
+export function initPurchases(listener: (state: PurchaseState) => void): Promise<boolean> {
+  onUpdate = listener;
+  if (!initPromise) initPromise = configure();
   return initPromise;
 }
 
@@ -47,7 +60,7 @@ export function whenPurchasesReady(): Promise<boolean> {
   return initPromise ?? Promise.resolve(false);
 }
 
-async function configure(onTier: (tier: Tier) => void): Promise<boolean> {
+async function configure(): Promise<boolean> {
   if (!REVENUECAT.apiKey) return false;
   const m = load();
   if (!m) return false;
@@ -55,9 +68,8 @@ async function configure(onTier: (tier: Tier) => void): Promise<boolean> {
     const Purchases = m.default;
     Purchases.configure({ apiKey: REVENUECAT.apiKey });
     configured = true;
-    Purchases.addCustomerInfoUpdateListener((info) => onTier(tierFromCustomerInfo(info)));
-    const info = await Purchases.getCustomerInfo();
-    onTier(tierFromCustomerInfo(info));
+    Purchases.addCustomerInfoUpdateListener((info) => onUpdate?.(purchaseStateFrom(info)));
+    onUpdate?.(purchaseStateFrom(await Purchases.getCustomerInfo()));
     return true;
   } catch (error) {
     console.warn('RevenueCat init failed', error);
@@ -65,8 +77,22 @@ async function configure(onTier: (tier: Tier) => void): Promise<boolean> {
   }
 }
 
+/** Re-reads purchases from RevenueCat (after redeeming a code in the store, or on returning to the app). */
+export async function refreshPurchases(): Promise<PurchaseState | null> {
+  if (!(await whenPurchasesReady()) || !mod) return null;
+  try {
+    await mod.default.invalidateCustomerInfoCache();
+    const state = purchaseStateFrom(await mod.default.getCustomerInfo());
+    onUpdate?.(state);
+    return state;
+  } catch (error) {
+    console.warn('RevenueCat refresh failed', error);
+    return null;
+  }
+}
+
 export async function getAppUserId(): Promise<string | null> {
-  if (!configured || !mod) return null;
+  if (!(await whenPurchasesReady()) || !mod) return null;
   try {
     return await mod.default.getAppUserID();
   } catch {
@@ -74,7 +100,7 @@ export async function getAppUserId(): Promise<string | null> {
   }
 }
 
-export type ProductMap = Partial<Record<PaidTier, PurchasesStoreProduct>>;
+export type ProductMap = Partial<Record<PaidTier | 'photoPack', PurchasesStoreProduct>>;
 
 /** Loads store products (waits for RevenueCat to be configured). Throws on network/store errors. */
 export async function loadProducts(): Promise<ProductMap> {
@@ -82,7 +108,7 @@ export async function loadProducts(): Promise<ProductMap> {
   if (!configured || !mod) return {};
   const ids = REVENUECAT.products;
   const products = await mod.default.getProducts(
-    [ids.basic, ids.plus, ids.coach],
+    [ids.basic, ids.plus, ids.coach, REVENUECAT.photoPack],
     mod.PRODUCT_CATEGORY.NON_SUBSCRIPTION,
   );
   const map: ProductMap = {};
@@ -90,16 +116,20 @@ export async function loadProducts(): Promise<ProductMap> {
     const product = products.find((p) => p.identifier === ids[tier]);
     if (product) map[tier] = product;
   }
+  const pack = products.find((p) => p.identifier === REVENUECAT.photoPack);
+  if (pack) map.photoPack = pack;
   return map;
 }
 
-export type PurchaseOutcome = { status: 'success'; tier: Tier } | { status: 'cancelled' } | { status: 'error'; message?: string };
+export type PurchaseOutcome = { status: 'success'; state: PurchaseState } | { status: 'cancelled' } | { status: 'error'; message?: string };
 
 export async function purchase(product: PurchasesStoreProduct): Promise<PurchaseOutcome> {
   if (!configured || !mod) return { status: 'error' };
   try {
     const { customerInfo } = await mod.default.purchaseStoreProduct(product);
-    return { status: 'success', tier: tierFromCustomerInfo(customerInfo) };
+    const state = purchaseStateFrom(customerInfo);
+    onUpdate?.(state);
+    return { status: 'success', state };
   } catch (error) {
     const e = error as { code?: string; userCancelled?: boolean | null; message?: string };
     if (e.userCancelled || e.code === mod.PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return { status: 'cancelled' };
@@ -107,8 +137,26 @@ export async function purchase(product: PurchasesStoreProduct): Promise<Purchase
   }
 }
 
-export async function restore(): Promise<Tier | null> {
+export async function restore(): Promise<PurchaseState | null> {
   if (!configured || !mod) return null;
-  const info = await mod.default.restorePurchases();
-  return tierFromCustomerInfo(info);
+  const state = purchaseStateFrom(await mod.default.restorePurchases());
+  onUpdate?.(state);
+  return state;
+}
+
+/**
+ * Opens the official code redemption: Apple's sheet inside the app on iOS, the Google Play
+ * redeem page on Android. Call `refreshPurchases` when the user comes back.
+ */
+export async function redeemStoreCode(): Promise<boolean> {
+  if (Platform.OS === 'ios') {
+    if (!(await whenPurchasesReady()) || !mod) return false;
+    await mod.default.presentCodeRedemptionSheet();
+    return true;
+  }
+  if (Platform.OS === 'android') {
+    await Linking.openURL('https://play.google.com/redeem');
+    return true;
+  }
+  return false;
 }

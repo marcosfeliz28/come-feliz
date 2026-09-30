@@ -22,14 +22,25 @@
   ],
 
   // Variables públicas (no secretas). Los secretos se guardan con
-  // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY, REVENUECAT_SECRET_KEY,
-  // TOKEN_SECRET y ADMIN_PASSWORD.
+  // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY y REVENUECAT_SECRET_KEY
+  // (TOKEN_SECRET y ADMIN_PASSWORD solo hacen falta si COACH_CODES_ENABLED = "true").
   "vars": {
     "CLAUDE_MODEL": "claude-opus-5-5",
     "CLAUDE_EFFORT": "medium",
-    "DAILY_PHOTO_LIMIT": "10",
+    // Tope anti-abuso de fotos con IA por usuario y día (las fotos se pagan con créditos).
+    "DAILY_PHOTO_LIMIT": "30",
     // Tope diario de fotos con IA para TODO el servicio (todos los usuarios). "0" = sin tope.
     "GLOBAL_DAILY_PHOTO_LIMIT": "300",
+    // Créditos de fotos con IA:
+    //   incluidos con Plus o Coach (compra única) · por cada paquete comefeliz_fotos_100
+    //   · por cada mes de Coach comefeliz_coach_1m (y los días de Coach que da cada mes).
+    "PLUS_INCLUDED_PHOTOS": "150",
+    "PACK_PHOTOS": "100",
+    "COACH_MONTH_PHOTOS": "60",
+    "COACH_MONTH_DAYS": "30",
+    // Códigos propios MF-XXXX y panel /admin (sustituidos por códigos oficiales de Apple/Google).
+    // "true" los vuelve a activar.
+    "COACH_CODES_ENABLED": "false",
     "WHATSAPP_NUMBER": "18296101655",
     "APP_NAME": "Come Feliz",
     "COACH_NAME": "Marcos Feliz"

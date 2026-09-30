@@ -31,20 +31,37 @@ export function tierFromEntitlements(activeIds: string[], ids = { basic: 'basic'
   return 'free';
 }
 
-export type CoachAccess = {
-  token: string;
-  /** ISO date. */
-  expiresAt: string;
-  clientName?: string;
-};
+/** Days of Coach access granted by each `comefeliz_coach_1m` purchase (must match the server). */
+export const COACH_MONTH_DAYS = 30;
 
-export function coachAccessActive(access: CoachAccess | null | undefined, now: Date = new Date()): boolean {
-  if (!access) return false;
-  const exp = Date.parse(access.expiresAt);
-  return Number.isFinite(exp) && exp > now.getTime();
+const DAY_MS = 86_400_000;
+
+/**
+ * End of the Coach access bought or redeemed with official store codes. Each purchase adds
+ * `days` from its date, or from the current end if still active, so months stack.
+ */
+export function coachUntilFrom(
+  purchases: { productIdentifier: string; purchaseDate: string }[],
+  productId: string,
+  days = COACH_MONTH_DAYS,
+): string | null {
+  const dates = purchases
+    .filter((p) => p.productIdentifier === productId)
+    .map((p) => Date.parse(p.purchaseDate))
+    .filter((t) => Number.isFinite(t))
+    .sort((a, b) => a - b);
+  let until = 0;
+  for (const t of dates) until = Math.max(until, t) + days * DAY_MS;
+  return until > 0 ? new Date(until).toISOString() : null;
 }
 
-/** The user's effective tier: the best of their purchases and an active coach code. */
-export function resolveTier(purchasedTier: Tier, coach: CoachAccess | null | undefined, now: Date = new Date()): Tier {
-  return coachAccessActive(coach, now) ? maxTier(purchasedTier, 'coach') : purchasedTier;
+export function coachTimeActive(coachUntil: string | null | undefined, now: Date = new Date()): coachUntil is string {
+  if (!coachUntil) return false;
+  const t = Date.parse(coachUntil);
+  return Number.isFinite(t) && t > now.getTime();
+}
+
+/** The user's effective tier: the best of their one-time purchases and active Coach months. */
+export function resolveTier(purchasedTier: Tier, coachUntil: string | null | undefined, now: Date = new Date()): Tier {
+  return coachTimeActive(coachUntil, now) ? maxTier(purchasedTier, 'coach') : purchasedTier;
 }

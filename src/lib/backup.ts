@@ -16,7 +16,7 @@ const TABLES = [
 ] as const;
 
 /** Settings that belong to this device/purchase and must not travel in a backup. */
-export const DEVICE_ONLY_KV = new Set(['deviceId', 'coachAccess', 'purchasedTier', 'aiConsent', 'lastAutoBackup']);
+export const DEVICE_ONLY_KV = new Set(['deviceId', 'coachAccess', 'coachUntil', 'purchasedTier', 'aiConsent', 'lastAutoBackup']);
 
 export type BackupFile = {
   app: 'come-feliz';
