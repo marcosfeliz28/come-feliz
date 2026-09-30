@@ -143,7 +143,10 @@ límite de la tienda.
 
 ## Notas para la revisión (App Store) y acceso a la app (Google)
 
-Las compras se pueden probar sin pagar (sandbox de Apple, *Prueba de licencias* de Google). Si
+Las compras se pueden probar sin pagar (sandbox de Apple, *Prueba de licencias* de Google).
+Mientras el canje dentro de la app esté oculto (`FEATURES.codeRedemption = false`), cambia en el texto
+de abajo «Codes are redeemed in the app: Plans screen > "Are you an online coaching client?" >
+"Redeem code"» por «Codes are redeemed in the App Store / Google Play redemption screen». Si
 quieres que prueben el canje de códigos, crea un código de oferta de `comefeliz_coach_1m` (Apple) o
 un código promocional (Google) y ponlo donde dice `CODE-HERE`; si no, borra esa línea.
 

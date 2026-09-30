@@ -6,6 +6,25 @@ Contrato entre la app (`src/lib/api.ts`) y el Worker (`server/`). Todas las resp
 
 La app envía siempre la cabecera `X-App-Version: <versión>` (informativa).
 
+## Identidad del dispositivo y sesiones
+
+No hay cuentas de usuario. La identidad es una **clave Ed25519 del dispositivo**:
+
+- Al usarla por primera vez, la app genera una semilla aleatoria de 32 bytes (`expo-crypto`) y la guarda
+  en el almacenamiento seguro del teléfono (`expo-secure-store`, clave `cf_identity_seed_v1`,
+  `AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY`: no se sincroniza ni pasa a copias de seguridad; en Android el
+  plugin de `expo-secure-store` la excluye de Auto Backup).
+- **App user id** = `"cf_" + base64url(SHA-256(clave pública))` (43 caracteres sin relleno;
+  `^cf_[A-Za-z0-9_-]{43}$`). Es también el *app user id* de RevenueCat (`Purchases.configure({ appUserID })`).
+- Para usar `/v1/analyze-photo` y `/v1/credits` la app pide una **sesión** (`POST /v1/session`) firmando
+  con su clave privada, y envía `Authorization: Bearer <token de sesión>`. Quien solo conoce el app user
+  id (sin la clave privada) no obtiene nada. `X-App-User-Id` ya no da acceso a nada.
+- Sin identidad (web, o si el almacenamiento seguro no está disponible) no hay sesión: la app no llama
+  a esas rutas.
+- Si el usuario borra la app en Android (o cambia de teléfono), se crea una clave nueva: con «Restaurar
+  compras» RevenueCat pasa las compras al nuevo id y, como los créditos van por compra, conserva los
+  que le quedaban.
+
 ## Productos, niveles y créditos
 
 Niveles (tiers): `free` < `basic` < `plus` < `coach`.
@@ -49,7 +68,7 @@ Cálculo (fuente: RevenueCat REST v1 `GET /subscribers/{app_user_id}`):
   contar las reembolsadas.
 - **Foto con IA**: requiere nivel efectivo `plus` o `coach` **y** saldo > 0.
 
-Caché de RevenueCat (por `X-App-User-Id`): con nivel efectivo `plus`/`coach` vale hasta 1 hora y nunca
+Caché de RevenueCat (por app user id): con nivel efectivo `plus`/`coach` vale hasta 1 hora y nunca
 más allá del fin de ese acceso (vencimiento del entitlement o fin de los meses de Coach); sin acceso,
 60 segundos. `refresh: true` en `/v1/credits` la salta.
 
@@ -57,15 +76,82 @@ más allá del fin de ese acceso (vencimiento del entitlement o fin de los meses
 
 `200 { "ok": true }`
 
+## `POST /v1/session`
+
+Prueba de posesión de la clave del dispositivo. Devuelve un token de sesión de 1 hora.
+
+Cuerpo:
+
+```json
+{
+  "appUserId": "cf_<43 caracteres base64url>",
+  "publicKey": "<base64url sin relleno de los 32 bytes de la clave pública Ed25519>",
+  "timestamp": 1790747594949,
+  "signature": "<base64url sin relleno de los 64 bytes de la firma>"
+}
+```
+
+- `signature` = Ed25519 sobre el mensaje UTF-8 exacto
+  `"come-feliz/session/v1\n" + appUserId + "\n" + timestamp` (`timestamp` en decimal, milisegundos desde epoch).
+- Comprobaciones, en este orden: `TOKEN_SECRET` configurado → límite por IP (30 por hora) → cuerpo
+  (máx. 2 KiB) → formato → `appUserId` = `"cf_" + base64url(SHA-256(publicKey))` → `|ahora − timestamp| ≤ 5 min`
+  → firma → **anti-replay**: `timestamp` estrictamente mayor que el último aceptado para ese `appUserId`
+  (tabla `session_timestamps`, una sola sentencia atómica; solo se escribe si la firma es válida).
+- `publicKey` y `signature` deben ser base64url canónico (sin `=`, sin bits sobrantes distintos de cero).
+
+Respuesta `200`:
+
+```json
+{ "token": "<token de sesión>", "expiresAt": "2026-10-01T16:00:00.000Z" }
+```
+
+La app guarda el token en memoria y pide otro 5 minutos antes de `expiresAt` (o si una ruta responde
+`session_expired` / `session_invalid`, una sola vez).
+
+Errores:
+
+| Código HTTP | `error` | Cuándo |
+|---|---|---|
+| 400 | `bad_request` | Cuerpo que no es JSON, falta un campo, `appUserId` con otro formato, `publicKey`/`signature` de otra longitud o no canónicos, `timestamp` que no es un entero positivo |
+| 401 | `session_invalid` + `reason: "key_mismatch"` | `appUserId` no corresponde a `publicKey` |
+| 401 | `session_invalid` + `reason: "timestamp"` + `serverTime` | `timestamp` a más de 5 minutos del reloj del servidor. `serverTime` (epoch ms) permite a la app corregir un reloj mal puesto y reintentar una vez |
+| 401 | `session_invalid` + `reason: "signature"` | La firma no es válida |
+| 401 | `session_invalid` + `reason: "replay"` | `timestamp` no es mayor que el último aceptado para ese `appUserId` |
+| 413 | `payload_too_large` | Cuerpo de más de 2 KiB |
+| 429 | `too_many_requests` | Más de 30 peticiones por IP y hora |
+| 503 | `not_configured` | Falta `TOKEN_SECRET` |
+
+### Token de sesión
+
+`base64url(JSON payload) + "." + base64url(HMAC-SHA256("session." + base64url(payload), TOKEN_SECRET))`
+
+Payload: `{ "typ": "session", "sub": "<appUserId>", "iat": <epoch ms>, "exp": <epoch ms> }` (1 hora).
+**Separación de dominios** con el token de coach antiguo: el de coach firma el segmento del payload tal
+cual y el de sesión firma `"session." + segmento` (un segmento base64url nunca contiene `.`), y además
+se exige `typ: "session"`. Un token de coach nunca vale como sesión ni una sesión como token de coach.
+
+### Rutas protegidas (`/v1/analyze-photo`, `/v1/credits`)
+
+Cabecera `Authorization: Bearer <token de sesión>`; el app user id es su `sub`. Se comprueba solo con
+las cabeceras, antes de leer el cuerpo:
+
+| Código HTTP | `error` | Cuándo |
+|---|---|---|
+| 401 | `session_required` | Falta `Authorization: Bearer …` (enviar solo `X-App-User-Id` o `X-Coach-Token` también da esto) |
+| 401 | `session_invalid` | Token mal formado, firma incorrecta o de otro tipo (p. ej. un token de coach) |
+| 401 | `session_expired` | Token válido pero vencido |
+| 503 | `not_configured` | Falta `TOKEN_SECRET` |
+
 ## `POST /v1/credits`
 
 Nivel, créditos y meses de Coach del usuario. La app lo llama al abrirse y **justo después de una
 compra o de canjear un código** (con `refresh: true`).
 
-Cabeceras: `X-App-User-Id: <app user id de RevenueCat>` (obligatoria). `X-Coach-Token` no se usa aquí.
+Cabeceras: `Authorization: Bearer <token de sesión>` (obligatoria). `X-App-User-Id` y `X-Coach-Token`
+no se usan aquí.
 
 Cuerpo (opcional, puede ir vacío): `{ "refresh": true }` — también vale `?refresh=1` o `?refresh=true`.
-`refresh` salta la caché de RevenueCat; como máximo 10 por `X-App-User-Id` y hora. Pasado ese límite la
+`refresh` salta la caché de RevenueCat; como máximo 10 por app user id y hora. Pasado ese límite la
 respuesta sale de la caché con `"refreshed": false` (no es un error).
 
 Respuesta `200`:
@@ -91,31 +177,33 @@ Errores:
 | Código HTTP | `error` | Cuándo |
 |---|---|---|
 | 400 | `bad_request` | Cuerpo que no es JSON válido |
-| 401 | `not_entitled` | Falta `X-App-User-Id` (o no es válido) |
+| 401 | `session_required` / `session_invalid` / `session_expired` | Ver «Rutas protegidas» |
 | 413 | `payload_too_large` | Cuerpo de más de 4 KiB |
 | 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (60 por hora; la caché no cuenta) |
 | 502 | `entitlement_error` | No se pudo consultar RevenueCat |
-| 503 | `not_configured` | Falta `REVENUECAT_SECRET_KEY` |
+| 503 | `not_configured` | Falta `TOKEN_SECRET` o `REVENUECAT_SECRET_KEY` |
 
 ## `POST /v1/analyze-photo`
 
-Analiza la foto de un plato con Claude y devuelve los alimentos estimados. Gasta **1 crédito**.
+Analiza la foto de un plato con Claude y devuelve los alimentos estimados. Gasta **1 crédito** solo si
+devuelve un resultado (`200`).
 
 Cabeceras:
 
-- `X-App-User-Id: <app user id de RevenueCat>` (obligatoria para la app actual).
+- `Authorization: Bearer <token de sesión>` (obligatoria; ver «Rutas protegidas»). `X-App-User-Id` se ignora.
 - `X-Coach-Token`: solo para los códigos antiguos; se **ignora** mientras `COACH_CODES_ENABLED` sea
-  `"false"` (valor por defecto). Si estuviera activo y el token fuera válido, ganaría sobre
-  `X-App-User-Id` y esa foto no gastaría créditos (`creditsRemaining: null`).
-- `Idempotency-Key` (opcional, recomendada): un UUID nuevo por foto (formato `^[A-Za-z0-9-]{8,64}$`;
-  si no cumple → `400 bad_request`). Al reintentar la **misma** foto la app reenvía la **misma** clave.
+  `"false"` (valor por defecto). Si estuviera activo y el token fuera válido, se usaría en lugar de la
+  sesión y esa foto no gastaría créditos (`creditsRemaining: null`).
+- `Idempotency-Key` (**obligatoria**; también se acepta `X-Idempotency-Key`): un UUID nuevo por foto
+  (formato `^[A-Za-z0-9-]{8,64}$`). Si falta → `400 idempotency_key_required`; si no cumple el formato →
+  `400 bad_request`. Al reintentar la **misma** foto la app reenvía la **misma** clave.
   - La clave es por usuario. Si esa petición ya terminó bien, se devuelve la misma respuesta `200` sin
     volver a llamar a Claude ni gastar crédito ni cupo (`remainingToday` y `creditsRemaining` se
     recalculan con los valores actuales).
   - Si todavía se está procesando (menos de 3 minutos) → `409 in_progress` (reintentar en unos
     segundos con la misma clave).
   - Si falló, o lleva más de 3 minutos sin terminar, se vuelve a procesar.
-  - Los registros se guardan 2–3 días. Sin la cabecera, cada petición es independiente.
+  - Los registros se guardan 2–3 días.
 
 Cuerpo:
 
@@ -130,23 +218,32 @@ Cuerpo:
 - El servidor detecta el tipo real de la imagen por sus bytes, acepta un prefijo `data:` y usa `es` si falta `locale`.
 
 Orden de comprobación: configuración (`503 not_configured`) → identidad, solo con las cabeceras y sin leer
-el cuerpo (`401` / `429 too_many_requests` / `502 entitlement_error`) → tamaño del cuerpo (`413`) →
-cuerpo e `Idempotency-Key` (`400`) → idempotencia (`200` repetido / `409`) → reservas atómicas
-**en este orden**: intentos → tope diario del usuario → tope global → 1 crédito (`429 daily_limit` /
-`503 service_busy` / `402 no_credits`; si una reserva falla se liberan las anteriores, salvo los
-intentos) → Claude.
+el cuerpo (`401 session_*` / `401 not_entitled` / `429 too_many_requests` / `502 entitlement_error`) →
+`Idempotency-Key` (`400`) → tamaño del cuerpo (`413`) → cuerpo (`400`) → idempotencia (`200` repetido /
+`409`) → reservas atómicas **en este orden**: intentos → tope diario del usuario → tope global → 1 crédito
+(`429 daily_limit` / `503 service_busy` / `402 no_credits`; si una reserva falla se liberan las
+anteriores, salvo los intentos) → Claude.
 
 - Sin créditos: si el dato venía de la caché, el servidor vuelve a leer RevenueCat **una vez** (quizá
   acaba de comprar un paquete; máximo 10 lecturas así por usuario y hora) antes de responder `402`.
 - Tope anti-abuso por usuario y día: `DAILY_PHOTO_LIMIT` (30). "Día" = fecha de República Dominicana (UTC-4).
 - Intentos por usuario y día (éxitos + fallos): 3 × `DAILY_PHOTO_LIMIT`. Al superarlo → `429 daily_limit`.
 - Tope global del servicio: `GLOBAL_DAILY_PHOTO_LIMIT` (300 fotos al día entre todos; `"0"` = sin tope).
-- Devolución (crédito y cupos): solo si Claude falló sin producir nada facturable (error de la API de
-  Anthropic: 429, 401, 403, 400, 5xx/529, o error de conexión). Si Claude respondió (resultado,
-  rechazo, respuesta cortada o ilegible) o se agotó el tiempo de espera (60 s), el crédito se gasta.
-  Los intentos nunca se devuelven.
-- La salida de Claude está limitada a 4096 tokens por foto (`max_tokens`, incluye el razonamiento); una
-  respuesta cortada por ese límite es `502 ai_error` y gasta el crédito.
+- **El crédito y la unidad del tope diario del usuario solo se gastan si el usuario recibe un resultado**
+  (`200` con el análisis, también si `items` viene vacío con `notes`). Ante cualquier fallo (tiempo de
+  espera agotado, respuesta cortada por `max_tokens`, rechazo, respuesta ilegible, error de la API o de
+  conexión) se devuelven el crédito (a su misma bolsa) y la unidad diaria (`502 ai_error`).
+- Los **intentos** (3 × `DAILY_PHOTO_LIMIT`) nunca se devuelven.
+- El **tope global** solo se devuelve si Anthropic no facturó nada (error de la API: 429, 401, 403, 400,
+  5xx/529, o de conexión). Si Claude respondió (rechazo, respuesta cortada o ilegible) o se agotó el
+  tiempo de espera, esa llamada sigue contando en el tope global, que así limita el gasto real.
+- Tiempo máximo de la llamada a Claude: 30 s (la app espera 40 s). Sin reintentos automáticos.
+- La salida de Claude está limitada por `CLAUDE_MAX_TOKENS` (por defecto 2000, entre 1000 y 16000; incluye
+  el razonamiento, que en Claude Opus 5.5 siempre está activo). Una respuesta cortada por ese límite es
+  `502 ai_error` (`outcome: "ai_error:max_tokens"` en los registros) y no gasta crédito.
+- Cada petición deja una fila en `ai_requests` con `model`, `input_tokens`, `output_tokens` y `outcome`
+  (`ok`, `ai_error:<detalle>` o el código del error si no llegó a Claude); los tokens se guardan en toda
+  llamada a Claude que devolvió `usage`, también si falló.
 
 Respuesta `200`:
 
@@ -172,7 +269,7 @@ Respuesta `200`:
 
 - `confidence`: `low` | `medium` | `high`.
 - Máximo 15 alimentos; se descartan los que no tienen nombre o tienen `grams` ≤ 0.
-- `items` puede venir vacío si no se detecta comida (con `notes` explicando). Esa foto también gasta crédito.
+- `items` puede venir vacío si no se detecta comida (con `notes` explicando). Es un resultado: esa foto también gasta crédito.
 - `remainingToday`: fotos que quedan hoy bajo el tope anti-abuso.
 - `creditsRemaining`: créditos que quedan después de esta foto (`null` solo con un código antiguo).
 
@@ -181,13 +278,15 @@ Errores:
 | Código HTTP | `error` | Cuándo |
 |---|---|---|
 | 400 | `bad_request` | Cuerpo inválido, tipo de imagen no permitido o `Idempotency-Key` mal formada |
-| 401 | `not_entitled` | Sin identidad válida o sin nivel efectivo Plus/Coach |
+| 400 | `idempotency_key_required` | Falta `Idempotency-Key` (o `X-Idempotency-Key`) |
+| 401 | `session_required` / `session_invalid` / `session_expired` | Ver «Rutas protegidas» |
+| 401 | `not_entitled` | Sin nivel efectivo Plus/Coach |
 | 402 | `no_credits` | Sin créditos (`remaining: 0` en la respuesta); ofrecer un paquete |
 | 409 | `in_progress` | Ya hay una petición en curso con la misma `Idempotency-Key` |
 | 413 | `image_too_large` | Imagen o cuerpo demasiado grande |
 | 429 | `daily_limit` | Se alcanzó el tope anti-abuso diario o de intentos (`limit` en la respuesta) |
 | 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (60 por hora; la caché no cuenta) |
-| 502 | `ai_error` | Falló la llamada a Claude o su respuesta no se pudo leer |
+| 502 | `ai_error` | Falló la llamada a Claude o su respuesta no se pudo leer (no gasta crédito) |
 | 502 | `entitlement_error` | No se pudo consultar RevenueCat |
 | 503 | `not_configured` | Faltan secretos en el servidor |
 | 503 | `service_busy` | Se alcanzó el tope diario global de fotos del servicio (volver a intentar mañana) |
@@ -195,9 +294,14 @@ Errores:
 ## Códigos antiguos `MF-XXXX-XXXX` y panel `/admin` (desactivados)
 
 Sustituidos por los códigos oficiales de Apple y Google para `comefeliz_coach_1m`. Con
-`COACH_CODES_ENABLED = "false"` (por defecto), `POST /v1/redeem-code`, `POST /v1/code-status`,
-`GET /admin` y todo `/admin/api/*` responden `404 { "error": "not_found" }` con cualquier método, y
-`X-Coach-Token` se ignora. La app ya no los usa. Se documentan por si se reactivan (`"true"`):
+`COACH_CODES_ENABLED = "false"` (por defecto), con cualquier método:
+
+- `/v1/redeem-code` y `/v1/code-status` responden
+  `503 { "error": "maintenance", "message": "El canje de códigos se encuentra temporalmente en mantenimiento" }`;
+- `GET /admin` y todo `/admin/api/*` responden `404 { "error": "not_found" }`;
+- `X-Coach-Token` se ignora.
+
+La app ya no los usa. Se documentan por si se reactivan (`"true"`):
 
 ### `POST /v1/redeem-code`
 
@@ -237,7 +341,8 @@ tiene que volver a canjear el código.
 `base64url(JSON payload) + "." + base64url(HMAC-SHA256(base64url(payload), TOKEN_SECRET))`
 
 Payload: `{ "cid": "<id del código>", "did": "<deviceId>", "tier": "coach", "exp": <epoch ms> }`.
-La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de las respuestas.
+La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de las respuestas. No es
+intercambiable con el token de sesión (ver «Token de sesión»).
 
 ### Panel de administración (para Marcos)
 
@@ -262,6 +367,7 @@ La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de la
 |---|---|---|
 | `CLAUDE_MODEL` | `claude-opus-5-5` | Modelo de Claude |
 | `CLAUDE_EFFORT` | `medium` | Esfuerzo del modelo (`low`/`medium`/`high`) |
+| `CLAUDE_MAX_TOKENS` | `2000` | Máximo de tokens de salida por foto, razonamiento incluido (se ajusta a 1000–16000) |
 | `DAILY_PHOTO_LIMIT` | `30` | Tope anti-abuso de fotos por usuario y día |
 | `GLOBAL_DAILY_PHOTO_LIMIT` | `300` | Tope de fotos por día de todo el servicio (`0` = sin tope) |
 | `PLUS_INCLUDED_PHOTOS` | `150` | Créditos incluidos con un entitlement `plus` o `coach` |
@@ -271,8 +377,12 @@ La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de la
 | `COACH_CODES_ENABLED` | `false` | Reactiva los códigos antiguos y `/admin` |
 | `WHATSAPP_NUMBER`, `APP_NAME`, `COACH_NAME` | — | Textos de las páginas públicas |
 
-Secretos: `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY` (y `TOKEN_SECRET`, `ADMIN_PASSWORD` solo para
-los códigos antiguos).
+Secretos: `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY`, `TOKEN_SECRET` (firma las sesiones; obligatorio)
+y `ADMIN_PASSWORD` (solo para los códigos antiguos).
+
+Tablas de D1 relacionadas: `session_timestamps` (último `timestamp` aceptado por app user id, para el
+anti-replay; se borra 1–2 días después de la última sesión) y la columna `ai_requests.outcome`
+(migración `0005_sessions.sql`).
 
 ## Páginas públicas (para las tiendas)
 

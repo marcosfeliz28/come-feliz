@@ -7,7 +7,7 @@ export function bytesToBase64Url(bytes: Uint8Array): string {
 }
 
 /** Decodes base64url. Returns null if the input is not valid base64url. */
-export function base64UrlToBytes(input: string): Uint8Array | null {
+export function base64UrlToBytes(input: string): Uint8Array<ArrayBuffer> | null {
   if (!/^[A-Za-z0-9_-]*$/.test(input) || input.length % 4 === 1) return null;
   const padded = input.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((input.length + 3) % 4);
   try {

@@ -24,17 +24,24 @@ import {
 import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCredits } from "./routes/credits";
+import { handleSession } from "./routes/session";
 
 /**
- * Legacy MF-XXXX coach codes: /v1/redeem-code, /v1/code-status, /admin and /admin/*.
- * Answered with 404 (any method) unless COACH_CODES_ENABLED is "true". Segments are compared the
- * same way the router does (empty segments ignored).
+ * Legacy MF-XXXX coach codes, off unless COACH_CODES_ENABLED is "true" (any method):
+ * /v1/redeem-code and /v1/code-status ("codes") answer 503 maintenance; /admin and /admin/* ("admin")
+ * answer 404. Segments are compared the same way the router does (empty segments ignored).
  */
-export function isLegacyCoachPath(pathname: string): boolean {
+export function legacyCoachRoute(pathname: string): "codes" | "admin" | null {
   const parts = pathname.split("/").filter((p) => p.length > 0);
-  if (parts[0] === "admin") return true;
-  return parts.length === 2 && parts[0] === "v1" && (parts[1] === "redeem-code" || parts[1] === "code-status");
+  if (parts[0] === "admin") return "admin";
+  if (parts.length === 2 && parts[0] === "v1" && (parts[1] === "redeem-code" || parts[1] === "code-status")) {
+    return "codes";
+  }
+  return null;
 }
+
+// Not exported: workerd only accepts functions and handlers as named exports of the main module.
+const CODES_MAINTENANCE_MESSAGE = "El canje de códigos se encuentra temporalmente en mantenimiento";
 
 function legalPage(kind: PageKind) {
   return (request: Request, env: Env) => {
@@ -57,6 +64,7 @@ function admin(handler: (request: Request, env: Env, id: string) => Promise<Resp
 
 const router = new Router<Env>()
   .get("/health", () => json({ ok: true }))
+  .post("/v1/session", (req, env) => handleSession(req, env))
   .post("/v1/analyze-photo", (req, env) => handleAnalyzePhoto(req, env))
   .post("/v1/credits", (req, env) => handleCredits(req, env))
   .post("/v1/redeem-code", (req, env) => handleRedeemCode(req, env))
@@ -83,9 +91,9 @@ export default {
     try {
       const url = new URL(request.url);
       if (url.pathname === "/") return Response.redirect(new URL("/support", url).toString(), 302);
-      if (!coachCodesEnabled(env) && isLegacyCoachPath(url.pathname)) {
-        return errorResponse(404, "not_found", "Ruta no encontrada.");
-      }
+      const legacy = coachCodesEnabled(env) ? null : legacyCoachRoute(url.pathname);
+      if (legacy === "codes") return errorResponse(503, "maintenance", CODES_MAINTENANCE_MESSAGE);
+      if (legacy === "admin") return errorResponse(404, "not_found", "Ruta no encontrada.");
       return await router.handle(request, env, ctx);
     } catch (err) {
       if (err instanceof HttpError) return errorResponse(err.status, err.code, err.message, err.extra);

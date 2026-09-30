@@ -1,0 +1,79 @@
+/**
+ * POST /v1/session — the app proves it holds the private key behind its app user id.
+ *
+ * Body: `{ appUserId, publicKey, timestamp, signature }` (publicKey: base64url of 32 bytes; timestamp:
+ * epoch ms; signature: base64url of 64 bytes, Ed25519 over the UTF-8 message
+ * "come-feliz/session/v1\n<appUserId>\n<timestamp>"). Response: `{ token, expiresAt }`.
+ *
+ * Order (cheap checks first; D1 is written only after the signature verifies):
+ *   TOKEN_SECRET → per-IP limit → body → shape (400) → id matches the key → timestamp within ±5 min
+ *   → signature → timestamp strictly greater than the last accepted one (atomic) → token.
+ */
+import type { Env } from "../env";
+import { secret } from "../env";
+import { base64UrlToBytes, bytesToBase64Url } from "../lib/base64url";
+import { hourBucket } from "../lib/dates";
+import { clientIp, HttpError, isRecord, json, readJsonBody } from "../lib/http";
+import {
+  acceptTimestamp,
+  APP_USER_ID_RE,
+  appUserIdFromPublicKey,
+  lastAcceptedTimestamp,
+  MAX_CLOCK_SKEW_MS,
+  SESSION_TTL_MS,
+  sessionMessage,
+  SESSIONS_PER_IP_PER_HOUR,
+  verifyEd25519,
+} from "../lib/session";
+import { signSessionToken } from "../lib/token";
+import { reserveAttempt } from "../lib/usage";
+
+const MAX_BODY_BYTES = 2 * 1024;
+
+export interface SessionDeps {
+  now?: () => number;
+}
+
+/** Canonical base64url of exactly `length` bytes, or null. */
+function fixedBytes(value: unknown, length: number): Uint8Array<ArrayBuffer> | null {
+  if (typeof value !== "string") return null;
+  const bytes = base64UrlToBytes(value);
+  return bytes && bytes.length === length && bytesToBase64Url(bytes) === value ? bytes : null;
+}
+
+const invalid = (reason: string, extra: Record<string, unknown> = {}) =>
+  new HttpError(401, "session_invalid", "No se pudo verificar este dispositivo.", { reason, ...extra });
+
+export async function handleSession(request: Request, env: Env, deps: SessionDeps = {}): Promise<Response> {
+  const now = (deps.now ?? Date.now)();
+  const tokenSecret = secret(env.TOKEN_SECRET);
+  if (!tokenSecret) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
+
+  if ((await reserveAttempt(env.DB, `session:${clientIp(request)}`, hourBucket(now), SESSIONS_PER_IP_PER_HOUR)) === null) {
+    throw new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
+  }
+
+  const body = await readJsonBody(request, MAX_BODY_BYTES);
+  const appUserId = isRecord(body) && typeof body.appUserId === "string" ? body.appUserId : "";
+  const publicKey = isRecord(body) ? fixedBytes(body.publicKey, 32) : null;
+  const signature = isRecord(body) ? fixedBytes(body.signature, 64) : null;
+  const timestamp = isRecord(body) ? body.timestamp : undefined;
+  if (!APP_USER_ID_RE.test(appUserId) || !publicKey || !signature || !Number.isSafeInteger(timestamp) || (timestamp as number) <= 0) {
+    throw new HttpError(400, "bad_request", "Datos de sesión no válidos.");
+  }
+  const ts = timestamp as number;
+
+  if ((await appUserIdFromPublicKey(publicKey)) !== appUserId) throw invalid("key_mismatch");
+  // serverTime lets a device with a wrong clock correct its offset and try again.
+  if (Math.abs(now - ts) > MAX_CLOCK_SKEW_MS) throw invalid("timestamp", { serverTime: now });
+  if (!(await verifyEd25519(publicKey, sessionMessage(appUserId, ts), signature))) throw invalid("signature");
+  // lastTimestamp lets a device whose clock went back (after an earlier session) sign a newer one.
+  // Only the key holder gets here: the signature was already verified.
+  if (!(await acceptTimestamp(env.DB, appUserId, ts, now))) {
+    throw invalid("replay", { lastTimestamp: await lastAcceptedTimestamp(env.DB, appUserId) });
+  }
+
+  const exp = now + SESSION_TTL_MS;
+  const token = await signSessionToken({ typ: "session", sub: appUserId, iat: now, exp }, tokenSecret);
+  return json({ token, expiresAt: new Date(exp).toISOString() });
+}

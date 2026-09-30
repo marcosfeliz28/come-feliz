@@ -54,6 +54,9 @@ const config: ExpoConfig = {
     'expo-sqlite',
     'expo-localization',
     'expo-web-browser',
+    // Keeps the device key (src/lib/identity.ts) out of Android Auto Backup: a restored copy could not be
+    // decrypted on another device. No Face ID: the key is read without biometrics.
+    ['expo-secure-store', { faceIDPermission: false }],
     [
       'expo-splash-screen',
       {

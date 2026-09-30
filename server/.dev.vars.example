@@ -7,9 +7,11 @@ ANTHROPIC_API_KEY=sk-ant-...
 # RevenueCat → Project settings → API keys → Secret API key (empieza con sk_)
 REVENUECAT_SECRET_KEY=sk_...
 
-# Solo para los códigos antiguos MF-XXXX y el panel /admin (COACH_CODES_ENABLED="true").
-# Cadenas largas y aleatorias. Genera cada una con: openssl rand -hex 32
+# Firma las sesiones de la app (obligatoria para las fotos con IA y /v1/credits).
+# Cadena larga y aleatoria. Genérala con: openssl rand -hex 32
 TOKEN_SECRET=cambia-esto-por-una-cadena-larga-y-aleatoria
+
+# Solo para los códigos antiguos MF-XXXX y el panel /admin (COACH_CODES_ENABLED="true").
 ADMIN_PASSWORD=cambia-esto-por-otra-cadena-larga-y-aleatoria
 
 # SOLO PARA PRUEBAS LOCALES: envía las llamadas a Claude a un servidor falso en tu computadora.

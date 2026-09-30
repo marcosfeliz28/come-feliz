@@ -10,6 +10,7 @@ import { cacheExpiry, NEGATIVE_CACHE_MS, parseSubscriber, POSITIVE_CACHE_MS } fr
 import { handleAnalyzePhoto } from "../src/routes/analyze";
 import {
   addCoach,
+  auth,
   fakeClaude,
   fakeRevenueCat,
   makeEnv,
@@ -37,7 +38,7 @@ describe("both identity headers (legacy coach codes enabled)", () => {
     const { d1, env } = makeEnv({ COACH_CODES_ENABLED: "true" });
     const token = await addCoach(d1);
     const rc = fakeRevenueCat({ user1: plusSubscriber("user1") });
-    const id = await resolveIdentity(req({ "X-Coach-Token": token, "X-App-User-Id": "user1" }), env, NOW, { fetchImpl: rc.fetch });
+    const id = await resolveIdentity(req({ "X-Coach-Token": token, ...(await auth("user1")) }), env, NOW, { fetchImpl: rc.fetch });
     expect(id).toMatchObject({ kind: "coach", usageKey: "code:code-1" });
     expect(rc.calls).toHaveLength(0);
   });
@@ -47,11 +48,11 @@ describe("both identity headers (legacy coach codes enabled)", () => {
     const token = await addCoach(d1);
     d1.execSql("UPDATE codes SET revoked = 1");
     const rc = fakeRevenueCat({ user1: plusSubscriber("user1") });
-    const id = await resolveIdentity(req({ "X-Coach-Token": token, "X-App-User-Id": "user1" }), env, NOW, { fetchImpl: rc.fetch });
+    const id = await resolveIdentity(req({ "X-Coach-Token": token, ...(await auth("user1")) }), env, NOW, { fetchImpl: rc.fetch });
     expect(id).toMatchObject({ kind: "revenuecat", usageKey: "rc:user1" });
     expect(rc.calls).toEqual(["user1"]);
 
-    const garbage = await resolveIdentity(req({ "X-Coach-Token": "not.a-token", "X-App-User-Id": "user1" }), env, NOW, {
+    const garbage = await resolveIdentity(req({ "X-Coach-Token": "not.a-token", ...(await auth("user1")) }), env, NOW, {
       fetchImpl: rc.fetch,
     });
     expect(garbage.kind).toBe("revenuecat");
@@ -61,7 +62,7 @@ describe("both identity headers (legacy coach codes enabled)", () => {
     const { env } = makeEnv();
     const rc = fakeRevenueCat();
     await expect(
-      resolveIdentity(req({ "X-Coach-Token": "x.y", "X-App-User-Id": "free-user" }), env, NOW, { fetchImpl: rc.fetch }),
+      resolveIdentity(req({ "X-Coach-Token": "x.y", ...(await auth("free-user")) }), env, NOW, { fetchImpl: rc.fetch }),
     ).rejects.toMatchObject({ status: 401, code: "not_entitled" });
   });
 });
@@ -74,8 +75,8 @@ describe("canonical RevenueCat id", () => {
       "$RCAnonymousID:alias-a": plusSubscriber(original),
       "$RCAnonymousID:alias-b": plusSubscriber(original),
     });
-    const a = await resolveIdentity(req({ "X-App-User-Id": "$RCAnonymousID:alias-a" }), env, NOW, { fetchImpl: rc.fetch });
-    const b = await resolveIdentity(req({ "X-App-User-Id": "$RCAnonymousID:alias-b" }), env, NOW, { fetchImpl: rc.fetch });
+    const a = await resolveIdentity(req(await auth("$RCAnonymousID:alias-a")), env, NOW, { fetchImpl: rc.fetch });
+    const b = await resolveIdentity(req(await auth("$RCAnonymousID:alias-b")), env, NOW, { fetchImpl: rc.fetch });
     expect(a.usageKey).toBe(`rc:${original}`);
     expect(b.usageKey).toBe(`rc:${original}`);
 
@@ -85,7 +86,7 @@ describe("canonical RevenueCat id", () => {
       { app_user_id: "$RCAnonymousID:alias-a", tier: "plus", canonical_id: original },
       { app_user_id: "$RCAnonymousID:alias-b", tier: "plus", canonical_id: original },
     ]);
-    const again = await resolveIdentity(req({ "X-App-User-Id": "$RCAnonymousID:alias-a" }), env, NOW + 1000, { fetchImpl: rc.fetch });
+    const again = await resolveIdentity(req(await auth("$RCAnonymousID:alias-a")), env, NOW + 1000, { fetchImpl: rc.fetch });
     expect(again.usageKey).toBe(`rc:${original}`);
     expect(rc.calls).toHaveLength(2);
   });
@@ -95,8 +96,8 @@ describe("canonical RevenueCat id", () => {
     const rc = fakeRevenueCat({ alias1: plusSubscriber("canon"), alias2: plusSubscriber("canon") });
     const claude = fakeClaude();
     const deps = { fetchImpl: rc.fetch, ai: { fetch: claude.fetch }, now: () => NOW };
-    const r1 = await handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "alias1" }), env, deps);
-    const r2 = await handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "alias2" }), env, deps);
+    const r1 = await handleAnalyzePhoto(photoRequest(await auth("alias1")), env, deps);
+    const r2 = await handleAnalyzePhoto(photoRequest(await auth("alias2")), env, deps);
     expect([r1.status, r2.status]).toEqual([200, 429]);
     expect(usageOf(d1, "rc:canon")).toBe(1);
   });
@@ -110,8 +111,9 @@ describe("RevenueCat cache", () => {
   it("negative results are cached for 60 s", async () => {
     const { env } = makeEnv();
     const rc = fakeRevenueCat();
+    const who = await auth("free-user");
     const call = (t: number) =>
-      resolveIdentity(req({ "X-App-User-Id": "free-user" }), env, t, { fetchImpl: rc.fetch }).catch((e: { code: string }) => e.code);
+      resolveIdentity(req(who), env, t, { fetchImpl: rc.fetch }).catch((e: { code: string }) => e.code);
     expect(await call(NOW)).toBe("not_entitled");
     expect(await call(NOW + 30_000)).toBe("not_entitled");
     expect(rc.calls).toHaveLength(1);
@@ -122,7 +124,8 @@ describe("RevenueCat cache", () => {
   it("positive results are cached for 1 hour at most", async () => {
     const { env } = makeEnv();
     const rc = fakeRevenueCat({ u: plusSubscriber("u") });
-    const call = (t: number) => resolveIdentity(req({ "X-App-User-Id": "u" }), env, t, { fetchImpl: rc.fetch });
+    const who = await auth("u");
+    const call = (t: number) => resolveIdentity(req(who), env, t, { fetchImpl: rc.fetch });
     await call(NOW);
     await call(NOW + POSITIVE_CACHE_MS - 1);
     expect(rc.calls).toHaveLength(1);
@@ -148,11 +151,10 @@ describe("per-IP RevenueCat lookup limit", () => {
   it(`allows ${RC_LOOKUPS_PER_HOUR} cache misses per IP per hour, even concurrently`, async () => {
     const { d1, env } = makeEnv();
     const rc = fakeRevenueCat();
+    const callers = await Promise.all(Array.from({ length: RC_LOOKUPS_PER_HOUR + 10 }, (_, i) => auth(`random-${i}`)));
     const results = await Promise.all(
-      Array.from({ length: RC_LOOKUPS_PER_HOUR + 10 }, (_, i) =>
-        resolveIdentity(req({ "X-App-User-Id": `random-${i}` }), env, NOW, { fetchImpl: rc.fetch }).catch(
-          (e: { code: string }) => e.code,
-        ),
+      callers.map((who) =>
+        resolveIdentity(req(who), env, NOW, { fetchImpl: rc.fetch }).catch((e: { code: string }) => e.code),
       ),
     );
     expect(rc.calls).toHaveLength(RC_LOOKUPS_PER_HOUR);
@@ -165,7 +167,7 @@ describe("per-IP RevenueCat lookup limit", () => {
   it("cache hits do not count", async () => {
     const { d1, env } = makeEnv();
     const rc = fakeRevenueCat({ u: plusSubscriber("u") });
-    for (let i = 0; i < 5; i++) await resolveIdentity(req({ "X-App-User-Id": "u" }), env, NOW, { fetchImpl: rc.fetch });
+    for (let i = 0; i < 5; i++) await resolveIdentity(req(await auth("u")), env, NOW, { fetchImpl: rc.fetch });
     expect(d1.query("SELECT count FROM redeem_attempts")).toEqual([{ count: 1 }]);
   });
 });
@@ -202,11 +204,11 @@ describe("order of work in analyze-photo", () => {
 
   it("stops reading a streamed body as soon as it exceeds the byte limit", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     const { stream, state } = trackedBody(50_000_000);
     const request = new Request("https://worker.test/v1/analyze-photo", {
       method: "POST",
-      headers: { "Content-Type": "application/json", ...who },
+      headers: { "Content-Type": "application/json", "Idempotency-Key": "stream-test-0001", ...who },
       body: stream,
       duplex: "half",
     } as RequestInit);

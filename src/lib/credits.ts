@@ -7,10 +7,10 @@ import { getAppUserId } from './purchases';
  * purchases (use it right after buying a pack or redeeming a code). Errors keep the last value.
  */
 export async function refreshCredits(refresh = false): Promise<void> {
-  const appUserId = await getAppUserId();
-  if (!appUserId) return;
+  // Only once RevenueCat is set up with this device's id (not in Expo Go or on web).
+  if (!(await getAppUserId())) return;
   try {
-    const res = await getCredits(appUserId, refresh);
+    const res = await getCredits(refresh);
     useApp.getState().setCredits(res.credits);
   } catch (error) {
     if (!(error instanceof ApiError)) console.warn('Credits refresh', error);

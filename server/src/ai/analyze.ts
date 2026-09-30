@@ -40,14 +40,14 @@ export interface AiSuccess extends AiCallInfo {
 
 /**
  * Error surfaced to the app as 502 ai_error. `message` is user-facing (Spanish).
- * `refundable` is true only when the API produced no billable output (SDK API/connection errors),
- * so the caller may give the quota back.
+ * `billable` is false only when the API produced no billable output (SDK API/connection errors); the
+ * user's credit and daily unit are given back on every AiError, the global daily cap only when not billable.
  */
 export class AiError extends Error {
   constructor(
     message: string,
     readonly detail: string,
-    readonly refundable: boolean,
+    readonly billable: boolean,
     readonly info: AiCallInfo,
     readonly status: number | null = null,
   ) {
@@ -63,11 +63,21 @@ export function resolveEffort(value: string | undefined): Effort {
 }
 
 /**
- * Output cap per photo (thinking + JSON). The JSON (≤ 15 items + short notes) is far smaller; the cap
- * bounds the worst-case output cost of one photo. A response cut at this limit is an ai_error and,
- * being billed, keeps its credit — watch `outcome: "ai_error:max_tokens"` in the logs.
+ * Output cap per photo (thinking + JSON), from CLAUDE_MAX_TOKENS. The JSON (≤ 15 items + short notes)
+ * is far smaller; the cap bounds the worst-case output cost of one photo. Thinking is always on with
+ * Claude Opus 5.5 and counts toward it, so a response can be cut at this limit: that is an ai_error
+ * (the user gets the credit back, the call is still billed) — watch `outcome: "ai_error:max_tokens"`.
  */
-export const MAX_OUTPUT_TOKENS = 4096;
+export const DEFAULT_MAX_TOKENS = 2000;
+export const MIN_MAX_TOKENS = 1000;
+export const MAX_MAX_TOKENS = 16_000;
+
+export function resolveMaxTokens(value: string | undefined): number {
+  const raw = (value ?? "").trim();
+  const n = raw === "" ? Number.NaN : Number(raw);
+  if (!Number.isInteger(n)) return DEFAULT_MAX_TOKENS;
+  return Math.min(MAX_MAX_TOKENS, Math.max(MIN_MAX_TOKENS, n));
+}
 
 /**
  * Models that accept server-side refusal fallbacks in the `"default"` form
@@ -89,10 +99,11 @@ export function buildRequest(
   model: string,
   effortSetting: string | undefined,
   input: AnalyzeInput,
+  maxTokens: number = DEFAULT_MAX_TOKENS,
 ): BetaMessageCreateParamsNonStreaming {
   return {
     model,
-    max_tokens: MAX_OUTPUT_TOKENS,
+    max_tokens: maxTokens,
     ...(supportsFallbacks(model)
       ? { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" as const }
       : {}),
@@ -130,8 +141,8 @@ export function extractText(content: ReadonlyArray<{ type: string; text?: string
 /** Extra client options, used by tests to point the SDK at a fake transport. */
 export type ClientOverrides = Pick<ConstructorParameters<typeof Anthropic>[0] & {}, "baseURL" | "fetch" | "maxRetries" | "timeout">;
 
-/** Request timeout. No automatic retries: a retry could be billed twice without us knowing. */
-export const CLAUDE_TIMEOUT_MS = 60_000;
+/** Request timeout (the app waits 40 s). No automatic retries: a retry could be billed twice without us knowing. */
+export const CLAUDE_TIMEOUT_MS = 30_000;
 
 /**
  * TEST ONLY: `ANTHROPIC_BASE_URL` is honored only for loopback hosts, so a misconfigured
@@ -185,52 +196,54 @@ export async function analyzePhoto(
 
   let response;
   try {
-    response = await client.beta.messages.create(buildRequest(requestedModel, env.CLAUDE_EFFORT, input));
+    response = await client.beta.messages.create(
+      buildRequest(requestedModel, env.CLAUDE_EFFORT, input, resolveMaxTokens(env.CLAUDE_MAX_TOKENS)),
+    );
   } catch (err) {
-    // Most specific first. These produced no billable output, so the quota can be refunded —
-    // except a timeout: the request may have reached the API and still be billed.
+    // Most specific first. These produced no billable output (billable = false) — except a timeout:
+    // the request may have reached the API and still be billed.
     const info = failInfo();
     if (err instanceof Anthropic.RateLimitError) {
       throw new AiError(
         "El servicio de análisis está muy ocupado. Inténtalo de nuevo en un momento.",
         "rate_limit",
-        true,
+        false,
         { ...info, requestId: err.requestID ?? null },
         err.status,
       );
     }
     if (err instanceof Anthropic.AuthenticationError) {
-      throw new AiError(GENERIC_AI_MESSAGE, "authentication", true, { ...info, requestId: err.requestID ?? null }, err.status);
+      throw new AiError(GENERIC_AI_MESSAGE, "authentication", false, { ...info, requestId: err.requestID ?? null }, err.status);
     }
     if (err instanceof Anthropic.PermissionDeniedError) {
-      throw new AiError(GENERIC_AI_MESSAGE, "permission_denied", true, { ...info, requestId: err.requestID ?? null }, err.status);
+      throw new AiError(GENERIC_AI_MESSAGE, "permission_denied", false, { ...info, requestId: err.requestID ?? null }, err.status);
     }
     if (err instanceof Anthropic.BadRequestError) {
       throw new AiError(
         "No pudimos leer esta foto. Intenta con otra imagen.",
         "bad_request",
-        true,
+        false,
         { ...info, requestId: err.requestID ?? null },
         err.status,
       );
     }
     if (err instanceof Anthropic.APIConnectionTimeoutError) {
-      throw new AiError(GENERIC_AI_MESSAGE, "timeout", false, info);
+      throw new AiError(GENERIC_AI_MESSAGE, "timeout", true, info);
     }
     if (err instanceof Anthropic.APIConnectionError) {
-      throw new AiError(GENERIC_AI_MESSAGE, "connection", true, info);
+      throw new AiError(GENERIC_AI_MESSAGE, "connection", false, info);
     }
     if (err instanceof Anthropic.APIError) {
       throw new AiError(
         GENERIC_AI_MESSAGE,
         `api_error_${err.status ?? "unknown"}`,
-        true,
+        false,
         { ...info, requestId: err.requestID ?? null },
         err.status ?? null,
       );
     }
     console.error("Unexpected error calling Claude", err instanceof Error ? err.message : String(err));
-    throw new AiError(GENERIC_AI_MESSAGE, "unexpected", false, info);
+    throw new AiError(GENERIC_AI_MESSAGE, "unexpected", true, info);
   }
 
   const info: AiCallInfo = {
@@ -241,17 +254,17 @@ export async function analyzePhoto(
     requestId: response.id ?? null,
   };
 
-  // From here on the call was billed: never refundable.
+  // From here on the call was billed.
   if (response.stop_reason === "refusal") {
     throw new AiError(
       "No pudimos analizar esta foto. Intenta con otra foto de tu plato.",
       `refusal${response.stop_details?.category ? `:${response.stop_details.category}` : ""}`,
-      false,
+      true,
       info,
     );
   }
   if (response.stop_reason === "max_tokens") {
-    throw new AiError(GENERIC_AI_MESSAGE, "max_tokens", false, info);
+    throw new AiError(GENERIC_AI_MESSAGE, "max_tokens", true, info);
   }
 
   const text = extractText(response.content);
@@ -259,11 +272,11 @@ export async function analyzePhoto(
   try {
     parsed = JSON.parse(text);
   } catch {
-    throw new AiError(GENERIC_AI_MESSAGE, "invalid_json", false, info);
+    throw new AiError(GENERIC_AI_MESSAGE, "invalid_json", true, info);
   }
   const result = sanitizeAnalysis(parsed);
   if (!result) {
-    throw new AiError(GENERIC_AI_MESSAGE, "invalid_shape", false, info);
+    throw new AiError(GENERIC_AI_MESSAGE, "invalid_shape", true, info);
   }
   return { ...info, result };
 }

@@ -1,6 +1,9 @@
 /**
- * Coach tokens: base64url(JSON payload) + "." + base64url(HMAC-SHA256(<payload segment>, TOKEN_SECRET)).
- * The HMAC is computed over the base64url payload segment exactly as it appears in the token.
+ * Signed tokens: base64url(JSON payload) + "." + base64url(HMAC-SHA256(<MAC input>, TOKEN_SECRET)).
+ *   - Coach tokens (legacy): the MAC input is the base64url payload segment exactly as it appears.
+ *   - Session tokens: the MAC input is "session." + the payload segment, and the payload has
+ *     typ "session". A payload segment is base64url (never contains "."), so the two MAC inputs can
+ *     never be equal: a coach token is never a valid session and a session is never a coach token.
  */
 import { base64UrlToBytes, base64UrlToString, bytesToBase64Url, stringToBase64Url } from "./base64url";
 import { hmacSha256, timingSafeEqualBytes } from "./crypto";
@@ -15,18 +18,59 @@ export interface CoachTokenPayload {
   exp: number;
 }
 
+export interface SessionPayload {
+  typ: "session";
+  /** App user id ("cf_…"). */
+  sub: string;
+  /** Issued at / expiry, epoch milliseconds. */
+  iat: number;
+  exp: number;
+}
+
 export type TokenCheck =
   | { ok: true; payload: CoachTokenPayload }
   | { ok: false; reason: "invalid" | "expired"; payload?: CoachTokenPayload };
 
+export type SessionCheck = { ok: true; payload: SessionPayload } | { ok: false; reason: "invalid" | "expired" };
+
+type Domain = "coach" | "session";
+
 const MAX_TOKEN_LENGTH = 2048;
 
-export async function signToken(payload: CoachTokenPayload, secret: string): Promise<string> {
-  const body = stringToBase64Url(
-    JSON.stringify({ cid: payload.cid, did: payload.did, tier: payload.tier, exp: payload.exp }),
-  );
-  const sig = bytesToBase64Url(await hmacSha256(secret, body));
+function macInput(domain: Domain, body: string): string {
+  return domain === "coach" ? body : `${domain}.${body}`;
+}
+
+async function sign(domain: Domain, payload: object, secret: string): Promise<string> {
+  const body = stringToBase64Url(JSON.stringify(payload));
+  const sig = bytesToBase64Url(await hmacSha256(secret, macInput(domain, body)));
   return `${body}.${sig}`;
+}
+
+/** Checks the signature (constant time) and returns the parsed JSON payload, or null. */
+async function open(domain: Domain, token: string, secret: string): Promise<unknown> {
+  if (typeof token !== "string" || token.length === 0 || token.length > MAX_TOKEN_LENGTH) return null;
+  const parts = token.trim().split(".");
+  if (parts.length !== 2) return null;
+  const [body, sig] = parts as [string, string];
+
+  const given = base64UrlToBytes(sig);
+  // Reject non-canonical encodings (e.g. different unused trailing bits) so a token has exactly one form.
+  if (!given || body.length === 0 || bytesToBase64Url(given) !== sig) return null;
+  const expected = await hmacSha256(secret, macInput(domain, body));
+  if (!timingSafeEqualBytes(given, expected)) return null;
+
+  const jsonText = base64UrlToString(body);
+  if (jsonText === null) return null;
+  try {
+    return JSON.parse(jsonText) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+export async function signToken(payload: CoachTokenPayload, secret: string): Promise<string> {
+  return sign("coach", { cid: payload.cid, did: payload.did, tier: payload.tier, exp: payload.exp }, secret);
 }
 
 function parsePayload(value: unknown): CoachTokenPayload | null {
@@ -40,8 +84,8 @@ function parsePayload(value: unknown): CoachTokenPayload | null {
 }
 
 /**
- * Verifies the signature (constant time) and payload shape. When `checkExpiry` is true (default)
- * a token whose `exp` is not in the future is reported as `expired`.
+ * Verifies a coach token: signature (constant time) and payload shape. When `checkExpiry` is true
+ * (default) a token whose `exp` is not in the future is reported as `expired`.
  */
 export async function verifyToken(
   token: string,
@@ -49,30 +93,30 @@ export async function verifyToken(
   now: number = Date.now(),
   checkExpiry = true,
 ): Promise<TokenCheck> {
-  if (typeof token !== "string" || token.length === 0 || token.length > MAX_TOKEN_LENGTH) {
-    return { ok: false, reason: "invalid" };
-  }
-  const parts = token.trim().split(".");
-  if (parts.length !== 2) return { ok: false, reason: "invalid" };
-  const [body, sig] = parts as [string, string];
-
-  const given = base64UrlToBytes(sig);
-  // Reject non-canonical encodings (e.g. different unused trailing bits) so a token has exactly one form.
-  if (!given || body.length === 0 || bytesToBase64Url(given) !== sig) return { ok: false, reason: "invalid" };
-  const expected = await hmacSha256(secret, body);
-  if (!timingSafeEqualBytes(given, expected)) return { ok: false, reason: "invalid" };
-
-  const jsonText = base64UrlToString(body);
-  if (jsonText === null) return { ok: false, reason: "invalid" };
-  let parsed: unknown;
-  try {
-    parsed = JSON.parse(jsonText);
-  } catch {
-    return { ok: false, reason: "invalid" };
-  }
-  const payload = parsePayload(parsed);
+  const payload = parsePayload(await open("coach", token, secret));
   if (!payload) return { ok: false, reason: "invalid" };
-
   if (checkExpiry && payload.exp <= now) return { ok: false, reason: "expired", payload };
+  return { ok: true, payload };
+}
+
+export async function signSessionToken(payload: SessionPayload, secret: string): Promise<string> {
+  return sign("session", { typ: "session", sub: payload.sub, iat: payload.iat, exp: payload.exp }, secret);
+}
+
+function parseSessionPayload(value: unknown): SessionPayload | null {
+  if (typeof value !== "object" || value === null) return null;
+  const v = value as Record<string, unknown>;
+  if (v.typ !== "session") return null;
+  if (typeof v.sub !== "string" || v.sub.length === 0 || v.sub.length > 256) return null;
+  if (typeof v.iat !== "number" || !Number.isFinite(v.iat)) return null;
+  if (typeof v.exp !== "number" || !Number.isFinite(v.exp)) return null;
+  return { typ: "session", sub: v.sub, iat: v.iat, exp: v.exp };
+}
+
+/** Verifies a session token: signature (session domain), typ "session", shape and expiry. */
+export async function verifySessionToken(token: string, secret: string, now: number = Date.now()): Promise<SessionCheck> {
+  const payload = parseSessionPayload(await open("session", token, secret));
+  if (!payload) return { ok: false, reason: "invalid" };
+  if (payload.exp <= now) return { ok: false, reason: "expired" };
   return { ok: true, payload };
 }

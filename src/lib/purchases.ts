@@ -2,6 +2,7 @@ import { Linking, Platform } from 'react-native';
 import type { CustomerInfo, PurchasesStoreProduct } from 'react-native-purchases';
 
 import { REVENUECAT } from '../config';
+import { getIdentity } from './identity';
 import { coachUntilFrom, tierFromEntitlements } from './tiers';
 import type { Tier } from './types';
 
@@ -66,7 +67,10 @@ async function configure(): Promise<boolean> {
   if (!m) return false;
   try {
     const Purchases = m.default;
-    Purchases.configure({ apiKey: REVENUECAT.apiKey });
+    // RevenueCat uses this device's key id (identity.ts), the same id the server's sessions prove.
+    // Without an identity (web) RevenueCat keeps its own anonymous id.
+    const identity = await getIdentity();
+    Purchases.configure(identity ? { apiKey: REVENUECAT.apiKey, appUserID: identity.appUserId } : { apiKey: REVENUECAT.apiKey });
     configured = true;
     Purchases.addCustomerInfoUpdateListener((info) => onUpdate?.(purchaseStateFrom(info)));
     onUpdate?.(purchaseStateFrom(await Purchases.getCustomerInfo()));

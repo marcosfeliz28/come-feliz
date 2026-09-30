@@ -75,7 +75,7 @@ export async function claimRequest(
     // failed, stale pending or unreadable result: take it over if nobody else did first.
     const taken = await db
       .prepare(
-        `UPDATE ai_requests SET status = 'pending', response = NULL, updated_at = ?3
+        `UPDATE ai_requests SET status = 'pending', response = NULL, outcome = NULL, updated_at = ?3
          WHERE usage_key = ?1 AND idem_key = ?2 AND status = ?4 AND updated_at = ?5`,
       )
       .bind(usageKey, idemKey, now, row.status, row.updated_at)
@@ -85,42 +85,58 @@ export async function claimRequest(
   return { kind: "in_progress" };
 }
 
+/** What is stored about one request for telemetry (never the photo). */
+export interface RequestRecord {
+  model: string | null;
+  usage: TokenUsage;
+  /** "ok", "ai_error:<detail>" or the error code of a request that never reached Claude. */
+  outcome: string;
+}
+
 export async function markDone(
   db: D1Database,
   usageKey: string,
   idemKey: string,
   response: Record<string, unknown>,
-  model: string | null,
-  usage: TokenUsage,
+  record: RequestRecord,
   now: number = Date.now(),
+  /** Pool the credit came from (null for legacy coach codes). */
   poolKey: string | null = null,
 ): Promise<void> {
   await db
     .prepare(
       `UPDATE ai_requests SET status = 'done', response = ?3, model = ?4, input_tokens = ?5, output_tokens = ?6,
-         updated_at = ?7, pool_key = ?8
+         outcome = ?7, updated_at = ?8, pool_key = ?9
        WHERE usage_key = ?1 AND idem_key = ?2`,
     )
-    .bind(usageKey, idemKey, JSON.stringify(response), model, usage.inputTokens, usage.outputTokens, now, poolKey)
+    .bind(
+      usageKey,
+      idemKey,
+      JSON.stringify(response),
+      record.model,
+      record.usage.inputTokens,
+      record.usage.outputTokens,
+      record.outcome,
+      now,
+      poolKey,
+    )
     .run();
 }
 
+/** Failed requests keep no credit (it is always given back), so their pool_key is cleared. */
 export async function markFailed(
   db: D1Database,
   usageKey: string,
   idemKey: string,
-  model: string | null = null,
-  usage: TokenUsage = { inputTokens: null, outputTokens: null },
+  record: RequestRecord,
   now: number = Date.now(),
-  /** Pool the credit came from, if it was kept (billed failure); null if released or none. */
-  poolKey: string | null = null,
 ): Promise<void> {
   await db
     .prepare(
       `UPDATE ai_requests SET status = 'failed', model = COALESCE(?3, model), input_tokens = ?4, output_tokens = ?5,
-         updated_at = ?6, pool_key = ?7
+         outcome = ?6, updated_at = ?7, pool_key = NULL
        WHERE usage_key = ?1 AND idem_key = ?2`,
     )
-    .bind(usageKey, idemKey, model, usage.inputTokens, usage.outputTokens, now, poolKey)
+    .bind(usageKey, idemKey, record.model, record.usage.inputTokens, record.usage.outputTokens, record.outcome, now)
     .run();
 }

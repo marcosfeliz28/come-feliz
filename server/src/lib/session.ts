@@ -1,0 +1,93 @@
+/**
+ * Proof-of-possession sessions. The app holds an Ed25519 key in the device's secure storage; its app
+ * user id is "cf_" + base64url(SHA-256(public key)). POST /v1/session checks a signature made with that
+ * key and returns a short-lived session token; protected routes accept only
+ * `Authorization: Bearer <session token>` and use its `sub` as the app user id.
+ */
+import type { Env } from "../env";
+import { secret } from "../env";
+import { bytesToBase64Url } from "./base64url";
+import { HttpError } from "./http";
+import { verifySessionToken } from "./token";
+
+export const SESSION_MESSAGE_PREFIX = "come-feliz/session/v1";
+export const APP_USER_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
+/** Session token lifetime. */
+export const SESSION_TTL_MS = 60 * 60 * 1000;
+/** Accepted distance between the signed timestamp and the server clock. */
+export const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
+/** POST /v1/session requests allowed per IP per hour. */
+export const SESSIONS_PER_IP_PER_HOUR = 30;
+
+const encoder = new TextEncoder();
+
+/** The exact UTF-8 text the app signs. */
+export function sessionMessage(appUserId: string, timestamp: number): string {
+  return `${SESSION_MESSAGE_PREFIX}\n${appUserId}\n${timestamp}`;
+}
+
+export async function appUserIdFromPublicKey(publicKey: Uint8Array<ArrayBuffer>): Promise<string> {
+  return `cf_${bytesToBase64Url(new Uint8Array(await crypto.subtle.digest("SHA-256", publicKey)))}`;
+}
+
+/** Ed25519 (Web Crypto). Any malformed key or signature is just "not valid". */
+export async function verifyEd25519(
+  publicKey: Uint8Array<ArrayBuffer>,
+  message: string,
+  signature: Uint8Array<ArrayBuffer>,
+): Promise<boolean> {
+  try {
+    const key = await crypto.subtle.importKey("raw", publicKey, { name: "Ed25519" }, false, ["verify"]);
+    return await crypto.subtle.verify({ name: "Ed25519" }, key, signature, encoder.encode(message));
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Anti-replay: records `timestamp` as the last accepted one for `appUserId` only if it is strictly
+ * greater than the stored one (single atomic statement). Returns false for a replayed or older timestamp.
+ */
+export async function acceptTimestamp(db: D1Database, appUserId: string, timestamp: number, now: number): Promise<boolean> {
+  const row = await db
+    .prepare(
+      `INSERT INTO session_timestamps (app_user_id, last_timestamp, updated_at) VALUES (?1, ?2, ?3)
+       ON CONFLICT(app_user_id) DO UPDATE SET last_timestamp = ?2, updated_at = ?3 WHERE last_timestamp < ?2
+       RETURNING last_timestamp`,
+    )
+    .bind(appUserId, timestamp, now)
+    .first<{ last_timestamp: number }>();
+  return row !== null;
+}
+
+/** Last accepted session timestamp for `appUserId` (0 when there is none). */
+export async function lastAcceptedTimestamp(db: D1Database, appUserId: string): Promise<number> {
+  const row = await db
+    .prepare("SELECT last_timestamp FROM session_timestamps WHERE app_user_id = ?")
+    .bind(appUserId)
+    .first<{ last_timestamp: number }>();
+  return row?.last_timestamp ?? 0;
+}
+
+/** Session token of an `Authorization: Bearer <token>` header, or null when there is none. */
+export function bearerToken(request: Request): string | null {
+  const match = /^Bearer[ \t]+(\S+)[ \t]*$/i.exec(request.headers.get("Authorization")?.trim() ?? "");
+  return match ? match[1]! : null;
+}
+
+/**
+ * App user id proven by the session token (headers only; the body is not read).
+ * → 401 session_required / session_invalid / session_expired; 503 not_configured without TOKEN_SECRET.
+ */
+export async function requireSession(request: Request, env: Env, now: number): Promise<string> {
+  const tokenSecret = secret(env.TOKEN_SECRET);
+  if (!tokenSecret) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
+  const token = bearerToken(request);
+  if (!token) throw new HttpError(401, "session_required", "Falta la sesión de la app. Inténtalo de nuevo.");
+  const check = await verifySessionToken(token, tokenSecret, now);
+  if (check.ok) return check.payload.sub;
+  if (check.reason === "expired") {
+    throw new HttpError(401, "session_expired", "La sesión de la app venció. Inténtalo de nuevo.");
+  }
+  throw new HttpError(401, "session_invalid", "La sesión de la app no es válida. Inténtalo de nuevo.");
+}

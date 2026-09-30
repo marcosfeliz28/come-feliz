@@ -56,6 +56,10 @@ Sigue [server/README.md](../server/README.md) de principio a fin (Cloudflare + c
 Al terminar tendrás una dirección como `https://come-feliz-server.TU-SUBDOMINIO.workers.dev`.
 La necesitarás en los pasos 6 y 10 (política de privacidad, términos y soporte).
 
+No te saltes el secreto `TOKEN_SECRET` (una cadena larga y aleatoria: `openssl rand -hex 32`):
+firma las sesiones con las que la app demuestra que es el mismo teléfono. Sin él no funcionan la foto
+con IA ni los créditos. Aplica también todas las migraciones antes de publicar el servidor.
+
 La clave secreta de RevenueCat se añade al servidor en el paso 4.
 
 ## 3. Conecta el proyecto con Expo (EAS)
@@ -286,6 +290,10 @@ npx eas-cli@latest submit --platform android --latest
     teléfono tiene.
   - En Android, el cliente escribe el código en Google Play y luego **debe abrir la app**. Si no la abre
     en unos 3 días, Google anula el canje automáticamente (la compra no se confirmó).
+  - **Ahora mismo el canje dentro de la app está oculto** (`FEATURES.codeRedemption = false` en
+    `src/config.ts`). Mientras siga así, el cliente canjea el código en la App Store (*Canjear código
+    o tarjeta regalo*) o en Google Play (*Canjear código*) y después abre la app; el mes de Coach
+    debería reconocerse igual (**A VERIFICAR** en TestFlight y en la prueba interna de Google). Para volver a mostrar el botón, cambia el valor a `true` y compila de nuevo.
   - Los códigos ya no se crean en `/admin`. El sistema anterior (códigos `MF-…`) está apagado en el
     servidor (`COACH_CODES_ENABLED`, ver server/README.md).
 - **Gasto de la IA y margen de los paquetes**: cada paquete de US$3.99 deja unos US$3.39 después de la

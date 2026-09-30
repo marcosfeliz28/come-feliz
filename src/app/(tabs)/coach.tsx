@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Text, View } from 'react-native';
 
 import { Body, Button, Card, Screen, Small, Title } from '../../components/ui';
-import { BRAND } from '../../config';
+import { BRAND, FEATURES } from '../../config';
 import { getDailyTotals, getWaterRange, listWeights } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { lastNDays, todayKey } from '../../lib/dates';
@@ -102,18 +102,27 @@ export default function CoachScreen() {
             onPress={() => sendSummary('week')}
           />
           <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center' }}>{BRAND.whatsappDisplay}</Text>
-          <Button
-            title={t('coach.redeemNext')}
-            icon="key-outline"
-            variant="ghost"
-            small
-            onPress={() => router.push({ pathname: '/premium', params: { focus: 'code' } })}
-          />
+          {FEATURES.codeRedemption && (
+            <Button
+              title={t('coach.redeemNext')}
+              icon="key-outline"
+              variant="ghost"
+              small
+              onPress={() => router.push({ pathname: '/premium', params: { focus: 'code' } })}
+            />
+          )}
         </>
       ) : (
         <>
           <Button title={t('common.seePlans')} icon="star" onPress={() => router.push('/premium')} />
-          <Button title={t('coach.haveCode')} icon="key-outline" variant="secondary" onPress={() => router.push({ pathname: '/premium', params: { focus: 'code' } })} />
+          {FEATURES.codeRedemption && (
+            <Button
+              title={t('coach.haveCode')}
+              icon="key-outline"
+              variant="secondary"
+              onPress={() => router.push({ pathname: '/premium', params: { focus: 'code' } })}
+            />
+          )}
         </>
       )}
     </Screen>

@@ -7,7 +7,7 @@ import { Alert, Platform, ScrollView, Text, View } from 'react-native';
 
 import { PhotoPackCard } from '../components/PhotoPackCard';
 import { Body, Button, Card, Small, Title } from '../components/ui';
-import { BRAND, LEGAL_URLS } from '../config';
+import { BRAND, FEATURES, LEGAL_URLS } from '../config';
 import { currentLocale } from '../i18n';
 import { formatDateFull } from '../lib/format';
 import { refreshCredits } from '../lib/credits';
@@ -230,15 +230,17 @@ export default function PremiumScreen() {
 
       {hasFeature(tier, 'aiPhoto') && <PhotoPackCard />}
 
-      <Card style={{ gap: spacing.md }}>
-        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('premium.codeTitle')}</Text>
-        <Body muted>{t('premium.codeBody', { coach: BRAND.coachName })}</Body>
-        {coachUntil && coachTimeActive(coachUntil) && (
-          <Small>{t('coach.codeActive', { date: formatDateFull(new Date(coachUntil), locale) })}</Small>
-        )}
-        <Button title={t('premium.redeem')} icon="key-outline" onPress={redeem} loading={redeeming} />
-        {Platform.OS === 'android' && <Small>{t('premium.redeemAndroidHint')}</Small>}
-      </Card>
+      {FEATURES.codeRedemption && (
+        <Card style={{ gap: spacing.md }}>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('premium.codeTitle')}</Text>
+          <Body muted>{t('premium.codeBody', { coach: BRAND.coachName })}</Body>
+          {coachUntil && coachTimeActive(coachUntil) && (
+            <Small>{t('coach.codeActive', { date: formatDateFull(new Date(coachUntil), locale) })}</Small>
+          )}
+          <Button title={t('premium.redeem')} icon="key-outline" onPress={redeem} loading={redeeming} />
+          {Platform.OS === 'android' && <Small>{t('premium.redeemAndroidHint')}</Small>}
+        </Card>
+      )}
 
       <Small style={{ textAlign: 'center' }}>{t('premium.legal')}</Small>
       <View style={{ flexDirection: 'row', justifyContent: 'center', gap: spacing.lg }}>

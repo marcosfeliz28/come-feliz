@@ -13,6 +13,7 @@ import { handleAnalyzePhoto } from "../src/routes/analyze";
 import { handleCredits } from "../src/routes/credits";
 import {
   allPools,
+  auth,
   claudeMessage,
   DAY_MS,
   fakeClaude,
@@ -171,12 +172,12 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
       userB: subscriber({ original: "userB", entitlements: ["basic", "plus"], plus: plusT }),
     });
     const deps = { fetchImpl: rc.fetch, now };
-    const a = await handleCredits(creditsRequest({ "X-App-User-Id": "userA" }), env, deps);
+    const a = await handleCredits(creditsRequest(await auth("userA")), env, deps);
     expect(await a.json()).toMatchObject({ credits: { granted: 150, used: 0, remaining: 150 } });
 
     const claude = fakeClaude({ delayMs: 0 });
     for (let i = 0; i < 40; i++) {
-      const res = await handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "userA" }), env, {
+      const res = await handleAnalyzePhoto(photoRequest(await auth("userA")), env, {
         ai: { fetch: claude.fetch },
         fetchImpl: rc.fetch,
         now,
@@ -184,9 +185,9 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
       expect(res.status).toBe(200);
     }
 
-    const b = await handleCredits(creditsRequest({ "X-App-User-Id": "userB" }), env, deps);
+    const b = await handleCredits(creditsRequest(await auth("userB")), env, deps);
     expect(await b.json()).toMatchObject({ tier: "plus", credits: { granted: 150, used: 40, remaining: 110 } });
-    const photoB = await handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "userB" }), env, {
+    const photoB = await handleAnalyzePhoto(photoRequest(await auth("userB")), env, {
       ai: { fetch: claude.fetch },
       fetchImpl: rc.fetch,
       now,
@@ -201,9 +202,9 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
       userA: subscriber({ original: "userA", coachMonths: month }),
       userB: subscriber({ original: "userB", coachMonths: month }),
     });
-    await handleCredits(creditsRequest({ "X-App-User-Id": "userA" }), env, { fetchImpl: rc.fetch, now });
+    await handleCredits(creditsRequest(await auth("userA")), env, { fetchImpl: rc.fetch, now });
     d1.execSql("UPDATE credit_pools SET used = 10 WHERE pool_key = 'app_store:cm-1'");
-    const b = await handleCredits(creditsRequest({ "X-App-User-Id": "userB" }), env, { fetchImpl: rc.fetch, now });
+    const b = await handleCredits(creditsRequest(await auth("userB")), env, { fetchImpl: rc.fetch, now });
     expect(await b.json()).toEqual({
       tier: "coach",
       credits: { granted: 60, used: 10, remaining: 50 },
@@ -227,8 +228,8 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
       }),
     });
     const claude = fakeClaude({ delayMs: 0 });
-    const send = () =>
-      handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "u" }), env, { ai: { fetch: claude.fetch }, fetchImpl: rc.fetch, now });
+    const send = async () =>
+      handleAnalyzePhoto(photoRequest(await auth("u")), env, { ai: { fetch: claude.fetch }, fetchImpl: rc.fetch, now });
     const remaining: unknown[] = [];
     for (let i = 0; i < 3; i++) remaining.push(((await (await send()).json()) as { creditsRemaining: unknown }).creditsRemaining);
     expect(remaining).toEqual([3, 2, 1]);
@@ -250,15 +251,15 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
         return new Response(JSON.stringify(body), { status: 200, headers: { "content-type": "application/json" } });
       }) as unknown as typeof fetch,
     };
-    const first = await handleCredits(creditsRequest({ "X-App-User-Id": "r" }), env, { fetchImpl: rc.fetch, now });
+    const first = await handleCredits(creditsRequest(await auth("r")), env, { fetchImpl: rc.fetch, now });
     expect(await first.json()).toMatchObject({ credits: { granted: 250, remaining: 250 } });
 
     refunded = true;
     // A stale cache still shows the pack (the cache never removes access by itself)…
-    const cached = await handleCredits(creditsRequest({ "X-App-User-Id": "r" }), env, { fetchImpl: rc.fetch, now });
+    const cached = await handleCredits(creditsRequest(await auth("r")), env, { fetchImpl: rc.fetch, now });
     expect(await cached.json()).toMatchObject({ credits: { granted: 250 }, refreshed: false });
     // …a fresh read reflects the refund.
-    const fresh = await handleCredits(creditsRequest({ "X-App-User-Id": "r" }, { refresh: true }), env, { fetchImpl: rc.fetch, now });
+    const fresh = await handleCredits(creditsRequest(await auth("r"), { refresh: true }), env, { fetchImpl: rc.fetch, now });
     expect(await fresh.json()).toMatchObject({ credits: { granted: 150, used: 0, remaining: 150 }, refreshed: true });
     expect(poolOf(d1, "app_store:pack-r")).toEqual({ granted: 100, used: 0 }); // row kept, just not counted
   });
@@ -267,7 +268,7 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
 describe("atomic credit reservation", () => {
   it("3 credits left + 10 concurrent requests → exactly 3 AI calls, the rest 402 no_credits", async () => {
     const { d1, env } = makeEnv({ PLUS_INCLUDED_PHOTOS: "13" });
-    const who = seedRcUser(d1, { granted: 13, used: 10 });
+    const who = await seedRcUser(d1, { granted: 13, used: 10 });
     // RevenueCat agrees (same included pool), so the refresh-on-empty finds nothing new.
     const rc = fakeRevenueCat({ "user-1": SEEDED_USER_1 });
     const claude = fakeClaude({ delayMs: 30 });
@@ -292,7 +293,7 @@ describe("atomic credit reservation", () => {
 
   it("200 includes creditsRemaining and remainingToday", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1, { granted: 150, used: 40 });
+    const who = await seedRcUser(d1, { granted: 150, used: 40 });
     const res = await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: fakeClaude().fetch }, now });
     expect(await res.json()).toMatchObject({ creditsRemaining: 109, remainingToday: 9 });
   });
@@ -301,7 +302,7 @@ describe("atomic credit reservation", () => {
 describe("refresh on empty", () => {
   it("re-reads RevenueCat once when out of credits and uses a just-bought pack", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1, { granted: 150, used: 150 }); // cached: plus, no credits left
+    const who = await seedRcUser(d1, { granted: 150, used: 150 }); // cached: plus, no credits left
     const rc = fakeRevenueCat({
       "user-1": subscriber({
         original: "user-1",
@@ -327,7 +328,7 @@ describe("refresh on empty", () => {
 
   it("nothing new → 402 no_credits after exactly one RevenueCat read, quota released", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1, { granted: 150, used: 150 });
+    const who = await seedRcUser(d1, { granted: 150, used: 150 });
     const rc = fakeRevenueCat({ "user-1": SEEDED_USER_1 });
     const claude = fakeClaude();
     const res = await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, fetchImpl: rc.fetch, now });
@@ -341,7 +342,7 @@ describe("refresh on empty", () => {
 
   it(`refreshes are limited to ${RC_REFRESHES_PER_HOUR} per user and hour`, async () => {
     const { d1, env } = makeEnv({ DAILY_PHOTO_LIMIT: "100" });
-    const who = seedRcUser(d1, { granted: 150, used: 150 });
+    const who = await seedRcUser(d1, { granted: 150, used: 150 });
     const rc = fakeRevenueCat({ "user-1": SEEDED_USER_1 });
     for (let i = 0; i < RC_REFRESHES_PER_HOUR + 3; i++) {
       // Every request starts from a cached (not fresh) lookup.
@@ -353,25 +354,33 @@ describe("refresh on empty", () => {
   });
 });
 
-describe("credit refunds follow the quota refund rule (exact pool)", () => {
-  it("API error → credit given back to its pool; refusal → credit used; the pool is recorded", async () => {
+describe("credit refunds: a credit is spent only for a result (exact pool)", () => {
+  it("API error and refusal → credit given back to its pool; success → credit used and its pool recorded", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1, { granted: 150, used: 0 });
+    const who = await seedRcUser(d1, { granted: 150, used: 0 });
     const overloaded = fakeClaude({ status: 529, payload: { type: "error", error: { type: "overloaded_error", message: "x" } } });
     expect((await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: overloaded.fetch }, now })).status).toBe(502);
     expect(poolOf(d1, "test:user-1")).toEqual({ granted: 150, used: 0 });
 
     const refusal = fakeClaude({ payload: claudeMessage("", "refusal") });
     expect((await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: refusal.fetch }, now })).status).toBe(502);
-    expect(poolOf(d1, "test:user-1")).toEqual({ granted: 150, used: 1 });
+    expect(poolOf(d1, "test:user-1")).toEqual({ granted: 150, used: 0 });
 
     expect((await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: fakeClaude().fetch }, now })).status).toBe(200);
+    expect(poolOf(d1, "test:user-1")).toEqual({ granted: 150, used: 1 });
     const rows = d1.query("SELECT status, pool_key FROM ai_requests ORDER BY created_at, status");
-    expect(rows.map((r) => `${r.status}:${r.pool_key}`).sort()).toEqual([
-      "done:test:user-1",
-      "failed:null", // refunded: no pool kept
-      "failed:test:user-1", // refusal: billed, credit kept
-    ]);
+    expect(rows.map((r) => `${r.status}:${r.pool_key}`).sort()).toEqual(["done:test:user-1", "failed:null", "failed:null"]);
+  });
+
+  it("an empty result (no food, with notes) is a result: the credit is spent", async () => {
+    const { d1, env } = makeEnv();
+    const who = await seedRcUser(d1, { granted: 150, used: 0 });
+    const empty = fakeClaude({ payload: claudeMessage(JSON.stringify({ items: [], notes: "No veo comida en la foto." })) });
+    const res = await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: empty.fetch }, now });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ items: [], notes: "No veo comida en la foto.", creditsRemaining: 149 });
+    expect(poolOf(d1, "test:user-1")).toEqual({ granted: 150, used: 1 });
+    expect(usageOf(d1, "rc:user-1")).toBe(1);
   });
 
   it("gives the credit back to the exact pool it came from", async () => {
@@ -387,8 +396,8 @@ describe("credit refunds follow the quota refund rule (exact pool)", () => {
       }),
     });
     const overloaded = fakeClaude({ status: 529, payload: { type: "error", error: { type: "overloaded_error", message: "x" } } });
-    await handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "u" }), env, { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now });
-    await handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "u" }), env, { ai: { fetch: overloaded.fetch }, fetchImpl: rc.fetch, now });
+    await handleAnalyzePhoto(photoRequest(await auth("u")), env, { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now });
+    await handleAnalyzePhoto(photoRequest(await auth("u")), env, { ai: { fetch: overloaded.fetch }, fetchImpl: rc.fetch, now });
     expect(allPools(d1).map((p) => [p.pool_key, p.used])).toEqual([
       ["app_store:a", 1],
       ["app_store:b", 0],
@@ -397,7 +406,7 @@ describe("credit refunds follow the quota refund rule (exact pool)", () => {
 
   it("idempotent replay reports current credits without using another", async () => {
     const { d1, env } = makeEnv();
-    const who = { ...seedRcUser(d1, { granted: 150, used: 0 }), "Idempotency-Key": "4b5e2f9a-1111-2222-3333-444455556666" };
+    const who = { ...(await seedRcUser(d1, { granted: 150, used: 0 })), "Idempotency-Key": "4b5e2f9a-1111-2222-3333-444455556666" };
     const claude = fakeClaude();
     await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, now });
     const replay = await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, now });
@@ -409,14 +418,14 @@ describe("credit refunds follow the quota refund rule (exact pool)", () => {
   it("free users with packs but no Plus/Coach are not entitled", async () => {
     const { env } = makeEnv();
     const rc = fakeRevenueCat({ u: subscriber({ original: "u", packs: [{ date: "2026-09-01T00:00:00Z" }] }) });
-    const res = await handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "u" }), env, { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now });
+    const res = await handleAnalyzePhoto(photoRequest(await auth("u")), env, { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now });
     expect(res.status).toBe(401);
   });
 
   it("a Coach month alone gives access and its 60 credits", async () => {
     const { d1, env } = makeEnv();
     const rc = fakeRevenueCat({ c: subscriber({ original: "c", coachMonths: [{ date: "2026-09-20T00:00:00Z", txn: "cm" }] }) });
-    const res = await handleAnalyzePhoto(photoRequest({ "X-App-User-Id": "c" }), env, { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now });
+    const res = await handleAnalyzePhoto(photoRequest(await auth("c")), env, { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now });
     expect(res.status).toBe(200);
     expect(await res.json()).toMatchObject({ creditsRemaining: 59 });
     expect(poolOf(d1, "app_store:cm")).toEqual({ granted: 60, used: 1 });
@@ -427,7 +436,7 @@ describe("POST /v1/credits", () => {
   it("free user → tier free and zeros (no pool created)", async () => {
     const { d1, env } = makeEnv();
     const rc = fakeRevenueCat();
-    const res = await handleCredits(creditsRequest({ "X-App-User-Id": "nobody" }), env, { fetchImpl: rc.fetch, now });
+    const res = await handleCredits(creditsRequest(await auth("nobody")), env, { fetchImpl: rc.fetch, now });
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
       tier: "free",
@@ -443,7 +452,7 @@ describe("POST /v1/credits", () => {
     const rc = fakeRevenueCat({
       p: subscriber({ original: "p", entitlements: ["basic", "plus"], plus: [{ date: "2026-09-01T00:00:00Z", txn: "pp" }] }),
     });
-    const first = await handleCredits(creditsRequest({ "X-App-User-Id": "p" }), env, { fetchImpl: rc.fetch, now });
+    const first = await handleCredits(creditsRequest(await auth("p")), env, { fetchImpl: rc.fetch, now });
     expect(await first.json()).toEqual({
       tier: "plus",
       credits: { granted: 150, used: 0, remaining: 150 },
@@ -451,7 +460,7 @@ describe("POST /v1/credits", () => {
       refreshed: true,
     });
     d1.execSql("UPDATE credit_pools SET used = 20 WHERE pool_key = 'app_store:pp'");
-    const second = await handleCredits(creditsRequest({ "X-App-User-Id": "p" }), env, { fetchImpl: rc.fetch, now });
+    const second = await handleCredits(creditsRequest(await auth("p")), env, { fetchImpl: rc.fetch, now });
     expect(await second.json()).toEqual({
       tier: "plus",
       credits: { granted: 150, used: 20, remaining: 130 },
@@ -471,7 +480,7 @@ describe("POST /v1/credits", () => {
         coach: [{ date: "2026-06-01T00:00:00Z", txn: "coach-k" }],
       }),
     });
-    const res = await handleCredits(creditsRequest({ "X-App-User-Id": "k" }), env, { fetchImpl: rc.fetch, now });
+    const res = await handleCredits(creditsRequest(await auth("k")), env, { fetchImpl: rc.fetch, now });
     expect(await res.json()).toMatchObject({ tier: "coach", credits: { granted: 150 }, coachUntil: null });
     expect(allPools(d1).map((p) => p.pool_key)).toEqual(["app_store:plus-k"]);
   });
@@ -481,7 +490,7 @@ describe("POST /v1/credits", () => {
     const rc = fakeRevenueCat({
       c: subscriber({ original: "c", coachMonths: [{ date: "2026-09-20T00:00:00Z" }, { date: "2026-09-25T00:00:00Z" }] }),
     });
-    const res = await handleCredits(creditsRequest({ "X-App-User-Id": "c" }), env, { fetchImpl: rc.fetch, now });
+    const res = await handleCredits(creditsRequest(await auth("c")), env, { fetchImpl: rc.fetch, now });
     expect(await res.json()).toEqual({
       tier: "coach",
       credits: { granted: 120, used: 0, remaining: 120 },
@@ -494,24 +503,31 @@ describe("POST /v1/credits", () => {
     const { env } = makeEnv();
     const rc = fakeRevenueCat({ p: subscriber({ original: "p", entitlements: ["plus"] }) });
     const deps = { fetchImpl: rc.fetch, now };
-    await handleCredits(creditsRequest({ "X-App-User-Id": "p" }), env, deps); // cache miss
+    await handleCredits(creditsRequest(await auth("p")), env, deps); // cache miss
     expect(rc.calls).toHaveLength(1);
-    await handleCredits(creditsRequest({ "X-App-User-Id": "p" }, { refresh: true }), env, deps);
-    await handleCredits(creditsRequest({ "X-App-User-Id": "p" }, undefined, "?refresh=1"), env, deps);
+    await handleCredits(creditsRequest(await auth("p"), { refresh: true }), env, deps);
+    await handleCredits(creditsRequest(await auth("p"), undefined, "?refresh=1"), env, deps);
     expect(rc.calls).toHaveLength(3);
     for (let i = 2; i < RC_REFRESHES_PER_HOUR; i++) {
-      await handleCredits(creditsRequest({ "X-App-User-Id": "p" }, { refresh: true }), env, deps);
+      await handleCredits(creditsRequest(await auth("p"), { refresh: true }), env, deps);
     }
     expect(rc.calls).toHaveLength(1 + RC_REFRESHES_PER_HOUR);
-    const over = await handleCredits(creditsRequest({ "X-App-User-Id": "p" }, { refresh: true }), env, deps);
+    const over = await handleCredits(creditsRequest(await auth("p"), { refresh: true }), env, deps);
     expect(await over.json()).toMatchObject({ refreshed: false, tier: "plus" });
     expect(rc.calls).toHaveLength(1 + RC_REFRESHES_PER_HOUR);
   });
 
-  it("no identity → 401; X-Coach-Token alone is not an identity here", async () => {
+  it("no session → 401 session_required; X-App-User-Id or X-Coach-Token alone are not an identity here", async () => {
     const { env } = makeEnv({ COACH_CODES_ENABLED: "true" });
-    await expect(handleCredits(creditsRequest({}), env, { now })).rejects.toMatchObject({ status: 401, code: "not_entitled" });
-    await expect(handleCredits(creditsRequest({ "X-Coach-Token": "x.y" }), env, { now })).rejects.toMatchObject({ status: 401 });
+    const rc = fakeRevenueCat({ p: subscriber({ original: "p", entitlements: ["plus"] }) });
+    const cases: Array<Record<string, string>> = [{}, { "X-App-User-Id": "p" }, { "X-Coach-Token": "x.y" }];
+    for (const headers of cases) {
+      await expect(handleCredits(creditsRequest(headers), env, { fetchImpl: rc.fetch, now })).rejects.toMatchObject({
+        status: 401,
+        code: "session_required",
+      });
+    }
+    expect(rc.calls).toHaveLength(0);
   });
 
   it("cache misses share the per-IP RevenueCat limit (cache hits are free)", async () => {
@@ -522,11 +538,11 @@ describe("POST /v1/credits", () => {
       hourBucket(NOW),
       RC_LOOKUPS_PER_HOUR,
     );
-    seedRcUser(d1, { id: "cached" });
+    await seedRcUser(d1, { id: "cached" });
     const rc = fakeRevenueCat();
-    const hit = await handleCredits(creditsRequest({ "X-App-User-Id": "cached" }), env, { fetchImpl: rc.fetch, now });
+    const hit = await handleCredits(creditsRequest(await auth("cached")), env, { fetchImpl: rc.fetch, now });
     expect(hit.status).toBe(200);
-    await expect(handleCredits(creditsRequest({ "X-App-User-Id": "new-user" }), env, { fetchImpl: rc.fetch, now })).rejects.toMatchObject({
+    await expect(handleCredits(creditsRequest(await auth("new-user")), env, { fetchImpl: rc.fetch, now })).rejects.toMatchObject({
       status: 429,
       code: "too_many_requests",
     });
@@ -536,7 +552,7 @@ describe("POST /v1/credits", () => {
   it("expired Coach months → coachUntil null (their credits still count)", async () => {
     const { env } = makeEnv();
     const rc = fakeRevenueCat({ o: subscriber({ original: "o", entitlements: ["plus"], coachMonths: [{ date: iso(NOW - 40 * DAY_MS) }] }) });
-    const res = await handleCredits(creditsRequest({ "X-App-User-Id": "o" }), env, { fetchImpl: rc.fetch, now });
+    const res = await handleCredits(creditsRequest(await auth("o")), env, { fetchImpl: rc.fetch, now });
     expect(await res.json()).toMatchObject({ tier: "plus", coachUntil: null, credits: { granted: 210 } });
   });
 });

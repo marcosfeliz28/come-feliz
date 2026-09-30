@@ -240,6 +240,7 @@ export const en: Translation = {
       service_busy: 'The photo service reached today’s limit. Please try tomorrow.',
       too_many_requests: 'Too many attempts. Please wait a while and try again.',
       entitlement_error: 'We couldn’t verify your purchase. Please try again in a few minutes.',
+      session: 'We couldn’t verify this phone. Check your connection and try again.',
       generic: 'We couldn’t analyze the photo. Try again.',
       camera: 'Camera access is needed to take the photo.',
     },

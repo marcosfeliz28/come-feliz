@@ -3,18 +3,20 @@
  *
  * Order of work (cheap checks first, nothing billable before every limit is reserved):
  *   1. ANTHROPIC_API_KEY configured                      → 503 not_configured
- *   2. identity from headers only (body not read yet)     → 401 / 429 / 502 / 503
- *   3. body read with a streaming byte limit              → 413 image_too_large
- *   4. body + Idempotency-Key validation                  → 400 bad_request
- *   5. idempotency claim                                  → stored 200 replay / 409 in_progress
- *   6. atomic reservations, in this order (earlier ones are released if a later one fails):
+ *   2. identity from headers only (body not read yet)     → 401 session_* / not_entitled, 429, 502, 503
+ *   3. Idempotency-Key (or X-Idempotency-Key) header      → 400 idempotency_key_required / bad_request
+ *   4. body read with a streaming byte limit              → 413 image_too_large
+ *   5. body validation                                    → 400 bad_request
+ *   6. idempotency claim                                  → stored 200 replay / 409 in_progress
+ *   7. atomic reservations, in this order (earlier ones are released if a later one fails):
  *      attempts → per-user daily cap → global daily cap → 1 photo credit
  *                                                        → 429 daily_limit / 503 service_busy / 402 no_credits
  *      With no credit left, RevenueCat is re-read once bypassing the cache (a pack may have just
  *      been bought) before answering 402.
- *   7. Claude; reservations (and the credit) are given back only if the API produced no billable output.
+ *   8. Claude. The user pays (credit + daily unit) only for a result: on any failure both are given
+ *      back. Attempts never are; the global daily cap only if the API produced no billable output.
  */
-import { type AiCallInfo, AiError, analyzePhoto, type ClientOverrides } from "../ai/analyze";
+import { type AiCallInfo, AiError, analyzePhoto, type ClientOverrides, NO_USAGE } from "../ai/analyze";
 import type { Env } from "../env";
 import { dailyPhotoLimit, globalDailyPhotoLimit, secret } from "../env";
 import { type PoolSpec, poolBalance, releaseCredit, reserveCredit, upsertPools } from "../lib/credits";
@@ -93,24 +95,27 @@ async function run(
   const identity = await resolveIdentity(request, env, now, deps);
   log.identity = identity.kind;
 
-  // 3–4. Body (streamed with a byte limit) and validation.
+  // 3. Idempotency key (required: a retry of the same photo must never be billed twice).
+  const idemKey =
+    request.headers.get("Idempotency-Key")?.trim() || request.headers.get("X-Idempotency-Key")?.trim() || "";
+  if (idemKey === "") {
+    throw new HttpError(400, "idempotency_key_required", "Falta la cabecera Idempotency-Key.");
+  }
+  if (!IDEMPOTENCY_KEY_RE.test(idemKey)) {
+    throw new HttpError(400, "bad_request", "La cabecera Idempotency-Key no es válida.");
+  }
+
+  // 4–5. Body (streamed with a byte limit) and validation.
   const body = await readJsonBody(request, MAX_BODY_BYTES, "image_too_large");
   const validation = validateAnalyzeBody(body);
   if (!validation.ok) throw new HttpError(validation.status, validation.error, validation.message);
-  const headerKey = request.headers.get("Idempotency-Key")?.trim();
-  if (headerKey !== undefined && headerKey !== "" && !IDEMPOTENCY_KEY_RE.test(headerKey)) {
-    throw new HttpError(400, "bad_request", "La cabecera Idempotency-Key no es válida.");
-  }
-  // Without a client key every request still gets its own row (token telemetry).
-  const idemKey = headerKey || `srv_${crypto.randomUUID()}`;
-  log.idempotency = headerKey ? "client" : "none";
 
   const db = env.DB;
   const usageKey = identity.usageKey;
   const limit = dailyPhotoLimit(env);
   const day = drDayString(now);
 
-  // 5. Idempotency.
+  // 6. Idempotency.
   const claim = await claimRequest(db, usageKey, idemKey, now);
   if (claim.kind === "replay") {
     log.outcome = "replay";
@@ -126,30 +131,29 @@ async function run(
     throw new HttpError(409, "in_progress", "Esta foto ya se está analizando. Espera unos segundos.");
   }
 
-  const fail = async (model: string | null = null, info?: AiCallInfo, keptPoolKey: string | null = null) => {
+  const fail = async (outcome: string, info?: AiCallInfo) => {
+    const usage = info?.usage ?? NO_USAGE;
     try {
       await markFailed(
         db,
         usageKey,
         idemKey,
-        model,
-        { inputTokens: info?.usage.inputTokens ?? null, outputTokens: info?.usage.outputTokens ?? null },
+        { model: info?.model ?? null, usage: { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens }, outcome },
         clock(),
-        keptPoolKey,
       );
     } catch (err) {
       console.error("ai_requests markFailed failed", err instanceof Error ? err.message : String(err));
     }
   };
 
-  // 6. Atomic reservations: attempts (bounds failure loops), user quota, global quota.
+  // 7. Atomic reservations: attempts (bounds failure loops), user quota, global quota.
   if ((await reserveUsage(db, `attempts:${usageKey}`, day, ATTEMPTS_MULTIPLIER * limit)) === null) {
-    await fail();
+    await fail("daily_limit");
     throw new HttpError(429, "daily_limit", DAILY_LIMIT_MESSAGE(limit), { limit });
   }
   const used = await reserveUsage(db, usageKey, day, limit);
   if (used === null) {
-    await fail();
+    await fail("daily_limit");
     throw new HttpError(429, "daily_limit", DAILY_LIMIT_MESSAGE(limit), { limit });
   }
   const globalLimit = globalDailyPhotoLimit(env);
@@ -157,7 +161,7 @@ async function run(
   if (globalLimit > 0) {
     if ((await reserveUsage(db, GLOBAL_USAGE_KEY, day, globalLimit)) === null) {
       await releaseUsage(db, usageKey, day);
-      await fail();
+      await fail("service_busy");
       throw new HttpError(
         503,
         "service_busy",
@@ -180,7 +184,7 @@ async function run(
       credit = await reserveCreditFor(request, env, identity, now, deps, log);
     } catch (err) {
       await releaseQuota();
-      await fail();
+      await fail(err instanceof HttpError ? err.code : "internal_error");
       throw err;
     }
     if (credit) {
@@ -189,7 +193,7 @@ async function run(
     }
     if (poolKey === null) {
       await releaseQuota();
-      await fail();
+      await fail("no_credits");
       log.credits_remaining = 0;
       throw new HttpError(402, "no_credits", "No te quedan fotos con IA. Compra un paquete para seguir.", {
         remaining: 0,
@@ -199,25 +203,27 @@ async function run(
     log.pool = poolKey;
   }
 
-  // 7. Claude.
+  // 8. Claude.
   let outcome;
   try {
     outcome = await analyzePhoto(env, apiKey, validation.value, deps.ai);
   } catch (err) {
-    if (err instanceof AiError) {
-      logAi(log, err.info);
-      log.outcome = `ai_error:${err.detail}`;
-      log.refunded = err.refundable;
-      if (err.status !== null) log.anthropic_status = err.status;
-      if (err.refundable) {
-        await releaseQuota();
-        if (poolKey !== null) await releaseCredit(db, poolKey, clock());
-      }
-      await fail(err.info.model, err.info, err.refundable ? null : poolKey);
-      throw new HttpError(502, "ai_error", err.message);
+    const ai = err instanceof AiError ? err : null;
+    // No result, no charge: the credit goes back to its exact pool and the daily unit is given back.
+    // The global cap only when nothing was billed, so it keeps bounding real spend; attempts never.
+    await releaseUsage(db, usageKey, day);
+    if (poolKey !== null) await releaseCredit(db, poolKey, clock());
+    if (globalReserved && ai !== null && !ai.billable) await releaseUsage(db, GLOBAL_USAGE_KEY, day);
+    if (ai === null) {
+      await fail("internal_error");
+      throw err;
     }
-    await fail(null, undefined, poolKey);
-    throw err;
+    logAi(log, ai.info);
+    log.outcome = `ai_error:${ai.detail}`;
+    log.billable = ai.billable;
+    if (ai.status !== null) log.anthropic_status = ai.status;
+    await fail(`ai_error:${ai.detail}`, ai.info);
+    throw new HttpError(502, "ai_error", ai.message);
   }
 
   logAi(log, outcome);
@@ -230,8 +236,11 @@ async function run(
       usageKey,
       idemKey,
       stored,
-      outcome.model,
-      { inputTokens: outcome.usage.inputTokens, outputTokens: outcome.usage.outputTokens },
+      {
+        model: outcome.model,
+        usage: { inputTokens: outcome.usage.inputTokens, outputTokens: outcome.usage.outputTokens },
+        outcome: "ok",
+      },
       clock(),
       poolKey,
     );

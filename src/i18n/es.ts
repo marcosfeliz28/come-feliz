@@ -238,6 +238,7 @@ export const es = {
       service_busy: 'El servicio de fotos llegó a su límite de hoy. Inténtalo mañana.',
       too_many_requests: 'Demasiados intentos. Espera un rato y vuelve a intentarlo.',
       entitlement_error: 'No pudimos verificar tu compra. Inténtalo de nuevo en unos minutos.',
+      session: 'No pudimos verificar este teléfono. Revisa tu conexión e inténtalo de nuevo.',
       generic: 'No pudimos analizar la foto. Intenta de nuevo.',
       camera: 'Necesitamos acceso a la cámara para tomar la foto.',
     },

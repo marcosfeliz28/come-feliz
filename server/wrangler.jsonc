@@ -22,11 +22,14 @@
   ],
 
   // Variables públicas (no secretas). Los secretos se guardan con
-  // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY y REVENUECAT_SECRET_KEY
-  // (TOKEN_SECRET y ADMIN_PASSWORD solo hacen falta si COACH_CODES_ENABLED = "true").
+  // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY, REVENUECAT_SECRET_KEY y TOKEN_SECRET
+  // (firma las sesiones de la app; sin él no funcionan las fotos con IA ni /v1/credits).
+  // ADMIN_PASSWORD solo hace falta si COACH_CODES_ENABLED = "true".
   "vars": {
     "CLAUDE_MODEL": "claude-opus-5-5",
     "CLAUDE_EFFORT": "medium",
+    // Máximo de tokens de salida por foto (incluye lo que "piensa" el modelo). Entre 1000 y 16000.
+    "CLAUDE_MAX_TOKENS": "2000",
     // Tope anti-abuso de fotos con IA por usuario y día (las fotos se pagan con créditos).
     "DAILY_PHOTO_LIMIT": "30",
     // Tope diario de fotos con IA para TODO el servicio (todos los usuarios). "0" = sin tope.

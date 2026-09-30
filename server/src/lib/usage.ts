@@ -77,10 +77,12 @@ export async function getAttempts(db: D1Database, key: string, hour: string): Pr
 export const RETENTION = {
   /** Daily photo counters. */
   usageDays: 45,
-  /** Hourly attempt counters (redeem, admin login, RevenueCat lookups). */
+  /** Hourly attempt counters (redeem, admin login, RevenueCat lookups, sessions). */
   attemptHours: 48,
   /** AI request records (idempotency + token counts). */
   aiRequestDays: 2,
+  /** Last accepted session timestamp per app user id (older ones are outside the ±5 min window anyway). */
+  sessionTimestampDays: 1,
 } as const;
 
 /** Deletes stale rows. Called once a day by the cron trigger. */
@@ -93,5 +95,6 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
     db.prepare("DELETE FROM redeem_attempts WHERE hour < ?").bind(hourCutoff),
     db.prepare("DELETE FROM entitlement_cache WHERE expires_at <= ?").bind(now),
     db.prepare("DELETE FROM ai_requests WHERE created_at < ?").bind(now - RETENTION.aiRequestDays * day),
+    db.prepare("DELETE FROM session_timestamps WHERE last_timestamp < ?").bind(now - RETENTION.sessionTimestampDays * day),
   ]);
 }

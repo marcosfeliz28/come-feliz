@@ -3,7 +3,15 @@
  * exact request we send and how responses and errors are handled.
  */
 import { describe, expect, it } from "vitest";
-import { AiError, analyzePhoto, buildRequest, CLAUDE_TIMEOUT_MS, MAX_OUTPUT_TOKENS, testBaseUrl } from "../src/ai/analyze";
+import {
+  AiError,
+  analyzePhoto,
+  buildRequest,
+  CLAUDE_TIMEOUT_MS,
+  DEFAULT_MAX_TOKENS,
+  resolveMaxTokens,
+  testBaseUrl,
+} from "../src/ai/analyze";
 import type { Env } from "../src/env";
 import type { AnalyzeInput } from "../src/lib/validation";
 
@@ -77,8 +85,8 @@ describe("analyzePhoto (SDK with mocked transport)", () => {
     expect(req.headers.get("anthropic-beta")).toBe("server-side-fallback-2026-07-01");
     expect(req.headers.get("x-api-key")).toBe("sk-ant-test");
     expect(req.body.model).toBe("claude-opus-5-5");
-    expect(req.body.max_tokens).toBe(4096);
-    expect(MAX_OUTPUT_TOKENS).toBe(4096);
+    expect(req.body.max_tokens).toBe(2000);
+    expect(DEFAULT_MAX_TOKENS).toBe(2000);
     expect(req.body.fallbacks).toBe("default");
     expect(req.body.output_config.effort).toBe("medium");
     expect(req.body.output_config.format.type).toBe("json_schema");
@@ -173,9 +181,30 @@ describe("request shape per model", () => {
   });
 });
 
+describe("CLAUDE_MAX_TOKENS", () => {
+  it("defaults to 2000 and is clamped to 1000–16000", () => {
+    expect(resolveMaxTokens(undefined)).toBe(2000);
+    expect(resolveMaxTokens("")).toBe(2000);
+    expect(resolveMaxTokens("abc")).toBe(2000);
+    expect(resolveMaxTokens("2500.5")).toBe(2000);
+    expect(resolveMaxTokens(" 3000 ")).toBe(3000);
+    expect(resolveMaxTokens("500")).toBe(1000);
+    expect(resolveMaxTokens("-1")).toBe(1000);
+    expect(resolveMaxTokens("100000")).toBe(16_000);
+  });
+
+  it("is sent as max_tokens", async () => {
+    const captured: Captured[] = [];
+    const fetch = mockFetch(200, message([{ type: "text", text: goodJson }]), captured);
+    await analyzePhoto({ ...env, CLAUDE_MAX_TOKENS: "4096" }, "k", input, { fetch, maxRetries: 0 });
+    expect(captured[0]!.body.max_tokens).toBe(4096);
+    expect(buildRequest("claude-opus-5-5", "medium", input).max_tokens).toBe(2000);
+  });
+});
+
 describe("client settings", () => {
-  it("uses a 60 s timeout and no automatic retries", async () => {
-    expect(CLAUDE_TIMEOUT_MS).toBe(60_000);
+  it("uses a 30 s timeout and no automatic retries", async () => {
+    expect(CLAUDE_TIMEOUT_MS).toBe(30_000);
     let calls = 0;
     const fetch = (async () => {
       calls++;
@@ -189,7 +218,7 @@ describe("client settings", () => {
     expect(calls).toBe(1);
   });
 
-  it("a client-side timeout is an ai error that is NOT refundable (the call may still be billed)", async () => {
+  it("a client-side timeout is an ai error that may have been billed", async () => {
     const fetch = ((_url: unknown, init?: RequestInit) =>
       new Promise((_resolve, reject) => {
         init?.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
@@ -197,17 +226,22 @@ describe("client settings", () => {
     const err = (await analyzePhoto(env, "k", input, { fetch, timeout: 30 }).catch((e: unknown) => e)) as AiError;
     expect(err).toBeInstanceOf(AiError);
     expect(err.detail).toBe("timeout");
-    expect(err.refundable).toBe(false);
+    expect(err.billable).toBe(true);
   });
 
-  it("API errors are refundable, billed failures are not", async () => {
+  it("API errors are not billable, answered failures are", async () => {
     const e1 = (await analyzePhoto(env, "k", input, { fetch: mockFetch(529, { type: "error", error: { type: "overloaded_error", message: "x" } }) }).catch(
       (e: unknown) => e,
     )) as AiError;
-    expect(e1.refundable).toBe(true);
+    expect(e1.billable).toBe(false);
     const e2 = (await analyzePhoto(env, "k", input, { fetch: mockFetch(200, message([], "refusal")) }).catch((e: unknown) => e)) as AiError;
-    expect(e2.refundable).toBe(false);
+    expect(e2.billable).toBe(true);
     expect(e2.info.usage.inputTokens).toBe(1000);
+    const e3 = (await analyzePhoto(env, "k", input, { fetch: mockFetch(200, message([{ type: "text", text: '{"items":[' }], "max_tokens")) }).catch(
+      (e: unknown) => e,
+    )) as AiError;
+    expect(e3).toMatchObject({ detail: "max_tokens", billable: true });
+    expect(e3.info.usage).toMatchObject({ inputTokens: 1000, outputTokens: 200 });
   });
 
   it("ANTHROPIC_BASE_URL is only honored for loopback hosts (test only)", () => {

@@ -5,6 +5,8 @@ export interface Env {
   // Variables (wrangler.jsonc → vars)
   CLAUDE_MODEL?: string;
   CLAUDE_EFFORT?: string;
+  /** Output cap per photo (thinking + JSON). Default 2000, clamped to 1000–16000. */
+  CLAUDE_MAX_TOKENS?: string;
   DAILY_PHOTO_LIMIT?: string;
   GLOBAL_DAILY_PHOTO_LIMIT?: string;
   PLUS_INCLUDED_PHOTOS?: string;
@@ -20,6 +22,7 @@ export interface Env {
   // Secrets (npx wrangler secret put NAME)
   ANTHROPIC_API_KEY?: string;
   REVENUECAT_SECRET_KEY?: string;
+  /** Signs session tokens (and the legacy coach tokens). Required for AI photos and credits. */
   TOKEN_SECRET?: string;
   ADMIN_PASSWORD?: string;
 

@@ -1,9 +1,10 @@
 /**
  * Resolves who is calling, from the headers only (the body is not read yet).
- *   - X-App-User-Id: RevenueCat app user id. The effective tier (entitlements + Coach months) must be
- *     plus or coach for AI photos; credits are checked separately.
+ *   - Authorization: Bearer <session token> (POST /v1/session): its `sub` is the app user id, which is
+ *     also the RevenueCat app user id. The effective tier (entitlements + Coach months) must be plus or
+ *     coach for AI photos; credits are checked separately. X-App-User-Id is ignored.
  *   - X-Coach-Token: legacy MF-XXXX coach token. Only honored when COACH_CODES_ENABLED is "true";
- *     otherwise it is ignored. If both are sent and the token is valid, the token wins.
+ *     otherwise it is ignored. If it is valid it wins and no session is needed.
  */
 import type { Env } from "../env";
 import { coachCodesEnabled, creditConfig, secret } from "../env";
@@ -11,6 +12,7 @@ import { getCodeById, isDeviceBound } from "./codeStore";
 import { hourBucket } from "./dates";
 import { clientIp, HttpError } from "./http";
 import { allowsPhotos, isValidAppUserId, type RcLookup, RevenueCatError, resolveRevenueCat } from "./revenuecat";
+import { requireSession } from "./session";
 import { verifyToken } from "./token";
 import { reserveAttempt } from "./usage";
 
@@ -101,19 +103,15 @@ export async function resolveIdentity(
   deps: IdentityDeps = {},
 ): Promise<Identity> {
   const token = coachCodesEnabled(env) ? request.headers.get("X-Coach-Token")?.trim() : undefined;
-  const appUserId = request.headers.get("X-App-User-Id")?.trim();
-
   if (token) {
     const identity = await checkCoachToken(env, token, now);
     if (identity) return identity;
   }
 
-  if (appUserId) {
-    const rc = await lookupRevenueCat(request, env, appUserId, now, { fetchImpl: deps.fetchImpl });
-    if (allowsPhotos(rc.tier)) {
-      return { kind: "revenuecat", usageKey: `rc:${rc.canonicalId}`, appUserId, rc };
-    }
+  const appUserId = await requireSession(request, env, now);
+  const rc = await lookupRevenueCat(request, env, appUserId, now, { fetchImpl: deps.fetchImpl });
+  if (allowsPhotos(rc.tier)) {
+    return { kind: "revenuecat", usageKey: `rc:${rc.canonicalId}`, appUserId, rc };
   }
-
   throw new HttpError(401, "not_entitled", NOT_ENTITLED_MESSAGE);
 }

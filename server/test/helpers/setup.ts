@@ -1,7 +1,9 @@
 /** Shared fixtures for the route-level tests (real SQL on SQLite, fake Claude/RevenueCat transports). */
 import type { Env } from "../../src/env";
+import { bytesToBase64Url } from "../../src/lib/base64url";
 import { drDayString } from "../../src/lib/dates";
-import { signToken } from "../../src/lib/token";
+import { appUserIdFromPublicKey, sessionMessage } from "../../src/lib/session";
+import { signSessionToken, signToken } from "../../src/lib/token";
 import { FakeD1 } from "./d1";
 
 export const NOW = Date.UTC(2026, 9, 1, 15, 0, 0); // 2026-10-01 11:00 in the Dominican Republic
@@ -58,10 +60,71 @@ export async function addCoach(
   return signToken({ cid: id, did: deviceId, tier: "coach", exp: expiresAt }, TOKEN_SECRET);
 }
 
-export function photoRequest(headers: Record<string, string>, body: unknown = VALID_BODY): Request {
-  return new Request("https://worker.test/v1/analyze-photo", {
+/**
+ * `Authorization: Bearer <session token>` for `sub`, minted directly with the real signer (fixtures).
+ * Valid for 30 days from NOW unless `exp` is given, so tests can move the clock around.
+ */
+export async function auth(sub: string, opts: { iat?: number; exp?: number } = {}): Promise<Record<string, string>> {
+  const token = await signSessionToken(
+    { typ: "session", sub, iat: opts.iat ?? NOW, exp: opts.exp ?? NOW + 30 * DAY_MS },
+    TOKEN_SECRET,
+  );
+  return { Authorization: `Bearer ${token}` };
+}
+
+/** A device key like the app's (Ed25519, Web Crypto) with its app user id. */
+export interface Device {
+  appUserId: string;
+  publicKey: string;
+  sign(message: string): Promise<string>;
+}
+
+export async function newDevice(): Promise<Device> {
+  const pair = (await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"])) as CryptoKeyPair;
+  const raw = new Uint8Array((await crypto.subtle.exportKey("raw", pair.publicKey)) as ArrayBuffer);
+  return {
+    appUserId: await appUserIdFromPublicKey(raw),
+    publicKey: bytesToBase64Url(raw),
+    sign: async (message) =>
+      bytesToBase64Url(new Uint8Array(await crypto.subtle.sign({ name: "Ed25519" }, pair.privateKey, new TextEncoder().encode(message)))),
+  };
+}
+
+/** Body of POST /v1/session signed by `device` (fields can be overridden). */
+export async function sessionBody(
+  device: Device,
+  timestamp: number = NOW,
+  overrides: Record<string, unknown> = {},
+): Promise<Record<string, unknown>> {
+  const appUserId = (overrides.appUserId as string | undefined) ?? device.appUserId;
+  return {
+    appUserId,
+    publicKey: device.publicKey,
+    timestamp,
+    signature: await device.sign(sessionMessage(appUserId, timestamp)),
+    ...overrides,
+  };
+}
+
+export function sessionRequest(body: unknown, headers: Record<string, string> = {}): Request {
+  return new Request("https://worker.test/v1/session", {
     method: "POST",
     headers: { "Content-Type": "application/json", "CF-Connecting-IP": "203.0.113.10", ...headers },
+    body: JSON.stringify(body),
+  });
+}
+
+/** POST /v1/analyze-photo. A fresh Idempotency-Key is added unless one is given (either header name). */
+export function photoRequest(headers: Record<string, string>, body: unknown = VALID_BODY): Request {
+  const hasKey = "Idempotency-Key" in headers || "X-Idempotency-Key" in headers;
+  return new Request("https://worker.test/v1/analyze-photo", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "CF-Connecting-IP": "203.0.113.10",
+      ...(hasKey ? {} : { "Idempotency-Key": crypto.randomUUID() }),
+      ...headers,
+    },
     body: JSON.stringify(body),
   });
 }
@@ -137,9 +200,9 @@ export function usageOf(d1: FakeD1, key: string, day = TODAY): number {
 
 /**
  * Seeds a RevenueCat user straight into D1: a valid cache row (so no RevenueCat call is needed) with
- * one credit pool `test:<canonical>` (granted/used as given). Returns the identity headers to send.
+ * one credit pool `test:<canonical>` (granted/used as given). Returns the session headers to send.
  */
-export function seedRcUser(
+export async function seedRcUser(
   d1: FakeD1,
   opts: {
     id?: string;
@@ -150,7 +213,7 @@ export function seedRcUser(
     coachUntil?: number | null;
     cacheExpiresAt?: number;
   } = {},
-): Record<string, string> {
+): Promise<Record<string, string>> {
   const id = opts.id ?? "user-1";
   const canonical = opts.canonical ?? id;
   const granted = opts.granted ?? 1000;
@@ -176,7 +239,7 @@ export function seedRcUser(
     pool.purchasedAt,
     NOW,
   );
-  return { "X-App-User-Id": id };
+  return auth(id);
 }
 
 /** One pool row, or null. */

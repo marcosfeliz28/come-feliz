@@ -16,7 +16,7 @@ afterEach(() => vi.restoreAllMocks());
 describe("Idempotency-Key", () => {
   it("same key twice → one AI call, same result, quota counted once", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     const claude = fakeClaude();
     const send = () =>
       handleAnalyzePhoto(photoRequest({ ...who, "Idempotency-Key": KEY }), env, {
@@ -38,7 +38,7 @@ describe("Idempotency-Key", () => {
 
   it("replay recomputes remainingToday from the current counter", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     const claude = fakeClaude();
     const opts = { ai: { fetch: claude.fetch }, now };
     await handleAnalyzePhoto(photoRequest({ ...who, "Idempotency-Key": KEY }), env, opts);
@@ -50,7 +50,7 @@ describe("Idempotency-Key", () => {
 
   it("concurrent requests with the same key → one AI call, the others get 409 in_progress", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     const claude = fakeClaude({ delayMs: 50 });
     const responses = await Promise.all(
       Array.from({ length: 5 }, () =>
@@ -68,7 +68,7 @@ describe("Idempotency-Key", () => {
 
   it("a failed request can be retried with the same key", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     const failing = fakeClaude({ status: 529, payload: { type: "error", error: { type: "overloaded_error", message: "x" } } });
     const ok = fakeClaude();
     const req = () => photoRequest({ ...who, "Idempotency-Key": KEY });
@@ -81,7 +81,7 @@ describe("Idempotency-Key", () => {
 
   it("a stale pending request (> 3 min) is taken over", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     d1.execSql(
       "INSERT INTO ai_requests (usage_key, idem_key, status, created_at, updated_at) VALUES ('rc:user-1', ?, 'pending', ?, ?)",
       KEY,
@@ -99,7 +99,7 @@ describe("Idempotency-Key", () => {
 
   it("a recent pending request → 409 in_progress without reserving quota", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     d1.execSql(
       "INSERT INTO ai_requests (usage_key, idem_key, status, created_at, updated_at) VALUES ('rc:user-1', ?, 'pending', ?, ?)",
       KEY,
@@ -119,8 +119,8 @@ describe("Idempotency-Key", () => {
 
   it("keys are scoped per user", async () => {
     const { d1, env } = makeEnv();
-    const u1 = seedRcUser(d1, { id: "user-a" });
-    const u2 = seedRcUser(d1, { id: "user-b" });
+    const u1 = await seedRcUser(d1, { id: "user-a" });
+    const u2 = await seedRcUser(d1, { id: "user-b" });
     const claude = fakeClaude();
     await handleAnalyzePhoto(photoRequest({ ...u1, "Idempotency-Key": KEY }), env, { ai: { fetch: claude.fetch }, now });
     await handleAnalyzePhoto(photoRequest({ ...u2, "Idempotency-Key": KEY }), env, { ai: { fetch: claude.fetch }, now });
@@ -129,7 +129,7 @@ describe("Idempotency-Key", () => {
 
   it("an invalid key → 400 bad_request", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     for (const bad of ["short", "has spaces in it", "x".repeat(65), "üñíçødé-key"]) {
       const res = await handleAnalyzePhoto(photoRequest({ ...who, "Idempotency-Key": bad }), env, {
         ai: { fetch: fakeClaude().fetch },
@@ -139,20 +139,37 @@ describe("Idempotency-Key", () => {
     }
   });
 
-  it("without a key every request is separate (and still recorded for telemetry)", async () => {
+  it("without a key → 400 idempotency_key_required, before reading the body or reserving anything", async () => {
     const { d1, env } = makeEnv();
-    const who = seedRcUser(d1);
+    const who = await seedRcUser(d1);
     const claude = fakeClaude();
-    await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, now });
-    await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: claude.fetch }, now });
-    expect(claude.calls.n).toBe(2);
-    const rows = d1.query("SELECT idem_key, status, input_tokens FROM ai_requests");
-    expect(rows).toHaveLength(2);
-    for (const row of rows) {
-      expect(String(row.idem_key)).toMatch(/^srv_/);
-      expect(row.status).toBe("done");
-      expect(row.input_tokens).toBe(1800);
+    for (const key of [undefined, "", "   "]) {
+      const request = new Request("https://worker.test/v1/analyze-photo", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...who, ...(key === undefined ? {} : { "Idempotency-Key": key }) },
+        body: "not even json",
+      });
+      const res = await handleAnalyzePhoto(request, env, { ai: { fetch: claude.fetch }, now });
+      expect(res.status).toBe(400);
+      expect(await res.json()).toMatchObject({ error: "idempotency_key_required" });
     }
-    expect(JSON.stringify(rows)).not.toContain("/9j/");
+    expect(claude.calls.n).toBe(0);
+    expect(d1.query("SELECT * FROM ai_requests")).toEqual([]);
+    expect(usageOf(d1, "attempts:rc:user-1")).toBe(0);
+  });
+
+  it("X-Idempotency-Key works the same way", async () => {
+    const { d1, env } = makeEnv();
+    const who = await seedRcUser(d1);
+    const claude = fakeClaude();
+    const send = () => handleAnalyzePhoto(photoRequest({ ...who, "X-Idempotency-Key": KEY }), env, { ai: { fetch: claude.fetch }, now });
+    expect((await send()).status).toBe(200);
+    expect((await send()).status).toBe(200);
+    expect(claude.calls.n).toBe(1);
+    expect(d1.query("SELECT idem_key, status, input_tokens FROM ai_requests")).toEqual([
+      { idem_key: KEY, status: "done", input_tokens: 1800 },
+    ]);
+    const bad = await handleAnalyzePhoto(photoRequest({ ...who, "X-Idempotency-Key": "short" }), env, { ai: { fetch: claude.fetch }, now });
+    expect(await bad.json()).toMatchObject({ error: "bad_request" });
   });
 });

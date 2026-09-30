@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 
 import { API_URL } from '../config';
+import { dropSession, getSessionToken, type SessionResponse } from './session';
 import type { Locale } from './types';
 
 /** Client for the Cloudflare Worker. Contract: docs/API.md */
@@ -24,6 +25,8 @@ export class ApiError extends Error {
     public status: number,
     message?: string,
     public limit?: number,
+    /** The whole error body (e.g. `reason` and `serverTime` of a rejected session). */
+    public data?: Record<string, unknown>,
   ) {
     super(message ?? code);
   }
@@ -55,24 +58,53 @@ async function request<T>(path: string, body: unknown, headers: Record<string, s
     // Non-JSON body; handled below.
   }
   if (!res.ok) {
-    const d = (data ?? {}) as { error?: string; message?: string; limit?: number };
-    throw new ApiError(d.error ?? 'server', res.status, d.message, d.limit);
+    const d = (data && typeof data === 'object' ? data : {}) as Record<string, unknown> & { error?: string; message?: string; limit?: number };
+    throw new ApiError(d.error ?? 'server', res.status, d.message, d.limit, d);
   }
   return data as T;
+}
+
+async function fetchSession(body: unknown): Promise<SessionResponse> {
+  const res = await request<Partial<SessionResponse>>('/v1/session', body, {}, 15_000);
+  if (typeof res?.token !== 'string' || typeof res.expiresAt !== 'string') throw new ApiError('server', 200);
+  return { token: res.token, expiresAt: res.expiresAt };
+}
+
+async function sessionToken(): Promise<string> {
+  const token = await getSessionToken(fetchSession);
+  if (!token) throw new ApiError('session_required', 401);
+  return token;
+}
+
+/**
+ * POST with `Authorization: Bearer <session>`. If the server says the session expired or is invalid,
+ * gets a new one and retries once (safe for analyze-photo: the retry reuses its Idempotency-Key).
+ */
+async function authorized<T>(path: string, body: unknown, headers: Record<string, string>, timeoutMs: number): Promise<T> {
+  const token = await sessionToken();
+  try {
+    return await request<T>(path, body, { ...headers, Authorization: `Bearer ${token}` }, timeoutMs);
+  } catch (error) {
+    if (!(error instanceof ApiError) || (error.code !== 'session_expired' && error.code !== 'session_invalid')) throw error;
+    dropSession(token);
+    const fresh = await sessionToken();
+    return request<T>(path, body, { ...headers, Authorization: `Bearer ${fresh}` }, timeoutMs);
+  }
 }
 
 /**
  * `idempotencyKey` identifies this photo: retrying with the same key never triggers a second
  * analysis (the server returns the stored result, or `in_progress` while it's still running).
- * The caller is identified by its RevenueCat app user id; the server checks the purchases.
+ * The caller is identified by its session (this device's key); the server checks the purchases.
+ * `_appUserId` is no longer sent (kept for existing callers).
  */
-export function analyzePhoto(imageBase64: string, locale: Locale, idempotencyKey: string, appUserId: string | null): Promise<AnalyzeResult> {
-  return request<AnalyzeResult>(
+export function analyzePhoto(imageBase64: string, locale: Locale, idempotencyKey: string, _appUserId?: string | null): Promise<AnalyzeResult> {
+  return authorized<AnalyzeResult>(
     '/v1/analyze-photo',
     { image: imageBase64, mediaType: 'image/jpeg', locale },
-    { ...(appUserId ? { 'X-App-User-Id': appUserId } : {}), 'Idempotency-Key': idempotencyKey },
-    // A bit longer than the server's own 60 s limit for Claude, so we get its answer instead of a timeout.
-    75_000,
+    { 'Idempotency-Key': idempotencyKey },
+    // A bit longer than the server's own 30 s limit for Claude, so we get its answer instead of a timeout.
+    40_000,
   );
 }
 
@@ -84,7 +116,7 @@ export type CreditsResult = {
   coachUntil: string | null;
 };
 
-/** AI photo credits for this user. `refresh` makes the server re-read purchases from RevenueCat. */
-export function getCredits(appUserId: string, refresh = false): Promise<CreditsResult> {
-  return request<CreditsResult>('/v1/credits', refresh ? { refresh: true } : {}, { 'X-App-User-Id': appUserId }, 15_000);
+/** AI photo credits for this device's user. `refresh` makes the server re-read purchases from RevenueCat. */
+export function getCredits(refresh = false): Promise<CreditsResult> {
+  return authorized<CreditsResult>('/v1/credits', refresh ? { refresh: true } : {}, {}, 15_000);
 }

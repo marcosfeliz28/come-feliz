@@ -76,6 +76,7 @@ export default function PhotoScreen() {
   const errorMessage = (e: unknown) => {
     if (e instanceof ApiError) {
       if (e.code === 'daily_limit') return t('photo.errors.daily_limit', { limit: e.limit ?? 10 });
+      if (e.code.startsWith('session_')) return t('photo.errors.session');
       const known = [
         'not_entitled',
         'network',
@@ -136,7 +137,15 @@ export default function PhotoScreen() {
       }
       const retryable =
         e instanceof ApiError &&
-        ['network', 'in_progress', 'ai_error', 'service_busy', 'entitlement_error'].includes(e.code);
+        [
+          'network',
+          'in_progress',
+          'ai_error',
+          'service_busy',
+          'entitlement_error',
+          'session_invalid',
+          'session_expired',
+        ].includes(e.code);
       setPhase({ kind: 'error', uri: pending.uri, message: errorMessage(e), retry: retryable ? pending : undefined });
     }
   };
