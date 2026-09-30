@@ -1,18 +1,39 @@
 /// <reference types="jest" />
 const mockStatements: { sql: string; params: unknown[] }[] = [];
+/** Simulated row counts per table, so the restore's final check can be exercised. */
+const mockCounts: Record<string, number> = {};
+const mockDb = {
+  /** Rows of `SELECT * FROM <table>` (for createBackup). */
+  tables: {} as Record<string, Record<string, unknown>[]>,
+  /** Rows returned by PRAGMA foreign_key_check. */
+  brokenRefs: [] as unknown[],
+  /** Table whose inserts silently don't land (to test the final check). */
+  dropInsertsInto: null as string | null,
+  /** Table whose inserts throw. */
+  failInsertsInto: null as string | null,
+};
 const mockTx = {
   runAsync: jest.fn(async (sql: string, ...params: unknown[]) => {
     mockStatements.push({ sql, params });
+    const table = /(?:FROM|INTO) (\w+)/.exec(sql)?.[1] ?? '';
+    if (sql.startsWith('DELETE')) mockCounts[table] = 0;
+    if (sql.startsWith('INSERT')) {
+      if (table === mockDb.failInsertsInto) throw new Error('disk I/O error');
+      if (table !== mockDb.dropInsertsInto) mockCounts[table] = (mockCounts[table] ?? 0) + 1;
+    }
     return { lastInsertRowId: 0, changes: 1 };
   }),
-  getAllAsync: jest.fn(async () => []),
+  getFirstAsync: jest.fn(async (sql: string) => ({ n: mockCounts[/FROM (\w+)/.exec(sql)?.[1] ?? ''] ?? 0 })),
+  getAllAsync: jest.fn(async (sql: string) =>
+    sql.startsWith('PRAGMA foreign_key_check') ? mockDb.brokenRefs : (mockDb.tables[/FROM (\w+)/.exec(sql)?.[1] ?? ''] ?? []),
+  ),
 };
 const mockRunInTransaction = jest.fn(async (task: (tx: typeof mockTx) => Promise<void>) => task(mockTx));
 // Lazy wrapper: the factory runs before the consts above are initialized.
 jest.mock('../../db', () => ({ runInTransaction: (task: never) => mockRunInTransaction(task), SCHEMA_VERSION: 1 }));
 
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
-import { entriesToCsv, inspectBackup, isBackupFile, restoreBackup } from '../backup';
+import { createBackup, entriesToCsv, inspectBackup, isBackupFile, restoreBackup, restoreBackupKeepingCopy } from '../backup';
 import type { LogEntry } from '../types';
 
 const profile = { sex: 'female', birthYear: 1990, heightCm: 165, weightKg: 70, activity: 'light', goal: 'lose', weeklyRateKg: 0.5, units: 'imperial' };
@@ -59,6 +80,8 @@ function validBackup() {
 
 beforeEach(() => {
   mockStatements.length = 0;
+  for (const key of Object.keys(mockCounts)) delete mockCounts[key];
+  Object.assign(mockDb, { tables: {}, brokenRefs: [], dropInsertsInto: null, failInsertsInto: null });
   mockRunInTransaction.mockClear();
 });
 
@@ -114,6 +137,16 @@ describe('backup validation', () => {
 
     expect(inspectBackup({ ...validBackup(), schemaVersion: 2 })).toMatchObject({ ok: false, reason: 'too_new' });
   });
+
+  it('rejects duplicate primary keys (a restore would silently drop rows)', () => {
+    const dupEntry = validBackup();
+    dupEntry.tables.entries.push({ ...dupEntry.tables.entries[0] });
+    expect(inspectBackup(dupEntry)).toMatchObject({ ok: false, detail: 'entries: duplicate id' });
+
+    const dupWater = validBackup();
+    dupWater.tables.water.push({ date: '2026-09-30', ml: 500 });
+    expect(inspectBackup(dupWater)).toMatchObject({ ok: false, detail: 'water: duplicate date' });
+  });
 });
 
 describe('restoreBackup', () => {
@@ -132,6 +165,83 @@ describe('restoreBackup', () => {
     expect(inserts.some((s) => s.sql.includes('extra_column'))).toBe(false);
     expect(inserts.some((s) => s.params.includes('coachAccess'))).toBe(false);
     expect(inserts.filter((s) => s.sql.includes('INTO entries'))).toHaveLength(1);
+  });
+
+  it('checks row counts and references before committing', async () => {
+    await restoreBackup(validBackup());
+    const checks = mockTx.getFirstAsync.mock.calls.map(([sql]) => sql);
+    expect(checks).toContain('SELECT COUNT(*) AS n FROM entries');
+    expect(checks).toContain('SELECT COUNT(*) AS n FROM recipe_items');
+    expect(mockTx.getAllAsync).toHaveBeenCalledWith('PRAGMA foreign_key_check');
+  });
+
+  it('fails (so the transaction rolls back) when a row did not land', async () => {
+    mockDb.dropInsertsInto = 'weights';
+    await expect(restoreBackup(validBackup())).rejects.toThrow('restore_check:weights');
+  });
+
+  it('fails (so the transaction rolls back) when a reference is broken', async () => {
+    mockDb.brokenRefs = [{ table: 'recipe_items', rowid: 1, parent: 'recipes', fkid: 0 }];
+    await expect(restoreBackup(validBackup())).rejects.toThrow('restore_check:foreign_keys');
+  });
+
+  it('lets an error in the middle of the inserts escape the transaction, so it rolls back', async () => {
+    mockDb.failInsertsInto = 'recipe_items';
+    await expect(restoreBackup(validBackup())).rejects.toThrow('disk I/O error');
+    // Deletes and earlier inserts ran inside the same transaction that failed.
+    expect(mockRunInTransaction).toHaveBeenCalledTimes(1);
+    expect(mockStatements.some((s) => s.sql.startsWith('DELETE'))).toBe(true);
+  });
+
+  it('never restores unsaved recipe drafts from a file', async () => {
+    const withDraft = validBackup();
+    withDraft.tables.kv.push({ key: 'recipeDraft:new', value: '{"name":"x"}' });
+    await restoreBackup(withDraft);
+    expect(mockStatements.some((s) => s.sql.startsWith('INSERT') && s.params.includes('recipeDraft:new'))).toBe(false);
+  });
+});
+
+describe('restoreBackupKeepingCopy', () => {
+  it('keeps a copy of the current data before deleting anything', async () => {
+    const order: string[] = [];
+    mockTx.runAsync.mockImplementationOnce(async (sql: string) => {
+      order.push(sql.startsWith('DELETE') ? 'delete' : 'other');
+      return { lastInsertRowId: 0, changes: 1 };
+    });
+    await restoreBackupKeepingCopy(validBackup(), async () => {
+      order.push('copy');
+    });
+    expect(order).toEqual(['copy', 'delete']);
+  });
+
+  it('replaces nothing if the copy cannot be kept', async () => {
+    await expect(
+      restoreBackupKeepingCopy(validBackup(), () => {
+        throw new Error('no space');
+      }),
+    ).rejects.toThrow('no space');
+    expect(mockStatements).toHaveLength(0);
+  });
+
+  it('does not even make a copy of the current data for an invalid file', async () => {
+    const keepCopy = jest.fn();
+    await expect(restoreBackupKeepingCopy({ app: 'come-feliz', schemaVersion: 1, tables: {} }, keepCopy)).rejects.toThrow(
+      'invalid_backup',
+    );
+    expect(keepCopy).not.toHaveBeenCalled();
+  });
+});
+
+describe('createBackup', () => {
+  it('leaves out device-only settings and unsaved recipe drafts', async () => {
+    mockDb.tables.kv = [
+      { key: 'profile', value: '{}' },
+      { key: 'aiConsent', value: '{}' },
+      { key: 'recipeDraft:new', value: '{}' },
+      { key: 'recipeDraft:4', value: '{}' },
+    ];
+    const backup = await createBackup();
+    expect(backup.tables.kv.map((r) => r.key)).toEqual(['profile']);
   });
 });
 

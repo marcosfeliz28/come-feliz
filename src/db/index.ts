@@ -83,10 +83,13 @@ async function open(): Promise<SQLiteDatabase> {
   while (version < MIGRATIONS.length) {
     const sql = MIGRATIONS[version];
     const next = version + 1;
-    await db.withTransactionAsync(async () => {
-      await db.execAsync(sql);
-      await db.execAsync(`PRAGMA user_version = ${next}`);
-    });
+    const migrate = async (tx: SQLiteDatabase) => {
+      await tx.execAsync(sql);
+      await tx.execAsync(`PRAGMA user_version = ${next}`);
+    };
+    // Nothing else can query yet (getDb() resolves after this), but keep migrations exclusive too.
+    if (Platform.OS === 'web') await db.withTransactionAsync(() => migrate(db));
+    else await db.withExclusiveTransactionAsync(migrate);
     version = next;
   }
   return db;
@@ -117,7 +120,10 @@ export function withWriteLock<T>(task: () => Promise<T>): Promise<T> {
   return run;
 }
 
-/** Runs `task` atomically; every query inside must use the `tx` it receives. */
+/**
+ * Runs `task` atomically; every query inside must use the `tx` it receives. Web has no exclusive
+ * transactions (expo-sqlite), so there the write queue is what keeps other writes out.
+ */
 export function runInTransaction(task: (tx: SQLiteDatabase) => Promise<void>): Promise<void> {
   return withWriteLock(async () => {
     const db = await getDb();

@@ -270,6 +270,9 @@ export const es = {
     deleteConfirm: '¿Eliminar esta receta?',
     discardTitle: '¿Descartar cambios?',
     discard: 'Descartar',
+    resumeTitle: 'Tienes una receta sin guardar',
+    resumeBody: '¿Quieres continuarla?',
+    resume: 'Continuar',
   },
   weight: {
     title: 'Peso',

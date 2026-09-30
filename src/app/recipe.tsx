@@ -1,15 +1,15 @@
 import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Text, View } from 'react-native';
+import { Alert, Platform, Text, View } from 'react-native';
 
 import { Button, Card, Divider, EmptyState, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteRecipe, getRecipe, saveRecipe } from '../db/repo';
-import { currentLocale } from '../i18n';
+import i18n, { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import { sumTotals } from '../lib/nutrition';
 import { parseDecimal } from '../lib/units';
-import { useRecipeDraft } from '../store/recipeDraft';
+import { discardSavedRecipeDraft, loadSavedRecipeDraft, useRecipeDraft } from '../store/recipeDraft';
 import { font, spacing, useColors } from '../theme';
 
 export default function RecipeScreen() {
@@ -21,23 +21,43 @@ export default function RecipeScreen() {
   const [params] = useState(routeParams);
   const editingId = params.id ? Number(params.id) : undefined;
   const draft = useRecipeDraft();
-  const [servingsText, setServingsText] = useState('1');
+  const servingsText = draft.servingsText;
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
 
   // Initialize the draft once; it survives while ingredients are picked on other screens.
+  // If the app was closed with unsaved changes to this recipe, offer to continue them.
   useEffect(() => {
-    const { start } = useRecipeDraft.getState();
-    if (editingId) {
-      getRecipe(editingId).then((r) => {
-        if (r) {
-          start(r);
-          setServingsText(String(r.servings));
-        }
-      });
-    } else {
-      start();
-    }
+    let active = true;
+    (async () => {
+      const [recipe, saved] = await Promise.all([
+        editingId ? getRecipe(editingId) : Promise.resolve(null),
+        loadSavedRecipeDraft(editingId),
+      ]);
+      if (!active || (editingId && !recipe)) return;
+      const { start, resume } = useRecipeDraft.getState();
+      start(recipe ?? undefined);
+      if (!saved) return;
+      const title = i18n.t('recipe.resumeTitle');
+      const body = i18n.t('recipe.resumeBody');
+      if (Platform.OS === 'web') {
+        if (window.confirm(`${title}\n\n${body}`)) resume(saved);
+        else discardSavedRecipeDraft(editingId);
+        return;
+      }
+      Alert.alert(
+        title,
+        body,
+        [
+          { text: i18n.t('recipe.discard'), style: 'destructive', onPress: () => discardSavedRecipeDraft(editingId) },
+          { text: i18n.t('recipe.resume'), onPress: () => resume(saved) },
+        ],
+        { cancelable: false },
+      );
+    })();
+    return () => {
+      active = false;
+    };
   }, [editingId]);
 
   const servings = parseDecimal(servingsText);
@@ -63,12 +83,13 @@ export default function RecipeScreen() {
             style: 'destructive',
             onPress: () => {
               leaving.current = true;
+              discardSavedRecipeDraft(editingId);
               navigation.dispatch(e.data.action);
             },
           },
         ]);
       }),
-    [navigation, t],
+    [navigation, t, editingId],
   );
 
   const save = async () => {
@@ -78,6 +99,7 @@ export default function RecipeScreen() {
     leaving.current = true;
     try {
       const id = await saveRecipe({ id: draft.id, name: draft.name.trim(), servings, items: draft.items });
+      await discardSavedRecipeDraft(editingId);
       if (!editingId && params.meal) {
         router.replace({ pathname: '/food', params: { key: `recipe:${id}`, meal: params.meal, date: params.date } });
       } else {
@@ -101,6 +123,7 @@ export default function RecipeScreen() {
         onPress: async () => {
           leaving.current = true;
           await deleteRecipe(editingId);
+          await discardSavedRecipeDraft(editingId);
           router.back();
         },
       },
@@ -124,9 +147,8 @@ export default function RecipeScreen() {
           label={t('recipe.servings')}
           value={servingsText}
           onChangeText={(v) => {
-            setServingsText(v);
             const n = parseDecimal(v);
-            if (Number.isFinite(n) && n >= 1) draft.update({ servings: n });
+            draft.update(Number.isFinite(n) && n >= 1 ? { servingsText: v, servings: n } : { servingsText: v });
           }}
           keyboardType="decimal-pad"
           error={validServings ? null : t('common.invalidNumber')}

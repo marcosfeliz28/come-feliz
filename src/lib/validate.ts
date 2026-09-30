@@ -82,6 +82,46 @@ export function sanitizeDateTime(v: unknown): string | null {
   return typeof v === 'string' && Number.isFinite(Date.parse(v)) ? v : null;
 }
 
+/* ---------- unsaved recipe drafts ---------- */
+
+/** kv keys of unsaved recipe drafts ("recipeDraft:new", "recipeDraft:<id>"). Never exported in backups. */
+export const RECIPE_DRAFT_KV_PREFIX = 'recipeDraft:';
+
+export type SavedRecipeDraft = {
+  id: number | null;
+  name: string;
+  servings: number;
+  servingsText: string;
+  items: { foodKey: string; name: string; grams: number; kcal: number; protein: number; carbs: number; fat: number }[];
+  updatedAt: number;
+};
+
+const shortText = (v: unknown, max: number): v is string => typeof v === 'string' && v.length <= max;
+
+/** A kept recipe draft, or null if it is missing or damaged (then it is simply not offered). */
+export function sanitizeRecipeDraft(v: unknown): SavedRecipeDraft | null {
+  if (!isObj(v) || !Array.isArray(v.items) || v.items.length > 500) return null;
+  const id = v.id === null || v.id === undefined ? null : v.id;
+  if (id !== null && !(typeof id === 'number' && Number.isInteger(id) && id > 0)) return null;
+  if (!shortText(v.name, 200) || !shortText(v.servingsText, 20) || !num(v.servings, 0.01, 1000)) return null;
+  if (!num(v.updatedAt, 0, Number.MAX_SAFE_INTEGER)) return null;
+  const items: SavedRecipeDraft['items'] = [];
+  for (const i of v.items) {
+    if (!isObj(i) || !shortText(i.foodKey, 200) || !shortText(i.name, 200) || !num(i.grams, 0.01, 100_000)) return null;
+    if (![i.kcal, i.protein, i.carbs, i.fat].every((n) => num(n, 0, 1_000_000))) return null;
+    items.push({
+      foodKey: i.foodKey,
+      name: i.name,
+      grams: i.grams,
+      kcal: i.kcal as number,
+      protein: i.protein as number,
+      carbs: i.carbs as number,
+      fat: i.fat as number,
+    });
+  }
+  return { id, name: v.name, servings: v.servings, servingsText: v.servingsText, items, updatedAt: v.updatedAt };
+}
+
 /* ---------- backup rows ---------- */
 
 type ColumnType = 'int' | 'num' | 'text' | 'text?' | 'date';
@@ -137,6 +177,19 @@ export const BACKUP_SCHEMA: Record<string, TableSchema> = {
   weights: { date: 'date', kg: 'num', created_at: 'int' },
 };
 
+/** Primary key of each backup table (must match the SQLite schema in src/db/index.ts). */
+export const BACKUP_PRIMARY_KEYS: Record<string, string> = {
+  kv: 'key',
+  entries: 'id',
+  custom_foods: 'id',
+  recipes: 'id',
+  recipe_items: 'id',
+  favorites: 'food_key',
+  food_cache: 'food_key',
+  water: 'date',
+  weights: 'date',
+};
+
 const MAX_NUMBER = 1e7;
 
 function checkValue(type: ColumnType, v: unknown): boolean {
@@ -182,6 +235,12 @@ export function checkBackupTables(tables: unknown): BackupCheck {
     }
     rows[table] = clean;
     counts[table] = clean.length;
+  }
+
+  // Each row's primary key must be unique: a restore would otherwise silently drop rows.
+  for (const [table, key] of Object.entries(BACKUP_PRIMARY_KEYS)) {
+    const seen = new Set(rows[table].map((r) => r[key]));
+    if (seen.size !== rows[table].length) return { ok: false, reason: `${table}: duplicate ${key}` };
   }
 
   // Values that must make sense beyond their type.

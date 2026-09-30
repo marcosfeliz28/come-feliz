@@ -394,12 +394,12 @@ export async function getRecipe(id: number): Promise<Recipe | null> {
 
 export async function saveRecipe(recipe: Omit<Recipe, 'id'> & { id?: number }): Promise<number> {
   let id = recipe.id ?? 0;
-  await runInTransaction(async (db) => {
+  await runInTransaction(async (tx) => {
     if (id) {
-      await db.runAsync('UPDATE recipes SET name = ?, servings = ? WHERE id = ?', recipe.name, recipe.servings, id);
-      await db.runAsync('DELETE FROM recipe_items WHERE recipe_id = ?', id);
+      await tx.runAsync('UPDATE recipes SET name = ?, servings = ? WHERE id = ?', recipe.name, recipe.servings, id);
+      await tx.runAsync('DELETE FROM recipe_items WHERE recipe_id = ?', id);
     } else {
-      const res = await db.runAsync(
+      const res = await tx.runAsync(
         'INSERT INTO recipes (name, servings, created_at) VALUES (?, ?, ?)',
         recipe.name,
         recipe.servings,
@@ -408,7 +408,7 @@ export async function saveRecipe(recipe: Omit<Recipe, 'id'> & { id?: number }): 
       id = res.lastInsertRowId;
     }
     for (const i of recipe.items) {
-      await db.runAsync(
+      await tx.runAsync(
         `INSERT INTO recipe_items (recipe_id, food_key, name, grams, kcal, protein, carbs, fat)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
         id,

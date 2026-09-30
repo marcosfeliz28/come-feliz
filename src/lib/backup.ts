@@ -1,6 +1,6 @@
 import { runInTransaction, SCHEMA_VERSION } from '../db';
 import type { LogEntry } from './types';
-import { BACKUP_SCHEMA, checkBackupTables } from './validate';
+import { BACKUP_SCHEMA, checkBackupTables, RECIPE_DRAFT_KV_PREFIX } from './validate';
 
 /** Tables included in a backup, in insert order (parents before children). */
 const TABLES = [
@@ -18,6 +18,9 @@ const TABLES = [
 /** Settings that belong to this device/purchase and must not travel in a backup. */
 export const DEVICE_ONLY_KV = new Set(['deviceId', 'coachAccess', 'coachUntil', 'purchasedTier', 'aiConsent', 'lastAutoBackup']);
 
+/** Unsaved recipe drafts are never exported, and a restore drops them (their recipe ids may not match). */
+const notExported = (key: unknown) => DEVICE_ONLY_KV.has(String(key)) || String(key).startsWith(RECIPE_DRAFT_KV_PREFIX);
+
 export type BackupFile = {
   app: 'come-feliz';
   schemaVersion: number;
@@ -31,7 +34,7 @@ export async function createBackup(): Promise<BackupFile> {
   await runInTransaction(async (tx) => {
     for (const table of TABLES) {
       let rows = await tx.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${table}`);
-      if (table === 'kv') rows = rows.filter((r) => !DEVICE_ONLY_KV.has(String(r.key)));
+      if (table === 'kv') rows = rows.filter((r) => !notExported(r.key));
       tables[table] = rows;
     }
   });
@@ -61,8 +64,9 @@ export function inspectBackup(data: unknown): BackupInspection {
 }
 
 /**
- * Replaces all local data with a validated backup, atomically: if anything fails, the
- * transaction rolls back and the current data stays untouched.
+ * Replaces all local data with a validated backup, atomically: if anything fails, including the
+ * final check of row counts and references, the transaction rolls back and the current data stays
+ * untouched.
  */
 export async function restoreBackup(data: unknown): Promise<void> {
   const inspection = inspectBackup(data);
@@ -82,11 +86,30 @@ export async function restoreBackup(data: unknown): Promise<void> {
       const columns = Object.keys(BACKUP_SCHEMA[table]);
       const sql = `INSERT OR REPLACE INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`;
       for (const row of tables[table] ?? []) {
-        if (table === 'kv' && DEVICE_ONLY_KV.has(String(row.key))) continue;
+        if (table === 'kv' && notExported(row.key)) continue;
         await tx.runAsync(sql, ...columns.map((c) => row[c] as string | number | null));
       }
     }
+    // Before committing: every row landed and no reference is broken.
+    for (const table of TABLES) {
+      if (table === 'kv') continue;
+      const row = await tx.getFirstAsync<{ n: number }>(`SELECT COUNT(*) AS n FROM ${table}`);
+      if (row?.n !== (tables[table]?.length ?? 0)) throw new Error(`restore_check:${table}`);
+    }
+    const broken = await tx.getAllAsync('PRAGMA foreign_key_check');
+    if (broken.length > 0) throw new Error('restore_check:foreign_keys');
   });
+}
+
+/**
+ * Restore from a file: validates it, gives a copy of the current data to `keepCopy` (so the restore
+ * can be undone) and only then replaces the data. If the copy can't be kept, nothing is replaced.
+ */
+export async function restoreBackupKeepingCopy(data: unknown, keepCopy: (json: string) => void | Promise<void>): Promise<void> {
+  const inspection = inspectBackup(data);
+  if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
+  await keepCopy(JSON.stringify(await createBackup()));
+  await restoreBackup(inspection.backup);
 }
 
 const csvCell = (v: string | number | null | undefined) => {

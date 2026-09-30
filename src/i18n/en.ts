@@ -272,6 +272,9 @@ export const en: Translation = {
     deleteConfirm: 'Delete this recipe?',
     discardTitle: 'Discard changes?',
     discard: 'Discard',
+    resumeTitle: 'You have an unsaved recipe',
+    resumeBody: 'Do you want to continue it?',
+    resume: 'Continue',
   },
   weight: {
     title: 'Weight',

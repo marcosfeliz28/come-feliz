@@ -50,11 +50,11 @@ falta) · **Mitigado** (el riesgo sigue, pero acotado) · **Descartado** (con ev
 
 | ID | Sev. | Hallazgo | Estado | Qué se hizo / evidencia | Prueba |
 |---|---|---|---|---|---|
-| D1 | Alto | Respaldo incompleto aceptado; restaurar borra todo | **Corregido** | Validación completa (versión, tablas, cada fila, relaciones) **antes** de borrar; resumen previo; copia automática y «Deshacer la restauración». | `src/lib/__tests__/backup.test.ts` (archivo vacío, filas inválidas, huérfanas, versión futura) |
+| D1 | Alto | Respaldo incompleto aceptado; restaurar borra todo | **Corregido** | Validación completa (versión, tablas, cada fila, claves duplicadas, relaciones) **antes** de borrar; resumen previo; copia automática (`restoreBackupKeepingCopy`) y «Deshacer la restauración». Antes de confirmar, la transacción comprueba el número de filas de cada tabla y `PRAGMA foreign_key_check`; si algo no cuadra, se deshace todo. | `src/lib/__tests__/backup.test.ts` (17 pruebas) |
 | D2 | Alto | Transacción compartida sin excluir otras escrituras | **Corregido** | Todas las escrituras pasan por una cola; las de varias sentencias usan `withExclusiveTransactionAsync`. | `src/lib/__tests__/backup.test.ts` |
 | D3 | Medio | Exportación sin instantánea; perfil y metas por separado | **Corregido** | Exportación dentro de una transacción; perfil y metas en una sola escritura (`kvSetMany`). | `src/lib/__tests__/backup.test.ts` |
 | D4 | Medio | Datos leídos sin validar en ejecución | **Corregido** | Saneadores de perfil, metas, recordatorios, plan, idioma y fechas. | `src/lib/__tests__/audit-fixes.test.ts` |
-| D5 | Medio | Borrador de receta solo en memoria | **Parcial** | Se pide confirmar antes de salir con cambios. Guardar el borrador si el sistema cierra la app: opcional, no implementado. | Recorrido web |
+| D5 | Medio | Borrador de receta solo en memoria | **Corregido** (directiva, fase 2) | El borrador se guarda en el teléfono (kv, un espacio por receta) medio segundo después de cada cambio; al abrir el editor se ofrece continuarlo. Se borra al guardar, descartar o eliminar la receta; no viaja en los respaldos. | `src/lib/__tests__/recipeDraft.test.ts`; recorrido web (recargar la página recupera la receta) |
 
 ## Publicación y privacidad
 
@@ -168,12 +168,20 @@ platos dominicanos) o subir el precio del paquete.
 | F1.3 · Bytes reales, autenticar antes del cuerpo, login atómico | **Ya estaba corregido** (S3, S4) | Lectura por stream contando bytes; sesión e idempotencia se comprueban solo con cabeceras; intento de login reservado de forma atómica. |
 | F1.4 · Telemetría, timeout y `max_tokens` | **Corregido** | Ver C2. |
 
+## Directivas de arquitectura: fase 2
+
+| Punto | Estado | Evidencia / solución |
+|---|---|---|
+| F2.1 · Validación estricta y prueba previa antes de restaurar | **Corregido** (equivalente, sin Zod ni base temporal) | 1) Validador estricto por fila (`checkBackupTables`, `BACKUP_SCHEMA`), ahora también rechaza claves primarias duplicadas. 2) En vez de una base temporal, la restauración ocurre en una transacción exclusiva que, antes de confirmar, comprueba el conteo de filas y `PRAGMA foreign_key_check`: si falla, SQLite deshace todo (comprobado con SQLite real: una receta huérfana se detecta y no queda ninguna fila). 3) Copia automática del estado actual antes de borrar (`restoreBackupKeepingCopy`); si la copia falla, no se reemplaza nada. Zod no añade garantías sobre el validador actual, que ya está cubierto por pruebas: descartado. |
+| F2.2 · `withExclusiveTransactionAsync` y uso exclusivo de `txn` | **Corregido** | Todas las escrituras de varias sentencias pasan por `runInTransaction` (transacción exclusiva y el objeto `tx`): restauración, exportación, recetas, borrado de alimentos y recetas, entradas múltiples y ajustes múltiples. Las migraciones de la base ahora también son exclusivas y usan `tx`. En web, expo-sqlite no tiene transacciones exclusivas: ahí la cola de escrituras (`withWriteLock`) es la que impide que se mezclen. |
+| F2.3 · Borradores de recetas persistentes | **Corregido** | Ver D5. |
+
 ## Comandos ejecutados (30 de septiembre de 2026)
 
 | Dónde | Comando | Resultado |
 |---|---|---|
 | App | `npx tsc --noEmit` | Sin errores |
-| App | `npx jest` | 6 archivos, 61 pruebas: todas pasan |
+| App | `npx jest` | 7 archivos, 78 pruebas: todas pasan |
 | App | `npx eslint src --max-warnings=0` | Sin errores ni avisos |
 | App | `npx expo export --platform all` | Web, iOS y Android empaquetan (solo JavaScript, no es una compilación nativa) |
 | App | `npx expo-doctor` | 19 de 21 comprobaciones pasan. Las 2 restantes no se pudieron ejecutar: la red de este entorno bloquea sus servidores. Repetir en tu computadora. |

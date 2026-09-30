@@ -11,7 +11,7 @@ import { BRAND, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
-import { createBackup, entriesToCsv, inspectBackup, restoreBackup } from '../../lib/backup';
+import { createBackup, entriesToCsv, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../../lib/backup';
 import { todayKey } from '../../lib/dates';
 import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
 import { formatDateFull, formatNumber } from '../../lib/format';
@@ -75,12 +75,15 @@ export default function SettingsScreen() {
         style: 'destructive',
         onPress: async () => {
           try {
-            // Keep a copy of the current data so this restore can be undone.
             if (source === 'file') {
-              saveAutoBackup(JSON.stringify(await createBackup()));
-              await kvSet('lastAutoBackup', new Date().toISOString());
+              // Keeps a copy of the current data first, so this restore can be undone.
+              await restoreBackupKeepingCopy(inspection.backup, async (json) => {
+                saveAutoBackup(json);
+                await kvSet('lastAutoBackup', new Date().toISOString());
+              });
+            } else {
+              await restoreBackup(inspection.backup);
             }
-            await restoreBackup(inspection.backup);
             if (source === 'undo') await kvDelete('lastAutoBackup');
             await useApp.getState().load();
             useApp.getState().touchData();
