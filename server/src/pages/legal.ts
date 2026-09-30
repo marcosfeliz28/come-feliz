@@ -1,10 +1,13 @@
-/** Public pages required by the app stores: /privacy, /terms, /support (Spanish default, ?lang=en). */
+/**
+ * Public pages: /privacy, /terms, /support (required by the app stores) and /data (sources and licences
+ * of the food data). Spanish by default, ?lang=en.
+ */
 import type { Env } from "../env";
 import { appName, coachName, creditConfig, whatsappNumber } from "../env";
 import { escapeHtml } from "../lib/http";
 import { renderPage } from "./layout";
 
-export type PageKind = "privacy" | "terms" | "support";
+export type PageKind = "privacy" | "terms" | "support" | "data";
 type Lang = "es" | "en";
 
 interface Ctx {
@@ -31,6 +34,7 @@ const TITLES: Record<PageKind, Record<Lang, string>> = {
   privacy: { es: "Política de privacidad", en: "Privacy Policy" },
   terms: { es: "Términos de uso", en: "Terms of Use" },
   support: { es: "Soporte", en: "Support" },
+  data: { es: "Datos de alimentos", en: "Food data" },
 };
 
 const EFFECTIVE: Record<Lang, string> = {
@@ -58,7 +62,7 @@ function privacyEs(c: Ctx): string {
 <p>Para aplicar el límite diario de fotos y evitar cobros duplicados, nuestro servidor guarda, asociado a tu identificador anónimo de compras: cuántas fotos analizaste cada día y un registro de cada análisis con el resultado nutricional (los alimentos y cantidades estimados), si salió bien o por qué falló, el modelo usado y el número de «tokens» consumidos. Ese registro nunca incluye la foto.</p>
 
 <h2>3. Búsqueda de productos y códigos de barras</h2>
-<p>Cuando buscas un alimento o escaneas un código de barras, el texto buscado o el código se envían a <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, una base de datos abierta de alimentos. No enviamos datos que te identifiquen, aunque, como en cualquier conexión a internet, Open Food Facts recibe la dirección IP de tu conexión.</p>
+<p>La búsqueda de alimentos por nombre funciona dentro de la app. Cuando escaneas un código de barras, el código se envía primero a nuestro servidor, que lo busca en su lista de productos y no lo guarda. Si no lo encuentra, o cuando pides buscar un producto por su nombre en el supermercado, el código o el texto buscado se envían a <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, una base de datos abierta de alimentos. En ninguno de los dos casos enviamos datos que te identifiquen, aunque, como en cualquier conexión a internet, se recibe la dirección IP de tu conexión. Las fuentes de los datos de alimentos están en <a href="/data${c.q}">Datos de alimentos</a>.</p>
 
 <h2>4. Compras</h2>
 <p>Las compras las procesan Apple (App Store) o Google (Google Play); nosotros no recibimos los datos de tu tarjeta. Usamos <a href="https://www.revenuecat.com/privacy">RevenueCat</a> para gestionar y restaurar las compras mediante un identificador de usuario anónimo, que no contiene tu nombre ni tu correo. La app lo obtiene de una clave aleatoria que crea en tu teléfono y guarda en su almacenamiento seguro (no se copia a otros dispositivos ni a las copias de seguridad); con esa clave demuestra a nuestro servidor que las peticiones vienen de tu teléfono, sin que la clave privada salga nunca de él. Nuestro servidor consulta a RevenueCat, con ese identificador, tu nivel y tu lista de compras (qué productos compraste, cuándo y si fueron reembolsados) para comprobar si tienes acceso a las funciones de pago y calcular tus créditos de fotos con IA y tus meses del plan Coach. Guarda temporalmente el resultado de esa consulta y, por cada compra que da créditos (identificada por el número de transacción de la tienda), cuántos créditos da y cuántos se han usado; así, restaurar tus compras en otro teléfono no duplica los créditos (ver «Cuánto tiempo guardamos los datos»).</p>
@@ -128,7 +132,7 @@ function privacyEn(c: Ctx): string {
 <p>To enforce the daily photo limit and avoid duplicate charges, our server keeps, linked to your anonymous purchase identifier: how many photos you analyzed each day, and a record of each analysis with the nutrition result (the estimated foods and amounts), whether it succeeded or why it failed, the model used and the number of "tokens" consumed. That record never includes the photo.</p>
 
 <h2>3. Product search and barcodes</h2>
-<p>When you search for a food or scan a barcode, the search text or barcode is sent to <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, an open food database. We do not send data that identifies you, although, as with any internet connection, Open Food Facts receives your connection's IP address.</p>
+<p>Searching foods by name works inside the app. When you scan a barcode, the code is first sent to our server, which looks it up in its product list and does not store it. If it is not found, or when you ask to search grocery products by name, the code or the search text is sent to <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, an open food database. In neither case do we send data that identifies you, although, as with any internet connection, your connection's IP address is received. The sources of the food data are listed in <a href="/data${c.q}">Food data</a>.</p>
 
 <h2>4. Purchases</h2>
 <p>Purchases are processed by Apple (App Store) or Google (Google Play); we never receive your card details. We use <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to manage and restore purchases through an anonymous app user ID, which does not contain your name or email. The app derives it from a random key it creates on your phone and keeps in the phone's secure storage (it is not copied to other devices or to backups); with that key it proves to our server that requests come from your phone, and the private key never leaves it. Using that ID, our server asks RevenueCat for your tier and your list of purchases (which products you bought, when, and whether they were refunded) to check whether you have access to paid features and to calculate your AI photo credits and your Coach plan months. It keeps the answer for a short time and, for each purchase that gives credits (identified by the store's transaction number), how many credits it gives and how many have been used; this way, restoring your purchases on another phone does not duplicate the credits (see "How long we keep data").</p>
@@ -310,10 +314,78 @@ function supportEn(c: Ctx): string {
 <p>See the <a href="/privacy${c.q}">privacy policy</a>.</p>`;
 }
 
+/*
+ * /data: attribution of every food database, and how the server's copy of Open Food Facts was
+ * derived (ODbL 1.0, section 4.6: offer the derived database or the method of making it). Keep the
+ * list of filters in step with products/rows.ts and src/lib/barcode.ts.
+ */
+function dataEs(c: Ctx): string {
+  return `
+<p>${c.app} usa estas bases de datos de alimentos. Gracias a quienes las mantienen.</p>
+
+<h2>Alimentos y platos (dentro de la app)</h2>
+<ul>
+  <li><a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a> (Foundation Foods, SR Legacy y FNDDS), del Departamento de Agricultura de EE. UU.: dominio público. Cada alimento enlaza su registro.</li>
+  <li>UK CoFID 2021 (McCance and Widdowson’s): «Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>».</li>
+</ul>
+
+<h2>Productos de marca (código de barras)</h2>
+<ul>
+  <li>USDA FoodData Central, Branded Foods: dominio público. Son los datos de la etiqueta que envía el fabricante.</li>
+  <li><a href="https://world.openfoodfacts.org/">Open Food Facts</a>: © colaboradores de Open Food Facts. La base de datos está disponible bajo la <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a> y sus contenidos, bajo la <a href="https://opendatacommons.org/licenses/dbcl/1-0/">Database Contents License</a>.</li>
+</ul>
+
+<h2>Cómo se hizo nuestra copia de Open Food Facts</h2>
+<p>Nuestro servidor usa una base derivada de Open Food Facts, que se ofrece bajo la misma licencia ODbL 1.0. Se obtuvo así:</p>
+<ol>
+  <li>Exportación completa de Open Food Facts (todos los países), descargada en septiembre de 2026.</li>
+  <li>Se quedan los productos con nombre y con calorías, proteína, grasa y carbohidratos por 100 g; con 902 kcal o menos y macros que suman 101 g o menos; con calorías coherentes con los macros (4-4-9, dentro de un 20 % o 30 kcal), y sin errores de calidad marcados por Open Food Facts. Con códigos repetidos, el registro más reciente.</li>
+  <li>Se quedan los códigos de barras con dígito de control válido (los UPC-E se leen como su UPC-A). Se quitan los códigos de tienda, de peso variable, de cupón y de caja (prefijos 02, 04, 05, 2, 98 y 99, y EAN-8 que empiezan por 0 o 2), porque el mismo número es otro producto en cada tienda o país. Si el mismo código aparece escrito de dos formas (por ejemplo, con o sin ceros a la izquierda), se queda el primero del archivo.</li>
+  <li>Se quitan los productos cuyo código también está en USDA Branded Foods: para esos se usa la etiqueta del USDA.</li>
+  <li>De cada producto se guardan: nombre, primera marca, calorías, proteína, carbohidratos, grasa, fibra, azúcares y sodio por 100 g, y la porción de la etiqueta con sus gramos. Se quitan espacios sobrantes; los nombres se cortan a 200 caracteres y las marcas a 100, y se descartan fibra, azúcares o sodio imposibles.</li>
+</ol>
+<p>Si quieres una copia de esta base derivada, escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a> y te la enviamos.</p>
+
+<h2>Aviso</h2>
+<p>Los valores son orientativos y pueden no coincidir con el producto que tienes en la mano: revisa la etiqueta. No sustituyen el consejo de un profesional de la salud.</p>`;
+}
+
+function dataEn(c: Ctx): string {
+  return `
+<p>${c.app} uses these food databases. Thanks to the people who maintain them.</p>
+
+<h2>Foods and dishes (inside the app)</h2>
+<ul>
+  <li><a href="https://fdc.nal.usda.gov/">USDA FoodData Central</a> (Foundation Foods, SR Legacy and FNDDS), from the U.S. Department of Agriculture: public domain. Each food links to its record.</li>
+  <li>UK CoFID 2021 (McCance and Widdowson’s): “Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>”.</li>
+</ul>
+
+<h2>Branded products (barcode)</h2>
+<ul>
+  <li>USDA FoodData Central, Branded Foods: public domain. These are the label data sent by the manufacturer.</li>
+  <li><a href="https://world.openfoodfacts.org/">Open Food Facts</a>: © Open Food Facts contributors. The database is available under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL) 1.0</a> and its contents under the <a href="https://opendatacommons.org/licenses/dbcl/1-0/">Database Contents License</a>.</li>
+</ul>
+
+<h2>How our copy of Open Food Facts was made</h2>
+<p>Our server uses a database derived from Open Food Facts, offered under the same ODbL 1.0 licence. It was made like this:</p>
+<ol>
+  <li>Full Open Food Facts export (all countries), downloaded in September 2026.</li>
+  <li>Kept: products with a name and with calories, protein, fat and carbohydrates per 100 g; 902 kcal or less and macros adding up to 101 g or less; calories consistent with the macros (4-4-9, within 20 % or 30 kcal); no quality errors flagged by Open Food Facts. For repeated codes, the most recent record.</li>
+  <li>Kept: barcodes with a valid check digit (UPC-E read as its UPC-A). Removed: store, variable-weight, coupon and case codes (prefixes 02, 04, 05, 2, 98 and 99, and EAN-8 starting with 0 or 2), because the same number is a different product in each store or country. If the same code appears written in two ways (for example, with or without leading zeros), the first one in the file is kept.</li>
+  <li>Removed: products whose barcode is also in USDA Branded Foods; for those the USDA label is used.</li>
+  <li>Stored for each product: name, first brand, calories, protein, carbohydrates, fat, fiber, sugars and sodium per 100 g, and the label serving with its grams. Extra spaces are removed; names are cut at 200 characters and brands at 100, and impossible fiber, sugar or sodium values are dropped.</li>
+</ol>
+<p>If you would like a copy of this derived database, message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a> and we will send it.</p>
+
+<h2>Note</h2>
+<p>Values are a guide and may not match the product in your hand: check the label. They are not a substitute for advice from a health professional.</p>`;
+}
+
 const CONTENT: Record<PageKind, Record<Lang, (c: Ctx) => string>> = {
   privacy: { es: privacyEs, en: privacyEn },
   terms: { es: termsEs, en: termsEn },
   support: { es: supportEs, en: supportEn },
+  data: { es: dataEs, en: dataEn },
 };
 
 export function renderLegalPage(kind: PageKind, lang: Lang, env: Env): string {
@@ -332,13 +404,14 @@ export function renderLegalPage(kind: PageKind, lang: Lang, env: Env): string {
   };
   const labels =
     lang === "en"
-      ? { privacy: "Privacy", terms: "Terms", support: "Support", other: "Español", otherLang: "es" as Lang }
-      : { privacy: "Privacidad", terms: "Términos", support: "Soporte", other: "English", otherLang: "en" as Lang };
+      ? { privacy: "Privacy", terms: "Terms", support: "Support", data: "Food data", other: "Español", otherLang: "es" as Lang }
+      : { privacy: "Privacidad", terms: "Términos", support: "Soporte", data: "Datos", other: "English", otherLang: "en" as Lang };
   const otherQ = labels.otherLang === "en" ? "?lang=en" : "";
   const nav = `<nav class="links">
   <a href="/privacy${ctx.q}">${labels.privacy}</a>
   <a href="/terms${ctx.q}">${labels.terms}</a>
   <a href="/support${ctx.q}">${labels.support}</a>
+  <a href="/data${ctx.q}">${labels.data}</a>
   <a href="/${kind}${otherQ}" hreflang="${labels.otherLang}" lang="${labels.otherLang}">${labels.other}</a>
 </nav>`;
 

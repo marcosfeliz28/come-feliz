@@ -8,7 +8,7 @@ import { Body, Button, Card, Title } from '../components/ui';
 import { findCustomFoodByBarcode, getCachedFood } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { customFoodToItem, rememberFood } from '../lib/foods';
-import { fetchProductByBarcode } from '../lib/openfoodfacts';
+import { lookupBarcode } from '../lib/products';
 import { font, radius, spacing, useColors } from '../theme';
 
 type State = { kind: 'scanning' } | { kind: 'searching'; code: string } | { kind: 'notFound'; code: string } | { kind: 'error'; code: string };
@@ -28,8 +28,9 @@ export default function ScanScreen() {
       const custom = await findCustomFoodByBarcode(code);
       const item =
         (custom && customFoodToItem(custom)) ??
+        (await getCachedFood(`brand:${code}`)) ??
         (await getCachedFood(`off:${code}`)) ??
-        (await fetchProductByBarcode(code, locale, t('food.servingLabel')));
+        (await lookupBarcode(code, locale, t('food.servingLabel')));
       if (!item) {
         setState({ kind: 'notFound', code });
         return;

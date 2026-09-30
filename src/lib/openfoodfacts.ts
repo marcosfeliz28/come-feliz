@@ -92,6 +92,7 @@ export function mapOffProduct(p: OffProduct, locale: Locale, servingLabel: strin
     ...(missing.length > 0 ? { missing } : {}),
     key: `off:${code}`,
     source: 'off',
+    ...(/^\d+$/.test(code) ? { reference: `off:${code}` } : {}),
     name,
     brand: p.brands?.split(',')[0]?.trim() || undefined,
     barcode: code,

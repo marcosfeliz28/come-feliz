@@ -49,7 +49,8 @@ export type LocalFood = {
   source?: string;
 };
 
-export type FoodSource = 'local' | 'generic' | 'off' | 'custom' | 'recipe' | 'ai' | 'quick';
+/** 'brand': a branded product from USDA Branded Foods (manufacturer's label), found by barcode. */
+export type FoodSource = 'local' | 'generic' | 'brand' | 'off' | 'custom' | 'recipe' | 'ai' | 'quick';
 
 export type Serving = { label: string; grams: number };
 

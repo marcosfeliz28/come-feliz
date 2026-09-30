@@ -328,12 +328,32 @@ sinónimos dominicanos y latinos del paquete, y porciones de casa.
 **A VERIFICAR:** tiempo de la primera búsqueda en teléfonos modestos (en la web tarda unos 2,4 s y
 las siguientes, unos 30 ms) y el aumento real del tamaño de descarga que muestren las tiendas.
 
+## Productos de marca en el servidor (preparado, sin desplegar)
+
+Para escanear productos de cualquier país sin depender solo de Open Food Facts en vivo. **No se creó
+ninguna base en Cloudflare ni se desplegó nada**: queda listo para cuando el dueño tenga su cuenta
+(pasos en `server/README.md`, «Productos de marca»). Mientras tanto la app funciona como antes.
+
+| Qué | Detalle |
+|---|---|
+| Datos | Del paquete del dueño: 435.680 productos USDA Branded y 2.038.179 de Open Food Facts → **398.452 + 1.696.125 = 2.094.577** productos. Se descartaron códigos con dígito de control incorrecto (46.326), códigos de tienda, peso variable, cupón o caja (271.499: el mismo número es otro producto en cada tienda o país), nutrición incompleta o incoherente (4.467) y repetidos o ya presentes en el USDA (56.990). De la RD (prefijo 746) hay 169 |
+| Base | D1 **aparte** (`come-feliz-productos`, binding `PRODUCTS`, `server/migrations-products/`): nada de usuarios. Dos tablas, `usda_products` y `off_products`, separadas por la licencia ODbL. 268 MB en SQLite |
+| Carga | `npm run products:build -- <carpeta>` → 6 archivos SQL (255 MB; instrucciones de hasta 90 KB, por debajo del límite de 100 KB de D1; se pueden repetir sin duplicar). Comprobado: cargan completos en un SQLite limpio y en el D1 local de `wrangler` |
+| Consulta | `GET /v1/products/:code`, pública y sin guardar nada. Da igual cómo venga escrito el código (ceros a la izquierda, UPC-E). Primero la etiqueta del USDA. 404 en caché 1 hora, 200 un día. Sin la base configurada responde 503 |
+| App | Al escanear: su propio alimento con ese código → la copia guardada → nuestro servidor → Open Food Facts. Si el servidor falla o responde 503, se salta 10 minutos. Los productos del USDA muestran su registro con enlace; los de Open Food Facts, su página |
+| Licencia | Página `/data` (Ajustes → «Fuentes de los datos de alimentos») con la atribución de USDA, CoFID y Open Food Facts y el método exacto de filtrado (ODbL 4.6), y ofrece la base derivada por WhatsApp |
+| Privacidad | El código escaneado llega a nuestro servidor sin sesión ni IDs y no se guarda. Actualizados `/privacy` (es/en) y `docs/PRIVACIDAD.md` |
+
+**A VERIFICAR antes de activarlo:** precio y límites actuales de D1 (probablemente plan Workers Paid,
+unos US$5 al mes; la red de este entorno no deja abrir la documentación de Cloudflare); que un abogado
+revise el cumplimiento de la ODbL; y los tiempos de respuesta reales desde la RD.
+
 ## Comandos ejecutados (30 de septiembre de 2026)
 
 | Dónde | Comando | Resultado |
 |---|---|---|
 | App | `npx tsc --noEmit` | Sin errores |
-| App | `npx jest` | 17 archivos, 171 pruebas: todas pasan (incluye SQLite real con `node:sqlite`, también contra la lista de alimentos generales tal como se incluye; zona horaria fija `America/New_York`) |
+| App | `npx jest` | 18 archivos, 178 pruebas: todas pasan (incluye SQLite real con `node:sqlite`, también contra la lista de alimentos generales tal como se incluye; zona horaria fija `America/New_York`) |
 | App | `npx eslint src scripts --max-warnings=0` | Sin errores ni avisos |
 | App | `npx expo export --platform all` | Web, iOS y Android empaquetan (solo JavaScript, no es una compilación nativa) |
 | App | `npx expo-doctor` | 19 de 21 comprobaciones pasan. Las 2 restantes no se pudieron ejecutar: la red de este entorno bloquea sus servidores. Repetir en tu computadora. |
@@ -341,7 +361,9 @@ las siguientes, unos 30 ms) y el aumento real del tamaño de descarga que muestr
 | App | Recorrido de alimentos generales (Playwright, exportación web) | La lista no se descarga al abrir; al buscar «habichuelas rojas» aparece la sección USDA (primera búsqueda 2,4 s, siguientes unos 30 ms); «chicken breast» encuentra la pechuga; «yuca» sin nombres repetidos; la ficha enlaza el registro del USDA; se anota y sigue en el diario al recargar. Sin errores en consola. |
 | App | Recorrido de la fase 5 (Playwright) | Voz con el ejemplo del mofongo en tres días seguidos → racha de 3, mensaje y confeti una sola vez (no se repite al recargar); anillo de macros; tanque de agua; tarjeta descargada de 1080 × 1920 con y sin cifras; interruptor de confeti en Ajustes. Sin errores en consola. |
 | Servidor | `npx tsc --noEmit` | Sin errores |
-| Servidor | `npx vitest run` | 26 archivos, 472 pruebas: todas pasan (con SQLite real y Claude/RevenueCat/Apple/Google simulados) |
+| Servidor | `npx vitest run` | 28 archivos, 493 pruebas: todas pasan (con SQLite real y Claude/RevenueCat/Apple/Google simulados) |
+| Servidor | `npm run products:build` con el paquete completo | 2.094.577 productos en 55 s; SQL recargado en SQLite limpio con las mismas cifras |
+| Servidor | `wrangler dev` local con D1 local de productos | Mismo producto con 12 y 13 dígitos; 404 para códigos de tienda y dígito incorrecto; 400 para texto; `/data` en español |
 | Servidor | Prueba de mutación | Con la reserva de créditos no atómica, la prueba de concurrencia falla (10 llamadas en vez de 3). Se restauró la versión atómica. |
 | Servidor | `wrangler deploy --dry-run` y `wrangler dev` local | Empaqueta. Con 3 créditos y 10 peticiones simultáneas: 3 × 200, 7 × 402 y 3 llamadas a Claude (falso). En el runtime real de Workers: migraciones 0001–0005, `POST /v1/session` con Ed25519 de Web Crypto, rechazo de firmas repetidas, 401 sin sesión y 503 en las rutas de canje. |
 

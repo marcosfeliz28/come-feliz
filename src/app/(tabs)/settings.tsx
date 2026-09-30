@@ -250,6 +250,8 @@ export default function SettingsScreen() {
           chevron
           onPress={() => open(LEGAL_URLS.terms(locale))}
         />
+        <Divider />
+        <ListRow icon="nutrition-outline" title={t('settings.foodData')} chevron onPress={() => open(LEGAL_URLS.data(locale))} />
         {showAdPrivacy && (
           <>
             <Divider />

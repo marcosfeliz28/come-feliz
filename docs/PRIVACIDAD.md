@@ -37,6 +37,7 @@ vinculado»; tampoco «se procesa para dar la función».
 | Nonces y hashes de comprobantes usados | Un solo uso | Sí, temporal | ≤ 1 h + limpieza ≤ 24 h | Automático |
 | Avisos de RevenueCat (`revenuecat_events`: solo el número del aviso) | No procesar dos veces | No | 30 días | Automático |
 | Contadores por IP | Evitar abusos | Sí, a la IP | 48–72 h | Automático |
+| Código de barras escaneado (`GET /v1/products/:code`, sin sesión ni IDs) | Buscar el producto en nuestra lista (USDA y copia de Open Food Facts) | No | No se guarda (solo puede aparecer en la ruta de los registros de Cloudflare) | — |
 | Registros de Cloudflare (IP, ruta, estado) | Operar el servicio | Sí, a la IP | Según el plan de Cloudflare | — |
 
 Los registros de la aplicación (logs) no llevan fotos, tokens, IDs de compra, de usuario, de grupo de
@@ -51,7 +52,7 @@ créditos ni identificadores de Apple o Google.
 | Apple / Google (compras) | La compra, en su tienda | Cobrar | — (lo declara la tienda) | No | — |
 | Apple / Google (inicio de sesión, opcional) | Su propio inicio de sesión; nos envían un comprobante con un ID opaco | Vincular la cuenta | **Sí** | No | Nosotros: ver §2 |
 | Google AdMob (solo plan gratis) | ID de publicidad si hay permiso (ATT en iPhone), datos del dispositivo, interacción con anuncios, diagnóstico | Publicidad y medición | Según la guía de AdMob | **Sí, solo si se acepta ATT**; sin ATT se piden anuncios no personalizados | Según Google |
-| Open Food Facts | Texto buscado o código de barras, y la IP | Buscar productos | No (sin IDs) | No | Según Open Food Facts |
+| Open Food Facts | El código de barras si nuestro servidor no tiene el producto (o no responde), el texto de «buscar en productos de supermercado», y la IP | Buscar productos | No (sin IDs) | No | Según Open Food Facts |
 | WhatsApp (Marcos Feliz) | El resumen que la persona decide enviar, desde su propia cuenta | Seguimiento de coaching | Sí (es su WhatsApp) | No | Según el chat |
 | Apple / Google (dictado del teclado) | La voz, si la persona usa el micrófono **de su teclado**; la procesa el sistema según sus ajustes | Convertir voz en texto | — (servicio del sistema; la app no recibe audio ni pide permiso de micrófono) | No | Según Apple o Google |
 | Redes o apps que elija la persona (Instagram, WhatsApp…) | La tarjeta que ella decide compartir: frase, y cifras o racha solo si las activa; nunca nombre, peso ni perfil | Publicar | Según la red | No (no la enviamos nosotros) | Según la red |

@@ -487,6 +487,47 @@ Todo error respondido después de reclamar la clave (`402`, `429 daily_limit`, `
 not_entitled` tras releer RevenueCat, `502 entitlement_error` al releer, `502 ai_error`, `502 ambiguous`,
 `500 internal_error`) queda guardado y se repite igual con la misma clave.
 
+## `GET /v1/products/:code`
+
+Producto de marca por código de barras. **Pública** (sin sesión ni cabeceras de la app): solo lee datos
+públicos y no guarda nada. Necesita la base aparte `PRODUCTS` (ver `server/README.md`, «Productos de
+marca»); sin ella responde 503 y la app pregunta directamente a Open Food Facts.
+
+- `:code`: de 8 a 14 dígitos (EAN-8, UPC-E, UPC-A, EAN-13 o GTIN-14). Da igual cómo venga escrito: se
+  quitan los ceros a la izquierda y un UPC-E se lee también como su UPC-A (`src/lib/barcode.ts`).
+- Los códigos con dígito de control incorrecto y los de tienda, peso variable, cupón o caja (prefijos
+  02, 04, 05, 2, 98 y 99, y EAN-8 que empiezan por 0 o 2) responden 404 sin consultar la base, porque
+  el mismo número es otro producto en cada tienda.
+- Si el código está en las dos fuentes, gana la etiqueta del fabricante (USDA).
+
+Respuesta `200` (`Cache-Control: public, max-age=86400`):
+
+```json
+{
+  "product": {
+    "code": "049000028904",
+    "name": "Coca-Cola Fridge Pack Cans, 12 fl oz, 12 Pack",
+    "brand": "Coca-Cola",
+    "per100g": { "kcal": 39, "protein": 0, "carbs": 10.6, "fat": 0, "sugar": 10.6, "sodium": 13 },
+    "serving": { "label": "1 Can", "grams": 355 },
+    "source": "usda",
+    "ref": "2182832"
+  }
+}
+```
+
+- `code`: el mismo que se pidió. `per100g`: por 100 g (o 100 ml en bebidas, como la etiqueta); sodio en
+  mg. `fiber`, `sugar`, `sodium` y `brand` faltan si la fuente no los tiene. `serving` es `null` si la
+  etiqueta no da la porción en gramos o mililitros (`label` puede ser `null`).
+- `source`: `usda` (USDA Branded Foods, dominio público; `ref` = FDC id) u `off` (Open Food Facts,
+  ODbL; `ref` = código tal como lo publica Open Food Facts). La atribución está en `GET /data`.
+
+| Estado | `error` | Cuándo | La app |
+|---|---|---|---|
+| 400 | `invalid_barcode` | No son 8–14 dígitos | Pregunta a Open Food Facts |
+| 404 | `product_not_found` | No está, o es un código de tienda (`Cache-Control: public, max-age=3600`) | Pregunta a Open Food Facts |
+| 503 | `products_unavailable` | La base `PRODUCTS` no está configurada | Pregunta a Open Food Facts y no vuelve a intentarlo en 10 min |
+
 ## `POST /v1/webhooks/revenuecat`
 
 Webhook de RevenueCat (lo llama RevenueCat, no la app). Configuración: `server/README.md`.
@@ -620,3 +661,5 @@ vinculada»).
 - `GET /privacy` (español) y `GET /privacy?lang=en`: política de privacidad.
 - `GET /terms` y `GET /terms?lang=en`: términos de uso.
 - `GET /support` y `GET /support?lang=en`: soporte, con enlace a WhatsApp.
+- `GET /data` y `GET /data?lang=en`: fuentes y licencias de los datos de alimentos, y cómo se hizo la
+  copia de Open Food Facts (la licencia ODbL lo pide). La app la enlaza desde Ajustes.

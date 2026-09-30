@@ -23,6 +23,15 @@
       "database_id": "00000000-0000-0000-0000-000000000000",
       "migrations_dir": "migrations"
     }
+    // Productos de marca por código de barras (opcional, base aparte; ver server/README.md,
+    // «Productos de marca»). Mientras siga comentado, /v1/products responde 503 y la app pregunta
+    // directamente a Open Food Facts, como antes. Para activarlo, quita las // de este bloque:
+    // ,{
+    //   "binding": "PRODUCTS",
+    //   "database_name": "come-feliz-productos",
+    //   "database_id": "00000000-0000-0000-0000-000000000000",
+    //   "migrations_dir": "migrations-products"
+    // }
   ],
 
   // Variables públicas (no secretas). Los secretos se guardan con

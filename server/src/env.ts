@@ -1,6 +1,11 @@
 /** Bindings, variables and secrets available to the Worker. */
 export interface Env {
   DB: D1Database;
+  /**
+   * Optional: branded products by barcode (separate D1 database come-feliz-productos, see
+   * migrations-products/ and products/build.ts). Unset → GET /v1/products/:code answers 503.
+   */
+  PRODUCTS?: D1Database;
 
   // Variables (wrangler.jsonc → vars)
   CLAUDE_MODEL?: string;

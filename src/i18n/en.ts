@@ -206,6 +206,7 @@ export const en: Translation = {
     source: {
       local: 'Come Feliz database (approximate values)',
       generic: 'USDA FoodData Central',
+      brand: 'USDA FoodData Central (manufacturer label)',
       off: 'Open Food Facts',
       custom: 'Your food',
       recipe: 'Your recipe',
@@ -477,6 +478,7 @@ export const en: Translation = {
     privacy: 'Privacy policy',
     terms: 'Terms of use',
     support: 'Support',
+    foodData: 'Food data sources',
     adPrivacy: 'Ad privacy',
     version: 'Version {{version}}',
     shareError: 'The file couldn’t be shared.',

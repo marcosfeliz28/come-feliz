@@ -20,6 +20,8 @@ export const LEGAL_URLS = {
   privacy: (lang: string) => `${API_URL}/privacy${lang === 'en' ? '?lang=en' : ''}`,
   terms: (lang: string) => `${API_URL}/terms${lang === 'en' ? '?lang=en' : ''}`,
   support: (lang: string) => `${API_URL}/support${lang === 'en' ? '?lang=en' : ''}`,
+  /** Sources and licences of the food data (Open Food Facts asks for it). */
+  data: (lang: string) => `${API_URL}/data${lang === 'en' ? '?lang=en' : ''}`,
 };
 
 export const REVENUECAT = {

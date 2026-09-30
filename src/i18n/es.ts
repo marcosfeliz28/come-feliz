@@ -204,6 +204,7 @@ export const es = {
     source: {
       local: 'Base de datos Come Feliz (valores aproximados)',
       generic: 'USDA FoodData Central',
+      brand: 'USDA FoodData Central (etiqueta del fabricante)',
       off: 'Open Food Facts',
       custom: 'Tu alimento',
       recipe: 'Tu receta',
@@ -475,6 +476,7 @@ export const es = {
     privacy: 'Política de privacidad',
     terms: 'Términos de uso',
     support: 'Soporte',
+    foodData: 'Fuentes de los datos de alimentos',
     adPrivacy: 'Privacidad de anuncios',
     version: 'Versión {{version}}',
     shareError: 'No se pudo compartir el archivo.',

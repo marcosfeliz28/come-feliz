@@ -14,6 +14,8 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const MIGRATIONS_DIR = fileURLToPath(new URL("../../migrations/", import.meta.url));
+/** The separate products database (binding PRODUCTS). */
+export const PRODUCTS_MIGRATIONS_DIR = fileURLToPath(new URL("../../migrations-products/", import.meta.url));
 
 const tick = () => new Promise<void>((resolve) => setTimeout(resolve, Math.random() < 0.5 ? 0 : 1));
 
@@ -95,11 +97,12 @@ export class FakeD1 {
   /** Test hook: return an Error to fail the statement with this SQL at this phase (see the file comment). */
   fault: ((sql: string, phase: FaultPhase) => Error | null | undefined) | null = null;
 
-  constructor(opts: { upTo?: string } = {}) {
+  constructor(opts: { upTo?: string; migrationsDir?: string } = {}) {
     // `upTo`: apply migrations up to and including this file name only (to test later migrations).
-    for (const file of readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort()) {
+    const dir = opts.migrationsDir ?? MIGRATIONS_DIR;
+    for (const file of readdirSync(dir).filter((f) => f.endsWith(".sql")).sort()) {
       if (opts.upTo !== undefined && file > opts.upTo) break;
-      this.sqlite.exec(readFileSync(join(MIGRATIONS_DIR, file), "utf8"));
+      this.sqlite.exec(readFileSync(join(dir, file), "utf8"));
     }
   }
 

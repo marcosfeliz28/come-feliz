@@ -26,6 +26,7 @@ import { handleAccountDelete, handleAccountLink, handleAccountNonce, handleAccou
 import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCredits } from "./routes/credits";
+import { handleProduct } from "./routes/products";
 import { handleSession } from "./routes/session";
 import { handleRevenueCatWebhook } from "./routes/webhooks";
 
@@ -77,6 +78,7 @@ const router = new Router<Env>()
   .post("/v1/session", (req, env) => handleSession(req, env))
   .post("/v1/analyze-photo", (req, env) => handleAnalyzePhoto(req, env))
   .post("/v1/credits", (req, env) => handleCredits(req, env))
+  .get("/v1/products/:code", (_req, env, _ctx, params) => handleProduct(env, params.code ?? ""))
   .post("/v1/webhooks/revenuecat", (req, env) => handleRevenueCatWebhook(req, env))
   .post("/v1/account/nonce", (req, env) => handleAccountNonce(req, env))
   .post("/v1/account/link", (req, env) => handleAccountLink(req, env))
@@ -87,6 +89,7 @@ const router = new Router<Env>()
   .get("/privacy", legalPage("privacy"))
   .get("/terms", legalPage("terms"))
   .get("/support", legalPage("support"))
+  .get("/data", legalPage("data"))
   .get("/admin", (_req, env) => {
     const nonce = bytesToBase64Url(randomBytes(18));
     return html(renderAdminPage(env, nonce), 200, {

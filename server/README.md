@@ -388,6 +388,78 @@ o baja `CLAUDE_EFFORT` a `low`.
 
 ---
 
+## Productos de marca (opcional, todavía sin activar)
+
+Con esto, al escanear un código de barras la app pregunta primero a tu servidor, que tiene unos
+**2,1 millones de productos** de todo el mundo: 398.452 del USDA (etiqueta del fabricante, dominio
+público) y 1.696.125 de Open Food Facts (licencia ODbL). Si el producto no está, o si esto no está
+activado, la app pregunta directamente a Open Food Facts, como hasta ahora. **Mientras no hagas estos
+pasos no cambia nada.**
+
+Van en una base de datos **aparte** (`come-feliz-productos`): no se mezclan con los datos de los
+usuarios y se pueden borrar y volver a cargar enteros.
+
+**Costo (A VERIFICAR con los precios actuales de Cloudflare D1):** la base ocupa unos 270 MB y la carga
+escribe unos 2,1 millones de filas una sola vez. El plan gratis limita las filas escritas por día y el
+tamaño de cada base, así que probablemente necesites el plan **Workers Paid** (unos US$5 al mes).
+Cada escaneo lee 1 o 2 filas.
+
+1. Crea la base (una sola vez):
+
+   ```bash
+   npx wrangler d1 create come-feliz-productos
+   ```
+
+2. Abre `wrangler.jsonc`, busca el bloque comentado de `"PRODUCTS"`, quita las `//` del principio de
+   esas líneas y pon el `database_id` que te mostró el paso 1.
+3. Crea las tablas:
+
+   ```bash
+   npm run products:migrate:remote
+   ```
+
+4. Prepara los archivos con tu paquete de datos (la carpeta donde descomprimiste
+   `productos_marca_usda.csv.gz` y `openfoodfacts_mundial_parte1de4.csv.gz` … `parte4de4`). Tarda
+   un minuto y crea `productos-d1/` (unos 520 MB; no se sube a git):
+
+   ```bash
+   npm run products:build -- "C:\ruta\de\la\carpeta\del\paquete"
+   ```
+
+5. Sube los archivos de `productos-d1/sql/` uno por uno (son 6; responde `y` si te lo pregunta). Si
+   uno se corta, vuelve a ejecutar ese mismo archivo: no duplica nada.
+
+   ```bash
+   npx wrangler d1 execute come-feliz-productos --remote --file productos-d1/sql/001.sql
+   npx wrangler d1 execute come-feliz-productos --remote --file productos-d1/sql/002.sql
+   ```
+
+   …y así hasta el último.
+6. Comprueba que están todos (deben salir las mismas cifras que mostró el paso 4):
+
+   ```bash
+   npx wrangler d1 execute come-feliz-productos --remote --command "SELECT key, value FROM products_meta"
+   ```
+
+7. Publica el servidor: `npx wrangler deploy`.
+8. Prueba en el navegador: `https://TU-SERVIDOR/v1/products/049000028904` debe mostrar la lata de
+   Coca-Cola. Y `https://TU-SERVIDOR/data` muestra las fuentes y la licencia.
+
+**Licencia de Open Food Facts (ODbL):** la página `/data` (enlazada desde Ajustes → «Fuentes de los
+datos de alimentos») da la atribución y explica cómo se hizo nuestra copia. Si alguien la pide, hay que
+enviarle la base derivada: guarda `productos-d1/productos.db`. Antes de activarlo, que un abogado
+revise este punto (**A VERIFICAR**).
+
+**Actualizar la lista más adelante:** crea otra base (por ejemplo `come-feliz-productos-2`), haz los
+pasos 3 a 6 con ella (en el paso 3, con
+`npx wrangler d1 migrations apply come-feliz-productos-2 --remote`), cambia el `database_id` y el
+`database_name` en `wrangler.jsonc`, publica, y después borra la base vieja. Así la app nunca ve una
+lista a medio cargar.
+
+**Desactivarlo:** vuelve a poner las `//` en el bloque de `"PRODUCTS"` y publica.
+
+---
+
 ## Mantenimiento
 
 - **Ver errores en vivo**: `npx wrangler tail` (o en Cloudflare → Workers → come-feliz-server → Logs).
@@ -459,6 +531,8 @@ Las pruebas de `test/quota.test.ts`, `test/credits.test.ts`, `test/idempotency.t
 `test/helpers/d1.ts`) y un transporte falso para Claude y RevenueCat: no llaman a ninguna API externa.
 Las sesiones de prueba se firman con claves Ed25519 reales (Web Crypto de Node, como en Workers);
 `auth(id)` en `test/helpers/setup.ts` crea un token de sesión directamente para las demás pruebas.
+`test/products.test.ts` usa la base de productos con su esquema real (`migrations-products/`), y
+`test/products-build.test.ts`, el importador con archivos pequeños comprimidos como los del paquete.
 `test/oidc.test.ts` y `test/account.test.ts` usan claves RSA generadas en la prueba y un JWKS falso
 (`test/helpers/oidc.ts`): no llaman a Apple ni a Google.
 
@@ -483,6 +557,8 @@ Estructura:
 - `src/lib/` — tokens firmados, códigos, fechas (hora de RD), límites.
 - `src/pages/` — páginas públicas y el panel `/admin` (desactivado).
 - `migrations/` — esquema de la base de datos D1.
+- `src/routes/products.ts`, `src/lib/barcode.ts` — productos de marca por código de barras (opcional).
+  `migrations-products/` — esquema de su base aparte; `products/` — el importador del paquete de datos.
 
 Detalles que completan `docs/API.md`:
 

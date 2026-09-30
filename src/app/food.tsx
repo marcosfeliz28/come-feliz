@@ -120,7 +120,7 @@ export default function FoodScreen() {
         return;
       }
       // Network foods are cached so they can be logged again offline.
-      if (food.source === 'off' || food.source === 'ai') await cacheFood(food);
+      if (food.source === 'brand' || food.source === 'off' || food.source === 'ai') await cacheFood(food);
       if (entry) {
         await updateEntry(entry.id, buildEntry());
         touchData();
