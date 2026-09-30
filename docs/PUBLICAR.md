@@ -220,6 +220,13 @@ Coach aparecen; desvincular y ver que vuelve a los suyos.
 4. *Privacidad y mensajería*: crea el mensaje de **RGPD** (consentimiento) y el mensaje
    **explicativo de IDFA** para iOS. La app los muestra sola cuando hace falta.
 5. Cuando la app esté publicada, vuelve a AdMob y vincula cada app con su tienda.
+6. **iPhone, SKAdNetwork:** la app ya declara el identificador de Google (`cstr6suwn9.skadnetwork`,
+   en `app.config.ts` → `skAdNetworkItems`). AdMob publica además una lista de identificadores de
+   compradores externos (busca «SKAdNetwork» en la ayuda de AdMob para iOS); cópiala en esa misma
+   lista antes de publicar para que esos anuncios se atribuyan y paguen bien.
+7. **Google Play, ID de publicidad:** la app usa el ID de publicidad (permiso `AD_ID`, solo para
+   anuncios del plan gratis). En Play Console → *Contenido de la app* → *ID de publicidad*, responde
+   «Sí» y marca «Publicidad o marketing».
 
 Mientras no pongas tus IDs, la app de desarrollo muestra anuncios de prueba de Google y la versión
 publicada no muestra anuncios.

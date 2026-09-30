@@ -40,6 +40,18 @@ const config: ExpoConfig = {
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
     },
+    // App-level privacy manifest (App Store Connect rejects uploads that use "required reason" APIs
+    // without declaring them). These are the reasons declared by the linked libraries' own manifests
+    // (react-native, expo-file-system, expo-application, expo-constants, expo-localization,
+    // expo-notifications, expo-system-ui); re-check them when adding native libraries.
+    privacyManifests: {
+      NSPrivacyAccessedAPITypes: [
+        { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryUserDefaults', NSPrivacyAccessedAPITypeReasons: ['CA92.1'] },
+        { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryFileTimestamp', NSPrivacyAccessedAPITypeReasons: ['0A2A.1', '3B52.1', 'C617.1'] },
+        { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryDiskSpace', NSPrivacyAccessedAPITypeReasons: ['85F4.1', 'E174.1'] },
+        { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategorySystemBootTime', NSPrivacyAccessedAPITypeReasons: ['35F9.1'] },
+      ],
+    },
   },
   android: {
     package: IS_DEV ? `${BUNDLE_ID}.dev` : BUNDLE_ID,
@@ -50,6 +62,8 @@ const config: ExpoConfig = {
       monochromeImage: './assets/android-icon-monochrome.png',
     },
     predictiveBackGestureEnabled: false,
+    // "Display over other apps" comes from the native template (developer tools); the app never uses it.
+    blockedPermissions: ['android.permission.SYSTEM_ALERT_WINDOW'],
   },
   web: {
     favicon: './assets/favicon.png',
@@ -112,6 +126,9 @@ const config: ExpoConfig = {
       {
         androidAppId: ADMOB_ANDROID_APP_ID,
         iosAppId: ADMOB_IOS_APP_ID,
+        // Google's own SKAdNetwork id (iOS ad attribution). AdMob also publishes a list of third-party
+        // buyer ids: add them here from its "SKAdNetwork" page before publishing.
+        skAdNetworkItems: ['cstr6suwn9.skadnetwork'],
       },
     ],
     // Optional linking of purchases (src/lib/account.ts).

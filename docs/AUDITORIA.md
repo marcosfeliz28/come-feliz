@@ -101,7 +101,7 @@ falta) · **Mitigado** (el riesgo sigue, pero acotado) · **Descartado** (con ev
 
 | ID | Qué | Cómo se cierra |
 |---|---|---|
-| V1 | Compatibilidad exacta de versiones y módulos nativos | Compilar con EAS (`development` y `production`) para iOS y Android y abrir cada pantalla. Aquí solo se comprobó TypeScript, pruebas, lint y el empaquetado JavaScript. |
+| V1 | Compatibilidad exacta de versiones y módulos nativos | Compilar con EAS (`development` y `production`) para iOS y Android y abrir cada pantalla. Aquí se comprobó TypeScript, pruebas, lint, el empaquetado JavaScript y la generación de los proyectos nativos (prebuild), pero no la compilación. |
 | V2 | Sandbox/producción y devoluciones | Las compras de sandbox cuentan a propósito, porque Apple revisa con sandbox. Probar compra, devolución y restauración en TestFlight y en *Prueba de licencias* de Google. |
 | V3 | Privacidad declarada frente a tráfico real | Inspeccionar el tráfico con y sin consentimiento; revisar las condiciones de retención de Anthropic en su consola. |
 | V4 | Permisos, manifiestos, ATT y UMP nativos | Instalación limpia en cada sistema; aceptar, rechazar y cambiar las opciones. |
@@ -268,6 +268,23 @@ pero es un archivo manual, no una sincronización. Si se quiere un respaldo auto
    resumen y deja deshacer, como hoy.
 7. **A VERIFICAR:** módulo nativo compatible con SDK 57, verificación del alcance de Google y
    pruebas entre dos teléfonos.
+
+## Proyectos nativos generados (prebuild)
+
+`npx expo prebuild --platform all` en una copia aparte, con un ID de Google falso para que corra
+también el complemento de inicio de sesión. Así se revisa lo que ven Apple y Google sin compilar
+(compilar Android aquí no fue posible: la red del entorno bloquea `dl.google.com`, de donde sale el
+SDK de Android; iOS necesita una Mac o EAS).
+
+| Qué se revisó | Resultado |
+|---|---|
+| Complementos de configuración (cámara, fotos, notificaciones, ATT, AdMob, Apple, Google, SQLite, SecureStore, splash) | Todos corren sin errores en iOS y Android |
+| Módulos nativos enlazados | Los 13 módulos de React Native se enlazan en las dos plataformas, incluidos `react-native-view-shot` y `@react-native-community/slider` |
+| iPhone: permisos | Solo cámara, fotos y rastreo (ATT), con textos en español; sin micrófono. Cifrado exento declarado. Sign in with Apple en los derechos (entitlements); esquema de Google presente |
+| iPhone: manifiesto de privacidad | **Faltaba.** Se añadió en `app.config.ts` (`ios.privacyManifests`) con los motivos que declaran las propias bibliotecas: UserDefaults (CA92.1), fechas de archivos (0A2A.1, 3B52.1, C617.1), espacio en disco (85F4.1, E174.1) y hora de arranque (35F9.1). Los SDK de anuncios, RevenueCat y Google traen el suyo. Aceptación en App Store Connect **A VERIFICAR** al subir la primera versión |
+| iPhone: SKAdNetwork | **Faltaba.** Se añadió el identificador de Google; la lista de compradores externos de AdMob se copia antes de publicar (docs/PUBLICAR.md, paso 5) |
+| Android: permisos | Cámara, internet, vibración, `AD_ID` y almacenamiento solo hasta Android 12. Micrófono quitado. **«Mostrar sobre otras apps» (`SYSTEM_ALERT_WINDOW`) venía de la plantilla y se bloqueó** (`android.blockedPermissions`) |
+| Android: respaldos del sistema | Reglas de SecureStore presentes: la clave del dispositivo no viaja en el respaldo automático de Android |
 
 ## Comandos ejecutados (30 de septiembre de 2026)
 
