@@ -13,8 +13,8 @@
  *                          usually obtained with an official Apple offer code / Google promo code)
  *
  * Pools (one per purchase; `pool_key` = `<store>:<store_transaction_id>`, or `rc:<id>` when the
- * store transaction id is missing). Refunded purchases (non-null `refunded_at`) give no pool;
- * sandbox purchases count.
+ * store transaction id is missing; an entry with neither is skipped — no pool, no Coach days — and
+ * counted in `skipped`). Refunded purchases (non-null `refunded_at`) give no pool; sandbox purchases count.
  *   - "included": PLUS_INCLUDED_PHOTOS, keyed by the earliest comefeliz_plus / comefeliz_coach
  *     transaction, only while the plus or coach entitlement is active (one pool even if both are owned);
  *   - one PACK_PHOTOS pool per comefeliz_fotos_100 purchase;
@@ -59,6 +59,8 @@ export interface CreditPurchases {
   packs: Purchase[];
   /** comefeliz_coach_1m purchases. */
   coachMonths: Purchase[];
+  /** Non-refunded entries of those products left out because they have no transaction id nor RevenueCat id. */
+  skipped: number;
 }
 
 /** A credit pool as computed from RevenueCat (and cached). */
@@ -69,33 +71,43 @@ export interface PoolSpec {
   purchasedAt: number | null;
 }
 
-export const NO_PURCHASES: CreditPurchases = { included: [], packs: [], coachMonths: [] };
+export const NO_PURCHASES: CreditPurchases = { included: [], packs: [], coachMonths: [], skipped: 0 };
 
 function str(value: unknown): string | null {
   return typeof value === "string" && value.trim() !== "" ? value.trim() : typeof value === "number" ? String(value) : null;
 }
 
-/** Pool key for a purchase: `<store>:<store_transaction_id>`, else `rc:<id>`, else product + date. */
-export function purchaseKey(entry: Record<string, unknown>, product: string): string {
+/**
+ * Pool key for a purchase: `<store>:<store_transaction_id>`, else `rc:<id>` (RevenueCat's id of the
+ * purchase). Null when the entry has neither: product + purchase date is not proven unique, so such an
+ * entry gets no pool rather than a key that two purchases could share.
+ */
+export function purchaseKey(entry: Record<string, unknown>): string | null {
   const txn = str(entry.store_transaction_id);
   if (txn) return `${str(entry.store) ?? "store"}:${txn}`;
   const id = str(entry.id);
   if (id) return `rc:${id}`;
-  return `rc:${product}:${str(entry.purchase_date) ?? "unknown"}`;
+  return null;
 }
 
-function purchasesOf(nonSubscriptions: Record<string, unknown>, product: string): Purchase[] {
+function purchasesOf(nonSubscriptions: Record<string, unknown>, product: string): { purchases: Purchase[]; skipped: number } {
   const list = nonSubscriptions[product];
-  if (!Array.isArray(list)) return [];
-  const out: Purchase[] = [];
+  const purchases: Purchase[] = [];
+  let skipped = 0;
+  if (!Array.isArray(list)) return { purchases, skipped };
   for (const entry of list) {
     if (typeof entry !== "object" || entry === null) continue;
     const e = entry as Record<string, unknown>;
     if ((e.refunded_at ?? null) !== null) continue; // refunded: no pool, no Coach days
+    const key = purchaseKey(e);
+    if (key === null) {
+      skipped++;
+      continue;
+    }
     const ms = typeof e.purchase_date === "string" ? Date.parse(e.purchase_date) : Number.NaN;
-    out.push({ key: purchaseKey(e, product), product, purchasedAt: Number.isFinite(ms) ? ms : null });
+    purchases.push({ key, product, purchasedAt: Number.isFinite(ms) ? ms : null });
   }
-  return out;
+  return { purchases, skipped };
 }
 
 const byDate = (a: Purchase, b: Purchase) =>
@@ -104,12 +116,17 @@ const byDate = (a: Purchase, b: Purchase) =>
 /** Reads `subscriber.non_subscriptions` from a RevenueCat v1 subscriber response. */
 export function parseCreditPurchases(subscriber: Record<string, unknown> | null): CreditPurchases {
   const ns = subscriber?.non_subscriptions;
-  if (typeof ns !== "object" || ns === null || Array.isArray(ns)) return { included: [], packs: [], coachMonths: [] };
+  if (typeof ns !== "object" || ns === null || Array.isArray(ns)) return { ...NO_PURCHASES };
   const nonSubs = ns as Record<string, unknown>;
+  const plus = purchasesOf(nonSubs, PRODUCT_PLUS);
+  const coach = purchasesOf(nonSubs, PRODUCT_COACH);
+  const packs = purchasesOf(nonSubs, PRODUCT_PHOTO_PACK);
+  const months = purchasesOf(nonSubs, PRODUCT_COACH_MONTH);
   return {
-    included: [...purchasesOf(nonSubs, PRODUCT_PLUS), ...purchasesOf(nonSubs, PRODUCT_COACH)].sort(byDate),
-    packs: purchasesOf(nonSubs, PRODUCT_PHOTO_PACK).sort(byDate),
-    coachMonths: purchasesOf(nonSubs, PRODUCT_COACH_MONTH).sort(byDate),
+    included: [...plus.purchases, ...coach.purchases].sort(byDate),
+    packs: packs.purchases.sort(byDate),
+    coachMonths: months.purchases.sort(byDate),
+    skipped: plus.skipped + coach.skipped + packs.skipped + months.skipped,
   };
 }
 
@@ -205,10 +222,10 @@ export interface CreditBalance {
 
 const keysJson = (pools: readonly PoolSpec[]) => JSON.stringify(pools.map((p) => p.key));
 
-/** Stores pools that don't exist yet. Existing pools keep their `granted` and `used`. */
-export async function upsertPools(db: D1Database, pools: readonly PoolSpec[], now: number = Date.now()): Promise<void> {
-  if (pools.length === 0) return;
-  await db
+/** The statement that stores pools that don't exist yet (null when there are none), for use in a batch. */
+export function upsertPoolsStatement(db: D1Database, pools: readonly PoolSpec[], now: number): D1PreparedStatement | null {
+  if (pools.length === 0) return null;
+  return db
     .prepare(
       `INSERT INTO credit_pools (pool_key, product_id, granted, used, purchased_at, updated_at)
        SELECT json_extract(value, '$.key'), json_extract(value, '$.product'), json_extract(value, '$.granted'), 0,
@@ -216,38 +233,16 @@ export async function upsertPools(db: D1Database, pools: readonly PoolSpec[], no
        FROM json_each(?1) WHERE true
        ON CONFLICT(pool_key) DO NOTHING`,
     )
-    .bind(JSON.stringify(pools), now)
-    .run();
+    .bind(JSON.stringify(pools), now);
 }
 
-/**
- * Atomically uses one credit from the oldest of `pools` that has credit left (single statement).
- * Returns the pool key used, or null when none of the pools has credit left.
- */
-export async function reserveCredit(db: D1Database, pools: readonly PoolSpec[], now: number = Date.now()): Promise<string | null> {
-  if (pools.length === 0) return null;
-  const row = await db
-    .prepare(
-      `UPDATE credit_pools SET used = used + 1, updated_at = ?1
-       WHERE pool_key = (
-         SELECT pool_key FROM credit_pools
-         WHERE pool_key IN (SELECT value FROM json_each(?2)) AND used < granted
-         ORDER BY purchased_at, pool_key LIMIT 1
-       ) AND used < granted
-       RETURNING pool_key`,
-    )
-    .bind(now, keysJson(pools))
-    .first<{ pool_key: string }>();
-  return row ? row.pool_key : null;
+/** Stores pools that don't exist yet. Existing pools keep their `granted` and `used`. */
+export async function upsertPools(db: D1Database, pools: readonly PoolSpec[], now: number = Date.now()): Promise<void> {
+  await upsertPoolsStatement(db, pools, now)?.run();
 }
 
-/** Gives one credit back to the exact pool it was taken from (never below 0 used). */
-export async function releaseCredit(db: D1Database, poolKey: string, now: number = Date.now()): Promise<void> {
-  await db
-    .prepare("UPDATE credit_pools SET used = used - 1, updated_at = ?2 WHERE pool_key = ?1 AND used > 0")
-    .bind(poolKey, now)
-    .run();
-}
+// Credits are taken and given back only through the attempt ledger (lib/idempotency.ts: reserveUnits /
+// settleAttempt), so every change of `used` is recorded with the attempt that made it.
 
 /** Balance over the given pools (pools not stored yet count as unused). */
 export async function poolBalance(db: D1Database, pools: readonly PoolSpec[]): Promise<CreditBalance> {

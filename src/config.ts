@@ -59,11 +59,10 @@ export const ADMOB = {
 
 export const FEATURES = {
   /**
-   * In-app redemption of official store codes for Coach months (Plans screen and Coach tab).
-   * Temporarily off (review directive, phase 0). Codes redeemed directly in the App Store or
-   * Google Play still count. Set to true to show the redemption again.
+   * In-app redemption of official Apple offer codes / Google Play promo codes for Coach months
+   * (Plans screen and Coach tab). The app's own MF-XXXX codes stay off on the server.
    */
-  codeRedemption: false,
+  codeRedemption: true,
 };
 
 /** Days of history available on the free tier (today included). */

@@ -1,0 +1,20 @@
+{
+  "_comentario": "Sinónimos de alimentos. La clave es el nombre que usas en labels.json; la lista, otros nombres que la IA puede usar para lo mismo. Mayúsculas y acentos no importan. Evita sinónimos de una sola palabra muy general (como \"pollo\"), porque juntarían alimentos distintos.",
+  "moro de guandules": ["arroz con guandules", "moro de gandules", "moro", "rice with pigeon peas", "pigeon pea rice"],
+  "habichuelas guisadas": ["habichuelas rojas guisadas", "frijoles guisados", "frijoles rojos guisados", "stewed beans", "stewed red beans"],
+  "arroz blanco": ["white rice", "arroz blanco cocido"],
+  "mangu": ["pure de platano verde", "platano verde majado", "mashed plantains", "mashed green plantains"],
+  "tostones": ["patacones", "platano verde frito", "fried green plantains"],
+  "platano maduro frito": ["maduros fritos", "maduro frito", "fried sweet plantains", "fried ripe plantains"],
+  "salami frito": ["salami dominicano frito", "fried salami"],
+  "queso frito": ["queso de freir", "queso blanco frito", "fried cheese"],
+  "huevo frito": ["fried egg"],
+  "pollo guisado": ["pollo estofado", "stewed chicken"],
+  "chicharron de pollo": ["pollo frito en trozos", "fried chicken chunks", "fried chicken pieces"],
+  "yuca hervida": ["boiled cassava", "boiled yuca"],
+  "aguacate": ["avocado"],
+  "ensalada verde": ["ensalada de lechuga y tomate", "lechuga y tomate", "green salad"],
+  "locrio de pollo": ["arroz con pollo", "chicken and rice"],
+  "carne guisada": ["res guisada", "carne de res guisada", "beef stew", "stewed beef"],
+  "cebolla salteada": ["cebolla roja salteada", "sauteed onions"]
+}

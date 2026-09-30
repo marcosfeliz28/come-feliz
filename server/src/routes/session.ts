@@ -5,19 +5,24 @@
  * epoch ms; signature: base64url of 64 bytes, Ed25519 over the UTF-8 message
  * "come-feliz/session/v1\n<appUserId>\n<timestamp>"). Response: `{ token, expiresAt }`.
  *
+ * `appUserId` is the device's own id ("cf_" + base64url(SHA-256(publicKey))) or, for a device linked
+ * to an account (POST /v1/account/link), that account's app user id; the latter token carries `dev`.
+ *
  * Order (cheap checks first; D1 is written only after the signature verifies):
- *   TOKEN_SECRET → per-IP limit → body → shape (400) → id matches the key → timestamp within ±5 min
- *   → signature → timestamp strictly greater than the last accepted one (atomic) → token.
+ *   TOKEN_SECRET → per-IP limit → body → shape (400) → timestamp within ±5 min → signature
+ *   → id is the key's own id, or the key is registered in that id's account (else key_mismatch)
+ *   → timestamp strictly greater than the last accepted one for this key (atomic) → token.
  */
 import type { Env } from "../env";
 import { secret } from "../env";
 import { base64UrlToBytes, bytesToBase64Url } from "../lib/base64url";
 import { hourBucket } from "../lib/dates";
 import { clientIp, HttpError, isRecord, json, readJsonBody } from "../lib/http";
+import { isDeviceOfAccount, touchDevice } from "../lib/accounts";
 import {
   acceptTimestamp,
   APP_USER_ID_RE,
-  appUserIdFromPublicKey,
+  keyHashOf,
   lastAcceptedTimestamp,
   MAX_CLOCK_SKEW_MS,
   SESSION_TTL_MS,
@@ -62,18 +67,26 @@ export async function handleSession(request: Request, env: Env, deps: SessionDep
     throw new HttpError(400, "bad_request", "Datos de sesión no válidos.");
   }
   const ts = timestamp as number;
+  const keyHash = await keyHashOf(publicKey);
+  const ownId = `cf_${keyHash}`;
+  const linked = appUserId !== ownId;
 
-  if ((await appUserIdFromPublicKey(publicKey)) !== appUserId) throw invalid("key_mismatch");
   // serverTime lets a device with a wrong clock correct its offset and try again.
   if (Math.abs(now - ts) > MAX_CLOCK_SKEW_MS) throw invalid("timestamp", { serverTime: now });
   if (!(await verifyEd25519(publicKey, sessionMessage(appUserId, ts), signature))) throw invalid("signature");
+  // Another id: only if this key was registered in that account with a verified identity token.
+  if (linked && !(await isDeviceOfAccount(env.DB, appUserId, keyHash))) throw invalid("key_mismatch");
   // lastTimestamp lets a device whose clock went back (after an earlier session) sign a newer one.
   // Only the key holder gets here: the signature was already verified.
-  if (!(await acceptTimestamp(env.DB, appUserId, ts, now))) {
-    throw invalid("replay", { lastTimestamp: await lastAcceptedTimestamp(env.DB, appUserId) });
+  if (!(await acceptTimestamp(env.DB, ownId, ts, now))) {
+    throw invalid("replay", { lastTimestamp: await lastAcceptedTimestamp(env.DB, ownId) });
   }
+  if (linked) await touchDevice(env.DB, keyHash, now);
 
   const exp = now + SESSION_TTL_MS;
-  const token = await signSessionToken({ typ: "session", sub: appUserId, iat: now, exp }, tokenSecret);
+  const payload = linked
+    ? { typ: "session" as const, sub: appUserId, dev: keyHash, iat: now, exp }
+    : { typ: "session" as const, sub: appUserId, iat: now, exp };
+  const token = await signSessionToken(payload, tokenSecret);
   return json({ token, expiresAt: new Date(exp).toISOString() });
 }

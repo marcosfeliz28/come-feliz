@@ -9,6 +9,7 @@ import { formatNumber } from '../lib/format';
 import { calculateGoals } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { parseDecimal } from '../lib/units';
+import { GOAL_LIMITS } from '../lib/validate';
 import { useApp } from '../store/app';
 import { spacing } from '../theme';
 
@@ -36,12 +37,13 @@ export default function GoalsScreen() {
     const v = n(k);
     return !Number.isFinite(v) || v < min || v > max;
   };
+  const L = GOAL_LIMITS;
   const errors = {
-    kcal: invalid('kcal', 800, 8000),
-    protein: invalid('protein', 0, 500),
-    carbs: invalid('carbs', 0, 1000),
-    fat: invalid('fat', 0, 400),
-    water: invalid('water', 0.5, 8),
+    kcal: invalid('kcal', L.kcal.min, L.kcal.max),
+    protein: invalid('protein', L.protein.min, L.protein.max),
+    carbs: invalid('carbs', L.carbs.min, L.carbs.max),
+    fat: invalid('fat', L.fat.min, L.fat.max),
+    water: invalid('water', L.waterMl.min / 1000, L.waterMl.max / 1000),
   };
   const valid = !Object.values(errors).some(Boolean);
   const macroKcal = (n('protein') || 0) * 4 + (n('carbs') || 0) * 4 + (n('fat') || 0) * 9;

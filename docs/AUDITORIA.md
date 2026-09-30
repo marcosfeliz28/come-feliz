@@ -131,7 +131,9 @@ platos dominicanos) o subir el precio del paquete.
 ## Configuración fuera del código y orden de despliegue
 
 1. Crear el secreto `TOKEN_SECRET` y aplicar las migraciones en orden (`0002_hardening.sql`,
-   `0003_credits.sql`, `0004_credit_pools.sql`, `0005_sessions.sql`)
+   `0003_credits.sql`, `0004_credit_pools.sql`, `0005_sessions.sql`, `0006_attempts.sql`,
+   `0007_accounts.sql`). Antes de la 0006, comprobar que
+   `SELECT COUNT(*) FROM credit_pools WHERE pool_key LIKE 'rc:comefeliz_%'` da 0.
    con `npx wrangler d1 migrations apply come-feliz --remote`, **antes** de desplegar el Worker.
    La app y el servidor de esta versión van juntos: el servidor ya no acepta `X-App-User-Id` solo.
    Nunca borrar la tabla `credit_pools`: guarda cuántas fotos se gastaron de cada compra.
@@ -176,18 +178,44 @@ platos dominicanos) o subir el precio del paquete.
 | F2.2 · `withExclusiveTransactionAsync` y uso exclusivo de `txn` | **Corregido** | Todas las escrituras de varias sentencias pasan por `runInTransaction` (transacción exclusiva y el objeto `tx`): restauración, exportación, recetas, borrado de alimentos y recetas, entradas múltiples y ajustes múltiples. Las migraciones de la base ahora también son exclusivas y usan `tx`. En web, expo-sqlite no tiene transacciones exclusivas: ahí la cola de escrituras (`withWriteLock`) es la que impide que se mezclen. |
 | F2.3 · Borradores de recetas persistentes | **Corregido** | Ver D5. |
 
+## Documento maestro (segunda auditoría): fases 0 a 2
+
+Especificación completa en `CLAUDE.md` (raíz del repositorio), con las decisiones del dueño del 30 de
+septiembre. N5, N6 y N7 no se pueden evaluar todavía: están en el informe
+`Come_Feliz_Segunda_Auditoria_32089ac.docx`, que no se ha recibido.
+
+| ID | Estado antes | Estado final | Dónde | Cambio | Prueba |
+|---|---|---|---|---|---|
+| Fase 0 | Rutas propias con 503 genérico; canje oficial oculto | **Corregido** | `server/src/index.ts`, `src/config.ts` | 503 con el texto literal del dueño (`{"error":"El canje de códigos se encuentra temporalmente en mantenimiento","code":"maintenance"}`), también con variantes de ruta (mayúsculas, barras, codificación, HEAD, OPTIONS); `/admin` 404. El canje **oficial** vuelve a verse (decisión del dueño). | `server/test/legacy.test.ts`; recorrido web |
+| N1 | Confirmado: un crédito se perdía si fallaba la consulta de saldo tras reservar | **Corregido** | `server/src/routes/analyze.ts`, `lib/idempotency.ts` | Cada unidad reservada (intento, día, global, crédito y su grupo) se anota en la fila de la petición en el mismo lote de D1; la consulta de saldo es solo informativa. | `server/test/attempts.test.ts` |
+| N2 | Confirmado: una petición atascada se reprocesaba (posible doble cobro) y el resultado podía no guardarse | **Corregido** | idem | Máquina de estados con dueño (`attempt_id`): `pending → reserved → calling → done/failed/ambiguous`. Nunca se vuelve a llamar a la IA con la misma clave; una llamada perdida queda `ambiguous` y un cron cada 10 min devuelve crédito y foto del día. Sin resultado guardado no hay éxito. | idem (Worker viejo y nuevo a la vez, compensación fallida, `markDone` fallido, TTL) |
+| N3 | Confirmado: un error se reprocesaba con la misma clave | **Corregido** | idem; `src/app/photo.tsx` | El error final se guarda y se repite con la misma clave; la app reintenta con una clave nueva salvo sin respuesta (red) o en curso. | idem |
+| N4 / S1 | Titularidad por clave del teléfono, sin recuperación | **Corregido** (dispositivo: **A VERIFICAR**) | `server/src/routes/account.ts`, `lib/oidc.ts`, `src/lib/account.ts`, `src/components/AccountCard.tsx` | Inicio de sesión **opcional** con Apple o Google para recuperar compras y fotos en otro teléfono; un teléfono nuevo solo se une a una cuenta con un token verificado de esa cuenta. Borrar la cuenta desde la app. Google no permite atar el token a un nonce: se exige token reciente y de un solo uso. | `server/test/oidc.test.ts`, `account.test.ts`, `src/lib/__tests__/account.test.ts` |
+| Contrato de créditos | Clave de respaldo `producto:fecha` | **Corregido** | `server/src/lib/credits.ts` | Eliminada; una compra sin identificador no da créditos y se cuenta en un aviso sin IDs. Webhook de RevenueCat invalida la caché al instante (reembolsos, transferencias). | `server/test/credits.test.ts`, `webhook.test.ts` |
+| N8 / N9 | Validador propio sin Zod; `INSERT OR REPLACE`; caché sin validar | **Corregido** | `src/lib/validate.ts`, `src/lib/backup.ts`, `src/lib/files.ts` | Zod por tabla; claves duplicadas rechazadas; `INSERT` que falla ante conflicto; límite de 20 MB antes de leer; la caché de productos de internet ya no viaja (si un respaldo antiguo la trae, se avisa cuántos se omiten). | `backup.test.ts`, `backup.sqlite.test.ts` (SQLite real: ida y vuelta, fallo a mitad, deshacer, reabrir) |
+| D2 / D3 | Transacciones exclusivas ya existentes | **Mantenido** | `src/db/index.ts` | Se conserva la arquitectura; migraciones también exclusivas. | — |
+| N10 / N16 | Confirmado: perfiles válidos cuyas metas no pasaban la validación (no se podían restaurar) | **Corregido** | `src/lib/validate.ts`, `src/components/ProfileForm.tsx`, `src/app/goals.tsx` | Límites de metas únicos (`GOAL_LIMITS`); un perfil cuya meta calculada no cabe se rechaza explicando el motivo. | `backup.sqlite.test.ts` (perfiles extremos); recorrido web |
+| 18+ | Solo año de nacimiento | **Corregido** | `src/components/ProfileForm.tsx` | Casilla obligatoria «Tengo 18 años o más» en perfiles nuevos. | recorrido web |
+| N11 | ID de grupo de créditos en los registros | **Corregido** | `server/src/routes/analyze.ts`, `lib/revenuecat.ts` | Sin IDs de compra, de usuario ni de grupo en los registros generales; retención de tablas documentada en `server/README.md`. | revisión de código |
+| N12 | Ficha de privacidad | **Parcial** | `docs/TIENDAS.md`, `server/src/pages/legal.ts` | Actualizada para la cuenta vinculada. Mapa completo de datos por servicio y vinculación real: **fase 3**. | — |
+| N13 | Opus 5.5 fijo | **Preparado** (decisión tras la prueba) | `server/bench/`, `docs/BENCHMARK_IA.md`, `server/src/ai/analyze.ts` | Modelo, `CLAUDE_MAX_TOKENS` y `CLAUDE_TIMEOUT_MS` configurables. Prueba comparativa Opus 5.5 / Haiku 4.5 / Gemini con fotos y valores reales del dueño; comprueba al empezar que cada modelo existe y acepta imágenes. Los IDs y la API de Gemini son **A VERIFICAR** (documentación oficial bloqueada desde este entorno). | 86 pruebas en `server/test/bench/`; simulación sin costo |
+| N14 | Sin límite de tiempo en RevenueCat | **Corregido** | `server/src/lib/revenuecat.ts` | 8 s por llamada (`RC_TIMEOUT_MS`) con `AbortController`; 429/5xx/JSON inválido fallan sin gastar créditos; sin reintentos ilimitados. | `server/test/revenuecat-timeouts.test.ts` |
+| Compresión | 1024 px, JPEG 70 %, sin medir | **Corregido** | `src/lib/photoCompress.ts`, `src/app/photo.tsx` | JPEG 80 %, lado mayor ≤ 1024 px sin ampliar, objetivo ≤ 300 KB bajando calidad y luego tamaño; sin metadatos (EXIF/GPS); límite del servidor comprobado. Calidad con poca luz: **A VERIFICAR** en teléfono. | `photoCompress.test.ts` |
+| N5, N6, N7 | — | **A VERIFICAR** | — | Falta el informe de la segunda auditoría. | — |
+| N15 | Medianoche | Pendiente (fase 4) | — | — | — |
+
 ## Comandos ejecutados (30 de septiembre de 2026)
 
 | Dónde | Comando | Resultado |
 |---|---|---|
 | App | `npx tsc --noEmit` | Sin errores |
-| App | `npx jest` | 7 archivos, 78 pruebas: todas pasan |
+| App | `npx jest` | 10 archivos, 106 pruebas: todas pasan (incluye SQLite real con `node:sqlite`) |
 | App | `npx eslint src --max-warnings=0` | Sin errores ni avisos |
 | App | `npx expo export --platform all` | Web, iOS y Android empaquetan (solo JavaScript, no es una compilación nativa) |
 | App | `npx expo-doctor` | 19 de 21 comprobaciones pasan. Las 2 restantes no se pudieron ejecutar: la red de este entorno bloquea sus servidores. Repetir en tu computadora. |
 | App | Recorrido en navegador (Playwright), español e inglés | Onboarding, Planes, Coach y canje de código sin errores en consola. En la web no hay compras, así que la tarjeta de fotos y el contador no se vieron en pantalla. |
 | Servidor | `npx tsc --noEmit` | Sin errores |
-| Servidor | `npx vitest run` | 14 archivos, 187 pruebas: todas pasan (con SQLite real y Claude/RevenueCat simulados) |
+| Servidor | `npx vitest run` | 26 archivos, 472 pruebas: todas pasan (con SQLite real y Claude/RevenueCat/Apple/Google simulados) |
 | Servidor | Prueba de mutación | Con la reserva de créditos no atómica, la prueba de concurrencia falla (10 llamadas en vez de 3). Se restauró la versión atómica. |
 | Servidor | `wrangler deploy --dry-run` y `wrangler dev` local | Empaqueta. Con 3 créditos y 10 peticiones simultáneas: 3 × 200, 7 × 402 y 3 llamadas a Claude (falso). En el runtime real de Workers: migraciones 0001–0005, `POST /v1/session` con Ed25519 de Web Crypto, rechazo de firmas repetidas, 401 sin sesión y 503 en las rutas de canje. |
 

@@ -1,38 +1,122 @@
 /**
- * Idempotent analyze-photo requests (table `ai_requests`, one row per usage key + idempotency key).
+ * Durable, owner-checked state machine for POST /v1/analyze-photo (table `ai_requests`: one row per
+ * usage key + Idempotency-Key). Nothing about money lives only in the Worker's memory:
+ *   - every unit an attempt takes is recorded in its row in the same D1 batch (one transaction) that
+ *     takes it;
+ *   - every transition is a conditional UPDATE on the row's `attempt_id` (owner/generation token) and
+ *     `status`, so an old Worker can never complete, fail or release an attempt it no longer owns.
  *
- *   new row            → the caller does the work, then calls markDone / markFailed
- *   'done'             → replay the stored response (no quota, no AI call)
- *   'pending' < 3 min  → another request with the same key is running → 409 in_progress
- *   'failed' / stale   → taken over atomically (compare-and-swap) and processed again
+ *   claim ─▶ pending ─reserveUnits─▶ reserved ─markCalling─▶ calling ─completeAttempt─▶ done   (200, replayed)
+ *              │                        │                       │
+ *              └──────── failAttempt ───┴────── failAttempt ────┴──▶ failed                   (error, replayed)
+ *   Stale open row (a request with the same key, or the reconciliation cron) — abandonAttempt:
+ *     pending / reserved ─▶ failed, outcome "interrupted" (Claude was never called)          (502 ambiguous)
+ *     calling            ─▶ ambiguous (the call may have been billed; its outcome was lost)  (502 ambiguous)
+ *
+ * The same key again: done → the stored 200; failed / ambiguous → the stored error; pending / reserved /
+ * calling → 409 in_progress while fresh, then the stale rule above. Nothing ever runs twice for a key.
+ *
+ * Units (columns attempt_unit, daily_unit, global_unit, credit_unit, with `day` and `pool_key`):
+ *   0 none · -1 being taken (never visible outside its batch) · 1 held · 2 release owed · 3 released.
+ * The held units of a done attempt are spent. Ending an attempt without a result marks, in the same
+ * statement, what it owes back — daily unit and credit always, the global unit only when nothing
+ * billable happened, attempts never — and sets `release_pending`. `settleAttempt` then gives each owed
+ * unit back exactly once (guarded by the row, in one batch) to the day and pool recorded in the row; if
+ * it fails, `reconcileAttempts` (cron) retries it.
+ *
+ * Relies on D1 `batch()` running its statements in order as one transaction, serialized with every other
+ * query of the database (D1 documentation). No statement depends on `changes()`.
  */
+import type { Env } from "../env";
+import { claudeTimeoutMs, revenueCatTimeoutMs } from "../env";
+import { estimateCostMicroUsd } from "../ai/pricing";
+import { type PoolSpec, upsertPoolsStatement } from "./credits";
+import { errorBody } from "./http";
 
-export const IN_PROGRESS_TTL_MS = 3 * 60 * 1000;
 export const IDEMPOTENCY_KEY_RE = /^[A-Za-z0-9-]{8,64}$/;
+/** usage_key of the service-wide daily counter. */
+export const GLOBAL_USAGE_KEY = "global";
+/** Added to the RevenueCat budget and the Claude timeout before an open attempt counts as stale. */
+export const STALE_MARGIN_MS = 30_000;
 
-export type Claim =
-  | { kind: "new" }
-  | { kind: "replay"; response: Record<string, unknown> }
-  | { kind: "in_progress" };
-
-export interface TokenUsage {
-  inputTokens: number | null;
-  outputTokens: number | null;
+/** How long an open attempt (pending / reserved / calling) may go without a transition before it is stale. */
+export function staleAfterMs(env: Pick<Env, "CLAUDE_TIMEOUT_MS" | "RC_TIMEOUT_MS">): number {
+  return claudeTimeoutMs(env) + revenueCatTimeoutMs(env) + STALE_MARGIN_MS;
 }
 
+export type RequestStatus = "pending" | "reserved" | "calling" | "done" | "failed" | "ambiguous";
+const OPEN_SQL = "'pending', 'reserved', 'calling'";
+
+export function isOpen(status: string): boolean {
+  return status === "pending" || status === "reserved" || status === "calling";
+}
+
+/** One attempt: the row's key plus its owner token. */
+export interface Attempt {
+  usageKey: string;
+  idemKey: string;
+  attemptId: string;
+}
+
+/** Terminal error stored for replay: HTTP status and the JSON body (`{ error, message?, ...extra }`). */
+export interface StoredError {
+  status: number;
+  body: Record<string, unknown>;
+}
+
+export const AMBIGUOUS_MESSAGE =
+  "No pudimos confirmar el resultado de este análisis y no se descontó ningún crédito. Vuelve a intentarlo: se hará un análisis nuevo.";
+/** Answer for an attempt that ended without a stored outcome (stale). The client must use a NEW key. */
+export const AMBIGUOUS_ERROR: StoredError = { status: 502, body: errorBody("ambiguous", AMBIGUOUS_MESSAGE) };
+/** Rows written before migration 0006 have no stored error. */
+const LEGACY_FAILED_ERROR: StoredError = {
+  status: 502,
+  body: errorBody("ai_error", "No pudimos analizar la foto en este momento. Inténtalo de nuevo en unos minutos."),
+};
+
+export function newAttemptId(): string {
+  return crypto.randomUUID();
+}
+
+// Every statement below binds ?1 usage_key, ?2 idem_key, ?3 attempt_id first.
+const OWNER = "usage_key = ?1 AND idem_key = ?2 AND attempt_id = ?3";
+
+function own(stmt: D1PreparedStatement, attempt: Attempt, ...rest: unknown[]): D1PreparedStatement {
+  return stmt.bind(attempt.usageKey, attempt.idemKey, attempt.attemptId, ...rest);
+}
+
+function returned(result: D1Result | undefined): boolean {
+  return (result?.results?.length ?? 0) > 0;
+}
+
+function logEvent(event: string, extra: Record<string, unknown> = {}): void {
+  // Never ids or keys: only what happened.
+  console.error({ event, ...extra });
+}
+
+// ---------------------------------------------------------------------------------------------
+// Claim and replay
+
+export type Claim =
+  | { kind: "new"; attempt: Attempt }
+  | { kind: "replay"; response: Record<string, unknown> }
+  | { kind: "replay_error"; error: StoredError }
+  | { kind: "in_progress" };
+
 interface Row {
-  status: "pending" | "done" | "failed";
+  attempt_id: string;
+  status: RequestStatus;
   response: string | null;
+  error_status: number | null;
+  error_body: string | null;
   updated_at: number;
 }
 
-function parseStored(text: string | null): Record<string, unknown> | null {
+function parseObject(text: string | null): Record<string, unknown> | null {
   if (!text) return null;
   try {
     const value: unknown = JSON.parse(text);
-    return typeof value === "object" && value !== null && !Array.isArray(value)
-      ? (value as Record<string, unknown>)
-      : null;
+    return typeof value === "object" && value !== null && !Array.isArray(value) ? (value as Record<string, unknown>) : null;
   } catch {
     return null;
   }
@@ -40,103 +124,546 @@ function parseStored(text: string | null): Record<string, unknown> | null {
 
 async function readRow(db: D1Database, usageKey: string, idemKey: string): Promise<Row | null> {
   return db
-    .prepare("SELECT status, response, updated_at FROM ai_requests WHERE usage_key = ? AND idem_key = ?")
+    .prepare(
+      "SELECT attempt_id, status, response, error_status, error_body, updated_at FROM ai_requests WHERE usage_key = ? AND idem_key = ?",
+    )
     .bind(usageKey, idemKey)
     .first<Row>();
 }
 
+/** What a finished row answers (null while it is still open). */
+function finalClaim(row: Row): Claim | null {
+  if (row.status === "done") {
+    const response = parseObject(row.response);
+    return response ? { kind: "replay", response } : { kind: "replay_error", error: AMBIGUOUS_ERROR };
+  }
+  if (row.status === "failed" || row.status === "ambiguous") {
+    const body = parseObject(row.error_body);
+    return { kind: "replay_error", error: body && row.error_status ? { status: row.error_status, body } : LEGACY_FAILED_ERROR };
+  }
+  return null;
+}
+
+/**
+ * Claims (usage key, Idempotency-Key). A new key gets a `pending` row owned by a fresh attempt id;
+ * an existing one is answered from its row and is never processed again (a stale open row is ended
+ * first: see `abandonAttempt`).
+ */
 export async function claimRequest(
   db: D1Database,
   usageKey: string,
   idemKey: string,
-  now: number = Date.now(),
+  now: number,
+  opts: { day: string; staleMs: number },
 ): Promise<Claim> {
-  for (let attempt = 0; attempt < 3; attempt++) {
-    const inserted = await db
-      .prepare(
-        `INSERT INTO ai_requests (usage_key, idem_key, status, created_at, updated_at)
-         VALUES (?1, ?2, 'pending', ?3, ?3)
-         ON CONFLICT(usage_key, idem_key) DO NOTHING`,
-      )
-      .bind(usageKey, idemKey, now)
-      .run();
-    if ((inserted.meta.changes ?? 0) > 0) return { kind: "new" };
+  for (let tries = 0; tries < 3; tries++) {
+    const attempt: Attempt = { usageKey, idemKey, attemptId: newAttemptId() };
+    const inserted = await own(
+      db.prepare(
+        `INSERT INTO ai_requests (usage_key, idem_key, attempt_id, status, day, created_at, updated_at)
+         VALUES (?1, ?2, ?3, 'pending', ?4, ?5, ?5)
+         ON CONFLICT(usage_key, idem_key) DO NOTHING
+         RETURNING attempt_id`,
+      ),
+      attempt,
+      opts.day,
+      now,
+    ).first<{ attempt_id: string }>();
+    if (inserted) return { kind: "new", attempt };
 
     const row = await readRow(db, usageKey, idemKey);
-    if (!row) continue; // deleted in between (cron): try inserting again
+    if (!row) continue; // deleted in between: try inserting again
+    const final = finalClaim(row);
+    if (final) return final;
+    if (now - row.updated_at < opts.staleMs) return { kind: "in_progress" };
 
-    if (row.status === "done") {
-      const response = parseStored(row.response);
-      if (response) return { kind: "replay", response };
-    } else if (row.status === "pending" && now - row.updated_at < IN_PROGRESS_TTL_MS) {
-      return { kind: "in_progress" };
+    const stale: Attempt = { usageKey, idemKey, attemptId: row.attempt_id };
+    if (await abandonAttempt(db, stale, row.status, row.updated_at, now)) {
+      await settleQuietly(db, stale, now);
+      return { kind: "replay_error", error: AMBIGUOUS_ERROR };
     }
-
-    // failed, stale pending or unreadable result: take it over if nobody else did first.
-    const taken = await db
-      .prepare(
-        `UPDATE ai_requests SET status = 'pending', response = NULL, outcome = NULL, updated_at = ?3
-         WHERE usage_key = ?1 AND idem_key = ?2 AND status = ?4 AND updated_at = ?5`,
-      )
-      .bind(usageKey, idemKey, now, row.status, row.updated_at)
-      .run();
-    if ((taken.meta.changes ?? 0) > 0) return { kind: "new" };
+    // Someone else moved the row first: read it again.
   }
   return { kind: "in_progress" };
 }
 
-/** What is stored about one request for telemetry (never the photo). */
-export interface RequestRecord {
-  model: string | null;
-  usage: TokenUsage;
-  /** "ok", "ai_error:<detail>" or the error code of a request that never reached Claude. */
-  outcome: string;
+/** How the row of `attempt` answers now (after this Worker lost it). */
+export async function currentAnswer(db: D1Database, attempt: Attempt): Promise<Claim> {
+  const row = await readRow(db, attempt.usageKey, attempt.idemKey);
+  return (row && finalClaim(row)) ?? { kind: "in_progress" };
 }
 
-export async function markDone(
+// ---------------------------------------------------------------------------------------------
+// Reservations
+
+export interface ReservationPlan {
+  /** Attempts per user and day (`attempts:<usage key>`); never released. */
+  attemptsLimit: number;
+  /** Per-user daily cap (`<usage key>`). */
+  dailyLimit: number;
+  /** Service-wide daily cap (`global`); 0 = no cap. */
+  globalLimit: number;
+  /** The user's credit pools, or null when no credit is needed (legacy coach codes). */
+  pools: readonly PoolSpec[] | null;
+}
+
+export interface Reservation {
+  /** Row status after the batch: `reserved` when everything needed is held. */
+  status: RequestStatus;
+  attempt: boolean;
+  daily: boolean;
+  global: boolean;
+  credit: boolean;
+  poolKey: string | null;
+  /** The user's daily counter after the reservation. */
+  dailyCount: number;
+}
+
+/**
+ * Takes, in one batch (transaction), every unit of `plan` that the attempt does not hold yet, in this
+ * order: attempts → daily → global → credit (each only if the previous one is held), and moves the row
+ * to `reserved` when all are held. Each unit is written to the row in the same transaction as the
+ * counter it takes. Safe to run again (e.g. with refreshed pools): held units are never taken twice.
+ */
+export async function reserveUnits(
   db: D1Database,
-  usageKey: string,
-  idemKey: string,
-  response: Record<string, unknown>,
-  record: RequestRecord,
-  now: number = Date.now(),
-  /** Pool the credit came from (null for legacy coach codes). */
-  poolKey: string | null = null,
-): Promise<void> {
-  await db
+  attempt: Attempt,
+  plan: ReservationPlan,
+  now: number,
+): Promise<Reservation> {
+  const stmts: D1PreparedStatement[] = [];
+  // col/requires are fixed SQL fragments (never user input).
+  const counter = (col: string, counterKey: string, limit: number, requires: string) => [
+    own(
+      db.prepare(
+        `UPDATE ai_requests SET ${col} = -1, updated_at = ?6
+         WHERE ${OWNER} AND status = 'pending' AND ${col} = 0 AND ${requires}
+           AND COALESCE((SELECT count FROM usage WHERE usage_key = ?4 AND day = ai_requests.day), 0) < ?5`,
+      ),
+      attempt,
+      counterKey,
+      limit,
+      now,
+    ),
+    own(
+      db.prepare(
+        `INSERT INTO usage (usage_key, day, count)
+         SELECT ?4, day, 1 FROM ai_requests WHERE ${OWNER} AND ${col} = -1
+         ON CONFLICT(usage_key, day) DO UPDATE SET count = count + 1`,
+      ),
+      attempt,
+      counterKey,
+    ),
+    own(db.prepare(`UPDATE ai_requests SET ${col} = 1 WHERE ${OWNER} AND ${col} = -1`), attempt),
+  ];
+
+  stmts.push(...counter("attempt_unit", `attempts:${attempt.usageKey}`, plan.attemptsLimit, "1"));
+  stmts.push(...counter("daily_unit", attempt.usageKey, plan.dailyLimit, "attempt_unit = 1"));
+  const useGlobal = plan.globalLimit > 0;
+  if (useGlobal) stmts.push(...counter("global_unit", GLOBAL_USAGE_KEY, plan.globalLimit, "daily_unit = 1"));
+  const countersHeld = `attempt_unit = 1 AND daily_unit = 1${useGlobal ? " AND global_unit = 1" : ""}`;
+
+  if (plan.pools) {
+    const upsert = upsertPoolsStatement(db, plan.pools, now);
+    if (upsert) stmts.push(upsert);
+    // Oldest pool with credit left; the pool is written to the row before its counter moves.
+    const available = "FROM credit_pools WHERE pool_key IN (SELECT value FROM json_each(?4)) AND used < granted";
+    stmts.push(
+      own(
+        db.prepare(
+          `UPDATE ai_requests SET credit_unit = -1, updated_at = ?5,
+             pool_key = (SELECT pool_key ${available} ORDER BY purchased_at, pool_key LIMIT 1)
+           WHERE ${OWNER} AND status = 'pending' AND credit_unit = 0 AND ${countersHeld}
+             AND EXISTS (SELECT 1 ${available})`,
+        ),
+        attempt,
+        JSON.stringify(plan.pools.map((p) => p.key)),
+        now,
+      ),
+      own(
+        db.prepare(
+          `UPDATE credit_pools SET used = used + 1, updated_at = ?4
+           WHERE used < granted AND pool_key = (SELECT pool_key FROM ai_requests WHERE ${OWNER} AND credit_unit = -1)`,
+        ),
+        attempt,
+        now,
+      ),
+      own(db.prepare(`UPDATE ai_requests SET credit_unit = 1 WHERE ${OWNER} AND credit_unit = -1`), attempt),
+    );
+  }
+
+  stmts.push(
+    own(
+      db.prepare(
+        `UPDATE ai_requests SET status = 'reserved', updated_at = ?4
+         WHERE ${OWNER} AND status = 'pending' AND ${countersHeld}${plan.pools ? " AND credit_unit = 1" : ""}`,
+      ),
+      attempt,
+      now,
+    ),
+    own(
+      db.prepare(
+        `SELECT status, attempt_unit, daily_unit, global_unit, credit_unit, pool_key,
+           (SELECT count FROM usage WHERE usage_key = ai_requests.usage_key AND day = ai_requests.day) AS daily_count
+         FROM ai_requests WHERE ${OWNER}`,
+      ),
+      attempt,
+    ),
+  );
+
+  const results = await db.batch(stmts);
+  const row = results[results.length - 1]?.results?.[0] as
+    | {
+        status: RequestStatus;
+        attempt_unit: number;
+        daily_unit: number;
+        global_unit: number;
+        credit_unit: number;
+        pool_key: string | null;
+        daily_count: number | null;
+      }
+    | undefined;
+  if (!row) return { status: "failed", attempt: false, daily: false, global: false, credit: false, poolKey: null, dailyCount: 0 };
+  return {
+    status: row.status,
+    attempt: row.attempt_unit === 1,
+    daily: row.daily_unit === 1,
+    global: row.global_unit === 1,
+    credit: row.credit_unit === 1,
+    poolKey: row.credit_unit === 1 ? row.pool_key : null,
+    dailyCount: row.daily_count ?? 0,
+  };
+}
+
+// ---------------------------------------------------------------------------------------------
+// The external call
+
+/** What one Claude call produced, for `ai_calls` (never the photo, the prompt or any id). */
+export interface CallRecord {
+  model: string | null;
+  /** "ok", "ai_error:<detail>" or "internal_error". */
+  outcome: string;
+  stopReason: string | null;
+  inputTokens: number | null;
+  outputTokens: number | null;
+}
+
+/** Fills the call's telemetry row once (a row marked "lost" by the cron may still get the real numbers). */
+function finishCallStatement(db: D1Database, attemptId: string, call: CallRecord, now: number): D1PreparedStatement {
+  return db
     .prepare(
-      `UPDATE ai_requests SET status = 'done', response = ?3, model = ?4, input_tokens = ?5, output_tokens = ?6,
-         outcome = ?7, updated_at = ?8, pool_key = ?9
-       WHERE usage_key = ?1 AND idem_key = ?2`,
+      `UPDATE ai_calls SET model = COALESCE(?2, model), outcome = ?3, stop_reason = ?4, input_tokens = ?5,
+         output_tokens = ?6, cost_micro_usd = ?7, finished_at = ?8
+       WHERE attempt_id = ?1 AND (finished_at IS NULL OR outcome = 'lost')`,
     )
     .bind(
-      usageKey,
-      idemKey,
-      JSON.stringify(response),
-      record.model,
-      record.usage.inputTokens,
-      record.usage.outputTokens,
-      record.outcome,
+      attemptId,
+      call.model,
+      call.outcome,
+      call.stopReason,
+      call.inputTokens,
+      call.outputTokens,
+      estimateCostMicroUsd(call.model, call.inputTokens, call.outputTokens),
       now,
-      poolKey,
-    )
-    .run();
+    );
 }
 
-/** Failed requests keep no credit (it is always given back), so their pool_key is cleared. */
-export async function markFailed(
+/**
+ * reserved → calling, and opens the call's telemetry row, in one batch. Must succeed before Claude is
+ * called: false means this Worker no longer owns a `reserved` attempt and must not call.
+ */
+export async function markCalling(db: D1Database, attempt: Attempt, model: string, now: number): Promise<boolean> {
+  const [moved] = await db.batch([
+    own(
+      db.prepare(
+        `UPDATE ai_requests SET status = 'calling', call_started_at = ?4, updated_at = ?4
+         WHERE ${OWNER} AND status = 'reserved' RETURNING status`,
+      ),
+      attempt,
+      now,
+    ),
+    own(
+      db.prepare(
+        `INSERT INTO ai_calls (attempt_id, model, started_at)
+         SELECT ?3, ?4, ?5 WHERE EXISTS (SELECT 1 FROM ai_requests WHERE ${OWNER} AND status = 'calling')
+         ON CONFLICT(attempt_id) DO NOTHING`,
+      ),
+      attempt,
+      model,
+      now,
+    ),
+  ]);
+  return returned(moved);
+}
+
+/**
+ * calling → done with the result (the held credit and daily unit are now spent) and the call's
+ * telemetry, in one batch. False when this Worker no longer owns a `calling` attempt (it was ended as
+ * stale): the result must then not be delivered.
+ */
+export async function completeAttempt(
   db: D1Database,
-  usageKey: string,
-  idemKey: string,
-  record: RequestRecord,
-  now: number = Date.now(),
-): Promise<void> {
-  await db
+  attempt: Attempt,
+  response: Record<string, unknown>,
+  call: CallRecord,
+  now: number,
+): Promise<boolean> {
+  const [done] = await db.batch([
+    own(
+      db.prepare(
+        `UPDATE ai_requests SET status = 'done', response = ?4, outcome = 'ok', model = ?5, input_tokens = ?6,
+           output_tokens = ?7, updated_at = ?8
+         WHERE ${OWNER} AND status = 'calling' RETURNING status`,
+      ),
+      attempt,
+      JSON.stringify(response),
+      call.model,
+      call.inputTokens,
+      call.outputTokens,
+      now,
+    ),
+    finishCallStatement(db, attempt.attemptId, call, now),
+  ]);
+  if (returned(done)) return true;
+  // An earlier write may have committed without its answer arriving.
+  const row = await readRow(db, attempt.usageKey, attempt.idemKey);
+  return row?.attempt_id === attempt.attemptId && row.status === "done";
+}
+
+// ---------------------------------------------------------------------------------------------
+// Ending without a result, and compensation
+
+export interface AttemptFailure {
+  /** Stored and replayed for the same key. */
+  error: StoredError;
+  /** For ai_requests.outcome: the error code, or "ai_error:<detail>". */
+  outcome: string;
+  /** Give the global unit back too (only when nothing billable happened). */
+  releaseGlobal: boolean;
+  /** The Claude call, when one was made; without it the call never started. */
+  call?: CallRecord;
+}
+
+/**
+ * Owner-checked: any open status → failed, storing the error and marking what is owed (daily unit and
+ * credit always, global only with `releaseGlobal`) in the same statement. Returns false when this
+ * Worker does not own an open attempt any more.
+ */
+export async function failAttempt(db: D1Database, attempt: Attempt, failure: AttemptFailure, now: number): Promise<boolean> {
+  const stmts = [
+    own(
+      db.prepare(
+        `UPDATE ai_requests SET status = 'failed',
+           daily_unit = CASE daily_unit WHEN 1 THEN 2 ELSE daily_unit END,
+           credit_unit = CASE credit_unit WHEN 1 THEN 2 ELSE credit_unit END,
+           global_unit = CASE WHEN global_unit = 1 AND ?4 = 1 THEN 2 ELSE global_unit END,
+           release_pending = CASE WHEN daily_unit = 1 OR credit_unit = 1 OR (global_unit = 1 AND ?4 = 1) THEN 1
+                                  ELSE release_pending END,
+           error_status = ?5, error_body = ?6, outcome = ?7, model = COALESCE(?8, model),
+           input_tokens = ?9, output_tokens = ?10, updated_at = ?11
+         WHERE ${OWNER} AND status IN (${OPEN_SQL}) RETURNING status`,
+      ),
+      attempt,
+      failure.releaseGlobal ? 1 : 0,
+      failure.error.status,
+      JSON.stringify(failure.error.body),
+      failure.outcome,
+      failure.call?.model ?? null,
+      failure.call?.inputTokens ?? null,
+      failure.call?.outputTokens ?? null,
+      now,
+    ),
+    failure.call
+      ? finishCallStatement(db, attempt.attemptId, failure.call, now)
+      : // Claude was never called: drop the telemetry row markCalling may have opened.
+        db.prepare("DELETE FROM ai_calls WHERE attempt_id = ? AND finished_at IS NULL").bind(attempt.attemptId),
+  ];
+  const [moved] = await db.batch(stmts);
+  if (returned(moved)) return true;
+  const row = await readRow(db, attempt.usageKey, attempt.idemKey);
+  return row?.attempt_id === attempt.attemptId && row.status === "failed";
+}
+
+/**
+ * Ends a stale open attempt that nobody may finish any more (compare-and-swap on status and
+ * updated_at, so a transition by the owner in between wins). `calling` → ambiguous: the call may have
+ * been billed, so the global unit is kept; the credit and the daily unit are owed back because the
+ * user got nothing. `pending` / `reserved` → failed ("interrupted"): Claude was never called, so the
+ * global unit is owed back too. Both answer 502 ambiguous for the key.
+ */
+export async function abandonAttempt(
+  db: D1Database,
+  attempt: Attempt,
+  expectedStatus: RequestStatus,
+  expectedUpdatedAt: number,
+  now: number,
+): Promise<boolean> {
+  const [moved] = await db.batch([
+    own(
+      db.prepare(
+        `UPDATE ai_requests SET
+           status = CASE status WHEN 'calling' THEN 'ambiguous' ELSE 'failed' END,
+           outcome = CASE status WHEN 'calling' THEN 'ambiguous' ELSE 'interrupted' END,
+           daily_unit = CASE daily_unit WHEN 1 THEN 2 ELSE daily_unit END,
+           credit_unit = CASE credit_unit WHEN 1 THEN 2 ELSE credit_unit END,
+           global_unit = CASE WHEN global_unit = 1 AND status <> 'calling' THEN 2 ELSE global_unit END,
+           release_pending = CASE WHEN daily_unit = 1 OR credit_unit = 1 OR (global_unit = 1 AND status <> 'calling')
+                                  THEN 1 ELSE release_pending END,
+           error_status = ?6, error_body = ?7, updated_at = ?8
+         WHERE ${OWNER} AND status = ?4 AND updated_at = ?5 AND status IN (${OPEN_SQL})
+         RETURNING status`,
+      ),
+      attempt,
+      expectedStatus,
+      expectedUpdatedAt,
+      AMBIGUOUS_ERROR.status,
+      JSON.stringify(AMBIGUOUS_ERROR.body),
+      now,
+    ),
+    own(
+      db.prepare(
+        `UPDATE ai_calls SET outcome = 'lost', finished_at = ?4
+         WHERE attempt_id = ?3 AND finished_at IS NULL
+           AND EXISTS (SELECT 1 FROM ai_requests WHERE ${OWNER} AND status = 'ambiguous')`,
+      ),
+      attempt,
+      now,
+    ),
+  ]);
+  return returned(moved);
+}
+
+/**
+ * Gives back, exactly once, every unit the attempt owes (release_pending = 1): the daily unit to the
+ * user's counter of the row's day, the global unit to the global counter of that day, the credit to
+ * the row's pool_key. One batch: all or nothing. Returns true when this call did the release.
+ */
+export async function settleAttempt(db: D1Database, attempt: Attempt, now: number): Promise<boolean> {
+  const owed = (col: string, what: string) =>
+    `(SELECT ${what} FROM ai_requests WHERE ${OWNER} AND release_pending = 1 AND ${col} = 2)`;
+  const results = await db.batch([
+    own(
+      db.prepare(`UPDATE usage SET count = count - 1 WHERE usage_key = ?1 AND count > 0 AND day = ${owed("daily_unit", "day")}`),
+      attempt,
+    ),
+    own(
+      db.prepare(`UPDATE usage SET count = count - 1 WHERE usage_key = ?4 AND count > 0 AND day = ${owed("global_unit", "day")}`),
+      attempt,
+      GLOBAL_USAGE_KEY,
+    ),
+    own(
+      db.prepare(
+        `UPDATE credit_pools SET used = used - 1, updated_at = ?4
+         WHERE used > 0 AND pool_key = ${owed("credit_unit", "pool_key")}`,
+      ),
+      attempt,
+      now,
+    ),
+    own(
+      db.prepare(
+        `UPDATE ai_requests SET
+           daily_unit = CASE daily_unit WHEN 2 THEN 3 ELSE daily_unit END,
+           global_unit = CASE global_unit WHEN 2 THEN 3 ELSE global_unit END,
+           credit_unit = CASE credit_unit WHEN 2 THEN 3 ELSE credit_unit END,
+           release_pending = 0
+         WHERE ${OWNER} AND release_pending = 1 RETURNING release_pending`,
+      ),
+      attempt,
+    ),
+  ]);
+  return returned(results[3]);
+}
+
+/** settleAttempt, logging instead of throwing: the durable marker stays for the cron. */
+export async function settleQuietly(db: D1Database, attempt: Attempt, now: number): Promise<void> {
+  try {
+    await settleAttempt(db, attempt, now);
+  } catch {
+    logEvent("attempt_release_deferred");
+  }
+}
+
+/**
+ * failAttempt (retried once) then settleAttempt. Never throws.
+ *   "ended"      the error is stored and the compensation done (or left to the cron);
+ *   "not_open"   this Worker no longer owns an open attempt (someone else ended it);
+ *   "unrecorded" D1 did not take the write: the row stays open and the cron ends it when stale.
+ */
+export async function endAttempt(
+  db: D1Database,
+  attempt: Attempt,
+  failure: AttemptFailure,
+  now: number,
+): Promise<"ended" | "not_open" | "unrecorded"> {
+  let marked: boolean | null = null;
+  for (let tries = 0; tries < 2 && marked === null; tries++) {
+    try {
+      marked = await failAttempt(db, attempt, failure, now);
+    } catch {
+      // retry once
+    }
+  }
+  if (marked === null) {
+    logEvent("attempt_end_unrecorded");
+    return "unrecorded";
+  }
+  if (!marked) return "not_open";
+  await settleQuietly(db, attempt, now);
+  return "ended";
+}
+
+// ---------------------------------------------------------------------------------------------
+// Reconciliation (cron)
+
+export interface ReconcileResult {
+  /** Stale open attempts ended (failed "interrupted" or ambiguous). */
+  abandoned: number;
+  /** Owed compensations completed. */
+  settled: number;
+  /** Rows that failed again (retried on the next run). */
+  errors: number;
+}
+
+/**
+ * Ends stale open attempts and completes owed compensations. Idempotent: every step is guarded by the
+ * row, so running it twice (or concurrently with requests) never releases a unit twice.
+ */
+export async function reconcileAttempts(
+  db: D1Database,
+  now: number,
+  opts: { staleMs: number; limit?: number },
+): Promise<ReconcileResult> {
+  const limit = opts.limit ?? 200;
+  const result: ReconcileResult = { abandoned: 0, settled: 0, errors: 0 };
+
+  const stale = await db
     .prepare(
-      `UPDATE ai_requests SET status = 'failed', model = COALESCE(?3, model), input_tokens = ?4, output_tokens = ?5,
-         outcome = ?6, updated_at = ?7, pool_key = NULL
-       WHERE usage_key = ?1 AND idem_key = ?2`,
+      `SELECT usage_key, idem_key, attempt_id, status, updated_at FROM ai_requests
+       WHERE status IN (${OPEN_SQL}) AND updated_at < ?1 ORDER BY updated_at LIMIT ?2`,
     )
-    .bind(usageKey, idemKey, record.model, record.usage.inputTokens, record.usage.outputTokens, record.outcome, now)
-    .run();
+    .bind(now - opts.staleMs, limit)
+    .all<{ usage_key: string; idem_key: string; attempt_id: string; status: RequestStatus; updated_at: number }>();
+  for (const row of stale.results) {
+    const attempt = { usageKey: row.usage_key, idemKey: row.idem_key, attemptId: row.attempt_id };
+    try {
+      if (await abandonAttempt(db, attempt, row.status, row.updated_at, now)) result.abandoned++;
+    } catch {
+      result.errors++;
+    }
+  }
+
+  const owed = await db
+    .prepare("SELECT usage_key, idem_key, attempt_id FROM ai_requests WHERE release_pending = 1 ORDER BY updated_at LIMIT ?1")
+    .bind(limit)
+    .all<{ usage_key: string; idem_key: string; attempt_id: string }>();
+  for (const row of owed.results) {
+    try {
+      if (await settleAttempt(db, { usageKey: row.usage_key, idemKey: row.idem_key, attemptId: row.attempt_id }, now)) {
+        result.settled++;
+      }
+    } catch {
+      result.errors++;
+    }
+  }
+  return result;
 }

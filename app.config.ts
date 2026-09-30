@@ -16,6 +16,14 @@ const EAS_PROJECT_ID = '';
 const ADMOB_ANDROID_APP_ID = process.env.ADMOB_ANDROID_APP_ID ?? 'ca-app-pub-3940256099942544~3347511713';
 const ADMOB_IOS_APP_ID = process.env.ADMOB_IOS_APP_ID ?? 'ca-app-pub-3940256099942544~1458002511';
 
+// Google Sign-In on iOS needs the reversed iOS client id as a URL scheme
+// ("123-abc.apps.googleusercontent.com" → "com.googleusercontent.apps.123-abc"). Without the id, the
+// plugin is left out and the app hides «Continuar con Google» on iOS (src/lib/account.ts).
+const GOOGLE_IOS_CLIENT_ID = process.env.EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID ?? '';
+const GOOGLE_IOS_URL_SCHEME = GOOGLE_IOS_CLIENT_ID.endsWith('.apps.googleusercontent.com')
+  ? `com.googleusercontent.apps.${GOOGLE_IOS_CLIENT_ID.replace(/\.apps\.googleusercontent\.com$/, '')}`
+  : '';
+
 const config: ExpoConfig = {
   name: IS_DEV ? 'Come Feliz (Dev)' : 'Come Feliz',
   slug: 'come-feliz',
@@ -27,6 +35,8 @@ const config: ExpoConfig = {
   ios: {
     bundleIdentifier: IS_DEV ? `${BUNDLE_ID}.dev` : BUNDLE_ID,
     supportsTablet: false,
+    // Optional linking of purchases with Sign in with Apple (enable the capability for the App ID).
+    usesAppleSignIn: true,
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
     },
@@ -104,6 +114,11 @@ const config: ExpoConfig = {
         iosAppId: ADMOB_IOS_APP_ID,
       },
     ],
+    // Optional linking of purchases (src/lib/account.ts).
+    'expo-apple-authentication',
+    ...(GOOGLE_IOS_URL_SCHEME
+      ? [['@react-native-google-signin/google-signin', { iosUrlScheme: GOOGLE_IOS_URL_SCHEME }] as [string, unknown]]
+      : []),
   ],
   experiments: {
     typedRoutes: false,

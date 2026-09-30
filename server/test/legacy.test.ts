@@ -53,10 +53,7 @@ describe("COACH_CODES_ENABLED = false (default)", () => {
     const { env } = makeEnv();
     const res = await call(env, method, path, body);
     expect(res.status).toBe(503);
-    expect(res.json).toEqual({
-      error: "maintenance",
-      message: "El canje de códigos se encuentra temporalmente en mantenimiento",
-    });
+    expect(res.text).toBe('{"error":"El canje de códigos se encuentra temporalmente en mantenimiento","code":"maintenance"}');
   });
 
   it.each(ADMIN_ROUTES)("%s %s → 404 not_found", async (method, path, body) => {
@@ -118,6 +115,81 @@ describe("legacyCoachRoute", () => {
     for (const p of ["/admin", "/admin/", "/admin/api/codes", "//admin"]) expect(legacyCoachRoute(p)).toBe("admin");
     for (const p of ["/v1/redeem-code", "/v1/code-status/", "//v1//code-status"]) expect(legacyCoachRoute(p)).toBe("codes");
     for (const p of ["/", "/administrator", "/v1/credits", "/v1/analyze-photo", "/v1/session", "/v1/redeem-code/x", "/support"]) {
+      expect(legacyCoachRoute(p)).toBeNull();
+    }
+  });
+});
+
+describe("normalized path variants cannot bypass COACH_CODES_ENABLED = false", () => {
+  const MAINTENANCE = '{"error":"El canje de códigos se encuentra temporalmente en mantenimiento","code":"maintenance"}';
+
+  async function raw(env: Env, method: string, path: string, headers: Record<string, string> = {}) {
+    const request = new Request(`https://worker.test${path}`, {
+      method,
+      headers,
+      ...(method === "POST" ? { body: JSON.stringify({ code: "MF-2222-2222", deviceId: "11111111-2222-3333-4444-555555555555", token: "x.y" }) } : {}),
+    });
+    const res = await worker.fetch(request as Parameters<typeof worker.fetch>[0], env, ctx);
+    return { status: res.status, text: await res.text() };
+  }
+
+  const CODE_VARIANTS = [
+    "/v1/redeem-code/",
+    "//v1//redeem-code",
+    "/v1/redeem-code//",
+    "/V1/REDEEM-CODE",
+    "/v1/Redeem-Code",
+    "/v1/redeem%2Dcode",
+    "/v1/redeem%2dcode",
+    "/%76%31/code-status",
+    "/v1/code%2Dstatus/",
+    "/v1/redeem-code%2F",
+    "/v1/./redeem-code",
+    "/v1/x/../code-status",
+    "/v1/redeem-code?x=1",
+  ];
+  const ADMIN_VARIANTS = ["/ADMIN", "/Admin/api/codes", "/%61dmin", "//admin//api//codes", "/admin/", "/admin%2Fapi/codes", "/x/../admin"];
+
+  it.each(CODE_VARIANTS.flatMap((p) => ["GET", "POST", "HEAD", "OPTIONS", "PUT"].map((m) => [m, p] as const)))(
+    "%s %s → 503 maintenance",
+    async (method, path) => {
+      const { d1, env } = makeEnv();
+      const res = await raw(env, method, path);
+      expect(res.status).toBe(503);
+      if (method !== "HEAD") expect(res.text).toBe(MAINTENANCE);
+      expect(d1.statements).toBe(0); // never touches D1 (no balances, no counters)
+    },
+  );
+
+  it.each(ADMIN_VARIANTS.flatMap((p) => ["GET", "POST", "HEAD", "OPTIONS"].map((m) => [m, p] as const)))(
+    "%s %s → 404",
+    async (method, path) => {
+      const { d1, env } = makeEnv();
+      const res = await raw(env, method, path, { Authorization: "Bearer admin-pass-for-tests" });
+      expect(res.status).toBe(404);
+      expect(d1.statements).toBe(0);
+    },
+  );
+
+  it("never calls RevenueCat nor changes balances, even with a session, a coach token and credits", async () => {
+    const { d1, env } = makeEnv();
+    const token = await addCoach(d1);
+    const who = await auth("user-1");
+    d1.execSql("INSERT INTO credit_pools (pool_key, product_id, granted, used, purchased_at, updated_at) VALUES ('p', 'comefeliz_plus', 150, 3, 0, 0)");
+    const before = d1.statements;
+    const spy = vi.spyOn(globalThis, "fetch");
+    for (const path of ["/v1/redeem-code", "/v1/code-status", "/V1/Redeem-Code/"]) {
+      const res = await raw(env, "POST", path, { ...who, "X-Coach-Token": token, "Content-Type": "application/json" });
+      expect(res.status).toBe(503);
+    }
+    expect(spy).not.toHaveBeenCalled();
+    expect(d1.statements).toBe(before);
+    expect(d1.query("SELECT used FROM credit_pools")).toEqual([{ used: 3 }]);
+    expect(d1.query("SELECT COUNT(*) AS n FROM usage")).toEqual([{ n: 0 }]);
+  });
+
+  it("does not catch other routes", () => {
+    for (const p of ["/v1/redeem-codes", "/v1/credits", "/v1/webhooks/revenuecat", "/administrator", "/v2/redeem-code", "/v1/redeem-code/extra"]) {
       expect(legacyCoachRoute(p)).toBeNull();
     }
   });

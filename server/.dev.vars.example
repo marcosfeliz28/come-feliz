@@ -11,8 +11,23 @@ REVENUECAT_SECRET_KEY=sk_...
 # Cadena larga y aleatoria. Genérala con: openssl rand -hex 32
 TOKEN_SECRET=cambia-esto-por-una-cadena-larga-y-aleatoria
 
+# Webhook de RevenueCat (POST /v1/webhooks/revenuecat). En RevenueCat, el valor de la cabecera
+# Authorization debe ser exactamente: Bearer <este valor>. Genéralo con: openssl rand -hex 32
+REVENUECAT_WEBHOOK_SECRET=cambia-esto-por-otra-cadena-larga-y-aleatoria
+
 # Solo para los códigos antiguos MF-XXXX y el panel /admin (COACH_CODES_ENABLED="true").
 ADMIN_PASSWORD=cambia-esto-por-otra-cadena-larga-y-aleatoria
+
+# Vincular compras con Apple / Google: las variables públicas APPLE_BUNDLE_ID y GOOGLE_CLIENT_IDS
+# están en wrangler.jsonc; aquí puedes sobrescribirlas para desarrollo (separa varios valores con comas).
+# APPLE_BUNDLE_ID=com.marcosfeliz.comefeliz,com.marcosfeliz.comefeliz.dev
+# GOOGLE_CLIENT_IDS=1234-web.apps.googleusercontent.com,1234-ios.apps.googleusercontent.com
+
+# Opcional: revocar el token de «Iniciar sesión con Apple» al eliminar una cuenta vinculada.
+# Apple Developer → Keys → clave con «Sign in with Apple». Sin las tres, no se revoca (se borra igual).
+# APPLE_TEAM_ID=ABCDE12345
+# APPLE_SIGNIN_KEY_ID=KEY1234567
+# APPLE_SIGNIN_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----"
 
 # SOLO PARA PRUEBAS LOCALES: envía las llamadas a Claude a un servidor falso en tu computadora.
 # El servidor lo ignora si no apunta a localhost / 127.0.0.1. Nunca lo configures en producción.

@@ -22,6 +22,11 @@ export interface SessionPayload {
   typ: "session";
   /** App user id ("cf_…"). */
   sub: string;
+  /**
+   * Only in sessions for a linked account (sub ≠ the device's own id): base64url(SHA-256(device public
+   * key)). Without it the device is the one whose own id is `sub`.
+   */
+  dev?: string;
   /** Issued at / expiry, epoch milliseconds. */
   iat: number;
   exp: number;
@@ -100,7 +105,8 @@ export async function verifyToken(
 }
 
 export async function signSessionToken(payload: SessionPayload, secret: string): Promise<string> {
-  return sign("session", { typ: "session", sub: payload.sub, iat: payload.iat, exp: payload.exp }, secret);
+  const { sub, dev, iat, exp } = payload;
+  return sign("session", dev === undefined ? { typ: "session", sub, iat, exp } : { typ: "session", sub, dev, iat, exp }, secret);
 }
 
 function parseSessionPayload(value: unknown): SessionPayload | null {
@@ -110,7 +116,10 @@ function parseSessionPayload(value: unknown): SessionPayload | null {
   if (typeof v.sub !== "string" || v.sub.length === 0 || v.sub.length > 256) return null;
   if (typeof v.iat !== "number" || !Number.isFinite(v.iat)) return null;
   if (typeof v.exp !== "number" || !Number.isFinite(v.exp)) return null;
-  return { typ: "session", sub: v.sub, iat: v.iat, exp: v.exp };
+  if (v.dev !== undefined && (typeof v.dev !== "string" || !/^[A-Za-z0-9_-]{43}$/.test(v.dev))) return null;
+  const payload: SessionPayload = { typ: "session", sub: v.sub, iat: v.iat, exp: v.exp };
+  if (typeof v.dev === "string") payload.dev = v.dev;
+  return payload;
 }
 
 /** Verifies a session token: signature (session domain), typ "session", shape and expiry. */

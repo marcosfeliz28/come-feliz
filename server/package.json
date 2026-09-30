@@ -8,6 +8,7 @@
     "deploy": "wrangler deploy",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
+    "bench": "node --experimental-transform-types --disable-warning=ExperimentalWarning --import ./bench/ts-hooks.mjs bench/cli.ts",
     "db:migrate:local": "wrangler d1 migrations apply come-feliz --local",
     "db:migrate:remote": "wrangler d1 migrations apply come-feliz --remote"
   },

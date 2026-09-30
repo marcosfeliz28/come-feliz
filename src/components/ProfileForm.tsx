@@ -1,13 +1,14 @@
+import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import type { ActivityLevel, GoalType, Profile, Sex, UnitSystem } from '../lib/types';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
-import { MIN_AGE } from '../lib/validate';
-import { spacing } from '../theme';
+import { calculatedGoalsProblem, MIN_AGE } from '../lib/validate';
+import { font, spacing, useColors } from '../theme';
 import { Field, OptionCard, Segmented, Small, type IconName } from './ui';
 
 export const ACTIVITIES: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
@@ -59,6 +60,8 @@ export type ProfileFormState = ReturnType<typeof useProfileForm>;
 export function useProfileForm(initial?: Profile | null) {
   const [values, setValues] = useState<Values>(() => initialValues(initial));
   const [showErrors, setShowErrors] = useState(false);
+  // The birth year alone can't tell 17 from 18, so new profiles also confirm it explicitly.
+  const [adultConfirmed, setAdultConfirmed] = useState(!!initial);
   const set = <K extends keyof Values>(key: K, value: Values[K]) => setValues((v) => ({ ...v, [key]: value }));
 
   const year = new Date().getFullYear();
@@ -73,9 +76,10 @@ export function useProfileForm(initial?: Profile | null) {
     birthYear: Number.isInteger(birthYear) && birthYear >= year - 100 && birthYear <= year - MIN_AGE ? null : 'birthYear',
     height: Number.isFinite(heightCm) && heightCm >= 100 && heightCm <= 250 ? null : 'height',
     weight: Number.isFinite(weightKg) && weightKg >= 30 && weightKg <= 300 ? null : 'weight',
+    adult: adultConfirmed ? null : 'adult',
   };
 
-  const aboutValid = !errors.birthYear && !errors.height && !errors.weight;
+  const aboutValid = !errors.birthYear && !errors.height && !errors.weight && !errors.adult;
 
   const toProfile = (): Profile | null => {
     if (!aboutValid) return null;
@@ -92,7 +96,22 @@ export function useProfileForm(initial?: Profile | null) {
     };
   };
 
-  return { values, set, errors, aboutValid, showErrors, setShowErrors, toProfile };
+  // Goals calculated from this profile must fit the app's limits, or they couldn't be restored later.
+  const candidate = toProfile();
+  const goalsProblem = candidate ? calculatedGoalsProblem(candidate) : null;
+
+  return {
+    values,
+    set,
+    errors,
+    aboutValid,
+    showErrors,
+    setShowErrors,
+    toProfile,
+    goalsProblem,
+    adultConfirmed,
+    setAdultConfirmed,
+  };
 }
 
 export function AboutYouFields({ form }: { form: ProfileFormState }) {
@@ -148,6 +167,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         placeholder="1990"
         error={showErrors && errors.birthYear ? t('profile.ageError', { age: MIN_AGE }) : null}
       />
+      <AdultConfirmation form={form} />
       <View style={{ gap: spacing.xs }}>
         <Small>{t('profile.units')}</Small>
         <Segmented<UnitSystem>
@@ -202,6 +222,44 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         error={err(errors.weight)}
       />
     </View>
+  );
+}
+
+function AdultConfirmation({ form }: { form: ProfileFormState }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const checked = form.adultConfirmed;
+  const error = form.showErrors && !checked;
+  return (
+    <View style={{ gap: spacing.xs }}>
+      <Pressable
+        onPress={() => form.setAdultConfirmed(!checked)}
+        accessibilityRole="checkbox"
+        accessibilityState={{ checked }}
+        accessibilityLabel={t('profile.adultConfirm', { age: MIN_AGE })}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingVertical: spacing.xs }}
+      >
+        <Ionicons name={checked ? 'checkbox' : 'square-outline'} size={24} color={error ? c.danger : c.primary} />
+        <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{t('profile.adultConfirm', { age: MIN_AGE })}</Text>
+      </Pressable>
+      {error && (
+        <Text style={{ color: c.danger, fontSize: font.small }} accessibilityLiveRegion="polite">
+          {t('profile.adultRequired', { age: MIN_AGE })}
+        </Text>
+      )}
+    </View>
+  );
+}
+
+/** Explains, instead of saving, when the goals calculated from the profile fall outside the app's limits. */
+export function GoalsProblemNote({ form }: { form: ProfileFormState }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  if (!form.goalsProblem) return null;
+  return (
+    <Text style={{ color: c.danger, fontSize: font.body }} accessibilityLiveRegion="polite">
+      {t('profile.goalsOutOfRange')}
+    </Text>
   );
 }
 

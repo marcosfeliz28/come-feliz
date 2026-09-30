@@ -2,13 +2,15 @@
 
 Contrato entre la app (`src/lib/api.ts`) y el Worker (`server/`). Todas las respuestas son JSON
 (`Content-Type: application/json`) salvo las páginas HTML. Los errores siempre tienen la forma
-`{ "error": "<codigo>", "message": "<texto opcional>", ...campos extra }`.
+`{ "error": "<codigo>", "message": "<texto opcional>", ...campos extra }` (única excepción: el `503` de
+mantenimiento de los códigos antiguos, ver al final).
 
 La app envía siempre la cabecera `X-App-Version: <versión>` (informativa).
 
 ## Identidad del dispositivo y sesiones
 
-No hay cuentas de usuario. La identidad es una **clave Ed25519 del dispositivo**:
+No hace falta ninguna cuenta. La identidad es una **clave Ed25519 del dispositivo** (y, solo si el usuario
+lo decide, una cuenta vinculada con Apple o Google: ver «Cuenta vinculada (opcional)»):
 
 - Al usarla por primera vez, la app genera una semilla aleatoria de 32 bytes (`expo-crypto`) y la guarda
   en el almacenamiento seguro del teléfono (`expo-secure-store`, clave `cf_identity_seed_v1`,
@@ -23,7 +25,9 @@ No hay cuentas de usuario. La identidad es una **clave Ed25519 del dispositivo**
   a esas rutas.
 - Si el usuario borra la app en Android (o cambia de teléfono), se crea una clave nueva: con «Restaurar
   compras» RevenueCat pasa las compras al nuevo id y, como los créditos van por compra, conserva los
-  que le quedaban.
+  que le quedaban. Si vinculó sus compras con Apple o Google, en el teléfono nuevo basta con volver a
+  vincular: la clave nueva queda registrada en su cuenta y el teléfono pasa a usar el app user id de la
+  cuenta (compras, créditos y meses de Coach).
 
 ## Productos, niveles y créditos
 
@@ -51,7 +55,10 @@ Cálculo (fuente: RevenueCat REST v1 `GET /subscribers/{app_user_id}`):
 - **Nivel efectivo** = el mayor entre el nivel por entitlements y `coach` si `hasta` > ahora.
 - **Créditos por compra ("bolsas")**, no por usuario. Cada bolsa se identifica por la compra:
   `pool_key = "<store>:<store_transaction_id>"` de la entrada de `subscriber.non_subscriptions`
-  (si falta `store_transaction_id`: `"rc:<id>"`). Bolsas actuales del usuario:
+  (si falta `store_transaction_id`: `"rc:<id>"`, el id de RevenueCat de esa compra). Una entrada sin
+  ninguno de los dos **no crea bolsa ni da días de Coach** (producto + fecha no es un identificador
+  único probado): se omite y se cuenta en el registro `revenuecat_purchases_skipped` (sin ids).
+  Bolsas actuales del usuario:
   - una bolsa "incluida" de `PLUS_INCLUDED_PHOTOS`, identificada por la compra más antigua de
     `comefeliz_plus` / `comefeliz_coach`, solo mientras el entitlement `plus` o `coach` esté activo
     (una sola aunque tenga los dos productos; si el entitlement está activo sin compra listada, p. ej.
@@ -80,6 +87,11 @@ más allá del fin de ese acceso (vencimiento del entitlement o fin de los meses
 
 Prueba de posesión de la clave del dispositivo. Devuelve un token de sesión de 1 hora.
 
+`appUserId` es el id propio del dispositivo (`"cf_" + base64url(SHA-256(publicKey))`) o, si el
+dispositivo está vinculado a una cuenta (`POST /v1/account/link`), el `appUserId` de esa cuenta: se
+acepta solo si `SHA-256(publicKey)` está registrado en la cuenta cuyo id de compras es ese `appUserId`
+(tabla `account_devices`).
+
 Cuerpo:
 
 ```json
@@ -94,9 +106,11 @@ Cuerpo:
 - `signature` = Ed25519 sobre el mensaje UTF-8 exacto
   `"come-feliz/session/v1\n" + appUserId + "\n" + timestamp` (`timestamp` en decimal, milisegundos desde epoch).
 - Comprobaciones, en este orden: `TOKEN_SECRET` configurado → límite por IP (30 por hora) → cuerpo
-  (máx. 2 KiB) → formato → `appUserId` = `"cf_" + base64url(SHA-256(publicKey))` → `|ahora − timestamp| ≤ 5 min`
-  → firma → **anti-replay**: `timestamp` estrictamente mayor que el último aceptado para ese `appUserId`
-  (tabla `session_timestamps`, una sola sentencia atómica; solo se escribe si la firma es válida).
+  (máx. 2 KiB) → formato → `|ahora − timestamp| ≤ 5 min` → firma → `appUserId` = `"cf_" + base64url(SHA-256(publicKey))`
+  **o** la clave está registrada en la cuenta de ese `appUserId` → **anti-replay**: `timestamp`
+  estrictamente mayor que el último aceptado **para esa clave** (tabla `session_timestamps`, fila con el
+  id propio del dispositivo aunque firme para una cuenta vinculada; una sola sentencia atómica; solo se
+  escribe si la firma es válida).
 - `publicKey` y `signature` deben ser base64url canónico (sin `=`, sin bits sobrantes distintos de cero).
 
 Respuesta `200`:
@@ -113,10 +127,10 @@ Errores:
 | Código HTTP | `error` | Cuándo |
 |---|---|---|
 | 400 | `bad_request` | Cuerpo que no es JSON, falta un campo, `appUserId` con otro formato, `publicKey`/`signature` de otra longitud o no canónicos, `timestamp` que no es un entero positivo |
-| 401 | `session_invalid` + `reason: "key_mismatch"` | `appUserId` no corresponde a `publicKey` |
+| 401 | `session_invalid` + `reason: "key_mismatch"` | `appUserId` no es el id propio de `publicKey` ni el de una cuenta en la que esa clave esté registrada (también tras desvincular este teléfono o eliminar la cuenta; la app vuelve entonces a su id propio) |
 | 401 | `session_invalid` + `reason: "timestamp"` + `serverTime` | `timestamp` a más de 5 minutos del reloj del servidor. `serverTime` (epoch ms) permite a la app corregir un reloj mal puesto y reintentar una vez |
 | 401 | `session_invalid` + `reason: "signature"` | La firma no es válida |
-| 401 | `session_invalid` + `reason: "replay"` | `timestamp` no es mayor que el último aceptado para ese `appUserId` |
+| 401 | `session_invalid` + `reason: "replay"` | `timestamp` no es mayor que el último aceptado para esa clave |
 | 413 | `payload_too_large` | Cuerpo de más de 2 KiB |
 | 429 | `too_many_requests` | Más de 30 peticiones por IP y hora |
 | 503 | `not_configured` | Falta `TOKEN_SECRET` |
@@ -126,11 +140,15 @@ Errores:
 `base64url(JSON payload) + "." + base64url(HMAC-SHA256("session." + base64url(payload), TOKEN_SECRET))`
 
 Payload: `{ "typ": "session", "sub": "<appUserId>", "iat": <epoch ms>, "exp": <epoch ms> }` (1 hora).
+En una sesión para una cuenta vinculada (`sub` distinto del id propio de la clave) el payload lleva
+además `"dev": "<base64url(SHA-256(publicKey))>"`, y cada ruta protegida comprueba que esa clave sigue
+registrada en la cuenta de `sub`: al desvincular el teléfono o eliminar la cuenta sus sesiones dejan de
+valer al momento (`401 session_invalid`).
 **Separación de dominios** con el token de coach antiguo: el de coach firma el segmento del payload tal
 cual y el de sesión firma `"session." + segmento` (un segmento base64url nunca contiene `.`), y además
 se exige `typ: "session"`. Un token de coach nunca vale como sesión ni una sesión como token de coach.
 
-### Rutas protegidas (`/v1/analyze-photo`, `/v1/credits`)
+### Rutas protegidas (`/v1/analyze-photo`, `/v1/credits`, `/v1/account/*`)
 
 Cabecera `Authorization: Bearer <token de sesión>`; el app user id es su `sub`. Se comprueba solo con
 las cabeceras, antes de leer el cuerpo:
@@ -138,9 +156,135 @@ las cabeceras, antes de leer el cuerpo:
 | Código HTTP | `error` | Cuándo |
 |---|---|---|
 | 401 | `session_required` | Falta `Authorization: Bearer …` (enviar solo `X-App-User-Id` o `X-Coach-Token` también da esto) |
-| 401 | `session_invalid` | Token mal formado, firma incorrecta o de otro tipo (p. ej. un token de coach) |
+| 401 | `session_invalid` | Token mal formado, firma incorrecta o de otro tipo (p. ej. un token de coach), o sesión de una cuenta vinculada cuyo teléfono ya no está en la cuenta |
 | 401 | `session_expired` | Token válido pero vencido |
 | 503 | `not_configured` | Falta `TOKEN_SECRET` |
+
+## Cuenta vinculada (opcional): `/v1/account/*`
+
+Vincular es **opcional** y nunca hace falta para usar la app; el diario no sale del teléfono. Sirve para
+usar en otro teléfono las compras, los créditos de fotos con IA y los meses de Coach (todo cuelga del
+app user id de RevenueCat).
+
+Modelo (migración `0007_accounts.sql`):
+
+- `accounts(id, app_user_id UNIQUE, created_at)`: `app_user_id` es el id de compras de la cuenta = el
+  `cf_…` del teléfono que vinculó primero. No cambia mientras la cuenta exista.
+- `account_identities(provider, subject, account_id, created_at)`: `provider` = `apple` | `google`,
+  `subject` = el `sub` del token. Como máximo una identidad de cada proveedor por cuenta. **No se guarda
+  correo, nombre ni token.**
+- `account_devices(account_id, key_hash, created_at, last_seen)`: claves de dispositivo que pueden abrir
+  sesiones para `app_user_id` (`key_hash` = `base64url(SHA-256(publicKey))`). Una clave pertenece como
+  máximo a una cuenta.
+- `auth_nonces(nonce_hash, app_user_id, expires_at)` y `auth_used_tokens(token_hash, expires_at)`:
+  nonces de un solo uso (se guarda su hash) y hashes de tokens ya aceptados (hasta que caducan). La
+  limpieza diaria borra los caducados.
+
+**Seguridad**: una clave solo se registra en una cuenta con un token de identidad de esa cuenta
+verificado por el servidor. Conocer un app user id (o una clave pública) no permite registrar otra
+clave ni obtener sesiones para ese id.
+
+Todas las rutas: `POST`, cabecera `Authorization: Bearer <sesión>` (ver «Rutas protegidas»), cuerpo JSON de
+máx. 16 KiB, y un límite común de **30 peticiones por IP y hora** entre las cuatro (`429 too_many_requests`,
+comprobado justo después de la sesión).
+
+### Verificación del token de identidad
+
+- JWT **RS256** (solo RS256; se rechazan `none`, `HS256`, `RS512`…) verificado con Web Crypto contra el
+  JWKS del proveedor, buscado por `kid`:
+  - Apple: `https://appleid.apple.com/auth/keys`; `iss` = `https://appleid.apple.com`;
+    `aud` ∈ `APPLE_BUNDLE_ID` (lista separada por comas).
+  - Google: `https://www.googleapis.com/oauth2/v3/certs`; `iss` = `https://accounts.google.com` o
+    `accounts.google.com`; `aud` ∈ `GOOGLE_CLIENT_IDS` (lista separada por comas).
+  - `aud` debe ser una cadena (no una lista). `exp`, `nbf` e `iat` con 60 s de margen; `sub` no vacío
+    (máx. 255).
+  - JWKS en caché en memoria según su `Cache-Control: max-age` (entre 5 min y 24 h; 1 h si no hay),
+    tiempo máximo de 5 s por descarga, máx. 64 KiB. Un `kid` desconocido provoca otra descarga como
+    mucho una vez por minuto (rotación de claves). Si el proveedor no responde se usa una copia de menos
+    de 24 h; sin copia → `502 identity_unavailable`.
+- **Nonce**: el cuerpo lleva el nonce `N` de `POST /v1/account/nonce` (de un solo uso, 10 minutos,
+  emitido para el `sub` de la misma sesión); se gasta antes de verificar el token.
+  - El claim `nonce` del token se acepta si es exactamente `N` **o** el hex en minúsculas de `SHA-256(N)`
+    (la forma que devuelve Apple cuando el cliente le pasa el nonce ya hasheado, como hace Firebase).
+    La app pasa `N` tal cual a `expo-apple-authentication`, que lo entrega sin cambios a
+    `ASAuthorizationAppleIDRequest.nonce` (**A VERIFICAR** en un iPhone real que el claim sea `N`).
+  - **Apple**: el claim `nonce` es obligatorio.
+  - **Google**: `@react-native-google-signin/google-signin` 16.x (versión gratuita) **no puede pasar un
+    nonce** (ni en Android ni en iOS), así que sus tokens no lo llevan. Sin claim `nonce`, el token debe
+    haberse emitido hace **5 minutos o menos** (`iat`); si trae `nonce`, debe coincidir como arriba. Es una
+    protección más débil que la de Apple (el token no queda atado a esta sesión): la cubren el tiempo
+    corto, el uso único del token y que `aud` sea uno de nuestros IDs de cliente.
+- **Uso único**: todo token aceptado (Apple o Google) guarda su hash hasta que caduca; el mismo token no
+  se acepta dos veces (`reason: "reused"`).
+
+### `POST /v1/account/nonce`
+
+Cuerpo opcional: `{ "provider": "apple" | "google" }` (si viene y ese proveedor no está configurado →
+`503 not_configured`, antes de que el usuario inicie sesión).
+
+Respuesta `200`: `{ "nonce": "<43 caracteres base64url>", "expiresAt": "<ISO, +10 min>" }`.
+Máximo **10 nonces por app user id y hora**.
+
+### `POST /v1/account/link`
+
+Cuerpo: `{ "provider": "apple" | "google", "idToken": "<JWT>", "nonce": "<N>" }`.
+
+Orden: sesión → límite por IP → cuerpo (`400`) → proveedor configurado (`503`) → nonce (`401 nonce_invalid`)
+→ token (`401 identity_invalid` / `502 identity_unavailable`) → nonce del token o antigüedad → uso único → vínculo.
+
+Semántica (la clave es la del teléfono que hace la petición, sacada de la sesión):
+
+- Identidad ya vinculada a la cuenta X → este teléfono se registra en X. Respuesta
+  `{ "appUserId": X, "switched": X !== sub }` (idempotente si ya estaba).
+- Identidad nueva y el teléfono ya está en una cuenta Y (o fundó Y y luego se desvinculó) → la identidad
+  se añade a Y (así un iPhone vinculado con Apple puede añadir Google para un Android). `409` si Y ya
+  tiene otra identidad de ese proveedor.
+- Identidad nueva y teléfono sin cuenta → cuenta nueva con `app_user_id` = id propio del teléfono;
+  `{ "appUserId": <ese id>, "switched": false }`.
+- El teléfono está en otra cuenta distinta de la de la identidad → `409 already_linked` (`reason: "device"`).
+
+Con `switched: true` la app hace `Purchases.logIn(appUserId)`, pide sesiones para ese id, relee las
+compras y llama a `/v1/credits` con `refresh: true`.
+
+### `POST /v1/account/unlink`
+
+Cuerpo vacío o `{}`. Quita este teléfono de su cuenta (la cuenta y sus identidades se quedan). Respuesta
+`{ "appUserId": "<id propio del teléfono>", "unlinked": true | false }`. Sus sesiones para la cuenta dejan
+de valer al momento; la app vuelve a su id propio (`Purchases.logIn(<id propio>)`).
+
+### `POST /v1/account/delete`
+
+Cuerpo: `{ "provider", "idToken", "nonce", "authorizationCode"? }` — un inicio de sesión **nuevo** (con su
+nonce) con una identidad de la cuenta, y una sesión cuyo `sub` sea el `app_user_id` de esa cuenta.
+Borra la cuenta, sus identidades y sus teléfonos; las compras siguen en las tiendas y en RevenueCat (y el
+teléfono que la fundó sigue teniendo ese id como id propio). Respuesta
+`{ "deleted": true, "appUserId": "<id propio del teléfono>", "appleTokenRevoked": true | false | null }`.
+
+`appleTokenRevoked`: con Apple y `authorizationCode`, si están configurados `APPLE_TEAM_ID`,
+`APPLE_SIGNIN_KEY_ID` y `APPLE_SIGNIN_PRIVATE_KEY`, el servidor canjea el código en
+`https://appleid.apple.com/auth/token` (con un `client_secret` ES256 firmado con esa clave) y revoca el
+token en `https://appleid.apple.com/auth/revoke` (5 s por llamada): `true` si Apple lo confirmó, `false`
+si falló (la cuenta se borra igual). `null` si no está configurado o no se aplica. **A VERIFICAR** con la
+documentación de Apple antes de activarlo (Guideline 5.1.1(v)).
+
+### Errores de `/v1/account/*`
+
+| Código HTTP | `error` | Cuándo |
+|---|---|---|
+| 400 | `bad_request` | Cuerpo inválido: proveedor desconocido, `idToken` vacío o de más de 8 KiB, `nonce` con otro formato |
+| 401 | `session_required` / `session_invalid` / `session_expired` | Ver «Rutas protegidas» |
+| 401 | `nonce_invalid` | Nonce desconocido, caducado, ya usado o emitido para otra sesión |
+| 401 | `identity_invalid` + `reason` | Token rechazado: `format`, `algorithm`, `unknown_key`, `signature`, `issuer`, `audience`, `expired`, `not_yet_valid`, `issued_at`, `subject`, `nonce`, `stale` (Google sin nonce de más de 5 min), `reused` |
+| 403 | `account_mismatch` | (delete) La identidad es de otra cuenta que la de la sesión |
+| 404 | `account_not_found` | (delete) Esa identidad no está vinculada |
+| 409 | `already_linked` + `reason` | (link) `device`: el teléfono está en otra cuenta; `provider`: la cuenta ya tiene otra identidad de ese proveedor; `conflict`: carrera que no se resolvió |
+| 413 | `payload_too_large` | Cuerpo de más de 16 KiB |
+| 429 | `too_many_requests` | Más de 30 peticiones por IP y hora, o más de 10 nonces por usuario y hora |
+| 502 | `identity_unavailable` | No se pudieron descargar las claves del proveedor |
+| 503 | `not_configured` | Falta `TOKEN_SECRET`, o `APPLE_BUNDLE_ID` / `GOOGLE_CLIENT_IDS` para ese proveedor |
+
+Los registros del Worker nunca incluyen tokens, nonces, `sub` ni app user ids (solo el proveedor, el
+resultado y el motivo del rechazo).
 
 ## `POST /v1/credits`
 
@@ -197,13 +341,9 @@ Cabeceras:
 - `Idempotency-Key` (**obligatoria**; también se acepta `X-Idempotency-Key`): un UUID nuevo por foto
   (formato `^[A-Za-z0-9-]{8,64}$`). Si falta → `400 idempotency_key_required`; si no cumple el formato →
   `400 bad_request`. Al reintentar la **misma** foto la app reenvía la **misma** clave.
-  - La clave es por usuario. Si esa petición ya terminó bien, se devuelve la misma respuesta `200` sin
-    volver a llamar a Claude ni gastar crédito ni cupo (`remainingToday` y `creditsRemaining` se
-    recalculan con los valores actuales).
-  - Si todavía se está procesando (menos de 3 minutos) → `409 in_progress` (reintentar en unos
-    segundos con la misma clave).
-  - Si falló, o lleva más de 3 minutos sin terminar, se vuelve a procesar.
-  - Los registros se guardan 2–3 días.
+  - La clave es por usuario y **nunca se procesa dos veces**: con la misma clave Claude se llama como
+    máximo una vez. Ver «Estados de un análisis y reintentos» más abajo.
+  - Los registros se guardan 2–3 días (más si todavía deben una devolución).
 
 Cuerpo:
 
@@ -219,10 +359,45 @@ Cuerpo:
 
 Orden de comprobación: configuración (`503 not_configured`) → identidad, solo con las cabeceras y sin leer
 el cuerpo (`401 session_*` / `401 not_entitled` / `429 too_many_requests` / `502 entitlement_error`) →
-`Idempotency-Key` (`400`) → tamaño del cuerpo (`413`) → cuerpo (`400`) → idempotencia (`200` repetido /
-`409`) → reservas atómicas **en este orden**: intentos → tope diario del usuario → tope global → 1 crédito
-(`429 daily_limit` / `503 service_busy` / `402 no_credits`; si una reserva falla se liberan las
-anteriores, salvo los intentos) → Claude.
+`Idempotency-Key` (`400`) → tamaño del cuerpo (`413`) → cuerpo (`400`) → idempotencia (respuesta
+guardada repetida / `409 in_progress` / `502 ambiguous`) → reservas atómicas **en este orden**, en una sola
+transacción de D1 que además anota en el registro del análisis qué tomó: intentos → tope diario del
+usuario → tope global → 1 crédito (`429 daily_limit` / `503 service_busy` / `402 no_credits`; si una
+reserva falla se devuelven las anteriores, salvo los intentos) → Claude.
+
+### Estados de un análisis y reintentos
+
+Cada `(usuario, Idempotency-Key)` es un registro con dueño (`attempt_id`) y estado:
+`pending` (reclamado) → `reserved` (cupos y crédito tomados y anotados) → `calling` (se llamó a Claude:
+puede estar facturado) → `done` (resultado guardado). Sin resultado termina en `failed` (error guardado)
+o `ambiguous` (se llamó a Claude pero se perdió el desenlace). Cada cambio de estado comprueba el dueño,
+así que un Worker antiguo nunca completa ni libera un análisis que ya no es suyo.
+
+Lo que ve la app al enviar **la misma clave** otra vez:
+
+| Estado guardado | Respuesta | Qué debe hacer la app |
+|---|---|---|
+| `done` | El mismo `200` (cabecera `Idempotency-Replayed: true`; `remainingToday` y `creditsRemaining` recalculados, o `null` si no se pudieron leer). No gasta nada más | Mostrar el resultado |
+| `failed` | El mismo error que la primera vez (mismo código HTTP y mismo `error`, con `Idempotency-Replayed: true`). No vuelve a llamar a Claude ni a RevenueCat | Para intentarlo otra vez: **clave nueva** |
+| `pending` / `reserved` / `calling`, reciente | `409 in_progress` | Esperar unos segundos y reintentar **con la misma clave** |
+| `pending` / `reserved` / `calling`, atascado (más de `CLAUDE_TIMEOUT_MS` + `RC_TIMEOUT_MS` + 30 s sin avanzar, 68 s por defecto) | `502 ambiguous`. Se devuelven el crédito y la unidad diaria (y el tope global si nunca se llamó a Claude). **No se vuelve a ejecutar** | Ofrecer un análisis nuevo con **clave nueva** |
+| `ambiguous` | `502 ambiguous` repetido | Clave nueva |
+
+Regla para la app: **reutilizar la clave solo si no llegó ninguna respuesta HTTP** (sin red, tiempo de
+espera del cliente agotado) **o si llegó `409 in_progress`** (las renovaciones de sesión `session_*` ya
+reintentan solas con la misma clave; esos errores ocurren antes de reclamar la clave). Ante cualquier
+otra respuesta de error, un nuevo intento es un análisis nuevo con una clave nueva (si sale bien, gasta
+un crédito; el intento fallido no gastó ninguno).
+
+- `409 in_progress` también se usa si Claude respondió pero el servidor no pudo guardar el resultado
+  (fallo de D1 dos veces seguidas): nunca se entrega un resultado que no quedó guardado. Reintentando con
+  la misma clave, la app recibe el resultado guardado (si la escritura sí llegó a D1) o, cuando el
+  análisis queda atascado, `502 ambiguous` con el crédito devuelto.
+- Si el cliente corta la conexión, Cloudflare puede detener el Worker a mitad del análisis; el registro
+  queda `calling` y la tarea programada (cada 10 minutos) lo cierra como `ambiguous` y devuelve el crédito
+  y la unidad diaria. El tope global y el intento se mantienen porque la llamada pudo facturarse.
+- Si una devolución falla, queda anotada (`release_pending`) y la tarea programada la reintenta; cada
+  unidad se devuelve exactamente una vez y siempre a su bolsa y a su día originales.
 
 - Sin créditos: si el dato venía de la caché, el servidor vuelve a leer RevenueCat **una vez** (quizá
   acaba de comprar un paquete; máximo 10 lecturas así por usuario y hora) antes de responder `402`.
@@ -237,13 +412,26 @@ anteriores, salvo los intentos) → Claude.
 - El **tope global** solo se devuelve si Anthropic no facturó nada (error de la API: 429, 401, 403, 400,
   5xx/529, o de conexión). Si Claude respondió (rechazo, respuesta cortada o ilegible) o se agotó el
   tiempo de espera, esa llamada sigue contando en el tope global, que así limita el gasto real.
-- Tiempo máximo de la llamada a Claude: 30 s (la app espera 40 s). Sin reintentos automáticos.
+- Tiempo máximo de la llamada a Claude: `CLAUDE_TIMEOUT_MS` (30 s por defecto). Sin reintentos
+  automáticos. Un tiempo agotado no demuestra que Anthropic no procesó la petición: cuenta como facturable
+  (se devuelven crédito y unidad diaria; el tope global se mantiene).
+- RevenueCat: cada llamada tiene un tiempo máximo y todas las de una petición comparten un presupuesto
+  total (`RC_TIMEOUT_MS`, 8 s). En la práctica hay como mucho una llamada por foto (la relectura sin
+  créditos solo ocurre si el dato venía de la caché). Tiempo agotado, error de red, 429, 5xx, JSON
+  inválido o forma inesperada → `502 entitlement_error`, sin reintentos y sin gastar créditos.
+- **Tiempo total en el peor caso** (servidor): RevenueCat 8 s + Claude 30 s + D1 (~12 viajes, ≲ 3 s)
+  ≈ **41 s**, más lo que tarde en subir la foto. Con `CLAUDE_TIMEOUT_MS = 15000`: ≈ 26 s. El tiempo de
+  espera de la app debe superarlo (recomendado: 50 s con 30 s de IA; 35 s con 15 s).
 - La salida de Claude está limitada por `CLAUDE_MAX_TOKENS` (por defecto 2000, entre 1000 y 16000; incluye
   el razonamiento, que en Claude Opus 5.5 siempre está activo). Una respuesta cortada por ese límite es
   `502 ai_error` (`outcome: "ai_error:max_tokens"` en los registros) y no gasta crédito.
 - Cada petición deja una fila en `ai_requests` con `model`, `input_tokens`, `output_tokens` y `outcome`
-  (`ok`, `ai_error:<detalle>` o el código del error si no llegó a Claude); los tokens se guardan en toda
-  llamada a Claude que devolvió `usage`, también si falló.
+  (`ok`, `ai_error:<detalle>`, `ambiguous`, `interrupted` o el código del error si no llegó a Claude);
+  los tokens se guardan en toda llamada a Claude que devolvió `usage`, también si falló.
+- Además, **una fila por llamada externa** en `ai_calls` (sin identidad): `attempt_id`, modelo, `outcome`
+  (`ok`, `ai_error:<detalle>`, `internal_error` o `lost`), `stop_reason`, tokens de entrada y salida,
+  costo estimado en micro-USD (`src/ai/pricing.ts`) y horas de inicio y fin. Nunca se sobrescriben los
+  tokens de otra llamada. Se guarda 90 días.
 
 Respuesta `200`:
 
@@ -271,7 +459,9 @@ Respuesta `200`:
 - Máximo 15 alimentos; se descartan los que no tienen nombre o tienen `grams` ≤ 0.
 - `items` puede venir vacío si no se detecta comida (con `notes` explicando). Es un resultado: esa foto también gasta crédito.
 - `remainingToday`: fotos que quedan hoy bajo el tope anti-abuso.
-- `creditsRemaining`: créditos que quedan después de esta foto (`null` solo con un código antiguo).
+- `creditsRemaining`: créditos que quedan después de esta foto (`null` con un código antiguo, o si no se
+  pudo leer el saldo después de guardar el resultado: la foto sí se cobró; la app puede pedir
+  `/v1/credits`).
 
 Errores:
 
@@ -282,23 +472,52 @@ Errores:
 | 401 | `session_required` / `session_invalid` / `session_expired` | Ver «Rutas protegidas» |
 | 401 | `not_entitled` | Sin nivel efectivo Plus/Coach |
 | 402 | `no_credits` | Sin créditos (`remaining: 0` en la respuesta); ofrecer un paquete |
-| 409 | `in_progress` | Ya hay una petición en curso con la misma `Idempotency-Key` |
+| 409 | `in_progress` | Ya hay una petición en curso con la misma `Idempotency-Key`, o el resultado aún no quedó guardado: reintentar con la **misma** clave |
 | 413 | `image_too_large` | Imagen o cuerpo demasiado grande |
 | 429 | `daily_limit` | Se alcanzó el tope anti-abuso diario o de intentos (`limit` en la respuesta) |
 | 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (60 por hora; la caché no cuenta) |
+| 500 | `internal_error` | Error inesperado después de reclamar la clave (se guarda y se repite con la misma clave; no gasta crédito) |
 | 502 | `ai_error` | Falló la llamada a Claude o su respuesta no se pudo leer (no gasta crédito) |
+| 502 | `ambiguous` | Un análisis anterior con esta clave quedó atascado y no se sabe si Claude respondió. No gasta crédito. Usar una clave nueva |
 | 502 | `entitlement_error` | No se pudo consultar RevenueCat |
 | 503 | `not_configured` | Faltan secretos en el servidor |
 | 503 | `service_busy` | Se alcanzó el tope diario global de fotos del servicio (volver a intentar mañana) |
+
+Todo error respondido después de reclamar la clave (`402`, `429 daily_limit`, `503 service_busy`, `401
+not_entitled` tras releer RevenueCat, `502 entitlement_error` al releer, `502 ai_error`, `502 ambiguous`,
+`500 internal_error`) queda guardado y se repite igual con la misma clave.
+
+## `POST /v1/webhooks/revenuecat`
+
+Webhook de RevenueCat (lo llama RevenueCat, no la app). Configuración: `server/README.md`.
+
+- Cabecera `Authorization: Bearer <REVENUECAT_WEBHOOK_SECRET>` (comparación en tiempo constante).
+  Sin secreto configurado → `503 not_configured`; cabecera ausente o distinta → `401 unauthorized`.
+- Cuerpo JSON de RevenueCat `{ "api_version": "1.0", "event": { "id", "type", "app_user_id",
+  "original_app_user_id", "aliases", "transferred_from", "transferred_to", … } }`, máximo 128 KiB
+  (`413 payload_too_large`); sin `event.id` → `400 bad_request`.
+- Con **cualquier** tipo de evento (compra inicial, compra no renovable, renovación, cancelación y
+  reembolso, vencimiento, transferencia, `TEST`…) borra la caché de RevenueCat de todos los ids del evento
+  (`app_user_id`, `original_app_user_id`, `aliases`, `transferred_from`, `transferred_to`; como id enviado
+  por la app o como id canónico). La siguiente petición de ese usuario vuelve a leer RevenueCat, y una
+  compra reembolsada deja de contar. No toca créditos ni llama a RevenueCat.
+- Idempotente por `event.id` (tabla `revenuecat_events`, 30 días): una entrega repetida no hace nada.
+- Respuesta rápida: `200 { "ok": true, "duplicate": false }` (`true` si el evento ya se había recibido).
+- Registra solo el tipo de evento, nunca ids.
 
 ## Códigos antiguos `MF-XXXX-XXXX` y panel `/admin` (desactivados)
 
 Sustituidos por los códigos oficiales de Apple y Google para `comefeliz_coach_1m`. Con
 `COACH_CODES_ENABLED = "false"` (por defecto), con cualquier método:
 
-- `/v1/redeem-code` y `/v1/code-status` responden
-  `503 { "error": "maintenance", "message": "El canje de códigos se encuentra temporalmente en mantenimiento" }`;
+- `/v1/redeem-code` y `/v1/code-status` responden exactamente
+  `503 {"error":"El canje de códigos se encuentra temporalmente en mantenimiento","code":"maintenance"}`
+  (aquí `error` es el mensaje literal y `code` el código para la app; no se lee el cuerpo, no se llama a
+  RevenueCat ni se toca ningún saldo);
 - `GET /admin` y todo `/admin/api/*` responden `404 { "error": "not_found" }`;
+- la ruta se compara decodificada y en minúsculas, sin segmentos vacíos: `//v1//redeem-code`,
+  `/V1/REDEEM-CODE`, `/v1/redeem%2Dcode`, una `/` final o cualquier método (también `HEAD` y `OPTIONS`)
+  reciben la misma respuesta;
 - `X-Coach-Token` se ignora.
 
 La app ya no los usa. Se documentan por si se reactivan (`"true"`):
@@ -368,6 +587,8 @@ intercambiable con el token de sesión (ver «Token de sesión»).
 | `CLAUDE_MODEL` | `claude-opus-5-5` | Modelo de Claude |
 | `CLAUDE_EFFORT` | `medium` | Esfuerzo del modelo (`low`/`medium`/`high`) |
 | `CLAUDE_MAX_TOKENS` | `2000` | Máximo de tokens de salida por foto, razonamiento incluido (se ajusta a 1000–16000) |
+| `CLAUDE_TIMEOUT_MS` | `30000` | Tiempo máximo de la llamada a Claude en ms (se ajusta a 5000–120000). Objetivo del propietario: 15000, pendiente del benchmark |
+| `RC_TIMEOUT_MS` | `8000` | Presupuesto de RevenueCat por petición en ms: cada llamada y el total (se ajusta a 100–30000) |
 | `DAILY_PHOTO_LIMIT` | `30` | Tope anti-abuso de fotos por usuario y día |
 | `GLOBAL_DAILY_PHOTO_LIMIT` | `300` | Tope de fotos por día de todo el servicio (`0` = sin tope) |
 | `PLUS_INCLUDED_PHOTOS` | `150` | Créditos incluidos con un entitlement `plus` o `coach` |
@@ -376,13 +597,23 @@ intercambiable con el token de sesión (ver «Token de sesión»).
 | `COACH_MONTH_DAYS` | `30` | Días de `coach` por compra de `comefeliz_coach_1m` |
 | `COACH_CODES_ENABLED` | `false` | Reactiva los códigos antiguos y `/admin` |
 | `WHATSAPP_NUMBER`, `APP_NAME`, `COACH_NAME` | — | Textos de las páginas públicas |
+| `APPLE_BUNDLE_ID` | `com.marcosfeliz.comefeliz` | `aud` aceptado para «Iniciar sesión con Apple» (varios separados por comas). Vacío → `503` |
+| `GOOGLE_CLIENT_IDS` | vacío | `aud` aceptados para Google (IDs de cliente OAuth «Web» e «iOS», separados por comas). Vacío → `503` |
 
-Secretos: `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY`, `TOKEN_SECRET` (firma las sesiones; obligatorio)
-y `ADMIN_PASSWORD` (solo para los códigos antiguos).
+Secretos: `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY`, `TOKEN_SECRET` (firma las sesiones; obligatorio),
+`REVENUECAT_WEBHOOK_SECRET` (webhook de RevenueCat; sin él la ruta responde `503`) y `ADMIN_PASSWORD`
+(solo para los códigos antiguos). Opcionales, para revocar el token de Apple al
+eliminar una cuenta vinculada: `APPLE_TEAM_ID`, `APPLE_SIGNIN_KEY_ID` y `APPLE_SIGNIN_PRIVATE_KEY`
+(contenido del `.p8`).
 
-Tablas de D1 relacionadas: `session_timestamps` (último `timestamp` aceptado por app user id, para el
-anti-replay; se borra 1–2 días después de la última sesión) y la columna `ai_requests.outcome`
-(migración `0005_sessions.sql`).
+Tablas de D1 relacionadas: `session_timestamps` (último `timestamp` aceptado por clave de dispositivo,
+guardado con su id propio, para el anti-replay; se borra 1–2 días después de la última sesión) y la
+columna `ai_requests.outcome` (migración `0005_sessions.sql`); `ai_requests` reconstruida como registro
+durable de cada análisis (dueño `attempt_id`, estado, unidades tomadas, bolsa, error guardado,
+`release_pending`), `ai_calls` (una fila por llamada a Claude, sin identidad, 90 días) y
+`revenuecat_events` (ids de eventos del webhook, 30 días) (migración `0006_attempts.sql`); `accounts`, `account_identities`,
+`account_devices`, `auth_nonces` y `auth_used_tokens` (migración `0007_accounts.sql`, ver «Cuenta
+vinculada»).
 
 ## Páginas públicas (para las tiendas)
 

@@ -28,16 +28,21 @@ export function json(data: unknown, status = 200, headers: Record<string, string
   });
 }
 
+/** `{ error: code, message?, ...extra }`, the body of every error response. */
+export function errorBody(code: string, message?: string, extra?: Record<string, unknown>): Record<string, unknown> {
+  const body: Record<string, unknown> = { error: code };
+  if (message) body.message = message;
+  if (extra) Object.assign(body, extra);
+  return body;
+}
+
 export function errorResponse(
   status: number,
   code: string,
   message?: string,
   extra?: Record<string, unknown>,
 ): Response {
-  const body: Record<string, unknown> = { error: code };
-  if (message) body.message = message;
-  if (extra) Object.assign(body, extra);
-  return json(body, status);
+  return json(errorBody(code, message, extra), status);
 }
 
 export function html(body: string, status = 200, headers: Record<string, string> = {}): Response {

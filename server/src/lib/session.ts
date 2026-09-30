@@ -3,9 +3,13 @@
  * user id is "cf_" + base64url(SHA-256(public key)). POST /v1/session checks a signature made with that
  * key and returns a short-lived session token; protected routes accept only
  * `Authorization: Bearer <session token>` and use its `sub` as the app user id.
+ * A device whose key is registered in a linked account (lib/accounts.ts) can also open sessions for
+ * that account's app user id; those tokens carry the device (`dev`), and are checked against the
+ * account on every request, so unlinking or deleting takes effect at once.
  */
 import type { Env } from "../env";
 import { secret } from "../env";
+import { isDeviceOfAccount } from "./accounts";
 import { bytesToBase64Url } from "./base64url";
 import { HttpError } from "./http";
 import { verifySessionToken } from "./token";
@@ -26,8 +30,13 @@ export function sessionMessage(appUserId: string, timestamp: number): string {
   return `${SESSION_MESSAGE_PREFIX}\n${appUserId}\n${timestamp}`;
 }
 
+/** base64url(SHA-256(public key)): identifies a device key (its own app user id without "cf_"). */
+export async function keyHashOf(publicKey: Uint8Array<ArrayBuffer>): Promise<string> {
+  return bytesToBase64Url(new Uint8Array(await crypto.subtle.digest("SHA-256", publicKey)));
+}
+
 export async function appUserIdFromPublicKey(publicKey: Uint8Array<ArrayBuffer>): Promise<string> {
-  return `cf_${bytesToBase64Url(new Uint8Array(await crypto.subtle.digest("SHA-256", publicKey)))}`;
+  return `cf_${await keyHashOf(publicKey)}`;
 }
 
 /** Ed25519 (Web Crypto). Any malformed key or signature is just "not valid". */
@@ -47,6 +56,8 @@ export async function verifyEd25519(
 /**
  * Anti-replay: records `timestamp` as the last accepted one for `appUserId` only if it is strictly
  * greater than the stored one (single atomic statement). Returns false for a replayed or older timestamp.
+ * The key is the device's own id ("cf_" + key hash), also when it opens a session for a linked account:
+ * one strictly increasing sequence per device key, whatever the id it signs for.
  */
 export async function acceptTimestamp(db: D1Database, appUserId: string, timestamp: number, now: number): Promise<boolean> {
   const row = await db
@@ -75,19 +86,41 @@ export function bearerToken(request: Request): string | null {
   return match ? match[1]! : null;
 }
 
+export interface SessionIdentity {
+  /** App user id of the session (the device's own id, or a linked account's). */
+  appUserId: string;
+  /** The device key behind the session (base64url(SHA-256(public key))), or null if unknown. */
+  keyHash: string | null;
+}
+
 /**
- * App user id proven by the session token (headers only; the body is not read).
+ * App user id and device proven by the session token (headers only; the body is not read). A session
+ * for a linked account is valid only while its device is still registered in that account.
  * → 401 session_required / session_invalid / session_expired; 503 not_configured without TOKEN_SECRET.
  */
-export async function requireSession(request: Request, env: Env, now: number): Promise<string> {
+export async function requireSessionIdentity(request: Request, env: Env, now: number): Promise<SessionIdentity> {
   const tokenSecret = secret(env.TOKEN_SECRET);
   if (!tokenSecret) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
   const token = bearerToken(request);
   if (!token) throw new HttpError(401, "session_required", "Falta la sesión de la app. Inténtalo de nuevo.");
   const check = await verifySessionToken(token, tokenSecret, now);
-  if (check.ok) return check.payload.sub;
-  if (check.reason === "expired") {
-    throw new HttpError(401, "session_expired", "La sesión de la app venció. Inténtalo de nuevo.");
+  if (!check.ok) {
+    if (check.reason === "expired") {
+      throw new HttpError(401, "session_expired", "La sesión de la app venció. Inténtalo de nuevo.");
+    }
+    throw new HttpError(401, "session_invalid", "La sesión de la app no es válida. Inténtalo de nuevo.");
   }
-  throw new HttpError(401, "session_invalid", "La sesión de la app no es válida. Inténtalo de nuevo.");
+  const { sub, dev } = check.payload;
+  if (dev !== undefined && `cf_${dev}` !== sub) {
+    if (!(await isDeviceOfAccount(env.DB, sub, dev))) {
+      throw new HttpError(401, "session_invalid", "La sesión de la app no es válida. Inténtalo de nuevo.");
+    }
+    return { appUserId: sub, keyHash: dev };
+  }
+  return { appUserId: sub, keyHash: APP_USER_ID_RE.test(sub) ? sub.slice(3) : null };
+}
+
+/** App user id proven by the session token (see `requireSessionIdentity`). */
+export async function requireSession(request: Request, env: Env, now: number): Promise<string> {
+  return (await requireSessionIdentity(request, env, now)).appUserId;
 }

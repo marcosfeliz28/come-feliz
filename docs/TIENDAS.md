@@ -144,9 +144,9 @@ límite de la tienda.
 ## Notas para la revisión (App Store) y acceso a la app (Google)
 
 Las compras se pueden probar sin pagar (sandbox de Apple, *Prueba de licencias* de Google).
-Mientras el canje dentro de la app esté oculto (`FEATURES.codeRedemption = false`), cambia en el texto
-de abajo «Codes are redeemed in the app: Plans screen > "Are you an online coaching client?" >
-"Redeem code"» por «Codes are redeemed in the App Store / Google Play redemption screen». Si
+Si ocultas el canje dentro de la app (`FEATURES.codeRedemption = false`), cambia en el texto de abajo
+«Codes are redeemed in the app: Plans screen > "Are you an online coaching client?" > "Redeem code"»
+por «Codes are redeemed in the App Store / Google Play redemption screen». Si
 quieres que prueben el canje de códigos, crea un código de oferta de `comefeliz_coach_1m` (Apple) o
 un código promocional (Google) y ponlo donde dice `CODE-HERE`; si no, borra esa línea.
 
@@ -184,7 +184,14 @@ porque cambian con sus versiones. La responsabilidad de declararlas es del dueñ
 | Compras → Historial de compras | RevenueCat y nuestro servidor (para contar las fotos con IA) | Funcionalidad de la app | No | No |
 | Fotos o videos → Fotos | Nuestro servidor + Anthropic (foto con IA) | Funcionalidad de la app | No | No |
 | Identificadores → ID de usuario | RevenueCat y nuestro servidor (ID anónimo de compras, para las fotos con IA) | Funcionalidad de la app | No | No |
+| Identificadores → ID de usuario | Nuestro servidor, **solo si el usuario vincula sus compras** con Apple o Google (identificador opaco del proveedor; sin correo ni nombre) | Funcionalidad de la app | **Sí** | No |
 | Salud y forma física → Salud | El usuario lo envía por WhatsApp al coach, solo si lo decide | Funcionalidad de la app | Sí | No |
+
+En App Store Connect cada tipo de dato se contesta una sola vez: como la vinculación opcional con Apple o
+Google guarda un ID de usuario asociado a la persona, declara **Identificadores → ID de usuario →
+Funcionalidad de la app → vinculado al usuario: Sí → rastreo: No**. La app permite eliminar esa cuenta
+vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la app no los pide a Apple
+(sin *scopes*) y el servidor no guarda los que Google incluye en su token.
 
 ### Google Play: «Seguridad de los datos»
 
@@ -193,7 +200,13 @@ porque cambian con sus versiones. La responsabilidad de declararlas es del dueñ
 - **¿Se pueden eliminar los datos?** Sí: los datos locales se borran al desinstalar. Los registros del
   servidor asociados al ID anónimo de compras (análisis, contadores y caché) se borran pidiéndolo por
   WhatsApp. El registro de créditos por compra no contiene ese ID y se conserva para que restaurar
-  las compras no duplique los créditos (lo explica la política de privacidad).
+  las compras no duplique los créditos (lo explica la política de privacidad). La cuenta vinculada
+  (opcional) se elimina desde la app: Ajustes → «Eliminar cuenta vinculada».
+- **Eliminación de cuenta** (Google la pide si la app permite crear una cuenta): la vinculación con Apple
+  o Google es una cuenta opcional. Enlace web para pedir la eliminación: la política de privacidad
+  (`/privacy`, sección «Cómo borrar tus datos»), que explica cómo borrarla en la app, también desde un
+  teléfono nuevo después de vincularlo, o pedirlo por WhatsApp. **A VERIFICAR** que Play Console acepte
+  ese enlace.
 
 | Categoría → dato | Recogido / compartido | Opcional | Propósito |
 |---|---|---|---|
@@ -202,4 +215,5 @@ porque cambian con sus versiones. La responsabilidad de declararlas es del dueñ
 | Actividad en la app → Interacciones | Compartido (AdMob) | No | Publicidad, analítica |
 | Información de la app y rendimiento → Registros de fallos, diagnóstico | Compartido (AdMob) | No | Analítica |
 | Información financiera → Historial de compras | Recogido (RevenueCat y nuestro servidor, para contar las fotos con IA) | Sí | Funcionalidad de la app |
+| Información personal → ID de usuario | Recogido (nuestro servidor), solo si el usuario vincula sus compras con Apple o Google: identificador opaco del proveedor, sin correo ni nombre | Sí (opcional) | Funcionalidad de la app, gestión de la cuenta |
 | Información de salud y forma física | Recogido solo si el usuario envía su resumen al coach | Sí | Funcionalidad de la app |

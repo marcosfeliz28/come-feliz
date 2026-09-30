@@ -119,7 +119,9 @@ describe("refund policy", () => {
       global: usageOf(d1, "global"),
       attempts: usageOf(d1, "attempts:rc:user-1"),
       creditsUsed: poolOf(d1, "test:user-1")!.used,
-      row: d1.query("SELECT status, pool_key, outcome FROM ai_requests")[0],
+      row: d1.query(
+        "SELECT status, pool_key, outcome, credit_unit, daily_unit, global_unit, attempt_unit, release_pending FROM ai_requests",
+      )[0],
     };
   }
 
@@ -142,7 +144,16 @@ describe("refund policy", () => {
     expect(r.global).toBe(40);
     expect(r.creditsUsed).toBe(20);
     expect(r.attempts).toBe(1); // attempts are never refunded
-    expect(r.row).toMatchObject({ status: "failed", pool_key: null });
+    // The ledger keeps the pool the credit came from; every owed unit is marked released (3).
+    expect(r.row).toMatchObject({
+      status: "failed",
+      pool_key: "test:user-1",
+      credit_unit: 3,
+      daily_unit: 3,
+      global_unit: 3,
+      attempt_unit: 1,
+      release_pending: 0,
+    });
   });
 
   it.each([
@@ -158,7 +169,14 @@ describe("refund policy", () => {
     expect(r.creditsUsed).toBe(20);
     expect(r.global).toBe(41);
     expect(r.attempts).toBe(1);
-    expect(r.row).toMatchObject({ status: "failed", pool_key: null });
+    expect(r.row).toMatchObject({
+      status: "failed",
+      pool_key: "test:user-1",
+      credit_unit: 3,
+      daily_unit: 3,
+      global_unit: 1, // kept: the call was billed
+      release_pending: 0,
+    });
   });
 
   it("timeout (may be billed) → 502 ai_error; credit and daily unit given back, global cap and attempt kept", async () => {
@@ -174,7 +192,7 @@ describe("refund policy", () => {
     expect(r.creditsUsed).toBe(20);
     expect(r.global).toBe(41);
     expect(r.attempts).toBe(1);
-    expect(r.row).toMatchObject({ status: "failed", outcome: "ai_error:timeout" });
+    expect(r.row).toMatchObject({ status: "failed", outcome: "ai_error:timeout", credit_unit: 3, global_unit: 1 });
   });
 
   it("success spends the credit and the daily unit", async () => {
@@ -185,7 +203,7 @@ describe("refund policy", () => {
     expect(r.user).toBe(5);
     expect(r.global).toBe(41);
     expect(r.creditsUsed).toBe(21);
-    expect(r.row).toMatchObject({ status: "done", pool_key: "test:user-1", outcome: "ok" });
+    expect(r.row).toMatchObject({ status: "done", pool_key: "test:user-1", outcome: "ok", credit_unit: 1, daily_unit: 1 });
   });
 
   it("repeated truncations never spend credits but are bounded by attempts and the global cap", async () => {

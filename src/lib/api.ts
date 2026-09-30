@@ -17,7 +17,12 @@ export type AiItem = {
   confidence: 'low' | 'medium' | 'high';
 };
 
-export type AnalyzeResult = { items: AiItem[]; notes?: string; remainingToday?: number; creditsRemaining?: number };
+export type AnalyzeResult = {
+  items: AiItem[];
+  notes?: string;
+  remainingToday?: number | null;
+  creditsRemaining?: number | null;
+};
 
 export class ApiError extends Error {
   constructor(
@@ -103,8 +108,9 @@ export function analyzePhoto(imageBase64: string, locale: Locale, idempotencyKey
     '/v1/analyze-photo',
     { image: imageBase64, mediaType: 'image/jpeg', locale },
     { 'Idempotency-Key': idempotencyKey },
-    // A bit longer than the server's own 30 s limit for Claude, so we get its answer instead of a timeout.
-    40_000,
+    // Longer than the server's worst case (RevenueCat 8 s + Claude 30 s + storage, about 41 s),
+    // so we get its answer instead of a timeout. With CLAUDE_TIMEOUT_MS = 15 s this can drop to 35 s.
+    50_000,
   );
 }
 
@@ -119,4 +125,41 @@ export type CreditsResult = {
 /** AI photo credits for this device's user. `refresh` makes the server re-read purchases from RevenueCat. */
 export function getCredits(refresh = false): Promise<CreditsResult> {
   return authorized<CreditsResult>('/v1/credits', refresh ? { refresh: true } : {}, {}, 15_000);
+}
+
+/* ---------- optional linked account (docs/API.md «Cuenta vinculada») ---------- */
+
+export type AccountProviderName = 'apple' | 'google';
+export type IdentityProof = { provider: AccountProviderName; idToken: string; nonce: string; authorizationCode?: string };
+
+const CF_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
+
+function checkAppUserId<T extends { appUserId?: unknown }>(res: T): T & { appUserId: string } {
+  if (typeof res?.appUserId !== 'string' || !CF_ID_RE.test(res.appUserId)) throw new ApiError('server', 200);
+  return res as T & { appUserId: string };
+}
+
+/** Single-use nonce (10 minutes) for linking or deleting. Fails with `not_configured` if the server can't use `provider`. */
+export async function accountNonce(provider: AccountProviderName): Promise<string> {
+  const res = await authorized<{ nonce?: unknown }>('/v1/account/nonce', { provider }, {}, 15_000);
+  if (typeof res?.nonce !== 'string') throw new ApiError('server', 200);
+  return res.nonce;
+}
+
+/** Links the verified identity to this device. `switched`: the app must now use `appUserId`. */
+export async function linkAccountRequest(proof: IdentityProof): Promise<{ appUserId: string; switched: boolean }> {
+  const res = checkAppUserId(await authorized<{ appUserId?: unknown; switched?: unknown }>('/v1/account/link', proof, {}, 20_000));
+  return { appUserId: res.appUserId, switched: res.switched === true };
+}
+
+/** Removes this device from its linked account. Returns the device's own id. */
+export async function unlinkAccountRequest(): Promise<{ appUserId: string }> {
+  const res = checkAppUserId(await authorized<{ appUserId?: unknown }>('/v1/account/unlink', {}, {}, 15_000));
+  return { appUserId: res.appUserId };
+}
+
+/** Deletes the linked account (needs a fresh sign-in). Returns the device's own id. */
+export async function deleteAccountRequest(proof: IdentityProof): Promise<{ appUserId: string }> {
+  const res = checkAppUserId(await authorized<{ appUserId?: unknown }>('/v1/account/delete', proof, {}, 25_000));
+  return { appUserId: res.appUserId };
 }

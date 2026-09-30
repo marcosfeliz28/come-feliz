@@ -44,7 +44,7 @@ function privacyEs(c: Ctx): string {
 
 <h2>Resumen</h2>
 <ul>
-  <li>No hay cuentas de usuario: no te pedimos correo ni contraseña. La app puede pedirte un nombre de pila opcional, que se queda solo en tu teléfono.</li>
+  <li>No necesitas una cuenta: no te pedimos correo ni contraseña. Si quieres, puedes vincular tus compras con Apple o con Google (opcional); aun así no guardamos tu correo ni tu nombre. La app puede pedirte un nombre de pila opcional, que se queda solo en tu teléfono.</li>
   <li>Tu diario de comidas, peso, agua, perfil y ajustes se guardan solo en tu dispositivo.</li>
   <li>Antes de tu primera foto con IA te pedimos permiso para enviarla a Anthropic. Las fotos no las guardamos.</li>
   <li>No vendemos tus datos personales.</li>
@@ -63,6 +63,9 @@ function privacyEs(c: Ctx): string {
 <h2>4. Compras</h2>
 <p>Las compras las procesan Apple (App Store) o Google (Google Play); nosotros no recibimos los datos de tu tarjeta. Usamos <a href="https://www.revenuecat.com/privacy">RevenueCat</a> para gestionar y restaurar las compras mediante un identificador de usuario anónimo, que no contiene tu nombre ni tu correo. La app lo obtiene de una clave aleatoria que crea en tu teléfono y guarda en su almacenamiento seguro (no se copia a otros dispositivos ni a las copias de seguridad); con esa clave demuestra a nuestro servidor que las peticiones vienen de tu teléfono, sin que la clave privada salga nunca de él. Nuestro servidor consulta a RevenueCat, con ese identificador, tu nivel y tu lista de compras (qué productos compraste, cuándo y si fueron reembolsados) para comprobar si tienes acceso a las funciones de pago y calcular tus créditos de fotos con IA y tus meses del plan Coach. Guarda temporalmente el resultado de esa consulta y, por cada compra que da créditos (identificada por el número de transacción de la tienda), cuántos créditos da y cuántos se han usado; así, restaurar tus compras en otro teléfono no duplica los créditos (ver «Cuánto tiempo guardamos los datos»).</p>
 
+<h3>Vincular tus compras con Apple o Google (opcional)</h3>
+<p>En Ajustes puedes vincular tus compras con «Iniciar sesión con Apple» o con Google, para usar tus compras, tus créditos de fotos con IA y tus meses de Coach en otro teléfono. Es opcional: sin vincular, la app funciona igual, y tu diario nunca sale de tu teléfono. Al vincular, Apple o Google envían a la app un comprobante firmado de tu inicio de sesión, que nuestro servidor verifica. Guardamos solo el identificador opaco que Apple o Google asignan a tu cuenta para esta app (no tu correo, tu nombre ni tu foto, aunque Google los incluya en el comprobante), el identificador anónimo de compras de la cuenta vinculada y, por cada teléfono vinculado, un resumen (hash) de su clave pública con la fecha en que se vinculó y la de su último uso. No guardamos el comprobante: solo un hash suyo hasta que caduca, para que no se pueda usar dos veces. Usamos estos datos únicamente para comprobar que un teléfono pertenece a la misma persona antes de darle acceso a esas compras. En Ajustes puedes desvincular un teléfono o eliminar la cuenta vinculada (te pediremos iniciar sesión otra vez). Al eliminarla borramos el identificador de Apple o Google, los teléfonos vinculados y su relación con el identificador de compras; tus compras siguen en Apple, Google y RevenueCat. Con Apple también puedes retirar el acceso en los ajustes del iPhone (tu nombre → «Iniciar sesión con Apple»).</p>
+
 <h2>5. Anuncios</h2>
 <p>La versión gratuita muestra anuncios de Google AdMob. AdMob puede usar el identificador de publicidad de tu dispositivo (IDFA en iPhone o ID de publicidad en Android) y datos técnicos similares para mostrar y medir anuncios, siempre sujeto a tu consentimiento: en iPhone se te pide permiso mediante App Tracking Transparency (ATT) y, donde la ley lo exige, se muestra un formulario de consentimiento. Puedes cambiar estos permisos en cualquier momento en los ajustes de tu dispositivo. Más información: <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google los datos</a>.</p>
 
@@ -71,7 +74,7 @@ function privacyEs(c: Ctx): string {
 <p>Con el plan Coach puedes enviarle a tu coach un resumen de tu día o de tu semana (calorías, macros, agua y peso). Solo se envía si tú lo decides: la app abre WhatsApp con el mensaje escrito y eres tú quien lo manda desde tu cuenta. El resumen no pasa por nuestro servidor; el coach lo recibe en su WhatsApp para darte seguimiento.</p>
 
 <h2>7. Datos técnicos</h2>
-<p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, contamos por dirección IP las consultas de compras a RevenueCat y las sesiones que abre la app, y por identificador de compras, las actualizaciones que pide la app. Para que una sesión no se pueda reutilizar, guardamos la hora de la última sesión de cada identificador. Nuestros registros técnicos nunca incluyen tus fotos. Todas las conexiones están cifradas (HTTPS).</p>
+<p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, contamos por dirección IP las consultas de compras a RevenueCat y las sesiones que abre la app, y por identificador de compras, las actualizaciones que pide la app. Para que una sesión no se pueda reutilizar, guardamos la hora de la última sesión de cada identificador. Nuestros registros técnicos nunca incluyen tus fotos ni los comprobantes o identificadores de Apple o Google. Todas las conexiones están cifradas (HTTPS).</p>
 
 <h2>8. Cuánto tiempo guardamos los datos</h2>
 <ul>
@@ -82,6 +85,8 @@ function privacyEs(c: Ctx): string {
   <li>Registro de créditos por compra (número de transacción de la tienda, producto, fecha, créditos que da y créditos usados; no incluye tu identificador de compras, salvo en un acceso regalado directamente desde RevenueCat): se conserva sin fecha de borrado, porque si lo borráramos, restaurar las compras volvería a dar los mismos créditos. Si una compra se reembolsa, sus créditos dejan de contar.</li>
   <li>Contadores de consultas de compras y de sesiones (por dirección IP y por identificador de compras): se borran entre 48 y 72 horas después.</li>
   <li>Hora de la última sesión de la app (con tu identificador anónimo): se borra entre 1 y 2 días después de esa sesión.</li>
+  <li>Cuenta vinculada, solo si decides vincular (identificador de Apple o Google, identificador de compras y hash de la clave de cada teléfono vinculado, con sus fechas): se conserva mientras la cuenta exista y se borra cuando la eliminas en la app. Desvincular un teléfono borra solo los datos de ese teléfono.</li>
+  <li>Códigos de un solo uso para vincular (10 minutos) y hashes de comprobantes ya usados (hasta que caducan, como máximo 1 hora): se borran en un máximo de 24 horas después de caducar.</li>
   <li>Registros de solicitudes de Cloudflare: Cloudflare puede conservarlos unos días, según su plan.</li>
 </ul>
 
@@ -92,7 +97,7 @@ function privacyEs(c: Ctx): string {
 <p>La app está pensada para personas adultas (18 años o más). No está dirigida a menores de edad y no recopilamos a sabiendas datos de menores.</p>
 
 <h2>11. Cómo borrar tus datos</h2>
-<p>Los datos de tu dispositivo se borran al desinstalar la app (o al borrar los datos de la app en los ajustes del teléfono). Para pedir que eliminemos los datos que nuestro servidor asocia a tu identificador anónimo de compras (registros de análisis, contadores, caché y hora de la última sesión), escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a>. El registro de créditos por compra no contiene ese identificador y se conserva para que restaurar las compras no duplique los créditos.</p>
+<p>Los datos de tu dispositivo se borran al desinstalar la app (o al borrar los datos de la app en los ajustes del teléfono). Para pedir que eliminemos los datos que nuestro servidor asocia a tu identificador anónimo de compras (registros de análisis, contadores, caché y hora de la última sesión), escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a>. El registro de créditos por compra no contiene ese identificador y se conserva para que restaurar las compras no duplique los créditos. Si vinculaste tus compras con Apple o Google, puedes eliminar la cuenta vinculada tú mismo en la app: Ajustes → «Eliminar cuenta vinculada» (también desde un teléfono nuevo, después de vincularlo).</p>
 
 <h2>12. Cambios en esta política</h2>
 <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de vigencia. Si los cambios son importantes, también lo avisaremos en la app.</p>
@@ -107,7 +112,7 @@ function privacyEn(c: Ctx): string {
 
 <h2>Summary</h2>
 <ul>
-  <li>There are no user accounts: we never ask for an email or a password. The app may ask for an optional first name, which stays only on your phone.</li>
+  <li>You do not need an account: we never ask for an email or a password. If you want, you can link your purchases with Apple or Google (optional); even then we do not store your email or name. The app may ask for an optional first name, which stays only on your phone.</li>
   <li>Your food diary, weight, water, profile and settings are stored only on your device.</li>
   <li>Before your first AI photo we ask for your permission to send it to Anthropic. We do not store the photos.</li>
   <li>We do not sell your personal data.</li>
@@ -126,6 +131,9 @@ function privacyEn(c: Ctx): string {
 <h2>4. Purchases</h2>
 <p>Purchases are processed by Apple (App Store) or Google (Google Play); we never receive your card details. We use <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to manage and restore purchases through an anonymous app user ID, which does not contain your name or email. The app derives it from a random key it creates on your phone and keeps in the phone's secure storage (it is not copied to other devices or to backups); with that key it proves to our server that requests come from your phone, and the private key never leaves it. Using that ID, our server asks RevenueCat for your tier and your list of purchases (which products you bought, when, and whether they were refunded) to check whether you have access to paid features and to calculate your AI photo credits and your Coach plan months. It keeps the answer for a short time and, for each purchase that gives credits (identified by the store's transaction number), how many credits it gives and how many have been used; this way, restoring your purchases on another phone does not duplicate the credits (see "How long we keep data").</p>
 
+<h3>Linking your purchases with Apple or Google (optional)</h3>
+<p>In Settings you can link your purchases with Sign in with Apple or with Google, so you can use your purchases, your AI photo credits and your Coach months on another phone. It is optional: without linking, the app works the same, and your diary never leaves your phone. When you link, Apple or Google give the app a signed proof of your sign-in, which our server verifies. We keep only the opaque identifier Apple or Google assign to your account for this app (not your email, name or photo, even if Google includes them in the proof), the anonymous purchase ID of the linked account and, for each linked phone, a hash of its public key with the date it was linked and when it was last used. We do not keep the proof itself: only a hash of it until it expires, so it cannot be used twice. We use this data only to check that a phone belongs to the same person before giving it access to those purchases. In Settings you can unlink a phone or delete the linked account (we will ask you to sign in again). When you delete it, we erase the Apple or Google identifier, the linked phones and their link to the purchase ID; your purchases stay with Apple, Google and RevenueCat. With Apple you can also remove access in your iPhone settings (your name → Sign in with Apple).</p>
+
 <h2>5. Ads</h2>
 <p>The free version shows ads from Google AdMob. AdMob may use your device's advertising identifier (IDFA on iPhone or Advertising ID on Android) and similar technical data to show and measure ads, always subject to your consent: on iPhone you are asked for permission through App Tracking Transparency (ATT) and, where required by law, a consent form is shown. You can change these permissions at any time in your device settings. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.</p>
 
@@ -134,7 +142,7 @@ function privacyEn(c: Ctx): string {
 <p>With the Coach plan you can send your coach a summary of your day or week (calories, macros, water and weight). It is sent only if you choose to: the app opens WhatsApp with the message ready and you send it from your own account. The summary does not go through our server; the coach receives it on WhatsApp to follow up with you.</p>
 
 <h2>7. Technical data</h2>
-<p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we count purchase checks sent to RevenueCat and the sessions the app opens per IP address, and the refreshes the app requests per purchase ID. So that a session cannot be reused, we keep the time of the last session of each ID. Our technical logs never include your photos. All connections are encrypted (HTTPS).</p>
+<p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we count purchase checks sent to RevenueCat and the sessions the app opens per IP address, and the refreshes the app requests per purchase ID. So that a session cannot be reused, we keep the time of the last session of each ID. Our technical logs never include your photos or Apple or Google proofs or identifiers. All connections are encrypted (HTTPS).</p>
 
 <h2>8. How long we keep data</h2>
 <ul>
@@ -145,6 +153,8 @@ function privacyEn(c: Ctx): string {
   <li>Per-purchase credit record (store transaction number, product, date, credits it gives and credits used; it does not include your purchase ID, except for access granted directly from RevenueCat): kept with no deletion date, because if we deleted it, restoring purchases would give the same credits again. If a purchase is refunded, its credits stop counting.</li>
   <li>Purchase check and session counters (per IP address and per purchase ID): deleted 48 to 72 hours later.</li>
   <li>Time of the app's last session (with your anonymous ID): deleted 1 to 2 days after that session.</li>
+  <li>Linked account, only if you choose to link (Apple or Google identifier, purchase ID and the key hash of each linked phone, with their dates): kept while the account exists and deleted when you delete it in the app. Unlinking a phone deletes only that phone's data.</li>
+  <li>Single-use linking codes (10 minutes) and hashes of used proofs (until they expire, at most 1 hour): deleted within 24 hours after they expire.</li>
   <li>Cloudflare request logs: Cloudflare may keep them for a few days, depending on its plan.</li>
 </ul>
 
@@ -155,7 +165,7 @@ function privacyEn(c: Ctx): string {
 <p>The app is intended for adults (18 years or older). It is not directed to minors and we do not knowingly collect data from minors.</p>
 
 <h2>11. Deleting your data</h2>
-<p>The data on your device is deleted when you uninstall the app (or clear the app's data in your phone settings). To ask us to delete the data our server links to your anonymous purchase ID (analysis records, counters, cache and time of the last session), message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a>. The per-purchase credit record does not contain that ID and is kept so that restoring purchases does not duplicate credits.</p>
+<p>The data on your device is deleted when you uninstall the app (or clear the app's data in your phone settings). To ask us to delete the data our server links to your anonymous purchase ID (analysis records, counters, cache and time of the last session), message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a>. The per-purchase credit record does not contain that ID and is kept so that restoring purchases does not duplicate credits. If you linked your purchases with Apple or Google, you can delete the linked account yourself in the app: Settings → "Delete linked account" (also from a new phone, after linking it).</p>
 
 <h2>12. Changes to this policy</h2>
 <p>If we change this policy, we will post the new version on this page with its effective date. If the changes are significant, we will also let you know in the app.</p>

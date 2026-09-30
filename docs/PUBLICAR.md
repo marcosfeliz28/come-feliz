@@ -146,6 +146,70 @@ Los nombres y descripciones para las tiendas están en [TIENDAS.md](TIENDAS.md).
 
 No hace falta configurar *Offerings*: la app lee los productos directamente.
 
+### 4.4 Vincular compras con Apple o Google (opcional para el usuario)
+
+En *Ajustes* la app ofrece «Protege tus compras (opcional)»: con «Continuar con Apple» (solo iPhone) o
+«Continuar con Google», las compras, los créditos de fotos con IA y los meses de Coach se pueden usar en
+otro teléfono (también de otra plataforma si la cuenta tiene las dos identidades). El diario sigue solo en
+el teléfono y nadie está obligado a vincular. Cada botón aparece solo cuando está configurado; sin
+configurar nada, la tarjeta no se muestra.
+
+**Apple (Sign in with Apple):**
+
+1. [developer.apple.com](https://developer.apple.com/account) → *Certificates, Identifiers & Profiles* →
+   *Identifiers* → `com.marcosfeliz.comefeliz` → activa **Sign in with Apple** y guarda. Haz lo mismo con
+   `com.marcosfeliz.comefeliz.dev` si usas la build de desarrollo. (EAS suele activar la capacidad sola al
+   compilar porque `app.config.ts` lleva `usesAppleSignIn: true`; compruébalo.)
+2. En el servidor, `APPLE_BUNDLE_ID` ya vale `com.marcosfeliz.comefeliz` (`server/wrangler.jsonc`). Para
+   probar con la build de desarrollo añade el otro separado por coma:
+   `com.marcosfeliz.comefeliz,com.marcosfeliz.comefeliz.dev`.
+3. **Eliminación de cuenta y revocación del token** (Guideline 5.1.1(v)): la app ya permite «Eliminar
+   cuenta vinculada». Para que además el servidor revoque el token de Apple: *Keys* → **+** → activa
+   *Sign in with Apple* → configúrala con el App ID → descarga el `.p8` y anota el *Key ID* y tu *Team ID*.
+   Luego:
+   ```bash
+   cd server
+   npx wrangler secret put APPLE_TEAM_ID
+   npx wrangler secret put APPLE_SIGNIN_KEY_ID
+   npx wrangler secret put APPLE_SIGNIN_PRIVATE_KEY   # pega el contenido completo del .p8
+   ```
+   Sin estas tres claves la cuenta se borra igual, pero el token no se revoca (**A VERIFICAR** con Apple
+   si hace falta para la revisión; el código de revocación no se ha probado contra Apple real).
+
+**Google (Google Sign-In):** en [console.cloud.google.com](https://console.cloud.google.com), crea (o
+elige) un proyecto → *APIs y servicios* → *Pantalla de consentimiento de OAuth* (tipo *Externo*; nombre
+«Come Feliz», correo de soporte, enlace a `/privacy`; sin permisos adicionales) → *Credenciales* →
+*Crear credenciales* → *ID de cliente de OAuth*, tres veces:
+
+1. Tipo **Aplicación web** (nombre «Come Feliz servidor»). Es el `webClientId` de la app y la
+   `aud` de los tokens de Android: va en `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` y en `GOOGLE_CLIENT_IDS`.
+2. Tipo **Android**: package `com.marcosfeliz.comefeliz` y la **huella SHA-1** del certificado con que
+   se firma la app. Sácala con `npx eas-cli@latest credentials` → Android → *production* (Keystore) →
+   SHA1. Si publicas con *Play App Signing*, añade también otro cliente Android con la SHA-1 de
+   Play Console → *Configuración* → *Integridad de la app* → *Firma de apps* (la que usa la app
+   descargada de Google Play). La app no usa este ID directamente, pero sin él Google rechaza el inicio
+   de sesión en Android.
+3. Tipo **iOS**: bundle ID `com.marcosfeliz.comefeliz`. Va en `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` (la
+   compilación crea con él el esquema de URL `com.googleusercontent.apps.…`) y también en
+   `GOOGLE_CLIENT_IDS` (**A VERIFICAR** qué `aud` trae el token en iPhone: el del cliente iOS o el web).
+
+Después, en `server/wrangler.jsonc`: `"GOOGLE_CLIENT_IDS": "<id web>,<id iOS>"`, y `npx wrangler deploy`.
+En EAS añade `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` y `EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID` (paso 6) y vuelve a
+compilar. La biblioteca (`@react-native-google-signin/google-signin`, versión gratuita) no permite pasar
+un nonce: el servidor exige entonces un token de menos de 5 minutos y de un solo uso (docs/API.md).
+También pide siempre el perfil básico (correo y nombre) aunque la app no pide ningún permiso: el
+servidor no los guarda.
+
+**RevenueCat:** los ids de la app (`cf_…`) son *custom App User IDs*, nunca anónimos. Al vincular en un
+teléfono nuevo la app llama `Purchases.logIn(<id de la cuenta>)`, que cambia de usuario **sin fusionar**
+compras (solo se fusionan al hacer `logIn` desde un id anónimo). Al desvincular llama
+`Purchases.logIn(<id propio del teléfono>)` y no `logOut()` (eso crearía un id anónimo que el servidor no
+conoce). Lo comprado en ese teléfono **antes** de vincular sigue en su id propio: para pasarlo a la cuenta,
+«Restaurar compras» después de vincular (depende del ajuste *Transfer behavior* del proyecto en RevenueCat,
+por defecto *Transfer to new App User ID*). Los créditos van por compra, así que nada se duplica.
+**A VERIFICAR en sandbox**: vincular en un segundo teléfono y ver que el nivel, los créditos y los meses de
+Coach aparecen; desvincular y ver que vuelve a los suyos.
+
 ## 5. Anuncios (AdMob)
 
 1. Crea una cuenta en [admob.google.com](https://admob.google.com).
@@ -173,6 +237,9 @@ npx eas-cli@latest env:create --name EXPO_PUBLIC_ADMOB_BANNER_IOS --value ca-app
 npx eas-cli@latest env:create --name EXPO_PUBLIC_ADMOB_BANNER_ANDROID --value ca-app-pub-.../...
 npx eas-cli@latest env:create --name ADMOB_IOS_APP_ID --value ca-app-pub-...~...
 npx eas-cli@latest env:create --name ADMOB_ANDROID_APP_ID --value ca-app-pub-...~...
+# Opcionales: vincular compras con Google (paso 4.4)
+npx eas-cli@latest env:create --name EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID --value 1234-xxxx.apps.googleusercontent.com
+npx eas-cli@latest env:create --name EXPO_PUBLIC_GOOGLE_IOS_CLIENT_ID --value 1234-yyyy.apps.googleusercontent.com
 ```
 
 También puedes crearlas en [expo.dev](https://expo.dev) → tu proyecto → *Environment variables*.
@@ -290,10 +357,10 @@ npx eas-cli@latest submit --platform android --latest
     teléfono tiene.
   - En Android, el cliente escribe el código en Google Play y luego **debe abrir la app**. Si no la abre
     en unos 3 días, Google anula el canje automáticamente (la compra no se confirmó).
-  - **Ahora mismo el canje dentro de la app está oculto** (`FEATURES.codeRedemption = false` en
-    `src/config.ts`). Mientras siga así, el cliente canjea el código en la App Store (*Canjear código
-    o tarjeta regalo*) o en Google Play (*Canjear código*) y después abre la app; el mes de Coach
-    debería reconocerse igual (**A VERIFICAR** en TestFlight y en la prueba interna de Google). Para volver a mostrar el botón, cambia el valor a `true` y compila de nuevo.
+  - El cliente también puede canjearlo directamente en la App Store (*Canjear código o tarjeta
+    regalo*) o en Google Play (*Canjear código*) y después abrir la app; el mes de Coach debería
+    reconocerse igual (**A VERIFICAR** en TestFlight y en la prueba interna de Google). El botón de
+    canje de la app se puede ocultar con `FEATURES.codeRedemption = false` en `src/config.ts`.
   - Los códigos ya no se crean en `/admin`. El sistema anterior (códigos `MF-…`) está apagado en el
     servidor (`COACH_CODES_ENABLED`, ver server/README.md).
 - **Gasto de la IA y margen de los paquetes**: cada paquete de US$3.99 deja unos US$3.39 después de la

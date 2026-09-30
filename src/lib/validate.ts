@@ -1,5 +1,8 @@
+import { z } from 'zod';
+
 import type { ReminderSettings, ReminderTime } from '../store/app';
 import { isValidDateKey } from './dates';
+import { calculateGoals } from './nutrition';
 import type { ActivityLevel, Goals, GoalType, Profile, Tier, UnitSystem } from './types';
 
 /*
@@ -42,16 +45,47 @@ export function sanitizeProfile(v: unknown, now: Date = new Date()): Profile | n
   };
 }
 
+/**
+ * Limits of a daily goal. The same ones apply to calculated goals, hand-edited goals and backups,
+ * so every goal the app accepts can be saved, exported and restored.
+ */
+export const GOAL_LIMITS = {
+  kcal: { min: 800, max: 8000 },
+  protein: { min: 0, max: 500 },
+  carbs: { min: 0, max: 1000 },
+  fat: { min: 0, max: 400 },
+  waterMl: { min: 500, max: 8000 },
+} as const;
+
+export type GoalField = keyof typeof GOAL_LIMITS;
+
+/** First goal value outside GOAL_LIMITS, or null when all are valid. */
+export function goalOutOfRange(g: Record<GoalField, unknown>): GoalField | null {
+  for (const field of Object.keys(GOAL_LIMITS) as GoalField[]) {
+    if (!num(g[field], GOAL_LIMITS[field].min, GOAL_LIMITS[field].max)) return field;
+  }
+  return null;
+}
+
+/**
+ * A profile is only accepted if the goals calculated from it fit GOAL_LIMITS. Otherwise the form
+ * explains why instead of saving goals that could not be restored later (extreme heights, weights
+ * or ages). Returns the first field out of range, or null.
+ */
+export function calculatedGoalsProblem(profile: Profile, now?: Date): GoalField | null {
+  return goalOutOfRange(calculateGoals(profile, now));
+}
+
 export function sanitizeGoals(v: unknown): Goals | null {
   if (!isObj(v)) return null;
-  if (!num(v.kcal, 800, 8000) || !num(v.protein, 0, 500) || !num(v.carbs, 0, 1000) || !num(v.fat, 0, 400)) return null;
-  if (!num(v.waterMl, 500, 8000)) return null;
+  if (goalOutOfRange(v as Record<GoalField, unknown>)) return null;
+  const g = v as Record<GoalField, number>;
   return {
-    kcal: v.kcal,
-    protein: v.protein,
-    carbs: v.carbs,
-    fat: v.fat,
-    waterMl: v.waterMl,
+    kcal: g.kcal,
+    protein: g.protein,
+    carbs: g.carbs,
+    fat: g.fat,
+    waterMl: g.waterMl,
     custom: v.custom === true,
   };
 }
@@ -122,139 +156,141 @@ export function sanitizeRecipeDraft(v: unknown): SavedRecipeDraft | null {
   return { id, name: v.name, servings: v.servings, servingsText: v.servingsText, items, updatedAt: v.updatedAt };
 }
 
-/* ---------- backup rows ---------- */
+/* ---------- backup rows (backup file format version 1) ---------- */
 
-type ColumnType = 'int' | 'num' | 'text' | 'text?' | 'date';
-type TableSchema = Record<string, ColumnType>;
+/*
+ * Every table and row of a backup is checked with Zod before anything is deleted. Unknown columns
+ * are dropped; missing tables, bad rows, duplicate keys, orphans or invalid settings reject the
+ * whole file, so a damaged backup never replaces good data.
+ */
 
-/** Expected columns of each table in a backup (schema version 1). */
-export const BACKUP_SCHEMA: Record<string, TableSchema> = {
-  kv: { key: 'text', value: 'text' },
-  entries: {
-    id: 'int',
-    date: 'date',
-    meal: 'text',
-    food_key: 'text',
-    name: 'text',
-    brand: 'text?',
-    grams: 'num',
-    serving_label: 'text',
-    quantity: 'num',
-    kcal: 'num',
-    protein: 'num',
-    carbs: 'num',
-    fat: 'num',
-    created_at: 'int',
-  },
-  custom_foods: {
-    id: 'int',
-    name: 'text',
-    brand: 'text?',
-    barcode: 'text?',
-    serving_label: 'text',
-    serving_grams: 'num',
-    kcal: 'num',
-    protein: 'num',
-    carbs: 'num',
-    fat: 'num',
-    created_at: 'int',
-  },
-  recipes: { id: 'int', name: 'text', servings: 'num', created_at: 'int' },
-  recipe_items: {
-    id: 'int',
-    recipe_id: 'int',
-    food_key: 'text',
-    name: 'text',
-    grams: 'num',
-    kcal: 'num',
-    protein: 'num',
-    carbs: 'num',
-    fat: 'num',
-  },
-  favorites: { food_key: 'text', created_at: 'int' },
-  food_cache: { food_key: 'text', data: 'text', updated_at: 'int' },
-  water: { date: 'date', ml: 'num' },
-  weights: { date: 'date', kg: 'num', created_at: 'int' },
-};
+const MAX_NUMBER = 1e7;
+const zInt = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
+const zNum = z.number().finite().min(0).max(MAX_NUMBER);
+const zText = z.string().max(100_000);
+const zShortTextOrNull = z
+  .string()
+  .max(1000)
+  .nullish()
+  .transform((v) => v ?? null);
+const zDate = z.string().refine(isValidDateKey);
 
-/** Primary key of each backup table (must match the SQLite schema in src/db/index.ts). */
-export const BACKUP_PRIMARY_KEYS: Record<string, string> = {
+/** Row schema of each table restored from a backup. Their keys are the columns written to SQLite. */
+export const BACKUP_TABLE_SCHEMAS = {
+  kv: z.object({ key: zText, value: zText }),
+  entries: z.object({
+    id: zInt,
+    date: zDate,
+    meal: z.enum(['breakfast', 'lunch', 'dinner', 'snack']),
+    food_key: zText,
+    name: zText,
+    brand: zShortTextOrNull,
+    grams: zNum,
+    serving_label: zText,
+    quantity: zNum.refine((v) => v > 0),
+    kcal: zNum,
+    protein: zNum,
+    carbs: zNum,
+    fat: zNum,
+    created_at: zInt,
+  }),
+  custom_foods: z.object({
+    id: zInt,
+    name: zText,
+    brand: zShortTextOrNull,
+    barcode: zShortTextOrNull,
+    serving_label: zText,
+    serving_grams: zNum.refine((v) => v > 0),
+    kcal: zNum,
+    protein: zNum,
+    carbs: zNum,
+    fat: zNum,
+    created_at: zInt,
+  }),
+  recipes: z.object({ id: zInt, name: zText, servings: zNum.refine((v) => v >= 1), created_at: zInt }),
+  recipe_items: z.object({
+    id: zInt,
+    recipe_id: zInt,
+    food_key: zText,
+    name: zText,
+    grams: zNum,
+    kcal: zNum,
+    protein: zNum,
+    carbs: zNum,
+    fat: zNum,
+  }),
+  favorites: z.object({ food_key: zText, created_at: zInt }),
+  water: z.object({ date: zDate, ml: zNum }),
+  weights: z.object({ date: zDate, kg: z.number().finite().min(20).max(400), created_at: zInt }),
+} as const;
+
+export type BackupTable = keyof typeof BACKUP_TABLE_SCHEMAS;
+
+/** Tables of a backup, in insert order (parents before children). */
+export const BACKUP_TABLES = Object.keys(BACKUP_TABLE_SCHEMAS) as BackupTable[];
+
+/** Columns of each table, taken from the schemas (never from the file). */
+export const BACKUP_COLUMNS = Object.fromEntries(
+  BACKUP_TABLES.map((t) => [t, Object.keys(BACKUP_TABLE_SCHEMAS[t].shape)]),
+) as Record<BackupTable, string[]>;
+
+/** Primary key of each table (must match the SQLite schema in src/db/schema.ts). */
+export const BACKUP_PRIMARY_KEYS: Record<BackupTable, string> = {
   kv: 'key',
   entries: 'id',
   custom_foods: 'id',
   recipes: 'id',
   recipe_items: 'id',
   favorites: 'food_key',
-  food_cache: 'food_key',
   water: 'date',
   weights: 'date',
 };
 
-const MAX_NUMBER = 1e7;
-
-function checkValue(type: ColumnType, v: unknown): boolean {
-  switch (type) {
-    case 'int':
-      return typeof v === 'number' && Number.isInteger(v) && v >= 0;
-    case 'num':
-      return num(v, 0, MAX_NUMBER);
-    case 'text':
-      return typeof v === 'string' && v.length <= 100_000;
-    case 'text?':
-      return v === null || v === undefined || (typeof v === 'string' && v.length <= 1000);
-    case 'date':
-      return typeof v === 'string' && isValidDateKey(v);
-  }
-}
+/**
+ * Tables that older backups may contain but that are not restored: `food_cache` only holds product
+ * data downloaded from Open Food Facts, which the app downloads again when needed.
+ */
+export const IGNORED_BACKUP_TABLES = ['food_cache'] as const;
 
 export type BackupCheck =
-  | { ok: true; rows: Record<string, Record<string, unknown>[]>; counts: Record<string, number> }
+  | {
+      ok: true;
+      rows: Record<BackupTable, Record<string, unknown>[]>;
+      counts: Record<BackupTable, number>;
+      /** Rows of ignored tables that were in the file (not restored). */
+      ignored: Record<string, number>;
+    }
   | { ok: false; reason: string };
 
-/**
- * Validates every row of a backup and returns only the known columns. Rejects the whole file on
- * the first problem so a damaged backup never replaces good data.
- */
 export function checkBackupTables(tables: unknown): BackupCheck {
   if (!isObj(tables)) return { ok: false, reason: 'tables' };
-  const rows: Record<string, Record<string, unknown>[]> = {};
-  const counts: Record<string, number> = {};
-  for (const [table, schema] of Object.entries(BACKUP_SCHEMA)) {
+  const rows = {} as Record<BackupTable, Record<string, unknown>[]>;
+  const counts = {} as Record<BackupTable, number>;
+  for (const table of BACKUP_TABLES) {
     const list = tables[table];
     if (!Array.isArray(list)) return { ok: false, reason: `${table}: missing` };
     const clean: Record<string, unknown>[] = [];
     for (let i = 0; i < list.length; i++) {
-      const row = list[i];
-      if (!isObj(row)) return { ok: false, reason: `${table}[${i}]` };
-      const out: Record<string, unknown> = {};
-      for (const [col, type] of Object.entries(schema)) {
-        if (!checkValue(type, row[col])) return { ok: false, reason: `${table}[${i}].${col}` };
-        out[col] = row[col] ?? null;
+      const parsed = BACKUP_TABLE_SCHEMAS[table].safeParse(list[i]);
+      if (!parsed.success) {
+        const col = parsed.error.issues[0]?.path[0];
+        return { ok: false, reason: col === undefined ? `${table}[${i}]` : `${table}[${i}].${String(col)}` };
       }
-      clean.push(out);
+      clean.push(parsed.data);
     }
     rows[table] = clean;
     counts[table] = clean.length;
   }
 
-  // Each row's primary key must be unique: a restore would otherwise silently drop rows.
-  for (const [table, key] of Object.entries(BACKUP_PRIMARY_KEYS)) {
+  // Each row's primary key must be unique: the restore inserts rows and would fail halfway.
+  for (const table of BACKUP_TABLES) {
+    const key = BACKUP_PRIMARY_KEYS[table];
     const seen = new Set(rows[table].map((r) => r[key]));
     if (seen.size !== rows[table].length) return { ok: false, reason: `${table}: duplicate ${key}` };
   }
 
-  // Values that must make sense beyond their type.
-  const meals = ['breakfast', 'lunch', 'dinner', 'snack'];
-  if (rows.entries.some((e) => !meals.includes(e.meal as string) || (e.quantity as number) <= 0)) {
-    return { ok: false, reason: 'entries: meal/quantity' };
-  }
-  if (rows.recipes.some((r) => (r.servings as number) < 1)) return { ok: false, reason: 'recipes: servings' };
-  if (rows.custom_foods.some((f) => (f.serving_grams as number) <= 0))
-    return { ok: false, reason: 'custom_foods: grams' };
-  if (rows.weights.some((w) => !num(w.kg, 20, 400))) return { ok: false, reason: 'weights: kg' };
   const recipeIds = new Set(rows.recipes.map((r) => r.id));
-  if (rows.recipe_items.some((i) => !recipeIds.has(i.recipe_id)))
-    return { ok: false, reason: 'recipe_items: recipe_id' };
+  if (rows.recipe_items.some((i) => !recipeIds.has(i.recipe_id))) return { ok: false, reason: 'recipe_items: recipe_id' };
 
   // Settings stored as JSON must still be valid.
   for (const kv of rows.kv) {
@@ -267,5 +303,11 @@ export function checkBackupTables(tables: unknown): BackupCheck {
     if (kv.key === 'profile' && !sanitizeProfile(value)) return { ok: false, reason: 'kv.profile' };
     if (kv.key === 'goals' && !sanitizeGoals(value)) return { ok: false, reason: 'kv.goals' };
   }
-  return { ok: true, rows, counts };
+
+  const ignored: Record<string, number> = {};
+  for (const table of IGNORED_BACKUP_TABLES) {
+    const list = tables[table];
+    if (Array.isArray(list) && list.length > 0) ignored[table] = list.length;
+  }
+  return { ok: true, rows, counts, ignored };
 }

@@ -20,11 +20,11 @@ import { getAppUserId, refreshPurchases } from '../lib/purchases';
 import { refreshCredits } from '../lib/credits';
 import { hasFeature } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
+import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';
 import { parseDecimal } from '../lib/units';
 import { useApp, useTier } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
-const MAX_SIDE = 1024;
 
 type Row = AiItem & { selected: boolean; gramsText: string };
 
@@ -87,6 +87,7 @@ export default function PhotoScreen() {
         'too_many_requests',
         'entitlement_error',
         'no_credits',
+        'ambiguous',
       ];
       if (known.includes(e.code)) return t(`photo.errors.${e.code}`);
     }
@@ -127,7 +128,7 @@ export default function PhotoScreen() {
         kind: 'results',
         uri: pending.uri,
         notes: res.notes,
-        remaining: res.remainingToday,
+        remaining: res.remainingToday ?? undefined,
         rows: res.items.map((i) => ({ ...i, selected: true, gramsText: String(Math.round(i.grams)) })),
       });
     } catch (e) {
@@ -135,18 +136,24 @@ export default function PhotoScreen() {
         // Purchases may have changed (refund, new pack, Coach months ended): re-read them.
         refreshPurchases().then(() => refreshCredits(true));
       }
+      const code = e instanceof ApiError ? e.code : null;
       const retryable =
-        e instanceof ApiError &&
+        code !== null &&
         [
           'network',
           'in_progress',
           'ai_error',
+          'ambiguous',
           'service_busy',
           'entitlement_error',
           'session_invalid',
           'session_expired',
-        ].includes(e.code);
-      setPhase({ kind: 'error', uri: pending.uri, message: errorMessage(e), retry: retryable ? pending : undefined });
+        ].includes(code);
+      // The server stores the answer to each Idempotency-Key and repeats it. Only without an answer
+      // (network) or while it is still running is the same key reused; otherwise a retry is a new
+      // analysis with a new key.
+      const retry = code === 'network' || code === 'in_progress' ? pending : { ...pending, key: randomUUID() };
+      setPhase({ kind: 'error', uri: pending.uri, message: errorMessage(e), retry: retryable ? retry : undefined });
     }
   };
 
@@ -168,15 +175,21 @@ export default function PhotoScreen() {
     setPhase({ kind: 'analyzing', uri: asset.uri });
     let base64: string;
     try {
-      // Shrink to MAX_SIDE on the longest side: faster upload and cheaper analysis.
-      let context = ImageManipulator.manipulate(asset.uri);
-      if (asset.width > MAX_SIDE || asset.height > MAX_SIDE) {
-        context = context.resize(asset.width >= asset.height ? { width: MAX_SIDE } : { height: MAX_SIDE });
+      // JPEG, ≤ 1024 px, aiming at ≤ 300 KB (photoCompress.ts): faster upload and cheaper analysis.
+      const photo = await compressForAnalysis(async (maxSide, quality) => {
+        let context = ImageManipulator.manipulate(asset.uri);
+        const size = resizeTarget(asset.width, asset.height, maxSide);
+        if (size) context = context.resize(size);
+        const image = await context.renderAsync();
+        const saved = await image.saveAsync({ compress: quality, format: SaveFormat.JPEG, base64: true });
+        if (!saved.base64) throw new Error('no base64');
+        return saved.base64;
+      });
+      if (photo.base64.length > SERVER_MAX_BASE64_CHARS) {
+        setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.image_too_large') });
+        return;
       }
-      const image = await context.renderAsync();
-      const saved = await image.saveAsync({ compress: 0.7, format: SaveFormat.JPEG, base64: true });
-      if (!saved.base64) throw new Error('no base64');
-      base64 = saved.base64;
+      base64 = photo.base64;
     } catch {
       setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic') });
       return;

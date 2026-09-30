@@ -1,22 +1,12 @@
 import { runInTransaction, SCHEMA_VERSION } from '../db';
 import type { LogEntry } from './types';
-import { BACKUP_SCHEMA, checkBackupTables, RECIPE_DRAFT_KV_PREFIX } from './validate';
+import { BACKUP_COLUMNS, BACKUP_TABLES, checkBackupTables, RECIPE_DRAFT_KV_PREFIX } from './validate';
 
 /** Tables included in a backup, in insert order (parents before children). */
-const TABLES = [
-  'kv',
-  'entries',
-  'custom_foods',
-  'recipes',
-  'recipe_items',
-  'favorites',
-  'food_cache',
-  'water',
-  'weights',
-] as const;
+const TABLES = BACKUP_TABLES;
 
 /** Settings that belong to this device/purchase and must not travel in a backup. */
-export const DEVICE_ONLY_KV = new Set(['deviceId', 'coachAccess', 'coachUntil', 'purchasedTier', 'aiConsent', 'lastAutoBackup']);
+export const DEVICE_ONLY_KV = new Set(['deviceId', 'coachAccess', 'coachUntil', 'purchasedTier', 'aiConsent', 'lastAutoBackup', 'linkedAccount']);
 
 /** Unsaved recipe drafts are never exported, and a restore drops them (their recipe ids may not match). */
 const notExported = (key: unknown) => DEVICE_ONLY_KV.has(String(key)) || String(key).startsWith(RECIPE_DRAFT_KV_PREFIX);
@@ -49,7 +39,7 @@ export function isBackupFile(data: unknown): data is BackupFile {
 }
 
 export type BackupInspection =
-  | { ok: true; backup: BackupFile; counts: Record<string, number> }
+  | { ok: true; backup: BackupFile; counts: Record<string, number>; ignored: Record<string, number> }
   | { ok: false; reason: 'not_backup' | 'too_new' | 'invalid'; detail?: string };
 
 /** Validates a parsed backup completely without touching the database. */
@@ -60,7 +50,7 @@ export function inspectBackup(data: unknown): BackupInspection {
   if (data.schemaVersion > SCHEMA_VERSION) return { ok: false, reason: 'too_new' };
   const check = checkBackupTables(data.tables);
   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
-  return { ok: true, backup: { ...data, tables: check.rows }, counts: check.counts };
+  return { ok: true, backup: { ...data, tables: check.rows }, counts: check.counts, ignored: check.ignored };
 }
 
 /**
@@ -82,9 +72,10 @@ export async function restoreBackup(data: unknown): Promise<void> {
       }
     }
     for (const table of TABLES) {
-      // Column names come from our own schema, never from the file.
-      const columns = Object.keys(BACKUP_SCHEMA[table]);
-      const sql = `INSERT OR REPLACE INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`;
+      // Column names come from our own schema, never from the file. Plain INSERT: after the
+      // deletes above, any conflict means the file is inconsistent, and it aborts the restore.
+      const columns = BACKUP_COLUMNS[table];
+      const sql = `INSERT INTO ${table} (${columns.join(', ')}) VALUES (${columns.map(() => '?').join(', ')})`;
       for (const row of tables[table] ?? []) {
         if (table === 'kv' && notExported(row.key)) continue;
         await tx.runAsync(sql, ...columns.map((c) => row[c] as string | number | null));

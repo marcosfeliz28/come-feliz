@@ -6,6 +6,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Text, View } from 'react-native';
 
+import { AccountCard } from '../../components/AccountCard';
 import { Card, Divider, ListRow, Screen, Segmented, SectionTitle, Small } from '../../components/ui';
 import { BRAND, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
@@ -68,7 +69,10 @@ export default function SettingsScreen() {
       recipes: n.recipes,
       date: formatDateFull(new Date(inspection.backup.exportedAt), locale),
     });
-    Alert.alert(t('settings.importBackup'), `${summary}\n\n${t('settings.importConfirm')}`, [
+    const cacheNote = inspection.ignored.food_cache
+      ? `\n${t('settings.importCacheSkipped', { count: inspection.ignored.food_cache })}`
+      : '';
+    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}\n\n${t('settings.importConfirm')}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.confirm'),
@@ -104,8 +108,8 @@ export default function SettingsScreen() {
       const text = await pickJsonFile();
       if (text === null) return;
       data = JSON.parse(text);
-    } catch {
-      Alert.alert(t('settings.importError'));
+    } catch (e) {
+      Alert.alert(e instanceof Error && e.message === 'file_too_large' ? t('settings.importTooLarge') : t('settings.importError'));
       return;
     }
     confirmAndRestore(data, 'file');
@@ -158,6 +162,7 @@ export default function SettingsScreen() {
           {t('common.seePlans')}
         </Text>
       </Card>
+      <AccountCard />
 
       <Card style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="person-outline" title={t('settings.profile')} chevron onPress={() => router.push('/profile')} />

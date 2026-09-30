@@ -2,7 +2,7 @@ import { Linking, Platform } from 'react-native';
 import type { CustomerInfo, PurchasesStoreProduct } from 'react-native-purchases';
 
 import { REVENUECAT } from '../config';
-import { getIdentity } from './identity';
+import { getActiveAppUserId, subscribeLinkedAccount } from './accountState';
 import { coachUntilFrom, tierFromEntitlements } from './tiers';
 import type { Tier } from './types';
 
@@ -67,12 +67,17 @@ async function configure(): Promise<boolean> {
   if (!m) return false;
   try {
     const Purchases = m.default;
-    // RevenueCat uses this device's key id (identity.ts), the same id the server's sessions prove.
-    // Without an identity (web) RevenueCat keeps its own anonymous id.
-    const identity = await getIdentity();
-    Purchases.configure(identity ? { apiKey: REVENUECAT.apiKey, appUserID: identity.appUserId } : { apiKey: REVENUECAT.apiKey });
+    // RevenueCat uses the active id (accountState.ts): the linked account's or this device's key id
+    // (identity.ts), the same id the server's sessions prove. Without an identity (web) RevenueCat
+    // keeps its own anonymous id.
+    const appUserId = await getActiveAppUserId();
+    Purchases.configure(appUserId ? { apiKey: REVENUECAT.apiKey, appUserID: appUserId } : { apiKey: REVENUECAT.apiKey });
     configured = true;
     Purchases.addCustomerInfoUpdateListener((info) => onUpdate?.(purchaseStateFrom(info)));
+    // Linked, unlinked or deleted (also from another phone): follow the new active id.
+    subscribeLinkedAccount(() => {
+      syncPurchasesUser();
+    });
     onUpdate?.(purchaseStateFrom(await Purchases.getCustomerInfo()));
     return true;
   } catch (error) {
@@ -93,6 +98,32 @@ export async function refreshPurchases(): Promise<PurchaseState | null> {
     console.warn('RevenueCat refresh failed', error);
     return null;
   }
+}
+
+let syncing: Promise<PurchaseState | null> = Promise.resolve(null);
+
+/**
+ * Makes RevenueCat use the active app user id after linking or unlinking (one call at a time).
+ * Our ids are custom ids, never RevenueCat anonymous ids, so `logIn` just switches users without
+ * merging purchases. `logOut` is not used: it would switch to a new anonymous id that the server's
+ * sessions don't know. Resolves with the new purchase state, or null if nothing changed or it failed.
+ */
+export function syncPurchasesUser(): Promise<PurchaseState | null> {
+  syncing = syncing.then(async () => {
+    if (!(await whenPurchasesReady()) || !mod) return null;
+    try {
+      const target = await getActiveAppUserId();
+      if (!target || (await mod.default.getAppUserID()) === target) return null;
+      const { customerInfo } = await mod.default.logIn(target);
+      const state = purchaseStateFrom(customerInfo);
+      onUpdate?.(state);
+      return state;
+    } catch (error) {
+      console.warn('RevenueCat logIn failed', error);
+      return null;
+    }
+  });
+  return syncing;
 }
 
 export async function getAppUserId(): Promise<string | null> {

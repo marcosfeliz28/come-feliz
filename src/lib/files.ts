@@ -11,11 +11,21 @@ export async function shareTextFile(fileName: string, content: string, mimeType:
   await Sharing.shareAsync(file.uri, { mimeType, dialogTitle });
 }
 
-/** Lets the user pick a JSON file and returns its text, or null if cancelled. */
+/** Largest backup file accepted. A backup of years of daily use is a few MB at most. */
+export const MAX_BACKUP_BYTES = 20 * 1024 * 1024;
+
+/**
+ * Lets the user pick a JSON file and returns its text, or null if cancelled. Checks the size before
+ * reading it into memory → Error('file_too_large').
+ */
 export async function pickJsonFile(): Promise<string | null> {
   const result = await DocumentPicker.getDocumentAsync({ type: ['application/json', 'text/plain', '*/*'], copyToCacheDirectory: true });
-  if (result.canceled || !result.assets?.[0]) return null;
-  return new File(result.assets[0].uri).text();
+  const asset = result.canceled ? undefined : result.assets?.[0];
+  if (!asset) return null;
+  const file = new File(asset.uri);
+  const size = asset.size ?? file.size ?? 0;
+  if (size > MAX_BACKUP_BYTES) throw new Error('file_too_large');
+  return file.text();
 }
 
 /** Copy of the data taken automatically right before a restore, so it can be undone. */

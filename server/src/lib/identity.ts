@@ -7,11 +7,11 @@
  *     otherwise it is ignored. If it is valid it wins and no session is needed.
  */
 import type { Env } from "../env";
-import { coachCodesEnabled, creditConfig, secret } from "../env";
+import { coachCodesEnabled, creditConfig, revenueCatTimeoutMs, secret } from "../env";
 import { getCodeById, isDeviceBound } from "./codeStore";
 import { hourBucket } from "./dates";
 import { clientIp, HttpError } from "./http";
-import { allowsPhotos, isValidAppUserId, type RcLookup, RevenueCatError, resolveRevenueCat } from "./revenuecat";
+import { allowsPhotos, isValidAppUserId, RcBudget, type RcLookup, RevenueCatError, resolveRevenueCat } from "./revenuecat";
 import { requireSession } from "./session";
 import { verifyToken } from "./token";
 import { reserveAttempt } from "./usage";
@@ -29,6 +29,8 @@ const NOT_ENTITLED_MESSAGE = "Esta función requiere Come Feliz Plus o el plan C
 
 export interface IdentityDeps {
   fetchImpl?: typeof fetch;
+  /** RevenueCat time budget shared by every RevenueCat call of the request (default: a new one). */
+  rcBudget?: RcBudget;
 }
 
 /** Checks a legacy coach token against its signature and the current state of the code in D1. */
@@ -55,14 +57,15 @@ export async function reserveRefresh(env: Env, appUserId: string, now: number): 
 /**
  * Looks up an app user id in RevenueCat (through the cache unless `forceRefresh`).
  * Cache misses count against the per-IP limit → 429 too_many_requests.
- * RevenueCat failures → 502 entitlement_error. Missing secret → 503 not_configured.
+ * RevenueCat failures (timeout / budget spent, network, 429, 5xx, invalid JSON, unexpected shape)
+ * → 502 entitlement_error, before anything is reserved. Missing secret → 503 not_configured.
  */
 export async function lookupRevenueCat(
   request: Request,
   env: Env,
   appUserId: string,
   now: number,
-  opts: { forceRefresh?: boolean; fetchImpl?: typeof fetch } = {},
+  opts: { forceRefresh?: boolean; fetchImpl?: typeof fetch; budget?: RcBudget } = {},
 ): Promise<RcLookup> {
   if (!isValidAppUserId(appUserId)) throw new HttpError(401, "not_entitled", NOT_ENTITLED_MESSAGE);
   const rcKey = secret(env.REVENUECAT_SECRET_KEY);
@@ -81,10 +84,12 @@ export async function lookupRevenueCat(
       fetchImpl: opts.fetchImpl,
       onCacheMiss,
       forceRefresh: opts.forceRefresh,
+      budget: opts.budget ?? new RcBudget(revenueCatTimeoutMs(env)),
     });
   } catch (err) {
     if (err instanceof RevenueCatError) {
-      console.error("RevenueCat check failed", { status: err.status, message: err.message });
+      // Kind and HTTP status only (never the app user id).
+      console.error({ event: "revenuecat_error", kind: err.kind, status: err.status ?? null });
       throw new HttpError(
         502,
         "entitlement_error",
@@ -109,7 +114,7 @@ export async function resolveIdentity(
   }
 
   const appUserId = await requireSession(request, env, now);
-  const rc = await lookupRevenueCat(request, env, appUserId, now, { fetchImpl: deps.fetchImpl });
+  const rc = await lookupRevenueCat(request, env, appUserId, now, { fetchImpl: deps.fetchImpl, budget: deps.rcBudget });
   if (allowsPhotos(rc.tier)) {
     return { kind: "revenuecat", usageKey: `rc:${rc.canonicalId}`, appUserId, rc };
   }

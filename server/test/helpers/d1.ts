@@ -2,7 +2,11 @@
  * A small D1Database stand-in backed by a real SQLite engine (node:sqlite), so tests run the
  * exact SQL the Worker uses. Every call yields to the event loop first (like a D1 round trip),
  * so concurrent requests really interleave between statements; each statement itself is atomic,
- * as in D1.
+ * as in D1, and `batch()` runs its statements in one transaction (BEGIN … COMMIT, rolled back on error).
+ *
+ * Fault injection: set `fault` to decide, per statement, whether it fails "before" running (nothing
+ * written) or "after" running (written and committed, but the answer is lost — like a dropped
+ * connection). In a batch, one faulty statement fails the whole batch the same way.
  */
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { readdirSync, readFileSync } from "node:fs";
@@ -38,6 +42,10 @@ class Statement {
   /** Synchronous execution used by run() and batch(). */
   execRun() {
     const stmt = this.db.sqlite.prepare(this.sql);
+    if (/^\s*select\b/i.test(this.sql)) {
+      const rows = stmt.all(...this.params).map((r) => plain(r)!);
+      return { success: true, results: rows, meta: { changes: 0, last_row_id: 0 } };
+    }
     if (/\breturning\b/i.test(this.sql)) {
       const rows = stmt.all(...this.params).map((r) => plain(r)!);
       return { success: true, results: rows, meta: { changes: rows.length, last_row_id: 0 } };
@@ -53,7 +61,9 @@ class Statement {
   async first<T = Record<string, unknown>>(column?: string): Promise<T | null> {
     await tick();
     this.db.statements++;
+    this.db.check(this.sql, "before");
     const row = plain(this.db.sqlite.prepare(this.sql).get(...this.params));
+    this.db.check(this.sql, "after");
     if (!row) return null;
     return (column ? row[column] : row) as T;
   }
@@ -61,25 +71,46 @@ class Statement {
   async run() {
     await tick();
     this.db.statements++;
-    return this.execRun();
+    this.db.check(this.sql, "before");
+    const result = this.execRun();
+    this.db.check(this.sql, "after");
+    return result;
   }
 
   async all<T = Record<string, unknown>>() {
     await tick();
     this.db.statements++;
+    this.db.check(this.sql, "before");
     const rows = this.db.sqlite.prepare(this.sql).all(...this.params).map((r) => plain(r) as T);
+    this.db.check(this.sql, "after");
     return { success: true, results: rows, meta: {} };
   }
 }
 
+export type FaultPhase = "before" | "after";
+
 export class FakeD1 {
   readonly sqlite = new DatabaseSync(":memory:");
   statements = 0;
+  /** Test hook: return an Error to fail the statement with this SQL at this phase (see the file comment). */
+  fault: ((sql: string, phase: FaultPhase) => Error | null | undefined) | null = null;
 
-  constructor() {
+  constructor(opts: { upTo?: string } = {}) {
+    // `upTo`: apply migrations up to and including this file name only (to test later migrations).
     for (const file of readdirSync(MIGRATIONS_DIR).filter((f) => f.endsWith(".sql")).sort()) {
+      if (opts.upTo !== undefined && file > opts.upTo) break;
       this.sqlite.exec(readFileSync(join(MIGRATIONS_DIR, file), "utf8"));
     }
+  }
+
+  /** Applies one migration file by name (after constructing with `upTo`). */
+  migrate(file: string): void {
+    this.sqlite.exec(readFileSync(join(MIGRATIONS_DIR, file), "utf8"));
+  }
+
+  check(sql: string, phase: FaultPhase): void {
+    const err = this.fault?.(sql, phase);
+    if (err) throw err;
   }
 
   prepare(sql: string): Statement {
@@ -88,15 +119,19 @@ export class FakeD1 {
 
   async batch(statements: Statement[]) {
     await tick();
+    this.statements += statements.length;
+    for (const s of statements) this.check(s.sql, "before");
     this.sqlite.exec("BEGIN");
+    let results;
     try {
-      const results = statements.map((s) => s.execRun());
+      results = statements.map((s) => s.execRun());
       this.sqlite.exec("COMMIT");
-      return results;
     } catch (err) {
       this.sqlite.exec("ROLLBACK");
       throw err;
     }
+    for (const s of statements) this.check(s.sql, "after");
+    return results;
   }
 
   /** Direct synchronous access for test setup/assertions. */

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ActivityFields, AboutYouFields, GoalFields, useProfileForm } from '../components/ProfileForm';
+import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, useProfileForm } from '../components/ProfileForm';
 import { Body, Button, Card, Small, Title } from '../components/ui';
 import { BRAND } from '../config';
 import { setWeight } from '../db/repo';
@@ -28,18 +28,19 @@ export default function OnboardingScreen() {
   const [saving, setSaving] = useState(false);
 
   const profile = form.toProfile();
-  const goals = profile ? calculateGoals(profile) : null;
+  const goals = profile && !form.goalsProblem ? calculateGoals(profile) : null;
 
   const next = () => {
     if (step === 1 && !form.aboutValid) {
       form.setShowErrors(true);
       return;
     }
+    if (step === 3 && form.goalsProblem) return;
     setStep((s) => Math.min(s + 1, STEPS - 1));
   };
 
   const finish = async () => {
-    if (!profile) return;
+    if (!profile || form.goalsProblem) return;
     setSaving(true);
     try {
       await setWeight(todayKey(), profile.weightKg);
@@ -91,6 +92,7 @@ export default function OnboardingScreen() {
           <>
             <Title>{t('profile.goalTitle')}</Title>
             <GoalFields form={form} />
+            <GoalsProblemNote form={form} />
           </>
         )}
 

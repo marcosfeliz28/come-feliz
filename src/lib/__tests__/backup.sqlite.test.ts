@@ -1,0 +1,280 @@
+/// <reference types="jest" />
+/*
+ * Backup and restore against real SQLite (node:sqlite) with the app's own schema: export/restore
+ * round trip, invalid files, a failure halfway through, undoing a restore and reopening the file.
+ * The transaction runs on a connection without foreign-key enforcement, like expo-sqlite's separate
+ * exclusive-transaction connection may, so the restore's own checks are what protect the data.
+ */
+/* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
+const fs = require('node:fs') as { mkdtempSync(prefix: string): string; rmSync(p: string, o: object): void };
+const os = require('node:os') as { tmpdir(): string };
+const path = require('node:path') as { join(...parts: string[]): string };
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+type Db = {
+  exec: (sql: string) => void;
+  close: () => void;
+  prepare: (sql: string) => {
+    run: (...p: unknown[]) => { lastInsertRowid: number | bigint; changes: number | bigint };
+    all: (...p: unknown[]) => Record<string, unknown>[];
+    get: (...p: unknown[]) => Record<string, unknown> | undefined;
+  };
+};
+
+const mockState: { db: Db | null; failOn: RegExp | null } = { db: null, failOn: null };
+
+jest.mock('../../db', () => {
+  const asTx = (db: Db) => ({
+    runAsync: async (sql: string, ...params: unknown[]) => {
+      if (mockState.failOn?.test(sql)) throw new Error('simulated disk error');
+      const r = db.prepare(sql).run(...params);
+      return { lastInsertRowId: Number(r.lastInsertRowid), changes: Number(r.changes) };
+    },
+    getAllAsync: async (sql: string, ...params: unknown[]) => db.prepare(sql).all(...params),
+    getFirstAsync: async (sql: string, ...params: unknown[]) => db.prepare(sql).get(...params) ?? null,
+    execAsync: async (sql: string) => db.exec(sql),
+  });
+  return {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    SCHEMA_VERSION: require('../../db/schema').SCHEMA_VERSION,
+    runInTransaction: async (task: (tx: ReturnType<typeof asTx>) => Promise<void>) => {
+      const db = mockState.db!;
+      db.exec('BEGIN IMMEDIATE');
+      try {
+        await task(asTx(db));
+        db.exec('COMMIT');
+      } catch (error) {
+        db.exec('ROLLBACK');
+        throw error;
+      }
+    },
+  };
+});
+
+/* eslint-disable import/first -- jest.mock must come before the imports it affects */
+import { MIGRATIONS } from '../../db/schema';
+import { createBackup, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../backup';
+import { calculateGoals } from '../nutrition';
+import type { Profile } from '../types';
+import { calculatedGoalsProblem } from '../validate';
+
+// eslint-disable-next-line @typescript-eslint/no-require-imports
+const { DatabaseSync } = require('node:sqlite') as { DatabaseSync: new (file: string, opts?: object) => Db };
+
+const TABLES = ['kv', 'entries', 'custom_foods', 'recipes', 'recipe_items', 'favorites', 'food_cache', 'water', 'weights'];
+let dir: string;
+
+function open(file: string): Db {
+  const db = new DatabaseSync(path.join(dir, file), { enableForeignKeyConstraints: false });
+  for (const sql of MIGRATIONS) db.exec(sql);
+  return db;
+}
+
+const profile: Profile = {
+  sex: 'female',
+  birthYear: 1990,
+  heightCm: 165,
+  weightKg: 70,
+  activity: 'light',
+  goal: 'lose',
+  weeklyRateKg: 0.5,
+  units: 'imperial',
+};
+
+/** Fills a database with one of everything. `tag` makes two data sets distinguishable. */
+function seed(db: Db, tag: string) {
+  const run = (sql: string, ...p: unknown[]) => db.prepare(sql).run(...p);
+  run('INSERT INTO kv (key, value) VALUES (?, ?)', 'profile', JSON.stringify({ ...profile, name: tag }));
+  run('INSERT INTO kv (key, value) VALUES (?, ?)', 'goals', JSON.stringify(calculateGoals(profile)));
+  run('INSERT INTO kv (key, value) VALUES (?, ?)', 'aiConsent', '{"version":1}');
+  run('INSERT INTO kv (key, value) VALUES (?, ?)', 'recipeDraft:new', '{"name":"x"}');
+  run(
+    `INSERT INTO entries (id, date, meal, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, created_at)
+     VALUES (1, '2026-09-30', 'lunch', 'local:do-mangu', ?, NULL, 230, '1 taza', 1, 356.5, 2.3, 62.1, 12, 1)`,
+    `Mangú ${tag}`,
+  );
+  run(
+    `INSERT INTO custom_foods (id, name, brand, barcode, serving_label, serving_grams, kcal, protein, carbs, fat, created_at)
+     VALUES (2, ?, 'Marca', '7461234567890', '1 envase', 150, 120, 5, 20, 2, 1)`,
+    `Yogur ${tag}`,
+  );
+  run('INSERT INTO recipes (id, name, servings, created_at) VALUES (3, ?, 4, 1)', `Moro ${tag}`);
+  run(
+    `INSERT INTO recipe_items (id, recipe_id, food_key, name, grams, kcal, protein, carbs, fat)
+     VALUES (1, 3, 'local:b-arroz', 'Arroz', 600, 780, 16, 170, 2)`,
+  );
+  run('INSERT INTO favorites (food_key, created_at) VALUES (?, 1)', 'recipe:3');
+  run('INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, 1)', 'off:7461234567890', '{"cached":true}');
+  run('INSERT INTO water (date, ml) VALUES (?, ?)', '2026-09-30', tag === 'A' ? 1000 : 1500);
+  run('INSERT INTO weights (date, kg, created_at) VALUES (?, ?, 1)', '2026-09-30', tag === 'A' ? 70 : 72);
+}
+
+const snapshot = (db: Db) =>
+  Object.fromEntries(TABLES.map((t) => [t, db.prepare(`SELECT * FROM ${t} ORDER BY 1`).all()]));
+
+/** Exports the database currently open in the mock. */
+async function exportJson(): Promise<unknown> {
+  return JSON.parse(JSON.stringify(await createBackup()));
+}
+
+beforeEach(() => {
+  dir = fs.mkdtempSync(path.join(os.tmpdir(), 'comefeliz-'));
+  mockState.failOn = null;
+});
+afterEach(() => {
+  mockState.db?.close();
+  mockState.db = null;
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+describe('backup and restore on real SQLite', () => {
+  it('round-trips every table except device-only settings, drafts and the downloaded-food cache', async () => {
+    const source = open('a.db');
+    seed(source, 'A');
+    mockState.db = source;
+    const file = await exportJson();
+    const inspection = inspectBackup(file);
+    expect(inspection.ok).toBe(true);
+
+    const target = open('b.db');
+    target.prepare('INSERT INTO kv (key, value) VALUES (?, ?)').run('aiConsent', '{"version":1,"device":"b"}');
+    target.prepare('INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, 2)').run('off:local', '{}');
+    mockState.db = target;
+    await restoreBackup(file);
+
+    const a = snapshot(source);
+    const b = snapshot(target);
+    for (const t of ['entries', 'custom_foods', 'recipes', 'recipe_items', 'favorites', 'water', 'weights']) {
+      expect(b[t]).toEqual(a[t]);
+    }
+    // Settings travel; this device's consent stays; drafts and the other device's settings don't.
+    const kv = Object.fromEntries(b.kv.map((r) => [r.key, r.value]));
+    expect(JSON.parse(kv.profile as string).name).toBe('A');
+    expect(kv.aiConsent).toBe('{"version":1,"device":"b"}');
+    expect(kv['recipeDraft:new']).toBeUndefined();
+    // The downloaded-food cache is not part of backups and is left as it was.
+    expect(b.food_cache).toEqual([{ food_key: 'off:local', data: '{}', updated_at: 2 }]);
+  });
+
+  it('rejects an invalid file without touching the data', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const before = snapshot(db);
+    const file = (await exportJson()) as { tables: Record<string, Record<string, unknown>[]> };
+    file.tables.entries.push({ ...file.tables.entries[0] });
+    await expect(restoreBackup(file)).rejects.toThrow('invalid_backup');
+    expect(snapshot(db)).toEqual(before);
+  });
+
+  it('leaves the original data untouched when a write fails halfway through', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const fileA = await exportJson();
+    const other = open('b.db');
+    seed(other, 'B');
+    mockState.db = other;
+    const fileB = await exportJson();
+
+    mockState.db = db;
+    const before = snapshot(db);
+    mockState.failOn = /^INSERT INTO weights/;
+    await expect(restoreBackup(fileB)).rejects.toThrow('simulated disk error');
+    expect(snapshot(db)).toEqual(before);
+    expect(fileA).not.toEqual(fileB);
+  });
+
+  it('undoes a restore with the copy it kept, and the result survives reopening the file', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const original = snapshot(db);
+    const other = open('b.db');
+    seed(other, 'B');
+    mockState.db = other;
+    const fileB = await exportJson();
+    other.close();
+
+    mockState.db = db;
+    let copy = '';
+    await restoreBackupKeepingCopy(fileB, (json) => {
+      copy = json;
+    });
+    expect(snapshot(db).weights).toEqual([{ date: '2026-09-30', kg: 72, created_at: 1 }]);
+
+    await restoreBackup(JSON.parse(copy));
+    const undone = snapshot(db);
+    expect(undone.entries).toEqual(original.entries);
+    expect(undone.weights).toEqual(original.weights);
+    expect(undone.recipe_items).toEqual(original.recipe_items);
+
+    db.close();
+    const reopened = open('a.db');
+    mockState.db = reopened;
+    expect(snapshot(reopened).entries).toEqual(original.entries);
+  });
+
+  it('restores backups of older app versions that still contain the food cache', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    const file = (await exportJson()) as { tables: Record<string, unknown[]> };
+    file.tables.food_cache = [{ food_key: 'off:1', data: 'not even JSON', updated_at: 1 }];
+    const inspection = inspectBackup(file);
+    expect(inspection).toMatchObject({ ok: true, ignored: { food_cache: 1 } });
+    await restoreBackup(file);
+    expect(snapshot(db).food_cache).toEqual([{ food_key: 'off:7461234567890', data: '{"cached":true}', updated_at: 1 }]);
+  });
+});
+
+describe('profiles and goals always round-trip', () => {
+  const year = new Date().getFullYear();
+  const sexes = ['male', 'female'] as const;
+  const activities = ['sedentary', 'very_active'] as const;
+  const goals = [
+    ['lose', 0.75],
+    ['maintain', 0],
+    ['gain', 0.5],
+  ] as const;
+
+  it('every accepted profile gives goals that pass backup validation; the rest are refused', () => {
+    let accepted = 0;
+    let refused = 0;
+    for (const sex of sexes)
+      for (const activity of activities)
+        for (const [goal, weeklyRateKg] of goals)
+          for (const birthYear of [year - 100, year - 18])
+            for (const heightCm of [100, 250])
+              for (const weightKg of [30, 300]) {
+                const p: Profile = { sex, activity, goal, weeklyRateKg, birthYear, heightCm, weightKg, units: 'metric' };
+                if (calculatedGoalsProblem(p)) {
+                  refused++;
+                  continue;
+                }
+                accepted++;
+                const file = {
+                  app: 'come-feliz',
+                  schemaVersion: 1,
+                  exportedAt: '2026-09-30T12:00:00.000Z',
+                  tables: {
+                    kv: [
+                      { key: 'profile', value: JSON.stringify(p) },
+                      { key: 'goals', value: JSON.stringify(calculateGoals(p)) },
+                    ],
+                    entries: [],
+                    custom_foods: [],
+                    recipes: [],
+                    recipe_items: [],
+                    favorites: [],
+                    water: [],
+                    weights: [],
+                  },
+                };
+                expect(inspectBackup(file).ok).toBe(true);
+              }
+    // Both kinds exist at the edges (e.g. 300 kg, 250 cm, very active, gaining; or 30 kg at 100 years).
+    expect(accepted).toBeGreaterThan(0);
+    expect(refused).toBeGreaterThan(0);
+  });
+});

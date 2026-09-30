@@ -1,0 +1,10 @@
+{
+  "_LEEME": "Copia este archivo como bench/gemini-prices.json y llena los precios de https://ai.google.dev/gemini-api/docs/pricing (US$ por millón de tokens, nivel de pago, prompts cortos). La salida incluye los tokens de razonamiento. Pon la fecha en que los copiaste en checkedAt (AAAA-MM-DD). Usa exactamente los mismos ids de modelo que en --models o GEMINI_MODELS. Los ids de abajo son sugerencias de una búsqueda web SIN VERIFICAR.",
+  "source": "https://ai.google.dev/gemini-api/docs/pricing",
+  "checkedAt": null,
+  "models": {
+    "gemini-3.8-flash": { "inputPerMTok": null, "outputPerMTok": null },
+    "gemini-3.5-flash-lite": { "inputPerMTok": null, "outputPerMTok": null },
+    "gemini-3.1-pro": { "inputPerMTok": null, "outputPerMTok": null }
+  }
+}

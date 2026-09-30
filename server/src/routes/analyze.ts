@@ -7,32 +7,55 @@
  *   3. Idempotency-Key (or X-Idempotency-Key) header      → 400 idempotency_key_required / bad_request
  *   4. body read with a streaming byte limit              → 413 image_too_large
  *   5. body validation                                    → 400 bad_request
- *   6. idempotency claim                                  → stored 200 replay / 409 in_progress
- *   7. atomic reservations, in this order (earlier ones are released if a later one fails):
- *      attempts → per-user daily cap → global daily cap → 1 photo credit
- *                                                        → 429 daily_limit / 503 service_busy / 402 no_credits
- *      With no credit left, RevenueCat is re-read once bypassing the cache (a pack may have just
- *      been bought) before answering 402.
- *   8. Claude. The user pays (credit + daily unit) only for a result: on any failure both are given
- *      back. Attempts never are; the global daily cap only if the API produced no billable output.
+ *   6. claim the key (lib/idempotency.ts)                 → stored 200 or stored error replayed,
+ *                                                            409 in_progress, 502 ambiguous (stale attempt)
+ *   7. one D1 batch takes, and records in the attempt's row, attempts → per-user daily cap →
+ *      global daily cap → 1 photo credit                  → 429 daily_limit / 503 service_busy / 402 no_credits
+ *      With no credit left, RevenueCat is re-read once bypassing the cache (a pack may have just been
+ *      bought) before answering 402.
+ *   8. reserved → calling (owner-checked), then Claude. The user pays (credit + daily unit) only for a
+ *      stored result: on any failure both are given back to their exact pool/day. Attempts never are;
+ *      the global daily cap only if nothing billable happened.
+ *   9. calling → done with the result, then 200. If the result cannot be stored: 409 in_progress, and
+ *      the same key later gets the stored result or 502 ambiguous — Claude is never called twice.
+ * Every error answered after step 6 is stored and replayed for the same key.
+ * RevenueCat (steps 2 and 7) shares one time budget per request (RC_TIMEOUT_MS).
  */
-import { type AiCallInfo, AiError, analyzePhoto, type ClientOverrides, NO_USAGE } from "../ai/analyze";
+import { type AiCallInfo, AiError, type AiSuccess, analyzePhoto, type ClientOverrides } from "../ai/analyze";
 import type { Env } from "../env";
-import { dailyPhotoLimit, globalDailyPhotoLimit, secret } from "../env";
-import { type PoolSpec, poolBalance, releaseCredit, reserveCredit, upsertPools } from "../lib/credits";
+import { DEFAULT_MODEL, dailyPhotoLimit, globalDailyPhotoLimit, revenueCatTimeoutMs, secret } from "../env";
+import { type PoolSpec, poolBalance } from "../lib/credits";
 import { drDayString } from "../lib/dates";
-import { errorResponse, HttpError, json, readJsonBody } from "../lib/http";
-import { claimRequest, IDEMPOTENCY_KEY_RE, markDone, markFailed } from "../lib/idempotency";
+import { errorBody, errorResponse, HttpError, json, readJsonBody } from "../lib/http";
+import {
+  type Attempt,
+  type AttemptFailure,
+  type CallRecord,
+  type Claim,
+  claimRequest,
+  completeAttempt,
+  currentAnswer,
+  endAttempt,
+  GLOBAL_USAGE_KEY,
+  IDEMPOTENCY_KEY_RE,
+  isOpen,
+  markCalling,
+  reserveUnits,
+  staleAfterMs,
+} from "../lib/idempotency";
 import { type Identity, type IdentityDeps, lookupRevenueCat, reserveRefresh, resolveIdentity } from "../lib/identity";
-import { allowsPhotos } from "../lib/revenuecat";
-import { getUsage, releaseUsage, reserveUsage } from "../lib/usage";
-import { MAX_IMAGE_CHARS, validateAnalyzeBody } from "../lib/validation";
+import { allowsPhotos, RcBudget } from "../lib/revenuecat";
+import { getUsage } from "../lib/usage";
+import { type AnalyzeInput, MAX_IMAGE_CHARS, validateAnalyzeBody } from "../lib/validation";
+
+export { GLOBAL_USAGE_KEY };
 
 /** Room for the JSON envelope around the base64 image. */
 export const MAX_BODY_BYTES = MAX_IMAGE_CHARS + 64 * 1024;
 /** Attempts per user per day (successes + failures), as a multiple of the daily photo limit. */
 export const ATTEMPTS_MULTIPLIER = 3;
-export const GLOBAL_USAGE_KEY = "global";
+/** Header on answers replayed from a stored result or error. */
+export const REPLAYED_HEADER = "Idempotency-Replayed";
 
 export interface AnalyzeDeps extends IdentityDeps {
   /** Test hook: SDK transport overrides for the Claude call. */
@@ -42,11 +65,12 @@ export interface AnalyzeDeps extends IdentityDeps {
 
 const DAILY_LIMIT_MESSAGE = (limit: number) =>
   `Llegaste al límite de ${limit} fotos por hoy. Mañana podrás analizar más.`;
+const IN_PROGRESS_MESSAGE = "Esta foto ya se está analizando. Espera unos segundos.";
 
 export async function handleAnalyzePhoto(request: Request, env: Env, deps: AnalyzeDeps = {}): Promise<Response> {
   const clock = deps.now ?? Date.now;
   const started = clock();
-  // One structured log line per request (never the image, key or ids).
+  // One structured log line per request (never the image, keys, pool keys or ids).
   const log: Record<string, unknown> = { event: "analyze_photo" };
   let response: Response | undefined;
   try {
@@ -79,6 +103,25 @@ function logAi(log: Record<string, unknown>, info: AiCallInfo): void {
   log.anthropic_id = info.requestId;
 }
 
+function callRecord(info: AiCallInfo, outcome: string): CallRecord {
+  return {
+    model: info.model,
+    outcome,
+    stopReason: info.stopReason,
+    inputTokens: info.usage.inputTokens,
+    outputTokens: info.usage.outputTokens,
+  };
+}
+
+/** Informational read: a failure never affects the answer (null instead). */
+async function quietly<T>(read: () => Promise<T>): Promise<T | null> {
+  try {
+    return await read();
+  } catch {
+    return null;
+  }
+}
+
 async function run(
   request: Request,
   env: Env,
@@ -90,9 +133,10 @@ async function run(
   const apiKey = secret(env.ANTHROPIC_API_KEY);
   if (!apiKey) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
 
-  // 2. Identity from headers, before touching the body.
+  // 2. Identity from headers, before touching the body. One RevenueCat budget for the whole request.
   const now = clock();
-  const identity = await resolveIdentity(request, env, now, deps);
+  const rcBudget = deps.rcBudget ?? new RcBudget(revenueCatTimeoutMs(env));
+  const identity = await resolveIdentity(request, env, now, { fetchImpl: deps.fetchImpl, rcBudget });
   log.identity = identity.kind;
 
   // 3. Idempotency key (required: a retry of the same photo must never be billed twice).
@@ -110,175 +154,240 @@ async function run(
   const validation = validateAnalyzeBody(body);
   if (!validation.ok) throw new HttpError(validation.status, validation.error, validation.message);
 
-  const db = env.DB;
-  const usageKey = identity.usageKey;
+  // 6. Claim the key.
   const limit = dailyPhotoLimit(env);
   const day = drDayString(now);
+  const claim = await claimRequest(env.DB, identity.usageKey, idemKey, now, { day, staleMs: staleAfterMs(env) });
+  if (claim.kind !== "new") return answerClaim(claim, env, identity, limit, day, log);
 
-  // 6. Idempotency.
-  const claim = await claimRequest(db, usageKey, idemKey, now);
-  if (claim.kind === "replay") {
-    log.outcome = "replay";
-    const used = await getUsage(db, usageKey, day);
-    const balance = identity.kind === "revenuecat" ? await poolBalance(db, identity.rc.pools) : null;
-    return json({
-      ...claim.response,
-      remainingToday: Math.max(0, limit - used),
-      creditsRemaining: identity.kind === "revenuecat" ? (balance?.remaining ?? 0) : null,
-    });
-  }
+  return runAttempt(request, env, deps, clock, log, {
+    identity,
+    attempt: claim.attempt,
+    input: validation.value,
+    apiKey,
+    limit,
+    rcBudget,
+  });
+}
+
+/** Answer for a key that is not new: stored result, stored error or 409. Never touches any unit. */
+async function answerClaim(
+  claim: Exclude<Claim, { kind: "new" }>,
+  env: Env,
+  identity: Identity,
+  limit: number,
+  day: string,
+  log: Record<string, unknown>,
+): Promise<Response> {
   if (claim.kind === "in_progress") {
-    throw new HttpError(409, "in_progress", "Esta foto ya se está analizando. Espera unos segundos.");
+    log.outcome = "in_progress";
+    throw new HttpError(409, "in_progress", IN_PROGRESS_MESSAGE);
   }
+  if (claim.kind === "replay_error") {
+    log.outcome = `replay:${String(claim.error.body.error)}`;
+    return json(claim.error.body, claim.error.status, { [REPLAYED_HEADER]: "true" });
+  }
+  log.outcome = "replay";
+  const used = await quietly(() => getUsage(env.DB, identity.usageKey, day));
+  const balance =
+    identity.kind === "revenuecat" ? await quietly(() => poolBalance(env.DB, identity.rc.pools)) : null;
+  return json(
+    {
+      ...claim.response,
+      remainingToday: used === null ? null : Math.max(0, limit - used),
+      creditsRemaining: balance?.remaining ?? null,
+    },
+    200,
+    { [REPLAYED_HEADER]: "true" },
+  );
+}
 
-  const fail = async (outcome: string, info?: AiCallInfo) => {
-    const usage = info?.usage ?? NO_USAGE;
-    try {
-      await markFailed(
-        db,
-        usageKey,
-        idemKey,
-        { model: info?.model ?? null, usage: { inputTokens: usage.inputTokens, outputTokens: usage.outputTokens }, outcome },
-        clock(),
-      );
-    } catch (err) {
-      console.error("ai_requests markFailed failed", err instanceof Error ? err.message : String(err));
-    }
+interface AttemptContext {
+  identity: Identity;
+  attempt: Attempt;
+  input: AnalyzeInput;
+  apiKey: string;
+  limit: number;
+  rcBudget: RcBudget;
+}
+
+async function runAttempt(
+  request: Request,
+  env: Env,
+  deps: AnalyzeDeps,
+  clock: () => number,
+  log: Record<string, unknown>,
+  ctx: AttemptContext,
+): Promise<Response> {
+  const db = env.DB;
+  const { identity, attempt, limit } = ctx;
+  let pools: readonly PoolSpec[] | null = identity.kind === "revenuecat" ? identity.rc.pools : null;
+  /** Set once the attempt's outcome is decided (stored, or left durable for the cron). */
+  let ended = false;
+  /** Set once the row says `calling`: from then on the call may be billed. */
+  let callStarted = false;
+
+  /** Ends the attempt with `err` as its stored terminal error and gives back what it owes. */
+  const end = async (err: HttpError, failure: Omit<AttemptFailure, "error">): Promise<HttpError> => {
+    ended = true;
+    const error = { status: err.status, body: errorBody(err.code, err.message, err.extra) };
+    await endAttempt(db, attempt, { ...failure, error }, clock());
+    return err;
+  };
+  /** Rejections before Claude: nothing billable happened, so the global unit goes back too. */
+  const reject = (err: HttpError) => end(err, { outcome: err.code, releaseGlobal: true });
+  /** This Worker lost the attempt (it was ended as stale): answer what its row says now. */
+  const lost = async (): Promise<Response> => {
+    ended = true;
+    log.outcome = "attempt_lost";
+    const answer = await quietly(() => currentAnswer(db, attempt));
+    if (answer && answer.kind !== "new") return answerClaim(answer, env, identity, limit, drDayString(clock()), log);
+    throw new HttpError(409, "in_progress", IN_PROGRESS_MESSAGE);
   };
 
-  // 7. Atomic reservations: attempts (bounds failure loops), user quota, global quota.
-  if ((await reserveUsage(db, `attempts:${usageKey}`, day, ATTEMPTS_MULTIPLIER * limit)) === null) {
-    await fail("daily_limit");
-    throw new HttpError(429, "daily_limit", DAILY_LIMIT_MESSAGE(limit), { limit });
-  }
-  const used = await reserveUsage(db, usageKey, day, limit);
-  if (used === null) {
-    await fail("daily_limit");
-    throw new HttpError(429, "daily_limit", DAILY_LIMIT_MESSAGE(limit), { limit });
-  }
-  const globalLimit = globalDailyPhotoLimit(env);
-  let globalReserved = false;
-  if (globalLimit > 0) {
-    if ((await reserveUsage(db, GLOBAL_USAGE_KEY, day, globalLimit)) === null) {
-      await releaseUsage(db, usageKey, day);
-      await fail("service_busy");
-      throw new HttpError(
-        503,
-        "service_busy",
-        "El servicio de fotos con IA llegó a su límite de hoy. Inténtalo de nuevo mañana.",
+  try {
+    // 7. Reservations: one batch, recorded in the attempt's row.
+    const plan = {
+      attemptsLimit: ATTEMPTS_MULTIPLIER * limit,
+      dailyLimit: limit,
+      globalLimit: globalDailyPhotoLimit(env),
+      pools,
+    };
+    let reservation = await reserveUnits(db, attempt, plan, clock());
+    if (!isOpen(reservation.status)) return await lost();
+    if (!reservation.attempt || !reservation.daily) {
+      throw await reject(new HttpError(429, "daily_limit", DAILY_LIMIT_MESSAGE(limit), { limit }));
+    }
+    if (plan.globalLimit > 0 && !reservation.global) {
+      throw await reject(
+        new HttpError(503, "service_busy", "El servicio de fotos con IA llegó a su límite de hoy. Inténtalo de nuevo mañana."),
       );
     }
-    globalReserved = true;
-  }
-  const releaseQuota = async () => {
-    await releaseUsage(db, usageKey, day);
-    if (globalReserved) await releaseUsage(db, GLOBAL_USAGE_KEY, day);
-  };
+    if (identity.kind === "revenuecat" && !reservation.credit) {
+      const fresh = await refreshedPools(request, env, identity, clock(), deps, ctx.rcBudget, log);
+      if (fresh) {
+        pools = fresh;
+        reservation = await reserveUnits(db, attempt, { ...plan, pools }, clock());
+        if (!isOpen(reservation.status)) return await lost();
+      }
+      if (!reservation.credit) {
+        log.credits_remaining = 0;
+        throw await reject(
+          new HttpError(402, "no_credits", "No te quedan fotos con IA. Compra un paquete para seguir.", { remaining: 0 }),
+        );
+      }
+    }
 
-  // Photo credit (RevenueCat users; legacy coach codes have no credit pools).
-  let creditsRemaining: number | null = null;
-  let poolKey: string | null = null;
-  if (identity.kind === "revenuecat") {
-    let credit;
+    // 8. reserved → calling. Only the owner of a reserved attempt may call Claude.
+    const model = env.CLAUDE_MODEL?.trim() || DEFAULT_MODEL;
+    if (!(await markCalling(db, attempt, model, clock()))) return await lost();
+    callStarted = true;
+
+    let outcome: AiSuccess;
     try {
-      credit = await reserveCreditFor(request, env, identity, now, deps, log);
+      outcome = await analyzePhoto(env, ctx.apiKey, ctx.input, deps.ai);
     } catch (err) {
-      await releaseQuota();
-      await fail(err instanceof HttpError ? err.code : "internal_error");
-      throw err;
-    }
-    if (credit) {
-      poolKey = credit.poolKey;
-      creditsRemaining = credit.remaining;
-    }
-    if (poolKey === null) {
-      await releaseQuota();
-      await fail("no_credits");
-      log.credits_remaining = 0;
-      throw new HttpError(402, "no_credits", "No te quedan fotos con IA. Compra un paquete para seguir.", {
-        remaining: 0,
+      if (!(err instanceof AiError)) {
+        await end(new HttpError(500, "internal_error", "Error interno del servidor."), {
+          outcome: "internal_error",
+          releaseGlobal: false,
+          call: { model, outcome: "internal_error", stopReason: null, inputTokens: null, outputTokens: null },
+        });
+        throw err;
+      }
+      // No result, no charge: the credit goes back to its exact pool and the daily unit is given back.
+      // The global cap only when nothing was billed, so it keeps bounding real spend; attempts never.
+      logAi(log, err.info);
+      log.outcome = `ai_error:${err.detail}`;
+      log.billable = err.billable;
+      if (err.status !== null) log.anthropic_status = err.status;
+      throw await end(new HttpError(502, "ai_error", err.message), {
+        outcome: `ai_error:${err.detail}`,
+        releaseGlobal: !err.billable,
+        call: callRecord(err.info, `ai_error:${err.detail}`),
       });
     }
-    log.credits_remaining = creditsRemaining;
-    log.pool = poolKey;
-  }
 
-  // 8. Claude.
-  let outcome;
-  try {
-    outcome = await analyzePhoto(env, apiKey, validation.value, deps.ai);
-  } catch (err) {
-    const ai = err instanceof AiError ? err : null;
-    // No result, no charge: the credit goes back to its exact pool and the daily unit is given back.
-    // The global cap only when nothing was billed, so it keeps bounding real spend; attempts never.
-    await releaseUsage(db, usageKey, day);
-    if (poolKey !== null) await releaseCredit(db, poolKey, clock());
-    if (globalReserved && ai !== null && !ai.billable) await releaseUsage(db, GLOBAL_USAGE_KEY, day);
-    if (ai === null) {
-      await fail("internal_error");
-      throw err;
+    // 9. calling → done. No success without a stored result.
+    logAi(log, outcome);
+    log.items = outcome.result.items.length;
+    const stored = { items: outcome.result.items, notes: outcome.result.notes };
+    const saved = await storeResult(db, attempt, stored, callRecord(outcome, "ok"), clock);
+    ended = true;
+    if (saved === "lost") return await lost();
+    if (saved === "unknown") {
+      // The row stays `calling`: the same key gets the stored result if the write did land, otherwise
+      // 502 ambiguous once stale (credit and daily unit given back). Never a second call.
+      log.outcome = "result_not_stored";
+      throw new HttpError(409, "in_progress", IN_PROGRESS_MESSAGE);
     }
-    logAi(log, ai.info);
-    log.outcome = `ai_error:${ai.detail}`;
-    log.billable = ai.billable;
-    if (ai.status !== null) log.anthropic_status = ai.status;
-    await fail(`ai_error:${ai.detail}`, ai.info);
-    throw new HttpError(502, "ai_error", ai.message);
-  }
-
-  logAi(log, outcome);
-  log.outcome = "ok";
-  log.items = outcome.result.items.length;
-  const stored = { items: outcome.result.items, notes: outcome.result.notes };
-  try {
-    await markDone(
-      db,
-      usageKey,
-      idemKey,
-      stored,
-      {
-        model: outcome.model,
-        usage: { inputTokens: outcome.usage.inputTokens, outputTokens: outcome.usage.outputTokens },
-        outcome: "ok",
-      },
-      clock(),
-      poolKey,
-    );
+    log.outcome = "ok";
+    const finalPools = pools;
+    const balance =
+      identity.kind === "revenuecat" && finalPools ? await quietly(() => poolBalance(db, finalPools)) : null;
+    const creditsRemaining = balance?.remaining ?? null;
+    if (identity.kind === "revenuecat") log.credits_remaining = creditsRemaining;
+    return json({ ...stored, remainingToday: Math.max(0, limit - reservation.dailyCount), creditsRemaining });
   } catch (err) {
-    console.error("ai_requests markDone failed", err instanceof Error ? err.message : String(err));
+    if (!ended) {
+      // Anything unexpected after the claim still ends the attempt (stored, replayed, compensated),
+      // so a retry with the same key never runs it again.
+      const httpError = err instanceof HttpError ? err : new HttpError(500, "internal_error", "Error interno del servidor.");
+      await end(httpError, {
+        outcome: httpError.code,
+        releaseGlobal: !callStarted,
+        ...(callStarted
+          ? { call: { model: null, outcome: "internal_error", stopReason: null, inputTokens: null, outputTokens: null } }
+          : {}),
+      });
+    }
+    throw err;
   }
-  return json({ ...stored, remainingToday: Math.max(0, limit - used), creditsRemaining });
+}
+
+/** calling → done, retried once. "lost": the attempt was ended by someone else; "unknown": D1 failed twice. */
+async function storeResult(
+  db: D1Database,
+  attempt: Attempt,
+  stored: Record<string, unknown>,
+  call: CallRecord,
+  clock: () => number,
+): Promise<"stored" | "lost" | "unknown"> {
+  for (let tries = 0; tries < 2; tries++) {
+    try {
+      return (await completeAttempt(db, attempt, stored, call, clock())) ? "stored" : "lost";
+    } catch {
+      // retry once
+    }
+  }
+  console.error({ event: "analyze_photo_result_not_stored" });
+  return "unknown";
 }
 
 /**
- * Uses one credit from the oldest of the user's pools that has credit left. If none is left and
- * the lookup came from the cache, re-reads RevenueCat once (bypassing the cache; limited per user and
- * per IP) in case a pack was just bought. Returns the pool used and the credits left afterwards,
- * or null when there are none.
+ * With no credit left and a cached lookup, re-reads RevenueCat once (bypassing the cache; limited per
+ * user and per IP; within the request's RevenueCat budget) in case a pack was just bought. Returns the
+ * fresh pools, or null when there is nothing new to try.
  */
-async function reserveCreditFor(
+async function refreshedPools(
   request: Request,
   env: Env,
   identity: Extract<Identity, { kind: "revenuecat" }>,
   now: number,
   deps: AnalyzeDeps,
+  budget: RcBudget,
   log: Record<string, unknown>,
-): Promise<{ poolKey: string; remaining: number } | null> {
-  const db = env.DB;
-  const take = async (pools: PoolSpec[]) => {
-    await upsertPools(db, pools, now);
-    const poolKey = await reserveCredit(db, pools, now);
-    return poolKey === null ? null : { poolKey, remaining: (await poolBalance(db, pools)).remaining };
-  };
-
-  const first = await take(identity.rc.pools);
-  if (first !== null || identity.rc.fresh) return first;
-
+): Promise<PoolSpec[] | null> {
+  if (identity.rc.fresh) return null;
   if (!(await reserveRefresh(env, identity.appUserId, now))) return null;
   log.credit_refresh = true;
   let rc;
   try {
-    rc = await lookupRevenueCat(request, env, identity.appUserId, now, { forceRefresh: true, fetchImpl: deps.fetchImpl });
+    rc = await lookupRevenueCat(request, env, identity.appUserId, now, {
+      forceRefresh: true,
+      fetchImpl: deps.fetchImpl,
+      budget,
+    });
   } catch (err) {
     // Per-IP lookup limit reached: answer with what we know (no credits).
     if (err instanceof HttpError && err.status === 429) return null;
@@ -287,5 +396,5 @@ async function reserveCreditFor(
   if (!allowsPhotos(rc.tier)) {
     throw new HttpError(401, "not_entitled", "Esta función requiere Come Feliz Plus o el plan Coach.");
   }
-  return take(rc.pools);
+  return rc.pools;
 }

@@ -1,0 +1,9 @@
+# Resultados de cada corrida (pueden ser grandes y son del propietario).
+results/
+
+# Fotos y etiquetas reales: se quedan en la computadora del propietario.
+dataset/*
+!dataset/labels.example.json
+
+# Claves de API (npm run bench lee bench/.env si existe).
+.env

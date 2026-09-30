@@ -1,0 +1,39 @@
+[
+  {
+    "example": true,
+    "file": "ejemplo-mangu-tres-golpes.jpg",
+    "dish": "EXAMPLE (inventado) - Mangú con los tres golpes",
+    "notes": "EXAMPLE: datos inventados para mostrar el formato. No hay foto. Reemplaza todo con tus fotos y tus pesos reales.",
+    "items": [
+      { "name": "Mangú", "grams": 250, "kcal": 380, "protein": 3.5, "carbs": 78, "fat": 7.5 },
+      { "name": "Salami frito", "grams": 80, "kcal": 290, "protein": 11, "carbs": 3, "fat": 26 },
+      { "name": "Queso frito", "grams": 60, "kcal": 230, "protein": 12, "carbs": 1.5, "fat": 19.5 },
+      { "name": "Huevo frito", "grams": 50, "kcal": 95, "protein": 6.5, "carbs": 0.5, "fat": 7.5 },
+      { "name": "Cebolla salteada", "grams": 30, "kcal": 25, "protein": 0.3, "carbs": 3, "fat": 1.4 }
+    ]
+  },
+  {
+    "example": true,
+    "file": "ejemplo-la-bandera.jpg",
+    "dish": "EXAMPLE (inventado) - La bandera: arroz, habichuelas y pollo guisado",
+    "notes": "EXAMPLE: datos inventados.",
+    "items": [
+      { "name": "Arroz blanco", "grams": 200, "kcal": 280, "protein": 5, "carbs": 56, "fat": 3 },
+      { "name": "Habichuelas guisadas", "grams": 180, "kcal": 190, "protein": 10, "carbs": 30, "fat": 3.5 },
+      { "name": "Pollo guisado", "grams": 150, "kcal": 300, "protein": 30, "carbs": 4, "fat": 18 },
+      { "name": "Ensalada verde", "grams": 80, "kcal": 15, "protein": 0.8, "carbs": 3, "fat": 0.2 },
+      { "name": "Aguacate", "grams": 60, "kcal": 96, "protein": 1.2, "carbs": 5, "fat": 8.8 }
+    ]
+  },
+  {
+    "example": true,
+    "file": "ejemplo-moro-tostones.jpg",
+    "dish": "EXAMPLE (inventado) - Moro de guandules con tostones y chicharrón de pollo",
+    "notes": "EXAMPLE: datos inventados.",
+    "items": [
+      { "name": "Moro de guandules", "grams": 220, "kcal": 350, "protein": 9, "carbs": 58, "fat": 9 },
+      { "name": "Tostones", "grams": 120, "kcal": 370, "protein": 1.5, "carbs": 48, "fat": 19 },
+      { "name": "Chicharrón de pollo", "grams": 150, "kcal": 420, "protein": 32, "carbs": 10, "fat": 28 }
+    ]
+  }
+]

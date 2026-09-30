@@ -7,8 +7,12 @@
   // (fetch), comprobado en el runtime local de Workers.
   "observability": { "enabled": true },
 
-  // Limpieza diaria de contadores viejos (hora UTC).
-  "triggers": { "crons": ["17 8 * * *"] },
+  // Tareas programadas (hora UTC):
+  //   "17 8 * * *"   limpieza diaria de datos viejos + reconciliación;
+  //   "*/10 * * * *" reconciliación de análisis de fotos: cierra intentos atascados y devuelve
+  //                  créditos/cupos pendientes (src/lib/maintenance.ts). No cambies este texto sin
+  //                  cambiar RECONCILE_CRON en ese archivo.
+  "triggers": { "crons": ["17 8 * * *", "*/10 * * * *"] },
 
   "d1_databases": [
     {
@@ -23,13 +27,19 @@
 
   // Variables públicas (no secretas). Los secretos se guardan con
   // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY, REVENUECAT_SECRET_KEY y TOKEN_SECRET
-  // (firma las sesiones de la app; sin él no funcionan las fotos con IA ni /v1/credits).
+  // (firma las sesiones de la app; sin él no funcionan las fotos con IA ni /v1/credits), y
+  // REVENUECAT_WEBHOOK_SECRET (webhook de RevenueCat; sin él /v1/webhooks/revenuecat responde 503).
   // ADMIN_PASSWORD solo hace falta si COACH_CODES_ENABLED = "true".
   "vars": {
     "CLAUDE_MODEL": "claude-opus-5-5",
     "CLAUDE_EFFORT": "medium",
     // Máximo de tokens de salida por foto (incluye lo que "piensa" el modelo). Entre 1000 y 16000.
     "CLAUDE_MAX_TOKENS": "2000",
+    // Tiempo máximo de la llamada a Claude en milisegundos (entre 5000 y 120000). Objetivo del
+    // propietario: 15000, pendiente del benchmark del modelo.
+    "CLAUDE_TIMEOUT_MS": "30000",
+    // Tiempo máximo para RevenueCat por petición en milisegundos (cada llamada y el total).
+    "RC_TIMEOUT_MS": "8000",
     // Tope anti-abuso de fotos con IA por usuario y día (las fotos se pagan con créditos).
     "DAILY_PHOTO_LIMIT": "30",
     // Tope diario de fotos con IA para TODO el servicio (todos los usuarios). "0" = sin tope.
@@ -46,6 +56,12 @@
     "COACH_CODES_ENABLED": "false",
     "WHATSAPP_NUMBER": "18296101655",
     "APP_NAME": "Come Feliz",
-    "COACH_NAME": "Marcos Feliz"
+    "COACH_NAME": "Marcos Feliz",
+    // Vincular compras con Apple / Google (opcional para el usuario). Vacío = ese botón responde 503.
+    // APPLE_BUNDLE_ID: bundle id de la app iOS (separa varios con comas, p. ej. el de la build de desarrollo).
+    // GOOGLE_CLIENT_IDS: IDs de cliente OAuth aceptados, separados por comas: el de tipo «Web»
+    //   (el que la app pasa como webClientId) y el de tipo «iOS» (docs/PUBLICAR.md).
+    "APPLE_BUNDLE_ID": "com.marcosfeliz.comefeliz",
+    "GOOGLE_CLIENT_IDS": ""
   }
 }

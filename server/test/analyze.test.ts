@@ -2,7 +2,7 @@
  * Exercises the real Anthropic SDK against a mocked fetch (no network, no API key) to check the
  * exact request we send and how responses and errors are handled.
  */
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import {
   AiError,
   analyzePhoto,
@@ -259,5 +259,53 @@ describe("client settings", () => {
     const fetch = mockFetch(200, message([{ type: "text", text: goodJson }]), captured);
     await analyzePhoto({ ...env, ANTHROPIC_BASE_URL: "http://127.0.0.1:8788" }, "k", input, { fetch });
     expect(captured[0]!.url).toBe("http://127.0.0.1:8788/v1/messages?beta=true");
+  });
+});
+
+describe("CLAUDE_TIMEOUT_MS", () => {
+  it("defaults to 30 s and is clamped to 5–120 s", async () => {
+    const { claudeTimeoutMs } = await import("../src/env");
+    expect(claudeTimeoutMs({})).toBe(30_000);
+    expect(claudeTimeoutMs({ CLAUDE_TIMEOUT_MS: "" })).toBe(30_000);
+    expect(claudeTimeoutMs({ CLAUDE_TIMEOUT_MS: "15000" })).toBe(15_000);
+    expect(claudeTimeoutMs({ CLAUDE_TIMEOUT_MS: "1.5" })).toBe(30_000);
+    expect(claudeTimeoutMs({ CLAUDE_TIMEOUT_MS: "100" })).toBe(5_000);
+    expect(claudeTimeoutMs({ CLAUDE_TIMEOUT_MS: "999999" })).toBe(120_000);
+  });
+
+  it("is the SDK timeout of the call (an unanswered call ends as a billable timeout)", async () => {
+    let aborted = 0;
+    const fetch = ((_url: unknown, init?: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => {
+          aborted++;
+          reject(new DOMException("aborted", "AbortError"));
+        });
+      })) as unknown as typeof globalThis.fetch;
+    vi.useFakeTimers();
+    try {
+      const pending = analyzePhoto({ ...env, CLAUDE_TIMEOUT_MS: "15000" }, "k", input, { fetch }).catch((e: unknown) => e);
+      await vi.advanceTimersByTimeAsync(14_000);
+      expect(aborted).toBe(0);
+      await vi.advanceTimersByTimeAsync(1_500);
+      const err = (await pending) as AiError;
+      expect(aborted).toBe(1);
+      expect(err).toMatchObject({ detail: "timeout", billable: true });
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe("estimated cost (src/ai/pricing.ts)", () => {
+  it("prices Opus 5.5 at $4/$20 and Haiku 4.5 at $1/$5 per MTok, in micro-USD; unknown models → null", async () => {
+    const { estimateCostMicroUsd } = await import("../src/ai/pricing");
+    expect(estimateCostMicroUsd("claude-opus-5-5", 1_000_000, 0)).toBe(4_000_000);
+    expect(estimateCostMicroUsd("claude-opus-5-5", 0, 1_000_000)).toBe(20_000_000);
+    expect(estimateCostMicroUsd("claude-opus-5-5", 1800, 950)).toBe(26_200);
+    expect(estimateCostMicroUsd("claude-haiku-4-5", 1800, 950)).toBe(6_550);
+    expect(estimateCostMicroUsd("claude-unknown", 1800, 950)).toBeNull();
+    expect(estimateCostMicroUsd("claude-opus-5-5", null, null)).toBeNull();
+    expect(estimateCostMicroUsd(null, 1, 1)).toBeNull();
   });
 });

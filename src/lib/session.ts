@@ -1,9 +1,11 @@
+import { getLinkedAccount, setLinkedAccount } from './accountState';
 import { getIdentity, toBase64Url } from './identity';
 
 /**
  * Session tokens for the Worker (POST /v1/session, docs/API.md): proof that this device holds the key
  * behind its app user id. A token is kept in memory until 5 minutes before it expires, and concurrent
  * callers share one request. The request itself is made by the caller (`fetchSession`, see api.ts).
+ * The session is for the active id (accountState.ts): the linked account's, or the device's own.
  */
 export type SessionRequest = { appUserId: string; publicKey: string; timestamp: number; signature: string };
 export type SessionResponse = { token: string; expiresAt: string };
@@ -14,6 +16,8 @@ const REFRESH_MARGIN_MS = 5 * 60 * 1000;
 
 let current: { token: string; expiresAt: number } | null = null;
 let pending: Promise<string | null> | null = null;
+/** Bumped by `resetSession`, so a request started for the previous id doesn't become `current`. */
+let generation = 0;
 /** Server clock minus device clock, learned when the server rejects our timestamp. */
 let clockOffset = 0;
 let lastTimestamp = 0;
@@ -47,19 +51,37 @@ function correctClock(error: unknown): boolean {
   return false;
 }
 
+/** The server no longer accepts this key for that id (the phone was unlinked or the account deleted). */
+function isKeyMismatch(error: unknown): boolean {
+  const e = error as { code?: unknown; data?: { reason?: unknown } } | null;
+  return e?.code === 'session_invalid' && e.data?.reason === 'key_mismatch';
+}
+
 async function createSession(fetchSession: SessionFetcher): Promise<string | null> {
   const identity = await getIdentity();
   if (!identity) return null;
-  for (let attempt = 0; ; attempt++) {
+  const gen = generation;
+  const linked = await getLinkedAccount();
+  let appUserId = linked?.appUserId ?? identity.appUserId;
+  let clockCorrected = false;
+  for (;;) {
     const timestamp = nextTimestamp();
-    const signature = toBase64Url(identity.sign(sessionMessage(identity.appUserId, timestamp)));
+    const signature = toBase64Url(identity.sign(sessionMessage(appUserId, timestamp)));
     try {
-      const res = await fetchSession({ appUserId: identity.appUserId, publicKey: identity.publicKey, timestamp, signature });
-      current = { token: res.token, expiresAt: Date.parse(res.expiresAt) };
+      const res = await fetchSession({ appUserId, publicKey: identity.publicKey, timestamp, signature });
+      if (gen === generation) current = { token: res.token, expiresAt: Date.parse(res.expiresAt) };
       return res.token;
     } catch (error) {
+      // Unlinked from another phone (or the account was deleted): go back to this device's own id.
+      // Subscribers (purchases.ts) switch RevenueCat back too.
+      if (appUserId !== identity.appUserId && isKeyMismatch(error)) {
+        if ((await getLinkedAccount())?.appUserId === appUserId) await setLinkedAccount(null);
+        appUserId = identity.appUserId;
+        continue;
+      }
       // A device with a wrong clock: adopt the server's time (or last timestamp) and try once more.
-      if (attempt > 0 || !correctClock(error)) throw error;
+      if (clockCorrected || !correctClock(error)) throw error;
+      clockCorrected = true;
     }
   }
 }
@@ -68,9 +90,10 @@ async function createSession(fetchSession: SessionFetcher): Promise<string | nul
 export function getSessionToken(fetchSession: SessionFetcher): Promise<string | null> {
   if (current && Date.now() + clockOffset < current.expiresAt - REFRESH_MARGIN_MS) return Promise.resolve(current.token);
   if (!pending) {
-    pending = createSession(fetchSession).finally(() => {
-      pending = null;
+    const request: Promise<string | null> = createSession(fetchSession).finally(() => {
+      if (pending === request) pending = null;
     });
+    pending = request;
   }
   return pending;
 }
@@ -78,4 +101,11 @@ export function getSessionToken(fetchSession: SessionFetcher): Promise<string | 
 /** Forgets `token` after the server rejected it, so the next call gets a new one. */
 export function dropSession(token: string): void {
   if (current?.token === token) current = null;
+}
+
+/** Forgets the current session (the active app user id changed: linked, unlinked or deleted). */
+export function resetSession(): void {
+  generation++;
+  current = null;
+  pending = null;
 }

@@ -1,0 +1,221 @@
+/**
+ * Optional account linking with Sign in with Apple / Google (docs/API.md, «Cuenta vinculada»).
+ *
+ *   POST /v1/account/nonce   → { nonce, expiresAt }           single-use, 10 min, bound to the session
+ *   POST /v1/account/link    { provider, idToken, nonce }     → { appUserId, switched }
+ *   POST /v1/account/unlink  {}                               → { appUserId, unlinked }
+ *   POST /v1/account/delete  { provider, idToken, nonce, authorizationCode? } → { deleted, appUserId, appleTokenRevoked }
+ *
+ * All require `Authorization: Bearer <session>`. A device key is registered for an account only with a
+ * server-verified identity token of that account, so knowing an app user id gives nothing.
+ * Nothing identifying (tokens, subjects, app user ids) is logged; email and name are never stored.
+ */
+import type { Env } from "../env";
+import {
+  AccountConflict,
+  accountByIdentity,
+  consumeNonce,
+  createNonce,
+  deleteAccount,
+  linkIdentity,
+  markTokenUsed,
+  NONCE_RE,
+  unlinkDevice,
+} from "../lib/accounts";
+import { appleRevokeConfig, revokeAppleAuthorization } from "../lib/appleRevoke";
+import { hourBucket } from "../lib/dates";
+import { clientIp, HttpError, isRecord, json, readJsonBody } from "../lib/http";
+import {
+  checkNonce,
+  ID_TOKEN_SKEW_MS,
+  IdTokenError,
+  type JwksCache,
+  JwksUnavailableError,
+  MAX_ID_TOKEN_LENGTH,
+  type Provider,
+  providerConfig,
+  PROVIDERS,
+  verifyIdToken,
+} from "../lib/oidc";
+import { requireSessionIdentity, type SessionIdentity } from "../lib/session";
+import { reserveAttempt } from "../lib/usage";
+
+/** Requests to /v1/account/* allowed per IP per hour (all four endpoints together). */
+export const ACCOUNT_REQUESTS_PER_IP_PER_HOUR = 30;
+/** Nonces allowed per app user id per hour. */
+export const NONCES_PER_USER_PER_HOUR = 10;
+
+const MAX_BODY_BYTES = 16 * 1024;
+const MAX_AUTH_CODE_LENGTH = 2048;
+
+export interface AccountDeps {
+  now?: () => number;
+  /** Transport for the providers' JWKS and Apple's token endpoints (tests). */
+  fetchImpl?: typeof fetch;
+  jwksCache?: JwksCache;
+}
+
+const tooMany = () => new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
+
+/** Session (401/503) then the per-IP limit (429). */
+async function start(request: Request, env: Env, now: number): Promise<SessionIdentity> {
+  const session = await requireSessionIdentity(request, env, now);
+  if ((await reserveAttempt(env.DB, `account:${clientIp(request)}`, hourBucket(now), ACCOUNT_REQUESTS_PER_IP_PER_HOUR)) === null) {
+    throw tooMany();
+  }
+  return session;
+}
+
+function deviceOf(session: SessionIdentity): string {
+  if (!session.keyHash) throw new HttpError(401, "session_invalid", "La sesión de la app no es válida. Inténtalo de nuevo.");
+  return session.keyHash;
+}
+
+const isProvider = (v: unknown): v is Provider => typeof v === "string" && (PROVIDERS as readonly string[]).includes(v);
+
+function notConfigured(provider: Provider): HttpError {
+  const name = provider === "apple" ? "Apple" : "Google";
+  return new HttpError(503, "not_configured", `El inicio de sesión con ${name} no está configurado en el servidor.`);
+}
+
+interface TokenBody {
+  provider: Provider;
+  idToken: string;
+  nonce: string;
+  authorizationCode: string | null;
+}
+
+function parseTokenBody(body: unknown): TokenBody {
+  const b = isRecord(body) ? body : {};
+  const code = b.authorizationCode;
+  if (
+    !isProvider(b.provider) ||
+    typeof b.idToken !== "string" ||
+    b.idToken.length === 0 ||
+    b.idToken.length > MAX_ID_TOKEN_LENGTH ||
+    typeof b.nonce !== "string" ||
+    !NONCE_RE.test(b.nonce) ||
+    (code !== undefined && code !== null && (typeof code !== "string" || code.length === 0 || code.length > MAX_AUTH_CODE_LENGTH))
+  ) {
+    throw new HttpError(400, "bad_request", "Datos de inicio de sesión no válidos.");
+  }
+  return { provider: b.provider, idToken: b.idToken, nonce: b.nonce, authorizationCode: typeof code === "string" ? code : null };
+}
+
+const identityInvalid = (reason: string) =>
+  new HttpError(401, "identity_invalid", "No pudimos verificar tu inicio de sesión. Inténtalo de nuevo.", { reason });
+
+/**
+ * provider configured (503) → single-use nonce of this session (401 nonce_invalid) → token signature
+ * and claims (401 identity_invalid / 502 identity_unavailable) → nonce claim or freshness → token not
+ * used before. Returns the verified subject and audience.
+ */
+async function verifiedIdentity(
+  env: Env,
+  body: TokenBody,
+  session: SessionIdentity,
+  now: number,
+  deps: AccountDeps,
+): Promise<{ subject: string; aud: string }> {
+  const cfg = providerConfig(env, body.provider);
+  if (!cfg) throw notConfigured(body.provider);
+  if (!(await consumeNonce(env.DB, body.nonce, session.appUserId, now))) {
+    throw new HttpError(401, "nonce_invalid", "La solicitud venció. Inténtalo de nuevo.");
+  }
+  try {
+    const claims = await verifyIdToken(body.idToken, cfg, { now, fetchImpl: deps.fetchImpl, cache: deps.jwksCache });
+    await checkNonce(body.provider, claims, body.nonce, now);
+    if (!(await markTokenUsed(env.DB, body.idToken, claims.exp * 1000 + ID_TOKEN_SKEW_MS))) throw new IdTokenError("reused");
+    return { subject: claims.sub, aud: claims.aud };
+  } catch (err) {
+    if (err instanceof IdTokenError) {
+      console.warn("account_identity_rejected", { provider: body.provider, reason: err.reason });
+      throw identityInvalid(err.reason);
+    }
+    if (err instanceof JwksUnavailableError) {
+      console.error("account_jwks_unavailable", { provider: body.provider });
+      throw new HttpError(502, "identity_unavailable", "No pudimos comprobar tu inicio de sesión ahora. Inténtalo en unos minutos.");
+    }
+    throw err;
+  }
+}
+
+/** POST /v1/account/nonce — body optional `{ provider }` (503 if that provider is not configured). */
+export async function handleAccountNonce(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
+  const now = (deps.now ?? Date.now)();
+  const session = await start(request, env, now);
+  const body = await readJsonBody(request, MAX_BODY_BYTES, "payload_too_large", true);
+  if (isRecord(body) && body.provider !== undefined) {
+    if (!isProvider(body.provider)) throw new HttpError(400, "bad_request", "Proveedor no válido.");
+    if (!providerConfig(env, body.provider)) throw notConfigured(body.provider);
+  }
+  if ((await reserveAttempt(env.DB, `account-nonce:${session.appUserId}`, hourBucket(now), NONCES_PER_USER_PER_HOUR)) === null) {
+    throw tooMany();
+  }
+  const { nonce, expiresAt } = await createNonce(env.DB, session.appUserId, now);
+  return json({ nonce, expiresAt: new Date(expiresAt).toISOString() });
+}
+
+/** POST /v1/account/link */
+export async function handleAccountLink(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
+  const now = (deps.now ?? Date.now)();
+  const session = await start(request, env, now);
+  const keyHash = deviceOf(session);
+  const body = parseTokenBody(await readJsonBody(request, MAX_BODY_BYTES));
+  const { subject } = await verifiedIdentity(env, body, session, now, deps);
+  try {
+    const { account, outcome } = await linkIdentity(env.DB, { provider: body.provider, subject, keyHash, now });
+    console.log("account_link", { provider: body.provider, outcome });
+    return json({ appUserId: account.app_user_id, switched: account.app_user_id !== session.appUserId });
+  } catch (err) {
+    if (err instanceof AccountConflict) {
+      throw new HttpError(
+        409,
+        "already_linked",
+        err.reason === "provider"
+          ? "Esta cuenta ya está vinculada con otra cuenta de ese proveedor."
+          : "Este teléfono ya está vinculado con otra cuenta. Desvincúlalo primero.",
+        { reason: err.reason },
+      );
+    }
+    throw err;
+  }
+}
+
+/** POST /v1/account/unlink — this device leaves its account; the app goes back to its own id. */
+export async function handleAccountUnlink(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
+  const now = (deps.now ?? Date.now)();
+  const session = await start(request, env, now);
+  const keyHash = deviceOf(session);
+  await readJsonBody(request, MAX_BODY_BYTES, "payload_too_large", true);
+  const unlinked = await unlinkDevice(env.DB, keyHash);
+  console.log("account_unlink", { unlinked });
+  return json({ appUserId: `cf_${keyHash}`, unlinked });
+}
+
+/**
+ * POST /v1/account/delete — needs a session for the account's app user id and a fresh identity token
+ * (re-authentication) of one of its identities. Deletes the account, its identities and devices;
+ * purchases stay in the stores / RevenueCat.
+ */
+export async function handleAccountDelete(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
+  const now = (deps.now ?? Date.now)();
+  const session = await start(request, env, now);
+  const keyHash = deviceOf(session);
+  const body = parseTokenBody(await readJsonBody(request, MAX_BODY_BYTES));
+  const { subject, aud } = await verifiedIdentity(env, body, session, now, deps);
+  const account = await accountByIdentity(env.DB, body.provider, subject);
+  if (!account) throw new HttpError(404, "account_not_found", "Esa cuenta no está vinculada.");
+  if (account.app_user_id !== session.appUserId) {
+    throw new HttpError(403, "account_mismatch", "Esa cuenta no es la que está vinculada con este teléfono.");
+  }
+  await deleteAccount(env.DB, account.id);
+
+  let appleTokenRevoked: boolean | null = null;
+  const revoke = body.provider === "apple" ? appleRevokeConfig(env) : null;
+  if (revoke && body.authorizationCode) {
+    appleTokenRevoked = await revokeAppleAuthorization(revoke, aud, body.authorizationCode, { now, fetchImpl: deps.fetchImpl });
+  }
+  console.log("account_delete", { provider: body.provider, appleTokenRevoked });
+  return json({ deleted: true, appUserId: `cf_${keyHash}`, appleTokenRevoked });
+}

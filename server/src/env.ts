@@ -7,6 +7,10 @@ export interface Env {
   CLAUDE_EFFORT?: string;
   /** Output cap per photo (thinking + JSON). Default 2000, clamped to 1000–16000. */
   CLAUDE_MAX_TOKENS?: string;
+  /** Timeout of the Claude call in ms. Default 30000, clamped to 5000–120000. */
+  CLAUDE_TIMEOUT_MS?: string;
+  /** RevenueCat time budget per request in ms (each call and all calls together). Default 8000, clamped to 100–30000. */
+  RC_TIMEOUT_MS?: string;
   DAILY_PHOTO_LIMIT?: string;
   GLOBAL_DAILY_PHOTO_LIMIT?: string;
   PLUS_INCLUDED_PHOTOS?: string;
@@ -18,6 +22,10 @@ export interface Env {
   WHATSAPP_NUMBER?: string;
   APP_NAME?: string;
   COACH_NAME?: string;
+  /** Sign in with Apple: accepted `aud` (the iOS bundle id; comma-separated for several). Unset → 503. */
+  APPLE_BUNDLE_ID?: string;
+  /** Google Sign-In: accepted `aud` OAuth client ids, comma-separated. Unset → 503. */
+  GOOGLE_CLIENT_IDS?: string;
 
   // Secrets (npx wrangler secret put NAME)
   ANTHROPIC_API_KEY?: string;
@@ -25,6 +33,15 @@ export interface Env {
   /** Signs session tokens (and the legacy coach tokens). Required for AI photos and credits. */
   TOKEN_SECRET?: string;
   ADMIN_PASSWORD?: string;
+  /** RevenueCat webhook: RevenueCat sends `Authorization: Bearer <this>`. Unset → the webhook answers 503. */
+  REVENUECAT_WEBHOOK_SECRET?: string;
+  /**
+   * Optional: revoke Sign in with Apple tokens when a linked account is deleted. All three are needed
+   * (Apple Developer team id, and the id and .p8 contents of a key with "Sign in with Apple" enabled).
+   */
+  APPLE_TEAM_ID?: string;
+  APPLE_SIGNIN_KEY_ID?: string;
+  APPLE_SIGNIN_PRIVATE_KEY?: string;
 
   /**
    * TEST ONLY: sends Claude requests to a fake local server (e.g. http://127.0.0.1:8788).
@@ -84,6 +101,27 @@ export function creditConfig(env: Env): CreditConfig {
   };
 }
 
+/** Integer var clamped to [min, max], with a default for missing/invalid values. */
+function clampedIntVar(value: string | undefined, fallback: number, min: number, max: number): number {
+  const raw = (value ?? "").trim();
+  const n = raw === "" ? Number.NaN : Number(raw);
+  if (!Number.isInteger(n)) return fallback;
+  return Math.min(max, Math.max(min, n));
+}
+
+export const DEFAULT_CLAUDE_TIMEOUT_MS = 30_000;
+export const DEFAULT_RC_TIMEOUT_MS = 8_000;
+
+/** Timeout of the Claude call (CLAUDE_TIMEOUT_MS): default 30 s, clamped to 5–120 s. */
+export function claudeTimeoutMs(env: Pick<Env, "CLAUDE_TIMEOUT_MS">): number {
+  return clampedIntVar(env.CLAUDE_TIMEOUT_MS, DEFAULT_CLAUDE_TIMEOUT_MS, 5_000, 120_000);
+}
+
+/** RevenueCat time budget per request (RC_TIMEOUT_MS): default 8 s, clamped to 0.1–30 s. */
+export function revenueCatTimeoutMs(env: Pick<Env, "RC_TIMEOUT_MS">): number {
+  return clampedIntVar(env.RC_TIMEOUT_MS, DEFAULT_RC_TIMEOUT_MS, 100, 30_000);
+}
+
 /** Legacy MF-XXXX coach codes, /v1/redeem-code, /v1/code-status and /admin. Off unless "true". */
 export function coachCodesEnabled(env: Env): boolean {
   return ["true", "1", "yes"].includes((env.COACH_CODES_ENABLED ?? "").trim().toLowerCase());
@@ -98,6 +136,14 @@ export function globalDailyPhotoLimit(env: Env): number {
   if (raw === "") return DEFAULT_GLOBAL_DAILY_LIMIT;
   const n = Number(raw);
   return Number.isInteger(n) && n >= 0 ? n : DEFAULT_GLOBAL_DAILY_LIMIT;
+}
+
+/** Comma-separated variable → trimmed non-empty values. */
+export function listVar(value: string | undefined): string[] {
+  return (value ?? "")
+    .split(",")
+    .map((v) => v.trim())
+    .filter((v) => v.length > 0);
 }
 
 /** Returns the secret if it is set to a non-empty value. */

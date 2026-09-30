@@ -79,8 +79,15 @@ export const RETENTION = {
   usageDays: 45,
   /** Hourly attempt counters (redeem, admin login, RevenueCat lookups, sessions). */
   attemptHours: 48,
-  /** AI request records (idempotency + token counts). */
+  /**
+   * AI request records (idempotency ledger: usage key with the app user id, Idempotency-Key, pool key,
+   * result, stored error, token counts). Rows still open or owing a compensation are kept until settled.
+   */
   aiRequestDays: 2,
+  /** Per-call AI telemetry (`ai_calls`: model, tokens, cost, times; no ids). */
+  aiCallDays: 90,
+  /** Processed RevenueCat webhook event ids (deduplication). */
+  webhookEventDays: 30,
   /** Last accepted session timestamp per app user id (older ones are outside the ±5 min window anyway). */
   sessionTimestampDays: 1,
 } as const;
@@ -94,7 +101,13 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
     db.prepare("DELETE FROM usage WHERE day < ?").bind(dayCutoff),
     db.prepare("DELETE FROM redeem_attempts WHERE hour < ?").bind(hourCutoff),
     db.prepare("DELETE FROM entitlement_cache WHERE expires_at <= ?").bind(now),
-    db.prepare("DELETE FROM ai_requests WHERE created_at < ?").bind(now - RETENTION.aiRequestDays * day),
+    db
+      .prepare(
+        "DELETE FROM ai_requests WHERE created_at < ? AND status IN ('done', 'failed', 'ambiguous') AND release_pending = 0",
+      )
+      .bind(now - RETENTION.aiRequestDays * day),
+    db.prepare("DELETE FROM ai_calls WHERE started_at < ?").bind(now - RETENTION.aiCallDays * day),
+    db.prepare("DELETE FROM revenuecat_events WHERE received_at < ?").bind(now - RETENTION.webhookEventDays * day),
     db.prepare("DELETE FROM session_timestamps WHERE last_timestamp < ?").bind(now - RETENTION.sessionTimestampDays * day),
   ]);
 }

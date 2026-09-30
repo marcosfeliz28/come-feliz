@@ -10,6 +10,10 @@ para empezar) y se encarga de:
 - **Comprobar que cada petición viene del teléfono dueño de las compras** (`POST /v1/session`): la app
   guarda una clave secreta en el almacenamiento seguro del teléfono y firma con ella; el servidor solo
   da acceso a quien tiene esa clave (no hay cuentas ni contraseñas).
+- **Vincular compras con Apple o Google, si el usuario quiere** (`/v1/account/*`): para usar sus compras,
+  créditos y meses de Coach en otro teléfono. El servidor verifica el token de Apple o Google y guarda
+  solo el identificador opaco de esa cuenta (nunca correo ni nombre). Configuración: `APPLE_BUNDLE_ID` y
+  `GOOGLE_CLIENT_IDS` (tabla de variables) y [`../docs/PUBLICAR.md`](../docs/PUBLICAR.md), paso 4.4.
 - Las **páginas públicas** que piden Apple y Google: `/privacy`, `/terms` y `/support`
   (en español; en inglés añadiendo `?lang=en`).
 
@@ -102,8 +106,23 @@ npx wrangler secret put REVENUECAT_SECRET_KEY
 npx wrangler secret put TOKEN_SECRET
 ```
 
+Y una cuarta para el aviso automático de RevenueCat (ver «Aviso de RevenueCat (webhook)» más abajo):
+
+| Nombre | De dónde sale |
+|---|---|
+| `REVENUECAT_WEBHOOK_SECRET` | Invéntala tú, como `TOKEN_SECRET` (`openssl rand -hex 32`). La misma cadena se pega en RevenueCat. Sin ella, `/v1/webhooks/revenuecat` responde `503` (lo demás funciona). |
+
+```bash
+npx wrangler secret put REVENUECAT_WEBHOOK_SECRET
+```
+
 Solo si algún día reactivas los códigos antiguos y el panel `/admin` (`COACH_CODES_ENABLED = "true"`)
 necesitarás también `ADMIN_PASSWORD` (la contraseña del panel).
+
+Opcionales, para que al «Eliminar cuenta vinculada» el servidor revoque también el token de «Iniciar
+sesión con Apple» (Apple Developer → *Keys* → clave con *Sign in with Apple*; ver docs/PUBLICAR.md, paso 4.4):
+`APPLE_TEAM_ID`, `APPLE_SIGNIN_KEY_ID` y `APPLE_SIGNIN_PRIVATE_KEY` (el contenido completo del `.p8`).
+Sin las tres, la cuenta se borra igual pero el token no se revoca.
 
 > Si no tienes `openssl` (Windows), usa cualquier generador de contraseñas con 40 caracteres o más.
 
@@ -175,6 +194,30 @@ Cómo se calculan los créditos de cada usuario:
   a RevenueCat antes de decir que no le quedan.
 - Los números (150, 100, 60 y 30) se cambian en `wrangler.jsonc` (ver la tabla de variables).
 
+## Aviso de RevenueCat (webhook)
+
+Cuando alguien compra, se le devuelve el dinero (reembolso), se cancela, vence o se transfiere una
+compra, RevenueCat puede avisar al servidor al momento. El servidor entonces olvida lo que tenía guardado
+de ese usuario (la caché de hasta 1 hora) y en su siguiente foto vuelve a preguntar a RevenueCat; así un
+reembolso deja de contar enseguida. El aviso no cambia créditos por sí mismo.
+
+1. En RevenueCat → tu proyecto → **Project settings** → **Integrations** → **Webhooks** → **Add new
+   configuration** (o *+ New*).
+2. **Webhook URL**: `https://come-feliz-server.<tu-subdominio>.workers.dev/v1/webhooks/revenuecat`
+3. **Authorization header value**: `Bearer ` seguido de tu `REVENUECAT_WEBHOOK_SECRET`
+   (por ejemplo `Bearer 3f9a…`; con la palabra `Bearer` y un espacio).
+4. **Environment**: *Both Production and Sandbox* (Apple revisa la app con compras sandbox).
+   **Events**: todos (*All events*). El servidor trata igual cualquier evento: `INITIAL_PURCHASE`,
+   `NON_RENEWING_PURCHASE`, `RENEWAL`, `CANCELLATION` (los reembolsos llegan así), `UNCANCELLATION`,
+   `EXPIRATION`, `BILLING_ISSUE`, `PRODUCT_CHANGE`, `TRANSFER`, `TEST`, etc.
+5. Guarda y pulsa **Send test event**: debe responder `200`. En los registros verás
+   `revenuecat_webhook` con el tipo de evento (nunca ids).
+
+Si RevenueCat reintenta el mismo evento, el servidor lo reconoce por su id y no hace nada más.
+
+> Los nombres de los menús de RevenueCat cambian de vez en cuando; si no encuentras una opción, busca
+> «webhooks» en su documentación.
+
 ## Códigos de coach oficiales (Apple y Google)
 
 En lugar de los antiguos códigos `MF-XXXX-XXXX`, Marcos regala meses de Coach con códigos oficiales de
@@ -209,9 +252,10 @@ aparecen en unos segundos. Para alargar el plan, dale otro código: los días se
 
 ### Los códigos antiguos y el panel `/admin`
 
-Están desactivados: `/v1/redeem-code` y `/v1/code-status` responden `503` con el mensaje «El canje
-de códigos se encuentra temporalmente en mantenimiento», `/admin` y `/admin/api/*` responden `404`, y la
-cabecera `X-Coach-Token` se ignora. Para reactivarlos habría que poner
+Están desactivados: `/v1/redeem-code` y `/v1/code-status` responden `503` con
+`{"error":"El canje de códigos se encuentra temporalmente en mantenimiento","code":"maintenance"}`
+(con cualquier método y cualquier forma de escribir la ruta: mayúsculas, `/` doble o final, `%2D`…),
+`/admin` y `/admin/api/*` responden `404`, y la cabecera `X-Coach-Token` se ignora. Para reactivarlos habría que poner
 `COACH_CODES_ENABLED` en `"true"`, configurar `TOKEN_SECRET` y `ADMIN_PASSWORD`, publicar de nuevo y
 volver a añadir la función a la app. Los códigos antiguos no usan créditos (solo el límite diario) ni
 necesitan sesión.
@@ -228,6 +272,8 @@ Estos valores están en `wrangler.jsonc`, en la sección `"vars"`. Cámbialos y 
 | `CLAUDE_MODEL` | Modelo de Claude que analiza las fotos. | `claude-opus-5-5` |
 | `CLAUDE_EFFORT` | Cuánto "piensa" el modelo: `low`, `medium` o `high`. Más esfuerzo = más preciso, pero más lento y caro. | `medium` |
 | `CLAUDE_MAX_TOKENS` | Máximo de tokens que Claude puede escribir por foto, contando lo que "piensa" (entre 1000 y 16000). Ver «Ver el consumo de tokens». | `2000` |
+| `CLAUDE_TIMEOUT_MS` | Tiempo máximo (milisegundos) que se espera a Claude por foto (entre 5000 y 120000). La meta es `15000` cuando el benchmark del modelo lo confirme. Si lo cambias, ajusta también el tiempo de espera de la app (ver «Tiempos»). | `30000` |
+| `RC_TIMEOUT_MS` | Tiempo máximo (milisegundos) para consultar RevenueCat en cada petición (entre 100 y 30000). | `8000` |
 | `DAILY_PHOTO_LIMIT` | Tope anti-abuso de fotos con IA por usuario y por día (día de República Dominicana). Las fotos se pagan con créditos; esto solo frena usos anormales. | `30` |
 | `GLOBAL_DAILY_PHOTO_LIMIT` | Tope de fotos con IA por día para **todo** el servicio (todos los usuarios juntos). Al llegar, la app muestra que el servicio llegó a su límite de hoy. `0` = sin tope. Es tu freno de emergencia de gasto. | `300` |
 | `PLUS_INCLUDED_PHOTOS` | Créditos incluidos con Plus o Coach de compra única. | `150` |
@@ -237,6 +283,8 @@ Estos valores están en `wrangler.jsonc`, en la sección `"vars"`. Cámbialos y 
 | `COACH_CODES_ENABLED` | `"true"` reactiva los códigos antiguos `MF-XXXX` y el panel `/admin`. | `"false"` |
 | `WHATSAPP_NUMBER` | Número de soporte (solo dígitos, con código de país). | `18296101655` |
 | `APP_NAME`, `COACH_NAME` | Nombres que aparecen en las páginas públicas. | `Come Feliz`, `Marcos Feliz` |
+| `APPLE_BUNDLE_ID` | Bundle ID de la app iOS que se acepta en «Iniciar sesión con Apple» (varios separados por comas, p. ej. también el `.dev`). Vacío = el botón de Apple responde `503`. | `com.marcosfeliz.comefeliz` |
+| `GOOGLE_CLIENT_IDS` | IDs de cliente OAuth de Google aceptados, separados por comas: el de tipo «Web» y el de tipo «iOS» (docs/PUBLICAR.md, paso 4.4). Vacío = el botón de Google responde `503`. | vacío |
 
 Modelos posibles para `CLAUDE_MODEL`:
 
@@ -290,7 +338,23 @@ Cómo se cuentan las fotos:
 - Cada usuario tiene además un máximo de intentos al día (3 × `DAILY_PHOTO_LIMIT`), que nunca se
   devuelven, para que un teléfono que reintenta en bucle no genere gasto sin fin.
 - Si la app reintenta la misma foto con la misma `Idempotency-Key` (obligatoria), el servidor devuelve
-  el resultado guardado sin volver a llamar a Claude.
+  el resultado guardado, o el mismo error de la primera vez, **sin volver a llamar a Claude**. Con la
+  misma clave Claude se llama como máximo una vez, aunque pasen minutos.
+- Cada análisis anota en la base de datos, en el mismo paso en que los toma, qué crédito (de qué compra)
+  y qué cupos usó. Si algo falla a mitad, se sabe exactamente qué devolver y a dónde. Si un análisis
+  queda atascado (por ejemplo, el teléfono cortó la conexión y Cloudflare detuvo el trabajo después de
+  llamar a Claude), una tarea automática cada 10 minutos lo cierra como `ambiguous` y devuelve el crédito
+  y el cupo diario al usuario; el tope global no se devuelve porque Anthropic pudo cobrar esa llamada.
+
+### Tiempos
+
+- RevenueCat: como mucho `RC_TIMEOUT_MS` (8 s) por petición; si no contesta a tiempo, `502
+  entitlement_error` y no se gasta nada.
+- Claude: como mucho `CLAUDE_TIMEOUT_MS` (30 s).
+- **Peor caso total del servidor ≈ 41 s** (8 + 30 + ~3 s de base de datos), más la subida de la foto. Con
+  `CLAUDE_TIMEOUT_MS = 15000`, ≈ 26 s. El tiempo de espera de la app tiene que ser mayor (50 s con 30 s de
+  IA; 35 s con 15 s): si la app corta antes, el análisis puede terminar como `ambiguous` (sin cobro, pero
+  el usuario tiene que repetirlo).
 - Las compras de prueba (sandbox) de Apple y Google también dan acceso: Apple revisa la app con
   compras sandbox.
 
@@ -306,6 +370,10 @@ la duración y el resultado (nunca la foto ni las claves), por ejemplo:
 
 - En vivo desde tu computadora: `npx wrangler tail --search analyze_photo`
 - En Cloudflare → Workers → come-feliz-server → **Logs** (puedes filtrar por `output_tokens`, etc.).
+- Cada llamada a Claude deja una fila en la tabla `ai_calls` (90 días; sin datos de la persona) con el
+  modelo, el resultado, el motivo de parada, los tokens y el **costo estimado en micro-dólares**
+  (millonésimas de dólar; precios en `src/ai/pricing.ts`, consultados el 25/09/2026):
+  `npx wrangler d1 execute come-feliz --remote --command "SELECT model, outcome, COUNT(*), SUM(cost_micro_usd) / 1e6 AS usd FROM ai_calls GROUP BY model, outcome"`
 - Los tokens y el resultado (`outcome`) de cada análisis también se guardan 2–3 días en la tabla
   `ai_requests`, también cuando la foto falla:
   `npx wrangler d1 execute come-feliz --remote --command "SELECT model, outcome, SUM(input_tokens), SUM(output_tokens), COUNT(*) FROM ai_requests GROUP BY model, outcome"`
@@ -325,19 +393,42 @@ o baja `CLAUDE_EFFORT` a `low`.
 - **Ver errores en vivo**: `npx wrangler tail` (o en Cloudflare → Workers → come-feliz-server → Logs).
 - **Copia de seguridad de la base de datos** (sobre todo las bolsas de créditos `credit_pools`):
   `npx wrangler d1 export come-feliz --remote --output respaldo.sql`
-- Una tarea automática diaria borra los datos viejos: registros de análisis (2–3 días), intentos por IP
-  (48–72 horas), caché de RevenueCat vencida, contadores de fotos (45 días) y la hora de la última
-  sesión de cada teléfono (1–2 días).
+- Tareas automáticas (`triggers.crons` en `wrangler.jsonc`):
+  - **cada 10 minutos** (`*/10 * * * *`): reconciliación de análisis — cierra los que quedaron atascados
+    y completa devoluciones de crédito o cupo que fallaron. Solo escribe en los registros una línea
+    `reconcile_attempts` con cuántos arregló (sin ids);
+  - **cada día** (`17 8 * * *`, hora UTC): lo mismo y además borra los datos viejos: registros de análisis
+    (2–3 días; nunca los que siguen abiertos o deben una devolución), llamadas a Claude `ai_calls` (90 días),
+    avisos de RevenueCat `revenuecat_events` (30 días), intentos por IP (48–72 horas), caché de RevenueCat
+    vencida, contadores de fotos (45 días) y la hora de la última sesión de cada teléfono (1–2 días).
+- Qué guarda cada tabla que sirve para no cobrar dos veces, y cuánto tiempo:
+  `ai_requests` (usuario de RevenueCat, clave de la foto, bolsa de la que salió el crédito, resultado o
+  error, tokens: 2–3 días), `credit_pools` (número de transacción de la tienda y créditos usados: mientras
+  exista la compra; no la borres), `revenuecat_events` (id del aviso: 30 días), `ai_calls` (sin ids: 90
+  días). Los registros del Worker nunca llevan ids de usuario, de compra ni de bolsa.
 - **Al actualizar el servidor** (por ejemplo, tras cambios en `migrations/`), aplica primero las
   migraciones nuevas y luego publica:
   `npx wrangler d1 migrations apply come-feliz --remote` y `npx wrangler deploy`.
   Wrangler aplica las pendientes en orden (`0002_hardening` → `0003_credits` → `0004_credit_pools` →
-  `0005_sessions`). **Esta versión necesita `0005_sessions.sql` y el secreto `TOKEN_SECRET` antes del
+  `0005_sessions` → `0006_attempts` → `0007_accounts`).
+- **Esta versión necesita `0006_attempts.sql` antes del `deploy`** (reconstruye `ai_requests` conservando
+  sus filas y crea `ai_calls` y `revenuecat_events`). Orden: 1) `npx wrangler secret put
+  REVENUECAT_WEBHOOK_SECRET`; 2) `npx wrangler d1 migrations apply come-feliz --remote`; 3) `npx wrangler
+  deploy` (publica también la nueva tarea cada 10 minutos); 4) configurar el webhook en RevenueCat.
+  Entre los pasos 2 y 3 el servidor anterior sigue funcionando con la tabla nueva; hazlo en un momento de
+  poco uso: un análisis que el servidor anterior deje a medias en ese minuto no queda anotado y no se
+  devuelve automáticamente. Antes del paso 2, comprueba que no hay bolsas con la clave antigua de
+  producto y fecha (debe dar 0):
+  `npx wrangler d1 execute come-feliz --remote --command "SELECT COUNT(*) FROM credit_pools WHERE pool_key LIKE 'rc:comefeliz_%'"` **Esta versión necesita `0005_sessions.sql` y el secreto `TOKEN_SECRET` antes del
   `deploy`**: sin la tabla `session_timestamps` nadie puede abrir sesión, y sin `TOKEN_SECRET` la foto
   con IA y los créditos responden `503`.
 - **Esta versión cambia cómo se identifica la app**: las versiones anteriores de la app (que enviaban
   `X-App-User-Id`) dejan de poder usar la foto con IA y los créditos; hay que publicar la app nueva a la
   vez.
+- **Vincular compras (opcional)** necesita la migración `0007_accounts.sql` aplicada antes del `deploy`
+  (tablas `accounts`, `account_identities`, `account_devices`, `auth_nonces`, `auth_used_tokens`). No
+  borres `accounts` ni `account_devices`: son lo que permite a un teléfono vinculado usar las compras.
+  La tarea diaria borra los nonces y los hashes de tokens caducados.
 - **No borres la tabla `credit_pools`**: guarda cuántos créditos se gastaron de cada compra; sin ella,
   todos volverían a tener sus créditos completos.
 - Si alguien pide borrar sus datos del servidor, necesitas su identificador de compras de RevenueCat
@@ -346,6 +437,9 @@ o baja `CLAUDE_EFFORT` a `low`.
   `npx wrangler d1 execute come-feliz --remote --command "DELETE FROM ai_requests WHERE usage_key = 'rc:ID'; DELETE FROM usage WHERE usage_key IN ('rc:ID', 'attempts:rc:ID'); DELETE FROM entitlement_cache WHERE canonical_id = 'ID' OR app_user_id = 'ID'; DELETE FROM session_timestamps WHERE app_user_id = 'ID'"`.
   Las bolsas de créditos (`credit_pools`) no guardan el identificador de la persona (solo el número de
   transacción de la tienda); no las borres o esa compra volvería a dar sus créditos.
+  Si vinculó sus compras con Apple o Google, lo normal es que lo haga él mismo en la app (Ajustes →
+  «Eliminar cuenta vinculada»). A mano, con el `ID` de la cuenta:
+  `npx wrangler d1 execute come-feliz --remote --command "DELETE FROM account_identities WHERE account_id IN (SELECT id FROM accounts WHERE app_user_id = 'ID'); DELETE FROM account_devices WHERE account_id IN (SELECT id FROM accounts WHERE app_user_id = 'ID'); DELETE FROM accounts WHERE app_user_id = 'ID'"`.
 
 ---
 
@@ -361,10 +455,12 @@ npx wrangler deploy --dry-run --outdir /tmp/come-feliz-dry   # comprobar que emp
 ```
 
 Las pruebas de `test/quota.test.ts`, `test/credits.test.ts`, `test/idempotency.test.ts`,
-`test/identity.test.ts`, `test/session.test.ts`, `test/legacy.test.ts` y `test/limiter.test.ts` ejecutan las rutas reales con el SQL real sobre SQLite (`node:sqlite`, ver
+`test/identity.test.ts`, `test/session.test.ts`, `test/account.test.ts`, `test/legacy.test.ts` y `test/limiter.test.ts` ejecutan las rutas reales con el SQL real sobre SQLite (`node:sqlite`, ver
 `test/helpers/d1.ts`) y un transporte falso para Claude y RevenueCat: no llaman a ninguna API externa.
 Las sesiones de prueba se firman con claves Ed25519 reales (Web Crypto de Node, como en Workers);
 `auth(id)` en `test/helpers/setup.ts` crea un token de sesión directamente para las demás pruebas.
+`test/oidc.test.ts` y `test/account.test.ts` usan claves RSA generadas en la prueba y un JWKS falso
+(`test/helpers/oidc.ts`): no llaman a Apple ni a Google.
 
 Prueba manual con un Claude falso: pon `ANTHROPIC_BASE_URL=http://127.0.0.1:8788` en `.dev.vars` y
 levanta en ese puerto un servidor que responda a `POST /v1/messages` con un mensaje de ejemplo.
@@ -375,10 +471,15 @@ Estructura:
 
 - `src/index.ts` — rutas y manejo de errores.
 - `src/routes/` — `session`, `analyze-photo`, `credits`, y los códigos antiguos y el panel (desactivados).
-- `src/lib/session.ts` — sesiones: id derivado de la clave, firma Ed25519 (Web Crypto), anti-replay y `Authorization: Bearer`.
+- `src/lib/session.ts` — sesiones: id derivado de la clave (o de la cuenta vinculada), firma Ed25519 (Web Crypto), anti-replay por clave y `Authorization: Bearer`.
+- `src/routes/account.ts`, `src/lib/accounts.ts` — cuenta vinculada opcional (nonce, vincular, desvincular, eliminar).
+- `src/lib/oidc.ts` — verificación de tokens de Apple y Google (RS256, JWKS en caché). `src/lib/appleRevoke.ts` — revocación opcional del token de Apple.
 - `src/ai/` — llamada a Claude (SDK oficial `@anthropic-ai/sdk`), instrucciones y limpieza de la respuesta.
 - `src/lib/revenuecat.ts` — comprobación de compras en RevenueCat (fácil de ajustar).
 - `src/lib/credits.ts` — productos, bolsas de créditos por compra (`credit_pools`) y meses de Coach.
+- `src/lib/idempotency.ts` — registro durable de cada análisis (estados, dueño, reservas y devoluciones);
+  `src/lib/maintenance.ts` — tareas programadas; `src/routes/webhooks.ts` — webhook de RevenueCat;
+  `src/ai/pricing.ts` — precios para el costo estimado de cada llamada.
 - `src/lib/` — tokens firmados, códigos, fechas (hora de RD), límites.
 - `src/pages/` — páginas públicas y el panel `/admin` (desactivado).
 - `migrations/` — esquema de la base de datos D1.
@@ -386,8 +487,17 @@ Estructura:
 Detalles que completan `docs/API.md`:
 
 - Si RevenueCat no responde, `/v1/analyze-photo` devuelve `502 { "error": "entitlement_error" }`.
-- Cliente de Claude: timeout de 30 s y sin reintentos automáticos (un reintento oculto podría cobrarse dos
-  veces). La app espera 40 s.
+- Cliente de Claude: timeout `CLAUDE_TIMEOUT_MS` (30 s) y sin reintentos automáticos (un reintento oculto
+  podría cobrarse dos veces). RevenueCat: `AbortController` con `RC_TIMEOUT_MS` (8 s) por llamada y por
+  petición, sin reintentos. La app debería esperar 50 s (hoy espera 40 s).
+- Máquina de estados de los análisis (`pending → reserved → calling → done | failed | ambiguous`, con
+  dueño `attempt_id` y devoluciones exactamente una vez): comentario inicial de `src/lib/idempotency.ts`
+  y `docs/API.md` («Estados de un análisis y reintentos»). Pruebas: `test/attempts.test.ts`
+  (20 peticiones con 3 créditos, misma clave concurrente, repetición de éxito y error, fallos después de
+  reservar, fallo al guardar el resultado, TTL, respuesta perdida, devolución fallida, bolsa correcta,
+  intento viejo y nuevo a la vez), `test/revenuecat-timeouts.test.ts`, `test/webhook.test.ts` y
+  `test/maintenance.test.ts`. `test/helpers/d1.ts` permite simular fallos de D1 antes o después de
+  escribir. La atomicidad de `batch()` en D1 real queda por comprobar en staging.
 - Sesiones: el token es HMAC-SHA256 con `TOKEN_SECRET` sobre `"session." + payload` (el de coach firma el
   payload sin prefijo), así que un tipo de token nunca vale como el otro.
 - Códigos antiguos (solo con `COACH_CODES_ENABLED = "true"`): tras **Liberar dispositivos**, los tokens

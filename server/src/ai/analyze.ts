@@ -2,7 +2,7 @@
 import Anthropic from "@anthropic-ai/sdk";
 import type { MessageCreateParamsNonStreaming as BetaMessageCreateParamsNonStreaming } from "@anthropic-ai/sdk/resources/beta/messages/messages";
 import type { Env } from "../env";
-import { DEFAULT_MODEL } from "../env";
+import { claudeTimeoutMs, DEFAULT_CLAUDE_TIMEOUT_MS, DEFAULT_MODEL } from "../env";
 import type { AnalyzeInput } from "../lib/validation";
 import { ANALYSIS_SCHEMA, SYSTEM_PROMPT, userPrompt } from "./prompt";
 import { type AnalysisResult, sanitizeAnalysis } from "./sanitize";
@@ -141,8 +141,12 @@ export function extractText(content: ReadonlyArray<{ type: string; text?: string
 /** Extra client options, used by tests to point the SDK at a fake transport. */
 export type ClientOverrides = Pick<ConstructorParameters<typeof Anthropic>[0] & {}, "baseURL" | "fetch" | "maxRetries" | "timeout">;
 
-/** Request timeout (the app waits 40 s). No automatic retries: a retry could be billed twice without us knowing. */
-export const CLAUDE_TIMEOUT_MS = 30_000;
+/**
+ * Default request timeout; CLAUDE_TIMEOUT_MS overrides it (see `claudeTimeoutMs` in env.ts). No automatic
+ * retries: a retry could be billed twice without us knowing. A timeout does not prove Anthropic did not
+ * process the request, so it is treated as possibly billed.
+ */
+export const CLAUDE_TIMEOUT_MS = DEFAULT_CLAUDE_TIMEOUT_MS;
 
 /**
  * TEST ONLY: `ANTHROPIC_BASE_URL` is honored only for loopback hosts, so a misconfigured
@@ -180,7 +184,7 @@ export async function analyzePhoto(
   const client = new Anthropic({
     apiKey,
     maxRetries: 0,
-    timeout: CLAUDE_TIMEOUT_MS,
+    timeout: claudeTimeoutMs(env),
     ...(baseURL ? { baseURL } : {}),
     ...overrides,
   });

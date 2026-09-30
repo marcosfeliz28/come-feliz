@@ -143,18 +143,16 @@ describe("pools computed from a RevenueCat response", () => {
     expect(coachUntil([], 30)).toBeNull();
   });
 
-  it("pool keys: store transaction id, else RevenueCat id", () => {
-    expect(purchaseKey({ store: "play_store", store_transaction_id: "GPA.123", id: "x" }, "comefeliz_fotos_100")).toBe(
-      "play_store:GPA.123",
-    );
-    expect(purchaseKey({ id: "rc-9" }, "comefeliz_fotos_100")).toBe("rc:rc-9");
-    expect(purchaseKey({ purchase_date: "2026-01-01T00:00:00Z" }, "comefeliz_fotos_100")).toBe(
-      "rc:comefeliz_fotos_100:2026-01-01T00:00:00Z",
-    );
+  it("pool keys: store transaction id, else RevenueCat id, else none (no product + date fallback)", () => {
+    expect(purchaseKey({ store: "play_store", store_transaction_id: "GPA.123", id: "x" })).toBe("play_store:GPA.123");
+    expect(purchaseKey({ store_transaction_id: 1000000123 })).toBe("store:1000000123");
+    expect(purchaseKey({ id: "rc-9" })).toBe("rc:rc-9");
+    expect(purchaseKey({ purchase_date: "2026-01-01T00:00:00Z" })).toBeNull();
+    expect(purchaseKey({ store_transaction_id: "  ", id: "" })).toBeNull();
   });
 
   it("ignores malformed non_subscriptions", () => {
-    const empty = { included: [], packs: [], coachMonths: [] };
+    const empty = { included: [], packs: [], coachMonths: [], skipped: 0 };
     expect(parseCreditPurchases(null)).toEqual(empty);
     expect(parseCreditPurchases({ non_subscriptions: [] })).toEqual(empty);
     expect(parseCreditPurchases({ non_subscriptions: { comefeliz_fotos_100: "x", comefeliz_coach_1m: [null, 3] } })).toEqual(
@@ -368,8 +366,13 @@ describe("credit refunds: a credit is spent only for a result (exact pool)", () 
 
     expect((await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: fakeClaude().fetch }, now })).status).toBe(200);
     expect(poolOf(d1, "test:user-1")).toEqual({ granted: 150, used: 1 });
-    const rows = d1.query("SELECT status, pool_key FROM ai_requests ORDER BY created_at, status");
-    expect(rows.map((r) => `${r.status}:${r.pool_key}`).sort()).toEqual(["done:test:user-1", "failed:null", "failed:null"]);
+    // Failed attempts keep the pool in the ledger, with the credit marked released (3); the done one holds it (1).
+    const rows = d1.query("SELECT status, pool_key, credit_unit FROM ai_requests ORDER BY created_at, status");
+    expect(rows.map((r) => `${r.status}:${r.pool_key}:${r.credit_unit}`).sort()).toEqual([
+      "done:test:user-1:1",
+      "failed:test:user-1:3",
+      "failed:test:user-1:3",
+    ]);
   });
 
   it("an empty result (no food, with notes) is a result: the credit is spent", async () => {
@@ -554,5 +557,36 @@ describe("POST /v1/credits", () => {
     const rc = fakeRevenueCat({ o: subscriber({ original: "o", entitlements: ["plus"], coachMonths: [{ date: iso(NOW - 40 * DAY_MS) }] }) });
     const res = await handleCredits(creditsRequest(await auth("o")), env, { fetchImpl: rc.fetch, now });
     expect(await res.json()).toMatchObject({ tier: "plus", coachUntil: null, credits: { granted: 210 } });
+  });
+});
+
+describe("purchases with neither a store transaction id nor a RevenueCat id", () => {
+  const raw = (entries: unknown[]) => ({
+    subscriber: {
+      original_app_user_id: "s",
+      entitlements: { plus: { expires_date: null } },
+      non_subscriptions: { comefeliz_fotos_100: entries },
+    },
+  });
+
+  it("are skipped (no pool), counted, and logged without ids", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const body = raw([
+      { purchase_date: "2026-09-01T00:00:00Z", store: "app_store" }, // no ids → skipped
+      { purchase_date: "2026-09-02T00:00:00Z", store: "app_store", id: "rcid-2" }, // rc:rcid-2
+      { purchase_date: "2026-09-03T00:00:00Z", store: "play_store", store_transaction_id: "GPA.3" },
+      { purchase_date: "2026-09-04T00:00:00Z", refunded_at: "2026-09-05T00:00:00Z" }, // refunded: not counted as skipped
+    ]);
+    expect(parseCreditPurchases(body.subscriber).skipped).toBe(1);
+    expect(parseCreditPurchases(body.subscriber).packs.map((p) => p.key)).toEqual(["rc:rcid-2", "play_store:GPA.3"]);
+
+    const { d1, env } = makeEnv({ PLUS_INCLUDED_PHOTOS: "0" });
+    const rc = fakeRevenueCat({ s: body });
+    const res = await handleCredits(creditsRequest(await auth("s")), env, { fetchImpl: rc.fetch, now });
+    expect(await res.json()).toMatchObject({ credits: { granted: 200, used: 0, remaining: 200 } });
+    expect(allPools(d1).map((p) => p.pool_key)).toEqual(["rc:rcid-2", "play_store:GPA.3"]);
+    expect(d1.query("SELECT COUNT(*) AS n FROM credit_pools WHERE pool_key LIKE 'rc:comefeliz_%'")).toEqual([{ n: 0 }]);
+    expect(warn).toHaveBeenCalledWith({ event: "revenuecat_purchases_skipped", reason: "missing_ids", count: 1 });
+    expect(JSON.stringify(warn.mock.calls)).not.toMatch(/"s"|app_store|2026-09-01/);
   });
 });

@@ -13,6 +13,8 @@ const mockSecureStore = {
 const mockGetRandomBytes = jest.fn((n: number) => randomBytes(n));
 jest.mock('expo-secure-store', () => mockSecureStore);
 jest.mock('expo-crypto', () => ({ getRandomBytes: (n: number) => mockGetRandomBytes(n) }));
+// The session client reads the (optional) linked account from kv: none here (see account.test.ts).
+jest.mock('../../db/repo', () => ({ kvGet: async () => null, kvSet: async () => undefined, kvDelete: async () => undefined }));
 
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { ed25519 } from '@noble/curves/ed25519';

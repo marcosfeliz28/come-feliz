@@ -1,6 +1,6 @@
 /** Idempotency-Key handling for POST /v1/analyze-photo (real SQL on SQLite, fake Claude). */
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { IN_PROGRESS_TTL_MS } from "../src/lib/idempotency";
+import { staleAfterMs } from "../src/lib/idempotency";
 import { handleAnalyzePhoto } from "../src/routes/analyze";
 import { seedRcUser, fakeClaude, makeEnv, NOW, photoRequest, TODAY, usageOf } from "./helpers/setup";
 
@@ -66,35 +66,46 @@ describe("Idempotency-Key", () => {
     expect(usageOf(d1, "rc:user-1")).toBe(1);
   });
 
-  it("a failed request can be retried with the same key", async () => {
+  it("a failed request is not run again: the same key replays the stored error", async () => {
     const { d1, env } = makeEnv();
     const who = await seedRcUser(d1);
     const failing = fakeClaude({ status: 529, payload: { type: "error", error: { type: "overloaded_error", message: "x" } } });
     const ok = fakeClaude();
     const req = () => photoRequest({ ...who, "Idempotency-Key": KEY });
-    expect((await handleAnalyzePhoto(req(), env, { ai: { fetch: failing.fetch }, now })).status).toBe(502);
+    const first = await handleAnalyzePhoto(req(), env, { ai: { fetch: failing.fetch }, now });
+    expect(first.status).toBe(502);
     expect(d1.query("SELECT status FROM ai_requests")[0]).toEqual({ status: "failed" });
-    expect((await handleAnalyzePhoto(req(), env, { ai: { fetch: ok.fetch }, now })).status).toBe(200);
+    const again = await handleAnalyzePhoto(req(), env, { ai: { fetch: ok.fetch }, now });
+    expect(again.status).toBe(502);
+    expect(again.headers.get("Idempotency-Replayed")).toBe("true");
+    expect(await again.json()).toEqual(await first.json());
+    expect(ok.calls.n).toBe(0);
+    expect(failing.calls.n).toBe(1);
+    // A new key is a new analysis.
+    expect((await handleAnalyzePhoto(photoRequest(who), env, { ai: { fetch: ok.fetch }, now })).status).toBe(200);
     expect(ok.calls.n).toBe(1);
-    expect(d1.query("SELECT status FROM ai_requests")[0]).toEqual({ status: "done" });
   });
 
-  it("a stale pending request (> 3 min) is taken over", async () => {
+  it("a stale pending request is not run again: 502 ambiguous, nothing reserved", async () => {
     const { d1, env } = makeEnv();
     const who = await seedRcUser(d1);
+    const stale = NOW - staleAfterMs(env) - 1000;
     d1.execSql(
       "INSERT INTO ai_requests (usage_key, idem_key, status, created_at, updated_at) VALUES ('rc:user-1', ?, 'pending', ?, ?)",
       KEY,
-      NOW - IN_PROGRESS_TTL_MS - 1000,
-      NOW - IN_PROGRESS_TTL_MS - 1000,
+      stale,
+      stale,
     );
     const claude = fakeClaude();
     const res = await handleAnalyzePhoto(photoRequest({ ...who, "Idempotency-Key": KEY }), env, {
       ai: { fetch: claude.fetch },
       now,
     });
-    expect(res.status).toBe(200);
-    expect(claude.calls.n).toBe(1);
+    expect(res.status).toBe(502);
+    expect(await res.json()).toMatchObject({ error: "ambiguous" });
+    expect(claude.calls.n).toBe(0);
+    expect(usageOf(d1, "rc:user-1")).toBe(0);
+    expect(d1.query("SELECT status, outcome FROM ai_requests")).toEqual([{ status: "failed", outcome: "interrupted" }]);
   });
 
   it("a recent pending request → 409 in_progress without reserving quota", async () => {
