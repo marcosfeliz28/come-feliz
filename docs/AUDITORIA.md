@@ -197,19 +197,29 @@ septiembre. N5, N6 y N7 no se pueden evaluar todavía: están en el informe
 | N10 / N16 | Confirmado: perfiles válidos cuyas metas no pasaban la validación (no se podían restaurar) | **Corregido** | `src/lib/validate.ts`, `src/components/ProfileForm.tsx`, `src/app/goals.tsx` | Límites de metas únicos (`GOAL_LIMITS`); un perfil cuya meta calculada no cabe se rechaza explicando el motivo. | `backup.sqlite.test.ts` (perfiles extremos); recorrido web |
 | 18+ | Solo año de nacimiento | **Corregido** | `src/components/ProfileForm.tsx` | Casilla obligatoria «Tengo 18 años o más» en perfiles nuevos. | recorrido web |
 | N11 | ID de grupo de créditos en los registros | **Corregido** | `server/src/routes/analyze.ts`, `lib/revenuecat.ts` | Sin IDs de compra, de usuario ni de grupo en los registros generales; retención de tablas documentada en `server/README.md`. | revisión de código |
-| N12 | Ficha de privacidad | **Parcial** | `docs/TIENDAS.md`, `server/src/pages/legal.ts` | Actualizada para la cuenta vinculada. Mapa completo de datos por servicio y vinculación real: **fase 3**. | — |
+| N12 | Ficha de privacidad | **Corregido en la fase 3** | `docs/TIENDAS.md`, `server/src/pages/legal.ts` | Actualizada para la cuenta vinculada. Mapa completo de datos por servicio y vinculación real: **fase 3**. | — |
 | N13 | Opus 5.5 fijo | **Preparado** (decisión tras la prueba) | `server/bench/`, `docs/BENCHMARK_IA.md`, `server/src/ai/analyze.ts` | Modelo, `CLAUDE_MAX_TOKENS` y `CLAUDE_TIMEOUT_MS` configurables. Prueba comparativa Opus 5.5 / Haiku 4.5 / Gemini con fotos y valores reales del dueño; comprueba al empezar que cada modelo existe y acepta imágenes. Los IDs y la API de Gemini son **A VERIFICAR** (documentación oficial bloqueada desde este entorno). | 86 pruebas en `server/test/bench/`; simulación sin costo |
 | N14 | Sin límite de tiempo en RevenueCat | **Corregido** | `server/src/lib/revenuecat.ts` | 8 s por llamada (`RC_TIMEOUT_MS`) con `AbortController`; 429/5xx/JSON inválido fallan sin gastar créditos; sin reintentos ilimitados. | `server/test/revenuecat-timeouts.test.ts` |
 | Compresión | 1024 px, JPEG 70 %, sin medir | **Corregido** | `src/lib/photoCompress.ts`, `src/app/photo.tsx` | JPEG 80 %, lado mayor ≤ 1024 px sin ampliar, objetivo ≤ 300 KB bajando calidad y luego tamaño; sin metadatos (EXIF/GPS); límite del servidor comprobado. Calidad con poca luz: **A VERIFICAR** en teléfono. | `photoCompress.test.ts` |
 | N5, N6, N7 | — | **A VERIFICAR** | — | Falta el informe de la segunda auditoría. | — |
 | N15 | Medianoche | Pendiente (fase 4) | — | — | — |
 
+## Documento maestro: fase 3 (privacidad y tiendas)
+
+| ID | Estado antes | Estado final | Dónde | Cambio | Prueba |
+|---|---|---|---|---|---|
+| P2 | Aviso de IA explícito (versión 1) | **Corregido** (nativo **A VERIFICAR**) | `src/lib/aiConsent.ts`, `src/app/photo.tsx`, `src/config.ts` | La aceptación guarda versión **y proveedor**; si cambia cualquiera (p. ej. si la prueba elige Gemini), se vuelve a pedir. El texto nombra al proveedor, dice que solo se envía la foto (sin nombre, diario ni IDs) y que el resultado se borra en pocos días. Separado de ATT y de compras. | `aiConsent.test.ts` |
+| P3 | UMP antes de ATT; sin anuncios sin consentimiento | **Corregido** (nativo **A VERIFICAR**) | `src/lib/ads.ts`, `src/components/AdBanner.tsx`, `src/lib/startup.ts` | Sin permiso de rastreo en iPhone se piden **solo anuncios no personalizados**. Cualquier cambio en las opciones de privacidad o en el permiso de rastreo (también desde Ajustes de iOS, al volver a la app) recarga el banner para que la siguiente petición lo use; retirar el consentimiento los quita al instante. | `ads.test.ts` (7 casos) |
+| N12 | Fichas con fotos, compras e ID «no vinculados» | **Corregido** | `docs/PRIVACIDAD.md` (nuevo), `docs/TIENDAS.md`, `server/src/pages/legal.ts` | Mapa de datos por servicio (qué, para qué, vinculación, rastreo, retención, borrado, terceros). Con el criterio del documento maestro, fotos, resultado nutricional, historial de compras e ID de compras se declaran **vinculados**; no se marca «procesado de forma efímera» mientras no se verifique la retención de Anthropic. Política: solo la foto llega a Anthropic, anuncios no personalizados sin ATT, registro técnico de 90 días, avisos de RevenueCat 30 días, enlace directo para borrar (`/privacy#borrar`). | revisión de documentos |
+| Tiendas / ASO | «Cientos de platos», progreso de 90 días sin aclarar, «sin crear cuentas» | **Corregido** | `docs/TIENDAS.md` | «Casi 200 alimentos y platos»; 30 y 90 días solo con planes de pago; cuenta opcional mencionada; notas de revisión con el aviso de IA, la cuenta vinculada (y su borrado) y los anuncios. | revisión de documentos |
+| Pruebas en sandbox | Sin protocolo | **Protocolo entregado**; ejecución **A VERIFICAR** | `docs/PUBLICAR.md` («Prueba en teléfonos antes de enviar a revisión») | Lista paso a paso: consentimiento y anuncios, compras, restaurar, reembolso, códigos oficiales, foto con IA, cuenta vinculada, respaldos, borrador de receta, recordatorios y medianoche. | — |
+
 ## Comandos ejecutados (30 de septiembre de 2026)
 
 | Dónde | Comando | Resultado |
 |---|---|---|
 | App | `npx tsc --noEmit` | Sin errores |
-| App | `npx jest` | 10 archivos, 106 pruebas: todas pasan (incluye SQLite real con `node:sqlite`) |
+| App | `npx jest` | 12 archivos, 114 pruebas: todas pasan (incluye SQLite real con `node:sqlite`) |
 | App | `npx eslint src --max-warnings=0` | Sin errores ni avisos |
 | App | `npx expo export --platform all` | Web, iOS y Android empaquetan (solo JavaScript, no es una compilación nativa) |
 | App | `npx expo-doctor` | 19 de 21 comprobaciones pasan. Las 2 restantes no se pudieron ejecutar: la red de este entorno bloquea sus servidores. Repetir en tu computadora. |

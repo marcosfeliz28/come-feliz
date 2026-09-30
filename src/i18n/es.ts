@@ -225,7 +225,7 @@ export const es = {
     gramsOf: 'Gramos de {{name}}',
     consent: {
       title: 'Antes de usar la foto con IA',
-      body: 'Para estimar las calorías, la foto que elijas se envía a nuestro servidor y a Anthropic (Claude), una empresa de inteligencia artificial. Solo se usa para analizar tu comida y nosotros no la guardamos. ¿Estás de acuerdo?',
+      body: 'Para estimar las calorías, la foto que elijas se envía a nuestro servidor y a {{provider}}, una empresa de inteligencia artificial. Solo les llega la foto: ni tu nombre ni tu diario. Se usa únicamente para analizar tu comida; nosotros no guardamos la foto y el resultado del análisis se borra en pocos días. ¿Estás de acuerdo?',
       accept: 'Acepto',
       decline: 'Ahora no',
     },

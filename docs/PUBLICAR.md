@@ -321,6 +321,33 @@ de Google, [ver guía de Expo](https://docs.expo.dev/submit/android/)):
 npx eas-cli@latest submit --platform android --latest
 ```
 
+## Prueba en teléfonos antes de enviar a revisión
+
+Hazla con la versión de TestFlight (iPhone) y la de prueba interna de Google (Android), con cuentas de
+prueba (sandbox de Apple, *Prueba de licencias* de Google). Nada de esto se puede comprobar sin un
+teléfono; anota lo que falle y compártelo antes de enviar.
+
+1. **Primer arranque:** onboarding con la casilla de 18 años; el aviso de anuncios de Google (si
+   aplica) y, en iPhone, el permiso de rastreo. Di «No» al rastreo y confirma que salen anuncios.
+2. **Ajustes → Privacidad de anuncios** (si aparece): cambia la elección y confirma que el anuncio se
+   recarga. En iPhone, cambia el permiso de rastreo en Ajustes del sistema y vuelve a la app.
+3. **Compras:** compra Básico, Plus y Coach (una en cada teléfono basta), el paquete de 100 fotos y
+   «Restaurar compras» en un segundo teléfono. Pide un reembolso de prueba y confirma que los créditos
+   de esa compra dejan de contar (con el webhook de RevenueCat configurado, en segundos).
+4. **Códigos oficiales:** canjea un offer code (iPhone) y un promo code (Android) de
+   `comefeliz_coach_1m`, desde la app y desde la tienda. En Android abre la app después del canje.
+5. **Foto con IA:** rechaza el aviso de IA la primera vez (no debe enviarse nada) y acéptalo después.
+   Prueba con poca luz, un plato con muchos alimentos y sin conexión. Agota los créditos y compra un
+   paquete desde el aviso.
+6. **Cuenta vinculada:** vincula con Apple en un iPhone y con Google en un Android; en un tercer
+   teléfono, continúa con la misma cuenta y comprueba que aparecen las compras y las fotos. Desvincula
+   un teléfono y elimina la cuenta.
+7. **Respaldos:** exporta, borra datos, restaura, «Deshacer la restauración»; intenta restaurar un
+   archivo que no sea un respaldo.
+8. **Recetas:** empieza una receta, cierra la app a la fuerza y vuelve a abrirla: debe ofrecer
+   continuarla.
+9. **Recordatorios** y cambio de día a medianoche con la app abierta.
+
 ## 11. Publica en App Store
 
 1. Sube la build:

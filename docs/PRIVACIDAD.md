@@ -1,0 +1,68 @@
+# Mapa de datos de Come Feliz
+
+Qué datos maneja la app, quién los recibe, para qué, si quedan vinculados a la persona, cuánto se
+guardan y cómo se borran. Es la base de la política de privacidad (`server/src/pages/legal.ts`) y de
+las respuestas de las tiendas ([TIENDAS.md](TIENDAS.md)). Si cambia el código o un proveedor, cambia
+primero esta tabla. Estado: 30 de septiembre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`.
+
+**Criterio de «vinculado»:** un dato se declara vinculado si viaja o se guarda junto a un identificador
+que permite relacionarlo con una persona, un dispositivo o una compra: el ID anónimo de compras, la
+cuenta vinculada con Apple o Google, o el ID de publicidad. «Anónimo» no basta para declarar «no
+vinculado»; tampoco «se procesa para dar la función».
+
+## 1. En el teléfono (no sale de él)
+
+| Dato | Dónde | Retención | Borrado |
+|---|---|---|---|
+| Diario, recetas, alimentos propios, agua, peso, perfil (incluido el nombre opcional), metas, ajustes, borradores de recetas | SQLite local | Hasta que la persona los borre o desinstale | Desinstalar o borrar datos de la app. Los respaldos que exporta la persona quedan donde ella los guarde (archivo, iCloud Drive, Google Drive…): no los controlamos |
+| Clave privada del dispositivo (Ed25519) | SecureStore / Keychain / Keystore, solo este dispositivo, fuera de las copias de seguridad | Mientras exista la app (en iPhone puede sobrevivir a una reinstalación) | Desinstalar; en iPhone, además, al borrar el llavero |
+| Consentimiento de IA (versión y proveedor), estado de la cuenta vinculada, plan comprado en caché | SQLite local, fuera de los respaldos | Idem | Idem |
+
+## 2. Nuestro servidor (Cloudflare Workers + D1)
+
+| Dato | Para qué | ¿Vinculado? | Retención | Borrado |
+|---|---|---|---|---|
+| ID anónimo de compras (`cf_…`, hash de la clave pública) | Sesiones, cupos y créditos | **Sí** (identifica un dispositivo/comprador) | Mientras se use | Ver filas siguientes |
+| Foto de la comida | Enviarla a la IA | **Sí** (llega con la sesión del ID de compras) | No se guarda: se reenvía y se descarta | — |
+| Resultado del análisis (alimentos, gramos, calorías), modelo, tokens, estado (`ai_requests`) | Evitar cobros dobles y repetir la respuesta con la misma clave | **Sí** | 2–3 días (más si la petición sigue abierta o debe una devolución) | Automático; a petición por WhatsApp |
+| Registro técnico de cada llamada a la IA (`ai_calls`: modelo, tokens, costo, resultado) | Costos y calidad | No (sin identificadores) | 90 días | Automático |
+| Contadores diarios de fotos e intentos (`usage`) | Límite diario | **Sí** | 45 días | Automático; a petición |
+| Resultado de la consulta a RevenueCat (`entitlement_cache`: nivel, créditos, meses de Coach) | Evitar consultar a RevenueCat en cada foto | **Sí** | Válido ≤ 1 h; borrado ≤ 24 h | Automático; a petición |
+| Créditos por compra (`credit_pools`: número de transacción de la tienda, producto, fecha, créditos dados y usados) | Que restaurar no duplique créditos | Sí, a la compra (no guarda el ID de la persona, salvo accesos regalados desde RevenueCat) | Mientras exista la compra | No se borra: borrarlo regalaría créditos al restaurar. Un reembolso deja de contarlo |
+| Hora de la última sesión (`session_timestamps`) | Que una firma no se reutilice | **Sí** | 1–2 días | Automático |
+| Cuenta vinculada (opcional): ID opaco de Apple/Google, ID de compras, hash de la clave de cada teléfono y fechas | Recuperar compras en otro teléfono | **Sí** | Mientras exista la cuenta | En la app: Ajustes → «Eliminar cuenta vinculada» (y revocación del token de Apple si está configurada) |
+| Nonces y hashes de comprobantes usados | Un solo uso | Sí, temporal | ≤ 1 h + limpieza ≤ 24 h | Automático |
+| Avisos de RevenueCat (`revenuecat_events`: solo el número del aviso) | No procesar dos veces | No | 30 días | Automático |
+| Contadores por IP | Evitar abusos | Sí, a la IP | 48–72 h | Automático |
+| Registros de Cloudflare (IP, ruta, estado) | Operar el servicio | Sí, a la IP | Según el plan de Cloudflare | — |
+
+Los registros de la aplicación (logs) no llevan fotos, tokens, IDs de compra, de usuario, de grupo de
+créditos ni identificadores de Apple o Google.
+
+## 3. Terceros
+
+| Tercero | Qué recibe | Para qué | ¿Vinculado? | ¿Rastreo? | Retención |
+|---|---|---|---|---|---|
+| Anthropic (Claude) | La foto y las instrucciones del análisis; sin nombre, diario ni IDs | Estimar alimentos y nutrientes | Para el usuario, **sí** (declararlo así en las tiendas, porque nuestro servidor lo relaciona con su sesión) | No | Según las condiciones comerciales de Anthropic: **A VERIFICAR** en la consola o el contrato antes de declarar «efímero» |
+| RevenueCat | ID de compras, compras y reembolsos (vía Apple/Google), datos técnicos del SDK | Gestionar y restaurar compras | **Sí** | No | Según RevenueCat |
+| Apple / Google (compras) | La compra, en su tienda | Cobrar | — (lo declara la tienda) | No | — |
+| Apple / Google (inicio de sesión, opcional) | Su propio inicio de sesión; nos envían un comprobante con un ID opaco | Vincular la cuenta | **Sí** | No | Nosotros: ver §2 |
+| Google AdMob (solo plan gratis) | ID de publicidad si hay permiso (ATT en iPhone), datos del dispositivo, interacción con anuncios, diagnóstico | Publicidad y medición | Según la guía de AdMob | **Sí, solo si se acepta ATT**; sin ATT se piden anuncios no personalizados | Según Google |
+| Open Food Facts | Texto buscado o código de barras, y la IP | Buscar productos | No (sin IDs) | No | Según Open Food Facts |
+| WhatsApp (Marcos Feliz) | El resumen que la persona decide enviar, desde su propia cuenta | Seguimiento de coaching | Sí (es su WhatsApp) | No | Según el chat |
+
+## 4. Consentimientos (separados entre sí)
+
+- **IA:** aviso explícito antes de la primera foto, con el nombre del proveedor. Se guarda la versión
+  del texto y el proveedor; si cambia cualquiera de los dos, se vuelve a pedir
+  (`src/lib/aiConsent.ts`). Sin aceptar, no se envía nada.
+- **Anuncios:** formulario de Google (UMP) donde la ley lo exige; en iPhone, permiso de rastreo (ATT).
+  Sin ATT, anuncios no personalizados. Cambiar la elección recarga el banner (`src/lib/ads.ts`).
+- **Compras:** las gestionan Apple y Google.
+
+## 5. Pendiente de verificar
+
+- Condiciones de retención de Anthropic para la API (y de Google si se adopta Gemini).
+- Declaraciones de AdMob y RevenueCat según sus guías vigentes.
+- Tráfico real en un teléfono (con y sin consentimiento de anuncios, con y sin ATT) frente a este
+  mapa.

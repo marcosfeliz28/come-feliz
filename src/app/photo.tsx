@@ -10,6 +10,7 @@ import { ActivityIndicator, Alert, Image, Platform, Pressable, Text, View } from
 import { LockedCard } from '../components/LockedCard';
 import { PhotoPackCard } from '../components/PhotoPackCard';
 import { Badge, Body, Button, Card, Field, Screen, Segmented, Small, Title } from '../components/ui';
+import { AI_PROVIDER } from '../config';
 import { addEntries, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { analyzePhoto, ApiError, type AiItem } from '../lib/api';
@@ -20,6 +21,7 @@ import { getAppUserId, refreshPurchases } from '../lib/purchases';
 import { refreshCredits } from '../lib/credits';
 import { hasFeature } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
+import { aiConsentIsCurrent, newAiConsent } from '../lib/aiConsent';
 import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';
 import { parseDecimal } from '../lib/units';
 import { useApp, useTier } from '../store/app';
@@ -37,8 +39,6 @@ type Phase =
   | { kind: 'results'; uri: string; rows: Row[]; notes?: string; remaining?: number }
   | { kind: 'error'; uri?: string; message: string; retry?: Pending };
 
-/** Bump when the consent text changes so users are asked again. */
-const AI_CONSENT_VERSION = 1;
 
 /** Grams typed by the user, or null when invalid. */
 function typedGrams(row: Row): number | null {
@@ -96,15 +96,15 @@ export default function PhotoScreen() {
 
   /** Explicit permission before any photo is sent to our server and Anthropic. */
   const ensureConsent = async (): Promise<boolean> => {
-    const stored = await kvGet<{ version: number }>('aiConsent');
-    if (stored?.version === AI_CONSENT_VERSION) return true;
+    if (aiConsentIsCurrent(await kvGet<unknown>('aiConsent'))) return true;
+    const body = t('photo.consent.body', { provider: AI_PROVIDER.name });
     const accepted =
       Platform.OS === 'web'
-        ? window.confirm(`${t('photo.consent.title')}\n\n${t('photo.consent.body')}`)
+        ? window.confirm(`${t('photo.consent.title')}\n\n${body}`)
         : await new Promise<boolean>((resolve) =>
             Alert.alert(
               t('photo.consent.title'),
-              t('photo.consent.body'),
+              body,
               [
                 { text: t('photo.consent.decline'), style: 'cancel', onPress: () => resolve(false) },
                 { text: t('photo.consent.accept'), onPress: () => resolve(true) },
@@ -112,7 +112,7 @@ export default function PhotoScreen() {
               { cancelable: true, onDismiss: () => resolve(false) },
             ),
           );
-    if (accepted) await kvSet('aiConsent', { version: AI_CONSENT_VERSION, acceptedAt: new Date().toISOString() });
+    if (accepted) await kvSet('aiConsent', newAiConsent());
     return accepted;
   };
 

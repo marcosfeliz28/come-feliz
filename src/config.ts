@@ -57,6 +57,12 @@ export const ADMOB = {
   bannerAndroid: process.env.EXPO_PUBLIC_ADMOB_BANNER_ANDROID ?? '',
 };
 
+/**
+ * Company that analyzes the AI photos (shown in the consent). Keep it in line with the server's
+ * model; changing it asks every user for consent again (src/lib/aiConsent.ts).
+ */
+export const AI_PROVIDER = { id: 'anthropic', name: 'Anthropic (Claude)' };
+
 export const FEATURES = {
   /**
    * In-app redemption of official Apple offer codes / Google Play promo codes for Coach months

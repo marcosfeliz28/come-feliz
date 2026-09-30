@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useApp, useTier } from '../store/app';
-import { initAds } from './ads';
+import { initAds, refreshAdSignals } from './ads';
 import { refreshCredits } from './credits';
 import { useForeground } from './foreground';
 import { applyReminders } from './notifications';
@@ -33,6 +33,8 @@ export function useStartup(ready: boolean) {
     refreshPurchases().then((state) => {
       if (state) refreshCredits();
     });
+    // The tracking permission may have been changed in iOS Settings.
+    refreshAdSignals();
   });
 
   // Re-render exactly when the Coach months run out while the app is open.

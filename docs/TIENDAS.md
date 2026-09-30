@@ -34,7 +34,7 @@ Come Feliz es la forma más fácil de contar calorías y macros comiendo lo que 
 Creada por el coach Marcos Feliz, con la comida dominicana y latina incluida.
 
 REGISTRA TU COMIDA EN SEGUNDOS
-• Busca entre cientos de platos típicos: mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado y mucho más.
+• Busca entre casi 200 alimentos y platos típicos: mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado y mucho más.
 • Escanea el código de barras de los productos del supermercado.
 • Foto con IA: toma una foto de tu plato y obtén calorías y macros de cada alimento (planes Plus y Coach).
 • Crea tus propios alimentos y recetas, y guarda tus favoritos.
@@ -47,12 +47,12 @@ TU META, CALCULADA PARA TI
 TODO EN UN SOLO LUGAR
 • Desayuno, almuerzo, cena y meriendas.
 • Agua y peso con su gráfica.
-• Progreso de 7, 30 y 90 días.
+• Progreso de los últimos 7 días (30 y 90 días con los planes de pago).
 • Recordatorios para registrar tus comidas y tomar agua.
 • Modo oscuro. En español e inglés.
 
 TUS DATOS SON TUYOS
-Tu diario se guarda solo en tu teléfono, sin crear cuentas. Haz un respaldo cuando quieras.
+Tu diario se guarda solo en tu teléfono y no necesitas crear una cuenta. Haz un respaldo cuando quieras. Si quieres, vincula tus compras con Apple o Google para usarlas en otro teléfono.
 
 PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
 • Básico: sin anuncios, historial completo y estadísticas avanzadas.
@@ -89,7 +89,7 @@ Come Feliz is the easiest way to count calories and macros while eating the food
 Created by coach Marcos Feliz, with Dominican and Latin food built in.
 
 LOG YOUR FOOD IN SECONDS
-• Search hundreds of home-cooked dishes: mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken and more.
+• Search almost 200 foods and home-cooked dishes: mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken and more.
 • Scan barcodes of grocery products.
 • AI photo: snap a picture of your plate and get calories and macros for each food (Plus and Coach plans).
 • Create your own foods and recipes, and save favorites.
@@ -102,12 +102,12 @@ A GOAL BUILT FOR YOU
 EVERYTHING IN ONE PLACE
 • Breakfast, lunch, dinner and snacks.
 • Water and weight tracking with charts.
-• 7-, 30- and 90-day progress.
+• Last 7 days of progress (30 and 90 days with the paid plans).
 • Reminders to log meals and drink water.
 • Dark mode. Spanish and English.
 
 YOUR DATA STAYS YOURS
-Your diary is stored only on your phone, no account needed. Back it up anytime.
+Your diary is stored only on your phone and no account is needed. Back it up anytime. If you like, link your purchases with Apple or Google to use them on another phone.
 
 ONE-TIME PLANS, NO SUBSCRIPTIONS
 • Basic: no ads, full history and advanced stats.
@@ -161,7 +161,11 @@ In-app purchases:
 
 Offer code for review (optional): CODE-HERE
 
-The AI photo feature asks for explicit permission before the first photo is sent. It then sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
+The AI photo feature asks for explicit permission before the first photo is sent (it names the AI provider). It then sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
+
+Account linking is optional (Settings > "Protect your purchases (optional)"): Sign in with Apple, or Google, only lets the user use their purchases and AI photo credits on another phone. The diary never leaves the device. A linked account can be deleted in the app (Settings > "Delete linked account"). To test it, use any Apple ID.
+
+Ads (free plan only): Google's consent form where required by law, then the App Tracking Transparency prompt on iOS. If tracking is not allowed, only non-personalized ads are requested.
 ```
 
 ## Privacidad
@@ -174,6 +178,10 @@ porque cambian con sus versiones. La responsabilidad de declararlas es del dueñ
 
 **Lo que NO se recoge:** el diario, las calorías, el peso, el agua y el perfil se quedan en el teléfono.
 
+El detalle de cada dato (quién lo recibe, vinculación, retención y borrado) está en
+[PRIVACIDAD.md](PRIVACIDAD.md). **Vinculado** significa que viaja o se guarda con un identificador que
+permite relacionarlo con una persona, un dispositivo o una compra: el ID anónimo de compras cuenta.
+
 ### App Store: «Privacidad de la app»
 
 | Tipo de dato | Quién | Uso | ¿Vinculado al usuario? | ¿Rastreo? |
@@ -181,9 +189,10 @@ porque cambian con sus versiones. La responsabilidad de declararlas es del dueñ
 | Identificadores → ID del dispositivo | AdMob (solo plan gratis) | Publicidad de terceros | No | Sí, si acepta ATT |
 | Datos de uso → Datos de publicidad / Interacción | AdMob | Publicidad de terceros, analítica | No | Sí, si acepta ATT |
 | Diagnóstico → Fallos / Rendimiento | AdMob | Analítica | No | No |
-| Compras → Historial de compras | RevenueCat y nuestro servidor (para contar las fotos con IA) | Funcionalidad de la app | No | No |
-| Fotos o videos → Fotos | Nuestro servidor + Anthropic (foto con IA) | Funcionalidad de la app | No | No |
-| Identificadores → ID de usuario | RevenueCat y nuestro servidor (ID anónimo de compras, para las fotos con IA) | Funcionalidad de la app | No | No |
+| Compras → Historial de compras | RevenueCat y nuestro servidor (para contar las fotos con IA) | Funcionalidad de la app | **Sí** | No |
+| Fotos o videos → Fotos | Nuestro servidor + Anthropic (foto con IA; llega con la sesión del ID de compras) | Funcionalidad de la app | **Sí** | No |
+| Salud y forma física → Forma física (resultado nutricional del análisis, 2–3 días en el servidor) | Nuestro servidor | Funcionalidad de la app | **Sí** | No |
+| Identificadores → ID de usuario | RevenueCat y nuestro servidor (ID anónimo de compras, para las fotos con IA) | Funcionalidad de la app | **Sí** | No |
 | Identificadores → ID de usuario | Nuestro servidor, **solo si el usuario vincula sus compras** con Apple o Google (identificador opaco del proveedor; sin correo ni nombre) | Funcionalidad de la app | **Sí** | No |
 | Salud y forma física → Salud | El usuario lo envía por WhatsApp al coach, solo si lo decide | Funcionalidad de la app | Sí | No |
 
@@ -204,13 +213,14 @@ vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la a
   (opcional) se elimina desde la app: Ajustes → «Eliminar cuenta vinculada».
 - **Eliminación de cuenta** (Google la pide si la app permite crear una cuenta): la vinculación con Apple
   o Google es una cuenta opcional. Enlace web para pedir la eliminación: la política de privacidad
-  (`/privacy`, sección «Cómo borrar tus datos»), que explica cómo borrarla en la app, también desde un
+  (`https://TU-SERVIDOR/privacy#borrar`, sección «Cómo borrar tus datos»), que explica cómo borrarla en la app, también desde un
   teléfono nuevo después de vincularlo, o pedirlo por WhatsApp. **A VERIFICAR** que Play Console acepte
   ese enlace.
 
 | Categoría → dato | Recogido / compartido | Opcional | Propósito |
 |---|---|---|---|
-| Fotos y videos → Fotos | Recogido y compartido (Anthropic), procesado de forma efímera | Sí | Funcionalidad de la app |
+| Fotos y videos → Fotos | Recogido y compartido (Anthropic). Nuestro servidor no la guarda; **no marques «procesado de forma efímera»** hasta verificar la retención de Anthropic | Sí | Funcionalidad de la app |
+| Salud y forma física → Información de nutrición (resultado del análisis) | Recogido (nuestro servidor, 2–3 días) | Sí | Funcionalidad de la app |
 | Identificadores del dispositivo u otros | Recogido y compartido (AdMob, RevenueCat) | No | Publicidad, funcionalidad, analítica |
 | Actividad en la app → Interacciones | Compartido (AdMob) | No | Publicidad, analítica |
 | Información de la app y rendimiento → Registros de fallos, diagnóstico | Compartido (AdMob) | No | Analítica |

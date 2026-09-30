@@ -227,7 +227,7 @@ export const en: Translation = {
     gramsOf: 'Grams of {{name}}',
     consent: {
       title: 'Before using AI photo',
-      body: 'To estimate calories, the photo you choose is sent to our server and to Anthropic (Claude), an artificial intelligence company. It is only used to analyze your food and we don’t keep it. Do you agree?',
+      body: 'To estimate calories, the photo you choose is sent to our server and to {{provider}}, an artificial intelligence company. Only the photo is sent: not your name or your diary. It is used only to analyze your food; we don’t keep the photo, and the analysis result is deleted within a few days. Do you agree?',
       accept: 'I agree',
       decline: 'Not now',
     },
