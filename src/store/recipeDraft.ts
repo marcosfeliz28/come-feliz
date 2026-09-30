@@ -10,12 +10,14 @@ type RecipeDraftState = {
   servings: number;
   /** What the user typed in the servings field (may be invalid while typing). */
   servingsText: string;
+  /** Final cooked weight, as typed ('' = not weighed). */
+  cookedGramsText: string;
   items: RecipeItem[];
   dirty: boolean;
-  start: (draft?: { id?: number; name: string; servings: number; items: RecipeItem[] }) => void;
+  start: (draft?: { id?: number; name: string; servings: number; cookedGrams: number | null; items: RecipeItem[] }) => void;
   /** Continues a draft kept from before the app was closed. */
   resume: (saved: SavedRecipeDraft) => void;
-  update: (patch: Partial<Pick<RecipeDraftState, 'name' | 'servings' | 'servingsText'>>) => void;
+  update: (patch: Partial<Pick<RecipeDraftState, 'name' | 'servings' | 'servingsText' | 'cookedGramsText'>>) => void;
   addItem: (item: RecipeItem) => void;
   removeItem: (index: number) => void;
 };
@@ -24,6 +26,7 @@ export const useRecipeDraft = create<RecipeDraftState>((set) => ({
   name: '',
   servings: 1,
   servingsText: '1',
+  cookedGramsText: '',
   items: [],
   dirty: false,
   start: (draft) => {
@@ -33,6 +36,7 @@ export const useRecipeDraft = create<RecipeDraftState>((set) => ({
       name: draft?.name ?? '',
       servings: draft?.servings ?? 1,
       servingsText: String(draft?.servings ?? 1),
+      cookedGramsText: draft?.cookedGrams ? String(draft.cookedGrams) : '',
       items: draft?.items ?? [],
       dirty: false,
     });
@@ -43,6 +47,7 @@ export const useRecipeDraft = create<RecipeDraftState>((set) => ({
       name: saved.name,
       servings: saved.servings,
       servingsText: saved.servingsText,
+      cookedGramsText: saved.cookedGramsText,
       items: saved.items,
       dirty: true,
     }),
@@ -77,6 +82,7 @@ useRecipeDraft.subscribe((state) => {
       name: s.name,
       servings: s.servings,
       servingsText: s.servingsText,
+      cookedGramsText: s.cookedGramsText,
       items: s.items,
       updatedAt: Date.now(),
     };

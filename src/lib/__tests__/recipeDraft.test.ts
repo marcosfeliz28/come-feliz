@@ -34,6 +34,7 @@ describe('recipe drafts kept on the device', () => {
     useRecipeDraft.getState().update({ name: 'Moro' });
     useRecipeDraft.getState().addItem(arroz);
     useRecipeDraft.getState().update({ servingsText: '4', servings: 4 });
+    useRecipeDraft.getState().update({ cookedGramsText: '1450' });
     jest.advanceTimersByTime(499);
     expect(mockKvSet).not.toHaveBeenCalled();
     jest.advanceTimersByTime(1);
@@ -41,11 +42,11 @@ describe('recipe drafts kept on the device', () => {
     expect(mockKvSet.mock.calls[0]![0]).toBe('recipeDraft:new');
 
     const saved = await loadSavedRecipeDraft(undefined);
-    expect(saved).toMatchObject({ id: null, name: 'Moro', servings: 4, servingsText: '4', items: [arroz] });
+    expect(saved).toMatchObject({ id: null, name: 'Moro', servings: 4, servingsText: '4', cookedGramsText: '1450', items: [arroz] });
   });
 
   it('uses one slot per recipe', () => {
-    useRecipeDraft.getState().start({ id: 4, name: 'Sancocho', servings: 6, items: [arroz] });
+    useRecipeDraft.getState().start({ id: 4, name: 'Sancocho', servings: 6, cookedGrams: null, items: [arroz] });
     useRecipeDraft.getState().update({ name: 'Sancocho de 7 carnes' });
     jest.advanceTimersByTime(500);
     expect(mockKvSet.mock.calls[0]![0]).toBe(recipeDraftKey(4));
@@ -64,7 +65,7 @@ describe('recipe drafts kept on the device', () => {
   it('resumes a kept draft as unsaved changes', async () => {
     mockKv.set('recipeDraft:4', { id: 4, name: 'Sancocho', servings: 6, servingsText: '6', items: [arroz], updatedAt: 1 });
     const saved = await loadSavedRecipeDraft(4);
-    useRecipeDraft.getState().start({ id: 4, name: 'Old', servings: 2, items: [] });
+    useRecipeDraft.getState().start({ id: 4, name: 'Old', servings: 2, cookedGrams: null, items: [] });
     useRecipeDraft.getState().resume(saved!);
     expect(useRecipeDraft.getState()).toMatchObject({ id: 4, name: 'Sancocho', servingsText: '6', dirty: true });
     expect(useRecipeDraft.getState().items).toEqual([arroz]);
@@ -79,7 +80,12 @@ describe('recipe drafts kept on the device', () => {
 });
 
 describe('sanitizeRecipeDraft', () => {
-  const valid = { id: null, name: 'Moro', servings: 4, servingsText: '4', items: [arroz], updatedAt: 1 };
+  const valid = { id: null, name: 'Moro', servings: 4, servingsText: '4', cookedGramsText: '', items: [arroz], updatedAt: 1 };
+
+  it('keeps drafts saved before the cooked weight existed', () => {
+    const { cookedGramsText: _omit, ...old } = valid;
+    expect(sanitizeRecipeDraft(old)).toEqual(valid);
+  });
 
   it('accepts a valid draft and drops unknown fields', () => {
     expect(sanitizeRecipeDraft({ ...valid, items: [{ ...arroz, extra: 1 }] })).toEqual(valid);

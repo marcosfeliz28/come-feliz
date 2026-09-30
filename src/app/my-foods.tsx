@@ -1,15 +1,25 @@
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { View, type ListRenderItemInfo } from 'react-native';
 
-import { Button, Card, Divider, EmptyState, ListRow, Screen, SectionTitle } from '../components/ui';
+import { CardRow, ListScreen } from '../components/ListScreen';
+import { Button, Card, EmptyState, ListRow, SectionTitle, type IconName } from '../components/ui';
 import { listCustomFoods, listRecipes, type CustomFood, type Recipe } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { recipeTotalGrams } from '../lib/foods';
+import { recipePerServing } from '../lib/foods';
 import { formatNumber } from '../lib/format';
-import { sumTotals } from '../lib/nutrition';
+import type { Locale } from '../lib/types';
 import { spacing } from '../theme';
+
+// Both sections share one virtualized list: titles, empty cards and card rows are cells.
+type Row =
+  | { kind: 'title'; key: string; text: string; first: boolean }
+  | { kind: 'empty'; key: string; icon: IconName; text: string }
+  | { kind: 'recipe'; key: string; id: number; name: string; kcal: number; grams: number; first: boolean; last: boolean }
+  | { kind: 'food'; key: string; food: CustomFood; first: boolean; last: boolean };
+
+const keyExtractor = (row: Row) => row.key;
 
 export default function MyFoodsScreen() {
   const { t } = useTranslation();
@@ -26,54 +36,108 @@ export default function MyFoodsScreen() {
     }, []),
   );
 
-  return (
-    <Screen>
-      <View style={{ flexDirection: 'row', gap: spacing.md }}>
-        <Button title={t('add.create')} icon="create-outline" small style={{ flex: 1 }} onPress={() => router.push('/custom-food')} />
-        <Button title={t('add.createRecipe')} icon="book-outline" small variant="secondary" style={{ flex: 1 }} onPress={() => router.push('/recipe')} />
-      </View>
+  // Per-serving totals are computed once per load, not on every render of a row.
+  const rows = useMemo<Row[]>(() => {
+    const out: Row[] = [{ kind: 'title', key: 'title:recipes', text: t('add.recipeTag'), first: true }];
+    if (recipes.length === 0) out.push({ kind: 'empty', key: 'empty:recipes', icon: 'book-outline', text: t('add.emptyMine') });
+    recipes.forEach((r, i) => {
+      const perServing = recipePerServing(r);
+      out.push({
+        kind: 'recipe',
+        key: `recipe:${r.id}`,
+        id: r.id,
+        name: r.name,
+        kcal: perServing.kcal,
+        grams: perServing.grams,
+        first: i === 0,
+        last: i === recipes.length - 1,
+      });
+    });
+    out.push({ kind: 'title', key: 'title:foods', text: t('add.tabs.mine'), first: false });
+    if (foods.length === 0) out.push({ kind: 'empty', key: 'empty:foods', icon: 'create-outline', text: t('add.emptyMine') });
+    foods.forEach((f, i) => out.push({ kind: 'food', key: `food:${f.id}`, food: f, first: i === 0, last: i === foods.length - 1 }));
+    return out;
+  }, [recipes, foods, t]);
 
-      <SectionTitle>{t('add.recipeTag')}</SectionTitle>
-      <Card style={{ paddingVertical: spacing.xs }}>
-        {recipes.length === 0 ? (
-          <EmptyState icon="book-outline" text={t('add.emptyMine')} />
-        ) : (
-          recipes.map((r, i) => {
-            const totals = sumTotals(r.items);
-            const perServing = totals.kcal / Math.max(r.servings, 1);
-            return (
-              <View key={r.id}>
-                {i > 0 && <Divider />}
-                <ListRow
-                  title={r.name}
-                  subtitle={`${t('recipe.perServing')}: ${formatNumber(perServing, locale)} kcal · ${formatNumber(recipeTotalGrams(r) / Math.max(r.servings, 1), locale)} g`}
-                  chevron
-                  onPress={() => router.push({ pathname: '/recipe', params: { id: String(r.id) } })}
-                />
-              </View>
-            );
-          })
-        )}
-      </Card>
-
-      <SectionTitle>{t('add.tabs.mine')}</SectionTitle>
-      <Card style={{ paddingVertical: spacing.xs }}>
-        {foods.length === 0 ? (
-          <EmptyState icon="create-outline" text={t('add.emptyMine')} />
-        ) : (
-          foods.map((f, i) => (
-            <View key={f.id}>
-              {i > 0 && <Divider />}
-              <ListRow
-                title={f.name}
-                subtitle={`${f.servingLabel} · ${formatNumber(f.kcal, locale)} kcal${f.brand ? ` · ${f.brand}` : ''}`}
-                chevron
-                onPress={() => router.push({ pathname: '/custom-food', params: { id: String(f.id) } })}
-              />
+  const renderItem = useCallback(
+    ({ item: row }: ListRenderItemInfo<Row>) => {
+      switch (row.kind) {
+        case 'title':
+          return (
+            <View style={{ paddingTop: row.first ? 0 : spacing.lg, paddingBottom: spacing.lg }}>
+              <SectionTitle>{row.text}</SectionTitle>
             </View>
-          ))
-        )}
-      </Card>
-    </Screen>
+          );
+        case 'empty':
+          return (
+            <Card style={{ paddingVertical: spacing.xs }}>
+              <EmptyState icon={row.icon} text={row.text} />
+            </Card>
+          );
+        case 'recipe':
+          return <RecipeRow id={row.id} name={row.name} kcal={row.kcal} grams={row.grams} first={row.first} last={row.last} locale={locale} />;
+        case 'food':
+          return <CustomFoodRow food={row.food} first={row.first} last={row.last} locale={locale} />;
+      }
+    },
+    [locale],
+  );
+
+  return (
+    <ListScreen
+      data={rows}
+      keyExtractor={keyExtractor}
+      renderItem={renderItem}
+      initialNumToRender={14}
+      ListHeaderComponent={
+        <View style={{ flexDirection: 'row', gap: spacing.md, paddingBottom: spacing.lg }}>
+          <Button title={t('add.create')} icon="create-outline" small style={{ flex: 1 }} onPress={() => router.push('/custom-food')} />
+          <Button title={t('add.createRecipe')} icon="book-outline" small variant="secondary" style={{ flex: 1 }} onPress={() => router.push('/recipe')} />
+        </View>
+      }
+    />
   );
 }
+
+const RecipeRow = memo(function RecipeRow({
+  id,
+  name,
+  kcal,
+  grams,
+  first,
+  last,
+  locale,
+}: {
+  id: number;
+  name: string;
+  kcal: number;
+  grams: number;
+  first: boolean;
+  last: boolean;
+  locale: Locale;
+}) {
+  const { t } = useTranslation();
+  return (
+    <CardRow first={first} last={last}>
+      <ListRow
+        title={name}
+        subtitle={`${t('recipe.perServing')}: ${formatNumber(kcal, locale)} kcal · ${formatNumber(grams, locale)} g`}
+        chevron
+        onPress={() => router.push({ pathname: '/recipe', params: { id: String(id) } })}
+      />
+    </CardRow>
+  );
+});
+
+const CustomFoodRow = memo(function CustomFoodRow({ food, first, last, locale }: { food: CustomFood; first: boolean; last: boolean; locale: Locale }) {
+  return (
+    <CardRow first={first} last={last}>
+      <ListRow
+        title={food.name}
+        subtitle={`${food.servingLabel} · ${formatNumber(food.kcal, locale)} kcal${food.brand ? ` · ${food.brand}` : ''}`}
+        chevron
+        onPress={() => router.push({ pathname: '/custom-food', params: { id: String(food.id) } })}
+      />
+    </CardRow>
+  );
+});

@@ -69,6 +69,10 @@ export const MIGRATIONS: string[] = [
 
   CREATE TABLE IF NOT EXISTS weights (date TEXT PRIMARY KEY NOT NULL, kg REAL NOT NULL, created_at INTEGER NOT NULL);
   `,
+  // 2: optional final cooked weight of a recipe (nutrition per 100 g of the dish as eaten).
+  `
+  ALTER TABLE recipes ADD COLUMN cooked_grams REAL;
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

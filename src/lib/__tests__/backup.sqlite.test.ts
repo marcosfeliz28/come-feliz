@@ -64,9 +64,17 @@ const { DatabaseSync } = require('node:sqlite') as { DatabaseSync: new (file: st
 const TABLES = ['kv', 'entries', 'custom_foods', 'recipes', 'recipe_items', 'favorites', 'food_cache', 'water', 'weights'];
 let dir: string;
 
-function open(file: string): Db {
+/** Opens a database file and applies the pending migrations, like src/db/index.ts (PRAGMA user_version). */
+function open(file: string, upTo = MIGRATIONS.length): Db {
   const db = new DatabaseSync(path.join(dir, file), { enableForeignKeyConstraints: false });
-  for (const sql of MIGRATIONS) db.exec(sql);
+  let version = Number(db.prepare('PRAGMA user_version').get()?.user_version ?? 0);
+  while (version < upTo) {
+    db.exec('BEGIN');
+    db.exec(MIGRATIONS[version]);
+    db.exec(`PRAGMA user_version = ${version + 1}`);
+    db.exec('COMMIT');
+    version++;
+  }
   return db;
 }
 
@@ -225,6 +233,30 @@ describe('backup and restore on real SQLite', () => {
     expect(inspection).toMatchObject({ ok: true, ignored: { food_cache: 1 } });
     await restoreBackup(file);
     expect(snapshot(db).food_cache).toEqual([{ food_key: 'off:7461234567890', data: '{"cached":true}', updated_at: 1 }]);
+  });
+});
+
+describe('database migrations on real SQLite', () => {
+  it('adds the cooked weight to an existing database without touching its data', async () => {
+    const v1 = open('old.db', 1);
+    v1.prepare('INSERT INTO recipes (id, name, servings, created_at) VALUES (3, ?, 4, 1)').run('Moro');
+    v1.prepare(
+      `INSERT INTO recipe_items (id, recipe_id, food_key, name, grams, kcal, protein, carbs, fat)
+       VALUES (1, 3, 'a', 'Arroz', 600, 780, 16, 170, 2)`,
+    ).run();
+    v1.close();
+
+    const db = open('old.db');
+    mockState.db = db;
+    expect(db.prepare('PRAGMA user_version').get()).toEqual({ user_version: MIGRATIONS.length });
+    expect(db.prepare('SELECT id, name, servings, cooked_grams FROM recipes').all()).toEqual([
+      { id: 3, name: 'Moro', servings: 4, cooked_grams: null },
+    ]);
+    // A backup of the old data restores into the new schema, and the new column round-trips.
+    db.prepare('UPDATE recipes SET cooked_grams = 1100, servings = 2.5').run();
+    const file = await exportJson();
+    await restoreBackup(file);
+    expect(db.prepare('SELECT servings, cooked_grams FROM recipes').get()).toEqual({ servings: 2.5, cooked_grams: 1100 });
   });
 });
 

@@ -6,9 +6,11 @@ import { Alert, Platform, Text, View } from 'react-native';
 import { Button, Card, Divider, EmptyState, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteRecipe, getRecipe, saveRecipe } from '../db/repo';
 import i18n, { currentLocale } from '../i18n';
+import { recipePerServing, recipeTotalGrams } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { sumTotals } from '../lib/nutrition';
 import { parseDecimal } from '../lib/units';
+import { isValidCookedGrams, isValidServings } from '../lib/validate';
 import { discardSavedRecipeDraft, loadSavedRecipeDraft, useRecipeDraft } from '../store/recipeDraft';
 import { font, spacing, useColors } from '../theme';
 
@@ -61,11 +63,18 @@ export default function RecipeScreen() {
   }, [editingId]);
 
   const servings = parseDecimal(servingsText);
-  // Same rule everywhere a recipe is used: at least one serving.
-  const validServings = Number.isFinite(servings) && servings >= 1 && servings <= 100;
+  // Same rules everywhere a recipe is used (src/lib/validate.ts): any number of servings above 0.
+  const validServings = isValidServings(servings);
+  const cookedText = draft.cookedGramsText.trim();
+  const cookedGrams = cookedText === '' ? null : parseDecimal(cookedText);
+  const validCooked = cookedGrams === null || isValidCookedGrams(cookedGrams);
   const totals = sumTotals(draft.items);
-  const totalGrams = draft.items.reduce((s, i) => s + i.grams, 0);
-  const per = validServings ? servings : 1;
+  const rawGrams = recipeTotalGrams(draft);
+  const perServing = recipePerServing({
+    items: draft.items,
+    servings: validServings ? servings : 1,
+    cookedGrams: validCooked ? cookedGrams : null,
+  });
   const nameError = submitted && !draft.name.trim() ? t('common.required') : null;
 
   // Ask before leaving with unsaved changes (back button, swipe, or the header arrow).
@@ -94,11 +103,11 @@ export default function RecipeScreen() {
 
   const save = async () => {
     setSubmitted(true);
-    if (!draft.name.trim() || !validServings || draft.items.length === 0) return;
+    if (!draft.name.trim() || !validServings || !validCooked || draft.items.length === 0) return;
     setSaving(true);
     leaving.current = true;
     try {
-      const id = await saveRecipe({ id: draft.id, name: draft.name.trim(), servings, items: draft.items });
+      const id = await saveRecipe({ id: draft.id, name: draft.name.trim(), servings, cookedGrams, items: draft.items });
       await discardSavedRecipeDraft(editingId);
       if (!editingId && params.meal) {
         router.replace({ pathname: '/food', params: { key: `recipe:${id}`, meal: params.meal, date: params.date } });
@@ -148,11 +157,21 @@ export default function RecipeScreen() {
           value={servingsText}
           onChangeText={(v) => {
             const n = parseDecimal(v);
-            draft.update(Number.isFinite(n) && n >= 1 ? { servingsText: v, servings: n } : { servingsText: v });
+            draft.update(isValidServings(n) ? { servingsText: v, servings: n } : { servingsText: v });
           }}
           keyboardType="decimal-pad"
           error={validServings ? null : t('common.invalidNumber')}
         />
+        <Field
+          label={`${t('recipe.cookedGrams')} (${t('common.optional')})`}
+          value={draft.cookedGramsText}
+          onChangeText={(v) => draft.update({ cookedGramsText: v })}
+          keyboardType="decimal-pad"
+          suffix="g"
+          placeholder={rawGrams > 0 ? String(Math.round(rawGrams)) : undefined}
+          error={validCooked ? null : t('common.invalidNumber')}
+        />
+        <Small>{t('recipe.cookedHint')}</Small>
       </Card>
 
       <SectionTitle>{t('recipe.ingredients')}</SectionTitle>
@@ -196,10 +215,11 @@ export default function RecipeScreen() {
         <Card style={{ gap: spacing.sm }}>
           <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>{t('recipe.perServing')}</Text>
           <Text style={{ color: c.primary, fontWeight: '800', fontSize: font.title }}>
-            {f(totals.kcal / per)} kcal · {f(totalGrams / per)} g
+            {f(perServing.kcal)} kcal · {f(perServing.grams)} g
           </Text>
-          <Small>{`${t('macros.protein')} ${f(totals.protein / per, 1)} g · ${t('macros.carbs')} ${f(totals.carbs / per, 1)} g · ${t('macros.fat')} ${f(totals.fat / per, 1)} g`}</Small>
-          <Small>{`${t('recipe.total', { grams: f(totalGrams) })}: ${f(totals.kcal)} kcal`}</Small>
+          <Small>{`${t('macros.protein')} ${f(perServing.protein, 1)} g · ${t('macros.carbs')} ${f(perServing.carbs, 1)} g · ${t('macros.fat')} ${f(perServing.fat, 1)} g`}</Small>
+          <Small>{`${t('recipe.total', { grams: f(rawGrams) })}: ${f(totals.kcal)} kcal`}</Small>
+          {cookedGrams !== null && validCooked && <Small>{t('recipe.cookedTotal', { grams: f(cookedGrams) })}</Small>}
         </Card>
       )}
 

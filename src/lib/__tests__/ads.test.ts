@@ -106,3 +106,19 @@ describe('ads consent and tracking', () => {
     expect(seen).toHaveLength(1); // unchanged: no reload
   });
 });
+
+describe('web stub', () => {
+  it('exports the same functions as the native module (a missing one crashes the web build)', () => {
+    const native = load('ios');
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const web = require('../ads.web') as Record<string, unknown>;
+    const functions = (m: object) =>
+      Object.entries(m)
+        .filter(([, v]) => typeof v === 'function')
+        .map(([k]) => k)
+        .sort();
+    expect(functions(web)).toEqual(functions(native));
+    expect((web.adsState as () => AdsModule.AdsState)()).toMatchObject({ ready: false });
+  });
+});
+

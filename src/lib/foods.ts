@@ -2,7 +2,7 @@ import { LOCAL_FOODS } from '../data/foods-latam';
 import { getCachedFood, getCustomFood, getRecipe, listFavoriteKeys, type CustomFood, type Recipe } from '../db/repo';
 import { per100gFromTotals, sumTotals } from './nutrition';
 import { localFoodToItem } from './search';
-import type { FoodItem, Locale, LogEntry } from './types';
+import type { FoodItem, Locale, LogEntry, MacroTotals } from './types';
 
 const localById = new Map(LOCAL_FOODS.map((f) => [f.id, f]));
 
@@ -32,16 +32,37 @@ export function recipeTotalGrams(recipe: Pick<Recipe, 'items'>): number {
   return recipe.items.reduce((sum, i) => sum + i.grams, 0);
 }
 
+/**
+ * Weight of the dish as eaten: the final cooked weight when the user weighed it (water evaporated
+ * or absorbed changes it), otherwise the sum of the raw ingredients. Nothing is inferred (oil left in
+ * the pan, bones, drained water): only what the user weighed.
+ */
+export function recipeYieldGrams(recipe: Pick<Recipe, 'items' | 'cookedGrams'>): number {
+  return recipe.cookedGrams && recipe.cookedGrams > 0 ? recipe.cookedGrams : recipeTotalGrams(recipe);
+}
+
+/** Grams and nutrients of one serving. Any number of servings above 0 (e.g. 0.5 or 2.5) works. */
+export function recipePerServing(recipe: Pick<Recipe, 'items' | 'cookedGrams' | 'servings'>): MacroTotals & { grams: number } {
+  const servings = recipe.servings > 0 ? recipe.servings : 1;
+  const totals = sumTotals(recipe.items);
+  return {
+    grams: recipeYieldGrams(recipe) / servings,
+    kcal: totals.kcal / servings,
+    protein: totals.protein / servings,
+    carbs: totals.carbs / servings,
+    fat: totals.fat / servings,
+  };
+}
+
 export function recipeToItem(recipe: Recipe, servingLabel: string): FoodItem {
-  const grams = recipeTotalGrams(recipe);
-  const servings = Math.max(recipe.servings, 1);
   return {
     key: `recipe:${recipe.id}`,
     source: 'recipe',
     name: recipe.name,
-    per100g: per100gFromTotals(sumTotals(recipe.items), grams),
+    // Total nutrients of the ingredients spread over the weight of the finished dish.
+    per100g: per100gFromTotals(sumTotals(recipe.items), recipeYieldGrams(recipe)),
     servings: [
-      { label: servingLabel, grams: Math.round((grams / servings) * 10) / 10 },
+      { label: servingLabel, grams: Math.round(recipePerServing(recipe).grams * 10) / 10 },
       { label: '100 g', grams: 100 },
     ],
   };

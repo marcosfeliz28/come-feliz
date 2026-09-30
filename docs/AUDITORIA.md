@@ -202,7 +202,7 @@ septiembre. N5, N6 y N7 no se pueden evaluar todavía: están en el informe
 | N14 | Sin límite de tiempo en RevenueCat | **Corregido** | `server/src/lib/revenuecat.ts` | 8 s por llamada (`RC_TIMEOUT_MS`) con `AbortController`; 429/5xx/JSON inválido fallan sin gastar créditos; sin reintentos ilimitados. | `server/test/revenuecat-timeouts.test.ts` |
 | Compresión | 1024 px, JPEG 70 %, sin medir | **Corregido** | `src/lib/photoCompress.ts`, `src/app/photo.tsx` | JPEG 80 %, lado mayor ≤ 1024 px sin ampliar, objetivo ≤ 300 KB bajando calidad y luego tamaño; sin metadatos (EXIF/GPS); límite del servidor comprobado. Calidad con poca luz: **A VERIFICAR** en teléfono. | `photoCompress.test.ts` |
 | N5, N6, N7 | — | **A VERIFICAR** | — | Falta el informe de la segunda auditoría. | — |
-| N15 | Medianoche | Pendiente (fase 4) | — | — | — |
+| N15 | Medianoche | **Corregido en la fase 4** | — | Ver la tabla de la fase 4. | — |
 
 ## Documento maestro: fase 3 (privacidad y tiendas)
 
@@ -214,12 +214,25 @@ septiembre. N5, N6 y N7 no se pueden evaluar todavía: están en el informe
 | Tiendas / ASO | «Cientos de platos», progreso de 90 días sin aclarar, «sin crear cuentas» | **Corregido** | `docs/TIENDAS.md` | «Casi 200 alimentos y platos»; 30 y 90 días solo con planes de pago; cuenta opcional mencionada; notas de revisión con el aviso de IA, la cuenta vinculada (y su borrado) y los anuncios. | revisión de documentos |
 | Pruebas en sandbox | Sin protocolo | **Protocolo entregado**; ejecución **A VERIFICAR** | `docs/PUBLICAR.md` («Prueba en teléfonos antes de enviar a revisión») | Lista paso a paso: consentimiento y anuncios, compras, restaurar, reembolso, códigos oficiales, foto con IA, cuenta vinculada, respaldos, borrador de receta, recordatorios y medianoche. | — |
 
+## Documento maestro: fase 4 (nutrición, historial y rendimiento)
+
+| ID | Estado antes | Estado final | Dónde | Cambio | Prueba |
+|---|---|---|---|---|---|
+| N15 / U1 | Solo al volver a primer plano | **Corregido** (dispositivo **A VERIFICAR**) | `src/lib/dayChange.ts` (nuevo), `src/app/(tabs)/index.tsx` | Además de al volver a primer plano, un temporizador a la próxima medianoche local (calculada por fecha de calendario, válida con horario de verano) y una comprobación cada 5 min (cambios de reloj o de zona). Solo mueve la vista si se estaba en «Hoy»; una fecha elegida a mano se respeta. Se limpia al salir de la pantalla. | `dayChange.test.ts` (días de 23 y 25 h, reloj cambiado a mano); toda la suite corre en `America/New_York` para detectar errores de horario de verano |
+| L8 | Instantánea al editar | **Mantenido y probado** | `src/lib/foods.ts` (`entryToItem`), `src/app/food.tsx` | Editar una entrada usa los valores registrados; no se recalcula el historial con la receta actual. | `audit-fixes.test.ts` |
+| O4 | Sin peso final cocido | **Corregido** | `src/db/schema.ts` (migración 2), `src/db/repo.ts`, `src/lib/foods.ts`, `src/app/recipe.tsx`, `src/store/recipeDraft.ts`, `src/lib/validate.ts` | Campo opcional «Peso final cocido»: por 100 g = nutrientes totales × 100 / peso cocido; la porción = peso cocido / porciones. No se infiere aceite perdido, huesos ni agua escurrida. Las entradas antiguas no cambian (guardan su instantánea). Migración compatible (columna nueva, nula en recetas existentes); respaldos antiguos se siguen restaurando. | `audit-fixes.test.ts` (arroz que absorbe agua, guisado que la pierde); `backup.sqlite.test.ts` (migración 1→2 con datos reales) |
+| Porciones | Mínimo 1 | **Corregido** | `src/lib/validate.ts` (`RECIPE_LIMITS`), `src/lib/foods.ts`, `src/app/recipe.tsx` | Cualquier número de porciones mayor que 0 (0,1–100), igual en editor, borradores, respaldos y diario; se quitó `Math.max(servings, 1)`. | `audit-fixes.test.ts`, `backup.test.ts` |
+| O5 | Ingredientes filtrados por cada receta | **Corregido** | `src/db/repo.ts` (`listRecipes`) | Se agrupan una sola vez por receta. | — |
+| Listas (O5) | `ScrollView` + `.map()` | **Corregido** (60 FPS en dispositivo **A VERIFICAR**) | `src/components/ListScreen.tsx` (nuevo), `src/app/add.tsx`, `src/app/weight.tsx`, `src/app/my-foods.tsx` | `FlatList` con claves estables, filas memorizadas y cálculos por porción hechos una vez; las tarjetas largas se dibujan fila a fila sin cambiar su aspecto. | Recorrido web con 200 pesos: nunca más de 144 filas montadas a la vez; sin listas anidadas |
+| Regresión de la fase 3 | El banner de anuncios fallaba en la versión web (`adsState is not a function`): `ads.web.ts` no tenía las funciones nuevas | **Corregido** | `src/lib/ads.web.ts` | La versión web exporta las mismas funciones que la nativa; una prueba compara ambas. | `ads.test.ts` (falla con la versión anterior, pasa con la nueva); recorrido web sin errores |
+| C4 | Sin fuentes por alimento | **A VERIFICAR** (sin cambios) | `src/data/foods-latam.ts` | Los valores no se tocan sin evidencia por registro; necesita revisión profesional. | — |
+
 ## Comandos ejecutados (30 de septiembre de 2026)
 
 | Dónde | Comando | Resultado |
 |---|---|---|
 | App | `npx tsc --noEmit` | Sin errores |
-| App | `npx jest` | 12 archivos, 114 pruebas: todas pasan (incluye SQLite real con `node:sqlite`) |
+| App | `npx jest` | 13 archivos, 125 pruebas: todas pasan (incluye SQLite real con `node:sqlite`; zona horaria fija `America/New_York`) |
 | App | `npx eslint src --max-warnings=0` | Sin errores ni avisos |
 | App | `npx expo export --platform all` | Web, iOS y Android empaquetan (solo JavaScript, no es una compilación nativa) |
 | App | `npx expo-doctor` | 19 de 21 comprobaciones pasan. Las 2 restantes no se pudieron ejecutar: la red de este entorno bloquea sus servidores. Repetir en tu computadora. |

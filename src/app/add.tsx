@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, Text, View, type ListRenderItemInfo } from 'react-native';
 
 import { FoodRow } from '../components/FoodRow';
+import { ListScreen } from '../components/ListScreen';
 import { Divider, EmptyState, Field, Segmented, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
@@ -18,6 +19,17 @@ import type { FoodItem } from '../lib/types';
 import { font, radius, spacing, useColors } from '../theme';
 
 type Tab = 'search' | 'recent' | 'favorites' | 'mine';
+
+// Search sections are flattened into one list so every row is virtualized, whatever its section.
+type Row =
+  | { kind: 'label'; key: string; text: string }
+  | { kind: 'empty'; key: string; text: string }
+  | { kind: 'food'; key: string; item: FoodItem; divider: boolean };
+
+const keyExtractor = (row: Row) => row.key;
+
+const foodRows = (section: string, items: FoodItem[]): Row[] =>
+  items.map((item, i) => ({ kind: 'food', key: `${section}:${item.key}`, item, divider: i > 0 }));
 
 export default function AddScreen() {
   const { t } = useTranslation();
@@ -83,10 +95,40 @@ export default function AddScreen() {
     }
   };
 
-  const open = (item: FoodItem) => {
-    rememberFood(item);
-    router.push({ pathname: '/food', params: { key: item.key, meal, date, mode: recipeMode ? 'recipe' : 'log' } });
-  };
+  const open = useCallback(
+    (item: FoodItem) => {
+      rememberFood(item);
+      router.push({ pathname: '/food', params: { key: item.key, meal, date, mode: recipeMode ? 'recipe' : 'log' } });
+    },
+    [meal, date, recipeMode],
+  );
+
+  const onlineItems = online?.query === trimmed ? online.items : null;
+  const shown = tab === 'favorites' || tab === 'mine' ? tab : 'recent';
+
+  const rows = useMemo<Row[]>(() => {
+    if (!searching) return foodRows(shown, shown === 'favorites' ? favorites : shown === 'mine' ? mine : recent);
+    const out: Row[] = [];
+    if (mineResults.length > 0) out.push({ kind: 'label', key: 'label:mine', text: t('add.myResults') }, ...foodRows('mine', mineResults));
+    if (localResults.length > 0) out.push({ kind: 'label', key: 'label:local', text: t('add.localResults') }, ...foodRows('local', localResults));
+    if (mineResults.length === 0 && localResults.length === 0 && !online?.items.length) {
+      out.push({ kind: 'empty', key: 'empty', text: t('add.noResults', { query: trimmed }) });
+    }
+    out.push({ kind: 'label', key: 'label:online', text: t('add.onlineResults') }, ...foodRows('online', onlineItems ?? []));
+    return out;
+  }, [searching, shown, favorites, mine, recent, mineResults, localResults, online, onlineItems, trimmed, t]);
+
+  const renderItem = useCallback(
+    ({ item: row }: ListRenderItemInfo<Row>) =>
+      row.kind === 'label' ? (
+        <SectionLabel text={row.text} />
+      ) : row.kind === 'empty' ? (
+        <EmptyState icon="search" text={row.text} />
+      ) : (
+        <FoodListRow item={row.item} divider={row.divider} onOpen={open} />
+      ),
+    [open],
+  );
 
   const actions: { icon: IconName; label: string; onPress: () => void }[] = [
     { icon: 'barcode-outline', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal, date, mode: recipeMode ? 'recipe' : 'log' } }) },
@@ -99,16 +141,13 @@ export default function AddScreen() {
       : [{ icon: 'book-outline' as IconName, label: t('add.createRecipe'), onPress: () => router.push({ pathname: '/recipe', params: { meal, date } }) }]),
   ];
 
-  const list = (items: FoodItem[], empty: string, icon: IconName) =>
-    items.length === 0 ? (
-      <EmptyState icon={icon} text={empty} />
+  const empty =
+    shown === 'favorites' ? (
+      <EmptyState icon="star-outline" text={t('add.emptyFavorites')} />
+    ) : shown === 'mine' ? (
+      <EmptyState icon="create-outline" text={t('add.emptyMine')} />
     ) : (
-      items.map((item, i) => (
-        <View key={item.key}>
-          {i > 0 && <Divider />}
-          <FoodRow item={item} onPress={() => open(item)} />
-        </View>
-      ))
+      <EmptyState icon="time-outline" text={t('add.emptyRecent')} />
     );
 
   return (
@@ -163,66 +202,56 @@ export default function AddScreen() {
         )}
       </View>
 
-      <ScrollView contentContainerStyle={{ paddingHorizontal: spacing.lg, paddingBottom: spacing.xxl * 2 }} keyboardShouldPersistTaps="handled">
-        {searching ? (
-          <>
-            {mineResults.length > 0 && (
-              <>
-                <SectionLabel text={t('add.myResults')} />
-                {list(mineResults, '', 'search')}
-              </>
-            )}
-            {localResults.length > 0 && (
-              <>
-                <SectionLabel text={t('add.localResults')} />
-                {list(localResults, '', 'search')}
-              </>
-            )}
-            {mineResults.length === 0 && localResults.length === 0 && !online?.items.length && (
-              <EmptyState icon="search" text={t('add.noResults', { query: trimmed })} />
-            )}
-
-            <SectionLabel text={t('add.onlineResults')} />
-            {online?.query === trimmed ? (
-              online.items.length === 0 ? (
-                <Small>{t('add.noOnlineResults')}</Small>
+      <ListScreen
+        data={rows}
+        keyExtractor={keyExtractor}
+        renderItem={renderItem}
+        contentStyle={{ paddingTop: 0 }}
+        ListEmptyComponent={searching ? null : empty}
+        ListFooterComponent={
+          searching ? (
+            <>
+              {onlineItems ? (
+                onlineItems.length === 0 && <Small>{t('add.noOnlineResults')}</Small>
+              ) : onlineLoading ? (
+                <ActivityIndicator color={c.primary} style={{ marginVertical: spacing.lg }} />
               ) : (
-                list(online.items, '', 'search')
-              )
-            ) : onlineLoading ? (
-              <ActivityIndicator color={c.primary} style={{ marginVertical: spacing.lg }} />
-            ) : (
-              <Pressable
-                onPress={searchOnline}
-                accessibilityRole="button"
-                style={({ pressed }) => ({
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  gap: spacing.sm,
-                  paddingVertical: spacing.md,
-                  opacity: pressed ? 0.6 : 1,
-                })}
-              >
-                <Ionicons name="globe-outline" size={20} color={c.primary} />
-                <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body, flex: 1 }}>
-                  {t('add.searchOnline', { query: trimmed })}
-                </Text>
-              </Pressable>
-            )}
-            {onlineError && <Small style={{ color: c.danger }}>{t('add.networkError')}</Small>}
-          </>
-        ) : tab === 'favorites' ? (
-          list(favorites, t('add.emptyFavorites'), 'star-outline')
-        ) : tab === 'mine' ? (
-          list(mine, t('add.emptyMine'), 'create-outline')
-        ) : (
-          list(recent, t('add.emptyRecent'), 'time-outline')
-        )}
-        {query.trim().length === 1 && <Small>{t('add.typeToSearch')}</Small>}
-      </ScrollView>
+                <Pressable
+                  onPress={searchOnline}
+                  accessibilityRole="button"
+                  style={({ pressed }) => ({
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    gap: spacing.sm,
+                    paddingVertical: spacing.md,
+                    opacity: pressed ? 0.6 : 1,
+                  })}
+                >
+                  <Ionicons name="globe-outline" size={20} color={c.primary} />
+                  <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body, flex: 1 }}>
+                    {t('add.searchOnline', { query: trimmed })}
+                  </Text>
+                </Pressable>
+              )}
+              {onlineError && <Small style={{ color: c.danger }}>{t('add.networkError')}</Small>}
+            </>
+          ) : trimmed.length === 1 ? (
+            <Small>{t('add.typeToSearch')}</Small>
+          ) : null
+        }
+      />
     </View>
   );
 }
+
+const FoodListRow = memo(function FoodListRow({ item, divider, onOpen }: { item: FoodItem; divider: boolean; onOpen: (item: FoodItem) => void }) {
+  return (
+    <View>
+      {divider && <Divider />}
+      <FoodRow item={item} onPress={() => onOpen(item)} />
+    </View>
+  );
+});
 
 function SectionLabel({ text }: { text: string }) {
   const c = useColors();

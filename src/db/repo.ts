@@ -344,65 +344,77 @@ export function deleteCustomFood(id: number): Promise<void> {
 
 export type RecipeItem = MacroTotals & { foodKey: string; name: string; grams: number };
 
-export type Recipe = { id: number; name: string; servings: number; items: RecipeItem[] };
+export type Recipe = {
+  id: number;
+  name: string;
+  servings: number;
+  /** Weight of the finished dish, if the user weighed it (null: sum of the raw ingredients). */
+  cookedGrams: number | null;
+  items: RecipeItem[];
+};
+
+type RecipeRow = { id: number; name: string; servings: number; cooked_grams: number | null };
+
+const toRecipeItem = (i: RecipeItemRow): RecipeItem => ({
+  foodKey: i.food_key,
+  name: i.name,
+  grams: i.grams,
+  kcal: i.kcal,
+  protein: i.protein,
+  carbs: i.carbs,
+  fat: i.fat,
+});
 
 type RecipeItemRow = MacroTotals & { recipe_id: number; food_key: string; name: string; grams: number };
 
 export async function listRecipes(): Promise<Recipe[]> {
   const db = await getDb();
-  const recipes = await db.getAllAsync<{ id: number; name: string; servings: number }>(
-    'SELECT id, name, servings FROM recipes ORDER BY name COLLATE NOCASE',
+  const recipes = await db.getAllAsync<RecipeRow>(
+    'SELECT id, name, servings, cooked_grams FROM recipes ORDER BY name COLLATE NOCASE',
   );
   const items = await db.getAllAsync<RecipeItemRow>('SELECT * FROM recipe_items ORDER BY id');
+  // Group the ingredients once, instead of filtering all of them for every recipe.
+  const byRecipe = new Map<number, RecipeItem[]>();
+  for (const i of items) {
+    const list = byRecipe.get(i.recipe_id);
+    if (list) list.push(toRecipeItem(i));
+    else byRecipe.set(i.recipe_id, [toRecipeItem(i)]);
+  }
   return recipes.map((r) => ({
-    ...r,
-    items: items
-      .filter((i) => i.recipe_id === r.id)
-      .map((i) => ({
-        foodKey: i.food_key,
-        name: i.name,
-        grams: i.grams,
-        kcal: i.kcal,
-        protein: i.protein,
-        carbs: i.carbs,
-        fat: i.fat,
-      })),
+    id: r.id,
+    name: r.name,
+    servings: r.servings,
+    cookedGrams: r.cooked_grams,
+    items: byRecipe.get(r.id) ?? [],
   }));
 }
 
 export async function getRecipe(id: number): Promise<Recipe | null> {
   const db = await getDb();
-  const r = await db.getFirstAsync<{ id: number; name: string; servings: number }>(
-    'SELECT id, name, servings FROM recipes WHERE id = ?',
-    id,
-  );
+  const r = await db.getFirstAsync<RecipeRow>('SELECT id, name, servings, cooked_grams FROM recipes WHERE id = ?', id);
   if (!r) return null;
   const items = await db.getAllAsync<RecipeItemRow>('SELECT * FROM recipe_items WHERE recipe_id = ? ORDER BY id', id);
-  return {
-    ...r,
-    items: items.map((i) => ({
-      foodKey: i.food_key,
-      name: i.name,
-      grams: i.grams,
-      kcal: i.kcal,
-      protein: i.protein,
-      carbs: i.carbs,
-      fat: i.fat,
-    })),
-  };
+  return { id: r.id, name: r.name, servings: r.servings, cookedGrams: r.cooked_grams, items: items.map(toRecipeItem) };
 }
 
 export async function saveRecipe(recipe: Omit<Recipe, 'id'> & { id?: number }): Promise<number> {
   let id = recipe.id ?? 0;
   await runInTransaction(async (tx) => {
     if (id) {
-      await tx.runAsync('UPDATE recipes SET name = ?, servings = ? WHERE id = ?', recipe.name, recipe.servings, id);
+      await tx.runAsync(
+        'UPDATE recipes SET name = ?, servings = ?, cooked_grams = ? WHERE id = ?',
+        recipe.name,
+        recipe.servings,
+        recipe.cookedGrams,
+        id,
+      );
       await tx.runAsync('DELETE FROM recipe_items WHERE recipe_id = ?', id);
     } else {
       const res = await tx.runAsync(
-        'INSERT INTO recipes (name, servings, created_at) VALUES (?, ?, ?)',
+        'INSERT INTO recipes (name, servings, cooked_grams, created_at) VALUES (?, ?, ?, ?)',
         recipe.name,
         recipe.servings,
+        recipe.cookedGrams,
         Date.now(),
       );
       id = res.lastInsertRowId;

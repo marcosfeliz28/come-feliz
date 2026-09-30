@@ -3,7 +3,7 @@ jest.mock('../../db/repo', () => ({}));
 
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { DEFAULT_REMINDERS } from '../../store/app';
-import { entryToItem, recipeToItem } from '../foods';
+import { entryToItem, recipePerServing, recipeToItem } from '../foods';
 import { nutrientsForGrams } from '../nutrition';
 import { mapOffProduct } from '../openfoodfacts';
 import type { LogEntry } from '../types';
@@ -44,11 +44,51 @@ describe('recipes', () => {
       id: 1,
       name: 'Moro',
       servings: 4,
+      cookedGrams: null,
       items: [{ foodKey: 'x', name: 'Arroz', grams: 800, kcal: 1200, protein: 20, carbs: 250, fat: 10 }],
     };
     const item = recipeToItem(recipe, '1 porción');
     expect(item.servings[0].grams).toBe(200);
     expect(nutrientsForGrams(item.per100g, 200).kcal).toBeCloseTo(300);
+  });
+
+  it('accepts fractional servings, also below 1', () => {
+    const base = { id: 2, name: 'Batida', cookedGrams: null, items: [{ foodKey: 'x', name: 'Guineo', grams: 100, kcal: 90, protein: 1, carbs: 23, fat: 0.3 }] };
+    expect(recipeToItem({ ...base, servings: 0.5 }, '1 porción').servings[0].grams).toBe(200);
+    expect(recipeToItem({ ...base, servings: 2.5 }, '1 porción').servings[0].grams).toBe(40);
+    expect(recipePerServing({ ...base, servings: 0.5 }).kcal).toBeCloseTo(180);
+  });
+
+  it('uses the final cooked weight: rice that absorbs water gets fewer kcal per 100 g', () => {
+    // 400 g raw rice (1440 kcal) + 800 g water + 30 g oil (265 kcal) → weighed 1100 g cooked.
+    const moro = {
+      id: 3,
+      name: 'Arroz blanco',
+      servings: 5,
+      cookedGrams: 1100,
+      items: [
+        { foodKey: 'a', name: 'Arroz crudo', grams: 400, kcal: 1440, protein: 28, carbs: 316, fat: 2.8 },
+        { foodKey: 'b', name: 'Agua', grams: 800, kcal: 0, protein: 0, carbs: 0, fat: 0 },
+        { foodKey: 'c', name: 'Aceite', grams: 30, kcal: 265, protein: 0, carbs: 0, fat: 30 },
+      ],
+    };
+    const item = recipeToItem(moro, '1 porción');
+    expect(item.per100g.kcal).toBeCloseTo((1705 / 1100) * 100);
+    expect(item.servings[0].grams).toBe(220);
+    // Same total energy whatever the weight: 5 servings add up to the whole pot.
+    expect(nutrientsForGrams(item.per100g, 220).kcal * 5).toBeCloseTo(1705);
+  });
+
+  it('uses the final cooked weight: a stew that loses water gets more kcal per 100 g', () => {
+    const guisado = {
+      id: 4,
+      name: 'Pollo guisado',
+      servings: 4,
+      cookedGrams: 900,
+      items: [{ foodKey: 'p', name: 'Pollo crudo', grams: 1200, kcal: 1800, protein: 220, carbs: 0, fat: 100 }],
+    };
+    expect(recipeToItem(guisado, '1 porción').per100g.kcal).toBeCloseTo(200);
+    expect(recipeToItem({ ...guisado, cookedGrams: null }, '1 porción').per100g.kcal).toBeCloseTo(150);
   });
 });
 

@@ -127,15 +127,29 @@ describe('backup validation', () => {
     orphan.tables.recipe_items[0].recipe_id = 99;
     expect(inspectBackup(orphan).ok).toBe(false);
 
-    const tinyRecipe = validBackup();
-    tinyRecipe.tables.recipes[0].servings = 0.5;
-    expect(inspectBackup(tinyRecipe).ok).toBe(false);
+    const noServings = validBackup();
+    noServings.tables.recipes[0].servings = 0.05;
+    expect(inspectBackup(noServings).ok).toBe(false);
+
+    const badCooked = validBackup();
+    (badCooked.tables.recipes[0] as Record<string, unknown>).cooked_grams = -10;
+    expect(inspectBackup(badCooked).ok).toBe(false);
 
     const badProfile = validBackup();
     badProfile.tables.kv[0].value = JSON.stringify({ ...profile, weightKg: -1 });
     expect(inspectBackup(badProfile).ok).toBe(false);
 
     expect(inspectBackup({ ...validBackup(), schemaVersion: 2 })).toMatchObject({ ok: false, reason: 'too_new' });
+  });
+
+  it('accepts fractional servings and an optional cooked weight (older files have none)', () => {
+    const half = validBackup();
+    half.tables.recipes[0].servings = 0.5;
+    (half.tables.recipes[0] as Record<string, unknown>).cooked_grams = 1100;
+    const inspection = inspectBackup(half);
+    expect(inspection.ok).toBe(true);
+    const old = inspectBackup(validBackup());
+    expect(old.ok && old.backup.tables.recipes[0]).toMatchObject({ servings: 4, cooked_grams: null });
   });
 
   it('rejects duplicate primary keys (a restore would silently drop rows)', () => {

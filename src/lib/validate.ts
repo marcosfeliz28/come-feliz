@@ -116,6 +116,23 @@ export function sanitizeDateTime(v: unknown): string | null {
   return typeof v === 'string' && Number.isFinite(Date.parse(v)) ? v : null;
 }
 
+/* ---------- recipes ---------- */
+
+/**
+ * The same limits everywhere a recipe is used (editor, drafts, backups, diary): any number of
+ * servings above 0 (0.5 or 2.5 are fine), and an optional final cooked weight.
+ */
+export const RECIPE_LIMITS = {
+  servings: { min: 0.1, max: 100 },
+  cookedGrams: { min: 1, max: 50_000 },
+} as const;
+
+export const isValidServings = (v: unknown): v is number =>
+  num(v, RECIPE_LIMITS.servings.min, RECIPE_LIMITS.servings.max);
+
+export const isValidCookedGrams = (v: unknown): v is number =>
+  num(v, RECIPE_LIMITS.cookedGrams.min, RECIPE_LIMITS.cookedGrams.max);
+
 /* ---------- unsaved recipe drafts ---------- */
 
 /** kv keys of unsaved recipe drafts ("recipeDraft:new", "recipeDraft:<id>"). Never exported in backups. */
@@ -126,6 +143,8 @@ export type SavedRecipeDraft = {
   name: string;
   servings: number;
   servingsText: string;
+  /** What the user typed in "final cooked weight" ('' = not weighed). */
+  cookedGramsText: string;
   items: { foodKey: string; name: string; grams: number; kcal: number; protein: number; carbs: number; fat: number }[];
   updatedAt: number;
 };
@@ -153,7 +172,8 @@ export function sanitizeRecipeDraft(v: unknown): SavedRecipeDraft | null {
       fat: i.fat as number,
     });
   }
-  return { id, name: v.name, servings: v.servings, servingsText: v.servingsText, items, updatedAt: v.updatedAt };
+  const cookedGramsText = shortText(v.cookedGramsText, 20) ? v.cookedGramsText : '';
+  return { id, name: v.name, servings: v.servings, servingsText: v.servingsText, cookedGramsText, items, updatedAt: v.updatedAt };
 }
 
 /* ---------- backup rows (backup file format version 1) ---------- */
@@ -207,7 +227,20 @@ export const BACKUP_TABLE_SCHEMAS = {
     fat: zNum,
     created_at: zInt,
   }),
-  recipes: z.object({ id: zInt, name: zText, servings: zNum.refine((v) => v >= 1), created_at: zInt }),
+  recipes: z.object({
+    id: zInt,
+    name: zText,
+    servings: zNum.refine(isValidServings),
+    // Absent in backups from before the cooked weight existed (schema version 1).
+    cooked_grams: z
+      .number()
+      .finite()
+      .min(RECIPE_LIMITS.cookedGrams.min)
+      .max(RECIPE_LIMITS.cookedGrams.max)
+      .nullish()
+      .transform((v) => v ?? null),
+    created_at: zInt,
+  }),
   recipe_items: z.object({
     id: zInt,
     recipe_id: zInt,

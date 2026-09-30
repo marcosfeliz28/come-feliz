@@ -15,6 +15,7 @@ import { getEntriesForDate, getWater, latestWeight, setWater, type WeightRow } f
 import { currentLocale } from '../../i18n';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
 import { formatDateLong, formatNumber } from '../../lib/format';
+import { useDayChange } from '../../lib/dayChange';
 import { useForeground } from '../../lib/foreground';
 import { sumTotals } from '../../lib/nutrition';
 import { hasFeature } from '../../lib/tiers';
@@ -69,6 +70,12 @@ export default function TodayScreen() {
   );
 
   useForeground(() => {
+    syncDay();
+    reload();
+  });
+
+  // Midnight while the screen is open: move to the new day (only if the user was on "today").
+  useDayChange(() => {
     syncDay();
     reload();
   });
