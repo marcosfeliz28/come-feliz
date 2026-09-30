@@ -3,7 +3,7 @@
  * exact request we send and how responses and errors are handled.
  */
 import { describe, expect, it } from "vitest";
-import { AiError, analyzePhoto, buildRequest } from "../src/ai/analyze";
+import { AiError, analyzePhoto, buildRequest, CLAUDE_TIMEOUT_MS, testBaseUrl } from "../src/ai/analyze";
 import type { Env } from "../src/env";
 import type { AnalyzeInput } from "../src/lib/validation";
 
@@ -68,8 +68,8 @@ describe("analyzePhoto (SDK with mocked transport)", () => {
     const fetch = mockFetch(200, message([{ type: "thinking", thinking: "", signature: "x" }, { type: "text", text: goodJson }]), captured);
     const result = await analyzePhoto(env, "sk-ant-test", input, { fetch, maxRetries: 0 });
 
-    expect(result.items[0]).toMatchObject({ name: "Mangú", calories: 310.4, confidence: "high" });
-    expect(result.notes).toBe("Incluye mantequilla típica.");
+    expect(result.result.items[0]).toMatchObject({ name: "Mangú", calories: 310.4, confidence: "high" });
+    expect(result.result.notes).toBe("Incluye mantequilla típica.");
 
     expect(captured).toHaveLength(1);
     const req = captured[0]!;
@@ -101,7 +101,7 @@ describe("analyzePhoto (SDK with mocked transport)", () => {
       ]),
     );
     const result = await analyzePhoto(env, "k", input, { fetch, maxRetries: 0 });
-    expect(result.items).toHaveLength(1);
+    expect(result.result.items).toHaveLength(1);
   });
 
   it("treats a refusal as an ai error", async () => {
@@ -169,5 +169,60 @@ describe("request shape per model", () => {
     await analyzePhoto({ CLAUDE_MODEL: "claude-haiku-4-5" } as Env, "k", input, { fetch, maxRetries: 0 });
     expect(captured[0]!.headers.get("anthropic-beta")).toBeNull();
     expect(captured[0]!.body.model).toBe("claude-haiku-4-5");
+  });
+});
+
+describe("client settings", () => {
+  it("uses a 60 s timeout and no automatic retries", async () => {
+    expect(CLAUDE_TIMEOUT_MS).toBe(60_000);
+    let calls = 0;
+    const fetch = (async () => {
+      calls++;
+      return new Response(JSON.stringify({ type: "error", error: { type: "overloaded_error", message: "x" } }), {
+        status: 529,
+        headers: { "content-type": "application/json" },
+      });
+    }) as unknown as typeof globalThis.fetch;
+    // No maxRetries override here: the production default must not retry.
+    await expect(analyzePhoto(env, "k", input, { fetch })).rejects.toBeInstanceOf(AiError);
+    expect(calls).toBe(1);
+  });
+
+  it("a client-side timeout is an ai error that is NOT refundable (the call may still be billed)", async () => {
+    const fetch = ((_url: unknown, init?: RequestInit) =>
+      new Promise((_resolve, reject) => {
+        init?.signal?.addEventListener("abort", () => reject(new DOMException("aborted", "AbortError")));
+      })) as unknown as typeof globalThis.fetch;
+    const err = (await analyzePhoto(env, "k", input, { fetch, timeout: 30 }).catch((e: unknown) => e)) as AiError;
+    expect(err).toBeInstanceOf(AiError);
+    expect(err.detail).toBe("timeout");
+    expect(err.refundable).toBe(false);
+  });
+
+  it("API errors are refundable, billed failures are not", async () => {
+    const e1 = (await analyzePhoto(env, "k", input, { fetch: mockFetch(529, { type: "error", error: { type: "overloaded_error", message: "x" } }) }).catch(
+      (e: unknown) => e,
+    )) as AiError;
+    expect(e1.refundable).toBe(true);
+    const e2 = (await analyzePhoto(env, "k", input, { fetch: mockFetch(200, message([], "refusal")) }).catch((e: unknown) => e)) as AiError;
+    expect(e2.refundable).toBe(false);
+    expect(e2.info.usage.inputTokens).toBe(1000);
+  });
+
+  it("ANTHROPIC_BASE_URL is only honored for loopback hosts (test only)", () => {
+    expect(testBaseUrl("http://127.0.0.1:8788")).toBe("http://127.0.0.1:8788");
+    expect(testBaseUrl("http://localhost:9000/")).toBe("http://localhost:9000");
+    expect(testBaseUrl("http://[::1]:9000")).toBe("http://[::1]:9000");
+    expect(testBaseUrl("https://evil.example.com")).toBeUndefined();
+    expect(testBaseUrl("https://127.0.0.1.evil.example.com")).toBeUndefined();
+    expect(testBaseUrl("not a url")).toBeUndefined();
+    expect(testBaseUrl(undefined)).toBeUndefined();
+  });
+
+  it("sends requests to the loopback base URL when configured", async () => {
+    const captured: Captured[] = [];
+    const fetch = mockFetch(200, message([{ type: "text", text: goodJson }]), captured);
+    await analyzePhoto({ ...env, ANTHROPIC_BASE_URL: "http://127.0.0.1:8788" }, "k", input, { fetch });
+    expect(captured[0]!.url).toBe("http://127.0.0.1:8788/v1/messages?beta=true");
   });
 });

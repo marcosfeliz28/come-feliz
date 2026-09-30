@@ -39,14 +39,14 @@ describe("AI output sanitization", () => {
   it("clamps numbers to sane ranges and fixes bad values", () => {
     const res = sanitizeAnalysis({
       items: [
-        { name: "X", portion: 3, grams: -5, calories: 1e9, protein: "12.34", carbs: NaN, fat: null, confidence: "very" },
+        { name: "X", portion: 3, grams: "150.04", calories: 1e9, protein: "12.34", carbs: NaN, fat: null, confidence: "very" },
       ],
       notes: 42,
     })!;
     expect(res.items[0]).toEqual({
       name: "X",
       portion: "",
-      grams: 0,
+      grams: 150,
       calories: 10000,
       protein: 12.3,
       carbs: 0,
@@ -54,6 +54,24 @@ describe("AI output sanitization", () => {
       confidence: "low",
     });
     expect(res.notes).toBe("");
+  });
+
+  it("drops items with grams <= 0 or non-numeric grams", () => {
+    const res = sanitizeAnalysis({
+      items: [
+        { name: "Negativo", grams: -5, calories: 100 },
+        { name: "Cero", grams: 0, calories: 100 },
+        { name: "Casi cero", grams: 0.04, calories: 100 },
+        { name: "NaN", grams: "abc", calories: 100 },
+        { name: "Infinito", grams: Infinity, calories: 100 },
+        { name: "Sin gramos", calories: 100 },
+        { name: "Enorme", grams: 1e12, calories: 100 },
+        { name: "Bueno", grams: 80, calories: 100 },
+      ],
+      notes: "",
+    })!;
+    expect(res.items.map((i) => i.name)).toEqual(["Enorme", "Bueno"]);
+    expect(res.items[0]!.grams).toBe(5000);
   });
 
   it("drops items without a name and caps the list", () => {

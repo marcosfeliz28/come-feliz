@@ -36,28 +36,28 @@ const EFFECTIVE: Record<Lang, string> = {
 
 function privacyEs(c: Ctx): string {
   return `
-<p><strong>${c.app}</strong> («la app») es una aplicación para contar calorías creada por <strong>${c.owner}</strong> («nosotros»). Esta política explica qué datos usa la app, para qué los usa y con quién se comparten.</p>
+<p><strong>${c.app}</strong> («la app») es una aplicación para contar calorías creada por <strong>${c.owner}</strong> («nosotros»). Esta política explica qué datos usa la app, para qué los usa, con quién se comparten y cuánto tiempo se guardan.</p>
 
 <h2>Resumen</h2>
 <ul>
-  <li>No hay cuentas de usuario: no te pedimos nombre, correo ni contraseña.</li>
+  <li>No hay cuentas de usuario: no te pedimos correo ni contraseña. La app puede pedirte un nombre de pila opcional, que se queda solo en tu teléfono.</li>
   <li>Tu diario de comidas, peso, agua, perfil y ajustes se guardan solo en tu dispositivo.</li>
-  <li>Las fotos que analizas con IA no las guardamos.</li>
+  <li>Antes de tu primera foto con IA te pedimos permiso para enviarla a Anthropic. Las fotos no las guardamos.</li>
   <li>No vendemos tus datos personales.</li>
 </ul>
 
 <h2>1. Datos que se guardan solo en tu dispositivo</h2>
-<p>Tu diario de comidas, tus registros de peso y agua, tu perfil (los datos que usas para calcular tu meta, como estatura, peso u objetivo) y tus ajustes se guardan únicamente en tu teléfono. No se envían a nuestros servidores. Si desinstalas la app, estos datos se borran. La app te permite exportarlos o hacer una copia de seguridad; tú decides dónde guardar ese archivo.</p>
+<p>Tu nombre de pila (si decides escribirlo), tu diario de comidas, tus registros de peso y agua, tu perfil (los datos que usas para calcular tu meta, como estatura, peso u objetivo) y tus ajustes se guardan únicamente en tu teléfono. No se envían a nuestros servidores. Si desinstalas la app, estos datos se borran. La app te permite exportarlos o hacer una copia de seguridad; tú decides dónde guardar ese archivo.</p>
 
 <h2>2. Fotos analizadas con inteligencia artificial</h2>
-<p>Cuando usas la función de foto con IA, la foto se envía a nuestro servidor y, desde allí, a <strong>Anthropic</strong> (el modelo de IA Claude), con el único fin de estimar los alimentos del plato y sus calorías y nutrientes. Nosotros no guardamos las fotos: se procesan y se descartan. Anthropic las trata como proveedor de servicios según su <a href="https://www.anthropic.com/legal/privacy">política de privacidad</a>.</p>
-<p>Para aplicar el límite diario de fotos, nuestro servidor guarda cuántas fotos se analizaron cada día, asociado a tu identificador anónimo de compras o a tu código de coach.</p>
+<p>Antes de tu primera foto con IA, la app te pide permiso para enviar tus fotos a Anthropic. Cuando usas esta función, la foto se envía a nuestro servidor y, desde allí, a <strong>Anthropic</strong> (el modelo de IA Claude), con el único fin de estimar los alimentos del plato y sus calorías y nutrientes. Nosotros no guardamos las fotos: se procesan y se descartan. Anthropic las trata como proveedor de servicios según su <a href="https://www.anthropic.com/legal/privacy">política de privacidad</a>.</p>
+<p>Para aplicar el límite diario de fotos y evitar cobros duplicados, nuestro servidor guarda, asociado a tu identificador anónimo de compras o a tu código de coach: cuántas fotos analizaste cada día y un registro de cada análisis con el resultado nutricional (los alimentos y cantidades estimados), el modelo usado y el número de «tokens» consumidos. Ese registro nunca incluye la foto.</p>
 
 <h2>3. Búsqueda de productos y códigos de barras</h2>
 <p>Cuando buscas un alimento o escaneas un código de barras, el texto buscado o el código se envían a <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, una base de datos abierta de alimentos. No enviamos datos que te identifiquen, aunque, como en cualquier conexión a internet, Open Food Facts recibe la dirección IP de tu conexión.</p>
 
 <h2>4. Compras</h2>
-<p>Las compras las procesan Apple (App Store) o Google (Google Play); nosotros no recibimos los datos de tu tarjeta. Usamos <a href="https://www.revenuecat.com/privacy">RevenueCat</a> para gestionar y restaurar las compras mediante un identificador de usuario anónimo generado por la app, que no contiene tu nombre ni tu correo. Nuestro servidor consulta a RevenueCat con ese identificador para comprobar si tienes acceso a las funciones de pago y guarda el resultado positivo por un máximo de 12 horas.</p>
+<p>Las compras las procesan Apple (App Store) o Google (Google Play); nosotros no recibimos los datos de tu tarjeta. Usamos <a href="https://www.revenuecat.com/privacy">RevenueCat</a> para gestionar y restaurar las compras mediante un identificador de usuario anónimo generado por la app, que no contiene tu nombre ni tu correo. Nuestro servidor consulta a RevenueCat con ese identificador para comprobar si tienes acceso a las funciones de pago y guarda temporalmente el resultado (ver «Cuánto tiempo guardamos los datos»).</p>
 
 <h2>5. Anuncios</h2>
 <p>La versión gratuita muestra anuncios de Google AdMob. AdMob puede usar el identificador de publicidad de tu dispositivo (IDFA en iPhone o ID de publicidad en Android) y datos técnicos similares para mostrar y medir anuncios, siempre sujeto a tu consentimiento: en iPhone se te pide permiso mediante App Tracking Transparency (ATT) y, donde la ley lo exige, se muestra un formulario de consentimiento. Puedes cambiar estos permisos en cualquier momento en los ajustes de tu dispositivo. Más información: <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google los datos</a>.</p>
@@ -67,48 +67,59 @@ function privacyEs(c: Ctx): string {
 <p>Con el plan Coach puedes enviarle a tu coach un resumen de tu día o de tu semana (calorías, macros, agua y peso). Solo se envía si tú lo decides: la app abre WhatsApp con el mensaje escrito y eres tú quien lo manda desde tu cuenta. El resumen no pasa por nuestro servidor; el coach lo recibe en su WhatsApp para darte seguimiento.</p>
 
 <h2>7. Datos técnicos</h2>
-<p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, guardamos temporalmente el número de intentos de canje de códigos por dirección IP; esos registros se borran en un máximo de 48 horas. Todas las conexiones están cifradas (HTTPS).</p>
+<p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, contamos por dirección IP los intentos de canjear códigos, de entrar al panel del coach y de consultar compras. Nuestros registros técnicos nunca incluyen tus fotos. Todas las conexiones están cifradas (HTTPS).</p>
 
-<h2>8. Venta de datos</h2>
+<h2>8. Cuánto tiempo guardamos los datos</h2>
+<ul>
+  <li>Fotos: no se guardan.</li>
+  <li>Registros de cada análisis con IA (resultado nutricional, modelo y tokens, nunca la foto): se borran entre 2 y 3 días después.</li>
+  <li>Contadores diarios de fotos: se borran a los 45 días.</li>
+  <li>Resultado de la consulta a RevenueCat: vale como máximo 1 hora (60 segundos si no tienes acceso) y se borra en un máximo de 24 horas.</li>
+  <li>Contadores de intentos por dirección IP (canje de códigos, acceso al panel, consultas de compras): se borran entre 48 y 72 horas después.</li>
+  <li>Datos de un código de coach: mientras el código exista; el coach puede eliminarlo o puedes pedirnos que lo borremos.</li>
+  <li>Registros de solicitudes de Cloudflare: Cloudflare puede conservarlos unos días, según su plan.</li>
+</ul>
+
+<h2>9. Venta de datos</h2>
 <p>No vendemos ni alquilamos tus datos personales.</p>
 
-<h2>9. Niños</h2>
-<p>La app no está dirigida a menores de 13 años y no recopilamos a sabiendas datos de niños.</p>
+<h2>10. Edad</h2>
+<p>La app está pensada para personas adultas (18 años o más). No está dirigida a menores de edad y no recopilamos a sabiendas datos de menores.</p>
 
-<h2>10. Cómo borrar tus datos</h2>
+<h2>11. Cómo borrar tus datos</h2>
 <p>Los datos de tu dispositivo se borran al desinstalar la app (o al borrar los datos de la app en los ajustes del teléfono). Para pedir que eliminemos los datos de un código de coach, escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a> indicando tu código; también puedes pedírselo a tu coach.</p>
 
-<h2>11. Cambios en esta política</h2>
+<h2>12. Cambios en esta política</h2>
 <p>Si cambiamos esta política, publicaremos la nueva versión en esta página con su fecha de vigencia. Si los cambios son importantes, también lo avisaremos en la app.</p>
 
-<h2>12. Contacto</h2>
+<h2>13. Contacto</h2>
 <p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>`;
 }
 
 function privacyEn(c: Ctx): string {
   return `
-<p><strong>${c.app}</strong> ("the app") is a calorie-counting app made by <strong>${c.owner}</strong> ("we"). This policy explains what data the app uses, why, and who it is shared with.</p>
+<p><strong>${c.app}</strong> ("the app") is a calorie-counting app made by <strong>${c.owner}</strong> ("we"). This policy explains what data the app uses, why, who it is shared with and how long it is kept.</p>
 
 <h2>Summary</h2>
 <ul>
-  <li>There are no user accounts: we never ask for your name, email or a password.</li>
+  <li>There are no user accounts: we never ask for an email or a password. The app may ask for an optional first name, which stays only on your phone.</li>
   <li>Your food diary, weight, water, profile and settings are stored only on your device.</li>
-  <li>We do not store the photos you analyze with AI.</li>
+  <li>Before your first AI photo we ask for your permission to send it to Anthropic. We do not store the photos.</li>
   <li>We do not sell your personal data.</li>
 </ul>
 
 <h2>1. Data stored only on your device</h2>
-<p>Your food diary, weight and water logs, profile (the details used to calculate your goal, such as height, weight or target) and settings are stored only on your phone. They are not sent to our servers. If you uninstall the app, this data is deleted. The app lets you export it or make a backup; you choose where to keep that file.</p>
+<p>Your first name (if you choose to enter it), food diary, weight and water logs, profile (the details used to calculate your goal, such as height, weight or target) and settings are stored only on your phone. They are not sent to our servers. If you uninstall the app, this data is deleted. The app lets you export it or make a backup; you choose where to keep that file.</p>
 
 <h2>2. Photos analyzed with artificial intelligence</h2>
-<p>When you use the AI photo feature, the photo is sent to our server and from there to <strong>Anthropic</strong> (the Claude AI model), solely to estimate the foods on the plate and their calories and nutrients. We do not store the photos: they are processed and discarded. Anthropic handles them as a service provider under its <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.</p>
-<p>To enforce the daily photo limit, our server keeps a count of how many photos were analyzed each day, linked to your anonymous purchase identifier or your coach code.</p>
+<p>Before your first AI photo, the app asks for your permission to send your photos to Anthropic. When you use this feature, the photo is sent to our server and from there to <strong>Anthropic</strong> (the Claude AI model), solely to estimate the foods on the plate and their calories and nutrients. We do not store the photos: they are processed and discarded. Anthropic handles them as a service provider under its <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.</p>
+<p>To enforce the daily photo limit and avoid duplicate charges, our server keeps, linked to your anonymous purchase identifier or your coach code: how many photos you analyzed each day, and a record of each analysis with the nutrition result (the estimated foods and amounts), the model used and the number of "tokens" consumed. That record never includes the photo.</p>
 
 <h2>3. Product search and barcodes</h2>
 <p>When you search for a food or scan a barcode, the search text or barcode is sent to <a href="https://world.openfoodfacts.org/privacy">Open Food Facts</a>, an open food database. We do not send data that identifies you, although, as with any internet connection, Open Food Facts receives your connection's IP address.</p>
 
 <h2>4. Purchases</h2>
-<p>Purchases are processed by Apple (App Store) or Google (Google Play); we never receive your card details. We use <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to manage and restore purchases through an anonymous app user ID generated by the app, which does not contain your name or email. Our server asks RevenueCat, using that ID, whether you have access to paid features and keeps a positive result for up to 12 hours.</p>
+<p>Purchases are processed by Apple (App Store) or Google (Google Play); we never receive your card details. We use <a href="https://www.revenuecat.com/privacy">RevenueCat</a> to manage and restore purchases through an anonymous app user ID generated by the app, which does not contain your name or email. Our server asks RevenueCat, using that ID, whether you have access to paid features and keeps the answer for a short time (see "How long we keep data").</p>
 
 <h2>5. Ads</h2>
 <p>The free version shows ads from Google AdMob. AdMob may use your device's advertising identifier (IDFA on iPhone or Advertising ID on Android) and similar technical data to show and measure ads, always subject to your consent: on iPhone you are asked for permission through App Tracking Transparency (ATT) and, where required by law, a consent form is shown. You can change these permissions at any time in your device settings. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.</p>
@@ -118,27 +129,38 @@ function privacyEn(c: Ctx): string {
 <p>With the Coach plan you can send your coach a summary of your day or week (calories, macros, water and weight). It is sent only if you choose to: the app opens WhatsApp with the message ready and you send it from your own account. The summary does not go through our server; the coach receives it on WhatsApp to follow up with you.</p>
 
 <h2>7. Technical data</h2>
-<p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we temporarily keep the number of code redemption attempts per IP address; those records are deleted within 48 hours. All connections are encrypted (HTTPS).</p>
+<p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we count, per IP address, attempts to redeem codes, to sign in to the coach panel and to check purchases. Our technical logs never include your photos. All connections are encrypted (HTTPS).</p>
 
-<h2>8. Sale of data</h2>
+<h2>8. How long we keep data</h2>
+<ul>
+  <li>Photos: not stored.</li>
+  <li>Records of each AI analysis (nutrition result, model and tokens, never the photo): deleted 2 to 3 days later.</li>
+  <li>Daily photo counters: deleted after 45 days.</li>
+  <li>RevenueCat check result: valid for at most 1 hour (60 seconds if you have no access) and deleted within 24 hours.</li>
+  <li>Per-IP attempt counters (code redemption, panel sign-in, purchase checks): deleted 48 to 72 hours later.</li>
+  <li>Coach code data: while the code exists; the coach can delete it or you can ask us to.</li>
+  <li>Cloudflare request logs: Cloudflare may keep them for a few days, depending on its plan.</li>
+</ul>
+
+<h2>9. Sale of data</h2>
 <p>We do not sell or rent your personal data.</p>
 
-<h2>9. Children</h2>
-<p>The app is not directed to children under 13 and we do not knowingly collect data from children.</p>
+<h2>10. Age</h2>
+<p>The app is intended for adults (18 years or older). It is not directed to minors and we do not knowingly collect data from minors.</p>
 
-<h2>10. Deleting your data</h2>
+<h2>11. Deleting your data</h2>
 <p>The data on your device is deleted when you uninstall the app (or clear the app's data in your phone settings). To ask us to delete the data of a coach code, message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a> with your code; you can also ask your coach.</p>
 
-<h2>11. Changes to this policy</h2>
+<h2>12. Changes to this policy</h2>
 <p>If we change this policy, we will post the new version on this page with its effective date. If the changes are significant, we will also let you know in the app.</p>
 
-<h2>12. Contact</h2>
+<h2>13. Contact</h2>
 <p>${c.owner} — <a href="${c.wa}">WhatsApp ${c.phone}</a></p>`;
 }
 
 function termsEs(c: Ctx): string {
   return `
-<p>Al usar <strong>${c.app}</strong> aceptas estos términos. Si no estás de acuerdo, no uses la app.</p>
+<p>Al usar <strong>${c.app}</strong> aceptas estos términos. Si no estás de acuerdo, no uses la app. La app está pensada para personas adultas (18 años o más).</p>
 
 <h2>1. No es consejo médico</h2>
 <p>La app es una herramienta informativa para llevar el registro de lo que comes. No ofrece consejo médico ni nutricional y no sustituye a un médico, nutricionista u otro profesional de la salud. Consulta a un profesional antes de hacer cambios importantes en tu alimentación, sobre todo si tienes alguna condición de salud, estás embarazada o lactando, o tienes antecedentes de trastornos de la conducta alimentaria.</p>
@@ -170,7 +192,7 @@ function termsEs(c: Ctx): string {
 
 function termsEn(c: Ctx): string {
   return `
-<p>By using <strong>${c.app}</strong> you agree to these terms. If you do not agree, please do not use the app.</p>
+<p>By using <strong>${c.app}</strong> you agree to these terms. If you do not agree, please do not use the app. The app is intended for adults (18 years or older).</p>
 
 <h2>1. Not medical advice</h2>
 <p>The app is an informational tool for tracking what you eat. It does not provide medical or nutritional advice and is not a substitute for a doctor, dietitian or other health professional. Consult a professional before making significant changes to your diet, especially if you have a health condition, are pregnant or breastfeeding, or have a history of eating disorders.</p>

@@ -58,7 +58,11 @@ export type FoodItem = {
   imageUrl?: string;
   per100g: Nutrients;
   servings: Serving[];
+  /** Macros the source didn't provide (shown as 0 g, with a warning). */
+  missing?: MacroKey[];
 };
+
+export type MacroKey = 'protein' | 'carbs' | 'fat';
 
 export type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 

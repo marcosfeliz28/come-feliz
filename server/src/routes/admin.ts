@@ -6,19 +6,24 @@ import { generateCode } from "../lib/codes";
 import { timingSafeEqualStrings } from "../lib/crypto";
 import { addMonthsEndOfDayDR, extendExpiry, hourBucket } from "../lib/dates";
 import { clientIp, errorResponse, HttpError, isRecord, json, readJsonBody } from "../lib/http";
-import { getAttempts, recordAttempt } from "../lib/usage";
+import { releaseAttempt, reserveAttempt } from "../lib/usage";
 
-const MAX_FAILED_LOGINS_PER_HOUR = 20;
+export const MAX_FAILED_LOGINS_PER_HOUR = 20;
 const MAX_BODY_BYTES = 16 * 1024;
 
-/** Throws an HttpError unless the request carries the admin password. */
-export async function requireAdmin(request: Request, env: Env): Promise<void> {
+/**
+ * Throws an HttpError unless the request carries the admin password.
+ * Brute-force limit: every request first reserves an attempt atomically (max 20 per IP per hour,
+ * checked before the password is compared); a correct password gives the attempt back, so normal
+ * use of the panel never locks anyone out.
+ */
+export async function requireAdmin(request: Request, env: Env, now: number = Date.now()): Promise<void> {
   const password = secret(env.ADMIN_PASSWORD);
   if (!password) throw new HttpError(503, "not_configured", "Falta configurar ADMIN_PASSWORD en el servidor.");
 
   const limiterKey = `admin:${clientIp(request)}`;
-  const hour = hourBucket();
-  if ((await getAttempts(env.DB, limiterKey, hour)) >= MAX_FAILED_LOGINS_PER_HOUR) {
+  const hour = hourBucket(now);
+  if ((await reserveAttempt(env.DB, limiterKey, hour, MAX_FAILED_LOGINS_PER_HOUR)) === null) {
     throw new HttpError(429, "too_many_attempts", "Demasiados intentos fallidos. Espera una hora.");
   }
 
@@ -26,9 +31,9 @@ export async function requireAdmin(request: Request, env: Env): Promise<void> {
   const match = /^Bearer\s+(.+)$/i.exec(header);
   const given = match?.[1]?.trim() ?? "";
   if (!given || !(await timingSafeEqualStrings(given, password))) {
-    await recordAttempt(env.DB, limiterKey, hour);
     throw new HttpError(401, "unauthorized", "Contraseña incorrecta.");
   }
+  await releaseAttempt(env.DB, limiterKey, hour);
 }
 
 function intInRange(value: unknown, min: number, max: number, fallback: number): number | null {
@@ -119,7 +124,8 @@ export async function handleDeleteCode(_request: Request, env: Env, id: string):
   await loadOr404(env, id);
   await env.DB.batch([
     env.DB.prepare("DELETE FROM code_devices WHERE code_id = ?").bind(id),
-    env.DB.prepare("DELETE FROM usage WHERE usage_key = ?").bind(`code:${id}`),
+    env.DB.prepare("DELETE FROM usage WHERE usage_key IN (?, ?)").bind(`code:${id}`, `attempts:code:${id}`),
+    env.DB.prepare("DELETE FROM ai_requests WHERE usage_key = ?").bind(`code:${id}`),
     env.DB.prepare("DELETE FROM codes WHERE id = ?").bind(id),
   ]);
   return json({ deleted: true, id });

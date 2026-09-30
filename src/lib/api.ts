@@ -70,12 +70,17 @@ function identityHeaders(identity: Identity): Record<string, string> {
   return headers;
 }
 
-export function analyzePhoto(imageBase64: string, locale: Locale, identity: Identity): Promise<AnalyzeResult> {
+/**
+ * `idempotencyKey` identifies this photo: retrying with the same key never triggers a second
+ * analysis (the server returns the stored result, or `in_progress` while it's still running).
+ */
+export function analyzePhoto(imageBase64: string, locale: Locale, idempotencyKey: string, identity: Identity): Promise<AnalyzeResult> {
   return request<AnalyzeResult>(
     '/v1/analyze-photo',
     { image: imageBase64, mediaType: 'image/jpeg', locale },
-    identityHeaders(identity),
-    90_000,
+    { ...identityHeaders(identity), 'Idempotency-Key': idempotencyKey },
+    // A bit longer than the server's own 60 s limit for Claude, so we get its answer instead of a timeout.
+    75_000,
   );
 }
 

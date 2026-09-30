@@ -10,3 +10,7 @@ REVENUECAT_SECRET_KEY=sk_...
 # Cadenas largas y aleatorias. Genera cada una con: openssl rand -hex 32
 TOKEN_SECRET=cambia-esto-por-una-cadena-larga-y-aleatoria
 ADMIN_PASSWORD=cambia-esto-por-otra-cadena-larga-y-aleatoria
+
+# SOLO PARA PRUEBAS LOCALES: envía las llamadas a Claude a un servidor falso en tu computadora.
+# El servidor lo ignora si no apunta a localhost / 127.0.0.1. Nunca lo configures en producción.
+# ANTHROPIC_BASE_URL=http://127.0.0.1:8788

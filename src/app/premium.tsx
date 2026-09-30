@@ -1,16 +1,24 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, ScrollView, Text, TextInput, View } from 'react-native';
 
 import { Body, Button, Card, Field, Small, Title } from '../components/ui';
-import { BRAND, FALLBACK_PRICES, LEGAL_URLS } from '../config';
+import { BRAND, LEGAL_URLS } from '../config';
 import { currentLocale } from '../i18n';
 import { ApiError, redeemCode } from '../lib/api';
 import { formatDateFull } from '../lib/format';
-import { loadProducts, PAID_TIERS, purchase, purchasesAvailable, restore, type PaidTier, type ProductMap } from '../lib/purchases';
+import {
+  loadProducts,
+  PAID_TIERS,
+  purchase,
+  purchasesAvailable,
+  restore,
+  type PaidTier,
+  type ProductMap,
+} from '../lib/purchases';
 import { tierRank } from '../lib/tiers';
 import { useApp, useTier } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
@@ -34,11 +42,33 @@ export default function PremiumScreen() {
   const scrollRef = useRef<ScrollView>(null);
   const codeRef = useRef<TextInput>(null);
 
-  useEffect(() => {
-    loadProducts()
-      .then(setProducts)
-      .catch((e) => console.warn('Products', e));
+  const [productsState, setProductsState] = useState<'loading' | 'ready' | 'error' | 'unavailable'>('loading');
+
+  const showProducts = useCallback((request: Promise<ProductMap>) => {
+    request
+      .then((map) => {
+        setProducts(map);
+        setProductsState(!purchasesAvailable() ? 'unavailable' : Object.keys(map).length > 0 ? 'ready' : 'error');
+      })
+      .catch((e) => {
+        console.warn('Products', e);
+        setProductsState('error');
+      });
   }, []);
+
+  useEffect(() => {
+    showProducts(loadProducts());
+  }, [showProducts]);
+
+  const fetchProducts = () => {
+    setProductsState('loading');
+    showProducts(loadProducts());
+  };
+
+  /** Real store price, or a placeholder: never a price the store hasn't confirmed. */
+  const priceOf = (plan: PaidTier) =>
+    products[plan]?.priceString ??
+    (productsState === 'loading' ? t('premium.priceLoading') : t('premium.priceUnavailable'));
 
   useEffect(() => {
     if (params.focus === 'code') {
@@ -98,7 +128,15 @@ export default function PremiumScreen() {
       setCode('');
       Alert.alert(t('premium.codeSuccess', { date: formatDateFull(new Date(res.expiresAt), locale) }));
     } catch (e) {
-      const known = ['invalid_code', 'expired', 'revoked', 'device_limit', 'too_many_attempts', 'network', 'not_configured'];
+      const known = [
+        'invalid_code',
+        'expired',
+        'revoked',
+        'device_limit',
+        'too_many_attempts',
+        'network',
+        'not_configured',
+      ];
       const key = e instanceof ApiError && known.includes(e.code) ? e.code : 'generic';
       setCodeError(t(`premium.codeErrors.${key}`));
     } finally {
@@ -107,7 +145,9 @@ export default function PremiumScreen() {
   };
 
   const features = (plan: 'free' | PaidTier) =>
-    (t(`premium.features.${plan}`, { returnObjects: true }) as string[]).map((f) => f.replace('{{coach}}', BRAND.coachName));
+    (t(`premium.features.${plan}`, { returnObjects: true }) as string[]).map((f) =>
+      f.replace('{{coach}}', BRAND.coachName),
+    );
 
   return (
     <ScrollView
@@ -127,12 +167,17 @@ export default function PremiumScreen() {
         const included = !owned && tierRank(tier) >= tierRank(plan);
         const highlight = plan === 'plus';
         return (
-          <Card key={plan} style={{ gap: spacing.md, borderWidth: highlight ? 2 : undefined, borderColor: highlight ? c.primary : c.border }}>
+          <Card
+            key={plan}
+            style={{
+              gap: spacing.md,
+              borderWidth: highlight ? 2 : undefined,
+              borderColor: highlight ? c.primary : c.border,
+            }}
+          >
             <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
               <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{t(`tiers.${plan}`)}</Text>
-              <Text style={{ color: c.primary, fontSize: font.large, fontWeight: '800' }}>
-                {products[plan]?.priceString ?? FALLBACK_PRICES[plan]}
-              </Text>
+              <Text style={{ color: c.primary, fontSize: font.large, fontWeight: '800' }}>{priceOf(plan)}</Text>
             </View>
             <View style={{ gap: spacing.sm }}>
               {features(plan).map((f) => (
@@ -143,15 +188,26 @@ export default function PremiumScreen() {
               ))}
             </View>
             {owned || included ? (
-              <View style={{ backgroundColor: c.surfaceAlt, borderRadius: radius.pill, paddingVertical: spacing.sm, alignItems: 'center' }}>
-                <Text style={{ color: c.success, fontWeight: '700' }}>{owned ? t('premium.owned') : t('premium.included')}</Text>
+              <View
+                style={{
+                  backgroundColor: c.surfaceAlt,
+                  borderRadius: radius.pill,
+                  paddingVertical: spacing.sm,
+                  alignItems: 'center',
+                }}
+              >
+                <Text style={{ color: c.success, fontWeight: '700' }}>
+                  {owned ? t('premium.owned') : t('premium.included')}
+                </Text>
               </View>
             ) : (
               <Button
-                title={t('premium.buy', { price: products[plan]?.priceString ?? FALLBACK_PRICES[plan] })}
+                title={
+                  products[plan] ? t('premium.buy', { price: products[plan].priceString }) : t('premium.buyUnavailable')
+                }
                 variant={highlight ? 'primary' : 'secondary'}
-                loading={buying === plan}
-                disabled={buying !== null}
+                loading={buying === plan || (productsState === 'loading' && !products[plan])}
+                disabled={buying !== null || !products[plan]}
                 onPress={() => buy(plan)}
               />
             )}
@@ -159,6 +215,13 @@ export default function PremiumScreen() {
         );
       })}
 
+      {productsState === 'error' && (
+        <Card style={{ gap: spacing.sm, borderColor: c.danger }}>
+          <Body>{t('premium.productsError')}</Body>
+          <Button title={t('common.retry')} icon="refresh" variant="secondary" small onPress={fetchProducts} />
+        </Card>
+      )}
+      {productsState === 'unavailable' && <Small style={{ textAlign: 'center' }}>{t('premium.unavailable')}</Small>}
       <Small style={{ textAlign: 'center' }}>{t('premium.separateNote')}</Small>
       <Button title={t('premium.restore')} variant="ghost" icon="refresh" loading={restoring} onPress={doRestore} />
 
@@ -178,13 +241,29 @@ export default function PremiumScreen() {
           error={codeError}
           onSubmitEditing={redeem}
         />
-        <Button title={t('premium.redeem')} icon="key-outline" onPress={redeem} loading={redeeming} disabled={!code.trim()} />
+        <Button
+          title={t('premium.redeem')}
+          icon="key-outline"
+          onPress={redeem}
+          loading={redeeming}
+          disabled={!code.trim()}
+        />
       </Card>
 
       <Small style={{ textAlign: 'center' }}>{t('premium.legal')}</Small>
       <View style={{ flexDirection: 'row', justifyContent: 'center', gap: spacing.lg }}>
-        <Button title={t('settings.terms')} variant="ghost" small onPress={() => WebBrowser.openBrowserAsync(LEGAL_URLS.terms(locale))} />
-        <Button title={t('settings.privacy')} variant="ghost" small onPress={() => WebBrowser.openBrowserAsync(LEGAL_URLS.privacy(locale))} />
+        <Button
+          title={t('settings.terms')}
+          variant="ghost"
+          small
+          onPress={() => WebBrowser.openBrowserAsync(LEGAL_URLS.terms(locale))}
+        />
+        <Button
+          title={t('settings.privacy')}
+          variant="ghost"
+          small
+          onPress={() => WebBrowser.openBrowserAsync(LEGAL_URLS.privacy(locale))}
+        />
       </View>
     </ScrollView>
   );

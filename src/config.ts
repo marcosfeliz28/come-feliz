@@ -41,13 +41,6 @@ export const REVENUECAT = {
   },
 };
 
-/** Shown if the store price can't be loaded (for example, in development). */
-export const FALLBACK_PRICES = {
-  basic: 'US$4.99',
-  plus: 'US$9.99',
-  coach: 'US$19.99',
-};
-
 /**
  * AdMob banner unit ids. While they are empty (or in development) Google's test ids are used.
  * The AdMob *app* ids go in app.config.ts.

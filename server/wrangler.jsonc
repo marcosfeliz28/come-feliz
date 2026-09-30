@@ -28,6 +28,8 @@
     "CLAUDE_MODEL": "claude-opus-5-5",
     "CLAUDE_EFFORT": "medium",
     "DAILY_PHOTO_LIMIT": "10",
+    // Tope diario de fotos con IA para TODO el servicio (todos los usuarios). "0" = sin tope.
+    "GLOBAL_DAILY_PHOTO_LIMIT": "300",
     "WHATSAPP_NUMBER": "18296101655",
     "APP_NAME": "Come Feliz",
     "COACH_NAME": "Marcos Feliz"

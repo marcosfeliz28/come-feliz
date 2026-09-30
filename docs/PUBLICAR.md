@@ -215,9 +215,10 @@ progreso, coach y planes.
    - **Acceso a la app**: explica que las funciones Coach se activan con un código y da uno de prueba
      (créalo en `/admin`, ver TIENDAS.md).
    - **Clasificación del contenido**: responde el cuestionario (no hay violencia, apuestas, etc.).
-   - **Público objetivo**: 18 años o más (evita las reglas de apps para niños).
+   - **Público objetivo**: 18 años o más. La app ya lo exige al crear el perfil.
    - **Seguridad de los datos**: usa las respuestas de TIENDAS.md.
-   - **Apps de salud**: si aparece, declara que es de *nutrición y seguimiento de peso*.
+   - **Declaración de apps de salud (obligatoria)**: declara las funciones reales, *nutrición y
+     seguimiento de peso*, y que la app no ofrece diagnóstico ni tratamiento médico.
 4. **Ficha de Play Store**: textos de TIENDAS.md, ícono, gráfico destacado y capturas.
 5. **Prueba cerrada:** las cuentas **personales** nuevas deben tener una prueba cerrada con **al menos
    12 personas durante 14 días seguidos** antes de publicar (revisa en Play Console si la regla
@@ -262,12 +263,21 @@ npx eas-cli@latest submit --platform android --latest
 
 ## Reglas de las tiendas que conviene conocer
 
-- **Códigos de coach:** Apple y Google exigen que el contenido digital se compre con su sistema de
-  pagos. La app cumple porque los mismos planes se pueden comprar dentro de la app, y los códigos son
-  para clientes de un **servicio de entrenamiento personal** que se paga fuera de la app (Apple lo
-  permite en sus reglas 3.1.3(b) y 3.1.3(d)). No añadas en la app enlaces ni precios para pagar
-  fuera. Aun así, un revisor puede preguntar: responde con esta explicación (ya está en las notas de
-  TIENDAS.md).
+- **Códigos de coach: riesgo abierto, no está garantizado que se aprueben.** Apple (regla 3.1.1) y
+  Google exigen su sistema de pagos para desbloquear funciones digitales. Hoy el código da el plan
+  Coach completo, que incluye funciones digitales (foto con IA, sin anuncios, estadísticas), no solo
+  el contacto humano. Hay dos argumentos a favor: el mismo plan se vende dentro de la app (Apple
+  3.1.3(b), acceso a lo comprado en otra plataforma o en tu web) y el coaching es un servicio persona
+  a persona pagado fuera (3.1.3(d)). Pero **3.1.3(d) cubre el servicio humano, no las funciones
+  digitales**, y Google tiene su propia política de pagos. Opciones más seguras, a decidir antes de
+  publicar (ver docs/AUDITORIA.md):
+  1. Que el código solo active lo humano (WhatsApp y resumen) y la IA se compre en la app.
+  2. Usar los **códigos de oferta** oficiales de Apple y Google para un producto de la tienda.
+  3. Mantenerlo como está, explicarlo en las notas de revisión y aceptar el riesgo de rechazo.
+
+  No añadas en la app enlaces ni precios para pagar fuera.
+- **IA de terceros (Apple 5.1.2):** antes del primer envío, la app pide permiso explícito para mandar
+  la foto a Anthropic y explica para qué se usa. No quites ese paso.
 - **Salud:** la app muestra que no sustituye a un profesional (onboarding, términos). No prometas
   resultados médicos en los textos de la tienda.
 - **Anuncios y rastreo en iOS:** la app pide permiso de rastreo (ATT) antes de iniciar los anuncios y

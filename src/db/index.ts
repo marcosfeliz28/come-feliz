@@ -1,4 +1,5 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
+import { Platform } from 'react-native';
 
 /**
  * All user data lives in this on-device SQLite database. Migrations run in order and
@@ -102,3 +103,28 @@ export function getDb(): Promise<SQLiteDatabase> {
 }
 
 export const SCHEMA_VERSION = MIGRATIONS.length;
+
+/*
+ * All writes go through one queue. Multi-statement writes (restore, recipes, AI results) run in an
+ * exclusive transaction on native, which makes other concurrent writes fail with "database is
+ * locked" instead of waiting — the queue prevents that and keeps writes from interleaving.
+ */
+let writeQueue: Promise<unknown> = Promise.resolve();
+
+export function withWriteLock<T>(task: () => Promise<T>): Promise<T> {
+  const run = writeQueue.then(task, task);
+  writeQueue = run.catch(() => undefined);
+  return run;
+}
+
+/** Runs `task` atomically; every query inside must use the `tx` it receives. */
+export function runInTransaction(task: (tx: SQLiteDatabase) => Promise<void>): Promise<void> {
+  return withWriteLock(async () => {
+    const db = await getDb();
+    if (Platform.OS === 'web') {
+      await db.withTransactionAsync(() => task(db));
+    } else {
+      await db.withExclusiveTransactionAsync((txn) => task(txn));
+    }
+  });
+}

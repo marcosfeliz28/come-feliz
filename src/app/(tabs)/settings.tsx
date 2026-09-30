@@ -1,20 +1,20 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
-import { router } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Text, View } from 'react-native';
 
 import { Card, Divider, ListRow, Screen, Segmented, SectionTitle, Small } from '../../components/ui';
 import { BRAND, LEGAL_URLS } from '../../config';
-import { getEntriesInRange } from '../../db/repo';
+import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
-import { createBackup, entriesToCsv, isBackupFile, restoreBackup } from '../../lib/backup';
+import { createBackup, entriesToCsv, inspectBackup, restoreBackup } from '../../lib/backup';
 import { todayKey } from '../../lib/dates';
-import { pickJsonFile, shareTextFile } from '../../lib/files';
-import { formatNumber } from '../../lib/format';
+import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
+import { formatDateFull, formatNumber } from '../../lib/format';
 import { useApp, useTier } from '../../store/app';
 import { font, spacing, useColors } from '../../theme';
 
@@ -27,21 +27,72 @@ export default function SettingsScreen() {
   const language = useApp((s) => s.language);
   const setLanguage = useApp((s) => s.setLanguage);
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
+  const [hasUndo, setHasUndo] = useState(false);
 
-  useEffect(() => {
-    adPrivacyOptionsRequired().then(setShowAdPrivacy);
-  }, []);
+  // Re-checked on every visit: consent can change after the first launch.
+  const refreshState = useCallback(() => {
+    adPrivacyOptionsRequired().then((required) => setShowAdPrivacy(required));
+    kvGet<unknown>('lastAutoBackup').then((v) => setHasUndo(typeof v === 'string'));
+  }, [setShowAdPrivacy, setHasUndo]);
+  useFocusEffect(refreshState);
 
   const open = (url: string) => WebBrowser.openBrowserAsync(url).catch(() => {});
 
   const exportBackup = async () => {
     try {
       const backup = await createBackup();
-      await shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup'));
+      await shareTextFile(
+        `comefeliz-respaldo-${todayKey()}.json`,
+        JSON.stringify(backup),
+        'application/json',
+        t('settings.exportBackup'),
+      );
     } catch (e) {
       console.warn(e);
       Alert.alert(t('settings.shareError'));
     }
+  };
+
+  /** Validates the file completely, shows what it contains and only then replaces the data. */
+  const confirmAndRestore = (data: unknown, source: 'file' | 'undo') => {
+    const inspection = inspectBackup(data);
+    if (!inspection.ok) {
+      Alert.alert(inspection.reason === 'too_new' ? t('settings.importTooNew') : t('settings.importError'));
+      return;
+    }
+    const n = inspection.counts;
+    const summary = t('settings.importSummary', {
+      entries: n.entries,
+      weights: n.weights,
+      foods: n.custom_foods,
+      recipes: n.recipes,
+      date: formatDateFull(new Date(inspection.backup.exportedAt), locale),
+    });
+    Alert.alert(t('settings.importBackup'), `${summary}\n\n${t('settings.importConfirm')}`, [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('common.confirm'),
+        style: 'destructive',
+        onPress: async () => {
+          try {
+            // Keep a copy of the current data so this restore can be undone.
+            if (source === 'file') {
+              saveAutoBackup(JSON.stringify(await createBackup()));
+              await kvSet('lastAutoBackup', new Date().toISOString());
+            }
+            await restoreBackup(inspection.backup);
+            if (source === 'undo') await kvDelete('lastAutoBackup');
+            await useApp.getState().load();
+            useApp.getState().touchData();
+            setHasUndo(source === 'file');
+            Alert.alert(t('settings.importDone'), source === 'file' ? t('settings.importUndoHint') : undefined);
+          } catch (e) {
+            console.warn('Restore failed', e);
+            Alert.alert(t('settings.importFailed'));
+          }
+        },
+      },
+    ]);
   };
 
   const importBackup = async () => {
@@ -54,34 +105,25 @@ export default function SettingsScreen() {
       Alert.alert(t('settings.importError'));
       return;
     }
-    if (!isBackupFile(data)) {
+    confirmAndRestore(data, 'file');
+  };
+
+  const undoRestore = async () => {
+    try {
+      const text = await readAutoBackup();
+      if (!text) return;
+      confirmAndRestore(JSON.parse(text), 'undo');
+    } catch {
       Alert.alert(t('settings.importError'));
-      return;
     }
-    const backup = data;
-    Alert.alert(t('settings.importBackup'), t('settings.importConfirm'), [
-      { text: t('common.cancel'), style: 'cancel' },
-      {
-        text: t('common.confirm'),
-        style: 'destructive',
-        onPress: async () => {
-          try {
-            await restoreBackup(backup);
-            await useApp.getState().load();
-            useApp.getState().touchData();
-            Alert.alert(t('settings.importDone'));
-          } catch {
-            Alert.alert(t('settings.importError'));
-          }
-        },
-      },
-    ]);
   };
 
   const exportCsv = async () => {
     try {
       const entries = await getEntriesInRange('0000-01-01', '9999-12-31');
-      const csv = entriesToCsv(entries, t('settings.csvHeaders', { returnObjects: true }) as string[], (m) => t(`meals.${m}`));
+      const csv = entriesToCsv(entries, t('settings.csvHeaders', { returnObjects: true }) as string[], (m) =>
+        t(`meals.${m}`),
+      );
       await shareTextFile(`comefeliz-diario-${todayKey()}.csv`, csv, 'text/csv', t('settings.exportCsv'));
     } catch (e) {
       console.warn(e);
@@ -91,13 +133,25 @@ export default function SettingsScreen() {
 
   return (
     <Screen>
-      <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, backgroundColor: c.primarySoft, borderColor: c.primarySoft }}>
+      <Card
+        style={{
+          flexDirection: 'row',
+          alignItems: 'center',
+          gap: spacing.md,
+          backgroundColor: c.primarySoft,
+          borderColor: c.primarySoft,
+        }}
+      >
         <Ionicons name="star" size={28} color={c.primary} />
         <View style={{ flex: 1 }}>
           <Small>{t('settings.plan')}</Small>
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{t(`tiers.${tier}`)}</Text>
         </View>
-        <Text onPress={() => router.push('/premium')} style={{ color: c.primary, fontWeight: '700' }} accessibilityRole="button">
+        <Text
+          onPress={() => router.push('/premium')}
+          style={{ color: c.primary, fontWeight: '700' }}
+          accessibilityRole="button"
+        >
           {t('common.seePlans')}
         </Text>
       </Card>
@@ -108,7 +162,11 @@ export default function SettingsScreen() {
         <ListRow
           icon="flag-outline"
           title={t('settings.goals')}
-          subtitle={goals ? `${formatNumber(goals.kcal, locale)} kcal · ${t('macros.protein')[0]} ${Math.round(goals.protein)} g · ${t('macros.carbs')[0]} ${Math.round(goals.carbs)} g · ${t('macros.fat')[0]} ${Math.round(goals.fat)} g` : undefined}
+          subtitle={
+            goals
+              ? `${formatNumber(goals.kcal, locale)} kcal · ${t('macros.protein')[0]} ${Math.round(goals.protein)} g · ${t('macros.carbs')[0]} ${Math.round(goals.carbs)} g · ${t('macros.fat')[0]} ${Math.round(goals.fat)} g`
+              : undefined
+          }
           chevron
           onPress={() => router.push('/goals')}
         />
@@ -117,7 +175,12 @@ export default function SettingsScreen() {
         <Divider />
         <ListRow icon="book-outline" title={t('settings.myFoods')} chevron onPress={() => router.push('/my-foods')} />
         <Divider />
-        <ListRow icon="notifications-outline" title={t('settings.reminders')} chevron onPress={() => router.push('/reminders')} />
+        <ListRow
+          icon="notifications-outline"
+          title={t('settings.reminders')}
+          chevron
+          onPress={() => router.push('/reminders')}
+        />
       </Card>
 
       <SectionTitle>{t('settings.language')}</SectionTitle>
@@ -137,21 +200,47 @@ export default function SettingsScreen() {
         <ListRow icon="cloud-upload-outline" title={t('settings.exportBackup')} onPress={exportBackup} />
         <Divider />
         <ListRow icon="cloud-download-outline" title={t('settings.importBackup')} onPress={importBackup} />
+        {hasUndo && (
+          <>
+            <Divider />
+            <ListRow icon="arrow-undo-outline" title={t('settings.undoRestore')} onPress={undoRestore} />
+          </>
+        )}
         <Divider />
         <ListRow icon="document-text-outline" title={t('settings.exportCsv')} onPress={exportCsv} />
       </Card>
 
       <SectionTitle>{t('settings.legal')}</SectionTitle>
       <Card style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="help-circle-outline" title={t('settings.support')} chevron onPress={() => open(LEGAL_URLS.support(locale))} />
+        <ListRow
+          icon="help-circle-outline"
+          title={t('settings.support')}
+          chevron
+          onPress={() => open(LEGAL_URLS.support(locale))}
+        />
         <Divider />
-        <ListRow icon="shield-checkmark-outline" title={t('settings.privacy')} chevron onPress={() => open(LEGAL_URLS.privacy(locale))} />
+        <ListRow
+          icon="shield-checkmark-outline"
+          title={t('settings.privacy')}
+          chevron
+          onPress={() => open(LEGAL_URLS.privacy(locale))}
+        />
         <Divider />
-        <ListRow icon="document-outline" title={t('settings.terms')} chevron onPress={() => open(LEGAL_URLS.terms(locale))} />
+        <ListRow
+          icon="document-outline"
+          title={t('settings.terms')}
+          chevron
+          onPress={() => open(LEGAL_URLS.terms(locale))}
+        />
         {showAdPrivacy && (
           <>
             <Divider />
-            <ListRow icon="megaphone-outline" title={t('settings.adPrivacy')} chevron onPress={() => showAdPrivacyOptions()} />
+            <ListRow
+              icon="megaphone-outline"
+              title={t('settings.adPrivacy')}
+              chevron
+              onPress={() => showAdPrivacyOptions().then(() => adPrivacyOptionsRequired().then(setShowAdPrivacy))}
+            />
           </>
         )}
       </Card>

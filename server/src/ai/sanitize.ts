@@ -56,10 +56,13 @@ function cleanItem(value: unknown): FoodItem | null {
   const v = value as Record<string, unknown>;
   const name = cleanString(v.name, MAX_NAME);
   if (!name) return null;
+  // An item without a real portion weight is useless to the diary: drop it.
+  const grams = cleanNumber(v.grams, LIMITS.grams);
+  if (!(grams > 0)) return null;
   return {
     name,
     portion: cleanString(v.portion, MAX_PORTION),
-    grams: cleanNumber(v.grams, LIMITS.grams),
+    grams,
     calories: cleanNumber(v.calories, LIMITS.calories),
     protein: cleanNumber(v.protein, LIMITS.protein),
     carbs: cleanNumber(v.carbs, LIMITS.carbs),
@@ -69,7 +72,8 @@ function cleanItem(value: unknown): FoodItem | null {
 }
 
 /**
- * Turns whatever the model returned into a safe `AnalysisResult`.
+ * Turns whatever the model returned into a safe `AnalysisResult`. Items without a name or with
+ * grams <= 0 / non-numeric grams are dropped; at most 15 items are kept.
  * Returns null if the value is not an object with an `items` array.
  */
 export function sanitizeAnalysis(raw: unknown): AnalysisResult | null {

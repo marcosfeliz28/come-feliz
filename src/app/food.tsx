@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -41,16 +42,19 @@ export default function FoodScreen() {
       if (params.entryId) {
         const e = await getEntry(Number(params.entryId));
         if (e) {
-          const resolved = (await resolveFood(e.foodKey, locale, servingLabel)) ?? entryToItem(e);
-          const item = { ...resolved, servings: [...resolved.servings] };
-          // Pick the serving used when logging (by label, then by grams), else fall back to grams.
-          const perServing = e.quantity > 0 ? e.grams / e.quantity : e.grams;
-          let idx = item.servings.findIndex((s) => s.label === e.servingLabel);
-          if (idx < 0) idx = item.servings.findIndex((s) => Math.abs(s.grams - perServing) < 0.5);
-          if (idx < 0) {
-            item.servings = [{ label: e.servingLabel, grams: perServing }, ...item.servings];
-            idx = 0;
-          }
+          // Nutrition comes from what was logged (the snapshot), so editing an old entry never
+          // rewrites its calories with today's version of the food or recipe.
+          const snapshot = entryToItem(e);
+          const current = await resolveFood(e.foodKey, locale, servingLabel);
+          const labels = new Set(snapshot.servings.map((sv) => sv.label));
+          const item = {
+            ...snapshot,
+            source: current?.source ?? snapshot.source,
+            imageUrl: current?.imageUrl,
+            // The logged serving comes first; other servings of the food are offered too.
+            servings: [...snapshot.servings, ...(current?.servings ?? []).filter((sv) => !labels.has(sv.label))],
+          };
+          const idx = 0;
           setEntry(e);
           setFood(item);
           setServingIndex(idx);
@@ -213,8 +217,8 @@ export default function FoodScreen() {
             containerStyle={{ flex: 1 }}
             selectTextOnFocus
           />
-          <IconButton icon="remove-circle-outline" size={36} label="−" onPress={() => step(-0.5)} />
-          <IconButton icon="add-circle" size={36} label="+" onPress={() => step(0.5)} />
+          <IconButton icon="remove-circle-outline" size={36} label={t('food.decrease')} onPress={() => step(-0.5)} />
+          <IconButton icon="add-circle" size={36} label={t('food.increase')} onPress={() => step(0.5)} />
         </View>
 
         {!recipeMode && (
@@ -224,6 +228,13 @@ export default function FoodScreen() {
           </>
         )}
       </Card>
+
+      {food.missing && food.missing.length > 0 && (
+        <Card style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', borderColor: c.warning }}>
+          <Ionicons name="warning-outline" size={22} color={c.warning} />
+          <Small style={{ flex: 1 }}>{t('food.incomplete', { fields: food.missing.map((m) => t(`macros.${m}`)).join(', ') })}</Small>
+        </Card>
+      )}
 
       <Card style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>

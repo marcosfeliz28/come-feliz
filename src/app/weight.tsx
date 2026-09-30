@@ -34,13 +34,15 @@ export default function WeightScreen() {
   );
 
   const value = parseDecimal(text);
-  const valid = Number.isFinite(value) && value > 20 && value < 700;
+  // Validate in kg with the same limits as the profile, whatever unit was typed.
+  const typedKg = inputWeightToKg(value, units);
+  const valid = Number.isFinite(typedKg) && typedKg >= 30 && typedKg <= 300;
 
   const save = async () => {
     if (!valid) return;
     setSaving(true);
     try {
-      const kg = inputWeightToKg(value, units);
+      const kg = Math.round(typedKg * 100) / 100;
       await setWeight(todayKey(), kg);
       // Keep the profile (and calculated goals) in sync with the latest weight.
       if (profile) await saveProfile({ ...profile, weightKg: kg });
@@ -59,7 +61,13 @@ export default function WeightScreen() {
         style: 'destructive',
         onPress: async () => {
           await deleteWeight(row.date);
-          await reload();
+          const remaining = await listWeights();
+          // If the latest weight was deleted, the profile (and goals) follow the new latest one.
+          const latest = remaining[remaining.length - 1];
+          if (profile && latest && rows[rows.length - 1]?.date === row.date) {
+            await saveProfile({ ...profile, weightKg: latest.kg });
+          }
+          setRows(remaining);
         },
       },
     ]);
@@ -122,7 +130,15 @@ export default function WeightScreen() {
                 <ListRow
                   title={fmt(r.kg)}
                   subtitle={formatDateLong(r.date, locale)}
-                  right={<IconButton icon="trash-outline" label={t('common.delete')} color={c.textMuted} size={20} onPress={() => remove(r)} />}
+                  right={
+                    <IconButton
+                      icon="trash-outline"
+                      label={t('common.delete')}
+                      color={c.textMuted}
+                      size={20}
+                      onPress={() => remove(r)}
+                    />
+                  }
                 />
               </View>
             ))}

@@ -1,5 +1,12 @@
 import type { FoodItem, LogEntry, MacroTotals, MealType } from '../lib/types';
-import { getDb } from './index';
+import type { SQLiteDatabase } from 'expo-sqlite';
+
+import { getDb, runInTransaction, withWriteLock } from './index';
+
+/** Runs a single write through the shared write queue. */
+function write<T>(task: (db: SQLiteDatabase) => Promise<T>): Promise<T> {
+  return withWriteLock(async () => task(await getDb()));
+}
 
 /* ---------- key/value settings ---------- */
 
@@ -14,18 +21,27 @@ export async function kvGet<T>(key: string): Promise<T | null> {
   }
 }
 
-export async function kvSet(key: string, value: unknown): Promise<void> {
-  const db = await getDb();
-  await db.runAsync(
-    'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value',
-    key,
-    JSON.stringify(value),
-  );
+const KV_UPSERT = 'INSERT INTO kv (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value';
+
+export function kvSet(key: string, value: unknown): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync(KV_UPSERT, key, JSON.stringify(value));
+  });
 }
 
-export async function kvDelete(key: string): Promise<void> {
-  const db = await getDb();
-  await db.runAsync('DELETE FROM kv WHERE key = ?', key);
+/** Saves several settings atomically (e.g. profile + goals). */
+export function kvSetMany(values: Record<string, unknown>): Promise<void> {
+  return runInTransaction(async (tx) => {
+    for (const [key, value] of Object.entries(values)) {
+      await tx.runAsync(KV_UPSERT, key, JSON.stringify(value));
+    }
+  });
+}
+
+export function kvDelete(key: string): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM kv WHERE key = ?', key);
+  });
 }
 
 /* ---------- diary entries ---------- */
@@ -66,8 +82,7 @@ const toEntry = (r: EntryRow): LogEntry => ({
 
 export type NewEntry = Omit<LogEntry, 'id' | 'createdAt'>;
 
-export async function addEntry(entry: NewEntry): Promise<number> {
-  const db = await getDb();
+async function insertEntry(db: SQLiteDatabase, entry: NewEntry): Promise<number> {
   const res = await db.runAsync(
     `INSERT INTO entries (date, meal, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -88,37 +103,43 @@ export async function addEntry(entry: NewEntry): Promise<number> {
   return res.lastInsertRowId;
 }
 
-export async function addEntries(entries: NewEntry[]): Promise<void> {
-  const db = await getDb();
-  await db.withTransactionAsync(async () => {
-    for (const e of entries) await addEntry(e);
+export function addEntry(entry: NewEntry): Promise<number> {
+  return write((db) => insertEntry(db, entry));
+}
+
+/** Adds several entries at once (all or nothing). */
+export function addEntries(entries: NewEntry[]): Promise<void> {
+  return runInTransaction(async (tx) => {
+    for (const e of entries) await insertEntry(tx, e);
   });
 }
 
-export async function updateEntry(id: number, entry: NewEntry): Promise<void> {
-  const db = await getDb();
-  await db.runAsync(
-    `UPDATE entries SET date = ?, meal = ?, food_key = ?, name = ?, brand = ?, grams = ?, serving_label = ?,
+export function updateEntry(id: number, entry: NewEntry): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync(
+      `UPDATE entries SET date = ?, meal = ?, food_key = ?, name = ?, brand = ?, grams = ?, serving_label = ?,
      quantity = ?, kcal = ?, protein = ?, carbs = ?, fat = ? WHERE id = ?`,
-    entry.date,
-    entry.meal,
-    entry.foodKey,
-    entry.name,
-    entry.brand ?? null,
-    entry.grams,
-    entry.servingLabel,
-    entry.quantity,
-    entry.kcal,
-    entry.protein,
-    entry.carbs,
-    entry.fat,
-    id,
-  );
+      entry.date,
+      entry.meal,
+      entry.foodKey,
+      entry.name,
+      entry.brand ?? null,
+      entry.grams,
+      entry.servingLabel,
+      entry.quantity,
+      entry.kcal,
+      entry.protein,
+      entry.carbs,
+      entry.fat,
+      id,
+    );
+  });
 }
 
-export async function deleteEntry(id: number): Promise<void> {
-  const db = await getDb();
-  await db.runAsync('DELETE FROM entries WHERE id = ?', id);
+export function deleteEntry(id: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM entries WHERE id = ?', id);
+  });
 }
 
 export async function getEntry(id: number): Promise<LogEntry | null> {
@@ -169,15 +190,16 @@ export async function getRecentEntries(limit = 40): Promise<LogEntry[]> {
 
 /* ---------- food cache & favorites ---------- */
 
-export async function cacheFood(item: FoodItem): Promise<void> {
-  const db = await getDb();
-  await db.runAsync(
-    `INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, ?)
+export function cacheFood(item: FoodItem): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync(
+      `INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, ?)
      ON CONFLICT(food_key) DO UPDATE SET data = excluded.data, updated_at = excluded.updated_at`,
-    item.key,
-    JSON.stringify(item),
-    Date.now(),
-  );
+      item.key,
+      JSON.stringify(item),
+      Date.now(),
+    );
+  });
 }
 
 export async function getCachedFood(key: string): Promise<FoodItem | null> {
@@ -204,13 +226,14 @@ export async function isFavorite(key: string): Promise<boolean> {
 }
 
 export async function setFavorite(item: FoodItem, favorite: boolean): Promise<void> {
-  const db = await getDb();
-  if (favorite) {
-    await cacheFood(item);
-    await db.runAsync('INSERT OR REPLACE INTO favorites (food_key, created_at) VALUES (?, ?)', item.key, Date.now());
-  } else {
-    await db.runAsync('DELETE FROM favorites WHERE food_key = ?', item.key);
-  }
+  if (favorite) await cacheFood(item);
+  await write(async (db) => {
+    if (favorite) {
+      await db.runAsync('INSERT OR REPLACE INTO favorites (food_key, created_at) VALUES (?, ?)', item.key, Date.now());
+    } else {
+      await db.runAsync('DELETE FROM favorites WHERE food_key = ?', item.key);
+    }
+  });
 }
 
 /* ---------- custom foods ---------- */
@@ -273,12 +296,28 @@ export async function findCustomFoodByBarcode(barcode: string): Promise<CustomFo
   return row ? toCustomFood(row) : null;
 }
 
-export async function saveCustomFood(food: Omit<CustomFood, 'id'> & { id?: number }): Promise<number> {
-  const db = await getDb();
-  if (food.id) {
-    await db.runAsync(
-      `UPDATE custom_foods SET name = ?, brand = ?, barcode = ?, serving_label = ?, serving_grams = ?,
+export function saveCustomFood(food: Omit<CustomFood, 'id'> & { id?: number }): Promise<number> {
+  return write(async (db) => {
+    if (food.id) {
+      await db.runAsync(
+        `UPDATE custom_foods SET name = ?, brand = ?, barcode = ?, serving_label = ?, serving_grams = ?,
        kcal = ?, protein = ?, carbs = ?, fat = ? WHERE id = ?`,
+        food.name,
+        food.brand,
+        food.barcode,
+        food.servingLabel,
+        food.servingGrams,
+        food.kcal,
+        food.protein,
+        food.carbs,
+        food.fat,
+        food.id,
+      );
+      return food.id;
+    }
+    const res = await db.runAsync(
+      `INSERT INTO custom_foods (name, brand, barcode, serving_label, serving_grams, kcal, protein, carbs, fat, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       food.name,
       food.brand,
       food.barcode,
@@ -288,31 +327,17 @@ export async function saveCustomFood(food: Omit<CustomFood, 'id'> & { id?: numbe
       food.protein,
       food.carbs,
       food.fat,
-      food.id,
+      Date.now(),
     );
-    return food.id;
-  }
-  const res = await db.runAsync(
-    `INSERT INTO custom_foods (name, brand, barcode, serving_label, serving_grams, kcal, protein, carbs, fat, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    food.name,
-    food.brand,
-    food.barcode,
-    food.servingLabel,
-    food.servingGrams,
-    food.kcal,
-    food.protein,
-    food.carbs,
-    food.fat,
-    Date.now(),
-  );
-  return res.lastInsertRowId;
+    return res.lastInsertRowId;
+  });
 }
 
-export async function deleteCustomFood(id: number): Promise<void> {
-  const db = await getDb();
-  await db.runAsync('DELETE FROM custom_foods WHERE id = ?', id);
-  await db.runAsync('DELETE FROM favorites WHERE food_key = ?', `custom:${id}`);
+export function deleteCustomFood(id: number): Promise<void> {
+  return runInTransaction(async (tx) => {
+    await tx.runAsync('DELETE FROM custom_foods WHERE id = ?', id);
+    await tx.runAsync('DELETE FROM favorites WHERE food_key = ?', `custom:${id}`);
+  });
 }
 
 /* ---------- recipes ---------- */
@@ -333,7 +358,15 @@ export async function listRecipes(): Promise<Recipe[]> {
     ...r,
     items: items
       .filter((i) => i.recipe_id === r.id)
-      .map((i) => ({ foodKey: i.food_key, name: i.name, grams: i.grams, kcal: i.kcal, protein: i.protein, carbs: i.carbs, fat: i.fat })),
+      .map((i) => ({
+        foodKey: i.food_key,
+        name: i.name,
+        grams: i.grams,
+        kcal: i.kcal,
+        protein: i.protein,
+        carbs: i.carbs,
+        fat: i.fat,
+      })),
   }));
 }
 
@@ -347,14 +380,21 @@ export async function getRecipe(id: number): Promise<Recipe | null> {
   const items = await db.getAllAsync<RecipeItemRow>('SELECT * FROM recipe_items WHERE recipe_id = ? ORDER BY id', id);
   return {
     ...r,
-    items: items.map((i) => ({ foodKey: i.food_key, name: i.name, grams: i.grams, kcal: i.kcal, protein: i.protein, carbs: i.carbs, fat: i.fat })),
+    items: items.map((i) => ({
+      foodKey: i.food_key,
+      name: i.name,
+      grams: i.grams,
+      kcal: i.kcal,
+      protein: i.protein,
+      carbs: i.carbs,
+      fat: i.fat,
+    })),
   };
 }
 
 export async function saveRecipe(recipe: Omit<Recipe, 'id'> & { id?: number }): Promise<number> {
-  const db = await getDb();
   let id = recipe.id ?? 0;
-  await db.withTransactionAsync(async () => {
+  await runInTransaction(async (db) => {
     if (id) {
       await db.runAsync('UPDATE recipes SET name = ?, servings = ? WHERE id = ?', recipe.name, recipe.servings, id);
       await db.runAsync('DELETE FROM recipe_items WHERE recipe_id = ?', id);
@@ -385,10 +425,11 @@ export async function saveRecipe(recipe: Omit<Recipe, 'id'> & { id?: number }): 
   return id;
 }
 
-export async function deleteRecipe(id: number): Promise<void> {
-  const db = await getDb();
-  await db.runAsync('DELETE FROM recipes WHERE id = ?', id);
-  await db.runAsync('DELETE FROM favorites WHERE food_key = ?', `recipe:${id}`);
+export function deleteRecipe(id: number): Promise<void> {
+  return runInTransaction(async (tx) => {
+    await tx.runAsync('DELETE FROM recipes WHERE id = ?', id);
+    await tx.runAsync('DELETE FROM favorites WHERE food_key = ?', `recipe:${id}`);
+  });
 }
 
 /* ---------- water ---------- */
@@ -399,13 +440,14 @@ export async function getWater(date: string): Promise<number> {
   return row?.ml ?? 0;
 }
 
-export async function setWater(date: string, ml: number): Promise<void> {
-  const db = await getDb();
-  await db.runAsync(
-    'INSERT INTO water (date, ml) VALUES (?, ?) ON CONFLICT(date) DO UPDATE SET ml = excluded.ml',
-    date,
-    Math.max(0, ml),
-  );
+export function setWater(date: string, ml: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync(
+      'INSERT INTO water (date, ml) VALUES (?, ?) ON CONFLICT(date) DO UPDATE SET ml = excluded.ml',
+      date,
+      Math.max(0, ml),
+    );
+  });
 }
 
 export async function getWaterRange(from: string, to: string): Promise<{ date: string; ml: number }[]> {
@@ -417,20 +459,22 @@ export async function getWaterRange(from: string, to: string): Promise<{ date: s
 
 export type WeightRow = { date: string; kg: number };
 
-export async function setWeight(date: string, kg: number): Promise<void> {
-  const db = await getDb();
-  await db.runAsync(
-    `INSERT INTO weights (date, kg, created_at) VALUES (?, ?, ?)
+export function setWeight(date: string, kg: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync(
+      `INSERT INTO weights (date, kg, created_at) VALUES (?, ?, ?)
      ON CONFLICT(date) DO UPDATE SET kg = excluded.kg, created_at = excluded.created_at`,
-    date,
-    kg,
-    Date.now(),
-  );
+      date,
+      kg,
+      Date.now(),
+    );
+  });
 }
 
-export async function deleteWeight(date: string): Promise<void> {
-  const db = await getDb();
-  await db.runAsync('DELETE FROM weights WHERE date = ?', date);
+export function deleteWeight(date: string): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM weights WHERE date = ?', date);
+  });
 }
 
 export async function listWeights(from?: string, to?: string): Promise<WeightRow[]> {

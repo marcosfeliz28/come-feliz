@@ -137,18 +137,20 @@ Apple limita el nombre a 30 caracteres y la descripción a 45.
 ## Notas para la revisión (App Store) y acceso a la app (Google)
 
 Antes de enviar, crea en `https://TU-SERVIDOR/admin` un código de **1 mes** con el nombre «Revisión
-Apple» (y otro «Revisión Google») y ponlo donde dice `MF-XXXX-XXXX`.
+Apple» (y otro «Revisión Google») y ponlo donde dice `MF-XXXX-XXXX`. Revisa antes la decisión
+pendiente sobre los códigos de coach en docs/AUDITORIA.md: el texto de abajo cambia según la opción
+que elijas.
 
 ```
 Come Feliz is a calorie and macro tracker. All diary data (food, weight, water, profile) is stored on the device; there are no user accounts.
 
 Premium plans are one-time, non-consumable in-app purchases: Basic, Plus and Coach. "Restore purchases" is on the Plans screen (Settings > See plans).
 
-The Coach plan can also be unlocked with a time-limited code. Marcos Feliz, the fitness coach behind the app, gives these codes to clients of his online personal-training program, a real-time person-to-person service that is paid outside the app (Guideline 3.1.3(d)). The same features are always available for purchase in the app (Guideline 3.1.3(b)). The app does not link to, or mention prices for, any payment method outside the app.
+The Coach plan can also be unlocked with a time-limited code. Marcos Feliz, the fitness coach behind the app, gives these codes to clients of his online personal-training program, a real-time person-to-person service that is paid outside the app. The same plan is always available for purchase in the app. The app does not link to, or mention prices for, any payment method outside the app.
 
 Demo code (Plans screen > "Are you an online coaching client?"): MF-XXXX-XXXX
 
-The AI photo feature (Plus and Coach) sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
+The AI photo feature (Plus and Coach) asks for explicit permission before the first photo is sent. It then sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
 ```
 
 ## Privacidad

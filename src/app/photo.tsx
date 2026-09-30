@@ -1,21 +1,23 @@
 import { Ionicons } from '@expo/vector-icons';
+import { randomUUID } from 'expo-crypto';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Platform, Pressable, Text, View } from 'react-native';
 
 import { LockedCard } from '../components/LockedCard';
 import { Badge, Body, Button, Card, Field, Screen, Segmented, Small, Title } from '../components/ui';
-import { addEntries } from '../db/repo';
+import { addEntries, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { analyzePhoto, ApiError, type AiItem } from '../lib/api';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { getAppUserId } from '../lib/purchases';
-import { coachAccessActive, hasFeature } from '../lib/tiers';
+import { refreshCoachAccess } from '../lib/coach';
+import { hasFeature } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
 import { useApp, useTier } from '../store/app';
@@ -25,11 +27,23 @@ const MAX_SIDE = 1024;
 
 type Row = AiItem & { selected: boolean; gramsText: string };
 
+/** A photo ready to send. The same idempotency key is reused when retrying it. */
+type Pending = { uri: string; base64: string; key: string };
+
 type Phase =
   | { kind: 'idle' }
   | { kind: 'analyzing'; uri: string }
   | { kind: 'results'; uri: string; rows: Row[]; notes?: string; remaining?: number }
-  | { kind: 'error'; uri?: string; message: string };
+  | { kind: 'error'; uri?: string; message: string; retry?: Pending };
+
+/** Bump when the consent text changes so users are asked again. */
+const AI_CONSENT_VERSION = 1;
+
+/** Grams typed by the user, or null when invalid. */
+function typedGrams(row: Row): number | null {
+  const g = parseDecimal(row.gramsText);
+  return Number.isFinite(g) && g > 0 && g <= 5000 ? g : null;
+}
 
 export default function PhotoScreen() {
   const { t } = useTranslation();
@@ -54,13 +68,69 @@ export default function PhotoScreen() {
   const errorMessage = (e: unknown) => {
     if (e instanceof ApiError) {
       if (e.code === 'daily_limit') return t('photo.errors.daily_limit', { limit: e.limit ?? 10 });
-      const known = ['not_entitled', 'network', 'not_configured', 'image_too_large'];
+      const known = [
+        'not_entitled',
+        'network',
+        'not_configured',
+        'image_too_large',
+        'in_progress',
+        'service_busy',
+        'too_many_requests',
+        'entitlement_error',
+      ];
       if (known.includes(e.code)) return t(`photo.errors.${e.code}`);
     }
     return t('photo.errors.generic');
   };
 
+  /** Explicit permission before any photo is sent to our server and Anthropic. */
+  const ensureConsent = async (): Promise<boolean> => {
+    const stored = await kvGet<{ version: number }>('aiConsent');
+    if (stored?.version === AI_CONSENT_VERSION) return true;
+    const accepted =
+      Platform.OS === 'web'
+        ? window.confirm(`${t('photo.consent.title')}\n\n${t('photo.consent.body')}`)
+        : await new Promise<boolean>((resolve) =>
+            Alert.alert(
+              t('photo.consent.title'),
+              t('photo.consent.body'),
+              [
+                { text: t('photo.consent.decline'), style: 'cancel', onPress: () => resolve(false) },
+                { text: t('photo.consent.accept'), onPress: () => resolve(true) },
+              ],
+              { cancelable: true, onDismiss: () => resolve(false) },
+            ),
+          );
+    if (accepted) await kvSet('aiConsent', { version: AI_CONSENT_VERSION, acceptedAt: new Date().toISOString() });
+    return accepted;
+  };
+
+  const send = async (pending: Pending) => {
+    setPhase({ kind: 'analyzing', uri: pending.uri });
+    try {
+      // Send every identity we have: the server falls back to the purchase if the coach code no longer works.
+      const res = await analyzePhoto(pending.base64, locale, pending.key, {
+        coachToken: coach?.token,
+        appUserId: await getAppUserId(),
+      });
+      setPhase({
+        kind: 'results',
+        uri: pending.uri,
+        notes: res.notes,
+        remaining: res.remainingToday,
+        rows: res.items.map((i) => ({ ...i, selected: true, gramsText: String(Math.round(i.grams)) })),
+      });
+    } catch (e) {
+      if (e instanceof ApiError && e.code === 'not_entitled') refreshCoachAccess(true);
+      const retryable =
+        e instanceof ApiError &&
+        ['network', 'in_progress', 'ai_error', 'service_busy', 'entitlement_error'].includes(e.code);
+      setPhase({ kind: 'error', uri: pending.uri, message: errorMessage(e), retry: retryable ? pending : undefined });
+    }
+  };
+
   const pick = async (source: 'camera' | 'library') => {
+    if (!(await ensureConsent())) return;
     let result: ImagePicker.ImagePickerResult;
     if (source === 'camera') {
       const perm = await ImagePicker.requestCameraPermissionsAsync();
@@ -75,6 +145,7 @@ export default function PhotoScreen() {
     if (result.canceled || !result.assets?.[0]) return;
     const asset = result.assets[0];
     setPhase({ kind: 'analyzing', uri: asset.uri });
+    let base64: string;
     try {
       // Shrink to MAX_SIDE on the longest side: faster upload and cheaper analysis.
       let context = ImageManipulator.manipulate(asset.uri);
@@ -84,25 +155,17 @@ export default function PhotoScreen() {
       const image = await context.renderAsync();
       const saved = await image.saveAsync({ compress: 0.7, format: SaveFormat.JPEG, base64: true });
       if (!saved.base64) throw new Error('no base64');
-
-      const identity = coachAccessActive(coach) ? { coachToken: coach?.token } : { appUserId: await getAppUserId() };
-      const res = await analyzePhoto(saved.base64, locale, identity);
-      setPhase({
-        kind: 'results',
-        uri: asset.uri,
-        notes: res.notes,
-        remaining: res.remainingToday,
-        rows: res.items.map((i) => ({ ...i, selected: true, gramsText: String(Math.round(i.grams)) })),
-      });
-    } catch (e) {
-      setPhase({ kind: 'error', uri: asset.uri, message: errorMessage(e) });
+      base64 = saved.base64;
+    } catch {
+      setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic') });
+      return;
     }
+    await send({ uri: asset.uri, base64, key: randomUUID() });
   };
 
-  /** Nutrients scaled to the grams the user typed. */
+  /** Nutrients scaled to the grams the user typed (invalid input blocks saving; see `invalidRows`). */
   const scaled = (row: Row) => {
-    const g = parseDecimal(row.gramsText);
-    const grams = Number.isFinite(g) && g > 0 ? g : row.grams;
+    const grams = typedGrams(row) ?? row.grams;
     const f = row.grams > 0 ? grams / row.grams : 1;
     return { grams, kcal: row.calories * f, protein: row.protein * f, carbs: row.carbs * f, fat: row.fat * f };
   };
@@ -117,7 +180,7 @@ export default function PhotoScreen() {
     const date = params.date ?? todayKey();
     const stamp = Date.now();
     const rows = phase.rows.filter((r) => r.selected);
-    if (rows.length === 0) return;
+    if (rows.length === 0 || rows.some((r) => typedGrams(r) === null)) return;
     setSaving(true);
     try {
       await addEntries(
@@ -147,6 +210,7 @@ export default function PhotoScreen() {
   };
 
   const selectedCount = phase.kind === 'results' ? phase.rows.filter((r) => r.selected).length : 0;
+  const invalidRows = phase.kind === 'results' && phase.rows.some((r) => r.selected && typedGrams(r) === null);
 
   return (
     <Screen>
@@ -161,7 +225,11 @@ export default function PhotoScreen() {
       )}
 
       {'uri' in phase && phase.uri ? (
-        <Image source={{ uri: phase.uri }} style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }} resizeMode="cover" />
+        <Image
+          source={{ uri: phase.uri }}
+          style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}
+          resizeMode="cover"
+        />
       ) : null}
 
       {phase.kind === 'analyzing' && (
@@ -172,8 +240,18 @@ export default function PhotoScreen() {
       )}
 
       {phase.kind === 'error' && (
-        <Card style={{ borderColor: c.danger }}>
-          <Body style={{ color: c.danger }}>{phase.message}</Body>
+        <Card style={{ borderColor: c.danger, gap: spacing.md }}>
+          <Body style={{ color: c.danger }} accessibilityLiveRegion="polite">
+            {phase.message}
+          </Body>
+          {phase.retry && (
+            <Button
+              title={t('common.retry')}
+              icon="refresh"
+              variant="secondary"
+              onPress={() => phase.retry && send(phase.retry)}
+            />
+          )}
         </Card>
       )}
 
@@ -200,7 +278,10 @@ export default function PhotoScreen() {
                         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{row.name}</Text>
                         <Text style={{ color: c.textMuted, fontSize: font.small }}>{row.portion}</Text>
                       </View>
-                      <Badge label={t(`photo.confidence.${row.confidence}`)} color={row.confidence === 'low' ? c.warning : c.success} />
+                      <Badge
+                        label={t(`photo.confidence.${row.confidence}`)}
+                        color={row.confidence === 'low' ? c.warning : c.success}
+                      />
                     </Pressable>
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                       <Field
@@ -208,10 +289,13 @@ export default function PhotoScreen() {
                         onChangeText={(v) => updateRow(i, { gramsText: v })}
                         keyboardType="decimal-pad"
                         suffix="g"
-                        containerStyle={{ width: 120 }}
-                        accessibilityLabel={`${row.name} g`}
+                        containerStyle={{ width: 140 }}
+                        accessibilityLabel={t('photo.gramsOf', { name: row.name })}
+                        error={row.selected && typedGrams(row) === null ? t('common.invalidNumber') : null}
                       />
-                      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', flex: 1, textAlign: 'right' }}>
+                      <Text
+                        style={{ color: c.text, fontSize: font.body, fontWeight: '700', flex: 1, textAlign: 'right' }}
+                      >
                         {formatNumber(s.kcal, locale)} {t('common.kcal')}
                       </Text>
                     </View>
@@ -229,13 +313,17 @@ export default function PhotoScreen() {
 
           {phase.rows.length > 0 && (
             <>
-              <Segmented<MealType> value={meal} onChange={setMeal} options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
+              <Segmented<MealType>
+                value={meal}
+                onChange={setMeal}
+                options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))}
+              />
               <Button
                 title={t('photo.addSelected', { count: selectedCount })}
                 icon="add"
                 onPress={addSelected}
                 loading={saving}
-                disabled={selectedCount === 0}
+                disabled={selectedCount === 0 || invalidRows}
               />
             </>
           )}
@@ -250,7 +338,12 @@ export default function PhotoScreen() {
             variant={phase.kind === 'results' ? 'secondary' : 'primary'}
             onPress={() => pick('camera')}
           />
-          <Button title={t('photo.pickPhoto')} icon="images-outline" variant="secondary" onPress={() => pick('library')} />
+          <Button
+            title={t('photo.pickPhoto')}
+            icon="images-outline"
+            variant="secondary"
+            onPress={() => pick('library')}
+          />
         </View>
       )}
     </Screen>

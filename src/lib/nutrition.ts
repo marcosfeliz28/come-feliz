@@ -11,6 +11,10 @@ export const ACTIVITY_FACTORS: Record<ActivityLevel, number> = {
 /** kcal in 1 kg of body weight change (commonly used approximation). */
 const KCAL_PER_KG = 7700;
 
+/**
+ * Lowest daily target the app will suggest when losing weight. A conservative floor for the
+ * calculation, not a medical threshold: people with specific needs should follow a professional.
+ */
 export const MIN_KCAL = { male: 1500, female: 1200 } as const;
 
 export function ageFromBirthYear(birthYear: number, now: Date = new Date()): number {

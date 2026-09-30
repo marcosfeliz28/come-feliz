@@ -1,5 +1,5 @@
 import { OFF_USER_AGENT } from '../config';
-import type { FoodItem, Locale, Nutrients, Serving } from './types';
+import type { FoodItem, Locale, MacroKey, Nutrients, Serving } from './types';
 
 /**
  * Open Food Facts (free, open database of packaged products).
@@ -40,6 +40,16 @@ const num = (v: unknown): number | undefined => {
   return typeof n === 'number' && Number.isFinite(n) && n >= 0 ? n : undefined;
 };
 
+/** Macros absent from the product data (as opposed to a real 0). */
+export function missingMacros(n: OffNutriments | undefined): MacroKey[] {
+  const fields: [MacroKey, string][] = [
+    ['protein', 'proteins_100g'],
+    ['carbs', 'carbohydrates_100g'],
+    ['fat', 'fat_100g'],
+  ];
+  return fields.filter(([, field]) => num(n?.[field]) === undefined).map(([key]) => key);
+}
+
 export function mapOffNutrients(n: OffNutriments | undefined): Nutrients | null {
   if (!n) return null;
   let kcal = num(n['energy-kcal_100g']);
@@ -77,7 +87,9 @@ export function mapOffProduct(p: OffProduct, locale: Locale, servingLabel: strin
   }
   servings.push({ label: '100 g', grams: 100 });
 
+  const missing = missingMacros(p.nutriments);
   return {
+    ...(missing.length > 0 ? { missing } : {}),
     key: `off:${code}`,
     source: 'off',
     name,

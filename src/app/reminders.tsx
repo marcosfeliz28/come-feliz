@@ -30,6 +30,7 @@ export default function RemindersScreen() {
       dinner: t('reminders.notif.dinner'),
       water: t('reminders.notif.water'),
       body: t('reminders.notif.body'),
+      channel: t('reminders.title'),
     });
   };
 

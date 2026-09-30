@@ -13,6 +13,7 @@ type PurchasesModule = typeof import('react-native-purchases');
 
 let mod: PurchasesModule | null = null;
 let configured = false;
+let initPromise: Promise<boolean> | null = null;
 
 function load(): PurchasesModule | null {
   if (mod) return mod;
@@ -35,9 +36,18 @@ export function tierFromCustomerInfo(info: CustomerInfo): Tier {
   return tierFromEntitlements(Object.keys(info.entitlements.active), REVENUECAT.entitlements);
 }
 
-/** Configures RevenueCat and reports tier changes. Returns false if purchases are unavailable. */
-export async function initPurchases(onTier: (tier: Tier) => void): Promise<boolean> {
-  if (configured) return true;
+/** Configures RevenueCat once and reports tier changes. Resolves false if purchases are unavailable. */
+export function initPurchases(onTier: (tier: Tier) => void): Promise<boolean> {
+  if (!initPromise) initPromise = configure(onTier);
+  return initPromise;
+}
+
+/** Waits for `initPurchases` (started at app launch) to finish. */
+export function whenPurchasesReady(): Promise<boolean> {
+  return initPromise ?? Promise.resolve(false);
+}
+
+async function configure(onTier: (tier: Tier) => void): Promise<boolean> {
   if (!REVENUECAT.apiKey) return false;
   const m = load();
   if (!m) return false;
@@ -66,7 +76,9 @@ export async function getAppUserId(): Promise<string | null> {
 
 export type ProductMap = Partial<Record<PaidTier, PurchasesStoreProduct>>;
 
+/** Loads store products (waits for RevenueCat to be configured). Throws on network/store errors. */
 export async function loadProducts(): Promise<ProductMap> {
+  await whenPurchasesReady();
   if (!configured || !mod) return {};
   const ids = REVENUECAT.products;
   const products = await mod.default.getProducts(

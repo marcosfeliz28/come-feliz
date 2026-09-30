@@ -69,7 +69,7 @@ export default function OnboardingScreen() {
             <Body center muted>
               {t('onboarding.welcomeBody')}
             </Body>
-            <Small>{`by ${BRAND.coachName}`}</Small>
+            <Small>{t('onboarding.byCoach', { coach: BRAND.coachName })}</Small>
           </View>
         )}
 

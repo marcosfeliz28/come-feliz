@@ -1,4 +1,16 @@
-/** Daily photo counters and simple per-IP rate limiting, stored in D1. */
+/**
+ * Counters stored in D1: daily photo quotas (table `usage`) and hourly per-key attempt limits
+ * (table `redeem_attempts`). Every limit is enforced with a single atomic statement that reserves
+ * a slot only if one is free, so concurrent requests can never overshoot a limit.
+ */
+
+const RESERVE_USAGE_SQL = `INSERT INTO usage (usage_key, day, count) VALUES (?1, ?2, 1)
+  ON CONFLICT(usage_key, day) DO UPDATE SET count = count + 1 WHERE count < ?3
+  RETURNING count`;
+
+const RESERVE_ATTEMPT_SQL = `INSERT INTO redeem_attempts (ip, hour, count) VALUES (?1, ?2, 1)
+  ON CONFLICT(ip, hour) DO UPDATE SET count = count + 1 WHERE count < ?3
+  RETURNING count`;
 
 export async function getUsage(db: D1Database, usageKey: string, day: string): Promise<number> {
   const row = await db
@@ -8,30 +20,50 @@ export async function getUsage(db: D1Database, usageKey: string, day: string): P
   return row?.count ?? 0;
 }
 
-/** Increments the counter and returns the new value. */
-export async function incrementUsage(db: D1Database, usageKey: string, day: string): Promise<number> {
-  const row = await db
-    .prepare(
-      `INSERT INTO usage (usage_key, day, count) VALUES (?, ?, 1)
-       ON CONFLICT(usage_key, day) DO UPDATE SET count = count + 1
-       RETURNING count`,
-    )
-    .bind(usageKey, day)
-    .first<{ count: number }>();
-  return row?.count ?? 1;
+/**
+ * Atomically reserves one unit of `usageKey` for `day` if fewer than `limit` are used.
+ * Returns the new count, or null when the limit has been reached.
+ */
+export async function reserveUsage(
+  db: D1Database,
+  usageKey: string,
+  day: string,
+  limit: number,
+): Promise<number | null> {
+  if (!(limit > 0)) return null;
+  const row = await db.prepare(RESERVE_USAGE_SQL).bind(usageKey, day, limit).first<{ count: number }>();
+  return row ? row.count : null;
 }
 
-/** Records one attempt for `key` in the given hour bucket and returns the attempts so far. */
-export async function recordAttempt(db: D1Database, key: string, hour: string): Promise<number> {
-  const row = await db
-    .prepare(
-      `INSERT INTO redeem_attempts (ip, hour, count) VALUES (?, ?, 1)
-       ON CONFLICT(ip, hour) DO UPDATE SET count = count + 1
-       RETURNING count`,
-    )
+/** Gives back one reserved unit (never goes below 0). */
+export async function releaseUsage(db: D1Database, usageKey: string, day: string): Promise<void> {
+  await db
+    .prepare("UPDATE usage SET count = count - 1 WHERE usage_key = ? AND day = ? AND count > 0")
+    .bind(usageKey, day)
+    .run();
+}
+
+/**
+ * Atomically records one attempt for `key` in the hour bucket if fewer than `limit` were made.
+ * Returns the new count, or null when the limit has been reached (the caller must reject).
+ */
+export async function reserveAttempt(
+  db: D1Database,
+  key: string,
+  hour: string,
+  limit: number,
+): Promise<number | null> {
+  if (!(limit > 0)) return null;
+  const row = await db.prepare(RESERVE_ATTEMPT_SQL).bind(key, hour, limit).first<{ count: number }>();
+  return row ? row.count : null;
+}
+
+/** Gives back one attempt (e.g. after a correct admin password). Never goes below 0. */
+export async function releaseAttempt(db: D1Database, key: string, hour: string): Promise<void> {
+  await db
+    .prepare("UPDATE redeem_attempts SET count = count - 1 WHERE ip = ? AND hour = ? AND count > 0")
     .bind(key, hour)
-    .first<{ count: number }>();
-  return row?.count ?? 1;
+    .run();
 }
 
 export async function getAttempts(db: D1Database, key: string, hour: string): Promise<number> {
@@ -42,14 +74,24 @@ export async function getAttempts(db: D1Database, key: string, hour: string): Pr
   return row?.count ?? 0;
 }
 
-/** Deletes stale rows. Called by the daily cron trigger. */
+export const RETENTION = {
+  /** Daily photo counters. */
+  usageDays: 45,
+  /** Hourly attempt counters (redeem, admin login, RevenueCat lookups). */
+  attemptHours: 48,
+  /** AI request records (idempotency + token counts). */
+  aiRequestDays: 2,
+} as const;
+
+/** Deletes stale rows. Called once a day by the cron trigger. */
 export async function cleanup(db: D1Database, now: number = Date.now()): Promise<void> {
-  const dayCutoff = new Date(now - 45 * 24 * 3600 * 1000).toISOString().slice(0, 10);
-  const hourCutoff = new Date(now - 48 * 3600 * 1000).toISOString().slice(0, 13);
-  const cacheCutoff = now - 24 * 3600 * 1000;
+  const day = 24 * 3600 * 1000;
+  const dayCutoff = new Date(now - RETENTION.usageDays * day).toISOString().slice(0, 10);
+  const hourCutoff = new Date(now - RETENTION.attemptHours * 3600 * 1000).toISOString().slice(0, 13);
   await db.batch([
     db.prepare("DELETE FROM usage WHERE day < ?").bind(dayCutoff),
     db.prepare("DELETE FROM redeem_attempts WHERE hour < ?").bind(hourCutoff),
-    db.prepare("DELETE FROM entitlement_cache WHERE checked_at < ?").bind(cacheCutoff),
+    db.prepare("DELETE FROM entitlement_cache WHERE expires_at <= ?").bind(now),
+    db.prepare("DELETE FROM ai_requests WHERE created_at < ?").bind(now - RETENTION.aiRequestDays * day),
   ]);
 }

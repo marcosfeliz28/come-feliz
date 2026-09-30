@@ -63,9 +63,47 @@ export function escapeHtml(value: string): string {
 }
 
 /**
- * Reads and parses a JSON request body. Throws `HttpError(400, "bad_request")` on invalid JSON,
- * or `HttpError(413, tooLargeCode)` when the body exceeds `maxBytes`. With `allowEmpty`, an empty
- * body returns `undefined`.
+ * Reads the request body as bytes, aborting as soon as more than `maxBytes` have arrived
+ * (bytes are counted, not characters). A declared Content-Length above the limit is rejected
+ * before reading anything.
+ */
+export async function readBodyLimited(
+  request: Request,
+  maxBytes: number,
+  tooLargeCode = "payload_too_large",
+): Promise<Uint8Array> {
+  const tooLarge = () => new HttpError(413, tooLargeCode, "El contenido enviado es demasiado grande.");
+  const declared = Number.parseInt(request.headers.get("Content-Length") ?? "", 10);
+  if (Number.isFinite(declared) && declared > maxBytes) throw tooLarge();
+  if (!request.body) return new Uint8Array(0);
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    if (!value) continue;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel().catch(() => undefined);
+      throw tooLarge();
+    }
+    chunks.push(value);
+  }
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) {
+    out.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return out;
+}
+
+/**
+ * Reads and parses a JSON request body (see `readBodyLimited`). Throws `HttpError(400, "bad_request")`
+ * on invalid JSON or UTF-8, or `HttpError(413, tooLargeCode)` when the body exceeds `maxBytes`.
+ * With `allowEmpty`, an empty body returns `undefined`.
  */
 export async function readJsonBody(
   request: Request,
@@ -73,13 +111,12 @@ export async function readJsonBody(
   tooLargeCode = "payload_too_large",
   allowEmpty = false,
 ): Promise<unknown> {
-  const declared = Number.parseInt(request.headers.get("Content-Length") ?? "", 10);
-  if (Number.isFinite(declared) && declared > maxBytes) {
-    throw new HttpError(413, tooLargeCode, "El contenido enviado es demasiado grande.");
-  }
-  const text = await request.text();
-  if (text.length > maxBytes) {
-    throw new HttpError(413, tooLargeCode, "El contenido enviado es demasiado grande.");
+  const bytes = await readBodyLimited(request, maxBytes, tooLargeCode);
+  let text: string;
+  try {
+    text = new TextDecoder("utf-8", { fatal: true, ignoreBOM: false }).decode(bytes);
+  } catch {
+    throw new HttpError(400, "bad_request", "El cuerpo no es texto UTF-8 válido.");
   }
   if (text.trim() === "") {
     if (allowEmpty) return undefined;

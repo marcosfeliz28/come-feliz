@@ -6,7 +6,7 @@ import { isWellFormedCode, normalizeCode } from "../lib/codes";
 import { hourBucket } from "../lib/dates";
 import { clientIp, errorResponse, isRecord, json, readJsonBody } from "../lib/http";
 import { signToken, verifyToken } from "../lib/token";
-import { recordAttempt } from "../lib/usage";
+import { reserveAttempt } from "../lib/usage";
 
 export const MAX_REDEEM_ATTEMPTS_PER_HOUR = 20;
 const MAX_BODY_BYTES = 8 * 1024;
@@ -30,8 +30,8 @@ export async function handleRedeemCode(request: Request, env: Env): Promise<Resp
   }
 
   const now = Date.now();
-  const attempts = await recordAttempt(env.DB, clientIp(request), hourBucket(now));
-  if (attempts > MAX_REDEEM_ATTEMPTS_PER_HOUR) {
+  // Reserve the attempt atomically before looking at the code (brute-force protection).
+  if ((await reserveAttempt(env.DB, clientIp(request), hourBucket(now), MAX_REDEEM_ATTEMPTS_PER_HOUR)) === null) {
     return errorResponse(429, "too_many_attempts", "Demasiados intentos. Espera una hora e inténtalo de nuevo.");
   }
 

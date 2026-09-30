@@ -1,5 +1,5 @@
-import { router, Stack, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Text, View } from 'react-native';
 
@@ -41,16 +41,41 @@ export default function RecipeScreen() {
   }, [editingId]);
 
   const servings = parseDecimal(servingsText);
-  const validServings = Number.isFinite(servings) && servings > 0 && servings <= 100;
+  // Same rule everywhere a recipe is used: at least one serving.
+  const validServings = Number.isFinite(servings) && servings >= 1 && servings <= 100;
   const totals = sumTotals(draft.items);
   const totalGrams = draft.items.reduce((s, i) => s + i.grams, 0);
   const per = validServings ? servings : 1;
   const nameError = submitted && !draft.name.trim() ? t('common.required') : null;
 
+  // Ask before leaving with unsaved changes (back button, swipe, or the header arrow).
+  const navigation = useNavigation();
+  const leaving = useRef(false);
+  useEffect(
+    () =>
+      navigation.addListener('beforeRemove', (e) => {
+        if (leaving.current || !useRecipeDraft.getState().dirty) return;
+        e.preventDefault();
+        Alert.alert(t('recipe.discardTitle'), undefined, [
+          { text: t('common.cancel'), style: 'cancel' },
+          {
+            text: t('recipe.discard'),
+            style: 'destructive',
+            onPress: () => {
+              leaving.current = true;
+              navigation.dispatch(e.data.action);
+            },
+          },
+        ]);
+      }),
+    [navigation, t],
+  );
+
   const save = async () => {
     setSubmitted(true);
     if (!draft.name.trim() || !validServings || draft.items.length === 0) return;
     setSaving(true);
+    leaving.current = true;
     try {
       const id = await saveRecipe({ id: draft.id, name: draft.name.trim(), servings, items: draft.items });
       if (!editingId && params.meal) {
@@ -58,6 +83,9 @@ export default function RecipeScreen() {
       } else {
         router.back();
       }
+    } catch (e) {
+      leaving.current = false;
+      throw e;
     } finally {
       setSaving(false);
     }
@@ -71,6 +99,7 @@ export default function RecipeScreen() {
         text: t('common.delete'),
         style: 'destructive',
         onPress: async () => {
+          leaving.current = true;
           await deleteRecipe(editingId);
           router.back();
         },
@@ -97,7 +126,7 @@ export default function RecipeScreen() {
           onChangeText={(v) => {
             setServingsText(v);
             const n = parseDecimal(v);
-            if (Number.isFinite(n) && n > 0) draft.update({ servings: n });
+            if (Number.isFinite(n) && n >= 1) draft.update({ servings: n });
           }}
           keyboardType="decimal-pad"
           error={validServings ? null : t('common.invalidNumber')}
@@ -112,14 +141,21 @@ export default function RecipeScreen() {
           draft.items.map((item, i) => (
             <View key={`${item.foodKey}-${i}`}>
               {i > 0 && <Divider />}
-              <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.sm, gap: spacing.md }}>
+              <View
+                style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.sm, gap: spacing.md }}
+              >
                 <View style={{ flex: 1 }}>
                   <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={2}>
                     {item.name}
                   </Text>
                   <Small>{`${f(item.grams)} g · ${f(item.kcal)} kcal`}</Small>
                 </View>
-                <IconButton icon="close-circle-outline" label={t('common.delete')} color={c.textMuted} onPress={() => draft.removeItem(i)} />
+                <IconButton
+                  icon="close-circle-outline"
+                  label={t('common.delete')}
+                  color={c.textMuted}
+                  onPress={() => draft.removeItem(i)}
+                />
               </View>
             </View>
           ))
@@ -145,7 +181,13 @@ export default function RecipeScreen() {
         </Card>
       )}
 
-      <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={draft.items.length === 0} />
+      <Button
+        title={t('common.save')}
+        icon="checkmark"
+        onPress={save}
+        loading={saving}
+        disabled={draft.items.length === 0}
+      />
       {editingId ? <Button title={t('common.delete')} variant="ghost" icon="trash-outline" onPress={remove} /> : null}
     </Screen>
   );

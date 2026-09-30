@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 
 import type { ReminderSettings } from '../store/app';
 
-export type ReminderTexts = { breakfast: string; lunch: string; dinner: string; water: string; body: string };
+export type ReminderTexts = { breakfast: string; lunch: string; dinner: string; water: string; body: string; channel: string };
 
 const WATER_HOURS = [10, 12, 14, 16, 18, 20];
 
@@ -24,22 +24,33 @@ export async function ensurePermission(): Promise<boolean> {
   return asked.granted;
 }
 
-async function ensureChannel() {
+async function ensureChannel(name: string) {
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync('reminders', {
-      name: 'Recordatorios',
+      name,
       importance: Notifications.AndroidImportance.DEFAULT,
     });
   }
 }
 
-/** Cancels every scheduled reminder and schedules the enabled ones again. */
-export async function applyReminders(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
+let queue: Promise<void> = Promise.resolve();
+
+/**
+ * Cancels every scheduled reminder and schedules the enabled ones again. Calls are queued, so
+ * quick successive changes can't interleave: the last settings always win.
+ */
+export function applyReminders(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
+  const run = queue.then(() => reschedule(settings, texts));
+  queue = run.catch(() => undefined);
+  return run;
+}
+
+async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
   await Notifications.cancelAllScheduledNotificationsAsync();
   const anyEnabled =
     settings.breakfast.enabled || settings.lunch.enabled || settings.dinner.enabled || settings.water.enabled;
   if (!anyEnabled) return;
-  await ensureChannel();
+  await ensureChannel(texts.channel);
 
   const daily = (title: string, hour: number, minute: number) =>
     Notifications.scheduleNotificationAsync({

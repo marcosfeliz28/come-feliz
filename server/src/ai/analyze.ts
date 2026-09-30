@@ -10,11 +10,46 @@ import { type AnalysisResult, sanitizeAnalysis } from "./sanitize";
 type Effort = "low" | "medium" | "high" | "xhigh" | "max";
 const EFFORTS: readonly Effort[] = ["low", "medium", "high", "xhigh", "max"];
 
-/** Error surfaced to the app as 502 ai_error. `message` is user-facing (Spanish). */
+/** Token usage as reported by the API (null when unknown). */
+export interface AiUsage {
+  inputTokens: number | null;
+  outputTokens: number | null;
+  cacheCreationInputTokens: number | null;
+  cacheReadInputTokens: number | null;
+}
+
+export const NO_USAGE: AiUsage = {
+  inputTokens: null,
+  outputTokens: null,
+  cacheCreationInputTokens: null,
+  cacheReadInputTokens: null,
+};
+
+/** What happened in one Claude call, for telemetry. */
+export interface AiCallInfo {
+  model: string | null;
+  usage: AiUsage;
+  durationMs: number;
+  stopReason: string | null;
+  requestId: string | null;
+}
+
+export interface AiSuccess extends AiCallInfo {
+  result: AnalysisResult;
+}
+
+/**
+ * Error surfaced to the app as 502 ai_error. `message` is user-facing (Spanish).
+ * `refundable` is true only when the API produced no billable output (SDK API/connection errors),
+ * so the caller may give the quota back.
+ */
 export class AiError extends Error {
   constructor(
     message: string,
     readonly detail: string,
+    readonly refundable: boolean,
+    readonly info: AiCallInfo,
+    readonly status: number | null = null,
   ) {
     super(message);
   }
@@ -85,62 +120,131 @@ export function extractText(content: ReadonlyArray<{ type: string; text?: string
     .trim();
 }
 
-/** Extra client options, used by tests to point the SDK at a fake server. */
-export type ClientOverrides = Pick<ConstructorParameters<typeof Anthropic>[0] & {}, "baseURL" | "fetch" | "maxRetries">;
+/** Extra client options, used by tests to point the SDK at a fake transport. */
+export type ClientOverrides = Pick<ConstructorParameters<typeof Anthropic>[0] & {}, "baseURL" | "fetch" | "maxRetries" | "timeout">;
+
+/** Request timeout. No automatic retries: a retry could be billed twice without us knowing. */
+export const CLAUDE_TIMEOUT_MS = 60_000;
+
+/**
+ * TEST ONLY: `ANTHROPIC_BASE_URL` is honored only for loopback hosts, so a misconfigured
+ * production value can never send the API key elsewhere.
+ */
+export function testBaseUrl(value: string | undefined): string | undefined {
+  if (!value?.trim()) return undefined;
+  try {
+    const url = new URL(value.trim());
+    if (["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)) return url.toString().replace(/\/+$/, "");
+  } catch {
+    // ignore
+  }
+  return undefined;
+}
+
+function usageOf(usage: unknown): AiUsage {
+  const u = (typeof usage === "object" && usage !== null ? usage : {}) as Record<string, unknown>;
+  const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
+  return {
+    inputTokens: num(u.input_tokens),
+    outputTokens: num(u.output_tokens),
+    cacheCreationInputTokens: num(u.cache_creation_input_tokens),
+    cacheReadInputTokens: num(u.cache_read_input_tokens),
+  };
+}
 
 export async function analyzePhoto(
   env: Env,
   apiKey: string,
   input: AnalyzeInput,
   overrides: ClientOverrides = {},
-): Promise<AnalysisResult> {
-  const client = new Anthropic({ apiKey, maxRetries: 1, timeout: 120_000, ...overrides });
-  const model = env.CLAUDE_MODEL?.trim() || DEFAULT_MODEL;
+): Promise<AiSuccess> {
+  const baseURL = testBaseUrl(env.ANTHROPIC_BASE_URL);
+  const client = new Anthropic({
+    apiKey,
+    maxRetries: 0,
+    timeout: CLAUDE_TIMEOUT_MS,
+    ...(baseURL ? { baseURL } : {}),
+    ...overrides,
+  });
+  const requestedModel = env.CLAUDE_MODEL?.trim() || DEFAULT_MODEL;
+  const started = Date.now();
+  const failInfo = (): AiCallInfo => ({
+    model: requestedModel,
+    usage: NO_USAGE,
+    durationMs: Date.now() - started,
+    stopReason: null,
+    requestId: null,
+  });
 
   let response;
   try {
-    response = await client.beta.messages.create(buildRequest(model, env.CLAUDE_EFFORT, input));
+    response = await client.beta.messages.create(buildRequest(requestedModel, env.CLAUDE_EFFORT, input));
   } catch (err) {
-    // Most specific first. Never log the API key or the image.
+    // Most specific first. These produced no billable output, so the quota can be refunded —
+    // except a timeout: the request may have reached the API and still be billed.
+    const info = failInfo();
     if (err instanceof Anthropic.RateLimitError) {
-      console.error("Claude rate limited", { status: err.status, requestId: err.requestID });
-      throw new AiError("El servicio de análisis está muy ocupado. Inténtalo de nuevo en un momento.", "rate_limit");
+      throw new AiError(
+        "El servicio de análisis está muy ocupado. Inténtalo de nuevo en un momento.",
+        "rate_limit",
+        true,
+        { ...info, requestId: err.requestID ?? null },
+        err.status,
+      );
     }
     if (err instanceof Anthropic.AuthenticationError) {
-      console.error("Claude authentication failed (check ANTHROPIC_API_KEY)", { requestId: err.requestID });
-      throw new AiError(GENERIC_AI_MESSAGE, "authentication");
+      throw new AiError(GENERIC_AI_MESSAGE, "authentication", true, { ...info, requestId: err.requestID ?? null }, err.status);
     }
     if (err instanceof Anthropic.PermissionDeniedError) {
-      console.error("Claude permission denied", { requestId: err.requestID, message: err.message });
-      throw new AiError(GENERIC_AI_MESSAGE, "permission_denied");
+      throw new AiError(GENERIC_AI_MESSAGE, "permission_denied", true, { ...info, requestId: err.requestID ?? null }, err.status);
     }
     if (err instanceof Anthropic.BadRequestError) {
-      console.error("Claude bad request", { requestId: err.requestID, message: err.message });
-      throw new AiError("No pudimos leer esta foto. Intenta con otra imagen.", "bad_request");
+      throw new AiError(
+        "No pudimos leer esta foto. Intenta con otra imagen.",
+        "bad_request",
+        true,
+        { ...info, requestId: err.requestID ?? null },
+        err.status,
+      );
+    }
+    if (err instanceof Anthropic.APIConnectionTimeoutError) {
+      throw new AiError(GENERIC_AI_MESSAGE, "timeout", false, info);
     }
     if (err instanceof Anthropic.APIConnectionError) {
-      console.error("Claude connection error", { message: err.message });
-      throw new AiError(GENERIC_AI_MESSAGE, "connection");
+      throw new AiError(GENERIC_AI_MESSAGE, "connection", true, info);
     }
     if (err instanceof Anthropic.APIError) {
-      console.error("Claude API error", { status: err.status, requestId: err.requestID, message: err.message });
-      throw new AiError(GENERIC_AI_MESSAGE, `api_error_${err.status ?? "unknown"}`);
+      throw new AiError(
+        GENERIC_AI_MESSAGE,
+        `api_error_${err.status ?? "unknown"}`,
+        true,
+        { ...info, requestId: err.requestID ?? null },
+        err.status ?? null,
+      );
     }
     console.error("Unexpected error calling Claude", err instanceof Error ? err.message : String(err));
-    throw new AiError(GENERIC_AI_MESSAGE, "unexpected");
+    throw new AiError(GENERIC_AI_MESSAGE, "unexpected", false, info);
   }
 
+  const info: AiCallInfo = {
+    model: response.model ?? requestedModel,
+    usage: usageOf(response.usage),
+    durationMs: Date.now() - started,
+    stopReason: response.stop_reason ?? null,
+    requestId: response.id ?? null,
+  };
+
+  // From here on the call was billed: never refundable.
   if (response.stop_reason === "refusal") {
-    console.error("Claude refused", {
-      id: response.id,
-      model: response.model,
-      category: response.stop_details?.category ?? null,
-    });
-    throw new AiError("No pudimos analizar esta foto. Intenta con otra foto de tu plato.", "refusal");
+    throw new AiError(
+      "No pudimos analizar esta foto. Intenta con otra foto de tu plato.",
+      `refusal${response.stop_details?.category ? `:${response.stop_details.category}` : ""}`,
+      false,
+      info,
+    );
   }
   if (response.stop_reason === "max_tokens") {
-    console.error("Claude hit max_tokens", { id: response.id, model: response.model });
-    throw new AiError(GENERIC_AI_MESSAGE, "max_tokens");
+    throw new AiError(GENERIC_AI_MESSAGE, "max_tokens", false, info);
   }
 
   const text = extractText(response.content);
@@ -148,13 +252,11 @@ export async function analyzePhoto(
   try {
     parsed = JSON.parse(text);
   } catch {
-    console.error("Claude returned non-JSON output", { id: response.id, stop: response.stop_reason, length: text.length });
-    throw new AiError(GENERIC_AI_MESSAGE, "invalid_json");
+    throw new AiError(GENERIC_AI_MESSAGE, "invalid_json", false, info);
   }
   const result = sanitizeAnalysis(parsed);
   if (!result) {
-    console.error("Claude output did not match the schema", { id: response.id });
-    throw new AiError(GENERIC_AI_MESSAGE, "invalid_shape");
+    throw new AiError(GENERIC_AI_MESSAGE, "invalid_shape", false, info);
   }
-  return result;
+  return { ...info, result };
 }

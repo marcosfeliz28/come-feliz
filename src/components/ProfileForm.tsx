@@ -6,6 +6,7 @@ import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
 import type { ActivityLevel, GoalType, Profile, Sex, UnitSystem } from '../lib/types';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
+import { MIN_AGE } from '../lib/validate';
 import { spacing } from '../theme';
 import { Field, OptionCard, Segmented, Small, type IconName } from './ui';
 
@@ -69,7 +70,7 @@ export function useProfileForm(initial?: Profile | null) {
   const weightKg = inputWeightToKg(parseDecimal(values.weight), values.units);
 
   const errors = {
-    birthYear: Number.isInteger(birthYear) && birthYear >= year - 100 && birthYear <= year - 13 ? null : 'birthYear',
+    birthYear: Number.isInteger(birthYear) && birthYear >= year - 100 && birthYear <= year - MIN_AGE ? null : 'birthYear',
     height: Number.isFinite(heightCm) && heightCm >= 100 && heightCm <= 250 ? null : 'height',
     weight: Number.isFinite(weightKg) && weightKg >= 30 && weightKg <= 300 ? null : 'weight',
   };
@@ -145,7 +146,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
         onChangeText={(v) => set('birthYear', v.replace(/\D/g, '').slice(0, 4))}
         keyboardType="number-pad"
         placeholder="1990"
-        error={err(errors.birthYear)}
+        error={showErrors && errors.birthYear ? t('profile.ageError', { age: MIN_AGE }) : null}
       />
       <View style={{ gap: spacing.xs }}>
         <Small>{t('profile.units')}</Small>

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,6 +15,7 @@ import { getEntriesForDate, getWater, latestWeight, setWater, type WeightRow } f
 import { currentLocale } from '../../i18n';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
 import { formatDateLong, formatNumber } from '../../lib/format';
+import { useForeground } from '../../lib/foreground';
 import { sumTotals } from '../../lib/nutrition';
 import { hasFeature } from '../../lib/tiers';
 import { suggestedMeal } from '../../lib/meals';
@@ -48,13 +49,29 @@ export default function TodayScreen() {
     setWeight(lw);
   }, [date]);
 
+  // True while the user is looking at "today": after midnight the screen moves to the new day.
+  // A past day chosen on purpose is kept.
+  const followToday = useRef(true);
+  const goTo = (key: string) => {
+    followToday.current = key === todayKey();
+    setDate(key);
+  };
+  const syncDay = useCallback(() => {
+    const now = todayKey();
+    setDate((d) => (followToday.current || d > now ? now : d));
+  }, []);
+
   useFocusEffect(
     useCallback(() => {
-      // Jump back to today when the day changed while the app was in the background.
-      setDate((d) => (d > todayKey() ? todayKey() : d));
+      syncDay();
       reload();
-    }, [reload]),
+    }, [reload, syncDay]),
   );
+
+  useForeground(() => {
+    syncDay();
+    reload();
+  });
 
   const totals = sumTotals(entries);
   const goalKcal = goals?.kcal ?? 2000;
@@ -79,7 +96,7 @@ export default function TodayScreen() {
     <Screen contentStyle={{ paddingTop: insets.top + spacing.sm }}>
       {/* Date navigation */}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <IconButton icon="chevron-back" label={t('diary.prevDay')} onPress={() => setDate(addDays(date, -1))} />
+        <IconButton icon="chevron-back" label={t('diary.prevDay')} onPress={() => goTo(addDays(date, -1))} />
         <View style={{ alignItems: 'center' }}>
           <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{dayLabel}</Text>
           {age <= 1 && <Text style={{ color: c.textMuted, fontSize: font.small }}>{formatDateLong(date, locale)}</Text>}
@@ -88,7 +105,7 @@ export default function TodayScreen() {
           icon="chevron-forward"
           label={t('diary.nextDay')}
           color={date >= today ? c.border : undefined}
-          onPress={() => date < today && setDate(addDays(date, 1))}
+          onPress={() => date < today && goTo(addDays(date, 1))}
         />
       </View>
 

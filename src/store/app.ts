@@ -1,11 +1,12 @@
 import { randomUUID } from 'expo-crypto';
 import { create } from 'zustand';
 
-import { kvGet, kvSet } from '../db/repo';
+import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { calculateGoals } from '../lib/nutrition';
 import { resolveTier, type CoachAccess } from '../lib/tiers';
 import type { Goals, Profile, Tier } from '../lib/types';
+import { sanitizeCoach, sanitizeGoals, sanitizeLanguage, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../lib/validate';
 
 export type ReminderTime = { enabled: boolean; hour: number; minute: number };
 
@@ -44,6 +45,9 @@ type AppState = {
   setPurchasedTier: (tier: Tier) => Promise<void>;
   setCoach: (coach: CoachAccess | null) => Promise<void>;
   touchData: () => void;
+  /** Time used to decide whether a coach code is still active. */
+  clock: number;
+  tick: () => void;
 };
 
 export const useApp = create<AppState>((set, get) => ({
@@ -56,32 +60,36 @@ export const useApp = create<AppState>((set, get) => ({
   coach: null,
   deviceId: '',
   dataVersion: 0,
+  clock: Date.now(),
 
   load: async () => {
-    const [profile, goals, language, reminders, purchasedTier, coach, storedDeviceId] = await Promise.all([
-      kvGet<Profile>('profile'),
-      kvGet<Goals>('goals'),
-      kvGet<LanguageSetting>('language'),
-      kvGet<ReminderSettings>('reminders'),
-      kvGet<Tier>('purchasedTier'),
-      kvGet<CoachAccess>('coachAccess'),
-      kvGet<string>('deviceId'),
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoach, storedDeviceId] = await Promise.all([
+      kvGet<unknown>('profile'),
+      kvGet<unknown>('goals'),
+      kvGet<unknown>('language'),
+      kvGet<unknown>('reminders'),
+      kvGet<unknown>('purchasedTier'),
+      kvGet<unknown>('coachAccess'),
+      kvGet<unknown>('deviceId'),
     ]);
-    let deviceId = storedDeviceId;
+    // Stored values are checked at runtime: anything invalid falls back to a safe default.
+    const profile = sanitizeProfile(rawProfile);
+    const goals = sanitizeGoals(rawGoals);
+    let deviceId = typeof storedDeviceId === 'string' && storedDeviceId.length >= 8 ? storedDeviceId : '';
     if (!deviceId) {
       deviceId = randomUUID();
       await kvSet('deviceId', deviceId);
     }
-    const lang = language ?? 'system';
+    const lang = sanitizeLanguage(rawLanguage);
     applyLanguage(lang);
     set({
       ready: true,
       profile,
       goals: goals ?? (profile ? calculateGoals(profile) : null),
       language: lang,
-      reminders: { ...DEFAULT_REMINDERS, ...reminders },
-      purchasedTier: purchasedTier ?? 'free',
-      coach,
+      reminders: sanitizeReminders(rawReminders, DEFAULT_REMINDERS),
+      purchasedTier: sanitizeTier(rawTier),
+      coach: sanitizeCoach(rawCoach),
       deviceId,
     });
   },
@@ -90,7 +98,7 @@ export const useApp = create<AppState>((set, get) => ({
     const current = get().goals;
     // Keep hand-edited goals; otherwise recalculate from the new profile.
     const goals = current?.custom ? current : calculateGoals(profile);
-    await Promise.all([kvSet('profile', profile), kvSet('goals', goals)]);
+    await kvSetMany({ profile, goals });
     set({ profile, goals });
   },
 
@@ -122,11 +130,17 @@ export const useApp = create<AppState>((set, get) => ({
   },
 
   touchData: () => set((s) => ({ dataVersion: s.dataVersion + 1 })),
+
+  tick: () => set({ clock: Date.now() }),
 }));
 
-/** The user's effective plan (purchases + coach code). */
+/**
+ * The user's effective plan (purchases + coach code). Re-evaluated whenever `clock` ticks
+ * (on returning to the app and when a coach code expires), not only on data changes.
+ */
 export function useTier(): Tier {
   const purchasedTier = useApp((s) => s.purchasedTier);
   const coach = useApp((s) => s.coach);
-  return resolveTier(purchasedTier, coach);
+  const clock = useApp((s) => s.clock);
+  return resolveTier(purchasedTier, coach, new Date(clock));
 }

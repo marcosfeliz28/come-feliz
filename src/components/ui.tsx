@@ -59,10 +59,25 @@ export function Title({ children, style }: { children: ReactNode; style?: StyleP
   return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '700' }, style]}>{children}</Text>;
 }
 
-export function Body({ children, muted, style, center }: { children: ReactNode; muted?: boolean; center?: boolean; style?: StyleProp<TextStyle> }) {
+export function Body({
+  children,
+  muted,
+  style,
+  center,
+  accessibilityLiveRegion,
+}: {
+  children: ReactNode;
+  muted?: boolean;
+  center?: boolean;
+  style?: StyleProp<TextStyle>;
+  accessibilityLiveRegion?: 'none' | 'polite' | 'assertive';
+}) {
   const c = useColors();
   return (
-    <Text style={[{ color: muted ? c.textMuted : c.text, fontSize: font.body, lineHeight: 22 }, center && { textAlign: 'center' }, style]}>
+    <Text
+      accessibilityLiveRegion={accessibilityLiveRegion}
+      style={[{ color: muted ? c.textMuted : c.text, fontSize: font.body, lineHeight: 22 }, center && { textAlign: 'center' }, style]}
+    >
       {children}
     </Text>
   );
@@ -175,12 +190,18 @@ export function Field({ label, error, suffix, containerStyle, style, ...input }:
       >
         <TextInput
           placeholderTextColor={c.textMuted}
+          accessibilityLabel={input.accessibilityLabel ?? label}
+          accessibilityHint={error ?? input.accessibilityHint}
           style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, style]}
           {...input}
         />
         {suffix && <Text style={{ color: c.textMuted, fontSize: font.body, marginLeft: spacing.sm }}>{suffix}</Text>}
       </View>
-      {error ? <Text style={{ color: c.danger, fontSize: font.small }}>{error}</Text> : null}
+      {error ? (
+        <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small }}>
+          {error}
+        </Text>
+      ) : null}
     </View>
   );
 }

@@ -68,11 +68,18 @@ export function initAds(): Promise<boolean> {
   return initializing;
 }
 
-/** Opens Google's consent form so the user can change their ad privacy choices. */
+/** Opens Google's consent form so the user can change their ad privacy choices, then applies them. */
 export async function showAdPrivacyOptions(): Promise<void> {
   const m = loadAdsModule();
   if (!m) return;
-  await m.AdsConsent.showPrivacyOptionsForm();
+  const info = await m.AdsConsent.showPrivacyOptionsForm();
+  if (!info.canRequestAds && ready) {
+    // Consent withdrawn: stop showing ads until it's given again.
+    ready = false;
+    listeners.forEach((l) => l(false));
+  } else if (info.canRequestAds && !ready) {
+    await initAds();
+  }
 }
 
 export async function adPrivacyOptionsRequired(): Promise<boolean> {
