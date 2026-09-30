@@ -17,6 +17,9 @@ vinculado»; tampoco «se procesa para dar la función».
 | Diario, recetas, alimentos propios, agua, peso, perfil (incluido el nombre opcional), metas, ajustes, borradores de recetas | SQLite local | Hasta que la persona los borre o desinstale | Desinstalar o borrar datos de la app. Los respaldos que exporta la persona quedan donde ella los guarde (archivo, iCloud Drive, Google Drive…): no los controlamos |
 | Clave privada del dispositivo (Ed25519) | SecureStore / Keychain / Keystore, solo este dispositivo, fuera de las copias de seguridad | Mientras exista la app (en iPhone puede sobrevivir a una reinstalación) | Desinstalar; en iPhone, además, al borrar el llavero |
 | Consentimiento de IA (versión y proveedor), estado de la cuenta vinculada, plan comprado en caché | SQLite local, fuera de los respaldos | Idem | Idem |
+| Racha de registro (se calcula del diario, no se guarda), último hito celebrado y preferencia de confeti | SQLite local (viajan en los respaldos) | Idem | Idem |
+| Texto de «Registrar por voz» (dictado con el teclado o escrito) | Solo en memoria mientras la pantalla está abierta; se interpreta en el teléfono, sin red ni IA | Hasta cerrar la pantalla. Solo se guardan los alimentos que la persona confirma | Automático |
+| Imagen de la tarjeta para compartir | Archivo temporal, creado solo al tocar «Compartir» | Se libera al cerrar la hoja de compartir (y el sistema borra los temporales) | Automático. Lo que la persona publique queda en la red que elija |
 
 ## 2. Nuestro servidor (Cloudflare Workers + D1)
 
@@ -50,6 +53,8 @@ créditos ni identificadores de Apple o Google.
 | Google AdMob (solo plan gratis) | ID de publicidad si hay permiso (ATT en iPhone), datos del dispositivo, interacción con anuncios, diagnóstico | Publicidad y medición | Según la guía de AdMob | **Sí, solo si se acepta ATT**; sin ATT se piden anuncios no personalizados | Según Google |
 | Open Food Facts | Texto buscado o código de barras, y la IP | Buscar productos | No (sin IDs) | No | Según Open Food Facts |
 | WhatsApp (Marcos Feliz) | El resumen que la persona decide enviar, desde su propia cuenta | Seguimiento de coaching | Sí (es su WhatsApp) | No | Según el chat |
+| Apple / Google (dictado del teclado) | La voz, si la persona usa el micrófono **de su teclado**; la procesa el sistema según sus ajustes | Convertir voz en texto | — (servicio del sistema; la app no recibe audio ni pide permiso de micrófono) | No | Según Apple o Google |
+| Redes o apps que elija la persona (Instagram, WhatsApp…) | La tarjeta que ella decide compartir: frase, y cifras o racha solo si las activa; nunca nombre, peso ni perfil | Publicar | Según la red | No (no la enviamos nosotros) | Según la red |
 
 ## 4. Consentimientos (separados entre sí)
 
@@ -59,6 +64,9 @@ créditos ni identificadores de Apple o Google.
 - **Anuncios:** formulario de Google (UMP) donde la ley lo exige; en iPhone, permiso de rastreo (ATT).
   Sin ATT, anuncios no personalizados. Cambiar la elección recarga el banner (`src/lib/ads.ts`).
 - **Compras:** las gestionan Apple y Google.
+- **Voz y tarjeta para compartir:** no necesitan permisos. La voz entra por el dictado del teclado
+  (la app no usa el micrófono) y la tarjeta sale solo por la hoja de compartir del sistema, cuando
+  la persona toca «Compartir».
 
 ## 5. Pendiente de verificar
 

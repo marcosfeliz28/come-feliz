@@ -134,7 +134,10 @@ export default function AddScreen() {
     { icon: 'barcode-outline', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal, date, mode: recipeMode ? 'recipe' : 'log' } }) },
     ...(recipeMode
       ? []
-      : [{ icon: 'camera' as IconName, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) }]),
+      : [
+          { icon: 'mic' as IconName, label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal, date } }) },
+          { icon: 'camera' as IconName, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) },
+        ]),
     { icon: 'create-outline', label: t('add.create'), onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }) },
     ...(recipeMode
       ? []

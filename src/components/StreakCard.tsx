@@ -1,0 +1,65 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
+import { Text, View } from 'react-native';
+
+import { milestoneMessageKey, type Streak } from '../lib/streak';
+import { font, radius, spacing, useColors } from '../theme';
+import { IconButton } from './ui';
+
+/** One line under the date: the current logging streak, in encouraging words (never guilt). */
+export function StreakLine({ streak }: { streak: Streak }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const active = streak.days > 0;
+  const text = !active
+    ? t('streak.start')
+    : streak.loggedToday
+      ? t('streak.days', { count: streak.days })
+      : t('streak.keepGoing', { count: streak.days });
+  return (
+    <View
+      accessible
+      accessibilityLabel={text}
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        alignSelf: 'center',
+        gap: 6,
+        paddingHorizontal: spacing.md,
+        paddingVertical: 6,
+        borderRadius: radius.pill,
+        backgroundColor: active ? c.primarySoft : c.surfaceAlt,
+      }}
+    >
+      <Ionicons name={active ? 'flame' : 'flame-outline'} size={16} color={active ? c.primary : c.textMuted} />
+      <Text style={{ color: active ? c.text : c.textMuted, fontSize: font.small, fontWeight: '600' }}>{text}</Text>
+    </View>
+  );
+}
+
+/** Message for a streak milestone. Stays until closed; confetti (if any) is drawn separately. */
+export function MilestoneCard({ days, onClose }: { days: number; onClose: () => void }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.md,
+        padding: spacing.lg,
+        borderRadius: radius.lg,
+        backgroundColor: c.primarySoft,
+        borderWidth: 1,
+        borderColor: c.primary,
+      }}
+    >
+      <Ionicons name="flame" size={32} color={c.primary} />
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{t(milestoneMessageKey(days), { count: days })}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('streak.howItWorks')}</Text>
+      </View>
+      <IconButton icon="close" label={t('common.close')} color={c.textMuted} onPress={onClose} />
+    </View>
+  );
+}

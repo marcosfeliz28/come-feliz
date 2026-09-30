@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Text, View } from 'react-native';
 
 import { AccountCard } from '../../components/AccountCard';
-import { Card, Divider, ListRow, Screen, Segmented, SectionTitle, Small } from '../../components/ui';
+import { Card, Divider, ListRow, Screen, Segmented, SectionTitle, Small, SwitchRow } from '../../components/ui';
 import { BRAND, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
@@ -27,6 +27,8 @@ export default function SettingsScreen() {
   const goals = useApp((s) => s.goals);
   const language = useApp((s) => s.language);
   const setLanguage = useApp((s) => s.setLanguage);
+  const celebrations = useApp((s) => s.celebrations);
+  const setCelebrations = useApp((s) => s.setCelebrations);
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
   const [hasUndo, setHasUndo] = useState(false);
 
@@ -188,6 +190,14 @@ export default function SettingsScreen() {
           title={t('settings.reminders')}
           chevron
           onPress={() => router.push('/reminders')}
+        />
+        <Divider />
+        <SwitchRow
+          icon="sparkles-outline"
+          title={t('settings.celebrations')}
+          subtitle={t('settings.celebrationsHint')}
+          value={celebrations}
+          onValueChange={setCelebrations}
         />
       </Card>
 

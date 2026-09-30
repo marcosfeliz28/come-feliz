@@ -37,6 +37,8 @@ jest.mock('../../db', () => {
   return {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     SCHEMA_VERSION: require('../../db/schema').SCHEMA_VERSION,
+    getDb: async () => asTx(mockState.db!),
+    withWriteLock: <T,>(task: () => Promise<T>) => task(),
     runInTransaction: async (task: (tx: ReturnType<typeof asTx>) => Promise<void>) => {
       const db = mockState.db!;
       db.exec('BEGIN IMMEDIATE');
@@ -53,8 +55,10 @@ jest.mock('../../db', () => {
 
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { MIGRATIONS } from '../../db/schema';
+import { listLoggedDays } from '../../db/repo';
 import { createBackup, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../backup';
 import { calculateGoals } from '../nutrition';
+import { computeStreak } from '../streak';
 import type { Profile } from '../types';
 import { calculatedGoalsProblem } from '../validate';
 
@@ -233,6 +237,36 @@ describe('backup and restore on real SQLite', () => {
     expect(inspection).toMatchObject({ ok: true, ignored: { food_cache: 1 } });
     await restoreBackup(file);
     expect(snapshot(db).food_cache).toEqual([{ food_key: 'off:7461234567890', data: '{"cached":true}', updated_at: 1 }]);
+  });
+});
+
+describe('logging streak on real SQLite', () => {
+  it('follows the diary: deleted entries, future dates and restored backups', async () => {
+    const db = open('streak.db');
+    mockState.db = db;
+    const add = (id: number, date: string) =>
+      db
+        .prepare(
+          `INSERT INTO entries (id, date, meal, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, created_at)
+           VALUES (?, ?, 'lunch', 'local:do-mangu', 'Mangú', NULL, 230, '1 taza', 1, 356.5, 2.3, 62.1, 12, 1)`,
+        )
+        .run(id, date);
+    // Two entries on the 30th count once; water alone doesn't make a day count.
+    [['2026-09-27', 1], ['2026-09-28', 2], ['2026-09-29', 3], ['2026-09-30', 4], ['2026-09-30', 5], ['2026-10-02', 6]].forEach(
+      ([date, id]) => add(id as number, date as string),
+    );
+    db.prepare('INSERT INTO water (date, ml) VALUES (?, ?)').run('2026-09-26', 500);
+    const streakOn = async (today: string) => computeStreak(await listLoggedDays(today), today);
+
+    expect(await listLoggedDays('2026-09-30')).toEqual(['2026-09-30', '2026-09-29', '2026-09-28', '2026-09-27']);
+    expect(await streakOn('2026-09-30')).toEqual({ days: 4, start: '2026-09-27', loggedToday: true });
+
+    const backup = await exportJson();
+    db.prepare('DELETE FROM entries WHERE date = ?').run('2026-09-28');
+    expect((await streakOn('2026-09-30')).days).toBe(2);
+
+    await restoreBackup(backup);
+    expect((await streakOn('2026-09-30')).days).toBe(4);
   });
 });
 

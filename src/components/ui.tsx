@@ -6,6 +6,7 @@ import {
   Pressable,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
@@ -329,6 +330,36 @@ export function ListRow({
       {right}
       {chevron && <Ionicons name="chevron-forward" size={18} color={c.textMuted} />}
     </Pressable>
+  );
+}
+
+/**
+ * A setting with an on/off switch. A plain row (not a button) so the switch stays its own control,
+ * named by `title`, for screen readers.
+ */
+export function SwitchRow({
+  title,
+  subtitle,
+  value,
+  onValueChange,
+  icon,
+}: {
+  title: string;
+  subtitle?: string;
+  value: boolean;
+  onValueChange: (value: boolean) => void;
+  icon?: IconName;
+}) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}>
+      {icon && <Ionicons name={icon} size={22} color={c.primary} />}
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={{ color: c.text, fontSize: font.body }}>{title}</Text>
+        {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text> : null}
+      </View>
+      <Switch value={value} onValueChange={onValueChange} trackColor={{ true: c.primary, false: c.border }} accessibilityLabel={title} accessibilityHint={subtitle} />
+    </View>
   );
 }
 

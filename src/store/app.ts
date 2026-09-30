@@ -37,6 +37,8 @@ type AppState = {
   credits: { granted: number; used: number; remaining: number } | null;
   /** Increments whenever diary data changes so screens can reload. */
   dataVersion: number;
+  /** Confetti when a logging streak reaches a milestone (the message is shown either way). */
+  celebrations: boolean;
 
   load: () => Promise<void>;
   saveProfile: (profile: Profile) => Promise<void>;
@@ -45,6 +47,7 @@ type AppState = {
   setReminders: (reminders: ReminderSettings) => Promise<void>;
   setPurchaseState: (state: { tier: Tier; coachUntil: string | null }) => Promise<void>;
   setCredits: (credits: AppState['credits']) => void;
+  setCelebrations: (on: boolean) => Promise<void>;
   touchData: () => void;
   /** Time used to decide whether Coach months are still active. */
   clock: number;
@@ -61,16 +64,18 @@ export const useApp = create<AppState>((set, get) => ({
   coachUntil: null,
   credits: null,
   dataVersion: 0,
+  celebrations: true,
   clock: Date.now(),
 
   load: async () => {
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
       kvGet<unknown>('reminders'),
       kvGet<unknown>('purchasedTier'),
       kvGet<unknown>('coachUntil'),
+      kvGet<unknown>('celebrations'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -85,6 +90,7 @@ export const useApp = create<AppState>((set, get) => ({
       reminders: sanitizeReminders(rawReminders, DEFAULT_REMINDERS),
       purchasedTier: sanitizeTier(rawTier),
       coachUntil: sanitizeDateTime(rawCoachUntil),
+      celebrations: rawCelebrations !== false,
     });
   },
 
@@ -120,6 +126,11 @@ export const useApp = create<AppState>((set, get) => ({
   },
 
   setCredits: (credits) => set({ credits }),
+
+  setCelebrations: async (on) => {
+    await kvSet('celebrations', on);
+    set({ celebrations: on });
+  },
 
   touchData: () => set((s) => ({ dataVersion: s.dataVersion + 1 })),
 

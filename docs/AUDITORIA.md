@@ -108,6 +108,7 @@ falta) · **Mitigado** (el riesgo sigue, pero acotado) · **Descartado** (con ev
 | V5 | Yuca, aguacate y porciones domésticas | Nutricionista (ver C4). |
 | V6 | Canje de códigos oficiales | En iPhone, probar la hoja de Apple y comprobar que llega el mes de Coach. En Android, canjear en Google Play, volver a la app y comprobar que se confirma antes de 3 días. |
 | V7 | ¿Los paquetes de fotos y los meses de Coach vuelven al reinstalar? | Los planes (no consumibles) sí vuelven con «Restaurar compras». Los consumibles pueden no volver, sobre todo en Android. Si un cliente pierde fotos o días, se le compensa con un código oficial del mismo producto. |
+| V8 | Fase 5 en teléfonos | Dictado del teclado con acento dominicano y con ruido; barra de porciones; fluidez del confeti, del escaneo y del agua; «Reducir movimiento»; VoiceOver y TalkBack en Voz, Compartir y Ajustes; compartir la tarjeta en Instagram Stories y WhatsApp. |
 
 ## Costo de la IA con créditos
 
@@ -157,6 +158,7 @@ platos dominicanos) o subir el precio del paquete.
 1. **Precio final del paquete** tras medir el costo por foto.
 2. **Precio de `comefeliz_coach_1m`** en las tiendas (tus clientes no lo pagan) y si mostrarlo a la
    venta, si la revisión lo pide.
+3. **Respaldo automático en la nube:** si se hace y en qué plan (diseño en la sección de la fase 5).
 
 ## Directivas de arquitectura: fases 0 y 1
 
@@ -227,16 +229,57 @@ septiembre. N5, N6 y N7 no se pueden evaluar todavía: están en el informe
 | Regresión de la fase 3 | El banner de anuncios fallaba en la versión web (`adsState is not a function`): `ads.web.ts` no tenía las funciones nuevas | **Corregido** | `src/lib/ads.web.ts` | La versión web exporta las mismas funciones que la nativa; una prueba compara ambas. | `ads.test.ts` (falla con la versión anterior, pasa con la nueva); recorrido web sin errores |
 | C4 | Sin fuentes por alimento | **A VERIFICAR** (sin cambios) | `src/data/foods-latam.ts` | Los valores no se tocan sin evidencia por registro; necesita revisión profesional. | — |
 
+## Documento maestro: fase 5 (negocio y experiencia)
+
+Catálogo según la decisión 1 del dueño: **no** se crean los paquetes de 50/150 ni la suscripción PRO,
+así que no hay IDs nuevos ni migración de catálogo; las compras actuales no cambian.
+
+| ID | Estado antes | Estado final | Dónde | Cambio | Prueba |
+|---|---|---|---|---|---|
+| Catálogo futuro (50, 150, PRO) | Propuesto | **No se implementa** (decisión del dueño) | `CLAUDE.md` | Se mantienen Básico, Plus, Coach, el paquete de 100 fotos y los meses de Coach. | — |
+| Voz «Sabor Latino» | No existía | **Hecho** (dictado real en teléfono **A VERIFICAR**) | `src/lib/voice.ts` (nuevo), `src/app/voice.tsx` (nuevo), botón «Voz» en Hoy y en Añadir | Dictado con el micrófono **del teclado del sistema** (la app no graba audio ni pide permiso de micrófono) → interpretación **en el teléfono** contra la base latina y los alimentos y recetas propios (sin IA, sin red, **sin gastar fotos**) → tarjetas editables → se guarda solo al confirmar. Entiende cantidades («una taza y media», «medio plato», «150 gramos», «8 onzas», «tres tostones» = 3 unidades), la comida del día («desayuné», «en la cena»), «los tres golpes» y frases en inglés. Muestra la incertidumbre: porción supuesta, coincidencia dudosa («Revisa»), alternativas y búsqueda en la tarjeta. «Mofongo con chicharrón» → «Contamos chicharrón como parte de Mofongo», con «Añadir chicharrón aparte». Lo que no reconoce se muestra y no se guarda. | `voice.test.ts` (12 casos; unos 21 ms por frase, muy por debajo del objetivo de 2 s); recorrido web con el ejemplo del documento |
+| Escaneo animado y edición táctil | Indicador de carga y campo de gramos | **Hecho** (dispositivo **A VERIFICAR**) | `src/components/ScanOverlay.tsx`, `src/components/PortionControl.tsx` (nuevos), `src/app/photo.tsx` | Línea neón y pulso de radar sobre la foto, **sin porcentaje** (el servidor no informa progreso). Estados en palabras: «Preparando la foto…», «Analizando tu plato…» y, a los 20 s, «puede tomar hasta un minuto; si falla, podrás reintentar sin pagar dos veces la misma foto» (la llave de idempotencia ya existente). Con «Reducir movimiento» solo el marco fijo; la animación está oculta a lectores de pantalla. Cada alimento: barra deslizante (5 g a 3 veces la estimación) y campo numérico accesible. | `phase5-ui.test.ts`; capturas con y sin movimiento reducido (con una compilación de prueba descartada) |
+| Rachas y confeti | No existía | **Hecho** | `src/lib/streak.ts`, `src/components/StreakCard.tsx`, `src/components/Confetti.tsx` (nuevos), `src/app/(tabs)/index.tsx`, `src/app/(tabs)/settings.tsx`, `src/db/repo.ts` (`listLoggedDays`) | **Criterio:** días locales seguidos con al menos un alimento anotado. No cuenta calorías ni metas: no premia comer más ni menos. Si hoy aún no hay nada, la racha que llegó a ayer se mantiene. Se calcula del diario cada vez (idempotente), así que ediciones retroactivas, borrados y respaldos restaurados se reflejan solos. Hitos 3, 7, 14, 30, 60, 100, 180 y 365, celebrados **una vez** por racha (marca en kv, escrita antes de mostrarse). Mensajes cálidos y sin culpa («¡Tres días seguidos anotando! Vas nítido.»); sin racha: «Anota una comida y empieza tu racha». Confeti opcional (Ajustes), oculto a lectores de pantalla y sin anuncios; con «Reducir movimiento» solo el mensaje. La directiva pedía confeti al cumplir la meta calórica; se siguió el documento maestro, que prohíbe premiar el exceso o la restricción. | `streak.test.ts` (horario de verano, fechas futuras, retroactivo, fusiones de rachas); `backup.sqlite.test.ts` (SQLite real: borrado y restauración); recorrido web (se celebra una vez y no se repite al recargar) |
+| Anillos y agua (directiva) | Anillo fijo y vasos | **Hecho** | `src/components/charts.tsx` (`MultiRing`), `src/components/diary.tsx`, `src/lib/motion.ts`, `src/lib/visuals.ts` (nuevos) | El anillo se mueve suave al cambiar y, al tocarlo, alterna entre calorías y tres anillos de macros (etiqueta y pista accesibles). El agua tiene un tanque cuyo nivel sube y una ola que se calma sola en 1,6 s tras +250 ml. Nada se mueve con «Reducir movimiento», y la animación solo usa fotogramas mientras se mueve. | `phase5-ui.test.ts`; recorrido web |
+| Tarjeta para Stories | No existía | **Hecho** (compartir nativo **A VERIFICAR**) | `src/lib/shareCard.ts`, `src/app/share.tsx` (nuevos), tarjeta en Hoy, `react-native-view-shot` 5.1.0 | Tarjeta 9:16 (1080 × 1920) con «Hoy comí feliz y saludable en RD 🇩🇴» o, si se quita, «Hoy comí feliz en RD 🇩🇴». Cifras **apagadas por defecto**, racha opcional; **nunca** nombre, peso ni perfil. Vista previa; la imagen se crea solo al tocar «Compartir», sale por la hoja del sistema (la app no publica nada) y el archivo temporal se libera al terminar. Texto blanco con contraste de al menos 4,3:1. Inglés coherente. | `phase5-ui.test.ts`; recorrido web: la imagen descargada mide 1080 × 1920 y respeta las opciones |
+| Respaldo automático en la nube | Ligado a PRO | **Decisión abierta** (ver abajo) | — | No se implementa sin decisión: PRO no existe y subir datos exige consentimiento y trabajo nativo. | — |
+| Accesibilidad (encontrado en esta fase) | Un interruptor dentro de una fila-botón quedaba «deshabilitado» para los lectores de pantalla | **Corregido** | `src/components/ui.tsx` (`SwitchRow`) | Cada interruptor es su propio control con nombre (Ajustes y tarjeta para compartir). | Recorrido web: se encuentra por su nombre y responde |
+| Onboarding de 4 pasos (directiva) | Bienvenida + 4 pasos con cálculo automático | **Sin cambios** | `src/app/onboarding.tsx` | Ya pregunta datos, actividad y meta y calcula la meta. No se añadió «preferencias de comida latina»: la app no las usaría todavía. | — |
+
+Dependencias nuevas, en las versiones de Expo SDK 57: `react-native-view-shot` 5.1.0 y
+`@react-native-community/slider` 5.2.0. Ningún permiso nuevo: el micrófono sigue desactivado en
+`app.config.ts`, y compartir usa la hoja del sistema.
+
+### Respaldo en la nube: diseño propuesto (decisión del dueño)
+
+Hoy la persona puede guardar su respaldo en iCloud Drive o Google Drive desde la hoja de compartir,
+pero es un archivo manual, no una sincronización. Si se quiere un respaldo automático sin PRO:
+
+1. **Plan:** gratis para todos, o incluido desde Básico. No hace falta un producto nuevo.
+2. **Dónde:** iPhone → iCloud Drive, en la carpeta de la app (requiere activar iCloud en Apple
+   Developer y un módulo nativo). Android → carpeta privada de la app en Google Drive
+   (`appDataFolder`, alcance `drive.appdata`, con el inicio de sesión de Google que ya existe). Los
+   datos quedan en la nube de la persona, no en nuestro servidor.
+3. **Consentimiento:** se activa a mano, con un texto que diga qué se sube y dónde.
+4. **Cifrado:** el archivo se cifra en el teléfono con una clave de la persona.
+5. **Calendario:** como máximo una vez al día, al abrir la app. iOS y Android limitan las tareas en
+   segundo plano, así que no se promete una hora fija.
+6. **Conflictos:** se guarda el más reciente y se conserva el anterior. Restaurar siempre muestra un
+   resumen y deja deshacer, como hoy.
+7. **A VERIFICAR:** módulo nativo compatible con SDK 57, verificación del alcance de Google y
+   pruebas entre dos teléfonos.
+
 ## Comandos ejecutados (30 de septiembre de 2026)
 
 | Dónde | Comando | Resultado |
 |---|---|---|
 | App | `npx tsc --noEmit` | Sin errores |
-| App | `npx jest` | 13 archivos, 125 pruebas: todas pasan (incluye SQLite real con `node:sqlite`; zona horaria fija `America/New_York`) |
+| App | `npx jest` | 16 archivos, 158 pruebas: todas pasan (incluye SQLite real con `node:sqlite`; zona horaria fija `America/New_York`) |
 | App | `npx eslint src --max-warnings=0` | Sin errores ni avisos |
 | App | `npx expo export --platform all` | Web, iOS y Android empaquetan (solo JavaScript, no es una compilación nativa) |
 | App | `npx expo-doctor` | 19 de 21 comprobaciones pasan. Las 2 restantes no se pudieron ejecutar: la red de este entorno bloquea sus servidores. Repetir en tu computadora. |
 | App | Recorrido en navegador (Playwright), español e inglés | Onboarding, Planes, Coach y canje de código sin errores en consola. En la web no hay compras, así que la tarjeta de fotos y el contador no se vieron en pantalla. |
+| App | Recorrido de la fase 5 (Playwright) | Voz con el ejemplo del mofongo en tres días seguidos → racha de 3, mensaje y confeti una sola vez (no se repite al recargar); anillo de macros; tanque de agua; tarjeta descargada de 1080 × 1920 con y sin cifras; interruptor de confeti en Ajustes. Sin errores en consola. |
 | Servidor | `npx tsc --noEmit` | Sin errores |
 | Servidor | `npx vitest run` | 26 archivos, 472 pruebas: todas pasan (con SQLite real y Claude/RevenueCat/Apple/Google simulados) |
 | Servidor | Prueba de mutación | Con la reserva de créditos no atómica, la prueba de concurrencia falla (10 llamadas en vez de 3). Se restauró la versión atómica. |

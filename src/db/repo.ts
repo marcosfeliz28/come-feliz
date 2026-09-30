@@ -188,6 +188,16 @@ export async function getRecentEntries(limit = 40): Promise<LogEntry[]> {
   return rows.map(toEntry);
 }
 
+/** Days with at least one food logged, up to `until` (included), newest first. For the logging streak. */
+export async function listLoggedDays(until: string): Promise<string[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{ date: string }>(
+    'SELECT DISTINCT date FROM entries WHERE date <= ? ORDER BY date DESC',
+    until,
+  );
+  return rows.map((r) => r.date);
+}
+
 /* ---------- food cache & favorites ---------- */
 
 export function cacheFood(item: FoodItem): Promise<void> {

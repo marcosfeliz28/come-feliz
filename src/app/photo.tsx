@@ -3,13 +3,15 @@ import { randomUUID } from 'expo-crypto';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Image, Platform, Pressable, Text, View } from 'react-native';
 
 import { LockedCard } from '../components/LockedCard';
 import { PhotoPackCard } from '../components/PhotoPackCard';
-import { Badge, Body, Button, Card, Field, Screen, Segmented, Small, Title } from '../components/ui';
+import { PortionControl } from '../components/PortionControl';
+import { ScanOverlay } from '../components/ScanOverlay';
+import { Badge, Body, Button, Card, Screen, Segmented, Small, Title } from '../components/ui';
 import { AI_PROVIDER } from '../config';
 import { addEntries, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -35,7 +37,8 @@ type Pending = { uri: string; base64: string; key: string };
 
 type Phase =
   | { kind: 'idle' }
-  | { kind: 'analyzing'; uri: string }
+  /** preparing: compressing on the phone; sending: uploaded and being analyzed (one request, no progress). */
+  | { kind: 'analyzing'; uri: string; step: 'preparing' | 'sending' }
   | { kind: 'results'; uri: string; rows: Row[]; notes?: string; remaining?: number }
   | { kind: 'error'; uri?: string; message: string; retry?: Pending };
 
@@ -117,7 +120,7 @@ export default function PhotoScreen() {
   };
 
   const send = async (pending: Pending) => {
-    setPhase({ kind: 'analyzing', uri: pending.uri });
+    setPhase({ kind: 'analyzing', uri: pending.uri, step: 'sending' });
     try {
       const res = await analyzePhoto(pending.base64, locale, pending.key, await getAppUserId());
       if (typeof res.creditsRemaining === 'number') {
@@ -172,7 +175,7 @@ export default function PhotoScreen() {
     }
     if (result.canceled || !result.assets?.[0]) return;
     const asset = result.assets[0];
-    setPhase({ kind: 'analyzing', uri: asset.uri });
+    setPhase({ kind: 'analyzing', uri: asset.uri, step: 'preparing' });
     let base64: string;
     try {
       // JPEG, ≤ 1024 px, aiming at ≤ 300 KB (photoCompress.ts): faster upload and cheaper analysis.
@@ -263,19 +266,17 @@ export default function PhotoScreen() {
       )}
 
       {'uri' in phase && phase.uri ? (
-        <Image
-          source={{ uri: phase.uri }}
-          style={{ width: '100%', aspectRatio: 4 / 3, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}
-          resizeMode="cover"
-        />
+        <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
+          <Image
+            source={{ uri: phase.uri }}
+            style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
+            resizeMode="cover"
+          />
+          {phase.kind === 'analyzing' && <ScanOverlay />}
+        </View>
       ) : null}
 
-      {phase.kind === 'analyzing' && (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, justifyContent: 'center' }}>
-          <ActivityIndicator color={c.primary} />
-          <Body>{t('photo.analyzing')}</Body>
-        </View>
-      )}
+      {phase.kind === 'analyzing' && <AnalyzingStatus step={phase.step} />}
 
       {phase.kind === 'error' && (
         <Card style={{ borderColor: c.danger, gap: spacing.md }}>
@@ -321,25 +322,23 @@ export default function PhotoScreen() {
                         color={row.confidence === 'low' ? c.warning : c.success}
                       />
                     </Pressable>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-                      <Field
-                        value={row.gramsText}
-                        onChangeText={(v) => updateRow(i, { gramsText: v })}
-                        keyboardType="decimal-pad"
-                        suffix="g"
-                        containerStyle={{ width: 140 }}
-                        accessibilityLabel={t('photo.gramsOf', { name: row.name })}
-                        error={row.selected && typedGrams(row) === null ? t('common.invalidNumber') : null}
+                    {row.selected && (
+                      <PortionControl
+                        gramsText={row.gramsText}
+                        onChange={(v) => updateRow(i, { gramsText: v })}
+                        estimateGrams={row.grams}
+                        label={t('photo.gramsOf', { name: row.name })}
+                        error={typedGrams(row) === null ? t('common.invalidNumber') : null}
                       />
-                      <Text
-                        style={{ color: c.text, fontSize: font.body, fontWeight: '700', flex: 1, textAlign: 'right' }}
-                      >
+                    )}
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                      <Small style={{ flex: 1 }}>
+                        {`${t('macros.protein')} ${formatNumber(s.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(s.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(s.fat, locale, 1)} g`}
+                      </Small>
+                      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
                         {formatNumber(s.kcal, locale)} {t('common.kcal')}
                       </Text>
                     </View>
-                    <Small>
-                      {`${t('macros.protein')} ${formatNumber(s.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(s.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(s.fat, locale, 1)} g`}
-                    </Small>
                   </Card>
                 );
               })}
@@ -387,5 +386,26 @@ export default function PhotoScreen() {
         </View>
       )}
     </Screen>
+  );
+}
+
+/** What is happening while a photo is analyzed, in words (no made-up percentage). */
+function AnalyzingStatus({ step }: { step: 'preparing' | 'sending' }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const [slow, setSlow] = useState(false);
+  // Mounted for the whole wait (both steps), so this measures the total time.
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(true), 20_000);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <View style={{ gap: spacing.sm, alignItems: 'center' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, justifyContent: 'center' }}>
+        <ActivityIndicator color={c.primary} />
+        <Body accessibilityLiveRegion="polite">{step === 'preparing' ? t('photo.preparing') : t('photo.analyzing')}</Body>
+      </View>
+      {slow && <Small style={{ textAlign: 'center' }}>{t('photo.slow')}</Small>}
+    </View>
   );
 }

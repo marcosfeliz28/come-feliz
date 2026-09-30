@@ -2,7 +2,35 @@ import { useState } from 'react';
 import { Text, View, type LayoutChangeEvent } from 'react-native';
 import Svg, { Circle, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 
+import { useTween } from '../lib/motion';
 import { font, radius, spacing, useColors } from '../theme';
+
+/** One ring of a progress chart; the arc moves smoothly to a new value (at once with reduced motion). */
+function Arc({ center, r, stroke, progress, color }: { center: number; r: number; stroke: number; progress: number; color: string }) {
+  const c = useColors();
+  const shown = useTween(progress, 700);
+  const circumference = 2 * Math.PI * r;
+  const clamped = Math.max(0, Math.min(shown, 1));
+  return (
+    <>
+      <Circle cx={center} cy={center} r={r} stroke={c.track} strokeWidth={stroke} fill="none" />
+      {clamped > 0.001 && (
+        <Circle
+          cx={center}
+          cy={center}
+          r={r}
+          stroke={color}
+          strokeWidth={stroke}
+          fill="none"
+          strokeLinecap="round"
+          strokeDasharray={`${circumference} ${circumference}`}
+          strokeDashoffset={circumference * (1 - clamped)}
+          transform={`rotate(-90 ${center} ${center})`}
+        />
+      )}
+    </>
+  );
+}
 
 /** Calorie ring: shows the eaten share of the goal; turns red when over. */
 export function ProgressRing({
@@ -19,26 +47,36 @@ export function ProgressRing({
   children?: React.ReactNode;
 }) {
   const c = useColors();
-  const r = (size - stroke) / 2;
-  const circumference = 2 * Math.PI * r;
-  const clamped = Math.max(0, Math.min(progress, 1));
-  const over = progress > 1;
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={{ position: 'absolute' }}>
-        <Circle cx={size / 2} cy={size / 2} r={r} stroke={c.track} strokeWidth={stroke} fill="none" />
-        <Circle
-          cx={size / 2}
-          cy={size / 2}
-          r={r}
-          stroke={over ? c.danger : (color ?? c.primary)}
-          strokeWidth={stroke}
-          fill="none"
-          strokeLinecap="round"
-          strokeDasharray={`${circumference} ${circumference}`}
-          strokeDashoffset={circumference * (1 - clamped)}
-          transform={`rotate(-90 ${size / 2} ${size / 2})`}
-        />
+        <Arc center={size / 2} r={(size - stroke) / 2} stroke={stroke} progress={progress} color={progress > 1 ? c.danger : (color ?? c.primary)} />
+      </Svg>
+      {children}
+    </View>
+  );
+}
+
+/** Concentric rings, outermost first (e.g. protein, carbs and fat against their goals). */
+export function MultiRing({
+  rings,
+  size = 170,
+  stroke = 12,
+  gap = 4,
+  children,
+}: {
+  rings: { progress: number; color: string }[];
+  size?: number;
+  stroke?: number;
+  gap?: number;
+  children?: React.ReactNode;
+}) {
+  return (
+    <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
+      <Svg width={size} height={size} style={{ position: 'absolute' }}>
+        {rings.map((ring, i) => (
+          <Arc key={i} center={size / 2} r={(size - stroke) / 2 - i * (stroke + gap)} stroke={stroke} progress={ring.progress} color={ring.color} />
+        ))}
       </Svg>
       {children}
     </View>

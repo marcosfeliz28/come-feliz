@@ -36,6 +36,7 @@ Creada por el coach Marcos Feliz, con la comida dominicana y latina incluida.
 REGISTRA TU COMIDA EN SEGUNDOS
 • Busca entre casi 200 alimentos y platos típicos: mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado y mucho más.
 • Escanea el código de barras de los productos del supermercado.
+• Por voz: dicta «un mofongo y un vaso de jugo de chinola» con el micrófono de tu teclado y revisa antes de guardar.
 • Foto con IA: toma una foto de tu plato y obtén calorías y macros de cada alimento (planes Plus y Coach).
 • Crea tus propios alimentos y recetas, y guarda tus favoritos.
 
@@ -49,6 +50,7 @@ TODO EN UN SOLO LUGAR
 • Agua y peso con su gráfica.
 • Progreso de los últimos 7 días (30 y 90 días con los planes de pago).
 • Recordatorios para registrar tus comidas y tomar agua.
+• Rachas de días anotando y una tarjeta para compartir tu día en Stories, si quieres.
 • Modo oscuro. En español e inglés.
 
 TUS DATOS SON TUYOS
@@ -91,6 +93,7 @@ Created by coach Marcos Feliz, with Dominican and Latin food built in.
 LOG YOUR FOOD IN SECONDS
 • Search almost 200 foods and home-cooked dishes: mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken and more.
 • Scan barcodes of grocery products.
+• By voice: dictate "a mofongo and a glass of passion fruit juice" with your keyboard's microphone and check it before saving.
 • AI photo: snap a picture of your plate and get calories and macros for each food (Plus and Coach plans).
 • Create your own foods and recipes, and save favorites.
 
@@ -104,6 +107,7 @@ EVERYTHING IN ONE PLACE
 • Water and weight tracking with charts.
 • Last 7 days of progress (30 and 90 days with the paid plans).
 • Reminders to log meals and drink water.
+• Logging streaks and, if you like, a card to share your day on Stories.
 • Dark mode. Spanish and English.
 
 YOUR DATA STAYS YOURS
@@ -162,6 +166,8 @@ In-app purchases:
 Offer code for review (optional): CODE-HERE
 
 The AI photo feature asks for explicit permission before the first photo is sent (it names the AI provider). It then sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
+
+"Log by voice" uses the dictation of the system keyboard: the app never accesses the microphone and requests no microphone permission. The resulting text is interpreted on the device (no AI, no network) and nothing is saved until the user confirms. The "Share your day" card is created only when the user taps Share and leaves the app only through the system share sheet; figures are off by default and it never includes name, weight or profile.
 
 Account linking is optional (Settings > "Protect your purchases (optional)"): Sign in with Apple, or Google, only lets the user use their purchases and AI photo credits on another phone. The diary never leaves the device. A linked account can be deleted in the app (Settings > "Delete linked account"). To test it, use any Apple ID.
 
