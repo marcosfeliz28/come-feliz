@@ -9,6 +9,9 @@ const IS_DEV = process.env.APP_VARIANT === 'development';
 
 const BUNDLE_ID = 'com.marcosfeliz.comefeliz';
 
+// Paste the id printed by `npx eas-cli@latest init` (docs/PUBLICAR.md, step 3).
+const EAS_PROJECT_ID = '';
+
 // Google's sample AdMob app ids (safe for development). Replace with your own via env vars.
 const ADMOB_ANDROID_APP_ID = process.env.ADMOB_ANDROID_APP_ID ?? 'ca-app-pub-3940256099942544~3347511713';
 const ADMOB_IOS_APP_ID = process.env.ADMOB_IOS_APP_ID ?? 'ca-app-pub-3940256099942544~1458002511';
@@ -65,6 +68,7 @@ const config: ExpoConfig = {
       'expo-camera',
       {
         cameraPermission: 'Come Feliz usa la cámara para escanear códigos de barras y tomar fotos de tus comidas.',
+        microphonePermission: false,
         recordAudioAndroid: false,
       },
     ],
@@ -102,9 +106,7 @@ const config: ExpoConfig = {
     typedRoutes: false,
   },
   extra: {
-    eas: {
-      projectId: process.env.EAS_PROJECT_ID,
-    },
+    eas: EAS_PROJECT_ID ? { projectId: EAS_PROJECT_ID } : {},
   },
 };
 

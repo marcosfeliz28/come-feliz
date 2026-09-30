@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -31,7 +31,6 @@ export default function TodayScreen() {
   const tier = useTier();
   const goals = useApp((s) => s.goals);
   const profile = useApp((s) => s.profile);
-  const dataVersion = useApp((s) => s.dataVersion);
 
   const [date, setDate] = useState(todayKey());
   const [entries, setEntries] = useState<LogEntry[]>([]);
@@ -56,10 +55,6 @@ export default function TodayScreen() {
       reload();
     }, [reload]),
   );
-
-  useEffect(() => {
-    reload();
-  }, [reload, dataVersion]);
 
   const totals = sumTotals(entries);
   const goalKcal = goals?.kcal ?? 2000;

@@ -1,0 +1,41 @@
+/// <reference types="jest" />
+import { en } from '../en';
+import { es } from '../es';
+
+type Tree = { [key: string]: unknown };
+
+function flatten(obj: Tree, prefix = ''): Map<string, unknown> {
+  const out = new Map<string, unknown>();
+  for (const [k, v] of Object.entries(obj)) {
+    const key = prefix ? `${prefix}.${k}` : k;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      flatten(v as Tree, key).forEach((val, kk) => out.set(kk, val));
+    } else {
+      out.set(key, v);
+    }
+  }
+  return out;
+}
+
+const placeholders = (s: string) => (s.match(/{{\s*\w+\s*}}/g) ?? []).map((p) => p.replace(/\s/g, '')).sort();
+
+describe('translations', () => {
+  const esFlat = flatten(es as unknown as Tree);
+  const enFlat = flatten(en as unknown as Tree);
+
+  it('have the same keys', () => {
+    expect([...enFlat.keys()].sort()).toEqual([...esFlat.keys()].sort());
+  });
+
+  it('use the same placeholders and no empty strings', () => {
+    for (const [key, value] of esFlat) {
+      const other = enFlat.get(key);
+      if (typeof value === 'string') {
+        expect(value.trim()).not.toBe('');
+        expect({ key, p: placeholders(other as string) }).toEqual({ key, p: placeholders(value) });
+      } else if (Array.isArray(value)) {
+        expect({ key, n: (other as unknown[]).length }).toEqual({ key, n: value.length });
+      }
+    }
+  });
+});

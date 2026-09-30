@@ -1,0 +1,223 @@
+/// <reference types="jest" />
+import { LOCAL_FOODS } from '../../data/foods-latam';
+import { addDays, daysBetween, fromDateKey, isValidDateKey, lastNDays, toDateKey } from '../dates';
+import { bmr, calculateGoals, macroEnergyShare, nutrientsForGrams, per100gFromTotals, sumTotals, targetCalories } from '../nutrition';
+import { mapOffNutrients, mapOffProduct } from '../openfoodfacts';
+import { matchScore, normalizeText, searchLocalFoods } from '../search';
+import { buildSummary, whatsappUrl, type SummaryLabels } from '../summary';
+import { coachAccessActive, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../tiers';
+import type { Profile } from '../types';
+import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../units';
+
+const NOW = new Date(2026, 8, 30, 12, 0, 0);
+
+const profile: Profile = {
+  sex: 'male',
+  birthYear: 1990,
+  heightCm: 175,
+  weightKg: 80,
+  activity: 'moderate',
+  goal: 'lose',
+  weeklyRateKg: 0.5,
+  units: 'imperial',
+};
+
+describe('dates', () => {
+  it('formats and parses local date keys', () => {
+    expect(toDateKey(new Date(2026, 0, 5))).toBe('2026-01-05');
+    expect(toDateKey(fromDateKey('2026-02-28'))).toBe('2026-02-28');
+  });
+  it('adds days across month and year boundaries', () => {
+    expect(addDays('2026-12-31', 1)).toBe('2027-01-01');
+    expect(addDays('2026-03-01', -1)).toBe('2026-02-28');
+    expect(daysBetween('2026-09-24', '2026-09-30')).toBe(6);
+  });
+  it('lists the last N days oldest first', () => {
+    expect(lastNDays('2026-09-30', 3)).toEqual(['2026-09-28', '2026-09-29', '2026-09-30']);
+  });
+  it('validates keys', () => {
+    expect(isValidDateKey('2026-02-30')).toBe(false);
+    expect(isValidDateKey('2026-02-28')).toBe(true);
+  });
+});
+
+describe('nutrition', () => {
+  it('computes BMR with Mifflin-St Jeor', () => {
+    // 10*80 + 6.25*175 - 5*36 + 5 = 1718.75
+    expect(bmr(profile, NOW)).toBeCloseTo(1718.75);
+    expect(bmr({ ...profile, sex: 'female' }, NOW)).toBeCloseTo(1552.75);
+  });
+  it('applies activity and goal', () => {
+    const maintain = targetCalories({ ...profile, goal: 'maintain' }, NOW);
+    const lose = targetCalories(profile, NOW);
+    const gain = targetCalories({ ...profile, goal: 'gain', weeklyRateKg: 0.25 }, NOW);
+    expect(maintain).toBe(2660); // 1718.75 * 1.55 = 2664 → rounded to 10
+    expect(lose).toBe(2110); // − 550/day
+    expect(gain).toBeGreaterThan(maintain);
+  });
+  it('never goes below the safe minimum', () => {
+    const tiny: Profile = { ...profile, sex: 'female', weightKg: 45, heightCm: 150, activity: 'sedentary', weeklyRateKg: 0.75 };
+    expect(targetCalories(tiny, NOW)).toBe(1200);
+  });
+  it('builds consistent macro goals', () => {
+    const g = calculateGoals(profile, NOW);
+    const macroKcal = g.protein * 4 + g.carbs * 4 + g.fat * 9;
+    expect(Math.abs(macroKcal - g.kcal)).toBeLessThan(20);
+    expect(g.protein).toBe(144); // 1.8 g/kg
+    expect(g.waterMl).toBe(2800);
+    expect(g.custom).toBe(false);
+  });
+  it('scales nutrients and totals', () => {
+    const n = nutrientsForGrams({ kcal: 130, protein: 2.7, carbs: 28, fat: 0.3 }, 150);
+    expect(n.kcal).toBeCloseTo(195);
+    const total = sumTotals([n, n]);
+    expect(total.carbs).toBeCloseTo(84);
+    expect(per100gFromTotals(total, 300).kcal).toBeCloseTo(130);
+    const share = macroEnergyShare({ kcal: 0, protein: 25, carbs: 50, fat: 0 });
+    expect(share.carbs).toBeCloseTo(2 / 3);
+  });
+});
+
+describe('units', () => {
+  it('converts weight and height', () => {
+    expect(kgToLb(1)).toBeCloseTo(2.2046);
+    expect(displayWeight(80, 'imperial')).toBe(176.4);
+    expect(inputWeightToKg(176.4, 'imperial')).toBeCloseTo(80, 1);
+    expect(cmToFtIn(175)).toEqual({ ft: 5, inches: 9 });
+    expect(ftInToCm(5, 9)).toBeCloseTo(175.26);
+  });
+  it('parses decimals with comma or dot', () => {
+    expect(parseDecimal('1,5')).toBe(1.5);
+    expect(parseDecimal(' 2.25 ')).toBe(2.25);
+    expect(parseDecimal('.5')).toBe(0.5);
+    expect(parseDecimal('abc')).toBeNaN();
+    expect(parseDecimal('')).toBeNaN();
+    expect(parseDecimal('1.2.3')).toBeNaN();
+  });
+});
+
+describe('tiers', () => {
+  it('orders features by tier', () => {
+    expect(hasFeature('free', 'noAds')).toBe(false);
+    expect(hasFeature('basic', 'advancedStats')).toBe(true);
+    expect(hasFeature('basic', 'aiPhoto')).toBe(false);
+    expect(hasFeature('plus', 'aiPhoto')).toBe(true);
+    expect(hasFeature('plus', 'coachAccess')).toBe(false);
+    expect(hasFeature('coach', 'coachAccess')).toBe(true);
+    expect(maxTier('basic', 'free', 'plus')).toBe('plus');
+  });
+  it('maps RevenueCat entitlements', () => {
+    expect(tierFromEntitlements([])).toBe('free');
+    expect(tierFromEntitlements(['basic'])).toBe('basic');
+    expect(tierFromEntitlements(['basic', 'plus'])).toBe('plus');
+    expect(tierFromEntitlements(['coach'])).toBe('coach');
+  });
+  it('adds coach access only while the code is valid', () => {
+    const active = { token: 't', expiresAt: '2026-12-31T23:59:59.000Z' };
+    const expired = { token: 't', expiresAt: '2026-09-01T00:00:00.000Z' };
+    expect(coachAccessActive(active, NOW)).toBe(true);
+    expect(resolveTier('basic', active, NOW)).toBe('coach');
+    expect(resolveTier('plus', expired, NOW)).toBe('plus');
+    expect(resolveTier('free', null, NOW)).toBe('free');
+    expect(coachAccessActive({ token: 't', expiresAt: 'nope' }, NOW)).toBe(false);
+  });
+});
+
+describe('search', () => {
+  it('normalizes accents and punctuation', () => {
+    expect(normalizeText('  Plátano   MADURO! ')).toBe('platano maduro');
+    expect(normalizeText('Habichuelas-rojas')).toBe('habichuelas rojas');
+  });
+  it('requires every word and ranks prefixes higher', () => {
+    expect(matchScore('arroz pollo', 'Arroz con pollo')).toBeGreaterThan(0);
+    expect(matchScore('arroz pescado', 'Arroz con pollo')).toBe(0);
+    expect(matchScore('arroz', 'Arroz blanco')).toBeGreaterThan(matchScore('arroz', 'Moro de arroz'));
+  });
+  it('finds Dominican dishes in both languages and by alias', () => {
+    expect(searchLocalFoods(LOCAL_FOODS, 'mangu', 'es')[0].key).toBe('local:do-mangu');
+    expect(searchLocalFoods(LOCAL_FOODS, 'plantain', 'en').length).toBeGreaterThan(0);
+    const beans = searchLocalFoods(LOCAL_FOODS, 'habichuelas', 'es');
+    expect(beans.length).toBeGreaterThan(2);
+    const item = beans[0];
+    expect(item.servings[item.servings.length - 1]).toEqual({ label: '100 g', grams: 100 });
+  });
+});
+
+describe('open food facts', () => {
+  it('maps nutrients, converting kJ and sodium', () => {
+    const n = mapOffNutrients({ 'energy-kj_100g': 418.4, proteins_100g: 3, sodium_100g: 0.2 });
+    expect(n?.kcal).toBeCloseTo(100);
+    expect(n?.sodium).toBeCloseTo(200);
+    expect(n).toMatchObject({ protein: 3, carbs: 0, fat: 0 });
+    expect(mapOffNutrients({ proteins_100g: 3 })).toBeNull();
+  });
+  it('maps a product with serving size', () => {
+    const item = mapOffProduct(
+      {
+        code: '7461234567890',
+        product_name: 'Galletas',
+        product_name_es: 'Galletas de soda',
+        brands: 'Marca X, Otra',
+        serving_quantity: '26',
+        serving_size: '1 paquete (26 g)',
+        nutriments: { 'energy-kcal_100g': 440, proteins_100g: 9, carbohydrates_100g: 70, fat_100g: 14 },
+      },
+      'es',
+      '1 porción',
+    );
+    expect(item).not.toBeNull();
+    expect(item!.key).toBe('off:7461234567890');
+    expect(item!.name).toBe('Galletas de soda');
+    expect(item!.brand).toBe('Marca X');
+    expect(item!.servings[0]).toEqual({ label: '1 porción (1 paquete (26 g))', grams: 26 });
+    expect(mapOffProduct({ code: '1', product_name: 'Sin datos' }, 'es', 'x')).toBeNull();
+  });
+});
+
+describe('summary', () => {
+  const labels: SummaryLabels = {
+    title: (name, from, to) => `Resumen de ${name ?? 'mí'} (${from} – ${to})`,
+    avgCalories: 'Calorías promedio',
+    goal: 'meta',
+    protein: 'Proteína',
+    carbs: 'Carbohidratos',
+    fat: 'Grasa',
+    daysLogged: 'Días registrados',
+    water: 'Agua',
+    weight: 'Peso',
+    noWeight: 'sin registro',
+    footer: 'Enviado desde Come Feliz',
+    formatDate: (k) => k.slice(5),
+    formatNumber: (n, d = 0) => n.toFixed(d),
+  };
+  it('averages logged days only and reports weight change', () => {
+    const text = buildSummary(
+      {
+        name: 'Ana',
+        days: [
+          { date: '2026-09-28', kcal: 1800, protein: 100, carbs: 200, fat: 60 },
+          { date: '2026-09-29', kcal: 2000, protein: 120, carbs: 220, fat: 70 },
+        ],
+        periodDays: 7,
+        from: '2026-09-24',
+        to: '2026-09-30',
+        goals: { kcal: 1900, protein: 130, carbs: 200, fat: 60, waterMl: 2500, custom: false },
+        water: [{ date: '2026-09-28', ml: 2000 }],
+        weights: [
+          { date: '2026-09-24', kg: 80 },
+          { date: '2026-09-30', kg: 79 },
+        ],
+        units: 'metric',
+      },
+      labels,
+    );
+    expect(text).toContain('Resumen de Ana (09-24 – 09-30)');
+    expect(text).toContain('1900 kcal (meta 1900)');
+    expect(text).toContain('Días registrados: 2/7');
+    expect(text).toContain('Agua: 2.0 L');
+    expect(text).toContain('Peso: 79.0 kg (−1.0 kg)');
+  });
+  it('builds WhatsApp links', () => {
+    expect(whatsappUrl('18296101655', 'Hola & adiós')).toBe('https://wa.me/18296101655?text=Hola%20%26%20adi%C3%B3s');
+  });
+});

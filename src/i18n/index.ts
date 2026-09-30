@@ -1,5 +1,5 @@
 import { getLocales } from 'expo-localization';
-import i18n from 'i18next';
+import { createInstance } from 'i18next';
 import { initReactI18next } from 'react-i18next';
 
 import type { Locale } from '../lib/types';
@@ -16,6 +16,8 @@ export function systemLocale(): Locale {
 export function resolveLocale(setting: LanguageSetting): Locale {
   return setting === 'system' ? systemLocale() : setting;
 }
+
+const i18n = createInstance();
 
 i18n.use(initReactI18next).init({
   resources: { es: { translation: es }, en: { translation: en } },

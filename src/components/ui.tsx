@@ -175,7 +175,7 @@ export function Field({ label, error, suffix, containerStyle, style, ...input }:
       >
         <TextInput
           placeholderTextColor={c.textMuted}
-          style={[{ flex: 1, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, style]}
+          style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, style]}
           {...input}
         />
         {suffix && <Text style={{ color: c.textMuted, fontSize: font.body, marginLeft: spacing.sm }}>{suffix}</Text>}

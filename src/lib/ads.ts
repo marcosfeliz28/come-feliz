@@ -17,6 +17,7 @@ const listeners = new Set<(ready: boolean) => void>();
 export function loadAdsModule(): AdsModule | null {
   if (mod) return mod;
   try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy: native module missing in Expo Go
     mod = require('react-native-google-mobile-ads') as AdsModule;
   } catch {
     mod = null;
@@ -34,6 +35,7 @@ export function onAdsReady(listener: (ready: boolean) => void): () => void {
 async function requestTracking() {
   if (Platform.OS !== 'ios') return;
   try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy, iOS only
     const tt = require('expo-tracking-transparency') as typeof import('expo-tracking-transparency');
     const { status } = await tt.getTrackingPermissionsAsync();
     if (status === 'undetermined') await tt.requestTrackingPermissionsAsync();

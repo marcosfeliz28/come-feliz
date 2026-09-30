@@ -38,6 +38,8 @@ Cuerpo:
 - `mediaType`: `image/jpeg` | `image/png` | `image/webp`.
 - `locale`: `es` | `en` (idioma de los nombres devueltos).
 - Tamaño máximo de `image`: 2 000 000 caracteres base64 (la app reduce la foto a 1024 px de lado máximo).
+- El servidor detecta el tipo real de la imagen por sus bytes, acepta un prefijo `data:` y usa `es` si falta `locale`.
+- El contador diario solo sube cuando el análisis sale bien.
 
 Respuesta `200`:
 
@@ -72,6 +74,7 @@ Errores:
 | 413 | `image_too_large` | Imagen demasiado grande |
 | 429 | `daily_limit` | Se alcanzó el límite diario (`limit` en la respuesta) |
 | 502 | `ai_error` | Falló la llamada a Claude o su respuesta no se pudo leer |
+| 502 | `entitlement_error` | No se pudo consultar RevenueCat |
 | 503 | `not_configured` | Faltan secretos en el servidor |
 
 ## `POST /v1/redeem-code`
@@ -80,7 +83,8 @@ Canjea un código de coach en un dispositivo.
 
 Cuerpo: `{ "code": "MF-AB7K-9QXZ", "deviceId": "<uuid generado por la app>" }`
 
-- El código no distingue mayúsculas/minúsculas y se ignoran espacios y guiones.
+- El código no distingue mayúsculas/minúsculas y se ignoran espacios y guiones (si falta el prefijo `MF`, se añade).
+- Máximo 20 intentos por IP y hora (`429 too_many_attempts`).
 - Cada código admite como máximo `max_devices` dispositivos (2 por defecto).
 
 Respuesta `200`:
@@ -89,7 +93,7 @@ Respuesta `200`:
 { "token": "<token firmado>", "tier": "coach", "expiresAt": "2026-12-31T23:59:59.000Z", "clientName": "Ana" }
 ```
 
-Errores: `400 bad_request`, `404 invalid_code`, `410 expired`, `403 revoked`, `409 device_limit`.
+Errores: `400 bad_request`, `404 invalid_code`, `410 expired`, `403 revoked`, `409 device_limit`, `429 too_many_attempts`.
 
 ## `POST /v1/code-status`
 
@@ -103,9 +107,12 @@ Respuesta `200`:
 - `{ "valid": true, "token": "<token renovado>", "tier": "coach", "expiresAt": "..." }`
 - `{ "valid": false, "reason": "expired" | "revoked" | "invalid" }`
 
+Si el coach libera los dispositivos de un código, sus tokens dejan de valer (`invalid`) y el cliente
+tiene que volver a canjear el código.
+
 ## Token de coach
 
-`base64url(JSON payload) + "." + base64url(HMAC-SHA256(payload, TOKEN_SECRET))`
+`base64url(JSON payload) + "." + base64url(HMAC-SHA256(base64url(payload), TOKEN_SECRET))`
 
 Payload: `{ "cid": "<id del código>", "did": "<deviceId>", "tier": "coach", "exp": <epoch ms> }`.
 La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de las respuestas.
@@ -120,6 +127,10 @@ La app no puede verificar la firma: solo guarda el token y lee `expiresAt` de la
   - `POST /admin/api/codes/:id/extend` `{ "months": 1 }`: extiende desde el vencimiento actual (o desde hoy si ya venció).
   - `POST /admin/api/codes/:id/revoke`: revoca el código.
   - `POST /admin/api/codes/:id/reset-devices`: libera los dispositivos vinculados.
+  - `POST /admin/api/codes/:id/delete`: borra un código vencido o revocado (por ejemplo, si un cliente pide borrar sus datos).
+- Respuestas: la lista es `{ "codes": [...] }` y crear devuelve `201 { "code": {...} }`. Cada código trae
+  `id, code, clientName, note, createdAt, expiresAt, expiresOn (dd/mm/aaaa), status, devices, maxDevices`.
+- Tras 20 contraseñas incorrectas por IP en una hora, el panel se bloquea temporalmente.
 
 ## Páginas públicas (para las tiendas)
 

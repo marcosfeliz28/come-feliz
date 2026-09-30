@@ -53,7 +53,7 @@ export function MealSection({
                     {e.name}
                   </Text>
                   <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={1}>
-                    {formatNumber(e.quantity, locale, 2)} × {e.servingLabel}
+                    {e.quantity === 1 ? e.servingLabel : `${formatNumber(e.quantity, locale, 2)} × ${e.servingLabel}`}
                     {e.brand ? ` · ${e.brand}` : ''}
                   </Text>
                 </View>

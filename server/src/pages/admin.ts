@@ -158,7 +158,7 @@ const ADMIN_JS = `
 
   function whatsappLink(c) {
     var message = "¡Hola " + c.clientName + "! 🎉 Tu código de " + APP + " es " + c.code +
-      ". Es válido hasta el " + c.expiresOn + ". Abre la app → Premium → «Tengo un código» y escríbelo.";
+      ". Es válido hasta el " + c.expiresOn + ". Abre la app → pestaña Coach → «Tengo un código» y escríbelo.";
     return "https://wa.me/?text=" + encodeURIComponent(message);
   }
 

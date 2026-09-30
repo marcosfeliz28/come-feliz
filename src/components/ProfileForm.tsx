@@ -186,7 +186,7 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
             onChangeText={(v) => set('heightIn', v.replace(/\D/g, '').slice(0, 2))}
             keyboardType="number-pad"
             suffix={t('profile.in')}
-            placeholder="5"
+            placeholder="6"
             containerStyle={{ flex: 1 }}
           />
         </View>

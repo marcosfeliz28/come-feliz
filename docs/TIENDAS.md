@@ -1,0 +1,190 @@
+# Textos para las tiendas
+
+Copia y pega en App Store Connect y Google Play Console. Los límites de caracteres ya están
+respetados. `TU-SERVIDOR` es la dirección de tu Cloudflare Worker (ver server/README.md).
+
+## Datos básicos
+
+| Campo | Valor |
+|---|---|
+| Nombre en la tienda | Come Feliz: Calorías y Macros |
+| Nombre en el teléfono | Come Feliz |
+| Categoría | Salud y forma física (Apple) · Salud y bienestar (Google) |
+| Precio | Gratis, con compras dentro de la app |
+| Política de privacidad | `https://TU-SERVIDOR/privacy` (inglés: `?lang=en`) |
+| Términos de uso | `https://TU-SERVIDOR/terms` |
+| Soporte | `https://TU-SERVIDOR/support` |
+| Contacto | WhatsApp +1 (829) 610-1655 (las tiendas también piden un correo electrónico) |
+
+## Español
+
+**Subtítulo (App Store, máx. 30):**
+Calorías fácil, con comida RD
+
+**Descripción corta (Google Play, máx. 80):**
+Cuenta calorías y macros fácil: comida dominicana, escáner y foto con IA.
+
+**Texto promocional (App Store, máx. 170):**
+Registra tu mangú, tu moro y tus habichuelas en segundos. Come Feliz calcula tu meta y te ayuda a llegar a ella, de la mano de Marcos Feliz.
+
+**Descripción:**
+
+```
+Come Feliz es la forma más fácil de contar calorías y macros comiendo lo que te gusta.
+Creada por el coach Marcos Feliz, con la comida dominicana y latina incluida.
+
+REGISTRA TU COMIDA EN SEGUNDOS
+• Busca entre cientos de platos típicos: mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado y mucho más.
+• Escanea el código de barras de los productos del supermercado.
+• Foto con IA: toma una foto de tu plato y obtén calorías y macros de cada alimento (planes Plus y Coach).
+• Crea tus propios alimentos y recetas, y guarda tus favoritos.
+
+TU META, CALCULADA PARA TI
+• Calorías, proteína, carbohidratos y grasa según tu edad, estatura, peso, actividad y objetivo.
+• Bajar, mantener o subir de peso, al ritmo que elijas.
+• Libras y pies, o kilos y centímetros.
+
+TODO EN UN SOLO LUGAR
+• Desayuno, almuerzo, cena y meriendas.
+• Agua y peso con su gráfica.
+• Progreso de 7, 30 y 90 días.
+• Recordatorios para registrar tus comidas y tomar agua.
+• Modo oscuro. En español e inglés.
+
+TUS DATOS SON TUYOS
+Tu diario se guarda solo en tu teléfono, sin crear cuentas. Haz un respaldo cuando quieras.
+
+PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
+• Básico: sin anuncios, historial completo y estadísticas avanzadas.
+• Plus: todo lo de Básico + foto con IA.
+• Coach: todo lo de Plus + WhatsApp directo con Marcos Feliz para enviarle tu resumen.
+
+¿Eres cliente de coaching online de Marcos Feliz? Activa tu plan con el código que te dio.
+
+Come Feliz no sustituye la orientación de un médico o nutricionista. Los valores nutricionales son aproximados.
+```
+
+**Palabras clave (App Store, máx. 100, sin espacios después de las comas):**
+calorias,contador,dieta,macros,proteina,nutricion,bajar de peso,comida dominicana,fitness,agua
+
+**Novedades de la versión 1.0:**
+¡Primera versión de Come Feliz! Cuenta calorías y macros con comida dominicana, escáner y foto con IA.
+
+## English
+
+**Subtitle (max 30):**
+Easy calorie & macro tracker
+
+**Short description (Google Play, max 80):**
+Easy calorie & macro tracker with Latin food, barcode scanner and AI photos.
+
+**Promotional text (max 170):**
+Log rice and beans, plantains and every home-cooked favorite in seconds. Come Feliz sets your daily goal and helps you hit it, with coach Marcos Feliz.
+
+**Description:**
+
+```
+Come Feliz is the easiest way to count calories and macros while eating the food you love.
+Created by coach Marcos Feliz, with Dominican and Latin food built in.
+
+LOG YOUR FOOD IN SECONDS
+• Search hundreds of home-cooked dishes: mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken and more.
+• Scan barcodes of grocery products.
+• AI photo: snap a picture of your plate and get calories and macros for each food (Plus and Coach plans).
+• Create your own foods and recipes, and save favorites.
+
+A GOAL BUILT FOR YOU
+• Calories, protein, carbs and fat based on your age, height, weight, activity and goal.
+• Lose, maintain or gain weight at the pace you choose.
+• Pounds and feet, or kilograms and centimeters.
+
+EVERYTHING IN ONE PLACE
+• Breakfast, lunch, dinner and snacks.
+• Water and weight tracking with charts.
+• 7-, 30- and 90-day progress.
+• Reminders to log meals and drink water.
+• Dark mode. Spanish and English.
+
+YOUR DATA STAYS YOURS
+Your diary is stored only on your phone, no account needed. Back it up anytime.
+
+ONE-TIME PLANS, NO SUBSCRIPTIONS
+• Basic: no ads, full history and advanced stats.
+• Plus: everything in Basic + AI photo.
+• Coach: everything in Plus + direct WhatsApp with Marcos Feliz to send him your summary.
+
+Are you one of Marcos Feliz's online coaching clients? Unlock your plan with the code he gave you.
+
+Come Feliz is not a substitute for advice from a doctor or dietitian. Nutrition values are approximate.
+```
+
+**Keywords (max 100):**
+calorie,counter,diet,macro,protein,nutrition,weight loss,food tracker,latin food,fitness,water
+
+**What's new in 1.0:**
+First release of Come Feliz! Track calories and macros with Latin food, a barcode scanner and AI photos.
+
+## Productos dentro de la app
+
+Apple limita el nombre a 30 caracteres y la descripción a 45.
+
+| ID | Nombre (ES) | Descripción (ES) | Name (EN) | Description (EN) |
+|---|---|---|---|---|
+| `comefeliz_basic` | Plan Básico | Sin anuncios y todo tu historial | Basic Plan | No ads and your full history |
+| `comefeliz_plus` | Plan Plus | Básico + calorías desde una foto | Plus Plan | Basic + calories from a photo |
+| `comefeliz_coach` | Plan Coach | Plus + WhatsApp con Marcos Feliz | Coach Plan | Plus + WhatsApp with Marcos Feliz |
+
+## Notas para la revisión (App Store) y acceso a la app (Google)
+
+Antes de enviar, crea en `https://TU-SERVIDOR/admin` un código de **1 mes** con el nombre «Revisión
+Apple» (y otro «Revisión Google») y ponlo donde dice `MF-XXXX-XXXX`.
+
+```
+Come Feliz is a calorie and macro tracker. All diary data (food, weight, water, profile) is stored on the device; there are no user accounts.
+
+Premium plans are one-time, non-consumable in-app purchases: Basic, Plus and Coach. "Restore purchases" is on the Plans screen (Settings > See plans).
+
+The Coach plan can also be unlocked with a time-limited code. Marcos Feliz, the fitness coach behind the app, gives these codes to clients of his online personal-training program, a real-time person-to-person service that is paid outside the app (Guideline 3.1.3(d)). The same features are always available for purchase in the app (Guideline 3.1.3(b)). The app does not link to, or mention prices for, any payment method outside the app.
+
+Demo code (Plans screen > "Are you an online coaching client?"): MF-XXXX-XXXX
+
+The AI photo feature (Plus and Coach) sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
+```
+
+## Privacidad
+
+Estas respuestas describen cómo funciona la app hoy. Revísalas con las guías oficiales de
+[AdMob para Apple](https://developers.google.com/admob/ios/privacy/data-disclosure),
+[AdMob para Google Play](https://developers.google.com/admob/android/privacy/play-data-disclosure)
+y [RevenueCat](https://www.revenuecat.com/docs/platform-resources/apple-platform-resources/apple-app-privacy),
+porque cambian con sus versiones. La responsabilidad de declararlas es del dueño de la app.
+
+**Lo que NO se recoge:** el diario, las calorías, el peso, el agua y el perfil se quedan en el teléfono.
+
+### App Store: «Privacidad de la app»
+
+| Tipo de dato | Quién | Uso | ¿Vinculado al usuario? | ¿Rastreo? |
+|---|---|---|---|---|
+| Identificadores → ID del dispositivo | AdMob (solo plan gratis) | Publicidad de terceros | No | Sí, si acepta ATT |
+| Datos de uso → Datos de publicidad / Interacción | AdMob | Publicidad de terceros, analítica | No | Sí, si acepta ATT |
+| Diagnóstico → Fallos / Rendimiento | AdMob | Analítica | No | No |
+| Compras → Historial de compras | RevenueCat | Funcionalidad de la app | No | No |
+| Fotos o videos → Fotos | Nuestro servidor + Anthropic (foto con IA) | Funcionalidad de la app | No | No |
+| Identificadores → ID de usuario | Nuestro servidor (código de coach: ID aleatorio del teléfono) | Funcionalidad de la app | Sí (el coach lo asocia al nombre del cliente) | No |
+| Salud y forma física → Salud | El usuario lo envía por WhatsApp al coach, solo si lo decide | Funcionalidad de la app | Sí | No |
+
+### Google Play: «Seguridad de los datos»
+
+- **¿Recoge o comparte datos?** Sí.
+- **¿Cifrado en tránsito?** Sí (todo va por HTTPS).
+- **¿Se pueden eliminar los datos?** Sí: los datos locales se borran al desinstalar; los del código
+  de coach, pidiéndolo por WhatsApp (el coach los borra en `/admin`).
+
+| Categoría → dato | Recogido / compartido | Opcional | Propósito |
+|---|---|---|---|
+| Fotos y videos → Fotos | Recogido y compartido (Anthropic), procesado de forma efímera | Sí | Funcionalidad de la app |
+| Identificadores del dispositivo u otros | Recogido y compartido (AdMob, RevenueCat) | No | Publicidad, funcionalidad, analítica |
+| Actividad en la app → Interacciones | Compartido (AdMob) | No | Publicidad, analítica |
+| Información de la app y rendimiento → Registros de fallos, diagnóstico | Compartido (AdMob) | No | Analítica |
+| Información financiera → Historial de compras | Recogido (RevenueCat) | Sí | Funcionalidad de la app |
+| Información de salud y forma física | Recogido solo si el usuario envía su resumen al coach | Sí | Funcionalidad de la app |

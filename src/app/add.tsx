@@ -76,7 +76,7 @@ export default function AddScreen() {
     try {
       const items = await searchProducts(trimmed, locale, servingLabel, controller.signal);
       setOnline({ query: trimmed, items });
-    } catch (e) {
+    } catch {
       if (!controller.signal.aborted) setOnlineError(true);
     } finally {
       if (!controller.signal.aborted) setOnlineLoading(false);

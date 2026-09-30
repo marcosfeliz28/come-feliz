@@ -16,7 +16,9 @@ export default function RecipeScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const params = useLocalSearchParams<{ id?: string; meal?: string; date?: string }>();
+  const routeParams = useLocalSearchParams<{ id?: string; meal?: string; date?: string }>();
+  // Captured once: returning here from the ingredient picker (router.dismissTo) resets the route params.
+  const [params] = useState(routeParams);
   const editingId = params.id ? Number(params.id) : undefined;
   const draft = useRecipeDraft();
   const [servingsText, setServingsText] = useState('1');

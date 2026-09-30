@@ -96,7 +96,7 @@ export const es = {
     },
   },
   onboarding: {
-    welcomeTitle: '¡Bienvenido a Come Feliz!',
+    welcomeTitle: '¡Te damos la bienvenida a Come Feliz!',
     welcomeBody:
       'Cuenta tus calorías y macros fácil, con la comida dominicana incluida. Primero, unos datos para calcular tu meta diaria.',
     start: 'Empezar',

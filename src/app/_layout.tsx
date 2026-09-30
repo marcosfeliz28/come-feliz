@@ -3,7 +3,7 @@ import '../i18n';
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useColorScheme, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
@@ -24,15 +24,19 @@ export default function RootLayout() {
   const load = useApp((s) => s.load);
   const [error, setError] = useState(false);
 
-  const start = () => {
-    setError(false);
+  const start = useCallback(() => {
     load().catch((e) => {
       console.error('Startup failed', e);
       setError(true);
     });
-  };
+  }, [load]);
 
-  useEffect(start, [load]);
+  useEffect(start, [start]);
+
+  const retry = () => {
+    setError(false);
+    start();
+  };
 
   useEffect(() => {
     if (ready || error) SplashScreen.hideAsync().catch(() => {});
@@ -44,7 +48,7 @@ export default function RootLayout() {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, padding: spacing.xl, backgroundColor: c.background }}>
         <Body center>{t('common.error')}</Body>
-        <Button title={t('common.retry')} onPress={start} />
+        <Button title={t('common.retry')} onPress={retry} />
       </View>
     );
   }

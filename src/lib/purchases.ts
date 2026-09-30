@@ -17,6 +17,7 @@ let configured = false;
 function load(): PurchasesModule | null {
   if (mod) return mod;
   try {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- lazy: native module missing in Expo Go
     mod = require('react-native-purchases') as PurchasesModule;
   } catch {
     mod = null;
