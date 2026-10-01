@@ -2,6 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 
+import { LogTabButton } from '../../components/LogTabButton';
 import { useColors } from '../../theme';
 
 export default function TabsLayout() {
@@ -34,6 +35,7 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => <Ionicons name="stats-chart" size={size} color={color} />,
         }}
       />
+      <Tabs.Screen name="log" options={{ title: t('tabs.log'), tabBarButton: () => <LogTabButton /> }} />
       <Tabs.Screen
         name="coach"
         options={{

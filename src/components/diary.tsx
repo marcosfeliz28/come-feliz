@@ -9,7 +9,15 @@ import { useSettle, useTween } from '../lib/motion';
 import { TANK_H, TANK_W, wavePath } from '../lib/visuals';
 import type { LogEntry, MealType } from '../lib/types';
 import { font, radius, spacing, useColors } from '../theme';
-import { Card, Divider, IconButton } from './ui';
+import { Card, Divider, IconButton, type IconName } from './ui';
+
+/** One icon per meal, from the same set as the rest of the app (no photos: the diary has none). */
+const MEAL_ICONS: Record<MealType, IconName> = {
+  breakfast: 'sunny-outline',
+  lunch: 'restaurant-outline',
+  dinner: 'moon-outline',
+  snack: 'nutrition-outline',
+};
 
 export function MealSection({
   meal,
@@ -34,7 +42,14 @@ export function MealSection({
   const total = entries.reduce((s, e) => s + e.kcal, 0);
   return (
     <Card style={{ paddingVertical: spacing.md }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Ionicons name={MEAL_ICONS[meal]} size={22} color={c.primary} />
+        </View>
         <View style={{ flex: 1 }}>
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(`meals.${meal}`)}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }}>

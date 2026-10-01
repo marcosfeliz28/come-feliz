@@ -104,7 +104,7 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 15. **Widget en la pantalla del teléfono** (fase 10) — calorías que quedan y agua. *Yazio, Lifesum*
 21. ★ **Plato Come Feliz** (fase 7) — cada comida dibujada como la pirámide nueva: proteína y
     vegetales primero, víveres y granos en pequeño. *Pirámide 2026, Lifesum*
-22. ★ **¿Qué como ahora?** (fase 7) — sugiere platos dominicanos que encajan con lo que queda del día,
+22. ★ **¿Qué como ahora?** (fase 7; **adelantada y hecha** en el primer lote del diseño nuevo) — sugiere platos dominicanos que encajan con lo que queda del día,
     sin IA y sin internet. *Fitia (con IA)*
 23. **Nota del día** (fase 7) — de 0 a 100 según la calidad del día, no solo las calorías.
     *Lifesum (Life Score)*
@@ -163,6 +163,9 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 **Fase 6: hecha** (1 de octubre de 2026, commits `7dace72`, `b53194c`, `3d12e29`, `16266f4` y
 `da3cef5`; detalle en `docs/AUDITORIA.md`, «Hoja de ruta: fase 6»). Falta probarla en teléfonos con
 una compilación nueva (V9). Los bocetos de la fase 7 están en un Artifact privado del dueño.
+
+**Diseño nuevo, primer lote: hecho** (Hoy y «¿Qué como ahora?»; detalle en `docs/AUDITORIA.md`).
+Siguen Tu plato, Tu constancia, Hoy avanzado y Revisión semanal.
 
 Las fases 6 y 7 funcionan en el teléfono, sin servidor ni cuentas nuevas. Una fase propuesta no
 autoriza a programar todo lo que contiene: cada fase se confirma con el dueño.

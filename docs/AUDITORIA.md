@@ -110,6 +110,7 @@ falta) · **Mitigado** (el riesgo sigue, pero acotado) · **Descartado** (con ev
 | V7 | ¿Los paquetes de fotos y los meses de Coach vuelven al reinstalar? | Los planes (no consumibles) sí vuelven con «Restaurar compras». Los consumibles pueden no volver, sobre todo en Android. Si un cliente pierde fotos o días, se le compensa con un código oficial del mismo producto. |
 | V8 | Fase 5 en teléfonos | Dictado del teclado con acento dominicano y con ruido; barra de porciones; fluidez del confeti, del escaneo y del agua; «Reducir movimiento»; VoiceOver y TalkBack en Voz, Compartir y Ajustes; compartir la tarjeta en Instagram Stories y WhatsApp. |
 | V9 | Fase 6 en teléfonos | Nueva compilación de EAS. Cambiar de modo y de tamaño de letra y recorrer cada pantalla con letra Muy grande; TalkBack y VoiceOver en Hoy, Añadir y Ajustes; copiar una comida y deshacer; tomar y elegir fotos de progreso (comprobar que la copia no lleva ubicación); actualizar desde la versión anterior con datos y comprobar que siguen ahí. |
+| V10 | Diseño nuevo (primer lote) en teléfonos | Botón «+» de la barra en Android e iOS (que no quede tapado ni corte la etiqueta); aro y macros con la letra del sistema al máximo; TalkBack y VoiceOver en Hoy y «¿Qué como ahora?» (el aro, cada macro y cada idea se leen con sus números); modo oscuro. |
 
 ## Límites por IP (V07)
 
@@ -423,6 +424,24 @@ y porciones caseras. Cada tabla nueva tiene su comprobación de huérfanos al ar
 (`src/db/integrity.ts`), su validación en los respaldos y su prueba con SQLite real. Un respaldo de
 una versión anterior se restaura con esas tablas vacías.
 
+## Diseño nuevo: primer lote (Hoy y «¿Qué como ahora?»)
+
+A partir de la revisión de ChatGPT y la propuesta visual de Gemini (1 de octubre de 2026). La propuesta
+se usó como referencia visual; las pantallas son componentes nativos de React Native y todos los
+números salen del diario y de las metas guardadas.
+
+| Punto | Estado | Dónde | Cambio | Prueba |
+|---|---|---|---|---|
+| Hoy: resumen del día | **Hecho** | `src/components/today.tsx` (`DaySummaryCard`, `MacroRow`), `src/app/(tabs)/index.tsx` | Aro con las calorías disponibles (su arco es consumidas ÷ meta), proteína, carbohidratos y grasa con barras, y «Consumidas · Meta» en palabras. Pasarse se dice con texto («+9»), no solo con color. «Cambiar meta» abre el editor de metas que ya existía, que las guarda. Tocar el aro sigue alternando con los tres anillos de macros. | Recorrido web con un día anotado de verdad |
+| Hoy: acción principal | **Hecho** | `LogActions` | Botón grande «Registrar comida» (abre Añadir en la comida según la hora y el día que se está viendo) y, debajo, Escanear, Foto IA y Voz. | Recorrido web |
+| Botón «+» en la barra | **Hecho** | `src/components/LogTabButton.tsx`, `src/app/(tabs)/log.tsx` | En el centro de la barra, con la etiqueta visible «Registrar». Abre Añadir para hoy. | Recorrido web: abre «Añadir a Almuerzo» |
+| Hoy: comidas y agua | **Hecho** | `src/components/diary.tsx` | Cada comida con un icono del mismo juego (sol, plato, luna, manzana). Se conservan copiar, guardar comida, abrir cada alimento, agua, día completo, compartir, peso y anuncio. | Recorrido web |
+| Sencillo y Avanzado | **Iguales en Hoy** | — | Las dos muestran los mismos datos y metas. Lo propio de Avanzado en Hoy (ayuno, proteína por comida, semana flexible) es de un lote posterior. | — |
+| «¿Qué como ahora?» (mejora 22, adelantada de la fase 7) | **Hecho** | `src/lib/suggest.ts`, `src/app/what-to-eat.tsx` | Alimentos de la lista de la app cuya porción habitual cabe en las calorías que quedan hoy. Primero los que más proteína dan por caloría (si ya se llegó a la proteína, los más ligeros). La búsqueda (sin acentos, por nombre o alias, en los dos idiomas) y los tipos de comida filtran esos datos reales; solo aparecen los tipos que tienen algo que cabe. Se elige en qué comida anotar. Al tocar uno se abre su ficha para revisar y cambiar la porción antes de guardar. No cambia valores, metas ni porciones. Si ya se llegó a la meta no propone nada; si una búsqueda no cabe, ofrece buscarla en todos los alimentos. | `suggest.test.ts` (6); recorrido web: filtrar, buscar, sin resultados, revisar porción y anotar |
+| Contraste y letra grande | **Hecho** (lectores de pantalla en teléfonos **A VERIFICAR**) | `src/theme/index.ts`, `src/components/today.tsx` | El naranja de botones y textos pasa de #D9480F a #C2410C (blanco sobre naranja 5,2:1 en vez de 4,3:1); el aviso en texto usa un ámbar oscuro legible. Con letra grande (de la app o del teléfono) el aro crece y las macros pasan debajo en vez de apretarse. Sin alturas fijas que recorten texto. | `accessibility.test.ts`; capturas con letra «Muy grande» y en modo oscuro |
+| Fotos de comida | **Pendiente** | — | La propuesta usa fotos ilustrativas. La app no tiene fotos con licencia de cada plato, así que se usan iconos uniformes. Hacen falta fotos propias (por ejemplo, del coach) o con licencia. | — |
+| Movimiento reducido | **Sin cambios** | `src/lib/motion.ts` | El aro y el agua siguen usando las animaciones que ya respetan «Reducir movimiento»; no se añadió ninguna animación nueva. | — |
+
 ## Proyectos nativos generados (prebuild)
 
 `npx expo prebuild --platform all` en una copia aparte, con un ID de Google falso para que corra
@@ -598,3 +617,16 @@ llamadas reales a Anthropic o RevenueCat, ni ningún despliegue.
 | App | `npx expo export --platform android` | Empaqueta (solo JavaScript; se borró al terminar) |
 
 **No se ejecutó:** pruebas en teléfonos, una compilación nativa nueva ni ningún despliegue.
+
+## Comandos ejecutados en el diseño nuevo, primer lote (1 de octubre de 2026)
+
+| Dónde | Comando | Resultado |
+|---|---|---|
+| App | `npx tsc --noEmit` | Sin errores |
+| App | `npx jest` | 26 archivos, 260 pruebas: todas pasan |
+| App | `npx eslint . --max-warnings=0` | Sin errores ni avisos |
+| App | `npx expo export --platform android` | Empaqueta (solo JavaScript; se borró al terminar) |
+| App | `npx expo export --platform web` y recorrido con Playwright | Bienvenida, un día anotado desde la app, «¿Qué como ahora?» (tipos, búsqueda, sin resultados, revisar porción y anotar), botón «+», letra «Muy grande» y modo oscuro. Sin errores en consola. |
+
+**No se ejecutó:** pruebas en teléfonos Android o iPhone, TalkBack ni VoiceOver, una compilación
+nativa nueva ni ningún despliegue.

@@ -380,6 +380,33 @@ export function SwitchRow({
   );
 }
 
+/** A filter or choice chip; its selected state is announced, not only shown. */
+export function Chip({ label, icon, selected, onPress }: { label: string; icon?: IconName; selected: boolean; onPress: () => void }) {
+  const c = useColors();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityState={{ selected }}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 6,
+        minHeight: 44,
+        paddingHorizontal: spacing.lg,
+        borderRadius: radius.pill,
+        borderWidth: 1.5,
+        borderColor: selected ? c.primary : c.border,
+        backgroundColor: selected ? c.primary : c.surface,
+        opacity: pressed ? 0.75 : 1,
+      })}
+    >
+      {icon && <Ionicons name={icon} size={18} color={selected ? c.onPrimary : c.primary} />}
+      <Text style={{ color: selected ? c.onPrimary : c.text, fontSize: font.small + 1, fontWeight: selected ? '700' : '600' }}>{label}</Text>
+    </Pressable>
+  );
+}
+
 export function Divider() {
   const c = useColors();
   return <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.border }} />;

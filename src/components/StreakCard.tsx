@@ -7,7 +7,7 @@ import { font, radius, spacing, useColors } from '../theme';
 import { IconButton } from './ui';
 
 /** One line under the date: the current logging streak, in encouraging words (never guilt). */
-export function StreakLine({ streak }: { streak: Streak }) {
+export function StreakLine({ streak, align = 'center' }: { streak: Streak; align?: 'center' | 'flex-start' }) {
   const { t } = useTranslation();
   const c = useColors();
   const active = streak.days > 0;
@@ -23,7 +23,7 @@ export function StreakLine({ streak }: { streak: Streak }) {
       style={{
         flexDirection: 'row',
         alignItems: 'center',
-        alignSelf: 'center',
+        alignSelf: align,
         gap: 6,
         paddingHorizontal: spacing.md,
         paddingVertical: 6,

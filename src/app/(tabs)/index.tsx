@@ -6,12 +6,12 @@ import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
-import { MacroBar, MultiRing, ProgressRing } from '../../components/charts';
 import { Confetti } from '../../components/Confetti';
 import { MealSection, WaterCard } from '../../components/diary';
 import { LockedCard } from '../../components/LockedCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
-import { Card, IconButton, Screen, SwitchRow, type IconName } from '../../components/ui';
+import { DayHeader, DaySummaryCard, LogActions, WhatToEatCard, type QuickAction } from '../../components/today';
+import { Card, Screen, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
 import { FREE_HISTORY_DAYS } from '../../config';
 import {
@@ -39,7 +39,7 @@ import { computeStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } 
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useApp, useTier } from '../../store/app';
-import { font, radius, spacing, useColors } from '../../theme';
+import { font, spacing, useColors } from '../../theme';
 
 export default function TodayScreen() {
   const { t } = useTranslation();
@@ -130,19 +130,10 @@ export default function TodayScreen() {
     reload();
   });
 
+  // Everything below comes from the diary and the saved goals (the same in Simple and Advanced).
   const totals = sumTotals(entries);
-  const goalKcal = goals?.kcal ?? 2000;
-  const remaining = goalKcal - totals.kcal;
-  const macros = [
-    { key: 'protein', value: totals.protein, goal: goals?.protein ?? 0, color: c.protein },
-    { key: 'carbs', value: totals.carbs, goal: goals?.carbs ?? 0, color: c.carbs },
-    { key: 'fat', value: totals.fat, goal: goals?.fat ?? 0, color: c.fat },
-  ] as const;
-  const pct = (value: number, goal: number) => (goal > 0 ? Math.round((value / goal) * 100) : 0);
-  const ringLabel =
-    ringView === 'kcal'
-      ? t('diary.ringKcal', { eaten: formatNumber(totals.kcal, locale), goal: formatNumber(goalKcal, locale) })
-      : macros.map((m) => `${t(`macros.${m.key}`)} ${pct(m.value, m.goal)}%`).join(', ');
+  const dayGoals = { kcal: goals?.kcal ?? 2000, protein: goals?.protein ?? 0, carbs: goals?.carbs ?? 0, fat: goals?.fat ?? 0 };
+  const remaining = dayGoals.kcal - totals.kcal;
 
   const dayLabel = age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(date, locale);
 
@@ -153,8 +144,7 @@ export default function TodayScreen() {
     await setWater(date, ml);
   };
 
-  const quick: { icon: IconName; label: string; onPress: () => void }[] = [
-    { icon: 'search', label: t('add.tabs.search'), onPress: () => openAdd(suggestedMeal()) },
+  const quick: QuickAction[] = [
     { icon: 'barcode-outline', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal: suggestedMeal(), date } }) },
     { icon: 'camera', label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal: suggestedMeal(), date } }) },
     { icon: 'mic', label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal: suggestedMeal(), date } }) },
@@ -163,17 +153,15 @@ export default function TodayScreen() {
   return (
     <View style={{ flex: 1 }}>
       <Screen contentStyle={{ paddingTop: insets.top + spacing.sm }}>
-        {/* Date navigation */}
-        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-          <IconButton icon="chevron-back" label={t('diary.prevDay')} onPress={() => goTo(addDays(date, -1))} />
-          <View style={{ alignItems: 'center' }}>
-            <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{dayLabel}</Text>
-            {age <= 1 && <Text style={{ color: c.textMuted, fontSize: font.small }}>{formatDateLong(date, locale)}</Text>}
-          </View>
-          <IconButton icon="chevron-forward" label={t('diary.nextDay')} disabled={date >= today} onPress={() => goTo(addDays(date, 1))} />
-        </View>
+        <DayHeader
+          title={dayLabel}
+          subtitle={age <= 1 ? formatDateLong(date, locale) : undefined}
+          onPrev={() => goTo(addDays(date, -1))}
+          onNext={() => goTo(addDays(date, 1))}
+          nextDisabled={date >= today}
+        />
 
-        {age === 0 && streak && <StreakLine streak={streak} />}
+        {age === 0 && streak && <StreakLine streak={streak} align="flex-start" />}
 
         {locked ? (
           <LockedCard title={t('diary.historyLockedTitle')} body={t('diary.historyLocked')} icon="calendar" />
@@ -181,68 +169,22 @@ export default function TodayScreen() {
           <>
             {age === 0 && celebration && <MilestoneCard days={celebration.days} onClose={() => setCelebration(null)} />}
 
-            {/* Calories + macros */}
-            <Card style={{ alignItems: 'center', gap: spacing.lg }}>
-              <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-around', alignSelf: 'stretch' }}>
-                <Stat label={t('diary.eaten')} value={formatNumber(totals.kcal, locale)} />
-                {/* Tap the ring to switch between calories and the three macros. */}
-                <Pressable
-                  onPress={() => setRingView((v) => (v === 'kcal' ? 'macros' : 'kcal'))}
-                  accessibilityRole="button"
-                  accessibilityLabel={ringLabel}
-                  accessibilityHint={t('diary.ringHint')}
-                >
-                  {ringView === 'kcal' ? (
-                    <ProgressRing progress={totals.kcal / goalKcal}>
-                      <Text style={{ color: remaining < 0 ? c.danger : c.text, fontSize: font.hero, fontWeight: '800' }}>
-                        {formatNumber(Math.abs(remaining), locale)}
-                      </Text>
-                      <Text style={{ color: c.textMuted, fontSize: font.small }}>
-                        {remaining < 0 ? t('diary.overShort') : t('diary.remaining')}
-                      </Text>
-                    </ProgressRing>
-                  ) : (
-                    <MultiRing rings={macros.map((m) => ({ progress: m.goal > 0 ? m.value / m.goal : 0, color: m.color }))}>
-                      {macros.map((m) => (
-                        <Text key={m.key} style={{ color: m.color, fontSize: font.small, fontWeight: '800' }}>
-                          {`${t(`macros.${m.key}Short`)} ${pct(m.value, m.goal)}%`}
-                        </Text>
-                      ))}
-                    </MultiRing>
-                  )}
-                </Pressable>
-                <Stat label={t('diary.goal')} value={formatNumber(goalKcal, locale)} />
-              </View>
-              <View style={{ flexDirection: 'row', gap: spacing.lg, alignSelf: 'stretch' }}>
-                <MacroBar label={t('macros.protein')} value={totals.protein} goal={goals?.protein ?? 0} color={c.protein} />
-                <MacroBar label={t('macros.carbs')} value={totals.carbs} goal={goals?.carbs ?? 0} color={c.carbs} />
-                <MacroBar label={t('macros.fat')} value={totals.fat} goal={goals?.fat ?? 0} color={c.fat} />
-              </View>
-            </Card>
+            <DaySummaryCard
+              totals={totals}
+              goals={dayGoals}
+              view={ringView}
+              onToggleView={() => setRingView((v) => (v === 'kcal' ? 'macros' : 'kcal'))}
+              onEditGoal={() => router.push('/goals')}
+            />
 
-            {/* Quick actions */}
-            <View style={{ flexDirection: 'row', gap: spacing.md }}>
-              {quick.map((q) => (
-                <Pressable
-                  key={q.icon}
-                  onPress={q.onPress}
-                  accessibilityRole="button"
-                  style={({ pressed }) => ({
-                    flex: 1,
-                    alignItems: 'center',
-                    gap: 6,
-                    paddingVertical: spacing.md,
-                    borderRadius: radius.lg,
-                    backgroundColor: c.primarySoft,
-                    opacity: pressed ? 0.7 : 1,
-                  })}
-                >
-                  <Ionicons name={q.icon} size={24} color={c.primary} />
-                  <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{q.label}</Text>
-                </Pressable>
-              ))}
-            </View>
+            <LogActions onLog={() => openAdd(suggestedMeal())} quick={quick} />
 
+            {/* Ideas only for today and while there are calories left: never to eat past the goal. */}
+            {age === 0 && remaining > 0 && (
+              <WhatToEatCard remainingKcal={remaining} onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />
+            )}
+
+            <SectionTitle>{t('diary.yourMeals')}</SectionTitle>
             {MEAL_TYPES.map((meal) => (
               <MealSection
                 key={meal}
@@ -254,6 +196,8 @@ export default function TodayScreen() {
                 onSave={() => router.push({ pathname: '/save-meal', params: { meal, date } })}
               />
             ))}
+
+            <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
 
             <Card style={{ paddingVertical: spacing.xs }}>
               <SwitchRow
@@ -267,8 +211,6 @@ export default function TodayScreen() {
                 }}
               />
             </Card>
-
-            <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
 
             {entries.length > 0 && (
               <Pressable onPress={() => router.push({ pathname: '/share', params: { date } })} accessibilityRole="button">
@@ -308,16 +250,6 @@ export default function TodayScreen() {
       {age === 0 && celebration?.confetti && celebrations && !reducedMotion && (
         <Confetti key={celebration.days} onDone={() => setCelebration((c) => c && { ...c, confetti: false })} />
       )}
-    </View>
-  );
-}
-
-function Stat({ label, value }: { label: string; value: string }) {
-  const c = useColors();
-  return (
-    <View style={{ alignItems: 'center', minWidth: 64 }}>
-      <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{value}</Text>
-      <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
     </View>
   );
 }

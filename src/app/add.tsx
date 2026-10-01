@@ -36,13 +36,14 @@ export default function AddScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string }>();
+  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string }>();
   const meal = isMealType(params.meal) ? params.meal : 'snack';
   const date = params.date ?? todayKey();
   const recipeMode = params.mode === 'recipe';
 
-  const [query, setQuery] = useState('');
-  const [tab, setTab] = useState<Tab>('recent');
+  // A search can arrive already typed (from «¿Qué como ahora?»: "search it in all foods").
+  const [query, setQuery] = useState(params.q ?? '');
+  const [tab, setTab] = useState<Tab>((params.q ?? '').trim().length >= 2 ? 'search' : 'recent');
   const [recent, setRecent] = useState<FoodItem[]>([]);
   const [favorites, setFavorites] = useState<FoodItem[]>([]);
   const [mine, setMine] = useState<FoodItem[]>([]);

@@ -1,0 +1,92 @@
+import { nutrientsForGrams, sumTotals } from './nutrition';
+import { localFoodScore, normalizeText } from './search';
+import type { FoodCategory, Goals, Locale, LocalFood, MacroTotals } from './types';
+
+/**
+ * Improvement 22, «¿Qué como ahora?»: foods from the app's own list (no AI, no internet) whose usual
+ * serving fits in what is left of the day's calories. It only filters and orders real data: it never
+ * changes a food's values, a goal or a serving. The serving shown is the food's first one, the same
+ * the food screen opens with, where the user reviews it before logging.
+ */
+
+/** Never offered as "something to eat": oils and condiments, and odds and ends. */
+export const NOT_SUGGESTED: readonly FoodCategory[] = ['fat', 'other'];
+
+/** Order of the category chips. */
+export const CATEGORY_ORDER: readonly FoodCategory[] = [
+  'dominican',
+  'latin',
+  'protein',
+  'vegetable',
+  'fruit',
+  'grain',
+  'dairy',
+  'snack',
+  'drink',
+  'sweet',
+];
+
+export type Suggestion = {
+  key: string;
+  name: string;
+  category: FoodCategory;
+  servingLabel: string;
+  grams: number;
+} & MacroTotals;
+
+/**
+ * 'protein': most protein for its calories first (protein still left today), so lean foods come
+ * before fatty ones with the same protein. 'light': fewest calories first.
+ */
+export type SuggestionOrder = 'protein' | 'light';
+
+/** Goal minus what was eaten (negative when over). */
+export function remainingToday(goals: Pick<Goals, 'kcal' | 'protein' | 'carbs' | 'fat'>, eaten: readonly MacroTotals[]): MacroTotals {
+  const totals = sumTotals([...eaten]);
+  return {
+    kcal: goals.kcal - totals.kcal,
+    protein: goals.protein - totals.protein,
+    carbs: goals.carbs - totals.carbs,
+    fat: goals.fat - totals.fat,
+  };
+}
+
+export function suggestFoods(
+  foods: readonly LocalFood[],
+  remaining: MacroTotals,
+  locale: Locale,
+  options: { query?: string; category?: FoodCategory | null; limit?: number } = {},
+): { order: SuggestionOrder; categories: FoodCategory[]; items: Suggestion[] } {
+  const order: SuggestionOrder = remaining.protein > 0 ? 'protein' : 'light';
+  if (!(remaining.kcal > 0)) return { order, categories: [], items: [] };
+
+  const fitting: { s: Suggestion; food: LocalFood }[] = [];
+  for (const food of foods) {
+    if (NOT_SUGGESTED.includes(food.category)) continue;
+    const serving = food.servings[0];
+    if (!serving) continue;
+    const n = nutrientsForGrams(food.per100g, serving.grams);
+    if (n.kcal > remaining.kcal) continue;
+    const s = { key: `local:${food.id}`, name: food.name[locale], category: food.category, servingLabel: serving.label[locale], grams: serving.grams, ...n };
+    fitting.push({ s, food });
+  }
+
+  // Chips only for categories that have something that fits (before the search, so they don't jump while typing).
+  const present = new Set(fitting.map((f) => f.food.category));
+  const categories = CATEGORY_ORDER.filter((cat) => present.has(cat));
+
+  const inCategory = options.category ? fitting.filter((f) => f.food.category === options.category) : fitting;
+  const density = (s: Suggestion) => (s.kcal > 0 ? s.protein / s.kcal : 0);
+  const byOrder = (a: Suggestion, b: Suggestion) =>
+    order === 'protein' ? density(b) - density(a) || a.kcal - b.kcal : a.kcal - b.kcal || density(b) - density(a);
+
+  const query = normalizeText(options.query ?? '');
+  const items = query
+    ? inCategory
+        .map((f) => ({ s: f.s, score: localFoodScore(f.food, query, locale) }))
+        .filter((x) => x.score > 0)
+        .sort((a, b) => b.score - a.score || byOrder(a.s, b.s))
+        .map((x) => x.s)
+    : inCategory.map((f) => f.s).sort(byOrder);
+  return { order, categories, items: items.slice(0, options.limit ?? 40) };
+}

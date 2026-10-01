@@ -13,6 +13,8 @@ export type Colors = {
   success: string;
   danger: string;
   warning: string;
+  /** Warning color for text (the plain warning color is too light for text on white). */
+  warningText: string;
   protein: string;
   carbs: string;
   fat: string;
@@ -27,12 +29,14 @@ const light: Colors = {
   border: '#EADFD6',
   text: '#1B1B1F',
   textMuted: '#6B6570',
-  primary: '#D9480F',
+  // A little darker than the brand's #D9480F so text and white-on-orange buttons pass 4.5:1.
+  primary: '#C2410C',
   onPrimary: '#FFFFFF',
   primarySoft: '#FFE3D3',
   success: '#2B8A3E',
   danger: '#C92A2A',
   warning: '#E67700',
+  warningText: '#9A5B00',
   protein: '#1C7ED6',
   carbs: '#E8A100',
   fat: '#9C36B5',
@@ -53,6 +57,7 @@ const dark: Colors = {
   success: '#69DB7C',
   danger: '#FF8787',
   warning: '#FFC078',
+  warningText: '#FFC078',
   protein: '#74C0FC',
   carbs: '#FFD43B',
   fat: '#DA77F2',

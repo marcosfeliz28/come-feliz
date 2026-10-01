@@ -53,15 +53,20 @@ export function localFoodToItem(food: LocalFood, locale: Locale): FoodItem {
   };
 }
 
+/** Relevance of a built-in food for `query`: its name in either language and its aliases (0 = no match). */
+export function localFoodScore(food: LocalFood, query: string, locale: Locale): number {
+  const other: Locale = locale === 'es' ? 'en' : 'es';
+  return Math.max(
+    matchScore(query, food.name[locale]) * 1.2,
+    matchScore(query, food.name[other]),
+    ...(food.aliases ?? []).map((a) => matchScore(query, a) * 0.9),
+  );
+}
+
 export function searchLocalFoods(foods: LocalFood[], query: string, locale: Locale, limit = 30): FoodItem[] {
   const scored: { food: LocalFood; score: number }[] = [];
   for (const food of foods) {
-    const other: Locale = locale === 'es' ? 'en' : 'es';
-    const score = Math.max(
-      matchScore(query, food.name[locale]) * 1.2,
-      matchScore(query, food.name[other]),
-      ...(food.aliases ?? []).map((a) => matchScore(query, a) * 0.9),
-    );
+    const score = localFoodScore(food, query, locale);
     if (score > 0) scored.push({ food, score });
   }
   return scored
