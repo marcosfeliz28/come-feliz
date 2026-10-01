@@ -94,6 +94,9 @@ export default function RootLayout() {
             <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
             <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
+            <Stack.Screen name="copy-meal" />
+            <Stack.Screen name="saved-meals" options={{ title: t('savedMeals.title') }} />
+            <Stack.Screen name="save-meal" options={{ title: t('saveMeal.title') }} />
             <Stack.Screen name="premium" options={{ title: t('premium.title'), presentation: 'modal' }} />
           </Stack.Protected>
           <Stack.Protected guard={!hasProfile}>

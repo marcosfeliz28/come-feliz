@@ -16,11 +16,17 @@ export function MealSection({
   entries,
   onAdd,
   onOpen,
+  onCopy,
+  onSave,
 }: {
   meal: MealType;
   entries: LogEntry[];
   onAdd: () => void;
   onOpen: (entry: LogEntry) => void;
+  /** Copy this meal from another day (improvement 13). */
+  onCopy?: () => void;
+  /** Save this meal's foods to log again in one go (improvement 14). */
+  onSave?: () => void;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -35,12 +41,22 @@ export function MealSection({
             {formatNumber(total, locale)} {t('common.kcal')}
           </Text>
         </View>
+        {onSave && entries.length > 0 && (
+          <IconButton icon="bookmark-outline" label={t('diary.saveMeal', { meal: t(`meals.${meal}`) })} onPress={onSave} />
+        )}
         <IconButton icon="add-circle" size={32} label={t('diary.addTo', { meal: t(`meals.${meal}`) })} onPress={onAdd} />
       </View>
       {entries.length === 0 ? (
-        <Pressable onPress={onAdd} accessibilityRole="button">
-          <Text style={{ color: c.textMuted, fontSize: font.small, marginTop: spacing.sm }}>{t('diary.emptyMeal')}</Text>
-        </Pressable>
+        <View style={{ flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.md, marginTop: spacing.sm }}>
+          <Pressable onPress={onAdd} accessibilityRole="button">
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('diary.emptyMeal')}</Text>
+          </Pressable>
+          {onCopy && (
+            <Pressable onPress={onCopy} accessibilityRole="button" hitSlop={8}>
+              <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700' }}>{t('diary.copyFromDay')}</Text>
+            </Pressable>
+          )}
+        </View>
       ) : (
         <View style={{ marginTop: spacing.sm }}>
           {entries.map((e, i) => (

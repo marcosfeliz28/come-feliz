@@ -148,6 +148,9 @@ describe('references between tables (src/db/integrity.ts)', () => {
       INSERT INTO recipes (id, name, servings, created_at) VALUES (1, 'Sancocho', 6, 1);
       INSERT INTO recipe_items (recipe_id, food_key, name, grams, kcal, protein, carbs, fat) VALUES (1, 'local:yuca', 'Yuca', 300, 480, 4, 114, 1);
       INSERT INTO recipe_items (recipe_id, food_key, name, grams, kcal, protein, carbs, fat) VALUES (9, 'local:yuca', 'Yuca', 300, 480, 4, 114, 1);
+      INSERT INTO saved_meals (id, name, created_at) VALUES (1, 'Mi desayuno', 1);
+      INSERT INTO saved_meal_items (saved_meal_id, food_key, name, grams, serving_label, quantity, kcal, protein, carbs, fat) VALUES (1, 'local:do-mangu', 'Mangú', 250, '1 plato', 1, 300, 4, 60, 6);
+      INSERT INTO saved_meal_items (saved_meal_id, food_key, name, grams, serving_label, quantity, kcal, protein, carbs, fat) VALUES (8, 'local:do-mangu', 'Mangú', 250, '1 plato', 1, 300, 4, 60, 6);
       INSERT INTO favorites VALUES ('custom:1', 1), ('custom:2', 1), ('recipe:1', 1), ('recipe:7', 1), ('local:do-mangu', 1), ('off:7460123456789', 1);
       INSERT INTO kv VALUES ('recipeDraft:new', '{}'), ('recipeDraft:1', '{}'), ('recipeDraft:5', '{}'), ('profile', '{}');
       INSERT INTO entries (date, meal, food_key, name, grams, serving_label, quantity, kcal, protein, carbs, fat, created_at)
@@ -158,9 +161,9 @@ describe('references between tables (src/db/integrity.ts)', () => {
 
   it('counts the orphans of every reference, and the start clean-up removes exactly those', async () => {
     const db = await withOrphans();
-    expect(orphanCounts(db)).toEqual({ recipe_items: 1, favorites_custom: 1, favorites_recipe: 1, recipe_drafts: 1 });
+    expect(orphanCounts(db)).toEqual({ recipe_items: 1, saved_meal_items: 1, favorites_custom: 1, favorites_recipe: 1, recipe_drafts: 1 });
     db.exec(ORPHAN_CLEANUP_SQL);
-    expect(orphanCounts(db)).toEqual({ recipe_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
+    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
     expect(db.prepare('SELECT food_key FROM favorites ORDER BY food_key').all().map((r) => r.food_key)).toEqual([
       'custom:1',
       'local:do-mangu',
@@ -216,7 +219,7 @@ describe('deletions in the app (repo) on a connection without foreign keys', () 
     expect(db.prepare('SELECT recipe_id FROM recipe_items').all()).toEqual([{ recipe_id: otherId }]);
     expect(db.prepare('SELECT food_key FROM favorites').all()).toEqual([]);
     expect(db.prepare('SELECT name, kcal FROM entries').all()).toEqual([{ name: 'Batida', kcal: 200 }]);
-    expect(orphanCounts(db)).toEqual({ recipe_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
+    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
   });
 });
 
@@ -240,6 +243,6 @@ describe('restore and references', () => {
     expect(inspection.counts.favorites).toBe(2);
     await restoreBackup(backup);
     expect(db.prepare('SELECT food_key FROM favorites ORDER BY food_key').all().map((r) => r.food_key)).toEqual(['custom:1', 'local:do-mangu']);
-    expect(orphanCounts(db)).toEqual({ recipe_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
+    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
   });
 });

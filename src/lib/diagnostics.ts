@@ -136,6 +136,7 @@ export async function runDatabaseDiagnostics(): Promise<DiagnosticCheck[]> {
         await exclusive(db, async (tx) => {
           await tx.execAsync(`
             INSERT INTO recipe_items (recipe_id, food_key, name, grams, kcal, protein, carbs, fat) VALUES (99, 'local:x', 'x', 1, 1, 0, 0, 0);
+            INSERT INTO saved_meal_items (saved_meal_id, food_key, name, grams, serving_label, quantity, kcal, protein, carbs, fat) VALUES (95, 'local:x', 'x', 1, '1', 1, 1, 0, 0, 0);
             INSERT INTO favorites VALUES ('recipe:98', 0), ('custom:97', 0);
             INSERT INTO kv VALUES ('recipeDraft:96', '{}');
           `);

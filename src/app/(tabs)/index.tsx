@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,9 +11,21 @@ import { Confetti } from '../../components/Confetti';
 import { MealSection, WaterCard } from '../../components/diary';
 import { LockedCard } from '../../components/LockedCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
-import { Card, IconButton, Screen, type IconName } from '../../components/ui';
+import { Card, IconButton, Screen, SwitchRow, type IconName } from '../../components/ui';
+import { UndoBar } from '../../components/UndoBar';
 import { FREE_HISTORY_DAYS } from '../../config';
-import { getEntriesForDate, getWater, kvGet, kvSet, latestWeight, listLoggedDays, setWater, type WeightRow } from '../../db/repo';
+import {
+  getDayComplete,
+  getEntriesForDate,
+  getWater,
+  kvGet,
+  kvSet,
+  latestWeight,
+  listLoggedDays,
+  setDayComplete,
+  setWater,
+  type WeightRow,
+} from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
 import { formatDateLong, formatNumber } from '../../lib/format';
@@ -38,6 +50,7 @@ export default function TodayScreen() {
   const goals = useApp((s) => s.goals);
   const profile = useApp((s) => s.profile);
   const celebrations = useApp((s) => s.celebrations);
+  const dataVersion = useApp((s) => s.dataVersion);
   const reducedMotion = useReducedMotion();
 
   const [date, setDate] = useState(todayKey());
@@ -46,6 +59,8 @@ export default function TodayScreen() {
   const [weight, setWeight] = useState<WeightRow | null>(null);
   const [streak, setStreak] = useState<Streak | null>(null);
   const [ringView, setRingView] = useState<'kcal' | 'macros'>('kcal');
+  /** The user said this day's log is complete (phase 6; used by the weekly summary). */
+  const [complete, setComplete] = useState(false);
   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
   const [celebration, setCelebration] = useState<{ days: number; confetti: boolean } | null>(null);
 
@@ -55,13 +70,15 @@ export default function TodayScreen() {
 
   const reload = useCallback(async () => {
     const now = todayKey();
-    const [e, w, lw, loggedDays] = await Promise.all([
+    const [e, w, lw, loggedDays, done] = await Promise.all([
       getEntriesForDate(date),
       getWater(date),
       latestWeight(),
       listLoggedDays(now),
+      getDayComplete(date),
     ]);
     setEntries(e);
+    setComplete(done === true);
     setWaterState(w);
     setWeight(lw);
     const current = computeStreak(loggedDays, now);
@@ -73,6 +90,15 @@ export default function TodayScreen() {
       setCelebration({ days: reached, confetti: true });
     }
   }, [date, setCelebration]);
+
+  // A copied or saved meal was added (or undone) while this screen is open: show it.
+  const reloadRef = useRef(reload);
+  useEffect(() => {
+    reloadRef.current = reload;
+  }, [reload]);
+  useEffect(() => {
+    if (dataVersion > 0) reloadRef.current();
+  }, [dataVersion]);
 
   // True while the user is looking at "today": after midnight the screen moves to the new day.
   // A past day chosen on purpose is kept.
@@ -224,8 +250,23 @@ export default function TodayScreen() {
                 entries={entries.filter((e) => e.meal === meal)}
                 onAdd={() => openAdd(meal)}
                 onOpen={(e) => router.push({ pathname: '/food', params: { entryId: String(e.id) } })}
+                onCopy={() => router.push({ pathname: '/copy-meal', params: { meal, date } })}
+                onSave={() => router.push({ pathname: '/save-meal', params: { meal, date } })}
               />
             ))}
+
+            <Card style={{ paddingVertical: spacing.xs }}>
+              <SwitchRow
+                icon="checkmark-done-outline"
+                title={t('diary.dayComplete')}
+                subtitle={t('diary.dayCompleteHint')}
+                value={complete}
+                onValueChange={(on) => {
+                  setComplete(on);
+                  setDayComplete(date, on);
+                }}
+              />
+            </Card>
 
             <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
 
@@ -263,6 +304,7 @@ export default function TodayScreen() {
           </>
         )}
       </Screen>
+      <UndoBar />
       {age === 0 && celebration?.confetti && celebrations && !reducedMotion && (
         <Confetti key={celebration.days} onDone={() => setCelebration((c) => c && { ...c, confetti: false })} />
       )}

@@ -108,11 +108,70 @@ export function addEntry(entry: NewEntry): Promise<number> {
   return write((db) => insertEntry(db, entry));
 }
 
-/** Adds several entries at once (all or nothing). */
-export function addEntries(entries: NewEntry[]): Promise<void> {
-  return runInTransaction(async (tx) => {
-    for (const e of entries) await insertEntry(tx, e);
+/** Adds several entries at once (all or nothing). Returns their ids, in order (for undo). */
+export async function addEntries(entries: NewEntry[]): Promise<number[]> {
+  const ids: number[] = [];
+  await runInTransaction(async (tx) => {
+    for (const e of entries) ids.push(await insertEntry(tx, e));
   });
+  return ids;
+}
+
+/** Deletes several entries at once (all or nothing): undoing a copy or a saved meal. */
+export function deleteEntries(ids: number[]): Promise<void> {
+  return runInTransaction(async (tx) => {
+    for (const id of ids) await tx.runAsync('DELETE FROM entries WHERE id = ?', id);
+  });
+}
+
+/** An entry logged again, on another day or meal, with its own nutrients copied (a snapshot). */
+export const entryCopy = (e: Omit<LogEntry, 'id' | 'createdAt' | 'date' | 'meal'>, date: string, meal: MealType): NewEntry => ({
+  date,
+  meal,
+  foodKey: e.foodKey,
+  name: e.name,
+  brand: e.brand ?? null,
+  grams: e.grams,
+  servingLabel: e.servingLabel,
+  quantity: e.quantity,
+  kcal: e.kcal,
+  protein: e.protein,
+  carbs: e.carbs,
+  fat: e.fat,
+});
+
+/** A meal on one day: its entries, for copying (improvement 13). */
+export type DayMeal = { date: string; meal: MealType; entries: LogEntry[]; kcal: number };
+
+/**
+ * The last days (newest first, before or after `exceptDate`) that have entries in `meal`, for the
+ * "copy from another day" list. At most `limit` days.
+ */
+export async function listDayMeals(meal: MealType, exceptDate: string, limit = 14): Promise<DayMeal[]> {
+  const db = await getDb();
+  const days = await db.getAllAsync<{ date: string }>(
+    'SELECT DISTINCT date FROM entries WHERE meal = ? AND date <> ? ORDER BY date DESC LIMIT ?',
+    meal,
+    exceptDate,
+    limit,
+  );
+  const out: DayMeal[] = [];
+  for (const { date } of days) {
+    const rows = await db.getAllAsync<EntryRow>('SELECT * FROM entries WHERE date = ? AND meal = ? ORDER BY created_at', date, meal);
+    const entries = rows.map(toEntry);
+    out.push({ date, meal, entries, kcal: entries.reduce((s, e) => s + e.kcal, 0) });
+  }
+  return out;
+}
+
+/** Copies a meal of one day into a meal of another day (all or nothing). Returns the new ids (for undo). */
+export async function copyMeal(from: { date: string; meal: MealType }, to: { date: string; meal: MealType }): Promise<number[]> {
+  const ids: number[] = [];
+  await runInTransaction(async (tx) => {
+    const rows = await tx.getAllAsync<EntryRow>('SELECT * FROM entries WHERE date = ? AND meal = ? ORDER BY created_at', from.date, from.meal);
+    for (const row of rows) ids.push(await insertEntry(tx, entryCopy(toEntry(row), to.date, to.meal)));
+  });
+  return ids;
 }
 
 export function updateEntry(id: number, entry: NewEntry): Promise<void> {
@@ -515,4 +574,124 @@ export async function listWeights(from?: string, to?: string): Promise<WeightRow
 export async function latestWeight(): Promise<WeightRow | null> {
   const db = await getDb();
   return db.getFirstAsync<WeightRow>('SELECT date, kg FROM weights ORDER BY date DESC LIMIT 1');
+}
+
+/* ---------- saved meals (improvement 14) ---------- */
+
+export type SavedMealItem = Omit<LogEntry, 'id' | 'createdAt' | 'date' | 'meal'>;
+export type SavedMeal = { id: number; name: string; items: SavedMealItem[]; kcal: number };
+
+type SavedMealItemRow = {
+  saved_meal_id: number;
+  food_key: string;
+  name: string;
+  brand: string | null;
+  grams: number;
+  serving_label: string;
+  quantity: number;
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+};
+
+const toSavedItem = (r: SavedMealItemRow): SavedMealItem => ({
+  foodKey: r.food_key,
+  name: r.name,
+  brand: r.brand,
+  grams: r.grams,
+  servingLabel: r.serving_label,
+  quantity: r.quantity,
+  kcal: r.kcal,
+  protein: r.protein,
+  carbs: r.carbs,
+  fat: r.fat,
+});
+
+/** Saved meals, most recently created first, with their foods. */
+export async function listSavedMeals(): Promise<SavedMeal[]> {
+  const db = await getDb();
+  const meals = await db.getAllAsync<{ id: number; name: string }>('SELECT id, name FROM saved_meals ORDER BY created_at DESC, id DESC');
+  const items = await db.getAllAsync<SavedMealItemRow>('SELECT * FROM saved_meal_items ORDER BY id');
+  return meals.map((m) => {
+    const own = items.filter((i) => i.saved_meal_id === m.id).map(toSavedItem);
+    return { id: m.id, name: m.name, items: own, kcal: own.reduce((s, i) => s + i.kcal, 0) };
+  });
+}
+
+/** Saves foods (e.g. today's breakfast) as a meal to log again in one go. Returns its id. */
+export async function saveMeal(name: string, items: SavedMealItem[]): Promise<number> {
+  let id = 0;
+  await runInTransaction(async (tx) => {
+    const res = await tx.runAsync('INSERT INTO saved_meals (name, created_at) VALUES (?, ?)', name, Date.now());
+    id = res.lastInsertRowId;
+    for (const i of items) {
+      await tx.runAsync(
+        `INSERT INTO saved_meal_items (saved_meal_id, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        id,
+        i.foodKey,
+        i.name,
+        i.brand ?? null,
+        i.grams,
+        i.servingLabel,
+        i.quantity,
+        i.kcal,
+        i.protein,
+        i.carbs,
+        i.fat,
+      );
+    }
+  });
+  return id;
+}
+
+export function deleteSavedMeal(id: number): Promise<void> {
+  return runInTransaction(async (tx) => {
+    // Explicitly, like recipes: the declared cascade is not enforced on native (src/db/integrity.ts).
+    await tx.runAsync('DELETE FROM saved_meal_items WHERE saved_meal_id = ?', id);
+    await tx.runAsync('DELETE FROM saved_meals WHERE id = ?', id);
+  });
+}
+
+/** Logs every food of a saved meal into a day's meal (all or nothing). Returns the new ids (for undo). */
+export async function logSavedMeal(id: number, date: string, meal: MealType): Promise<number[]> {
+  const ids: number[] = [];
+  await runInTransaction(async (tx) => {
+    const rows = await tx.getAllAsync<SavedMealItemRow>('SELECT * FROM saved_meal_items WHERE saved_meal_id = ? ORDER BY id', id);
+    for (const row of rows) ids.push(await insertEntry(tx, entryCopy(toSavedItem(row), date, meal)));
+  });
+  return ids;
+}
+
+/* ---------- day status ---------- */
+
+/** Whether the user said this day's log is complete (null: not said). */
+export async function getDayComplete(date: string): Promise<boolean | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ complete: number }>('SELECT complete FROM day_status WHERE date = ?', date);
+  return row ? row.complete === 1 : null;
+}
+
+export function setDayComplete(date: string, complete: boolean): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync(
+      `INSERT INTO day_status (date, complete, updated_at) VALUES (?, ?, ?)
+       ON CONFLICT(date) DO UPDATE SET complete = excluded.complete, updated_at = excluded.updated_at`,
+      date,
+      complete ? 1 : 0,
+      Date.now(),
+    );
+  });
+}
+
+/** Days marked complete between two dates (inclusive). */
+export async function listCompleteDays(from: string, to: string): Promise<string[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{ date: string }>(
+    'SELECT date FROM day_status WHERE complete = 1 AND date BETWEEN ? AND ? ORDER BY date',
+    from,
+    to,
+  );
+  return rows.map((r) => r.date);
 }

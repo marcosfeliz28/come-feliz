@@ -1,0 +1,82 @@
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Text, View } from 'react-native';
+
+import { Body, Button, Card, EmptyState, Screen, Small } from '../components/ui';
+import { copyMeal, type DayMeal, listDayMeals } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { daysBetween, todayKey } from '../lib/dates';
+import { formatDateLong, formatNumber } from '../lib/format';
+import { isMealType } from '../lib/meals';
+import { useApp } from '../store/app';
+import { font, spacing, useColors } from '../theme';
+
+/**
+ * Improvement 13: copy a meal from another day (e.g. yesterday's breakfast) into this day's meal.
+ * The copy keeps each food's own nutrients and portion; the Today screen offers to undo it.
+ */
+export default function CopyMealScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const params = useLocalSearchParams<{ meal?: string; date?: string }>();
+  const meal = isMealType(params.meal) ? params.meal : 'breakfast';
+  const date = params.date ?? todayKey();
+  const setUndo = useApp((s) => s.setUndo);
+  const touchData = useApp((s) => s.touchData);
+  const [days, setDays] = useState<DayMeal[] | null>(null);
+  const [busy, setBusy] = useState<string | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      listDayMeals(meal, date).then(setDays);
+    }, [meal, date]),
+  );
+
+  const label = (day: string) => {
+    const age = daysBetween(day, todayKey());
+    return age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(day, locale);
+  };
+
+  const copy = async (from: DayMeal) => {
+    if (busy) return;
+    setBusy(from.date);
+    try {
+      const ids = await copyMeal({ date: from.date, meal }, { date, meal });
+      setUndo({ message: t('copyMeal.done', { count: ids.length, meal: t(`meals.${meal}`) }), ids });
+      touchData();
+      router.dismissTo('/');
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: t('copyMeal.title', { meal: t(`meals.${meal}`) }) }} />
+      <Small>{t('copyMeal.hint', { day: label(date) })}</Small>
+      {days !== null && days.length === 0 && <EmptyState icon="copy-outline" text={t('copyMeal.empty', { meal: t(`meals.${meal}`) })} />}
+      {days?.map((day) => (
+        <Card key={day.date} style={{ gap: spacing.sm }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+            <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '700' }}>{label(day.date)}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+              {formatNumber(day.kcal, locale)} {t('common.kcal')}
+            </Text>
+          </View>
+          <Body muted>{day.entries.map((e) => e.name).join(' · ')}</Body>
+          <Button
+            title={t('copyMeal.copy', { count: day.entries.length })}
+            icon="copy-outline"
+            variant="secondary"
+            small
+            loading={busy === day.date}
+            disabled={!!busy}
+            onPress={() => copy(day)}
+          />
+        </Card>
+      ))}
+    </Screen>
+  );
+}

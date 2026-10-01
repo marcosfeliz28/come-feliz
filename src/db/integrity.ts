@@ -9,6 +9,10 @@
  *                                         backups with orphans are refused, and the start cleans them.
  *   favorites.food_key "custom:N"         Text reference to custom_foods.id. deleteCustomFood deletes it;
  *   favorites.food_key "recipe:N"         to recipes.id: deleteRecipe deletes it. The start cleans both.
+ *   saved_meal_items.saved_meal_id → saved_meals.id
+ *                                         Same as recipe ingredients: declared cascade not relied on;
+ *                                         deleteSavedMeal deletes the items explicitly, backups with
+ *                                         orphans are refused, and the start cleans them.
  *   kv "recipeDraft:N"                    Unsaved edit of recipe N. Deleting the recipe discards it; the
  *                                         start cleans drafts of recipes that no longer exist.
  *   entries.food_key, recipe_items.food_key
@@ -25,6 +29,11 @@ export const ORPHAN_CHECKS: readonly OrphanCheck[] = [
     what: 'recipe_items',
     count: 'SELECT COUNT(*) AS n FROM recipe_items WHERE recipe_id NOT IN (SELECT id FROM recipes)',
     clean: 'DELETE FROM recipe_items WHERE recipe_id NOT IN (SELECT id FROM recipes)',
+  },
+  {
+    what: 'saved_meal_items',
+    count: 'SELECT COUNT(*) AS n FROM saved_meal_items WHERE saved_meal_id NOT IN (SELECT id FROM saved_meals)',
+    clean: 'DELETE FROM saved_meal_items WHERE saved_meal_id NOT IN (SELECT id FROM saved_meals)',
   },
   {
     what: 'favorites_custom',

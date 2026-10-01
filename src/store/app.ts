@@ -54,6 +54,8 @@ type AppState = {
   mode: AppMode;
   /** The app's text size (improvement 29). */
   textSize: TextSize;
+  /** The last bulk add (a copied or saved meal), offered for undo on the Today screen. */
+  undo: { message: string; ids: number[] } | null;
 
   load: () => Promise<void>;
   saveProfile: (profile: Profile) => Promise<void>;
@@ -65,6 +67,7 @@ type AppState = {
   setCelebrations: (on: boolean) => Promise<void>;
   setMode: (mode: AppMode) => Promise<void>;
   setTextSize: (size: TextSize) => Promise<void>;
+  setUndo: (undo: AppState['undo']) => void;
   touchData: () => void;
   /** Time used to decide whether Coach months are still active. */
   clock: number;
@@ -84,6 +87,7 @@ export const useApp = create<AppState>((set, get) => ({
   celebrations: true,
   mode: 'simple',
   textSize: 'normal',
+  undo: null,
   clock: Date.now(),
 
   load: async () => {
@@ -166,6 +170,8 @@ export const useApp = create<AppState>((set, get) => ({
     applyTextSize(textSize);
     set({ textSize });
   },
+
+  setUndo: (undo) => set({ undo }),
 
   touchData: () => set((s) => ({ dataVersion: s.dataVersion + 1 })),
 

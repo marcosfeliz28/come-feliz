@@ -2,6 +2,7 @@ import type { Translation } from './es';
 
 export const en: Translation = {
   common: {
+    undo: 'Undo',
     save: 'Save',
     cancel: 'Cancel',
     delete: 'Delete',
@@ -135,6 +136,10 @@ export const en: Translation = {
     byCoach: 'by {{coach}}',
   },
   diary: {
+    saveMeal: 'Save {{meal}} as a meal',
+    copyFromDay: 'Copy from another day',
+    dayComplete: 'I finished logging this day',
+    dayCompleteHint: 'So the weekly summary knows which days are complete. It doesn’t change your goals.',
     remaining: 'Remaining',
     eaten: 'Eaten',
     goal: 'Goal',
@@ -170,6 +175,8 @@ export const en: Translation = {
     howItWorks: 'Every day you log something counts, whatever you ate.',
   },
   add: {
+    savedMeals: 'Saved meals',
+    copyFromDay: 'Copy from another day',
     titleLog: 'Add to {{meal}}',
     titleRecipe: 'Add ingredient',
     searchPlaceholder: 'Search a food (e.g. rice, plantain)',
@@ -577,6 +584,33 @@ export const en: Translation = {
     adsNote: 'This shows what the app did, not what Google’s SDKs sent over the network. Only a capture of the phone’s traffic shows that.',
     noAdsEvents: 'No ads steps in this session (ad-free plan, or not started yet).',
     share: 'Share result',
+  },
+  copyMeal: {
+    title: 'Copy {{meal}}',
+    hint: 'Pick the day to copy from. It’s added to {{day}}, with the same portions.',
+    empty: 'There are no other days with {{meal}} yet.',
+    copy: 'Copy ({{count}})',
+    done_one: 'Copied {{count}} food to {{meal}}.',
+    done_other: 'Copied {{count}} foods to {{meal}}.',
+  },
+  savedMeals: {
+    title: 'Saved meals',
+    hint: 'Tap “Log” and all its foods are added to {{meal}}.',
+    empty: 'You have no saved meals yet. On Today, tap the bookmark of a meal to save it.',
+    log: 'Log in {{meal}}',
+    done: '“{{name}}” was logged in {{meal}}.',
+    delete: 'Delete {{name}}',
+    deleteConfirm: 'Delete “{{name}}”? What you already logged doesn’t change.',
+  },
+  saveMeal: {
+    title: 'Save meal',
+    defaultName: 'My {{meal}}',
+    name: 'Name',
+    nameRequired: 'Type a name',
+    pick: 'Choose which foods to save:',
+    save: 'Save ({{count}})',
+    done: 'Saved “{{name}}”',
+    doneHint: 'Find it in Add → Saved meals.',
   },
   reminders: {
     title: 'Reminders',

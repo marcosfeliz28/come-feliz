@@ -73,6 +73,37 @@ export const MIGRATIONS: string[] = [
   `
   ALTER TABLE recipes ADD COLUMN cooked_grams REAL;
   `,
+  // 3 (phase 6): saved meals (improvement 14), logged whole in one go, and whether the user says a
+  // day's log is complete (used by the weekly summary; no automatic adjustments).
+  `
+  CREATE TABLE IF NOT EXISTS saved_meals (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  );
+
+  CREATE TABLE IF NOT EXISTS saved_meal_items (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    saved_meal_id INTEGER NOT NULL REFERENCES saved_meals(id) ON DELETE CASCADE,
+    food_key TEXT NOT NULL,
+    name TEXT NOT NULL,
+    brand TEXT,
+    grams REAL NOT NULL,
+    serving_label TEXT NOT NULL,
+    quantity REAL NOT NULL,
+    kcal REAL NOT NULL,
+    protein REAL NOT NULL,
+    carbs REAL NOT NULL,
+    fat REAL NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_saved_meal_items ON saved_meal_items(saved_meal_id);
+
+  CREATE TABLE IF NOT EXISTS day_status (
+    date TEXT PRIMARY KEY NOT NULL,
+    complete INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

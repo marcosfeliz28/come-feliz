@@ -1,5 +1,6 @@
 export const es = {
   common: {
+    undo: 'Deshacer',
     save: 'Guardar',
     cancel: 'Cancelar',
     delete: 'Eliminar',
@@ -133,6 +134,10 @@ export const es = {
     byCoach: 'por {{coach}}',
   },
   diary: {
+    saveMeal: 'Guardar {{meal}} como comida',
+    copyFromDay: 'Copiar de otro día',
+    dayComplete: 'Terminé de anotar este día',
+    dayCompleteHint: 'Así el resumen semanal sabe qué días están completos. No cambia tus metas.',
     remaining: 'Restantes',
     eaten: 'Consumidas',
     goal: 'Meta',
@@ -168,6 +173,8 @@ export const es = {
     howItWorks: 'Cuenta cada día que anotas algo, comas lo que comas.',
   },
   add: {
+    savedMeals: 'Comidas guardadas',
+    copyFromDay: 'Copiar de otro día',
     titleLog: 'Añadir a {{meal}}',
     titleRecipe: 'Añadir ingrediente',
     searchPlaceholder: 'Busca un alimento (ej. mangú, arroz)',
@@ -575,6 +582,33 @@ export const es = {
     adsNote: 'Esto muestra lo que hizo la app, no lo que enviaron los SDK de Google por la red. Eso solo se ve capturando el tráfico del teléfono.',
     noAdsEvents: 'Sin pasos de anuncios en esta sesión (plan sin anuncios, o aún no se iniciaron).',
     share: 'Compartir resultado',
+  },
+  copyMeal: {
+    title: 'Copiar {{meal}}',
+    hint: 'Elige el día del que quieres copiar. Se añade a {{day}}, con las mismas porciones.',
+    empty: 'Todavía no hay otros días con {{meal}}.',
+    copy: 'Copiar ({{count}})',
+    done_one: 'Copiamos {{count}} alimento a {{meal}}.',
+    done_other: 'Copiamos {{count}} alimentos a {{meal}}.',
+  },
+  savedMeals: {
+    title: 'Comidas guardadas',
+    hint: 'Toca «Anotar» y se añaden todos sus alimentos a {{meal}}.',
+    empty: 'Aún no tienes comidas guardadas. En Hoy, toca el marcador de una comida para guardarla.',
+    log: 'Anotar en {{meal}}',
+    done: '«{{name}}» se anotó en {{meal}}.',
+    delete: 'Eliminar {{name}}',
+    deleteConfirm: '¿Eliminar «{{name}}»? Lo que ya anotaste no cambia.',
+  },
+  saveMeal: {
+    title: 'Guardar comida',
+    defaultName: 'Mi {{meal}}',
+    name: 'Nombre',
+    nameRequired: 'Escribe un nombre',
+    pick: 'Elige qué alimentos guardar:',
+    save: 'Guardar ({{count}})',
+    done: 'Guardamos «{{name}}»',
+    doneHint: 'La encuentras en Añadir → Comidas guardadas.',
   },
   reminders: {
     title: 'Recordatorios',

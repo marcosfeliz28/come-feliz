@@ -63,7 +63,7 @@ export function inspectBackup(data: unknown): BackupInspection {
   if (!Number.isInteger(data.schemaVersion) || data.schemaVersion < 1)
     return { ok: false, reason: 'invalid', detail: 'schemaVersion' };
   if (data.schemaVersion > SCHEMA_VERSION) return { ok: false, reason: 'too_new' };
-  const check = checkBackupTables(data.tables);
+  const check = checkBackupTables(data.tables, data.schemaVersion);
   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
   return { ok: true, backup: { ...data, tables: check.rows }, counts: check.counts, ignored: check.ignored };
 }

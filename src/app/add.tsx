@@ -163,6 +163,12 @@ export default function AddScreen() {
           { icon: 'mic' as IconName, label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal, date } }) },
           { icon: 'camera' as IconName, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) },
         ]),
+    ...(recipeMode
+      ? []
+      : [
+          { icon: 'bookmark-outline' as IconName, label: t('add.savedMeals'), onPress: () => router.push({ pathname: '/saved-meals', params: { meal, date } }) },
+          { icon: 'copy-outline' as IconName, label: t('add.copyFromDay'), onPress: () => router.push({ pathname: '/copy-meal', params: { meal, date } }) },
+        ]),
     { icon: 'create-outline', label: t('add.create'), onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }) },
     ...(recipeMode
       ? []

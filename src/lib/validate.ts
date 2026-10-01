@@ -310,6 +310,23 @@ export const BACKUP_TABLE_SCHEMAS = {
   favorites: z.object({ food_key: zText, created_at: zInt }),
   water: z.object({ date: zDate, ml: zNum }),
   weights: z.object({ date: zDate, kg: z.number().finite().min(20).max(400), created_at: zInt }),
+  // Schema version 3 (phase 6).
+  saved_meals: z.object({ id: zInt, name: zText, created_at: zInt }),
+  saved_meal_items: z.object({
+    id: zInt,
+    saved_meal_id: zInt,
+    food_key: zText,
+    name: zText,
+    brand: zShortTextOrNull,
+    grams: zNum,
+    serving_label: zText,
+    quantity: zNum.refine((v) => v > 0),
+    kcal: zNum,
+    protein: zNum,
+    carbs: zNum,
+    fat: zNum,
+  }),
+  day_status: z.object({ date: zDate, complete: z.union([z.literal(0), z.literal(1)]), updated_at: zInt }),
 } as const;
 
 export type BackupTable = keyof typeof BACKUP_TABLE_SCHEMAS;
@@ -332,6 +349,19 @@ export const BACKUP_PRIMARY_KEYS: Record<BackupTable, string> = {
   favorites: 'food_key',
   water: 'date',
   weights: 'date',
+  saved_meals: 'id',
+  saved_meal_items: 'id',
+  day_status: 'date',
+};
+
+/**
+ * Tables added after the first backup format: a backup from an older schema version doesn't have
+ * them, and restores them as empty. From the version that adds them on, they must be in the file.
+ */
+export const BACKUP_TABLES_SINCE: Partial<Record<BackupTable, number>> = {
+  saved_meals: 3,
+  saved_meal_items: 3,
+  day_status: 3,
 };
 
 /**
@@ -350,12 +380,13 @@ export type BackupCheck =
     }
   | { ok: false; reason: string };
 
-export function checkBackupTables(tables: unknown): BackupCheck {
+export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SAFE_INTEGER): BackupCheck {
   if (!isObj(tables)) return { ok: false, reason: 'tables' };
   const rows = {} as Record<BackupTable, Record<string, unknown>[]>;
   const counts = {} as Record<BackupTable, number>;
   for (const table of BACKUP_TABLES) {
-    const list = tables[table];
+    const since = BACKUP_TABLES_SINCE[table];
+    const list = tables[table] === undefined && since !== undefined && schemaVersion < since ? [] : tables[table];
     if (!Array.isArray(list)) return { ok: false, reason: `${table}: missing` };
     const clean: Record<string, unknown>[] = [];
     for (let i = 0; i < list.length; i++) {
@@ -379,6 +410,10 @@ export function checkBackupTables(tables: unknown): BackupCheck {
 
   const recipeIds = new Set(rows.recipes.map((r) => r.id));
   if (rows.recipe_items.some((i) => !recipeIds.has(i.recipe_id))) return { ok: false, reason: 'recipe_items: recipe_id' };
+  const savedMealIds = new Set(rows.saved_meals.map((r) => r.id));
+  if (rows.saved_meal_items.some((i) => !savedMealIds.has(i.saved_meal_id))) {
+    return { ok: false, reason: 'saved_meal_items: saved_meal_id' };
+  }
   // Favorites of a custom food or recipe that isn't in the file point at nothing: left out (src/db/integrity.ts).
   const customIds = new Set(rows.custom_foods.map((r) => r.id));
   const dangling = (key: unknown) => {
