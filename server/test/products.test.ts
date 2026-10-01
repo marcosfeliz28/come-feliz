@@ -155,3 +155,17 @@ describe("/data and the privacy policy", () => {
     expect(renderLegalPage("privacy", "en", env)).toContain('href="/data?lang=en"');
   });
 });
+
+describe("public pages escape configurable text (V08)", () => {
+  it("an app or coach name with HTML is shown as text on every page", () => {
+    const { env } = makeEnv({ APP_NAME: '<script>alert("x")</script>', COACH_NAME: '<img src=x onerror="alert(1)">' });
+    for (const kind of ["privacy", "terms", "support", "data"] as const) {
+      for (const lang of ["es", "en"] as const) {
+        const page = renderLegalPage(kind, lang, env);
+        expect(page, `${kind}/${lang}`).not.toContain("<script>alert");
+        expect(page, `${kind}/${lang}`).not.toContain("<img src=x");
+        expect(page).toContain("&lt;script&gt;");
+      }
+    }
+  });
+});
