@@ -20,6 +20,10 @@ describe('stored settings are validated at runtime', () => {
     expect(sanitizeProfile({ ...profile, activity: 'couch' }, NOW)).toBeNull();
     expect(sanitizeProfile({ ...profile, birthYear: NOW.getFullYear() - MIN_AGE + 1 }, NOW)).toBeNull();
     expect(sanitizeProfile('nope', NOW)).toBeNull();
+    // The macro split is optional (older profiles and backups don't have it); unknown values are dropped.
+    expect(sanitizeProfile({ ...profile, macroStyle: 'balanced' }, NOW)).toMatchObject({ macroStyle: 'balanced' });
+    expect(sanitizeProfile({ ...profile, macroStyle: 'keto' }, NOW)).not.toHaveProperty('macroStyle');
+    expect(sanitizeProfile(profile, NOW)).not.toHaveProperty('macroStyle');
   });
 
   it('rejects out-of-range goals', () => {

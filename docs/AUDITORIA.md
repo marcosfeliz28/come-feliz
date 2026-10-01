@@ -328,6 +328,29 @@ sinónimos dominicanos y latinos del paquete, y porciones de casa.
 **A VERIFICAR:** tiempo de la primera búsqueda en teléfonos modestos (en la web tarda unos 2,4 s y
 las siguientes, unos 30 ms) y el aumento real del tamaño de descarga que muestren las tiendas.
 
+## Fórmula de metas (decisión del dueño, 1 de octubre de 2026)
+
+En la primera prueba en un teléfono, el dueño encontró la meta demasiado alta en calorías y en
+carbohidratos. Causas: eligió actividad «Moderado» (× 1,55 sobre el metabolismo basal), y la fórmula
+fijaba la grasa en el 27 % y daba a los carbohidratos todo lo demás (con 2.400 kcal, unos 260 g).
+
+| Qué | Antes | Ahora |
+|---|---|---|
+| Reparto por defecto | Proteína 1,6–1,8 g/kg, grasa 27 %, carbohidratos el resto | **«Más proteína, menos carbohidratos»:** proteína 1,6 g/kg, carbohidratos 23 % (rango del dueño: 20–26 %), grasa el resto. Se elige en la bienvenida y en Perfil; «Equilibrado» (grasa 27 %) sigue disponible |
+| Proteína | 1,8 g/kg al bajar o subir de peso | 1,6 g/kg siempre: el tope del rango 1,2–1,6 g/kg de las Guías Alimentarias de EE. UU. 2025–2030 (enero de 2026). Máximo el 35 % de las calorías |
+| Actividad | «Ejercicio 3–5 días por semana» | Textos más concretos («Entreno de verdad (30–60 min) 3–5 días») y aviso: si dudas, elige el nivel más bajo |
+| Aviso | — | Con el reparto bajo en carbohidratos: si toma medicamentos para la diabetes o la presión, que hable con su médico |
+
+Fuentes consultadas: el resumen de las guías 2025–2030 (proteína 1,2–1,6 g/kg; grasa saturada por
+debajo del 10 % de las calorías; menos azúcares añadidos y carbohidratos refinados; «algunas personas
+con enfermedades crónicas pueden mejorar con una dieta más baja en carbohidratos»). El PDF oficial
+(realfood.gov) no se pudo abrir desde este entorno: **A VERIFICAR** la cita textual.
+
+Al bajar de peso la proteína queda por encima de los carbohidratos en gramos. Para mantener el peso
+con mucha actividad puede quedar por debajo, aunque los carbohidratos sigan en el 23 %. Quien ya tenía
+metas calculadas debe tocar Ajustes → Metas → «Recalcular con mi perfil» (las metas editadas a mano no
+se tocan).
+
 ## Productos de marca en el servidor (preparado, sin desplegar)
 
 Para escanear productos de cualquier país sin depender solo de Open Food Facts en vivo. **No se creó
@@ -353,7 +376,7 @@ revise el cumplimiento de la ODbL; y los tiempos de respuesta reales desde la RD
 | Dónde | Comando | Resultado |
 |---|---|---|
 | App | `npx tsc --noEmit` | Sin errores |
-| App | `npx jest` | 18 archivos, 178 pruebas: todas pasan (incluye SQLite real con `node:sqlite`, también contra la lista de alimentos generales tal como se incluye; zona horaria fija `America/New_York`) |
+| App | `npx jest` | 18 archivos, 182 pruebas: todas pasan (incluye SQLite real con `node:sqlite`, también contra la lista de alimentos generales tal como se incluye; zona horaria fija `America/New_York`) |
 | App | `npx eslint src scripts --max-warnings=0` | Sin errores ni avisos |
 | App | `npx expo export --platform all` | Web, iOS y Android empaquetan (solo JavaScript, no es una compilación nativa) |
 | App | `npx expo-doctor` | 19 de 21 comprobaciones pasan. Las 2 restantes no se pudieron ejecutar: la red de este entorno bloquea sus servidores. Repetir en tu computadora. |

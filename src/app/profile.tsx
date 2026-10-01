@@ -2,7 +2,7 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
-import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, useProfileForm } from '../components/ProfileForm';
+import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
 import { Button, Card, Screen, SectionTitle, Small } from '../components/ui';
 import { useApp } from '../store/app';
 import { spacing } from '../theme';
@@ -41,6 +41,8 @@ export default function ProfileScreen() {
       <SectionTitle>{t('profile.goalTitle')}</SectionTitle>
       <GoalFields form={form} />
       <GoalsProblemNote form={form} />
+      <SectionTitle>{t('profile.macroTitle')}</SectionTitle>
+      <MacroStyleFields form={form} />
       {goals?.custom && <Small>{t('settings.goalsHint')}</Small>}
       <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} />
     </Screen>

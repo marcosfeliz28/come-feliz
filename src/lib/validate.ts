@@ -3,7 +3,7 @@ import { z } from 'zod';
 import type { ReminderSettings, ReminderTime } from '../store/app';
 import { isValidDateKey } from './dates';
 import { calculateGoals } from './nutrition';
-import type { ActivityLevel, Goals, GoalType, Profile, Tier, UnitSystem } from './types';
+import type { ActivityLevel, Goals, GoalType, MacroStyle, Profile, Tier, UnitSystem } from './types';
 
 /*
  * Runtime checks for data read from storage or from backup files. TypeScript types don't protect
@@ -19,6 +19,7 @@ const oneOf = <T extends string>(v: unknown, values: readonly T[]): v is T =>
 const ACTIVITIES: readonly ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 const GOALS: readonly GoalType[] = ['lose', 'maintain', 'gain'];
 const UNITS: readonly UnitSystem[] = ['imperial', 'metric'];
+const MACRO_STYLES: readonly MacroStyle[] = ['low_carb', 'balanced'];
 const TIERS: readonly Tier[] = ['free', 'basic', 'plus', 'coach'];
 
 export const MIN_AGE = 18;
@@ -42,6 +43,7 @@ export function sanitizeProfile(v: unknown, now: Date = new Date()): Profile | n
     goal: v.goal,
     weeklyRateKg: v.weeklyRateKg,
     units: v.units,
+    ...(oneOf(v.macroStyle, MACRO_STYLES) ? { macroStyle: v.macroStyle } : {}),
   };
 }
 

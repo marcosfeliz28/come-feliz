@@ -60,12 +60,42 @@ describe('nutrition', () => {
     expect(targetCalories(tiny, NOW)).toBe(1200);
   });
   it('builds consistent macro goals', () => {
-    const g = calculateGoals(profile, NOW);
-    const macroKcal = g.protein * 4 + g.carbs * 4 + g.fat * 9;
-    expect(Math.abs(macroKcal - g.kcal)).toBeLessThan(20);
-    expect(g.protein).toBe(144); // 1.8 g/kg
-    expect(g.waterMl).toBe(2800);
-    expect(g.custom).toBe(false);
+    for (const macroStyle of ['low_carb', 'balanced'] as const) {
+      const g = calculateGoals({ ...profile, macroStyle }, NOW);
+      const macroKcal = g.protein * 4 + g.carbs * 4 + g.fat * 9;
+      expect(Math.abs(macroKcal - g.kcal)).toBeLessThan(20);
+      expect(g.protein).toBe(128); // 1.6 g/kg (Dietary Guidelines for Americans 2025–2030: 1.2–1.6)
+      expect(g.waterMl).toBe(2800);
+      expect(g.custom).toBe(false);
+    }
+  });
+  it('by default: more protein than carbohydrates, carbohydrates at 20–26 % of calories', () => {
+    const g = calculateGoals(profile, NOW); // no macroStyle saved yet → low carb
+    expect(g).toMatchObject({ kcal: 2110, protein: 128, carbs: 121, fat: 124 });
+    const share = macroEnergyShare(g);
+    expect(share.carbs).toBeGreaterThanOrEqual(0.2);
+    expect(share.carbs).toBeLessThanOrEqual(0.26);
+    for (const p of [
+      { ...profile, sex: 'female' as const, weightKg: 62, heightCm: 160, activity: 'light' as const },
+      { ...profile, weightKg: 110, activity: 'sedentary' as const },
+      { ...profile, goal: 'maintain' as const, weeklyRateKg: 0 },
+    ]) {
+      const goals = calculateGoals(p, NOW);
+      const carbShare = macroEnergyShare(goals).carbs;
+      expect(carbShare).toBeGreaterThanOrEqual(0.2);
+      expect(carbShare).toBeLessThanOrEqual(0.26);
+      // Losing weight, protein grams are above carbohydrate grams; at maintenance they can be below.
+      if (p.goal === 'lose') expect(goals.protein).toBeGreaterThan(goals.carbs);
+    }
+  });
+  it('balanced: fat at 27 % and carbohydrates for the rest', () => {
+    const g = calculateGoals({ ...profile, macroStyle: 'balanced' }, NOW);
+    expect(g).toMatchObject({ kcal: 2110, protein: 128, fat: 63, carbs: 258 });
+  });
+  it('keeps protein at most 35 % of calories for very heavy people on a low target', () => {
+    const heavy: Profile = { ...profile, weightKg: 160, activity: 'sedentary', weeklyRateKg: 0.75 };
+    const g = calculateGoals(heavy, NOW);
+    expect(g.protein * 4).toBeLessThanOrEqual(g.kcal * 0.35 + 4);
   });
   it('scales nutrients and totals', () => {
     const n = nutrientsForGrams({ kcal: 130, protein: 2.7, carbs: 28, fat: 0.3 }, 150);

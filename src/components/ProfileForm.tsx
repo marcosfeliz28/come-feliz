@@ -5,7 +5,8 @@ import { Pressable, Text, View } from 'react-native';
 
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
-import type { ActivityLevel, GoalType, Profile, Sex, UnitSystem } from '../lib/types';
+import { DEFAULT_MACRO_STYLE } from '../lib/nutrition';
+import type { ActivityLevel, GoalType, MacroStyle, Profile, Sex, UnitSystem } from '../lib/types';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal, weightUnit } from '../lib/units';
 import { calculatedGoalsProblem, MIN_AGE } from '../lib/validate';
 import { font, spacing, useColors } from '../theme';
@@ -13,6 +14,7 @@ import { Field, OptionCard, Segmented, Small, type IconName } from './ui';
 
 export const ACTIVITIES: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 export const GOALS: GoalType[] = ['lose', 'maintain', 'gain'];
+export const MACRO_STYLES: MacroStyle[] = ['low_carb', 'balanced'];
 /** kg per week for each pace: gentle / recommended / fast. */
 export const RATES: Record<Exclude<GoalType, 'maintain'>, [number, number, number]> = {
   lose: [0.25, 0.5, 0.75],
@@ -33,6 +35,7 @@ type Values = {
   activity: ActivityLevel;
   goal: GoalType;
   rateIndex: number;
+  macroStyle: MacroStyle;
 };
 
 function initialValues(p?: Profile | null): Values {
@@ -52,6 +55,7 @@ function initialValues(p?: Profile | null): Values {
     activity: p?.activity ?? 'light',
     goal: p?.goal ?? 'lose',
     rateIndex,
+    macroStyle: p?.macroStyle ?? DEFAULT_MACRO_STYLE,
   };
 }
 
@@ -93,6 +97,7 @@ export function useProfileForm(initial?: Profile | null) {
       goal: values.goal,
       weeklyRateKg: values.goal === 'maintain' ? 0 : RATES[values.goal][values.rateIndex],
       units: values.units,
+      macroStyle: values.macroStyle,
     };
   };
 
@@ -267,6 +272,7 @@ export function ActivityFields({ form }: { form: ProfileFormState }) {
   const { t } = useTranslation();
   return (
     <View style={{ gap: spacing.md }}>
+      <Small>{t('profile.activityHint')}</Small>
       {ACTIVITIES.map((a) => (
         <OptionCard
           key={a}
@@ -276,6 +282,25 @@ export function ActivityFields({ form }: { form: ProfileFormState }) {
           onPress={() => form.set('activity', a)}
         />
       ))}
+    </View>
+  );
+}
+
+/** How the calories are split: more protein and fewer carbohydrates (default) or balanced. */
+export function MacroStyleFields({ form }: { form: ProfileFormState }) {
+  const { t } = useTranslation();
+  return (
+    <View style={{ gap: spacing.md }}>
+      {MACRO_STYLES.map((style) => (
+        <OptionCard
+          key={style}
+          title={t(`profile.macroStyle.${style}`)}
+          subtitle={t(`profile.macroStyleDesc.${style}`)}
+          selected={form.values.macroStyle === style}
+          onPress={() => form.set('macroStyle', style)}
+        />
+      ))}
+      {form.values.macroStyle === 'low_carb' && <Small>{t('profile.lowCarbNote')}</Small>}
     </View>
   );
 }

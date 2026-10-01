@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, useProfileForm } from '../components/ProfileForm';
+import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
 import { Body, Button, Card, Small, Title } from '../components/ui';
 import { BRAND } from '../config';
 import { setWeight } from '../db/repo';
@@ -110,6 +110,8 @@ export default function OnboardingScreen() {
               </View>
             </Card>
             <Body muted>{t('onboarding.resultBody')}</Body>
+            <Title style={{ fontSize: font.large }}>{t('profile.macroTitle')}</Title>
+            <MacroStyleFields form={form} />
             <Small>{t('onboarding.disclaimer')}</Small>
           </>
         )}

@@ -1,4 +1,4 @@
-import type { ActivityLevel, FoodItem, Goals, MacroTotals, Nutrients, Profile } from './types';
+import type { ActivityLevel, FoodItem, Goals, MacroStyle, MacroTotals, Nutrients, Profile } from './types';
 
 export const ACTIVITY_FACTORS: Record<ActivityLevel, number> = {
   sedentary: 1.2,
@@ -47,17 +47,36 @@ export function targetCalories(profile: Profile, now?: Date): number {
 }
 
 /**
- * Macro split: protein by body weight (higher when losing to preserve muscle),
- * fat at 27% of calories, carbohydrates fill the rest.
+ * Protein per kg of body weight: the top of the 1.2–1.6 g/kg range of the Dietary Guidelines for
+ * Americans 2025–2030 (protein first, to keep muscle while losing fat).
+ */
+export const PROTEIN_G_PER_KG = 1.6;
+/** Protein never above this share of calories (very heavy people with a low calorie target). */
+const MAX_PROTEIN_SHARE = 0.35;
+/** 'low_carb': carbohydrates within 20–26 % of calories (the coach's range); the target is the middle. */
+export const LOW_CARB_RANGE = { min: 0.2, max: 0.26, target: 0.23 } as const;
+/** 'balanced': fat share of calories; carbohydrates fill the rest. */
+const BALANCED_FAT_SHARE = 0.27;
+
+export const DEFAULT_MACRO_STYLE: MacroStyle = 'low_carb';
+
+/**
+ * Macro goals. Protein by body weight in both styles. 'low_carb' (default): carbohydrates at 23 % of
+ * calories and fat for the rest (healthy fats: olive oil, avocado, nuts, fish); 'balanced': fat at
+ * 27 % and carbohydrates for the rest.
  */
 export function calculateGoals(profile: Profile, now?: Date): Goals {
   const kcal = targetCalories(profile, now);
-  const proteinPerKg = profile.goal === 'lose' ? 1.8 : profile.goal === 'gain' ? 1.8 : 1.6;
-  let protein = Math.round(profile.weightKg * proteinPerKg);
-  // Keep protein within a reasonable share of calories for very heavy users.
-  protein = Math.min(protein, Math.round((kcal * 0.35) / 4));
-  const fat = Math.round((kcal * 0.27) / 9);
-  const carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
+  const protein = Math.min(Math.round(profile.weightKg * PROTEIN_G_PER_KG), Math.round((kcal * MAX_PROTEIN_SHARE) / 4));
+  let carbs: number;
+  let fat: number;
+  if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) === 'low_carb') {
+    carbs = Math.round((kcal * LOW_CARB_RANGE.target) / 4);
+    fat = Math.max(0, Math.round((kcal - protein * 4 - carbs * 4) / 9));
+  } else {
+    fat = Math.round((kcal * BALANCED_FAT_SHARE) / 9);
+    carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
+  }
   const waterMl = Math.round((profile.weightKg * 35) / 50) * 50;
   return { kcal, protein, carbs, fat, waterMl: Math.min(Math.max(waterMl, 1500), 4500), custom: false };
 }
