@@ -1,8 +1,9 @@
 /**
  * Resolves who is calling, from the headers only (the body is not read yet).
  *   - Authorization: Bearer <session token> (POST /v1/session): its `sub` is the app user id, which is
- *     also the RevenueCat app user id. The effective tier (entitlements + Coach months) must be plus or
- *     coach for AI photos; credits are checked separately. X-App-User-Id is ignored.
+ *     also the RevenueCat app user id. AI photos need an effective tier (entitlements + Coach months)
+ *     of plus or coach, or (V12) photo credits left from packs or Coach months, which don't expire
+ *     with the month; credits are taken later. X-App-User-Id is ignored.
  *   - X-Coach-Token: legacy MF-XXXX coach token. Only honored when COACH_CODES_ENABLED is "true";
  *     otherwise it is ignored. If it is valid it wins and no session is needed.
  */
@@ -11,6 +12,7 @@ import { coachCodesEnabled, creditConfig, perIpHourlyLimit, revenueCatTimeoutMs,
 import { getCodeById, isDeviceBound } from "./codeStore";
 import { hourBucket } from "./dates";
 import { clientIp, HttpError } from "./http";
+import { type Budget, poolBalance, spendablePools } from "./credits";
 import { allowsPhotos, isValidAppUserId, RcBudget, type RcLookup, RevenueCatError, resolveRevenueCat } from "./revenuecat";
 import { requireSession } from "./session";
 import { verifyToken } from "./token";
@@ -18,7 +20,8 @@ import { reserveAttempt } from "./usage";
 
 export type Identity =
   | { kind: "coach"; usageKey: string; codeId: string }
-  | { kind: "revenuecat"; usageKey: string; appUserId: string; rc: RcLookup };
+  /** `rc.pools` holds only the pools this user may spend, on `budget` (credits.ts `spendablePools`). */
+  | { kind: "revenuecat"; usageKey: string; appUserId: string; rc: RcLookup; budget: Budget };
 
 /**
  * RevenueCat requests (cache misses and refreshes) allowed per IP per hour, by default
@@ -104,7 +107,10 @@ export async function lookupRevenueCat(
   }
 }
 
-/** Identity for AI photos: requires an effective tier of plus or coach (credits are checked later). */
+/**
+ * Identity for AI photos: an effective tier of plus or coach, or photo credits left (V12: packs and
+ * Coach months stay usable after the Coach days end). Credits are taken later, atomically.
+ */
 export async function resolveIdentity(
   request: Request,
   env: Env,
@@ -119,8 +125,9 @@ export async function resolveIdentity(
 
   const appUserId = await requireSession(request, env, now);
   const rc = await lookupRevenueCat(request, env, appUserId, now, { fetchImpl: deps.fetchImpl, budget: deps.rcBudget });
-  if (allowsPhotos(rc.tier)) {
-    return { kind: "revenuecat", usageKey: `rc:${rc.canonicalId}`, appUserId, rc };
-  }
+  const spend = spendablePools(rc.pools);
+  const identity: Identity = { kind: "revenuecat", usageKey: `rc:${rc.canonicalId}`, appUserId, rc: { ...rc, pools: spend.pools }, budget: spend.budget };
+  if (allowsPhotos(rc.tier)) return identity;
+  if (spend.pools.length > 0 && (await poolBalance(env.DB, spend.pools)).remaining > 0) return identity;
   throw new HttpError(401, "not_entitled", NOT_ENTITLED_MESSAGE);
 }

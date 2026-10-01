@@ -317,6 +317,8 @@ export const en: Translation = {
       image_too_large: 'The photo is too large.',
       in_progress: 'Your photo is still being analyzed. Wait a few seconds and tap Retry.',
       service_busy: 'The photo service reached today’s limit. Please try tomorrow.',
+      too_many_failures: 'Several photos couldn’t be analyzed today and none were charged. Please try again tomorrow.',
+      too_many_in_progress: 'Another photo is still being analyzed. Wait for it to finish and try again.',
       too_many_requests: 'Too many attempts. Please wait a while and try again.',
       entitlement_error: 'We couldn’t verify your purchase. Please try again in a few minutes.',
       session: 'We couldn’t verify this phone. Check your connection and try again.',

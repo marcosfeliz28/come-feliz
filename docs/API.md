@@ -345,13 +345,19 @@ Respuesta `200`:
   "tier": "plus",
   "credits": { "granted": 250, "used": 12, "remaining": 238 },
   "coachUntil": "2026-11-19T00:00:00.000Z",
-  "refreshed": true
+  "refreshed": true,
+  "sandbox": false
 }
 ```
 
 - `tier`: nivel efectivo `free` | `basic` | `plus` | `coach`. Un usuario sin compras recibe `free` y
   créditos `{0, 0, 0}`.
-- `credits`: sumas sobre las bolsas actuales del usuario (`granted`, `used`, `remaining`).
+- `credits`: sumas sobre las bolsas que el usuario **puede gastar** (`granted`, `used`, `remaining`),
+  tenga el nivel que tenga: las fotos de paquetes y de meses de Coach no vencen con los días de Coach
+  (V12) y siguen sirviendo sin Plus/Coach.
+- `sandbox` (D-2): `true` si todas sus bolsas vienen de compras de prueba de la tienda (TestFlight,
+  revisión de Apple, cuentas de prueba de Google): sus fotos usan el presupuesto de prueba. Quien tiene
+  alguna compra real usa solo las bolsas reales (las de prueba no se cuentan ni se gastan).
 - `coachUntil`: fin de los meses de Coach si todavía están vigentes; `null` si no hay o ya terminaron
   (un Coach de compra única no tiene fecha: `tier: "coach"` y `coachUntil: null`).
 - `refreshed`: `true` si los datos se acaban de leer de RevenueCat, `false` si salieron de la caché.
@@ -363,7 +369,7 @@ Errores:
 | 400 | `bad_request` | Cuerpo que no es JSON válido |
 | 401 | `session_required` / `session_invalid` / `session_expired` | Ver «Rutas protegidas» |
 | 413 | `payload_too_large` | Cuerpo de más de 4 KiB |
-| 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (60 por hora; la caché no cuenta) |
+| 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (`RC_LOOKUPS_PER_IP_PER_HOUR`, 300 por hora; la caché no cuenta) |
 | 502 | `entitlement_error` | No se pudo consultar RevenueCat |
 | 503 | `not_configured` | Falta `TOKEN_SECRET` o `REVENUECAT_SECRET_KEY` |
 
@@ -401,9 +407,34 @@ Orden de comprobación: configuración (`503 not_configured`) → identidad, sol
 el cuerpo (`401 session_*` / `401 not_entitled` / `429 too_many_requests` / `502 entitlement_error`) →
 `Idempotency-Key` (`400`) → tamaño del cuerpo (`413`) → cuerpo (`400`) → idempotencia (respuesta
 guardada repetida / `409 in_progress` / `502 ambiguous`) → reservas atómicas **en este orden**, en una sola
-transacción de D1 que además anota en el registro del análisis qué tomó: intentos → tope diario del
-usuario → tope global → 1 crédito (`429 daily_limit` / `503 service_busy` / `402 no_credits`; si una
-reserva falla se devuelven las anteriores, salvo los intentos) → Claude.
+transacción de D1 que además anota en el registro del análisis qué tomó: intentos (solo si el usuario
+tiene menos de `PARALLEL_PHOTOS_PER_USER` fotos en curso y menos de `FAILED_PHOTOS_PER_USER_PER_DAY` fallos
+cobrables hoy) → tope diario del usuario → tope diario de su presupuesto → 1 crédito
+(`429 too_many_in_progress` / `429 too_many_failures` / `429 daily_limit` / `503 service_busy` /
+`402 no_credits`; si una reserva falla se devuelven las anteriores, salvo los intentos) → Claude.
+
+**Quién puede pedir fotos (V12).** Con nivel efectivo Plus o Coach, o con fotos que le queden de
+paquetes o de meses de Coach: esas fotos no vencen cuando terminan los 30 días de Coach. Sin nivel y
+sin fotos → `401 not_entitled`.
+
+**Presupuestos (D-2).** Quien solo tiene compras de prueba de la tienda (sandbox) usa el presupuesto de
+prueba: su propio tope diario (`SANDBOX_DAILY_PHOTO_LIMIT`, 30; `0` = apagado → `503 service_busy`),
+su propio contador (`global:sandbox`) y un tope por usuario menor (`SANDBOX_USER_DAILY_PHOTO_LIMIT`, 10).
+Nunca gasta el tope de producción (`GLOBAL_DAILY_PHOTO_LIMIT`), y llenar uno no bloquea el otro. El
+registro del análisis (`ai_requests.budget`) y el costo de su llamada (`ai_calls.budget`) guardan el
+presupuesto; una devolución vuelve al contador de ese presupuesto.
+
+**Controles por usuario (D-3)**, además del tope global:
+
+- Intentos al día: 3 × su tope diario; nunca se devuelven.
+- Fallos cobrables al día (`FAILED_PHOTOS_PER_USER_PER_DAY`, 5): análisis que terminaron sin resultado
+  **después** de llamar a Claude y que Anthropic pudo cobrar (rechazo, respuesta cortada, ilegible o con
+  otra forma, tiempo agotado, desenlace perdido). Al usuario se le devuelven crédito y unidad diaria, pero
+  el registro, su intento, su marca `billed_failure` y el costo de la llamada en `ai_calls` se quedan.
+  Al llegar al tope, `429 too_many_failures` hasta el día siguiente, sin llamar a Claude. Los errores
+  que Anthropic no cobra (429, 5xx, conexión) no cuentan.
+- Fotos en curso a la vez (`PARALLEL_PHOTOS_PER_USER`, 2): análisis `reserved` o `calling` no atascados.
+  Uno más → `429 too_many_in_progress` sin tomar nada.
 
 ### Estados de un análisis y reintentos
 
@@ -517,20 +548,23 @@ Errores:
 | 400 | `bad_request` | Cuerpo inválido, tipo de imagen no permitido o `Idempotency-Key` mal formada |
 | 400 | `idempotency_key_required` | Falta `Idempotency-Key` (o `X-Idempotency-Key`) |
 | 401 | `session_required` / `session_invalid` / `session_expired` | Ver «Rutas protegidas» |
-| 401 | `not_entitled` | Sin nivel efectivo Plus/Coach |
+| 401 | `not_entitled` | Sin nivel efectivo Plus/Coach y sin fotos que le queden de paquetes o meses de Coach |
 | 402 | `no_credits` | Sin créditos (`remaining: 0` en la respuesta); ofrecer un paquete |
 | 409 | `in_progress` | Ya hay una petición en curso con la misma `Idempotency-Key`, o el resultado aún no quedó guardado: reintentar con la **misma** clave |
 | 413 | `image_too_large` | Imagen o cuerpo demasiado grande |
 | 429 | `daily_limit` | Se alcanzó el tope anti-abuso diario o de intentos (`limit` en la respuesta) |
-| 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (60 por hora; la caché no cuenta) |
+| 429 | `too_many_failures` | Hoy ya hubo `FAILED_PHOTOS_PER_USER_PER_DAY` análisis de este usuario que fallaron después de llamar a Claude (D-3). Volver a intentar mañana |
+| 429 | `too_many_in_progress` | El usuario ya tiene `PARALLEL_PHOTOS_PER_USER` fotos analizándose (D-3). Esperar y reintentar con una clave nueva |
+| 429 | `too_many_requests` | Demasiadas consultas a RevenueCat desde la misma IP (`RC_LOOKUPS_PER_IP_PER_HOUR`, 300 por hora; la caché no cuenta) |
 | 500 | `internal_error` | Error inesperado después de reclamar la clave (se guarda y se repite con la misma clave; no gasta crédito) |
 | 502 | `ai_error` | Falló la llamada a Claude o su respuesta no se pudo leer (no gasta crédito) |
 | 502 | `ambiguous` | Un análisis anterior con esta clave quedó atascado y no se sabe si Claude respondió. No gasta crédito. Usar una clave nueva |
 | 502 | `entitlement_error` | No se pudo consultar RevenueCat |
 | 503 | `not_configured` | Faltan secretos en el servidor |
-| 503 | `service_busy` | Se alcanzó el tope diario global de fotos del servicio (volver a intentar mañana) |
+| 503 | `service_busy` | Se alcanzó el tope diario de fotos de su presupuesto (producción o prueba), o las fotos con compras de prueba están apagadas (volver a intentar mañana) |
 
-Todo error respondido después de reclamar la clave (`402`, `429 daily_limit`, `503 service_busy`, `401
+Todo error respondido después de reclamar la clave (`402`, `429 daily_limit`, `429 too_many_failures`,
+`429 too_many_in_progress`, `503 service_busy`, `401
 not_entitled` tras releer RevenueCat, `502 entitlement_error` al releer, `502 ai_error`, `502 ambiguous`,
 `500 internal_error`) queda guardado y se repite igual con la misma clave.
 

@@ -275,7 +275,11 @@ Estos valores están en `wrangler.jsonc`, en la sección `"vars"`. Cámbialos y 
 | `CLAUDE_TIMEOUT_MS` | Tiempo máximo (milisegundos) que se espera a Claude por foto (entre 5000 y 120000). La meta es `15000` cuando el benchmark del modelo lo confirme. Si lo cambias, ajusta también el tiempo de espera de la app (ver «Tiempos»). | `30000` |
 | `RC_TIMEOUT_MS` | Tiempo máximo (milisegundos) para consultar RevenueCat en cada petición (entre 100 y 30000). | `8000` |
 | `DAILY_PHOTO_LIMIT` | Tope anti-abuso de fotos con IA por usuario y por día (día de República Dominicana). Las fotos se pagan con créditos; esto solo frena usos anormales. | `30` |
-| `GLOBAL_DAILY_PHOTO_LIMIT` | Tope de fotos con IA por día para **todo** el servicio (todos los usuarios juntos). Al llegar, la app muestra que el servicio llegó a su límite de hoy. `0` = sin tope. Es tu freno de emergencia de gasto. | `300` |
+| `GLOBAL_DAILY_PHOTO_LIMIT` | Tope de fotos con IA por día para **todo** el servicio (todos los usuarios juntos). Al llegar, la app muestra que el servicio llegó a su límite de hoy. `0` = sin tope. Es tu freno de emergencia de gasto. Las compras de prueba no cuentan aquí. | `300` |
+| `SANDBOX_DAILY_PHOTO_LIMIT` | Tope diario **aparte** para quien solo tiene compras de prueba (sandbox: TestFlight, el revisor de Apple, cuentas de prueba de Google). Nunca gasta el tope de producción. `0` = fotos con compras de prueba apagadas (no lo pongas en `0` mientras Apple o Google revisan la app). | `30` |
+| `SANDBOX_USER_DAILY_PHOTO_LIMIT` | Fotos al día para **un** probador con compras de prueba (nunca más que `DAILY_PHOTO_LIMIT`). | `10` |
+| `FAILED_PHOTOS_PER_USER_PER_DAY` | Fotos de un usuario que fallaron **después** de llamar a Claude (Anthropic pudo cobrarlas: respuesta cortada, ilegible, rechazada o sin respuesta a tiempo). Al usuario se le devuelve el crédito, pero al llegar a este número ese día no puede intentar más (`429 too_many_failures`). | `5` |
+| `PARALLEL_PHOTOS_PER_USER` | Fotos de un mismo usuario analizándose a la vez (`429 too_many_in_progress` si manda más). | `2` |
 | `SESSIONS_PER_IP_PER_HOUR`, `RC_LOOKUPS_PER_IP_PER_HOUR`, `ACCOUNT_REQUESTS_PER_IP_PER_HOUR` | Límites por dirección IP y hora contra abusos (sesiones, consultas a RevenueCat, vincular cuenta). Claro, Altice y otras operadoras comparten una misma IP entre muchos clientes, así que son altos. Si en los registros ves errores 429 de gente real, súbelos. | `300`, `300`, `60` |
 | `PLUS_INCLUDED_PHOTOS` | Créditos incluidos con Plus o Coach de compra única. | `150` |
 | `PACK_PHOTOS` | Créditos por cada paquete `comefeliz_fotos_100`. | `100` |
@@ -338,6 +342,15 @@ Cómo se cuentan las fotos:
   errores que Anthropic no cobra (errores de su API o de conexión) devuelven también el tope global.
 - Cada usuario tiene además un máximo de intentos al día (3 × `DAILY_PHOTO_LIMIT`), que nunca se
   devuelven, para que un teléfono que reintenta en bucle no genere gasto sin fin.
+- Y dos frenos más por usuario (auditoría D-3): como mucho `FAILED_PHOTOS_PER_USER_PER_DAY` fotos al día
+  que fallen después de llamar a Claude (aunque se le devuelva el crédito, el intento, la marca de fallo
+  y el costo estimado de la llamada se quedan guardados), y como mucho `PARALLEL_PHOTOS_PER_USER` fotos
+  analizándose a la vez. Así un solo usuario no puede gastar el tope global con fotos que fallan a
+  propósito.
+- Las compras de prueba (sandbox) usan su propio tope (`SANDBOX_DAILY_PHOTO_LIMIT`, auditoría D-2): los
+  probadores y el revisor de Apple pueden usar las fotos, pero nunca gastan el tope de producción. Quien
+  tiene compras reales y alguna de prueba usa solo las reales. El costo de cada llamada queda anotado
+  con su presupuesto (`ai_calls.budget`).
 - Si la app reintenta la misma foto con la misma `Idempotency-Key` (obligatoria), el servidor devuelve
   el resultado guardado, o el mismo error de la primera vez, **sin volver a llamar a Claude**. Con la
   misma clave Claude se llama como máximo una vez, aunque pasen minutos.

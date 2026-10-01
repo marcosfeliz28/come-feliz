@@ -315,6 +315,8 @@ export const es = {
       image_too_large: 'La foto es demasiado grande.',
       in_progress: 'Tu foto todavía se está analizando. Espera unos segundos y toca Reintentar.',
       service_busy: 'El servicio de fotos llegó a su límite de hoy. Inténtalo mañana.',
+      too_many_failures: 'Hoy varias fotos no se pudieron analizar y no se te descontó ninguna. Inténtalo de nuevo mañana.',
+      too_many_in_progress: 'Ya tienes otra foto analizándose. Espera a que termine y vuelve a intentarlo.',
       too_many_requests: 'Demasiados intentos. Espera un rato y vuelve a intentarlo.',
       entitlement_error: 'No pudimos verificar tu compra. Inténtalo de nuevo en unos minutos.',
       session: 'No pudimos verificar este teléfono. Revisa tu conexión e inténtalo de nuevo.',

@@ -19,6 +19,14 @@ export function hasFeature(tier: Tier, feature: Feature): boolean {
   return tierRank(tier) >= tierRank(FEATURE_TIER[feature]);
 }
 
+/**
+ * V12: AI photos with Plus/Coach, or with photos left from packs or Coach months (they don't expire when
+ * the Coach days end). `remaining` is the server's last count (null = unknown).
+ */
+export function canUseAiPhotos(tier: Tier, remaining: number | null | undefined): boolean {
+  return hasFeature(tier, 'aiPhoto') || (remaining ?? 0) > 0;
+}
+
 export function maxTier(...tiers: Tier[]): Tier {
   return tiers.reduce((best, t) => (tierRank(t) > tierRank(best) ? t : best), 'free');
 }

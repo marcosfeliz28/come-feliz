@@ -110,7 +110,8 @@ async function statusCodes(responses: Response[]): Promise<Record<string, number
 
 describe("atomic reservations with a durable ledger", () => {
   it("20 concurrent requests with 3 credits → exactly 3 results", async () => {
-    const { d1, env } = makeEnv({ DAILY_PHOTO_LIMIT: "100", PLUS_INCLUDED_PHOTOS: "3" });
+    // Parallel cap lifted: this checks the credit counter alone (the cap has its own tests).
+    const { d1, env } = makeEnv({ DAILY_PHOTO_LIMIT: "100", PLUS_INCLUDED_PHOTOS: "3", PARALLEL_PHOTOS_PER_USER: "100" });
     const who = await seedRcUser(d1, { granted: 3, used: 0 });
     // RevenueCat agrees (same pool), so refresh-on-empty finds nothing new.
     const rc = fakeRevenueCat({

@@ -18,6 +18,21 @@ export interface Env {
   RC_TIMEOUT_MS?: string;
   DAILY_PHOTO_LIMIT?: string;
   GLOBAL_DAILY_PHOTO_LIMIT?: string;
+  /**
+   * D-2: photos per day paid with store sandbox purchases (testers, App Review), on their own counter,
+   * never the production one. Default 30; 0 turns sandbox photos off.
+   */
+  SANDBOX_DAILY_PHOTO_LIMIT?: string;
+  /** D-2: photos per day for one sandbox user. Default 10 (never above DAILY_PHOTO_LIMIT). */
+  SANDBOX_USER_DAILY_PHOTO_LIMIT?: string;
+  /**
+   * D-3: calls per user and day that may have been billed without giving a result (refusal, cut-off or
+   * invalid answer, timeout). The credit is given back, but after this many no new attempt starts that
+   * day. Default 5.
+   */
+  FAILED_PHOTOS_PER_USER_PER_DAY?: string;
+  /** D-3: photos one user may have being analyzed at once. Default 2. */
+  PARALLEL_PHOTOS_PER_USER?: string;
   PLUS_INCLUDED_PHOTOS?: string;
   PACK_PHOTOS?: string;
   COACH_MONTH_PHOTOS?: string;
@@ -153,6 +168,32 @@ export function globalDailyPhotoLimit(env: Env): number {
   if (raw === "") return DEFAULT_GLOBAL_DAILY_LIMIT;
   const n = Number(raw);
   return Number.isInteger(n) && n >= 0 ? n : DEFAULT_GLOBAL_DAILY_LIMIT;
+}
+
+export const DEFAULT_SANDBOX_DAILY_LIMIT = 30;
+export const DEFAULT_SANDBOX_USER_DAILY_LIMIT = 10;
+export const DEFAULT_FAILED_PHOTOS_PER_USER = 5;
+export const DEFAULT_PARALLEL_PHOTOS_PER_USER = 2;
+
+/** D-2: daily photos of the sandbox budget (0 = sandbox photos off). Default 30, at most 100000. */
+export function sandboxDailyPhotoLimit(env: Pick<Env, "SANDBOX_DAILY_PHOTO_LIMIT">): number {
+  return clampedIntVar(env.SANDBOX_DAILY_PHOTO_LIMIT, DEFAULT_SANDBOX_DAILY_LIMIT, 0, 100_000);
+}
+
+/** D-2: one sandbox user's daily photos (1 to the normal per-user limit). */
+export function sandboxUserDailyPhotoLimit(env: Env): number {
+  const normal = dailyPhotoLimit(env);
+  return Math.min(normal, clampedIntVar(env.SANDBOX_USER_DAILY_PHOTO_LIMIT, DEFAULT_SANDBOX_USER_DAILY_LIMIT, 1, 100_000));
+}
+
+/** D-3: billed calls without a result per user and day before attempts stop (1–1000, default 5). */
+export function failedPhotosPerUser(env: Pick<Env, "FAILED_PHOTOS_PER_USER_PER_DAY">): number {
+  return clampedIntVar(env.FAILED_PHOTOS_PER_USER_PER_DAY, DEFAULT_FAILED_PHOTOS_PER_USER, 1, 1_000);
+}
+
+/** D-3: photos of one user analyzed at once (1–100, default 2). */
+export function parallelPhotosPerUser(env: Pick<Env, "PARALLEL_PHOTOS_PER_USER">): number {
+  return clampedIntVar(env.PARALLEL_PHOTOS_PER_USER, DEFAULT_PARALLEL_PHOTOS_PER_USER, 1, 100);
 }
 
 /** Comma-separated variable → trimmed non-empty values. */

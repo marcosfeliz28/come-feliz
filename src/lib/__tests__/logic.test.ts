@@ -5,7 +5,7 @@ import { bmr, calculateGoals, macroEnergyShare, macroPercents, nutrientsForGrams
 import { mapOffNutrients, mapOffProduct } from '../openfoodfacts';
 import { matchScore, normalizeText, searchLocalFoods } from '../search';
 import { buildSummary, whatsappUrl, type SummaryLabels } from '../summary';
-import { coachTimeActive, coachUntilFrom, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../tiers';
+import { canUseAiPhotos, coachTimeActive, coachUntilFrom, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../tiers';
 import type { Profile } from '../types';
 import { goalOutOfRange } from '../validate';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../units';
@@ -164,6 +164,17 @@ describe('units', () => {
 });
 
 describe('tiers', () => {
+  it('V12: photos left from packs or Coach months stay usable without Plus/Coach', () => {
+    expect(canUseAiPhotos('plus', 0)).toBe(true);
+    expect(canUseAiPhotos('coach', null)).toBe(true);
+    // A Coach month ended (tier back to basic/free) with 12 photos left.
+    expect(canUseAiPhotos('basic', 12)).toBe(true);
+    expect(canUseAiPhotos('free', 1)).toBe(true);
+    expect(canUseAiPhotos('basic', 0)).toBe(false);
+    expect(canUseAiPhotos('free', null)).toBe(false);
+    expect(canUseAiPhotos('free', undefined)).toBe(false);
+  });
+
   it('orders features by tier', () => {
     expect(hasFeature('free', 'noAds')).toBe(false);
     expect(hasFeature('basic', 'advancedStats')).toBe(true);

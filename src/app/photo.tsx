@@ -21,7 +21,7 @@ import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { getAppUserId, refreshPurchases } from '../lib/purchases';
 import { refreshCredits } from '../lib/credits';
-import { hasFeature } from '../lib/tiers';
+import { canUseAiPhotos } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { aiConsentIsCurrent, newAiConsent } from '../lib/aiConsent';
 import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';
@@ -68,7 +68,7 @@ export default function PhotoScreen() {
     }, []),
   );
 
-  if (!hasFeature(tier, 'aiPhoto')) {
+  if (!canUseAiPhotos(tier, credits?.remaining)) {
     return (
       <Screen>
         <LockedCard title={t('photo.lockedTitle')} body={t('photo.lockedBody')} icon="camera" />
@@ -91,6 +91,8 @@ export default function PhotoScreen() {
         'entitlement_error',
         'no_credits',
         'ambiguous',
+        'too_many_failures',
+        'too_many_in_progress',
       ];
       if (known.includes(e.code)) return t(`photo.errors.${e.code}`);
     }
@@ -145,6 +147,7 @@ export default function PhotoScreen() {
         [
           'network',
           'in_progress',
+          'too_many_in_progress',
           'ai_error',
           'ambiguous',
           'service_busy',

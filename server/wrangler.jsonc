@@ -53,6 +53,15 @@
     "DAILY_PHOTO_LIMIT": "30",
     // Tope diario de fotos con IA para TODO el servicio (todos los usuarios). "0" = sin tope.
     "GLOBAL_DAILY_PHOTO_LIMIT": "300",
+    // Compras de prueba (sandbox: TestFlight, revisión de Apple, cuentas de prueba de Google): su propio
+    // tope diario, que nunca gasta el de producción ("0" = apagadas), y el tope por probador.
+    "SANDBOX_DAILY_PHOTO_LIMIT": "30",
+    "SANDBOX_USER_DAILY_PHOTO_LIMIT": "10",
+    // Por usuario y día: fotos que fallaron después de llamar a Claude (Anthropic pudo cobrarlas).
+    // Se le devuelve el crédito, pero al llegar a este número no puede intentar más hasta mañana.
+    "FAILED_PHOTOS_PER_USER_PER_DAY": "5",
+    // Fotos de un mismo usuario analizándose a la vez.
+    "PARALLEL_PHOTOS_PER_USER": "2",
     // Créditos de fotos con IA:
     //   incluidos con Plus o Coach (compra única) · por cada paquete comefeliz_fotos_100
     //   · por cada mes de Coach comefeliz_coach_1m (y los días de Coach que da cada mes).

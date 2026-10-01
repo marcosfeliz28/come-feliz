@@ -10,12 +10,17 @@
  *   6. claim the key (lib/idempotency.ts)                 → stored 200 or stored error replayed,
  *                                                            409 in_progress, 502 ambiguous (stale attempt)
  *   7. one D1 batch takes, and records in the attempt's row, attempts → per-user daily cap →
- *      global daily cap → 1 photo credit                  → 429 daily_limit / 503 service_busy / 402 no_credits
+ *      daily cap of the user's budget → 1 photo credit    → 429 daily_limit / 503 service_busy / 402 no_credits
+ *      The attempt unit also needs fewer than PARALLEL_PHOTOS_PER_USER attempts of the user in progress
+ *      (→ 429 too_many_in_progress) and fewer than FAILED_PHOTOS_PER_USER_PER_DAY billed calls without a
+ *      result today (→ 429 too_many_failures). Budget (D-2): users whose pools are all store sandbox
+ *      purchases run on the sandbox counter and limits, never on the production ones.
  *      With no credit left, RevenueCat is re-read once bypassing the cache (a pack may have just been
  *      bought) before answering 402.
  *   8. reserved → calling (owner-checked), then Claude. The user pays (credit + daily unit) only for a
  *      stored result: on any failure both are given back to their exact pool/day. Attempts never are;
- *      the global daily cap only if nothing billable happened.
+ *      the global daily cap only if nothing billable happened. The attempt row, its failure mark and
+ *      the call's cost row (ai_calls) stay whatever is given back.
  *   9. calling → done with the result, then 200. If the result cannot be stored: 409 in_progress, and
  *      the same key later gets the stored result or 502 ambiguous — Claude is never called twice.
  * Every error answered after step 6 is stored and replayed for the same key.
@@ -23,8 +28,18 @@
  */
 import { type AiCallInfo, AiError, type AiSuccess, analyzePhoto, type ClientOverrides } from "../ai/analyze";
 import type { Env } from "../env";
-import { DEFAULT_MODEL, dailyPhotoLimit, globalDailyPhotoLimit, revenueCatTimeoutMs, secret } from "../env";
-import { type PoolSpec, poolBalance } from "../lib/credits";
+import {
+  DEFAULT_MODEL,
+  dailyPhotoLimit,
+  failedPhotosPerUser,
+  globalDailyPhotoLimit,
+  parallelPhotosPerUser,
+  revenueCatTimeoutMs,
+  sandboxDailyPhotoLimit,
+  sandboxUserDailyPhotoLimit,
+  secret,
+} from "../env";
+import { type Budget, type PoolSpec, poolBalance, spendablePools } from "../lib/credits";
 import { drDayString } from "../lib/dates";
 import { errorBody, errorResponse, HttpError, json, readJsonBody } from "../lib/http";
 import {
@@ -156,12 +171,15 @@ async function run(
   if (!validation.ok) throw new HttpError(validation.status, validation.error, validation.message);
 
   // 6. Claim the key.
-  const limit = dailyPhotoLimit(env);
+  const budget: Budget = identity.kind === "revenuecat" ? identity.budget : "production";
+  log.budget = budget;
+  const limit = budget === "sandbox" ? sandboxUserDailyPhotoLimit(env) : dailyPhotoLimit(env);
   const day = drDayString(now);
   const claim = await claimRequest(env.DB, identity.usageKey, idemKey, now, {
     day,
     staleMs: staleAfterMs(env),
     requestHash: await requestHash(validation.value),
+    budget,
   });
   if (claim.kind !== "new") return answerClaim(claim, env, identity, limit, day, log);
 
@@ -171,6 +189,7 @@ async function run(
     input: validation.value,
     apiKey,
     limit,
+    budget,
     rcBudget,
   });
 }
@@ -217,6 +236,7 @@ interface AttemptContext {
   input: AnalyzeInput;
   apiKey: string;
   limit: number;
+  budget: Budget;
   rcBudget: RcBudget;
 }
 
@@ -256,18 +276,30 @@ async function runAttempt(
 
   try {
     // 7. Reservations: one batch, recorded in the attempt's row.
+    const globalLimit = ctx.budget === "sandbox" ? sandboxDailyPhotoLimit(env) : globalDailyPhotoLimit(env) || null;
     const plan = {
       attemptsLimit: ATTEMPTS_MULTIPLIER * limit,
       dailyLimit: limit,
-      globalLimit: globalDailyPhotoLimit(env),
+      globalLimit,
       pools,
+      failedCallsLimit: failedPhotosPerUser(env),
+      parallelLimit: parallelPhotosPerUser(env),
+      staleMs: staleAfterMs(env),
     };
     let reservation = await reserveUnits(db, attempt, plan, clock());
     if (!isOpen(reservation.status)) return await lost();
+    if (reservation.attemptBlockedBy === "parallel") {
+      throw await reject(new HttpError(429, "too_many_in_progress", "Ya tienes otras fotos analizándose. Espera a que terminen."));
+    }
+    if (reservation.attemptBlockedBy === "failures") {
+      throw await reject(
+        new HttpError(429, "too_many_failures", "Hoy varias fotos no se pudieron analizar. Inténtalo de nuevo mañana."),
+      );
+    }
     if (!reservation.attempt || !reservation.daily) {
       throw await reject(new HttpError(429, "daily_limit", DAILY_LIMIT_MESSAGE(limit), { limit }));
     }
-    if (plan.globalLimit > 0 && !reservation.global) {
+    if (plan.globalLimit !== null && !reservation.global) {
       throw await reject(
         new HttpError(503, "service_busy", "El servicio de fotos con IA llegó a su límite de hoy. Inténtalo de nuevo mañana."),
       );
@@ -402,8 +434,11 @@ async function refreshedPools(
     if (err instanceof HttpError && err.status === 429) return null;
     throw err;
   }
-  if (!allowsPhotos(rc.tier)) {
+  const spend = spendablePools(rc.pools);
+  // Only the pools of the budget this attempt runs on (its global unit is already on that budget).
+  if (spend.budget !== identity.budget && spend.pools.length > 0) return null;
+  if (!allowsPhotos(rc.tier) && spend.pools.length === 0) {
     throw new HttpError(401, "not_entitled", "Esta función requiere Come Feliz Plus o el plan Coach.");
   }
-  return rc.pools;
+  return spend.pools;
 }

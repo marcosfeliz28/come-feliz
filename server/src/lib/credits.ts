@@ -14,9 +14,12 @@
  *
  * Pools (one per purchase; `pool_key` = `<store>:<store_transaction_id>`, or `rc:<id>` when the
  * store transaction id is missing; an entry with neither is skipped — no pool, no Coach days — and
- * counted in `skipped`). Refunded purchases (non-null `refunded_at`) give no pool; sandbox purchases count.
+ * counted in `skipped`). Refunded purchases (non-null `refunded_at`) give no pool. Sandbox purchases
+ * (`is_sandbox`: TestFlight, App Review, Google test accounts) give pools marked `sandbox`, spent only
+ * against the sandbox budget (`spendablePools`, D-2).
  *   - "included": PLUS_INCLUDED_PHOTOS, keyed by the earliest comefeliz_plus / comefeliz_coach
- *     transaction, only while the plus or coach entitlement is active (one pool even if both are owned);
+ *     transaction (a production one if there is any), only while the plus or coach entitlement is
+ *     active (one pool even if both are owned);
  *   - one PACK_PHOTOS pool per comefeliz_fotos_100 purchase;
  *   - one COACH_MONTH_PHOTOS pool per comefeliz_coach_1m purchase.
  * A pool's `granted` is fixed when it is first stored. Balance = Σ max(0, granted − used) over the
@@ -24,6 +27,10 @@
  *
  * Coach months stack: sorted by purchase date, until = max(until, purchase) + COACH_MONTH_DAYS.
  * Effective tier = max(entitlement tier, until > now ? coach : free).
+ *
+ * V12: the 30 days of a Coach month end; its photo credits and those of packs do not (the store texts
+ * promise «no vencen» for packs and no end date for the month's photos). They stay usable without
+ * Plus/Coach (lib/identity.ts). The included Plus credits exist while the entitlement does.
  */
 import type { CreditConfig } from "../env";
 
@@ -49,6 +56,8 @@ export interface Purchase {
   product: string;
   /** Epoch ms, or null if missing/invalid. */
   purchasedAt: number | null;
+  /** A store sandbox purchase (RevenueCat `is_sandbox`). */
+  sandbox: boolean;
 }
 
 /** Purchases relevant to credits and Coach months. */
@@ -69,6 +78,21 @@ export interface PoolSpec {
   product: string;
   granted: number;
   purchasedAt: number | null;
+  /** Bought in the store's sandbox: spent only against the sandbox budget. */
+  sandbox?: boolean;
+}
+
+/** Who pays for a photo: the production budget, or the separate sandbox one (D-2). */
+export type Budget = "production" | "sandbox";
+
+/**
+ * D-2: the budget a user's photos run on and the pools they may spend. Someone whose pools are all
+ * sandbox purchases (testers, App Review) runs on the sandbox budget; anyone else on the production
+ * budget, spending only production pools, so sandbox credits never draw on production money.
+ */
+export function spendablePools(pools: readonly PoolSpec[]): { budget: Budget; pools: PoolSpec[] } {
+  if (pools.length > 0 && pools.every((p) => p.sandbox === true)) return { budget: "sandbox", pools: [...pools] };
+  return { budget: "production", pools: pools.filter((p) => p.sandbox !== true) };
 }
 
 export const NO_PURCHASES: CreditPurchases = { included: [], packs: [], coachMonths: [], skipped: 0 };
@@ -105,7 +129,7 @@ function purchasesOf(nonSubscriptions: Record<string, unknown>, product: string)
       continue;
     }
     const ms = typeof e.purchase_date === "string" ? Date.parse(e.purchase_date) : Number.NaN;
-    purchases.push({ key, product, purchasedAt: Number.isFinite(ms) ? ms : null });
+    purchases.push({ key, product, purchasedAt: Number.isFinite(ms) ? ms : null, sandbox: e.is_sandbox === true });
   }
   return { purchases, skipped };
 }
@@ -169,19 +193,24 @@ export function computeAccess(
   const tier = maxTier(entitlementTier, until !== null && until > now ? "coach" : "free");
 
   const pools: PoolSpec[] = [];
+  const spec = (p: Purchase, granted: number): PoolSpec => ({
+    key: p.key,
+    product: p.product,
+    granted,
+    purchasedAt: p.purchasedAt,
+    ...(p.sandbox ? { sandbox: true } : {}),
+  });
   if (entitlementTier === "plus" || entitlementTier === "coach") {
-    const first = purchases.included[0];
-    pools.push({
-      key: first?.key ?? fallbackIncludedKey,
-      product: first?.product ?? "entitlement",
-      granted: config.plusIncludedPhotos,
-      purchasedAt: first?.purchasedAt ?? null,
-    });
+    // A production purchase if there is one, so a sandbox test purchase never decides the budget.
+    const first = purchases.included.find((p) => !p.sandbox) ?? purchases.included[0];
+    pools.push(
+      first
+        ? spec(first, config.plusIncludedPhotos)
+        : { key: fallbackIncludedKey, product: "entitlement", granted: config.plusIncludedPhotos, purchasedAt: null },
+    );
   }
-  for (const p of purchases.packs) pools.push({ key: p.key, product: p.product, granted: config.packPhotos, purchasedAt: p.purchasedAt });
-  for (const p of purchases.coachMonths) {
-    pools.push({ key: p.key, product: p.product, granted: config.coachMonthPhotos, purchasedAt: p.purchasedAt });
-  }
+  for (const p of purchases.packs) pools.push(spec(p, config.packPhotos));
+  for (const p of purchases.coachMonths) pools.push(spec(p, config.coachMonthPhotos));
   // The same transaction can only be one pool; pools worth 0 credits are left out.
   const unique = [...new Map(pools.filter((p) => p.granted > 0).map((p) => [p.key, p])).values()];
   return { tier, pools: unique, granted: unique.reduce((sum, p) => sum + p.granted, 0), coachUntil: until };
@@ -203,6 +232,7 @@ export function parsePools(json: string | null | undefined): PoolSpec[] {
           product: typeof r.product === "string" ? r.product : "",
           granted: r.granted,
           purchasedAt: typeof r.purchasedAt === "number" ? r.purchasedAt : null,
+          ...(r.sandbox === true ? { sandbox: true } : {}),
         },
       ];
     });

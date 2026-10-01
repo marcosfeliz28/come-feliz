@@ -8,7 +8,7 @@
  * returned with `refreshed: false`.
  */
 import type { Env } from "../env";
-import { poolBalance, upsertPools } from "../lib/credits";
+import { poolBalance, spendablePools, upsertPools } from "../lib/credits";
 import { isRecord, json, readJsonBody } from "../lib/http";
 import { type IdentityDeps, lookupRevenueCat, reserveRefresh } from "../lib/identity";
 import { requireSession } from "../lib/session";
@@ -35,11 +35,15 @@ export async function handleCredits(request: Request, env: Env, deps: CreditsDep
   const rc = await lookupRevenueCat(request, env, appUserId, now, { forceRefresh: refresh, fetchImpl: deps.fetchImpl });
   // Pools are per store purchase, so aliases and restored purchases see the same counters.
   await upsertPools(env.DB, rc.pools, now);
-  const balance = await poolBalance(env.DB, rc.pools);
+  // The credits this user can spend (D-2: sandbox credits only when everything is sandbox). They stay
+  // usable without Plus/Coach (V12), so they are reported whatever the tier.
+  const spend = spendablePools(rc.pools);
+  const balance = await poolBalance(env.DB, spend.pools);
 
   return json({
     tier: rc.tier,
     credits: balance,
+    sandbox: spend.budget === "sandbox",
     coachUntil: rc.coachUntil !== null && rc.coachUntil > now ? new Date(rc.coachUntil).toISOString() : null,
     refreshed: rc.fresh,
   });

@@ -54,7 +54,8 @@ describe("atomic daily quota", () => {
   });
 
   it("from 0/10, 25 concurrent requests → exactly 10 AI calls and remainingToday counts down", async () => {
-    const { d1, env } = makeEnv();
+    // Parallel cap lifted: this checks the daily counter alone (the cap has its own tests).
+    const { d1, env } = makeEnv({ PARALLEL_PHOTOS_PER_USER: "100" });
     const who = await seedRcUser(d1);
     const claude = fakeClaude({ delayMs: 10 });
     const responses = await Promise.all(

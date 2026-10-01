@@ -24,18 +24,36 @@
  * unit back exactly once (guarded by the row, in one batch) to the day and pool recorded in the row; if
  * it fails, `reconcileAttempts` (cron) retries it.
  *
+ * Budgets (D-2): each row records its `budget` ('production' or 'sandbox'); its global unit is taken from
+ * and given back to that budget's counter (`global` or `global:sandbox`), and its call's cost row carries it.
+ *
+ * Per-user gates (D-3), checked atomically with the attempt unit in `reserveUnits`:
+ *   - attempts per day (attempt_unit, never released);
+ *   - calls that may have been billed without giving a result (`billed_failure`, set when the attempt ends;
+ *     never cleared by the release that gives the user's credit back);
+ *   - attempts in progress at once (reserved / calling and not stale).
+ * Giving back a credit never deletes the attempt, its attempt unit, its failure mark or its call's cost row.
+ *
  * Relies on D1 `batch()` running its statements in order as one transaction, serialized with every other
  * query of the database (D1 documentation). No statement depends on `changes()`.
  */
 import type { Env } from "../env";
 import { claudeTimeoutMs, revenueCatTimeoutMs } from "../env";
 import { estimateCostMicroUsd } from "../ai/pricing";
-import { type PoolSpec, upsertPoolsStatement } from "./credits";
+import { type Budget, type PoolSpec, upsertPoolsStatement } from "./credits";
 import { errorBody } from "./http";
 
 export const IDEMPOTENCY_KEY_RE = /^[A-Za-z0-9-]{8,64}$/;
 /** usage_key of the service-wide daily counter. */
 export const GLOBAL_USAGE_KEY = "global";
+/** usage_key of the sandbox budget's daily counter (D-2). */
+export const SANDBOX_USAGE_KEY = "global:sandbox";
+
+export function globalKeyOf(budget: Budget): string {
+  return budget === "sandbox" ? SANDBOX_USAGE_KEY : GLOBAL_USAGE_KEY;
+}
+/** The global counter of a row's budget, as SQL evaluated on that `ai_requests` row. */
+const GLOBAL_KEY_SQL = `(CASE ai_requests.budget WHEN 'sandbox' THEN '${SANDBOX_USAGE_KEY}' ELSE '${GLOBAL_USAGE_KEY}' END)`;
 /** Added to the RevenueCat budget and the Claude timeout before an open attempt counts as stale. */
 export const STALE_MARGIN_MS = 30_000;
 
@@ -165,14 +183,14 @@ export async function claimRequest(
   usageKey: string,
   idemKey: string,
   now: number,
-  opts: { day: string; staleMs: number; requestHash?: string },
+  opts: { day: string; staleMs: number; requestHash?: string; budget?: Budget },
 ): Promise<Claim> {
   for (let tries = 0; tries < 3; tries++) {
     const attempt: Attempt = { usageKey, idemKey, attemptId: newAttemptId() };
     const inserted = await own(
       db.prepare(
-        `INSERT INTO ai_requests (usage_key, idem_key, attempt_id, status, day, created_at, updated_at, request_hash)
-         VALUES (?1, ?2, ?3, 'pending', ?4, ?5, ?5, ?6)
+        `INSERT INTO ai_requests (usage_key, idem_key, attempt_id, status, day, created_at, updated_at, request_hash, budget)
+         VALUES (?1, ?2, ?3, 'pending', ?4, ?5, ?5, ?6, ?7)
          ON CONFLICT(usage_key, idem_key) DO NOTHING
          RETURNING attempt_id`,
       ),
@@ -180,6 +198,7 @@ export async function claimRequest(
       opts.day,
       now,
       opts.requestHash ?? null,
+      opts.budget ?? "production",
     ).first<{ attempt_id: string }>();
     if (inserted) return { kind: "new", attempt };
 
@@ -215,16 +234,24 @@ export interface ReservationPlan {
   attemptsLimit: number;
   /** Per-user daily cap (`<usage key>`). */
   dailyLimit: number;
-  /** Service-wide daily cap (`global`); 0 = no cap. */
-  globalLimit: number;
+  /** Daily cap of the attempt's budget (`global` or `global:sandbox`); null = no cap. */
+  globalLimit: number | null;
   /** The user's credit pools, or null when no credit is needed (legacy coach codes). */
   pools: readonly PoolSpec[] | null;
+  /** D-3: calls per user and day that may have been billed without a result (then no new attempt). */
+  failedCallsLimit?: number;
+  /** D-3: attempts of this user reserved or calling at once (not counting stale ones). */
+  parallelLimit?: number;
+  /** Open attempts older than this don't count as in progress (they are ended as stale). */
+  staleMs?: number;
 }
 
 export interface Reservation {
   /** Row status after the batch: `reserved` when everything needed is held. */
   status: RequestStatus;
   attempt: boolean;
+  /** Why the attempt unit was not taken (null when it was). */
+  attemptBlockedBy: "parallel" | "failures" | "attempts" | null;
   daily: boolean;
   global: boolean;
   credit: boolean;
@@ -238,6 +265,8 @@ export interface Reservation {
  * order: attempts → daily → global → credit (each only if the previous one is held), and moves the row
  * to `reserved` when all are held. Each unit is written to the row in the same transaction as the
  * counter it takes. Safe to run again (e.g. with refreshed pools): held units are never taken twice.
+ * The attempt unit is also refused while the user has `parallelLimit` attempts in progress or
+ * `failedCallsLimit` billed failures today (D-3); both checks run inside the same transaction.
  */
 export async function reserveUnits(
   db: D1Database,
@@ -246,35 +275,51 @@ export async function reserveUnits(
   now: number,
 ): Promise<Reservation> {
   const stmts: D1PreparedStatement[] = [];
-  // col/requires are fixed SQL fragments (never user input).
-  const counter = (col: string, counterKey: string, limit: number, requires: string) => [
+  const failedLimit = plan.failedCallsLimit ?? Number.MAX_SAFE_INTEGER;
+  const parallelLimit = plan.parallelLimit ?? Number.MAX_SAFE_INTEGER;
+  const openSince = now - (plan.staleMs ?? 0);
+  // Billed failures today and attempts in progress of this user (other rows: this one is still pending).
+  const failuresSql = `(SELECT COUNT(*) FROM ai_requests f WHERE f.usage_key = ?1 AND f.day = ai_requests.day AND f.billed_failure = 1)`;
+  const parallelSql = (since: string) =>
+    `(SELECT COUNT(*) FROM ai_requests p WHERE p.usage_key = ?1 AND p.status IN ('reserved', 'calling') AND p.updated_at >= ${since})`;
+  // col/requires/keySql are fixed SQL fragments (never user input); `extra` binds ?7… used by `requires`.
+  // keySql: the counter's key, ?4 (bound) or an expression on the row (the global counter of its budget).
+  const counter = (col: string, counterKey: string, limit: number, requires: string, keySql = "?4", extra: unknown[] = []) => [
     own(
       db.prepare(
         `UPDATE ai_requests SET ${col} = -1, updated_at = ?6
          WHERE ${OWNER} AND status = 'pending' AND ${col} = 0 AND ${requires}
-           AND COALESCE((SELECT count FROM usage WHERE usage_key = ?4 AND day = ai_requests.day), 0) < ?5`,
+           AND COALESCE((SELECT count FROM usage WHERE usage_key = ${keySql} AND day = ai_requests.day), 0) < ?5`,
       ),
       attempt,
       counterKey,
       limit,
       now,
+      ...extra,
     ),
     own(
       db.prepare(
         `INSERT INTO usage (usage_key, day, count)
-         SELECT ?4, day, 1 FROM ai_requests WHERE ${OWNER} AND ${col} = -1
+         SELECT ${keySql}, day, 1 FROM ai_requests WHERE ${OWNER} AND ${col} = -1
          ON CONFLICT(usage_key, day) DO UPDATE SET count = count + 1`,
       ),
       attempt,
-      counterKey,
+      ...(keySql === "?4" ? [counterKey] : []),
     ),
     own(db.prepare(`UPDATE ai_requests SET ${col} = 1 WHERE ${OWNER} AND ${col} = -1`), attempt),
   ];
 
-  stmts.push(...counter("attempt_unit", `attempts:${attempt.usageKey}`, plan.attemptsLimit, "1"));
+  stmts.push(
+    ...counter("attempt_unit", `attempts:${attempt.usageKey}`, plan.attemptsLimit, `${failuresSql} < ?7 AND ${parallelSql("?8")} < ?9`, "?4", [
+      failedLimit,
+      openSince,
+      parallelLimit,
+    ]),
+  );
   stmts.push(...counter("daily_unit", attempt.usageKey, plan.dailyLimit, "attempt_unit = 1"));
-  const useGlobal = plan.globalLimit > 0;
-  if (useGlobal) stmts.push(...counter("global_unit", GLOBAL_USAGE_KEY, plan.globalLimit, "daily_unit = 1"));
+  const useGlobal = plan.globalLimit !== null;
+  // The row's own budget decides the global counter, so a release goes back to the same one.
+  if (useGlobal) stmts.push(...counter("global_unit", "", plan.globalLimit ?? 0, "daily_unit = 1", GLOBAL_KEY_SQL));
   const countersHeld = `attempt_unit = 1 AND daily_unit = 1${useGlobal ? " AND global_unit = 1" : ""}`;
 
   if (plan.pools) {
@@ -318,10 +363,14 @@ export async function reserveUnits(
     own(
       db.prepare(
         `SELECT status, attempt_unit, daily_unit, global_unit, credit_unit, pool_key,
-           (SELECT count FROM usage WHERE usage_key = ai_requests.usage_key AND day = ai_requests.day) AS daily_count
+           (SELECT count FROM usage WHERE usage_key = ai_requests.usage_key AND day = ai_requests.day) AS daily_count,
+           ${failuresSql} >= ?4 AS failures_full, ${parallelSql("?6")} >= ?5 AS parallel_full
          FROM ai_requests WHERE ${OWNER}`,
       ),
       attempt,
+      failedLimit,
+      parallelLimit,
+      openSince,
     ),
   );
 
@@ -335,12 +384,18 @@ export async function reserveUnits(
         credit_unit: number;
         pool_key: string | null;
         daily_count: number | null;
+        failures_full: number;
+        parallel_full: number;
       }
     | undefined;
-  if (!row) return { status: "failed", attempt: false, daily: false, global: false, credit: false, poolKey: null, dailyCount: 0 };
+  if (!row) {
+    return { status: "failed", attempt: false, attemptBlockedBy: null, daily: false, global: false, credit: false, poolKey: null, dailyCount: 0 };
+  }
+  const attemptHeld = row.attempt_unit === 1;
   return {
     status: row.status,
-    attempt: row.attempt_unit === 1,
+    attempt: attemptHeld,
+    attemptBlockedBy: attemptHeld ? null : row.parallel_full ? "parallel" : row.failures_full ? "failures" : "attempts",
     daily: row.daily_unit === 1,
     global: row.global_unit === 1,
     credit: row.credit_unit === 1,
@@ -398,8 +453,8 @@ export async function markCalling(db: D1Database, attempt: Attempt, model: strin
     ),
     own(
       db.prepare(
-        `INSERT INTO ai_calls (attempt_id, model, started_at)
-         SELECT ?3, ?4, ?5 WHERE EXISTS (SELECT 1 FROM ai_requests WHERE ${OWNER} AND status = 'calling')
+        `INSERT INTO ai_calls (attempt_id, model, started_at, budget)
+         SELECT ?3, ?4, ?5, budget FROM ai_requests WHERE ${OWNER} AND status = 'calling'
          ON CONFLICT(attempt_id) DO NOTHING`,
       ),
       attempt,
@@ -458,6 +513,9 @@ export interface AttemptFailure {
   call?: CallRecord;
 }
 
+/** The call may have been billed and gave no result: counts toward the user's failure gate (D-3). */
+const billedFailure = (failure: AttemptFailure) => failure.call !== undefined && !failure.releaseGlobal;
+
 /**
  * Owner-checked: any open status → failed, storing the error and marking what is owed (daily unit and
  * credit always, global only with `releaseGlobal`) in the same statement. Returns false when this
@@ -474,7 +532,7 @@ export async function failAttempt(db: D1Database, attempt: Attempt, failure: Att
            release_pending = CASE WHEN daily_unit = 1 OR credit_unit = 1 OR (global_unit = 1 AND ?4 = 1) THEN 1
                                   ELSE release_pending END,
            error_status = ?5, error_body = ?6, outcome = ?7, model = COALESCE(?8, model),
-           input_tokens = ?9, output_tokens = ?10, updated_at = ?11
+           input_tokens = ?9, output_tokens = ?10, updated_at = ?11, billed_failure = ?12
          WHERE ${OWNER} AND status IN (${OPEN_SQL}) RETURNING status`,
       ),
       attempt,
@@ -486,6 +544,7 @@ export async function failAttempt(db: D1Database, attempt: Attempt, failure: Att
       failure.call?.inputTokens ?? null,
       failure.call?.outputTokens ?? null,
       now,
+      billedFailure(failure) ? 1 : 0,
     ),
     failure.call
       ? finishCallStatement(db, attempt.attemptId, failure.call, now)
@@ -523,6 +582,7 @@ export async function abandonAttempt(
            global_unit = CASE WHEN global_unit = 1 AND status <> 'calling' THEN 2 ELSE global_unit END,
            release_pending = CASE WHEN daily_unit = 1 OR credit_unit = 1 OR (global_unit = 1 AND status <> 'calling')
                                   THEN 1 ELSE release_pending END,
+           billed_failure = CASE status WHEN 'calling' THEN 1 ELSE billed_failure END,
            error_status = ?6, error_body = ?7, updated_at = ?8
          WHERE ${OWNER} AND status = ?4 AND updated_at = ?5 AND status IN (${OPEN_SQL})
          RETURNING status`,
@@ -560,10 +620,13 @@ export async function settleAttempt(db: D1Database, attempt: Attempt, now: numbe
       db.prepare(`UPDATE usage SET count = count - 1 WHERE usage_key = ?1 AND count > 0 AND day = ${owed("daily_unit", "day")}`),
       attempt,
     ),
+    // Back to the global counter of the row's budget.
     own(
-      db.prepare(`UPDATE usage SET count = count - 1 WHERE usage_key = ?4 AND count > 0 AND day = ${owed("global_unit", "day")}`),
+      db.prepare(
+        `UPDATE usage SET count = count - 1
+         WHERE count > 0 AND (usage_key, day) = ${owed("global_unit", `${GLOBAL_KEY_SQL}, day`)}`,
+      ),
       attempt,
-      GLOBAL_USAGE_KEY,
     ),
     own(
       db.prepare(

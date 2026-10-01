@@ -208,6 +208,7 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
       credits: { granted: 60, used: 10, remaining: 50 },
       coachUntil: "2026-10-25T00:00:00.000Z",
       refreshed: true,
+      sandbox: false,
     });
     expect(allPools(d1)).toHaveLength(1);
   });
@@ -265,7 +266,8 @@ describe("restore / alias: pools follow the purchase, not the RevenueCat id", ()
 
 describe("atomic credit reservation", () => {
   it("3 credits left + 10 concurrent requests → exactly 3 AI calls, the rest 402 no_credits", async () => {
-    const { d1, env } = makeEnv({ PLUS_INCLUDED_PHOTOS: "13" });
+    // Parallel cap lifted: this checks the credit counter alone (the cap has its own tests).
+    const { d1, env } = makeEnv({ PLUS_INCLUDED_PHOTOS: "13", PARALLEL_PHOTOS_PER_USER: "100" });
     const who = await seedRcUser(d1, { granted: 13, used: 10 });
     // RevenueCat agrees (same included pool), so the refresh-on-empty finds nothing new.
     const rc = fakeRevenueCat({ "user-1": SEEDED_USER_1 });
@@ -418,11 +420,39 @@ describe("credit refunds: a credit is spent only for a result (exact pool)", () 
     expect(poolOf(d1, "test:user-1")).toEqual({ granted: 150, used: 1 });
   });
 
-  it("free users with packs but no Plus/Coach are not entitled", async () => {
-    const { env } = makeEnv();
-    const rc = fakeRevenueCat({ u: subscriber({ original: "u", packs: [{ date: "2026-09-01T00:00:00Z" }] }) });
-    const res = await handleAnalyzePhoto(photoRequest(await auth("u")), env, { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now });
-    expect(res.status).toBe(401);
+  it("V12: credits from packs stay usable without Plus/Coach; once spent, the user is not entitled", async () => {
+    const { d1, env } = makeEnv({ PACK_PHOTOS: "1" });
+    const rc = fakeRevenueCat({ u: subscriber({ original: "u", packs: [{ date: "2026-09-01T00:00:00Z", txn: "pk" }] }) });
+    const deps = { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now };
+    const first = await handleAnalyzePhoto(photoRequest(await auth("u")), env, deps);
+    expect(first.status).toBe(200);
+    expect(await first.json()).toMatchObject({ creditsRemaining: 0 });
+    expect(poolOf(d1, "app_store:pk")).toEqual({ granted: 1, used: 1 });
+    const second = await handleAnalyzePhoto(photoRequest(await auth("u")), env, deps);
+    expect(second.status).toBe(401);
+    expect(await second.json()).toMatchObject({ error: "not_entitled" });
+  });
+
+  it("V12: after the Coach days end, the month's unused photos and a pack bought meanwhile are still usable", async () => {
+    const { d1, env } = makeEnv();
+    // Coach month redeemed 40 days ago (its 30 days are over), a pack bought during it. No Plus.
+    const rc = fakeRevenueCat({
+      c: subscriber({
+        original: "c",
+        entitlements: ["basic"],
+        coachMonths: [{ date: iso(NOW - 40 * DAY_MS), txn: "cm" }],
+        packs: [{ date: iso(NOW - 35 * DAY_MS), txn: "pk" }],
+      }),
+    });
+    const credits = await handleCredits(creditsRequest(await auth("c")), env, { fetchImpl: rc.fetch, now });
+    expect(await credits.json()).toMatchObject({ tier: "basic", coachUntil: null, credits: { granted: 160, remaining: 160 } });
+    d1.execSql("DELETE FROM entitlement_cache");
+    const res = await handleAnalyzePhoto(photoRequest(await auth("c")), env, { ai: { fetch: fakeClaude().fetch }, fetchImpl: rc.fetch, now });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ creditsRemaining: 159 });
+    // Oldest pool first: the Coach month's.
+    expect(poolOf(d1, "app_store:cm")).toEqual({ granted: 60, used: 1 });
+    expect(poolOf(d1, "app_store:pk")).toEqual({ granted: 100, used: 0 });
   });
 
   it("a Coach month alone gives access and its 60 credits", async () => {
@@ -446,6 +476,7 @@ describe("POST /v1/credits", () => {
       credits: { granted: 0, used: 0, remaining: 0 },
       coachUntil: null,
       refreshed: true,
+      sandbox: false,
     });
     expect(allPools(d1)).toEqual([]);
   });
@@ -461,6 +492,7 @@ describe("POST /v1/credits", () => {
       credits: { granted: 150, used: 0, remaining: 150 },
       coachUntil: null,
       refreshed: true,
+      sandbox: false,
     });
     d1.execSql("UPDATE credit_pools SET used = 20 WHERE pool_key = 'app_store:pp'");
     const second = await handleCredits(creditsRequest(await auth("p")), env, { fetchImpl: rc.fetch, now });
@@ -469,6 +501,7 @@ describe("POST /v1/credits", () => {
       credits: { granted: 150, used: 20, remaining: 130 },
       coachUntil: null,
       refreshed: false,
+      sandbox: false,
     });
     expect(rc.calls).toHaveLength(1); // second call served from the cache
   });
@@ -499,6 +532,7 @@ describe("POST /v1/credits", () => {
       credits: { granted: 120, used: 0, remaining: 120 },
       coachUntil: "2026-11-19T00:00:00.000Z",
       refreshed: true,
+      sandbox: false,
     });
   });
 
