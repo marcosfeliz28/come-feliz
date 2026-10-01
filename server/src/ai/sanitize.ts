@@ -1,4 +1,15 @@
-/** Validation and clean-up of the model's JSON output before it is sent to the app. */
+/**
+ * Validation and clean-up of the model's JSON output before it is sent to the app.
+ *
+ * Two different things (audit V10):
+ *   - FORMAT: types, ranges, lengths, at most 15 items, no extra fields. Always enforced here.
+ *   - COHERENCE: each item must be physically possible (no more nutrients than food, no food denser in
+ *     energy than pure fat, no far less energy than its macros hold). An item that fails is kept but
+ *     marked `check: "inconsistent"` with low confidence, so the app makes the user review it.
+ * Neither proves the CONTENT is right: a wrong but plausible answer (a food that isn't there, a portion
+ * that is too small, "0 kcal" for a plate, or values an instruction written in the photo asked for)
+ * passes both. The safeguard for that is the user, who sees and confirms every item before saving.
+ */
 
 export type Confidence = "low" | "medium" | "high";
 
@@ -11,6 +22,8 @@ export interface FoodItem {
   carbs: number;
   fat: number;
   confidence: Confidence;
+  /** Present when the item's numbers are physically impossible (see `isInconsistent`). */
+  check?: "inconsistent";
 }
 
 export interface AnalysisResult {
@@ -30,6 +43,22 @@ const LIMITS = {
   carbs: 1000,
   fat: 1000,
 } as const;
+
+/** No food holds more energy per gram than pure fat (about 9 kcal/g). */
+export const MAX_KCAL_PER_GRAM = 9.1;
+
+/**
+ * Physically impossible numbers (with room for rounding): more protein + carbs + fat than the food
+ * weighs, more energy per gram than pure fat, or far less energy than the macros hold (the margin
+ * leaves room for fiber and polyols, which count as carbs but give less energy; alcohol only adds).
+ */
+export function isInconsistent(item: Pick<FoodItem, "grams" | "calories" | "protein" | "carbs" | "fat">): boolean {
+  const { grams, calories, protein, carbs, fat } = item;
+  if (protein + carbs + fat > grams * 1.02 + 1) return true;
+  if (calories > grams * MAX_KCAL_PER_GRAM + 5) return true;
+  const fromMacros = 4 * protein + 4 * carbs + 9 * fat;
+  return calories < fromMacros * 0.55 - 10;
+}
 
 /** Trims, collapses whitespace and truncates by code points (never splits an emoji). */
 export function cleanString(value: unknown, maxLength: number): string {
@@ -59,7 +88,7 @@ function cleanItem(value: unknown): FoodItem | null {
   // An item without a real portion weight is useless to the diary: drop it.
   const grams = cleanNumber(v.grams, LIMITS.grams);
   if (!(grams > 0)) return null;
-  return {
+  const item: FoodItem = {
     name,
     portion: cleanString(v.portion, MAX_PORTION),
     grams,
@@ -69,6 +98,7 @@ function cleanItem(value: unknown): FoodItem | null {
     fat: cleanNumber(v.fat, LIMITS.fat),
     confidence: cleanConfidence(v.confidence),
   };
+  return isInconsistent(item) ? { ...item, confidence: "low", check: "inconsistent" } : item;
 }
 
 /**

@@ -52,6 +52,8 @@ describe("AI output sanitization", () => {
       carbs: 0,
       fat: 0,
       confidence: "low",
+      // 10000 kcal in 150 g is denser than pure fat (V10 coherence check).
+      check: "inconsistent",
     });
     expect(res.notes).toBe("");
   });

@@ -11,7 +11,7 @@ import type { Env } from "../env";
 import { coachCodesEnabled, creditConfig, perIpHourlyLimit, revenueCatTimeoutMs, secret } from "../env";
 import { getCodeById, isDeviceBound } from "./codeStore";
 import { hourBucket } from "./dates";
-import { clientIp, HttpError } from "./http";
+import { clientIp, HttpError, rateLimited } from "./http";
 import { type Budget, poolBalance, spendablePools } from "./credits";
 import { allowsPhotos, isValidAppUserId, RcBudget, type RcLookup, RevenueCatError, resolveRevenueCat } from "./revenuecat";
 import { requireSession } from "./session";
@@ -81,7 +81,7 @@ export async function lookupRevenueCat(
   const limiterKey = `rc-lookup:${clientIp(request)}`;
   const onCacheMiss = async () => {
     if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), perIpHourlyLimit(env.RC_LOOKUPS_PER_IP_PER_HOUR, RC_LOOKUPS_PER_HOUR))) === null) {
-      throw new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
+      throw rateLimited("rc_lookup_ip");
     }
   };
 

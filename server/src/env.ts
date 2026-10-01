@@ -51,6 +51,7 @@ export interface Env {
    * so they must be generous; see the defaults in lib/session.ts, lib/identity.ts, routes/account.ts.
    */
   SESSIONS_PER_IP_PER_HOUR?: string;
+  SESSIONS_PER_DEVICE_PER_HOUR?: string;
   RC_LOOKUPS_PER_IP_PER_HOUR?: string;
   ACCOUNT_REQUESTS_PER_IP_PER_HOUR?: string;
 

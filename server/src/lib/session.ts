@@ -21,11 +21,17 @@ export const SESSION_TTL_MS = 60 * 60 * 1000;
 /** Accepted distance between the signed timestamp and the server clock. */
 export const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
 /**
- * POST /v1/session requests allowed per IP per hour, by default (SESSIONS_PER_IP_PER_HOUR overrides
- * it). High because a carrier's shared IP (CGNAT) can serve many phones at once; each phone opens
- * about one session an hour while in use.
+ * POST /v1/session requests per IP per clock hour (UTC) from devices the server hasn't seen in the last
+ * day, and with invalid signatures, by default (SESSIONS_PER_IP_PER_HOUR overrides it). Devices seen
+ * before don't count here (they have SESSIONS_PER_DEVICE_PER_HOUR), so phones behind a carrier's shared
+ * IP (CGNAT) only share this budget for new installs. See docs/AUDITORIA.md, «Límites por IP».
  */
 export const SESSIONS_PER_IP_PER_HOUR = 300;
+/**
+ * Sessions per known device per clock hour (SESSIONS_PER_DEVICE_PER_HOUR overrides it). A token lasts
+ * 1 hour and the app asks for a new one on a cold start or after linking: a few an hour in normal use.
+ */
+export const SESSIONS_PER_DEVICE_PER_HOUR = 30;
 
 const encoder = new TextEncoder();
 

@@ -81,9 +81,12 @@
     //   (el que la app pasa como webClientId) y el de tipo «iOS» (docs/PUBLICAR.md).
     "APPLE_BUNDLE_ID": "com.marcosfeliz.comefeliz",
     "GOOGLE_CLIENT_IDS": "",
-    // Límites por IP y hora contra abusos. Las operadoras móviles comparten una misma IP entre muchos
-    // clientes (CGNAT), así que son altos; súbelos si en los registros aparecen 429 legítimos.
+    // Límites por hora de reloj (UTC) contra abusos (docs/AUDITORIA.md, «Límites por IP»). Las operadoras
+    // móviles comparten una misma IP entre muchos clientes (CGNAT), así que son altos; súbelos si en los
+    // registros aparecen 429 legítimos. Sesiones: por IP solo cuentan los teléfonos nuevos (y las firmas
+    // inválidas); cada teléfono ya conocido tiene su propio tope.
     "SESSIONS_PER_IP_PER_HOUR": "300",
+    "SESSIONS_PER_DEVICE_PER_HOUR": "30",
     "RC_LOOKUPS_PER_IP_PER_HOUR": "300",
     "ACCOUNT_REQUESTS_PER_IP_PER_HOUR": "60"
   }

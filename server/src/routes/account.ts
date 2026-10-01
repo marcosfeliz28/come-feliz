@@ -31,7 +31,7 @@ import {
 } from "../lib/accounts";
 import { appleRevokeConfig, revokeAppleAuthorization } from "../lib/appleRevoke";
 import { hourBucket } from "../lib/dates";
-import { clientIp, HttpError, isRecord, json, readJsonBody } from "../lib/http";
+import { clientIp, HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
 import {
   checkNonce,
   ID_TOKEN_SKEW_MS,
@@ -65,14 +65,13 @@ export interface AccountDeps {
   jwksCache?: JwksCache;
 }
 
-const tooMany = () => new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
 
 /** Session (401/503) then the per-IP limit (429). */
 async function start(request: Request, env: Env, now: number): Promise<SessionIdentity> {
   const session = await requireSessionIdentity(request, env, now);
   const ipLimit = perIpHourlyLimit(env.ACCOUNT_REQUESTS_PER_IP_PER_HOUR, ACCOUNT_REQUESTS_PER_IP_PER_HOUR);
   if ((await reserveAttempt(env.DB, `account:${clientIp(request)}`, hourBucket(now), ipLimit)) === null) {
-    throw tooMany();
+    throw rateLimited("account_ip");
   }
   return session;
 }
@@ -161,7 +160,7 @@ export async function handleAccountNonce(request: Request, env: Env, deps: Accou
     if (!providerConfig(env, body.provider)) throw notConfigured(body.provider);
   }
   if ((await reserveAttempt(env.DB, `account-nonce:${session.appUserId}`, hourBucket(now), NONCES_PER_USER_PER_HOUR)) === null) {
-    throw tooMany();
+    throw rateLimited("account_nonce_user");
   }
   const { nonce, expiresAt } = await createNonce(env.DB, session.appUserId, now);
   return json({ nonce, expiresAt: new Date(expiresAt).toISOString() });

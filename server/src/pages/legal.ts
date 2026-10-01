@@ -79,7 +79,7 @@ function privacyEs(c: Ctx): string {
 <p>Con el plan Coach puedes enviarle a tu coach un resumen de tu día o de tu semana (calorías, macros, agua y peso). Solo se envía si tú lo decides: la app abre WhatsApp con el mensaje escrito y eres tú quien lo manda desde tu cuenta. El resumen no pasa por nuestro servidor; el coach lo recibe en su WhatsApp para darte seguimiento.</p>
 
 <h2>7. Datos técnicos</h2>
-<p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, contamos por dirección IP las consultas de compras a RevenueCat y las sesiones que abre la app, y por identificador de compras, las actualizaciones que pide la app. Para que una sesión no se pueda reutilizar, guardamos la hora de la última sesión de cada identificador. Nuestros registros técnicos nunca incluyen tus fotos ni los comprobantes o identificadores de Apple o Google. Todas las conexiones están cifradas (HTTPS).</p>
+<p>Nuestro servidor funciona en Cloudflare. Como cualquier servicio web, procesa datos técnicos como la dirección IP para responder a la app y proteger el servicio. Para evitar abusos, contamos por dirección IP las consultas de compras a RevenueCat y las sesiones que abren los teléfonos nuevos, por teléfono (un resumen cifrado de su clave, no su número ni su nombre) las sesiones que abre cada uno, y por identificador de compras, las actualizaciones que pide la app. Para que una sesión no se pueda reutilizar, guardamos la hora de la última sesión de cada identificador. Nuestros registros técnicos nunca incluyen tus fotos ni los comprobantes o identificadores de Apple o Google. Todas las conexiones están cifradas (HTTPS).</p>
 
 <h2>8. Cuánto tiempo guardamos los datos</h2>
 <ul>
@@ -88,7 +88,7 @@ function privacyEs(c: Ctx): string {
   <li>Contadores diarios de fotos: se borran a los 45 días.</li>
   <li>Resultado de la consulta a RevenueCat (nivel, créditos y meses de Coach calculados): vale como máximo 1 hora (60 segundos si no tienes acceso) y se borra en un máximo de 24 horas.</li>
   <li>Registro de créditos por compra (número de transacción de la tienda, producto, fecha, créditos que da y créditos usados; no incluye tu identificador de compras, salvo en un acceso regalado directamente desde RevenueCat): se conserva sin fecha de borrado, porque si lo borráramos, restaurar las compras volvería a dar los mismos créditos. Si una compra se reembolsa, sus créditos dejan de contar.</li>
-  <li>Contadores de consultas de compras y de sesiones (por dirección IP y por identificador de compras): se borran entre 48 y 72 horas después.</li>
+  <li>Contadores de consultas de compras y de sesiones (por dirección IP, por teléfono y por identificador de compras): se borran entre 48 y 72 horas después.</li>
   <li>Hora de la última sesión de la app (con tu identificador anónimo): se borra entre 1 y 2 días después de esa sesión.</li>
   <li>Cuenta vinculada, solo si decides vincular (identificador de Apple o Google, identificador de compras y hash de la clave de cada teléfono vinculado, con sus fechas): se conserva mientras la cuenta exista y se borra cuando la eliminas en la app. Desvincular un teléfono borra solo los datos de ese teléfono.</li>
   <li>Códigos de un solo uso para vincular (10 minutos) y hashes de comprobantes ya usados (hasta que caducan, como máximo 1 hora): se borran en un máximo de 24 horas después de caducar.</li>
@@ -150,7 +150,7 @@ function privacyEn(c: Ctx): string {
 <p>With the Coach plan you can send your coach a summary of your day or week (calories, macros, water and weight). It is sent only if you choose to: the app opens WhatsApp with the message ready and you send it from your own account. The summary does not go through our server; the coach receives it on WhatsApp to follow up with you.</p>
 
 <h2>7. Technical data</h2>
-<p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we count purchase checks sent to RevenueCat and the sessions the app opens per IP address, and the refreshes the app requests per purchase ID. So that a session cannot be reused, we keep the time of the last session of each ID. Our technical logs never include your photos or Apple or Google proofs or identifiers. All connections are encrypted (HTTPS).</p>
+<p>Our server runs on Cloudflare. Like any web service, it processes technical data such as the IP address to respond to the app and protect the service. To prevent abuse, we count purchase checks sent to RevenueCat and the sessions opened by new phones per IP address, the sessions each phone opens per phone (a hash of its key, not its number or name), and the refreshes the app requests per purchase ID. So that a session cannot be reused, we keep the time of the last session of each ID. Our technical logs never include your photos or Apple or Google proofs or identifiers. All connections are encrypted (HTTPS).</p>
 
 <h2>8. How long we keep data</h2>
 <ul>
@@ -159,7 +159,7 @@ function privacyEn(c: Ctx): string {
   <li>Daily photo counters: deleted after 45 days.</li>
   <li>RevenueCat check result (calculated tier, credits and Coach months): valid for at most 1 hour (60 seconds if you have no access) and deleted within 24 hours.</li>
   <li>Per-purchase credit record (store transaction number, product, date, credits it gives and credits used; it does not include your purchase ID, except for access granted directly from RevenueCat): kept with no deletion date, because if we deleted it, restoring purchases would give the same credits again. If a purchase is refunded, its credits stop counting.</li>
-  <li>Purchase check and session counters (per IP address and per purchase ID): deleted 48 to 72 hours later.</li>
+  <li>Purchase check and session counters (per IP address, per phone and per purchase ID): deleted 48 to 72 hours later.</li>
   <li>Time of the app's last session (with your anonymous ID): deleted 1 to 2 days after that session.</li>
   <li>Linked account, only if you choose to link (Apple or Google identifier, purchase ID and the key hash of each linked phone, with their dates): kept while the account exists and deleted when you delete it in the app. Unlinking a phone deletes only that phone's data.</li>
   <li>Single-use linking codes (10 minutes) and hashes of used proofs (until they expire, at most 1 hour): deleted within 24 hours after they expire.</li>

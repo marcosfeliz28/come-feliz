@@ -293,6 +293,7 @@ export const en: Translation = {
       medium: 'Medium confidence',
       high: 'High confidence',
     },
+    checkValues: 'These numbers don’t add up (for example, more calories than possible for its weight). Check them before selecting it.',
     adjust: 'Adjust the grams with the slider or type them, and untick what you did not eat.',
     addSelected: 'Add {{count}} to diary',
     nothingFound: 'We couldn’t find food in the photo.',

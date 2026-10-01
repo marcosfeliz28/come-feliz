@@ -15,6 +15,8 @@ export type AiItem = {
   carbs: number;
   fat: number;
   confidence: 'low' | 'medium' | 'high';
+  /** The server found the numbers physically impossible (V10): shown unselected, for review. */
+  check?: 'inconsistent';
 };
 
 export type AnalyzeResult = {

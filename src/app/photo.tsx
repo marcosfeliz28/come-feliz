@@ -15,11 +15,12 @@ import { Badge, Body, Button, Card, Screen, Segmented, Small, Title } from '../c
 import { AI_PROVIDER } from '../config';
 import { addEntries, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { analyzePhoto, ApiError, type AiItem } from '../lib/api';
+import { analyzePhoto, ApiError } from '../lib/api';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { getAppUserId, refreshPurchases } from '../lib/purchases';
+import { type AiRow, initialRows } from '../lib/aiRows';
 import { refreshCredits } from '../lib/credits';
 import { canUseAiPhotos } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
@@ -30,7 +31,7 @@ import { useApp, useTier } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
 
-type Row = AiItem & { selected: boolean; gramsText: string };
+type Row = AiRow;
 
 /** A photo ready to send. The same idempotency key is reused when retrying it. */
 type Pending = { uri: string; base64: string; key: string };
@@ -134,7 +135,7 @@ export default function PhotoScreen() {
         uri: pending.uri,
         notes: res.notes,
         remaining: res.remainingToday ?? undefined,
-        rows: res.items.map((i) => ({ ...i, selected: true, gramsText: String(Math.round(i.grams)) })),
+        rows: initialRows(res.items),
       });
     } catch (e) {
       if (e instanceof ApiError && (e.code === 'not_entitled' || e.code === 'no_credits')) {
@@ -325,6 +326,11 @@ export default function PhotoScreen() {
                         color={row.confidence === 'low' ? c.warning : c.success}
                       />
                     </Pressable>
+                    {row.check === 'inconsistent' && (
+                      <Text style={{ color: c.warning, fontSize: font.small }} accessibilityRole="alert">
+                        {t('photo.checkValues')}
+                      </Text>
+                    )}
                     {row.selected && (
                       <PortionControl
                         gramsText={row.gramsText}

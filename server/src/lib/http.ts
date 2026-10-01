@@ -139,6 +139,15 @@ export function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 /** Client IP as seen by Cloudflare. */
+/**
+ * 429 of an hourly limiter, logged with the limiter's name only (never the IP, device or id), so real
+ * users hitting a limit show up in the logs (docs/AUDITORIA.md, «Límites por IP»).
+ */
+export function rateLimited(limiter: string): HttpError {
+  console.warn({ event: "rate_limited", limiter });
+  return new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
+}
+
 export function clientIp(request: Request): string {
   return request.headers.get("CF-Connecting-IP")?.trim() || "unknown";
 }

@@ -167,3 +167,18 @@ describe('open food facts', () => {
     expect(complete?.missing).toBeUndefined();
   });
 });
+
+describe('V10: AI items whose numbers do not add up', () => {
+  it('start unselected; the others start selected with their grams', () => {
+    const { initialRows } = require('../aiRows') as typeof import('../aiRows'); // eslint-disable-line @typescript-eslint/no-require-imports
+    const base = { portion: '1 taza', calories: 208, protein: 4.3, carbs: 45, fat: 0.5, confidence: 'high' as const };
+    const rows = initialRows([
+      { ...base, name: 'Arroz', grams: 160.4 },
+      { ...base, name: 'Pollo', grams: 100, protein: 900, calories: 3700, confidence: 'low', check: 'inconsistent' },
+    ]);
+    expect(rows.map((r) => [r.name, r.selected, r.gramsText])).toEqual([
+      ['Arroz', true, '160'],
+      ['Pollo', false, '100'],
+    ]);
+  });
+});

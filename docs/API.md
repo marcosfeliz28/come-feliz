@@ -140,7 +140,7 @@ Errores:
 | 401 | `session_invalid` + `reason: "signature"` | La firma no es válida |
 | 401 | `session_invalid` + `reason: "replay"` | `timestamp` no es mayor que el último aceptado para esa clave |
 | 413 | `payload_too_large` | Cuerpo de más de 2 KiB |
-| 429 | `too_many_requests` | Más de `SESSIONS_PER_IP_PER_HOUR` peticiones (300 por defecto) desde la misma IP en la misma hora de reloj (ver «Límites por IP» en `docs/AUDITORIA.md`) |
+| 429 | `too_many_requests` | En la misma hora de reloj (UTC): más de `SESSIONS_PER_IP_PER_HOUR` (300) sesiones de teléfonos que el servidor no vio en el último día, o con firma inválida, desde la misma IP; o más de `SESSIONS_PER_DEVICE_PER_HOUR` (30) de un mismo teléfono ya conocido, que no gasta el cupo de su IP. Se comprueba después de verificar la firma (ver «Límites por IP» en `docs/AUDITORIA.md`) |
 | 503 | `not_configured` | Falta `TOKEN_SECRET` |
 
 ### Token de sesión
@@ -534,6 +534,11 @@ Respuesta `200`:
 ```
 
 - `confidence`: `low` | `medium` | `high`.
+- `check` (opcional, V10): `"inconsistent"` cuando los números del alimento son físicamente imposibles
+  (más macros que gramos, más de 9,1 kcal/g, o mucha menos energía que la de sus macros); viene con
+  `confidence: "low"` y la app lo muestra sin marcar y con un aviso. **No** garantiza que los demás sean
+  correctos: un valor equivocado pero posible no se detecta (`docs/AUDITORIA.md`, «Instrucciones dentro
+  de las fotos (V10)»).
 - Máximo 15 alimentos; se descartan los que no tienen nombre o tienen `grams` ≤ 0.
 - `items` puede venir vacío si no se detecta comida (con `notes` explicando). Es un resultado: esa foto también gasta crédito.
 - `remainingToday`: fotos que quedan hoy bajo el tope anti-abuso.

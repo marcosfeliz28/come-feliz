@@ -8,7 +8,7 @@ import type { Env } from "../src/env";
 import { bytesToBase64Url, stringToBase64Url } from "../src/lib/base64url";
 import { hmacSha256 } from "../src/lib/crypto";
 import { HttpError } from "../src/lib/http";
-import { MAX_CLOCK_SKEW_MS, SESSION_TTL_MS, SESSIONS_PER_IP_PER_HOUR } from "../src/lib/session";
+import { MAX_CLOCK_SKEW_MS, SESSION_TTL_MS, SESSIONS_PER_DEVICE_PER_HOUR, SESSIONS_PER_IP_PER_HOUR } from "../src/lib/session";
 import { signSessionToken, signToken, verifySessionToken, verifyToken } from "../src/lib/token";
 import { cleanup } from "../src/lib/usage";
 import { handleAnalyzePhoto } from "../src/routes/analyze";
@@ -213,21 +213,59 @@ describe("POST /v1/session", () => {
     expect(await session(env, { ...good, signature: spare(sig) })).toMatchObject({ status: 400, json: { error: "bad_request" } });
   });
 
-  it(`allows ${SESSIONS_PER_IP_PER_HOUR} requests per IP per hour by default, adjustable for shared carrier IPs`, async () => {
+  it(`allows ${SESSIONS_PER_IP_PER_HOUR} new devices per IP per hour by default; devices seen before don't use that budget (V07)`, async () => {
     expect(SESSIONS_PER_IP_PER_HOUR).toBeGreaterThanOrEqual(300);
-    const limit = 30;
+    const limit = 5;
     const { env } = makeEnv({ SESSIONS_PER_IP_PER_HOUR: String(limit) });
+    // A phone already in use behind the carrier's shared IP.
+    const regular = await newDevice();
+    expect((await session(env, await sessionBody(regular, NOW))).status).toBe(200);
+    // New installs from the same IP: the budget fills up (the regular phone's first session counted).
+    const statuses: number[] = [];
+    for (let i = 0; i < limit + 1; i++) statuses.push((await session(env, await sessionBody(await newDevice(), NOW + i))).status);
+    expect(statuses.filter((s) => s === 200)).toHaveLength(limit - 1);
+    expect(statuses.slice(-2)).toEqual([429, 429]);
+    // The phone seen before still gets its sessions from that IP.
+    expect((await session(env, await sessionBody(regular, NOW + 100))).status).toBe(200);
+    // Another IP is not affected; the next clock hour starts over.
+    const other = await session(env, await sessionBody(await newDevice(), NOW + 200), NOW, { "CF-Connecting-IP": "198.51.100.7" });
+    expect(other.status).toBe(200);
+    expect((await session(env, await sessionBody(await newDevice(), NOW + 3_600_000), NOW + 3_600_000)).status).toBe(200);
+  });
+
+  it(`a known device has its own limit (${SESSIONS_PER_DEVICE_PER_HOUR} per hour by default)`, async () => {
+    expect(SESSIONS_PER_DEVICE_PER_HOUR).toBe(30);
+    const { env } = makeEnv({ SESSIONS_PER_DEVICE_PER_HOUR: "3" });
     const device = await newDevice();
     const statuses: number[] = [];
-    for (let i = 0; i < limit + 2; i++) {
-      statuses.push((await session(env, await sessionBody(device, NOW + i))).status);
-    }
-    expect(statuses.filter((s) => s === 200)).toHaveLength(limit);
-    expect(statuses.slice(-2)).toEqual([429, 429]);
-    // Another IP is not affected; the next hour starts over.
-    const other = await session(env, await sessionBody(device, NOW + 100), NOW, { "CF-Connecting-IP": "198.51.100.7" });
-    expect(other.status).toBe(200);
-    expect((await session(env, await sessionBody(device, NOW + 3_600_000), NOW + 3_600_000)).status).toBe(200);
+    // The first session is a new device (IP budget); then 3 as a known device.
+    for (let i = 0; i < 5; i++) statuses.push((await session(env, await sessionBody(device, NOW + i))).status);
+    expect(statuses).toEqual([200, 200, 200, 200, 429]);
+    // Other phones are not affected.
+    expect((await session(env, await sessionBody(await newDevice(), NOW + 10))).status).toBe(200);
+  });
+
+  it("a 429 is logged with the limiter's name only, never the IP or the device", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => undefined);
+    const { env } = makeEnv({ SESSIONS_PER_IP_PER_HOUR: "1" });
+    expect((await session(env, await sessionBody(await newDevice(), NOW))).status).toBe(200);
+    const device = await newDevice();
+    expect((await session(env, await sessionBody(device, NOW + 1))).status).toBe(429);
+    expect(warn).toHaveBeenCalledWith({ event: "rate_limited", limiter: "session_ip" });
+    const logged = JSON.stringify(warn.mock.calls);
+    expect(logged).not.toContain("203.0.113.10");
+    expect(logged).not.toContain(device.appUserId.slice(3));
+    warn.mockRestore();
+  });
+
+  it("bad signatures count against the IP's budget", async () => {
+    const { env } = makeEnv({ SESSIONS_PER_IP_PER_HOUR: "2" });
+    const device = await newDevice();
+    const forged = { ...(await sessionBody(device, NOW)), timestamp: NOW + 1 };
+    expect(await session(env, forged)).toMatchObject({ status: 401, json: { reason: "signature" } });
+    expect(await session(env, forged)).toMatchObject({ status: 401, json: { reason: "signature" } });
+    expect((await session(env, forged)).status).toBe(429);
+    expect((await session(env, await sessionBody(await newDevice(), NOW))).status).toBe(429);
   });
 
   it("the daily cleanup drops timestamps older than 1 day (their replays are stale anyway)", async () => {

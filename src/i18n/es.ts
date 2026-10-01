@@ -292,6 +292,7 @@ export const es = {
       high: 'Confianza alta',
     },
     adjust: 'Ajusta los gramos con la barra o escríbelos, y desmarca lo que no comiste.',
+    checkValues: 'Estos números no cuadran entre sí (por ejemplo, más calorías de las posibles para su peso). Revísalos antes de marcarlo.',
     addSelected: 'Añadir {{count}} al diario',
     nothingFound: 'No encontramos comida en la foto.',
     remaining: 'Te quedan {{count}} fotos hoy',

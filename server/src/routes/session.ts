@@ -8,8 +8,10 @@
  * `appUserId` is the device's own id ("cf_" + base64url(SHA-256(publicKey))) or, for a device linked
  * to an account (POST /v1/account/link), that account's app user id; the latter token carries `dev`.
  *
- * Order (cheap checks first; D1 is written only after the signature verifies):
- *   TOKEN_SECRET → per-IP limit → body → shape (400) → timestamp within ±5 min → signature
+ * Order (cheap checks first; D1 is written only after the signature verifies, except the limiter):
+ *   TOKEN_SECRET → body → shape (400) → timestamp within ±5 min → signature → limit: a device seen in
+ *   the last day counts against its own hourly limit; a new device or a bad signature against the
+ *   IP's (so phones behind a shared carrier IP only share it for new installs) → bad signature (401)
  *   → id is the key's own id, or the key is registered in that id's account (else key_mismatch)
  *   → timestamp strictly greater than the last accepted one for this key (atomic) → token.
  */
@@ -17,7 +19,7 @@ import type { Env } from "../env";
 import { perIpHourlyLimit, secret } from "../env";
 import { base64UrlToBytes, bytesToBase64Url } from "../lib/base64url";
 import { hourBucket } from "../lib/dates";
-import { clientIp, HttpError, isRecord, json, readJsonBody } from "../lib/http";
+import { clientIp, HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
 import { accountOfAppUserId, deviceMayUse, derivedAppUserIds, standaloneAppUserId, touchDevice } from "../lib/accounts";
 import {
   acceptTimestamp,
@@ -27,6 +29,7 @@ import {
   MAX_CLOCK_SKEW_MS,
   SESSION_TTL_MS,
   sessionMessage,
+  SESSIONS_PER_DEVICE_PER_HOUR,
   SESSIONS_PER_IP_PER_HOUR,
   verifyEd25519,
 } from "../lib/session";
@@ -54,11 +57,6 @@ export async function handleSession(request: Request, env: Env, deps: SessionDep
   const tokenSecret = secret(env.TOKEN_SECRET);
   if (!tokenSecret) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
 
-  const ipLimit = perIpHourlyLimit(env.SESSIONS_PER_IP_PER_HOUR, SESSIONS_PER_IP_PER_HOUR);
-  if ((await reserveAttempt(env.DB, `session:${clientIp(request)}`, hourBucket(now), ipLimit)) === null) {
-    throw new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
-  }
-
   const body = await readJsonBody(request, MAX_BODY_BYTES);
   const appUserId = isRecord(body) && typeof body.appUserId === "string" ? body.appUserId : "";
   const publicKey = isRecord(body) ? fixedBytes(body.publicKey, 32) : null;
@@ -73,7 +71,16 @@ export async function handleSession(request: Request, env: Env, deps: SessionDep
 
   // serverTime lets a device with a wrong clock correct its offset and try again.
   if (Math.abs(now - ts) > MAX_CLOCK_SKEW_MS) throw invalid("timestamp", { serverTime: now });
-  if (!(await verifyEd25519(publicKey, sessionMessage(appUserId, ts), signature))) throw invalid("signature");
+  const signed = await verifyEd25519(publicKey, sessionMessage(appUserId, ts), signature);
+  // Known device (a session accepted in the last day): its own limit. Otherwise the IP's.
+  const known = signed && (await lastAcceptedTimestamp(env.DB, ownId)) > 0;
+  const [limiterKey, limit] = known
+    ? [`session-device:${keyHash}`, perIpHourlyLimit(env.SESSIONS_PER_DEVICE_PER_HOUR, SESSIONS_PER_DEVICE_PER_HOUR)]
+    : [`session:${clientIp(request)}`, perIpHourlyLimit(env.SESSIONS_PER_IP_PER_HOUR, SESSIONS_PER_IP_PER_HOUR)];
+  if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), limit)) === null) {
+    throw rateLimited(known ? "session_device" : "session_ip");
+  }
+  if (!signed) throw invalid("signature");
   // An account's id only for its registered devices (registered with a verified identity token);
   // otherwise one of the device's own ids. A device removed from an account it founded is told which
   // id to use from now on (appUserId), with nothing of the account.
