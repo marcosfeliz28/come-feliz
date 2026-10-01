@@ -81,7 +81,7 @@ async function configure(): Promise<boolean> {
     onUpdate?.(purchaseStateFrom(await Purchases.getCustomerInfo()));
     return true;
   } catch (error) {
-    console.warn('RevenueCat init failed', error);
+    console.warn('RevenueCat init failed', errorCode(error));
     return configured;
   }
 }
@@ -95,7 +95,7 @@ export async function refreshPurchases(): Promise<PurchaseState | null> {
     onUpdate?.(state);
     return state;
   } catch (error) {
-    console.warn('RevenueCat refresh failed', error);
+    console.warn('RevenueCat refresh failed', errorCode(error));
     return null;
   }
 }
@@ -119,7 +119,7 @@ export function syncPurchasesUser(): Promise<PurchaseState | null> {
       onUpdate?.(state);
       return state;
     } catch (error) {
-      console.warn('RevenueCat logIn failed', error);
+      console.warn('RevenueCat logIn failed', errorCode(error));
       return null;
     }
   });
@@ -156,10 +156,16 @@ export async function loadProducts(): Promise<ProductMap> {
   return map;
 }
 
-export type PurchaseOutcome = { status: 'success'; state: PurchaseState } | { status: 'cancelled' } | { status: 'error'; message?: string };
+/** Why a purchase failed, in terms the app can explain in the user's language (the SDK's own message is in English). */
+export type PurchaseFailure = 'network' | 'pending' | 'other';
+
+export type PurchaseOutcome = { status: 'success'; state: PurchaseState } | { status: 'cancelled' } | { status: 'error'; reason: PurchaseFailure };
+
+/** The error code only: SDK errors can carry the purchase user id, which must not reach the logs. */
+const errorCode = (error: unknown) => String((error as { code?: unknown } | null)?.code ?? 'unknown');
 
 export async function purchase(product: PurchasesStoreProduct): Promise<PurchaseOutcome> {
-  if (!configured || !mod) return { status: 'error' };
+  if (!configured || !mod) return { status: 'error', reason: 'other' };
   try {
     const { customerInfo } = await mod.default.purchaseStoreProduct(product);
     const state = purchaseStateFrom(customerInfo);
@@ -168,7 +174,9 @@ export async function purchase(product: PurchasesStoreProduct): Promise<Purchase
   } catch (error) {
     const e = error as { code?: string; userCancelled?: boolean | null; message?: string };
     if (e.userCancelled || e.code === mod.PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return { status: 'cancelled' };
-    return { status: 'error', message: e.message };
+    if (e.code === mod.PURCHASES_ERROR_CODE.NETWORK_ERROR) return { status: 'error', reason: 'network' };
+    if (e.code === mod.PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) return { status: 'error', reason: 'pending' };
+    return { status: 'error', reason: 'other' };
   }
 }
 

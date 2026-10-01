@@ -144,12 +144,7 @@ export default function TodayScreen() {
             <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{dayLabel}</Text>
             {age <= 1 && <Text style={{ color: c.textMuted, fontSize: font.small }}>{formatDateLong(date, locale)}</Text>}
           </View>
-          <IconButton
-            icon="chevron-forward"
-            label={t('diary.nextDay')}
-            color={date >= today ? c.border : undefined}
-            onPress={() => date < today && goTo(addDays(date, 1))}
-          />
+          <IconButton icon="chevron-forward" label={t('diary.nextDay')} disabled={date >= today} onPress={() => goTo(addDays(date, 1))} />
         </View>
 
         {age === 0 && streak && <StreakLine streak={streak} />}

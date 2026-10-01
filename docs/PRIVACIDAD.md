@@ -61,7 +61,7 @@ créditos ni identificadores de Apple o Google.
 
 - **IA:** aviso explícito antes de la primera foto, con el nombre del proveedor. Se guarda la versión
   del texto y el proveedor; si cambia cualquiera de los dos, se vuelve a pedir
-  (`src/lib/aiConsent.ts`). Sin aceptar, no se envía nada.
+  (`src/lib/aiConsent.ts`). Sin aceptar, no se envía nada. Se puede retirar en Ajustes → «Fotos con IA».
 - **Anuncios:** formulario de Google (UMP) donde la ley lo exige; en iPhone, permiso de rastreo (ATT).
   Sin ATT, anuncios no personalizados. Cambiar la elección recarga el banner (`src/lib/ads.ts`).
 - **Compras:** las gestionan Apple y Google.

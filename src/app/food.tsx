@@ -183,6 +183,7 @@ export default function FoodScreen() {
           <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{food.name}</Text>
           {food.brand ? <Body muted>{food.brand}</Body> : null}
           <SourceLine food={food} />
+          {food.imageUrl && food.source === 'off' ? <Small>{t('food.offPhotoCredit')}</Small> : null}
         </View>
       </View>
 

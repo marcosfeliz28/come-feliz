@@ -129,6 +129,9 @@ const config: ExpoConfig = {
         // Google's own SKAdNetwork id (iOS ad attribution). AdMob also publishes a list of third-party
         // buyer ids: add them here from its "SKAdNetwork" page before publishing.
         skAdNetworkItems: ['cstr6suwn9.skadnetwork'],
+        // The SDK's measurement starts only when the app calls initialize(), which src/lib/ads.ts
+        // does after the consent form (UMP) says ads may be requested.
+        delayAppMeasurementInit: true,
       },
     ],
     // Optional linking of purchases (src/lib/account.ts).

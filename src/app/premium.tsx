@@ -104,7 +104,7 @@ export default function PremiumScreen() {
         refreshCredits(true);
         Alert.alert(t('premium.thanks'));
       } else if (result.status === 'error') {
-        Alert.alert(t('premium.purchaseError'), result.message);
+        Alert.alert(t('premium.purchaseError'), t(`premium.purchaseFailure.${result.reason}`));
       }
     } finally {
       setBuying(null);

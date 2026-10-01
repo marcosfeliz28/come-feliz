@@ -8,10 +8,11 @@ import { Alert, Text, View } from 'react-native';
 
 import { AccountCard } from '../../components/AccountCard';
 import { Card, Divider, ListRow, Screen, Segmented, SectionTitle, Small, SwitchRow } from '../../components/ui';
-import { BRAND, LEGAL_URLS } from '../../config';
+import { AI_PROVIDER, BRAND, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
+import { aiConsentIsCurrent } from '../../lib/aiConsent';
 import { createBackup, entriesToCsv, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../../lib/backup';
 import { todayKey } from '../../lib/dates';
 import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
@@ -31,15 +32,42 @@ export default function SettingsScreen() {
   const setCelebrations = useApp((s) => s.setCelebrations);
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
   const [hasUndo, setHasUndo] = useState(false);
+  const [aiConsented, setAiConsented] = useState(false);
 
   // Re-checked on every visit: consent can change after the first launch.
   const refreshState = useCallback(() => {
     adPrivacyOptionsRequired().then((required) => setShowAdPrivacy(required));
     kvGet<unknown>('lastAutoBackup').then((v) => setHasUndo(typeof v === 'string'));
-  }, [setShowAdPrivacy, setHasUndo]);
+    kvGet<unknown>('aiConsent').then((v) => setAiConsented(aiConsentIsCurrent(v)));
+  }, [setShowAdPrivacy, setHasUndo, setAiConsented]);
   useFocusEffect(refreshState);
 
   const open = (url: string) => WebBrowser.openBrowserAsync(url).catch(() => {});
+
+  const openAdPrivacy = async () => {
+    try {
+      await showAdPrivacyOptions();
+    } catch {
+      // Usually no connection: Google's form couldn't load.
+      Alert.alert(t('settings.adPrivacyError'));
+    }
+    setShowAdPrivacy(await adPrivacyOptionsRequired().catch(() => true));
+  };
+
+  /** The permission to send photos to the AI provider can be taken back at any time. */
+  const withdrawAiConsent = () => {
+    Alert.alert(t('settings.aiConsentWithdrawTitle'), t('settings.aiConsentWithdrawBody', { provider: AI_PROVIDER.name }), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('settings.aiConsentWithdraw'),
+        style: 'destructive',
+        onPress: async () => {
+          await kvDelete('aiConsent');
+          setAiConsented(false);
+        },
+      },
+    ]);
+  };
 
   const exportBackup = async () => {
     try {
@@ -174,7 +202,7 @@ export default function SettingsScreen() {
           title={t('settings.goals')}
           subtitle={
             goals
-              ? `${formatNumber(goals.kcal, locale)} kcal · ${t('macros.protein')[0]} ${Math.round(goals.protein)} g · ${t('macros.carbs')[0]} ${Math.round(goals.carbs)} g · ${t('macros.fat')[0]} ${Math.round(goals.fat)} g`
+              ? `${formatNumber(goals.kcal, locale)} kcal · ${t('macros.proteinShort')} ${Math.round(goals.protein)} g · ${t('macros.carbsShort')} ${Math.round(goals.carbs)} g · ${t('macros.fatShort')} ${Math.round(goals.fat)} g`
               : undefined
           }
           chevron
@@ -255,11 +283,17 @@ export default function SettingsScreen() {
         {showAdPrivacy && (
           <>
             <Divider />
+            <ListRow icon="megaphone-outline" title={t('settings.adPrivacy')} chevron onPress={openAdPrivacy} />
+          </>
+        )}
+        {aiConsented && (
+          <>
+            <Divider />
             <ListRow
-              icon="megaphone-outline"
-              title={t('settings.adPrivacy')}
-              chevron
-              onPress={() => showAdPrivacyOptions().then(() => adPrivacyOptionsRequired().then(setShowAdPrivacy))}
+              icon="camera-outline"
+              title={t('settings.aiConsentTitle')}
+              subtitle={t('settings.aiConsentGiven', { provider: AI_PROVIDER.name })}
+              onPress={withdrawAiConsent}
             />
           </>
         )}

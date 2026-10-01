@@ -42,7 +42,7 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
         await refreshCredits(true);
         Alert.alert(t('credits.packThanks'));
       } else if (result.status === 'error') {
-        Alert.alert(t('premium.purchaseError'), result.message);
+        Alert.alert(t('premium.purchaseError'), t(`premium.purchaseFailure.${result.reason}`));
       }
     } finally {
       setBuying(false);

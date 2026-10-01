@@ -150,17 +150,33 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
   );
 }
 
-export function IconButton({ icon, onPress, label, color, size = 24 }: { icon: IconName; onPress: () => void; label: string; color?: string; size?: number }) {
+export function IconButton({
+  icon,
+  onPress,
+  label,
+  color,
+  size = 24,
+  disabled = false,
+}: {
+  icon: IconName;
+  onPress: () => void;
+  label: string;
+  color?: string;
+  size?: number;
+  disabled?: boolean;
+}) {
   const c = useColors();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
+      accessibilityState={{ disabled }}
+      disabled={disabled}
       onPress={onPress}
       hitSlop={10}
       style={({ pressed }) => ({ padding: spacing.xs, opacity: pressed ? 0.6 : 1 })}
     >
-      <Ionicons name={icon} size={size} color={color ?? c.primary} />
+      <Ionicons name={icon} size={size} color={disabled ? c.border : (color ?? c.primary)} />
     </Pressable>
   );
 }
@@ -191,10 +207,11 @@ export function Field({ label, error, suffix, containerStyle, style, ...input }:
       >
         <TextInput
           placeholderTextColor={c.textMuted}
-          accessibilityLabel={input.accessibilityLabel ?? label}
-          accessibilityHint={error ?? input.accessibilityHint}
           style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, style]}
           {...input}
+          // After the spread: an error is always read, even when the caller passes its own hint.
+          accessibilityLabel={input.accessibilityLabel ?? label}
+          accessibilityHint={error ? [error, input.accessibilityHint].filter(Boolean).join('. ') : input.accessibilityHint}
         />
         {suffix && <Text style={{ color: c.textMuted, fontSize: font.body, marginLeft: spacing.sm }}>{suffix}</Text>}
       </View>
