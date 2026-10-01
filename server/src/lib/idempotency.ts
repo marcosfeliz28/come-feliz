@@ -101,7 +101,9 @@ export type Claim =
   | { kind: "new"; attempt: Attempt }
   | { kind: "replay"; response: Record<string, unknown> }
   | { kind: "replay_error"; error: StoredError }
-  | { kind: "in_progress" };
+  | { kind: "in_progress" }
+  /** The key was already used for a request with other content (another photo or language). */
+  | { kind: "key_reused" };
 
 interface Row {
   attempt_id: string;
@@ -110,6 +112,7 @@ interface Row {
   error_status: number | null;
   error_body: string | null;
   updated_at: number;
+  request_hash: string | null;
 }
 
 function parseObject(text: string | null): Record<string, unknown> | null {
@@ -125,7 +128,7 @@ function parseObject(text: string | null): Record<string, unknown> | null {
 async function readRow(db: D1Database, usageKey: string, idemKey: string): Promise<Row | null> {
   return db
     .prepare(
-      "SELECT attempt_id, status, response, error_status, error_body, updated_at FROM ai_requests WHERE usage_key = ? AND idem_key = ?",
+      "SELECT attempt_id, status, response, error_status, error_body, updated_at, request_hash FROM ai_requests WHERE usage_key = ? AND idem_key = ?",
     )
     .bind(usageKey, idemKey)
     .first<Row>();
@@ -144,35 +147,46 @@ function finalClaim(row: Row): Claim | null {
   return null;
 }
 
+/** Hash of what makes a photo request the same request (photo, media type, language). */
+export async function requestHash(input: { image: string; mediaType: string; locale: string }): Promise<string> {
+  const text = `${input.mediaType}\n${input.locale}\n${input.image}`;
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text)));
+  return Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
+}
+
 /**
  * Claims (usage key, Idempotency-Key). A new key gets a `pending` row owned by a fresh attempt id;
  * an existing one is answered from its row and is never processed again (a stale open row is ended
- * first: see `abandonAttempt`).
+ * first: see `abandonAttempt`). With `requestHash`, an existing key sent with other content is
+ * refused (`key_reused`) instead of answering with the first request's result.
  */
 export async function claimRequest(
   db: D1Database,
   usageKey: string,
   idemKey: string,
   now: number,
-  opts: { day: string; staleMs: number },
+  opts: { day: string; staleMs: number; requestHash?: string },
 ): Promise<Claim> {
   for (let tries = 0; tries < 3; tries++) {
     const attempt: Attempt = { usageKey, idemKey, attemptId: newAttemptId() };
     const inserted = await own(
       db.prepare(
-        `INSERT INTO ai_requests (usage_key, idem_key, attempt_id, status, day, created_at, updated_at)
-         VALUES (?1, ?2, ?3, 'pending', ?4, ?5, ?5)
+        `INSERT INTO ai_requests (usage_key, idem_key, attempt_id, status, day, created_at, updated_at, request_hash)
+         VALUES (?1, ?2, ?3, 'pending', ?4, ?5, ?5, ?6)
          ON CONFLICT(usage_key, idem_key) DO NOTHING
          RETURNING attempt_id`,
       ),
       attempt,
       opts.day,
       now,
+      opts.requestHash ?? null,
     ).first<{ attempt_id: string }>();
     if (inserted) return { kind: "new", attempt };
 
     const row = await readRow(db, usageKey, idemKey);
     if (!row) continue; // deleted in between: try inserting again
+    // Rows from before request hashes (NULL) are answered as before.
+    if (opts.requestHash && row.request_hash && row.request_hash !== opts.requestHash) return { kind: "key_reused" };
     const final = finalClaim(row);
     if (final) return final;
     if (now - row.updated_at < opts.staleMs) return { kind: "in_progress" };

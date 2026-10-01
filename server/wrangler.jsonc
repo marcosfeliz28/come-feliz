@@ -71,6 +71,11 @@
     // GOOGLE_CLIENT_IDS: IDs de cliente OAuth aceptados, separados por comas: el de tipo «Web»
     //   (el que la app pasa como webClientId) y el de tipo «iOS» (docs/PUBLICAR.md).
     "APPLE_BUNDLE_ID": "com.marcosfeliz.comefeliz",
-    "GOOGLE_CLIENT_IDS": ""
+    "GOOGLE_CLIENT_IDS": "",
+    // Límites por IP y hora contra abusos. Las operadoras móviles comparten una misma IP entre muchos
+    // clientes (CGNAT), así que son altos; súbelos si en los registros aparecen 429 legítimos.
+    "SESSIONS_PER_IP_PER_HOUR": "300",
+    "RC_LOOKUPS_PER_IP_PER_HOUR": "300",
+    "ACCOUNT_REQUESTS_PER_IP_PER_HOUR": "60"
   }
 }

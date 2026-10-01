@@ -209,14 +209,16 @@ describe("POST /v1/session", () => {
     expect(await session(env, { ...good, signature: spare(sig) })).toMatchObject({ status: 400, json: { error: "bad_request" } });
   });
 
-  it(`allows ${SESSIONS_PER_IP_PER_HOUR} requests per IP per hour`, async () => {
-    const { env } = makeEnv();
+  it(`allows ${SESSIONS_PER_IP_PER_HOUR} requests per IP per hour by default, adjustable for shared carrier IPs`, async () => {
+    expect(SESSIONS_PER_IP_PER_HOUR).toBeGreaterThanOrEqual(300);
+    const limit = 30;
+    const { env } = makeEnv({ SESSIONS_PER_IP_PER_HOUR: String(limit) });
     const device = await newDevice();
     const statuses: number[] = [];
-    for (let i = 0; i < SESSIONS_PER_IP_PER_HOUR + 2; i++) {
+    for (let i = 0; i < limit + 2; i++) {
       statuses.push((await session(env, await sessionBody(device, NOW + i))).status);
     }
-    expect(statuses.filter((s) => s === 200)).toHaveLength(SESSIONS_PER_IP_PER_HOUR);
+    expect(statuses.filter((s) => s === 200)).toHaveLength(limit);
     expect(statuses.slice(-2)).toEqual([429, 429]);
     // Another IP is not affected; the next hour starts over.
     const other = await session(env, await sessionBody(device, NOW + 100), NOW, { "CF-Connecting-IP": "198.51.100.7" });

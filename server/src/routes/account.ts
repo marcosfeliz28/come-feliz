@@ -11,6 +11,7 @@
  * Nothing identifying (tokens, subjects, app user ids) is logged; email and name are never stored.
  */
 import type { Env } from "../env";
+import { perIpHourlyLimit } from "../env";
 import {
   AccountConflict,
   accountByIdentity,
@@ -40,8 +41,11 @@ import {
 import { requireSessionIdentity, type SessionIdentity } from "../lib/session";
 import { reserveAttempt } from "../lib/usage";
 
-/** Requests to /v1/account/* allowed per IP per hour (all four endpoints together). */
-export const ACCOUNT_REQUESTS_PER_IP_PER_HOUR = 30;
+/**
+ * Requests to /v1/account/* allowed per IP per hour (all four endpoints together), by default
+ * (ACCOUNT_REQUESTS_PER_IP_PER_HOUR overrides it). Linking is rare, but carriers share IPs (CGNAT).
+ */
+export const ACCOUNT_REQUESTS_PER_IP_PER_HOUR = 60;
 /** Nonces allowed per app user id per hour. */
 export const NONCES_PER_USER_PER_HOUR = 10;
 
@@ -60,7 +64,8 @@ const tooMany = () => new HttpError(429, "too_many_requests", "Demasiadas solici
 /** Session (401/503) then the per-IP limit (429). */
 async function start(request: Request, env: Env, now: number): Promise<SessionIdentity> {
   const session = await requireSessionIdentity(request, env, now);
-  if ((await reserveAttempt(env.DB, `account:${clientIp(request)}`, hourBucket(now), ACCOUNT_REQUESTS_PER_IP_PER_HOUR)) === null) {
+  const ipLimit = perIpHourlyLimit(env.ACCOUNT_REQUESTS_PER_IP_PER_HOUR, ACCOUNT_REQUESTS_PER_IP_PER_HOUR);
+  if ((await reserveAttempt(env.DB, `account:${clientIp(request)}`, hourBucket(now), ipLimit)) === null) {
     throw tooMany();
   }
   return session;

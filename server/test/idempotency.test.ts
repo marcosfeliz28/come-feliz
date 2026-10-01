@@ -2,7 +2,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { staleAfterMs } from "../src/lib/idempotency";
 import { handleAnalyzePhoto } from "../src/routes/analyze";
-import { seedRcUser, fakeClaude, makeEnv, NOW, photoRequest, TODAY, usageOf } from "./helpers/setup";
+import { seedRcUser, fakeClaude, makeEnv, NOW, photoRequest, TODAY, usageOf, VALID_BODY } from "./helpers/setup";
 
 const now = () => NOW;
 const KEY = "0f8fad5b-d9cb-469f-a165-70867728950e";
@@ -34,6 +34,37 @@ describe("Idempotency-Key", () => {
     expect(b).toEqual(a);
     expect(b.remainingToday).toBe(9);
     expect(usageOf(d1, "rc:user-1")).toBe(1);
+  });
+
+  it("the same key with another photo or language is refused, never answered with the first result", async () => {
+    const { d1, env } = makeEnv();
+    const who = await seedRcUser(d1);
+    const claude = fakeClaude();
+    const send = (body: unknown) =>
+      handleAnalyzePhoto(photoRequest({ ...who, "Idempotency-Key": KEY }, body), env, { ai: { fetch: claude.fetch }, now });
+
+    expect((await send(VALID_BODY)).status).toBe(200);
+    for (const other of [{ ...VALID_BODY, image: "/9j/4AAQSkZJRgABAQAAAQABAAE/" }, { ...VALID_BODY, locale: "en" }]) {
+      const res = await send(other);
+      expect(res.status).toBe(422);
+      expect(await res.json()).toMatchObject({ error: "idempotency_key_reused" });
+    }
+    // The original photo with its key still replays, and nothing else was billed or counted.
+    expect((await send(VALID_BODY)).status).toBe(200);
+    expect(claude.calls.n).toBe(1);
+    expect(usageOf(d1, "rc:user-1")).toBe(1);
+  });
+
+  it("rows from before request hashes keep replaying as before", async () => {
+    const { d1, env } = makeEnv();
+    const who = await seedRcUser(d1);
+    const claude = fakeClaude();
+    const send = () =>
+      handleAnalyzePhoto(photoRequest({ ...who, "Idempotency-Key": KEY }), env, { ai: { fetch: claude.fetch }, now });
+    expect((await send()).status).toBe(200);
+    d1.execSql("UPDATE ai_requests SET request_hash = NULL");
+    expect((await send()).status).toBe(200);
+    expect(claude.calls.n).toBe(1);
   });
 
   it("replay recomputes remainingToday from the current counter", async () => {

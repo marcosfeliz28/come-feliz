@@ -276,6 +276,7 @@ Estos valores están en `wrangler.jsonc`, en la sección `"vars"`. Cámbialos y 
 | `RC_TIMEOUT_MS` | Tiempo máximo (milisegundos) para consultar RevenueCat en cada petición (entre 100 y 30000). | `8000` |
 | `DAILY_PHOTO_LIMIT` | Tope anti-abuso de fotos con IA por usuario y por día (día de República Dominicana). Las fotos se pagan con créditos; esto solo frena usos anormales. | `30` |
 | `GLOBAL_DAILY_PHOTO_LIMIT` | Tope de fotos con IA por día para **todo** el servicio (todos los usuarios juntos). Al llegar, la app muestra que el servicio llegó a su límite de hoy. `0` = sin tope. Es tu freno de emergencia de gasto. | `300` |
+| `SESSIONS_PER_IP_PER_HOUR`, `RC_LOOKUPS_PER_IP_PER_HOUR`, `ACCOUNT_REQUESTS_PER_IP_PER_HOUR` | Límites por dirección IP y hora contra abusos (sesiones, consultas a RevenueCat, vincular cuenta). Claro, Altice y otras operadoras comparten una misma IP entre muchos clientes, así que son altos. Si en los registros ves errores 429 de gente real, súbelos. | `300`, `300`, `60` |
 | `PLUS_INCLUDED_PHOTOS` | Créditos incluidos con Plus o Coach de compra única. | `150` |
 | `PACK_PHOTOS` | Créditos por cada paquete `comefeliz_fotos_100`. | `100` |
 | `COACH_MONTH_PHOTOS` | Créditos por cada mes de Coach `comefeliz_coach_1m`. | `60` |

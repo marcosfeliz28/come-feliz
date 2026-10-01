@@ -31,6 +31,13 @@ export interface Env {
   APPLE_BUNDLE_ID?: string;
   /** Google Sign-In: accepted `aud` OAuth client ids, comma-separated. Unset → 503. */
   GOOGLE_CLIENT_IDS?: string;
+  /**
+   * Per-IP hourly limits (anti-abuse). Mobile carriers share one IP among many customers (CGNAT),
+   * so they must be generous; see the defaults in lib/session.ts, lib/identity.ts, routes/account.ts.
+   */
+  SESSIONS_PER_IP_PER_HOUR?: string;
+  RC_LOOKUPS_PER_IP_PER_HOUR?: string;
+  ACCOUNT_REQUESTS_PER_IP_PER_HOUR?: string;
 
   // Secrets (npx wrangler secret put NAME)
   ANTHROPIC_API_KEY?: string;
@@ -116,6 +123,11 @@ function clampedIntVar(value: string | undefined, fallback: number, min: number,
 
 export const DEFAULT_CLAUDE_TIMEOUT_MS = 30_000;
 export const DEFAULT_RC_TIMEOUT_MS = 8_000;
+
+/** A per-IP hourly limit from its variable: the default when unset or invalid, between 1 and 100000. */
+export function perIpHourlyLimit(value: string | undefined, fallback: number): number {
+  return clampedIntVar(value, fallback, 1, 100_000);
+}
 
 /** Timeout of the Claude call (CLAUDE_TIMEOUT_MS): default 30 s, clamped to 5–120 s. */
 export function claudeTimeoutMs(env: Pick<Env, "CLAUDE_TIMEOUT_MS">): number {

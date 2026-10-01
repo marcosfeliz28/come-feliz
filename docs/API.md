@@ -378,10 +378,17 @@ Lo que ve la app al enviar **la misma clave** otra vez:
 | Estado guardado | Respuesta | Qué debe hacer la app |
 |---|---|---|
 | `done` | El mismo `200` (cabecera `Idempotency-Replayed: true`; `remainingToday` y `creditsRemaining` recalculados, o `null` si no se pudieron leer). No gasta nada más | Mostrar el resultado |
-| `failed` | El mismo error que la primera vez (mismo código HTTP y mismo `error`, con `Idempotency-Replayed: true`). No vuelve a llamar a Claude ni a RevenueCat | Para intentarlo otra vez: **clave nueva** |
+| `failed` | El mismo error que la primera vez (mismo código HTTP y mismo `error`, con `Idempotency-Replayed: true`). No vuelve a llamar a Claude | Para intentarlo otra vez: **clave nueva** |
 | `pending` / `reserved` / `calling`, reciente | `409 in_progress` | Esperar unos segundos y reintentar **con la misma clave** |
 | `pending` / `reserved` / `calling`, atascado (más de `CLAUDE_TIMEOUT_MS` + `RC_TIMEOUT_MS` + 30 s sin avanzar, 68 s por defecto) | `502 ambiguous`. Se devuelven el crédito y la unidad diaria (y el tope global si nunca se llamó a Claude). **No se vuelve a ejecutar** | Ofrecer un análisis nuevo con **clave nueva** |
 | `ambiguous` | `502 ambiguous` repetido | Clave nueva |
+| Cualquiera, pero la clave llega con **otra foto, otro tipo de imagen u otro idioma** | `422 idempotency_key_reused`. No se reserva ni se gasta nada | Clave nueva para la foto nueva |
+
+La identidad y el plan se comprueban **antes** de buscar la clave (pueden consultar RevenueCat si la
+caché venció). Por eso una repetición puede responder `401`, `429` o `502 entitlement_error` aunque la
+respuesta esté guardada: no se pierde, y la misma clave la devuelve cuando el error pase. El servidor
+guarda un resumen (SHA-256) del contenido de cada petición junto a su clave (`request_hash`,
+migración `0008`); las peticiones anteriores a esa migración se repiten como antes.
 
 Regla para la app: **reutilizar la clave solo si no llegó ninguna respuesta HTTP** (sin red, tiempo de
 espera del cliente agotado) **o si llegó `409 in_progress`** (las renovaciones de sesión `session_*` ya

@@ -7,7 +7,7 @@
  *     otherwise it is ignored. If it is valid it wins and no session is needed.
  */
 import type { Env } from "../env";
-import { coachCodesEnabled, creditConfig, revenueCatTimeoutMs, secret } from "../env";
+import { coachCodesEnabled, creditConfig, perIpHourlyLimit, revenueCatTimeoutMs, secret } from "../env";
 import { getCodeById, isDeviceBound } from "./codeStore";
 import { hourBucket } from "./dates";
 import { clientIp, HttpError } from "./http";
@@ -20,8 +20,12 @@ export type Identity =
   | { kind: "coach"; usageKey: string; codeId: string }
   | { kind: "revenuecat"; usageKey: string; appUserId: string; rc: RcLookup };
 
-/** RevenueCat requests (cache misses and refreshes) allowed per IP per hour. */
-export const RC_LOOKUPS_PER_HOUR = 60;
+/**
+ * RevenueCat requests (cache misses and refreshes) allowed per IP per hour, by default
+ * (RC_LOOKUPS_PER_IP_PER_HOUR overrides it). High for carriers' shared IPs (CGNAT); each user's
+ * result is cached for up to an hour.
+ */
+export const RC_LOOKUPS_PER_HOUR = 300;
 /** Forced RevenueCat refreshes allowed per app user id per hour. */
 export const RC_REFRESHES_PER_HOUR = 10;
 
@@ -73,7 +77,7 @@ export async function lookupRevenueCat(
 
   const limiterKey = `rc-lookup:${clientIp(request)}`;
   const onCacheMiss = async () => {
-    if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), RC_LOOKUPS_PER_HOUR)) === null) {
+    if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), perIpHourlyLimit(env.RC_LOOKUPS_PER_IP_PER_HOUR, RC_LOOKUPS_PER_HOUR))) === null) {
       throw new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
     }
   };

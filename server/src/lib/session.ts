@@ -20,8 +20,12 @@ export const APP_USER_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
 export const SESSION_TTL_MS = 60 * 60 * 1000;
 /** Accepted distance between the signed timestamp and the server clock. */
 export const MAX_CLOCK_SKEW_MS = 5 * 60 * 1000;
-/** POST /v1/session requests allowed per IP per hour. */
-export const SESSIONS_PER_IP_PER_HOUR = 30;
+/**
+ * POST /v1/session requests allowed per IP per hour, by default (SESSIONS_PER_IP_PER_HOUR overrides
+ * it). High because a carrier's shared IP (CGNAT) can serve many phones at once; each phone opens
+ * about one session an hour while in use.
+ */
+export const SESSIONS_PER_IP_PER_HOUR = 300;
 
 const encoder = new TextEncoder();
 

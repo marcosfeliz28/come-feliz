@@ -14,7 +14,7 @@
  *   → timestamp strictly greater than the last accepted one for this key (atomic) → token.
  */
 import type { Env } from "../env";
-import { secret } from "../env";
+import { perIpHourlyLimit, secret } from "../env";
 import { base64UrlToBytes, bytesToBase64Url } from "../lib/base64url";
 import { hourBucket } from "../lib/dates";
 import { clientIp, HttpError, isRecord, json, readJsonBody } from "../lib/http";
@@ -54,7 +54,8 @@ export async function handleSession(request: Request, env: Env, deps: SessionDep
   const tokenSecret = secret(env.TOKEN_SECRET);
   if (!tokenSecret) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
 
-  if ((await reserveAttempt(env.DB, `session:${clientIp(request)}`, hourBucket(now), SESSIONS_PER_IP_PER_HOUR)) === null) {
+  const ipLimit = perIpHourlyLimit(env.SESSIONS_PER_IP_PER_HOUR, SESSIONS_PER_IP_PER_HOUR);
+  if ((await reserveAttempt(env.DB, `session:${clientIp(request)}`, hourBucket(now), ipLimit)) === null) {
     throw new HttpError(429, "too_many_requests", "Demasiadas solicitudes. Inténtalo de nuevo más tarde.");
   }
 

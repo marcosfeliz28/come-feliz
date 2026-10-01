@@ -86,7 +86,10 @@ La app usa 5 productos. Usa exactamente estos IDs:
 | `comefeliz_fotos_100` | Paquete de 100 fotos con IA | Consumible | Producto único (consumible en RevenueCat) | US$3.99 |
 | `comefeliz_coach_1m` | 1 mes de Coach + 60 fotos con IA (para tus clientes, con código) | Suscripción no renovable | Producto único (consumible en RevenueCat) | Tú decides (ver abajo) |
 
-- Las fotos incluidas y las de los paquetes **no vencen** y se suman.
+- Las fotos incluidas y las de los paquetes **no vencen** y se suman. **Pero hoy solo se pueden usar con
+  Plus o con Coach activo:** cuando termina un mes de Coach sin Plus, las fotos que quedan se ven en la
+  app y no se pueden usar hasta volver a tener Plus o Coach. Decisión pendiente del dueño (punto V12 de
+  `docs/RESOLUCION_AUDITORIA.md`).
 - `comefeliz_coach_1m` **no aparece a la venta** en la app: tus clientes lo reciben gratis con un
   **código oficial** de Apple o de Google (paso 12). Aun así, las tiendas exigen ponerle un precio;
   pon el que cobrarías por un mes (por ejemplo, US$9.99).

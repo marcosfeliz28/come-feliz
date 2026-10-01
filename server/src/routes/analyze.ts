@@ -40,6 +40,7 @@ import {
   IDEMPOTENCY_KEY_RE,
   isOpen,
   markCalling,
+  requestHash,
   reserveUnits,
   staleAfterMs,
 } from "../lib/idempotency";
@@ -157,7 +158,11 @@ async function run(
   // 6. Claim the key.
   const limit = dailyPhotoLimit(env);
   const day = drDayString(now);
-  const claim = await claimRequest(env.DB, identity.usageKey, idemKey, now, { day, staleMs: staleAfterMs(env) });
+  const claim = await claimRequest(env.DB, identity.usageKey, idemKey, now, {
+    day,
+    staleMs: staleAfterMs(env),
+    requestHash: await requestHash(validation.value),
+  });
   if (claim.kind !== "new") return answerClaim(claim, env, identity, limit, day, log);
 
   return runAttempt(request, env, deps, clock, log, {
@@ -182,6 +187,10 @@ async function answerClaim(
   if (claim.kind === "in_progress") {
     log.outcome = "in_progress";
     throw new HttpError(409, "in_progress", IN_PROGRESS_MESSAGE);
+  }
+  if (claim.kind === "key_reused") {
+    log.outcome = "key_reused";
+    throw new HttpError(422, "idempotency_key_reused", "Esta clave ya se usó con otra foto. Envía la foto con una clave nueva.");
   }
   if (claim.kind === "replay_error") {
     log.outcome = `replay:${String(claim.error.body.error)}`;
