@@ -694,6 +694,18 @@ export const es = {
     cameraDenied: 'Activa el permiso de la cámara para Come Feliz en los ajustes del teléfono.',
     saveError: 'No se pudo guardar la foto. Inténtalo de nuevo.',
   },
+  portions: {
+    add: 'Mi porción',
+    hint: 'Ponle nombre a una porción de tu casa y cuánto pesa (por ejemplo, «1 cucharón de mi casa», 140 g). Pésala una vez con una balanza de cocina.',
+    name: 'Nombre',
+    namePlaceholder: '1 cucharón de mi casa',
+    grams: 'Peso',
+    save: 'Guardar porción',
+    taken: 'Este alimento ya tiene una porción con ese nombre.',
+    saveError: 'No se pudo guardar la porción. Inténtalo de nuevo.',
+    delete: 'Eliminar la porción «{{label}}»',
+    deleteConfirm: '¿Eliminar la porción «{{label}}»? Lo que ya anotaste no cambia.',
+  },
   reminders: {
     title: 'Recordatorios',
     meals: 'Comidas',

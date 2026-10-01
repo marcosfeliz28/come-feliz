@@ -63,7 +63,7 @@ jest.mock('../../db', () => ({
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { ORPHAN_CHECKS, ORPHAN_CLEANUP_SQL } from '../../db/integrity';
 import { runMigrations, userVersion } from '../../db/migrate';
-import { addEntries, deleteCustomFood, deleteRecipe, saveCustomFood, saveRecipe, setFavorite } from '../../db/repo';
+import { addEntries, deleteCustomFood, deleteRecipe, saveCustomFood, saveCustomPortion, saveRecipe, setFavorite } from '../../db/repo';
 import { MIGRATIONS, SCHEMA_VERSION } from '../../db/schema';
 import { createBackup, inspectBackup, restoreBackup } from '../backup';
 import type { FoodItem } from '../types';
@@ -153,6 +153,10 @@ describe('references between tables (src/db/integrity.ts)', () => {
       INSERT INTO saved_meal_items (saved_meal_id, food_key, name, grams, serving_label, quantity, kcal, protein, carbs, fat) VALUES (8, 'local:do-mangu', 'Mangú', 250, '1 plato', 1, 300, 4, 60, 6);
       INSERT INTO favorites VALUES ('custom:1', 1), ('custom:2', 1), ('recipe:1', 1), ('recipe:7', 1), ('local:do-mangu', 1), ('off:7460123456789', 1);
       INSERT INTO kv VALUES ('recipeDraft:new', '{}'), ('recipeDraft:1', '{}'), ('recipeDraft:5', '{}'), ('profile', '{}');
+      INSERT INTO custom_portions (food_key, label, grams, created_at) VALUES
+        ('custom:1', '1 vaso grande', 400, 1), ('custom:2', '1 vaso', 240, 1),
+        ('recipe:1', '1 plato hondo', 450, 1), ('recipe:7', '1 plato', 300, 1),
+        ('local:do-habichuelas-rojas', '1 cucharón de mi casa', 140, 1);
       INSERT INTO entries (date, meal, food_key, name, grams, serving_label, quantity, kcal, protein, carbs, fat, created_at)
         VALUES ('2026-10-01', 'lunch', 'custom:2', 'Batida vieja', 240, '1 vaso', 1, 200, 10, 30, 4, 1);
     `);
@@ -161,9 +165,9 @@ describe('references between tables (src/db/integrity.ts)', () => {
 
   it('counts the orphans of every reference, and the start clean-up removes exactly those', async () => {
     const db = await withOrphans();
-    expect(orphanCounts(db)).toEqual({ recipe_items: 1, saved_meal_items: 1, favorites_custom: 1, favorites_recipe: 1, recipe_drafts: 1 });
+    expect(orphanCounts(db)).toEqual({ recipe_items: 1, saved_meal_items: 1, favorites_custom: 1, favorites_recipe: 1, portions_custom: 1, portions_recipe: 1, recipe_drafts: 1 });
     db.exec(ORPHAN_CLEANUP_SQL);
-    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
+    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, portions_custom: 0, portions_recipe: 0, recipe_drafts: 0 });
     expect(db.prepare('SELECT food_key FROM favorites ORDER BY food_key').all().map((r) => r.food_key)).toEqual([
       'custom:1',
       'local:do-mangu',
@@ -211,6 +215,9 @@ describe('deletions in the app (repo) on a connection without foreign keys', () 
     const customId = await saveCustomFood({ name: 'Batida', brand: null, barcode: null, servingLabel: '1 vaso', servingGrams: 240, kcal: 200, protein: 10, carbs: 30, fat: 4 });
     await setFavorite(food(`recipe:${recipeId}`, 'Locrio'), true);
     await setFavorite(food(`custom:${customId}`, 'Batida'), true);
+    await saveCustomPortion(`custom:${customId}`, '1 vaso grande', 400);
+    await saveCustomPortion(`recipe:${recipeId}`, '1 plato hondo', 450);
+    await saveCustomPortion('local:do-mangu', '1 plato de mi casa', 300);
     await addEntries([{ date: '2026-10-01', meal: 'lunch', foodKey: `custom:${customId}`, name: 'Batida', brand: null, grams: 240, servingLabel: '1 vaso', quantity: 1, kcal: 200, protein: 10, carbs: 30, fat: 4 }]);
 
     await deleteRecipe(recipeId);
@@ -218,8 +225,10 @@ describe('deletions in the app (repo) on a connection without foreign keys', () 
 
     expect(db.prepare('SELECT recipe_id FROM recipe_items').all()).toEqual([{ recipe_id: otherId }]);
     expect(db.prepare('SELECT food_key FROM favorites').all()).toEqual([]);
+    // The portions of the deleted food and recipe go too; those of built-in foods stay.
+    expect(db.prepare('SELECT food_key FROM custom_portions').all()).toEqual([{ food_key: 'local:do-mangu' }]);
     expect(db.prepare('SELECT name, kcal FROM entries').all()).toEqual([{ name: 'Batida', kcal: 200 }]);
-    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
+    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, portions_custom: 0, portions_recipe: 0, recipe_drafts: 0 });
   });
 });
 
@@ -243,6 +252,6 @@ describe('restore and references', () => {
     expect(inspection.counts.favorites).toBe(2);
     await restoreBackup(backup);
     expect(db.prepare('SELECT food_key FROM favorites ORDER BY food_key').all().map((r) => r.food_key)).toEqual(['custom:1', 'local:do-mangu']);
-    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, recipe_drafts: 0 });
+    expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, portions_custom: 0, portions_recipe: 0, recipe_drafts: 0 });
   });
 });

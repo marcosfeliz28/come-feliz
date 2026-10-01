@@ -124,6 +124,18 @@ export const MIGRATIONS: string[] = [
     created_at INTEGER NOT NULL
   );
   `,
+  // 5 (phase 6): household portions the user defines for a food ("1 cucharón de mi casa" = 140 g).
+  `
+  CREATE TABLE IF NOT EXISTS custom_portions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    food_key TEXT NOT NULL,
+    label TEXT NOT NULL,
+    grams REAL NOT NULL,
+    created_at INTEGER NOT NULL,
+    UNIQUE (food_key, label)
+  );
+  CREATE INDEX IF NOT EXISTS idx_custom_portions_food ON custom_portions(food_key);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

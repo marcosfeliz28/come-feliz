@@ -161,6 +161,9 @@ export function sanitizeReminders(v: unknown, defaults: ReminderSettings): Remin
 
 export const sanitizeTier = (v: unknown): Tier => (oneOf(v, TIERS) ? v : 'free');
 
+/** A household portion the user defines for a food: its name and its weight. */
+export const CUSTOM_PORTION_LIMITS = { label: 40, grams: { min: 1, max: 2000 } } as const;
+
 /** A body measurement the app accepts, in cm (improvement 5). */
 export const MEASUREMENT_LIMITS_CM = { min: 10, max: 300 } as const;
 
@@ -339,6 +342,14 @@ export const BACKUP_TABLE_SCHEMAS = {
     cm: z.number().finite().min(MEASUREMENT_LIMITS_CM.min).max(MEASUREMENT_LIMITS_CM.max),
     created_at: zInt,
   }),
+  // Schema version 5 (phase 6): the user's household portions.
+  custom_portions: z.object({
+    id: zInt,
+    food_key: zText,
+    label: z.string().min(1).max(CUSTOM_PORTION_LIMITS.label),
+    grams: z.number().finite().min(CUSTOM_PORTION_LIMITS.grams.min).max(CUSTOM_PORTION_LIMITS.grams.max),
+    created_at: zInt,
+  }),
 } as const;
 
 export type BackupTable = keyof typeof BACKUP_TABLE_SCHEMAS;
@@ -365,6 +376,7 @@ export const BACKUP_PRIMARY_KEYS: Record<BackupTable, string> = {
   saved_meal_items: 'id',
   day_status: 'date',
   measurements: 'id',
+  custom_portions: 'id',
 };
 
 /**
@@ -376,6 +388,7 @@ export const BACKUP_TABLES_SINCE: Partial<Record<BackupTable, number>> = {
   saved_meal_items: 3,
   day_status: 3,
   measurements: 4,
+  custom_portions: 5,
 };
 
 /**
@@ -424,6 +437,9 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
 
   const recipeIds = new Set(rows.recipes.map((r) => r.id));
   if (rows.recipe_items.some((i) => !recipeIds.has(i.recipe_id))) return { ok: false, reason: 'recipe_items: recipe_id' };
+  // One portion per food and name (the table's UNIQUE (food_key, label)).
+  const portions = new Set(rows.custom_portions.map((p) => `${String(p.food_key)}|${String(p.label)}`));
+  if (portions.size !== rows.custom_portions.length) return { ok: false, reason: 'custom_portions: duplicate food and name' };
   // One measurement per kind and day (the table's UNIQUE (date, kind)).
   const measured = new Set(rows.measurements.map((m) => `${String(m.date)}|${String(m.kind)}`));
   if (measured.size !== rows.measurements.length) return { ok: false, reason: 'measurements: duplicate date and kind' };
@@ -441,6 +457,12 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
   if (danglingFavorites > 0) {
     rows.favorites = rows.favorites.filter((f) => !dangling(f.food_key));
     counts.favorites = rows.favorites.length;
+  }
+  // Likewise the user's portions of a custom food or recipe that isn't in the file.
+  const danglingPortions = rows.custom_portions.filter((p) => dangling(p.food_key)).length;
+  if (danglingPortions > 0) {
+    rows.custom_portions = rows.custom_portions.filter((p) => !dangling(p.food_key));
+    counts.custom_portions = rows.custom_portions.length;
   }
 
   // Settings stored as JSON must still be valid.
@@ -461,5 +483,6 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
     if (Array.isArray(list) && list.length > 0) ignored[table] = list.length;
   }
   if (danglingFavorites > 0) ignored.favorites = danglingFavorites;
+  if (danglingPortions > 0) ignored.custom_portions = danglingPortions;
   return { ok: true, rows, counts, ignored };
 }

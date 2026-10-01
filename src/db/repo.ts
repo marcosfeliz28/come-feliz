@@ -408,6 +408,7 @@ export function deleteCustomFood(id: number): Promise<void> {
   return runInTransaction(async (tx) => {
     await tx.runAsync('DELETE FROM custom_foods WHERE id = ?', id);
     await tx.runAsync('DELETE FROM favorites WHERE food_key = ?', `custom:${id}`);
+    await tx.runAsync('DELETE FROM custom_portions WHERE food_key = ?', `custom:${id}`);
   });
 }
 
@@ -515,6 +516,7 @@ export function deleteRecipe(id: number): Promise<void> {
     await tx.runAsync('DELETE FROM recipe_items WHERE recipe_id = ?', id);
     await tx.runAsync('DELETE FROM recipes WHERE id = ?', id);
     await tx.runAsync('DELETE FROM favorites WHERE food_key = ?', `recipe:${id}`);
+    await tx.runAsync('DELETE FROM custom_portions WHERE food_key = ?', `recipe:${id}`);
   });
 }
 
@@ -749,5 +751,39 @@ export async function listProgressPhotoRows(): Promise<ProgressPhotoRow[]> {
 export function deleteProgressPhotoRow(id: number): Promise<void> {
   return write(async (db) => {
     await db.runAsync('DELETE FROM progress_photos WHERE id = ?', id);
+  });
+}
+
+/* ---------- the user's household portions (phase 6) ---------- */
+
+export type CustomPortion = { id: number; foodKey: string; label: string; grams: number };
+
+/** The user's own portions of a food, oldest first. */
+export async function listCustomPortions(foodKey: string): Promise<CustomPortion[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{ id: number; food_key: string; label: string; grams: number }>(
+    'SELECT id, food_key, label, grams FROM custom_portions WHERE food_key = ? ORDER BY id',
+    foodKey,
+  );
+  return rows.map((r) => ({ id: r.id, foodKey: r.food_key, label: r.label, grams: r.grams }));
+}
+
+/** Saves a portion of a food (the same name again replaces its grams). */
+export function saveCustomPortion(foodKey: string, label: string, grams: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync(
+      `INSERT INTO custom_portions (food_key, label, grams, created_at) VALUES (?, ?, ?, ?)
+       ON CONFLICT(food_key, label) DO UPDATE SET grams = excluded.grams`,
+      foodKey,
+      label,
+      grams,
+      Date.now(),
+    );
+  });
+}
+
+export function deleteCustomPortion(id: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM custom_portions WHERE id = ?', id);
   });
 }

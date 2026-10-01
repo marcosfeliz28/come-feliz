@@ -6,7 +6,20 @@ import { useTranslation } from 'react-i18next';
 import { Alert, Image, Pressable, Text, View } from 'react-native';
 
 import { Body, Button, Card, EmptyState, Field, IconButton, Loading, Screen, Segmented, Small } from '../components/ui';
-import { addEntry, cacheFood, deleteEntry, getEntry, isFavorite, setFavorite, updateEntry, type NewEntry } from '../db/repo';
+import {
+  addEntry,
+  cacheFood,
+  type CustomPortion,
+  deleteCustomPortion,
+  deleteEntry,
+  getEntry,
+  isFavorite,
+  listCustomPortions,
+  type NewEntry,
+  saveCustomPortion,
+  setFavorite,
+  updateEntry,
+} from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { parseReference } from '../lib/dataSources';
@@ -16,6 +29,7 @@ import { isMealType } from '../lib/meals';
 import { nutrientsForGrams } from '../lib/nutrition';
 import { MEAL_TYPES, type FoodItem, type LogEntry, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
+import { CUSTOM_PORTION_LIMITS } from '../lib/validate';
 import { useApp } from '../store/app';
 import { useRecipeDraft } from '../store/recipeDraft';
 import { font, radius, spacing, useColors } from '../theme';
@@ -39,6 +53,13 @@ export default function FoodScreen() {
   /** The food as it is now in the catalog (null when it no longer exists). */
   const [catalogFood, setCatalogFood] = useState<FoodItem | null>(null);
   const [saving, setSaving] = useState(false);
+  /** The user's own household portions of this food ("1 cucharón de mi casa"), and the add form. */
+  const [portions, setPortions] = useState<CustomPortion[]>([]);
+  const [portionForm, setPortionForm] = useState<{ label: string; grams: string } | null>(null);
+
+  useEffect(() => {
+    if (food) listCustomPortions(food.key).then(setPortions);
+  }, [food]);
 
   useEffect(() => {
     (async () => {
@@ -80,7 +101,13 @@ export default function FoodScreen() {
 
   const quantity = parseDecimal(quantityText);
   const validQty = Number.isFinite(quantity) && quantity > 0 && quantity <= 100;
-  const serving = food?.servings[servingIndex];
+  const servings = useMemo(() => {
+    if (!food) return [];
+    const labels = new Set(food.servings.map((s) => s.label));
+    return [...food.servings, ...portions.filter((p) => !labels.has(p.label)).map((p) => ({ label: p.label, grams: p.grams }))];
+  }, [food, portions]);
+  const serving = servings[servingIndex];
+  const customPortion = portions.find((p) => p.label === serving?.label && !food?.servings.some((s) => s.label === p.label)) ?? null;
   const grams = serving && validQty ? serving.grams * quantity : 0;
   const totals = useMemo(() => (food ? nutrientsForGrams(food.per100g, grams) : null), [food, grams]);
 
@@ -190,7 +217,7 @@ export default function FoodScreen() {
       <Card style={{ gap: spacing.md }}>
         <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.serving')}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          {food.servings.map((s, i) => {
+          {servings.map((s, i) => {
             const active = i === servingIndex;
             return (
               <Pressable
@@ -214,7 +241,60 @@ export default function FoodScreen() {
               </Pressable>
             );
           })}
+          {portionForm === null && (
+            <Pressable
+              onPress={() => setPortionForm({ label: '', grams: '' })}
+              accessibilityRole="button"
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
+            >
+              <Ionicons name="add" size={18} color={c.primary} />
+              <Text style={{ color: c.primary, fontWeight: '700' }}>{t('portions.add')}</Text>
+            </Pressable>
+          )}
         </View>
+        {customPortion && portionForm === null && (
+          <Pressable
+            onPress={() =>
+              Alert.alert(t('portions.deleteConfirm', { label: customPortion.label }), undefined, [
+                { text: t('common.cancel'), style: 'cancel' },
+                {
+                  text: t('common.delete'),
+                  style: 'destructive',
+                  onPress: async () => {
+                    await deleteCustomPortion(customPortion.id);
+                    setServingIndex(0);
+                    setPortions(await listCustomPortions(food.key));
+                  },
+                },
+              ])
+            }
+            accessibilityRole="button"
+          >
+            <Small style={{ color: c.danger }}>{t('portions.delete', { label: customPortion.label })}</Small>
+          </Pressable>
+        )}
+        {portionForm && (
+          <PortionForm
+            form={portionForm}
+            taken={food.servings.map((x) => x.label)}
+            onChange={setPortionForm}
+            onCancel={() => setPortionForm(null)}
+            onSave={async (label, grams) => {
+              try {
+                await saveCustomPortion(food.key, label, grams);
+              } catch {
+                Alert.alert(t('common.error'), t('portions.saveError'));
+                return;
+              }
+              const list = await listCustomPortions(food.key);
+              setPortions(list);
+              setPortionForm(null);
+              const labels = new Set(food.servings.map((x) => x.label));
+              const own = list.filter((p) => !labels.has(p.label)).findIndex((p) => p.label === label);
+              setServingIndex(food.servings.length + Math.max(0, own));
+            }}
+          />
+        )}
 
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.md }}>
           <Field
@@ -305,5 +385,72 @@ function SourceLine({ food }: { food: FoodItem }) {
     <Pressable onPress={() => WebBrowser.openBrowserAsync(url).catch(() => {})} accessibilityRole="link" hitSlop={6}>
       <Small style={{ color: c.primary, textDecorationLine: 'underline' }}>{text}</Small>
     </Pressable>
+  );
+}
+
+/** Form to add a household portion of this food: its name and how much it weighs. */
+function PortionForm({
+  form,
+  taken,
+  onChange,
+  onCancel,
+  onSave,
+}: {
+  form: { label: string; grams: string };
+  /** The food's own portion names: a household portion can't reuse one (it would be hidden). */
+  taken: readonly string[];
+  onChange: (form: { label: string; grams: string }) => void;
+  onCancel: () => void;
+  onSave: (label: string, grams: number) => Promise<void>;
+}) {
+  const { t } = useTranslation();
+  const [saving, setSaving] = useState(false);
+  const label = form.label.trim();
+  const grams = parseDecimal(form.grams);
+  const gramsOk = Number.isFinite(grams) && grams >= CUSTOM_PORTION_LIMITS.grams.min && grams <= CUSTOM_PORTION_LIMITS.grams.max;
+  const clash = taken.some((x) => x.toLocaleLowerCase() === label.toLocaleLowerCase());
+  const valid = label.length > 0 && label.length <= CUSTOM_PORTION_LIMITS.label && !clash && gramsOk;
+  return (
+    <View style={{ gap: spacing.sm }}>
+      <Small>{t('portions.hint')}</Small>
+      <View style={{ flexDirection: 'row', gap: spacing.md }}>
+        <Field
+          label={t('portions.name')}
+          value={form.label}
+          onChangeText={(v) => onChange({ ...form, label: v })}
+          placeholder={t('portions.namePlaceholder')}
+          maxLength={CUSTOM_PORTION_LIMITS.label}
+          containerStyle={{ flex: 2 }}
+          error={clash ? t('portions.taken') : null}
+        />
+        <Field
+          label={t('portions.grams')}
+          value={form.grams}
+          onChangeText={(v) => onChange({ ...form, grams: v })}
+          keyboardType="decimal-pad"
+          suffix="g"
+          containerStyle={{ flex: 1 }}
+          error={form.grams.trim() && !gramsOk ? t('common.invalidNumber') : null}
+        />
+      </View>
+      <View style={{ flexDirection: 'row', gap: spacing.md }}>
+        <Button title={t('common.cancel')} variant="ghost" small onPress={onCancel} style={{ flex: 1 }} />
+        <Button
+          title={t('portions.save')}
+          small
+          loading={saving}
+          disabled={!valid || saving}
+          style={{ flex: 1 }}
+          onPress={async () => {
+            setSaving(true);
+            try {
+              await onSave(label, Math.round(grams * 10) / 10);
+            } finally {
+              setSaving(false);
+            }
+          }}
+        />
+      </View>
+    </View>
   );
 }

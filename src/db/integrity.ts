@@ -13,6 +13,10 @@
  *                                         Same as recipe ingredients: declared cascade not relied on;
  *                                         deleteSavedMeal deletes the items explicitly, backups with
  *                                         orphans are refused, and the start cleans them.
+ *   custom_portions.food_key "custom:N" / "recipe:N"
+ *                                         The user's own portions of their own foods and recipes:
+ *                                         deleted with them; the start cleans them. Portions of
+ *                                         built-in foods (local:, generic:, off:…) stay.
  *   kv "recipeDraft:N"                    Unsaved edit of recipe N. Deleting the recipe discards it; the
  *                                         start cleans drafts of recipes that no longer exist.
  *   entries.food_key, recipe_items.food_key
@@ -47,6 +51,20 @@ export const ORPHAN_CHECKS: readonly OrphanCheck[] = [
     count: `SELECT COUNT(*) AS n FROM favorites WHERE food_key LIKE 'recipe:%'
               AND CAST(substr(food_key, 8) AS INTEGER) NOT IN (SELECT id FROM recipes)`,
     clean: `DELETE FROM favorites WHERE food_key LIKE 'recipe:%'
+              AND CAST(substr(food_key, 8) AS INTEGER) NOT IN (SELECT id FROM recipes)`,
+  },
+  {
+    what: 'portions_custom',
+    count: `SELECT COUNT(*) AS n FROM custom_portions WHERE food_key LIKE 'custom:%'
+              AND CAST(substr(food_key, 8) AS INTEGER) NOT IN (SELECT id FROM custom_foods)`,
+    clean: `DELETE FROM custom_portions WHERE food_key LIKE 'custom:%'
+              AND CAST(substr(food_key, 8) AS INTEGER) NOT IN (SELECT id FROM custom_foods)`,
+  },
+  {
+    what: 'portions_recipe',
+    count: `SELECT COUNT(*) AS n FROM custom_portions WHERE food_key LIKE 'recipe:%'
+              AND CAST(substr(food_key, 8) AS INTEGER) NOT IN (SELECT id FROM recipes)`,
+    clean: `DELETE FROM custom_portions WHERE food_key LIKE 'recipe:%'
               AND CAST(substr(food_key, 8) AS INTEGER) NOT IN (SELECT id FROM recipes)`,
   },
   {

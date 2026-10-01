@@ -696,6 +696,18 @@ export const en: Translation = {
     cameraDenied: 'Allow camera access for Come Feliz in the phone’s settings.',
     saveError: 'The photo couldn’t be saved. Please try again.',
   },
+  portions: {
+    add: 'My portion',
+    hint: 'Name a portion from your kitchen and how much it weighs (for example, “1 ladle at home”, 140 g). Weigh it once with a kitchen scale.',
+    name: 'Name',
+    namePlaceholder: '1 ladle at home',
+    grams: 'Weight',
+    save: 'Save portion',
+    taken: 'This food already has a portion with that name.',
+    saveError: 'The portion couldn’t be saved. Please try again.',
+    delete: 'Delete the portion “{{label}}”',
+    deleteConfirm: 'Delete the portion “{{label}}”? What you already logged doesn’t change.',
+  },
   reminders: {
     title: 'Reminders',
     meals: 'Meals',
