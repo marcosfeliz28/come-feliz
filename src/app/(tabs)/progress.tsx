@@ -1,4 +1,4 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
@@ -8,7 +8,7 @@ import { BarChart, LineChart, MacroSplit } from '../../components/charts';
 import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
-import { Card, EmptyState, Screen, Segmented, SectionTitle, Small } from '../../components/ui';
+import { Card, Divider, EmptyState, ListRow, Screen, Segmented, SectionTitle, Small } from '../../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { fromDateKey, lastNDays, todayKey } from '../../lib/dates';
@@ -157,6 +157,20 @@ export default function ProgressScreen() {
             </Card>
           )}
         </>
+      )}
+
+      {advanced && (
+        <Card style={{ paddingVertical: spacing.xs }}>
+          <ListRow icon="body-outline" title={t('measurements.title')} subtitle={t('measurements.rowHint')} chevron onPress={() => router.push('/measurements')} />
+          <Divider />
+          <ListRow
+            icon="images-outline"
+            title={t('progressPhotos.title')}
+            subtitle={t('progressPhotos.rowHint')}
+            chevron
+            onPress={() => router.push('/progress-photos')}
+          />
+        </Card>
       )}
 
       {advanced &&

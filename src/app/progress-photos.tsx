@@ -1,0 +1,121 @@
+import { useFocusEffect } from 'expo-router';
+import * as ImagePicker from 'expo-image-picker';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, Image, Text, View } from 'react-native';
+
+import { Button, Card, EmptyState, IconButton, Screen, SectionTitle, Small } from '../components/ui';
+import { currentLocale } from '../i18n';
+import { todayKey } from '../lib/dates';
+import { formatDateLong, formatDateShort } from '../lib/format';
+import { addProgressPhoto, deleteProgressPhoto, listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
+import { font, radius, spacing, useColors } from '../theme';
+
+/** Improvement 5 (Avanzado): private progress photos, kept only on this phone. */
+export default function ProgressPhotosScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const [photos, setPhotos] = useState<ProgressPhoto[] | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const reload = useCallback(() => {
+    listProgressPhotos()
+      .then(setPhotos)
+      .catch(() => setPhotos([]));
+  }, []);
+  useFocusEffect(reload);
+
+  const add = async (source: 'camera' | 'library') => {
+    if (busy) return;
+    let result: ImagePicker.ImagePickerResult;
+    if (source === 'camera') {
+      const perm = await ImagePicker.requestCameraPermissionsAsync();
+      if (!perm.granted) {
+        Alert.alert(t('progressPhotos.cameraDenied'));
+        return;
+      }
+      result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.9 });
+    } else {
+      result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9 });
+    }
+    const asset = result.canceled ? undefined : result.assets?.[0];
+    if (!asset) return;
+    setBusy(true);
+    try {
+      await addProgressPhoto({ uri: asset.uri, width: asset.width, height: asset.height }, todayKey());
+      reload();
+    } catch {
+      Alert.alert(t('progressPhotos.saveError'));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const remove = (photo: ProgressPhoto) =>
+    Alert.alert(t('progressPhotos.deleteConfirm'), undefined, [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('common.delete'),
+        style: 'destructive',
+        onPress: async () => {
+          await deleteProgressPhoto(photo);
+          reload();
+        },
+      },
+    ]);
+
+  const first = photos?.[0];
+  const last = photos?.[photos.length - 1];
+  const newestFirst = photos ? [...photos].reverse() : [];
+
+  const Photo = ({ photo, height }: { photo: ProgressPhoto; height: number }) => (
+    <Image
+      source={{ uri: photo.uri }}
+      style={{ width: '100%', height, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
+      resizeMode="cover"
+      accessibilityLabel={t('progressPhotos.photoOf', { date: formatDateLong(photo.date, locale) })}
+    />
+  );
+
+  return (
+    <Screen>
+      <Small>{t('progressPhotos.privacy')}</Small>
+      <View style={{ flexDirection: 'row', gap: spacing.md }}>
+        <Button title={t('progressPhotos.take')} icon="camera" onPress={() => add('camera')} loading={busy} disabled={busy} style={{ flex: 1 }} />
+        <Button title={t('progressPhotos.pick')} icon="images-outline" variant="secondary" onPress={() => add('library')} disabled={busy} style={{ flex: 1 }} />
+      </View>
+
+      {photos !== null && photos.length === 0 && <EmptyState icon="image-outline" text={t('progressPhotos.empty')} />}
+
+      {first && last && photos && photos.length > 1 && (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('progressPhotos.compare')}</SectionTitle>
+          <View style={{ flexDirection: 'row', gap: spacing.md }}>
+            {[first, last].map((p, i) => (
+              <View key={p.id} style={{ flex: 1, gap: spacing.xs }}>
+                <Photo photo={p} height={220} />
+                <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center' }}>
+                  {`${t(i === 0 ? 'progressPhotos.first' : 'progressPhotos.latest')} · ${formatDateShort(p.date, locale)}`}
+                </Text>
+              </View>
+            ))}
+          </View>
+        </Card>
+      )}
+
+      {newestFirst.length > 0 && <SectionTitle>{t('progressPhotos.all')}</SectionTitle>}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
+        {newestFirst.map((p) => (
+          <View key={p.id} style={{ width: '47%', gap: spacing.xs }}>
+            <Photo photo={p} height={180} />
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+              <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small }}>{formatDateShort(p.date, locale)}</Text>
+              <IconButton icon="trash-outline" label={t('progressPhotos.delete', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => remove(p)} />
+            </View>
+          </View>
+        ))}
+      </View>
+    </Screen>
+  );
+}

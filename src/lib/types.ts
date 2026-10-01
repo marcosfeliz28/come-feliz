@@ -120,6 +120,10 @@ export type MacroStyle = 'high_protein' | 'balanced';
  */
 export type AppMode = 'simple' | 'advanced';
 
+/** Body measurements (improvement 5, Avanzado), stored in cm. */
+export const MEASUREMENT_KINDS = ['waist', 'hip', 'chest', 'arm', 'thigh', 'neck'] as const;
+export type MeasurementKind = (typeof MEASUREMENT_KINDS)[number];
+
 /** Size of the app's text, on top of the phone's own text size (improvement 29). */
 export type TextSize = 'normal' | 'large' | 'xlarge';
 

@@ -1,0 +1,169 @@
+import { Ionicons } from '@expo/vector-icons';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, Pressable, Text, View } from 'react-native';
+
+import { LineChart } from '../components/charts';
+import { Button, Card, EmptyState, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
+import { deleteMeasurementsOfDay, listMeasurements, type MeasurementRow, setMeasurements } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { fromDateKey, todayKey } from '../lib/dates';
+import { formatDateLong, formatDateShort, formatNumber } from '../lib/format';
+import { MEASUREMENT_KINDS, type MeasurementKind } from '../lib/types';
+import { CM_PER_IN, parseDecimal } from '../lib/units';
+import { MEASUREMENT_LIMITS_CM } from '../lib/validate';
+import { useApp } from '../store/app';
+import { font, radius, spacing, useColors } from '../theme';
+
+/** Improvement 5 (Avanzado): waist, hip, chest, arm, thigh and neck over time, on the phone only. */
+export default function MeasurementsScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const units = useApp((s) => s.profile?.units ?? 'metric');
+  const imperial = units === 'imperial';
+  const unit = imperial ? 'in' : 'cm';
+  const toShown = (cm: number) => (imperial ? cm / CM_PER_IN : cm);
+  const [rows, setRows] = useState<MeasurementRow[]>([]);
+  const [form, setForm] = useState<Partial<Record<MeasurementKind, string>>>({});
+  const [kind, setKind] = useState<MeasurementKind>('waist');
+  const [saving, setSaving] = useState(false);
+
+  const reload = useCallback(() => {
+    listMeasurements().then(setRows);
+  }, []);
+  useFocusEffect(reload);
+
+  // Each typed value in cm, or 'invalid'.
+  const parsed = MEASUREMENT_KINDS.map((k) => {
+    const text = form[k]?.trim() ?? '';
+    if (!text) return { kind: k, cm: undefined as number | undefined, invalid: false };
+    const v = parseDecimal(text);
+    const cm = imperial ? v * CM_PER_IN : v;
+    const ok = Number.isFinite(cm) && cm >= MEASUREMENT_LIMITS_CM.min && cm <= MEASUREMENT_LIMITS_CM.max;
+    return { kind: k, cm: ok ? Math.round(cm * 10) / 10 : undefined, invalid: !ok };
+  });
+  const anyInvalid = parsed.some((p) => p.invalid);
+  const filled = parsed.filter((p) => p.cm !== undefined);
+
+  const save = async () => {
+    if (anyInvalid || filled.length === 0 || saving) return;
+    setSaving(true);
+    try {
+      await setMeasurements(todayKey(), Object.fromEntries(filled.map((p) => [p.kind, p.cm])));
+      setForm({});
+      reload();
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const series = useMemo(() => rows.filter((r) => r.kind === kind), [rows, kind]);
+  const byDay = useMemo(() => {
+    const map = new Map<string, MeasurementRow[]>();
+    for (const r of rows) map.set(r.date, [...(map.get(r.date) ?? []), r]);
+    return [...map.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1));
+  }, [rows]);
+  const first = series[0];
+  const last = series[series.length - 1];
+  const change = first && last && series.length > 1 ? toShown(last.cm) - toShown(first.cm) : null;
+  const show = (cm: number) => `${formatNumber(toShown(cm), locale, 1)} ${unit}`;
+
+  const removeDay = (date: string) =>
+    Alert.alert(t('measurements.deleteConfirm', { date: formatDateLong(date, locale) }), undefined, [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('common.delete'),
+        style: 'destructive',
+        onPress: async () => {
+          await deleteMeasurementsOfDay(date);
+          reload();
+        },
+      },
+    ]);
+
+  return (
+    <Screen>
+      <Small>{t('measurements.hint')}</Small>
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('measurements.today')}</SectionTitle>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
+          {parsed.map((p) => (
+            <Field
+              key={p.kind}
+              label={t(`measurements.kind.${p.kind}`)}
+              value={form[p.kind] ?? ''}
+              onChangeText={(v) => setForm((f) => ({ ...f, [p.kind]: v }))}
+              keyboardType="decimal-pad"
+              suffix={unit}
+              containerStyle={{ width: '47%' }}
+              error={p.invalid ? t('common.invalidNumber') : null}
+            />
+          ))}
+        </View>
+        <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={anyInvalid || filled.length === 0} />
+      </Card>
+
+      {rows.length === 0 ? (
+        <EmptyState icon="body-outline" text={t('measurements.empty')} />
+      ) : (
+        <>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+            {MEASUREMENT_KINDS.map((k) => (
+              <Pressable
+                key={k}
+                onPress={() => setKind(k)}
+                accessibilityRole="button"
+                accessibilityState={{ selected: k === kind }}
+                style={{
+                  paddingHorizontal: spacing.md,
+                  paddingVertical: 6,
+                  borderRadius: radius.pill,
+                  backgroundColor: k === kind ? c.primary : c.primarySoft,
+                }}
+              >
+                <Text style={{ color: k === kind ? c.onPrimary : c.text, fontSize: font.small, fontWeight: '600' }}>{t(`measurements.kind.${k}`)}</Text>
+              </Pressable>
+            ))}
+          </View>
+          <Card style={{ gap: spacing.md }}>
+            <SectionTitle
+              right={
+                change !== null ? (
+                  <Small>{t('measurements.change', { value: `${change > 0 ? '+' : change < 0 ? '−' : ''}${formatNumber(Math.abs(change), locale, 1)} ${unit}` })}</Small>
+                ) : undefined
+              }
+            >
+              {t(`measurements.kind.${kind}`)}
+            </SectionTitle>
+            {series.length === 0 ? (
+              <Small>{t('measurements.noneOfKind')}</Small>
+            ) : series.length === 1 ? (
+              <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{show(series[0].cm)}</Text>
+            ) : (
+              <LineChart
+                points={series.map((r) => ({ x: fromDateKey(r.date).getTime(), value: toShown(r.cm), label: formatDateShort(r.date, locale) }))}
+                formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
+                accessibilityLabel={t(`measurements.kind.${kind}`)}
+              />
+            )}
+          </Card>
+          <SectionTitle>{t('measurements.history')}</SectionTitle>
+          {byDay.map(([date, list]) => (
+            <Card key={date} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+              <Ionicons name="body-outline" size={22} color={c.primary} />
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatDateLong(date, locale)}</Text>
+                <Text style={{ color: c.textMuted, fontSize: font.small }}>
+                  {list.map((r) => `${t(`measurements.kind.${r.kind}`)} ${show(r.cm)}`).join(' · ')}
+                </Text>
+              </View>
+              <IconButton icon="trash-outline" label={t('measurements.deleteDay', { date: formatDateLong(date, locale) })} color={c.textMuted} size={20} onPress={() => removeDay(date)} />
+            </Card>
+          ))}
+        </>
+      )}
+    </Screen>
+  );
+}

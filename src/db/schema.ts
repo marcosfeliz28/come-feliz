@@ -104,6 +104,26 @@ export const MIGRATIONS: string[] = [
     updated_at INTEGER NOT NULL
   );
   `,
+  // 4 (phase 6, Avanzado): body measurements in cm (improvement 5), one per kind and day, and progress
+  // photos. The photos' files stay on the phone (src/lib/progressPhotos.ts); neither the files nor
+  // their rows travel in backups.
+  `
+  CREATE TABLE IF NOT EXISTS measurements (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    kind TEXT NOT NULL,
+    cm REAL NOT NULL,
+    created_at INTEGER NOT NULL,
+    UNIQUE (date, kind)
+  );
+
+  CREATE TABLE IF NOT EXISTS progress_photos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    file TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

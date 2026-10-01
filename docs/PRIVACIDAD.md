@@ -18,6 +18,9 @@ vinculado»; tampoco «se procesa para dar la función».
 | Clave privada del dispositivo (Ed25519) | SecureStore / Keychain / Keystore, solo este dispositivo, fuera de las copias de seguridad | Mientras exista la app (en iPhone puede sobrevivir a una reinstalación) | Desinstalar; en iPhone, además, al borrar el llavero |
 | Consentimiento de IA (versión y proveedor), estado de la cuenta vinculada, plan comprado en caché | SQLite local, fuera de los respaldos | Idem | Idem |
 | Racha de registro (se calcula del diario, no se guarda), último hito celebrado y preferencia de confeti | SQLite local (viajan en los respaldos) | Idem | Idem |
+| Medidas del cuerpo (modo Avanzado) | SQLite local (viajan en los respaldos) | Hasta que la persona las borre o desinstale | Borrar el día en Medidas; desinstalar |
+| Fotos de progreso (modo Avanzado) | Carpeta privada de la app (`progreso/`), copia vuelta a codificar **sin metadatos ni ubicación**; filas en SQLite. **No** viajan en los respaldos ni salen del teléfono | Hasta que la persona las borre o desinstale | Borrar la foto (borra fila y archivo); desinstalar |
+| Comidas guardadas, días marcados como completos, modo y tamaño de letra | SQLite local (viajan en los respaldos) | Idem | Idem |
 | Texto de «Registrar por voz» (dictado con el teclado o escrito) | Solo en memoria mientras la pantalla está abierta; se interpreta en el teléfono, sin red ni IA | Hasta cerrar la pantalla. Solo se guardan los alimentos que la persona confirma | Automático |
 | Imagen de la tarjeta para compartir | Archivo temporal, creado solo al tocar «Compartir» | Se libera al cerrar la hoja de compartir (y el sistema borra los temporales) | Automático. Lo que la persona publique queda en la red que elija |
 

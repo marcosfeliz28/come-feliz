@@ -3,6 +3,7 @@ import { z } from 'zod';
 import type { ReminderSettings, ReminderTime } from '../store/app';
 import { isValidDateKey } from './dates';
 import { calculateGoals } from './nutrition';
+import { MEASUREMENT_KINDS } from './types';
 import type {
   ActivityLevel,
   AppMode,
@@ -159,6 +160,9 @@ export function sanitizeReminders(v: unknown, defaults: ReminderSettings): Remin
 }
 
 export const sanitizeTier = (v: unknown): Tier => (oneOf(v, TIERS) ? v : 'free');
+
+/** A body measurement the app accepts, in cm (improvement 5). */
+export const MEASUREMENT_LIMITS_CM = { min: 10, max: 300 } as const;
 
 export const sanitizeMode = (v: unknown): AppMode => (v === 'advanced' ? 'advanced' : 'simple');
 
@@ -327,6 +331,14 @@ export const BACKUP_TABLE_SCHEMAS = {
     fat: zNum,
   }),
   day_status: z.object({ date: zDate, complete: z.union([z.literal(0), z.literal(1)]), updated_at: zInt }),
+  // Schema version 4 (phase 6). Progress photos don't travel in backups (their files stay on the phone).
+  measurements: z.object({
+    id: zInt,
+    date: zDate,
+    kind: z.enum(MEASUREMENT_KINDS),
+    cm: z.number().finite().min(MEASUREMENT_LIMITS_CM.min).max(MEASUREMENT_LIMITS_CM.max),
+    created_at: zInt,
+  }),
 } as const;
 
 export type BackupTable = keyof typeof BACKUP_TABLE_SCHEMAS;
@@ -352,6 +364,7 @@ export const BACKUP_PRIMARY_KEYS: Record<BackupTable, string> = {
   saved_meals: 'id',
   saved_meal_items: 'id',
   day_status: 'date',
+  measurements: 'id',
 };
 
 /**
@@ -362,6 +375,7 @@ export const BACKUP_TABLES_SINCE: Partial<Record<BackupTable, number>> = {
   saved_meals: 3,
   saved_meal_items: 3,
   day_status: 3,
+  measurements: 4,
 };
 
 /**
@@ -410,6 +424,9 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
 
   const recipeIds = new Set(rows.recipes.map((r) => r.id));
   if (rows.recipe_items.some((i) => !recipeIds.has(i.recipe_id))) return { ok: false, reason: 'recipe_items: recipe_id' };
+  // One measurement per kind and day (the table's UNIQUE (date, kind)).
+  const measured = new Set(rows.measurements.map((m) => `${String(m.date)}|${String(m.kind)}`));
+  if (measured.size !== rows.measurements.length) return { ok: false, reason: 'measurements: duplicate date and kind' };
   const savedMealIds = new Set(rows.saved_meals.map((r) => r.id));
   if (rows.saved_meal_items.some((i) => !savedMealIds.has(i.saved_meal_id))) {
     return { ok: false, reason: 'saved_meal_items: saved_meal_id' };

@@ -1,4 +1,4 @@
-import type { FoodItem, LogEntry, MacroTotals, MealType } from '../lib/types';
+import type { FoodItem, LogEntry, MacroTotals, MealType, MeasurementKind } from '../lib/types';
 import { sanitizeFoodItem } from '../lib/validate';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
@@ -694,4 +694,60 @@ export async function listCompleteDays(from: string, to: string): Promise<string
     to,
   );
   return rows.map((r) => r.date);
+}
+
+/* ---------- body measurements (improvement 5) ---------- */
+
+export type MeasurementRow = { date: string; kind: MeasurementKind; cm: number };
+
+/** Saves the measurements of one day (one per kind; a new value replaces that day's old one). */
+export function setMeasurements(date: string, values: Partial<Record<MeasurementKind, number>>): Promise<void> {
+  return runInTransaction(async (tx) => {
+    for (const [kind, cm] of Object.entries(values)) {
+      if (cm === undefined) continue;
+      await tx.runAsync(
+        `INSERT INTO measurements (date, kind, cm, created_at) VALUES (?, ?, ?, ?)
+         ON CONFLICT(date, kind) DO UPDATE SET cm = excluded.cm`,
+        date,
+        kind,
+        cm,
+        Date.now(),
+      );
+    }
+  });
+}
+
+/** Every measurement, oldest first. */
+export async function listMeasurements(): Promise<MeasurementRow[]> {
+  const db = await getDb();
+  return db.getAllAsync<MeasurementRow>('SELECT date, kind, cm FROM measurements ORDER BY date, kind');
+}
+
+export function deleteMeasurementsOfDay(date: string): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM measurements WHERE date = ?', date);
+  });
+}
+
+/* ---------- progress photos (rows; the files: src/lib/progressPhotos.ts) ---------- */
+
+export type ProgressPhotoRow = { id: number; date: string; file: string };
+
+export function insertProgressPhoto(date: string, file: string): Promise<number> {
+  return write(async (db) => {
+    const res = await db.runAsync('INSERT INTO progress_photos (date, file, created_at) VALUES (?, ?, ?)', date, file, Date.now());
+    return res.lastInsertRowId;
+  });
+}
+
+/** Progress photos, oldest first. */
+export async function listProgressPhotoRows(): Promise<ProgressPhotoRow[]> {
+  const db = await getDb();
+  return db.getAllAsync<ProgressPhotoRow>('SELECT id, date, file FROM progress_photos ORDER BY date, id');
+}
+
+export function deleteProgressPhotoRow(id: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM progress_photos WHERE id = ?', id);
+  });
 }
