@@ -93,14 +93,14 @@ export const es = {
     activityHint: 'Cuenta solo el ejercicio que haces de verdad, no el que piensas hacer. Si dudas, elige el nivel más bajo: siempre puedes cambiarlo.',
     macroTitle: '¿Cómo repartimos tus calorías?',
     macroStyle: {
-      low_carb: 'Más proteína, menos carbohidratos',
+      high_protein: 'Alta en proteína',
       balanced: 'Equilibrado',
     },
     macroStyleDesc: {
-      low_carb: 'Recomendado por el coach. Proteína 1,6 g por kilo, carbohidratos entre el 20 y el 26 % de las calorías y grasas sanas el resto.',
-      balanced: 'Proteína 1,6 g por kilo, grasa el 27 % de las calorías y carbohidratos el resto (cerca de la mitad).',
+      high_protein: 'Recomendado por el coach. Proteína cerca de la mitad de las calorías, carbohidratos entre el 20 y el 26 % y grasa el resto.',
+      balanced: 'Proteína 1,6 g por kilo (Guías Alimentarias de EE. UU. 2025–2030), grasa el 27 % de las calorías y carbohidratos el resto (cerca de la mitad).',
     },
-    lowCarbNote: 'Si tomas medicamentos para la diabetes o la presión, habla con tu médico antes de bajar los carbohidratos.',
+    highProteinNote: 'Es más proteína de lo que recomiendan las guías oficiales. Si tienes enfermedad de los riñones, estás embarazada o tomas medicamentos para la diabetes o la presión, habla antes con tu médico. Bebe suficiente agua.',
     goalTitle: '¿Cuál es tu objetivo?',
     goal: {
       lose: 'Bajar de peso',
@@ -122,7 +122,7 @@ export const es = {
     aboutYou: 'Sobre ti',
     perDay: 'kcal por día',
     resultTitle: 'Tu plan diario',
-    resultBody: 'Lo calculamos con tu perfil (fórmula Mifflin-St Jeor) y la proteína que recomiendan las Guías Alimentarias de EE. UU. 2025–2030. Puedes cambiarlo cuando quieras en Ajustes.',
+    resultBody: 'Lo calculamos con tu perfil (fórmula Mifflin-St Jeor) y el reparto que elijas abajo. Puedes cambiarlo cuando quieras en Ajustes.',
     disclaimer: 'Come Feliz no sustituye la orientación de un médico o nutricionista.',
     finish: '¡Listo, a comer feliz!',
     step: 'Paso {{current}} de {{total}}',

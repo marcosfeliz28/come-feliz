@@ -95,14 +95,14 @@ export const en: Translation = {
     activityHint: 'Count only the exercise you actually do, not what you plan to do. If in doubt, pick the lower level: you can always change it.',
     macroTitle: 'How should we split your calories?',
     macroStyle: {
-      low_carb: 'More protein, fewer carbs',
+      high_protein: 'High protein',
       balanced: 'Balanced',
     },
     macroStyleDesc: {
-      low_carb: 'Recommended by the coach. Protein 1.6 g per kg, carbohydrates at 20–26 % of calories and healthy fats for the rest.',
-      balanced: 'Protein 1.6 g per kg, fat at 27 % of calories and carbohydrates for the rest (about half).',
+      high_protein: 'Recommended by the coach. Protein at about half of your calories, carbohydrates at 20–26 % and fat for the rest.',
+      balanced: 'Protein 1.6 g per kg (Dietary Guidelines for Americans 2025–2030), fat at 27 % of calories and carbohydrates for the rest (about half).',
     },
-    lowCarbNote: 'If you take medication for diabetes or blood pressure, talk to your doctor before cutting carbohydrates.',
+    highProteinNote: 'This is more protein than official guidelines recommend. If you have kidney disease, are pregnant, or take medication for diabetes or blood pressure, talk to your doctor first. Drink enough water.',
     goalTitle: 'What’s your goal?',
     goal: {
       lose: 'Lose weight',
@@ -124,7 +124,7 @@ export const en: Translation = {
     aboutYou: 'About you',
     perDay: 'kcal per day',
     resultTitle: 'Your daily plan',
-    resultBody: 'Calculated from your profile (Mifflin-St Jeor formula), with the protein recommended by the Dietary Guidelines for Americans 2025–2030. You can change it anytime in Settings.',
+    resultBody: 'Calculated from your profile (Mifflin-St Jeor formula) and the split you choose below. You can change it anytime in Settings.',
     disclaimer: 'Come Feliz is not a substitute for advice from a doctor or dietitian.',
     finish: 'Done, let’s eat happy!',
     step: 'Step {{current}} of {{total}}',

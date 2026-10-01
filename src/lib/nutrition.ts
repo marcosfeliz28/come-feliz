@@ -47,33 +47,41 @@ export function targetCalories(profile: Profile, now?: Date): number {
 }
 
 /**
- * Protein per kg of body weight: the top of the 1.2–1.6 g/kg range of the Dietary Guidelines for
- * Americans 2025–2030 (protein first, to keep muscle while losing fat).
+ * 'high_protein' (the default, the owner's decision as coach): protein at 50 % of calories (his range:
+ * 45–55 %), carbohydrates at 23 % (his range: 20–26 %), fat the rest (about 27 %). This is more protein
+ * than the official guides (1.2–1.6 g/kg in the Dietary Guidelines for Americans 2025–2030; 10–35 % of
+ * calories in the US National Academies range), so the app shows a warning with it.
  */
-export const PROTEIN_G_PER_KG = 1.6;
-/** Protein never above this share of calories (very heavy people with a low calorie target). */
-const MAX_PROTEIN_SHARE = 0.35;
-/** 'low_carb': carbohydrates within 20–26 % of calories (the coach's range); the target is the middle. */
-export const LOW_CARB_RANGE = { min: 0.2, max: 0.26, target: 0.23 } as const;
+export const HIGH_PROTEIN_SPLIT = {
+  protein: { min: 0.45, max: 0.55, target: 0.5 },
+  carbs: { min: 0.2, max: 0.26, target: 0.23 },
+} as const;
+/**
+ * Safety ceiling of the high-protein split: never above 3 g of protein per kg of body weight (people
+ * with a high calorie target); the calories left go to fat.
+ */
+export const MAX_PROTEIN_G_PER_KG = 3;
+
+/** 'balanced': protein 1.6 g/kg (top of the Dietary Guidelines 2025–2030 range), at most 35 % of calories. */
+export const BALANCED_PROTEIN_G_PER_KG = 1.6;
+const BALANCED_MAX_PROTEIN_SHARE = 0.35;
 /** 'balanced': fat share of calories; carbohydrates fill the rest. */
 const BALANCED_FAT_SHARE = 0.27;
 
-export const DEFAULT_MACRO_STYLE: MacroStyle = 'low_carb';
+export const DEFAULT_MACRO_STYLE: MacroStyle = 'high_protein';
 
-/**
- * Macro goals. Protein by body weight in both styles. 'low_carb' (default): carbohydrates at 23 % of
- * calories and fat for the rest (healthy fats: olive oil, avocado, nuts, fish); 'balanced': fat at
- * 27 % and carbohydrates for the rest.
- */
+/** Macro goals for the profile's split (see HIGH_PROTEIN_SPLIT and the 'balanced' constants). */
 export function calculateGoals(profile: Profile, now?: Date): Goals {
   const kcal = targetCalories(profile, now);
-  const protein = Math.min(Math.round(profile.weightKg * PROTEIN_G_PER_KG), Math.round((kcal * MAX_PROTEIN_SHARE) / 4));
+  let protein: number;
   let carbs: number;
   let fat: number;
-  if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) === 'low_carb') {
-    carbs = Math.round((kcal * LOW_CARB_RANGE.target) / 4);
+  if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) === 'high_protein') {
+    protein = Math.min(Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4), Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG));
+    carbs = Math.round((kcal * HIGH_PROTEIN_SPLIT.carbs.target) / 4);
     fat = Math.max(0, Math.round((kcal - protein * 4 - carbs * 4) / 9));
   } else {
+    protein = Math.min(Math.round(profile.weightKg * BALANCED_PROTEIN_G_PER_KG), Math.round((kcal * BALANCED_MAX_PROTEIN_SHARE) / 4));
     fat = Math.round((kcal * BALANCED_FAT_SHARE) / 9);
     carbs = Math.max(0, Math.round((kcal - protein * 4 - fat * 9) / 4));
   }

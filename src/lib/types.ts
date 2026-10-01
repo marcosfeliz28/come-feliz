@@ -107,10 +107,11 @@ export type GoalType = 'lose' | 'maintain' | 'gain';
 export type UnitSystem = 'imperial' | 'metric';
 
 /**
- * How the calories are split into macros. 'low_carb' (the default, the coach's recommendation): more
- * protein and carbohydrates at 20–26 % of calories; 'balanced': fat at 27 % and carbohydrates the rest.
+ * How the calories are split into macros. 'high_protein' (the default, the coach's decision): protein
+ * at 45–55 % of calories and carbohydrates at 20–26 %; 'balanced': protein by body weight, fat at 27 %
+ * and carbohydrates the rest.
  */
-export type MacroStyle = 'low_carb' | 'balanced';
+export type MacroStyle = 'high_protein' | 'balanced';
 
 export type Profile = {
   name?: string;
@@ -123,7 +124,7 @@ export type Profile = {
   /** Target change per week in kg (positive number), used for lose/gain. */
   weeklyRateKg: number;
   units: UnitSystem;
-  /** Missing in profiles saved before it existed: 'low_carb'. */
+  /** Missing in profiles saved before it existed: 'high_protein'. */
   macroStyle?: MacroStyle;
 };
 

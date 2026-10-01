@@ -14,7 +14,7 @@ import { Field, OptionCard, Segmented, Small, type IconName } from './ui';
 
 export const ACTIVITIES: ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 export const GOALS: GoalType[] = ['lose', 'maintain', 'gain'];
-export const MACRO_STYLES: MacroStyle[] = ['low_carb', 'balanced'];
+export const MACRO_STYLES: MacroStyle[] = ['high_protein', 'balanced'];
 /** kg per week for each pace: gentle / recommended / fast. */
 export const RATES: Record<Exclude<GoalType, 'maintain'>, [number, number, number]> = {
   lose: [0.25, 0.5, 0.75],
@@ -286,7 +286,7 @@ export function ActivityFields({ form }: { form: ProfileFormState }) {
   );
 }
 
-/** How the calories are split: more protein and fewer carbohydrates (default) or balanced. */
+/** How the calories are split: high protein (default) or balanced. */
 export function MacroStyleFields({ form }: { form: ProfileFormState }) {
   const { t } = useTranslation();
   return (
@@ -300,7 +300,7 @@ export function MacroStyleFields({ form }: { form: ProfileFormState }) {
           onPress={() => form.set('macroStyle', style)}
         />
       ))}
-      {form.values.macroStyle === 'low_carb' && <Small>{t('profile.lowCarbNote')}</Small>}
+      {form.values.macroStyle === 'high_protein' && <Small>{t('profile.highProteinNote')}</Small>}
     </View>
   );
 }

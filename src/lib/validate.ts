@@ -19,7 +19,7 @@ const oneOf = <T extends string>(v: unknown, values: readonly T[]): v is T =>
 const ACTIVITIES: readonly ActivityLevel[] = ['sedentary', 'light', 'moderate', 'active', 'very_active'];
 const GOALS: readonly GoalType[] = ['lose', 'maintain', 'gain'];
 const UNITS: readonly UnitSystem[] = ['imperial', 'metric'];
-const MACRO_STYLES: readonly MacroStyle[] = ['low_carb', 'balanced'];
+const MACRO_STYLES: readonly MacroStyle[] = ['high_protein', 'balanced'];
 const TIERS: readonly Tier[] = ['free', 'basic', 'plus', 'coach'];
 
 export const MIN_AGE = 18;

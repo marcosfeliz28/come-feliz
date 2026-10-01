@@ -331,25 +331,35 @@ las siguientes, unos 30 ms) y el aumento real del tamaño de descarga que muestr
 ## Fórmula de metas (decisión del dueño, 1 de octubre de 2026)
 
 En la primera prueba en un teléfono, el dueño encontró la meta demasiado alta en calorías y en
-carbohidratos. Causas: eligió actividad «Moderado» (× 1,55 sobre el metabolismo basal), y la fórmula
-fijaba la grasa en el 27 % y daba a los carbohidratos todo lo demás (con 2.400 kcal, unos 260 g).
+carbohidratos. Había dos causas. Eligió actividad «Moderado» (× 1,55 sobre el metabolismo basal). Y la
+fórmula fijaba la grasa en el 27 % y daba a los carbohidratos todo lo demás: con 2.400 kcal, unos 260 g.
+Pidió más proteína que carbohidratos, **proteína al menos entre el 45 y el 55 %** y carbohidratos entre
+el 20 y el 26 %.
 
 | Qué | Antes | Ahora |
 |---|---|---|
-| Reparto por defecto | Proteína 1,6–1,8 g/kg, grasa 27 %, carbohidratos el resto | **«Más proteína, menos carbohidratos»:** proteína 1,6 g/kg, carbohidratos 23 % (rango del dueño: 20–26 %), grasa el resto. Se elige en la bienvenida y en Perfil; «Equilibrado» (grasa 27 %) sigue disponible |
-| Proteína | 1,8 g/kg al bajar o subir de peso | 1,6 g/kg siempre: el tope del rango 1,2–1,6 g/kg de las Guías Alimentarias de EE. UU. 2025–2030 (enero de 2026). Máximo el 35 % de las calorías |
-| Actividad | «Ejercicio 3–5 días por semana» | Textos más concretos («Entreno de verdad (30–60 min) 3–5 días») y aviso: si dudas, elige el nivel más bajo |
-| Aviso | — | Con el reparto bajo en carbohidratos: si toma medicamentos para la diabetes o la presión, que hable con su médico |
+| Reparto por defecto | Proteína 1,6–1,8 g/kg, grasa 27 %, carbohidratos el resto | **«Alta en proteína»:** proteína al 50 % de las calorías, carbohidratos al 23 % y grasa el resto (cerca del 27 %). Se elige en la bienvenida y en Perfil |
+| Tope de seguridad | Proteína como máximo el 35 % | Alta en proteína: máximo 3 g por kilo de peso. Si el 50 % lo supera (metas muy altas en calorías), lo que sobra va a grasa |
+| «Equilibrado» (opción) | — | Proteína 1,6 g/kg (tope de las Guías de EE. UU. 2025–2030), máximo el 35 %; grasa 27 %; carbohidratos el resto |
+| Actividad | «Ejercicio 3–5 días por semana» | Textos más concretos («Entreno de verdad (30–60 min) 3–5 días») y el aviso de elegir el nivel más bajo si se duda |
+| Aviso | — | Con «Alta en proteína», la app dice que es más proteína de lo que recomiendan las guías oficiales, y que quien tenga enfermedad de los riñones, esté embarazada o tome medicamentos para la diabetes o la presión hable antes con su médico |
 
-Fuentes consultadas: el resumen de las guías 2025–2030 (proteína 1,2–1,6 g/kg; grasa saturada por
-debajo del 10 % de las calorías; menos azúcares añadidos y carbohidratos refinados; «algunas personas
-con enfermedades crónicas pueden mejorar con una dieta más baja en carbohidratos»). El PDF oficial
-(realfood.gov) no se pudo abrir desde este entorno: **A VERIFICAR** la cita textual.
+Ejemplos (hombre de 95 kg, 1,78 m y 41 años, bajando 0,5 kg por semana):
 
-Al bajar de peso la proteína queda por encima de los carbohidratos en gramos. Para mantener el peso
-con mucha actividad puede quedar por debajo, aunque los carbohidratos sigan en el 23 %. Quien ya tenía
-metas calculadas debe tocar Ajustes → Metas → «Recalcular con mi perfil» (las metas editadas a mano no
-se tocan).
+| Actividad | kcal | Proteína | Carbohidratos | Grasa |
+|---|---|---|---|---|
+| Sedentario | 1.690 | 211 g (50 %) | 97 g (23 %) | 51 g (27 %) |
+| Moderado | 2.340 | 285 g (49 %, tope de 3 g/kg) | 135 g (23 %) | 73 g (28 %) |
+
+**Fuera de las guías oficiales, por decisión del dueño:** las Guías Alimentarias de EE. UU. 2025–2030
+recomiendan 1,2–1,6 g/kg, y el rango de las Academias Nacionales de EE. UU. es del 10 al 35 % de las
+calorías. El 50 % equivale a unos 2,2–3 g/kg. Por eso van el aviso y el tope. Que lo revise un
+nutricionista o un médico antes de publicar (**A VERIFICAR**), igual que los valores de los platos (C4).
+El PDF oficial de las guías (realfood.gov) no se pudo abrir desde este entorno; las cifras salen de
+resúmenes publicados (**A VERIFICAR** la cita textual).
+
+Quien ya tenía metas calculadas debe tocar Ajustes → Metas → «Recalcular con mi perfil» (las metas
+editadas a mano no se tocan).
 
 ## Productos de marca en el servidor (preparado, sin desplegar)
 

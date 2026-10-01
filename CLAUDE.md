@@ -18,10 +18,11 @@ Estas decisiones prevalecen sobre las propuestas del documento maestro que sigue
    El diario sigue sin cuenta.
 5. Trabajo por fases: al terminar cada tanda, mostrar la tabla de archivos modificados antes de
    seguir.
-6. **Fórmula de metas (1 de octubre de 2026):** por defecto «Más proteína, menos carbohidratos»:
-   proteína 1,6 g por kilo (tope de las Guías Alimentarias de EE. UU. 2025–2030, 1,2–1,6 g/kg),
-   carbohidratos entre el 20 y el 26 % de las calorías (meta: 23 %) y grasa el resto. «Equilibrado»
-   queda como opción. Calorías: Mifflin-St Jeor × actividad, sin cambios.
+6. **Fórmula de metas (1 de octubre de 2026):** por defecto «Alta en proteína»: proteína entre el 45
+   y el 55 % de las calorías (meta: 50 %), carbohidratos entre el 20 y el 26 % (meta: 23 %) y grasa el
+   resto. Tope de seguridad: 3 g de proteína por kilo de peso. Lleva un aviso porque supera las guías
+   oficiales (riñones, embarazo, medicamentos). «Equilibrado» (proteína 1,6 g/kg, grasa 27 %) queda
+   como opción. Calorías: Mifflin-St Jeor × actividad, sin cambios.
 
 ---
 
