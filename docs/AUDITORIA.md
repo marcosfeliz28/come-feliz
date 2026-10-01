@@ -101,7 +101,7 @@ falta) · **Mitigado** (el riesgo sigue, pero acotado) · **Descartado** (con ev
 
 | ID | Qué | Cómo se cierra |
 |---|---|---|
-| V1 | Compatibilidad exacta de versiones y módulos nativos | Compilar con EAS (`development` y `production`) para iOS y Android y abrir cada pantalla. Aquí se comprobó TypeScript, pruebas, lint, el empaquetado JavaScript y la generación de los proyectos nativos (prebuild), pero no la compilación. |
+| V1 | Compatibilidad exacta de versiones y módulos nativos | Compilar con EAS (`development` y `production`) para iOS y Android y abrir cada pantalla. Aquí se comprobó TypeScript, pruebas, lint, el empaquetado JavaScript y la generación de los proyectos nativos (prebuild). **Android:** la compilación `preview` en EAS terminó bien (30 de septiembre de 2026); falta instalarla en un teléfono y abrir cada pantalla. **iOS:** pendiente de la cuenta de Apple Developer. |
 | V2 | Sandbox/producción y devoluciones | Las compras de sandbox cuentan a propósito, porque Apple revisa con sandbox. Probar compra, devolución y restauración en TestFlight y en *Prueba de licencias* de Google. |
 | V3 | Privacidad declarada frente a tráfico real | Inspeccionar el tráfico con y sin consentimiento; revisar las condiciones de retención de Anthropic en su consola. |
 | V4 | Permisos, manifiestos, ATT y UMP nativos | Instalación limpia en cada sistema; aceptar, rechazar y cambiar las opciones. |
@@ -285,7 +285,7 @@ SDK de Android; iOS necesita una Mac o EAS).
 | iPhone: SKAdNetwork | **Faltaba.** Se añadió el identificador de Google; la lista de compradores externos de AdMob se copia antes de publicar (docs/PUBLICAR.md, paso 5) |
 | Android: permisos | Cámara, internet, vibración, `AD_ID` y almacenamiento solo hasta Android 12. Micrófono quitado. **«Mostrar sobre otras apps» (`SYSTEM_ALERT_WINDOW`) venía de la plantilla y se bloqueó** (`android.blockedPermissions`) |
 | Android: respaldos del sistema | Reglas de SecureStore presentes: la clave del dispositivo no viaja en el respaldo automático de Android |
-| Android: primera compilación en EAS (perfil `preview`) | Compiló todo el código nativo y falló en la revisión final (`lintVitalRelease`, 8 errores «ExtraTranslation»): los textos de iOS de `locales/*.json` se copiaban a Android. **Corregido:** van dentro del bloque `"ios"`; Android ya no recibe esos textos e iOS los mantiene en español e inglés (comprobado con prebuild) |
+| Android: primera compilación en EAS (perfil `preview`) | Compiló todo el código nativo y falló en la revisión final (`lintVitalRelease`, 8 errores «ExtraTranslation»): los textos de iOS de `locales/*.json` se copiaban a Android. **Corregido:** van dentro del bloque `"ios"`; Android ya no recibe esos textos e iOS los mantiene en español e inglés (comprobado con prebuild). **La segunda compilación terminó bien** (APK listo en EAS). El aviso rojo `adb ENOENT` que salió después no es de la compilación: es de la pregunta opcional de instalarla en un emulador, que necesita Android Studio |
 
 ## Base de alimentos con fuentes oficiales
 
@@ -367,5 +367,8 @@ revise el cumplimiento de la ODbL; y los tiempos de respuesta reales desde la RD
 | Servidor | Prueba de mutación | Con la reserva de créditos no atómica, la prueba de concurrencia falla (10 llamadas en vez de 3). Se restauró la versión atómica. |
 | Servidor | `wrangler deploy --dry-run` y `wrangler dev` local | Empaqueta. Con 3 créditos y 10 peticiones simultáneas: 3 × 200, 7 × 402 y 3 llamadas a Claude (falso). En el runtime real de Workers: migraciones 0001–0005, `POST /v1/session` con Ed25519 de Web Crypto, rechazo de firmas repetidas, 401 sin sesión y 503 en las rutas de canje. |
 
-**No se ejecutó:** compilaciones nativas (EAS), pruebas en teléfonos, compras reales o de sandbox,
+**Compilaciones nativas:** las lanza el dueño en EAS. Android `preview` terminó bien el 30 de septiembre;
+iOS espera la cuenta de Apple Developer.
+
+**No se ejecutó:** pruebas en teléfonos, compras reales o de sandbox,
 llamadas reales a Anthropic o RevenueCat, ni ningún despliegue.

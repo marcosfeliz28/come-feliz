@@ -261,7 +261,19 @@ La app usa compras, anuncios y cámara, así que **no funciona en Expo Go**. Hay
   ```bash
   npx eas-cli@latest build --profile preview --platform android
   ```
-  Al terminar, abre el enlace en tu Android e instala el APK.
+  Al terminar, abre el enlace en tu Android (o escanea el código QR) e instala el APK. Si al final
+  pregunta *Install and run the Android build on an emulator?*, responde **n**: es para un emulador en
+  la computadora (necesita Android Studio). Si respondes que sí, sale un error rojo `adb ENOENT`, pero
+  la compilación ya terminó bien.
+- **Versión de prueba independiente en iPhone** (necesita la cuenta de Apple Developer):
+  ```bash
+  npx eas-cli@latest device:create
+  npx eas-cli@latest build --profile preview --platform ios
+  ```
+  El primer comando da un enlace: ábrelo en el iPhone con Safari e instala el perfil que te ofrece
+  (registra tu teléfono). En el segundo, inicia sesión con tu Apple ID y deja que EAS cree los
+  certificados. Al terminar, abre el enlace en el iPhone e instala. En iOS 16 o más reciente, activa
+  *Ajustes → Privacidad y seguridad → Modo de desarrollador* y reinicia el teléfono.
 - **Versión de desarrollo** (para ver cambios del código al instante):
   ```bash
   npx eas-cli@latest build --profile development --platform android
