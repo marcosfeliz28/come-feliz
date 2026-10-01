@@ -58,7 +58,8 @@ export const HIGH_PROTEIN_SPLIT = {
 } as const;
 /**
  * Safety ceiling of the high-protein split: never above 3 g of protein per kg of body weight (people
- * with a high calorie target); the calories left go to fat.
+ * with a high calorie target). The calories it frees go first to carbohydrates, up to the top of their
+ * range (26 %), and the rest to fat; the app then shows the resulting split, not the nominal one.
  */
 export const MAX_PROTEIN_G_PER_KG = 3;
 
@@ -77,8 +78,11 @@ export function calculateGoals(profile: Profile, now?: Date): Goals {
   let carbs: number;
   let fat: number;
   if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) === 'high_protein') {
-    protein = Math.min(Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4), Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG));
-    carbs = Math.round((kcal * HIGH_PROTEIN_SPLIT.carbs.target) / 4);
+    const wanted = Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
+    protein = Math.min(wanted, Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG));
+    const freedShare = ((wanted - protein) * 4) / kcal;
+    const carbShare = Math.min(HIGH_PROTEIN_SPLIT.carbs.max, HIGH_PROTEIN_SPLIT.carbs.target + freedShare);
+    carbs = Math.round((kcal * carbShare) / 4);
     fat = Math.max(0, Math.round((kcal - protein * 4 - carbs * 4) / 9));
   } else {
     protein = Math.min(Math.round(profile.weightKg * BALANCED_PROTEIN_G_PER_KG), Math.round((kcal * BALANCED_MAX_PROTEIN_SHARE) / 4));
@@ -87,6 +91,19 @@ export function calculateGoals(profile: Profile, now?: Date): Goals {
   }
   const waterMl = Math.round((profile.weightKg * 35) / 50) * 50;
   return { kcal, protein, carbs, fat, waterMl: Math.min(Math.max(waterMl, 1500), 4500), custom: false };
+}
+
+/** True when the 3 g/kg ceiling lowers protein below 50 % for this profile (the app explains it). */
+export function proteinCeilingApplies(profile: Profile, now?: Date): boolean {
+  if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) !== 'high_protein') return false;
+  const kcal = targetCalories(profile, now);
+  return Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG) < Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
+}
+
+/** The split actually shown: whole percentages of the calories coming from each macro. */
+export function macroPercents(t: MacroTotals): { protein: number; carbs: number; fat: number } {
+  const share = macroEnergyShare(t);
+  return { protein: Math.round(share.protein * 100), carbs: Math.round(share.carbs * 100), fat: Math.round(share.fat * 100) };
 }
 
 /** Nutrients for `grams` of a food given its per-100 g values. */

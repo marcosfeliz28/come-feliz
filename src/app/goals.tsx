@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { Button, Card, Field, Screen, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatNumber } from '../lib/format';
-import { calculateGoals } from '../lib/nutrition';
+import { calculateGoals, macroPercents } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { parseDecimal } from '../lib/units';
 import { GOAL_LIMITS } from '../lib/validate';
@@ -80,6 +80,9 @@ export default function GoalsScreen() {
           <Field label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.fat)} />
         </View>
         <Small>{`${t('macros.protein')} + ${t('macros.carbs')} + ${t('macros.fat')} = ${formatNumber(macroKcal, locale)} kcal`}</Small>
+        {macroKcal > 0 && (
+          <Small>{t('settings.goalsSplit', macroPercents({ kcal: macroKcal, protein: n('protein') || 0, carbs: n('carbs') || 0, fat: n('fat') || 0 }))}</Small>
+        )}
         <Field label={t('macros.water')} value={form.water} onChangeText={set('water')} keyboardType="decimal-pad" suffix="L" error={err(errors.water)} />
       </Card>
       <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={!valid} />

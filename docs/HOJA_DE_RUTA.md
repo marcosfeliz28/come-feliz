@@ -1,4 +1,11 @@
-# Come Feliz: hoja de ruta para auditar (1 de octubre de 2026)
+# Come Feliz: hoja de ruta (1 de octubre de 2026)
+
+> **Actualizada con la resolución de la doble auditoría** (ChatGPT y Gemini, consolidada por el
+> dueño). Cambios: se añade una **fase 0 de estabilización**; «gasto real» pasa a llamarse **gasto
+> estimado**; el gasto estimado, el ajuste semanal y la fecha estimada pasan a la **fase 7**; la
+> accesibilidad (29) empieza en la **fase 6**; GLP-1 y glucosa (32 y 33) quedan en **pendiente
+> clínico**; el respaldo en la nube sigue en la **fase 9**. Estado de cada punto de la auditoría:
+> `docs/RESOLUCION_AUDITORIA.md`.
 
 ## Instrucciones para quien audita (ChatGPT, Gemini u otra persona)
 
@@ -79,10 +86,10 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 
 ### Modo Sencillo (lo ve todo el mundo)
 
-1. ★ **Peso tendencia** (fase 6) — línea que ignora las subidas por agua o sal y dice si de verdad
-   vas subiendo o bajando. *MacroFactor*
-4. ★ **Fecha estimada de la meta** (fase 6) — «a este ritmo llegas el 15 de diciembre», con los kg por
-   semana reales. *MacroFactor, Lose It!*
+1. ★ **Peso tendencia** (fase 6) — línea suavizada que reduce el ruido del día a día (no distingue
+   agua de grasa) y dice si vas subiendo o bajando. *MacroFactor*
+4. ★ **Fecha estimada de la meta** (fase 7) — un intervalo («entre noviembre y diciembre») con los kg
+   por semana reales, solo con datos suficientes. *MacroFactor, Lose It!*
 6. **Resumen semanal** (fase 6) — promedios, días cumplidos y logros. *MacroFactor*
 7. ★ **Retos de 30 días** (fase 8) — «Adelgaza» y «Aumenta», con tareas diarias y guía alimenticia; se
    venden con compras de Apple y Google. *Lose It!*
@@ -91,7 +98,7 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 9. **Recetas dominicanas «fit»** (fase 8) — del coach, se anotan con un toque. *Yazio, Fitia*
 12. ★ **Plan personalizado desde la central del coach** (fase 9) — el cliente llena un cuestionario y
     el coach le envía su dieta desde un panel web. Necesita iniciar sesión.
-13. ★ **Copiar una comida de otro día** (fase 6). *MacroFactor*
+13. ★ **Copiar una comida de otro día** (fase 6), con deshacer. *MacroFactor*
 14. **Comidas guardadas** (fase 6) — «mi desayuno de siempre» se anota completo de una vez.
     *MyFitnessPal*
 15. **Widget en la pantalla del teléfono** (fase 10) — calorías que quedan y agua. *Yazio, Lifesum*
@@ -107,15 +114,17 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 27. **Recordatorios inteligentes** (fase 7) — solo si no se ha anotado una comida a su hora.
     *MyFitnessPal, Lose It!*
 28. **Foto ahora, anotar después** (fase 7). *MyFitnessPal*
-29. **Letra grande y modo fácil** (fase 7) — para personas mayores o con poca vista.
+29. **Letra grande y accesibilidad** (desde la fase 6) — para personas mayores o con poca vista, y
+    lectores de pantalla en toda la app.
 30. **Comida rápida y restaurantes dominicanos** (fase 8) — pica pollo, chimi, yaroa, cadenas locales.
     *Fitia*
 
 ### Modo Avanzado (además de lo anterior)
 
-2. ★ **Gasto real calculado** (fase 6) — con lo comido y el peso, estima el gasto real y corrige la
-   meta. *MacroFactor*
-3. ★ **Revisión semanal que ajusta metas** (fase 6), con explicación. *Carbon, MacroFactor*
+2. ★ **Gasto estimado** (fase 7) — con lo comido y el peso, estima el gasto. Resumen opcional en
+   Sencillo. *MacroFactor*
+3. ★ **Revisión semanal** (fase 7) — propone ajustar metas con explicación; se acepta, se pausa o se
+   deshace. Nunca cambia sola una meta del coach o una manual. *Carbon, MacroFactor*
 5. **Medidas y fotos de progreso** (fase 6) — cintura, cadera, brazo; fotos privadas en el teléfono.
    *Cronometer, Lose It!*
 10. **Semana flexible** (fase 7) — comer más un día y compensar otros. *Carbon*
@@ -126,9 +135,10 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 19. **Proteína por comida** (fase 7). *MyFitnessPal*
 20. **Retos en grupo** (fase 10) — amigos o clientes compiten por rachas. *Lose It!*
 31. **Micronutrientes** (fase 7) — fibra, sodio, azúcar añadida, vitaminas. *Cronometer*
-32. **Acompañamiento GLP-1** (fase 10) — Ozempic o Mounjaro: dosis, recordatorio, proteína mínima,
-    efectos. *MyFitnessPal (2026)*
-33. **Glucosa y diabetes** (fase 10) — glucosa junto a los carbohidratos de cada comida. *MyNetDiary*
+32. **Acompañamiento GLP-1** (pendiente clínico) — Ozempic o Mounjaro: registro y recordatorio, sin
+    ajustar dosis. *MyFitnessPal (2026)*
+33. **Glucosa y diabetes** (pendiente clínico) — registro de glucosa junto a los carbohidratos, sin
+    recomendar tratamiento. *MyNetDiary*
 34. **Describir la comida a la IA** (fase 10) — gasta créditos. *MacroFactor, Fitia*
 35. **Asistente del coach con IA** (fase 10) — «¿qué ceno si me quedan 400 calorías?».
     *MyFitnessPal (AI Coach 2026)*
@@ -142,13 +152,16 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 
 | Fase | Contenido | Necesita |
 |---|---|---|
-| 6 | Interruptor de modo; mejoras 1, 2, 3, 4, 5, 6, 13, 14 y 38; bocetos del diseño nuevo | Nada externo |
-| 7 | Diseño nuevo aplicado; mejoras 10, 11, 18, 19, 21–29 y 31 | Consejos del coach |
-| 8 | Retos y guías para vender; mejoras 7, 8, 9 y 30 | Menús del coach, precios, productos en las tiendas |
-| 9 | Central del coach y respaldo en la nube; mejoras 12, 37 y 40 | Cloudflare, texto de privacidad |
-| 10 | Conexiones e IA; mejoras 15–17, 20 y 32–36, 39 | Compilación nativa nueva |
+| 0 | Estabilización: inventario real, créditos y compras, respaldos y migraciones, fórmula y flujos de privacidad (`docs/RESOLUCION_AUDITORIA.md`) | Pruebas en sandbox de tiendas cuando haya cuentas |
+| 6 | Interruptor de modo; mejoras 1, 5, 6, 13, 14, 29 y 38; porciones caseras; registrar si cada día está completo (sin ajustes automáticos todavía); bocetos del diseño nuevo | Nada externo |
+| 7 | Diseño nuevo; mejoras 2, 3 y 4 (tras validar con datos); 10, 11, 18, 19, 21–28 y 31 | Consejos del coach; criterios de nota y semáforo |
+| 8 | Retos y guías para vender; mejoras 7, 8, 9 y 30 | Menús del coach revisados por un profesional, precios, productos en las tiendas |
+| 9 | Central del coach, respaldo en la nube, informe PDF y familia; mejoras 12, 37 y 40 | Cloudflare, diseño de seguridad y privacidad antes del panel |
+| 10 | Conexiones e IA; mejoras 15–17, 20, 34–36 y 39 | Compilación nativa nueva |
+| Pendiente clínico | Mejoras 32 y 33 | Definir alcance con un profesional y por país |
 
-Las fases 6 y 7 funcionan en el teléfono, sin servidor ni cuentas nuevas.
+Las fases 6 y 7 funcionan en el teléfono, sin servidor ni cuentas nuevas. Una fase propuesta no
+autoriza a programar todo lo que contiene: cada fase se confirma con el dueño.
 
 ## F. Decisiones ya tomadas por el dueño (no hace falta reabrirlas, pero sí señalar riesgos)
 

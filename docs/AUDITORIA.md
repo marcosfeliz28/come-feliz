@@ -339,7 +339,7 @@ el 20 y el 26 %.
 | Qué | Antes | Ahora |
 |---|---|---|
 | Reparto por defecto | Proteína 1,6–1,8 g/kg, grasa 27 %, carbohidratos el resto | **«Alta en proteína»:** proteína al 50 % de las calorías, carbohidratos al 23 % y grasa el resto (cerca del 27 %). Se elige en la bienvenida y en Perfil |
-| Tope de seguridad | Proteína como máximo el 35 % | Alta en proteína: máximo 3 g por kilo de peso. Si el 50 % lo supera (metas muy altas en calorías), lo que sobra va a grasa |
+| Tope de seguridad | Proteína como máximo el 35 % | Alta en proteína: máximo 3 g por kilo de peso. Si el 50 % lo supera (metas muy altas en calorías), las calorías liberadas van primero a carbohidratos hasta el 26 % y el resto a grasa. La bienvenida muestra el porcentaje real de cada macro y explica el tope (punto R03 de la resolución de la auditoría) |
 | «Equilibrado» (opción) | — | Proteína 1,6 g/kg (tope de las Guías de EE. UU. 2025–2030), máximo el 35 %; grasa 27 %; carbohidratos el resto |
 | Actividad | «Ejercicio 3–5 días por semana» | Textos más concretos («Entreno de verdad (30–60 min) 3–5 días») y el aviso de elegir el nivel más bajo si se duda |
 | Aviso | — | Con «Alta en proteína», la app dice que es más proteína de lo que recomiendan las guías oficiales, y que quien tenga enfermedad de los riñones, esté embarazada o tome medicamentos para la diabetes o la presión hable antes con su médico |

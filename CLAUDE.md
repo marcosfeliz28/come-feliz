@@ -20,7 +20,8 @@ Estas decisiones prevalecen sobre las propuestas del documento maestro que sigue
    seguir.
 6. **Fórmula de metas (1 de octubre de 2026):** por defecto «Alta en proteína»: proteína entre el 45
    y el 55 % de las calorías (meta: 50 %), carbohidratos entre el 20 y el 26 % (meta: 23 %) y grasa el
-   resto. Tope de seguridad: 3 g de proteína por kilo de peso. Lleva un aviso porque supera las guías
+   resto. Tope de seguridad: 3 g de proteína por kilo de peso; si actúa, las calorías liberadas van a
+   carbohidratos hasta el 26 % y el resto a grasa, y la app muestra el reparto real. Lleva un aviso porque supera las guías
    oficiales (riñones, embarazo, medicamentos). «Equilibrado» (proteína 1,6 g/kg, grasa 27 %) queda
    como opción. Calorías: Mifflin-St Jeor × actividad, sin cambios.
 

@@ -11,7 +11,7 @@ import { setWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
-import { calculateGoals } from '../lib/nutrition';
+import { calculateGoals, macroPercents, proteinCeilingApplies } from '../lib/nutrition';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
@@ -29,6 +29,7 @@ export default function OnboardingScreen() {
 
   const profile = form.toProfile();
   const goals = profile && !form.goalsProblem ? calculateGoals(profile) : null;
+  const percents = goals ? macroPercents(goals) : null;
 
   const next = () => {
     if (step === 1 && !form.aboutValid) {
@@ -103,12 +104,13 @@ export default function OnboardingScreen() {
               <Text style={{ color: c.primary, fontSize: 48, fontWeight: '800' }}>{f(goals.kcal)}</Text>
               <Text style={{ color: c.textMuted, fontSize: font.body }}>{t('onboarding.perDay')}</Text>
               <View style={{ flexDirection: 'row', gap: spacing.lg, marginTop: spacing.md }}>
-                <Goal label={t('macros.protein')} value={`${f(goals.protein)} g`} color={c.protein} />
-                <Goal label={t('macros.carbs')} value={`${f(goals.carbs)} g`} color={c.carbs} />
-                <Goal label={t('macros.fat')} value={`${f(goals.fat)} g`} color={c.fat} />
+                <Goal label={t('macros.protein')} value={`${f(goals.protein)} g`} share={percents?.protein} color={c.protein} />
+                <Goal label={t('macros.carbs')} value={`${f(goals.carbs)} g`} share={percents?.carbs} color={c.carbs} />
+                <Goal label={t('macros.fat')} value={`${f(goals.fat)} g`} share={percents?.fat} color={c.fat} />
                 <Goal label={t('macros.water')} value={`${formatNumber(goals.waterMl / 1000, locale, 1)} L`} color={c.water} />
               </View>
             </Card>
+            {profile && percents && proteinCeilingApplies(profile) && <Small>{t('onboarding.proteinCeiling', percents)}</Small>}
             <Body muted>{t('onboarding.resultBody')}</Body>
             <Title style={{ fontSize: font.large }}>{t('profile.macroTitle')}</Title>
             <MacroStyleFields form={form} />
@@ -129,12 +131,13 @@ export default function OnboardingScreen() {
   );
 }
 
-function Goal({ label, value, color }: { label: string; value: string; color: string }) {
+function Goal({ label, value, color, share }: { label: string; value: string; color: string; share?: number }) {
   const c = useColors();
   return (
     <View style={{ alignItems: 'center', gap: 4 }}>
       <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
       <Text style={{ color: c.text, fontWeight: '700' }}>{value}</Text>
+      {share !== undefined && <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{`${share} %`}</Text>}
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
     </View>
   );

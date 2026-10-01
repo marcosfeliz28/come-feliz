@@ -1,7 +1,7 @@
 /// <reference types="jest" />
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import { addDays, daysBetween, fromDateKey, isValidDateKey, lastNDays, toDateKey } from '../dates';
-import { bmr, calculateGoals, macroEnergyShare, nutrientsForGrams, per100gFromTotals, sumTotals, targetCalories } from '../nutrition';
+import { bmr, calculateGoals, macroEnergyShare, macroPercents, nutrientsForGrams, per100gFromTotals, proteinCeilingApplies, sumTotals, targetCalories } from '../nutrition';
 import { mapOffNutrients, mapOffProduct } from '../openfoodfacts';
 import { matchScore, normalizeText, searchLocalFoods } from '../search';
 import { buildSummary, whatsappUrl, type SummaryLabels } from '../summary';
@@ -88,10 +88,40 @@ describe('nutrition', () => {
     // 95 kg, sedentary, losing 0.5 kg a week: 1,690 kcal → 211 g protein, 97 g carbohydrates, 51 g fat.
     expect(calculateGoals(cases[0], NOW)).toMatchObject({ kcal: 1690, protein: 211, carbs: 97, fat: 51 });
   });
-  it('never more than 3 g of protein per kg of body weight (the rest goes to fat)', () => {
-    const g = calculateGoals({ ...profile, goal: 'maintain', weeklyRateKg: 0, activity: 'active' }, NOW);
+  it('never more than 3 g of protein per kg: the freed calories go to carbohydrates up to 26 %, then fat', () => {
+    const active: Profile = { ...profile, goal: 'maintain', weeklyRateKg: 0, activity: 'active' };
+    const g = calculateGoals(active, NOW);
     expect(g.protein).toBe(240); // 50 % would be 297 g for 80 kg
-    expect(macroEnergyShare(g).carbs).toBeGreaterThanOrEqual(0.2);
+    expect(proteinCeilingApplies(active, NOW)).toBe(true);
+    const share = macroEnergyShare(g);
+    expect(share.carbs).toBeGreaterThanOrEqual(0.2);
+    expect(share.carbs).toBeLessThanOrEqual(0.261);
+    // The resolution's example: 60 kg and 2,400 kcal → 180 g protein (30 %), not 50 %.
+    const light: Profile = { ...profile, weightKg: 60, heightCm: 175, birthYear: 1996, goal: 'maintain', weeklyRateKg: 0, activity: 'moderate' };
+    const l = calculateGoals(light, NOW);
+    expect(l).toMatchObject({ kcal: 2400, protein: 180, carbs: 156, fat: 117 });
+    expect(macroPercents(l).carbs).toBe(26);
+    expect(macroPercents(l).fat).toBeLessThan(47); // was 47 % when everything went to fat
+    expect(proteinCeilingApplies({ ...profile, weightKg: 95, activity: 'sedentary' }, NOW)).toBe(false);
+  });
+  it('every valid profile gives finite, non-negative goals whose split adds up to the calories', () => {
+    const sexes = ['male', 'female'] as const;
+    const activities = ['sedentary', 'light', 'moderate', 'active', 'very_active'] as const;
+    const goals = [['lose', 0.75], ['maintain', 0], ['gain', 0.5]] as const;
+    for (const sex of sexes)
+      for (const activity of activities)
+        for (const [goal, rate] of goals)
+          for (const weightKg of [30, 45, 70, 110, 180, 300])
+            for (const heightCm of [100, 150, 175, 250])
+              for (const birthYear of [1926, 1980, 2008])
+                for (const macroStyle of ['high_protein', 'balanced'] as const) {
+                  const g = calculateGoals({ ...profile, sex, activity, goal, weeklyRateKg: rate, weightKg, heightCm, birthYear, macroStyle }, NOW);
+                  for (const v of [g.kcal, g.protein, g.carbs, g.fat]) {
+                    expect(Number.isFinite(v)).toBe(true);
+                    expect(v).toBeGreaterThanOrEqual(0);
+                  }
+                  expect(Math.abs(g.protein * 4 + g.carbs * 4 + g.fat * 9 - g.kcal)).toBeLessThanOrEqual(10);
+                }
   });
   it('balanced: protein 1.6 g/kg, fat at 27 % and carbohydrates for the rest', () => {
     const g = calculateGoals({ ...profile, macroStyle: 'balanced' }, NOW);
