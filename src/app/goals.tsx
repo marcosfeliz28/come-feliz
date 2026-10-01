@@ -68,26 +68,29 @@ export default function GoalsScreen() {
     setForm(toForm(g));
   };
 
-  const err = (bad: boolean) => (bad ? t('common.invalidNumber') : null);
+  // The range of each goal (GOAL_LIMITS): what the app can store and restore, not health advice.
+  const err = (bad: boolean, range: { min: number; max: number }) =>
+    bad ? t('settings.goalRange', { min: formatNumber(range.min, locale), max: formatNumber(range.max, locale) }) : null;
 
   return (
     <Screen>
       <Card style={{ gap: spacing.md }}>
-        <Field label={t('macros.calories')} value={form.kcal} onChangeText={set('kcal')} keyboardType="number-pad" suffix="kcal" error={err(errors.kcal)} />
+        <Field label={t('macros.calories')} value={form.kcal} onChangeText={set('kcal')} keyboardType="number-pad" suffix="kcal" error={err(errors.kcal, L.kcal)} />
         <View style={{ flexDirection: 'row', gap: spacing.md }}>
-          <Field label={t('macros.protein')} value={form.protein} onChangeText={set('protein')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.protein)} />
-          <Field label={t('macros.carbs')} value={form.carbs} onChangeText={set('carbs')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.carbs)} />
-          <Field label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.fat)} />
+          <Field label={t('macros.protein')} value={form.protein} onChangeText={set('protein')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.protein, L.protein)} />
+          <Field label={t('macros.carbs')} value={form.carbs} onChangeText={set('carbs')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.carbs, L.carbs)} />
+          <Field label={t('macros.fat')} value={form.fat} onChangeText={set('fat')} keyboardType="number-pad" suffix="g" containerStyle={{ flex: 1 }} error={err(errors.fat, L.fat)} />
         </View>
         <Small>{`${t('macros.protein')} + ${t('macros.carbs')} + ${t('macros.fat')} = ${formatNumber(macroKcal, locale)} kcal`}</Small>
         {macroKcal > 0 && (
           <Small>{t('settings.goalsSplit', macroPercents({ kcal: macroKcal, protein: n('protein') || 0, carbs: n('carbs') || 0, fat: n('fat') || 0 }))}</Small>
         )}
-        <Field label={t('macros.water')} value={form.water} onChangeText={set('water')} keyboardType="decimal-pad" suffix="L" error={err(errors.water)} />
+        <Field label={t('macros.water')} value={form.water} onChangeText={set('water')} keyboardType="decimal-pad" suffix="L" error={err(errors.water, { min: L.waterMl.min / 1000, max: L.waterMl.max / 1000 })} />
       </Card>
       <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={!valid} />
       {profile && <Button title={t('settings.recalc')} variant="secondary" icon="calculator-outline" onPress={recalc} />}
       <Small>{t('settings.goalsHint')}</Small>
+      <Small>{t('settings.goalLimitsNote')}</Small>
     </Screen>
   );
 }

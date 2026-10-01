@@ -62,8 +62,29 @@ export const HIGH_PROTEIN_SPLIT = {
  * range (26 %), and the rest to fat; the app then shows the resulting split, not the nominal one.
  */
 export const MAX_PROTEIN_G_PER_KG = 3;
-/** And never above 500 g a day (GOAL_LIMITS.protein.max), so very large people can finish onboarding. */
+/**
+ * And never above 500 g a day. This is NOT a clinical limit: it is GOAL_LIMITS.protein.max
+ * (validate.ts), the largest protein goal the app stores, accepts when editing goals and restores from
+ * a backup. The formula stops there so a calculated goal can always be saved and restored. It only
+ * binds when 50 % of the calories is above 500 g (4000 kcal or more) and 3 g/kg is too (167 kg or
+ * more). The app then says it is the app's technical maximum (see `proteinCap`).
+ */
 export const MAX_PROTEIN_G = 500;
+
+/** Which ceiling lowered the high-protein goal: 3 g/kg, the app's 500 g maximum, or none. */
+export type ProteinCap = 'per_kg' | 'app_max' | null;
+
+/**
+ * Protein of the high-protein split for `kcal` and a body weight, and which ceiling (if any) lowered
+ * it below 50 % of the calories. When both apply, the lower one wins (equal: 'app_max').
+ */
+export function highProteinGrams(kcal: number, weightKg: number): { protein: number; wanted: number; cap: ProteinCap } {
+  const wanted = Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
+  const perKg = Math.round(weightKg * MAX_PROTEIN_G_PER_KG);
+  const protein = Math.min(wanted, perKg, MAX_PROTEIN_G);
+  const cap: ProteinCap = protein >= wanted ? null : protein === MAX_PROTEIN_G ? 'app_max' : 'per_kg';
+  return { protein, wanted, cap };
+}
 
 /** 'balanced': protein 1.6 g/kg (top of the Dietary Guidelines 2025–2030 range), at most 35 % of calories. */
 export const BALANCED_PROTEIN_G_PER_KG = 1.6;
@@ -80,8 +101,9 @@ export function calculateGoals(profile: Profile, now?: Date): Goals {
   let carbs: number;
   let fat: number;
   if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) === 'high_protein') {
-    const wanted = Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
-    protein = Math.min(wanted, Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG), MAX_PROTEIN_G);
+    const split = highProteinGrams(kcal, profile.weightKg);
+    const wanted = split.wanted;
+    protein = split.protein;
     const freedShare = ((wanted - protein) * 4) / kcal;
     const carbShare = Math.min(HIGH_PROTEIN_SPLIT.carbs.max, HIGH_PROTEIN_SPLIT.carbs.target + freedShare);
     carbs = Math.round((kcal * carbShare) / 4);
@@ -95,11 +117,15 @@ export function calculateGoals(profile: Profile, now?: Date): Goals {
   return { kcal, protein, carbs, fat, waterMl: Math.min(Math.max(waterMl, 1500), 4500), custom: false };
 }
 
-/** True when the 3 g/kg ceiling lowers protein below 50 % for this profile (the app explains it). */
+/** Which ceiling lowers protein below 50 % for this profile, if any (the app explains each one). */
+export function proteinCap(profile: Profile, now?: Date): ProteinCap {
+  if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) !== 'high_protein') return null;
+  return highProteinGrams(targetCalories(profile, now), profile.weightKg).cap;
+}
+
+/** True when a ceiling (3 g/kg or the app's 500 g maximum) lowers protein below 50 % for this profile. */
 export function proteinCeilingApplies(profile: Profile, now?: Date): boolean {
-  if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) !== 'high_protein') return false;
-  const kcal = targetCalories(profile, now);
-  return Math.min(Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG), MAX_PROTEIN_G) < Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
+  return proteinCap(profile, now) !== null;
 }
 
 /** The split actually shown: whole percentages of the calories coming from each macro. */

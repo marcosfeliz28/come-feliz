@@ -116,7 +116,9 @@ export const LOCAL_FOODS: LocalFood[] = [
   {
     id: 'do-moro-habichuelas-rojas',
     name: { es: 'Moro de habichuelas rojas', en: 'Rice with red beans (moro)' },
-    aliases: ['moro', 'moro rojo', 'arroz con habichuelas', 'arroz con frijoles', 'rice and beans'],
+    // Not «arroz con habichuelas» / «rice and beans»: said for this and for white rice with stewed beans
+    // on the side, so the voice log asks which one (voice.ts, AMBIGUOUS_DISHES).
+    aliases: ['moro', 'moro rojo', 'moro de habichuelas'],
     category: 'dominican',
     per100g: { kcal: 151, protein: 4.3, carbs: 24.5, fat: 4, fiber: 2.8 },
     servings: [sv('1 taza', '1 cup', 175), sv('1 porción de almuerzo', '1 lunch serving', 260)],
@@ -124,7 +126,7 @@ export const LOCAL_FOODS: LocalFood[] = [
   {
     id: 'do-moro-habichuelas-negras',
     name: { es: 'Moro de habichuelas negras', en: 'Rice with black beans (moro)' },
-    aliases: ['moro', 'moros y cristianos', 'congri', 'arroz con frijoles negros', 'rice and black beans'],
+    aliases: ['moro', 'moros y cristianos', 'congri', 'moro de habichuelas negras'],
     category: 'dominican',
     per100g: { kcal: 151, protein: 4.5, carbs: 24.3, fat: 4, fiber: 3 },
     source: 'usda:168064',

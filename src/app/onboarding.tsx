@@ -11,7 +11,7 @@ import { setWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
-import { calculateGoals, macroPercents, proteinCeilingApplies } from '../lib/nutrition';
+import { calculateGoals, MAX_PROTEIN_G, macroPercents, proteinCap } from '../lib/nutrition';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
@@ -110,7 +110,10 @@ export default function OnboardingScreen() {
                 <Goal label={t('macros.water')} value={`${formatNumber(goals.waterMl / 1000, locale, 1)} L`} color={c.water} />
               </View>
             </Card>
-            {profile && percents && proteinCeilingApplies(profile) && <Small>{t('onboarding.proteinCeiling', percents)}</Small>}
+            {profile && percents && proteinCap(profile) === 'per_kg' && <Small>{t('onboarding.proteinCeiling', percents)}</Small>}
+            {profile && percents && proteinCap(profile) === 'app_max' && (
+              <Small>{t('onboarding.proteinAppMax', { ...percents, grams: MAX_PROTEIN_G })}</Small>
+            )}
             <Body muted>{t('onboarding.resultBody')}</Body>
             <Title style={{ fontSize: font.large }}>{t('profile.macroTitle')}</Title>
             <MacroStyleFields form={form} />

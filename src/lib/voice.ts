@@ -32,11 +32,23 @@ export type VoiceItem = {
   confidence: VoiceConfidence;
   /** Companions taken as part of the dish (e.g. the chicharrón of a mofongo), as said. */
   inside: string[];
+  /**
+   * The words name more than one preparation (AMBIGUOUS_DISHES): `food` is null and the user must pick
+   * one of these before anything is logged.
+   */
+  choices?: VoiceChoice[];
+};
+
+/** One preparation of an ambiguous dish, as the items it would log. */
+export type VoiceChoice = {
+  /** 'together': cooked together (moro); 'separate': white rice with the stewed beans on the side. */
+  kind: 'together' | 'separate';
+  items: VoiceItem[];
 };
 
 export type VoiceResult = { items: VoiceItem[]; meal: MealType | null };
 
-type Entry = { item: FoodItem; texts: string[]; id: string };
+type Entry = { item: FoodItem; texts: string[]; id: string; mine?: boolean };
 
 export type VoiceCatalog = {
   entries: Entry[];
@@ -129,6 +141,35 @@ const COMBOS = new Map<string, string[]>([
   ['los tres golpes', TRES_GOLPES],
 ]);
 
+/**
+ * Phrases said for two different preparations. In the Dominican Republic «arroz con habichuelas» is
+ * white rice with stewed beans on the side (often with meat: «la bandera»), and some people say it for
+ * moro, rice cooked together with the beans. The app never picks one silently: the user chooses. The
+ * user's own food or recipe with exactly that name wins (it is theirs).
+ */
+const AMBIGUOUS_DISHES: { phrases: string[]; together: string; separate: [string, string] }[] = [
+  {
+    phrases: [
+      'arroz con habichuelas',
+      'arroz con habichuelas rojas',
+      'arroz con frijoles',
+      'arroz con frijoles rojos',
+      'arroz con porotos',
+      'rice and beans',
+      'rice with beans',
+      'rice and red beans',
+      'rice with red beans',
+    ],
+    together: 'do-moro-habichuelas-rojas',
+    separate: ['do-arroz-blanco', 'do-habichuelas-rojas'],
+  },
+  {
+    phrases: ['arroz con habichuelas negras', 'arroz con frijoles negros', 'rice and black beans', 'rice with black beans'],
+    together: 'do-moro-habichuelas-negras',
+    separate: ['do-arroz-blanco', 'do-habichuelas-negras'],
+  },
+];
+
 /* ---------- helpers ---------- */
 
 
@@ -158,7 +199,7 @@ export function buildVoiceCatalog(localFoods: LocalFood[], mine: FoodItem[], loc
   const other: Locale = locale === 'es' ? 'en' : 'es';
   const entries: Entry[] = [
     // The user's own foods and recipes first: on equal scores they win.
-    ...mine.map((item) => ({ item, id: item.key, texts: [normalizeText(item.name)] })),
+    ...mine.map((item) => ({ item, id: item.key, texts: [normalizeText(item.name)], mine: true })),
     ...localFoods.map((food) => ({
       item: localFoodToItem(food, locale),
       id: food.id,
@@ -173,6 +214,11 @@ export function buildVoiceCatalog(localFoods: LocalFood[], mine: FoodItem[], loc
     }
   }
   for (const combo of COMBOS.keys()) phrases.set(combo, combo.split(' '));
+  // "rice and beans": the "and" must not split it.
+  for (const text of AMBIGUOUS_DISHES.flatMap((d) => d.phrases)) {
+    const words = text.split(' ');
+    if (words.some((w) => SPECIAL.has(w))) phrases.set(text, words);
+  }
   const words = new Set<string>();
   for (const entry of entries) {
     for (const word of entry.texts.flatMap((text) => text.split(' '))) {
@@ -499,6 +545,41 @@ function makeItem(phrase: string, ranked: Scored[], amount: Amount, confidence?:
 }
 
 
+/** A sure item for a known food (used for the options of an ambiguous dish). */
+function sureItem(catalog: VoiceCatalog, id: string, phrase: string, amount: Amount): VoiceItem | null {
+  const entry = entryById(catalog, id);
+  return entry ? makeItem(phrase, [{ entry, score: 100, exact: true, prefix: false }], amount, 'high') : null;
+}
+
+/**
+ * The item for an ambiguous dish: no food, and both preparations to pick from. The amount said goes
+ * to the moro, or to the rice when separate (the beans get their usual ladle, marked as assumed).
+ */
+function ambiguousChoice(catalog: VoiceCatalog, phrase: string, raw: string, amount: Amount): VoiceItem | null {
+  const query = singularPhrase(phrase);
+  const dish = AMBIGUOUS_DISHES.find((d) => d.phrases.some((p) => p === phrase || singularPhrase(p) === query));
+  if (!dish) return null;
+  const together = sureItem(catalog, dish.together, raw, amount);
+  const rice = sureItem(catalog, dish.separate[0], raw, amount);
+  const beans = sureItem(catalog, dish.separate[1], raw, defaultAmount());
+  if (!together || !rice || !beans) return null;
+  return {
+    phrase: raw,
+    food: null,
+    alternatives: [],
+    quantity: amount.quantity,
+    grams: 0,
+    portionLabel: '',
+    assumedPortion: true,
+    confidence: 'low',
+    inside: [],
+    choices: [
+      { kind: 'together', items: [together] },
+      { kind: 'separate', items: [rice, beans] },
+    ],
+  };
+}
+
 /** Items for the food words of one part of the sentence. */
 function interpretPart(catalog: VoiceCatalog, amount: Amount): VoiceItem[] {
   const food = amount.food;
@@ -513,8 +594,14 @@ function interpretPart(catalog: VoiceCatalog, amount: Amount): VoiceItem[] {
     });
   }
 
-  // 1. The whole phrase: "arroz con pollo", "jugo de chinola".
+  // 0. A phrase said for two preparations: the user picks (unless it is exactly one of their own foods).
   const whole = rank(catalog, phrase);
+  if (!(whole[0]?.exact && whole[0].entry.mine)) {
+    const ambiguous = ambiguousChoice(catalog, phrase, rawText(food), amount);
+    if (ambiguous) return [ambiguous];
+  }
+
+  // 1. The whole phrase: "arroz con pollo", "jugo de chinola".
   if (whole.length > 0 && (whole[0].exact || !food.some((t) => WITH.has(t.norm)))) {
     return [makeItem(rawText(food), whole, amount)];
   }

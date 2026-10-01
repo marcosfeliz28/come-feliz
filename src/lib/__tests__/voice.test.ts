@@ -53,9 +53,66 @@ describe('voice logging (Sabor Latino): what was said → foods and portions', (
   });
 
   it('a size changes the grams and marks the portion as assumed', () => {
-    const [item] = interpretMeal('un plato grande de arroz con habichuelas', es).items;
+    const [item] = interpretMeal('un plato grande de moro de habichuelas', es).items;
     expect(item).toMatchObject({ food: { key: 'local:do-moro-habichuelas-rojas' }, assumedPortion: true });
     expect(item.portionLabel).toContain('(grande)');
+  });
+
+  describe('«arroz con habichuelas»: moro or white rice with stewed beans — the user picks (point 10)', () => {
+    const keysOf = (choice: { items: { food: FoodItem | null }[] }) => choice.items.map((i) => i.food?.key);
+
+    it('is never assigned silently: no food, low confidence, and the two preparations to pick from', () => {
+      for (const said of ['arroz con habichuelas', 'Arroz con habichuelas rojas', 'arroz con frijoles', 'un arrocito con habichuelitas']) {
+        const [item, ...rest] = interpretMeal(said, es).items;
+        expect(rest).toEqual([]);
+        expect(item).toMatchObject({ food: null, confidence: 'low', grams: 0 });
+        expect(item.choices!.map((c) => c.kind)).toEqual(['together', 'separate']);
+        expect(keysOf(item.choices![0])).toEqual(['local:do-moro-habichuelas-rojas']);
+        expect(keysOf(item.choices![1])).toEqual(['local:do-arroz-blanco', 'local:do-habichuelas-rojas']);
+      }
+    });
+
+    it('black beans and English work the same; «rice and beans» is not split at «and»', () => {
+      const [black] = interpretMeal('arroz con habichuelas negras', es).items;
+      expect(keysOf(black.choices![0])).toEqual(['local:do-moro-habichuelas-negras']);
+      expect(keysOf(black.choices![1])).toEqual(['local:do-arroz-blanco', 'local:do-habichuelas-negras']);
+      const items = interpretMeal('I had rice and beans', en).items;
+      expect(items).toHaveLength(1);
+      expect(items[0].choices).toHaveLength(2);
+    });
+
+    it('the amount said goes to the moro, or to the rice; the beans get their usual ladle, marked as assumed', () => {
+      const [item] = interpretMeal('un plato grande de arroz con habichuelas', es).items;
+      const [moro] = item.choices![0].items;
+      const [rice, beans] = item.choices![1].items;
+      // «plato» is the food's own lunch serving (moro 260 g, rice 240 g), × 1.5 for «grande».
+      expect(moro).toMatchObject({ grams: 390, assumedPortion: true });
+      expect(moro.portionLabel).toContain('(grande)');
+      expect(rice).toMatchObject({ grams: 360, assumedPortion: true });
+      expect(beans).toMatchObject({ grams: 130, assumedPortion: true, portionLabel: '1 cucharón' });
+    });
+
+    it('said explicitly, there is nothing to ask: «moro», «moro de habichuelas», «arroz y habichuelas»', () => {
+      expect(read('moro de habichuelas')[0][0]).toBe('local:do-moro-habichuelas-rojas');
+      expect(interpretMeal('moro', es).items[0].choices).toBeUndefined();
+      expect(read('arroz y habichuelas').map((r) => r[0])).toEqual(['local:do-arroz-blanco', 'local:do-habichuelas-rojas']);
+      // «Arroz con guandules» is moro de guandules everywhere: no question.
+      expect(read('arroz con guandules')[0][0]).toBe('local:do-moro-guandules');
+    });
+
+    it('the user\'s own food with exactly that name wins', () => {
+      const own: FoodItem = {
+        key: 'custom:7',
+        name: 'Arroz con habichuelas',
+        source: 'custom',
+        per100g: { kcal: 140, protein: 4, carbs: 25, fat: 3 },
+        servings: [{ label: '1 plato', grams: 350 }],
+      };
+      const mine = buildVoiceCatalog(LOCAL_FOODS, [own], 'es');
+      const [item] = interpretMeal('arroz con habichuelas', mine).items;
+      expect(item.food?.key).toBe('custom:7');
+      expect(item.choices).toBeUndefined();
+    });
   });
 
   it('unknown foods stay unknown (to search by hand); guesses are marked low', () => {

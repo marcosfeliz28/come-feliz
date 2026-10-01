@@ -18,7 +18,7 @@ import { nutrientsForGrams } from '../lib/nutrition';
 import { searchItems, searchLocalFoods } from '../lib/search';
 import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
-import { buildVoiceCatalog, interpretMeal, type VoiceConfidence, type VoiceItem } from '../lib/voice';
+import { buildVoiceCatalog, interpretMeal, type VoiceChoice, type VoiceConfidence, type VoiceItem } from '../lib/voice';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -38,6 +38,8 @@ type Row = {
   selected: boolean;
   /** Inline search open, with its text. */
   search: string | null;
+  /** Preparations to pick from (ambiguous dish): nothing is logged until the user picks one. */
+  choices: VoiceChoice[] | null;
 };
 
 function typedGrams(row: Row): number | null {
@@ -88,6 +90,7 @@ export default function VoiceScreen() {
     inside: [...item.inside],
     selected: item.food !== null,
     search: null,
+    choices: item.choices ?? null,
   });
 
   const understand = () => {
@@ -112,6 +115,16 @@ export default function VoiceScreen() {
       confidence: 'high',
       selected: true,
       search: null,
+    });
+  };
+
+  /** The preparation the user picked for an ambiguous dish: its items replace the question. */
+  const pick = (row: Row, choice: VoiceChoice) => {
+    const picked = choice.items.map(toRow);
+    setRows((rs) => {
+      if (!rs) return rs;
+      const at = rs.findIndex((r) => r.id === row.id);
+      return [...rs.slice(0, at), ...picked, ...rs.slice(at + 1)];
     });
   };
 
@@ -196,6 +209,7 @@ export default function VoiceScreen() {
               mine={mine}
               onUpdate={(patch) => update(row.id, patch)}
               onChoose={(food) => choose(row, food)}
+              onPick={(choice) => pick(row, choice)}
               onAddSeparately={(phrase) => addSeparately(row, phrase)}
             />
           ))}
@@ -227,12 +241,14 @@ function VoiceCard({
   mine,
   onUpdate,
   onChoose,
+  onPick,
   onAddSeparately,
 }: {
   row: Row;
   mine: FoodItem[];
   onUpdate: (patch: Partial<Row>) => void;
   onChoose: (food: FoodItem) => void;
+  onPick: (choice: VoiceChoice) => void;
   onAddSeparately: (phrase: string) => void;
 }) {
   const { t } = useTranslation();
@@ -267,6 +283,33 @@ function VoiceCard({
     const extra = generic?.query === query ? withoutShownNames(generic.items, local) : [];
     return [...searchItems(mine, query).slice(0, 3), ...local, ...extra].slice(0, 8);
   }, [query, mine, locale, generic]);
+
+  if (row.choices) {
+    // «Arroz con habichuelas»: moro, or white rice with stewed beans? The user says which.
+    return (
+      <Card style={{ gap: spacing.sm }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+          <Ionicons name="help-circle-outline" size={24} color={c.warning} />
+          <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
+            {t('voice.choiceTitle', { phrase: row.phrase })}
+          </Text>
+        </View>
+        {row.choices.map((choice) => (
+          <Button
+            key={choice.kind}
+            variant="secondary"
+            small
+            title={
+              choice.kind === 'together'
+                ? t('voice.choiceTogether', { food: choice.items[0]?.food?.name ?? '' })
+                : t('voice.choiceSeparate', { foods: choice.items.map((i) => i.food?.name ?? '').join(' + ') })
+            }
+            onPress={() => onPick(choice)}
+          />
+        ))}
+      </Card>
+    );
+  }
 
   return (
     <Card style={{ gap: spacing.sm, opacity: food && !row.selected ? 0.55 : 1 }}>

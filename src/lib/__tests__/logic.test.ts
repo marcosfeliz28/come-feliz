@@ -1,13 +1,26 @@
 /// <reference types="jest" />
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import { addDays, daysBetween, fromDateKey, isValidDateKey, lastNDays, toDateKey } from '../dates';
-import { bmr, calculateGoals, macroEnergyShare, macroPercents, nutrientsForGrams, per100gFromTotals, proteinCeilingApplies, sumTotals, targetCalories } from '../nutrition';
+import {
+  bmr,
+  calculateGoals,
+  highProteinGrams,
+  MAX_PROTEIN_G,
+  macroEnergyShare,
+  macroPercents,
+  nutrientsForGrams,
+  per100gFromTotals,
+  proteinCap,
+  proteinCeilingApplies,
+  sumTotals,
+  targetCalories,
+} from '../nutrition';
 import { mapOffNutrients, mapOffProduct } from '../openfoodfacts';
 import { matchScore, normalizeText, searchLocalFoods } from '../search';
 import { buildSummary, whatsappUrl, type SummaryLabels } from '../summary';
 import { canUseAiPhotos, coachTimeActive, coachUntilFrom, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../tiers';
 import type { Profile } from '../types';
-import { goalOutOfRange } from '../validate';
+import { calculatedGoalsProblem, GOAL_LIMITS, goalOutOfRange, sanitizeGoals } from '../validate';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../units';
 
 const NOW = new Date(2026, 8, 30, 12, 0, 0);
@@ -105,6 +118,48 @@ describe('nutrition', () => {
     expect(macroPercents(l).fat).toBeLessThan(47); // was 47 % when everything went to fat
     expect(proteinCeilingApplies({ ...profile, weightKg: 95, activity: 'sedentary' }, NOW)).toBe(false);
   });
+  describe('D05: the 500 g protein maximum is the app\'s storage limit, not a clinical one', () => {
+    it('comes from GOAL_LIMITS (storage, editing and backups), and the formula stops at the same value', () => {
+      expect(MAX_PROTEIN_G).toBe(GOAL_LIMITS.protein.max);
+    });
+
+    it('just below, at and just above the limit (3,992 / 4,000 / 4,008 kcal, 200 kg)', () => {
+      // 50 % of the calories in protein: 499, 500 and 501 g wanted; 3 g/kg allows 600 g.
+      expect(highProteinGrams(3992, 200)).toEqual({ protein: 499, wanted: 499, cap: null });
+      expect(highProteinGrams(4000, 200)).toEqual({ protein: 500, wanted: 500, cap: null });
+      expect(highProteinGrams(4008, 200)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' });
+    });
+
+    it('3 g/kg binds first for lighter people; when both land on 500 g, the app maximum is the one named', () => {
+      expect(highProteinGrams(4008, 160)).toEqual({ protein: 480, wanted: 501, cap: 'per_kg' });
+      expect(highProteinGrams(4008, 166.7)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' }); // 3 g/kg = 500.1 → 500
+      expect(highProteinGrams(4008, 167)).toEqual({ protein: 500, wanted: 501, cap: 'app_max' }); // 3 g/kg = 501
+    });
+
+    it('stored, edited and restored goals: 499 and 500 g are accepted, 501 g is refused', () => {
+      const goals = { kcal: 4000, protein: 500, carbs: 260, fat: 120, waterMl: 4500, custom: true };
+      expect(goalOutOfRange({ ...goals, protein: 499 })).toBeNull();
+      expect(goalOutOfRange(goals)).toBeNull();
+      expect(goalOutOfRange({ ...goals, protein: 501 })).toBe('protein');
+      expect(sanitizeGoals({ ...goals, protein: 501 })).toBeNull();
+      expect(sanitizeGoals(goals)).toMatchObject({ protein: 500 });
+    });
+
+    it('a real profile that reaches it: the goal stays at 500 g, can be saved, and the app names the reason', () => {
+      const big: Profile = { ...profile, sex: 'male', birthYear: 2000, heightCm: 200, weightKg: 200, activity: 'very_active', goal: 'gain', weeklyRateKg: 0.5, macroStyle: 'high_protein' };
+      const g = calculateGoals(big, NOW);
+      expect(g.kcal).toBeGreaterThan(4008);
+      expect(g.protein).toBe(500);
+      expect(proteinCap(big, NOW)).toBe('app_max');
+      expect(proteinCeilingApplies(big, NOW)).toBe(true);
+      expect(calculatedGoalsProblem(big, NOW)).toBeNull();
+      // The freed calories go to carbohydrates (up to 26 %) and fat; the split still adds up.
+      expect(Math.abs(g.protein * 4 + g.carbs * 4 + g.fat * 9 - g.kcal)).toBeLessThanOrEqual(10);
+      // Balanced split: no ceiling message.
+      expect(proteinCap({ ...big, macroStyle: 'balanced' }, NOW)).toBeNull();
+    });
+  });
+
   it('every valid profile gives finite, non-negative goals whose split adds up to the calories', () => {
     const sexes = ['male', 'female'] as const;
     const activities = ['sedentary', 'light', 'moderate', 'active', 'very_active'] as const;

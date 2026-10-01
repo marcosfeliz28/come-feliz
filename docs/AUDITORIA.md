@@ -421,6 +421,34 @@ resúmenes publicados (**A VERIFICAR** la cita textual).
 Quien ya tenía metas calculadas debe tocar Ajustes → Metas → «Recalcular con mi perfil» (las metas
 editadas a mano no se tocan).
 
+### El máximo de 500 g de proteína (D05)
+
+**De dónde sale.** No es un límite clínico ni nutricional. Es `GOAL_LIMITS.protein.max`
+(`src/lib/validate.ts`), el valor más alto de proteína que la app **guarda** como meta, **acepta** al
+editar las metas a mano y **restaura** de una copia de seguridad (los mismos límites en los tres sitios,
+para que toda meta guardada se pueda exportar y volver a restaurar). La fórmula (`MAX_PROTEIN_G` en
+`src/lib/nutrition.ts`) se detiene en ese mismo número para que una meta calculada siempre se pueda
+guardar.
+
+**Cuándo se alcanza.** Solo si el 50 % de las calorías pasa de 500 g (4.000 kcal o más) **y** el tope
+de 3 g/kg también (167 kg o más). Antes actúa siempre el tope de 3 g/kg.
+
+**Qué pasa y qué ve el usuario.**
+
+| Caso | Resultado | Lo que ve |
+|---|---|---|
+| Fórmula, 499 g (3.992 kcal, 200 kg) | 499 g, sin tope | El reparto normal |
+| Fórmula, 500 g (4.000 kcal, 200 kg) | 500 g, sin tope (es justo el 50 %) | El reparto normal |
+| Fórmula, 501 g pedidos (4.008 kcal, 200 kg) | 500 g; lo que sobra va a carbohidratos (hasta el 26 %) y grasa | En la bienvenida: «Tu proteína queda en 500 g al día (…), el máximo que la app puede guardar como meta. Es un límite técnico de la app, no una recomendación de salud…». Distinto del mensaje del tope de 3 g/kg |
+| Metas a mano: 499 o 500 g | Se guardan | — |
+| Metas a mano: 501 g | No se guarda (botón desactivado) | Bajo el campo: «Entre 0 y 500», y al pie: los rangos son límites técnicos de la app, no recomendaciones de salud |
+| Copia de seguridad con 501 g | La copia se rechaza (`kv.goals`) | El aviso de copia no válida |
+
+Pruebas: `src/lib/__tests__/logic.test.ts`, «D05» (499/500/501 en la fórmula y en la validación, quién
+gana cuando los dos topes dan 500, un perfil real de 200 kg). **La revisión nutricional sigue
+pendiente**: si 500 g o la fórmula alta en proteína son adecuados para alguien es una decisión de un
+profesional, no de este límite técnico.
+
 ## Productos de marca en el servidor (preparado, sin desplegar)
 
 Para escanear productos de cualquier país sin depender solo de Open Food Facts en vivo. **No se creó
