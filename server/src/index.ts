@@ -22,7 +22,14 @@ import {
   handleRevokeCode,
   requireAdmin,
 } from "./routes/admin";
-import { handleAccountDelete, handleAccountLink, handleAccountNonce, handleAccountUnlink } from "./routes/account";
+import {
+  handleAccountDelete,
+  handleAccountDevices,
+  handleAccountLink,
+  handleAccountNonce,
+  handleAccountRevoke,
+  handleAccountUnlink,
+} from "./routes/account";
 import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCredits } from "./routes/credits";
@@ -84,6 +91,8 @@ const router = new Router<Env>()
   .post("/v1/account/link", (req, env) => handleAccountLink(req, env))
   .post("/v1/account/unlink", (req, env) => handleAccountUnlink(req, env))
   .post("/v1/account/delete", (req, env) => handleAccountDelete(req, env))
+  .post("/v1/account/devices", (req, env) => handleAccountDevices(req, env))
+  .post("/v1/account/revoke", (req, env) => handleAccountRevoke(req, env))
   .post("/v1/redeem-code", (req, env) => handleRedeemCode(req, env))
   .post("/v1/code-status", (req, env) => handleCodeStatus(req, env))
   .get("/privacy", legalPage("privacy"))

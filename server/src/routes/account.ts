@@ -5,6 +5,8 @@
  *   POST /v1/account/link    { provider, idToken, nonce }     → { appUserId, switched }
  *   POST /v1/account/unlink  {}                               → { appUserId, unlinked }
  *   POST /v1/account/delete  { provider, idToken, nonce, authorizationCode? } → { deleted, appUserId, appleTokenRevoked }
+ *   POST /v1/account/devices {}                               → { devices: [{ deviceId, thisDevice, createdAt, lastSeen }] }
+ *   POST /v1/account/revoke  { deviceId, provider, idToken, nonce } → { revoked, thisDevice, appUserId }
  *
  * All require `Authorization: Bearer <session>`. A device key is registered for an account only with a
  * server-verified identity token of that account, so knowing an app user id gives nothing.
@@ -15,12 +17,16 @@ import { perIpHourlyLimit } from "../env";
 import {
   AccountConflict,
   accountByIdentity,
+  accountOfAppUserId,
   consumeNonce,
   createNonce,
   deleteAccount,
   linkIdentity,
+  listDevices,
   markTokenUsed,
   NONCE_RE,
+  revokeDevice,
+  standaloneAppUserId,
   unlinkDevice,
 } from "../lib/accounts";
 import { appleRevokeConfig, revokeAppleAuthorization } from "../lib/appleRevoke";
@@ -195,7 +201,8 @@ export async function handleAccountUnlink(request: Request, env: Env, deps: Acco
   await readJsonBody(request, MAX_BODY_BYTES, "payload_too_large", true);
   const unlinked = await unlinkDevice(env.DB, keyHash);
   console.log("account_unlink", { unlinked });
-  return json({ appUserId: `cf_${keyHash}`, unlinked });
+  // Its own id, or (if it founded the account, whose id that is) its detached id.
+  return json({ appUserId: await standaloneAppUserId(env.DB, keyHash), unlinked });
 }
 
 /**
@@ -222,5 +229,50 @@ export async function handleAccountDelete(request: Request, env: Env, deps: Acco
     appleTokenRevoked = await revokeAppleAuthorization(revoke, aud, body.authorizationCode, { now, fetchImpl: deps.fetchImpl });
   }
   console.log("account_delete", { provider: body.provider, appleTokenRevoked });
-  return json({ deleted: true, appUserId: `cf_${keyHash}`, appleTokenRevoked });
+  return json({ deleted: true, appUserId: await standaloneAppUserId(env.DB, keyHash), appleTokenRevoked });
+}
+
+/** POST /v1/account/devices — the phones registered in this session's account. */
+export async function handleAccountDevices(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
+  const now = (deps.now ?? Date.now)();
+  const session = await start(request, env, now);
+  const keyHash = deviceOf(session);
+  await readJsonBody(request, MAX_BODY_BYTES, "payload_too_large", true);
+  const account = await accountOfAppUserId(env.DB, session.appUserId);
+  if (!account) throw new HttpError(404, "account_not_found", "Este teléfono no está vinculado con una cuenta.");
+  return json({ devices: await listDevices(env.DB, account.id, keyHash) });
+}
+
+const DEVICE_ID_RE = /^[A-Za-z0-9_-]{16}$/;
+
+/**
+ * POST /v1/account/revoke — removes one phone from the account, including the one that created it.
+ * Like delete, it needs a fresh identity token of the account (a stolen phone can't lock out the
+ * owner). The account, its identities and purchases stay; the removed phone loses access at once
+ * and gets back in only by signing in with an identity of the account.
+ */
+export async function handleAccountRevoke(request: Request, env: Env, deps: AccountDeps = {}): Promise<Response> {
+  const now = (deps.now ?? Date.now)();
+  const session = await start(request, env, now);
+  const keyHash = deviceOf(session);
+  const raw = await readJsonBody(request, MAX_BODY_BYTES);
+  const deviceId = isRecord(raw) ? raw.deviceId : undefined;
+  if (typeof deviceId !== "string" || !DEVICE_ID_RE.test(deviceId)) throw new HttpError(400, "bad_request", "Teléfono no válido.");
+  const body = parseTokenBody(raw);
+  const { subject } = await verifiedIdentity(env, body, session, now, deps);
+  const account = await accountByIdentity(env.DB, body.provider, subject);
+  if (!account) throw new HttpError(404, "account_not_found", "Esa cuenta no está vinculada.");
+  if (account.app_user_id !== session.appUserId) {
+    throw new HttpError(403, "account_mismatch", "Esa cuenta no es la que está vinculada con este teléfono.");
+  }
+  const removed = await revokeDevice(env.DB, account.id, deviceId);
+  if (!removed) throw new HttpError(404, "device_not_found", "Ese teléfono ya no está vinculado con la cuenta.");
+  const thisDevice = removed === keyHash;
+  console.log("account_revoke", { thisDevice });
+  return json({
+    revoked: true,
+    thisDevice,
+    // The id this phone uses now: unchanged unless it removed itself.
+    appUserId: thisDevice ? await standaloneAppUserId(env.DB, keyHash) : session.appUserId,
+  });
 }

@@ -163,3 +163,34 @@ export async function deleteAccountRequest(proof: IdentityProof): Promise<{ appU
   const res = checkAppUserId(await authorized<{ appUserId?: unknown }>('/v1/account/delete', proof, {}, 25_000));
   return { appUserId: res.appUserId };
 }
+
+export type AccountDevice = { deviceId: string; thisDevice: boolean; createdAt: number; lastSeen: number };
+
+const DEVICE_ID_RE = /^[A-Za-z0-9_-]{16}$/;
+
+/** The phones registered in the linked account (most recently used first). */
+export async function listDevicesRequest(): Promise<AccountDevice[]> {
+  const res = await authorized<{ devices?: unknown }>('/v1/account/devices', {}, {}, 15_000);
+  if (!Array.isArray(res?.devices)) throw new ApiError('server', 200);
+  return res.devices.flatMap((d: unknown): AccountDevice[] => {
+    const v = (d ?? {}) as Partial<AccountDevice>;
+    if (typeof v.deviceId !== 'string' || !DEVICE_ID_RE.test(v.deviceId)) return [];
+    return [
+      {
+        deviceId: v.deviceId,
+        thisDevice: v.thisDevice === true,
+        createdAt: typeof v.createdAt === 'number' ? v.createdAt : 0,
+        lastSeen: typeof v.lastSeen === 'number' ? v.lastSeen : 0,
+      },
+    ];
+  });
+}
+
+/**
+ * Removes a phone from the linked account (needs a fresh sign-in). The account and its purchases
+ * stay. Returns the id this phone uses now (its standalone id if it removed itself).
+ */
+export async function revokeDeviceRequest(deviceId: string, proof: IdentityProof): Promise<{ appUserId: string; thisDevice: boolean }> {
+  const res = checkAppUserId(await authorized<{ appUserId?: unknown; thisDevice?: unknown }>('/v1/account/revoke', { deviceId, ...proof }, {}, 20_000));
+  return { appUserId: res.appUserId, thisDevice: res.thisDevice === true };
+}

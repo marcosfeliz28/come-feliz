@@ -6,7 +6,7 @@ import { BACKUP_COLUMNS, BACKUP_TABLES, checkBackupTables, RECIPE_DRAFT_KV_PREFI
 const TABLES = BACKUP_TABLES;
 
 /** Settings that belong to this device/purchase and must not travel in a backup. */
-export const DEVICE_ONLY_KV = new Set(['deviceId', 'coachAccess', 'coachUntil', 'purchasedTier', 'aiConsent', 'lastAutoBackup', 'linkedAccount']);
+export const DEVICE_ONLY_KV = new Set(['deviceId', 'coachAccess', 'coachUntil', 'purchasedTier', 'aiConsent', 'lastAutoBackup', 'linkedAccount', 'standaloneAppUserId']);
 
 /** Unsaved recipe drafts are never exported, and a restore drops them (their recipe ids may not match). */
 const notExported = (key: unknown) => DEVICE_ONLY_KV.has(String(key)) || String(key).startsWith(RECIPE_DRAFT_KV_PREFIX);

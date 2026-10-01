@@ -2,13 +2,24 @@ import Constants, { ExecutionEnvironment } from 'expo-constants';
 import { Platform } from 'react-native';
 
 import { API_URL } from '../config';
-import { accountNonce, ApiError, deleteAccountRequest, type IdentityProof, linkAccountRequest, unlinkAccountRequest } from './api';
+import {
+  type AccountDevice,
+  accountNonce,
+  ApiError,
+  deleteAccountRequest,
+  type IdentityProof,
+  linkAccountRequest,
+  listDevicesRequest,
+  revokeDeviceRequest,
+  unlinkAccountRequest,
+} from './api';
 import {
   type AccountProvider,
   getActiveAppUserId,
   getLinkedAccount,
   type LinkedAccount,
   setLinkedAccount,
+  setStandaloneAppUserId,
 } from './accountState';
 import { refreshCredits } from './credits';
 import { getIdentity } from './identity';
@@ -16,6 +27,7 @@ import { refreshPurchases, syncPurchasesUser } from './purchases';
 import { resetSession } from './session';
 
 export { getLinkedAccount, subscribeLinkedAccount, type AccountProvider, type LinkedAccount } from './accountState';
+export type { AccountDevice } from './api';
 
 /**
  * Optional linking with Sign in with Apple / Google (docs/API.md «Cuenta vinculada»), so purchases,
@@ -24,8 +36,12 @@ export { getLinkedAccount, subscribeLinkedAccount, type AccountProvider, type Li
  *
  *   link:   server nonce → native sign-in (the nonce goes into Apple's token) → POST /v1/account/link
  *           → if the account's id is another one: sessions and RevenueCat switch to it, then refresh.
- *   unlink: POST /v1/account/unlink → back to this device's own id.
- *   delete: nonce → fresh sign-in → POST /v1/account/delete → back to the own id.
+ *   unlink: POST /v1/account/unlink → back to this device's standalone id.
+ *   delete: nonce → fresh sign-in → POST /v1/account/delete → back to the standalone id.
+ *   devices / remove a phone: POST /v1/account/devices; nonce → fresh sign-in → POST /v1/account/revoke.
+ *           The removed phone loses the account at once (its next request is refused) and goes back
+ *           to its standalone id: its own id, or, if it founded the account (whose id is its own id),
+ *           a new id the server gives it. The account, its purchases and the other phones stay.
  *
  * Nonce: Apple gets the server nonce as is (expo-apple-authentication passes it unmodified to
  * ASAuthorizationAppleIDRequest.nonce, and the token's `nonce` claim must equal it; the server also
@@ -110,12 +126,19 @@ export type AccountErrorCode =
   /** Google Play services missing or outdated, or the native module is not available. */
   | 'unavailable'
   | 'busy'
+  /** That phone is no longer in the account (removed meanwhile). */
+  | 'device_gone'
+  /** This phone is no longer in the account (removed from another phone, or the account was deleted). */
+  | 'not_linked'
+  /** This phone left too many accounts it created and can't create another one. */
+  | 'too_many_accounts'
   | 'failed';
 
 export type AccountResult =
   | { status: 'linked'; account: LinkedAccount; switched: boolean }
   | { status: 'unlinked' }
   | { status: 'deleted' }
+  | { status: 'removed'; thisDevice: boolean }
   | { status: 'cancelled' }
   | { status: 'error'; code: AccountErrorCode };
 
@@ -138,6 +161,10 @@ function errorCode(error: unknown): AccountErrorCode {
     case 'account_mismatch':
     case 'account_not_found':
       return 'wrong_account';
+    case 'device_not_found':
+      return 'device_gone';
+    case 'too_many_accounts':
+      return 'too_many_accounts';
     case 'too_many_requests':
       return 'busy';
     case 'identity_unavailable':
@@ -194,10 +221,12 @@ async function nativeSignIn(provider: AccountProvider, nonce: string, keepGoogle
 
 /**
  * Saves the linked state and, if the active app user id changed, moves everything to it:
- * sessions, RevenueCat (`logIn`), the purchase state and the AI credits.
+ * sessions, RevenueCat (`logIn`), the purchase state and the AI credits. `standaloneId`: the id the
+ * server says this phone uses outside the account (unlink, delete, revoke).
  */
-async function applyLinkedAccount(account: LinkedAccount | null): Promise<void> {
+async function applyLinkedAccount(account: LinkedAccount | null, standaloneId?: string): Promise<void> {
   const before = await getActiveAppUserId();
+  if (standaloneId) await setStandaloneAppUserId(standaloneId);
   await setLinkedAccount(account);
   const after = await getActiveAppUserId();
   if (before === after) return;
@@ -233,8 +262,8 @@ export function linkAccount(provider: AccountProvider): Promise<AccountResult> {
 /** This phone leaves the linked account and goes back to its own id (and its own purchases). */
 export function unlinkAccount(): Promise<AccountResult> {
   return run(async () => {
-    await unlinkAccountRequest();
-    await applyLinkedAccount(null);
+    const res = await unlinkAccountRequest();
+    await applyLinkedAccount(null, res.appUserId);
     return { status: 'unlinked' };
   });
 }
@@ -251,13 +280,48 @@ export function deleteAccount(): Promise<AccountResult> {
     const nonce = await accountNonce(linked.provider);
     const proof = await nativeSignIn(linked.provider, nonce, true);
     if (!proof) return { status: 'cancelled' };
+    let res: { appUserId: string };
     try {
-      await deleteAccountRequest({ provider: linked.provider, nonce, ...proof });
+      res = await deleteAccountRequest({ provider: linked.provider, nonce, ...proof });
       if (linked.provider === 'google') await loadGoogle()?.GoogleSignin.revokeAccess().catch(() => undefined);
     } finally {
       if (linked.provider === 'google') await loadGoogle()?.GoogleSignin.signOut().catch(() => undefined);
     }
-    await applyLinkedAccount(null);
+    await applyLinkedAccount(null, res.appUserId);
     return { status: 'deleted' };
+  });
+}
+
+export type DevicesResult = { status: 'ok'; devices: AccountDevice[] } | { status: 'error'; code: AccountErrorCode };
+
+/** The phones in the linked account. If this phone was removed meanwhile, it leaves the account. */
+export async function listAccountDevices(): Promise<DevicesResult> {
+  try {
+    return { status: 'ok', devices: await listDevicesRequest() };
+  } catch (error) {
+    // 404: the account was deleted or this phone removed from it while the token was still valid.
+    if (error instanceof ApiError && error.code === 'account_not_found') {
+      if (await getLinkedAccount()) await applyLinkedAccount(null);
+      return { status: 'error', code: 'not_linked' };
+    }
+    return { status: 'error', code: errorCode(error) };
+  }
+}
+
+/**
+ * Removes a phone from the linked account (another one, a lost one, or this one) after a fresh
+ * sign-in with the linked provider, like delete: someone holding a phone without the account's
+ * Apple/Google sign-in can't remove the owner's phones. The account and its purchases stay.
+ */
+export function removeDevice(deviceId: string): Promise<AccountResult> {
+  return run(async () => {
+    const linked = await getLinkedAccount();
+    if (!linked) return { status: 'error', code: 'failed' };
+    const nonce = await accountNonce(linked.provider);
+    const proof = await nativeSignIn(linked.provider, nonce);
+    if (!proof) return { status: 'cancelled' };
+    const res = await revokeDeviceRequest(deviceId, { provider: linked.provider, nonce, idToken: proof.idToken });
+    if (res.thisDevice) await applyLinkedAccount(null, res.appUserId);
+    return { status: 'removed', thisDevice: res.thisDevice };
   });
 }

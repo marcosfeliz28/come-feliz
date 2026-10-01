@@ -5,15 +5,19 @@ import { getIdentity } from './identity';
  * Optional linked account (Sign in with Apple / Google, docs/API.md «Cuenta vinculada»): which app user
  * id this device uses for sessions and RevenueCat. Kept in local kv under `LINKED_ACCOUNT_KV`, which
  * is device-only (never in backups: another phone must prove the account itself). Without it the
- * device uses its own id (identity.ts). The sign-in flows live in account.ts.
+ * device uses its standalone id: its own id (identity.ts), or, after it was removed from an account it
+ * founded (whose id was its own id), the id the server gave it then (`STANDALONE_ID_KV`, device-only
+ * too). The sign-in flows live in account.ts.
  */
 export type AccountProvider = 'apple' | 'google';
 export type LinkedAccount = { appUserId: string; provider: AccountProvider; linkedAt: string };
 
 export const LINKED_ACCOUNT_KV = 'linkedAccount';
+export const STANDALONE_ID_KV = 'standaloneAppUserId';
 export const APP_USER_ID_RE = /^cf_[A-Za-z0-9_-]{43}$/;
 
 let loaded: Promise<LinkedAccount | null> | null = null;
+let standalone: Promise<string | null> | null = null;
 const listeners = new Set<(account: LinkedAccount | null) => void>();
 
 export function parseLinkedAccount(value: unknown): LinkedAccount | null {
@@ -49,6 +53,48 @@ export async function setLinkedAccount(account: LinkedAccount | null): Promise<v
   }
 }
 
+/** The id the server gave this device when it left an account it founded, or null (use its own id). */
+function getStandaloneOverride(): Promise<string | null> {
+  if (!standalone) {
+    standalone = kvGet<unknown>(STANDALONE_ID_KV)
+      .then((v) => (typeof v === 'string' && APP_USER_ID_RE.test(v) ? v : null))
+      .catch((error: unknown) => {
+        console.warn('Standalone id unavailable', error);
+        standalone = null;
+        return null;
+      });
+  }
+  return standalone;
+}
+
+/** The id this device uses when it is in no account. Null when it has no identity. */
+export async function getStandaloneAppUserId(): Promise<string | null> {
+  const identity = await getIdentity();
+  if (!identity) return null;
+  return (await getStandaloneOverride()) ?? identity.appUserId;
+}
+
+/**
+ * Saves the standalone id the server answered (unlink, delete, revoke, or a session refused with
+ * `device_revoked`) and tells the subscribers if it is the active id. Its own id is not stored.
+ */
+export async function setStandaloneAppUserId(appUserId: string): Promise<void> {
+  if (!APP_USER_ID_RE.test(appUserId)) return;
+  const identity = await getIdentity();
+  if (!identity) return;
+  const before = await getStandaloneOverride();
+  const value = appUserId === identity.appUserId ? null : appUserId;
+  if (value === before) return;
+  standalone = Promise.resolve(value);
+  try {
+    if (value) await kvSet(STANDALONE_ID_KV, value);
+    else await kvDelete(STANDALONE_ID_KV);
+  } finally {
+    const linked = await getLinkedAccount();
+    if (!linked) listeners.forEach((listener) => listener(null));
+  }
+}
+
 export function subscribeLinkedAccount(listener: (account: LinkedAccount | null) => void): () => void {
   listeners.add(listener);
   return () => {
@@ -57,11 +103,11 @@ export function subscribeLinkedAccount(listener: (account: LinkedAccount | null)
 }
 
 /**
- * The app user id for sessions and purchases: the linked account's, or this device's own.
+ * The app user id for sessions and purchases: the linked account's, or this device's standalone id.
  * Null when this device has no identity (web, or secure storage unavailable).
  */
 export async function getActiveAppUserId(): Promise<string | null> {
-  const identity = await getIdentity();
-  if (!identity) return null;
-  return (await getLinkedAccount())?.appUserId ?? identity.appUserId;
+  const own = await getStandaloneAppUserId();
+  if (!own) return null;
+  return (await getLinkedAccount())?.appUserId ?? own;
 }

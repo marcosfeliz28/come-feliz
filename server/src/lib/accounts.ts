@@ -8,6 +8,7 @@
  */
 import { bytesToBase64Url } from "./base64url";
 import { randomBytes } from "./crypto";
+import { HttpError } from "./http";
 import type { Provider } from "./oidc";
 
 /** Lifetime of a nonce from POST /v1/account/nonce. */
@@ -62,6 +63,42 @@ export async function markTokenUsed(db: D1Database, token: string, expiresAt: nu
   return row !== null;
 }
 
+/**
+ * The purchases ids a device may use on its own (not as a member of someone else's account): its own
+ * id ("cf_" + key hash) and, if it was removed from an account it founded (whose id is that own id),
+ * a "detached" id derived from its key. Several generations, in case it founds and leaves again.
+ */
+export const MAX_DETACHED_GENERATIONS = 5;
+
+export async function derivedAppUserIds(keyHash: string): Promise<string[]> {
+  const ids = [`cf_${keyHash}`];
+  for (let n = 1; n <= MAX_DETACHED_GENERATIONS; n++) ids.push(`cf_${await sha256Base64Url(`come-feliz:detached:${n}:${keyHash}`)}`);
+  return ids;
+}
+
+async function accountByAppUserId(db: D1Database, appUserId: string): Promise<AccountRow | null> {
+  return db.prepare("SELECT id, app_user_id FROM accounts WHERE app_user_id = ?").bind(appUserId).first<AccountRow>();
+}
+
+/**
+ * Whether this device may act as `appUserId`: as a member of the account with that id (it must be one
+ * of its registered devices: a removed device is refused at once, even with an unexpired session),
+ * or as itself (one of its own ids that no account it was removed from holds).
+ */
+export async function deviceMayUse(db: D1Database, appUserId: string, keyHash: string): Promise<boolean> {
+  const account = await accountByAppUserId(db, appUserId);
+  if (account) return isDeviceOfAccount(db, appUserId, keyHash);
+  return (await derivedAppUserIds(keyHash)).includes(appUserId);
+}
+
+/** The id this device uses when it is in no account: its own id, unless an account it left holds it. */
+export async function standaloneAppUserId(db: D1Database, keyHash: string): Promise<string> {
+  for (const id of await derivedAppUserIds(keyHash)) {
+    if (!(await accountByAppUserId(db, id))) return id;
+  }
+  throw new HttpError(409, "too_many_accounts", "Este teléfono ya no puede crear otra cuenta vinculada.");
+}
+
 /** True if the device key is registered in the account whose purchases id is `appUserId`. */
 export async function isDeviceOfAccount(db: D1Database, appUserId: string, keyHash: string): Promise<boolean> {
   const row = await db
@@ -111,9 +148,11 @@ const isConstraintError = (err: unknown) => err instanceof Error && /constraint/
 /**
  * Links a verified identity to this device:
  *   - identity already in account X → this device joins X (409 if it is registered in another account);
- *   - new identity, device in account Y (or the device founded Y and later unlinked) → the identity is
- *     added to Y (409 if Y already has another identity of that provider);
- *   - new identity, device in no account → new account whose purchases id is the device's own id.
+ *   - new identity, device in account Y → the identity is added to Y (409 if Y already has another
+ *     identity of that provider);
+ *   - new identity, device in no account → new account whose purchases id is the device's standalone
+ *     id. A device removed from an account (even one it founded) gets back in only with an identity
+ *     of that account, never by adding another identity.
  * Plain INSERTs in one batch: a concurrent link that got there first makes it fail and it is retried once.
  */
 export async function linkIdentity(db: D1Database, input: LinkInput): Promise<{ account: AccountRow; outcome: LinkOutcome }> {
@@ -128,7 +167,6 @@ export async function linkIdentity(db: D1Database, input: LinkInput): Promise<{ 
 }
 
 async function linkOnce(db: D1Database, { provider, subject, keyHash, now }: LinkInput) {
-  const ownId = `cf_${keyHash}`;
   const byIdentity = await accountByIdentity(db, provider, subject);
   const byDevice = await accountByDevice(db, keyHash);
 
@@ -145,8 +183,7 @@ async function linkOnce(db: D1Database, { provider, subject, keyHash, now }: Lin
     return { account: byIdentity, outcome: "joined" as const };
   }
 
-  const target =
-    byDevice ?? (await db.prepare("SELECT id, app_user_id FROM accounts WHERE app_user_id = ?").bind(ownId).first<AccountRow>());
+  const target = byDevice;
   if (target) {
     const taken = await db
       .prepare("SELECT 1 AS ok FROM account_identities WHERE account_id = ? AND provider = ?")
@@ -167,7 +204,7 @@ async function linkOnce(db: D1Database, { provider, subject, keyHash, now }: Lin
     return { account: target, outcome: "attached" as const };
   }
 
-  const account: AccountRow = { id: bytesToBase64Url(randomBytes(16)), app_user_id: ownId };
+  const account: AccountRow = { id: bytesToBase64Url(randomBytes(16)), app_user_id: await standaloneAppUserId(db, keyHash) };
   await db.batch([
     db.prepare("INSERT INTO accounts (id, app_user_id, created_at) VALUES (?, ?, ?)").bind(account.id, account.app_user_id, now),
     db
@@ -178,6 +215,47 @@ async function linkOnce(db: D1Database, { provider, subject, keyHash, now }: Lin
       .bind(account.id, keyHash, now, now),
   ]);
   return { account, outcome: "created" as const };
+}
+
+/** Short handle of a device for the account's device list (a prefix of its key hash, never secret). */
+export const deviceHandle = (keyHash: string) => keyHash.slice(0, 16);
+
+export interface DeviceInfo {
+  deviceId: string;
+  createdAt: number;
+  lastSeen: number;
+  thisDevice: boolean;
+}
+
+/** The devices registered in an account, most recently used first. */
+export async function listDevices(db: D1Database, accountId: string, currentKeyHash: string): Promise<DeviceInfo[]> {
+  const { results } = await db
+    .prepare("SELECT key_hash, created_at, last_seen FROM account_devices WHERE account_id = ? ORDER BY last_seen DESC")
+    .bind(accountId)
+    .all<{ key_hash: string; created_at: number; last_seen: number }>();
+  return results.map((r) => ({
+    deviceId: deviceHandle(r.key_hash),
+    createdAt: r.created_at,
+    lastSeen: r.last_seen,
+    thisDevice: r.key_hash === currentKeyHash,
+  }));
+}
+
+/**
+ * Removes one device from an account by its handle. The account, its identities and its purchases
+ * stay; the device loses access at once (deviceMayUse), including the one that founded the account.
+ * Returns the removed key hash, or null if no device of that account has that handle.
+ */
+export async function revokeDevice(db: D1Database, accountId: string, deviceId: string): Promise<string | null> {
+  const row = await db
+    .prepare("DELETE FROM account_devices WHERE account_id = ? AND substr(key_hash, 1, 16) = ? RETURNING key_hash")
+    .bind(accountId, deviceId)
+    .first<{ key_hash: string }>();
+  return row?.key_hash ?? null;
+}
+
+export async function accountOfAppUserId(db: D1Database, appUserId: string): Promise<AccountRow | null> {
+  return accountByAppUserId(db, appUserId);
 }
 
 /** Removes this device from its account (if any). The account and its identities stay. */

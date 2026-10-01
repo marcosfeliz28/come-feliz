@@ -3,7 +3,9 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Text, useColorScheme, View } from 'react-native';
 
+import { currentLocale } from '../i18n';
 import {
+  type AccountDevice,
   type AccountProvider,
   type AccountResult,
   appleAuthentication,
@@ -12,13 +14,16 @@ import {
   getLinkedAccount,
   type LinkedAccount,
   linkAccount,
+  listAccountDevices,
+  removeDevice,
   subscribeLinkedAccount,
   unlinkAccount,
 } from '../lib/account';
+import { formatDateFull } from '../lib/format';
 import { font, radius, spacing, useColors } from '../theme';
 import { Button, Card, Small } from './ui';
 
-type Busy = AccountProvider | 'unlink' | 'delete' | null;
+type Busy = AccountProvider | 'unlink' | 'delete' | 'devices' | `remove:${string}` | null;
 
 const PROVIDER_NAME: Record<AccountProvider, string> = { apple: 'Apple', google: 'Google' };
 
@@ -33,6 +38,8 @@ export function AccountCard() {
   const [providers, setProviders] = useState<AccountProvider[]>([]);
   const [linked, setLinked] = useState<LinkedAccount | null>(null);
   const [busy, setBusy] = useState<Busy>(null);
+  /** The account's phones, once asked for (null: not shown). */
+  const [devices, setDevices] = useState<AccountDevice[] | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -40,7 +47,11 @@ export function AccountCard() {
       .then((list) => alive && setProviders(list))
       .catch(() => undefined);
     getLinkedAccount().then((account) => alive && setLinked(account));
-    const unsubscribe = subscribeLinkedAccount((account) => alive && setLinked(account));
+    const unsubscribe = subscribeLinkedAccount((account) => {
+      if (!alive) return;
+      setLinked(account);
+      setDevices(null);
+    });
     return () => {
       alive = false;
       unsubscribe();
@@ -55,6 +66,33 @@ export function AccountCard() {
     else if (result.status === 'linked') Alert.alert(t('account.linkedDone'));
     else if (result.status === 'unlinked') Alert.alert(t('account.unlinkedDone'));
     else if (result.status === 'deleted') Alert.alert(t('account.deletedDone'));
+    else if (result.status === 'removed') Alert.alert(t(result.thisDevice ? 'account.unlinkedDone' : 'account.removedDone'));
+  };
+
+  const loadDevices = async () => {
+    if (busy) return;
+    setBusy('devices');
+    try {
+      const result = await listAccountDevices();
+      if (result.status === 'ok') setDevices(result.devices);
+      else Alert.alert(t(`account.errors.${result.code}`));
+    } finally {
+      setBusy(null);
+    }
+  };
+
+  const remove = async (deviceId: string) => {
+    if (busy) return;
+    setBusy(`remove:${deviceId}`);
+    try {
+      const result = await removeDevice(deviceId);
+      report(result);
+      if (result.status === 'removed' || (result.status === 'error' && result.code === 'device_gone')) {
+        setDevices((list) => list?.filter((d) => d.deviceId !== deviceId) ?? null);
+      }
+    } finally {
+      setBusy(null);
+    }
   };
 
   const act = async (which: Exclude<Busy, null>, flow: () => Promise<AccountResult>) => {
@@ -99,6 +137,48 @@ export function AccountCard() {
           disabled={!!busy}
           onPress={() => confirm(t('account.unlink'), t('account.unlinkConfirm'), () => act('unlink', unlinkAccount))}
         />
+        {devices === null ? (
+          <Button
+            title={t('account.devices')}
+            icon="phone-portrait-outline"
+            variant="ghost"
+            small
+            loading={busy === 'devices'}
+            disabled={!!busy}
+            onPress={loadDevices}
+          />
+        ) : (
+          <View style={{ gap: spacing.sm }}>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
+              {t('account.devices')}
+            </Text>
+            <Small>{t('account.devicesHint')}</Small>
+            {devices.map((d) => (
+              <View key={d.deviceId} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                <Ionicons name="phone-portrait-outline" size={22} color={c.textMuted} />
+                <View style={{ flex: 1, gap: 2 }}>
+                  <Text style={{ color: c.text, fontSize: font.body }}>{t(d.thisDevice ? 'account.thisDevice' : 'account.otherDevice')}</Text>
+                  <Small>
+                    {t('account.deviceDates', {
+                      linked: formatDateFull(new Date(d.createdAt), currentLocale()),
+                      seen: formatDateFull(new Date(d.lastSeen), currentLocale()),
+                    })}
+                  </Small>
+                </View>
+                {!d.thisDevice && (
+                  <Button
+                    title={t('account.remove')}
+                    variant="secondary"
+                    small
+                    loading={busy === `remove:${d.deviceId}`}
+                    disabled={!!busy}
+                    onPress={() => confirm(t('account.remove'), t('account.removeConfirm'), () => remove(d.deviceId))}
+                  />
+                )}
+              </View>
+            ))}
+          </View>
+        )}
         <Button
           title={t('account.delete')}
           variant="ghost"

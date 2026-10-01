@@ -139,6 +139,11 @@ const server = {
   del: { status: 200, body: {} as Record<string, unknown> },
   offline: false,
   own: '',
+  /** V05: the id the server gives this phone after it was removed from the account it founded ('' none). */
+  detached: '',
+  /** Ids whose already-issued tokens the server now refuses (this phone was removed meanwhile). */
+  refused: new Set<string>(),
+  devices: [] as { deviceId: string; thisDevice: boolean; createdAt: number; lastSeen: number }[],
 };
 
 function reply(status: number, body: unknown) {
@@ -151,10 +156,17 @@ const mockFetch = jest.fn(async (url: string, init: RequestInit) => {
   const body = JSON.parse(String(init.body ?? '{}')) as Record<string, unknown>;
   const headers = init.headers as Record<string, string>;
   server.calls.push({ path, body, auth: headers.Authorization ?? null });
+  const tokenId = /^Bearer session-for-(cf_[A-Za-z0-9_-]{43})-/.exec(headers.Authorization ?? '')?.[1];
+  if (tokenId && server.refused.has(tokenId)) return reply(401, { error: 'session_invalid', reason: 'device_revoked' });
   switch (path) {
     case '/v1/session': {
       const id = body.appUserId as string;
-      if (id !== server.own && !server.linkedIds.has(id)) return reply(401, { error: 'session_invalid', reason: 'key_mismatch' });
+      if (server.detached && id === server.own && !server.linkedIds.has(id)) {
+        return reply(401, { error: 'session_invalid', reason: 'device_revoked', appUserId: server.detached });
+      }
+      if (id !== server.own && id !== server.detached && !server.linkedIds.has(id)) {
+        return reply(401, { error: 'session_invalid', reason: 'key_mismatch' });
+      }
       return reply(200, { token: `session-for-${id}-${server.calls.length}`, expiresAt: new Date(Date.now() + 3_600_000).toISOString() });
     }
     case '/v1/account/nonce':
@@ -164,10 +176,24 @@ const mockFetch = jest.fn(async (url: string, init: RequestInit) => {
       return reply(server.link.status, server.link.body);
     case '/v1/account/unlink':
       server.linkedIds.clear();
-      return reply(200, { appUserId: server.own, unlinked: true });
+      return reply(200, { appUserId: server.detached || server.own, unlinked: true });
     case '/v1/account/delete':
       if (server.del.status === 200) server.linkedIds.clear();
-      return reply(server.del.status, server.del.status === 200 ? { deleted: true, appUserId: server.own, appleTokenRevoked: null } : server.del.body);
+      return reply(
+        server.del.status,
+        server.del.status === 200 ? { deleted: true, appUserId: server.detached || server.own, appleTokenRevoked: null } : server.del.body,
+      );
+    case '/v1/account/devices':
+      if (!server.linkedIds.size) return reply(404, { error: 'account_not_found' });
+      return reply(200, { devices: [...server.devices, { deviceId: 'bad id', thisDevice: false }] });
+    case '/v1/account/revoke': {
+      const device = server.devices.find((d) => d.deviceId === body.deviceId);
+      if (!device) return reply(404, { error: 'device_not_found' });
+      server.devices = server.devices.filter((d) => d !== device);
+      if (device.thisDevice) server.linkedIds.clear();
+      const linkedId = [...server.linkedIds][0];
+      return reply(200, { revoked: true, thisDevice: device.thisDevice, appUserId: device.thisDevice ? server.detached || server.own : linkedId });
+    }
     case '/v1/credits':
       return reply(200, { tier: 'plus', credits: { granted: 150, used: 1, remaining: 149 }, coachUntil: null, refreshed: true });
     default:
@@ -199,7 +225,7 @@ beforeEach(() => {
   mockSecret.clear();
   jest.clearAllMocks();
   mockRcState.appUserId = '';
-  Object.assign(server, { calls: [], linkedIds: new Set<string>(), offline: false, own: '' });
+  Object.assign(server, { calls: [], linkedIds: new Set<string>(), offline: false, own: '', detached: '', refused: new Set<string>(), devices: [] });
   server.link = { status: 200, body: { appUserId: X, switched: true } };
   server.del = { status: 200, body: {} };
   mockEnv.apiUrl = 'https://api.test';
@@ -444,5 +470,163 @@ describe('linked state storage', () => {
     }
     mockKv.set('linkedAccount', { appUserId: 'nope', provider: 'apple' });
     expect(await load().state.getActiveAppUserId()).toBe(server.own);
+  });
+});
+
+/* ---------- V05: removing a phone (any of them, the founder too) ---------- */
+
+const D = `cf_${'D'.repeat(43)}`;
+const THIS = 'ThisPhone1234567';
+const OTHER = 'OtherPhone123456';
+
+describe('removed phones (V05)', () => {
+  /** This phone founded the account: the account's id is this phone's own id. */
+  async function founder(provider: 'apple' | 'google' = 'apple') {
+    await start(provider === 'apple' ? 'ios' : 'android'); // learns the own id
+    mockKv.set('linkedAccount', { appUserId: server.own, provider, linkedAt: '' });
+    server.linkedIds.add(server.own);
+    return load(provider === 'apple' ? 'ios' : 'android');
+  }
+
+  it('the founder removed from another phone: its next session is refused, it switches to the id the server gives, and keeps it after a restart', async () => {
+    const m = await founder();
+    await m.purchases.initPurchases(() => undefined);
+    mockRc.logIn.mockClear();
+    // Removed from another phone: the server no longer accepts the account id for this key.
+    server.linkedIds.clear();
+    server.detached = D;
+    const { getCredits } = require('../api') as typeof import('../api'); // eslint-disable-line @typescript-eslint/no-require-imports
+    await getCredits();
+    expect(sessionIds()).toEqual([server.own, D]);
+    expect(lastAuthFor('/v1/credits')).toMatch(/^Bearer session-for-cf_D/);
+    expect(mockKv.has('linkedAccount')).toBe(false);
+    expect(mockKv.get('standaloneAppUserId')).toBe(D);
+    expect(await m.state.getActiveAppUserId()).toBe(D);
+    // RevenueCat follows to the new id (never the account's, never logOut).
+    await m.purchases.syncPurchasesUser();
+    expect(mockRc.logIn.mock.calls.at(-1)).toEqual([D]);
+    expect(mockRc.logOut).not.toHaveBeenCalled();
+    // After a restart the phone still uses D, not its own id (which is the account's).
+    const again = load();
+    expect(await again.state.getActiveAppUserId()).toBe(D);
+  });
+
+  it('a session that has not expired is refused after the removal: the request is retried once with the new id', async () => {
+    const m = await start('ios', { appUserId: X, provider: 'google', linkedAt: '' });
+    const { getCredits } = require('../api') as typeof import('../api'); // eslint-disable-line @typescript-eslint/no-require-imports
+    await getCredits();
+    expect(lastAuthFor('/v1/credits')).toMatch(/^Bearer session-for-cf_X/);
+    // Removed from another phone while this token is still valid.
+    server.linkedIds.clear();
+    server.refused.add(X);
+    await getCredits();
+    expect(sessionIds()).toEqual([X, X, server.own]);
+    expect(lastAuthFor('/v1/credits')).toMatch(new RegExp(`^Bearer session-for-${server.own}`));
+    expect(mockKv.has('linkedAccount')).toBe(false);
+    expect(await m.state.getActiveAppUserId()).toBe(server.own);
+  });
+
+  it('never loops when the server keeps naming other ids', async () => {
+    const m = await start();
+    let n = 0;
+    const fetchSession = jest.fn(async () => {
+      n++;
+      throw Object.assign(new Error('x'), {
+        code: 'session_invalid',
+        data: { reason: 'device_revoked', appUserId: `cf_${String(n).repeat(43)}` },
+      });
+    });
+    await expect(m.session.getSessionToken(fetchSession)).rejects.toMatchObject({ code: 'session_invalid' });
+    expect(fetchSession).toHaveBeenCalledTimes(3);
+  });
+
+  it('a malformed id in device_revoked is ignored', async () => {
+    const m = await start();
+    const fetchSession = jest.fn(async () => {
+      throw Object.assign(new Error('x'), { code: 'session_invalid', data: { reason: 'device_revoked', appUserId: 'user-1' } });
+    });
+    await expect(m.session.getSessionToken(fetchSession)).rejects.toMatchObject({ code: 'session_invalid' });
+    expect(fetchSession).toHaveBeenCalledTimes(1);
+    expect(mockKv.has('standaloneAppUserId')).toBe(false);
+  });
+
+  it('unlink and delete save the id the server answers (the founder gets a new one)', async () => {
+    let m = await founder();
+    server.detached = D;
+    expect(await m.account.unlinkAccount()).toEqual({ status: 'unlinked' });
+    expect(mockKv.get('standaloneAppUserId')).toBe(D);
+    expect(await m.state.getActiveAppUserId()).toBe(D);
+
+    mockKv.clear();
+    m = await founder();
+    server.detached = D;
+    expect(await m.account.deleteAccount()).toEqual({ status: 'deleted' });
+    expect(await m.state.getActiveAppUserId()).toBe(D);
+
+    // A phone that joined someone else's account goes back to its own id, nothing stored.
+    mockKv.clear();
+    server.detached = '';
+    m = await start('ios', { appUserId: X, provider: 'apple', linkedAt: '' });
+    await m.account.unlinkAccount();
+    expect(mockKv.has('standaloneAppUserId')).toBe(false);
+    expect(await m.state.getActiveAppUserId()).toBe(server.own);
+  });
+
+  it('lists the phones (dropping malformed rows) and removes another one after a fresh sign-in; this phone stays linked', async () => {
+    const m = await start('ios', { appUserId: X, provider: 'apple', linkedAt: '' });
+    server.devices = [
+      { deviceId: THIS, thisDevice: true, createdAt: 1, lastSeen: 2 },
+      { deviceId: OTHER, thisDevice: false, createdAt: 3, lastSeen: 4 },
+    ];
+    const listed = await m.account.listAccountDevices();
+    expect(listed).toEqual({ status: 'ok', devices: server.devices });
+    expect(await m.account.removeDevice(OTHER)).toEqual({ status: 'removed', thisDevice: false });
+    expect(mockApple.signInAsync).toHaveBeenCalledWith({ requestedScopes: [], nonce: NONCE });
+    expect(server.calls.find((c) => c.path === '/v1/account/revoke')!.body).toEqual({
+      deviceId: OTHER,
+      provider: 'apple',
+      nonce: NONCE,
+      idToken: `apple-token-for-${NONCE}`,
+    });
+    expect(mockKv.get('linkedAccount')).toMatchObject({ appUserId: X });
+    expect(mockRc.logIn).not.toHaveBeenCalled();
+    // Already gone (removed from a third phone meanwhile).
+    expect(await m.account.removeDevice(OTHER)).toEqual({ status: 'error', code: 'device_gone' });
+  });
+
+  it('removing this phone from the list works like unlinking; a cancelled sign-in removes nothing', async () => {
+    const m = await founder();
+    server.detached = D;
+    server.devices = [{ deviceId: THIS, thisDevice: true, createdAt: 1, lastSeen: 2 }];
+    mockApple.signInAsync.mockRejectedValueOnce(Object.assign(new Error('canceled'), { code: 'ERR_REQUEST_CANCELED' }));
+    expect(await m.account.removeDevice(THIS)).toEqual({ status: 'cancelled' });
+    expect(pathsCalled()).not.toContain('/v1/account/revoke');
+    expect(await m.account.removeDevice(THIS)).toEqual({ status: 'removed', thisDevice: true });
+    expect(mockKv.has('linkedAccount')).toBe(false);
+    expect(await m.state.getActiveAppUserId()).toBe(D);
+  });
+
+  it('the list on a phone no longer in the account says so and leaves the account', async () => {
+    const m = await start('ios', { appUserId: X, provider: 'apple', linkedAt: '' });
+    server.linkedIds.clear();
+    expect(await m.account.listAccountDevices()).toEqual({ status: 'error', code: 'not_linked' });
+    expect(mockKv.has('linkedAccount')).toBe(false);
+    expect(await m.state.getActiveAppUserId()).toBe(server.own);
+  });
+
+  it('the standalone id is device-only and malformed values are ignored', async () => {
+    const { DEVICE_ONLY_KV } = require('../backup') as typeof BackupModule; // eslint-disable-line @typescript-eslint/no-require-imports
+    expect(DEVICE_ONLY_KV.has('standaloneAppUserId')).toBe(true);
+    const m = await start();
+    expect(m.state.STANDALONE_ID_KV).toBe('standaloneAppUserId');
+    mockKv.set('standaloneAppUserId', 'user-1');
+    expect(await load().state.getActiveAppUserId()).toBe(server.own);
+    // Its own id is never stored.
+    const fresh = load();
+    await fresh.state.setStandaloneAppUserId(server.own);
+    expect(mockKv.get('standaloneAppUserId')).toBe('user-1');
+    await fresh.state.setStandaloneAppUserId(D);
+    await fresh.state.setStandaloneAppUserId(server.own);
+    expect(mockKv.has('standaloneAppUserId')).toBe(false);
   });
 });

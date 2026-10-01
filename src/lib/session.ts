@@ -1,4 +1,4 @@
-import { getLinkedAccount, setLinkedAccount } from './accountState';
+import { APP_USER_ID_RE, getLinkedAccount, getStandaloneAppUserId, setLinkedAccount, setStandaloneAppUserId } from './accountState';
 import { getIdentity, toBase64Url } from './identity';
 
 /**
@@ -57,13 +57,30 @@ function isKeyMismatch(error: unknown): boolean {
   return e?.code === 'session_invalid' && e.data?.reason === 'key_mismatch';
 }
 
+/**
+ * This phone was removed from an account whose id was its own id (it founded it): the server says
+ * which id it uses from now on. Null for any other error.
+ */
+function revokedNewId(error: unknown): string | null {
+  const e = error as { code?: unknown; data?: { reason?: unknown; appUserId?: unknown } } | null;
+  if (e?.code !== 'session_invalid' || e.data?.reason !== 'device_revoked') return null;
+  const id = e.data.appUserId;
+  return typeof id === 'string' && APP_USER_ID_RE.test(id) ? id : null;
+}
+
+/** Leaves the linked account `appUserId` if it is still the saved one (subscribers follow). */
+async function leaveLinked(appUserId: string): Promise<void> {
+  if ((await getLinkedAccount())?.appUserId === appUserId) await setLinkedAccount(null);
+}
+
 async function createSession(fetchSession: SessionFetcher): Promise<string | null> {
   const identity = await getIdentity();
   if (!identity) return null;
   const gen = generation;
   const linked = await getLinkedAccount();
-  let appUserId = linked?.appUserId ?? identity.appUserId;
+  let appUserId = linked?.appUserId ?? (await getStandaloneAppUserId()) ?? identity.appUserId;
   let clockCorrected = false;
+  let switches = 0;
   for (;;) {
     const timestamp = nextTimestamp();
     const signature = toBase64Url(identity.sign(sessionMessage(appUserId, timestamp)));
@@ -72,11 +89,23 @@ async function createSession(fetchSession: SessionFetcher): Promise<string | nul
       if (gen === generation) current = { token: res.token, expiresAt: Date.parse(res.expiresAt) };
       return res.token;
     } catch (error) {
-      // Unlinked from another phone (or the account was deleted): go back to this device's own id.
-      // Subscribers (purchases.ts) switch RevenueCat back too.
-      if (appUserId !== identity.appUserId && isKeyMismatch(error)) {
-        if ((await getLinkedAccount())?.appUserId === appUserId) await setLinkedAccount(null);
-        appUserId = identity.appUserId;
+      // Removed from the account (unlinked or revoked from another phone, or the account was deleted):
+      // go back to this device's standalone id. Subscribers (purchases.ts) switch RevenueCat too.
+      // At most two switches (account → standalone → the id the server names), never a loop.
+      const newId = revokedNewId(error);
+      if (newId && newId !== appUserId && switches < 2) {
+        switches++;
+        // Saved before leaving, so subscribers already see the new id.
+        await setStandaloneAppUserId(newId);
+        await leaveLinked(appUserId);
+        appUserId = newId;
+        continue;
+      }
+      const standalone = (await getStandaloneAppUserId()) ?? identity.appUserId;
+      if (!newId && appUserId !== standalone && isKeyMismatch(error) && switches < 2) {
+        switches++;
+        await leaveLinked(appUserId);
+        appUserId = standalone;
         continue;
       }
       // A device with a wrong clock: adopt the server's time (or last timestamp) and try once more.

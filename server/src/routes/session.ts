@@ -18,7 +18,7 @@ import { perIpHourlyLimit, secret } from "../env";
 import { base64UrlToBytes, bytesToBase64Url } from "../lib/base64url";
 import { hourBucket } from "../lib/dates";
 import { clientIp, HttpError, isRecord, json, readJsonBody } from "../lib/http";
-import { isDeviceOfAccount, touchDevice } from "../lib/accounts";
+import { accountOfAppUserId, deviceMayUse, derivedAppUserIds, standaloneAppUserId, touchDevice } from "../lib/accounts";
 import {
   acceptTimestamp,
   APP_USER_ID_RE,
@@ -70,13 +70,20 @@ export async function handleSession(request: Request, env: Env, deps: SessionDep
   const ts = timestamp as number;
   const keyHash = await keyHashOf(publicKey);
   const ownId = `cf_${keyHash}`;
-  const linked = appUserId !== ownId;
 
   // serverTime lets a device with a wrong clock correct its offset and try again.
   if (Math.abs(now - ts) > MAX_CLOCK_SKEW_MS) throw invalid("timestamp", { serverTime: now });
   if (!(await verifyEd25519(publicKey, sessionMessage(appUserId, ts), signature))) throw invalid("signature");
-  // Another id: only if this key was registered in that account with a verified identity token.
-  if (linked && !(await isDeviceOfAccount(env.DB, appUserId, keyHash))) throw invalid("key_mismatch");
+  // An account's id only for its registered devices (registered with a verified identity token);
+  // otherwise one of the device's own ids. A device removed from an account it founded is told which
+  // id to use from now on (appUserId), with nothing of the account.
+  if (!(await deviceMayUse(env.DB, appUserId, keyHash))) {
+    if ((await derivedAppUserIds(keyHash)).includes(appUserId)) {
+      throw invalid("device_revoked", { appUserId: await standaloneAppUserId(env.DB, keyHash) });
+    }
+    throw invalid("key_mismatch");
+  }
+  const linked = (await accountOfAppUserId(env.DB, appUserId)) !== null;
   // lastTimestamp lets a device whose clock went back (after an earlier session) sign a newer one.
   // Only the key holder gets here: the signature was already verified.
   if (!(await acceptTimestamp(env.DB, ownId, ts, now))) {
@@ -85,9 +92,8 @@ export async function handleSession(request: Request, env: Env, deps: SessionDep
   if (linked) await touchDevice(env.DB, keyHash, now);
 
   const exp = now + SESSION_TTL_MS;
-  const payload = linked
-    ? { typ: "session" as const, sub: appUserId, dev: keyHash, iat: now, exp }
-    : { typ: "session" as const, sub: appUserId, iat: now, exp };
+  // Every token names its device, so each request can check that the device still may use the id.
+  const payload = { typ: "session" as const, sub: appUserId, dev: keyHash, iat: now, exp };
   const token = await signSessionToken(payload, tokenSecret);
   return json({ token, expiresAt: new Date(exp).toISOString() });
 }

@@ -9,7 +9,7 @@
  */
 import type { Env } from "../env";
 import { secret } from "../env";
-import { isDeviceOfAccount } from "./accounts";
+import { deviceMayUse } from "./accounts";
 import { bytesToBase64Url } from "./base64url";
 import { HttpError } from "./http";
 import { verifySessionToken } from "./token";
@@ -115,13 +115,17 @@ export async function requireSessionIdentity(request: Request, env: Env, now: nu
     throw new HttpError(401, "session_invalid", "La sesión de la app no es válida. Inténtalo de nuevo.");
   }
   const { sub, dev } = check.payload;
-  if (dev !== undefined && `cf_${dev}` !== sub) {
-    if (!(await isDeviceOfAccount(env.DB, sub, dev))) {
-      throw new HttpError(401, "session_invalid", "La sesión de la app no es válida. Inténtalo de nuevo.");
-    }
-    return { appUserId: sub, keyHash: dev };
+  // Tokens carry the device; older ones for the device's own id don't (their id is "cf_" + key hash).
+  const keyHash = dev ?? (APP_USER_ID_RE.test(sub) ? sub.slice(3) : null);
+  // Only server-made tokens get here and they are always for "cf_" ids: anything else names no device
+  // and no account (test fixtures sign such tokens directly).
+  if (!keyHash) return { appUserId: sub, keyHash: null };
+  // Checked on every request: a device removed from an account loses access at once, even the one
+  // whose own id is the account's (it founded it) and even with a session that hasn't expired.
+  if (!(await deviceMayUse(env.DB, sub, keyHash))) {
+    throw new HttpError(401, "session_invalid", "La sesión de la app no es válida. Inténtalo de nuevo.", { reason: "device_revoked" });
   }
-  return { appUserId: sub, keyHash: APP_USER_ID_RE.test(sub) ? sub.slice(3) : null };
+  return { appUserId: sub, keyHash };
 }
 
 /** App user id proven by the session token (see `requireSessionIdentity`). */

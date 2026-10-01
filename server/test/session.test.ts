@@ -84,7 +84,11 @@ describe("POST /v1/session", () => {
     expect(Object.keys(res.json).sort()).toEqual(["expiresAt", "token"]);
     expect(res.json.expiresAt).toBe(new Date(NOW + SESSION_TTL_MS).toISOString());
     const check = await verifySessionToken(res.json.token as string, TOKEN_SECRET, NOW);
-    expect(check).toEqual({ ok: true, payload: { typ: "session", sub: device.appUserId, iat: NOW, exp: NOW + SESSION_TTL_MS } });
+    // Every token names its device, so each request can check that the device may still use the id.
+    expect(check).toEqual({
+      ok: true,
+      payload: { typ: "session", sub: device.appUserId, dev: device.appUserId.slice(3), iat: NOW, exp: NOW + SESSION_TTL_MS },
+    });
     expect(d1.query("SELECT app_user_id, last_timestamp FROM session_timestamps")).toEqual([
       { app_user_id: device.appUserId, last_timestamp: NOW },
     ]);

@@ -17,8 +17,10 @@ import {
   ACCOUNT_REQUESTS_PER_IP_PER_HOUR,
   type AccountDeps,
   handleAccountDelete,
+  handleAccountDevices,
   handleAccountLink,
   handleAccountNonce,
+  handleAccountRevoke,
   handleAccountUnlink,
   NONCES_PER_USER_PER_HOUR,
 } from "../src/routes/account";
@@ -497,15 +499,109 @@ describe("POST /v1/account/unlink", () => {
     expect((await link(w, await bearer(w, b), "apple", APPLE_SUB)).json).toEqual({ appUserId: x, switched: true });
   });
 
-  it("the phone that linked first can unlink and later link again (same account)", async () => {
+  it("the phone that founded the account loses it when it unlinks, and gets back only with the account's identity", async () => {
     const w = world();
     const a = await newDevice();
+    const b = await newDevice();
+    const x = a.appUserId; // A founded the account: its id is A's own id
     await link(w, await bearer(w, a), "apple", APPLE_SUB);
-    await call(w, handleAccountUnlink, "/v1/account/unlink", await bearer(w, a));
-    expect(w.d1.query("SELECT COUNT(*) AS n FROM account_devices")).toEqual([{ n: 0 }]);
-    // A new provider attaches to the account it founded.
-    expect((await link(w, await bearer(w, a), "google", GOOGLE_SUB)).json).toEqual({ appUserId: a.appUserId, switched: false });
-    expect(w.d1.query("SELECT provider FROM account_identities ORDER BY provider")).toEqual([{ provider: "apple" }, { provider: "google" }]);
+    await link(w, await bearer(w, b), "apple", APPLE_SUB);
+    const aOld = await bearer(w, a);
+
+    const out = await call(w, handleAccountUnlink, "/v1/account/unlink", aOld);
+    expect(out.status).toBe(200);
+    const detached = out.json.appUserId as string;
+    expect(detached).toMatch(/^cf_[A-Za-z0-9_-]{43}$/);
+    expect(detached).not.toBe(x);
+    // A's unexpired session for X stops at once, and new sessions for X are refused with the id to use.
+    expect(await call(w, handleAccountNonce, "/v1/account/nonce", aOld)).toMatchObject({ status: 401, json: { reason: "device_revoked" } });
+    expect(await openSession(w, a, x)).toMatchObject({ status: 401, json: { reason: "device_revoked", appUserId: detached } });
+    // With its detached id A works on its own, with nothing of X.
+    const aAlone = await bearer(w, a, detached);
+    // Adding another identity does not put A back into X: it creates A's own new account.
+    expect((await link(w, aAlone, "google", GOOGLE_SUB)).json).toEqual({ appUserId: detached, switched: false });
+    // Compared as a set: the ids are random, and SQLite and JS sort mixed case differently.
+    expect(new Set(w.d1.query("SELECT app_user_id FROM accounts").map((r) => r.app_user_id))).toEqual(new Set([x, detached]));
+    // The account X, its identity and B stay; B still uses X.
+    expect((await openSession(w, b, x)).status).toBe(200);
+  });
+});
+
+describe("POST /v1/account/devices and /v1/account/revoke", () => {
+  async function revoke(w: World, auth: Record<string, string>, deviceId: string, subject = APPLE_SUB) {
+    const nonce = await nonceFor(w, auth);
+    const token = await idToken(w, "apple", subject, nonce);
+    return call(w, handleAccountRevoke, "/v1/account/revoke", auth, { deviceId, provider: "apple", idToken: token, nonce });
+  }
+
+  it("from B, the phone that founded the account (A) is removed: A loses access at once, the account and purchases stay", async () => {
+    const w = world();
+    const a = await newDevice();
+    const b = await newDevice();
+    const x = a.appUserId;
+    await link(w, await bearer(w, a), "apple", APPLE_SUB);
+    await link(w, await bearer(w, b), "apple", APPLE_SUB);
+    const aOnX = await bearer(w, a);
+    const bOnX = await bearer(w, b, x);
+
+    const list = await call(w, handleAccountDevices, "/v1/account/devices", bOnX);
+    expect(list.status).toBe(200);
+    const devices = list.json.devices as { deviceId: string; thisDevice: boolean }[];
+    expect(devices).toHaveLength(2);
+    const aId = devices.find((d) => !d.thisDevice)!.deviceId;
+    expect(aId).toBe(a.appUserId.slice(3, 19));
+
+    expect(await revoke(w, bOnX, aId)).toEqual({ status: 200, json: { revoked: true, thisDevice: false, appUserId: x } });
+    // A's session that had not expired stops working, and A cannot open a new one for X.
+    expect(await call(w, handleAccountNonce, "/v1/account/nonce", aOnX)).toMatchObject({ status: 401, json: { reason: "device_revoked" } });
+    const again = await openSession(w, a, x);
+    expect(again).toMatchObject({ status: 401, json: { reason: "device_revoked" } });
+    // Account, identity and B are untouched: purchases on X stay with the account.
+    expect(w.d1.query("SELECT app_user_id FROM accounts")).toEqual([{ app_user_id: x }]);
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM account_identities")).toEqual([{ n: 1 }]);
+    expect((await call(w, handleAccountNonce, "/v1/account/nonce", bOnX)).status).toBe(200);
+    // A gets back in only by signing in with the account's identity again.
+    const aAlone = await bearer(w, a, again.json.appUserId as string);
+    expect((await link(w, aAlone, "apple", APPLE_SUB)).json).toEqual({ appUserId: x, switched: true });
+  });
+
+  it("needs a fresh token of this account; another account's phone or identity cannot remove devices", async () => {
+    const w = world();
+    const a = await newDevice();
+    const b = await newDevice();
+    const c = await newDevice();
+    await link(w, await bearer(w, a), "apple", APPLE_SUB);
+    await link(w, await bearer(w, b), "apple", APPLE_SUB);
+    await link(w, await bearer(w, c), "google", GOOGLE_SUB);
+    const aAuth = await bearer(w, a);
+    const bId = b.appUserId.slice(3, 19);
+    // C (another account) with X's identity token → 403; an identity that isn't linked → 404.
+    expect(await revoke(w, await bearer(w, c), bId)).toMatchObject({ status: 403, json: { error: "account_mismatch" } });
+    expect(await revoke(w, aAuth, bId, "nobody")).toMatchObject({ status: 404, json: { error: "account_not_found" } });
+    // Without a token or with a malformed device → 400; a device of another account → 404.
+    expect((await call(w, handleAccountRevoke, "/v1/account/revoke", aAuth, { deviceId: bId })).json.error).toBe("bad_request");
+    expect((await call(w, handleAccountRevoke, "/v1/account/revoke", aAuth, { deviceId: "x" })).json.error).toBe("bad_request");
+    expect(await revoke(w, aAuth, c.appUserId.slice(3, 19))).toMatchObject({ status: 404, json: { error: "device_not_found" } });
+    // A phone in no account has no device list.
+    const d = await newDevice();
+    expect(await call(w, handleAccountDevices, "/v1/account/devices", await bearer(w, d))).toMatchObject({
+      status: 404,
+      json: { error: "account_not_found" },
+    });
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM account_devices")).toEqual([{ n: 3 }]);
+  });
+
+  it("a phone that removes itself gets its standalone id back", async () => {
+    const w = world();
+    const a = await newDevice();
+    const b = await newDevice();
+    const x = a.appUserId;
+    await link(w, await bearer(w, a), "apple", APPLE_SUB);
+    await link(w, await bearer(w, b), "apple", APPLE_SUB);
+    const bOnX = await bearer(w, b, x);
+    const res = await revoke(w, bOnX, b.appUserId.slice(3, 19));
+    expect(res).toEqual({ status: 200, json: { revoked: true, thisDevice: true, appUserId: b.appUserId } });
+    expect(await call(w, handleAccountNonce, "/v1/account/nonce", bOnX)).toMatchObject({ status: 401 });
   });
 });
 

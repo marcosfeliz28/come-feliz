@@ -92,6 +92,13 @@ dispositivo está vinculado a una cuenta (`POST /v1/account/link`), el `appUserI
 acepta solo si `SHA-256(publicKey)` está registrado en la cuenta cuyo id de compras es ese `appUserId`
 (tabla `account_devices`).
 
+**Id propio ocupado por una cuenta (V05).** La cuenta que crea un teléfono usa su id propio como id de
+compras. Si ese teléfono sale de la cuenta (desvincular, o quitado desde otro teléfono con
+`POST /v1/account/revoke`), ya no puede usar ese id: la cuenta y sus compras se quedan en él. Sus ids
+independientes son entonces, por orden, `cf_<hash>` y `cf_` + base64url(SHA-256(`"come-feliz:detached:<n>:" + hash`))
+para n = 1…5; usa el primero que no sea el id de una cuenta («id independiente»). Con 5 cuentas
+creadas y abandonadas, crear otra da `409 too_many_accounts`.
+
 Cuerpo:
 
 ```json
@@ -127,23 +134,26 @@ Errores:
 | Código HTTP | `error` | Cuándo |
 |---|---|---|
 | 400 | `bad_request` | Cuerpo que no es JSON, falta un campo, `appUserId` con otro formato, `publicKey`/`signature` de otra longitud o no canónicos, `timestamp` que no es un entero positivo |
-| 401 | `session_invalid` + `reason: "key_mismatch"` | `appUserId` no es el id propio de `publicKey` ni el de una cuenta en la que esa clave esté registrada (también tras desvincular este teléfono o eliminar la cuenta; la app vuelve entonces a su id propio) |
+| 401 | `session_invalid` + `reason: "key_mismatch"` | `appUserId` no es un id independiente de `publicKey` ni el de una cuenta en la que esa clave esté registrada (también tras desvincular o quitar este teléfono, o eliminar la cuenta; la app vuelve entonces a su id independiente) |
+| 401 | `session_invalid` + `reason: "device_revoked"` + `appUserId` | `appUserId` es uno de los ids propios de esta clave, pero hoy es el id de una cuenta en la que la clave ya no está (el teléfono fundó la cuenta y salió de ella). `appUserId` de la respuesta es el id independiente que debe usar desde ahora; la app lo guarda (solo en el teléfono) y pide la sesión otra vez |
 | 401 | `session_invalid` + `reason: "timestamp"` + `serverTime` | `timestamp` a más de 5 minutos del reloj del servidor. `serverTime` (epoch ms) permite a la app corregir un reloj mal puesto y reintentar una vez |
 | 401 | `session_invalid` + `reason: "signature"` | La firma no es válida |
 | 401 | `session_invalid` + `reason: "replay"` | `timestamp` no es mayor que el último aceptado para esa clave |
 | 413 | `payload_too_large` | Cuerpo de más de 2 KiB |
-| 429 | `too_many_requests` | Más de 30 peticiones por IP y hora |
+| 429 | `too_many_requests` | Más de `SESSIONS_PER_IP_PER_HOUR` peticiones (300 por defecto) desde la misma IP en la misma hora de reloj (ver «Límites por IP» en `docs/AUDITORIA.md`) |
 | 503 | `not_configured` | Falta `TOKEN_SECRET` |
 
 ### Token de sesión
 
 `base64url(JSON payload) + "." + base64url(HMAC-SHA256("session." + base64url(payload), TOKEN_SECRET))`
 
-Payload: `{ "typ": "session", "sub": "<appUserId>", "iat": <epoch ms>, "exp": <epoch ms> }` (1 hora).
-En una sesión para una cuenta vinculada (`sub` distinto del id propio de la clave) el payload lleva
-además `"dev": "<base64url(SHA-256(publicKey))>"`, y cada ruta protegida comprueba que esa clave sigue
-registrada en la cuenta de `sub`: al desvincular el teléfono o eliminar la cuenta sus sesiones dejan de
-valer al momento (`401 session_invalid`).
+Payload: `{ "typ": "session", "sub": "<appUserId>", "dev": "<base64url(SHA-256(publicKey))>", "iat": <epoch ms>, "exp": <epoch ms> }`
+(1 hora). Todas las sesiones llevan `dev` (las emitidas antes de V05 para el id propio no lo llevan y se
+lee del `sub`). En **cada** petición protegida se comprueba que esa clave aún puede usar `sub`: si `sub`
+es el id de una cuenta, la clave debe seguir registrada en ella (también la del teléfono que la fundó);
+si no, `sub` debe ser uno de sus ids propios. Al desvincular o quitar el teléfono, o eliminar la cuenta,
+sus sesiones dejan de valer al momento (`401 session_invalid`, `reason: "device_revoked"`), aunque no
+hayan caducado.
 **Separación de dominios** con el token de coach antiguo: el de coach firma el segmento del payload tal
 cual y el de sesión firma `"session." + segmento` (un segmento base64url nunca contiene `.`), y además
 se exige `typ: "session"`. Un token de coach nunca vale como sesión ni una sesión como token de coach.
@@ -156,7 +166,7 @@ las cabeceras, antes de leer el cuerpo:
 | Código HTTP | `error` | Cuándo |
 |---|---|---|
 | 401 | `session_required` | Falta `Authorization: Bearer …` (enviar solo `X-App-User-Id` o `X-Coach-Token` también da esto) |
-| 401 | `session_invalid` | Token mal formado, firma incorrecta o de otro tipo (p. ej. un token de coach), o sesión de una cuenta vinculada cuyo teléfono ya no está en la cuenta |
+| 401 | `session_invalid` | Token mal formado, firma incorrecta o de otro tipo (p. ej. un token de coach); con `reason: "device_revoked"`: el teléfono ya no está en la cuenta de `sub` (la app pide otra sesión y recibe su id independiente) |
 | 401 | `session_expired` | Token válido pero vencido |
 | 503 | `not_configured` | Falta `TOKEN_SECRET` |
 
@@ -169,7 +179,8 @@ app user id de RevenueCat).
 Modelo (migración `0007_accounts.sql`):
 
 - `accounts(id, app_user_id UNIQUE, created_at)`: `app_user_id` es el id de compras de la cuenta = el
-  `cf_…` del teléfono que vinculó primero. No cambia mientras la cuenta exista.
+  id independiente del teléfono que vinculó primero (normalmente su `cf_…` propio). No cambia mientras
+  la cuenta exista, aunque ese teléfono salga de ella.
 - `account_identities(provider, subject, account_id, created_at)`: `provider` = `apple` | `google`,
   `subject` = el `sub` del token. Como máximo una identidad de cada proveedor por cuenta. **No se guarda
   correo, nombre ni token.**
@@ -185,7 +196,7 @@ verificado por el servidor. Conocer un app user id (o una clave pública) no per
 clave ni obtener sesiones para ese id.
 
 Todas las rutas: `POST`, cabecera `Authorization: Bearer <sesión>` (ver «Rutas protegidas»), cuerpo JSON de
-máx. 16 KiB, y un límite común de **30 peticiones por IP y hora** entre las cuatro (`429 too_many_requests`,
+máx. 16 KiB, y un límite común de **`ACCOUNT_REQUESTS_PER_IP_PER_HOUR` peticiones (60 por defecto) por IP y hora de reloj** entre todas (`429 too_many_requests`,
 comprobado justo después de la sesión).
 
 ### Verificación del token de identidad
@@ -236,11 +247,13 @@ Semántica (la clave es la del teléfono que hace la petición, sacada de la ses
 
 - Identidad ya vinculada a la cuenta X → este teléfono se registra en X. Respuesta
   `{ "appUserId": X, "switched": X !== sub }` (idempotente si ya estaba).
-- Identidad nueva y el teléfono ya está en una cuenta Y (o fundó Y y luego se desvinculó) → la identidad
-  se añade a Y (así un iPhone vinculado con Apple puede añadir Google para un Android). `409` si Y ya
-  tiene otra identidad de ese proveedor.
-- Identidad nueva y teléfono sin cuenta → cuenta nueva con `app_user_id` = id propio del teléfono;
-  `{ "appUserId": <ese id>, "switched": false }`.
+- Identidad nueva y el teléfono ya está en una cuenta Y → la identidad se añade a Y (así un iPhone
+  vinculado con Apple puede añadir Google para un Android). `409` si Y ya tiene otra identidad de ese
+  proveedor.
+- Identidad nueva y teléfono sin cuenta → cuenta nueva con `app_user_id` = id independiente del
+  teléfono; `{ "appUserId": <ese id>, "switched": <ese id ≠ sub> }`. Un teléfono que salió de una
+  cuenta (aunque la fundara) **no** vuelve a ella añadiendo otra identidad: solo entrando con una
+  identidad de esa cuenta (primer caso).
 - El teléfono está en otra cuenta distinta de la de la identidad → `409 already_linked` (`reason: "device"`).
 
 Con `switched: true` la app hace `Purchases.logIn(appUserId)`, pide sesiones para ese id, relee las
@@ -249,16 +262,19 @@ compras y llama a `/v1/credits` con `refresh: true`.
 ### `POST /v1/account/unlink`
 
 Cuerpo vacío o `{}`. Quita este teléfono de su cuenta (la cuenta y sus identidades se quedan). Respuesta
-`{ "appUserId": "<id propio del teléfono>", "unlinked": true | false }`. Sus sesiones para la cuenta dejan
-de valer al momento; la app vuelve a su id propio (`Purchases.logIn(<id propio>)`).
+`{ "appUserId": "<id independiente del teléfono>", "unlinked": true | false }`. Sus sesiones para la
+cuenta dejan de valer al momento; la app guarda ese id y lo usa (`Purchases.logIn(appUserId)`). Si el
+teléfono fundó la cuenta, ese id ya no es su id propio (que sigue siendo el de la cuenta) sino el
+siguiente id independiente: las compras de la cuenta, también las que hizo ese teléfono antes de
+vincular, se quedan en la cuenta.
 
 ### `POST /v1/account/delete`
 
 Cuerpo: `{ "provider", "idToken", "nonce", "authorizationCode"? }` — un inicio de sesión **nuevo** (con su
 nonce) con una identidad de la cuenta, y una sesión cuyo `sub` sea el `app_user_id` de esa cuenta.
 Borra la cuenta, sus identidades y sus teléfonos; las compras siguen en las tiendas y en RevenueCat (y el
-teléfono que la fundó sigue teniendo ese id como id propio). Respuesta
-`{ "deleted": true, "appUserId": "<id propio del teléfono>", "appleTokenRevoked": true | false | null }`.
+id de compras queda libre: vuelve a ser el id independiente del teléfono que la fundó). Respuesta
+`{ "deleted": true, "appUserId": "<id independiente del teléfono>", "appleTokenRevoked": true | false | null }`.
 
 `appleTokenRevoked`: con Apple y `authorizationCode`, si están configurados `APPLE_TEAM_ID`,
 `APPLE_SIGNIN_KEY_ID` y `APPLE_SIGNIN_PRIVATE_KEY`, el servidor canjea el código en
@@ -267,19 +283,43 @@ token en `https://appleid.apple.com/auth/revoke` (5 s por llamada): `true` si Ap
 si falló (la cuenta se borra igual). `null` si no está configurado o no se aplica. **A VERIFICAR** con la
 documentación de Apple antes de activarlo (Guideline 5.1.1(v)).
 
+### `POST /v1/account/devices`
+
+Cuerpo vacío o `{}`, con una sesión cuyo `sub` sea el id de una cuenta. Respuesta
+`{ "devices": [{ "deviceId": "<16 caracteres>", "thisDevice": true | false, "createdAt": <ms>, "lastSeen": <ms> }] }`,
+del uso más reciente al más antiguo. `deviceId` son los 16 primeros caracteres del hash de la clave
+(identifica el teléfono dentro de la cuenta; no sirve para abrir sesiones). `lastSeen` se actualiza al
+abrir cada sesión para la cuenta. `404 account_not_found` si `sub` no es el id de una cuenta.
+
+### `POST /v1/account/revoke`
+
+Cuerpo: `{ "deviceId", "provider", "idToken", "nonce" }` — como delete, un inicio de sesión **nuevo** con
+una identidad de la cuenta de la sesión (así quien tenga un teléfono vinculado pero no la cuenta de
+Apple/Google no puede quitar los teléfonos del dueño). Quita ese teléfono de la cuenta, **incluido el que
+la fundó**. La cuenta, sus identidades, sus compras y los demás teléfonos se quedan. El teléfono quitado
+pierde el acceso al momento: su siguiente petición da `401 session_invalid` (`device_revoked`) aunque su
+sesión no haya caducado, y su siguiente `POST /v1/session` para la cuenta da `key_mismatch` (o
+`device_revoked` con su nuevo id independiente si la fundó). Solo vuelve iniciando sesión con una
+identidad de la cuenta. Respuesta
+`{ "revoked": true, "thisDevice": true | false, "appUserId": "<id que usa ahora este teléfono>" }`
+(igual que antes, salvo que se haya quitado a sí mismo). `404 device_not_found` si ese teléfono no está
+en la cuenta.
+
 ### Errores de `/v1/account/*`
 
 | Código HTTP | `error` | Cuándo |
 |---|---|---|
-| 400 | `bad_request` | Cuerpo inválido: proveedor desconocido, `idToken` vacío o de más de 8 KiB, `nonce` con otro formato |
+| 400 | `bad_request` | Cuerpo inválido: proveedor desconocido, `idToken` vacío o de más de 8 KiB, `nonce` con otro formato, `deviceId` (revoke) que no tiene 16 caracteres base64url |
 | 401 | `session_required` / `session_invalid` / `session_expired` | Ver «Rutas protegidas» |
 | 401 | `nonce_invalid` | Nonce desconocido, caducado, ya usado o emitido para otra sesión |
 | 401 | `identity_invalid` + `reason` | Token rechazado: `format`, `algorithm`, `unknown_key`, `signature`, `issuer`, `audience`, `expired`, `not_yet_valid`, `issued_at`, `subject`, `nonce`, `stale` (Google sin nonce de más de 5 min), `reused` |
-| 403 | `account_mismatch` | (delete) La identidad es de otra cuenta que la de la sesión |
-| 404 | `account_not_found` | (delete) Esa identidad no está vinculada |
+| 403 | `account_mismatch` | (delete, revoke) La identidad es de otra cuenta que la de la sesión |
+| 404 | `account_not_found` | (delete, revoke) Esa identidad no está vinculada; (devices) la sesión no es de una cuenta |
+| 404 | `device_not_found` | (revoke) Ese teléfono no está en la cuenta |
 | 409 | `already_linked` + `reason` | (link) `device`: el teléfono está en otra cuenta; `provider`: la cuenta ya tiene otra identidad de ese proveedor; `conflict`: carrera que no se resolvió |
+| 409 | `too_many_accounts` | (link, unlink, delete, revoke) El teléfono ya fundó y dejó 5 cuentas: no le queda id independiente libre |
 | 413 | `payload_too_large` | Cuerpo de más de 16 KiB |
-| 429 | `too_many_requests` | Más de 30 peticiones por IP y hora, o más de 10 nonces por usuario y hora |
+| 429 | `too_many_requests` | Más de `ACCOUNT_REQUESTS_PER_IP_PER_HOUR` peticiones (60 por defecto) por IP y hora, o más de 10 nonces por usuario y hora |
 | 502 | `identity_unavailable` | No se pudieron descargar las claves del proveedor |
 | 503 | `not_configured` | Falta `TOKEN_SECRET`, o `APPLE_BUNDLE_ID` / `GOOGLE_CLIENT_IDS` para ese proveedor |
 
