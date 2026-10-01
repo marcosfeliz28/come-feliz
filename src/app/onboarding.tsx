@@ -5,13 +5,14 @@ import { KeyboardAvoidingView, Platform, ScrollView, Text, View } from 'react-na
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
-import { Body, Button, Card, Small, Title } from '../components/ui';
+import { Body, Button, Card, OptionCard, Small, Title } from '../components/ui';
 import { BRAND } from '../config';
 import { setWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { calculateGoals, MAX_PROTEIN_G, macroPercents, proteinCap } from '../lib/nutrition';
+import type { AppMode } from '../lib/types';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
@@ -23,6 +24,8 @@ export default function OnboardingScreen() {
   const insets = useSafeAreaInsets();
   const locale = currentLocale();
   const saveProfile = useApp((s) => s.saveProfile);
+  const setMode = useApp((s) => s.setMode);
+  const [mode, chooseMode] = useState<AppMode>('simple');
   const form = useProfileForm();
   const [step, setStep] = useState(0);
   const [saving, setSaving] = useState(false);
@@ -45,6 +48,7 @@ export default function OnboardingScreen() {
     setSaving(true);
     try {
       await setWeight(todayKey(), profile.weightKg);
+      await setMode(mode);
       // Saving the profile switches the navigator to the main tabs.
       await saveProfile(profile);
     } finally {
@@ -117,6 +121,22 @@ export default function OnboardingScreen() {
             <Body muted>{t('onboarding.resultBody')}</Body>
             <Title style={{ fontSize: font.large }}>{t('profile.macroTitle')}</Title>
             <MacroStyleFields form={form} />
+            <Title style={{ fontSize: font.large }}>{t('onboarding.modeTitle')}</Title>
+            <OptionCard
+              icon="leaf-outline"
+              title={t('settings.modeSimple')}
+              subtitle={t('settings.modeSimpleHint')}
+              selected={mode === 'simple'}
+              onPress={() => chooseMode('simple')}
+            />
+            <OptionCard
+              icon="options-outline"
+              title={t('settings.modeAdvanced')}
+              subtitle={t('settings.modeAdvancedHint')}
+              selected={mode === 'advanced'}
+              onPress={() => chooseMode('advanced')}
+            />
+            <Small>{t('onboarding.modeHint')}</Small>
             <Small>{t('onboarding.disclaimer')}</Small>
           </>
         )}

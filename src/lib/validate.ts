@@ -3,7 +3,21 @@ import { z } from 'zod';
 import type { ReminderSettings, ReminderTime } from '../store/app';
 import { isValidDateKey } from './dates';
 import { calculateGoals } from './nutrition';
-import type { ActivityLevel, FoodItem, FoodSource, Goals, GoalType, MacroStyle, Nutrients, Profile, Serving, Tier, UnitSystem } from './types';
+import type {
+  ActivityLevel,
+  AppMode,
+  FoodItem,
+  FoodSource,
+  Goals,
+  GoalType,
+  MacroStyle,
+  Nutrients,
+  Profile,
+  Serving,
+  TextSize,
+  Tier,
+  UnitSystem,
+} from './types';
 
 /*
  * Runtime checks for data read from storage or from backup files. TypeScript types don't protect
@@ -145,6 +159,10 @@ export function sanitizeReminders(v: unknown, defaults: ReminderSettings): Remin
 }
 
 export const sanitizeTier = (v: unknown): Tier => (oneOf(v, TIERS) ? v : 'free');
+
+export const sanitizeMode = (v: unknown): AppMode => (v === 'advanced' ? 'advanced' : 'simple');
+
+export const sanitizeTextSize = (v: unknown): TextSize => (v === 'large' || v === 'xlarge' ? v : 'normal');
 
 export const sanitizeLanguage = (v: unknown): 'system' | 'es' | 'en' =>
   oneOf(v, ['system', 'es', 'en'] as const) ? v : 'system';

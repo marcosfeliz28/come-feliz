@@ -113,6 +113,16 @@ export type UnitSystem = 'imperial' | 'metric';
  */
 export type MacroStyle = 'high_protein' | 'balanced';
 
+/**
+ * Which tools the app shows (phase 6): 'simple' is the everyday app; 'advanced' adds tools for people
+ * who want more detail (measurements, progress photos, comparing periods…). The plan decides what is
+ * paid; the mode only decides what is shown.
+ */
+export type AppMode = 'simple' | 'advanced';
+
+/** Size of the app's text, on top of the phone's own text size (improvement 29). */
+export type TextSize = 'normal' | 'large' | 'xlarge';
+
 export type Profile = {
   name?: string;
   sex: Sex;

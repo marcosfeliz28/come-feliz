@@ -70,10 +70,24 @@ export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
 
 export const radius = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 };
 
-export const font = {
+const BASE_FONT = {
   small: 13,
   body: 16,
   large: 18,
   title: 22,
   hero: 34,
 };
+
+/** The app's text size setting (improvement 29), on top of the phone's own text size. */
+export const TEXT_SCALES = { normal: 1, large: 1.15, xlarge: 1.3 } as const;
+
+/**
+ * Font sizes, read when each component renders. `applyTextSize` changes them in place; the root
+ * layout then remounts the navigator so every screen renders with the new sizes.
+ */
+export const font = { ...BASE_FONT };
+
+export function applyTextSize(size: keyof typeof TEXT_SCALES): void {
+  const k = TEXT_SCALES[size] ?? 1;
+  for (const key of Object.keys(BASE_FONT) as (keyof typeof BASE_FONT)[]) font[key] = Math.round(BASE_FONT[key] * k);
+}

@@ -117,6 +117,8 @@ export const en: Translation = {
     },
   },
   onboarding: {
+    modeTitle: 'How do you want to use the app?',
+    modeHint: 'You can change it later in Settings.',
     welcomeTitle: 'Welcome to Come Feliz!',
     welcomeBody:
       'Track calories and macros the easy way, Dominican food included. First, a few details to calculate your daily goal.',
@@ -468,6 +470,16 @@ export const en: Translation = {
     legal: 'By purchasing you accept the Terms and the Privacy Policy.',
   },
   settings: {
+    modeTitle: 'App mode',
+    modeSimple: 'Simple',
+    modeAdvanced: 'Advanced',
+    modeSimpleHint: 'The essentials to log and see your day. You can switch to Advanced anytime.',
+    modeAdvancedHint: 'Everything in Simple, plus measurements, progress photos and comparing weeks and months.',
+    textSizeTitle: 'Text size',
+    textNormal: 'Normal',
+    textLarge: 'Large',
+    textXLarge: 'Extra large',
+    textSizeHint: 'Adds to your phone’s text size. When you change it, the app goes back to the home screen.',
     title: 'Settings',
     plan: 'Your plan',
     profile: 'Profile',

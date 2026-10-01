@@ -1,0 +1,109 @@
+/// <reference types="jest" />
+/*
+ * Improvement 29 (accessibility), checked on the source of every screen and component:
+ *   - every pressable element tells screen readers what it is (accessibilityRole);
+ *   - every text field has a name a screen reader can read (label or accessibilityLabel);
+ *   - nothing turns off the phone's text size (allowFontScaling={false});
+ * and the app's own text size setting scales every font size.
+ * Static checks: they don't replace trying the app with TalkBack and VoiceOver (pending on phones).
+ */
+import { applyTextSize, font, TEXT_SCALES } from '../../theme';
+import { sanitizeMode, sanitizeTextSize } from '../validate';
+
+/* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
+const fs = require('node:fs') as {
+  readdirSync(p: string, o: { withFileTypes: true }): { name: string; isDirectory(): boolean }[];
+  readFileSync(p: string, enc: string): string;
+};
+const path = require('node:path') as { join(...parts: string[]): string };
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+// Jest runs from the project root.
+const ROOT = path.join(process.cwd(), 'src');
+
+function sources(dir: string): string[] {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) return entry.name === '__tests__' ? [] : sources(full);
+    return entry.name.endsWith('.tsx') ? [full] : [];
+  });
+}
+
+/** The opening tags of `element` in a file (up to the `>` that closes it, skipping `{…}` and `=>`). */
+function openingTags(text: string, element: string): { tag: string; line: number }[] {
+  const out: { tag: string; line: number }[] = [];
+  const re = new RegExp(`<${element}\\b`, 'g');
+  for (let m = re.exec(text); m; m = re.exec(text)) {
+    let depth = 0;
+    let j = m.index + 1;
+    for (; j < text.length; j++) {
+      const ch = text[j];
+      if (ch === '{') depth++;
+      else if (ch === '}') depth--;
+      else if (ch === '>' && depth === 0 && text[j - 1] !== '=') break;
+    }
+    out.push({ tag: text.slice(m.index, j + 1), line: text.slice(0, m.index).split('\n').length });
+  }
+  return out;
+}
+
+const files = [...sources(path.join(ROOT, 'app')), ...sources(path.join(ROOT, 'components'))];
+
+describe('accessibility of every screen and component (improvement 29)', () => {
+  it('reads the app sources', () => {
+    expect(files.length).toBeGreaterThan(30);
+  });
+
+  it('every pressable element has an accessibility role', () => {
+    const missing: string[] = [];
+    for (const file of files) {
+      const text = fs.readFileSync(file, 'utf8');
+      for (const element of ['Pressable', 'TouchableOpacity', 'TouchableHighlight']) {
+        for (const { tag, line } of openingTags(text, element)) {
+          if (!tag.includes('accessibilityRole') && !tag.includes('accessible={false}')) missing.push(`${file}:${line}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('every text field has a name for screen readers', () => {
+    const missing: string[] = [];
+    for (const file of files) {
+      const text = fs.readFileSync(file, 'utf8');
+      for (const { tag, line } of openingTags(text, 'Field')) {
+        if (!/\blabel=/.test(tag) && !tag.includes('accessibilityLabel')) missing.push(`${file}:${line}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('nothing turns off the phone’s text size', () => {
+    const offenders = files.filter((file) => /allowFontScaling=\{false\}/.test(fs.readFileSync(file, 'utf8')));
+    expect(offenders).toEqual([]);
+  });
+});
+
+describe('the app’s text size setting', () => {
+  afterEach(() => applyTextSize('normal'));
+
+  it('scales every font size and goes back to normal', () => {
+    applyTextSize('normal');
+    const normal = { ...font };
+    expect(normal).toEqual({ small: 13, body: 16, large: 18, title: 22, hero: 34 });
+    applyTextSize('large');
+    expect(font.body).toBe(Math.round(16 * TEXT_SCALES.large));
+    applyTextSize('xlarge');
+    for (const key of Object.keys(normal) as (keyof typeof normal)[]) expect(font[key]).toBe(Math.round(normal[key] * 1.3));
+    applyTextSize('normal');
+    expect(font).toEqual(normal);
+  });
+
+  it('stored values are checked: anything unknown is the default', () => {
+    expect(sanitizeTextSize('large')).toBe('large');
+    expect(sanitizeTextSize('huge')).toBe('normal');
+    expect(sanitizeMode('advanced')).toBe('advanced');
+    expect(sanitizeMode('pro')).toBe('simple');
+    expect(sanitizeMode(undefined)).toBe('simple');
+  });
+});

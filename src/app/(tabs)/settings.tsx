@@ -17,6 +17,7 @@ import { createBackup, entriesToCsv, inspectBackup, restoreBackup, restoreBackup
 import { todayKey } from '../../lib/dates';
 import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
 import { formatDateFull, formatNumber } from '../../lib/format';
+import type { AppMode, TextSize } from '../../lib/types';
 import { useApp, useTier } from '../../store/app';
 import { font, spacing, useColors } from '../../theme';
 
@@ -29,6 +30,10 @@ export default function SettingsScreen() {
   const language = useApp((s) => s.language);
   const setLanguage = useApp((s) => s.setLanguage);
   const celebrations = useApp((s) => s.celebrations);
+  const mode = useApp((s) => s.mode);
+  const setMode = useApp((s) => s.setMode);
+  const textSize = useApp((s) => s.textSize);
+  const setTextSize = useApp((s) => s.setTextSize);
   const setCelebrations = useApp((s) => s.setCelebrations);
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
   const [hasUndo, setHasUndo] = useState(false);
@@ -228,6 +233,29 @@ export default function SettingsScreen() {
           onValueChange={setCelebrations}
         />
       </Card>
+
+      <SectionTitle>{t('settings.modeTitle')}</SectionTitle>
+      <Segmented<AppMode>
+        value={mode}
+        onChange={setMode}
+        options={[
+          { value: 'simple', label: t('settings.modeSimple') },
+          { value: 'advanced', label: t('settings.modeAdvanced') },
+        ]}
+      />
+      <Small>{t(mode === 'advanced' ? 'settings.modeAdvancedHint' : 'settings.modeSimpleHint')}</Small>
+
+      <SectionTitle>{t('settings.textSizeTitle')}</SectionTitle>
+      <Segmented<TextSize>
+        value={textSize}
+        onChange={setTextSize}
+        options={[
+          { value: 'normal', label: t('settings.textNormal') },
+          { value: 'large', label: t('settings.textLarge') },
+          { value: 'xlarge', label: t('settings.textXLarge') },
+        ]}
+      />
+      <Small>{t('settings.textSizeHint')}</Small>
 
       <SectionTitle>{t('settings.language')}</SectionTitle>
       <Segmented<LanguageSetting>

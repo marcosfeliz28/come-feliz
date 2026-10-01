@@ -115,6 +115,8 @@ export const es = {
     },
   },
   onboarding: {
+    modeTitle: '¿Cómo quieres usar la app?',
+    modeHint: 'Lo puedes cambiar después en Ajustes.',
     welcomeTitle: '¡Te damos la bienvenida a Come Feliz!',
     welcomeBody:
       'Cuenta tus calorías y macros fácil, con la comida dominicana incluida. Primero, unos datos para calcular tu meta diaria.',
@@ -466,6 +468,16 @@ export const es = {
     legal: 'Al comprar aceptas los Términos y la Política de privacidad.',
   },
   settings: {
+    modeTitle: 'Modo de la app',
+    modeSimple: 'Sencillo',
+    modeAdvanced: 'Avanzado',
+    modeSimpleHint: 'Lo esencial para anotar y ver tu día. Puedes pasar a Avanzado cuando quieras.',
+    modeAdvancedHint: 'Todo lo de Sencillo y además medidas, fotos de progreso y comparar semanas y meses.',
+    textSizeTitle: 'Tamaño de la letra',
+    textNormal: 'Normal',
+    textLarge: 'Grande',
+    textXLarge: 'Muy grande',
+    textSizeHint: 'Se suma al tamaño de letra de tu teléfono. Al cambiarlo, la app vuelve a la pantalla de inicio.',
     title: 'Ajustes',
     plan: 'Tu plan',
     profile: 'Perfil',

@@ -21,6 +21,8 @@ export default function RootLayout() {
   const c = useColors();
   const ready = useApp((s) => s.ready);
   const hasProfile = useApp((s) => s.profile !== null);
+  // Changing the text size remounts the navigator, so every screen renders with the new font sizes.
+  const textSize = useApp((s) => s.textSize);
   const load = useApp((s) => s.load);
   const [error, setError] = useState(false);
 
@@ -66,6 +68,7 @@ export default function RootLayout() {
       <ThemeProvider value={navTheme}>
         <StatusBar style={scheme === 'dark' ? 'light' : 'dark'} />
         <Stack
+          key={textSize}
           screenOptions={{
             headerTintColor: p.primary,
             headerTitleStyle: { color: p.text },

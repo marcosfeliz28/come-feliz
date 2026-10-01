@@ -4,8 +4,19 @@ import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { calculateGoals } from '../lib/nutrition';
 import { resolveTier } from '../lib/tiers';
-import type { Goals, Profile, Tier } from '../lib/types';
-import { goalsForProfile, sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../lib/validate';
+import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
+import {
+  goalsForProfile,
+  sanitizeDateTime,
+  sanitizeGoals,
+  sanitizeLanguage,
+  sanitizeMode,
+  sanitizeProfile,
+  sanitizeReminders,
+  sanitizeTextSize,
+  sanitizeTier,
+} from '../lib/validate';
+import { applyTextSize } from '../theme';
 
 export type ReminderTime = { enabled: boolean; hour: number; minute: number };
 
@@ -39,6 +50,10 @@ type AppState = {
   dataVersion: number;
   /** Confetti when a logging streak reaches a milestone (the message is shown either way). */
   celebrations: boolean;
+  /** Sencillo or Avanzado: which tools are shown (types.ts AppMode). */
+  mode: AppMode;
+  /** The app's text size (improvement 29). */
+  textSize: TextSize;
 
   load: () => Promise<void>;
   saveProfile: (profile: Profile) => Promise<void>;
@@ -48,6 +63,8 @@ type AppState = {
   setPurchaseState: (state: { tier: Tier; coachUntil: string | null }) => Promise<void>;
   setCredits: (credits: AppState['credits']) => void;
   setCelebrations: (on: boolean) => Promise<void>;
+  setMode: (mode: AppMode) => Promise<void>;
+  setTextSize: (size: TextSize) => Promise<void>;
   touchData: () => void;
   /** Time used to decide whether Coach months are still active. */
   clock: number;
@@ -65,10 +82,12 @@ export const useApp = create<AppState>((set, get) => ({
   credits: null,
   dataVersion: 0,
   celebrations: true,
+  mode: 'simple',
+  textSize: 'normal',
   clock: Date.now(),
 
   load: async () => {
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -76,12 +95,16 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>('purchasedTier'),
       kvGet<unknown>('coachUntil'),
       kvGet<unknown>('celebrations'),
+      kvGet<unknown>('appMode'),
+      kvGet<unknown>('textSize'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
     const goals = sanitizeGoals(rawGoals);
     const lang = sanitizeLanguage(rawLanguage);
     applyLanguage(lang);
+    const textSize = sanitizeTextSize(rawTextSize);
+    applyTextSize(textSize);
     set({
       ready: true,
       profile,
@@ -91,6 +114,8 @@ export const useApp = create<AppState>((set, get) => ({
       purchasedTier: sanitizeTier(rawTier),
       coachUntil: sanitizeDateTime(rawCoachUntil),
       celebrations: rawCelebrations !== false,
+      mode: sanitizeMode(rawMode),
+      textSize,
     });
   },
 
@@ -131,6 +156,17 @@ export const useApp = create<AppState>((set, get) => ({
     set({ celebrations: on });
   },
 
+  setMode: async (mode) => {
+    await kvSet('appMode', mode);
+    set({ mode });
+  },
+
+  setTextSize: async (textSize) => {
+    await kvSet('textSize', textSize);
+    applyTextSize(textSize);
+    set({ textSize });
+  },
+
   touchData: () => set((s) => ({ dataVersion: s.dataVersion + 1 })),
 
   tick: () => set({ clock: Date.now() }),
@@ -145,4 +181,9 @@ export function useTier(): Tier {
   const coachUntil = useApp((s) => s.coachUntil);
   const clock = useApp((s) => s.clock);
   return resolveTier(purchasedTier, coachUntil, new Date(clock));
+}
+
+/** True in Avanzado mode (types.ts AppMode). */
+export function useAdvanced(): boolean {
+  return useApp((s) => s.mode === 'advanced');
 }
