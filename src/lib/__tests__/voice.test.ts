@@ -1,7 +1,7 @@
 /// <reference types="jest" />
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import type { FoodItem } from '../types';
-import { buildVoiceCatalog, interpretMeal, singular } from '../voice';
+import { buildVoiceCatalog, interpretMeal, singular, undiminish } from '../voice';
 
 const es = buildVoiceCatalog(LOCAL_FOODS, [], 'es');
 const en = buildVoiceCatalog(LOCAL_FOODS, [], 'en');
@@ -98,6 +98,29 @@ describe('voice logging (Sabor Latino): what was said → foods and portions', (
     const start = Date.now();
     for (let n = 0; n < 20; n++) interpretMeal(text, es);
     expect((Date.now() - start) / 20).toBeLessThan(200);
+  });
+
+  it('Dominican diminutives: yuquita, huevito, juguito, arrocito, habichuelitas…', () => {
+    const keys = (text: string) => interpretMeal(text, es).items.map((i) => i.food?.key ?? null);
+    // What the owner said in the first test on a phone.
+    expect(keys('Comí chicharrón con una yuquita')).toEqual(['local:do-chicharron-cerdo', expect.stringMatching(/^local:do-yuca/)]);
+    expect(keys('un huevito')).toEqual([expect.stringMatching(/huevo/)]);
+    expect(keys('un juguito de naranja')).toEqual(['local:dr-jugo-naranja']);
+    expect(keys('arrocito y habichuelitas')).toEqual([expect.stringMatching(/arroz/), expect.stringMatching(/habichuela/)]);
+    expect(keys('unos platanitos')).toEqual([expect.stringMatching(/platano|maduro|toston/)]);
+    expect(interpretMeal('un pedacito de pan de agua', es).items[0]).toMatchObject({ phrase: 'pan de agua' });
+    // The dictation writes "morí soñando".
+    expect(interpretMeal('Me tomé un morí soñando', es).items[0]).toMatchObject({ confidence: 'high' });
+    // Words that only look like diminutives are left alone; sizes and units keep their meaning.
+    expect(undiminish('frito', es.words)).toBeNull();
+    expect(undiminish('burrito', es.words)).toBeNull();
+    expect(undiminish('ahorita', es.words)).toBeNull();
+    expect(undiminish('chiquito', es.words)).toBeNull();
+    expect(undiminish('tacita', es.words)).toBeNull();
+    expect(undiminish('pedacito', es.words)).toBe('pedazo');
+    expect(undiminish('arrocito', es.words)).toBe('arroz');
+    expect(undiminish('limoncito', es.words)).toBe('limon');
+    expect(undiminish('habichuelitas', es.words)).toBe('habichuelas');
   });
 
   it('singular forms match plurals', () => {

@@ -623,7 +623,7 @@ export const LOCAL_FOODS: LocalFood[] = [
   {
     id: 'dr-morir-sonando',
     name: { es: 'Morir soñando', en: 'Morir soñando (orange juice and milk)' },
-    aliases: ['morir sonando', 'morisoñando', 'morisonando', 'jugo de naranja con leche', 'orange milk drink'],
+    aliases: ['morir sonando', 'mori sonando', 'morisoñando', 'morisonando', 'jugo de naranja con leche', 'orange milk drink'],
     category: 'drink',
     per100g: { kcal: 80, protein: 2.2, carbs: 13, fat: 2, sugar: 12.5 },
     servings: [sv('1 vaso', '1 glass', 240), sv('1 vaso grande', '1 large glass', 400)],

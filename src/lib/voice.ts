@@ -42,6 +42,8 @@ export type VoiceCatalog = {
   entries: Entry[];
   /** Multi-word names that contain splitting or number words ("moros y cristianos", "tres leches"). */
   protectedPhrases: string[][];
+  /** Every word of the food names, as written and in singular (to read diminutives). */
+  words: Set<string>;
 };
 
 /* ---------- vocabulary (normalized: lowercase, no accents) ---------- */
@@ -171,7 +173,51 @@ export function buildVoiceCatalog(localFoods: LocalFood[], mine: FoodItem[], loc
     }
   }
   for (const combo of COMBOS.keys()) phrases.set(combo, combo.split(' '));
-  return { entries, protectedPhrases: [...phrases.values()].sort((a, b) => b.length - a.length) };
+  const words = new Set<string>();
+  for (const entry of entries) {
+    for (const word of entry.texts.flatMap((text) => text.split(' '))) {
+      if (word.length > 1) words.add(word).add(singular(word));
+    }
+  }
+  return { entries, protectedPhrases: [...phrases.values()].sort((a, b) => b.length - a.length), words };
+}
+
+/* ---------- diminutives ---------- */
+
+const LEAD_IN_WORDS = new Set(LEAD_INS.flat());
+
+/**
+ * The word a Dominican diminutive stands for ("yuquita" → "yuca", "juguito" → "jugo", "arrocito" →
+ * "arroz", "habichuelitas" → "habichuelas", "pedacito" → "pedazo"), or null. Only when that word is a
+ * food word or a unit the app knows, so other words ending in -ito/-ita are left alone.
+ */
+export function undiminish(word: string, words: Set<string>): string | null {
+  const known = (w: string) => words.has(w) || !!unitOf(w);
+  if (known(word) || SIZES.has(word) || FILLERS.has(word) || NUMBER_WORDS.has(word) || LEAD_IN_WORDS.has(word)) return null;
+  const m = /^(.{2,}?)(?:it|ic)([oa])(s?)$/.exec(word);
+  if (!m) return null;
+  const [, stem, gender, plural] = m as unknown as [string, string, string, string];
+  const candidates = [stem + gender, stem + 'e', stem + 'i', stem];
+  if (stem.endsWith('qu')) candidates.push(`${stem.slice(0, -2)}c${gender}`); // yuqu-ita → yuca
+  if (stem.endsWith('gu')) candidates.push(`${stem.slice(0, -2)}g${gender}`); // jugu-ito → jugo
+  if (stem.endsWith('c')) {
+    const base = stem.slice(0, -1);
+    // pedac-ito → pedazo, arroc-ito → arroz, cafec-ito → cafe, panec-ito → pan
+    candidates.push(`${base}z${gender}`, `${base}z`, base, base + gender);
+    if (base.endsWith('e')) candidates.push(base.slice(0, -1));
+  }
+  for (const c of candidates) {
+    if (!plural) {
+      if (known(c)) return c;
+      continue;
+    }
+    // Keep the plural as the food names write it ("habichuelas", "tostones"), so phrases still match.
+    const plurals = c.endsWith('z') ? [`${c.slice(0, -1)}ces`] : /[aeiou]$/.test(c) ? [`${c}s`] : [`${c}es`];
+    const written = plurals.find((p) => words.has(p));
+    if (written) return written;
+    if (known(c)) return c;
+  }
+  return null;
 }
 
 type Scored = { entry: Entry; score: number; exact: boolean; prefix: boolean };
@@ -501,7 +547,8 @@ function interpretPart(catalog: VoiceCatalog, amount: Amount): VoiceItem[] {
 
 /** Foods, portions and meal in what the user said. Empty when nothing food-like was found. */
 export function interpretMeal(said: string, catalog: VoiceCatalog): VoiceResult {
-  const { tokens, meal } = clean(protect(tokenize(said), catalog.protectedPhrases));
+  const words = tokenize(said).map((t) => (t.kind === 'word' ? { ...t, norm: undiminish(t.norm, catalog.words) ?? t.norm } : t));
+  const { tokens, meal } = clean(protect(words, catalog.protectedPhrases));
   const items = splitItems(tokens).flatMap((part) => interpretPart(catalog, readAmount(part)));
   return { items, meal };
 }
