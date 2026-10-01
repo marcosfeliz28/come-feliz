@@ -22,6 +22,20 @@ let epoch = 0;
 export type AdsState = { ready: boolean; nonPersonalized: boolean; epoch: number };
 const listeners = new Set<(state: AdsState) => void>();
 
+/**
+ * What the app did with ads and consent in this session, in order (for the diagnostics screen; V13).
+ * Only the step and its outcome: no ids. It shows the app's calls, not the network traffic of the
+ * SDKs, which only a capture on a real phone can show (docs/AUDITORIA.md, «Comunicaciones y
+ * consentimiento»).
+ */
+export type AdsEvent = { at: number; step: string; detail?: string };
+const events: AdsEvent[] = [];
+function logAds(step: string, detail?: string) {
+  events.push({ at: Date.now(), step, ...(detail !== undefined ? { detail } : {}) });
+  if (events.length > 50) events.shift();
+}
+export const adsEvents = (): readonly AdsEvent[] => [...events];
+
 export function loadAdsModule(): AdsModule | null {
   if (mod) return mod;
   try {
@@ -87,16 +101,27 @@ export function initAds(): Promise<boolean> {
   if (initializing) return initializing;
   initializing = (async () => {
     const m = loadAdsModule();
-    if (!m) return false;
+    if (!m) {
+      logAds('module_missing');
+      return false;
+    }
     try {
+      logAds('consent_gather_start');
       const consent = await m.AdsConsent.gatherConsent();
+      logAds('consent_gathered', `status=${String(consent.status)} canRequestAds=${consent.canRequestAds}`);
       await requestTracking();
-      if (!consent.canRequestAds) return false;
+      logAds('tracking', Platform.OS === 'ios' ? `allowed=${trackingAllowed}` : 'android: no ATT');
+      if (!consent.canRequestAds) {
+        logAds('sdk_not_initialized', 'no consent to request ads');
+        return false;
+      }
       await m.default().initialize();
       ready = true;
+      logAds('sdk_initialized', `nonPersonalized=${!trackingAllowed}`);
       notify();
       return true;
     } catch (error) {
+      logAds('init_failed');
       console.warn('Ads init failed', error);
       return false;
     } finally {
@@ -111,6 +136,7 @@ export async function showAdPrivacyOptions(): Promise<void> {
   const m = loadAdsModule();
   if (!m) return;
   const info = await m.AdsConsent.showPrivacyOptionsForm();
+  logAds('privacy_form_closed', `status=${String(info.status)} canRequestAds=${info.canRequestAds}`);
   if (!info.canRequestAds && ready) {
     // Consent withdrawn: stop showing ads until it's given again.
     ready = false;
@@ -123,6 +149,22 @@ export async function showAdPrivacyOptions(): Promise<void> {
     epoch++;
     notify();
   }
+}
+
+/** Current ads and consent state, for the diagnostics screen (no ids). */
+export async function adsDiagnostics(): Promise<string[]> {
+  const m = loadAdsModule();
+  const lines = [`module=${m ? 'present' : 'missing'} ready=${ready} nonPersonalized=${!trackingAllowed} epoch=${epoch}`];
+  if (!m) return lines;
+  try {
+    const info = await m.AdsConsent.getConsentInfo();
+    lines.push(
+      `consent status=${String(info.status)} canRequestAds=${info.canRequestAds} privacyOptions=${String(info.privacyOptionsRequirementStatus)}`,
+    );
+  } catch (error) {
+    lines.push(`consent info unavailable: ${error instanceof Error ? error.message : String(error)}`);
+  }
+  return lines;
 }
 
 export async function adPrivacyOptionsRequired(): Promise<boolean> {

@@ -1,7 +1,7 @@
-import type { AdsState } from './ads';
+import type { AdsEvent, AdsState } from './ads';
 
 /** Web preview only: AdMob has no web SDK, so ads are disabled. Mirrors ads.ts (see ads.test.ts). */
-export type { AdsState };
+export type { AdsEvent, AdsState };
 
 export function loadAdsModule(): null {
   return null;
@@ -15,3 +15,5 @@ export const initAds = async () => false;
 export const showAdPrivacyOptions = async () => {};
 export const adPrivacyOptionsRequired = async () => false;
 export const bannerUnitId = () => '';
+export const adsEvents = (): readonly AdsEvent[] => [];
+export const adsDiagnostics = async () => ['web: no ads'];

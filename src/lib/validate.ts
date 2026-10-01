@@ -361,6 +361,17 @@ export function checkBackupTables(tables: unknown): BackupCheck {
 
   const recipeIds = new Set(rows.recipes.map((r) => r.id));
   if (rows.recipe_items.some((i) => !recipeIds.has(i.recipe_id))) return { ok: false, reason: 'recipe_items: recipe_id' };
+  // Favorites of a custom food or recipe that isn't in the file point at nothing: left out (src/db/integrity.ts).
+  const customIds = new Set(rows.custom_foods.map((r) => r.id));
+  const dangling = (key: unknown) => {
+    const m = /^(custom|recipe):(\d+)$/.exec(String(key));
+    return !!m && !(m[1] === 'custom' ? customIds : recipeIds).has(Number(m[2]));
+  };
+  const danglingFavorites = rows.favorites.filter((f) => dangling(f.food_key)).length;
+  if (danglingFavorites > 0) {
+    rows.favorites = rows.favorites.filter((f) => !dangling(f.food_key));
+    counts.favorites = rows.favorites.length;
+  }
 
   // Settings stored as JSON must still be valid.
   for (const kv of rows.kv) {
@@ -379,5 +390,6 @@ export function checkBackupTables(tables: unknown): BackupCheck {
     const list = tables[table];
     if (Array.isArray(list) && list.length > 0) ignored[table] = list.length;
   }
+  if (danglingFavorites > 0) ignored.favorites = danglingFavorites;
   return { ok: true, rows, counts, ignored };
 }

@@ -554,6 +554,18 @@ export const en: Translation = {
       failed: 'Couldn’t complete it. Please try again.',
     },
   },
+  diagnostics: {
+    title: 'Technical diagnostics',
+    rowHint: 'Database and ads checks on this phone',
+    intro: 'Runs on this phone the technical checks that can’t be made on a computer: database transactions, deletions, clean-up, migrations, and whether your backup would be valid.',
+    privacy: 'The checks that write use a separate file that is deleted at the end. Your data is only read. Nothing is sent: you decide whether to share the result.',
+    run: 'Run checks',
+    database: 'Database',
+    ads: 'Ads and consent (this session)',
+    adsNote: 'This shows what the app did, not what Google’s SDKs sent over the network. Only a capture of the phone’s traffic shows that.',
+    noAdsEvents: 'No ads steps in this session (ad-free plan, or not started yet).',
+    share: 'Share result',
+  },
   reminders: {
     title: 'Reminders',
     meals: 'Meals',

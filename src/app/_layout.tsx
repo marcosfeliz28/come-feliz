@@ -90,6 +90,7 @@ export default function RootLayout() {
             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
             <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
             <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
+            <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
             <Stack.Screen name="premium" options={{ title: t('premium.title'), presentation: 'modal' }} />
           </Stack.Protected>
           <Stack.Protected guard={!hasProfile}>

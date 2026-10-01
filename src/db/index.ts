@@ -1,6 +1,8 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 import { Platform } from 'react-native';
 
+import { ORPHAN_CLEANUP_SQL } from './integrity';
+import { runMigrations } from './migrate';
 import { MIGRATIONS, SCHEMA_VERSION } from './schema';
 
 let dbPromise: Promise<SQLiteDatabase> | null = null;
@@ -8,23 +10,13 @@ let dbPromise: Promise<SQLiteDatabase> | null = null;
 async function open(): Promise<SQLiteDatabase> {
   const db = await openDatabaseAsync('comefeliz.db');
   await db.execAsync('PRAGMA journal_mode = WAL; PRAGMA foreign_keys = ON;');
-  const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
-  let version = row?.user_version ?? 0;
-  while (version < MIGRATIONS.length) {
-    const sql = MIGRATIONS[version];
-    const next = version + 1;
-    const migrate = async (tx: SQLiteDatabase) => {
-      await tx.execAsync(sql);
-      await tx.execAsync(`PRAGMA user_version = ${next}`);
-    };
-    // Nothing else can query yet (getDb() resolves after this), but keep migrations exclusive too.
-    if (Platform.OS === 'web') await db.withTransactionAsync(() => migrate(db));
-    else await db.withExclusiveTransactionAsync(migrate);
-    version = next;
-  }
-  // Ingredients left behind by recipes deleted before deleteRecipe removed them explicitly (the
-  // cascade didn't run on native); they would make every backup of this phone fail validation.
-  await db.runAsync('DELETE FROM recipe_items WHERE recipe_id NOT IN (SELECT id FROM recipes)');
+  // Nothing else can query yet (getDb() resolves after this), but keep migrations exclusive too.
+  await runMigrations(db, MIGRATIONS, (task) =>
+    Platform.OS === 'web' ? db.withTransactionAsync(() => task(db)) : db.withExclusiveTransactionAsync((txn) => task(txn)),
+  );
+  // References left behind by older versions (the cascade didn't run on native; drafts and favorites of
+  // deleted recipes and foods): they would make backups fail or point at nothing. See integrity.ts.
+  await db.execAsync(ORPHAN_CLEANUP_SQL);
   return db;
 }
 

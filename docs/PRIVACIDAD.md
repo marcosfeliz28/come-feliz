@@ -51,7 +51,7 @@ créditos ni identificadores de Apple o Google.
 | RevenueCat | ID de compras, compras y reembolsos (vía Apple/Google), datos técnicos del SDK | Gestionar y restaurar compras | **Sí** | No | Según RevenueCat |
 | Apple / Google (compras) | La compra, en su tienda | Cobrar | — (lo declara la tienda) | No | — |
 | Apple / Google (inicio de sesión, opcional) | Su propio inicio de sesión; nos envían un comprobante con un ID opaco | Vincular la cuenta | **Sí** | No | Nosotros: ver §2 |
-| Google AdMob (solo plan gratis) | ID de publicidad si hay permiso (ATT en iPhone), datos del dispositivo, interacción con anuncios, diagnóstico | Publicidad y medición | Según la guía de AdMob | **Sí, solo si se acepta ATT**; sin ATT se piden anuncios no personalizados | Según Google |
+| Google AdMob (solo plan gratis) | iPhone: IDFA solo si se acepta ATT. **Android: el ID de publicidad**, salvo que la persona lo borre en los ajustes del teléfono (no hay ATT, y en RD no se exige el formulario de Google). Además, datos del dispositivo, interacción con anuncios y diagnóstico | Publicidad y medición | Según la guía de AdMob | iPhone: **sí, solo si se acepta ATT** (sin ATT, anuncios no personalizados). **Android: sí por defecto** donde no se exige el formulario; declararlo así en Google Play («Seguridad de los datos»: ID de dispositivo u otros identificadores, publicidad) | Según Google |
 | Open Food Facts | El código de barras si nuestro servidor no tiene el producto (o no responde), el texto de «buscar en productos de supermercado», y la IP | Buscar productos | No (sin IDs) | No | Según Open Food Facts |
 | WhatsApp (Marcos Feliz) | El resumen que la persona decide enviar, desde su propia cuenta | Seguimiento de coaching | Sí (es su WhatsApp) | No | Según el chat |
 | Apple / Google (dictado del teclado) | La voz, si la persona usa el micrófono **de su teclado**; la procesa el sistema según sus ajustes | Convertir voz en texto | — (servicio del sistema; la app no recibe audio ni pide permiso de micrófono) | No | Según Apple o Google |
@@ -63,7 +63,11 @@ créditos ni identificadores de Apple o Google.
   del texto y el proveedor; si cambia cualquiera de los dos, se vuelve a pedir
   (`src/lib/aiConsent.ts`). Sin aceptar, no se envía nada. Se puede retirar en Ajustes → «Fotos con IA».
 - **Anuncios:** formulario de Google (UMP) donde la ley lo exige; en iPhone, permiso de rastreo (ATT).
-  Sin ATT, anuncios no personalizados. Cambiar la elección recarga el banner (`src/lib/ads.ts`).
+  Sin ATT, anuncios no personalizados. Cambiar la elección recarga el banner (`src/lib/ads.ts`). En
+  Android, donde no se exige el formulario, no hay un consentimiento previo de la app: AdMob usa el ID
+  de publicidad salvo que la persona lo borre en el teléfono. Ver «Comunicaciones según el
+  consentimiento» en `docs/AUDITORIA.md` (V13/P5) para lo que se comunica antes, al rechazar y al
+  retirar, y qué está observado en el código y qué falta capturar en un teléfono.
 - **Compras:** las gestionan Apple y Google.
 - **Voz y tarjeta para compartir:** no necesitan permisos. La voz entra por el dictado del teclado
   (la app no usa el micrófono) y la tarjeta sale solo por la hoja de compartir del sistema, cuando

@@ -552,6 +552,18 @@ export const es = {
       failed: 'No se pudo completar. Inténtalo de nuevo.',
     },
   },
+  diagnostics: {
+    title: 'Diagnóstico técnico',
+    rowHint: 'Pruebas de la base de datos y de los anuncios en este teléfono',
+    intro: 'Hace en este teléfono las pruebas técnicas que no se pueden hacer en una computadora: transacciones, borrados, limpieza, migraciones de la base de datos y si tu copia de seguridad sería válida.',
+    privacy: 'Las pruebas que escriben usan un archivo aparte que se borra al terminar. Tus datos solo se leen. No se envía nada: tú decides si compartes el resultado.',
+    run: 'Ejecutar pruebas',
+    database: 'Base de datos',
+    ads: 'Anuncios y consentimiento (esta sesión)',
+    adsNote: 'Esto muestra lo que hizo la app, no lo que enviaron los SDK de Google por la red. Eso solo se ve capturando el tráfico del teléfono.',
+    noAdsEvents: 'Sin pasos de anuncios en esta sesión (plan sin anuncios, o aún no se iniciaron).',
+    share: 'Compartir resultado',
+  },
   reminders: {
     title: 'Recordatorios',
     meals: 'Comidas',

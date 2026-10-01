@@ -301,6 +301,10 @@ export default function SettingsScreen() {
 
       <Small>{t('settings.dataSources')}</Small>
 
+      <Card style={{ paddingVertical: spacing.xs }}>
+        <ListRow icon="pulse-outline" title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
+      </Card>
+
       <Small style={{ textAlign: 'center' }}>
         {`${BRAND.appName} · ${t('settings.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}`}
       </Small>
