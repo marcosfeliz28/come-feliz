@@ -7,10 +7,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
 import { Confetti } from '../../components/Confetti';
-import { MealSection, WaterCard } from '../../components/diary';
 import { LockedCard } from '../../components/LockedCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
-import { DayHeader, DaySummaryCard, LogActions, WhatToEatCard, type QuickAction } from '../../components/today';
+import { BrandBar, DayHeader, DaySummaryCard, LogActions, MealRow, WaterRow, WhatToEatCard, type QuickAction } from '../../components/today';
 import { Card, Screen, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
 import { FREE_HISTORY_DAYS } from '../../config';
@@ -59,6 +58,8 @@ export default function TodayScreen() {
   const [weight, setWeight] = useState<WeightRow | null>(null);
   const [streak, setStreak] = useState<Streak | null>(null);
   const [ringView, setRingView] = useState<'kcal' | 'macros'>('kcal');
+  /** Meals whose foods are shown (the rows start folded). */
+  const [openMeals, setOpenMeals] = useState<MealType[]>([]);
   /** The user said this day's log is complete (phase 6; used by the weekly summary). */
   const [complete, setComplete] = useState(false);
   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
@@ -153,15 +154,17 @@ export default function TodayScreen() {
   return (
     <View style={{ flex: 1 }}>
       <Screen contentStyle={{ paddingTop: insets.top + spacing.sm }}>
+        <BrandBar name={profile?.name} onProfile={() => router.push('/profile')} />
+
         <DayHeader
           title={dayLabel}
-          subtitle={age <= 1 ? formatDateLong(date, locale) : undefined}
+          // Older days already have the date as their title.
+          dateLabel={age <= 1 ? formatDateLong(date, locale) : ''}
+          aside={age === 0 && streak ? <StreakLine streak={streak} align="flex-start" /> : undefined}
           onPrev={() => goTo(addDays(date, -1))}
           onNext={() => goTo(addDays(date, 1))}
           nextDisabled={date >= today}
         />
-
-        {age === 0 && streak && <StreakLine streak={streak} align="flex-start" />}
 
         {locked ? (
           <LockedCard title={t('diary.historyLockedTitle')} body={t('diary.historyLocked')} icon="calendar" />
@@ -184,20 +187,37 @@ export default function TodayScreen() {
               <WhatToEatCard remainingKcal={remaining} onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />
             )}
 
-            <SectionTitle>{t('diary.yourMeals')}</SectionTitle>
-            {MEAL_TYPES.map((meal) => (
-              <MealSection
-                key={meal}
-                meal={meal}
-                entries={entries.filter((e) => e.meal === meal)}
-                onAdd={() => openAdd(meal)}
-                onOpen={(e) => router.push({ pathname: '/food', params: { entryId: String(e.id) } })}
-                onCopy={() => router.push({ pathname: '/copy-meal', params: { meal, date } })}
-                onSave={() => router.push({ pathname: '/save-meal', params: { meal, date } })}
-              />
-            ))}
+            <SectionTitle
+              right={
+                <Pressable
+                  onPress={() => router.push({ pathname: '/saved-meals', params: { meal: suggestedMeal(), date } })}
+                  accessibilityRole="button"
+                  style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+                >
+                  <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('add.savedMeals')}</Text>
+                </Pressable>
+              }
+            >
+              {t('diary.yourMeals')}
+            </SectionTitle>
+            <Card style={{ paddingVertical: spacing.xs }}>
+              {MEAL_TYPES.map((meal, i) => (
+                <MealRow
+                  key={meal}
+                  meal={meal}
+                  first={i === 0}
+                  entries={entries.filter((e) => e.meal === meal)}
+                  expanded={openMeals.includes(meal)}
+                  onToggle={() => setOpenMeals((open) => (open.includes(meal) ? open.filter((m) => m !== meal) : [...open, meal]))}
+                  onAdd={() => openAdd(meal)}
+                  onOpenEntry={(e) => router.push({ pathname: '/food', params: { entryId: String(e.id) } })}
+                  onCopy={() => router.push({ pathname: '/copy-meal', params: { meal, date } })}
+                  onSave={() => router.push({ pathname: '/save-meal', params: { meal, date } })}
+                />
+              ))}
+            </Card>
 
-            <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
+            <WaterRow ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
 
             <Card style={{ paddingVertical: spacing.xs }}>
               <SwitchRow

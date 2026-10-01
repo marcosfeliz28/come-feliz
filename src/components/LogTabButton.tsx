@@ -30,9 +30,9 @@ export function LogTabButton() {
         style={{
           position: 'absolute',
           top: -22,
-          width: 52,
-          height: 52,
-          borderRadius: radius.pill,
+          width: 54,
+          height: 54,
+          borderRadius: radius.lg + 2,
           backgroundColor: c.primary,
           borderWidth: 3,
           borderColor: c.surface,

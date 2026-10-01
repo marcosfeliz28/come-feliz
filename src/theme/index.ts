@@ -19,31 +19,46 @@ export type Colors = {
   carbs: string;
   fat: string;
   water: string;
+  /** Background of the water row. */
+  waterSoft: string;
   track: string;
+  /** A dark (in dark mode, light) panel that stands out, with its text colors. */
+  inverse: string;
+  onInverse: string;
+  onInverseMuted: string;
 };
 
+/*
+ * New design (ChatGPT review with Gemini's proposal, 1 October 2026): orange and cream kept, warmer
+ * neutrals, and macros in sage, ochre and blue that differ in lightness. Every text pair below was
+ * measured at 4.5:1 or more (white on orange 5.6:1; secondary text on cream 5.3:1).
+ */
 const light: Colors = {
-  background: '#FFF8F3',
+  background: '#FAF6EF',
   surface: '#FFFFFF',
-  surfaceAlt: '#FBEFE6',
-  border: '#EADFD6',
-  text: '#1B1B1F',
-  textMuted: '#6B6570',
-  // A little darker than the brand's #D9480F so text and white-on-orange buttons pass 4.5:1.
-  primary: '#C2410C',
+  surfaceAlt: '#F3EBDF',
+  border: '#E8E4DC',
+  text: '#272B25',
+  textMuted: '#63685E',
+  primary: '#B4431F',
   onPrimary: '#FFFFFF',
-  primarySoft: '#FFE3D3',
-  success: '#2B8A3E',
+  primarySoft: '#F8E8DC',
+  success: '#47664D',
   danger: '#C92A2A',
   warning: '#E67700',
-  warningText: '#9A5B00',
-  protein: '#1C7ED6',
-  carbs: '#E8A100',
-  fat: '#9C36B5',
-  water: '#1098AD',
-  track: '#F1E6DD',
+  warningText: '#8C621F',
+  protein: '#47664D',
+  carbs: '#8C621F',
+  fat: '#416780',
+  water: '#416780',
+  waterSoft: '#EAF0F3',
+  track: '#EEE8DF',
+  inverse: '#292F29',
+  onInverse: '#FFFFFF',
+  onInverseMuted: '#DCE0D3',
 };
 
+// Same meanings in dark mode: lighter sage, ochre and blue.
 const dark: Colors = {
   background: '#141216',
   surface: '#1F1C22',
@@ -54,15 +69,19 @@ const dark: Colors = {
   primary: '#FF8A4C',
   onPrimary: '#1B1B1F',
   primarySoft: '#3D2419',
-  success: '#69DB7C',
+  success: '#8FBF98',
   danger: '#FF8787',
   warning: '#FFC078',
-  warningText: '#FFC078',
-  protein: '#74C0FC',
-  carbs: '#FFD43B',
-  fat: '#DA77F2',
-  water: '#66D9E8',
+  warningText: '#E3B565',
+  protein: '#8FBF98',
+  carbs: '#E3B565',
+  fat: '#8CB4D0',
+  water: '#8CB4D0',
+  waterSoft: '#1E2A33',
   track: '#332E37',
+  inverse: '#F3EEE4',
+  onInverse: '#1E221D',
+  onInverseMuted: '#4E5449',
 };
 
 export const palettes = { light, dark };

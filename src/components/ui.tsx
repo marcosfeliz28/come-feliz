@@ -108,9 +108,11 @@ type ButtonProps = {
   disabled?: boolean;
   style?: StyleProp<ViewStyle>;
   small?: boolean;
+  /** When the title alone doesn't say enough (e.g. which food a button opens). */
+  accessibilityLabel?: string;
 };
 
-export function Button({ title, onPress, variant = 'primary', icon, loading, disabled, style, small }: ButtonProps) {
+export function Button({ title, onPress, variant = 'primary', icon, loading, disabled, style, small, accessibilityLabel }: ButtonProps) {
   const c = useColors();
   const bg =
     variant === 'primary' ? c.primary : variant === 'secondary' ? c.primarySoft : variant === 'danger' ? c.danger : 'transparent';
@@ -119,6 +121,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={accessibilityLabel}
       accessibilityState={{ disabled: !!inactive, busy: !!loading }}
       onPress={onPress}
       disabled={inactive}
@@ -246,7 +249,9 @@ export function Segmented<T extends string | number>({
             onPress={() => onChange(o.value)}
             style={{
               flex: 1,
-              paddingVertical: spacing.sm + 2,
+              minHeight: 48,
+              justifyContent: 'center',
+              paddingVertical: spacing.sm,
               borderRadius: radius.pill,
               backgroundColor: active ? c.surface : 'transparent',
               alignItems: 'center',
@@ -380,9 +385,27 @@ export function SwitchRow({
   );
 }
 
-/** A filter or choice chip; its selected state is announced, not only shown. */
-export function Chip({ label, icon, selected, onPress }: { label: string; icon?: IconName; selected: boolean; onPress: () => void }) {
+/**
+ * A filter or choice chip; its selected state is announced, not only shown. 'soft' (filters): the
+ * chosen one in light orange; 'strong' (one choice of a few): the chosen one dark.
+ */
+export function Chip({
+  label,
+  icon,
+  selected,
+  onPress,
+  tone = 'soft',
+}: {
+  label: string;
+  icon?: IconName;
+  selected: boolean;
+  onPress: () => void;
+  tone?: 'soft' | 'strong';
+}) {
   const c = useColors();
+  const strong = tone === 'strong';
+  const bg = selected ? (strong ? c.inverse : c.primarySoft) : c.surface;
+  const fg = selected ? (strong ? c.onInverse : c.primary) : c.text;
   return (
     <Pressable
       onPress={onPress}
@@ -392,17 +415,17 @@ export function Chip({ label, icon, selected, onPress }: { label: string; icon?:
         flexDirection: 'row',
         alignItems: 'center',
         gap: 6,
-        minHeight: 44,
+        minHeight: 48,
         paddingHorizontal: spacing.lg,
-        borderRadius: radius.pill,
-        borderWidth: 1.5,
-        borderColor: selected ? c.primary : c.border,
-        backgroundColor: selected ? c.primary : c.surface,
+        borderRadius: strong ? radius.pill : radius.md,
+        borderWidth: 1,
+        borderColor: selected ? (strong ? c.inverse : c.primary) : c.border,
+        backgroundColor: bg,
         opacity: pressed ? 0.75 : 1,
       })}
     >
-      {icon && <Ionicons name={icon} size={18} color={selected ? c.onPrimary : c.primary} />}
-      <Text style={{ color: selected ? c.onPrimary : c.text, fontSize: font.small + 1, fontWeight: selected ? '700' : '600' }}>{label}</Text>
+      {icon && <Ionicons name={icon} size={18} color={selected ? fg : c.primary} />}
+      <Text style={{ color: fg, fontSize: font.small + 1, fontWeight: selected ? '700' : '500' }}>{label}</Text>
     </Pressable>
   );
 }
