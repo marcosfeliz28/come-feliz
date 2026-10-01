@@ -86,11 +86,11 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 
 ### Modo Sencillo (lo ve todo el mundo)
 
-1. ★ **Peso tendencia** (fase 6) — línea suavizada que reduce el ruido del día a día (no distingue
+1. ★ **Peso tendencia** (fase 6, **hecho**) — línea suavizada que reduce el ruido del día a día (no distingue
    agua de grasa) y dice si vas subiendo o bajando. *MacroFactor*
 4. ★ **Fecha estimada de la meta** (fase 7) — un intervalo («entre noviembre y diciembre») con los kg
    por semana reales, solo con datos suficientes. *MacroFactor, Lose It!*
-6. **Resumen semanal** (fase 6) — promedios, días cumplidos y logros. *MacroFactor*
+6. **Resumen semanal** (fase 6, **hecho**) — promedios, días cumplidos y logros. *MacroFactor*
 7. ★ **Retos de 30 días** (fase 8) — «Adelgaza» y «Aumenta», con tareas diarias y guía alimenticia; se
    venden con compras de Apple y Google. *Lose It!*
 8. ★ **Menú según las calorías y lista de compras** (fase 8) — armado con plantillas del coach y
@@ -98,8 +98,8 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 9. **Recetas dominicanas «fit»** (fase 8) — del coach, se anotan con un toque. *Yazio, Fitia*
 12. ★ **Plan personalizado desde la central del coach** (fase 9) — el cliente llena un cuestionario y
     el coach le envía su dieta desde un panel web. Necesita iniciar sesión.
-13. ★ **Copiar una comida de otro día** (fase 6), con deshacer. *MacroFactor*
-14. **Comidas guardadas** (fase 6) — «mi desayuno de siempre» se anota completo de una vez.
+13. ★ **Copiar una comida de otro día** (fase 6, **hecho**), con deshacer. *MacroFactor*
+14. **Comidas guardadas** (fase 6, **hecho**) — «mi desayuno de siempre» se anota completo de una vez.
     *MyFitnessPal*
 15. **Widget en la pantalla del teléfono** (fase 10) — calorías que quedan y agua. *Yazio, Lifesum*
 21. ★ **Plato Come Feliz** (fase 7) — cada comida dibujada como la pirámide nueva: proteína y
@@ -114,7 +114,7 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 27. **Recordatorios inteligentes** (fase 7) — solo si no se ha anotado una comida a su hora.
     *MyFitnessPal, Lose It!*
 28. **Foto ahora, anotar después** (fase 7). *MyFitnessPal*
-29. **Letra grande y accesibilidad** (desde la fase 6) — para personas mayores o con poca vista, y
+29. **Letra grande y accesibilidad** (desde la fase 6; **hecha la primera parte**) — para personas mayores o con poca vista, y
     lectores de pantalla en toda la app.
 30. **Comida rápida y restaurantes dominicanos** (fase 8) — pica pollo, chimi, yaroa, cadenas locales.
     *Fitia*
@@ -125,7 +125,7 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
    Sencillo. *MacroFactor*
 3. ★ **Revisión semanal** (fase 7) — propone ajustar metas con explicación; se acepta, se pausa o se
    deshace. Nunca cambia sola una meta del coach o una manual. *Carbon, MacroFactor*
-5. **Medidas y fotos de progreso** (fase 6) — cintura, cadera, brazo; fotos privadas en el teléfono.
+5. **Medidas y fotos de progreso** (fase 6, **hecho**) — cintura, cadera, brazo; fotos privadas en el teléfono.
    *Cronometer, Lose It!*
 10. **Semana flexible** (fase 7) — comer más un día y compensar otros. *Carbon*
 11. **Ayuno intermitente** (fase 7) — cronómetro 16:8 o 18:6. *Yazio, Cronometer, Fitia*
@@ -144,7 +144,7 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
     *MyFitnessPal (AI Coach 2026)*
 36. **Sueño, energía y estrés** (fase 10). *Lose It!, Cronometer*
 37. **Informe en PDF para el médico** (fase 9). *Cronometer, MyNetDiary*
-38. **Comparar semanas y meses** (fase 6). *MacroFactor*
+38. **Comparar semanas y meses** (fase 6, **hecho**). *MacroFactor*
 39. **Importar recetas de un enlace** (fase 10). *MyFitnessPal*
 40. **Perfiles de familia** (fase 9) — varias personas en el mismo teléfono.
 
@@ -159,6 +159,10 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 | 9 | Central del coach, respaldo en la nube, informe PDF y familia; mejoras 12, 37 y 40 | Cloudflare, diseño de seguridad y privacidad antes del panel |
 | 10 | Conexiones e IA; mejoras 15–17, 20, 34–36 y 39 | Compilación nativa nueva |
 | Pendiente clínico | Mejoras 32 y 33 | Definir alcance con un profesional y por país |
+
+**Fase 6: hecha** (1 de octubre de 2026, commits `7dace72`, `b53194c`, `3d12e29`, `16266f4` y
+`da3cef5`; detalle en `docs/AUDITORIA.md`, «Hoja de ruta: fase 6»). Falta probarla en teléfonos con
+una compilación nueva (V9). Los bocetos de la fase 7 están en un Artifact privado del dueño.
 
 Las fases 6 y 7 funcionan en el teléfono, sin servidor ni cuentas nuevas. Una fase propuesta no
 autoriza a programar todo lo que contiene: cada fase se confirma con el dueño.

@@ -109,6 +109,7 @@ falta) · **Mitigado** (el riesgo sigue, pero acotado) · **Descartado** (con ev
 | V6 | Canje de códigos oficiales | En iPhone, probar la hoja de Apple y comprobar que llega el mes de Coach. En Android, canjear en Google Play, volver a la app y comprobar que se confirma antes de 3 días. |
 | V7 | ¿Los paquetes de fotos y los meses de Coach vuelven al reinstalar? | Los planes (no consumibles) sí vuelven con «Restaurar compras». Los consumibles pueden no volver, sobre todo en Android. Si un cliente pierde fotos o días, se le compensa con un código oficial del mismo producto. |
 | V8 | Fase 5 en teléfonos | Dictado del teclado con acento dominicano y con ruido; barra de porciones; fluidez del confeti, del escaneo y del agua; «Reducir movimiento»; VoiceOver y TalkBack en Voz, Compartir y Ajustes; compartir la tarjeta en Instagram Stories y WhatsApp. |
+| V9 | Fase 6 en teléfonos | Nueva compilación de EAS. Cambiar de modo y de tamaño de letra y recorrer cada pantalla con letra Muy grande; TalkBack y VoiceOver en Hoy, Añadir y Ajustes; copiar una comida y deshacer; tomar y elegir fotos de progreso (comprobar que la copia no lleva ubicación); actualizar desde la versión anterior con datos y comprobar que siguen ahí. |
 
 ## Límites por IP (V07)
 
@@ -398,6 +399,30 @@ pero es un archivo manual, no una sincronización. Si se quiere un respaldo auto
 7. **A VERIFICAR:** módulo nativo compatible con SDK 57, verificación del alcance de Google y
    pruebas entre dos teléfonos.
 
+## Hoja de ruta: fase 6 (en el teléfono, sin servidor)
+
+Lo que pide la fase 6 de `docs/HOJA_DE_RUTA.md`. Todo funciona sin internet y sin cuentas nuevas. Nada
+se envía a ningún servidor.
+
+| Punto | Estado | Dónde | Cambio | Prueba |
+|---|---|---|---|---|
+| Modo Sencillo y Avanzado | **Hecho** (`7dace72`) | `src/store/app.ts`, `src/app/onboarding.tsx`, `src/app/(tabs)/settings.tsx` | Se elige en el paso 4 de la bienvenida y se cambia en Ajustes. El modo decide qué se ve; el plan sigue decidiendo qué se paga. Un valor guardado desconocido vuelve a Sencillo. | `accessibility.test.ts` |
+| 29. Letra grande y accesibilidad | **Hecho** (`7dace72`; lectores de pantalla en teléfonos **A VERIFICAR**) | `src/theme/index.ts`, `src/app/_layout.tsx`, `src/lib/__tests__/accessibility.test.ts` | Tamaño de letra Normal, Grande (×1,15) y Muy grande (×1,3) en Ajustes, sumado al tamaño del teléfono. Prueba sobre todo el código: cada botón tiene su papel para los lectores de pantalla, cada campo tiene nombre y nada desactiva el tamaño de letra del teléfono. | `accessibility.test.ts` |
+| 13. Copiar una comida de otro día | **Hecho** (`b53194c`) | `src/app/copy-meal.tsx`, `src/components/UndoBar.tsx`, `src/db/repo.ts` | Desde cada comida de Hoy y desde Añadir: muestra esa comida en los últimos 14 días y la copia completa. «Deshacer» durante 10 segundos borra exactamente lo copiado. | `meals.sqlite.test.ts` (SQLite real) |
+| 14. Comidas guardadas | **Hecho** (`b53194c`) | `src/app/save-meal.tsx`, `src/app/saved-meals.tsx` | Se guarda una comida con nombre («mi desayuno de siempre») desde su marcador en Hoy y se anota de una vez desde Añadir, también con «Deshacer». Viajan en los respaldos. | `meals.sqlite.test.ts` |
+| Día completo | **Hecho** (`b53194c`) | `src/app/(tabs)/index.tsx` | Interruptor «Día completo» en Hoy. Solo se registra y se cuenta en el resumen semanal; no cambia ninguna meta (sin ajustes automáticos, como pide la hoja de ruta). | `meals.sqlite.test.ts` |
+| 1. Peso tendencia | **Hecho** (`3d12e29`) | `src/lib/trend.ts`, `src/components/WeightTrendNote.tsx`, `src/components/charts.tsx` | Media suavizada que tiene en cuenta los días entre pesadas (10 % por día). Dice «bajando», «subiendo» o «estable» solo con 3 pesadas en 14 días que cubran al menos una semana; si no, explica qué falta. Aclara que no distingue agua de grasa. | `periods.test.ts` |
+| 6. Resumen semanal | **Hecho** (`3d12e29`) | `src/lib/periods.ts`, `src/components/WeeklySummaryCard.tsx` | La semana pasada, de lunes a domingo: promedios, días anotados, completos, en la meta, con proteína y con agua, y cambio del peso tendencia. Los logros nunca premian comer más. | `periods.test.ts` |
+| 38. Comparar semanas y meses | **Hecho** (`3d12e29`) | `src/components/CompareCard.tsx` | En Avanzado: los últimos 7 o 30 días frente a los 7 o 30 anteriores. Usa el mismo permiso del plan que las estadísticas de 30 y 90 días; sin él, se ve bloqueada. | `periods.test.ts` |
+| 5. Medidas y fotos de progreso | **Hecho** (`16266f4`; cámara y archivos en teléfonos **A VERIFICAR**) | `src/app/measurements.tsx`, `src/app/progress-photos.tsx`, `src/lib/progressPhotos.ts` | En Avanzado. Medidas: cintura, cadera, pecho, brazo, muslo y cuello, en cm o pulgadas (10–300 cm), una por tipo y día; viajan en los respaldos. Fotos: se guarda una copia nueva sin datos ni ubicación en la carpeta privada de la app; no salen del teléfono ni van en los respaldos. | `progress.sqlite.test.ts`, `progressPhotos.test.ts` |
+| Porciones caseras | **Hecho** (`da3cef5`) | `src/app/food.tsx`, `src/db/repo.ts` | «Mi porción» en la ficha de cada alimento: nombre y peso de una porción de la casa («1 cucharón de mi casa», 140 g), pesada una vez. No inventa valores: solo los gramos son de la persona. Un nombre que el alimento ya tiene se rechaza. Se borran con su alimento o receta y viajan en los respaldos. | `portions.sqlite.test.ts`, `sqlite-integrity.test.ts` |
+| Bocetos del diseño nuevo | **Hecho** (para que decida el dueño) | Artifact privado «Come Feliz: diseño nuevo» | Seis pantallas con datos de ejemplo de la base de la app: Hoy, Plato Come Feliz, ¿Qué como ahora?, nota del día con semáforo e insignias, Hoy en Avanzado (ayuno, proteína por comida, semana flexible) y revisión semanal (gasto estimado, propuesta de meta, fecha estimada). No se programa nada de la fase 7 sin decisión del dueño. | — |
+
+**Base de datos:** las migraciones 3, 4 y 5 añaden comidas guardadas y días completos, medidas y fotos,
+y porciones caseras. Cada tabla nueva tiene su comprobación de huérfanos al arrancar
+(`src/db/integrity.ts`), su validación en los respaldos y su prueba con SQLite real. Un respaldo de
+una versión anterior se restaura con esas tablas vacías.
+
 ## Proyectos nativos generados (prebuild)
 
 `npx expo prebuild --platform all` en una copia aparte, con un ID de Google falso para que corra
@@ -562,3 +587,14 @@ iOS espera la cuenta de Apple Developer.
 
 **No se ejecutó:** pruebas en teléfonos, compras reales o de sandbox,
 llamadas reales a Anthropic o RevenueCat, ni ningún despliegue.
+
+## Comandos ejecutados en la fase 6 (1 de octubre de 2026)
+
+| Dónde | Comando | Resultado |
+|---|---|---|
+| App | `npx tsc --noEmit` | Sin errores |
+| App | `npx jest` | 25 archivos, 254 pruebas: todas pasan |
+| App | `npx eslint . --max-warnings=0` | Sin errores ni avisos |
+| App | `npx expo export --platform android` | Empaqueta (solo JavaScript; se borró al terminar) |
+
+**No se ejecutó:** pruebas en teléfonos, una compilación nativa nueva ni ningún despliegue.
