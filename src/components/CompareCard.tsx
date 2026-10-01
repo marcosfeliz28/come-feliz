@@ -1,0 +1,106 @@
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Text, View } from 'react-native';
+
+import { getDailyTotals, getWaterRange, listCompleteDays, listWeights } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { todayKey } from '../lib/dates';
+import { formatNumber } from '../lib/format';
+import { buildDays, compareStats, type PeriodStats, periodStats, rollingPeriods } from '../lib/periods';
+import { weightTrend } from '../lib/trend';
+import type { Goals, UnitSystem } from '../lib/types';
+import { displayWeight, weightUnit } from '../lib/units';
+import { font, spacing, useColors } from '../theme';
+import { Card, Segmented, SectionTitle, Small } from './ui';
+
+type Span = 7 | 30;
+
+/**
+ * Improvement 38 (Avanzado): the last 7 or 30 days next to the 7 or 30 before. Averages are per
+ * logged day, so a period with fewer logged days still compares fairly.
+ */
+export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const [span, setSpan] = useState<Span>(7);
+  const [data, setData] = useState<{ current: PeriodStats; previous: PeriodStats } | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      const { current, previous } = rollingPeriods(todayKey(), span);
+      Promise.all([
+        getDailyTotals(previous.from, current.to),
+        getWaterRange(previous.from, current.to),
+        listCompleteDays(previous.from, current.to),
+        listWeights(),
+      ]).then(([totals, water, complete, weights]) => {
+        const trend = weightTrend(weights);
+        setData({
+          current: periodStats(buildDays(current.from, current.to, totals, water, complete), goals, trend),
+          previous: periodStats(buildDays(previous.from, previous.to, totals, water, complete), goals, trend),
+        });
+      });
+    }, [span, goals]),
+  );
+
+  const unit = weightUnit(units);
+  const delta = data ? compareStats(data.current, data.previous) : null;
+  const n = (v: number | null | undefined, digits = 0, suffix = '') => (v == null ? '—' : `${formatNumber(v, locale, digits)}${suffix}`);
+  const signed = (v: number | null, digits = 0, suffix = '') =>
+    v == null ? '' : `${v > 0 ? '+' : v < 0 ? '−' : '±'}${formatNumber(Math.abs(v), locale, digits)}${suffix}`;
+  const kgDigits = 1;
+  const w = (kg: number | null) => (kg == null ? null : displayWeight(kg, units));
+
+  const rows = data
+    ? [
+        { label: t('compare.kcal'), a: n(data.current.avg?.kcal), b: n(data.previous.avg?.kcal), d: signed(delta!.kcal) },
+        { label: t('compare.protein'), a: n(data.current.avg?.protein, 0, ' g'), b: n(data.previous.avg?.protein, 0, ' g'), d: signed(delta!.protein, 0, ' g') },
+        { label: t('compare.carbs'), a: n(data.current.avg?.carbs, 0, ' g'), b: n(data.previous.avg?.carbs, 0, ' g'), d: signed(delta!.carbs, 0, ' g') },
+        { label: t('compare.fat'), a: n(data.current.avg?.fat, 0, ' g'), b: n(data.previous.avg?.fat, 0, ' g'), d: signed(delta!.fat, 0, ' g') },
+        { label: t('compare.logged'), a: `${data.current.logged}/${span}`, b: `${data.previous.logged}/${span}`, d: signed(delta!.logged) },
+        {
+          label: t('compare.water'),
+          a: n(data.current.avgWaterMl == null ? null : data.current.avgWaterMl / 1000, 1, ' L'),
+          b: n(data.previous.avgWaterMl == null ? null : data.previous.avgWaterMl / 1000, 1, ' L'),
+          d: signed(delta!.waterMl == null ? null : delta!.waterMl / 1000, 1, ' L'),
+        },
+        {
+          label: t('compare.weight'),
+          a: signed(w(data.current.weightChange), kgDigits, ` ${unit}`) || '—',
+          b: signed(w(data.previous.weightChange), kgDigits, ` ${unit}`) || '—',
+          d: '',
+        },
+      ]
+    : [];
+
+  return (
+    <Card style={{ gap: spacing.md }}>
+      <SectionTitle>{t('compare.title')}</SectionTitle>
+      <Segmented<Span>
+        value={span}
+        onChange={setSpan}
+        options={[
+          { value: 7, label: t('compare.weeks') },
+          { value: 30, label: t('compare.months') },
+        ]}
+      />
+      <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+        <Text style={{ flex: 2, color: c.textMuted, fontSize: font.small }} />
+        <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.small, textAlign: 'right' }}>{t(span === 7 ? 'compare.last7' : 'compare.last30')}</Text>
+        <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.small, textAlign: 'right' }}>{t(span === 7 ? 'compare.prev7' : 'compare.prev30')}</Text>
+        <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small, textAlign: 'right' }}>{t('compare.diff')}</Text>
+      </View>
+      {rows.map((r) => (
+        <View key={r.label} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>
+          <Text style={{ flex: 2, color: c.text, fontSize: font.small + 1 }}>{r.label}</Text>
+          <Text style={{ flex: 1.2, color: c.text, fontSize: font.small + 1, fontWeight: '700', textAlign: 'right' }}>{r.a}</Text>
+          <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.small + 1, textAlign: 'right' }}>{r.b}</Text>
+          <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small + 1, textAlign: 'right' }}>{r.d}</Text>
+        </View>
+      ))}
+      <Small>{t('compare.note')}</Small>
+    </Card>
+  );
+}

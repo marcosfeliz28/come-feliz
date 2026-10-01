@@ -5,16 +5,20 @@ import { Text, View } from 'react-native';
 
 import { AdBanner } from '../../components/AdBanner';
 import { BarChart, LineChart, MacroSplit } from '../../components/charts';
+import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
+import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
 import { Card, EmptyState, Screen, Segmented, SectionTitle, Small } from '../../components/ui';
-import { getDailyTotals, getWaterRange, listWeights, type DayTotals, type WeightRow } from '../../db/repo';
+import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { fromDateKey, lastNDays, todayKey } from '../../lib/dates';
 import { formatDateShort, formatNumber } from '../../lib/format';
 import { macroEnergyShare, sumTotals } from '../../lib/nutrition';
+import { buildDays, isOnTarget, type PeriodStats, periodStats, previousWeek } from '../../lib/periods';
+import { type TrendPoint, weightTrend } from '../../lib/trend';
 import { hasFeature } from '../../lib/tiers';
 import { displayWeight, weightUnit } from '../../lib/units';
-import { useApp, useTier } from '../../store/app';
+import { useAdvanced, useApp, useTier } from '../../store/app';
 import { font, spacing, useColors } from '../../theme';
 
 type Range = 7 | 30 | 90;
@@ -30,8 +34,26 @@ export default function ProgressScreen() {
   const profile = useApp((s) => s.profile);
   const [range, setRange] = useState<Range>(7);
   const [data, setData] = useState<Data | null>(null);
+  const [week, setWeek] = useState<PeriodStats | null>(null);
+  const [trend, setTrend] = useState<TrendPoint[]>([]);
+  const advanced = useAdvanced();
 
   const locked = range > 7 && !hasFeature(tier, 'advancedStats');
+
+  // Last week's summary and the weight trend: for every plan and mode.
+  useFocusEffect(
+    useCallback(() => {
+      if (!goals) return;
+      const { from, to } = previousWeek(todayKey());
+      Promise.all([getDailyTotals(from, to), getWaterRange(from, to), listCompleteDays(from, to), listWeights()]).then(
+        ([totals, water, complete, weights]) => {
+          const points = weightTrend(weights);
+          setTrend(points);
+          setWeek(periodStats(buildDays(from, to, totals, water, complete), goals, points));
+        },
+      );
+    }, [goals]),
+  );
 
   useFocusEffect(
     useCallback(() => {
@@ -52,13 +74,20 @@ export default function ProgressScreen() {
   const goal = goals?.kcal ?? 2000;
   const logged = data?.days.filter((d) => d.kcal > 0) ?? [];
   const avg = logged.length ? logged.reduce((s, d) => s + d.kcal, 0) / logged.length : 0;
-  const onTarget = logged.filter((d) => d.kcal >= goal * 0.8 && d.kcal <= goal * 1.05).length;
+  const onTarget = logged.filter((d) => isOnTarget(d.kcal, goal)).length;
+  const trendFor = (weights: WeightRow[]) => {
+    const byDate = new Map(trend.map((p) => [p.date, p.trend]));
+    const values = weights.map((w) => byDate.get(w.date));
+    return values.every((v): v is number => v !== undefined) ? values.map((v) => displayWeight(v, units)) : undefined;
+  };
   const share = macroEnergyShare(sumTotals(logged));
   const units = profile?.units ?? 'metric';
   const unit = weightUnit(units);
 
   return (
     <Screen>
+      {goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
+
       <Segmented<Range>
         value={range}
         onChange={setRange}
@@ -116,8 +145,9 @@ export default function ProgressScreen() {
                     value: displayWeight(w.kg, units),
                     label: formatDateShort(w.date, locale),
                   }))}
+                  trend={trendFor(data.weights)}
                   formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
-                  accessibilityLabel={t('progress.weightChart')}
+                  accessibilityLabel={t('trend.chartLabel')}
                 />
               ) : (
                 <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>
@@ -128,6 +158,14 @@ export default function ProgressScreen() {
           )}
         </>
       )}
+
+      {advanced &&
+        goals &&
+        (hasFeature(tier, 'advancedStats') ? (
+          <CompareCard goals={goals} units={units} />
+        ) : (
+          <LockedCard title={t('compare.lockedTitle')} body={t('compare.lockedBody')} icon="git-compare-outline" />
+        ))}
       <AdBanner />
     </Screen>
   );

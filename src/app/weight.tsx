@@ -5,11 +5,13 @@ import { Alert, Text, View, type ListRenderItemInfo } from 'react-native';
 
 import { LineChart } from '../components/charts';
 import { CardRow, ListScreen } from '../components/ListScreen';
+import { WeightTrendNote } from '../components/WeightTrendNote';
 import { Button, Card, EmptyState, Field, IconButton, ListRow, SectionTitle } from '../components/ui';
 import { deleteWeight, listWeights, setWeight, type WeightRow } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { fromDateKey, todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort, formatNumber } from '../lib/format';
+import { type TrendPoint, weightTrend } from '../lib/trend';
 import type { Locale, UnitSystem } from '../lib/types';
 import { displayWeight, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
 import { useApp } from '../store/app';
@@ -83,6 +85,7 @@ export default function WeightScreen() {
   );
 
   const history = useMemo(() => [...rows].reverse(), [rows]);
+  const trend = useMemo(() => weightTrend(rows), [rows]);
   const lastIndex = history.length - 1;
 
   const renderItem = useCallback(
@@ -131,7 +134,8 @@ export default function WeightScreen() {
                   color={diff < 0 ? c.success : diff > 0 ? c.warning : undefined}
                 />
               </Card>
-              {rows.length > 1 && <WeightChart rows={rows} units={units} locale={locale} />}
+              <WeightTrendNote points={trend} units={units} />
+              {rows.length > 1 && <WeightChart rows={rows} trend={trend} units={units} locale={locale} />}
               <SectionTitle>{t('weight.history')}</SectionTitle>
             </>
           )}
@@ -143,7 +147,17 @@ export default function WeightScreen() {
 }
 
 // Memoized so typing in the weight field doesn't rebuild the chart (one point per entry).
-const WeightChart = memo(function WeightChart({ rows, units, locale }: { rows: WeightRow[]; units: UnitSystem; locale: Locale }) {
+const WeightChart = memo(function WeightChart({
+  rows,
+  trend,
+  units,
+  locale,
+}: {
+  rows: WeightRow[];
+  trend: TrendPoint[];
+  units: UnitSystem;
+  locale: Locale;
+}) {
   const { t } = useTranslation();
   const unit = weightUnit(units);
   return (
@@ -154,8 +168,9 @@ const WeightChart = memo(function WeightChart({ rows, units, locale }: { rows: W
           value: displayWeight(r.kg, units),
           label: formatDateShort(r.date, locale),
         }))}
+        trend={trend.map((p) => displayWeight(p.trend, units))}
         formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
-        accessibilityLabel={t('progress.weightChart')}
+        accessibilityLabel={t('trend.chartLabel')}
       />
     </Card>
   );

@@ -179,11 +179,17 @@ export function BarChart({
 /** Line chart for weight (points at their date position). */
 export function LineChart({
   points,
+  trend,
   height = 160,
   formatValue,
   accessibilityLabel,
 }: {
   points: { x: number; value: number; label?: string }[];
+  /**
+   * Optional smoothed values, one per point (the weight trend, improvement 1). With it, the points
+   * are drawn as light dots and the trend as the line, and the label shows the last trend value.
+   */
+  trend?: number[];
   height?: number;
   formatValue: (v: number) => string;
   accessibilityLabel?: string;
@@ -195,7 +201,8 @@ export function LineChart({
   const padBottom = 18;
   if (points.length === 0) return null;
   const xs = points.map((p) => p.x);
-  const vs = points.map((p) => p.value);
+  const smooth = trend && trend.length === points.length ? trend : null;
+  const vs = [...points.map((p) => p.value), ...(smooth ?? [])];
   const minX = Math.min(...xs);
   const maxX = Math.max(...xs);
   const minV = Math.min(...vs);
@@ -203,19 +210,21 @@ export function LineChart({
   const spanV = Math.max(maxV - minV, 1);
   const px = (x: number) => (maxX === minX ? width / 2 : padX + ((x - minX) / (maxX - minX)) * (width - padX * 2));
   const py = (v: number) => padTop + (1 - (v - minV) / spanV) * (height - padTop - padBottom);
-  const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${px(p.x).toFixed(1)},${py(p.value).toFixed(1)}`).join(' ');
+  const lineValue = (i: number) => (smooth ? smooth[i] : points[i].value);
+  const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${px(p.x).toFixed(1)},${py(lineValue(i)).toFixed(1)}`).join(' ');
   const first = points[0];
   const last = points[points.length - 1];
+  const lastValue = lineValue(points.length - 1);
   return (
     <View onLayout={onLayout} style={{ height }} accessible accessibilityLabel={accessibilityLabel}>
       {width > 0 && (
         <Svg width={width} height={height}>
           <Path d={d} stroke={c.primary} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" />
           {points.map((p, i) => (
-            <Circle key={i} cx={px(p.x)} cy={py(p.value)} r={points.length > 30 ? 2 : 3.5} fill={c.primary} />
+            <Circle key={i} cx={px(p.x)} cy={py(p.value)} r={points.length > 30 ? 2 : 3.5} fill={smooth ? c.textMuted : c.primary} opacity={smooth ? 0.6 : 1} />
           ))}
-          <SvgText x={px(last.x)} y={py(last.value) - 8} fontSize={11} fontWeight="bold" fill={c.text} textAnchor="end">
-            {formatValue(last.value)}
+          <SvgText x={px(last.x)} y={py(lastValue) - 8} fontSize={11} fontWeight="bold" fill={c.text} textAnchor="end">
+            {formatValue(lastValue)}
           </SvgText>
           {first.label && (
             <SvgText x={padX} y={height - 4} fontSize={10} fill={c.textMuted}>
