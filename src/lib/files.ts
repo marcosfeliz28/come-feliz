@@ -23,9 +23,12 @@ export async function pickJsonFile(): Promise<string | null> {
   const asset = result.canceled ? undefined : result.assets?.[0];
   if (!asset) return null;
   const file = new File(asset.uri);
-  const size = asset.size ?? file.size ?? 0;
-  if (size > MAX_BACKUP_BYTES) throw new Error('file_too_large');
-  return file.text();
+  const size = asset.size ?? file.size ?? null;
+  if (size !== null && size > MAX_BACKUP_BYTES) throw new Error('file_too_large');
+  const text = await file.text();
+  // The size isn't always known beforehand; then the text itself is measured.
+  if (size === null && text.length > MAX_BACKUP_BYTES) throw new Error('file_too_large');
+  return text;
 }
 
 /** Copy of the data taken automatically right before a restore, so it can be undone. */

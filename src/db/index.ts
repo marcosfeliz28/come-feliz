@@ -22,6 +22,9 @@ async function open(): Promise<SQLiteDatabase> {
     else await db.withExclusiveTransactionAsync(migrate);
     version = next;
   }
+  // Ingredients left behind by recipes deleted before deleteRecipe removed them explicitly (the
+  // cascade didn't run on native); they would make every backup of this phone fail validation.
+  await db.runAsync('DELETE FROM recipe_items WHERE recipe_id NOT IN (SELECT id FROM recipes)');
   return db;
 }
 

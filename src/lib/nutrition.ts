@@ -62,6 +62,8 @@ export const HIGH_PROTEIN_SPLIT = {
  * range (26 %), and the rest to fat; the app then shows the resulting split, not the nominal one.
  */
 export const MAX_PROTEIN_G_PER_KG = 3;
+/** And never above 500 g a day (GOAL_LIMITS.protein.max), so very large people can finish onboarding. */
+export const MAX_PROTEIN_G = 500;
 
 /** 'balanced': protein 1.6 g/kg (top of the Dietary Guidelines 2025–2030 range), at most 35 % of calories. */
 export const BALANCED_PROTEIN_G_PER_KG = 1.6;
@@ -79,7 +81,7 @@ export function calculateGoals(profile: Profile, now?: Date): Goals {
   let fat: number;
   if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) === 'high_protein') {
     const wanted = Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
-    protein = Math.min(wanted, Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG));
+    protein = Math.min(wanted, Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG), MAX_PROTEIN_G);
     const freedShare = ((wanted - protein) * 4) / kcal;
     const carbShare = Math.min(HIGH_PROTEIN_SPLIT.carbs.max, HIGH_PROTEIN_SPLIT.carbs.target + freedShare);
     carbs = Math.round((kcal * carbShare) / 4);
@@ -97,7 +99,7 @@ export function calculateGoals(profile: Profile, now?: Date): Goals {
 export function proteinCeilingApplies(profile: Profile, now?: Date): boolean {
   if ((profile.macroStyle ?? DEFAULT_MACRO_STYLE) !== 'high_protein') return false;
   const kcal = targetCalories(profile, now);
-  return Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG) < Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
+  return Math.min(Math.round(profile.weightKg * MAX_PROTEIN_G_PER_KG), MAX_PROTEIN_G) < Math.round((kcal * HIGH_PROTEIN_SPLIT.protein.target) / 4);
 }
 
 /** The split actually shown: whole percentages of the calories coming from each macro. */

@@ -55,7 +55,7 @@ jest.mock('../../db', () => {
 
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { MIGRATIONS } from '../../db/schema';
-import { listLoggedDays } from '../../db/repo';
+import { deleteRecipe, listLoggedDays } from '../../db/repo';
 import { createBackup, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../backup';
 import { calculateGoals } from '../nutrition';
 import { computeStreak } from '../streak';
@@ -210,9 +210,11 @@ describe('backup and restore on real SQLite', () => {
 
     mockState.db = db;
     let copy = '';
-    await restoreBackupKeepingCopy(fileB, (json) => {
-      copy = json;
-    });
+    await expect(
+      restoreBackupKeepingCopy(fileB, (json) => {
+        copy = json;
+      }),
+    ).resolves.toEqual({ undoAvailable: true });
     expect(snapshot(db).weights).toEqual([{ date: '2026-09-30', kg: 72, created_at: 1 }]);
 
     await restoreBackup(JSON.parse(copy));
@@ -225,6 +227,37 @@ describe('backup and restore on real SQLite', () => {
     const reopened = open('a.db');
     mockState.db = reopened;
     expect(snapshot(reopened).entries).toEqual(original.entries);
+  });
+
+  it('deleting a recipe removes its ingredients even where foreign keys are not enforced', async () => {
+    // The exclusive-transaction connection on native runs without PRAGMA foreign_keys (no cascade).
+    const db = open('a.db');
+    seed(db, 'A');
+    mockState.db = db;
+    await deleteRecipe(3);
+    expect(snapshot(db).recipe_items).toEqual([]);
+    expect(snapshot(db).favorites).toEqual([]);
+    expect(inspectBackup(await exportJson()).ok).toBe(true);
+  });
+
+  it('keeps no undo copy when the current data could not be restored itself, and still restores', async () => {
+    const other = open('b.db');
+    seed(other, 'B');
+    mockState.db = other;
+    const fileB = await exportJson();
+    other.close();
+
+    const db = open('a.db');
+    seed(db, 'A');
+    // Left by an older version: an ingredient whose recipe was deleted.
+    db.prepare(`INSERT INTO recipe_items (id, recipe_id, food_key, name, grams, kcal, protein, carbs, fat)
+      VALUES (9, 99, 'local:b-arroz', 'Arroz', 100, 130, 2.7, 28, 0.3)`).run();
+    mockState.db = db;
+    const keepCopy = jest.fn();
+    await expect(restoreBackupKeepingCopy(fileB, keepCopy)).resolves.toEqual({ undoAvailable: false });
+    expect(keepCopy).not.toHaveBeenCalled();
+    expect(snapshot(db).weights).toEqual([{ date: '2026-09-30', kg: 72, created_at: 1 }]);
+    expect(snapshot(db).recipe_items).toHaveLength(1);
   });
 
   it('restores backups of older app versions that still contain the food cache', async () => {
@@ -312,8 +345,9 @@ describe('profiles and goals always round-trip', () => {
         for (const [goal, weeklyRateKg] of goals)
           for (const birthYear of [year - 100, year - 18])
             for (const heightCm of [100, 250])
-              for (const weightKg of [30, 300]) {
-                const p: Profile = { sex, activity, goal, weeklyRateKg, birthYear, heightCm, weightKg, units: 'metric' };
+              for (const weightKg of [30, 300])
+                for (const macroStyle of ['high_protein', 'balanced'] as const) {
+                const p: Profile = { sex, activity, goal, weeklyRateKg, birthYear, heightCm, weightKg, units: 'metric', macroStyle };
                 if (calculatedGoalsProblem(p)) {
                   refused++;
                   continue;

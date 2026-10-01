@@ -18,17 +18,32 @@ export type BackupFile = {
   tables: Record<string, Record<string, unknown>[]>;
 };
 
+type Tx = Parameters<Parameters<typeof runInTransaction>[0]>[0];
+
+async function readTables(tx: Tx): Promise<BackupFile['tables']> {
+  const tables: BackupFile['tables'] = {};
+  for (const table of TABLES) {
+    let rows = await tx.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${table}`);
+    if (table === 'kv') rows = rows.filter((r) => !notExported(r.key));
+    tables[table] = rows;
+  }
+  return tables;
+}
+
+const asBackup = (tables: BackupFile['tables']): BackupFile => ({
+  app: 'come-feliz',
+  schemaVersion: SCHEMA_VERSION,
+  exportedAt: new Date().toISOString(),
+  tables,
+});
+
 /** Reads every table inside one transaction so the backup is a consistent snapshot. */
 export async function createBackup(): Promise<BackupFile> {
-  const tables: BackupFile['tables'] = {};
+  let tables: BackupFile['tables'] = {};
   await runInTransaction(async (tx) => {
-    for (const table of TABLES) {
-      let rows = await tx.getAllAsync<Record<string, unknown>>(`SELECT * FROM ${table}`);
-      if (table === 'kv') rows = rows.filter((r) => !notExported(r.key));
-      tables[table] = rows;
-    }
+    tables = await readTables(tx);
   });
-  return { app: 'come-feliz', schemaVersion: SCHEMA_VERSION, exportedAt: new Date().toISOString(), tables };
+  return asBackup(tables);
 }
 
 /** Quick shape check (is this a Come Feliz backup at all?). Full validation: `inspectBackup`. */
@@ -61,8 +76,11 @@ export function inspectBackup(data: unknown): BackupInspection {
 export async function restoreBackup(data: unknown): Promise<void> {
   const inspection = inspectBackup(data);
   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
-  const { tables } = inspection.backup;
-  await runInTransaction(async (tx) => {
+  await runInTransaction((tx) => replaceAll(tx, inspection.backup.tables));
+}
+
+async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
+  {
     for (const table of [...TABLES].reverse()) {
       if (table === 'kv') {
         const keep = [...DEVICE_ONLY_KV];
@@ -89,18 +107,32 @@ export async function restoreBackup(data: unknown): Promise<void> {
     }
     const broken = await tx.getAllAsync('PRAGMA foreign_key_check');
     if (broken.length > 0) throw new Error('restore_check:foreign_keys');
-  });
+  }
 }
 
 /**
- * Restore from a file: validates it, gives a copy of the current data to `keepCopy` (so the restore
- * can be undone) and only then replaces the data. If the copy can't be kept, nothing is replaced.
+ * Restore from a file, keeping a copy of the current data so it can be undone. The copy is read in
+ * the same transaction as the restore (no other write can slip in between) and given to `keepCopy`
+ * before anything is replaced; if `keepCopy` fails, nothing is replaced. `keepCopy` runs inside the
+ * transaction, so it must not use the database. The copy is kept only if it could itself be restored
+ * (data left inconsistent by an older version is not): `undoAvailable` says whether there is one.
  */
-export async function restoreBackupKeepingCopy(data: unknown, keepCopy: (json: string) => void | Promise<void>): Promise<void> {
+export async function restoreBackupKeepingCopy(
+  data: unknown,
+  keepCopy: (json: string) => void | Promise<void>,
+): Promise<{ undoAvailable: boolean }> {
   const inspection = inspectBackup(data);
   if (!inspection.ok) throw new Error(`invalid_backup:${inspection.reason}`);
-  await keepCopy(JSON.stringify(await createBackup()));
-  await restoreBackup(inspection.backup);
+  let undoAvailable = false;
+  await runInTransaction(async (tx) => {
+    const current = asBackup(await readTables(tx));
+    if (inspectBackup(current).ok) {
+      await keepCopy(JSON.stringify(current));
+      undoAvailable = true;
+    }
+    await replaceAll(tx, inspection.backup.tables);
+  });
+  return { undoAvailable };
 }
 
 const csvCell = (v: string | number | null | undefined) => {

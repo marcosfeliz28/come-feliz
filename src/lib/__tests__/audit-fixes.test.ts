@@ -7,7 +7,7 @@ import { entryToItem, recipePerServing, recipeToItem } from '../foods';
 import { nutrientsForGrams } from '../nutrition';
 import { mapOffProduct } from '../openfoodfacts';
 import type { LogEntry } from '../types';
-import { MIN_AGE, sanitizeDateTime, sanitizeGoals, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../validate';
+import { goalOutOfRange, goalsForProfile, MIN_AGE, sanitizeDateTime, sanitizeFoodItem, sanitizeGoals, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../validate';
 
 const NOW = new Date(2026, 8, 30);
 
@@ -25,6 +25,37 @@ describe('stored settings are validated at runtime', () => {
     expect(sanitizeProfile({ ...profile, macroStyle: 'high_protein' }, NOW)).toMatchObject({ macroStyle: 'high_protein' });
     expect(sanitizeProfile({ ...profile, macroStyle: 'keto' }, NOW)).not.toHaveProperty('macroStyle');
     expect(sanitizeProfile(profile, NOW)).not.toHaveProperty('macroStyle');
+    // Someone who was 100 when the profile was saved keeps it in the following years.
+    expect(sanitizeProfile({ ...profile, birthYear: NOW.getFullYear() - 100 }, new Date(NOW.getFullYear() + 3, 0, 1))).not.toBeNull();
+  });
+
+  it('only uses well-formed foods from the download cache', () => {
+    const good = {
+      key: 'off:7460123456789',
+      source: 'off',
+      name: 'Agua de coco',
+      per100g: { kcal: 20.8, protein: 0.2, carbs: 4.6, fat: 0.1, sodium: 'x' },
+      servings: [{ label: '100 g', grams: 100 }, { label: 'roto', grams: -1 }],
+    };
+    const item = sanitizeFoodItem(good, 'off:7460123456789');
+    expect(item?.servings).toEqual([{ label: '100 g', grams: 100 }]);
+    expect(item?.per100g).toEqual({ kcal: 20.8, protein: 0.2, carbs: 4.6, fat: 0.1 });
+    expect(sanitizeFoodItem({ key: 'off:1' }, 'off:1')).toBeNull();
+    expect(sanitizeFoodItem(good, 'off:other')).toBeNull();
+    expect(sanitizeFoodItem({ ...good, servings: [] }, good.key)).toBeNull();
+    expect(sanitizeFoodItem({ ...good, per100g: { kcal: Number.NaN, protein: 0, carbs: 0, fat: 0 } }, good.key)).toBeNull();
+    expect(sanitizeFoodItem('not json object', good.key)).toBeNull();
+  });
+
+  it('a weight far above the profile never saves goals a backup would refuse', () => {
+    // 25 years, 190 cm, moderate, maintaining: at 160 kg the goals fit; at 175 kg protein would pass 500 g.
+    const big = { ...profile, birthYear: NOW.getFullYear() - 25, heightCm: 190, weightKg: 160, goal: 'maintain', weeklyRateKg: 0 } as const;
+    const current = goalsForProfile({ ...big, units: 'metric', activity: 'moderate', sex: 'male' }, null, NOW);
+    expect(goalOutOfRange(current)).toBeNull();
+    const next = goalsForProfile({ ...big, units: 'metric', activity: 'moderate', sex: 'male', weightKg: 300 }, current, NOW);
+    expect(goalOutOfRange(next)).toBeNull();
+    const custom = { ...current, kcal: 1800, custom: true };
+    expect(goalsForProfile({ ...big, units: 'metric', activity: 'moderate', sex: 'male', weightKg: 90 }, custom, NOW)).toBe(custom);
   });
 
   it('rejects out-of-range goals', () => {

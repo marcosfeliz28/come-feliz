@@ -5,7 +5,7 @@ import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { calculateGoals } from '../lib/nutrition';
 import { resolveTier } from '../lib/tiers';
 import type { Goals, Profile, Tier } from '../lib/types';
-import { sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../lib/validate';
+import { goalsForProfile, sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeProfile, sanitizeReminders, sanitizeTier } from '../lib/validate';
 
 export type ReminderTime = { enabled: boolean; hour: number; minute: number };
 
@@ -95,9 +95,8 @@ export const useApp = create<AppState>((set, get) => ({
   },
 
   saveProfile: async (profile) => {
-    const current = get().goals;
-    // Keep hand-edited goals; otherwise recalculate from the new profile.
-    const goals = current?.custom ? current : calculateGoals(profile);
+    // Hand-edited goals stay; recalculated ones are only saved if a backup could restore them.
+    const goals = goalsForProfile(profile, get().goals);
     await kvSetMany({ profile, goals });
     set({ profile, goals });
   },

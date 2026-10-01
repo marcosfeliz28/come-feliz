@@ -177,6 +177,11 @@ Verificar productos, compra/restauración, códigos oficiales, renovaciones, can
 
 ### Catálogo futuro solicitado
 
+> **SUSTITUIDO, no implementar.** Por la decisión 1 del propietario (al principio de este archivo) se
+> mantiene el catálogo de pago único y **no** se crean los paquetes 50/150 ni la suscripción PRO.
+> El respaldo en la nube va en la fase 9 de `docs/HOJA_DE_RUTA.md`, sin suscripción. Se conserva
+> el texto como historial (resolución de la auditoría, R13).
+
 | Producto | Objetivo | Condición de implementación |
 |---|---|---|
 | Local/Base | Diario ilimitado, comida latina local, agua y peso | El propietario debe elegir gratuito o pago único; no bloquear datos existentes mientras se decide. |

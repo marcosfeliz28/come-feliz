@@ -81,20 +81,20 @@ export default function SettingsScreen() {
         style: 'destructive',
         onPress: async () => {
           try {
+            let undoAvailable = false;
             if (source === 'file') {
               // Keeps a copy of the current data first, so this restore can be undone.
-              await restoreBackupKeepingCopy(inspection.backup, async (json) => {
-                saveAutoBackup(json);
-                await kvSet('lastAutoBackup', new Date().toISOString());
-              });
+              ({ undoAvailable } = await restoreBackupKeepingCopy(inspection.backup, (json) => saveAutoBackup(json)));
             } else {
               await restoreBackup(inspection.backup);
             }
-            if (source === 'undo') await kvDelete('lastAutoBackup');
+            // An older copy must never be offered for a newer restore.
+            if (undoAvailable) await kvSet('lastAutoBackup', new Date().toISOString());
+            else await kvDelete('lastAutoBackup');
             await useApp.getState().load();
             useApp.getState().touchData();
-            setHasUndo(source === 'file');
-            Alert.alert(t('settings.importDone'), source === 'file' ? t('settings.importUndoHint') : undefined);
+            setHasUndo(undoAvailable);
+            Alert.alert(t('settings.importDone'), undoAvailable ? t('settings.importUndoHint') : undefined);
           } catch (e) {
             console.warn('Restore failed', e);
             Alert.alert(t('settings.importFailed'));

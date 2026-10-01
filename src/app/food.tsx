@@ -36,6 +36,8 @@ export default function FoodScreen() {
   const [quantityText, setQuantityText] = useState('1');
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
   const [favorite, setFav] = useState(false);
+  /** The food as it is now in the catalog (null when it no longer exists). */
+  const [catalogFood, setCatalogFood] = useState<FoodItem | null>(null);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
@@ -58,6 +60,7 @@ export default function FoodScreen() {
           };
           const idx = 0;
           setEntry(e);
+          setCatalogFood(current);
           setFood(item);
           setServingIndex(idx);
           setQuantityText(String(Math.round(e.quantity * 100) / 100));
@@ -66,6 +69,7 @@ export default function FoodScreen() {
         }
       } else if (params.key) {
         const item = await resolveFood(params.key, locale, servingLabel);
+        setCatalogFood(item);
         setFood(item);
         if (item) setFav(await isFavorite(item.key));
       }
@@ -92,7 +96,8 @@ export default function FoodScreen() {
   const toggleFavorite = async () => {
     const next = !favorite;
     setFav(next);
-    await setFavorite(food, next);
+    // Favorites keep the current version of the food, never an old entry's snapshot.
+    await setFavorite(catalogFood ?? food, next);
   };
 
   const buildEntry = (): NewEntry => ({
@@ -119,8 +124,9 @@ export default function FoodScreen() {
         router.dismissTo('/recipe');
         return;
       }
-      // Network foods are cached so they can be logged again offline.
-      if (food.source === 'brand' || food.source === 'off' || food.source === 'ai') await cacheFood(food);
+      // Network foods are cached so they can be logged again offline. Not when editing an old entry:
+      // its snapshot would overwrite the current version of the product.
+      if (!entry && (food.source === 'brand' || food.source === 'off' || food.source === 'ai')) await cacheFood(food);
       if (entry) {
         await updateEntry(entry.id, buildEntry());
         touchData();

@@ -7,6 +7,7 @@ import { matchScore, normalizeText, searchLocalFoods } from '../search';
 import { buildSummary, whatsappUrl, type SummaryLabels } from '../summary';
 import { coachTimeActive, coachUntilFrom, hasFeature, maxTier, resolveTier, tierFromEntitlements } from '../tiers';
 import type { Profile } from '../types';
+import { goalOutOfRange } from '../validate';
 import { cmToFtIn, displayWeight, ftInToCm, inputWeightToKg, kgToLb, parseDecimal } from '../units';
 
 const NOW = new Date(2026, 8, 30, 12, 0, 0);
@@ -121,6 +122,9 @@ describe('nutrition', () => {
                     expect(v).toBeGreaterThanOrEqual(0);
                   }
                   expect(Math.abs(g.protein * 4 + g.carbs * 4 + g.fat * 9 - g.kcal)).toBeLessThanOrEqual(10);
+                  // With the default split, anyone whose calories are within the app's range can finish
+                  // onboarding: protein stops at 500 g (it used to block people of about 167 kg and more).
+                  if (macroStyle === 'high_protein' && g.kcal >= 800 && g.kcal <= 7500) expect(goalOutOfRange(g)).toBeNull();
                 }
   });
   it('balanced: protein 1.6 g/kg, fat at 27 % and carbohydrates for the rest', () => {

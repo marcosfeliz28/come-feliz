@@ -1,4 +1,5 @@
 import type { FoodItem, LogEntry, MacroTotals, MealType } from '../lib/types';
+import { sanitizeFoodItem } from '../lib/validate';
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { getDb, runInTransaction, withWriteLock } from './index';
@@ -217,7 +218,8 @@ export async function getCachedFood(key: string): Promise<FoodItem | null> {
   const row = await db.getFirstAsync<{ data: string }>('SELECT data FROM food_cache WHERE food_key = ?', key);
   if (!row) return null;
   try {
-    return JSON.parse(row.data) as FoodItem;
+    // Downloaded data: only a well-formed food is used (a broken row must not crash the food screen).
+    return sanitizeFoodItem(JSON.parse(row.data), key);
   } catch {
     return null;
   }
@@ -449,6 +451,9 @@ export async function saveRecipe(recipe: Omit<Recipe, 'id'> & { id?: number }): 
 
 export function deleteRecipe(id: number): Promise<void> {
   return runInTransaction(async (tx) => {
+    // Explicitly: the exclusive-transaction connection on native doesn't enforce ON DELETE CASCADE
+    // (foreign keys can't be switched on once its BEGIN has run).
+    await tx.runAsync('DELETE FROM recipe_items WHERE recipe_id = ?', id);
     await tx.runAsync('DELETE FROM recipes WHERE id = ?', id);
     await tx.runAsync('DELETE FROM favorites WHERE food_key = ?', `recipe:${id}`);
   });

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import type { ReminderSettings, ReminderTime } from '../store/app';
 import { isValidDateKey } from './dates';
 import { calculateGoals } from './nutrition';
-import type { ActivityLevel, Goals, GoalType, MacroStyle, Profile, Tier, UnitSystem } from './types';
+import type { ActivityLevel, FoodItem, FoodSource, Goals, GoalType, MacroStyle, Nutrients, Profile, Serving, Tier, UnitSystem } from './types';
 
 /*
  * Runtime checks for data read from storage or from backup files. TypeScript types don't protect
@@ -23,12 +23,15 @@ const MACRO_STYLES: readonly MacroStyle[] = ['high_protein', 'balanced'];
 const TIERS: readonly Tier[] = ['free', 'basic', 'plus', 'coach'];
 
 export const MIN_AGE = 18;
+/** Oldest age a stored profile may have (the form asks for 100 at most). */
+const MAX_STORED_AGE = 120;
 
 export function sanitizeProfile(v: unknown, now: Date = new Date()): Profile | null {
   if (!isObj(v)) return null;
   const year = now.getFullYear();
   if (!oneOf(v.sex, ['male', 'female'] as const)) return null;
-  if (!num(v.birthYear, year - 100, year - MIN_AGE) || !Number.isInteger(v.birthYear)) return null;
+  // The form accepts up to 100 years; stored profiles get some slack so they stay valid as years pass.
+  if (!num(v.birthYear, year - MAX_STORED_AGE, year - MIN_AGE) || !Number.isInteger(v.birthYear)) return null;
   if (!num(v.heightCm, 100, 250) || !num(v.weightKg, 30, 300)) return null;
   if (!oneOf(v.activity, ACTIVITIES) || !oneOf(v.goal, GOALS) || !oneOf(v.units, UNITS)) return null;
   if (!num(v.weeklyRateKg, 0, 1.5)) return null;
@@ -45,6 +48,27 @@ export function sanitizeProfile(v: unknown, now: Date = new Date()): Profile | n
     units: v.units,
     ...(oneOf(v.macroStyle, MACRO_STYLES) ? { macroStyle: v.macroStyle } : {}),
   };
+}
+
+const FOOD_SOURCES: readonly FoodSource[] = ['local', 'generic', 'brand', 'off', 'custom', 'recipe', 'ai', 'quick'];
+
+/**
+ * A food read back from the food cache (downloaded products, AI results), or null when it isn't a
+ * usable food for `key`: the food screen, the scanner and favorites rely on its nutrients and servings.
+ */
+export function sanitizeFoodItem(v: unknown, key: string): FoodItem | null {
+  if (!isObj(v) || v.key !== key || typeof v.name !== 'string' || !v.name.trim() || !oneOf(v.source, FOOD_SOURCES)) return null;
+  const n = v.per100g;
+  if (!isObj(n) || !num(n.kcal, 0, 1000) || !num(n.protein, 0, 100) || !num(n.carbs, 0, 100) || !num(n.fat, 0, 100)) return null;
+  const per100g: Nutrients = { kcal: n.kcal, protein: n.protein, carbs: n.carbs, fat: n.fat };
+  if (num(n.fiber, 0, 100)) per100g.fiber = n.fiber;
+  if (num(n.sugar, 0, 100)) per100g.sugar = n.sugar;
+  if (num(n.sodium, 0, 100_000)) per100g.sodium = n.sodium;
+  const servings = (Array.isArray(v.servings) ? v.servings : []).filter(
+    (s): s is Serving => isObj(s) && typeof s.label === 'string' && num(s.grams, 0.01, 100_000),
+  );
+  if (servings.length === 0) return null;
+  return { ...(v as FoodItem), per100g, servings };
 }
 
 /**
@@ -67,6 +91,17 @@ export function goalOutOfRange(g: Record<GoalField, unknown>): GoalField | null 
     if (!num(g[field], GOAL_LIMITS[field].min, GOAL_LIMITS[field].max)) return field;
   }
   return null;
+}
+
+/**
+ * Goals to save with a changed profile: hand-edited goals stay; otherwise they are recalculated,
+ * unless the new ones fall outside GOAL_LIMITS (e.g. a weight logged far above the profile's), in
+ * which case the previous goals stay so every backup can still be restored.
+ */
+export function goalsForProfile(profile: Profile, current: Goals | null, now?: Date): Goals {
+  if (current?.custom) return current;
+  const calculated = calculateGoals(profile, now);
+  return goalOutOfRange(calculated) && current ? current : calculated;
 }
 
 /**
