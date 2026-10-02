@@ -355,7 +355,13 @@ function ReminderRow({
             </View>
           )}
         </View>
-        <Switch value={on} onValueChange={onToggle} trackColor={{ true: c.primary, false: c.border }} {...SWITCH_THUMB} accessibilityLabel={switchLabel} />
+        <Switch
+          value={on}
+          onValueChange={onToggle}
+          trackColor={{ true: c.primary, false: c.border }}
+          {...SWITCH_THUMB}
+          accessibilityLabel={[switchLabel, value, warning].filter(Boolean).join(', ')}
+        />
         <IconButton
           icon={expanded ? 'chevron-up' : 'chevron-forward'}
           label={editLabel}

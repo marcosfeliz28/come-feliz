@@ -51,10 +51,10 @@ export function WeeklySummaryCard({ stats, goals, units }: { stats: PeriodStats;
           {achievements.map((a) => (
             <View
               key={a}
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: c.primarySoft }}
+              style={{ maxWidth: '100%', flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.lg, backgroundColor: c.primarySoft }}
             >
               <Ionicons name="ribbon-outline" size={16} color={c.primary} />
-              <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{t(`weekly.achievement.${a}`)}</Text>
+              <Text style={{ flexShrink: 1, color: c.text, fontSize: font.small, fontWeight: '600' }}>{t(`weekly.achievement.${a}`)}</Text>
             </View>
           ))}
         </View>

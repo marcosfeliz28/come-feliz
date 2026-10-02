@@ -22,7 +22,7 @@ import { Button, Field, IconButton, useTextScale, type IconName } from './ui';
 
 const RING = 160;
 /** Width one macro needs at normal text size; it grows with the app's and the phone's text size. */
-const MACRO_BASIS = 88;
+const MACRO_BASIS = 92;
 /** Minimum touch target of the project (48 dp, Android's guideline). */
 const TOUCH = 48;
 
@@ -555,7 +555,7 @@ export function WaterRow({ ml, goalMl, onChange }: { ml: number; goalMl: number;
             }}
             accessibilityRole="button"
             accessibilityLabel={t('diary.waterEditA11y')}
-            style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+            style={({ pressed }) => ({ minHeight: 44, minWidth: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
           >
             <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('common.edit')}</Text>
           </Pressable>

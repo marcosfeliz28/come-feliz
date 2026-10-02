@@ -1217,7 +1217,7 @@ export const en: Translation = {
   progressPhotos: {
     title: 'Progress photos',
     rowHint: 'Private, only on this phone',
-    privacy: 'Your progress photos are private: they are saved only on this phone, without the location. They are not sent to any server and are not in backups. If you delete the app, they are deleted.',
+    privacy: 'Your progress photos are private: they are kept in the app’s folder on this phone and are not sent to any server. They are not in Come Feliz backups. If you delete the app, they are deleted.',
     take: 'Take photo',
     pick: 'From gallery',
     empty: 'You don’t have progress photos yet.',

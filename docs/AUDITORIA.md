@@ -718,3 +718,101 @@ arreglos:
 | App | `npx expo export --platform web` y capturas con Playwright | Sin errores en consola |
 
 **No se ejecutó:** pruebas en teléfonos, TalkBack ni VoiceOver, una compilación nativa ni ningún despliegue.
+
+## Rediseño del 2 de octubre de 2026 (paquete de cinco láminas)
+
+**Qué se recibió.** Un ZIP con `LEEME.txt`, `ESPECIFICACION_COMPLETA.txt`, `PROMPT_PARA_CLAUDE.txt`,
+tokens, contrastes, fixtures y cinco láminas (Hoy, Registro, Ideas, Progreso, Coach). El mensaje
+mencionaba también «el documento»: no llegó ningún otro archivo, así que se trabajó solo con el ZIP.
+Las láminas se usaron como referencia visual: todo está hecho con componentes reales de la app, no
+con las imágenes. Los números de las láminas y de `fixtures-ui.json` son ficticios; la app muestra
+los datos reales de cada persona (los fixtures solo se usan en las pruebas).
+
+**Decisiones del dueño** (preguntadas durante el trabajo):
+
+| Tema | Decisión |
+|---|---|
+| Semáforo de alimentos | **Apagado de inicio.** Cada persona lo enciende en Ajustes; el texto dice que los criterios son propios de Come Feliz, inspirados en las Guías Alimentarias de EE. UU. 2025–2030 (HHS/USDA, enero de 2026), y que están en revisión profesional. |
+| Número grande de Hoy | **Lo registrado** («677 kcal registradas»), con «Te quedan…» o «… por encima de tu meta» debajo, sin lenguaje de fracaso. |
+| Palabra para la referencia | Se mantiene **«Meta»**. |
+| Fotos de comida | **Las genera ChatGPT**, una por una, y el dueño las manda (`docs/FOTOS_PARA_CHATGPT.md`). Mientras no llegan, la app usa dibujos propios. |
+| Letra | **Parecida a la de las láminas:** Plus Jakarta Sans. |
+
+**Origen de lo que se añadió.**
+
+- Letra: Plus Jakarta Sans 400–800, copias sin modificar del paquete npm
+  `@expo-google-fonts/plus-jakarta-sans` 0.4.2, licencia SIL Open Font License 1.1 (texto completo
+  y aviso de copyright en `assets/fonts/OFL.txt`). Se puede incluir en la app y venderla con ella;
+  no se puede vender la letra sola.
+- Dibujos de comida: 18 dibujos SVG hechos para esta app (`src/components/foodArt.ts`), sin fuentes
+  externas. Se reemplazan solos cuando se registra una foto en `src/components/foodPhotos.ts`.
+- Fotos: ninguna todavía. Los bancos de fotos (por ejemplo `commons.wikimedia.org` y
+  `upload.wikimedia.org`) estaban bloqueados por la red del entorno de trabajo.
+
+**Estado por punto de la especificación.** «Implementado» quiere decir hecho y comprobado en la
+versión web y con pruebas automáticas donde las hay; **nada se probó en un teléfono**.
+
+| Punto | Estado | Dónde | Nota |
+|---|---|---|---|
+| HOY01–HOY02 | Implementado | `src/app/(tabs)/index.tsx`, `src/components/today.tsx` | Registradas / Meta; macros con nombre, cantidad, unidad y meta; selector de día sin días futuros |
+| HOY03 | Implementado | `today.tsx` | «Sin registrar» nunca es 0 kcal; «Copiar de otro día» abre la selección con vista previa (ya existía) |
+| HOY04 | Implementado | `today.tsx`, `index.tsx` | +250 ml con freno al doble toque, quitar 250 ml, editar el volumen; si falla, vuelve al valor anterior |
+| HOY05 | Implementado | `src/components/CoachCard.tsx`, `src/config.ts` | Iniciales «MF» hasta que haya una foto aprobada; el bloque de mensajes solo sale si hay un mensaje real (la función sigue apagada) |
+| REG01–REG02 | Implementado | `src/app/add.tsx`, `src/components/FoodRow.tsx` | Sin resultados: «Crear el alimento»; fila completa tocable con porción, kcal y origen |
+| REG03–REG04 | Implementado | `src/app/food.tsx` | Botón fijo con área segura y teclado; freno al doble guardado; confirmación con «Deshacer» y vuelta a Hoy |
+| REG05 | Implementado | `src/lib/foodQuality.ts`, `src/lib/format.ts` | 50/75/30 g = 770 kcal, 26/39/35 % y 38,5 % de 2.000 kcal (pruebas en `foodQuality.test.ts`); los porcentajes suman 100 por el método del mayor resto |
+| REG06 | Parcial | `src/components/PlateCard.tsx` | «Sin clasificar» cuando falta el grupo y suma de 100 %. **Pendiente:** descomponer recetas propias por ingrediente |
+| Panel de fuente | Implementado | `food.tsx` («Ver fuente») | Base, registro con enlace, versión, preparación y límites |
+| IDE01–IDE02 | Parcial | `src/app/what-to-eat.tsx`, `src/lib/suggest.ts` | Orden elegible y guardado («Para tus metas», «Lo que más usas», «Comida de aquí»). **Sin** favoritos ni filtros dietéticos: no hay datos fiables de alérgenos. Fotos: dibujos hasta que lleguen las de ChatGPT |
+| HAB01–HAB02 | Implementado | `src/app/consistency.tsx`, `src/lib/consistency.ts` | Definiciones, 7 días, intervalo, fecha de cada insignia, vuelta amable tras una pausa |
+| FOT01 | Implementado | `src/app/pending-photos.tsx` | Permiso de cámara denegado: explicación y «Abrir ajustes», sin pedirlo en bucle; errores de carga y guardado con «Reintentar» |
+| FOT02 | Sin cambios | `src/lib/aiConsent.ts` | El aviso previo a la IA ya existía; no se volvió a probar |
+| FOT03 | Corregido en textos | `src/i18n/*.ts`, `docs/PRIVACIDAD.md` | Se quitaron las frases «sin la ubicación» y «no van en los respaldos» sin matiz. Ver «Pendiente de decidir» |
+| PRO01–PRO02 | Implementado | `src/app/(tabs)/progress.tsx`, `src/components/charts.tsx`, `src/lib/chartData.ts` | Fechas de inicio y fin, «De N de M días», filtro de días completos, eje, meta, lectura al tocar o enfocar, «Ver tabla»; 90 días por semanas, dicho debajo de la gráfica |
+| PES01, PES03 | Implementado | `src/app/weight.tsx` | Editar peso y fecha, borrar con confirmación y «Deshacer»; cambio en color neutro |
+| PES02 | Parcial | `src/lib/trend.ts` | «Aún sin tendencia» con menos de 3 pesos. La curva sigue siendo el suavizado que ya existía, no la media de 7 días propuesta: **decisión pendiente del producto** |
+| COM01–COM02 | Implementado | `src/app/share.tsx`, `src/lib/shareCard.ts` | Frase por defecto «Hoy registré mi alimentación»; cifras apagadas; el peso nunca; imagen de 1080 × 1920 |
+| COA01 | Implementado | `src/app/redeem.tsx` | Los códigos son de Apple o Google: la tienda los revisa. Sin campo propio que finja validar; un solo toque abre la tienda |
+| COA02 | Implementado | `src/app/coach-send.tsx`, `src/lib/summary.ts` | Vista previa con el texto exacto, elección de datos (peso apagado por defecto), destino y aviso de salida a WhatsApp |
+| PLA01–PLA02 | Implementado | `src/app/premium.tsx` | Nombres Básico, Plus y Coach; estado por plan («No disponible en la web», «No disponible en esta versión», «Precio no disponible»); sin «Próximamente», sin precios de ejemplo ni «Recomendado» |
+| PLA03 | Sin cambios | `src/lib/purchases.ts` | Precio de la tienda, restaurar, pago pendiente y fallos ya existían; no se probó con una tienda real |
+| REC01 | Implementado | `src/app/reminders.tsx`, `src/lib/notifications.ts` | Permiso (pedirlo, bloqueado → ajustes, web), cuántos avisos hay programados de verdad, aviso en las filas que no sonarán, agua cada 2 o 3 horas, descanso y días |
+| REC02 | Parcial | `src/lib/reminderPlan.ts`, `src/lib/startup.ts` | Se guarda la zona horaria del último plan; se vuelve a planear al abrir la app o anotar, y una comida anotada deja de avisar. **A VERIFICAR en teléfono:** viajes, cambio de hora y reinicio |
+
+**Pendiente de decidir o de verificar.**
+
+- **Copia de seguridad del sistema.** Android tiene `allowBackup` activado por defecto y iOS copia la
+  carpeta de documentos en iCloud: las fotos de progreso y las «para anotar después» pueden ir en la
+  copia de seguridad del teléfono. Decidir si se excluyen (Android: `allowBackup` o reglas de
+  exclusión; iOS: marcar los archivos para que no se copien) y comprobarlo en un teléfono.
+- **Ubicación en las fotos (EXIF).** La app vuelve a codificar las fotos, lo que normalmente quita la
+  ubicación; comprobar el archivo real en un teléfono antes de volver a decirlo.
+- **Plan Plus.** «150 fotos con IA», los paquetes de 100 y el pago único ya estaban en la app; el
+  dueño debe confirmar esas condiciones antes de publicar (PLA01).
+- **Número de WhatsApp del coach** (`src/config.ts`): confirmar que es el correcto.
+- **Fuente de letra en el teléfono:** el nombre de la familia en iOS y los pesos en Android.
+- **Notificaciones:** permiso, avisos que suenan o no, zona horaria y reinicio, en iPhone y Android.
+- **Lectores de pantalla:** VoiceOver y TalkBack no se usaron. En la web, los chips de los días
+  anuncian su nombre pero no si están elegidos (en el teléfono se anuncia «seleccionado»).
+- **Fotos de ChatGPT:** pendientes de que el dueño las mande.
+- **Revisión profesional** del semáforo y de los criterios de la revisión semanal.
+
+**Comprobaciones hechas (versión web con datos de ejemplo, reloj fijado al 2 de octubre de 2026).**
+
+| Dónde | Comando o prueba | Resultado |
+|---|---|---|
+| App | `npx tsc --noEmit` | Sin errores |
+| App | `npx eslint . --max-warnings=0` | Sin errores ni avisos |
+| App | `npx jest` | 36 archivos, 348 pruebas: todas pasan |
+| App | `npx expo export --platform web` | Sin errores |
+| Web | 16 pantallas × 6 anchos (320, 360, 390, 430, 768 y 1280) | Nada se sale de la pantalla; ningún control sin nombre. Las barras de la gráfica de 7 días miden 29–38 px de ancho por debajo de 430 px (más de 24 px; la tabla es la alternativa) |
+| Web | Modo oscuro, 16 pantallas a 390 | Igual que en claro |
+| Web | Letra «Muy grande» a 320 y 390 | Corregidos: palabras partidas en las macros de Hoy y una insignia que se salía en Progreso |
+| Web | Teclado (Tab) en Hoy, Recordatorios y Revisar antes de enviar | Orden lógico y anillo de foco visible |
+| Web | Árbol de accesibilidad (Playwright) de Recordatorios, Revisar antes de enviar y Progreso | Títulos, interruptores y botones con nombre |
+
+Las capturas de 30 y 90 días y las del coach con plan se hicieron con una copia del paquete web en la
+que se forzó el plan solo para la captura; el código de la app no se cambió para eso.
+
+**No se ejecutó:** pruebas en teléfonos, VoiceOver ni TalkBack, una compilación nativa, compras
+reales ni ningún despliegue.
