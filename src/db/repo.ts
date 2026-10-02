@@ -1,3 +1,4 @@
+import type { Fast } from '../lib/fasting';
 import type { FoodItem, LogEntry, MacroTotals, MealType, MeasurementKind } from '../lib/types';
 import { sanitizeFoodItem } from '../lib/validate';
 import type { SQLiteDatabase } from 'expo-sqlite';
@@ -834,3 +835,73 @@ export function deleteCustomPortion(id: number): Promise<void> {
     await db.runAsync('DELETE FROM custom_portions WHERE id = ?', id);
   });
 }
+
+/* ---------- intermittent fasts (improvement 11) ---------- */
+
+type FastRow = { id: number; started_at: number; ended_at: number | null; target_hours: number };
+const toFast = (r: FastRow): Fast => ({ id: r.id, startedAt: r.started_at, endedAt: r.ended_at, targetHours: r.target_hours });
+
+/** The fast running now, if any. */
+export async function getActiveFast(): Promise<Fast | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<FastRow>(
+    'SELECT id, started_at, ended_at, target_hours FROM fasts WHERE ended_at IS NULL ORDER BY started_at DESC LIMIT 1',
+  );
+  return row ? toFast(row) : null;
+}
+
+/** The latest fasts (finished or not), newest first. */
+export async function listFasts(limit = 7): Promise<Fast[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<FastRow>(
+    'SELECT id, started_at, ended_at, target_hours FROM fasts ORDER BY started_at DESC, id DESC LIMIT ?',
+    limit,
+  );
+  return rows.map(toFast);
+}
+
+/** Starts a fast. One at a time: a fast still running is ended at the new start. */
+export async function startFast(targetHours: number, startedAt: number): Promise<number> {
+  let id = 0;
+  await runInTransaction(async (tx) => {
+    await tx.runAsync('UPDATE fasts SET ended_at = MAX(started_at, ?) WHERE ended_at IS NULL', startedAt);
+    const res = await tx.runAsync(
+      'INSERT INTO fasts (started_at, ended_at, target_hours, created_at) VALUES (?, NULL, ?, ?)',
+      startedAt,
+      targetHours,
+      Date.now(),
+    );
+    id = res.lastInsertRowId;
+  });
+  return id;
+}
+
+export function endFast(id: number, endedAt: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('UPDATE fasts SET ended_at = MAX(started_at, ?) WHERE id = ? AND ended_at IS NULL', endedAt, id);
+  });
+}
+
+/** Moves the start of the running fast ("I started earlier"). */
+export function setFastStart(id: number, startedAt: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('UPDATE fasts SET started_at = ? WHERE id = ? AND ended_at IS NULL', startedAt, id);
+  });
+}
+
+/** When the fast before the running one ended (a new start can't go earlier than that). */
+export async function previousFastEnd(beforeStart: number): Promise<number | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ ended_at: number }>(
+    'SELECT ended_at FROM fasts WHERE ended_at IS NOT NULL AND ended_at <= ? ORDER BY ended_at DESC LIMIT 1',
+    beforeStart,
+  );
+  return row?.ended_at ?? null;
+}
+
+export function deleteFast(id: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM fasts WHERE id = ?', id);
+  });
+}
+

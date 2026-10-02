@@ -4,7 +4,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
-import { MacroSplit } from '../components/charts';
+import { MacroBar, MacroSplit } from '../components/charts';
 import { MicrosCard } from '../components/MicrosCard';
 import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { getEntriesForDate } from '../db/repo';
@@ -35,6 +35,7 @@ export default function MealScreen() {
   const goals = useApp((s) => s.goals);
   const dataVersion = useApp((s) => s.dataVersion);
   const advanced = useAdvanced();
+  const proteinSplit = useApp((s) => s.proteinSplit);
   const [entries, setEntries] = useState<LogEntry[] | null>(null);
 
   // Read again on focus (after editing a food) and when a copy or an undo changes the diary.
@@ -118,6 +119,19 @@ export default function MealScreen() {
               </View>
             )}
           </View>
+
+          {/* Avanzado: this meal's protein against the person's own split (or a way to set one). */}
+          {advanced &&
+            (proteinSplit && proteinSplit[meal] > 0 ? (
+              <Card style={{ gap: spacing.sm }}>
+                <MacroBar label={t('proteinSplit.mealTitle')} value={totals.protein} goal={proteinSplit[meal]} color={c.protein} />
+                <Pressable onPress={() => router.push('/protein-split')} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
+                  <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('proteinSplit.change')}</Text>
+                </Pressable>
+              </Card>
+            ) : (
+              <Button title={t('proteinSplit.setUp')} variant="secondary" icon="barbell-outline" onPress={() => router.push('/protein-split')} />
+            ))}
 
           {advanced && <MicrosCard entries={entries} title={t('micros.mealTitle')} />}
 

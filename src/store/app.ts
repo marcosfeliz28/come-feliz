@@ -3,6 +3,7 @@ import { create } from 'zustand';
 import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { calculateGoals } from '../lib/nutrition';
+import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import { resolveTier } from '../lib/tiers';
 import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
 import {
@@ -56,6 +57,8 @@ type AppState = {
   mode: AppMode;
   /** The app's text size (improvement 29). */
   textSize: TextSize;
+  /** Protein wanted in each meal, decided by the person (Avanzado, improvement 19); null = off. */
+  proteinSplit: ProteinSplit | null;
   /** The last bulk add (a copied or saved meal), offered for undo on the Today screen. */
   undo: { message: string; ids: number[] } | null;
 
@@ -70,6 +73,7 @@ type AppState = {
   setShowBadges: (on: boolean) => Promise<void>;
   setMode: (mode: AppMode) => Promise<void>;
   setTextSize: (size: TextSize) => Promise<void>;
+  setProteinSplit: (split: ProteinSplit | null) => Promise<void>;
   setUndo: (undo: AppState['undo']) => void;
   touchData: () => void;
   /** Time used to decide whether Coach months are still active. */
@@ -91,11 +95,12 @@ export const useApp = create<AppState>((set, get) => ({
   showBadges: true,
   mode: 'simple',
   textSize: 'normal',
+  proteinSplit: null,
   undo: null,
   clock: Date.now(),
 
   load: async () => {
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -106,6 +111,7 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>('appMode'),
       kvGet<unknown>('textSize'),
       kvGet<unknown>('showBadges'),
+      kvGet<unknown>('proteinSplit'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -126,6 +132,7 @@ export const useApp = create<AppState>((set, get) => ({
       showBadges: rawShowBadges !== false,
       mode: sanitizeMode(rawMode),
       textSize,
+      proteinSplit: sanitizeProteinSplit(rawProteinSplit),
     });
   },
 
@@ -180,6 +187,11 @@ export const useApp = create<AppState>((set, get) => ({
     await kvSet('textSize', textSize);
     applyTextSize(textSize);
     set({ textSize });
+  },
+
+  setProteinSplit: async (proteinSplit) => {
+    await kvSet('proteinSplit', proteinSplit);
+    set({ proteinSplit });
   },
 
   setUndo: (undo) => set({ undo }),

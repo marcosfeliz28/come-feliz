@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import type { ReminderSettings, ReminderTime } from '../store/app';
 import { isValidDateKey } from './dates';
+import { FASTING_HOURS } from './fasting';
 import { calculateGoals } from './nutrition';
 import { MEASUREMENT_KINDS } from './types';
 import type {
@@ -362,6 +363,14 @@ export const BACKUP_TABLE_SCHEMAS = {
     grams: z.number().finite().min(CUSTOM_PORTION_LIMITS.grams.min).max(CUSTOM_PORTION_LIMITS.grams.max),
     created_at: zInt,
   }),
+  // Schema version 7 (Hoy avanzado): intermittent fasts.
+  fasts: z.object({
+    id: zInt,
+    started_at: zInt,
+    ended_at: zInt.nullish().transform((v) => v ?? null),
+    target_hours: z.number().int().min(FASTING_HOURS.min).max(FASTING_HOURS.max),
+    created_at: zInt,
+  }),
 } as const;
 
 export type BackupTable = keyof typeof BACKUP_TABLE_SCHEMAS;
@@ -389,6 +398,7 @@ export const BACKUP_PRIMARY_KEYS: Record<BackupTable, string> = {
   day_status: 'date',
   measurements: 'id',
   custom_portions: 'id',
+  fasts: 'id',
 };
 
 /**
@@ -401,6 +411,7 @@ export const BACKUP_TABLES_SINCE: Partial<Record<BackupTable, number>> = {
   day_status: 3,
   measurements: 4,
   custom_portions: 5,
+  fasts: 7,
 };
 
 /**
@@ -455,6 +466,11 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
   // One measurement per kind and day (the table's UNIQUE (date, kind)).
   const measured = new Set(rows.measurements.map((m) => `${String(m.date)}|${String(m.kind)}`));
   if (measured.size !== rows.measurements.length) return { ok: false, reason: 'measurements: duplicate date and kind' };
+  // A fast ends after it starts, and only one can be running.
+  if (rows.fasts.some((f) => f.ended_at !== null && (f.ended_at as number) < (f.started_at as number))) {
+    return { ok: false, reason: 'fasts: ended_at' };
+  }
+  if (rows.fasts.filter((f) => f.ended_at === null).length > 1) return { ok: false, reason: 'fasts: more than one running' };
   const savedMealIds = new Set(rows.saved_meals.map((r) => r.id));
   if (rows.saved_meal_items.some((i) => !savedMealIds.has(i.saved_meal_id))) {
     return { ok: false, reason: 'saved_meal_items: saved_meal_id' };

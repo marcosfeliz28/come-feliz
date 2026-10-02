@@ -5,7 +5,7 @@ import { useApp, useTier } from '../store/app';
 import { initAds, refreshAdSignals } from './ads';
 import { refreshCredits } from './credits';
 import { useForeground } from './foreground';
-import { applyReminders } from './notifications';
+import { applyReminders, reminderTexts } from './notifications';
 import { initPurchases, refreshPurchases } from './purchases';
 import { hasFeature } from './tiers';
 
@@ -59,18 +59,10 @@ export function useStartup(ready: boolean) {
   useForeground(() => setForegrounds((n) => n + 1));
   useEffect(() => {
     if (!ready) return;
-    const anyEnabled = reminders.breakfast.enabled || reminders.lunch.enabled || reminders.dinner.enabled || reminders.water.enabled;
-    if (!anyEnabled) return;
+    // Planned even with every reminder off: a running fast still has its end notification.
     // A short pause so several quick changes (a copied meal, an undo) plan once.
     const timer = setTimeout(() => {
-      applyReminders(reminders, {
-        breakfast: t('reminders.notif.breakfast'),
-        lunch: t('reminders.notif.lunch'),
-        dinner: t('reminders.notif.dinner'),
-        water: t('reminders.notif.water'),
-        body: t('reminders.notif.body'),
-        channel: t('reminders.title'),
-      }).catch((e) => console.warn('Reminders', e));
+      applyReminders(reminders, reminderTexts(t)).catch((e) => console.warn('Reminders', e));
     }, 1500);
     return () => clearTimeout(timer);
   }, [ready, i18n.language, t, dataVersion, reminders, foregrounds]);

@@ -10,7 +10,7 @@ import { calculateGoals, macroPercents } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { parseDecimal } from '../lib/units';
 import { GOAL_LIMITS } from '../lib/validate';
-import { useApp } from '../store/app';
+import { useAdvanced, useApp } from '../store/app';
 import { spacing } from '../theme';
 
 type Form = { kcal: string; protein: string; carbs: string; fat: string; water: string };
@@ -29,6 +29,7 @@ export default function GoalsScreen() {
   const profile = useApp((s) => s.profile);
   const goals = useApp((s) => s.goals);
   const saveGoals = useApp((s) => s.saveGoals);
+  const advanced = useAdvanced();
   const [form, setForm] = useState<Form>(() => toForm(goals ?? { kcal: 2000, protein: 120, carbs: 220, fat: 60, waterMl: 2000, custom: true }));
   const [saving, setSaving] = useState(false);
 
@@ -89,6 +90,7 @@ export default function GoalsScreen() {
       </Card>
       <Button title={t('common.save')} icon="checkmark" onPress={save} loading={saving} disabled={!valid} />
       {profile && <Button title={t('settings.recalc')} variant="secondary" icon="calculator-outline" onPress={recalc} />}
+      {advanced && <Button title={t('proteinSplit.title')} variant="secondary" icon="barbell-outline" onPress={() => router.push('/protein-split')} />}
       <Small>{t('settings.goalsHint')}</Small>
       <Small>{t('settings.goalLimitsNote')}</Small>
     </Screen>

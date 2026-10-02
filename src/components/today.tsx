@@ -336,6 +336,7 @@ export function MealRow({
   onOpen,
   onAdd,
   onCopy,
+  proteinTarget,
 }: {
   meal: MealType;
   entries: LogEntry[];
@@ -343,6 +344,8 @@ export function MealRow({
   onOpen: () => void;
   onAdd: () => void;
   onCopy: () => void;
+  /** Grams of protein the person wants in this meal (Avanzado, «Proteína por comida»). */
+  proteinTarget?: number;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -351,6 +354,11 @@ export function MealRow({
   const total = entries.reduce((s, e) => s + e.kcal, 0);
   const empty = entries.length === 0;
   const summary = empty ? t('diary.mealEmptyHint') : entries.map((e) => e.name).join(', ');
+  const protein = entries.reduce((s, e) => s + e.protein, 0);
+  const proteinLine =
+    proteinTarget && proteinTarget > 0
+      ? t('proteinSplit.mealProgress', { eaten: formatNumber(protein, locale), target: formatNumber(proteinTarget, locale) })
+      : null;
 
   return (
     <View style={{ borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border, paddingVertical: spacing.xs }}>
@@ -358,7 +366,8 @@ export function MealRow({
         onPress={empty ? onAdd : onOpen}
         accessibilityRole="button"
         accessibilityLabel={
-          empty ? t(`diary.addMeal.${meal}`) : t('diary.mealA11y', { meal: name, kcal: formatNumber(total, locale), count: entries.length })
+          (empty ? t(`diary.addMeal.${meal}`) : t('diary.mealA11y', { meal: name, kcal: formatNumber(total, locale), count: entries.length })) +
+          (proteinLine ? `. ${proteinLine}` : '')
         }
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, opacity: pressed ? 0.7 : 1 })}
       >
@@ -374,6 +383,9 @@ export function MealRow({
           <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
             {summary}
           </Text>
+          {proteinLine && (
+            <Text style={{ color: protein >= (proteinTarget ?? 0) ? c.success : c.protein, fontSize: font.small, fontWeight: '700' }}>{proteinLine}</Text>
+          )}
         </View>
         {empty ? (
           <Ionicons name="arrow-forward" size={20} color={c.text} />

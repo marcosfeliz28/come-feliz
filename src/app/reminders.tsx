@@ -4,7 +4,7 @@ import { Switch, Text, View } from 'react-native';
 
 import { Card, Divider, IconButton, Screen, SectionTitle, Small, SWITCH_THUMB } from '../components/ui';
 import { formatTime } from '../lib/format';
-import { applyReminders, ensurePermission } from '../lib/notifications';
+import { applyReminders, ensurePermission, reminderTexts } from '../lib/notifications';
 import { useApp, type ReminderSettings } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
@@ -24,14 +24,7 @@ export default function RemindersScreen() {
     }
     setDenied(false);
     await setReminders(next);
-    await applyReminders(next, {
-      breakfast: t('reminders.notif.breakfast'),
-      lunch: t('reminders.notif.lunch'),
-      dinner: t('reminders.notif.dinner'),
-      water: t('reminders.notif.water'),
-      body: t('reminders.notif.body'),
-      channel: t('reminders.title'),
-    });
+    await applyReminders(next, reminderTexts(t));
   };
 
   const shift = (meal: (typeof MEALS)[number], minutes: number) => {

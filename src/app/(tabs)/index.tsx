@@ -6,6 +6,7 @@ import { Pressable, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
+import { AdvancedTools } from '../../components/AdvancedTools';
 import { Confetti } from '../../components/Confetti';
 import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
@@ -15,6 +16,7 @@ import { Card, Screen, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
 import { FREE_HISTORY_DAYS } from '../../config';
 import {
+  getActiveFast,
   getDayComplete,
   getEntriesForDate,
   getWater,
@@ -29,6 +31,7 @@ import {
 } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
+import type { Fast } from '../../lib/fasting';
 import { formatDateLong, formatNumber } from '../../lib/format';
 import { useDayChange } from '../../lib/dayChange';
 import { useForeground } from '../../lib/foreground';
@@ -54,6 +57,7 @@ export default function TodayScreen() {
   const dataVersion = useApp((s) => s.dataVersion);
   const advanced = useAdvanced();
   const touchData = useApp((s) => s.touchData);
+  const proteinSplit = useApp((s) => s.proteinSplit);
   const reducedMotion = useReducedMotion();
 
   const [date, setDate] = useState(todayKey());
@@ -66,6 +70,8 @@ export default function TodayScreen() {
   const [complete, setComplete] = useState(false);
   /** Photos saved to log later (improvement 28), on any day. */
   const [pendingPhotos, setPendingPhotos] = useState(0);
+  /** The fast running now (Avanzado). */
+  const [fast, setFast] = useState<Fast | null>(null);
   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
   const [celebration, setCelebration] = useState<{ days: number; confetti: boolean } | null>(null);
 
@@ -75,15 +81,17 @@ export default function TodayScreen() {
 
   const reload = useCallback(async () => {
     const now = todayKey();
-    const [e, w, lw, loggedDays, done, pending] = await Promise.all([
+    const [e, w, lw, loggedDays, done, pending, activeFast] = await Promise.all([
       getEntriesForDate(date),
       getWater(date),
       latestWeight(),
       listLoggedDays(now),
       getDayComplete(date),
       listPendingPhotoRows(),
+      getActiveFast(),
     ]);
     setPendingPhotos(pending.length);
+    setFast(activeFast);
     setEntries(e);
     setComplete(done === true);
     setWaterState(w);
@@ -240,11 +248,14 @@ export default function TodayScreen() {
                   onOpen={() => router.push({ pathname: '/meal', params: { meal, date } })}
                   onAdd={() => openAdd(meal)}
                   onCopy={() => router.push({ pathname: '/copy-meal', params: { meal, date } })}
+                  proteinTarget={advanced && proteinSplit ? proteinSplit[meal] : undefined}
                 />
               ))}
             </Card>
 
             <WaterRow ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
+
+            {advanced && age === 0 && <AdvancedTools fast={fast} proteinSplit={proteinSplit} />}
 
             <Card style={{ paddingVertical: spacing.xs }}>
               <SwitchRow

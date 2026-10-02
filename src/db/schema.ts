@@ -154,6 +154,18 @@ export const MIGRATIONS: string[] = [
     created_at INTEGER NOT NULL
   );
   `,
+  // 7 (Hoy avanzado): intermittent fasts (improvement 11). Times in ms; a running fast has no end yet.
+  // They travel in backups.
+  `
+  CREATE TABLE IF NOT EXISTS fasts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    started_at INTEGER NOT NULL,
+    ended_at INTEGER,
+    target_hours REAL NOT NULL,
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_fasts_started ON fasts(started_at);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

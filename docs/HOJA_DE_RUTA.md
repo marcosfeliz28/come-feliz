@@ -106,7 +106,8 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
     vegetales primero, víveres y granos en pequeño. *Pirámide 2026, Lifesum*
 22. ★ **¿Qué como ahora?** (fase 7; **adelantada y hecha** en el primer lote del diseño nuevo) — sugiere platos dominicanos que encajan con lo que queda del día,
     sin IA y sin internet. *Fitia (con IA)*
-23. **Nota del día** (fase 7) — de 0 a 100 según la calidad del día, no solo las calorías.
+23. **Nota del día** (fase 7; **descartada por el dueño**: la sustituye Tu constancia) — de 0 a 100 según la
+    calidad del día, no solo las calorías.
     *Lifesum (Life Score)*
 24. **Semáforo de alimentos** (fase 7) — verde, amarillo o rojo. *Noom*
 25. **Consejo del coach del día** (fase 7) — mensaje corto diario. *Noom (lecciones)*
@@ -132,12 +133,13 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
    deshace. Nunca cambia sola una meta del coach o una manual. *Carbon, MacroFactor*
 5. **Medidas y fotos de progreso** (fase 6, **hecho**) — cintura, cadera, brazo; fotos privadas en el teléfono.
    *Cronometer, Lose It!*
-10. **Semana flexible** (fase 7) — comer más un día y compensar otros. *Carbon*
-11. **Ayuno intermitente** (fase 7) — cronómetro 16:8 o 18:6. *Yazio, Cronometer, Fitia*
+10. **Semana flexible** (fase 7; **descartada por el dueño** el 2 de octubre) — comer más un día y compensar otros. *Carbon*
+11. **Ayuno intermitente** (fase 7, **hecho**) — cronómetro 14:10, 16:8, 18:6 u horas a elegir, con aviso de
+    salud. *Yazio, Cronometer, Fitia*
 16. **Apple Salud y Health Connect** (fase 10) — pasos, peso y ejercicio. *Lose It!, Cronometer*
 17. **Ejercicio que suma calorías** (fase 10), opcional. *MyFitnessPal, Lose It!*
 18. **Metas de día de entreno y de descanso** (fase 7). *MacroFactor, Carbon*
-19. **Proteína por comida** (fase 7). *MyFitnessPal*
+19. **Proteína por comida** (fase 7, **hecho**) — cada persona la reparte; la app sugiere. *MyFitnessPal*
 20. **Retos en grupo** (fase 10) — amigos o clientes compiten por rachas. *Lose It!*
 31. **Micronutrientes** (fase 7; **hecha la primera parte**: fibra, azúcares totales y sodio, sin
     metas) — falta azúcar añadida, vitaminas y minerales. *Cronometer*
