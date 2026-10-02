@@ -131,7 +131,21 @@ export default function RemindersScreen() {
       <AccessCard access={access} anyOn={anyOn} planned={planned} asking={asking} onAsk={askPermission} />
       {failed && <ErrorNote text={t('reminders.scheduleError')} onRetry={() => schedule(reminders)} retryLabel={t('common.retry')} />}
 
-      <SectionTitle>{t('reminders.meals')}</SectionTitle>
+      <SectionTitle
+        right={
+          // As on board 5: opens the first meal's time; each row also opens its own.
+          <Pressable
+            onPress={() => setOpen(MEALS[0])}
+            accessibilityRole="button"
+            style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 2, opacity: pressed ? 0.6 : 1 })}
+          >
+            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('reminders.editTimes')}</Text>
+            <Ionicons name="chevron-forward" size={16} color={c.primary} />
+          </Pressable>
+        }
+      >
+        {t('reminders.meals')}
+      </SectionTitle>
       <Card style={{ paddingVertical: spacing.xs }}>
         {MEALS.map((meal, i) => {
           const r = reminders[meal];

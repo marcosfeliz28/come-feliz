@@ -124,41 +124,43 @@ export default function PremiumScreen() {
         const product = products[plan];
         const list = features(plan);
         return (
-          <Card key={plan} style={{ gap: spacing.md }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-              <View style={{ width: 48, height: 48, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-                <Ionicons name={icons[plan]} size={24} color={c.brand} />
+          // As on board 5: the icon on the left; name with its status (or price) on the right, and the benefits under them.
+          <Card key={plan} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
+            <View style={{ width: 52, height: 52, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name={icons[plan]} size={26} color={c.brand} />
+            </View>
+            <View style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingTop: spacing.xs }}>
+                <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>
+                  {t(`tiers.${plan}`)}
+                </Text>
+                {product && !st && <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{product.priceString}</Text>}
+                {st && <StatusPill tone={st.tone === 'sage' ? 'sage' : 'peach'} icon={st.tone === 'sage' ? 'checkmark-circle-outline' : undefined} label={st.label} />}
               </View>
-              <Text accessibilityRole="header" style={{ flex: 1, color: c.text, fontSize: font.title, fontWeight: '700' }}>
-                {t(`tiers.${plan}`)}
-              </Text>
-              {product && !st && <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{product.priceString}</Text>}
+              <View style={{ gap: spacing.sm }}>
+                {(showAll ? list : list.slice(0, 2)).map((f) => (
+                  <View key={f} style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' }}>
+                    <Ionicons name="checkmark-circle" size={20} color={c.brand} />
+                    <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{f}</Text>
+                  </View>
+                ))}
+              </View>
+              {product && !st && (
+                <Button
+                  title={t('premium.buy', { price: product.priceString })}
+                  loading={buying === plan}
+                  disabled={buying !== null}
+                  onPress={() => buy(plan)}
+                />
+              )}
             </View>
-            {st && <StatusPill tone={st.tone} icon={st.tone === 'sage' ? 'checkmark-circle-outline' : undefined} label={st.label} />}
-            <View style={{ gap: spacing.sm }}>
-              {(showAll ? list : list.slice(0, 2)).map((f) => (
-                <View key={f} style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' }}>
-                  <Ionicons name="checkmark-circle" size={20} color={c.brand} />
-                  <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{f}</Text>
-                </View>
-              ))}
-            </View>
-            {product && !st && (
-              <Button
-                title={t('premium.buy', { price: product.priceString })}
-                loading={buying === plan}
-                disabled={buying !== null}
-                onPress={() => buy(plan)}
-              />
-            )}
           </Card>
         );
       })}
 
       <Button
         title={showAll ? t('premium.lessBenefits') : t('premium.allBenefits')}
-        icon={showAll ? 'chevron-up' : 'list-outline'}
-        variant="secondary"
+        icon={showAll ? 'chevron-up' : undefined}
         onPress={() => setShowAll((v) => !v)}
         accessibilityLabel={showAll ? t('premium.lessBenefits') : t('premium.allBenefits')}
       />
