@@ -6,7 +6,7 @@ import { Text, View } from 'react-native';
 import { Button, Card, Chip, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { getDailyTotals, kvGet, kvSet, listCompleteDays, listWeights } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { fromDateKey, todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { weightTrend, type TrendPoint } from '../lib/trend';
 import type { Goals } from '../lib/types';
@@ -92,7 +92,7 @@ export default function WeeklyReviewScreen() {
   const week = reviewWeekKey(today, data.reviewDay);
   const doneThisWeek = data.state.week === week;
   const e = data.expenditure;
-  const proposal = e.ok ? proposeGoals({ expenditureKcal: e.kcal, avgIntake: e.avgIntake, profile, goals }) : null;
+  const proposal = e.ok ? proposeGoals({ expenditureKcal: e.kcal, avgIntake: e.avgIntake, profile, goals, now: fromDateKey(today) }) : null;
 
   const saveState = async (state: ReviewState) => {
     await kvSet('weeklyReview', state);
@@ -182,6 +182,11 @@ export default function WeeklyReviewScreen() {
           ) : proposal.kind === 'lowIntake' ? (
             <>
               <Text style={{ color: c.text, fontSize: font.body }}>{t('review.lowIntake', { intake: n(e.ok ? e.avgIntake : 0), kcal: n(goals.kcal) })}</Text>
+              <Button title={t('review.done')} icon="checkmark" onPress={keep} />
+            </>
+          ) : proposal.kind === 'belowResting' ? (
+            <>
+              <Text style={{ color: c.text, fontSize: font.body }}>{t('review.belowResting', { kcal: n(e.ok ? e.kcal : 0), resting: n(proposal.restingKcal) })}</Text>
               <Button title={t('review.done')} icon="checkmark" onPress={keep} />
             </>
           ) : proposal.kind === 'keep' ? (

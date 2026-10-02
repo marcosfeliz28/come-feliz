@@ -1,5 +1,5 @@
 import { addDays, daysBetween, fromDateKey } from './dates';
-import { goalsForCalories, KCAL_PER_KG, MIN_KCAL } from './nutrition';
+import { bmr, goalsForCalories, KCAL_PER_KG, MIN_KCAL } from './nutrition';
 import { weeklyRate, type TrendPoint } from './trend';
 import type { Goals, Profile } from './types';
 
@@ -25,7 +25,9 @@ export const MIN_CHANGE_KCAL = 50;
 /**
  * The review never proposes eating less when the person ate, on average, under the minimum (1200 or
  * 1500 kcal) or under 70 % of their goal: either meals are missing from the diary or they are already
- * eating very little. It says so instead.
+ * eating very little. Nor when the estimated expenditure is under the resting metabolism (Mifflin–St
+ * Jeor): nobody burns less than that in a day, so meals are missing and the estimate is too low. It
+ * says so instead.
  */
 export const LOW_INTAKE_SHARE = 0.7;
 /** An estimate outside this range means the data doesn't add up (something isn't being logged). */
@@ -99,6 +101,7 @@ export function estimateExpenditure(input: {
 export type Proposal =
   | { kind: 'keep'; target: number }
   | { kind: 'lowIntake'; target: number }
+  | { kind: 'belowResting'; target: number; restingKcal: number }
   | { kind: 'change'; target: number; goals: Goals; delta: number; capped: boolean };
 
 /**
@@ -108,7 +111,7 @@ export type Proposal =
  * the coach) keep their protein and fat, and only the carbohydrates move (the fat only if there are
  * no carbohydrates left).
  */
-export function proposeGoals(input: { expenditureKcal: number; avgIntake: number; profile: Profile; goals: Goals }): Proposal {
+export function proposeGoals(input: { expenditureKcal: number; avgIntake: number; profile: Profile; goals: Goals; now?: Date }): Proposal {
   const { expenditureKcal, avgIntake, profile, goals } = input;
   const dailyDelta = (profile.weeklyRateKg * KCAL_PER_KG) / 7;
   let target = expenditureKcal;
@@ -119,6 +122,8 @@ export function proposeGoals(input: { expenditureKcal: number; avgIntake: number
   const wanted = target - goals.kcal;
   if (Math.abs(wanted) < MIN_CHANGE_KCAL) return { kind: 'keep', target };
   if (wanted < 0 && avgIntake < Math.max(MIN_KCAL[profile.sex], goals.kcal * LOW_INTAKE_SHARE)) return { kind: 'lowIntake', target };
+  const restingKcal = Math.round(bmr(profile, input.now) / 10) * 10;
+  if (wanted < 0 && expenditureKcal < restingKcal) return { kind: 'belowResting', target, restingKcal };
   const delta = Math.max(-MAX_CHANGE_KCAL, Math.min(MAX_CHANGE_KCAL, wanted));
   let kcal = goals.kcal + delta;
   // Never propose going under the minimum when losing (a goal already under it isn't lowered further).

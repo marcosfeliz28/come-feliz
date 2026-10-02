@@ -84,6 +84,20 @@ describe('weekly review (improvement 3)', () => {
     expect(proposeGoals({ expenditureKcal: 2600, avgIntake: 1300, profile: { ...profile, goal: 'maintain' }, goals: appGoals(2000) })).toMatchObject({ kind: 'change', delta: 150 });
   });
 
+  it('never proposes eating less when the expenditure is under the resting metabolism (meals are missing)', () => {
+    const now = new Date(2026, 9, 1);
+    // Resting metabolism of the profile: 1470 kcal. An estimate of 1210 means the diary is incomplete.
+    expect(proposeGoals({ expenditureKcal: 1210, avgIntake: 1246, profile: { ...profile, weightKg: 78 }, goals: appGoals(1460), now })).toEqual({
+      kind: 'belowResting',
+      target: 1200,
+      restingKcal: 1460,
+    });
+    expect(proposeGoals({ expenditureKcal: 1450, avgIntake: 1400, profile, goals: appGoals(1700), now })).toMatchObject({ kind: 'belowResting', restingKcal: 1470 });
+    // At or over the resting metabolism the proposal stands; raising the goal is never blocked.
+    expect(proposeGoals({ expenditureKcal: 1500, avgIntake: 1400, profile, goals: appGoals(1300), now })).toMatchObject({ kind: 'change', delta: -100 });
+    expect(proposeGoals({ expenditureKcal: 1400, avgIntake: 1350, profile: { ...profile, goal: 'maintain' }, goals: appGoals(1300), now })).toMatchObject({ kind: 'change', delta: 100 });
+  });
+
   it('maintaining and gaining aim at the expenditure (plus the weekly pace)', () => {
     expect(proposeGoals({ expenditureKcal: 2400, avgIntake: 2300, profile: { ...profile, goal: 'maintain' }, goals: appGoals(2300) })).toMatchObject({ kind: 'change', target: 2400, delta: 100 });
     expect(proposeGoals({ expenditureKcal: 2400, avgIntake: 2300, profile: { ...profile, goal: 'gain', weeklyRateKg: 0.25 }, goals: appGoals(2400) })).toMatchObject({ kind: 'change', target: 2680, delta: 150 });

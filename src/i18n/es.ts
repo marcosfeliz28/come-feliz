@@ -802,6 +802,7 @@ export const es = {
     accept: 'Aceptar propuesta',
     keep: 'Mantener mi meta',
     lowIntake: 'Comiste de promedio {{intake}} kcal al día, bastante menos que tu meta de {{kcal}} kcal. Si te faltan comidas por anotar, anótalas; si de verdad comes tan poco, habla con tu coach o un profesional. No te proponemos bajar tu meta.',
+    belowResting: 'Tu gasto estimado ({{kcal}} kcal) sale por debajo de lo que tu cuerpo gasta en reposo (unas {{resting}} kcal al día). Casi siempre es porque faltan comidas por anotar. No te proponemos bajar tu meta; marca tus días como completos en Hoy para que el cálculo sea más fiable.',
     keepText: 'Tu meta de {{kcal}} kcal va bien con tu gasto estimado. No hace falta cambiarla.',
     done: 'Listo',
     acceptedText: 'Esta semana cambiaste tu meta a {{kcal}} kcal.',

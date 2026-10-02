@@ -695,3 +695,26 @@ nativa nueva ni ningún despliegue.
 **No se ejecutó:** pruebas en teléfonos Android o iPhone (cámara, galería, avisos a su hora), TalkBack
 ni VoiceOver, una compilación nativa nueva ni ningún despliegue. La política de privacidad nueva
 (fotos para anotar después) no está publicada: el servidor sigue sin desplegar.
+
+## Fotos de toda la app y arreglos vistos en ellas (2 de octubre de 2026)
+
+A pedido del dueño («¿me puedes mandar foto de cómo se va a ver todo?») se hicieron 38 capturas en
+11 láminas: la versión web con datos de ejemplo de un perfil inventado (12 días anotados, 4 pesos y un
+ayuno), con el reloj del navegador fijado al 2 de octubre, más el panel de mensajes del coach con
+mensajes de ejemplo y sin servidor. El mensaje del coach que sale en Hoy se simuló con un cambio
+temporal del paquete web que no se guardó. No son fotos de un teléfono. Al revisarlas salieron tres
+arreglos:
+
+| Punto | Estado | Dónde | Cambio | Prueba |
+|---|---|---|---|---|
+| Ayuno: empezar sin esperar el permiso | **Corregido** | `src/app/fasting.tsx` | Al tocar «Empezar ayuno», el ayuno esperaba a que se respondiera la pregunta del permiso de notificaciones; en la prueba web la pregunta no se resolvía y el ayuno no empezaba. Ahora empieza al momento y el permiso se pide después; el aviso al terminar se programa con los recordatorios. | Recorrido web. **A VERIFICAR en teléfono:** la pregunta del permiso y el aviso al terminar |
+| Revisión semanal: gasto por debajo del metabolismo en reposo | **Corregido** (regla de seguridad nueva) | `src/lib/weeklyReview.ts`, `src/app/weekly-review.tsx`, `src/i18n/es.ts`, `src/i18n/en.ts` | Con días anotados a medias, el gasto estimado del ejemplo salía en 1.210 kcal, por debajo de lo que ese perfil gasta en reposo (1.460 kcal, Mifflin–St Jeor), y la revisión proponía bajar la meta 150 kcal. Nadie gasta menos que su metabolismo en reposo, así que eso indica comidas sin anotar. Ahora, en ese caso, nunca se propone bajar: la pantalla lo explica y pide marcar los días completos. Subir la meta se sigue proponiendo. | `weeklyReview.test.ts` (17); recorrido web con los mismos datos |
+| Gráfica de peso con poco cambio | **Corregido** | `src/components/charts.tsx` | Cuando el peso casi no cambia (78,0 a 78,1 kg), la línea salía pegada al borde de abajo de la gráfica. Ahora la escala de al menos 1 kg se centra en los valores. También aplica a la gráfica de medidas y a la de Progreso. | Recorrido web |
+
+| Dónde | Comando | Resultado |
+|---|---|---|
+| App | `npx tsc --noEmit` y `npx eslint` de los archivos cambiados | Sin errores ni avisos |
+| App | `npx jest` | 34 archivos, 323 pruebas: todas pasan |
+| App | `npx expo export --platform web` y capturas con Playwright | Sin errores en consola |
+
+**No se ejecutó:** pruebas en teléfonos, TalkBack ni VoiceOver, una compilación nativa ni ningún despliegue.

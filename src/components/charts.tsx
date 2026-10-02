@@ -207,9 +207,11 @@ export function LineChart({
   const maxX = Math.max(...xs);
   const minV = Math.min(...vs);
   const maxV = Math.max(...vs);
+  // At least 1 unit tall, centered: a weight that barely moves is drawn in the middle, not at the bottom.
   const spanV = Math.max(maxV - minV, 1);
+  const baseV = (minV + maxV) / 2 - spanV / 2;
   const px = (x: number) => (maxX === minX ? width / 2 : padX + ((x - minX) / (maxX - minX)) * (width - padX * 2));
-  const py = (v: number) => padTop + (1 - (v - minV) / spanV) * (height - padTop - padBottom);
+  const py = (v: number) => padTop + (1 - (v - baseV) / spanV) * (height - padTop - padBottom);
   const lineValue = (i: number) => (smooth ? smooth[i] : points[i].value);
   const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${px(p.x).toFixed(1)},${py(lineValue(i)).toFixed(1)}`).join(' ');
   const first = points[0];

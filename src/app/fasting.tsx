@@ -93,14 +93,15 @@ export default function FastingScreen() {
     if (busy) return;
     setBusy(true);
     try {
-      // Asked once; the fast starts either way (the notification is only a reminder).
-      await ensurePermission().catch(() => false);
+      // The fast starts right away, whatever happens with the permission question.
       await startFast(hours, Date.now());
-      touchData();
       await reload();
     } finally {
       setBusy(false);
     }
+    // Then the notification at the end: asked once; planned with the reminders once it's answered.
+    await ensurePermission().catch(() => false);
+    touchData();
   };
 
   const finish = async (fast: Fast) => {

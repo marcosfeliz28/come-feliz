@@ -804,6 +804,7 @@ export const en: Translation = {
     accept: 'Accept proposal',
     keep: 'Keep my goal',
     lowIntake: 'You ate {{intake}} kcal a day on average, well under your {{kcal}} kcal goal. If some meals are missing, log them; if you really eat that little, talk to your coach or a professional. We don’t propose lowering your goal.',
+    belowResting: 'Your estimated expenditure ({{kcal}} kcal) is under what your body burns at rest (about {{resting}} kcal a day). That almost always means some meals aren’t logged. We don’t propose lowering your goal; mark your days as complete on Today so the estimate is more reliable.',
     keepText: 'Your {{kcal}} kcal goal fits your estimated expenditure. No need to change it.',
     done: 'Done',
     acceptedText: 'This week you changed your goal to {{kcal}} kcal.',
