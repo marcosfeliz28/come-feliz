@@ -14,10 +14,24 @@ export type SummaryInput = {
   /** Weights inside the period, oldest first. */
   weights: { date: string; kg: number }[];
   units: UnitSystem;
+  /** What the person chose to share (redesign of 2 October 2026, COA02); everything when missing. */
+  include?: Partial<SummaryInclude>;
 };
 
+/** The parts of the summary the person can leave out before sending it. */
+export type SummaryInclude = {
+  name: boolean;
+  dates: boolean;
+  nutrition: boolean;
+  daysLogged: boolean;
+  water: boolean;
+  weight: boolean;
+};
+export const SUMMARY_PARTS: (keyof SummaryInclude)[] = ['name', 'dates', 'nutrition', 'daysLogged', 'water', 'weight'];
+
 export type SummaryLabels = {
-  title: (name: string | undefined, from: string, to: string) => string;
+  /** `from` and `to` are missing when the dates are left out. */
+  title: (name: string | undefined, from: string | undefined, to: string | undefined) => string;
   avgCalories: string;
   goal: string;
   protein: string;
@@ -42,16 +56,24 @@ export function buildSummary(input: SummaryInput, l: SummaryLabels): string {
   const unit = weightUnit(input.units);
   const f = l.formatNumber;
 
-  const lines = [
-    l.title(input.name, l.formatDate(input.from), l.formatDate(input.to)),
-    '',
-    `🔥 ${l.avgCalories}: ${f(avg('kcal'))} kcal (${l.goal} ${f(input.goals.kcal)})`,
-    `🥩 ${l.protein}: ${f(avg('protein'))} g · 🍚 ${l.carbs}: ${f(avg('carbs'))} g · 🥑 ${l.fat}: ${f(avg('fat'))} g`,
-    `📅 ${l.daysLogged}: ${logged.length}/${input.periodDays}`,
-    `💧 ${l.water}: ${f(avgWater / 1000, 1)} L`,
-  ];
+  const inc: SummaryInclude = { name: true, dates: true, nutrition: true, daysLogged: true, water: true, weight: true, ...input.include };
 
-  if (input.weights.length > 0) {
+  const lines = [
+    l.title(inc.name ? input.name : undefined, inc.dates ? l.formatDate(input.from) : undefined, inc.dates ? l.formatDate(input.to) : undefined),
+    '',
+  ];
+  if (inc.nutrition) {
+    lines.push(
+      `🔥 ${l.avgCalories}: ${f(avg('kcal'))} kcal (${l.goal} ${f(input.goals.kcal)})`,
+      `🥩 ${l.protein}: ${f(avg('protein'))} g · 🍚 ${l.carbs}: ${f(avg('carbs'))} g · 🥑 ${l.fat}: ${f(avg('fat'))} g`,
+    );
+  }
+  if (inc.daysLogged) lines.push(`📅 ${l.daysLogged}: ${logged.length}/${input.periodDays}`);
+  if (inc.water) lines.push(`💧 ${l.water}: ${f(avgWater / 1000, 1)} L`);
+
+  if (!inc.weight) {
+    // Left out: not even «sin registro».
+  } else if (input.weights.length > 0) {
     const first = input.weights[0];
     const last = input.weights[input.weights.length - 1];
     const lastW = displayWeight(last.kg, input.units);

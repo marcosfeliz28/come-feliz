@@ -14,14 +14,42 @@ export type PlanSettings = {
   breakfast: { enabled: boolean; hour: number; minute: number };
   lunch: { enabled: boolean; hour: number; minute: number };
   dinner: { enabled: boolean; hour: number; minute: number };
-  water: { enabled: boolean };
+  /** Water every 2 hours (the default) or every 3, from 10:00 to 20:00. */
+  water: { enabled: boolean; everyHours?: WaterEvery };
+  /** Rest time (redesign of 2 October 2026, REC01): nothing goes off inside it. */
+  quiet?: QuietHours;
+  /** Days of the week with reminders (0 Sunday … 6 Saturday); every day when missing. */
+  days?: readonly number[];
 };
 
-/** Hours of the water reminders (every 2 hours, 10:00 to 20:00). */
-export const WATER_HOURS = [10, 12, 14, 16, 18, 20];
+export type WaterEvery = 2 | 3;
+export const WATER_EVERY: readonly WaterEvery[] = [2, 3];
+
+/** Minutes after midnight; `start` after `end` means it crosses midnight (22:00 – 07:00). */
+export type QuietHours = { enabled: boolean; start: number; end: number };
+
+/** First and last water reminder of the day. */
+export const WATER_FROM = 10;
+export const WATER_TO = 20;
+
+/** Hours of the water reminders: from 10:00 to 20:00, every 2 or 3 hours. */
+export function waterHours(every: WaterEvery = 2): number[] {
+  const hours: number[] = [];
+  for (let h = WATER_FROM; h <= WATER_TO; h += every) hours.push(h);
+  return hours;
+}
+
+/** Hours of the water reminders with the default frequency (every 2 hours, 10:00 to 20:00). */
+export const WATER_HOURS = waterHours(2);
 /** Days ahead planned each time. iOS keeps at most 64 scheduled: 3 × 10 + 6 × 4 = 54. */
 export const MEAL_DAYS = 10;
 export const WATER_DAYS = 4;
+
+/** True when a time of day (minutes after midnight) falls inside the rest time. */
+export function inQuietHours(minutes: number, quiet: QuietHours | undefined): boolean {
+  if (!quiet?.enabled || quiet.start === quiet.end) return false;
+  return quiet.start < quiet.end ? minutes >= quiet.start && minutes < quiet.end : minutes >= quiet.start || minutes < quiet.end;
+}
 
 export type PlannedReminder = { kind: ReminderKind; at: Date };
 
@@ -42,22 +70,28 @@ export function planReminders(input: {
     return new Date(y, m - 1, d, hour, minute, 0, 0);
   };
 
+  // Days left out and the rest time are skipped.
+  const dayOn = (day: string) => !settings.days || settings.days.includes(at(day, 12, 0).getDay());
+  const quiet = (hour: number, minute: number) => inQuietHours(hour * 60 + minute, settings.quiet);
+
   for (const kind of ['breakfast', 'lunch', 'dinner'] as const) {
     const r = settings[kind];
-    if (!r.enabled) continue;
+    if (!r.enabled || quiet(r.hour, r.minute)) continue;
     for (let i = 0; i < MEAL_DAYS; i++) {
       const day = addDays(today, i);
-      if (input.loggedMeals[day]?.includes(kind)) continue;
+      if (!dayOn(day) || input.loggedMeals[day]?.includes(kind)) continue;
       const when = at(day, r.hour, r.minute);
       if (when > now) out.push({ kind, at: when });
     }
   }
 
   if (settings.water.enabled) {
+    const hours = waterHours(settings.water.everyHours ?? 2).filter((h) => !quiet(h, 0));
     for (let i = 0; i < WATER_DAYS; i++) {
       const day = addDays(today, i);
+      if (!dayOn(day)) continue;
       if (input.waterGoalMl > 0 && (input.waterMl[day] ?? 0) >= input.waterGoalMl) continue;
-      for (const hour of WATER_HOURS) {
+      for (const hour of hours) {
         const when = at(day, hour, 0);
         if (when > now) out.push({ kind: 'water', at: when });
       }

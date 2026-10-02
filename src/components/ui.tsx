@@ -495,12 +495,15 @@ export function Chip({
   selected,
   onPress,
   tone = 'soft',
+  accessibilityLabel,
 }: {
   label: string;
   icon?: IconName;
   selected: boolean;
   onPress: () => void;
   tone?: 'soft' | 'strong';
+  /** When the visible label is abbreviated (e.g. «lun» for Monday). */
+  accessibilityLabel?: string;
 }) {
   const c = useColors();
   const strong = tone === 'strong';
@@ -511,6 +514,7 @@ export function Chip({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityState={{ selected }}
+      accessibilityLabel={accessibilityLabel}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',

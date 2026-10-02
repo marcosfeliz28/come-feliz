@@ -1,6 +1,7 @@
 import { z } from 'zod';
 
 import type { ReminderSettings, ReminderTime } from '../store/app';
+import type { QuietHours } from './reminderPlan';
 import { isValidDateKey } from './dates';
 import { FASTING_HOURS } from './fasting';
 import { calculateGoals } from './nutrition';
@@ -156,8 +157,24 @@ export function sanitizeReminders(v: unknown, defaults: ReminderSettings): Remin
     breakfast: sanitizeTime(o.breakfast, defaults.breakfast),
     lunch: sanitizeTime(o.lunch, defaults.lunch),
     dinner: sanitizeTime(o.dinner, defaults.dinner),
-    water: { enabled: isObj(o.water) && o.water.enabled === true },
+    water: { enabled: isObj(o.water) && o.water.enabled === true, everyHours: isObj(o.water) && o.water.everyHours === 3 ? 3 : 2 },
+    quiet: sanitizeQuiet(o.quiet, defaults.quiet),
+    days: sanitizeDays(o.days, defaults.days),
   };
+}
+
+/** Rest time: whole minutes after midnight, on the quarter hour; the default when anything is off. */
+function sanitizeQuiet(v: unknown, fallback: QuietHours): QuietHours {
+  if (!isObj(v)) return fallback;
+  const ok = (m: unknown): m is number => num(m, 0, 24 * 60 - 1) && Number.isInteger(m) && m % 15 === 0;
+  return { enabled: v.enabled === true, start: ok(v.start) ? v.start : fallback.start, end: ok(v.end) ? v.end : fallback.end };
+}
+
+/** Days of the week (0–6), each once and in order; never empty (no days would mean no reminders at all). */
+function sanitizeDays(v: unknown, fallback: number[]): number[] {
+  if (!Array.isArray(v)) return fallback;
+  const days = [...new Set(v.filter((d): d is number => Number.isInteger(d) && d >= 0 && d <= 6))].sort((a, b) => a - b);
+  return days.length > 0 ? days : fallback;
 }
 
 export const sanitizeTier = (v: unknown): Tier => (oneOf(v, TIERS) ? v : 'free');

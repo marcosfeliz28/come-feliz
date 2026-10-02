@@ -1,134 +1,128 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
+import { router, type Href } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Linking, View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Text } from '../../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Body, Button, Card, PageHeader, Screen, Small, Title } from '../../components/ui';
+import { Avatar, Button, PageHeader, Screen, StatusPill, type IconName } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
-import { getDailyTotals, getWaterRange, listWeights } from '../../db/repo';
 import { currentLocale } from '../../i18n';
-import { lastNDays, todayKey } from '../../lib/dates';
-import { formatDateFull, formatDateShort, formatNumber } from '../../lib/format';
-import { buildSummary, whatsappUrl } from '../../lib/summary';
+import { toDateKey } from '../../lib/dates';
+import { formatDateLong } from '../../lib/format';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
 import { font, radius, spacing, useColors } from '../../theme';
 
+/**
+ * The coach (redesign of 2 October 2026, COA01 and COA02): who the coach is (initials until there
+ * is an approved photo), what can be sent and how it's reviewed first, plans and codes. Nothing is
+ * sent from here: every message goes through the review screen (src/app/coach-send.tsx).
+ */
 export default function CoachScreen() {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
-  const profile = useApp((s) => s.profile);
-  const goals = useApp((s) => s.goals);
   const coachUntil = useApp((s) => s.coachUntil);
-  const [busy, setBusy] = useState<'today' | 'week' | null>(null);
+  const [howOpen, setHowOpen] = useState(false);
   const unlocked = hasFeature(tier, 'coachAccess');
-  const name = profile?.name?.trim() || undefined;
-
-  const greeting = name ? t('coach.greetingNamed', { coach: BRAND.coachName.split(' ')[0], name }) : t('coach.greeting', { coach: BRAND.coachName.split(' ')[0] });
-
-  const openWhatsApp = async (text: string) => {
-    try {
-      await Linking.openURL(whatsappUrl(BRAND.whatsappNumber, text));
-    } catch {
-      Alert.alert(t('coach.whatsappError'));
-    }
-  };
-
-  const sendSummary = async (period: 'today' | 'week') => {
-    if (!goals) return;
-    setBusy(period);
-    try {
-      const keys = period === 'today' ? [todayKey()] : lastNDays(todayKey(), 7);
-      const from = keys[0];
-      const to = keys[keys.length - 1];
-      const [days, water, weights] = await Promise.all([getDailyTotals(from, to), getWaterRange(from, to), listWeights(from, to)]);
-      const titleKey =
-        period === 'today' ? (name ? 'coach.summary.titleTodayNamed' : 'coach.summary.titleToday') : name ? 'coach.summary.titleNamed' : 'coach.summary.title';
-      const text = buildSummary(
-        { name, days, periodDays: keys.length, from, to, goals, water, weights, units: profile?.units ?? 'metric' },
-        {
-          title: (n, f, tt) => t(titleKey, { name: n, from: f, to: tt }),
-          avgCalories: period === 'today' ? t('coach.summary.avgCalories') : t('coach.summary.avgCaloriesWeek'),
-          goal: t('coach.summary.goal'),
-          protein: t('macros.protein'),
-          carbs: t('macros.carbs'),
-          fat: t('macros.fat'),
-          daysLogged: t('coach.summary.daysLogged'),
-          water: t('coach.summary.water'),
-          weight: t('coach.summary.weight'),
-          noWeight: t('coach.summary.noWeight'),
-          footer: t('coach.summary.footer'),
-          formatDate: (k) => formatDateShort(k, locale),
-          formatNumber: (n, d) => formatNumber(n, locale, d),
-        },
-      );
-      await openWhatsApp(text);
-    } finally {
-      setBusy(null);
-    }
-  };
+  const codeActive = !!coachUntil && coachTimeActive(coachUntil);
+  const coachFirst = BRAND.coachName.split(' ')[0];
 
   return (
     <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
-      <PageHeader eyebrow={t('coach.eyebrow')} title={t('tabs.coach')} />
-      <Card style={{ gap: spacing.md, backgroundColor: c.inverse, borderColor: c.inverse }}>
-        <View style={{ width: 56, height: 56, borderRadius: radius.lg, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="barbell" size={30} color={c.onPrimary} />
+      <PageHeader title={t('coach.title')} subtitle={t('coach.subtitle')} />
+
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
+        <Avatar initials={BRAND.coachInitials} size={72} onDark />
+        <View style={{ flex: 1, gap: spacing.xs }}>
+          <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '800' }}>{BRAND.coachName}</Text>
+          <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{t('coach.role')}</Text>
+          <View style={{ marginTop: spacing.xs, paddingLeft: spacing.md, borderLeftWidth: 2, borderLeftColor: c.onInverseMuted }}>
+            <Text style={{ color: c.onInverse, fontSize: font.body }}>{t('coach.tagline')}</Text>
+          </View>
         </View>
-        <Title style={{ color: c.onInverse }}>{t('coach.heroTitle', { coach: BRAND.coachName })}</Title>
-        <Body style={{ color: c.onInverseMuted }}>{t('coach.heroBody', { coach: BRAND.coachName })}</Body>
-      </Card>
+      </View>
+
+      {unlocked && codeActive && <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('coach.codeActive', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />}
+
+      <View style={{ gap: spacing.sm }}>
+        <SoftRow icon="document-text-outline" title={t('coach.reviewTitle')} text={t('coach.reviewText')} href={{ pathname: '/coach-send', params: { kind: 'week' } }} />
+        <SoftRow icon="options-outline" title={t('coach.chooseTitle')} text={t('coach.chooseText')} href={{ pathname: '/coach-send', params: { kind: 'today' } }} />
+      </View>
 
       {unlocked ? (
         <>
-          {coachUntil && coachTimeActive(coachUntil) && (
-            <Small style={{ textAlign: 'center' }}>{t('coach.codeActive', { date: formatDateFull(new Date(coachUntil), locale) })}</Small>
-          )}
-          <Button title={t('coach.chat')} icon="logo-whatsapp" onPress={() => openWhatsApp(greeting)} />
-          <Button
-            title={t('coach.sendToday')}
-            icon="today-outline"
-            variant="secondary"
-            loading={busy === 'today'}
-            onPress={() => sendSummary('today')}
-          />
-          <Button
-            title={t('coach.sendWeek')}
-            icon="calendar-outline"
-            variant="secondary"
-            loading={busy === 'week'}
-            onPress={() => sendSummary('week')}
-          />
-          <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center' }}>{BRAND.whatsappDisplay}</Text>
-          {FEATURES.codeRedemption && (
-            <Button
-              title={t('coach.redeemNext')}
-              icon="key-outline"
-              variant="ghost"
-              small
-              onPress={() => router.push({ pathname: '/premium', params: { focus: 'code' } })}
-            />
-          )}
+          <Button title={t('coach.chat', { coach: coachFirst })} icon="logo-whatsapp" onPress={() => router.push({ pathname: '/coach-send', params: { kind: 'hello' } })} />
+          {FEATURES.codeRedemption && <Button title={t('coach.redeemNext')} icon="pricetag-outline" variant="secondary" onPress={() => router.push('/redeem')} />}
         </>
       ) : (
         <>
           <Button title={t('common.seePlans')} icon="star" onPress={() => router.push('/premium')} />
-          {FEATURES.codeRedemption && (
-            <Button
-              title={t('coach.haveCode')}
-              icon="key-outline"
-              variant="secondary"
-              onPress={() => router.push({ pathname: '/premium', params: { focus: 'code' } })}
-            />
-          )}
+          {FEATURES.codeRedemption && <Button title={t('coach.haveCode')} icon="pricetag-outline" variant="secondary" onPress={() => router.push('/redeem')} />}
         </>
       )}
+
+      <View style={{ borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}>
+        <Pressable
+          onPress={() => setHowOpen((v) => !v)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: howOpen }}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, opacity: pressed ? 0.7 : 1 })}
+        >
+          <Ionicons name="barbell-outline" size={26} color={c.brand} />
+          <View style={{ flex: 1, gap: 2 }}>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('coach.howTitle')}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('coach.howText')}</Text>
+          </View>
+          <Ionicons name={howOpen ? 'chevron-up' : 'chevron-down'} size={20} color={c.textMuted} />
+        </Pressable>
+        {howOpen && (
+          <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
+            {(t('coach.howSteps', { returnObjects: true, coach: BRAND.coachName }) as string[]).map((step, i) => (
+              <View key={step} style={{ flexDirection: 'row', gap: spacing.md }}>
+                <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
+                  <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '800' }}>{i + 1}</Text>
+                </View>
+                <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{step}</Text>
+              </View>
+            ))}
+          </View>
+        )}
+      </View>
     </Screen>
+  );
+}
+
+function SoftRow({ icon, title, text, href }: { icon: IconName; title: string; text: string; href: Href }) {
+  const c = useColors();
+  return (
+    <Pressable
+      onPress={() => router.push(href)}
+      accessibilityRole="button"
+      accessibilityLabel={`${title}. ${text}`}
+      style={({ pressed }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: spacing.md,
+        minHeight: 64,
+        padding: spacing.lg,
+        borderRadius: radius.lg,
+        backgroundColor: c.surfaceAlt,
+        opacity: pressed ? 0.7 : 1,
+      })}
+    >
+      <View style={{ width: 44, height: 44, borderRadius: radius.md, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
+        <Ionicons name={icon} size={22} color={c.brand} />
+      </View>
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small }}>{text}</Text>
+      </View>
+      <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
+    </Pressable>
   );
 }

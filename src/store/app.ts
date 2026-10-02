@@ -4,6 +4,7 @@ import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { calculateGoals } from '../lib/nutrition';
 import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
+import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
 import { resolveTier } from '../lib/tiers';
 import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
 import {
@@ -25,14 +26,22 @@ export type ReminderSettings = {
   breakfast: ReminderTime;
   lunch: ReminderTime;
   dinner: ReminderTime;
-  water: { enabled: boolean };
+  water: { enabled: boolean; everyHours: WaterEvery };
+  /** Rest time: no reminder goes off inside it (src/lib/reminderPlan.ts). */
+  quiet: QuietHours;
+  /** Days of the week with reminders, 0 Sunday … 6 Saturday. */
+  days: number[];
 };
+
+export const ALL_DAYS = [0, 1, 2, 3, 4, 5, 6];
 
 export const DEFAULT_REMINDERS: ReminderSettings = {
   breakfast: { enabled: false, hour: 8, minute: 0 },
   lunch: { enabled: false, hour: 12, minute: 30 },
   dinner: { enabled: false, hour: 19, minute: 0 },
-  water: { enabled: false },
+  water: { enabled: false, everyHours: 2 },
+  quiet: { enabled: false, start: 22 * 60, end: 7 * 60 },
+  days: ALL_DAYS,
 };
 
 type AppState = {

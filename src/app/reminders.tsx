@@ -1,89 +1,398 @@
-import { useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useMemo, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Switch, View } from 'react-native';
+import { Linking, Pressable, Switch, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Card, Divider, IconButton, Screen, SectionTitle, Small, SWITCH_THUMB } from '../components/ui';
+import { Body, Button, Card, Chip, Divider, ErrorNote, IconButton, InfoNote, Screen, SectionTitle, Small, SWITCH_THUMB, type IconName } from '../components/ui';
+import { currentLocale } from '../i18n';
 import { formatTime } from '../lib/format';
-import { applyReminders, ensurePermission, reminderTexts } from '../lib/notifications';
+import { useForeground } from '../lib/foreground';
+import {
+  applyReminders,
+  deviceTimeZone,
+  ensurePermission,
+  loadPlannedInfo,
+  notificationAccess,
+  reminderTexts,
+  type NotificationAccess,
+  type PlannedInfo,
+} from '../lib/notifications';
+import { inQuietHours, WATER_EVERY, WATER_FROM, WATER_TO } from '../lib/reminderPlan';
 import { useApp, type ReminderSettings } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { font, radius, spacing, useColors } from '../theme';
 
 const MEALS = ['breakfast', 'lunch', 'dinner'] as const;
+type Meal = (typeof MEALS)[number];
+type Row = Meal | 'water' | 'quiet';
+/** Monday first, as on Dominican calendars (0 is Sunday). */
+const WEEK = [1, 2, 3, 4, 5, 6, 0];
+const DAY_MINUTES = 24 * 60;
 
+const hm = (minutes: number) => formatTime(Math.floor(minutes / 60), minutes % 60);
+const wrap = (minutes: number) => (minutes + DAY_MINUTES) % DAY_MINUTES;
+
+/**
+ * Reminders (redesign of 2 October 2026, REC01 and REC02): whether the phone lets them go off, each
+ * meal with its time, water with its frequency, a rest time and the days of the week. A switch that
+ * is on is only a choice: the top card says how many reminders are really scheduled, and a row says
+ * when it won't go off (no permission, inside the rest time, or the web version).
+ */
 export default function RemindersScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  const locale = currentLocale();
   const reminders = useApp((s) => s.reminders);
   const setReminders = useApp((s) => s.setReminders);
-  const [denied, setDenied] = useState(false);
+  const [access, setAccess] = useState<NotificationAccess | null>(null);
+  const [planned, setPlanned] = useState<PlannedInfo | null>(null);
+  const [open, setOpen] = useState<Row | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [asking, setAsking] = useState(false);
+  const [helpOpen, setHelpOpen] = useState(false);
 
-  const apply = async (next: ReminderSettings, turningOn: boolean) => {
-    if (turningOn && !(await ensurePermission())) {
-      setDenied(true);
-      return;
+  const refresh = useCallback(() => {
+    notificationAccess().then(setAccess);
+    loadPlannedInfo()
+      .then(setPlanned)
+      .catch(() => setPlanned(null));
+  }, []);
+  useFocusEffect(refresh);
+  useForeground(refresh);
+
+  const schedule = async (next: ReminderSettings) => {
+    try {
+      await applyReminders(next, reminderTexts(t));
+      setFailed(false);
+    } catch (e) {
+      console.warn('Reminders', e);
+      setFailed(true);
     }
-    setDenied(false);
-    await setReminders(next);
-    await applyReminders(next, reminderTexts(t));
+    setPlanned(await loadPlannedInfo().catch(() => null));
   };
 
-  const shift = (meal: (typeof MEALS)[number], minutes: number) => {
+  /** Saves the choice first (it is kept even without permission), then asks and schedules. */
+  const apply = async (next: ReminderSettings, turningOn: boolean) => {
+    await setReminders(next);
+    if (access === 'unavailable') return;
+    if (turningOn && access !== 'granted') {
+      await ensurePermission().catch(() => false);
+      setAccess(await notificationAccess());
+    }
+    await schedule(next);
+  };
+
+  const askPermission = async () => {
+    setAsking(true);
+    try {
+      await ensurePermission().catch(() => false);
+      const now = await notificationAccess();
+      setAccess(now);
+      if (now === 'granted') await schedule(reminders);
+    } finally {
+      setAsking(false);
+    }
+  };
+
+  const anyOn = reminders.breakfast.enabled || reminders.lunch.enabled || reminders.dinner.enabled || reminders.water.enabled;
+  const dayNames = useMemo(() => {
+    // 4 October 2026 is a Sunday: day d of the week is the 4th + d.
+    const of = (style: 'short' | 'long') => WEEK.map((d) => new Intl.DateTimeFormat(locale, { weekday: style }).format(new Date(2026, 9, 4 + d)));
+    return { short: of('short'), long: of('long') };
+  }, [locale]);
+
+  /** Why a reminder that is on won't go off, or null when it will. */
+  const blockedReason = (minutes: number | null): string | null => {
+    if (access === 'unavailable') return t('reminders.status.web');
+    if (access && access !== 'granted') return t('reminders.status.noPermission');
+    if (minutes !== null && inQuietHours(minutes, reminders.quiet)) return t('reminders.status.inQuiet');
+    return null;
+  };
+
+  const shiftMeal = (meal: Meal, delta: number) => {
     const r = reminders[meal];
-    const total = (r.hour * 60 + r.minute + minutes + 24 * 60) % (24 * 60);
+    const total = wrap(r.hour * 60 + r.minute + delta);
     apply({ ...reminders, [meal]: { ...r, hour: Math.floor(total / 60), minute: total % 60 } }, false);
+  };
+  const shiftQuiet = (edge: 'start' | 'end', delta: number) =>
+    apply({ ...reminders, quiet: { ...reminders.quiet, [edge]: wrap(reminders.quiet[edge] + delta) } }, false);
+  const toggleDay = (day: number) => {
+    const has = reminders.days.includes(day);
+    if (has && reminders.days.length === 1) return;
+    const days = has ? reminders.days.filter((d) => d !== day) : [...reminders.days, day].sort((a, b) => a - b);
+    apply({ ...reminders, days }, false);
   };
 
   return (
     <Screen>
-      <Small>{t('reminders.smartHint')}</Small>
-      {denied && <Small style={{ color: c.danger }}>{t('reminders.permissionDenied')}</Small>}
+      <Body muted>{t('reminders.subtitle')}</Body>
+
+      <AccessCard access={access} anyOn={anyOn} planned={planned} asking={asking} onAsk={askPermission} />
+      {failed && <ErrorNote text={t('reminders.scheduleError')} onRetry={() => schedule(reminders)} retryLabel={t('common.retry')} />}
+
       <SectionTitle>{t('reminders.meals')}</SectionTitle>
       <Card style={{ paddingVertical: spacing.xs }}>
         {MEALS.map((meal, i) => {
           const r = reminders[meal];
+          const name = t(`meals.${meal}`);
           return (
             <View key={meal}>
               {i > 0 && <Divider />}
-              <View style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: spacing.md, gap: spacing.sm }}>
-                <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{t(`meals.${meal}`)}</Text>
-                {r.enabled && (
-                  <>
-                    <IconButton icon="remove-circle-outline" label={t('reminders.earlier', { meal: t(`meals.${meal}`) })} onPress={() => shift(meal, -15)} />
-                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', minWidth: 52, textAlign: 'center' }}>
-                      {formatTime(r.hour, r.minute)}
-                    </Text>
-                    <IconButton icon="add-circle-outline" label={t('reminders.later', { meal: t(`meals.${meal}`) })} onPress={() => shift(meal, 15)} />
-                  </>
-                )}
-                <Switch
-                  value={r.enabled}
-                  onValueChange={(on) => apply({ ...reminders, [meal]: { ...r, enabled: on } }, on)}
-                  trackColor={{ true: c.primary, false: c.border }}
-                  {...SWITCH_THUMB}
-                  accessibilityLabel={t('reminders.mealA11y', { meal: t(`meals.${meal}`) })}
+              <ReminderRow
+                icon="restaurant-outline"
+                title={name}
+                value={formatTime(r.hour, r.minute)}
+                on={r.enabled}
+                warning={r.enabled ? blockedReason(r.hour * 60 + r.minute) : null}
+                switchLabel={t('reminders.mealA11y', { meal: name })}
+                onToggle={(on) => apply({ ...reminders, [meal]: { ...r, enabled: on } }, on)}
+                editLabel={t('reminders.editTime', { what: name })}
+                expanded={open === meal}
+                onExpand={() => setOpen(open === meal ? null : meal)}
+              >
+                <TimeStepper
+                  label={t('reminders.time')}
+                  value={formatTime(r.hour, r.minute)}
+                  earlierLabel={t('reminders.earlier', { meal: name })}
+                  laterLabel={t('reminders.later', { meal: name })}
+                  onEarlier={() => shiftMeal(meal, -15)}
+                  onLater={() => shiftMeal(meal, 15)}
                 />
-              </View>
+              </ReminderRow>
             </View>
           );
         })}
       </Card>
+
       <SectionTitle>{t('reminders.water')}</SectionTitle>
-      <Card>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-          <View style={{ flex: 1 }}>
-            <Text style={{ color: c.text, fontSize: font.body }}>{t('macros.water')}</Text>
-            <Small>{t('reminders.waterHint')}</Small>
+      <Card style={{ paddingVertical: spacing.xs }}>
+        <ReminderRow
+          icon="water-outline"
+          title={t('macros.water')}
+          value={t('reminders.waterValue', { hours: reminders.water.everyHours, from: formatTime(WATER_FROM, 0), to: formatTime(WATER_TO, 0) })}
+          on={reminders.water.enabled}
+          warning={reminders.water.enabled ? blockedReason(null) : null}
+          switchLabel={t('reminders.waterA11y')}
+          onToggle={(on) => apply({ ...reminders, water: { ...reminders.water, enabled: on } }, on)}
+          editLabel={t('reminders.editWater')}
+          expanded={open === 'water'}
+          onExpand={() => setOpen(open === 'water' ? null : 'water')}
+        >
+          <View style={{ gap: spacing.sm }}>
+            <Text style={{ color: c.text, fontSize: font.small, fontWeight: '700' }}>{t('reminders.frequency')}</Text>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+              {WATER_EVERY.map((h) => (
+                <Chip
+                  key={h}
+                  label={t('reminders.everyHours', { hours: h })}
+                  selected={reminders.water.everyHours === h}
+                  onPress={() => apply({ ...reminders, water: { ...reminders.water, everyHours: h } }, false)}
+                />
+              ))}
+            </View>
+            <Small>{t('reminders.waterStops')}</Small>
           </View>
-          <Switch
-            value={reminders.water.enabled}
-            onValueChange={(on) => apply({ ...reminders, water: { enabled: on } }, on)}
-            trackColor={{ true: c.primary, false: c.border }}
-            {...SWITCH_THUMB}
-            accessibilityLabel={t('reminders.waterA11y')}
-          />
-        </View>
+        </ReminderRow>
       </Card>
+
+      <Card style={{ paddingVertical: spacing.xs }}>
+        <ReminderRow
+          icon="moon-outline"
+          title={t('reminders.quiet')}
+          value={`${hm(reminders.quiet.start)} – ${hm(reminders.quiet.end)}`}
+          on={reminders.quiet.enabled}
+          warning={null}
+          switchLabel={t('reminders.quietA11y')}
+          onToggle={(on) => apply({ ...reminders, quiet: { ...reminders.quiet, enabled: on } }, false)}
+          editLabel={t('reminders.editQuiet')}
+          expanded={open === 'quiet'}
+          onExpand={() => setOpen(open === 'quiet' ? null : 'quiet')}
+        >
+          <View style={{ gap: spacing.sm }}>
+            <TimeStepper
+              label={t('reminders.quietStart')}
+              value={hm(reminders.quiet.start)}
+              earlierLabel={t('reminders.quietEarlier', { edge: t('reminders.quietStart') })}
+              laterLabel={t('reminders.quietLater', { edge: t('reminders.quietStart') })}
+              onEarlier={() => shiftQuiet('start', -30)}
+              onLater={() => shiftQuiet('start', 30)}
+            />
+            <TimeStepper
+              label={t('reminders.quietEnd')}
+              value={hm(reminders.quiet.end)}
+              earlierLabel={t('reminders.quietEarlier', { edge: t('reminders.quietEnd') })}
+              laterLabel={t('reminders.quietLater', { edge: t('reminders.quietEnd') })}
+              onEarlier={() => shiftQuiet('end', -30)}
+              onLater={() => shiftQuiet('end', 30)}
+            />
+            <Small>{t('reminders.quietHint')}</Small>
+          </View>
+        </ReminderRow>
+      </Card>
+
+      <SectionTitle>{t('reminders.days')}</SectionTitle>
+      <Card style={{ gap: spacing.md }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {WEEK.map((d, i) => (
+            <Chip key={d} label={dayNames.short[i]} selected={reminders.days.includes(d)} onPress={() => toggleDay(d)} accessibilityLabel={dayNames.long[i]} />
+          ))}
+        </View>
+        <Small>{reminders.days.length === 7 ? t('reminders.daysAll') : t('reminders.daysSome')}</Small>
+      </Card>
+
+      <InfoNote icon="time-outline" title={t('reminders.routineTitle')} text={t('reminders.routineText')} />
+
+      <View style={{ gap: spacing.sm }}>
+        <Pressable
+          onPress={() => setHelpOpen((v) => !v)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: helpOpen }}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44, opacity: pressed ? 0.6 : 1 })}
+        >
+          <Ionicons name="help-circle-outline" size={20} color={c.primary} />
+          <Text style={{ flex: 1, color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('reminders.howTitle')}</Text>
+          <Ionicons name={helpOpen ? 'chevron-up' : 'chevron-down'} size={18} color={c.primary} />
+        </Pressable>
+        {helpOpen && (
+          <Card style={{ gap: spacing.sm }}>
+            {(t('reminders.how', { returnObjects: true, zone: (planned?.zone ?? deviceTimeZone()).replace(/_/g, ' ') }) as string[]).map((line) => (
+              <View key={line} style={{ flexDirection: 'row', gap: spacing.sm }}>
+                <Text style={{ color: c.textMuted, fontSize: font.body }}>•</Text>
+                <Text style={{ flex: 1, color: c.textMuted, fontSize: font.body }}>{line}</Text>
+              </View>
+            ))}
+          </Card>
+        )}
+      </View>
     </Screen>
+  );
+}
+
+/** Top card: can reminders go off on this phone, and how many are really scheduled. */
+function AccessCard({
+  access,
+  anyOn,
+  planned,
+  asking,
+  onAsk,
+}: {
+  access: NotificationAccess | null;
+  anyOn: boolean;
+  planned: PlannedInfo | null;
+  asking: boolean;
+  onAsk: () => void;
+}) {
+  const { t } = useTranslation();
+  const c = useColors();
+  if (access === null) return null;
+  if (access === 'unavailable') return <InfoNote tone="peach" icon="notifications-off-outline" title={t('reminders.access.webTitle')} text={t('reminders.access.webText')} />;
+  if (access === 'granted') {
+    const text = !anyOn ? t('reminders.access.noneOn') : planned && planned.count > 0 ? t('reminders.access.planned', { count: planned.count }) : t('reminders.access.nothingPlanned');
+    return <InfoNote icon="notifications-outline" title={t('reminders.access.grantedTitle')} text={text} />;
+  }
+  const blocked = access === 'blocked';
+  return (
+    <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.primarySoft }} accessibilityLiveRegion="polite">
+      <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
+        <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name={blocked ? 'notifications-off-outline' : 'notifications-outline'} size={24} color={c.primary} />
+        </View>
+        <View style={{ flex: 1, gap: 2 }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>
+            {t(blocked ? 'reminders.access.blockedTitle' : 'reminders.access.offTitle')}
+          </Text>
+          <Text style={{ color: c.textMuted, fontSize: font.small }}>{t(blocked ? 'reminders.access.blockedText' : 'reminders.access.offText')}</Text>
+        </View>
+      </View>
+      {blocked ? (
+        <Button title={t('reminders.access.openSettings')} icon="settings-outline" onPress={() => Linking.openSettings().catch(() => {})} />
+      ) : (
+        <Button title={t('reminders.access.activate')} icon="notifications-outline" loading={asking} disabled={asking} onPress={onAsk} />
+      )}
+    </View>
+  );
+}
+
+function ReminderRow({
+  icon,
+  title,
+  value,
+  on,
+  warning,
+  switchLabel,
+  onToggle,
+  editLabel,
+  expanded,
+  onExpand,
+  children,
+}: {
+  icon: IconName;
+  title: string;
+  value: string;
+  on: boolean;
+  /** Why it won't go off even though it's on. */
+  warning: string | null;
+  switchLabel: string;
+  onToggle: (on: boolean) => void;
+  editLabel: string;
+  expanded: boolean;
+  onExpand: () => void;
+  children: ReactNode;
+}) {
+  const c = useColors();
+  return (
+    <View style={{ paddingVertical: spacing.sm, gap: spacing.sm }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 56 }}>
+        <Ionicons name={icon} size={24} color={c.primary} />
+        <View style={{ flex: 1, gap: 2, marginLeft: spacing.xs }}>
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.small }}>{value}</Text>
+          {warning && (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <Ionicons name="alert-circle-outline" size={14} color={c.primary} />
+              <Text style={{ flex: 1, color: c.primary, fontSize: font.small, fontWeight: '600' }}>{warning}</Text>
+            </View>
+          )}
+        </View>
+        <Switch value={on} onValueChange={onToggle} trackColor={{ true: c.primary, false: c.border }} {...SWITCH_THUMB} accessibilityLabel={switchLabel} />
+        <IconButton
+          icon={expanded ? 'chevron-up' : 'chevron-forward'}
+          label={editLabel}
+          color={c.textMuted}
+          size={20}
+          onPress={onExpand}
+        />
+      </View>
+      {expanded && <View style={{ paddingLeft: spacing.xl + spacing.xs, paddingBottom: spacing.sm }}>{children}</View>}
+    </View>
+  );
+}
+
+function TimeStepper({
+  label,
+  value,
+  earlierLabel,
+  laterLabel,
+  onEarlier,
+  onLater,
+}: {
+  label: string;
+  value: string;
+  earlierLabel: string;
+  laterLabel: string;
+  onEarlier: () => void;
+  onLater: () => void;
+}) {
+  const c = useColors();
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+      <Text style={{ flex: 1, color: c.text, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
+      <IconButton icon="remove-circle-outline" label={earlierLabel} onPress={onEarlier} />
+      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.large, fontWeight: '800', minWidth: 64, textAlign: 'center' }}>
+        {value}
+      </Text>
+      <IconButton icon="add-circle-outline" label={laterLabel} onPress={onLater} />
+    </View>
   );
 }

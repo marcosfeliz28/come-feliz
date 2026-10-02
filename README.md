@@ -31,7 +31,7 @@ Hecha con [Expo](https://expo.dev) (React Native) para **Android y iPhone**.
   Las fotos no vencen.
 - **Clientes de coaching online:** por cada mes, Marcos les envía un **código oficial** de Apple o de
   Google (producto `comefeliz_coach_1m`: 30 días de Coach + 60 fotos, acumulables). Se canjea en la
-  app: *Planes* → «¿Eres cliente de coaching online?».
+  app: *Coach* (o *Planes*) → «Tengo un código».
 
 ## Estructura
 

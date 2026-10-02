@@ -2,7 +2,7 @@ import * as Notifications from 'expo-notifications';
 import type { TFunction } from 'i18next';
 import { Platform } from 'react-native';
 
-import { getActiveFast, getEntriesInRange, getWaterRange } from '../db/repo';
+import { getActiveFast, getEntriesInRange, getWaterRange, kvGet, kvSet } from '../db/repo';
 import { useApp, type ReminderSettings } from '../store/app';
 import { addDays, todayKey } from './dates';
 import { fastStatus } from './fasting';
@@ -38,6 +38,39 @@ Notifications.setNotificationHandler({
     shouldShowList: true,
   }),
 });
+
+/**
+ * Whether reminders can actually go off (redesign of 2 October 2026, REC01): a switch that is on is
+ * only a wish until the phone allows notifications. 'blocked' can no longer be asked for in the app
+ * (the person goes to the phone's settings); 'unavailable' is the web version, which has none.
+ */
+export type NotificationAccess = 'granted' | 'undetermined' | 'blocked' | 'unavailable';
+
+export async function notificationAccess(): Promise<NotificationAccess> {
+  if (Platform.OS === 'web') return 'unavailable';
+  try {
+    const current = await Notifications.getPermissionsAsync();
+    if (current.granted) return 'granted';
+    return current.canAskAgain ? 'undetermined' : 'blocked';
+  } catch {
+    return 'unavailable';
+  }
+}
+
+/** What the last planning really scheduled, and in which time zone (kept so the screen can say it). */
+export type PlannedInfo = { count: number; zone: string; at: string };
+const PLANNED_KEY = 'remindersPlanned';
+
+export const loadPlannedInfo = () => kvGet<PlannedInfo>(PLANNED_KEY);
+
+/** The phone's time zone (IANA name, e.g. America/Santo_Domingo). */
+export const deviceTimeZone = () => {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC';
+  } catch {
+    return 'UTC';
+  }
+};
 
 export async function ensurePermission(): Promise<boolean> {
   const current = await Notifications.getPermissionsAsync();
@@ -84,7 +117,11 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
 
   const anyEnabled =
     settings.breakfast.enabled || settings.lunch.enabled || settings.dinner.enabled || settings.water.enabled;
-  if (!anyEnabled) return;
+  // Without permission nothing is scheduled, and the screen says so instead of counting wishes.
+  if (!anyEnabled || !(await Notifications.getPermissionsAsync()).granted) {
+    await kvSet(PLANNED_KEY, { count: 0, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
+    return;
+  }
   await ensureChannel(texts.channel);
 
   // Smart reminders (improvement 27): skip the meals already logged and the water once the goal is met.
@@ -107,4 +144,7 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
       }),
     ),
   );
+  // The time zone the plan was made in: after a trip or a time change the plan is made again the
+  // next time the app comes to the front (src/lib/startup.ts), in the new zone.
+  await kvSet(PLANNED_KEY, { count: plan.length, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);
 }

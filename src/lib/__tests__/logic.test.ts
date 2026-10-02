@@ -369,6 +369,27 @@ describe('summary', () => {
     expect(text).toContain('Agua: 2.0 L');
     expect(text).toContain('Peso: 79.0 kg (−1.0 kg)');
   });
+  it('leaves out what the person chose not to share (COA02)', () => {
+    const input = {
+      name: 'Ana',
+      days: [{ date: '2026-09-28', kcal: 1800, protein: 100, carbs: 200, fat: 60 }],
+      periodDays: 7,
+      from: '2026-09-24',
+      to: '2026-09-30',
+      goals: { kcal: 1900, protein: 130, carbs: 200, fat: 60, waterMl: 2500, custom: false },
+      water: [{ date: '2026-09-28', ml: 2000 }],
+      weights: [{ date: '2026-09-30', kg: 79 }],
+      units: 'metric' as const,
+    };
+    const minimal = buildSummary({ ...input, include: { name: false, dates: false, nutrition: false, water: false, weight: false } }, labels);
+    expect(minimal).toContain('Resumen de mí (undefined – undefined)');
+    expect(minimal).not.toMatch(/Ana|kcal|Proteína|Agua|Peso|09-24/);
+    expect(minimal).toContain('Días registrados: 1/7');
+    const noWeight = buildSummary({ ...input, include: { weight: false } }, labels);
+    expect(noWeight).not.toContain('Peso');
+    expect(noWeight).toContain('Ana');
+    expect(noWeight).toContain('1800 kcal');
+  });
   it('builds WhatsApp links', () => {
     expect(whatsappUrl('18296101655', 'Hola & adiós')).toBe('https://wa.me/18296101655?text=Hola%20%26%20adi%C3%B3s');
   });

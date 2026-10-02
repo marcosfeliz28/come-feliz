@@ -109,6 +109,8 @@ export default function RootLayout() {
             <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
             <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
             <Stack.Screen name="premium" options={{ title: t('premium.title'), presentation: 'modal' }} />
+            <Stack.Screen name="redeem" options={{ title: t('redeem.title') }} />
+            <Stack.Screen name="coach-send" options={{ title: t('coachSend.title') }} />
           </Stack.Protected>
           <Stack.Protected guard={!hasProfile}>
             <Stack.Screen name="onboarding" options={{ headerShown: false }} />

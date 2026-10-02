@@ -396,8 +396,8 @@ teléfono; anota lo que falle y compártelo antes de enviar.
 ## 12. Después de publicar
 
 - **Clientes de coaching**: por cada mes que trabaje contigo, envíale por WhatsApp **un código oficial**
-  de `comefeliz_coach_1m`. El cliente lo canjea en la app: *Planes* → «¿Eres cliente de coaching
-  online?» → *Canjear código*. Cada código da 30 días de Coach y 60 fotos; si deja el programa,
+  de `comefeliz_coach_1m`. El cliente lo canjea en la app: *Coach* (o *Planes*) → «Tengo un código»
+  → *Canjear en la App Store* / *Canjear en Google Play*. Cada código da 30 días de Coach y 60 fotos; si deja el programa,
   simplemente no le mandas el siguiente.
   - **iPhone (código de oferta de Apple):** App Store Connect → tu app → *In-App Purchases* →
     `comefeliz_coach_1m` → sección *Offer Codes* → crea una oferta gratuita con **códigos de un solo

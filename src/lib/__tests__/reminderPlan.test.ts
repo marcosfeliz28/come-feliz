@@ -3,7 +3,9 @@
  * Smart reminders (improvement 27): a meal's reminder is skipped on a day that meal is logged, and
  * water reminders stop once the day's goal is reached. Times in the phone's own time zone.
  */
-import { MEAL_DAYS, planReminders, WATER_DAYS, WATER_HOURS } from '../reminderPlan';
+import { DEFAULT_REMINDERS } from '../../store/app';
+import { inQuietHours, MEAL_DAYS, planReminders, WATER_DAYS, WATER_HOURS, waterHours } from '../reminderPlan';
+import { sanitizeReminders } from '../validate';
 
 const off = { enabled: false, hour: 0, minute: 0 };
 const settings = {
@@ -59,5 +61,48 @@ describe('smart reminders', () => {
     const late = new Date(2026, 9, 28, 20, 0);
     const plan = planReminders({ settings: { ...settings, lunch: off }, now: late, loggedMeals: {}, waterMl: {}, waterGoalMl: 2000 });
     expect(plan.map((p) => key(p.at))).toEqual(['2026-10-29', '2026-10-30', '2026-10-31', '2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04', '2026-11-05', '2026-11-06']);
+  });
+  // Redesign of 2 October 2026 (REC01): days of the week, water frequency and rest time.
+  it('only on the chosen days of the week', () => {
+    // 2 October 2026 is a Friday (5); keep Saturday and Sunday only.
+    const plan = planReminders({ settings: { ...settings, days: [0, 6] }, now, loggedMeals: {}, waterMl: {}, waterGoalMl: 2000 });
+    expect(plan.length).toBeGreaterThan(0);
+    expect(plan.every((p) => p.at.getDay() === 0 || p.at.getDay() === 6)).toBe(true);
+  });
+
+  it('water every 3 hours: 10, 13, 16 and 19', () => {
+    expect(waterHours(2)).toEqual(WATER_HOURS);
+    expect(waterHours(3)).toEqual([10, 13, 16, 19]);
+    const water = { ...settings, breakfast: off, lunch: off, water: { enabled: true, everyHours: 3 as const } };
+    const plan = planReminders({ settings: water, now: new Date(2026, 9, 2, 7, 0), loggedMeals: {}, waterMl: {}, waterGoalMl: 2000 });
+    expect(plan).toHaveLength(4 * WATER_DAYS);
+  });
+
+  it('nothing goes off in the rest time, also when it crosses midnight', () => {
+    const night = { enabled: true, start: 22 * 60, end: 7 * 60 };
+    expect(inQuietHours(23 * 60, night)).toBe(true);
+    expect(inQuietHours(6 * 60 + 45, night)).toBe(true);
+    expect(inQuietHours(7 * 60, night)).toBe(false);
+    expect(inQuietHours(12 * 60, night)).toBe(false);
+    expect(inQuietHours(23 * 60, { ...night, enabled: false })).toBe(false);
+    const nap = { enabled: true, start: 13 * 60, end: 15 * 60 };
+    const all = { breakfast: { enabled: true, hour: 6, minute: 30 }, lunch: { enabled: true, hour: 12, minute: 30 }, dinner: off, water: { enabled: true } };
+    const plan = planReminders({ settings: { ...all, quiet: nap }, now: new Date(2026, 9, 2, 0, 5), loggedMeals: {}, waterMl: {}, waterGoalMl: 2000 });
+    expect(plan.some((p) => p.kind === 'water' && p.at.getHours() === 14)).toBe(false);
+    expect(plan.some((p) => p.kind === 'lunch')).toBe(true);
+    const early = planReminders({ settings: { ...all, quiet: night }, now: new Date(2026, 9, 2, 0, 5), loggedMeals: {}, waterMl: {}, waterGoalMl: 2000 });
+    expect(early.some((p) => p.kind === 'breakfast')).toBe(false);
+  });
+
+  it('settings saved before the redesign keep working, and bad values fall back', () => {
+    const old = sanitizeReminders({ lunch: { enabled: true, hour: 13, minute: 0 }, water: { enabled: true } }, DEFAULT_REMINDERS);
+    expect(old.water).toEqual({ enabled: true, everyHours: 2 });
+    expect(old.quiet).toEqual(DEFAULT_REMINDERS.quiet);
+    expect(old.days).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    const bad = sanitizeReminders({ days: [], quiet: { enabled: true, start: 1441, end: 7 }, water: { enabled: true, everyHours: 1 } }, DEFAULT_REMINDERS);
+    expect(bad.days).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    expect(bad.quiet).toEqual({ enabled: true, start: DEFAULT_REMINDERS.quiet.start, end: DEFAULT_REMINDERS.quiet.end });
+    expect(bad.water.everyHours).toBe(2);
+    expect(sanitizeReminders({ days: [6, 1, 1, 9, 2.5] }, DEFAULT_REMINDERS).days).toEqual([1, 6]);
   });
 });
