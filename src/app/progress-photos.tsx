@@ -2,15 +2,18 @@ import { useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, View } from 'react-native';
+import { Alert, Image, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Button, Card, EmptyState, IconButton, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, IconButton, InfoNote, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort } from '../lib/format';
 import { addProgressPhoto, deleteProgressPhoto, listProgressPhotos, type ProgressPhoto } from '../lib/progressPhotos';
 import { font, radius, spacing, useColors } from '../theme';
+
+/** The photos live in the phone's files (src/lib/photoStore.ts), which the web version doesn't have. */
+const WEB = Platform.OS === 'web';
 
 /** Improvement 5 (Avanzado): private progress photos, kept only on this phone. */
 export default function ProgressPhotosScreen() {
@@ -21,6 +24,7 @@ export default function ProgressPhotosScreen() {
   const [busy, setBusy] = useState(false);
 
   const reload = useCallback(() => {
+    if (WEB) return;
     listProgressPhotos()
       .then(setPhotos)
       .catch(() => setPhotos([]));
@@ -83,10 +87,14 @@ export default function ProgressPhotosScreen() {
   return (
     <Screen>
       <Small>{t('progressPhotos.privacy')}</Small>
-      <View style={{ flexDirection: 'row', gap: spacing.md }}>
-        <Button title={t('progressPhotos.take')} icon="camera" onPress={() => add('camera')} loading={busy} disabled={busy} style={{ flex: 1 }} />
-        <Button title={t('progressPhotos.pick')} icon="images-outline" variant="secondary" onPress={() => add('library')} disabled={busy} style={{ flex: 1 }} />
-      </View>
+      {WEB ? (
+        <InfoNote icon="phone-portrait-outline" tone="peach" title={t('progressPhotos.webTitle')} text={t('progressPhotos.webText')} />
+      ) : (
+        <View style={{ flexDirection: 'row', gap: spacing.md }}>
+          <Button title={t('progressPhotos.take')} icon="camera" onPress={() => add('camera')} loading={busy} disabled={busy} style={{ flex: 1 }} />
+          <Button title={t('progressPhotos.pick')} icon="images-outline" variant="secondary" onPress={() => add('library')} disabled={busy} style={{ flex: 1 }} />
+        </View>
+      )}
 
       {photos !== null && photos.length === 0 && <EmptyState icon="image-outline" text={t('progressPhotos.empty')} />}
 

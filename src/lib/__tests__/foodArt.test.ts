@@ -38,6 +38,33 @@ describe('food drawings (redesign of 2 October 2026)', () => {
     for (const [name, kind] of cases) expect([name, foodArtFor({ name })]).toEqual([name, kind]);
   });
 
+  it('a word inside another food does not decide its drawing', () => {
+    const cases: [string, string][] = [
+      ['Café sin azúcar', 'coffee'],
+      ['Café con azúcar', 'coffee'],
+      ['Jugo de chinola (con azúcar)', 'drink'],
+      ['Limonada (con azúcar)', 'drink'],
+      ['Avena caliente (con leche y azúcar)', 'oats'],
+      ['Azúcar blanca', 'sweet'],
+      ['Batida de lechosa', 'drink'],
+      ['Galletas de soda', 'bread'],
+      ['Galletas dulces', 'sweet'],
+      ['Tortilla de maíz', 'bread'],
+      ['Taco, tortilla de maíz, pollo, con frijoles, queso', 'plate'],
+      ['Mantequilla de maní', 'plate'],
+      ['Mantequilla', 'oil'],
+      ['Proteína whey (en polvo)', 'dairy'],
+      ['Chocolate con leche (barra)', 'sweet'],
+      ['Chocolate caliente con leche', 'dairy'],
+      ['Leche con chocolate, reducida en grasa (2%)', 'dairy'],
+      ['Pudines, de arroz, listo para comer', 'sweet'],
+      ['Res, curada, fiambre, en gelatina', 'meat'],
+    ];
+    for (const [name, kind] of cases) expect([name, foodArtFor({ name })]).toEqual([name, kind]);
+    // «Batida» is whipped cream here, not a «batida» to drink: its group decides.
+    expect(foodArtFor({ name: 'Crema, batida', group: 'dairy' })).toBe('dairy');
+  });
+
   it('without a known word, the food group decides; otherwise a plate', () => {
     expect(foodArtFor({ name: 'Kale crudo', group: 'veg' })).toBe('salad');
     expect(foodArtFor({ name: 'Producto X', group: 'treat' })).toBe('sweet');

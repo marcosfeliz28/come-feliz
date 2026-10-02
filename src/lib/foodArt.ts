@@ -37,9 +37,17 @@ const norm = (s: string) =>
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
-/** First match wins: sweets before beans and rice («habichuelas con dulce», «arroz con leche»). */
+/**
+ * First match wins: sweets before beans and rice («habichuelas con dulce», «arroz con leche»). Sugar
+ * counts only as the food itself («Azúcar blanca»), never «Café con azúcar» or «Limonada (con azúcar)».
+ */
 const NAME_RULES: [RegExp, FoodArtKind][] = [
-  [/\b(azucar|miel|dulce|bizcocho|flan|helado|majarete|postre|tres leches|arroz con leche|galleta dulce|pastel|cake|ice cream|dessert|candy|chocolate bar)\b/, 'sweet'],
+  [/^(azucar|miel|melaza|sirope)\b/, 'sweet'],
+  [/\b(dulce|bizcocho|flan|helado|majarete|postre|pudin|pudines|natillas?|^gelatina|tres leches|arroz con leche|galletas? dulces?|pastel|cake|ice cream|dessert|candy|chocolate bar|^chocolate (con leche|oscuro|amargo|blanco)(?! caliente))\b/, 'sweet'],
+  // Breads whose names carry another food's word («de soda», «de maíz»).
+  [/(\bgalletas? de soda\b|^tortillas? de (maiz|harina)\b)/, 'bread'],
+  // Nut butters are not the fat itself (no drawing of their own: the plate).
+  [/^(mantequilla de (mani|cacahuate)|peanut butter)\b/, 'plate'],
   [/\b(sancocho|sopa|asopao|caldo|mondongo|soup|stew|pozole|crema de auyama)\b/, 'soup'],
   [/\b(avena|cereal|granola|corn flakes|oats?|oatmeal)\b/, 'oats'],
   [/\b(tostones?|maduros? fritos?|platano frito|fried plantain)\b/, 'tostones'],
@@ -48,7 +56,7 @@ const NAME_RULES: [RegExp, FoodArtKind][] = [
   [/\b(huevos? revueltos?|revoltillo|omelet|tortilla de huevo|scrambled eggs?)\b/, 'scrambledEgg'],
   [/\b(huevos?|eggs?)\b/, 'eggs'],
   // Only when the food is the fat itself («Aceite de oliva»), not «Arroz blanco (con aceite)».
-  [/^(aceite|mantequilla|margarina|manteca|oil|olive oil|butter|margarine)\b/, 'oil'],
+  [/^(aceite|mantequilla(?! de (mani|cacahuate))|margarina|manteca|oil|olive oil|butter|margarine)\b/, 'oil'],
   [/\b(moro|locrio|bandera|arroz con pollo|plato|combo|burrito|taco|empanada|pastelon|quipe|pizza|sandwich|chimi|hamburguesa|burger)\b/, 'plate'],
   [/\b(pollo|pechuga|pavo|chicken|turkey)\b/, 'chicken'],
   [/\b(pescado|bacalao|arenque|atun|salmon|camarones?|mariscos?|sardinas?|tilapia|chillo|mero|fish|tuna|shrimp|ceviche)\b/, 'fish'],
@@ -57,8 +65,8 @@ const NAME_RULES: [RegExp, FoodArtKind][] = [
   [/\b(arroz|rice|concon|chofan)\b/, 'rice'],
   [/\b(ensalada|lechuga|vegetales?|brocoli|tomates?|pepinos?|berenjena|tayota|zanahoria|espinaca|repollo|aguacate|guacamole|cebolla|aji|pimiento|auyama|vainitas|remolacha|maiz|salad|lettuce|vegetables?|broccoli|avocado|onion|pepper|corn)\b/, 'salad'],
   [/\b(cafe|te|coffee|tea)\b/, 'coffee'],
-  [/\b(jugo|batido|refresco|morir sonando|limonada|cerveza|ron|vino|mabi|malta|agua de coco|juice|smoothie|soda|beer|wine)\b/, 'drink'],
-  [/\b(leche|yogur|yogurt|queso|milk|cheese)\b/, 'dairy'],
+  [/(^batidas?\b|\b(jugo|batidos?|refresco|morir sonando|limonada|cerveza|ron|vino|mabi|malta|agua de coco|juice|smoothie|soda|beer|wine)\b)/, 'drink'],
+  [/\b(leche|yogur|yogurt|queso|whey|milk|cheese)\b/, 'dairy'],
   [/\b(pan|panes|casabe|arepa|tortillas?|galletas?|yaniqueque|bagel|bread|toast|crackers?)\b/, 'bread'],
   [/\b(mango|guineo|banana|pina|lechosa|chinola|naranja|manzana|frutas?|sandia|melon|fresas?|uvas?|pera|guanabana|zapote|coco|guayaba|nispero|fruit|apple|orange|papaya|pineapple|guava)\b/, 'fruit'],
 ];

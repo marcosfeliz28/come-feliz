@@ -1262,6 +1262,8 @@ export const es = {
   progressPhotos: {
     title: 'Fotos de progreso',
     rowHint: 'Privadas, solo en este teléfono',
+    webTitle: 'En la web no se guardan fotos',
+    webText: 'Las fotos de progreso se guardan solo en tu teléfono. Usa la app de Come Feliz en tu iPhone o tu Android.',
     privacy: 'Tus fotos de progreso son privadas: se guardan en la carpeta de la app en este teléfono y no se envían a ningún servidor. No van en los respaldos de Come Feliz. Si borras la app, se borran.',
     take: 'Tomar foto',
     pick: 'De la galería',

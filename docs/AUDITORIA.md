@@ -825,14 +825,15 @@ aporta las fotos de comida (`docs/FOTOS_PARA_CHATGPT.md`, ahora 21); todo lo dem
 - **Número de WhatsApp del coach** (`src/config.ts`): confirmar que es el correcto.
 - **Letra en el teléfono:** que iOS encuentre la familia «Inter» con sus cuatro grosores (dos de los archivos traen el nombre en el campo de familia tipográfica) y los grosores en Android.
 - **Notificaciones:** permiso, avisos que suenan o no, zona horaria y reinicio, en iPhone y Android.
-- **Lectores de pantalla:** VoiceOver y TalkBack no se usaron. En la web, los chips de los días
-  anuncian su nombre pero no si están elegidos (en el teléfono se anuncia «seleccionado»).
+- **Lectores de pantalla:** VoiceOver y TalkBack no se usaron. En la web, los chips (días,
+  comidas, filtros) ya anuncian si están elegidos («pulsado»); comprobado en el árbol de
+  accesibilidad de Chromium, no con un lector de pantalla real.
 - **Fotos de comida en el teléfono:** que iOS y Android muestren las WebP, con buena nitidez en
   pantallas de alta densidad; en la web ya se comprobó (ver «Las 21 fotos de comida»).
 - **Letra con remates de la tarjeta:** que iOS y Android encuentren «DM Serif Display» y que la
   imagen compartida la use.
-- **Fotos de progreso en la web:** igual que «Fotos por anotar» antes de este cambio, la pantalla
-  intenta leer archivos que la web no tiene; falta darle el mismo aviso.
+- **Fotos de progreso en la web:** resuelto (2 de octubre de 2026): la pantalla dice que las fotos se
+  guardan solo en el teléfono y no muestra botones que no podrían guardar nada.
 - **Textos recortados a propósito:** en filas de comida y de resultados, la descripción se corta a
   dos líneas con puntos suspensivos (el texto completo va en la etiqueta para lectores de pantalla).
 - **Revisión profesional** del semáforo y de los criterios de la revisión semanal.
@@ -1102,3 +1103,11 @@ Tres PNG de Higgsfield ya generados, entregados por separado.
 No confundir entrega de recursos con integración ejecutada.
 Fecha de integración y resultados: completar con evidencia del repositorio.
 ```
+
+## Arreglos del 2 de octubre de 2026 (tarde)
+
+| Qué | Dónde | Comprobado |
+|---|---|---|
+| Dibujos equivocados por una palabra de otro alimento: «Café sin azúcar», «Jugo de chinola (con azúcar)» y «Limonada (con azúcar)» salían como postre; «Galletas de soda» como bebida; «Tortilla de maíz» como ensalada; «Mantequilla de maní» como aceite; la proteína whey como plato; «Batida de lechosa» como fruta; el chocolate en barra y las galletas dulces como lácteo y pan. El azúcar solo cuenta cuando es el alimento («Azúcar blanca»). | `src/lib/foodArt.ts` | Prueba nueva con 20 nombres en `src/lib/__tests__/foodArt.test.ts`. Se compararon los dibujos de los 13.739 alimentos antes y después: cambian 307, revisados por grupos (jugos y cafés «sin azúcar» ya no son postre, los pudines sí, la crema batida no es bebida, los tacos siguen como plato) |
+| Fotos de progreso en la web: aviso en vez de botones que fallaban | `src/app/progress-photos.tsx`, `src/i18n/*.ts` | Captura de la versión web |
+| Chips: en la web anuncian si están elegidos (`aria-pressed`) | `src/components/ui.tsx` | Árbol de accesibilidad de Chromium en Recordatorios: «lunes: pulsado»… |

@@ -515,6 +515,8 @@ export function Chip({
       accessibilityRole="button"
       accessibilityState={{ selected }}
       accessibilityLabel={accessibilityLabel}
+      // On the web a button's «selected» is not announced; a toggle button's «pressed» is.
+      {...(Platform.OS === 'web' ? ({ 'aria-pressed': selected } as object) : null)}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
