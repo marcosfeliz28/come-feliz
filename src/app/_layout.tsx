@@ -99,6 +99,7 @@ export default function RootLayout() {
             <Stack.Screen name="pending-photos" options={{ title: '' }} />
             <Stack.Screen name="fasting" options={{ title: '' }} />
             <Stack.Screen name="protein-split" options={{ title: '' }} />
+            <Stack.Screen name="weekly-review" options={{ title: '' }} />
             <Stack.Screen name="consistency" options={{ title: '' }} />
             <Stack.Screen name="copy-meal" />
             <Stack.Screen name="saved-meals" options={{ title: t('savedMeals.title') }} />

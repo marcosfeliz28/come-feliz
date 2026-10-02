@@ -88,7 +88,7 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 
 1. ★ **Peso tendencia** (fase 6, **hecho**) — línea suavizada que reduce el ruido del día a día (no distingue
    agua de grasa) y dice si vas subiendo o bajando. *MacroFactor*
-4. ★ **Fecha estimada de la meta** (fase 7) — un intervalo («entre noviembre y diciembre») con los kg
+4. ★ **Fecha estimada de la meta** (fase 7, **hecho** en la revisión semanal, modo Avanzado) — un intervalo («entre noviembre y diciembre») con los kg
    por semana reales, solo con datos suficientes. *MacroFactor, Lose It!*
 6. **Resumen semanal** (fase 6, **hecho**) — promedios, días cumplidos y logros. *MacroFactor*
 7. ★ **Retos de 30 días** (fase 8) — «Adelgaza» y «Aumenta», con tareas diarias y guía alimenticia; se
@@ -127,9 +127,10 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 
 ### Modo Avanzado (además de lo anterior)
 
-2. ★ **Gasto estimado** (fase 7) — con lo comido y el peso, estima el gasto. Resumen opcional en
+2. ★ **Gasto estimado** (fase 7, **hecho** en modo Avanzado; el resumen en Sencillo, pendiente) — con lo comido y el peso, estima el gasto. Resumen opcional en
    Sencillo. *MacroFactor*
-3. ★ **Revisión semanal** (fase 7) — propone ajustar metas con explicación; se acepta, se pausa o se
+3. ★ **Revisión semanal** (fase 7, **hecho**: máximo 150 kcal por semana, nunca propone bajar si se come
+   muy poco) — propone ajustar metas con explicación; se acepta, se pausa o se
    deshace. Nunca cambia sola una meta del coach o una manual. *Carbon, MacroFactor*
 5. **Medidas y fotos de progreso** (fase 6, **hecho**) — cintura, cadera, brazo; fotos privadas en el teléfono.
    *Cronometer, Lose It!*

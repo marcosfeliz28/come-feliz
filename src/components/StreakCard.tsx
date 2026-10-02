@@ -29,6 +29,8 @@ export function StreakLine({ streak, align = 'center', onPress, hint }: { streak
     flexDirection: 'row' as const,
     alignItems: 'center' as const,
     alignSelf: align,
+    // Never wider than its row: with big text a long streak message wraps inside the pill.
+    maxWidth: '100%' as const,
     gap: 6,
     paddingHorizontal: spacing.md,
     paddingVertical: 6,

@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { currentLocale } from '../i18n';
 import { fastStatus, splitDuration, windowLabel, type Fast } from '../lib/fasting';
 import { splitTotal, type ProteinSplit } from '../lib/proteinSplit';
 import { useNow } from '../lib/useNow';
@@ -13,8 +14,19 @@ import { Card, SectionTitle, type IconName } from './ui';
  * Hoy avanzado: the tools that only Avanzado shows, each a row that opens its screen. The fast's
  * time moves once a minute (no animation).
  */
-export function AdvancedTools({ fast, proteinSplit }: { fast: Fast | null; proteinSplit: ProteinSplit | null }) {
+export function AdvancedTools({
+  fast,
+  proteinSplit,
+  review,
+}: {
+  fast: Fast | null;
+  proteinSplit: ProteinSplit | null;
+  /** The weekly review: ready this week, paused, or the day it will be ready. */
+  review: { due: boolean; paused: boolean; day: number; ready: boolean };
+}) {
   const { t } = useTranslation();
+  // Weekday names are capitalized on their own (chips) but not inside a Spanish sentence.
+  const weekday = currentLocale() === 'es' ? t(`review.weekday.${review.day}`).toLowerCase() : t(`review.weekday.${review.day}`);
   const now = useNow(60000, !!fast, fast?.startedAt);
 
   let fastLine = t('fasting.todayIdle');
@@ -30,7 +42,23 @@ export function AdvancedTools({ fast, proteinSplit }: { fast: Fast | null; prote
     <View style={{ gap: spacing.md }}>
       <SectionTitle>{t('tools.title')}</SectionTitle>
       <Card style={{ paddingVertical: spacing.xs }}>
-        <ToolRow icon="timer-outline" title={t('fasting.title')} subtitle={fastLine} active={!!fast} onPress={() => router.push('/fasting')} first />
+        <ToolRow
+          icon="analytics-outline"
+          title={t('review.title')}
+          subtitle={
+            review.paused
+              ? t('review.todayPaused')
+              : !review.ready
+                ? t('review.todayNeedsData')
+                : review.due
+                  ? t('review.todayDue')
+                  : t('review.todayNext', { day: weekday })
+          }
+          active={review.due}
+          onPress={() => router.push('/weekly-review')}
+          first
+        />
+        <ToolRow icon="timer-outline" title={t('fasting.title')} subtitle={fastLine} active={!!fast} onPress={() => router.push('/fasting')} />
         <ToolRow
           icon="barbell-outline"
           title={t('proteinSplit.title')}

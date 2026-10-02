@@ -17,13 +17,16 @@ import { UndoBar } from '../../components/UndoBar';
 import { FREE_HISTORY_DAYS } from '../../config';
 import {
   getActiveFast,
+  getDailyTotals,
   getDayComplete,
   getEntriesForDate,
   getWater,
   kvGet,
   kvSet,
   latestWeight,
+  listCompleteDays,
   listLoggedDays,
+  listWeights,
   listPendingPhotoRows,
   setDayComplete,
   setWater,
@@ -32,6 +35,9 @@ import {
 import { currentLocale } from '../../i18n';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
 import type { Fast } from '../../lib/fasting';
+import { sanitizeGoals } from '../../lib/validate';
+import { weightTrend } from '../../lib/trend';
+import { estimateExpenditure, reviewDue, reviewWindow, sanitizeReviewDay, sanitizeReviewState } from '../../lib/weeklyReview';
 import { formatDateLong, formatNumber } from '../../lib/format';
 import { useDayChange } from '../../lib/dayChange';
 import { useForeground } from '../../lib/foreground';
@@ -72,6 +78,8 @@ export default function TodayScreen() {
   const [pendingPhotos, setPendingPhotos] = useState(0);
   /** The fast running now (Avanzado). */
   const [fast, setFast] = useState<Fast | null>(null);
+  /** The weekly review (Avanzado): ready this week, paused, or its day. */
+  const [review, setReview] = useState({ due: false, paused: false, day: 1, ready: false });
   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
   const [celebration, setCelebration] = useState<{ days: number; confetti: boolean } | null>(null);
 
@@ -81,7 +89,7 @@ export default function TodayScreen() {
 
   const reload = useCallback(async () => {
     const now = todayKey();
-    const [e, w, lw, loggedDays, done, pending, activeFast] = await Promise.all([
+    const [e, w, lw, loggedDays, done, pending, activeFast, rawReview, rawReviewDay] = await Promise.all([
       getEntriesForDate(date),
       getWater(date),
       latestWeight(),
@@ -89,9 +97,21 @@ export default function TodayScreen() {
       getDayComplete(date),
       listPendingPhotoRows(),
       getActiveFast(),
+      kvGet<unknown>('weeklyReview'),
+      kvGet<unknown>('weeklyReviewDay'),
     ]);
     setPendingPhotos(pending.length);
     setFast(activeFast);
+    const reviewState = sanitizeReviewState(rawReview, sanitizeGoals);
+    const reviewDay = sanitizeReviewDay(rawReviewDay);
+    // Avanzado only: is there enough data (2 weeks) for the review?
+    let ready = false;
+    if (useApp.getState().mode === 'advanced') {
+      const win = reviewWindow(now);
+      const [totals, complete, weights] = await Promise.all([getDailyTotals(win.from, win.to), listCompleteDays(win.from, win.to), listWeights()]);
+      ready = estimateExpenditure({ today: now, intake: totals, completeDays: complete, trend: weightTrend(weights) }).ok;
+    }
+    setReview({ due: ready && reviewDue(reviewState, now, reviewDay), paused: reviewState.paused, day: reviewDay, ready });
     setEntries(e);
     setComplete(done === true);
     setWaterState(w);
@@ -255,7 +275,7 @@ export default function TodayScreen() {
 
             <WaterRow ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
 
-            {advanced && age === 0 && <AdvancedTools fast={fast} proteinSplit={proteinSplit} />}
+            {advanced && age === 0 && <AdvancedTools fast={fast} proteinSplit={proteinSplit} review={review} />}
 
             <Card style={{ paddingVertical: spacing.xs }}>
               <SwitchRow

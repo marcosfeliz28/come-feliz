@@ -1,0 +1,258 @@
+import { Stack, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Text, View } from 'react-native';
+
+import { Button, Card, Chip, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { getDailyTotals, kvGet, kvSet, listCompleteDays, listWeights } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { todayKey } from '../lib/dates';
+import { formatNumber } from '../lib/format';
+import { weightTrend, type TrendPoint } from '../lib/trend';
+import type { Goals } from '../lib/types';
+import { displayWeight, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
+import { sanitizeGoals } from '../lib/validate';
+import {
+  estimateExpenditure,
+  estimateGoalDate,
+  MAX_CHANGE_KCAL,
+  MIN_LOGGED_DAYS,
+  MIN_WEIGH_INS,
+  proposeGoals,
+  reviewWeekKey,
+  reviewWindow,
+  sanitizeReviewDay,
+  sanitizeReviewState,
+  sanitizeTargetWeight,
+  type Expenditure,
+  type ReviewState,
+} from '../lib/weeklyReview';
+import { useApp } from '../store/app';
+import { font, spacing, useColors } from '../theme';
+
+/**
+ * «Revisión semanal» (Avanzado, improvements 2, 3 and 4): the estimated expenditure from what was
+ * eaten and how the weight trend moved over two weeks, a proposal for the calorie goal (at most
+ * 150 kcal a week, only if the person accepts it; it can be undone or the review paused), and the
+ * estimated date to reach a goal weight, as a range. Rules: src/lib/weeklyReview.ts.
+ */
+
+const WEEKDAYS = [1, 2, 3, 4, 5, 6, 0] as const;
+
+type Data = { expenditure: Expenditure; trend: TrendPoint[]; state: ReviewState; reviewDay: number; targetKg: number | null };
+
+export default function WeeklyReviewScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const profile = useApp((s) => s.profile);
+  const goals = useApp((s) => s.goals);
+  const saveGoals = useApp((s) => s.saveGoals);
+  const [data, setData] = useState<Data | null>(null);
+  const [targetText, setTargetText] = useState('');
+  const today = todayKey();
+
+  const reload = useCallback(async () => {
+    const { from, to } = reviewWindow(today);
+    const [totals, complete, weights, rawState, rawDay, rawTarget] = await Promise.all([
+      getDailyTotals(from, to),
+      listCompleteDays(from, to),
+      listWeights(),
+      kvGet<unknown>('weeklyReview'),
+      kvGet<unknown>('weeklyReviewDay'),
+      kvGet<unknown>('targetWeightKg'),
+    ]);
+    const trend = weightTrend(weights);
+    const targetKg = sanitizeTargetWeight(rawTarget);
+    setData({
+      expenditure: estimateExpenditure({ today, intake: totals, completeDays: complete, trend }),
+      trend,
+      state: sanitizeReviewState(rawState, sanitizeGoals),
+      reviewDay: sanitizeReviewDay(rawDay),
+      targetKg,
+    });
+    if (targetKg !== null && profile) setTargetText(formatNumber(displayWeight(targetKg, profile.units), locale, 1));
+  }, [today, profile, locale]);
+
+  useFocusEffect(
+    useCallback(() => {
+      reload();
+    }, [reload]),
+  );
+
+  if (!data || !profile || !goals) return <Loading />;
+
+  const n = (v: number, d = 0) => formatNumber(v, locale, d);
+  /** «-0,3 kg», «+0,2 lb» or «0 kg» (to one decimal, with a sign only when it moved). */
+  const weeklyChange = (kg: number) => {
+    const v = Math.round(displayWeight(kg, profile.units) * 10) / 10;
+    return `${v > 0 ? '+' : ''}${n(v, 1)} ${unit}`;
+  };
+  const unit = weightUnit(profile.units);
+  const week = reviewWeekKey(today, data.reviewDay);
+  const doneThisWeek = data.state.week === week;
+  const e = data.expenditure;
+  const proposal = e.ok ? proposeGoals({ expenditureKcal: e.kcal, avgIntake: e.avgIntake, profile, goals }) : null;
+
+  const saveState = async (state: ReviewState) => {
+    await kvSet('weeklyReview', state);
+    setData((d) => d && { ...d, state });
+  };
+  const accept = async (next: Goals) => {
+    await saveState({ ...data.state, week, previous: goals });
+    await saveGoals(next);
+  };
+  const keep = () => saveState({ ...data.state, week, previous: null });
+  const undo = async () => {
+    if (!data.state.previous) return;
+    await saveGoals(data.state.previous);
+    await saveState({ ...data.state, previous: null });
+  };
+  const setPaused = (paused: boolean) => saveState({ ...data.state, paused });
+  const setReviewDay = async (day: number) => {
+    await kvSet('weeklyReviewDay', day);
+    setData((d) => d && { ...d, reviewDay: day });
+  };
+
+  const targetValue = parseDecimal(targetText);
+  const targetKgInput = Number.isFinite(targetValue) ? inputWeightToKg(targetValue, profile.units) : NaN;
+  const targetValid = sanitizeTargetWeight(targetKgInput) !== null;
+  const saveTarget = async () => {
+    if (!targetValid) return;
+    const kg = Math.round(targetKgInput * 10) / 10;
+    await kvSet('targetWeightKg', kg);
+    setData((d) => d && { ...d, targetKg: kg });
+  };
+
+  const goalDate = estimateGoalDate({ today, trend: data.trend, targetKg: data.targetKg });
+  const monthYear = (key: string) => {
+    const [y, m] = key.split('-').map(Number);
+    return new Intl.DateTimeFormat(locale === 'es' ? 'es-DO' : 'en-US', { month: 'long', year: 'numeric' }).format(new Date(y, m - 1, 1));
+  };
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: '' }} />
+      <PageHeader eyebrow={t('review.eyebrow')} title={t('review.title')} subtitle={t('review.subtitle')} />
+
+      {/* Estimated expenditure. */}
+      <Card style={{ gap: spacing.sm }}>
+        <SectionTitle>{t('review.expenditure')}</SectionTitle>
+        {e.ok ? (
+          <>
+            <Text style={{ color: c.text, fontSize: font.hero, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+              {n(e.kcal)}
+              <Text style={{ color: c.textMuted, fontSize: font.body, fontWeight: '400' }}>{` ${t('review.kcalDay')}`}</Text>
+            </Text>
+            <Small>
+              {t('review.expenditureHow', {
+                intake: n(e.avgIntake),
+                days: e.days,
+                change: weeklyChange(e.kgPerWeek),
+              })}
+            </Small>
+            {!e.usedComplete && <Small>{t('review.completeTip')}</Small>}
+          </>
+        ) : e.reason === 'data' ? (
+          <>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('review.needData')}</Text>
+            <Small>{t('review.loggedProgress', { n: e.logged, total: MIN_LOGGED_DAYS })}</Small>
+            <Small>{t('review.weighInProgress', { n: e.weighIns, total: MIN_WEIGH_INS })}</Small>
+          </>
+        ) : (
+          <Text style={{ color: c.text, fontSize: font.body }}>{t('review.implausible')}</Text>
+        )}
+      </Card>
+
+      {/* The goal: a proposal the person accepts, or not. */}
+      {proposal && (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('review.goalTitle')}</SectionTitle>
+          {data.state.paused ? (
+            <>
+              <Text style={{ color: c.text, fontSize: font.body }}>{t('review.pausedText')}</Text>
+              <Button title={t('review.resume')} variant="secondary" icon="play" onPress={() => setPaused(false)} />
+            </>
+          ) : doneThisWeek ? (
+            <>
+              <Text style={{ color: c.text, fontSize: font.body }}>{data.state.previous ? t('review.acceptedText', { kcal: n(goals.kcal) }) : t('review.keptText')}</Text>
+              {data.state.previous && <Button title={t('review.undo')} variant="secondary" icon="arrow-undo" onPress={undo} />}
+              <Small>{t('review.nextWeek')}</Small>
+            </>
+          ) : proposal.kind === 'lowIntake' ? (
+            <>
+              <Text style={{ color: c.text, fontSize: font.body }}>{t('review.lowIntake', { intake: n(e.ok ? e.avgIntake : 0), kcal: n(goals.kcal) })}</Text>
+              <Button title={t('review.done')} icon="checkmark" onPress={keep} />
+            </>
+          ) : proposal.kind === 'keep' ? (
+            <>
+              <Text style={{ color: c.text, fontSize: font.body }}>{t('review.keepText', { kcal: n(goals.kcal) })}</Text>
+              <Button title={t('review.done')} icon="checkmark" onPress={keep} />
+            </>
+          ) : (
+            <>
+              <View accessible accessibilityLabel={t('review.proposalA11y', { from: n(goals.kcal), to: n(proposal.goals.kcal) })} style={{ gap: 2 }}>
+                <Small>{t('review.current', { kcal: n(goals.kcal) })}</Small>
+                <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>
+                  {t('review.proposed', { kcal: n(proposal.goals.kcal), delta: `${proposal.delta > 0 ? '+' : ''}${n(proposal.delta)}` })}
+                </Text>
+                <Small>
+                  {`${t('macros.protein')} ${n(proposal.goals.protein)} g · ${t('macros.carbs')} ${n(proposal.goals.carbs)} g · ${t('macros.fat')} ${n(proposal.goals.fat)} g`}
+                </Small>
+              </View>
+              <Text style={{ color: c.text, fontSize: font.body }}>
+                {t(`review.why.${profile.goal}`, { target: n(proposal.target) })}
+                {proposal.capped ? ` ${t('review.capped', { max: MAX_CHANGE_KCAL })}` : ''}
+              </Text>
+              {goals.custom && <Small>{t('review.customNote')}</Small>}
+              <Button title={t('review.accept')} icon="checkmark" onPress={() => accept(proposal.goals)} />
+              <Button title={t('review.keep')} variant="secondary" onPress={keep} />
+            </>
+          )}
+          {!data.state.paused && (
+            <>
+              <Button title={t('review.pause')} variant="ghost" small icon="pause" onPress={() => setPaused(true)} />
+              <Small>{t('review.pauseHint')}</Small>
+            </>
+          )}
+        </Card>
+      )}
+
+      {/* Estimated date to reach the goal weight. */}
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('review.dateTitle')}</SectionTitle>
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
+          <Field
+            label={t('review.targetWeight')}
+            value={targetText}
+            onChangeText={setTargetText}
+            keyboardType="decimal-pad"
+            suffix={unit}
+            containerStyle={{ flex: 1 }}
+            error={targetText !== '' && !targetValid ? t('review.targetInvalid') : null}
+          />
+          <Button title={t('common.save')} small onPress={saveTarget} disabled={!targetValid} style={{ minHeight: 48 }} />
+        </View>
+        <Text style={{ color: c.text, fontSize: font.body }}>
+          {goalDate.ok
+            ? monthYear(goalDate.earliest) === monthYear(goalDate.latest)
+              ? t('review.dateSame', { month: monthYear(goalDate.earliest) })
+              : t('review.dateRange', { from: monthYear(goalDate.earliest), to: monthYear(goalDate.latest) })
+            : t(`review.dateNo.${goalDate.reason}`)}
+        </Text>
+        {goalDate.ok && <Small>{t('review.dateNote')}</Small>}
+      </Card>
+
+      {/* Which day of the week the review is ready. */}
+      <View style={{ gap: spacing.sm }}>
+        <SectionTitle>{t('review.day')}</SectionTitle>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {WEEKDAYS.map((d) => (
+            <Chip key={d} tone="strong" label={t(`review.weekday.${d}`)} selected={data.reviewDay === d} onPress={() => setReviewDay(d)} />
+          ))}
+        </View>
+      </View>
+      <Small>{t('review.disclaimer')}</Small>
+    </Screen>
+  );
+}

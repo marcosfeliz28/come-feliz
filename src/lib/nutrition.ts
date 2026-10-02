@@ -9,7 +9,7 @@ export const ACTIVITY_FACTORS: Record<ActivityLevel, number> = {
 };
 
 /** kcal in 1 kg of body weight change (commonly used approximation). */
-const KCAL_PER_KG = 7700;
+export const KCAL_PER_KG = 7700;
 
 /**
  * Lowest daily target the app will suggest when losing weight. A conservative floor for the
@@ -96,7 +96,11 @@ export const DEFAULT_MACRO_STYLE: MacroStyle = 'high_protein';
 
 /** Macro goals for the profile's split (see HIGH_PROTEIN_SPLIT and the 'balanced' constants). */
 export function calculateGoals(profile: Profile, now?: Date): Goals {
-  const kcal = targetCalories(profile, now);
+  return goalsForCalories(targetCalories(profile, now), profile);
+}
+
+/** The profile's macro split for a given calorie target (the same rules as `calculateGoals`). */
+export function goalsForCalories(kcal: number, profile: Profile): Goals {
   let protein: number;
   let carbs: number;
   let fat: number;
