@@ -1,0 +1,983 @@
+{
+  "tanda": 4,
+  "count": 20,
+  "expected_count": 20,
+  "batch_complete": true,
+  "missing": [],
+  "status": "assets_ready_app_integration_not_performed",
+  "assets": [
+    {
+      "index": 61,
+      "file": "dr-batida-lechosa.png",
+      "food": "Batida de lechosa",
+      "description": "un vaso de batida de lechosa, color salmón y cremosa, visto un poco de lado",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1704763,
+      "sha256": "14740bcef47b67b823ae94bd9f710ce808d53f1ab61f2270720f086a39697cff",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "7a7bab23-fada-4217-9f11-dd85ca817b14",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un vaso de batida de lechosa, color salmón y cremosa, visto un poco de lado. Composition and details: Vista un poco de lado. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "dr-batida-lechosa",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/dr-batida-lechosa.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 238440,
+          "sha256": "fb0cd843002b6519b4c1384ef5deabafdaed31ac0d38dc7a4b2c4d6e50bbfd1f"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/dr-batida-lechosa.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 29616,
+          "sha256": "51544cbf5cfd01cb2b4d8f849f869948a8ec34f4806cd6da310d3302289f876c"
+        }
+      }
+    },
+    {
+      "index": 62,
+      "file": "dr-agua-coco.png",
+      "food": "Agua de coco",
+      "description": "un vaso de agua de coco, transparente, junto a medio coco seco abierto, visto un poco de lado",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1793973,
+      "sha256": "752b1f764378a8bfa1983145f80211f178ec635b7447b8a56d640c72701ed48c",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "38243fa1-62b8-4a01-b1cc-79849e604ee9",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un vaso de agua de coco, transparente, junto a medio coco seco abierto, visto un poco de lado. Composition and details: Vista un poco de lado. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "dr-agua-coco",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/dr-agua-coco.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 259352,
+          "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/dr-agua-coco.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 32404,
+          "sha256": "2c5ffe4dad0098146199b73bf7a60846411eacf3fee1b1b4500ed2e307c7aa1c"
+        }
+      }
+    },
+    {
+      "index": 63,
+      "file": "la-arepa.png",
+      "food": "Arepa (sin relleno)",
+      "description": "dos arepas venezolanas sin relleno, doradas, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1823154,
+      "sha256": "04affb805e563d81794a02d0170346bf9b21b726f38f5885a84022431bcb5420",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "df5a7015-c6b4-4a1e-b508-23d2869171cf",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: dos arepas venezolanas sin relleno, doradas, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-arepa",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-arepa.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 280812,
+          "sha256": "9df8e12abdf9875bf5ddebce4d7630119f062d9ac9e89ae2dc7798ad2f6abf60"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-arepa.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 34072,
+          "sha256": "cb06a95f869d687fe51946a4fb22717c68a999da164088dbb69b321db3714338"
+        }
+      }
+    },
+    {
+      "index": 64,
+      "file": "la-arepa-queso.png",
+      "food": "Arepa con queso",
+      "description": "una arepa abierta rellena de queso blanco rallado, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1729135,
+      "sha256": "607b894be1e92427e104fe7450d1b43ce68cf4887bdec27ea745e378fa155a01",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "9c7503b2-a4d9-46d9-8797-19a5294a65b3",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: una arepa abierta rellena de queso blanco rallado, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-arepa-queso",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-arepa-queso.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 234296,
+          "sha256": "f28eccae93446980e3ea0e4f9b4cbeb8d5688cf36cbd3ad06fc1b5dc6165c891"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-arepa-queso.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 32620,
+          "sha256": "c97fcd5710a2f3331c49ee98d10f797edfd97d687cb583f3d6b89f9c6cbfa37d"
+        }
+      }
+    },
+    {
+      "index": 65,
+      "file": "la-empanada-carne.png",
+      "food": "Empanada argentina de carne (horneada)",
+      "description": "dos empanadas argentinas de carne horneadas, con repulgue, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1767637,
+      "sha256": "7351c3f83a689a3f745a215ad5f177ffd98a9b8963a1cb0ba1729a2eebff1f33",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "cbf71424-d0ac-45d0-81cf-2418f70b51d0",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: dos empanadas argentinas de carne horneadas, con repulgue, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-empanada-carne",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-empanada-carne.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 236290,
+          "sha256": "39e8f226232bd40b22979759c4c83eab9707bd2dff66fe8881cb988da22e11f3"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-empanada-carne.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 33146,
+          "sha256": "a9492085e92683ef98f7afe97c29d928357f91cc8b4cfa504916bd1756f28858"
+        }
+      }
+    },
+    {
+      "index": 66,
+      "file": "la-taco-pastor.png",
+      "food": "Taco al pastor",
+      "description": "dos tacos al pastor con piña, cebolla y cilantro, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1902292,
+      "sha256": "16450ecc78f0853eaf40149f0173792383f0db69a93d8a10022c14834c72f010",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "0a7055cb-ed54-47bb-b740-ef1ea2e8fdf2",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: dos tacos al pastor con piña, cebolla y cilantro, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-taco-pastor",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-taco-pastor.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 301016,
+          "sha256": "d0fe3d66bf432ead080cca213edc76c8d4c9202065cf96a5efe3a38d0277f39a"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-taco-pastor.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 41618,
+          "sha256": "91fe87aa5ed641a102e20ddbbb29e6cd72557a2a56bd8aa3a9fdd1ef550e3ddc"
+        }
+      }
+    },
+    {
+      "index": 67,
+      "file": "la-taco-pollo.png",
+      "food": "Taco de pollo",
+      "description": "dos tacos de pollo con lechuga y tomate, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1806524,
+      "sha256": "136ee53ef57cd5c57746b00aab8a97509fa2de74eac58b113f4a8946e8d0be28",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "c02de5a0-9dc2-4bb4-bcfe-c5127cb9c8e9",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: dos tacos de pollo con lechuga y tomate, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-taco-pollo",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-taco-pollo.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 271204,
+          "sha256": "e45ce4fb725486847a43cff3282e2c8e743b314b278dd6c30acd918686642d7e"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-taco-pollo.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 38858,
+          "sha256": "2fb7eb9935547e05e5cb7545cc522f44185fbacb0b5e8b4517005aa21415f858"
+        }
+      }
+    },
+    {
+      "index": 68,
+      "file": "la-burrito.png",
+      "food": "Burrito de frijoles y carne",
+      "description": "un burrito de frijoles y carne cortado por la mitad mostrando el relleno, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1740889,
+      "sha256": "57c10e9c6aa4ec4a16e50033c6087c6ecf8249804c1a9188446a44b23653d2d8",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "a18d5488-982f-4662-9c1e-2e4fbceb962b",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un burrito de frijoles y carne cortado por la mitad mostrando el relleno, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-burrito",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-burrito.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 231602,
+          "sha256": "e876f05d3a9bbc16f7c100b4b730f36f536cf99466928824f30a38335041ef7d"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-burrito.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 34288,
+          "sha256": "119ffbfd34339bbf1a72b34a9543d70ddcfe72e69f226639aed7c78fbd005c4c"
+        }
+      }
+    },
+    {
+      "index": 69,
+      "file": "la-quesadilla.png",
+      "food": "Quesadilla de queso",
+      "description": "una quesadilla de queso doblada y cortada en triángulos, con el queso derretido, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1859111,
+      "sha256": "28f1b39f9b4749d3c5dce48630819c14f17c6941b708f86ba0b6e29ae2fca8cc",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "8b7ea67c-d569-40ba-be6c-1ec5c122911e",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: una quesadilla de queso doblada y cortada en triángulos, con el queso derretido, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-quesadilla",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-quesadilla.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 280720,
+          "sha256": "47951e955e014ad99fb12a3b3c268ca5fa94072bea66a5ad23f2cc9db010c96b"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-quesadilla.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 38406,
+          "sha256": "93e7edf748f13d890b80c2647116b164f7f648c53d4f9198e2f070239ce11dee"
+        }
+      }
+    },
+    {
+      "index": 70,
+      "file": "la-tortilla-maiz.png",
+      "food": "Tortilla de maíz",
+      "description": "tres tortillas de maíz apiladas, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1910527,
+      "sha256": "33286f6f2be363b01145d6f6dc11478fc5635febe17efa3513e41f6ee0a39188",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "14be6636-f397-4edb-8885-5c1299cd915c",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: tres tortillas de maíz apiladas, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-tortilla-maiz",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-tortilla-maiz.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 302978,
+          "sha256": "2c6773fd6ec314ad3dd3cdde75241a781b83434914173c78c322ba6e62f99d3d"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-tortilla-maiz.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 38944,
+          "sha256": "50570667a35f5566d6321e54f84c88f88f69b5401cff1bd470858046b846932e"
+        }
+      }
+    },
+    {
+      "index": 71,
+      "file": "la-tortilla-harina.png",
+      "food": "Tortilla de harina",
+      "description": "tres tortillas de harina apiladas, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1807171,
+      "sha256": "d8c35f62a885f20a326f8444d7fd62cb8ac27120fba9f60529aa258279ff31f5",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "df040935-14ca-4c57-810c-5d81384b0742",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: tres tortillas de harina apiladas, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-tortilla-harina",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-tortilla-harina.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 246726,
+          "sha256": "ee6e6eb7995294a937d7684228e55f90153ba220638c19ec7f53263d4b2aad69"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-tortilla-harina.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 34846,
+          "sha256": "3c1dc9d4d6f61acea8ed682280ed6335c4ac8b06f8408ac94a5abf8771c42cf2"
+        }
+      }
+    },
+    {
+      "index": 72,
+      "file": "la-frijoles-refritos.png",
+      "food": "Frijoles refritos",
+      "description": "frijoles refritos cremosos, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1862803,
+      "sha256": "469e04fb795dd425c58baa3c85c4f04a7b16ccd0ec99fe91360c3f96bbe07cc7",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "7119287b-886a-46c7-a3da-c8191f87d209",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: frijoles refritos cremosos, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-frijoles-refritos",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-frijoles-refritos.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 270260,
+          "sha256": "a7d29e427d89f18046da8da9974ec4ee5672da62ae2289772882bdcb7a6c11ab"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-frijoles-refritos.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 40084,
+          "sha256": "1f4d365d3aba589a0e9d584966383c01e59019c3662797ab4b6030c57d8dea96"
+        }
+      }
+    },
+    {
+      "index": 73,
+      "file": "la-gallo-pinto.png",
+      "food": "Gallo pinto",
+      "description": "gallo pinto: arroz con frijoles negros mezclados, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1920224,
+      "sha256": "a68e19ae69f6a2c3ee66af5e805beb135f6128acbb7282e6a8c20919ee62a263",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "9344c0b7-c8c6-4834-9575-ad8e9b971ec0",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: gallo pinto: arroz con frijoles negros mezclados, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-gallo-pinto",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-gallo-pinto.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 308040,
+          "sha256": "25a76cbaaab799d3c35036d23bf79819acaa43aed7cf5298382e2e395032d5b8"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-gallo-pinto.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 43714,
+          "sha256": "4ec67a6b30051c156e6bfa52a407404933c7f3b0f199b0e9fcb40c9bccb34a49"
+        }
+      }
+    },
+    {
+      "index": 74,
+      "file": "la-pupusa-queso.png",
+      "food": "Pupusa de queso",
+      "description": "dos pupusas de queso doradas, una partida mostrando el queso, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1803391,
+      "sha256": "81fbc6d55868fb974ac83e3748a8d0c801c34143a1a84d26285f4d404ee75a16",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "eb00ae50-b81d-4d93-9b26-300c87027a0f",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: dos pupusas de queso doradas, una partida mostrando el queso, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-pupusa-queso",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-pupusa-queso.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 267180,
+          "sha256": "eed9b806f821a8d41267640c55eadb3ef475f92bbd499564ab2ff47d06cd7fb6"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-pupusa-queso.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 34478,
+          "sha256": "4e891acd4d1532d2ef447bf32f144fc2b165f2b4612023f0c6a735214238a760"
+        }
+      }
+    },
+    {
+      "index": 75,
+      "file": "la-ceviche.png",
+      "food": "Ceviche de pescado",
+      "description": "ceviche de pescado con cebolla morada, cilantro y limón, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1831485,
+      "sha256": "be7ebf385cae76ec4b16bce39a281a335ff7ee725524b758a5b6a31343988074",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "6409cc3c-65d6-4196-94d2-7652c5e2b59c",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: ceviche de pescado con cebolla morada, cilantro y limón, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-ceviche",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-ceviche.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 257394,
+          "sha256": "08ef4d39c4df6b0fb9a3d2f4c976a47382a4fc96d14ca741a5872e2783d7a295"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-ceviche.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 38834,
+          "sha256": "fdcf40a1bc17d822c6fa70e750efa19645bc17b27a38437c35184f56eb1d9a70"
+        }
+      }
+    },
+    {
+      "index": 76,
+      "file": "la-tamal.png",
+      "food": "Tamal",
+      "description": "un tamal abierto sobre su hoja de maíz, mostrando la masa, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1798989,
+      "sha256": "0c01f8719aa634a2ebfe379df9976ad51c69ce2ae9623eddc8087c7a43bf1966",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "183e96e4-63ce-4373-8c8f-e8080d221a29",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un tamal abierto sobre su hoja de maíz, mostrando la masa, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject. Important subject detail: use an opened dried CORN HUSK, pale straw beige, with fine parallel lengthwise fibres and tapering husk edges. NO green banana or plantain leaf. Tamal masa visible in the open corn husk on one white plate.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Foto repetida y revisada sobre hoja seca beige de maíz.",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": true,
+      "correction_reason": "Tamal sobre hoja seca de maíz, según la descripción.",
+      "previous_sha256": "0a88d6632984a99c9be5fe4def063e29d60c830640cea209b3d5a405adf90874",
+      "original_request_params": {
+        "model": "gpt_image_2_5",
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "quality": "max",
+        "resolution": "1k",
+        "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un tamal abierto sobre su hoja de maíz, mostrando la masa, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+        "medias": [
+          {
+            "role": "image",
+            "value": "94ebbcfa-678b-45d7-971d-e76d59cf61c4"
+          }
+        ]
+      },
+      "key": "la-tamal",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-tamal.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 250258,
+          "sha256": "e98ffdb4c96e7109e6f5a34feb5645889aafe9657266c874de45d0a13f8bc456"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-tamal.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 33946,
+          "sha256": "34922f611d74982b94f521f860cd7919b704f50f940607319d09f6c6621e9afa"
+        }
+      }
+    },
+    {
+      "index": 77,
+      "file": "la-pozole.png",
+      "food": "Pozole",
+      "description": "pozole rojo con granos de maíz pozolero, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1922021,
+      "sha256": "e3409db1393ecd4be2d8e254071ce1084cfae16eb3c3d84a7817c6668bfc12cb",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "71af4397-7ddf-4311-ba13-6e27963e68ce",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: pozole rojo con granos de maíz pozolero, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-pozole",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-pozole.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 316492,
+          "sha256": "2241da8c21ea0ce6d68f811c230265acd568b3d45f0b662e1c6b9032927a0821"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-pozole.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 44560,
+          "sha256": "f7f1dba1a68cfe28727ef6520ea27bda4d54fb90461d481a47b5cd6f720da646"
+        }
+      }
+    },
+    {
+      "index": 78,
+      "file": "la-papa-huancaina.png",
+      "food": "Papa a la huancaína",
+      "description": "papa a la huancaína: rodajas de papa cubiertas de salsa amarilla de queso, con huevo duro y aceituna, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1681290,
+      "sha256": "74a0fb9e327cd1f33268ee1c6902b68588baa6f22ca9118c8ac4b6f6010e547c",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "5549fefc-7220-4656-abd0-844ad778d422",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: papa a la huancaína: rodajas de papa cubiertas de salsa amarilla de queso, con huevo duro y aceituna, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-papa-huancaina",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-papa-huancaina.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 210280,
+          "sha256": "807c7459d677ef073c7e7217b760e96ef590812cdf58db11c49176928fd3713e"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-papa-huancaina.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 28560,
+          "sha256": "e2247630d8535403367df5410ada1a425200649160fcf4aa94f87303faf2f8d4"
+        }
+      }
+    },
+    {
+      "index": 79,
+      "file": "la-arroz-con-gandules.png",
+      "food": "Arroz con gandules (boricua)",
+      "description": "arroz con gandules puertorriqueño, amarillo, con guandules, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1830674,
+      "sha256": "b85ea2a794855fc06bc4357b5d53139b1cbb0605afca058af019734cd341c38d",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "8dcc0298-1526-4536-86b5-633ccecbf8e2",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: arroz con gandules puertorriqueño, amarillo, con guandules, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-arroz-con-gandules",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-arroz-con-gandules.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 288054,
+          "sha256": "2fe1916fe6b5a0894b78fcb805a364c3f177c5217870480a01a45e50431d621f"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-arroz-con-gandules.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 41814,
+          "sha256": "6106fb346573b6e6e71c07ae82eccd4c154e01a5c2b90321d6666da0197cce70"
+        }
+      }
+    },
+    {
+      "index": 80,
+      "file": "la-mofongo-camarones.png",
+      "food": "Mofongo relleno de camarones",
+      "description": "mofongo en forma de cúpula relleno y rodeado de camarones en salsa criolla, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1866698,
+      "sha256": "dd31461cae82b754bcb8c2d10f4b7e0ee5a615df87b83f1927f780c894df24dd",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "14b44155-1f66-4312-8d95-f2c87f5a106c",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: mofongo en forma de cúpula relleno y rodeado de camarones en salsa criolla, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "la-mofongo-camarones",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/la-mofongo-camarones.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 293630,
+          "sha256": "1f00ef54ff38a0a9cdb952575aa54a60b02226b3be09ffe92a7118d586ac496c"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/la-mofongo-camarones.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 39500,
+          "sha256": "f9499ba5379e0df6d115ea8bdaa8b2e70e8283e0dd2815aa87e435049cb45575"
+        }
+      }
+    }
+  ]
+}

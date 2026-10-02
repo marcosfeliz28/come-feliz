@@ -7,6 +7,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-arenque-guisado.webp'),
     large: require('../../assets/food-photos/webp/do-arenque-guisado.webp'),
   },
+  'do-arroz-con-leche': {
+    small: require('../../assets/food-photos/thumbs/do-arroz-con-leche.webp'),
+    large: require('../../assets/food-photos/webp/do-arroz-con-leche.webp'),
+  },
   'do-arroz-con-pollo': {
     small: require('../../assets/food-photos/thumbs/do-arroz-con-pollo.webp'),
     large: require('../../assets/food-photos/webp/do-arroz-con-pollo.webp'),
@@ -26,6 +30,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'do-berenjena-guisada': {
     small: require('../../assets/food-photos/thumbs/do-berenjena-guisada.webp'),
     large: require('../../assets/food-photos/webp/do-berenjena-guisada.webp'),
+  },
+  'do-bizcocho': {
+    small: require('../../assets/food-photos/thumbs/do-bizcocho.webp'),
+    large: require('../../assets/food-photos/webp/do-bizcocho.webp'),
   },
   'do-bollitos-yuca': {
     small: require('../../assets/food-photos/thumbs/do-bollitos-yuca.webp'),
@@ -55,6 +63,14 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-chicharron-pollo.webp'),
     large: require('../../assets/food-photos/webp/do-chicharron-pollo.webp'),
   },
+  'do-chimi': {
+    small: require('../../assets/food-photos/thumbs/do-chimi.webp'),
+    large: require('../../assets/food-photos/webp/do-chimi.webp'),
+  },
+  'do-chofan': {
+    small: require('../../assets/food-photos/thumbs/do-chofan.webp'),
+    large: require('../../assets/food-photos/webp/do-chofan.webp'),
+  },
   'do-chuleta-frita': {
     small: require('../../assets/food-photos/thumbs/do-chuleta-frita.webp'),
     large: require('../../assets/food-photos/webp/do-chuleta-frita.webp'),
@@ -63,6 +79,18 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-concon.webp'),
     large: require('../../assets/food-photos/webp/do-concon.webp'),
   },
+  'do-dulce-leche-cortada': {
+    small: require('../../assets/food-photos/thumbs/do-dulce-leche-cortada.webp'),
+    large: require('../../assets/food-photos/webp/do-dulce-leche-cortada.webp'),
+  },
+  'do-ensalada-coditos': {
+    small: require('../../assets/food-photos/thumbs/do-ensalada-coditos.webp'),
+    large: require('../../assets/food-photos/webp/do-ensalada-coditos.webp'),
+  },
+  'do-ensalada-rusa': {
+    small: require('../../assets/food-photos/thumbs/do-ensalada-rusa.webp'),
+    large: require('../../assets/food-photos/webp/do-ensalada-rusa.webp'),
+  },
   'do-espaguetis': {
     small: require('../../assets/food-photos/thumbs/do-espaguetis.webp'),
     large: require('../../assets/food-photos/webp/do-espaguetis.webp'),
@@ -70,6 +98,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'do-guineitos-hervidos': {
     small: require('../../assets/food-photos/thumbs/do-guineitos-hervidos.webp'),
     large: require('../../assets/food-photos/webp/do-guineitos-hervidos.webp'),
+  },
+  'do-habichuelas-con-dulce': {
+    small: require('../../assets/food-photos/thumbs/do-habichuelas-con-dulce.webp'),
+    large: require('../../assets/food-photos/webp/do-habichuelas-con-dulce.webp'),
   },
   'do-locrio-pollo': {
     small: require('../../assets/food-photos/thumbs/do-locrio-pollo.webp'),
@@ -87,9 +119,17 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-maduros-fritos.webp'),
     large: require('../../assets/food-photos/webp/do-maduros-fritos.webp'),
   },
+  'do-majarete': {
+    small: require('../../assets/food-photos/thumbs/do-majarete.webp'),
+    large: require('../../assets/food-photos/webp/do-majarete.webp'),
+  },
   'do-mofongo': {
     small: require('../../assets/food-photos/thumbs/do-mofongo.webp'),
     large: require('../../assets/food-photos/webp/do-mofongo.webp'),
+  },
+  'do-mondongo': {
+    small: require('../../assets/food-photos/thumbs/do-mondongo.webp'),
+    large: require('../../assets/food-photos/webp/do-mondongo.webp'),
   },
   'do-moro-guandules': {
     small: require('../../assets/food-photos/thumbs/do-moro-guandules.webp'),
@@ -159,8 +199,128 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-yautia-hervida.webp'),
     large: require('../../assets/food-photos/webp/do-yautia-hervida.webp'),
   },
+  'do-yuca-frita': {
+    small: require('../../assets/food-photos/thumbs/do-yuca-frita.webp'),
+    large: require('../../assets/food-photos/webp/do-yuca-frita.webp'),
+  },
   'do-yuca-hervida': {
     small: require('../../assets/food-photos/thumbs/do-yuca-hervida.webp'),
     large: require('../../assets/food-photos/webp/do-yuca-hervida.webp'),
+  },
+  'dr-agua-coco': {
+    small: require('../../assets/food-photos/thumbs/dr-agua-coco.webp'),
+    large: require('../../assets/food-photos/webp/dr-agua-coco.webp'),
+  },
+  'dr-batida-lechosa': {
+    small: require('../../assets/food-photos/thumbs/dr-batida-lechosa.webp'),
+    large: require('../../assets/food-photos/webp/dr-batida-lechosa.webp'),
+  },
+  'dr-cerveza': {
+    small: require('../../assets/food-photos/thumbs/dr-cerveza.webp'),
+    large: require('../../assets/food-photos/webp/dr-cerveza.webp'),
+  },
+  'dr-chocolate-caliente': {
+    small: require('../../assets/food-photos/thumbs/dr-chocolate-caliente.webp'),
+    large: require('../../assets/food-photos/webp/dr-chocolate-caliente.webp'),
+  },
+  'dr-jugo-naranja': {
+    small: require('../../assets/food-photos/thumbs/dr-jugo-naranja.webp'),
+    large: require('../../assets/food-photos/webp/dr-jugo-naranja.webp'),
+  },
+  'dr-limonada': {
+    small: require('../../assets/food-photos/thumbs/dr-limonada.webp'),
+    large: require('../../assets/food-photos/webp/dr-limonada.webp'),
+  },
+  'dr-mabi': {
+    small: require('../../assets/food-photos/thumbs/dr-mabi.webp'),
+    large: require('../../assets/food-photos/webp/dr-mabi.webp'),
+  },
+  'dr-malta': {
+    small: require('../../assets/food-photos/thumbs/dr-malta.webp'),
+    large: require('../../assets/food-photos/webp/dr-malta.webp'),
+  },
+  'dr-morir-sonando': {
+    small: require('../../assets/food-photos/thumbs/dr-morir-sonando.webp'),
+    large: require('../../assets/food-photos/webp/dr-morir-sonando.webp'),
+  },
+  'dr-refresco-cola': {
+    small: require('../../assets/food-photos/thumbs/dr-refresco-cola.webp'),
+    large: require('../../assets/food-photos/webp/dr-refresco-cola.webp'),
+  },
+  'dr-ron': {
+    small: require('../../assets/food-photos/thumbs/dr-ron.webp'),
+    large: require('../../assets/food-photos/webp/dr-ron.webp'),
+  },
+  'la-arepa': {
+    small: require('../../assets/food-photos/thumbs/la-arepa.webp'),
+    large: require('../../assets/food-photos/webp/la-arepa.webp'),
+  },
+  'la-arepa-queso': {
+    small: require('../../assets/food-photos/thumbs/la-arepa-queso.webp'),
+    large: require('../../assets/food-photos/webp/la-arepa-queso.webp'),
+  },
+  'la-arroz-con-gandules': {
+    small: require('../../assets/food-photos/thumbs/la-arroz-con-gandules.webp'),
+    large: require('../../assets/food-photos/webp/la-arroz-con-gandules.webp'),
+  },
+  'la-burrito': {
+    small: require('../../assets/food-photos/thumbs/la-burrito.webp'),
+    large: require('../../assets/food-photos/webp/la-burrito.webp'),
+  },
+  'la-ceviche': {
+    small: require('../../assets/food-photos/thumbs/la-ceviche.webp'),
+    large: require('../../assets/food-photos/webp/la-ceviche.webp'),
+  },
+  'la-empanada-carne': {
+    small: require('../../assets/food-photos/thumbs/la-empanada-carne.webp'),
+    large: require('../../assets/food-photos/webp/la-empanada-carne.webp'),
+  },
+  'la-frijoles-refritos': {
+    small: require('../../assets/food-photos/thumbs/la-frijoles-refritos.webp'),
+    large: require('../../assets/food-photos/webp/la-frijoles-refritos.webp'),
+  },
+  'la-gallo-pinto': {
+    small: require('../../assets/food-photos/thumbs/la-gallo-pinto.webp'),
+    large: require('../../assets/food-photos/webp/la-gallo-pinto.webp'),
+  },
+  'la-mofongo-camarones': {
+    small: require('../../assets/food-photos/thumbs/la-mofongo-camarones.webp'),
+    large: require('../../assets/food-photos/webp/la-mofongo-camarones.webp'),
+  },
+  'la-papa-huancaina': {
+    small: require('../../assets/food-photos/thumbs/la-papa-huancaina.webp'),
+    large: require('../../assets/food-photos/webp/la-papa-huancaina.webp'),
+  },
+  'la-pozole': {
+    small: require('../../assets/food-photos/thumbs/la-pozole.webp'),
+    large: require('../../assets/food-photos/webp/la-pozole.webp'),
+  },
+  'la-pupusa-queso': {
+    small: require('../../assets/food-photos/thumbs/la-pupusa-queso.webp'),
+    large: require('../../assets/food-photos/webp/la-pupusa-queso.webp'),
+  },
+  'la-quesadilla': {
+    small: require('../../assets/food-photos/thumbs/la-quesadilla.webp'),
+    large: require('../../assets/food-photos/webp/la-quesadilla.webp'),
+  },
+  'la-taco-pastor': {
+    small: require('../../assets/food-photos/thumbs/la-taco-pastor.webp'),
+    large: require('../../assets/food-photos/webp/la-taco-pastor.webp'),
+  },
+  'la-taco-pollo': {
+    small: require('../../assets/food-photos/thumbs/la-taco-pollo.webp'),
+    large: require('../../assets/food-photos/webp/la-taco-pollo.webp'),
+  },
+  'la-tamal': {
+    small: require('../../assets/food-photos/thumbs/la-tamal.webp'),
+    large: require('../../assets/food-photos/webp/la-tamal.webp'),
+  },
+  'la-tortilla-harina': {
+    small: require('../../assets/food-photos/thumbs/la-tortilla-harina.webp'),
+    large: require('../../assets/food-photos/webp/la-tortilla-harina.webp'),
+  },
+  'la-tortilla-maiz': {
+    small: require('../../assets/food-photos/thumbs/la-tortilla-maiz.webp'),
+    large: require('../../assets/food-photos/webp/la-tortilla-maiz.webp'),
   },
 };

@@ -24,6 +24,8 @@ const { DatabaseSync } = require('node:sqlite') as {
 declare const __dirname: string; // set by Node; the app's tsconfig has no Node types
 
 const root = path.join(__dirname, '..', '..', '..');
+/** No food with its own photo: to check the reviewed choice by kind, which the batches of own photos don't change. */
+const NONE: ReadonlySet<string> = new Set();
 const generic = new DatabaseSync(path.join(root, 'assets', 'data', 'generic-foods.db'), { readOnly: true });
 
 /** Width and height of a WebP file (lossy, lossless or extended). */
@@ -48,39 +50,39 @@ describe('food photos', () => {
   });
 
   it('shows a photo only for reviewed foods: a photo of its kind is not enough', () => {
-    expect(foodPhotoFor('local:fr-mango')).toEqual({ kind: 'fruit' });
-    expect(foodPhotoFor('local:do-habichuelas-rojas')).toEqual({ kind: 'beans' });
-    expect(foodPhotoFor('local:do-mangu')).toEqual({ kind: 'viveres' });
+    expect(foodPhotoFor('local:fr-mango', NONE)).toEqual({ kind: 'fruit' });
+    expect(foodPhotoFor('local:do-habichuelas-rojas', NONE)).toEqual({ kind: 'beans' });
+    expect(foodPhotoFor('local:do-mangu', NONE)).toEqual({ kind: 'viveres' });
     // Same kind of drawing, but the photo would show another food.
-    expect(foodPhotoFor('local:fr-manzana')).toBeNull(); // not the mango
-    expect(foodPhotoFor('local:b-pavo-pechuga')).toBeNull(); // not the stewed chicken
-    expect(foodPhotoFor('local:b-papa-hervida')).toBeNull(); // not the mangú
-    expect(foodPhotoFor('local:b-arroz-integral')).toBeNull();
-    expect(foodPhotoFor('local:b-clara-huevo')).toBeNull();
-    expect(foodPhotoFor('local:dr-jugo-naranja')).toBeNull();
-    expect(foodPhotoFor('custom:12')).toBeNull();
-    expect(foodPhotoFor(undefined)).toBeNull();
+    expect(foodPhotoFor('local:fr-manzana', NONE)).toBeNull(); // not the mango
+    expect(foodPhotoFor('local:b-pavo-pechuga', NONE)).toBeNull(); // not the stewed chicken
+    expect(foodPhotoFor('local:b-papa-hervida', NONE)).toBeNull(); // not the mangú
+    expect(foodPhotoFor('local:b-arroz-integral', NONE)).toBeNull();
+    expect(foodPhotoFor('local:b-clara-huevo', NONE)).toBeNull();
+    expect(foodPhotoFor('local:dr-jugo-naranja', NONE)).toBeNull();
+    expect(foodPhotoFor('custom:12', NONE)).toBeNull();
+    expect(foodPhotoFor(undefined, NONE)).toBeNull();
   });
 
   it('each egg shows its own photo, and an omelet or an egg of unknown preparation keeps its drawing', () => {
-    expect(foodPhotoFor('local:b-huevo-hervido')).toEqual({ kind: 'eggs' });
-    expect(foodPhotoFor('local:do-huevo-frito')).toEqual({ kind: 'friedEgg' });
-    expect(foodPhotoFor('gen:US173423')).toEqual({ kind: 'friedEgg' });
-    expect(foodPhotoFor('local:b-huevos-revueltos')).toEqual({ kind: 'scrambledEgg' });
-    expect(foodPhotoFor('gen:US172187')).toEqual({ kind: 'scrambledEgg' });
-    expect(foodPhotoFor('gen:US172185')).toBeNull(); // Omelet / tortilla de huevo
-    expect(foodPhotoFor('gen:US2707198')).toBeNull(); // Tortilla de huevo o huevos revueltos
-    expect(foodPhotoFor('gen:US2707154')).toBeNull(); // Huevo hervido o escalfado
+    expect(foodPhotoFor('local:b-huevo-hervido', NONE)).toEqual({ kind: 'eggs' });
+    expect(foodPhotoFor('local:do-huevo-frito', NONE)).toEqual({ kind: 'friedEgg' });
+    expect(foodPhotoFor('gen:US173423', NONE)).toEqual({ kind: 'friedEgg' });
+    expect(foodPhotoFor('local:b-huevos-revueltos', NONE)).toEqual({ kind: 'scrambledEgg' });
+    expect(foodPhotoFor('gen:US172187', NONE)).toEqual({ kind: 'scrambledEgg' });
+    expect(foodPhotoFor('gen:US172185', NONE)).toBeNull(); // Omelet / tortilla de huevo
+    expect(foodPhotoFor('gen:US2707198', NONE)).toBeNull(); // Tortilla de huevo o huevos revueltos
+    expect(foodPhotoFor('gen:US2707154', NONE)).toBeNull(); // Huevo hervido o escalfado
   });
 
   it('the oil photo is only for liquid oils, never butter, margarine or spray', () => {
-    expect(foodPhotoFor('local:b-aceite')).toEqual({ kind: 'oil' });
-    expect(foodPhotoFor('gen:US171411')).toEqual({ kind: 'oil' }); // soy
-    expect(foodPhotoFor('local:b-mantequilla')).toBeNull();
-    expect(foodPhotoFor('local:b-mantequilla-mani')).toBeNull();
-    expect(foodPhotoFor('gen:US172346')).toBeNull(); // margarine
-    expect(foodPhotoFor('gen:US173410')).toBeNull(); // butter
-    expect(foodPhotoFor('gen:US171430')).toBeNull(); // cooking spray
+    expect(foodPhotoFor('local:b-aceite', NONE)).toEqual({ kind: 'oil' });
+    expect(foodPhotoFor('gen:US171411', NONE)).toEqual({ kind: 'oil' }); // soy
+    expect(foodPhotoFor('local:b-mantequilla', NONE)).toBeNull();
+    expect(foodPhotoFor('local:b-mantequilla-mani', NONE)).toBeNull();
+    expect(foodPhotoFor('gen:US172346', NONE)).toBeNull(); // margarine
+    expect(foodPhotoFor('gen:US173410', NONE)).toBeNull(); // butter
+    expect(foodPhotoFor('gen:US171430', NONE)).toBeNull(); // cooking spray
   });
 
   it('a photo of another food of the group names the group', () => {
@@ -108,8 +110,8 @@ describe('food photos', () => {
     const riceAndChicken = [bandera[0], bandera[2]];
     expect(mealArtFor(riceAndChicken)).toBe('rice');
     expect(mealPhotoFor(riceAndChicken)).toEqual({ kind: 'rice' });
-    const apple = [{ name: 'Manzana', foodKey: 'local:fr-manzana', kcal: 80 }];
-    expect(mealPhotoFor(apple)).toBeNull();
+    const ownFood = [{ name: 'Mi receta', foodKey: 'custom:7', kcal: 80 }];
+    expect(mealPhotoFor(ownFood)).toBeNull();
     expect(mealPhotoFor([])).toBeNull();
   });
 
@@ -132,6 +134,9 @@ describe('food photos', () => {
     // Only built-in foods have their own photo; the rest keep the reviewed choice.
     expect(foodPhotoFor('gen:US2706710', own)).toEqual({ kind: 'chicken' });
     expect(foodPhotoFor('local:b-lentejas', own)).toEqual({ kind: 'beans', group: 'legumes' });
+    // With the photos in the app: each one shows its own (orange juice, never the passion fruit juice).
+    for (const id of FOODS_WITH_OWN_PHOTO) expect(foodPhotoFor(`local:${id}`)?.food).toBe(id);
+    expect(foodPhotoFor('local:dr-jugo-naranja')).toEqual({ food: 'dr-jugo-naranja', kind: undefined });
   });
 
   it('every food with its own photo is a built-in food with both files (scripts/import-food-photos.py)', () => {

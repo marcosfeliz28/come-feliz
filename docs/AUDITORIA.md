@@ -1300,3 +1300,176 @@ Fecha de integración y resultados: completar con evidencia real.
 
 Fecha de integración: 2 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`. Resultados:
 los de este apartado.
+
+## Fotos propias, Tandas 3 y 4 (2 de octubre de 2026)
+
+**Qué llegó.** Dos ZIP completos, recibidos juntos:
+
+- `Come_Feliz_Tanda_03_Para_Claude.zip` (6,0 MB): fotos 41 a 60 del pedido (ensaladas, dulces,
+  chofán, mondongo, yuca frita, chimi y 9 bebidas).
+- `Come_Feliz_Tanda_04_Para_Claude.zip` (6,1 MB): fotos 61 a 80 (2 bebidas y 18 platos
+  latinoamericanos).
+
+Cada uno trae 20 fotos en WebP de 1024 y 384 px, `manifest.json`, `PROCEDENCIA.json`,
+`integration/` e instrucciones (iguales a las de las tandas anteriores). Los PNG originales vienen
+aparte y no se recibieron. Cada ZIP traía también 2 archivos vacíos terminados en `.pending` (0 bytes):
+`dr-mabi` (384 px) y `do-arroz-con-leche` (1024 px) en la Tanda 3, y `la-arepa-queso` y
+`la-frijoles-refritos` (1024 px) en la Tanda 4. No son imágenes y no se usaron; esos 4 alimentos
+entraron con sus dos WebP normales. Origen según los manifiestos: Higgsfield, modelo GPT Image 2.5,
+calidad máxima, ajuste 1K (originales de 1024 × 1024), generadas una por una el 2 de octubre de 2026.
+Son imágenes sintéticas ilustrativas. Copias de los manifiestos:
+`docs/fotos-comida/tanda-03-manifest.json` y `tanda-04-manifest.json`.
+
+Según el manifiesto, una foto se repitió antes de la entrega para corregirla a ojo: `la-tamal` («Tamal
+sobre hoja seca de maíz, según la descripción.»; versión anterior 0a88d6632984a99c). Llegó solo la
+versión corregida.
+
+**Comprobado.**
+
+- Las 80 WebP coinciden con su manifiesto (SHA-256 y medidas).
+- Las 40 claves son alimentos de `src/data/foods-latam.ts` y son exactamente las de las tandas 3 y 4
+  del pedido.
+- Control de calidad de `scripts/import-food-photos.py`: las 40 pasan. Tanda 3: detalle 29,5 a 48,6 y
+  detalle fino 0,86 a 1,06. Tanda 4: detalle 28,8 a 40,7 y detalle fino 0,87 a 1,02 (mínimos 15 y 0,62).
+- Revisión a ojo: cada foto muestra su alimento y lo que pedía su descripción. Por ejemplo, la ensalada
+  rusa es rosada por la remolacha, la arepa con queso está abierta y rellena de queso blanco rallado, el
+  tamal está abierto sobre su hoja de maíz, el agua de coco está junto a medio coco y el ron está en un
+  vaso bajo sin botella ni marca.
+
+**Integrado.** Las WebP se copiaron byte a byte, sin volver a comprimirlas, a
+`assets/food-photos/webp/` y `thumbs/`. Se regeneraron `src/lib/foodPhotoIds.ts` y
+`src/components/foodPhotosByFood.ts` (ahora 80 alimentos con foto propia), y el origen quedó en
+`docs/fotos-comida/tandas.json`. Cada uno de estos 40 alimentos muestra ahora su propia foto en Hoy,
+búsqueda, ficha, Tu plato e ideas, con el mismo aviso de imagen ilustrativa; los nutrientes siguen
+saliendo solo del registro. El jugo de naranja, que antes tenía dibujo (la foto del jugo de chinola no
+lo representa), ahora muestra su propia foto.
+
+**Pruebas ajustadas.** `src/lib/__tests__/foodPhotoMatch.test.ts` comprobaba, con las fotos de la app,
+que el jugo de naranja no tenía foto; con su foto propia esa comprobación ya no aplica. Las pruebas de la
+elección revisada por tipo (qué alimentos pueden mostrar una de las 21 fotos, huevos, aceite) ahora se
+hacen sin fotos propias, para que las tandas siguientes no las cambien: 8 alimentos de esas pruebas
+están en el pedido (manzana, pechuga de pavo, papa hervida, arroz integral, clara de huevo, jugo de
+naranja, mantequilla y mantequilla de maní). La comida «sin foto» de la prueba de Tu plato es ahora una
+receta propia (`custom:7`) en vez de la manzana. Se añadió que, con las fotos de la app, cada alimento
+con foto propia muestra la suya. Las comprobaciones de antes siguen todas.
+
+**Tanda 3**
+
+| Clave | Alimento | Original | SHA-256 original (16) | 1024 px (16) | 384 px (16) |
+|---|---|---|---|---|---|
+| `do-ensalada-rusa` | Ensalada rusa | 1024 × 1024 | 680be8adb65aa736 | 7dda53ba0b962627 | 9421995fc9eb51d3 |
+| `do-ensalada-coditos` | Ensalada de coditos | 1024 × 1024 | ea6ba0b0170d4b34 | d162806a3b813a73 | b930e6485746e350 |
+| `do-habichuelas-con-dulce` | Habichuelas con dulce | 1024 × 1024 | ade63425b2ba0108 | ab369f821f21b8d1 | 14a4f497447f5e01 |
+| `do-arroz-con-leche` | Arroz con leche | 1024 × 1024 | d9d42e4c66e808ec | 6ad3f78fc9aec141 | c6ea02acdf63d9bb |
+| `do-majarete` | Majarete | 1024 × 1024 | 8a815d1ef7548029 | a2e9b372638e03d8 | 94a964ac09786eca |
+| `do-dulce-leche-cortada` | Dulce de leche cortada | 1024 × 1024 | 6eaf69b05fdd3d49 | c8c88b2cbbe4f5da | 38d65a03c5a8445e |
+| `do-bizcocho` | Bizcocho dominicano con suspiro | 1024 × 1024 | 7e156bfc136f9699 | 490b081265bba9e1 | 5e60e4da34fe6b51 |
+| `do-chofan` | Chofán (arroz frito) | 1024 × 1024 | 8fb161ad7403b3fb | ac585c371aa4099e | c792f76378f605d7 |
+| `do-mondongo` | Mondongo guisado | 1024 × 1024 | c58b1d3677e2b153 | 74b1308a03f5bc06 | 7137a6541c53e78f |
+| `do-yuca-frita` | Yuca frita | 1024 × 1024 | 2bae0be04996a4c4 | bf7c3cf6b5aa4136 | 595358c68dccafb4 |
+| `do-chimi` | Chimi (hamburguesa dominicana) | 1024 × 1024 | eee2dc071cf2ddd5 | 1e83e2e9f20a6fb3 | 5640a1553671eb5c |
+| `dr-chocolate-caliente` | Chocolate caliente con leche | 1024 × 1024 | 058280235a2e3541 | 10e733891a365dd9 | fa79d54bc73c8c06 |
+| `dr-morir-sonando` | Morir soñando | 1024 × 1024 | 486be5e5b3b40435 | ae73171960d6bf9b | 0317b30d6a0a8cf4 |
+| `dr-mabi` | Mabí | 1024 × 1024 | 217e4b100da0d7a9 | 8e39a340de56f885 | 748fe48032d42acb |
+| `dr-jugo-naranja` | Jugo de naranja natural | 1024 × 1024 | 6e9b059099b81053 | d0b987d5495c1de9 | b739ba7780e63408 |
+| `dr-cerveza` | Cerveza | 1024 × 1024 | 0c64079a221b8721 | e6041bc64bdd69de | be4009e220f4debd |
+| `dr-ron` | Ron | 1024 × 1024 | 71ba56e9d956692f | 60eb6ed8df171dde | bc76d9ca51a2489d |
+| `dr-refresco-cola` | Refresco de cola | 1024 × 1024 | 47f709cdbd226083 | 01813934236acf43 | 6a2201d4b8c916e8 |
+| `dr-malta` | Malta | 1024 × 1024 | ab3f4059d377191a | 9c602d21b1a2f68c | 3cd84e4ba3b8338d |
+| `dr-limonada` | Limonada (con azúcar) | 1024 × 1024 | fcdabb155a00bb49 | 7f52cfff63a88d9a | 3b849063b25993a6 |
+
+**Tanda 4**
+
+| Clave | Alimento | Original | SHA-256 original (16) | 1024 px (16) | 384 px (16) |
+|---|---|---|---|---|---|
+| `dr-batida-lechosa` | Batida de lechosa | 1024 × 1024 | 14740bcef47b67b8 | fb0cd843002b6519 | 51544cbf5cfd01cb |
+| `dr-agua-coco` | Agua de coco | 1024 × 1024 | 752b1f764378a8bf | cec5e382e3e6d555 | 2c5ffe4dad009814 |
+| `la-arepa` | Arepa (sin relleno) | 1024 × 1024 | 04affb805e563d81 | 9df8e12abdf9875b | cb06a95f869d687f |
+| `la-arepa-queso` | Arepa con queso | 1024 × 1024 | 607b894be1e92427 | f28eccae93446980 | c97fcd5710a2f333 |
+| `la-empanada-carne` | Empanada argentina de carne (horneada) | 1024 × 1024 | 7351c3f83a689a3f | 39e8f226232bd40b | a9492085e92683ef |
+| `la-taco-pastor` | Taco al pastor | 1024 × 1024 | 16450ecc78f0853e | d0fe3d66bf432ead | 91fe87aa5ed641a1 |
+| `la-taco-pollo` | Taco de pollo | 1024 × 1024 | 136ee53ef57cd5c5 | e45ce4fb72548684 | 2fb7eb9935547e05 |
+| `la-burrito` | Burrito de frijoles y carne | 1024 × 1024 | 57c10e9c6aa4ec4a | e876f05d3a9bbc16 | 119ffbfd34339bbf |
+| `la-quesadilla` | Quesadilla de queso | 1024 × 1024 | 28f1b39f9b4749d3 | 47951e955e014ad9 | 93e7edf748f13d89 |
+| `la-tortilla-maiz` | Tortilla de maíz | 1024 × 1024 | 33286f6f2be363b0 | 2c6773fd6ec314ad | 50570667a35f5566 |
+| `la-tortilla-harina` | Tortilla de harina | 1024 × 1024 | d8c35f62a885f20a | ee6e6eb7995294a9 | 3c1dc9d4d6f61ace |
+| `la-frijoles-refritos` | Frijoles refritos | 1024 × 1024 | 469e04fb795dd425 | a7d29e427d89f180 | 1f4d365d3aba589a |
+| `la-gallo-pinto` | Gallo pinto | 1024 × 1024 | a68e19ae69f6a2c3 | 25a76cbaaab799d3 | 4ec67a6b30051c15 |
+| `la-pupusa-queso` | Pupusa de queso | 1024 × 1024 | 81fbc6d55868fb97 | eed9b806f821a8d4 | 4e891acd4d1532d2 |
+| `la-ceviche` | Ceviche de pescado | 1024 × 1024 | be7ebf385cae76ec | 08ef4d39c4df6b0f | fdcf40a1bc17d822 |
+| `la-tamal` | Tamal | 1024 × 1024 | 0c01f8719aa634a2 | e98ffdb4c96e7109 | 34922f611d74982b |
+| `la-pozole` | Pozole | 1024 × 1024 | e3409db1393ecd4b | 2241da8c21ea0ce6 | f7f1dba1a68cfe28 |
+| `la-papa-huancaina` | Papa a la huancaína | 1024 × 1024 | 74a0fb9e327cd1f3 | 807c7459d677ef07 | e2247630d8535403 |
+| `la-arroz-con-gandules` | Arroz con gandules (boricua) | 1024 × 1024 | b85ea2a794855fc0 | 2fe1916fe6b5a089 | 6106fb346573b6e6 |
+| `la-mofongo-camarones` | Mofongo relleno de camarones | 1024 × 1024 | dd31461cae82b754 | 1f00ef54ff38a0a9 | f9499ba5379e0df6 |
+
+**Pruebas:**
+
+- `npx tsc --noEmit`, `npx eslint . --max-warnings=0` y `npx jest` (37 archivos, 359 pruebas): sin errores.
+- `npx expo export --platform web`: el paquete lleva 202 WebP.
+- Capturas de la versión web: búsqueda («jugo», «dulce», «taco», «arepa»; «taco» también en modo oscuro
+  a 320 px de ancho) y fichas de habichuelas con dulce, morir soñando, tamal y mofongo relleno de
+  camarones. Las listas piden solo archivos de 384 px y las fichas los de 1024 px. Los tacos de la base
+  general (USDA) siguen con su dibujo. Sin errores en la página.
+- No probado en teléfonos.
+
+**Anexo recibido con la Tanda 3** (`integration/ANEXO_AUDITORIA.txt`, copiado tal cual):
+
+```text
+TANDA 3 — 20 FOTOS ESPECÍFICAS
+Origen: Higgsfield GPT Image 2.5; 2026-10-02; calidad máxima, ajuste 1K.
+Recursos revisados; integración no realizada en esta entrega.
+do-ensalada-rusa.png — Ensalada rusa — 680be8adb65aa7363fcb3decc3e48b14298e7365924c5bdadec9362cc98f73dd
+do-ensalada-coditos.png — Ensalada de coditos — ea6ba0b0170d4b34015e55383e87cd66c9027fe1d9f4afd11163ae49f260ab75
+do-habichuelas-con-dulce.png — Habichuelas con dulce — ade63425b2ba01083db969877d1487907175f06d41bcadb2cf9cb6d44beee8ac
+do-arroz-con-leche.png — Arroz con leche — d9d42e4c66e808ec8f79f749dce06962061bc6ccec9c6f3c03b04cac44f681d0
+do-majarete.png — Majarete — 8a815d1ef7548029e31cbb2e828c9762392f86d3092c2c3676f533f93fd58d88
+do-dulce-leche-cortada.png — Dulce de leche cortada — 6eaf69b05fdd3d497ca8a77d69dc757a27feff5cbce83b4842a4f8e566625a17
+do-bizcocho.png — Bizcocho dominicano con suspiro — 7e156bfc136f96993a3ff47859bfde4a48886bfe9643c827587684383e1dc7da
+do-chofan.png — Chofán (arroz frito) — 8fb161ad7403b3fb27ed012bd655cdcece521f9e00cbce2875008047e74c4093
+do-mondongo.png — Mondongo guisado — c58b1d3677e2b153c3a5c5ecd24ef7393575e451d3abded836d658f433e2c642
+do-yuca-frita.png — Yuca frita — 2bae0be04996a4c45447aa76366458e1f4ad0c7dd8ec9889461ddb34ac0d8f44
+do-chimi.png — Chimi (hamburguesa dominicana) — eee2dc071cf2ddd578d24e4df6119703ddc85d1b05d2cd49fb67bef8f68b0943
+dr-chocolate-caliente.png — Chocolate caliente con leche — 058280235a2e3541484a60a29e12c9851c2d32712cdf20834a7362c90752cee1
+dr-morir-sonando.png — Morir soñando — 486be5e5b3b404359e4c77a661ef4d131f38d401f9b70a24f3cad65ccee0e8ca
+dr-mabi.png — Mabí — 217e4b100da0d7a943c04ede7421e1b9dfdbbcd78636410b9d0fa2aa020b79f6
+dr-jugo-naranja.png — Jugo de naranja natural — 6e9b059099b810531467d42c3662bb5c6f9a2f801153123ba42d52f5ab19cbfc
+dr-cerveza.png — Cerveza — 0c64079a221b8721660e2ab3bc547165a2aadb1c56c754c8d1d0a30fd008e5c2
+dr-ron.png — Ron — 71ba56e9d956692f63f919afb59af1ef724696f7314c1f5ac5a406d6cdcb71b7
+dr-refresco-cola.png — Refresco de cola — 47f709cdbd226083a48821de5a702b99b4fcd6bd2c0b37a147cc5afb1f040cb3
+dr-malta.png — Malta — ab3f4059d377191affe96a67236d6b2ff5770da6b3e92435a1a35e033608420b
+dr-limonada.png — Limonada (con azúcar) — fcdabb155a00bb49a7afd771f8fce4bb84a0615c9c3277daa0393253416ca0c8
+Fecha de integración y resultados: completar con evidencia real.
+```
+
+**Anexo recibido con la Tanda 4** (`integration/ANEXO_AUDITORIA.txt`, copiado tal cual):
+
+```text
+TANDA 4 — 20 FOTOS ESPECÍFICAS
+Origen: Higgsfield GPT Image 2.5; 2026-10-02; calidad máxima, ajuste 1K.
+Recursos revisados; integración no realizada en esta entrega.
+dr-batida-lechosa.png — Batida de lechosa — 14740bcef47b67b823ae94bd9f710ce808d53f1ab61f2270720f086a39697cff
+dr-agua-coco.png — Agua de coco — 752b1f764378a8bfa1983145f80211f178ec635b7447b8a56d640c72701ed48c
+la-arepa.png — Arepa (sin relleno) — 04affb805e563d81794a02d0170346bf9b21b726f38f5885a84022431bcb5420
+la-arepa-queso.png — Arepa con queso — 607b894be1e92427e104fe7450d1b43ce68cf4887bdec27ea745e378fa155a01
+la-empanada-carne.png — Empanada argentina de carne (horneada) — 7351c3f83a689a3f745a215ad5f177ffd98a9b8963a1cb0ba1729a2eebff1f33
+la-taco-pastor.png — Taco al pastor — 16450ecc78f0853eaf40149f0173792383f0db69a93d8a10022c14834c72f010
+la-taco-pollo.png — Taco de pollo — 136ee53ef57cd5c57746b00aab8a97509fa2de74eac58b113f4a8946e8d0be28
+la-burrito.png — Burrito de frijoles y carne — 57c10e9c6aa4ec4a16e50033c6087c6ecf8249804c1a9188446a44b23653d2d8
+la-quesadilla.png — Quesadilla de queso — 28f1b39f9b4749d3c5dce48630819c14f17c6941b708f86ba0b6e29ae2fca8cc
+la-tortilla-maiz.png — Tortilla de maíz — 33286f6f2be363b01145d6f6dc11478fc5635febe17efa3513e41f6ee0a39188
+la-tortilla-harina.png — Tortilla de harina — d8c35f62a885f20a326f8444d7fd62cb8ac27120fba9f60529aa258279ff31f5
+la-frijoles-refritos.png — Frijoles refritos — 469e04fb795dd425c58baa3c85c4f04a7b16ccd0ec99fe91360c3f96bbe07cc7
+la-gallo-pinto.png — Gallo pinto — a68e19ae69f6a2c3ee66af5e805beb135f6128acbb7282e6a8c20919ee62a263
+la-pupusa-queso.png — Pupusa de queso — 81fbc6d55868fb974ac83e3748a8d0c801c34143a1a84d26285f4d404ee75a16
+la-ceviche.png — Ceviche de pescado — be7ebf385cae76ec4b16bce39a281a335ff7ee725524b758a5b6a31343988074
+la-tamal.png — Tamal — 0c01f8719aa634a2ebfe379df9976ad51c69ce2ae9623eddc8087c7a43bf1966
+la-pozole.png — Pozole — e3409db1393ecd4be2d8e254071ce1084cfae16eb3c3d84a7817c6668bfc12cb
+la-papa-huancaina.png — Papa a la huancaína — 74a0fb9e327cd1f33268ee1c6902b68588baa6f22ca9118c8ac4b6f6010e547c
+la-arroz-con-gandules.png — Arroz con gandules (boricua) — b85ea2a794855fc06bc4357b5d53139b1cbb0605afca058af019734cd341c38d
+la-mofongo-camarones.png — Mofongo relleno de camarones — dd31461cae82b754bcb8c2d10f4b7e0ee5a615df87b83f1927f780c894df24dd
+Fecha de integración y resultados: completar con evidencia real.
+```
+
+Fecha de integración: 2 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`. Resultados:
+los de este apartado.
