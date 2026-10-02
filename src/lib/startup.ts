@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { useApp, useTier } from '../store/app';
@@ -51,19 +51,27 @@ export function useStartup(ready: boolean) {
     if (ready && !hasFeature(tier, 'noAds')) initAds();
   }, [ready, tier]);
 
-  // Reminder texts follow the app language.
+  // Reminders: their texts follow the app language, and they are planned again whenever the diary
+  // changes (a meal logged today drops today's reminder for it) or the app comes back to the front.
+  const dataVersion = useApp((st) => st.dataVersion);
+  const reminders = useApp((st) => st.reminders);
+  const [foregrounds, setForegrounds] = useState(0);
+  useForeground(() => setForegrounds((n) => n + 1));
   useEffect(() => {
     if (!ready) return;
-    const { reminders } = useApp.getState();
     const anyEnabled = reminders.breakfast.enabled || reminders.lunch.enabled || reminders.dinner.enabled || reminders.water.enabled;
     if (!anyEnabled) return;
-    applyReminders(reminders, {
-      breakfast: t('reminders.notif.breakfast'),
-      lunch: t('reminders.notif.lunch'),
-      dinner: t('reminders.notif.dinner'),
-      water: t('reminders.notif.water'),
-      body: t('reminders.notif.body'),
-      channel: t('reminders.title'),
-    }).catch((e) => console.warn('Reminders', e));
-  }, [ready, i18n.language, t]);
+    // A short pause so several quick changes (a copied meal, an undo) plan once.
+    const timer = setTimeout(() => {
+      applyReminders(reminders, {
+        breakfast: t('reminders.notif.breakfast'),
+        lunch: t('reminders.notif.lunch'),
+        dinner: t('reminders.notif.dinner'),
+        water: t('reminders.notif.water'),
+        body: t('reminders.notif.body'),
+        channel: t('reminders.title'),
+      }).catch((e) => console.warn('Reminders', e));
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, [ready, i18n.language, t, dataVersion, reminders, foregrounds]);
 }

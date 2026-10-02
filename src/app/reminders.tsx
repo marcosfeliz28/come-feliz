@@ -42,6 +42,7 @@ export default function RemindersScreen() {
 
   return (
     <Screen>
+      <Small>{t('reminders.smartHint')}</Small>
       {denied && <Small style={{ color: c.danger }}>{t('reminders.permissionDenied')}</Small>}
       <SectionTitle>{t('reminders.meals')}</SectionTitle>
       <Card style={{ paddingVertical: spacing.xs }}>

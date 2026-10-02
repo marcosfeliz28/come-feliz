@@ -1,11 +1,13 @@
 import * as Notifications from 'expo-notifications';
 import { Platform } from 'react-native';
 
-import type { ReminderSettings } from '../store/app';
+import { getEntriesInRange, getWaterRange } from '../db/repo';
+import { useApp, type ReminderSettings } from '../store/app';
+import { addDays, todayKey } from './dates';
+import { MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
 
 export type ReminderTexts = { breakfast: string; lunch: string; dinner: string; water: string; body: string; channel: string };
 
-const WATER_HOURS = [10, 12, 14, 16, 18, 20];
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
@@ -36,8 +38,9 @@ async function ensureChannel(name: string) {
 let queue: Promise<void> = Promise.resolve();
 
 /**
- * Cancels every scheduled reminder and schedules the enabled ones again. Calls are queued, so
- * quick successive changes can't interleave: the last settings always win.
+ * Cancels every scheduled reminder and schedules the enabled ones again for the next days, skipping
+ * what is already logged (src/lib/reminderPlan.ts). Calls are queued, so quick successive changes
+ * can't interleave: the last call always wins.
  */
 export function applyReminders(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
   const run = queue.then(() => reschedule(settings, texts));
@@ -52,19 +55,24 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
   if (!anyEnabled) return;
   await ensureChannel(texts.channel);
 
-  const daily = (title: string, hour: number, minute: number) =>
-    Notifications.scheduleNotificationAsync({
-      content: { title, body: texts.body },
-      trigger: { type: Notifications.SchedulableTriggerInputTypes.DAILY, hour, minute, channelId: 'reminders' },
-    });
+  // Smart reminders (improvement 27): skip the meals already logged and the water once the goal is met.
+  const now = new Date();
+  const today = todayKey(now);
+  const [entries, water] = await Promise.all([
+    getEntriesInRange(today, addDays(today, MEAL_DAYS)),
+    getWaterRange(today, addDays(today, WATER_DAYS)),
+  ]);
+  const loggedMeals: Record<string, string[]> = {};
+  for (const e of entries) (loggedMeals[e.date] ??= []).push(e.meal);
+  const waterMl = Object.fromEntries(water.map((w) => [w.date, w.ml]));
+  const plan = planReminders({ settings, now, loggedMeals, waterMl, waterGoalMl: useApp.getState().goals?.waterMl ?? 2000 });
 
-  const jobs: Promise<string>[] = [];
-  for (const meal of ['breakfast', 'lunch', 'dinner'] as const) {
-    const r = settings[meal];
-    if (r.enabled) jobs.push(daily(texts[meal], r.hour, r.minute));
-  }
-  if (settings.water.enabled) {
-    for (const hour of WATER_HOURS) jobs.push(daily(texts.water, hour, 0));
-  }
-  await Promise.all(jobs);
+  await Promise.all(
+    plan.map((r) =>
+      Notifications.scheduleNotificationAsync({
+        content: { title: texts[r.kind], body: texts.body },
+        trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: r.at, channelId: 'reminders' },
+      }),
+    ),
+  );
 }

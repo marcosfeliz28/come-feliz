@@ -145,6 +145,32 @@ export function nutrientsForGrams(per100g: Nutrients, grams: number): MacroTotal
   };
 }
 
+/** Fiber, sugars and sodium for `grams` of a food, each null when the food has no value for it. */
+export function microsForGrams(per100g: Nutrients, grams: number): { fiber: number | null; sugar: number | null; sodium: number | null } {
+  const f = grams / 100;
+  const scale = (v: number | undefined) => (v === undefined || !Number.isFinite(v) ? null : v * f);
+  return { fiber: scale(per100g.fiber), sugar: scale(per100g.sugar), sodium: scale(per100g.sodium) };
+}
+
+export type MicroTotal = { amount: number; withData: number };
+
+/**
+ * Totals of fiber, sugars and sodium over some entries, counting only those that have each value,
+ * and how many do (so the screen can say "in 3 of 5 foods" instead of passing a gap off as zero).
+ */
+export function sumMicros(entries: readonly { fiber?: number | null; sugar?: number | null; sodium?: number | null }[]): {
+  fiber: MicroTotal;
+  sugar: MicroTotal;
+  sodium: MicroTotal;
+  total: number;
+} {
+  const sum = (key: 'fiber' | 'sugar' | 'sodium'): MicroTotal => {
+    const known = entries.map((e) => e[key]).filter((v): v is number => typeof v === 'number' && Number.isFinite(v));
+    return { amount: known.reduce((s, v) => s + v, 0), withData: known.length };
+  };
+  return { fiber: sum('fiber'), sugar: sum('sugar'), sodium: sum('sodium'), total: entries.length };
+}
+
 export function sumTotals(items: MacroTotals[]): MacroTotals {
   return items.reduce(
     (acc, i) => ({

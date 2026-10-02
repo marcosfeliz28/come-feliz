@@ -256,6 +256,16 @@ const zShortTextOrNull = z
   .nullish()
   .transform((v) => v ?? null);
 const zDate = z.string().refine(isValidDateKey);
+/** Fiber, sugars (g) or sodium (mg) of an entry: absent in backups before schema version 6. */
+const zMicro = (max: number) =>
+  z
+    .number()
+    .finite()
+    .min(0)
+    .max(max)
+    .nullish()
+    .transform((v) => v ?? null);
+const MICROS = { fiber: zMicro(1000), sugar: zMicro(1000), sodium: zMicro(100000) };
 
 /** Row schema of each table restored from a backup. Their keys are the columns written to SQLite. */
 export const BACKUP_TABLE_SCHEMAS = {
@@ -274,6 +284,7 @@ export const BACKUP_TABLE_SCHEMAS = {
     protein: zNum,
     carbs: zNum,
     fat: zNum,
+    ...MICROS,
     created_at: zInt,
   }),
   custom_foods: z.object({
@@ -332,6 +343,7 @@ export const BACKUP_TABLE_SCHEMAS = {
     protein: zNum,
     carbs: zNum,
     fat: zNum,
+    ...MICROS,
   }),
   day_status: z.object({ date: zDate, complete: z.union([z.literal(0), z.literal(1)]), updated_at: zInt }),
   // Schema version 4 (phase 6). Progress photos don't travel in backups (their files stay on the phone).

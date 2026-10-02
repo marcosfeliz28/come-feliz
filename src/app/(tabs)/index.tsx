@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AdBanner } from '../../components/AdBanner';
 import { Confetti } from '../../components/Confetti';
 import { LockedCard } from '../../components/LockedCard';
+import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
 import { BrandBar, DayHeader, DaySummaryCard, LogActions, MealRow, WaterRow, WhatToEatCard, type QuickAction } from '../../components/today';
 import { Card, Screen, SectionTitle, SwitchRow } from '../../components/ui';
@@ -21,6 +22,7 @@ import {
   kvSet,
   latestWeight,
   listLoggedDays,
+  listPendingPhotoRows,
   setDayComplete,
   setWater,
   type WeightRow,
@@ -37,7 +39,7 @@ import { suggestedMeal } from '../../lib/meals';
 import { computeStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } from '../../lib/streak';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
-import { useApp, useTier } from '../../store/app';
+import { useAdvanced, useApp, useTier } from '../../store/app';
 import { font, spacing, useColors } from '../../theme';
 
 export default function TodayScreen() {
@@ -50,6 +52,8 @@ export default function TodayScreen() {
   const profile = useApp((s) => s.profile);
   const celebrations = useApp((s) => s.celebrations);
   const dataVersion = useApp((s) => s.dataVersion);
+  const advanced = useAdvanced();
+  const touchData = useApp((s) => s.touchData);
   const reducedMotion = useReducedMotion();
 
   const [date, setDate] = useState(todayKey());
@@ -60,6 +64,8 @@ export default function TodayScreen() {
   const [ringView, setRingView] = useState<'kcal' | 'macros'>('kcal');
   /** The user said this day's log is complete (phase 6; used by the weekly summary). */
   const [complete, setComplete] = useState(false);
+  /** Photos saved to log later (improvement 28), on any day. */
+  const [pendingPhotos, setPendingPhotos] = useState(0);
   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
   const [celebration, setCelebration] = useState<{ days: number; confetti: boolean } | null>(null);
 
@@ -69,13 +75,15 @@ export default function TodayScreen() {
 
   const reload = useCallback(async () => {
     const now = todayKey();
-    const [e, w, lw, loggedDays, done] = await Promise.all([
+    const [e, w, lw, loggedDays, done, pending] = await Promise.all([
       getEntriesForDate(date),
       getWater(date),
       latestWeight(),
       listLoggedDays(now),
       getDayComplete(date),
+      listPendingPhotoRows(),
     ]);
+    setPendingPhotos(pending.length);
     setEntries(e);
     setComplete(done === true);
     setWaterState(w);
@@ -139,8 +147,13 @@ export default function TodayScreen() {
   const openAdd = (meal: MealType) => router.push({ pathname: '/add', params: { meal, date } });
 
   const changeWater = async (ml: number) => {
+    const goalMl = goals?.waterMl ?? 2000;
+    const crossed = (water < goalMl) !== (ml < goalMl);
     setWaterState(ml);
     await setWater(date, ml);
+    // Reaching (or leaving) the water goal changes today's water reminders (src/lib/reminderPlan.ts).
+    // Only then: a reload on every glass could undo a quick second tap.
+    if (crossed) touchData();
   };
 
   const quick: QuickAction[] = [
@@ -182,7 +195,22 @@ export default function TodayScreen() {
               onEditGoal={() => router.push('/goals')}
             />
 
+            {advanced && entries.length > 0 && <MicrosCard entries={entries} title={t('micros.dayTitle')} />}
+
             <LogActions onLog={() => openAdd(suggestedMeal())} quick={quick} />
+
+            {pendingPhotos > 0 && (
+              <Pressable onPress={() => router.push('/pending-photos')} accessibilityRole="button">
+                <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+                  <Ionicons name="images-outline" size={26} color={c.primary} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('pending.todayCard', { count: pendingPhotos })}</Text>
+                    <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('pending.todayCardHint')}</Text>
+                  </View>
+                  <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
+                </Card>
+              </Pressable>
+            )}
 
             {/* Ideas only for today and while there are calories left: never to eat past the goal. */}
             {age === 0 && remaining > 0 && (

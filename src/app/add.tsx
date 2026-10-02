@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Pressable, ScrollView, Text, View, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, Text, View, type ListRenderItemInfo } from 'react-native';
 
 import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
@@ -36,7 +36,8 @@ export default function AddScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string }>();
+  // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
+  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; photo?: string }>();
   const meal = isMealType(params.meal) ? params.meal : 'snack';
   const date = params.date ?? todayKey();
   const recipeMode = params.mode === 'recipe';
@@ -163,6 +164,7 @@ export default function AddScreen() {
       : [
           { icon: 'mic' as IconName, label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal, date } }) },
           { icon: 'camera' as IconName, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) },
+          { icon: 'time-outline' as IconName, label: t('pending.later'), onPress: () => router.push({ pathname: '/pending-photos', params: { meal, date } }) },
         ]),
     ...(recipeMode
       ? []
@@ -194,6 +196,17 @@ export default function AddScreen() {
           eyebrow={recipeMode ? undefined : t('diary.logFood')}
           title={recipeMode ? t('add.titleRecipe') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
         />
+        {params.photo ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            <Image
+              source={{ uri: params.photo }}
+              style={{ width: 88, height: 66, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
+              resizeMode="cover"
+              accessibilityLabel={t('pending.yourPhoto')}
+            />
+            <Small style={{ flex: 1 }}>{t('pending.logHint')}</Small>
+          </View>
+        ) : null}
         <Field
           value={query}
           onChangeText={(q) => {

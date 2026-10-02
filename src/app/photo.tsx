@@ -58,7 +58,8 @@ export default function PhotoScreen() {
   const credits = useApp((s) => s.credits);
   const setCredits = useApp((s) => s.setCredits);
   const touchData = useApp((s) => s.touchData);
-  const params = useLocalSearchParams<{ meal?: string; date?: string }>();
+  // `uri`: a photo saved earlier to log later (improvement 28), analyzed only if the user asks.
+  const params = useLocalSearchParams<{ meal?: string; date?: string; uri?: string }>();
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [saving, setSaving] = useState(false);
@@ -178,7 +179,27 @@ export default function PhotoScreen() {
       result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.8 });
     }
     if (result.canceled || !result.assets?.[0]) return;
-    const asset = result.assets[0];
+    await analyze(result.assets[0]);
+  };
+
+  /** A photo saved to log later: same consent, compression and credits as a new one. */
+  const analyzeSaved = async (uri: string) => {
+    if (!(await ensureConsent())) return;
+    const size = await new Promise<{ width: number; height: number } | null>((resolve) =>
+      Image.getSize(
+        uri,
+        (width, height) => resolve({ width, height }),
+        () => resolve(null),
+      ),
+    );
+    if (!size) {
+      setPhase({ kind: 'error', uri, message: t('photo.errors.generic') });
+      return;
+    }
+    await analyze({ uri, ...size });
+  };
+
+  const analyze = async (asset: { uri: string; width: number; height: number }) => {
     setPhase({ kind: 'analyzing', uri: asset.uri, step: 'preparing' });
     let base64: string;
     try {
@@ -259,7 +280,17 @@ export default function PhotoScreen() {
       {credits && <Small style={{ textAlign: 'center' }}>{t('credits.remaining', { count: credits.remaining })}</Small>}
       {outOfCredits && <PhotoPackCard emphasis />}
 
-      {phase.kind === 'idle' && (
+      {phase.kind === 'idle' && params.uri ? (
+        <View style={{ gap: spacing.md }}>
+          <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
+            <Image source={{ uri: params.uri }} style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }} resizeMode="cover" />
+          </View>
+          <Button title={t('photo.analyzeSaved')} icon="sparkles-outline" onPress={() => analyzeSaved(params.uri!)} disabled={outOfCredits} />
+          <Small>{t('photo.analyzeSavedHint')}</Small>
+        </View>
+      ) : null}
+
+      {phase.kind === 'idle' && !params.uri && (
         <Card style={{ alignItems: 'center', gap: spacing.lg }}>
           <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.lg }}>
             <Ionicons name="camera" size={40} color={c.primary} />

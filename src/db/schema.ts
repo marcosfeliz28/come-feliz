@@ -136,6 +136,24 @@ export const MIGRATIONS: string[] = [
   );
   CREATE INDEX IF NOT EXISTS idx_custom_portions_food ON custom_portions(food_key);
   `,
+  // 6 (new design): fiber, sugars and sodium of what was eaten, when the food has them (improvement
+  // 31), and photos taken to log later (improvement 28; like progress photos, they stay on the phone
+  // and are not in backups).
+  `
+  ALTER TABLE entries ADD COLUMN fiber REAL;
+  ALTER TABLE entries ADD COLUMN sugar REAL;
+  ALTER TABLE entries ADD COLUMN sodium REAL;
+  ALTER TABLE saved_meal_items ADD COLUMN fiber REAL;
+  ALTER TABLE saved_meal_items ADD COLUMN sugar REAL;
+  ALTER TABLE saved_meal_items ADD COLUMN sodium REAL;
+  CREATE TABLE IF NOT EXISTS pending_photos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,
+    meal TEXT NOT NULL,
+    file TEXT NOT NULL,
+    created_at INTEGER NOT NULL
+  );
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

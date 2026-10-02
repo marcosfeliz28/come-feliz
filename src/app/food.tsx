@@ -26,7 +26,7 @@ import { parseReference } from '../lib/dataSources';
 import { entryToItem, resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
-import { nutrientsForGrams } from '../lib/nutrition';
+import { microsForGrams, nutrientsForGrams } from '../lib/nutrition';
 import { MEAL_TYPES, type FoodItem, type LogEntry, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
 import { CUSTOM_PORTION_LIMITS } from '../lib/validate';
@@ -140,6 +140,7 @@ export default function FoodScreen() {
     protein: totals.protein,
     carbs: totals.carbs,
     fat: totals.fat,
+    ...microsForGrams(food.per100g, grams),
   });
 
   const save = async () => {

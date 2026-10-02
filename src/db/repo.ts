@@ -61,6 +61,9 @@ type EntryRow = {
   protein: number;
   carbs: number;
   fat: number;
+  fiber?: number | null;
+  sugar?: number | null;
+  sodium?: number | null;
   created_at: number;
 };
 
@@ -78,6 +81,9 @@ const toEntry = (r: EntryRow): LogEntry => ({
   protein: r.protein,
   carbs: r.carbs,
   fat: r.fat,
+  fiber: r.fiber ?? null,
+  sugar: r.sugar ?? null,
+  sodium: r.sodium ?? null,
   createdAt: r.created_at,
 });
 
@@ -85,8 +91,8 @@ export type NewEntry = Omit<LogEntry, 'id' | 'createdAt'>;
 
 async function insertEntry(db: SQLiteDatabase, entry: NewEntry): Promise<number> {
   const res = await db.runAsync(
-    `INSERT INTO entries (date, meal, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, created_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT INTO entries (date, meal, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, fiber, sugar, sodium, created_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     entry.date,
     entry.meal,
     entry.foodKey,
@@ -99,6 +105,9 @@ async function insertEntry(db: SQLiteDatabase, entry: NewEntry): Promise<number>
     entry.protein,
     entry.carbs,
     entry.fat,
+    entry.fiber ?? null,
+    entry.sugar ?? null,
+    entry.sodium ?? null,
     Date.now(),
   );
   return res.lastInsertRowId;
@@ -138,6 +147,9 @@ export const entryCopy = (e: Omit<LogEntry, 'id' | 'createdAt' | 'date' | 'meal'
   protein: e.protein,
   carbs: e.carbs,
   fat: e.fat,
+  fiber: e.fiber ?? null,
+  sugar: e.sugar ?? null,
+  sodium: e.sodium ?? null,
 });
 
 /** A meal on one day: its entries, for copying (improvement 13). */
@@ -178,7 +190,7 @@ export function updateEntry(id: number, entry: NewEntry): Promise<void> {
   return write(async (db) => {
     await db.runAsync(
       `UPDATE entries SET date = ?, meal = ?, food_key = ?, name = ?, brand = ?, grams = ?, serving_label = ?,
-     quantity = ?, kcal = ?, protein = ?, carbs = ?, fat = ? WHERE id = ?`,
+     quantity = ?, kcal = ?, protein = ?, carbs = ?, fat = ?, fiber = ?, sugar = ?, sodium = ? WHERE id = ?`,
       entry.date,
       entry.meal,
       entry.foodKey,
@@ -191,6 +203,9 @@ export function updateEntry(id: number, entry: NewEntry): Promise<void> {
       entry.protein,
       entry.carbs,
       entry.fat,
+      entry.fiber ?? null,
+      entry.sugar ?? null,
+      entry.sodium ?? null,
       id,
     );
   });
@@ -595,6 +610,9 @@ type SavedMealItemRow = {
   protein: number;
   carbs: number;
   fat: number;
+  fiber?: number | null;
+  sugar?: number | null;
+  sodium?: number | null;
 };
 
 const toSavedItem = (r: SavedMealItemRow): SavedMealItem => ({
@@ -608,6 +626,9 @@ const toSavedItem = (r: SavedMealItemRow): SavedMealItem => ({
   protein: r.protein,
   carbs: r.carbs,
   fat: r.fat,
+  fiber: r.fiber ?? null,
+  sugar: r.sugar ?? null,
+  sodium: r.sodium ?? null,
 });
 
 /** Saved meals, most recently created first, with their foods. */
@@ -629,8 +650,8 @@ export async function saveMeal(name: string, items: SavedMealItem[]): Promise<nu
     id = res.lastInsertRowId;
     for (const i of items) {
       await tx.runAsync(
-        `INSERT INTO saved_meal_items (saved_meal_id, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        `INSERT INTO saved_meal_items (saved_meal_id, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, fiber, sugar, sodium)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         id,
         i.foodKey,
         i.name,
@@ -642,6 +663,9 @@ export async function saveMeal(name: string, items: SavedMealItem[]): Promise<nu
         i.protein,
         i.carbs,
         i.fat,
+        i.fiber ?? null,
+        i.sugar ?? null,
+        i.sodium ?? null,
       );
     }
   });
@@ -751,6 +775,29 @@ export async function listProgressPhotoRows(): Promise<ProgressPhotoRow[]> {
 export function deleteProgressPhotoRow(id: number): Promise<void> {
   return write(async (db) => {
     await db.runAsync('DELETE FROM progress_photos WHERE id = ?', id);
+  });
+}
+
+/* ---------- photos to log later (improvement 28) ---------- */
+
+export type PendingPhotoRow = { id: number; date: string; meal: MealType; file: string };
+
+export function insertPendingPhoto(date: string, meal: MealType, file: string): Promise<number> {
+  return write(async (db) => {
+    const res = await db.runAsync('INSERT INTO pending_photos (date, meal, file, created_at) VALUES (?, ?, ?, ?)', date, meal, file, Date.now());
+    return res.lastInsertRowId;
+  });
+}
+
+/** Photos waiting to be logged, oldest first. */
+export async function listPendingPhotoRows(): Promise<PendingPhotoRow[]> {
+  const db = await getDb();
+  return db.getAllAsync<PendingPhotoRow>('SELECT id, date, meal, file FROM pending_photos ORDER BY created_at, id');
+}
+
+export function deletePendingPhotoRow(id: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM pending_photos WHERE id = ?', id);
   });
 }
 

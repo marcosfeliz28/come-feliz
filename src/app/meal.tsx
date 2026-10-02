@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MacroSplit } from '../components/charts';
+import { MicrosCard } from '../components/MicrosCard';
 import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { getEntriesForDate } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -13,7 +14,7 @@ import { formatDateLong, formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { macroEnergyShare, sumTotals } from '../lib/nutrition';
 import type { LogEntry } from '../lib/types';
-import { useApp } from '../store/app';
+import { useAdvanced, useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
 /**
@@ -33,6 +34,7 @@ export default function MealScreen() {
   const meal = isMealType(params.meal) ? params.meal : 'lunch';
   const goals = useApp((s) => s.goals);
   const dataVersion = useApp((s) => s.dataVersion);
+  const advanced = useAdvanced();
   const [entries, setEntries] = useState<LogEntry[] | null>(null);
 
   // Read again on focus (after editing a food) and when a copy or an undo changes the diary.
@@ -116,6 +118,8 @@ export default function MealScreen() {
               </View>
             )}
           </View>
+
+          {advanced && <MicrosCard entries={entries} title={t('micros.mealTitle')} />}
 
           {/* The foods, each one editable. */}
           <Card style={{ paddingVertical: spacing.xs }}>

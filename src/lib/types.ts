@@ -93,6 +93,14 @@ export type LogEntry = {
   protein: number;
   carbs: number;
   fat: number;
+  /**
+   * Fiber and sugars (g) and sodium (mg) of what was eaten, when the food has them (schema
+   * version 6, improvement 31). Null or absent: the food has no value for it (older entries, AI
+   * estimates, custom foods).
+   */
+  fiber?: number | null;
+  sugar?: number | null;
+  sodium?: number | null;
   createdAt: number;
 };
 

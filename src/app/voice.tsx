@@ -14,7 +14,7 @@ import { customFoodToItem, recipeToItem, rememberFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType, suggestedMeal } from '../lib/meals';
-import { nutrientsForGrams } from '../lib/nutrition';
+import { microsForGrams, nutrientsForGrams } from '../lib/nutrition';
 import { searchItems, searchLocalFoods } from '../lib/search';
 import { MEAL_TYPES, type FoodItem, type MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
@@ -160,6 +160,7 @@ export default function VoiceScreen() {
             servingLabel: `${formatNumber(grams, locale)} g`,
             quantity: 1,
             ...nutrientsForGrams(r.food!.per100g, grams),
+            ...microsForGrams(r.food!.per100g, grams),
           };
         }),
       );
