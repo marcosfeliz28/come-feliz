@@ -126,10 +126,10 @@ export default function ShareScreen() {
             </View>
 
             <View style={{ gap: 18 * s, maxWidth: '86%' }}>
-              <Text style={{ color: CARD_TEXT, fontSize: 34 * s, fontWeight: '800', lineHeight: 40 * s, letterSpacing: -0.5 * s }}>{t(content.headlineKey)}</Text>
+              <Text style={{ color: CARD_TEXT, fontSize: 34 * s, fontWeight: '700', lineHeight: 40 * s, letterSpacing: -0.3 * s }}>{t(content.headlineKey)}</Text>
               {content.numbers && (
                 <View style={{ gap: 4 * s }}>
-                  <Text style={{ color: CARD_TEXT, fontSize: 28 * s, fontWeight: '800' }}>
+                  <Text style={{ color: CARD_TEXT, fontSize: 28 * s, fontWeight: '700' }}>
                     {f(content.numbers.kcal)} {t('common.kcal')}
                   </Text>
                   <Text style={{ color: CARD_MUTED, fontSize: 14 * s, fontWeight: '600' }}>

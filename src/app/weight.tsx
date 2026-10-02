@@ -365,7 +365,7 @@ function Stat({ label, value, color }: { label: string; value: string; color?: s
   const c = useColors();
   return (
     <View style={{ alignItems: 'center', gap: 2 }}>
-      <Text style={{ color: color ?? c.text, fontSize: font.large, fontWeight: '800' }}>{value}</Text>
+      <Text style={{ color: color ?? c.text, fontSize: font.large, fontWeight: '700' }}>{value}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
     </View>
   );

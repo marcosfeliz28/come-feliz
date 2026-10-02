@@ -39,7 +39,7 @@ export default function CoachScreen() {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
         <Avatar initials={BRAND.coachInitials} size={72} onDark />
         <View style={{ flex: 1, gap: spacing.xs }}>
-          <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '800' }}>{BRAND.coachName}</Text>
+          <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '700' }}>{BRAND.coachName}</Text>
           <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{t('coach.role')}</Text>
           <View style={{ marginTop: spacing.xs, paddingLeft: spacing.md, borderLeftWidth: 2, borderLeftColor: c.onInverseMuted }}>
             <Text style={{ color: c.onInverse, fontSize: font.body }}>{t('coach.tagline')}</Text>
@@ -85,7 +85,7 @@ export default function CoachScreen() {
             {(t('coach.howSteps', { returnObjects: true, coach: BRAND.coachName }) as string[]).map((step, i) => (
               <View key={step} style={{ flexDirection: 'row', gap: spacing.md }}>
                 <View style={{ width: 28, height: 28, borderRadius: 14, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
-                  <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '800' }}>{i + 1}</Text>
+                  <Text style={{ color: c.brand, fontSize: font.small, fontWeight: '700' }}>{i + 1}</Text>
                 </View>
                 <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{step}</Text>
               </View>

@@ -35,7 +35,7 @@ export function CoachMessageCard({ message, onClose }: { message: LiveMessage; o
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <Avatar initials={BRAND.coachInitials} size={44} />
           <View style={{ flex: 1 }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{BRAND.coachName}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{BRAND.coachName}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{date}</Text>
           </View>
         </View>
@@ -69,7 +69,7 @@ export function CoachTipCard({ text }: { text: string }) {
         <Ionicons name="bulb-outline" size={22} color={c.primary} />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '800', letterSpacing: 0.6, textTransform: 'uppercase' }}>{t('coachMsg.tipTitle')}</Text>
+        <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700', letterSpacing: 0.6, textTransform: 'uppercase' }}>{t('coachMsg.tipTitle')}</Text>
         <Text style={{ color: c.text, fontSize: font.body }}>{text}</Text>
       </View>
     </View>

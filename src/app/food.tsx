@@ -242,7 +242,7 @@ export default function FoodScreen() {
                 {entry ? t('food.eyebrowEdit') : t('food.eyebrowReview')}
               </Text>
             )}
-            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '800', letterSpacing: -0.6 }}>
+            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', letterSpacing: -0.3 }}>
               {food.name}
             </Text>
             {food.brand ? <Body muted>{food.brand}</Body> : null}
@@ -392,7 +392,7 @@ export default function FoodScreen() {
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('food.nutrition')}</Text>
           <Small>{t('food.forAmount', { grams: formatNumber(grams, locale) })}</Small>
         </View>
-        <Text style={{ color: c.primary, fontSize: font.hero, fontWeight: '800' }}>
+        <Text style={{ color: c.primary, fontSize: font.hero, fontWeight: '700' }}>
           {formatNumber(totals.kcal, locale)} <Text style={{ fontSize: font.body, color: c.textMuted }}>{t('common.kcal')}</Text>
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md }}>

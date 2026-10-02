@@ -80,7 +80,7 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 
 export function Title({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '800', letterSpacing: -0.4 }, style]}>{children}</Text>;
+  return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '700', letterSpacing: -0.2 }, style]}>{children}</Text>;
 }
 
 export function Body({
@@ -124,7 +124,7 @@ export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: stri
         <Text style={{ color: c.textMuted, fontSize: font.small - 1, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
       ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '800', letterSpacing: -0.8, flexShrink: 1 }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', letterSpacing: -0.4, flexShrink: 1 }}>
           {title}
         </Text>
         {right}
@@ -138,7 +138,7 @@ export function SectionTitle({ children, right }: { children: ReactNode; right?:
   const c = useColors();
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md, rowGap: 2 }}>
-      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800', flexShrink: 1 }}>
+      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', flexShrink: 1 }}>
         {children}
       </Text>
       {right}
@@ -572,7 +572,7 @@ export function EmptyState({
         <Ionicons name={icon} size={30} color={c.brand} />
       </View>
       {title ? (
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800', textAlign: 'center' }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', textAlign: 'center' }}>
           {title}
         </Text>
       ) : null}
@@ -667,7 +667,7 @@ export function Avatar({ initials, size = 48, onDark = false }: { initials: stri
         justifyContent: 'center',
       }}
     >
-      <Text style={{ color: c.background, fontSize: Math.round(size * 0.38), fontWeight: '800', letterSpacing: 0.5 }}>{initials}</Text>
+      <Text style={{ color: c.background, fontSize: Math.round(size * 0.38), fontWeight: '700', letterSpacing: 0.5 }}>{initials}</Text>
     </View>
   );
 }

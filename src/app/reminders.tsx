@@ -299,7 +299,7 @@ function AccessCard({
           <Ionicons name={blocked ? 'notifications-off-outline' : 'notifications-outline'} size={24} color={c.primary} />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
             {t(blocked ? 'reminders.access.blockedTitle' : 'reminders.access.offTitle')}
           </Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }}>{t(blocked ? 'reminders.access.blockedText' : 'reminders.access.offText')}</Text>
@@ -395,7 +395,7 @@ function TimeStepper({
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
       <Text style={{ flex: 1, color: c.text, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
       <IconButton icon="remove-circle-outline" label={earlierLabel} onPress={onEarlier} />
-      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.large, fontWeight: '800', minWidth: 64, textAlign: 'center' }}>
+      <Text accessibilityLiveRegion="polite" style={{ color: c.text, fontSize: font.large, fontWeight: '700', minWidth: 64, textAlign: 'center' }}>
         {value}
       </Text>
       <IconButton icon="add-circle-outline" label={laterLabel} onPress={onLater} />

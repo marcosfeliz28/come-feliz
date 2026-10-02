@@ -60,7 +60,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
         )}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-        <Text style={{ color: c.text, fontWeight: '800', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
+        <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
           {formatNumber(kcal, locale)} <Text style={{ color: c.textMuted, fontWeight: '400', fontSize: font.small }}>{t('common.kcal')}</Text>
         </Text>
         <Ionicons name="chevron-forward" size={18} color={c.textMuted} />

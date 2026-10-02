@@ -141,7 +141,7 @@ export default function MeasurementsScreen() {
             {series.length === 0 ? (
               <Small>{t('measurements.noneOfKind')}</Small>
             ) : series.length === 1 ? (
-              <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{show(series[0].cm)}</Text>
+              <Text style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>{show(series[0].cm)}</Text>
             ) : (
               <LineChart
                 points={series.map((r) => ({ x: fromDateKey(r.date).getTime(), value: toShown(r.cm), label: formatDateShort(r.date, locale) }))}

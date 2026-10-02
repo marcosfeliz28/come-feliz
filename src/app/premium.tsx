@@ -129,10 +129,10 @@ export default function PremiumScreen() {
               <View style={{ width: 48, height: 48, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
                 <Ionicons name={icons[plan]} size={24} color={c.brand} />
               </View>
-              <Text accessibilityRole="header" style={{ flex: 1, color: c.text, fontSize: font.title, fontWeight: '800' }}>
+              <Text accessibilityRole="header" style={{ flex: 1, color: c.text, fontSize: font.title, fontWeight: '700' }}>
                 {t(`tiers.${plan}`)}
               </Text>
-              {product && !st && <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{product.priceString}</Text>}
+              {product && !st && <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{product.priceString}</Text>}
             </View>
             {st && <StatusPill tone={st.tone} icon={st.tone === 'sage' ? 'checkmark-circle-outline' : undefined} label={st.label} />}
             <View style={{ gap: spacing.sm }}>

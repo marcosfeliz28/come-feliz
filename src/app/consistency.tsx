@@ -94,7 +94,7 @@ export default function ConsistencyScreen() {
         <Ionicons name="flame" size={28} color={c.onInverse} />
         {streak.days > 0 ? (
           <>
-            <Text style={{ color: c.onInverse, fontSize: font.hero + 20, fontWeight: '800', letterSpacing: -2, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
+            <Text style={{ color: c.onInverse, fontSize: font.hero + 20, fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
             <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '700' }}>{t('consistency.streakLabel', { count: streak.days })}</Text>
             <Text style={{ color: c.onInverseMuted, fontSize: font.small + 1 }}>
               {streak.loggedToday ? t('consistency.best', { count: Math.max(best, streak.days) }) : t('consistency.keepGoing')}
@@ -208,7 +208,7 @@ function Habit({ icon, title, hint, value, last }: { icon: IconName; title: stri
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
         {hint ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{hint}</Text> : null}
       </View>
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{value}</Text>
+      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{value}</Text>
     </View>
   );
 }
@@ -251,7 +251,7 @@ function BadgeCard({ badge }: { badge: Badge }) {
       >
         <Ionicons name={BADGE_ICONS[badge.id]} size={22} color={badge.earned ? c.primary : c.textMuted} />
       </View>
-      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{title}</Text>
+      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{rule}</Text>
       <Text style={{ color: badge.earned ? c.success : c.textMuted, fontSize: font.small, fontWeight: badge.earned ? '700' : '400' }}>{state}</Text>
       {!badge.earned && (

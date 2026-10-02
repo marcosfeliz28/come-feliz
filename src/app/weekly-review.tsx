@@ -141,7 +141,7 @@ export default function WeeklyReviewScreen() {
         <SectionTitle>{t('review.expenditure')}</SectionTitle>
         {e.ok ? (
           <>
-            <Text style={{ color: c.text, fontSize: font.hero, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+            <Text style={{ color: c.text, fontSize: font.hero, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
               {n(e.kcal)}
               <Text style={{ color: c.textMuted, fontSize: font.body, fontWeight: '400' }}>{` ${t('review.kcalDay')}`}</Text>
             </Text>
@@ -199,7 +199,7 @@ export default function WeeklyReviewScreen() {
             <>
               <View accessible accessibilityLabel={t('review.proposalA11y', { from: n(goals.kcal), to: n(proposal.goals.kcal) })} style={{ gap: 2 }}>
                 <Small>{t('review.current', { kcal: n(goals.kcal) })}</Small>
-                <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>
+                <Text style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>
                   {t('review.proposed', { kcal: n(proposal.goals.kcal), delta: `${proposal.delta > 0 ? '+' : ''}${n(proposal.delta)}` })}
                 </Text>
                 <Small>

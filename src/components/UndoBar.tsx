@@ -60,7 +60,7 @@ export function UndoBar() {
     >
       <Text style={{ flex: 1, color: c.background, fontSize: font.body }}>{undo.message}</Text>
       <Pressable onPress={run} accessibilityRole="button" hitSlop={8} disabled={busy}>
-        <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '800' }}>{t('common.undo')}</Text>
+        <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('common.undo')}</Text>
       </Pressable>
     </View>
   );

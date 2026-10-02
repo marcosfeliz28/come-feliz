@@ -55,7 +55,7 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <Ionicons name="images" size={28} color={c.primary} />
         <View style={{ flex: 1 }}>
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{t('credits.packTitle')}</Text>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('credits.packTitle')}</Text>
           <Small>{t('credits.packBody')}</Small>
         </View>
       </View>

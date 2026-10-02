@@ -154,7 +154,7 @@ export default function FastingScreen() {
         <Card style={{ gap: spacing.md, borderWidth: 1, borderColor: c.warning }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
             <Ionicons name="medkit-outline" size={22} color={c.warningText} />
-            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800', flexShrink: 1 }}>
+            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', flexShrink: 1 }}>
               {t('fasting.noticeTitle')}
             </Text>
           </View>
@@ -175,7 +175,7 @@ export default function FastingScreen() {
         >
           <ProgressRing progress={status.progress} size={220} stroke={14} color={status.reached ? c.success : c.primary}>
             <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700' }}>{t('fasting.running')}</Text>
-            <Text style={{ color: c.text, fontSize: font.title + 6, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+            <Text style={{ color: c.text, fontSize: font.title + 6, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
               {duration(status.elapsedMs)}
             </Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{windowLabel(active.targetHours)}</Text>
@@ -221,7 +221,7 @@ export default function FastingScreen() {
           {customMode && (
             <Card style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
               <IconButton icon="remove-circle-outline" label={t('fasting.lessHours')} onPress={() => choose(Math.max(FASTING_HOURS.min, hours - 1))} disabled={hours <= FASTING_HOURS.min} />
-              <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '800' }}>{windowLabel(hours)}</Text>
+              <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '700' }}>{windowLabel(hours)}</Text>
               <IconButton icon="add-circle-outline" label={t('fasting.moreHours')} onPress={() => choose(Math.min(FASTING_HOURS.max, hours + 1))} disabled={hours >= FASTING_HOURS.max} />
             </Card>
           )}

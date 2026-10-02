@@ -93,7 +93,7 @@ export default function ProteinSplitScreen() {
               />
               <Text
                 accessibilityLabel={t('proteinSplit.mealA11y', { meal: name, grams: n(split[meal]) })}
-                style={{ minWidth: 64, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '800', fontVariant: ['tabular-nums'] }}
+                style={{ minWidth: 64, textAlign: 'center', color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}
               >
                 {`${n(split[meal])} g`}
               </Text>

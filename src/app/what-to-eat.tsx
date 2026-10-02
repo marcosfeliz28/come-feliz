@@ -221,7 +221,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
     return (
       <View key={key} style={{ flexGrow: 1, flexBasis: 90, gap: 2 }}>
         <Text style={{ color: c.onInverseMuted, fontSize: font.small }}>{t(`macros.${key}`)}</Text>
-        <Text style={{ color: c.onInverse, fontSize: font.body, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+        <Text style={{ color: c.onInverse, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
           {over ? t('whatToEat.over', { amount: -v }) : t('whatToEat.left', { amount: v })}
         </Text>
       </View>
@@ -233,7 +233,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
         <View style={{ flex: 1 }}>
           <Text style={{ color: c.onInverseMuted, fontSize: font.small }}>{t('whatToEat.fromToday')}</Text>
           <Text style={{ color: c.onInverse, fontSize: font.small + 2, fontVariant: ['tabular-nums'] }}>
-            <Text style={{ fontSize: font.title + 6, fontWeight: '800' }}>{formatNumber(Math.max(0, remaining.kcal), locale)}</Text>
+            <Text style={{ fontSize: font.title + 6, fontWeight: '700' }}>{formatNumber(Math.max(0, remaining.kcal), locale)}</Text>
             {`${NBSP}${t('diary.remainingKcal')}`}
           </Text>
         </View>
@@ -289,12 +289,12 @@ const FeaturedIdea = memo(function FeaturedIdea({ item, onOpen }: { item: Sugges
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
         <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
           <Eyebrow>{t('whatToEat.firstIdea')}</Eyebrow>
-          <Text style={{ color: c.text, fontSize: font.large + 2, fontWeight: '800', letterSpacing: -0.3 }}>{item.name}</Text>
+          <Text style={{ color: c.text, fontSize: font.large + 2, fontWeight: '700', letterSpacing: -0.1 }}>{item.name}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
         </View>
       </View>
       <Text style={{ color: c.textMuted, fontSize: font.small + 1, fontVariant: ['tabular-nums'] }}>
-        <Text style={{ color: c.primary, fontSize: font.large, fontWeight: '800' }}>{text.kcal}</Text>
+        <Text style={{ color: c.primary, fontSize: font.large, fontWeight: '700' }}>{text.kcal}</Text>
         {` · ${text.protein}`}
       </Text>
       <Button title={t('whatToEat.viewAndAdjust')} icon="arrow-forward" onPress={() => onOpen(item)} accessibilityLabel={text.a11y} style={{ borderRadius: radius.lg }} />
@@ -323,7 +323,7 @@ const IdeaRow = memo(function IdeaRow({ item, onOpen }: { item: Suggestion; onOp
     >
       <FoodArt kind={foodArtFor({ name: item.name })} width={84} height={76} rounded={radius.lg} />
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{item.name}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{item.name}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
         <Text style={{ color: c.text, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>
         <Pressable

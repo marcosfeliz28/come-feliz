@@ -736,14 +736,14 @@ los datos reales de cada persona (los fixtures solo se usan en las pruebas).
 | Número grande de Hoy | **Lo registrado** («677 kcal registradas»), con «Te quedan…» o «… por encima de tu meta» debajo, sin lenguaje de fracaso. |
 | Palabra para la referencia | Se mantiene **«Meta»**. |
 | Fotos de comida | **Las genera ChatGPT**, una por una, y el dueño las manda (`docs/FOTOS_PARA_CHATGPT.md`). Mientras no llegan, la app usa dibujos propios. |
-| Letra | **Parecida a la de las láminas:** Plus Jakarta Sans. |
+| Letra | Primero, parecida a la de las láminas (Plus Jakarta Sans). Después, al pedir una letra **más profesional**, el dueño eligió **Inter** entre cuatro opciones vistas sobre la pantalla de Hoy. Con ella, el grosor máximo baja a negrita (antes había 66 textos en «extra negrita») y los títulos grandes se aprietan la mitad que antes. |
 
 **Origen de lo que se añadió.**
 
-- Letra: Plus Jakarta Sans 400–800, copias sin modificar del paquete npm
-  `@expo-google-fonts/plus-jakarta-sans` 0.4.2, licencia SIL Open Font License 1.1 (texto completo
-  y aviso de copyright en `assets/fonts/OFL.txt`). Se puede incluir en la app y venderla con ella;
-  no se puede vender la letra sola.
+- Letra: Inter 400–700, copias sin modificar del paquete npm `@expo-google-fonts/inter` 0.4.2,
+  licencia SIL Open Font License 1.1 (texto completo y aviso de copyright en
+  `assets/fonts/OFL.txt`). Se puede incluir en la app y venderla con ella; no se puede vender la
+  letra sola. Los archivos de Plus Jakarta Sans se quitaron.
 - Dibujos de comida: 18 dibujos SVG hechos para esta app (`src/components/foodArt.ts`), sin fuentes
   externas. Se reemplazan solos cuando se registra una foto en `src/components/foodPhotos.ts`.
 - Fotos: ninguna todavía. Los bancos de fotos (por ejemplo `commons.wikimedia.org` y
@@ -790,7 +790,7 @@ versión web y con pruebas automáticas donde las hay; **nada se probó en un te
 - **Plan Plus.** «150 fotos con IA», los paquetes de 100 y el pago único ya estaban en la app; el
   dueño debe confirmar esas condiciones antes de publicar (PLA01).
 - **Número de WhatsApp del coach** (`src/config.ts`): confirmar que es el correcto.
-- **Fuente de letra en el teléfono:** el nombre de la familia en iOS y los pesos en Android.
+- **Letra en el teléfono:** que iOS encuentre la familia «Inter» con sus cuatro grosores (dos de los archivos traen el nombre en el campo de familia tipográfica) y los grosores en Android.
 - **Notificaciones:** permiso, avisos que suenan o no, zona horaria y reinicio, en iPhone y Android.
 - **Lectores de pantalla:** VoiceOver y TalkBack no se usaron. En la web, los chips de los días
   anuncian su nombre pero no si están elegidos (en el teléfono se anuncia «seleccionado»).

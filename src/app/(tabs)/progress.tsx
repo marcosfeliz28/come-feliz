@@ -144,7 +144,7 @@ export default function ProgressScreen() {
             {avg.value !== null ? (
               <>
                 <Text style={{ color: c.text, fontSize: font.body }}>
-                  <Text style={{ fontSize: font.hero, fontWeight: '800', letterSpacing: -1 }}>{n(avg.value)}</Text>
+                  <Text style={{ fontSize: font.hero, fontWeight: '700', letterSpacing: -0.5 }}>{n(avg.value)}</Text>
                   {` ${t('common.kcal')}`}
                 </Text>
                 <Small>{t(filter ? 'progress.avgOfComplete' : 'progress.avgOf', { n: avg.days, total: data.days.length })}</Small>
@@ -269,7 +269,7 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
       {items.map((k, i) => {
         const a11y = `${k.label}: ${k.value}${k.unit ? ` ${k.unit}` : ''}`;
         const value = (
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
             {k.value}
             {k.unit ? <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '400' }}> {k.unit}</Text> : null}
           </Text>

@@ -107,7 +107,7 @@ function ToolRow({
         <Ionicons name={icon} size={22} color={active ? c.onPrimary : c.primary} />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{title}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text>
       </View>
       <Ionicons name="chevron-forward" size={18} color={c.textMuted} />

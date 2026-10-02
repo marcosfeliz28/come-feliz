@@ -114,7 +114,7 @@ export default function MealScreen() {
           >
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: spacing.sm }}>
               <Text style={{ color: c.text, fontSize: font.body, fontVariant: ['tabular-nums'] }}>
-                <Text style={{ fontSize: font.hero + 6, fontWeight: '800', letterSpacing: -1.5 }}>{n(totals.kcal)}</Text>
+                <Text style={{ fontSize: font.hero + 6, fontWeight: '700', letterSpacing: -0.8 }}>{n(totals.kcal)}</Text>
                 {`${NBSP}${t('common.kcal')}`}
               </Text>
               {ofDay !== null && <Small>{t('meal.ofDay', { pct: n(ofDay, 1) })}</Small>}
@@ -132,7 +132,7 @@ export default function MealScreen() {
                     <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: color }} />
                     <Text style={{ flexShrink: 1, color: c.textMuted, fontSize: font.small }}>{t(`macros.${key}`)}</Text>
                   </View>
-                  <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
+                  <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
                 </View>
               ))}
             </View>
@@ -214,7 +214,7 @@ export default function MealScreen() {
                   )}
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 2 }}>
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
                     {n(e.kcal)}
                     <Text style={{ fontWeight: '400', color: c.textMuted, fontSize: font.small }}>{`${NBSP}${t('common.kcal')}`}</Text>
                   </Text>

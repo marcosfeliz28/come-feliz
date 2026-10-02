@@ -131,14 +131,15 @@ export const CONTENT_MAX_WIDTH = 720;
 export const radius = { sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, pill: 999 };
 
 /**
- * The app's font (owner's choice, 2 October 2026: close to the redesign boards): Plus Jakarta Sans,
- * embedded on Android and iOS by the expo-font plugin (app.config.ts) and loaded on the web by
- * src/theme/loadFonts.web.ts. Android names the family in its font XML; iOS reads it from the files.
+ * The app's font (owner's choice, 2 October 2026: more professional than the first pick): Inter,
+ * regular to bold (the app uses no heavier weight), embedded on Android and iOS by the expo-font
+ * plugin (app.config.ts) and loaded on the web by src/theme/loadFonts.web.ts. Android names the
+ * family in its font XML; iOS reads it from the files («Inter»).
  */
 export const FONT_FAMILY = Platform.select({
-  android: 'PlusJakartaSans',
-  ios: 'Plus Jakarta Sans',
-  default: "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  android: 'Inter',
+  ios: 'Inter',
+  default: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
 });
 
 /** Body 16, secondary 14, metadata 12 (auxiliary only), page titles 28, featured numbers 36. */

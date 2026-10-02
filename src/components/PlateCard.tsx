@@ -74,7 +74,7 @@ export function PlateCard({ plate }: { plate: Plate }) {
       }}
     >
       <View style={{ gap: 2 }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
           {t('plate.title')}
         </Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('plate.subtitle')}</Text>

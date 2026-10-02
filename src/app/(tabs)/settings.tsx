@@ -206,7 +206,7 @@ export default function SettingsScreen() {
         <Ionicons name="star" size={28} color={c.primary} />
         <View style={{ flex: 1 }}>
           <Small>{t('settings.plan')}</Small>
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{t(`tiers.${tier}`)}</Text>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(`tiers.${tier}`)}</Text>
         </View>
         <Pressable
           onPress={() => router.push('/premium')}

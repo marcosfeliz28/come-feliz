@@ -106,7 +106,7 @@ export default function OnboardingScreen() {
           <>
             <Title>{t('onboarding.resultTitle')}</Title>
             <Card style={{ alignItems: 'center', gap: spacing.sm }}>
-              <Text style={{ color: c.primary, fontSize: 48, fontWeight: '800' }}>{f(goals.kcal)}</Text>
+              <Text style={{ color: c.primary, fontSize: 48, fontWeight: '700' }}>{f(goals.kcal)}</Text>
               <Text style={{ color: c.textMuted, fontSize: font.body }}>{t('onboarding.perDay')}</Text>
               <View style={{ flexDirection: 'row', gap: spacing.lg, marginTop: spacing.md }}>
                 <Goal label={t('macros.protein')} value={`${f(goals.protein)} g`} share={percents?.protein} color={c.protein} />
