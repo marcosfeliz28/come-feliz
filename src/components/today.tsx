@@ -11,7 +11,7 @@ import { font, radius, spacing, useColors } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { WaterTank } from './diary';
 import { PLATE_ILLUSTRATION } from './illustrations';
-import { Button, Divider, IconButton, type IconName } from './ui';
+import { Button, IconButton, type IconName } from './ui';
 
 /**
  * Pieces of the Today screen in the new design (ChatGPT review with Gemini's proposal). Every number
@@ -330,30 +330,24 @@ const MEAL_ICONS: Record<MealType, IconName> = {
 };
 
 /**
- * One meal as a compact row: name, what was eaten and calories. Tapping it shows its foods (each
- * opens to edit) and its actions: add, copy from another day and save as a meal. An empty meal
- * opens «Añadir» directly and offers to copy from another day.
+ * One meal as a compact row: name, what was eaten and calories. Tapping it opens «Tu plato», with
+ * its foods (each one editable) and its actions. An empty meal opens «Añadir» directly and offers
+ * to copy from another day.
  */
 export function MealRow({
   meal,
   entries,
-  expanded,
   first,
-  onToggle,
+  onOpen,
   onAdd,
-  onOpenEntry,
   onCopy,
-  onSave,
 }: {
   meal: MealType;
   entries: LogEntry[];
-  expanded: boolean;
   first: boolean;
-  onToggle: () => void;
+  onOpen: () => void;
   onAdd: () => void;
-  onOpenEntry: (entry: LogEntry) => void;
   onCopy: () => void;
-  onSave: () => void;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -361,42 +355,25 @@ export function MealRow({
   const name = t(`meals.${meal}`);
   const total = entries.reduce((s, e) => s + e.kcal, 0);
   const empty = entries.length === 0;
-  // Folded: what was eaten. Open: the foods are listed below, so only how many.
-  const summary = empty ? t('diary.mealEmptyHint') : expanded ? t('diary.foodCount', { count: entries.length }) : entries.map((e) => e.name).join(', ');
-
-  const thumb = (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={{ width: 52, height: 52, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
-    >
-      <Ionicons name={empty ? 'add' : MEAL_ICONS[meal]} size={24} color={c.primary} />
-    </View>
-  );
-  const link = (label: string, icon: IconName, onPress: () => void) => (
-    <Pressable
-      key={label}
-      onPress={onPress}
-      accessibilityRole="button"
-      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: TOUCH, paddingRight: spacing.md, opacity: pressed ? 0.6 : 1 })}
-    >
-      <Ionicons name={icon} size={18} color={c.primary} />
-      <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{label}</Text>
-    </Pressable>
-  );
+  const summary = empty ? t('diary.mealEmptyHint') : entries.map((e) => e.name).join(', ');
 
   return (
     <View style={{ borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border, paddingVertical: spacing.xs }}>
       <Pressable
-        onPress={empty ? onAdd : onToggle}
+        onPress={empty ? onAdd : onOpen}
         accessibilityRole="button"
         accessibilityLabel={
           empty ? t(`diary.addMeal.${meal}`) : t('diary.mealA11y', { meal: name, kcal: formatNumber(total, locale), count: entries.length })
         }
-        accessibilityState={empty ? undefined : { expanded }}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, opacity: pressed ? 0.7 : 1 })}
       >
-        {thumb}
+        <View
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{ width: 52, height: 52, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
+        >
+          <Ionicons name={empty ? 'add' : MEAL_ICONS[meal]} size={24} color={c.primary} />
+        </View>
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{empty ? t(`diary.addMeal.${meal}`) : name}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
@@ -409,44 +386,24 @@ export function MealRow({
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             <Text style={{ color: c.text, fontSize: font.small + 1, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
               {formatNumber(total, locale)}
-              <Text style={{ fontWeight: '400', color: c.textMuted }}>{` ${t('common.kcal')}`}</Text>
+              <Text style={{ fontWeight: '400', color: c.textMuted }}>{`\u00A0${t('common.kcal')}`}</Text>
             </Text>
-            <Ionicons name={expanded ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} />
+            <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
           </View>
         )}
       </Pressable>
 
-      {empty && <View style={{ flexDirection: 'row', paddingLeft: 52 + spacing.md }}>{link(t('diary.copyFromDay'), 'copy-outline', onCopy)}</View>}
-
-      {!empty && expanded && (
-        <View style={{ paddingLeft: 52 + spacing.md, paddingBottom: spacing.xs }}>
-          {entries.map((e, i) => (
-            <View key={e.id}>
-              {i > 0 && <Divider />}
-              <Pressable
-                onPress={() => onOpenEntry(e)}
-                accessibilityRole="button"
-                accessibilityHint={t('diary.editEntryHint')}
-                style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: TOUCH, paddingVertical: spacing.xs, opacity: pressed ? 0.6 : 1 })}
-              >
-                <View style={{ flex: 1, minWidth: 0 }}>
-                  <Text style={{ color: c.text, fontSize: font.small + 1 }} numberOfLines={2}>
-                    {e.name}
-                  </Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.small - 1 }} numberOfLines={1}>
-                    {e.quantity === 1 ? e.servingLabel : `${formatNumber(e.quantity, locale, 2)} × ${e.servingLabel}`}
-                    {e.brand ? ` · ${e.brand}` : ''}
-                  </Text>
-                </View>
-                <Text style={{ color: c.text, fontSize: font.small + 1, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{formatNumber(e.kcal, locale)}</Text>
-              </Pressable>
-            </View>
-          ))}
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
-            {link(t('diary.addTo', { meal: name }), 'add', onAdd)}
-            {link(t('diary.copyFromDay'), 'copy-outline', onCopy)}
-            {link(t('diary.saveAsMeal'), 'bookmark-outline', onSave)}
-          </View>
+      {empty && (
+        <View style={{ flexDirection: 'row', paddingLeft: 52 + spacing.md }}>
+          <Pressable
+            onPress={onCopy}
+            accessibilityRole="button"
+            accessibilityLabel={`${t('diary.copyFromDay')}: ${name}`}
+            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: TOUCH, paddingRight: spacing.md, opacity: pressed ? 0.6 : 1 })}
+          >
+            <Ionicons name="copy-outline" size={18} color={c.primary} />
+            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.copyFromDay')}</Text>
+          </Pressable>
         </View>
       )}
     </View>

@@ -50,6 +50,8 @@ type AppState = {
   dataVersion: number;
   /** Confetti when a logging streak reaches a milestone (the message is shown either way). */
   celebrations: boolean;
+  /** Badges shown on «Tu constancia» (they can be hidden). */
+  showBadges: boolean;
   /** Sencillo or Avanzado: which tools are shown (types.ts AppMode). */
   mode: AppMode;
   /** The app's text size (improvement 29). */
@@ -65,6 +67,7 @@ type AppState = {
   setPurchaseState: (state: { tier: Tier; coachUntil: string | null }) => Promise<void>;
   setCredits: (credits: AppState['credits']) => void;
   setCelebrations: (on: boolean) => Promise<void>;
+  setShowBadges: (on: boolean) => Promise<void>;
   setMode: (mode: AppMode) => Promise<void>;
   setTextSize: (size: TextSize) => Promise<void>;
   setUndo: (undo: AppState['undo']) => void;
@@ -85,13 +88,14 @@ export const useApp = create<AppState>((set, get) => ({
   credits: null,
   dataVersion: 0,
   celebrations: true,
+  showBadges: true,
   mode: 'simple',
   textSize: 'normal',
   undo: null,
   clock: Date.now(),
 
   load: async () => {
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -101,6 +105,7 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>('celebrations'),
       kvGet<unknown>('appMode'),
       kvGet<unknown>('textSize'),
+      kvGet<unknown>('showBadges'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -118,6 +123,7 @@ export const useApp = create<AppState>((set, get) => ({
       purchasedTier: sanitizeTier(rawTier),
       coachUntil: sanitizeDateTime(rawCoachUntil),
       celebrations: rawCelebrations !== false,
+      showBadges: rawShowBadges !== false,
       mode: sanitizeMode(rawMode),
       textSize,
     });
@@ -158,6 +164,11 @@ export const useApp = create<AppState>((set, get) => ({
   setCelebrations: async (on) => {
     await kvSet('celebrations', on);
     set({ celebrations: on });
+  },
+
+  setShowBadges: async (on) => {
+    await kvSet('showBadges', on);
+    set({ showBadges: on });
   },
 
   setMode: async (mode) => {

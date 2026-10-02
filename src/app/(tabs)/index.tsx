@@ -58,8 +58,6 @@ export default function TodayScreen() {
   const [weight, setWeight] = useState<WeightRow | null>(null);
   const [streak, setStreak] = useState<Streak | null>(null);
   const [ringView, setRingView] = useState<'kcal' | 'macros'>('kcal');
-  /** Meals whose foods are shown (the rows start folded). */
-  const [openMeals, setOpenMeals] = useState<MealType[]>([]);
   /** The user said this day's log is complete (phase 6; used by the weekly summary). */
   const [complete, setComplete] = useState(false);
   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
@@ -160,7 +158,11 @@ export default function TodayScreen() {
           title={dayLabel}
           // Older days already have the date as their title.
           dateLabel={age <= 1 ? formatDateLong(date, locale) : ''}
-          aside={age === 0 && streak ? <StreakLine streak={streak} align="flex-start" /> : undefined}
+          aside={
+            age === 0 && streak ? (
+              <StreakLine streak={streak} align="flex-start" onPress={() => router.push('/consistency')} hint={t('consistency.openHint')} />
+            ) : undefined
+          }
           onPrev={() => goTo(addDays(date, -1))}
           onNext={() => goTo(addDays(date, 1))}
           nextDisabled={date >= today}
@@ -207,12 +209,9 @@ export default function TodayScreen() {
                   meal={meal}
                   first={i === 0}
                   entries={entries.filter((e) => e.meal === meal)}
-                  expanded={openMeals.includes(meal)}
-                  onToggle={() => setOpenMeals((open) => (open.includes(meal) ? open.filter((m) => m !== meal) : [...open, meal]))}
+                  onOpen={() => router.push({ pathname: '/meal', params: { meal, date } })}
                   onAdd={() => openAdd(meal)}
-                  onOpenEntry={(e) => router.push({ pathname: '/food', params: { entryId: String(e.id) } })}
                   onCopy={() => router.push({ pathname: '/copy-meal', params: { meal, date } })}
-                  onSave={() => router.push({ pathname: '/save-meal', params: { meal, date } })}
                 />
               ))}
             </Card>

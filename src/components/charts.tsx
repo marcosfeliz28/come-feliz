@@ -257,12 +257,12 @@ export function MacroSplit({ protein, carbs, fat, labels }: { protein: number; c
           <View key={p.key} style={{ flex: p.value, backgroundColor: p.color }} />
         ))}
       </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg, rowGap: spacing.xs }}>
         {parts.map((p) => (
           <View key={p.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: p.color }} />
             <Text style={{ color: c.text, fontSize: font.small }}>
-              {p.label} {Math.round(p.value * 100)}%
+              {`${p.label}\u00A0${Math.round(p.value * 100)}\u00A0%`}
             </Text>
           </View>
         ))}

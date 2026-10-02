@@ -86,6 +86,10 @@ export default function ProgressScreen() {
 
   return (
     <Screen>
+      <Card style={{ paddingVertical: spacing.xs }}>
+        <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
+      </Card>
+
       {goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
 
       <Segmented<Range>

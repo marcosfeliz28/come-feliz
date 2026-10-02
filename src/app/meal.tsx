@@ -1,0 +1,192 @@
+import { Ionicons } from '@expo/vector-icons';
+import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { MacroSplit } from '../components/charts';
+import { Eyebrow } from '../components/today';
+import { Button, Card, EmptyState, Loading, Screen, SectionTitle, Small } from '../components/ui';
+import { getEntriesForDate } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { todayKey } from '../lib/dates';
+import { formatDateLong, formatNumber } from '../lib/format';
+import { isMealType } from '../lib/meals';
+import { macroEnergyShare, sumTotals } from '../lib/nutrition';
+import type { LogEntry } from '../lib/types';
+import { useApp } from '../store/app';
+import { font, radius, spacing, useColors } from '../theme';
+
+/**
+ * «Tu plato»: one meal of one day. Its foods with their servings (each opens to change or delete
+ * it), what the meal adds up to, where its calories come from, and its actions: add a food, copy
+ * from another day, save it as a meal. Every number is the sum of what was logged.
+ */
+
+const NBSP = ' ';
+
+export default function MealScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const params = useLocalSearchParams<{ date?: string; meal?: string }>();
+  const date = params.date ?? todayKey();
+  const meal = isMealType(params.meal) ? params.meal : 'lunch';
+  const goals = useApp((s) => s.goals);
+  const dataVersion = useApp((s) => s.dataVersion);
+  const [entries, setEntries] = useState<LogEntry[] | null>(null);
+
+  // Read again on focus (after editing a food) and when a copy or an undo changes the diary.
+  useFocusEffect(
+    useCallback(() => {
+      let alive = true;
+      getEntriesForDate(date).then((all) => {
+        if (alive) setEntries(all.filter((e) => e.meal === meal));
+      });
+      return () => {
+        alive = false;
+      };
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- dataVersion: reload after copies and undos
+    }, [date, meal, dataVersion]),
+  );
+
+  if (!entries) return <Loading />;
+
+  const name = t(`meals.${meal}`);
+  const totals = sumTotals(entries);
+  const share = macroEnergyShare(totals);
+  const ofDay = goals && goals.kcal > 0 ? Math.round((totals.kcal / goals.kcal) * 100) : null;
+  const n = (v: number, d = 0) => formatNumber(v, locale, d);
+
+  const addFood = () => router.push({ pathname: '/add', params: { meal, date } });
+  const copy = () => router.push({ pathname: '/copy-meal', params: { meal, date } });
+  const save = () => router.push({ pathname: '/save-meal', params: { meal, date } });
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: '' }} />
+      <View style={{ gap: 6 }}>
+        <Eyebrow>{t('meal.eyebrow')}</Eyebrow>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.hero - 4, fontWeight: '800', letterSpacing: -1 }}>
+          {name}
+        </Text>
+        <Text style={{ color: c.textMuted, fontSize: font.body }}>{formatDateLong(date, locale)}</Text>
+      </View>
+
+      {entries.length === 0 ? (
+        <View style={{ gap: spacing.md }}>
+          <EmptyState icon="restaurant-outline" text={t('meal.empty', { meal: name })} />
+          <Button title={t('diary.addTo', { meal: name })} icon="add" onPress={addFood} style={{ borderRadius: radius.lg }} />
+          <Button title={t('diary.copyFromDay')} variant="secondary" icon="copy-outline" onPress={copy} style={{ borderRadius: radius.lg }} />
+        </View>
+      ) : (
+        <>
+          {/* What the meal adds up to. */}
+          <View
+            accessible
+            accessibilityLabel={t('meal.totalsA11y', { kcal: n(totals.kcal), protein: n(totals.protein), carbs: n(totals.carbs), fat: n(totals.fat) })}
+            style={{ backgroundColor: c.surface, borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, padding: spacing.xl - 4, gap: spacing.lg }}
+          >
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: spacing.sm }}>
+              <Text style={{ color: c.text, fontSize: font.body, fontVariant: ['tabular-nums'] }}>
+                <Text style={{ fontSize: font.hero + 6, fontWeight: '800', letterSpacing: -1.5 }}>{n(totals.kcal)}</Text>
+                {`${NBSP}${t('common.kcal')}`}
+              </Text>
+              {ofDay !== null && <Small>{t('meal.ofDay', { pct: ofDay })}</Small>}
+            </View>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
+              {(
+                [
+                  ['protein', totals.protein, c.protein],
+                  ['carbs', totals.carbs, c.carbs],
+                  ['fat', totals.fat, c.fat],
+                ] as const
+              ).map(([key, value, color]) => (
+                <View key={key} style={{ flexGrow: 1, flexBasis: 80, gap: 2 }}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: color }} />
+                    <Text style={{ color: c.textMuted, fontSize: font.small }}>{t(`macros.${key}`)}</Text>
+                  </View>
+                  <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
+                </View>
+              ))}
+            </View>
+            {totals.kcal > 0 && (
+              <View style={{ gap: spacing.sm }}>
+                <Small>{t('meal.caloriesFrom')}</Small>
+                <MacroSplit
+                  protein={share.protein}
+                  carbs={share.carbs}
+                  fat={share.fat}
+                  labels={{ protein: t('macros.protein'), carbs: t('macros.carbs'), fat: t('macros.fat') }}
+                />
+              </View>
+            )}
+          </View>
+
+          {/* The foods, each one editable. */}
+          <Card style={{ paddingVertical: spacing.xs }}>
+            <View style={{ paddingTop: spacing.md }}>
+              <SectionTitle>{t('meal.foods', { count: entries.length })}</SectionTitle>
+            </View>
+            {entries.map((e, i) => (
+              <Pressable
+                key={e.id}
+                onPress={() => router.push({ pathname: '/food', params: { entryId: String(e.id) } })}
+                accessibilityRole="button"
+                accessibilityLabel={t('meal.foodA11y', {
+                  name: e.name,
+                  serving: e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`,
+                  kcal: n(e.kcal),
+                  protein: n(e.protein),
+                })}
+                accessibilityHint={t('diary.editEntryHint')}
+                style={({ pressed }) => ({
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: spacing.md,
+                  minHeight: 64,
+                  paddingVertical: spacing.sm,
+                  borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth,
+                  borderTopColor: c.border,
+                  opacity: pressed ? 0.6 : 1,
+                })}
+              >
+                <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{e.name}</Text>
+                  <Text style={{ color: c.textMuted, fontSize: font.small }}>
+                    {e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`}
+                    {` · ${n(e.grams)}${NBSP}g`}
+                    {e.brand ? ` · ${e.brand}` : ''}
+                  </Text>
+                  <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>
+                    {`${t('macros.proteinShort')}${NBSP}${n(e.protein)}${NBSP}g · ${t('macros.carbsShort')}${NBSP}${n(e.carbs)}${NBSP}g · ${t('macros.fatShort')}${NBSP}${n(e.fat)}${NBSP}g`}
+                  </Text>
+                </View>
+                <View style={{ alignItems: 'flex-end', gap: 2 }}>
+                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
+                    {n(e.kcal)}
+                    <Text style={{ fontWeight: '400', color: c.textMuted, fontSize: font.small }}>{`${NBSP}${t('common.kcal')}`}</Text>
+                  </Text>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
+                    <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700' }}>{t('common.edit')}</Text>
+                    <Ionicons name="chevron-forward" size={14} color={c.primary} />
+                  </View>
+                </View>
+              </Pressable>
+            ))}
+          </Card>
+
+          <View style={{ gap: spacing.sm }}>
+            <Button title={t('diary.addTo', { meal: name })} icon="add" onPress={addFood} style={{ borderRadius: radius.lg }} />
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+              <Button title={t('diary.saveAsMeal')} variant="secondary" icon="bookmark-outline" onPress={save} style={{ flexGrow: 1, borderRadius: radius.lg }} />
+              <Button title={t('diary.copyFromDay')} variant="secondary" icon="copy-outline" onPress={copy} style={{ flexGrow: 1, borderRadius: radius.lg }} />
+            </View>
+          </View>
+          <Small>{t('meal.note')}</Small>
+        </>
+      )}
+    </Screen>
+  );
+}

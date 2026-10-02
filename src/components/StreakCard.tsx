@@ -1,13 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { milestoneMessageKey, type Streak } from '../lib/streak';
 import { font, radius, spacing, useColors } from '../theme';
 import { IconButton } from './ui';
 
-/** One line under the date: the current logging streak, in encouraging words (never guilt). */
-export function StreakLine({ streak, align = 'center' }: { streak: Streak; align?: 'center' | 'flex-start' }) {
+/**
+ * One line under the date: the current logging streak, in encouraging words (never guilt). With
+ * `onPress` it is a button (it opens «Tu constancia»).
+ */
+export function StreakLine({ streak, align = 'center', onPress, hint }: { streak: Streak; align?: 'center' | 'flex-start'; onPress?: () => void; hint?: string }) {
   const { t } = useTranslation();
   const c = useColors();
   const active = streak.days > 0;
@@ -16,23 +19,39 @@ export function StreakLine({ streak, align = 'center' }: { streak: Streak; align
     : streak.loggedToday
       ? t('streak.days', { count: streak.days })
       : t('streak.keepGoing', { count: streak.days });
-  return (
-    <View
-      accessible
-      accessibilityLabel={text}
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        alignSelf: align,
-        gap: 6,
-        paddingHorizontal: spacing.md,
-        paddingVertical: 6,
-        borderRadius: radius.pill,
-        backgroundColor: active ? c.primarySoft : c.surfaceAlt,
-      }}
-    >
+  const body = (
+    <>
       <Ionicons name={active ? 'flame' : 'flame-outline'} size={16} color={active ? c.primary : c.textMuted} />
-      <Text style={{ color: active ? c.text : c.textMuted, fontSize: font.small, fontWeight: '600' }}>{text}</Text>
+      <Text style={{ color: active ? c.text : c.textMuted, fontSize: font.small, fontWeight: '600', flexShrink: 1 }}>{text}</Text>
+    </>
+  );
+  const style = {
+    flexDirection: 'row' as const,
+    alignItems: 'center' as const,
+    alignSelf: align,
+    gap: 6,
+    paddingHorizontal: spacing.md,
+    paddingVertical: 6,
+    borderRadius: radius.pill,
+    backgroundColor: active ? c.primarySoft : c.surfaceAlt,
+  };
+  if (onPress) {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={text}
+        accessibilityHint={hint}
+        hitSlop={8}
+        style={({ pressed }) => [style, { minHeight: 36, opacity: pressed ? 0.7 : 1 }]}
+      >
+        {body}
+      </Pressable>
+    );
+  }
+  return (
+    <View accessible accessibilityLabel={text} style={style}>
+      {body}
     </View>
   );
 }

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Switch, Text, View } from 'react-native';
 
-import { Card, Divider, IconButton, Screen, SectionTitle, Small } from '../components/ui';
+import { Card, Divider, IconButton, Screen, SectionTitle, Small, SWITCH_THUMB } from '../components/ui';
 import { formatTime } from '../lib/format';
 import { applyReminders, ensurePermission } from '../lib/notifications';
 import { useApp, type ReminderSettings } from '../store/app';
@@ -65,6 +65,7 @@ export default function RemindersScreen() {
                   value={r.enabled}
                   onValueChange={(on) => apply({ ...reminders, [meal]: { ...r, enabled: on } }, on)}
                   trackColor={{ true: c.primary, false: c.border }}
+                  {...SWITCH_THUMB}
                   accessibilityLabel={t(`meals.${meal}`)}
                 />
               </View>
@@ -83,6 +84,7 @@ export default function RemindersScreen() {
             value={reminders.water.enabled}
             onValueChange={(on) => apply({ ...reminders, water: { enabled: on } }, on)}
             trackColor={{ true: c.primary, false: c.border }}
+                  {...SWITCH_THUMB}
             accessibilityLabel={t('reminders.water')}
           />
         </View>

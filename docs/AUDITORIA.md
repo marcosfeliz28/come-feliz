@@ -447,6 +447,17 @@ Native y todos los números salen del diario y de las metas guardadas.
 | Fotos de comida | **Pendiente** | — | Las fotos de la propuesta son ilustrativas. Hacen falta fotos propias o con licencia de cada plato; mientras tanto, iconos. | — |
 | No adoptado de la propuesta | **Decisión** | — | La fuente del prototipo (se mantiene la del sistema); el botón de filtros por preferencias o alergias (la app no tiene esos datos y no se inventan); las pestañas Cena/Merienda como filtro (aquí eligen dónde anotar); el «+» sin etiqueta (se mantiene «Registrar»). | — |
 
+## Diseño nuevo: resto de pantallas y mejoras sin decisiones pendientes
+
+Del 2 de octubre de 2026, con el visto bueno del dueño («vamos con todo»). Cuatro tandas: Tu plato y
+Tu constancia; el diseño en el resto de la app; las mejoras 27, 28 y 31; y una revisión general.
+
+| Punto | Estado | Dónde | Cambio | Prueba |
+|---|---|---|---|---|
+| Tu plato | **Hecho** | `src/app/meal.tsx` | Cada comida de Hoy abre su detalle: total de calorías y macros, qué parte de la meta del día es, de dónde vienen sus calorías (por calorías, no por peso), y sus alimentos con porción, gramos y macros; cada uno se abre para cambiarlo o borrarlo. Acciones: añadir, guardar comida y copiar de otro día. Todo es la suma de lo anotado. | Recorrido web: cambiar el arroz a media taza baja el plato de 677 a 562 kcal |
+| Tu constancia (propuesta de la especificación en lugar de la «nota del día») | **Hecho** | `src/lib/consistency.ts`, `src/app/consistency.tsx` | Racha actual y mejor racha; últimos 7 días: días anotados, días marcados completos (aclara que no dice si se comió bien o mal), días con la meta de agua y días con la meta de proteína. Insignias (mejora 26, primera parte): 3, 7, 14, 30, 60 y 100 días seguidos anotando, primer día completo, semana completa y semana con la meta de agua. Una insignia lograda no se pierde. Se pueden ocultar. Nada premia comer más o menos ni bajar más peso. Se abre desde la racha de Hoy y desde Progreso. La «nota del día» queda pendiente de los criterios del dueño. | `consistency.test.ts` (6); recorrido web |
+| Interruptores | **Corregido** | `src/components/ui.tsx`, `src/app/reminders.tsx` | La bolita es blanca en todas las plataformas (en la web salía verde azulado, fuera de la paleta). | Captura |
+
 ## Proyectos nativos generados (prebuild)
 
 `npx expo prebuild --platform all` en una copia aparte, con un ID de Google falso para que corra
