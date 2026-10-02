@@ -6,7 +6,14 @@ import type { FoodArtKind } from '../lib/foodArt';
 import type { FoodPhotoMatch } from '../lib/foodPhotoMatch';
 import { radius } from '../theme';
 import { foodArtXml } from './foodArt';
-import { FOOD_PHOTOS } from './foodPhotos';
+import { FOOD_PHOTOS, type FoodPhotoFiles } from './foodPhotos';
+import { FOOD_PHOTOS_BY_FOOD } from './foodPhotosByFood';
+
+/** The two files of a food's photo: its own, else that of its kind. */
+function filesFor(photo: FoodPhotoMatch | null | undefined): FoodPhotoFiles | undefined {
+  if (!photo) return undefined;
+  return photo.food !== undefined ? FOOD_PHOTOS_BY_FOOD[photo.food] : FOOD_PHOTOS[photo.kind];
+}
 
 /** Pictures up to this size (points) use the 384 px file; bigger ones the 1024 px file. */
 const SMALL_MAX = 160;
@@ -43,7 +50,7 @@ export const FoodArt = memo(function FoodArt({
 }) {
   const [, rerender] = useReducer((n: number) => n + 1, 0);
   const h = height ?? width;
-  const files = photo ? FOOD_PHOTOS[photo.kind] : undefined;
+  const files = filesFor(photo);
   const appPhoto = files ? (Math.max(width, h) <= SMALL_MAX ? files.small : files.large) : undefined;
   const source: ImageSourcePropType | undefined = photoUri ? { uri: photoUri } : appPhoto;
   const id = photoUri ?? appPhoto;
@@ -73,6 +80,6 @@ export const FoodArt = memo(function FoodArt({
 
 /** Whether a food's app photo will be shown (the file exists and has not failed): for the visible notes. */
 export function hasFoodPhoto(photo: FoodPhotoMatch | null | undefined): boolean {
-  const files = photo ? FOOD_PHOTOS[photo.kind] : undefined;
+  const files = filesFor(photo);
   return !!files && !failed.has(files.large) && !failed.has(files.small);
 }

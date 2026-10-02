@@ -1,11 +1,14 @@
 import type { FoodArtKind } from './foodArt';
+import { FOODS_WITH_OWN_PHOTO } from './foodPhotoIds';
 
 /**
  * Which foods may show one of the app's 21 food photos (assets/food-photos, received on 2 October
  * 2026: 18 made with ChatGPT, 3 with Higgsfield; see docs/AUDITORIA.md). Unlike the drawings
  * (src/lib/foodArt.ts), which follow name rules and are plainly drawings, a photo looks like the real
  * thing, so it is shown only for foods reviewed one by one, by key, against what the photo shows.
- * The most specific photo wins: a fried egg shows the fried egg, never the boiled ones.
+ * The most specific photo wins: a food's own photo (the 153 requested one by one, named by the food's
+ * id; src/lib/foodPhotoIds.ts), then the photo of its exact preparation (a fried egg shows the fried
+ * egg, never the boiled ones), then the photo of its group.
  *
  * - `exact`: the photo shows this food (white rice for «Arroz blanco», diced mango for «Mango»).
  * - a `group`: the photo shows another food of the same group (stewed red beans for «Lentejas
@@ -46,7 +49,11 @@ export type FoodPhotoKind = Extract<
 /** Groups a photo may illustrate for a food it doesn't show: `photo.group.<group>` in src/i18n. */
 export type FoodPhotoGroup = 'legumes' | 'stewedMeat' | 'oats' | 'bread' | 'dairy' | 'fish';
 
-export type FoodPhotoMatch = { kind: FoodPhotoKind; group?: FoodPhotoGroup };
+/**
+ * A food's photo: one of the 21 by kind (with the group it illustrates, when it shows another food),
+ * or the food's own photo (`food`, its id), which keeps the kind for the «bandera» of a meal.
+ */
+export type FoodPhotoMatch = { kind: FoodPhotoKind; group?: FoodPhotoGroup; food?: undefined } | { food: string; kind?: FoodPhotoKind; group?: undefined };
 
 const exact = (kind: FoodPhotoKind): FoodPhotoMatch => ({ kind });
 const group = (kind: FoodPhotoKind, g: FoodPhotoGroup): FoodPhotoMatch => ({ kind, group: g });
@@ -143,8 +150,11 @@ const BY_KEY: Record<string, FoodPhotoMatch> = {
 };
 
 /** The photo a food may show, by its key (`local:…`, `gen:…`); null for every other food. */
-export function foodPhotoFor(key: string | null | undefined): FoodPhotoMatch | null {
-  return (key && BY_KEY[key]) || null;
+export function foodPhotoFor(key: string | null | undefined, own: ReadonlySet<string> = FOODS_WITH_OWN_PHOTO): FoodPhotoMatch | null {
+  if (!key) return null;
+  const curated = BY_KEY[key] ?? null;
+  if (key.startsWith('local:') && own.has(key.slice(6))) return { food: key.slice(6), kind: curated?.kind };
+  return curated;
 }
 
 /**

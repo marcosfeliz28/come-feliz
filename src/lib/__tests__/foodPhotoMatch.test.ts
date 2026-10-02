@@ -7,6 +7,7 @@ import { LOCAL_FOODS } from '../../data/foods-latam';
 import { es } from '../../i18n/es';
 import { mealArtFor } from '../foodArt';
 import { FOOD_PHOTO_KEYS, foodPhotoFor, mealPhotoFor } from '../foodPhotoMatch';
+import { FOODS_WITH_OWN_PHOTO } from '../foodPhotoIds';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
 const path = require('node:path') as { join(...parts: string[]): string };
@@ -89,7 +90,7 @@ describe('food photos', () => {
     expect(foodPhotoFor('local:b-leche-entera')).toEqual({ kind: 'dairy', group: 'dairy' });
     for (const key of FOOD_PHOTO_KEYS) {
       const match = foodPhotoFor(key)!;
-      expect(es.foodPhoto.shows[match.kind]).toBeTruthy();
+      if (match.kind) expect(es.foodPhoto.shows[match.kind]).toBeTruthy();
       if (match.group) expect(es.foodPhoto.group[match.group]).toBeTruthy();
     }
   });
@@ -122,6 +123,26 @@ describe('food photos', () => {
     const foodBefore = JSON.stringify(food);
     foodPhotoFor(`local:${food.id}`);
     expect(JSON.stringify(food)).toBe(foodBefore);
+  });
+
+  it("a food's own photo comes first, and keeps its kind for the meal's bandera", () => {
+    const own = new Set(['do-pollo-guisado', 'fr-manzana']);
+    expect(foodPhotoFor('local:fr-manzana', own)).toEqual({ food: 'fr-manzana', kind: undefined });
+    expect(foodPhotoFor('local:do-pollo-guisado', own)).toEqual({ food: 'do-pollo-guisado', kind: 'chicken' });
+    // Only built-in foods have their own photo; the rest keep the reviewed choice.
+    expect(foodPhotoFor('gen:US2706710', own)).toEqual({ kind: 'chicken' });
+    expect(foodPhotoFor('local:b-lentejas', own)).toEqual({ kind: 'beans', group: 'legumes' });
+  });
+
+  it('every food with its own photo is a built-in food with both files (scripts/import-food-photos.py)', () => {
+    const source = fs.readFileSync(path.join(root, 'src', 'components', 'foodPhotosByFood.ts'), 'utf8');
+    const registered = [...source.matchAll(/^  '([a-z0-9-]+)': \{/gm)].map((m) => m[1]);
+    expect(registered.sort()).toEqual([...FOODS_WITH_OWN_PHOTO].sort());
+    for (const id of FOODS_WITH_OWN_PHOTO) {
+      expect(LOCAL_FOODS.some((f) => f.id === id)).toBe(true);
+      expect(webpSize(fs.readFileSync(path.join(root, 'assets', 'food-photos', 'webp', `${id}.webp`)))).toEqual([1024, 1024]);
+      expect(webpSize(fs.readFileSync(path.join(root, 'assets', 'food-photos', 'thumbs', `${id}.webp`)))).toEqual([384, 384]);
+    }
   });
 
   it('every registered photo exists in both sizes, square WebP, as delivered (manifest checksums)', () => {

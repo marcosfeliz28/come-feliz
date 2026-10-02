@@ -7,6 +7,23 @@ Estilo común: el mismo de las 18 fotos de ChatGPT (ver `docs/FOTOS_PARA_CHATGPT
 a WebP de 1024 y 384 px, registrar en `src/components/foodPhotos.ts` y `src/lib/foodPhotoMatch.ts`
 y anotar el origen en `docs/AUDITORIA.md`.
 
+## Cómo entra cada tanda (solo fotos de alta calidad)
+
+`python3 scripts/import-food-photos.py <tanda.zip> --sheet revision.jpg` revisa la tanda sin cambiar
+nada; con `--apply --batch-name "Tanda N"` la pone en la app. Rechaza cada foto que:
+
+- no se llama como un alimento de la app, o es una de las 21 fotos por tipo;
+- no abre, no es cuadrada o mide menos de 1024 × 1024 px (nunca se amplía);
+- está borrosa o es una imagen pequeña ampliada: el detalle fino (bordes a 1024 px frente a 512 px)
+  baja de 0,62 o el detalle de bordes de 15 (las 18 fotos de ChatGPT: 0,66 a 1,10 y 19,3 a 49,9;
+  las mismas desenfocadas 1 px o ampliadas desde 512 px: 0,53 a 0,61);
+- repite otra foto de la tanda.
+
+Las aceptadas se guardan en WebP de 1024 px (calidad 90) y 384 px (calidad 85), su origen va a
+`docs/fotos-comida/tandas.json` y se reescriben `src/lib/foodPhotoIds.ts` y
+`src/components/foodPhotosByFood.ts`. Además, cada foto se mira a ojo en la hoja de revisión: el
+programa no sabe si la foto muestra el alimento correcto.
+
 ### Tanda 1 (1 a 20)
 
 | # | Archivo | Alimento | Qué muestra |
