@@ -5,20 +5,21 @@ import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Platform, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
-import Svg, { Circle, Path, Rect } from 'react-native-svg';
+import Svg, { Circle, Rect } from 'react-native-svg';
 import { captureRef, releaseCapture } from 'react-native-view-shot';
 
+import { LeafArt } from '../components/LeafArt';
 import { Body, Button, Card, Chip, Divider, InfoNote, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
 import { BRAND } from '../config';
 import { getEntriesForDate, listLoggedDays } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
-import { formatDateLong, formatNumber } from '../lib/format';
+import { formatDateFull, formatDateLong, formatNumber } from '../lib/format';
 import { sumTotals } from '../lib/nutrition';
 import { DEFAULT_SHARE_OPTIONS, SHARE_PHRASES, shareCardContent, STORY_SIZE, type ShareCardOptions } from '../lib/shareCard';
 import { computeStreak } from '../lib/streak';
 import type { MacroTotals } from '../lib/types';
-import { font, spacing, useColors } from '../theme';
+import { font, FONT_SERIF, spacing, useColors } from '../theme';
 
 // The card in the brand's deep green (redesign COM01), with terracotta, peach and sage shapes and a
 // leaf drawn in lines. White text on the green: 11.8:1. The same colors in light and dark mode: the
@@ -120,14 +121,18 @@ export default function ShareScreen() {
             <Circle cx="285" cy="560" r="110" fill={CARD_TERRACOTTA} />
             <Circle cx="340" cy="470" r="70" fill={CARD_PEACH} opacity={0.9} />
           </Svg>
+          {/* The board's sprig of leaves at the right, behind the text (thin lines, as on board 4). */}
+          <View style={{ position: 'absolute', right: 6 * s, top: '34%' }}>
+            <LeafArt width={92 * s} height={138 * s} color={CARD_MUTED} strokeWidth={2} />
+          </View>
           <View style={{ flex: 1, padding: 24 * s, justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * s }}>
               <Ionicons name="leaf-outline" size={22 * s} color={CARD_PEACH} />
               <Text style={{ color: CARD_TEXT, fontSize: 14 * s, fontWeight: '700', letterSpacing: 2.5 * s, textTransform: 'uppercase' }}>{BRAND.appName}</Text>
             </View>
 
-            <View style={{ gap: 18 * s, maxWidth: '86%' }}>
-              <Text style={{ color: CARD_TEXT, fontSize: 34 * s, fontWeight: '700', lineHeight: 40 * s, letterSpacing: -0.3 * s }}>{t(content.headlineKey)}</Text>
+            <View style={{ gap: 18 * s, maxWidth: '84%' }}>
+              <Text style={{ color: CARD_TEXT, fontFamily: FONT_SERIF, fontSize: 34 * s, fontWeight: '400', lineHeight: 40 * s }}>{t(content.headlineKey)}</Text>
               {content.numbers && (
                 <View style={{ gap: 4 * s }}>
                   <Text style={{ color: CARD_TEXT, fontSize: 28 * s, fontWeight: '700' }}>
@@ -144,17 +149,11 @@ export default function ShareScreen() {
                   <Text style={{ color: CARD_TEXT, fontSize: 16 * s, fontWeight: '700' }}>{t('streak.days', { count: content.streakDays })}</Text>
                 </View>
               )}
+              {/* The flag of the board; the other two phrases already end with it. */}
+              {options.phrase === 'logged' && <Text style={{ fontSize: 30 * s }}>🇩🇴</Text>}
             </View>
 
-            <View style={{ gap: 12 * s, maxWidth: '55%' }}>
-              {/* A leaf in lines (decoration), laid out above the date so it never covers the text; the
-                  date keeps to the left half, clear of the circles. */}
-              <Svg width={56 * s} height={84 * s} viewBox="208 246 96 144" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                <Path d="M232 250c40 20 64 70 52 132M244 300c18-8 30-24 34-44M252 342c-20-2-36-12-46-30M262 380c20-10 32-28 34-50" stroke={CARD_MUTED} strokeWidth="2" fill="none" strokeLinecap="round" />
-                <Path d="M278 256c-22 6-34 26-30 48 22-6 34-26 30-48zM296 318c-22 4-36 22-34 44 22-4 36-22 34-44zM214 316c20 4 34 20 34 40-20-4-34-20-34-40z" stroke={CARD_MUTED} strokeWidth="2" fill="none" />
-              </Svg>
-              <Text style={{ color: CARD_TEXT, fontSize: 14 * s, fontWeight: '700' }}>{formatDateLong(date, locale)}</Text>
-            </View>
+            <Text style={{ color: CARD_TEXT, fontSize: 14 * s, fontWeight: '700' }}>{formatDateFull(date, locale)}</Text>
           </View>
         </View>
       </View>

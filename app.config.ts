@@ -85,7 +85,13 @@ const config: ExpoConfig = {
       'expo-font',
       {
         ios: {
-          fonts: ['./assets/fonts/Inter-Regular.ttf', './assets/fonts/Inter-Medium.ttf', './assets/fonts/Inter-SemiBold.ttf', './assets/fonts/Inter-Bold.ttf'],
+          fonts: [
+            './assets/fonts/Inter-Regular.ttf',
+            './assets/fonts/Inter-Medium.ttf',
+            './assets/fonts/Inter-SemiBold.ttf',
+            './assets/fonts/Inter-Bold.ttf',
+            './assets/fonts/DMSerifDisplay-Regular.ttf',
+          ],
         },
         android: {
           fonts: [
@@ -98,6 +104,8 @@ const config: ExpoConfig = {
                 { path: './assets/fonts/Inter-Bold.ttf', weight: 700 },
               ],
             },
+            // The share card's headline (assets/fonts/OFL-DMSerifDisplay.txt).
+            { fontFamily: 'DMSerifDisplay', fontDefinitions: [{ path: './assets/fonts/DMSerifDisplay-Regular.ttf', weight: 400 }] },
           ],
         },
       },

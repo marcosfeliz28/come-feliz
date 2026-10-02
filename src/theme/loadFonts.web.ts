@@ -16,10 +16,13 @@ let done = false;
 export function loadAppFonts(): void {
   if (done || typeof document === 'undefined') return;
   done = true;
+  const serif = `@font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url('${Asset.fromModule(require('../../assets/fonts/DMSerifDisplay-Regular.ttf')).uri}') format('truetype');}`;
   const css = FILES.map(
     ([weight, file]) =>
       `@font-face{font-family:'Inter';font-style:normal;font-weight:${weight};font-display:swap;src:url('${Asset.fromModule(file).uri}') format('truetype');}`,
-  ).join('\n');
+  )
+    .concat(serif)
+    .join('\n');
   const style = document.createElement('style');
   style.setAttribute('data-app-fonts', '');
   style.textContent = css;

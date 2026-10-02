@@ -2,7 +2,7 @@ import { router, useFocusEffect } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { Text } from '../../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -115,12 +115,6 @@ export default function ProgressScreen() {
     <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
       <BrandBar />
       <PageHeader title={t('progress.title')} />
-      <Card style={{ paddingVertical: spacing.xs }}>
-        <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
-      </Card>
-
-      {goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
-
       <Segmented<Range>
         value={range}
         onChange={setRange}
@@ -140,7 +134,10 @@ export default function ProgressScreen() {
           {/* The period and its average, with how many days it includes (PRO01). */}
           <Card style={{ gap: spacing.sm }}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm }}>
-              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('progress.avgTitle')}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                <Ionicons name="flame" size={20} color={c.primary} />
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('progress.avgTitle')}</Text>
+              </View>
               <Small>{`${formatDayMonth(data.from, locale)}\u00A0–\u00A0${formatDayMonth(data.to, locale)}`}</Small>
             </View>
             {avg.value !== null ? (
@@ -226,6 +223,12 @@ export default function ProgressScreen() {
         </>
       )}
 
+      {/* After the period and its charts (board 4): last week's summary and the habits. */}
+      {goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
+      <Card style={{ paddingVertical: spacing.xs }}>
+        <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
+      </Card>
+
       {advanced && (
         <Card style={{ paddingVertical: spacing.xs }}>
           <ListRow icon="body-outline" title={t('measurements.title')} subtitle={t('measurements.rowHint')} chevron onPress={() => router.push('/measurements')} />
@@ -262,7 +265,7 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
   const c = useColors();
   const scale = useTextScale();
   const [width, setWidth] = useState(0);
-  const tiles = width > 0 && (width - spacing.sm * (items.length - 1)) / items.length >= 112 * scale;
+  const tiles = width > 0 && (width - spacing.sm * (items.length - 1)) / items.length >= 92 * scale;
   return (
     <View
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
@@ -277,10 +280,17 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
           </Text>
         );
         return tiles ? (
-          <View key={k.label} accessible accessibilityLabel={a11y} style={{ flex: 1, padding: spacing.md, gap: 4, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}>
-            <Ionicons name={k.icon} size={18} color={c.brand} />
-            {value}
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{k.label}</Text>
+          <View
+            key={k.label}
+            accessible
+            accessibilityLabel={a11y}
+            style={{ flex: 1, padding: spacing.sm + 2, gap: 4, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
+          >
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+              <Ionicons name={k.icon} size={20} color={k.icon.startsWith('water') ? c.water : c.primary} />
+              {value}
+            </View>
+            <Text style={{ color: c.textMuted, fontSize: font.meta }}>{k.label}</Text>
           </View>
         ) : (
           <View

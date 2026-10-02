@@ -1,7 +1,7 @@
 import { useFocusEffect } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View, type ListRenderItemInfo } from 'react-native';
+import { StyleSheet, View, type ListRenderItemInfo } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
@@ -40,7 +40,8 @@ export default function WeightScreen() {
   const units = profile?.units ?? 'metric';
   const unit = weightUnit(units);
   const [rows, setRows] = useState<WeightRow[]>([]);
-  const [text, setText] = useState('');
+  /** What was typed; null until the person types, so the field shows the last weight ready to save. */
+  const [typed, setText] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
 
   const reload = useCallback(async () => setRows(await listWeights()), []);
@@ -51,6 +52,9 @@ export default function WeightScreen() {
     }, [reload]),
   );
 
+  // Rows go from the oldest to the newest: the last one is the latest weigh-in.
+  const lastShown = rows.length > 0 ? String(Math.round(displayWeight(rows[rows.length - 1].kg, units) * 10) / 10) : '';
+  const text = typed ?? lastShown;
   const value = parseDecimal(text);
   // Validate in kg with the same limits as the profile, whatever unit was typed.
   const typedKg = inputWeightToKg(value, units);
@@ -64,7 +68,7 @@ export default function WeightScreen() {
       await setWeight(todayKey(), kg);
       // Keep the profile (and calculated goals) in sync with the latest weight.
       if (profile) await saveProfile({ ...profile, weightKg: kg });
-      setText('');
+      setText(null);
       await reload();
     } finally {
       setSaving(false);
@@ -176,7 +180,8 @@ export default function WeightScreen() {
       ListHeaderComponent={
         <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }}>
           <PageHeader title={t('weight.title')} />
-          <Card style={{ gap: spacing.md }}>
+          {/* The board's green card to log today's weight, the last one ready in the field. */}
+          <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }}>
             <SectionTitle>{t('weight.logTitle')}</SectionTitle>
             <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
               <Field
@@ -191,11 +196,11 @@ export default function WeightScreen() {
               />
               <Button title={t('common.save')} onPress={save} loading={saving} disabled={!valid} />
             </View>
-          </Card>
+          </View>
           {first && last && (
             <>
-              <Card style={{ flexDirection: 'row', justifyContent: 'space-around' }}>
-                <Stat label={t('weight.start')} value={formatWeight(first.kg, units, locale)} />
+              <Card style={{ flexDirection: 'row' }}>
+                <Stat first label={t('weight.start')} value={formatWeight(first.kg, units, locale)} />
                 <Stat label={t('weight.current')} value={formatWeight(last.kg, units, locale)} />
                 <Stat
                   label={t('weight.change')}
@@ -240,7 +245,8 @@ const WeightChart = memo(function WeightChart({
   const { t } = useTranslation();
   const unit = weightUnit(units);
   return (
-    <Card>
+    <Card style={{ gap: spacing.sm }}>
+      <SectionTitle>{t('weight.chartTitle')}</SectionTitle>
       <LineChart
         points={rows.map((r) => ({
           x: fromDateKey(r.date).getTime(),
@@ -362,10 +368,11 @@ const HistoryRow = memo(function HistoryRow({
   );
 });
 
-function Stat({ label, value, color }: { label: string; value: string; color?: string }) {
+/** One of the three figures, split by thin lines (as on board 4). */
+function Stat({ label, value, color, first = false }: { label: string; value: string; color?: string; first?: boolean }) {
   const c = useColors();
   return (
-    <View style={{ alignItems: 'center', gap: 2 }}>
+    <View style={{ flex: 1, alignItems: 'center', gap: 2, borderLeftWidth: first ? 0 : StyleSheet.hairlineWidth, borderLeftColor: c.border }}>
       <Text style={{ color: color ?? c.text, fontSize: font.large, fontWeight: '700' }}>{value}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
     </View>

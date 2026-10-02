@@ -142,6 +142,13 @@ export const FONT_FAMILY = Platform.select({
   default: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
 });
 
+/** The serif of the share card's headline (board 4): DM Serif Display, regular only. */
+export const FONT_SERIF = Platform.select({
+  android: 'DMSerifDisplay',
+  ios: 'DM Serif Display',
+  default: "'DM Serif Display', Georgia, 'Times New Roman', serif",
+});
+
 /** Body 16, secondary 14, metadata 12 (auxiliary only), page titles 28, featured numbers 36. */
 const BASE_FONT = {
   meta: 12,

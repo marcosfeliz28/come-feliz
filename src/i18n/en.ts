@@ -468,6 +468,7 @@ export const en: Translation = {
   },
   weight: {
     title: 'Weight',
+    chartTitle: 'Your logged weight',
     current: 'Current',
     start: 'Start',
     change: 'Change',

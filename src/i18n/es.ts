@@ -466,6 +466,7 @@ export const es = {
   },
   weight: {
     title: 'Peso',
+    chartTitle: 'Tu peso registrado',
     current: 'Actual',
     start: 'Inicio',
     change: 'Cambio',
