@@ -11,6 +11,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Body, Button } from '../components/ui';
 import { useStartup } from '../lib/startup';
 import { useApp } from '../store/app';
+import { AppHeader } from '../components/AppHeader';
 import { FONT_FAMILY, palettes, spacing, useColors } from '../theme';
 import { loadAppFonts } from '../theme/loadFonts';
 
@@ -74,6 +75,14 @@ export default function RootLayout() {
           screenOptions={{
             headerTintColor: p.primary,
             headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
+            // The redesign boards' bar on every screen: «Come Feliz», back arrow and profile.
+            header: ({ back, options }) => (
+              <AppHeader
+                back={!!back}
+                title={typeof options.title === 'string' ? options.title : undefined}
+                right={options.headerRight?.({ canGoBack: !!back, tintColor: p.primary })}
+              />
+            ),
             headerStyle: { backgroundColor: p.background },
             headerShadowVisible: false,
             headerBackTitle: t('common.back'),
@@ -87,14 +96,14 @@ export default function RootLayout() {
             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
             <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
             <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
-            <Stack.Screen name="share" options={{ title: t('share.title') }} />
+            <Stack.Screen name="share" options={{ title: '' }} />
             <Stack.Screen name="custom-food" />
             <Stack.Screen name="recipe" />
             <Stack.Screen name="my-foods" options={{ title: t('settings.myFoods') }} />
-            <Stack.Screen name="weight" options={{ title: t('weight.title') }} />
+            <Stack.Screen name="weight" options={{ title: '' }} />
             <Stack.Screen name="profile" options={{ title: t('settings.profile') }} />
             <Stack.Screen name="goals" options={{ title: t('settings.goals') }} />
-            <Stack.Screen name="reminders" options={{ title: t('reminders.title') }} />
+            <Stack.Screen name="reminders" options={{ title: '' }} />
             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
             <Stack.Screen name="what-to-eat" options={{ title: t('whatToEat.title') }} />
             <Stack.Screen name="meal" options={{ title: '' }} />
@@ -108,9 +117,9 @@ export default function RootLayout() {
             <Stack.Screen name="save-meal" options={{ title: t('saveMeal.title') }} />
             <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
             <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
-            <Stack.Screen name="premium" options={{ title: t('premium.title'), presentation: 'modal' }} />
-            <Stack.Screen name="redeem" options={{ title: t('redeem.title') }} />
-            <Stack.Screen name="coach-send" options={{ title: t('coachSend.title') }} />
+            <Stack.Screen name="premium" options={{ title: '' }} />
+            <Stack.Screen name="redeem" options={{ title: '' }} />
+            <Stack.Screen name="coach-send" options={{ title: '' }} />
           </Stack.Protected>
           <Stack.Protected guard={!hasProfile}>
             <Stack.Screen name="onboarding" options={{ headerShown: false }} />

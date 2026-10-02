@@ -37,47 +37,6 @@ export function Eyebrow({ children, color }: { children: ReactNode; color?: stri
   );
 }
 
-/** App name and a button to the profile (initials when there is a name). */
-export function BrandBar({ name, onProfile }: { name?: string; onProfile: () => void }) {
-  const { t } = useTranslation();
-  const c = useColors();
-  const initials = (name ?? '')
-    .trim()
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0]?.toUpperCase())
-    .join('');
-  return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-        <Ionicons name="leaf-outline" size={20} color={c.primary} />
-        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', letterSpacing: -0.1 }}>Come Feliz</Text>
-      </View>
-      <Pressable
-        onPress={onProfile}
-        accessibilityRole="button"
-        accessibilityLabel={t('diary.openProfile')}
-        style={({ pressed }) => ({
-          width: TOUCH,
-          height: TOUCH,
-          borderRadius: radius.lg,
-          backgroundColor: c.primarySoft,
-          alignItems: 'center',
-          justifyContent: 'center',
-          opacity: pressed ? 0.7 : 1,
-        })}
-      >
-        {initials ? (
-          <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{initials}</Text>
-        ) : (
-          <Ionicons name="person-outline" size={22} color={c.primary} />
-        )}
-      </Pressable>
-    </View>
-  );
-}
-
 /** Big day title with the streak beside it, and the date with buttons to the previous and next day. */
 export function DayHeader({
   title,

@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { LineChart } from '../components/charts';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { WeightTrendNote } from '../components/WeightTrendNote';
-import { Button, Card, EmptyState, Field, IconButton, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, Field, IconButton, PageHeader, SectionTitle, Small } from '../components/ui';
 import { deleteWeight, listWeights, setWeight, type WeightRow } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { addDays, fromDateKey, todayKey } from '../lib/dates';
@@ -175,6 +175,7 @@ export default function WeightScreen() {
       initialNumToRender={10}
       ListHeaderComponent={
         <View style={{ gap: spacing.lg, paddingBottom: spacing.lg }}>
+          <PageHeader title={t('weight.title')} />
           <Card style={{ gap: spacing.md }}>
             <SectionTitle>{t('weight.logTitle')}</SectionTitle>
             <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>

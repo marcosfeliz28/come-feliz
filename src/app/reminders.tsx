@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, Pressable, Switch, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Body, Button, Card, Chip, Divider, ErrorNote, IconButton, InfoNote, Screen, SectionTitle, Small, SWITCH_THUMB, type IconName } from '../components/ui';
+import { Button, Card, Chip, Divider, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, SWITCH_THUMB, type IconName } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { formatTime } from '../lib/format';
 import { useForeground } from '../lib/foreground';
@@ -126,7 +126,7 @@ export default function RemindersScreen() {
 
   return (
     <Screen>
-      <Body muted>{t('reminders.subtitle')}</Body>
+      <PageHeader title={t('reminders.title')} subtitle={t('reminders.subtitle')} />
 
       <AccessCard access={access} anyOn={anyOn} planned={planned} asking={asking} onAsk={askPermission} />
       {failed && <ErrorNote text={t('reminders.scheduleError')} onRetry={() => schedule(reminders)} retryLabel={t('common.retry')} />}

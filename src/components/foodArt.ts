@@ -106,6 +106,20 @@ const ART: Record<FoodArtKind, string> = {
       `<circle cx="70" cy="90" r="1.3" fill="#3B2A1A"/><circle cx="80" cy="104" r="1.3" fill="#3B2A1A"/><circle cx="130" cy="114" r="1.3" fill="#3B2A1A"/><circle cx="120" cy="102" r="1.3" fill="#3B2A1A"/>` +
       herbs([[98, 136, 10], [106, 70, -30]]),
   ),
+  friedEgg: svg(
+    plate('#F1E7D6') +
+      `<path d="M62 92c-6-24 22-38 42-30 20-14 48 0 40 24 16 12 6 40-16 40-12 16-44 14-50-2-22 2-32-20-16-32z" fill="#FFFFFF" stroke="#EADFCB" stroke-width="2"/>` +
+      `<circle cx="102" cy="98" r="18" fill="#F2B33D"/><circle cx="96" cy="92" r="6" fill="#F7CB6B"/>` +
+      `<path d="M70 118q8 6 18 4" stroke="#D9A75A" stroke-width="3" stroke-linecap="round" fill="none" opacity=".6"/>` +
+      herbs([[132, 124, 20], [74, 80, -30]]),
+  ),
+  scrambledEgg: svg(
+    plate('#F1E7D6') +
+      [[78, 90, 20], [104, 82, 18], [124, 100, 19], [92, 112, 21], [118, 124, 16], [72, 120, 14]]
+        .map(([x, y, r]) => `<path d="M${x - r} ${y}q${r * 0.4} ${-r} ${r} ${-r * 0.8}q${r * 0.8} ${-r * 0.2} ${r} ${r * 0.7}q${-r * 0.1} ${r} ${-r} ${r}q${-r * 0.9} 0 ${-r} ${-r * 0.9}z" fill="#F5C843" stroke="#E2A92A" stroke-width="1.5"/>`)
+        .join('') +
+      herbs([[100, 100, 10], [86, 128, -20], [128, 84, 40]]),
+  ),
   fish: svg(
     plate('#DCE8EE') +
       `<g transform="rotate(-12 96 104)"><path d="M146 104l22-18v36z" fill="#C98A4E"/><ellipse cx="98" cy="104" rx="52" ry="26" fill="#D9A066"/>` +
@@ -239,6 +253,13 @@ const ART: Record<FoodArtKind, string> = {
       `<ellipse cx="100" cy="82" rx="36" ry="10" fill="#9C4F14"/><ellipse cx="96" cy="80" rx="22" ry="5" fill="#C06A22" opacity=".8"/>` +
       `<path d="M70 84q-2 14 2 22M84 90q0 10 3 14M118 90q1 12-2 18M130 86q2 10-1 16" stroke="#9C4F14" stroke-width="5" stroke-linecap="round" fill="none"/>` +
       `<path d="M76 100q4 18 0 30" stroke="#F7D68C" stroke-width="5" stroke-linecap="round" opacity=".8"/>`,
+  ),
+  oil: svg(
+    plate('#F1E7D6') +
+      `<ellipse cx="100" cy="104" rx="34" ry="26" fill="#FFFFFF" stroke="#EADFCB" stroke-width="2"/>` +
+      `<ellipse cx="100" cy="102" rx="27" ry="19" fill="#E9B63C"/><ellipse cx="92" cy="96" rx="10" ry="5" fill="#F6D57A" opacity=".8"/>` +
+      `<path d="M126 92l34-26" stroke="#B9B2A4" stroke-width="7" stroke-linecap="round"/>` +
+      herbs([[64, 136, 20], [140, 132, -30]]),
   ),
 };
 

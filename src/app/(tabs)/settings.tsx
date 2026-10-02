@@ -9,6 +9,7 @@ import { Text } from '../../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountCard } from '../../components/AccountCard';
+import { BrandBar } from '../../components/AppHeader';
 import { Card, Divider, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
@@ -193,6 +194,7 @@ export default function SettingsScreen() {
 
   return (
     <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
+      <BrandBar />
       <PageHeader title={t('settings.title')} />
       <Card
         style={{

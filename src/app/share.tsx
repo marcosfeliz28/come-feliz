@@ -8,7 +8,7 @@ import { Text } from '../components/typography';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { captureRef, releaseCapture } from 'react-native-view-shot';
 
-import { Body, Button, Card, Chip, Divider, InfoNote, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
+import { Body, Button, Card, Chip, Divider, InfoNote, PageHeader, Screen, SectionTitle, Small, SwitchRow } from '../components/ui';
 import { BRAND } from '../config';
 import { getEntriesForDate, listLoggedDays } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -99,6 +99,7 @@ export default function ShareScreen() {
 
   return (
     <Screen>
+      <PageHeader title={t('share.title')} />
       <SectionTitle>{t('share.preview')}</SectionTitle>
       <View style={{ alignItems: 'center' }}>
         {/* The card itself: everything inside this view is what gets shared. */}

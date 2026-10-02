@@ -8,6 +8,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
 import { CalorieChart, LineChart, MacroSplit, type ChartBar } from '../../components/charts';
+import { BrandBar } from '../../components/AppHeader';
 import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
@@ -112,7 +113,8 @@ export default function ProgressScreen() {
 
   return (
     <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
-      <PageHeader eyebrow={t('progress.eyebrow')} title={t('progress.title')} />
+      <BrandBar />
+      <PageHeader title={t('progress.title')} />
       <Card style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
       </Card>

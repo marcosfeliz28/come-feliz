@@ -7,7 +7,7 @@ import { Alert, Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PhotoPackCard } from '../components/PhotoPackCard';
-import { Body, Button, Card, ErrorNote, InfoNote, ListRow, Screen, Small, StatusPill, type IconName } from '../components/ui';
+import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small, StatusPill, type IconName } from '../components/ui';
 import { BRAND, FEATURES, LEGAL_URLS } from '../config';
 import { currentLocale } from '../i18n';
 import { refreshCredits } from '../lib/credits';
@@ -115,7 +115,7 @@ export default function PremiumScreen() {
   return (
     <Screen>
       <View style={{ gap: spacing.sm }}>
-        <Body muted>{t('premium.lead')}</Body>
+        <PageHeader title={t('premium.title')} subtitle={t('premium.lead')} />
         <StatusPill tone="sage" icon="person-circle-outline" label={t('premium.current', { tier: t(`tiers.${tier}`) })} />
       </View>
 

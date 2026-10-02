@@ -77,7 +77,7 @@ export default function ConsistencyScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('consistency.eyebrow')} title={t('consistency.title')} subtitle={t('consistency.subtitle')} />
+      <PageHeader title={t('consistency.title')} subtitle={t('consistency.subtitle')} />
 
       {/* The current logging streak. */}
       <View

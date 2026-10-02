@@ -6,6 +6,7 @@ import { Pressable, View } from 'react-native';
 import { Text } from '../../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BrandBar } from '../../components/AppHeader';
 import { Avatar, Button, PageHeader, Screen, StatusPill, type IconName } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
 import { currentLocale } from '../../i18n';
@@ -34,6 +35,7 @@ export default function CoachScreen() {
 
   return (
     <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
+      <BrandBar />
       <PageHeader title={t('coach.title')} subtitle={t('coach.subtitle')} />
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>

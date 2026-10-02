@@ -2,6 +2,7 @@
 
 Decisión del dueño (2 de octubre de 2026): las fotos de comida de la app las genera ChatGPT, **una
 por una**, y se mandan a Claude para ponerlas en la app. Mientras no llegan, la app usa dibujos.
+Para que la app se parezca mucho a las láminas, se añadieron 3 fotos que salen en ellas (19 a 21).
 
 ## Cómo hacerlo
 
@@ -27,7 +28,7 @@ aprobada por él.
 > con un poco de mesa alrededor. Sin texto, sin letras, sin logos, sin marcas de agua, sin manos,
 > sin personas, sin cubiertos y sin otros platos. Imagen cuadrada de 1024 × 1024 píxeles.
 
-## Las 18 fotos
+## Las 21 fotos
 
 | # | Archivo | Descripción (va en lugar de `[DESCRIPCIÓN]`) | Dónde sale |
 |---|---|---|---|
@@ -35,7 +36,7 @@ aprobada por él.
 | 2 | `arroz.jpg` | arroz blanco cocido, suelto, servido solo | Arroz, concón, chofán |
 | 3 | `habichuelas.jpg` | habichuelas rojas guisadas en un plato hondo | Habichuelas, guandules, lentejas |
 | 4 | `pollo.jpg` | pollo guisado dominicano, dos muslos con su salsa y un poco de cilantro | Pollo, pavo |
-| 5 | `huevos.jpg` | dos huevos hervidos pelados y cortados por la mitad | Huevos |
+| 5 | `huevos.jpg` | dos huevos hervidos pelados y cortados por la mitad | Huevo hervido y otros huevos |
 | 6 | `pescado.jpg` | un filete de pescado a la plancha con una rodaja de limón | Pescado, bacalao, atún, camarones |
 | 7 | `carne.jpg` | carne de res guisada en trozos, con su salsa y ají | Res, cerdo, chivo, salami, longaniza |
 | 8 | `ensalada.jpg` | ensalada verde con lechuga, tomate, pepino y cebolla morada | Ensaladas y vegetales |
@@ -49,6 +50,9 @@ aprobada por él.
 | 16 | `bebida.jpg` | un vaso de jugo de chinola con hielo, visto un poco de lado | Jugos, refrescos, batidos |
 | 17 | `cafe.jpg` | una taza de café negro en su platito, vista desde arriba | Café, té |
 | 18 | `dulce.jpg` | un flan con caramelo en un plato de postre | Dulces y postres |
+| 19 | `huevo-frito.jpg` | un huevo frito con la yema entera, en un plato pequeño | Huevo frito (como en la lámina de Registro) |
+| 20 | `huevo-revuelto.jpg` | huevos revueltos dorados y cremosos en un plato pequeño | Huevos revueltos, revoltillo, tortilla de huevo |
+| 21 | `aceite.jpg` | una cucharada de aceite vegetal dorado sobre un platito, con la cuchara | Aceite, mantequilla, margarina (en «Tu plato», como en la lámina) |
 
 ## Lo que hace Claude con ellas
 

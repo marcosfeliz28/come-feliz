@@ -13,7 +13,8 @@ import { Confetti } from '../../components/Confetti';
 import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
-import { BrandBar, DayHeader, DaySummaryCard, LogActions, MealRow, WaterRow, WhatToEatCard, type QuickAction } from '../../components/today';
+import { BrandBar } from '../../components/AppHeader';
+import { DayHeader, DaySummaryCard, LogActions, MealRow, WaterRow, WhatToEatCard, type QuickAction } from '../../components/today';
 import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, Screen, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
@@ -362,7 +363,7 @@ export default function TodayScreen() {
   return (
     <View style={{ flex: 1 }}>
       <Screen contentStyle={[{ paddingTop: insets.top + spacing.sm }, wide && { maxWidth: 1200 }]}>
-        <BrandBar name={profile?.name} onProfile={() => router.push('/profile')} />
+        <BrandBar />
 
         <DayHeader
           title={dayLabel}

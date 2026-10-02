@@ -94,7 +94,7 @@ export default function PendingPhotosScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('pending.eyebrow')} title={t('pending.title')} subtitle={t('pending.subtitle')} />
+      <PageHeader title={t('pending.title')} subtitle={t('pending.subtitle')} />
 
       <View style={{ gap: spacing.md }}>
         <SectionTitle>{t('pending.newPhoto')}</SectionTitle>

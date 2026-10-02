@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Body, Button, Card, ErrorNote, InfoNote, Screen, StatusPill } from '../components/ui';
+import { Body, Button, Card, ErrorNote, InfoNote, PageHeader, Screen, StatusPill } from '../components/ui';
 import { BRAND } from '../config';
 import { currentLocale } from '../i18n';
 import { refreshCredits } from '../lib/credits';
@@ -94,7 +94,7 @@ export default function RedeemScreen() {
 
   return (
     <Screen>
-      <Body muted>{t('redeem.intro', { coach: BRAND.coachName })}</Body>
+      <PageHeader title={t('redeem.title')} subtitle={t('redeem.intro', { coach: BRAND.coachName })} />
 
       {arrived && active ? (
         <InfoNote icon="checkmark-circle-outline" title={t('redeem.successTitle')} text={t('redeem.successText', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />

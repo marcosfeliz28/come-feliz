@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Linking, View } from 'react-native';
 import { Text } from '../components/typography';
 
-import { Avatar, Button, Card, Divider, ErrorNote, InfoNote, Screen, SectionTitle, Segmented, SwitchRow } from '../components/ui';
+import { Avatar, Button, Card, Divider, ErrorNote, InfoNote, PageHeader, Screen, SectionTitle, Segmented, SwitchRow } from '../components/ui';
 import { BRAND } from '../config';
 import { getDailyTotals, getWaterRange, kvGet, kvSet, listWeights, type DayTotals } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -127,6 +127,7 @@ export default function CoachSendScreen() {
 
   return (
     <Screen>
+      <PageHeader title={t('coachSend.title')} />
       <Segmented<Kind>
         value={kind}
         onChange={(k) => {

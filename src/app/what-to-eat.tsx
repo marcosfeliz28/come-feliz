@@ -115,7 +115,7 @@ export default function WhatToEatScreen() {
 
   const header = (
     <View style={{ gap: spacing.lg, marginBottom: spacing.md }}>
-      <PageHeader eyebrow={t('whatToEat.eyebrow')} title={t('whatToEat.title')} subtitle={t('whatToEat.subtitle', { meal: t(`whatToEat.for.${meal}`) })} />
+      <PageHeader title={t('whatToEat.title')} subtitle={t('whatToEat.subtitle', { meal: t(`whatToEat.for.${meal}`) })} />
       <BudgetCard remaining={remaining} />
       {!goalReached && (
         <>

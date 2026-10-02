@@ -12,6 +12,8 @@ export const FOOD_ART_KINDS = [
   'beans',
   'chicken',
   'eggs',
+  'friedEgg',
+  'scrambledEgg',
   'fish',
   'meat',
   'salad',
@@ -25,6 +27,7 @@ export const FOOD_ART_KINDS = [
   'drink',
   'coffee',
   'sweet',
+  'oil',
 ] as const;
 export type FoodArtKind = (typeof FOOD_ART_KINDS)[number];
 
@@ -41,7 +44,11 @@ const NAME_RULES: [RegExp, FoodArtKind][] = [
   [/\b(avena|cereal|granola|corn flakes|oats?|oatmeal)\b/, 'oats'],
   [/\b(tostones?|maduros? fritos?|platano frito|fried plantain)\b/, 'tostones'],
   [/\b(mangu|platanos?|guineitos?|yuca|batata|yautia|name|malanga|mofongo|papa|papas|pure|plantain|cassava|potato)\b/, 'viveres'],
-  [/\b(huevos?|omelet|tortilla de huevo|eggs?)\b/, 'eggs'],
+  [/\b(huevos? fritos?|fried eggs?)\b/, 'friedEgg'],
+  [/\b(huevos? revueltos?|revoltillo|omelet|tortilla de huevo|scrambled eggs?)\b/, 'scrambledEgg'],
+  [/\b(huevos?|eggs?)\b/, 'eggs'],
+  // Only when the food is the fat itself («Aceite de oliva»), not «Arroz blanco (con aceite)».
+  [/^(aceite|mantequilla|margarina|manteca|oil|olive oil|butter|margarine)\b/, 'oil'],
   [/\b(moro|locrio|bandera|arroz con pollo|plato|combo|burrito|taco|empanada|pastelon|quipe|pizza|sandwich|chimi|hamburguesa|burger)\b/, 'plate'],
   [/\b(pollo|pechuga|pavo|chicken|turkey)\b/, 'chicken'],
   [/\b(pescado|bacalao|arenque|atun|salmon|camarones?|mariscos?|sardinas?|tilapia|chillo|mero|fish|tuna|shrimp|ceviche)\b/, 'fish'],

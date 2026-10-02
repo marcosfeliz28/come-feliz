@@ -224,7 +224,7 @@ export default function FoodScreen() {
         options={{
           title: '',
           headerRight: () => (
-            <IconButton icon={favorite ? 'star' : 'star-outline'} label={t('food.favorite')} onPress={toggleFavorite} />
+            <IconButton icon={favorite ? 'heart' : 'heart-outline'} color={c.primary} label={t('food.favorite')} onPress={toggleFavorite} />
           ),
         }}
       />
