@@ -3,8 +3,9 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Linking, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Body, Button, Card, Screen, Small, Title } from '../../components/ui';
+import { Body, Button, Card, PageHeader, Screen, Small, Title } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
 import { getDailyTotals, getWaterRange, listWeights } from '../../db/repo';
 import { currentLocale } from '../../i18n';
@@ -13,10 +14,11 @@ import { formatDateFull, formatDateShort, formatNumber } from '../../lib/format'
 import { buildSummary, whatsappUrl } from '../../lib/summary';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
-import { font, spacing, useColors } from '../../theme';
+import { font, radius, spacing, useColors } from '../../theme';
 
 export default function CoachScreen() {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
@@ -72,13 +74,14 @@ export default function CoachScreen() {
   };
 
   return (
-    <Screen>
-      <Card style={{ alignItems: 'center', gap: spacing.md, backgroundColor: c.primarySoft, borderColor: c.primarySoft }}>
-        <View style={{ backgroundColor: c.surface, borderRadius: 999, padding: spacing.lg }}>
-          <Ionicons name="barbell" size={36} color={c.primary} />
+    <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
+      <PageHeader eyebrow={t('coach.eyebrow')} title={t('tabs.coach')} />
+      <Card style={{ gap: spacing.md, backgroundColor: c.inverse, borderColor: c.inverse }}>
+        <View style={{ width: 56, height: 56, borderRadius: radius.lg, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' }}>
+          <Ionicons name="barbell" size={30} color={c.onPrimary} />
         </View>
-        <Title style={{ textAlign: 'center' }}>{t('coach.heroTitle', { coach: BRAND.coachName })}</Title>
-        <Body center>{t('coach.heroBody', { coach: BRAND.coachName })}</Body>
+        <Title style={{ color: c.onInverse }}>{t('coach.heroTitle', { coach: BRAND.coachName })}</Title>
+        <Body style={{ color: c.onInverseMuted }}>{t('coach.heroBody', { coach: BRAND.coachName })}</Body>
       </Card>
 
       {unlocked ? (

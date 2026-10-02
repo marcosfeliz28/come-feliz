@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { SvgXml } from 'react-native-svg';
 
 import { currentLocale } from '../i18n';
@@ -11,7 +11,7 @@ import { font, radius, spacing, useColors } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { WaterTank } from './diary';
 import { PLATE_ILLUSTRATION } from './illustrations';
-import { Button, IconButton, type IconName } from './ui';
+import { Button, IconButton, useTextScale, type IconName } from './ui';
 
 /**
  * Pieces of the Today screen in the new design (ChatGPT review with Gemini's proposal). Every number
@@ -24,11 +24,6 @@ const MACRO_BASIS = 88;
 /** Minimum touch target of the project (48 dp, Android's guideline). */
 const TOUCH = 48;
 
-/** How much bigger text is than normal (the app's setting times the phone's). */
-function useTextScale(): number {
-  const { fontScale } = useWindowDimensions();
-  return (font.body / 16) * Math.max(1, fontScale);
-}
 
 /** Small uppercase label over a section. */
 export function Eyebrow({ children, color }: { children: ReactNode; color?: string }) {

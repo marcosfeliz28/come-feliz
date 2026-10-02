@@ -202,7 +202,7 @@ export const en: Translation = {
     copyFromDay: 'Copy from another day',
     titleLog: 'Add to {{meal}}',
     titleRecipe: 'Add ingredient',
-    searchPlaceholder: 'Search a food (e.g. rice, plantain)',
+    searchPlaceholder: 'Search: rice, plantain…',
     tabs: {
       search: 'Search',
       recent: 'Recent',
@@ -231,6 +231,8 @@ export const en: Translation = {
     aiTag: 'AI',
   },
   food: {
+    eyebrowReview: 'Check the serving',
+    eyebrowEdit: 'What you logged',
     serving: 'Serving',
     quantity: 'Quantity',
     meal: 'Meal',
@@ -410,6 +412,7 @@ export const en: Translation = {
     deleteConfirm: 'Delete this entry?',
   },
   progress: {
+    eyebrow: 'How you’re doing',
     title: 'Progress',
     range: {
       7: '7 days',
@@ -429,6 +432,7 @@ export const en: Translation = {
     goalLine: 'Goal',
   },
   coach: {
+    eyebrow: 'Your coach',
     heroTitle: 'Train with {{coach}}',
     heroBody: 'With the Coach plan you chat with {{coach}} on WhatsApp and send your summary in one tap.',
     chat: 'Message on WhatsApp',

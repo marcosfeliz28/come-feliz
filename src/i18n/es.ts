@@ -200,7 +200,7 @@ export const es = {
     copyFromDay: 'Copiar de otro día',
     titleLog: 'Añadir a {{meal}}',
     titleRecipe: 'Añadir ingrediente',
-    searchPlaceholder: 'Busca un alimento (ej. mangú, arroz)',
+    searchPlaceholder: 'Busca: mangú, arroz…',
     tabs: {
       search: 'Buscar',
       recent: 'Recientes',
@@ -229,6 +229,8 @@ export const es = {
     aiTag: 'IA',
   },
   food: {
+    eyebrowReview: 'Revisa la porción',
+    eyebrowEdit: 'Lo que anotaste',
     serving: 'Porción',
     quantity: 'Cantidad',
     meal: 'Comida',
@@ -408,6 +410,7 @@ export const es = {
     deleteConfirm: '¿Eliminar este registro?',
   },
   progress: {
+    eyebrow: 'Cómo vas',
     title: 'Progreso',
     range: {
       7: '7 días',
@@ -427,6 +430,7 @@ export const es = {
     goalLine: 'Meta',
   },
   coach: {
+    eyebrow: 'Tu entrenador',
     heroTitle: 'Entrena con {{coach}}',
     heroBody: 'Con el plan Coach hablas directo con {{coach}} por WhatsApp y le envías tu resumen con un toque.',
     chat: 'Escribir por WhatsApp',

@@ -2,13 +2,14 @@ import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
 import { BarChart, LineChart, MacroSplit } from '../../components/charts';
 import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
-import { Card, Divider, EmptyState, ListRow, Screen, Segmented, SectionTitle, Small } from '../../components/ui';
+import { Card, Divider, EmptyState, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { fromDateKey, lastNDays, todayKey } from '../../lib/dates';
@@ -27,6 +28,7 @@ type Data = { days: DayTotals[]; weights: WeightRow[]; avgWaterMl: number };
 
 export default function ProgressScreen() {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
@@ -85,7 +87,8 @@ export default function ProgressScreen() {
   const unit = weightUnit(units);
 
   return (
-    <Screen>
+    <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
+      <PageHeader eyebrow={t('progress.eyebrow')} title={t('progress.title')} />
       <Card style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
       </Card>

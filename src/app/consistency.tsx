@@ -4,8 +4,7 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { Eyebrow } from '../components/today';
-import { Card, Loading, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
+import { Card, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listLoggedDays } from '../db/repo';
 import { type Badge, type BadgeId, computeBadges, longestRun, visibleBadges, waterGoalDays } from '../lib/consistency';
 import { todayKey } from '../lib/dates';
@@ -72,13 +71,7 @@ export default function ConsistencyScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: '' }} />
-      <View style={{ gap: 6 }}>
-        <Eyebrow>{t('consistency.eyebrow')}</Eyebrow>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.hero - 4, fontWeight: '800', letterSpacing: -1 }}>
-          {t('consistency.title')}
-        </Text>
-        <Text style={{ color: c.textMuted, fontSize: font.body }}>{t('consistency.subtitle')}</Text>
-      </View>
+      <PageHeader eyebrow={t('consistency.eyebrow')} title={t('consistency.title')} subtitle={t('consistency.subtitle')} />
 
       {/* The current logging streak. */}
       <View

@@ -6,7 +6,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View, type ListRenderItemInfo 
 
 import { ListScreen } from '../components/ListScreen';
 import { Eyebrow } from '../components/today';
-import { Button, Chip, EmptyState, Field, Loading, Small, type IconName } from '../components/ui';
+import { Button, Chip, EmptyState, Field, Loading, PageHeader, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getEntriesForDate } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -107,13 +107,7 @@ export default function WhatToEatScreen() {
 
   const header = (
     <View style={{ gap: spacing.lg, marginBottom: spacing.md }}>
-      <View style={{ gap: 6 }}>
-        <Eyebrow>{t('whatToEat.eyebrow')}</Eyebrow>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.hero - 4, fontWeight: '800', letterSpacing: -1 }}>
-          {t('whatToEat.title')}
-        </Text>
-        <Text style={{ color: c.textMuted, fontSize: font.body }}>{t('whatToEat.subtitle', { meal: t(`whatToEat.for.${meal}`) })}</Text>
-      </View>
+      <PageHeader eyebrow={t('whatToEat.eyebrow')} title={t('whatToEat.title')} subtitle={t('whatToEat.subtitle', { meal: t(`whatToEat.for.${meal}`) })} />
       <BudgetCard remaining={remaining} />
       {!goalReached && (
         <>

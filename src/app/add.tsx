@@ -6,7 +6,7 @@ import { ActivityIndicator, Pressable, ScrollView, Text, View, type ListRenderIt
 
 import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
-import { Divider, EmptyState, Field, Segmented, Small, type IconName } from '../components/ui';
+import { Divider, EmptyState, Field, PageHeader, Segmented, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -187,8 +187,13 @@ export default function AddScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: c.background }}>
-      <Stack.Screen options={{ title: recipeMode ? t('add.titleRecipe') : t('add.titleLog', { meal: t(`meals.${meal}`) }) }} />
+      {/* The bar keeps its title for screen readers and the back button; the page shows it big. */}
+      <Stack.Screen options={{ title: '' }} />
       <View style={{ padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.sm }}>
+        <PageHeader
+          eyebrow={recipeMode ? undefined : t('diary.logFood')}
+          title={recipeMode ? t('add.titleRecipe') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
+        />
         <Field
           value={query}
           onChangeText={(q) => {
@@ -212,9 +217,9 @@ export default function AddScreen() {
                 flexDirection: 'row',
                 alignItems: 'center',
                 gap: 6,
-                paddingHorizontal: spacing.md,
-                paddingVertical: spacing.sm,
-                borderRadius: radius.pill,
+                minHeight: 48,
+                paddingHorizontal: spacing.lg,
+                borderRadius: radius.md,
                 backgroundColor: c.primarySoft,
                 opacity: pressed ? 0.7 : 1,
               })}
@@ -258,6 +263,7 @@ export default function AddScreen() {
                     flexDirection: 'row',
                     alignItems: 'center',
                     gap: spacing.sm,
+                    minHeight: 48,
                     paddingVertical: spacing.md,
                     opacity: pressed ? 0.6 : 1,
                   })}

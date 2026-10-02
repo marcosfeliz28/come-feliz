@@ -9,6 +9,7 @@ import {
   Switch,
   Text,
   TextInput,
+  useWindowDimensions,
   View,
   type ScrollViewProps,
   type StyleProp,
@@ -20,6 +21,12 @@ import {
 import { font, radius, spacing, useColors } from '../theme';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
+
+/** How much bigger text is than normal: the app's text size setting times the phone's. */
+export function useTextScale(): number {
+  const { fontScale } = useWindowDimensions();
+  return (font.body / 16) * Math.max(1, fontScale);
+}
 
 /**
  * A white thumb on every platform. Android and the web otherwise pick their own accent color
@@ -48,8 +55,8 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
       style={[
         {
           backgroundColor: c.surface,
-          borderRadius: radius.lg,
-          padding: spacing.lg,
+          borderRadius: radius.xl,
+          padding: spacing.lg + 4,
           borderWidth: StyleSheet.hairlineWidth,
           borderColor: c.border,
         },
@@ -63,7 +70,7 @@ export function Card({ children, style }: { children: ReactNode; style?: StylePr
 
 export function Title({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '700' }, style]}>{children}</Text>;
+  return <Text style={[{ color: c.text, fontSize: font.title, fontWeight: '800', letterSpacing: -0.4 }, style]}>{children}</Text>;
 }
 
 export function Body({
@@ -95,11 +102,35 @@ export function Small({ children, style }: { children: ReactNode; style?: StyleP
   return <Text style={[{ color: c.textMuted, fontSize: font.small, lineHeight: 18 }, style]}>{children}</Text>;
 }
 
+/**
+ * The top of a screen in the new design: a small label, a big title and a line under it. Tab
+ * screens use it instead of the navigation bar's title.
+ */
+export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: string; title: string; subtitle?: string; right?: ReactNode }) {
+  const c = useColors();
+  return (
+    <View style={{ gap: 6 }}>
+      {eyebrow ? (
+        <Text style={{ color: c.textMuted, fontSize: font.small - 1, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
+      ) : null}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.hero - 4, fontWeight: '800', letterSpacing: -1, flexShrink: 1 }}>
+          {title}
+        </Text>
+        {right}
+      </View>
+      {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.body }}>{subtitle}</Text> : null}
+    </View>
+  );
+}
+
 export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   const c = useColors();
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-      <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{children}</Text>
+      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800', flexShrink: 1 }}>
+        {children}
+      </Text>
       {right}
     </View>
   );
@@ -134,7 +165,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
       style={({ pressed }) => [
         {
           backgroundColor: bg,
-          borderRadius: radius.pill,
+          borderRadius: small ? radius.md : radius.lg,
           paddingVertical: small ? spacing.sm : spacing.md + 2,
           paddingHorizontal: small ? spacing.md : spacing.xl,
           flexDirection: 'row',
@@ -142,7 +173,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
           justifyContent: 'center',
           gap: spacing.sm,
           opacity: inactive ? 0.5 : pressed ? 0.85 : 1,
-          minHeight: small ? 36 : 48,
+          minHeight: small ? 44 : 52,
         },
         style,
       ]}
@@ -182,8 +213,8 @@ export function IconButton({
       accessibilityState={{ disabled }}
       disabled={disabled}
       onPress={onPress}
-      hitSlop={10}
-      style={({ pressed }) => ({ padding: spacing.xs, opacity: pressed ? 0.6 : 1 })}
+      hitSlop={4}
+      style={({ pressed }) => ({ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
       <Ionicons name={icon} size={size} color={disabled ? c.border : (color ?? c.primary)} />
     </Pressable>
@@ -243,6 +274,18 @@ export function Segmented<T extends string | number>({
   onChange: (value: T) => void;
 }) {
   const c = useColors();
+  const { width } = useWindowDimensions();
+  // Room for every label on one line: about 96 points per option at normal size, more with big text.
+  const crowded = options.length * 96 * useTextScale() > width - spacing.lg * 2;
+  if (crowded) {
+    return (
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+        {options.map((o) => (
+          <Chip key={String(o.value)} tone="strong" label={o.label} selected={o.value === value} onPress={() => onChange(o.value)} />
+        ))}
+      </View>
+    );
+  }
   return (
     <View style={{ flexDirection: 'row', backgroundColor: c.surfaceAlt, borderRadius: radius.pill, padding: 3 }}>
       {options.map((o) => {
@@ -297,7 +340,8 @@ export function OptionCard({
         alignItems: 'center',
         gap: spacing.md,
         padding: spacing.lg,
-        borderRadius: radius.lg,
+        minHeight: 56,
+        borderRadius: radius.xl,
         borderWidth: 2,
         borderColor: selected ? c.primary : c.border,
         backgroundColor: selected ? c.primarySoft : c.surface,
@@ -340,6 +384,7 @@ export function ListRow({
         flexDirection: 'row',
         alignItems: 'center',
         gap: spacing.md,
+        minHeight: 56,
         paddingVertical: spacing.md,
         opacity: pressed ? 0.6 : 1,
       })}

@@ -5,8 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MacroSplit } from '../components/charts';
-import { Eyebrow } from '../components/today';
-import { Button, Card, EmptyState, Loading, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { getEntriesForDate } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
@@ -65,13 +64,7 @@ export default function MealScreen() {
   return (
     <Screen>
       <Stack.Screen options={{ title: '' }} />
-      <View style={{ gap: 6 }}>
-        <Eyebrow>{t('meal.eyebrow')}</Eyebrow>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.hero - 4, fontWeight: '800', letterSpacing: -1 }}>
-          {name}
-        </Text>
-        <Text style={{ color: c.textMuted, fontSize: font.body }}>{formatDateLong(date, locale)}</Text>
-      </View>
+      <PageHeader eyebrow={t('meal.eyebrow')} title={name} subtitle={formatDateLong(date, locale)} />
 
       {entries.length === 0 ? (
         <View style={{ gap: spacing.md }}>

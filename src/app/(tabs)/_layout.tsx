@@ -32,6 +32,7 @@ export default function TabsLayout() {
         name="progress"
         options={{
           title: t('tabs.progress'),
+          headerShown: false,
           tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? 'stats-chart' : 'stats-chart-outline'} size={size} color={color} />,
         }}
       />
@@ -40,6 +41,7 @@ export default function TabsLayout() {
         name="coach"
         options={{
           title: t('tabs.coach'),
+          headerShown: false,
           tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? 'chatbubbles' : 'chatbubbles-outline'} size={size} color={color} />,
         }}
       />
@@ -47,6 +49,7 @@ export default function TabsLayout() {
         name="settings"
         options={{
           title: t('tabs.settings'),
+          headerShown: false,
           tabBarIcon: ({ color, size, focused }) => <Ionicons name={focused ? 'settings' : 'settings-outline'} size={size} color={color} />,
         }}
       />

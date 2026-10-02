@@ -4,10 +4,11 @@ import { router, useFocusEffect } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Text, View } from 'react-native';
+import { Alert, Pressable, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountCard } from '../../components/AccountCard';
-import { Card, Divider, ListRow, Screen, Segmented, SectionTitle, Small, SwitchRow } from '../../components/ui';
+import { Card, Divider, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
@@ -23,6 +24,7 @@ import { font, spacing, useColors } from '../../theme';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
+  const insets = useSafeAreaInsets();
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
@@ -174,7 +176,8 @@ export default function SettingsScreen() {
   };
 
   return (
-    <Screen>
+    <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
+      <PageHeader title={t('settings.title')} />
       <Card
         style={{
           flexDirection: 'row',
@@ -189,13 +192,13 @@ export default function SettingsScreen() {
           <Small>{t('settings.plan')}</Small>
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{t(`tiers.${tier}`)}</Text>
         </View>
-        <Text
+        <Pressable
           onPress={() => router.push('/premium')}
-          style={{ color: c.primary, fontWeight: '700' }}
           accessibilityRole="button"
+          style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', paddingHorizontal: spacing.sm, opacity: pressed ? 0.6 : 1 })}
         >
-          {t('common.seePlans')}
-        </Text>
+          <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.body }}>{t('common.seePlans')}</Text>
+        </Pressable>
       </Card>
       <AccountCard />
 

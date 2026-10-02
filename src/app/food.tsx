@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Image, Pressable, Text, View } from 'react-native';
 
-import { Body, Button, Card, EmptyState, Field, IconButton, Loading, Screen, Segmented, Small } from '../components/ui';
+import { Body, Button, Card, EmptyState, Field, IconButton, Loading, Screen, Segmented, Small, useTextScale } from '../components/ui';
 import {
   addEntry,
   cacheFood,
@@ -207,7 +207,14 @@ export default function FoodScreen() {
           <Image source={{ uri: food.imageUrl }} style={{ width: 64, height: 64, borderRadius: radius.md, backgroundColor: c.surfaceAlt }} />
         ) : null}
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>{food.name}</Text>
+          {!recipeMode && (
+            <Text style={{ color: c.textMuted, fontSize: font.small - 1, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>
+              {entry ? t('food.eyebrowEdit') : t('food.eyebrowReview')}
+            </Text>
+          )}
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title + 4, fontWeight: '800', letterSpacing: -0.6 }}>
+            {food.name}
+          </Text>
           {food.brand ? <Body muted>{food.brand}</Body> : null}
           <SourceLine food={food} />
           {food.imageUrl && food.source === 'off' ? <Small>{t('food.offPhotoCredit')}</Small> : null}
@@ -226,9 +233,11 @@ export default function FoodScreen() {
                 accessibilityRole="radio"
                 accessibilityState={{ checked: active }}
                 style={{
+                  minHeight: 44,
+                  justifyContent: 'center',
                   paddingHorizontal: spacing.md,
                   paddingVertical: spacing.sm,
-                  borderRadius: radius.pill,
+                  borderRadius: radius.md,
                   borderWidth: 1.5,
                   borderColor: active ? c.primary : c.border,
                   backgroundColor: active ? c.primarySoft : c.surface,
@@ -245,7 +254,7 @@ export default function FoodScreen() {
             <Pressable
               onPress={() => setPortionForm({ label: '', grams: '' })}
               accessibilityRole="button"
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
             >
               <Ionicons name="add" size={18} color={c.primary} />
               <Text style={{ color: c.primary, fontWeight: '700' }}>{t('portions.add')}</Text>
@@ -333,7 +342,7 @@ export default function FoodScreen() {
         <Text style={{ color: c.primary, fontSize: font.hero, fontWeight: '800' }}>
           {formatNumber(totals.kcal, locale)} <Text style={{ fontSize: font.body, color: c.textMuted }}>{t('common.kcal')}</Text>
         </Text>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md }}>
           <Macro label={t('macros.protein')} value={`${f1(totals.protein)} g`} color={c.protein} />
           <Macro label={t('macros.carbs')} value={`${f1(totals.carbs)} g`} color={c.carbs} />
           <Macro label={t('macros.fat')} value={`${f1(totals.fat)} g`} color={c.fat} />
@@ -363,8 +372,9 @@ export default function FoodScreen() {
 
 function Macro({ label, value, color }: { label: string; value: string; color: string }) {
   const c = useColors();
+  const scale = useTextScale();
   return (
-    <View style={{ alignItems: 'center', flex: 1, gap: 2 }}>
+    <View style={{ alignItems: 'center', flexGrow: 1, flexBasis: Math.round(96 * scale), gap: 2 }}>
       <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
       <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>{value}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
