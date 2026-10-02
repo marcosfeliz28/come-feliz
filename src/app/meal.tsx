@@ -16,6 +16,7 @@ import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { foodArtFor } from '../lib/foodArt';
+import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { foodLight, plateOf } from '../lib/foodQuality';
 import { resolveFood } from '../lib/foods';
 import { isMealType } from '../lib/meals';
@@ -182,7 +183,7 @@ export default function MealScreen() {
                   opacity: pressed ? 0.6 : 1,
                 })}
               >
-                <FoodArt kind={foodArtFor({ name: e.name, group: catalog.get(e.foodKey)?.quality?.group })} width={52} rounded={radius.md} />
+                <FoodArt kind={foodArtFor({ name: e.name, group: catalog.get(e.foodKey)?.quality?.group })} photo={foodPhotoFor(e.foodKey)} width={52} rounded={radius.md} />
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                   <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{e.name}</Text>
                   <Text style={{ color: c.textMuted, fontSize: font.small }}>

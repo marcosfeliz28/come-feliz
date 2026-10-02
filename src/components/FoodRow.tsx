@@ -5,6 +5,7 @@ import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
 import { foodArtFor } from '../lib/foodArt';
+import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { foodLight } from '../lib/foodQuality';
 import { formatNumber } from '../lib/format';
 import { defaultServing, nutrientsForGrams } from '../lib/nutrition';
@@ -41,7 +42,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
       accessibilityLabel={`${item.name}${tag ? `, ${tag}` : ''}. ${details}. ${formatNumber(kcal, locale)} ${t('common.kcal')}${light ? `. ${t(`light.short.${light}`)}` : ''}`}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 72, paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
     >
-      <FoodArt kind={foodArtFor({ name: item.name, group: item.quality?.group })} photoUri={item.imageUrl} width={52} rounded={radius.md} />
+      <FoodArt kind={foodArtFor({ name: item.name, group: item.quality?.group })} photo={foodPhotoFor(item.key)} photoUri={item.imageUrl} width={52} rounded={radius.md} />
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', flexShrink: 1 }} numberOfLines={3}>

@@ -6,6 +6,7 @@ import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
 import { mealArtFor, type FoodArtKind } from '../lib/foodArt';
+import { foodPhotoFor, mealPhotoFor } from '../lib/foodPhotoMatch';
 import { formatFixed, formatNumber } from '../lib/format';
 import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
@@ -260,7 +261,7 @@ export function QuickTiles({ quick }: { quick: QuickAction[] }) {
  * aquí» order for what is left today), its picture and «Ver ideas». The picture shows the kind of
  * food, never a portion; the person chooses what and how much in the ideas screen.
  */
-export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: FoodArtKind } | null; onPress: () => void }) {
+export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: FoodArtKind; key: string } | null; onPress: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
   const { width } = useWindowDimensions();
@@ -280,7 +281,7 @@ export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: F
           <Text style={{ color: c.onPrimary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.seeIdeas')}</Text>
         </View>
       </View>
-      <FoodArt kind={idea?.kind ?? 'plate'} width={picture} height={176} rounded={0} />
+      <FoodArt kind={idea?.kind ?? 'plate'} photo={foodPhotoFor(idea?.key)} width={picture} height={176} rounded={0} />
     </Pressable>
   );
 }
@@ -365,7 +366,7 @@ export function MealRow({
             <Ionicons name="add" size={26} color={c.primary} />
           </View>
         ) : (
-          <FoodArt kind={mealArtFor(entries)} width={thumb} rounded={radius.lg} />
+          <FoodArt kind={mealArtFor(entries)} photo={mealPhotoFor(entries)} width={thumb} rounded={radius.lg} />
         )}
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>

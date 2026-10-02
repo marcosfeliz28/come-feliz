@@ -208,7 +208,7 @@ export default function TodayScreen() {
       suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local' }).items[0];
     if (!first) return null;
     const food = LOCAL_FOODS.find((f) => `local:${f.id}` === first.key);
-    return { name: first.name, kind: foodArtFor({ name: food?.name.es ?? first.name, group: food ? localFoodGroup(food.id, food.category).group : null }) };
+    return { name: first.name, key: first.key, kind: foodArtFor({ name: food?.name.es ?? first.name, group: food ? localFoodGroup(food.id, food.category).group : null }) };
     // dayGoals is rebuilt each render from goals; its numbers are what matter.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [age, remaining, entries, locale, goals]);

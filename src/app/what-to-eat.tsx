@@ -13,6 +13,7 @@ import { getEntriesForDate, kvGet, kvSet, listFoodUseCounts } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { foodArtFor } from '../lib/foodArt';
+import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
 import { isMealType, suggestedMeal } from '../lib/meals';
 import { isSuggestionSort, remainingToday, suggestFoods, SUGGESTION_SORTS, type Suggestion, type SuggestionSort } from '../lib/suggest';
@@ -200,8 +201,8 @@ export default function WhatToEatScreen() {
         />
       )}
       <InfoNote tone="peach" icon="restaurant-outline" title={t('whatToEat.portionTitle')} text={t('whatToEat.portionText')} />
+      <Small>{t('foodPhoto.ideasNote')}</Small>
       <Small>{t('whatToEat.preferencesNote')}</Small>
-      <Small>{t('whatToEat.drawingsNote')}</Small>
       <Button title={t('whatToEat.searchOther')} variant="secondary" icon="search" onPress={searchElsewhere} style={{ borderRadius: radius.lg }} />
       {result.items.length > 0 && <Small style={{ textAlign: 'center' }}>{t('whatToEat.source')}</Small>}
     </View>
@@ -305,7 +306,7 @@ const IdeaCard = memo(function IdeaCard({ item, onOpen }: { item: Suggestion; on
       })}
     >
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <FoodArt kind={foodArtFor({ name: item.name })} width={128} height={92} rounded={radius.lg} />
+        <FoodArt kind={foodArtFor({ name: item.name })} photo={foodPhotoFor(item.key)} width={128} height={92} rounded={radius.lg} />
         <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
           <Text style={{ color: c.text, fontSize: font.body + 1, fontWeight: '700' }}>{item.name}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>

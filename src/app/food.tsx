@@ -7,7 +7,7 @@ import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, us
 import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { FoodArt } from '../components/FoodArt';
+import { FoodArt, hasFoodPhoto } from '../components/FoodArt';
 import { Body, Button, Card, EmptyState, Field, IconButton, InfoNote, Loading, Screen, Segmented, Small, useTextScale } from '../components/ui';
 import {
   addEntry,
@@ -27,6 +27,7 @@ import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { parseReference } from '../lib/dataSources';
 import { foodArtFor } from '../lib/foodArt';
+import { foodPhotoFor, type FoodPhotoMatch } from '../lib/foodPhotoMatch';
 import { entryToItem, resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
@@ -216,6 +217,9 @@ export default function FoodScreen() {
   const footerPad = Math.max(insets.bottom, spacing.md);
   const pad = screenPadding(width);
   const heroWidth = Math.min(width - pad * 2, 720);
+  // The app's photo only for foods reviewed for it; a product's own photo comes first.
+  const photo = food.imageUrl ? null : foodPhotoFor(food.key);
+  const shownPhoto = hasFoodPhoto(photo) ? photo : null;
 
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}>
@@ -228,11 +232,17 @@ export default function FoodScreen() {
           ),
         }}
       />
-      {/* A drawing of the kind of food (or the product's own photo): never its portion. */}
+      {/* The product's own photo, the app's photo or a drawing of the kind of food: never its portion. */}
       {food.imageUrl ? (
         <Image source={{ uri: food.imageUrl }} accessible={false} resizeMode="contain" style={{ width: '100%', height: 168, borderRadius: radius.xl, backgroundColor: c.surface }} />
       ) : (
-        <FoodArt kind={foodArtFor({ name: food.name, group: catalogFood?.quality?.group })} width={heroWidth} height={150} rounded={radius.xl} />
+        <View style={{ gap: spacing.xs }}>
+          <FoodArt kind={foodArtFor({ name: food.name, group: catalogFood?.quality?.group })} photo={photo} width={heroWidth} height={150} rounded={radius.xl} />
+          {/* A photo of another food of the group says so in words, under the picture. */}
+          {shownPhoto?.group && (
+            <Small>{t('foodPhoto.groupCaption', { group: t(`foodPhoto.group.${shownPhoto.group}`), shows: t(`foodPhoto.shows.${shownPhoto.kind}`) })}</Small>
+          )}
+        </View>
       )}
       <View style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: spacing.sm }}>
@@ -267,7 +277,7 @@ export default function FoodScreen() {
             <Ionicons name={sourceOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} />
           </Pressable>
         </View>
-        {sourceOpen && <SourcePanel food={food} />}
+        {sourceOpen && <SourcePanel food={food} photo={shownPhoto} />}
         {food.imageUrl && food.source === 'off' ? <Small>{t('food.offPhotoCredit')}</Small> : null}
       </View>
 
@@ -467,7 +477,7 @@ function Macro({ label, value, first = false }: { label: string; value: string; 
  * «Ver fuente»: where the values come from (with the official record's page when there is one),
  * what they are measured on, and their limits. Only what the app knows; nothing is guessed.
  */
-function SourcePanel({ food }: { food: FoodItem }) {
+function SourcePanel({ food, photo }: { food: FoodItem; photo: FoodPhotoMatch | null }) {
   const { t } = useTranslation();
   const c = useColors();
   const reference = parseReference(food.reference);
@@ -493,6 +503,11 @@ function SourcePanel({ food }: { food: FoodItem }) {
       {food.source === 'generic' && row(t('food.sourceVersion'), t('food.sourceVersionUsda'))}
       {row(t('food.sourcePrep'), t(`food.prep.${food.source}`))}
       {row(t('food.sourceLimits'), t('food.sourceLimitsText'))}
+      {photo &&
+        row(
+          t('food.sourcePicture'),
+          photo.group ? t('foodPhoto.groupNote', { group: t(`foodPhoto.group.${photo.group}`), shows: t(`foodPhoto.shows.${photo.kind}`) }) : t('foodPhoto.note'),
+        )}
     </View>
   );
 }

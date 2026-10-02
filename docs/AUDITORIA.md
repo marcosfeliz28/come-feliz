@@ -449,7 +449,7 @@ Native y todos los números salen del diario y de las metas guardadas.
 | Toques y letra grande | **Hecho** (teléfonos **A VERIFICAR**) | `src/components/ui.tsx`, `today.tsx` | Objetivos de toque de 48 en filas, chips, selector y botones nuevos. Con letra grande (de la app o del teléfono) el aro crece y las macros se reparten en más filas, sin alturas fijas que recorten. | Capturas a 320, 360, 390 y 430 de ancho, con letra «Muy grande» y en oscuro |
 | Iconos | **Hecho** | — | Juego único (Ionicons de contorno) en la barra, las comidas y las ideas; pescados y huevos con su propio icono. | — |
 | Ilustración | **Hecho** | `src/components/illustrations.ts` | El plato vectorial de la propuesta, solo decorativo, en la tarjeta de Hoy; oculto a los lectores de pantalla. No representa ningún plato registrado o sugerido. | — |
-| Fotos de comida | **Pendiente** | — | Las fotos de la propuesta son ilustrativas. Hacen falta fotos propias o con licencia de cada plato; mientras tanto, iconos. | — |
+| Fotos de comida | **Parcial** (ver «Fotos de comida de ChatGPT», 2 de octubre de 2026) | `src/components/foodPhotos.ts` | Las fotos de la propuesta eran ilustrativas. Llegaron 12 de las 18 fotos generadas para la app; el resto sigue con dibujos. | — |
 | No adoptado de la propuesta | **Decisión** | — | La fuente del prototipo (se mantiene la del sistema); el botón de filtros por preferencias o alergias (la app no tiene esos datos y no se inventan); las pestañas Cena/Merienda como filtro (aquí eligen dónde anotar); el «+» sin etiqueta (se mantiene «Registrar»). | — |
 
 ## Diseño nuevo: resto de pantallas y mejoras sin decisiones pendientes
@@ -735,7 +735,7 @@ los datos reales de cada persona (los fixtures solo se usan en las pruebas).
 | Semáforo de alimentos | **Apagado de inicio.** Cada persona lo enciende en Ajustes; el texto dice que los criterios son propios de Come Feliz, inspirados en las Guías Alimentarias de EE. UU. 2025–2030 (HHS/USDA, enero de 2026), y que están en revisión profesional. |
 | Número grande de Hoy | **Lo registrado** («677 kcal registradas»), con «Te quedan…» o «… por encima de tu meta» debajo, sin lenguaje de fracaso. |
 | Palabra para la referencia | Se mantiene **«Meta»**. |
-| Fotos de comida | **Las genera ChatGPT**, una por una, y el dueño las manda (`docs/FOTOS_PARA_CHATGPT.md`). Mientras no llegan, la app usa dibujos propios. |
+| Fotos de comida | **Las genera ChatGPT**, una por una, y el dueño las manda (`docs/FOTOS_PARA_CHATGPT.md`). Las que faltan siguen como dibujos propios. |
 | Letra | Primero, parecida a la de las láminas (Plus Jakarta Sans). Después, al pedir una letra **más profesional**, el dueño eligió **Inter** entre cuatro opciones vistas sobre la pantalla de Hoy. Con ella, el grosor máximo baja a negrita (antes había 66 textos en «extra negrita») y los títulos grandes se aprietan la mitad que antes. |
 
 **Origen de lo que se añadió.**
@@ -752,8 +752,8 @@ los datos reales de cada persona (los fixtures solo se usan en las pruebas).
   reemplazan solos cuando se registra una foto en `src/components/foodPhotos.ts`.
 - Ramita de hojas (`src/components/LeafArt.tsx`): dibujo SVG propio, de trazo fino, para «Tu
   constancia» y la tarjeta para compartir.
-- Fotos: ninguna todavía. Los bancos de fotos (por ejemplo `commons.wikimedia.org` y
-  `upload.wikimedia.org`) estaban bloqueados por la red del entorno de trabajo.
+- Fotos de comida: 12 fotos generadas con ChatGPT, recibidas el 2 de octubre de 2026 (detalle en
+  «Fotos de comida de ChatGPT», más abajo).
 
 **Estado por punto de la especificación.** «Implementado» quiere decir hecho y comprobado en la
 versión web y con pruebas automáticas donde las hay; **nada se probó en un teléfono**.
@@ -807,7 +807,7 @@ aporta las fotos de comida (`docs/FOTOS_PARA_CHATGPT.md`, ahora 21); todo lo dem
   no disponible») en vez de «Próximamente»; ningún precio de ejemplo.
 - «Copiar de otro día» sigue en Añadir y en la comida, aunque las láminas no lo muestran.
 - En «Tu plato», gráfica circular en vez de la foto de un plato real.
-- Fotos de comida: dibujos propios hasta que lleguen las de ChatGPT.
+- Fotos de comida: 12 fotos de ChatGPT, solo en los alimentos revisados; el resto, dibujos propios.
 - En la web, «Fotos por anotar» dice que las fotos se guardan solo en el teléfono y no muestra los
   botones de cámara y galería, porque la web no tiene dónde guardarlas (antes salía un error falso,
   «No pudimos leer tus fotos»). En el teléfono la pantalla es la de la lámina.
@@ -827,8 +827,8 @@ aporta las fotos de comida (`docs/FOTOS_PARA_CHATGPT.md`, ahora 21); todo lo dem
 - **Notificaciones:** permiso, avisos que suenan o no, zona horaria y reinicio, en iPhone y Android.
 - **Lectores de pantalla:** VoiceOver y TalkBack no se usaron. En la web, los chips de los días
   anuncian su nombre pero no si están elegidos (en el teléfono se anuncia «seleccionado»).
-- **Fotos de ChatGPT:** pendientes de que el dueño las mande (21, incluidas huevo frito, huevos
-  revueltos y aceite).
+- **Fotos de ChatGPT:** faltan plato, pollo, pescado, víveres (mangú), tostones y sopa (no
+  llegaron completas), y las tres añadidas al pedido: huevo frito, huevos revueltos y aceite.
 - **Letra con remates de la tarjeta:** que iOS y Android encuentren «DM Serif Display» y que la
   imagen compartida la use.
 - **Fotos de progreso en la web:** igual que «Fotos por anotar» antes de este cambio, la pantalla
@@ -859,3 +859,94 @@ que se forzó el plan solo para la captura; el código de la app no se cambió p
 
 **No se ejecutó:** pruebas en teléfonos, VoiceOver ni TalkBack, una compilación nativa, compras
 reales ni ningún despliegue.
+
+## Fotos de comida de ChatGPT (2 de octubre de 2026)
+
+**Qué llegó.** El dueño mandó `Instrucciones_Fotos_Come_Feliz_Claude.txt` y
+`Come_Feliz_18_Fotos_Originales.zip` (28,9 MB). El ZIP llegó **cortado**: le falta el índice final y
+el último archivo. Se recuperaron leyendo los archivos uno por uno y comprobando cada uno con su
+propio CRC del ZIP y con el SHA-256 de `PROCEDENCIA.json`:
+
+| Estado | Archivos |
+|---|---|
+| Completos, SHA-256 igual al de `PROCEDENCIA.json` | `arroz`, `habichuelas`, `huevos`, `carne`, `ensalada`, `avena`, `fruta`, `pan`, `lacteos`, `bebida`, `cafe`, `dulce` (PNG de 1254 × 1254) |
+| Cortado (36 % de los datos) | `pescado` — no se usa |
+| No venían en lo recibido | `plato`, `pollo`, `viveres` (el mangú con la corrección de tono y textura), `tostones`, `sopa` |
+
+Tampoco llegó el otro paquete que nombran las instrucciones (versiones optimizadas, `manifest.json`,
+`integration/foodPhotos.reference.ts` e `integration/ANEXO_AUDITORIA.txt`): este apartado está
+escrito con lo recibido y lo comprobado aquí, no con ese anexo.
+
+**Origen.** Según `PROCEDENCIA.json` y las instrucciones: generadas con ChatGPT (generación de
+imágenes), una por una, el 2 de octubre de 2026, con el pedido de `docs/FOTOS_PARA_CHATGPT.md`. Son
+**imágenes sintéticas de estilo fotográfico**, no fotos de platos reales medidos. No hay retrato de
+Marcos Feliz: el coach sigue con sus iniciales «MF» hasta que haya una foto real aprobada.
+
+**Qué se hizo con ellas.** Cada PNG se redujo, sin otros cambios (ni color ni recorte), a dos JPG
+cuadrados: 1024 px para las imágenes grandes (ficha del alimento, idea de Hoy) y 384 px para las
+miniaturas (búsqueda, comidas de Hoy, Tu plato, ideas). En total 2,3 MB en `assets/food-photos/`. Los
+PNG originales no se guardan en el repositorio. SHA-256 (primeros 16 caracteres) del PNG recibido →
+JPG de 1024 / JPG de 384:
+
+| Foto | PNG original | 1024 px | 384 px |
+|---|---|---|---|
+| arroz | 7deb7e80c9aafbe6 | f52385f3a07fdac3 | 9fdaa424f30788af |
+| habichuelas | b8b86d5272a671ce | 3f993476a00b55b7 | 570cf73b701b76d1 |
+| huevos | 5689c530f00ad60f | 57f5078b31981d3b | 0a94915ba7667e2b |
+| carne | 1553f1179df1b33f | f033c69e251c7d2f | ce554f537136eb8f |
+| ensalada | b44e642ba89c6fa3 | f595280854550e76 | 82437557351f0243 |
+| avena | 6223bd341fec34cd | ba0afb38c0fd95cf | eea2054942206b41 |
+| fruta | 0ae7a71f5b17bdfe | a248e67e1930f351 | 0b7840e88117cc9d |
+| pan | cd235d800a839947 | 93a3edc37b1df039 | f9a848fec0c37f0c |
+| lacteos | 36150e5185481ca6 | 9b9af5a039a3168c | d8def146a5a2f871 |
+| bebida | 14723281b0926802 | 65f195ca5a9e3db2 | 373aaf6ce0420e7e |
+| cafe | 707159a1c1a2a28e | 2e5775efe9054e4a | bc75628ec9c48881 |
+| dulce | 8b63ce0ee03ddb6e | b09fbdadd548d21b | 69bce69fa81378f2 |
+
+**Qué alimentos muestran una foto** (`src/lib/foodPhotoMatch.ts`). No se usan reglas por palabras:
+cada alimento se revisó **por su clave** contra la lista de la app (`src/data/foods-latam.ts`) y los
+alimentos generales (`assets/data/generic-foods.db`). Una búsqueda por palabras daba errores como
+«flan» en «falda (flank)» o «res» en «fresas».
+
+- **La foto muestra ese alimento** (por ejemplo arroz blanco, mango, huevo hervido, res guisada,
+  café negro, flan): la ficha dice en «Ver fuente» → «Imagen»: «Imagen ilustrativa de la categoría.
+  La porción y los valores nutricionales corresponden a tu registro.»
+- **La foto muestra otro alimento del mismo grupo** (lentejas, guandules y habichuelas negras o
+  blancas con la foto de habichuelas rojas; chivo, cerdo y rabo guisados con la de res guisada;
+  avena cruda y avena caliente con la de avena cocida; pan sobao con la de pan de agua; leche y
+  quesos con la de leche y queso): la ficha lo dice **debajo de la foto**, por ejemplo «Imagen
+  ilustrativa del grupo legumbres: muestra habichuelas rojas guisadas.», y otra vez en «Ver fuente».
+- **Todos los demás alimentos conservan su dibujo**, aunque haya una foto de su tipo: una manzana
+  no muestra el mango, el arroz integral no muestra el arroz blanco, la clara de huevo no muestra
+  huevos enteros y el dulce de leche no muestra el flan.
+- En «¿Qué como ahora?», un texto visible debajo de las ideas: «Las fotos y los dibujos son
+  ilustrativos de cada categoría: no muestran la porción ni los ingredientes. La porción y los
+  valores nutricionales son los escritos en cada idea.»
+- Una comida de Hoy muestra la foto del mismo alimento que su dibujo (el de más calorías).
+
+La foto no cambia ningún cálculo: gramos, macros, calorías, micronutrientes y el semáforo siguen
+saliendo solo de los datos del alimento y de la porción.
+
+**Presentación y accesibilidad.** Miniaturas cuadradas sin deformar; en la ficha, un recorte
+centrado de 150 de alto que deja el alimento a la vista (comprobado con mango, lentejas y leche).
+El tamaño de cada imagen está reservado, así que la página no salta al cargar. Las imágenes son
+decorativas (el nombre del alimento está al lado) y los lectores de pantalla las saltan; los avisos
+de imagen ilustrativa son texto visible. Si una foto no carga, se muestra el dibujo y no se vuelve a
+intentar en esa sesión; el diario no cambia.
+
+**No aplicado:** carga diferida y decodificación asíncrona explícitas. Las fotos van dentro de la
+app (no se descargan), las listas largas ya se dibujan por partes, y el componente `Image` de React
+Native no ofrece esas opciones en la web.
+
+**Comprobado (versión web con datos de ejemplo):**
+
+| Prueba | Resultado |
+|---|---|
+| `npx tsc --noEmit`, `npx eslint . --max-warnings=0`, `npx jest` | Sin errores; 37 archivos y 353 pruebas pasan. Las nuevas (`src/lib/__tests__/foodPhotoMatch.test.ts`) comprueban que cada clave revisada existe en los datos, que la manzana, el arroz integral, la clara de huevo y el jugo de naranja no muestran foto, que cada foto existe en 1024 y 384 px como JPEG, y que una comida usa la foto de su alimento principal |
+| `npx expo export --platform web` | Las 24 imágenes entran en el paquete |
+| Archivos pedidos por la página | Búsqueda, Hoy, Tu plato e ideas: solo los de 384 px; la ficha del mango: solo el de 1024 px |
+| Fotos bloqueadas (sin conexión en la web o archivo roto) | Salen los dibujos; 4 intentos en total (uno por foto) y ninguno más en los 3 segundos siguientes; sin errores en la página |
+| Capturas | Hoy, búsqueda («huevo», «leche», «arroz»), ficha del mango con «Ver fuente», lentejas (grupo), manzana (dibujo), Tu plato, ideas y su nota, modo oscuro y 320 px de ancho |
+
+**No probado:** teléfonos Android o iPhone (ni pantallas retina reales), VoiceOver y TalkBack, y la
+app sin conexión en un teléfono (allí las fotos van dentro de la app y no necesitan internet).

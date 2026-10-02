@@ -2,6 +2,13 @@
 
 Decisión del dueño (2 de octubre de 2026): las fotos de comida de la app las genera ChatGPT, **una
 por una**, y se mandan a Claude para ponerlas en la app. Mientras no llegan, la app usa dibujos.
+
+**Estado (2 de octubre de 2026):** ya están en la app las fotos 2 (arroz), 3 (habichuelas),
+5 (huevos), 7 (carne), 8 (ensalada), 11 (avena), 12 (fruta) y 14 a 18 (pan, lácteos, bebida, café y
+dulce). **Faltan:** 1 `plato.jpg`, 4 `pollo.jpg`, 6 `pescado.jpg` (llegó cortada), 9 `viveres.jpg`,
+10 `tostones.jpg`, 13 `sopa.jpg` y 19 a 21 (huevo frito, huevos revueltos y aceite). Basta con
+mandarlas otra vez, en un ZIP más pequeño o sueltas.
+
 Para que la app se parezca mucho a las láminas, se añadieron 3 fotos que salen en ellas (19 a 21).
 
 ## Cómo hacerlo
@@ -56,8 +63,10 @@ aprobada por él.
 
 ## Lo que hace Claude con ellas
 
-- Las guarda en `assets/food-photos/` y las agrega en `src/components/foodPhotos.ts`. Cada foto
-  reemplaza a su dibujo en toda la app (Hoy, búsqueda, ficha del alimento, Tu plato e ideas).
+- Las guarda en `assets/food-photos/` y las agrega en `src/components/foodPhotos.ts`. Cada foto sale
+  en Hoy, la búsqueda, la ficha del alimento, Tu plato y las ideas, pero **solo en los alimentos
+  revisados para ella** (`src/lib/foodPhotoMatch.ts`): una foto de mango no sale en la manzana. La
+  columna «Dónde se usa» dice qué dibujo reemplazaría; los demás alimentos conservan su dibujo.
 - Las reduce a un tamaño adecuado para el teléfono, sin cambiar lo que muestran.
 - Anota en `docs/AUDITORIA.md` el origen de cada una (ChatGPT, fecha en que llegó).
 - Una foto solo muestra **qué tipo de comida** es: nunca la porción, los ingredientes ni las
