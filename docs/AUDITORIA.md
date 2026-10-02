@@ -807,7 +807,7 @@ versión web y con pruebas automáticas donde las hay; **nada se probó en un te
 | App | `npx expo export --platform web` | Sin errores |
 | Web | 16 pantallas × 6 anchos (320, 360, 390, 430, 768 y 1280) | Nada se sale de la pantalla; ningún control sin nombre. Las barras de la gráfica de 7 días miden 29–38 px de ancho por debajo de 430 px (más de 24 px; la tabla es la alternativa) |
 | Web | Modo oscuro, 16 pantallas a 390 | Igual que en claro |
-| Web | Letra «Muy grande» a 320 y 390 | Corregidos: palabras partidas en las macros de Hoy y una insignia que se salía en Progreso |
+| Web | Letra «Muy grande» a 320 y 390 | Corregidos: palabras partidas en las macros de Hoy, el agua de Hoy sin sitio para «2.8 L» y una insignia que se salía en Progreso |
 | Web | Teclado (Tab) en Hoy, Recordatorios y Revisar antes de enviar | Orden lógico y anillo de foco visible |
 | Web | Árbol de accesibilidad (Playwright) de Recordatorios, Revisar antes de enviar y Progreso | Títulos, interruptores y botones con nombre |
 

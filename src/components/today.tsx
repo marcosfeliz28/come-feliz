@@ -456,6 +456,7 @@ const MAX_WATER_ML = 10000;
 export function WaterRow({ ml, goalMl, onChange }: { ml: number; goalMl: number; onChange: (ml: number) => Promise<void> | void }) {
   const { t } = useTranslation();
   const c = useColors();
+  const scale = useTextScale();
   const locale = currentLocale();
   const busy = useRef(false);
   const [editing, setEditing] = useState(false);
@@ -477,19 +478,20 @@ export function WaterRow({ ml, goalMl, onChange }: { ml: number; goalMl: number;
 
   return (
     <View style={{ gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+      {/* The +250 ml button drops below when the amount would have no room (narrow phone, big text). */}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md }}>
         <View style={{ borderRadius: radius.lg, backgroundColor: c.waterSoft, padding: 6 }}>
           <WaterTank ml={ml} goalMl={goalMl} />
         </View>
         <View
-          style={{ flex: 1, minWidth: 0, gap: 4 }}
+          style={{ flexGrow: 1, flexShrink: 1, flexBasis: 120 * scale, minWidth: 0, gap: 4 }}
           accessible
           accessibilityLabel={t('diary.waterA11y', { current: formatNumber(ml, locale), goal: formatNumber(goalMl, locale) })}
         >
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{t('diary.water')}</Text>
           <Text style={{ color: c.text, fontSize: font.small + 1, fontVariant: ['tabular-nums'] }}>
             <Text style={{ fontWeight: '800' }}>{liters(ml)}</Text>
-            {` / ${liters(goalMl)} L`}
+            {`\u00A0/\u00A0${liters(goalMl)}\u00A0L`}
           </Text>
           <View style={{ height: 6, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
             <View style={{ width: `${share * 100}%`, height: '100%', backgroundColor: c.water, borderRadius: radius.pill }} />
