@@ -3,6 +3,50 @@ import type { FoodPhotoFiles } from './foodPhotos';
 
 /** Each built-in food's own photo (same ids as src/lib/foodPhotoIds.ts): 384 px and 1024 px WebP. */
 export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
+  'b-atun-aceite': {
+    small: require('../../assets/food-photos/thumbs/b-atun-aceite.webp'),
+    large: require('../../assets/food-photos/webp/b-atun-aceite.webp'),
+  },
+  'b-atun-agua': {
+    small: require('../../assets/food-photos/thumbs/b-atun-agua.webp'),
+    large: require('../../assets/food-photos/webp/b-atun-agua.webp'),
+  },
+  'b-carne-molida-80-20': {
+    small: require('../../assets/food-photos/thumbs/b-carne-molida-80-20.webp'),
+    large: require('../../assets/food-photos/webp/b-carne-molida-80-20.webp'),
+  },
+  'b-clara-huevo': {
+    small: require('../../assets/food-photos/thumbs/b-clara-huevo.webp'),
+    large: require('../../assets/food-photos/webp/b-clara-huevo.webp'),
+  },
+  'b-jamon-pavo': {
+    small: require('../../assets/food-photos/thumbs/b-jamon-pavo.webp'),
+    large: require('../../assets/food-photos/webp/b-jamon-pavo.webp'),
+  },
+  'b-lomo-cerdo': {
+    small: require('../../assets/food-photos/thumbs/b-lomo-cerdo.webp'),
+    large: require('../../assets/food-photos/webp/b-lomo-cerdo.webp'),
+  },
+  'b-muslo-sin-piel': {
+    small: require('../../assets/food-photos/thumbs/b-muslo-sin-piel.webp'),
+    large: require('../../assets/food-photos/webp/b-muslo-sin-piel.webp'),
+  },
+  'b-pavo-pechuga': {
+    small: require('../../assets/food-photos/thumbs/b-pavo-pechuga.webp'),
+    large: require('../../assets/food-photos/webp/b-pavo-pechuga.webp'),
+  },
+  'b-pechuga-plancha': {
+    small: require('../../assets/food-photos/thumbs/b-pechuga-plancha.webp'),
+    large: require('../../assets/food-photos/webp/b-pechuga-plancha.webp'),
+  },
+  'b-res-magra': {
+    small: require('../../assets/food-photos/thumbs/b-res-magra.webp'),
+    large: require('../../assets/food-photos/webp/b-res-magra.webp'),
+  },
+  'b-salami': {
+    small: require('../../assets/food-photos/thumbs/b-salami.webp'),
+    large: require('../../assets/food-photos/webp/b-salami.webp'),
+  },
   'do-arenque-guisado': {
     small: require('../../assets/food-photos/thumbs/do-arenque-guisado.webp'),
     large: require('../../assets/food-photos/webp/do-arenque-guisado.webp'),
@@ -283,6 +327,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/la-gallo-pinto.webp'),
     large: require('../../assets/food-photos/webp/la-gallo-pinto.webp'),
   },
+  'la-guacamole': {
+    small: require('../../assets/food-photos/thumbs/la-guacamole.webp'),
+    large: require('../../assets/food-photos/webp/la-guacamole.webp'),
+  },
   'la-mofongo-camarones': {
     small: require('../../assets/food-photos/thumbs/la-mofongo-camarones.webp'),
     large: require('../../assets/food-photos/webp/la-mofongo-camarones.webp'),
@@ -322,5 +370,9 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'la-tortilla-maiz': {
     small: require('../../assets/food-photos/thumbs/la-tortilla-maiz.webp'),
     large: require('../../assets/food-photos/webp/la-tortilla-maiz.webp'),
+  },
+  'la-tres-leches': {
+    small: require('../../assets/food-photos/thumbs/la-tres-leches.webp'),
+    large: require('../../assets/food-photos/webp/la-tres-leches.webp'),
   },
 };

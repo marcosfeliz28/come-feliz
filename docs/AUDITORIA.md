@@ -1473,3 +1473,91 @@ Fecha de integración y resultados: completar con evidencia real.
 
 Fecha de integración: 2 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`. Resultados:
 los de este apartado.
+
+## Fotos propias, Tanda 5 parcial: 13 de 20 (2 de octubre de 2026)
+
+**Qué llegó.** `Come_Feliz_Tanda_05_Parcial_13_Para_Claude.zip` (4,0 MB, completo): 13 fotos en WebP
+de 1024 y 384 px, `manifest.json`, `PROCEDENCIA.json`, `integration/` e instrucciones (iguales a las de
+las tandas anteriores). Los PNG originales vienen aparte y no se recibieron. El ZIP traía también un
+archivo vacío, `b-pechuga-plancha.webp.pending` (0 bytes); no es una imagen y no se usó: la pechuga
+entró con sus dos WebP normales. Origen según el manifiesto: Higgsfield, modelo GPT Image 2.5, calidad
+máxima, ajuste 1K (originales de 1024 × 1024), generadas una por una el 2 de octubre de 2026. Son
+imágenes sintéticas ilustrativas. Copia del manifiesto: `docs/fotos-comida/tanda-05-parcial-manifest.json`.
+
+**Tanda incompleta.** El manifiesto lo dice (`batch_complete: false`, 13 de 20) y nombra las 7 que
+faltan: `b-salchicha`, `b-salmon`, `b-sardinas`, `b-whey`, `b-arroz-integral`, `b-pasta` y
+`b-pan-integral` (fotos 92 y 95 a 100 del pedido). Esos 7 alimentos siguen con su dibujo hasta que
+lleguen sus fotos; se comprobó en la ficha del salmón al horno.
+
+El manifiesto trae dos notas de revisión del proveedor: en `b-carne-molida-80-20`, «La proporción 80/20
+no es verificable en la imagen; solo ilustración.»; en `b-atun-aceite`, «Atún en trozos ilustrativo; no
+permite determinar aceite, nutrientes ni porción por la foto.». Por eso mismo la app nunca saca nada de
+la foto: los nutrientes y la porción vienen del registro, con el aviso de imagen ilustrativa.
+
+**Comprobado.**
+
+- Las 26 WebP coinciden con el manifiesto (SHA-256 y medidas).
+- Las 13 claves son alimentos de `src/data/foods-latam.ts` y son de la Tanda 5 del pedido.
+- Control de calidad de `scripts/import-food-photos.py`: las 13 pasan, con detalle 29,9 a 44,3 y
+  detalle fino 0,83 a 0,99 (mínimos 15 y 0,62).
+- Revisión a ojo: cada foto muestra su alimento. A tamaño completo, los muslos muestran la fibra de la
+  carne, sin piel; el atún en agua está seco y desmenuzado y el de aceite en trozos con su líquido; la
+  clara de huevo no tiene yema.
+
+**Integrado.** Las WebP se copiaron byte a byte, sin volver a comprimirlas, a
+`assets/food-photos/webp/` y `thumbs/`. Se regeneraron `src/lib/foodPhotoIds.ts` y
+`src/components/foodPhotosByFood.ts` (ahora 93 alimentos con foto propia), y el origen quedó en
+`docs/fotos-comida/tandas.json`. Cada uno de estos 13 alimentos muestra ahora su propia foto en Hoy,
+búsqueda, ficha, Tu plato e ideas, con el mismo aviso de imagen ilustrativa. La clara de huevo y la
+pechuga de pavo, que antes tenían dibujo, ahora muestran su propia foto; las pruebas de la elección
+revisada por tipo ya se hacían sin fotos propias y no cambiaron.
+
+| Clave | Alimento | Original | SHA-256 original (16) | 1024 px (16) | 384 px (16) |
+|---|---|---|---|---|---|
+| `la-tres-leches` | Bizcocho de tres leches | 1024 × 1024 | 90a80ba37946ce53 | dc9c30f74b1c33ad | b4de0036e4520157 |
+| `la-guacamole` | Guacamole | 1024 × 1024 | 5c518af749274687 | f7c1d61e6141c760 | 8424c3e02808ad54 |
+| `b-clara-huevo` | Clara de huevo | 1024 × 1024 | 4fa7de486eee4905 | 6a895a3525baa6b0 | b8a56867f4610603 |
+| `b-pechuga-plancha` | Pechuga de pollo a la plancha | 1024 × 1024 | 84e6e540821098d3 | 2893b00f34f284d6 | 9773712b9df8bfce |
+| `b-muslo-sin-piel` | Muslo de pollo sin piel | 1024 × 1024 | 2976dcd4826045d8 | b25d83faf1ffe289 | d09b4214bfba7d3e |
+| `b-res-magra` | Carne de res magra a la plancha | 1024 × 1024 | 0fb39a9337bd5cc0 | c2e1c3d036757673 | bd25e2a96688ad85 |
+| `b-carne-molida-80-20` | Carne molida 80/20 cocida | 1024 × 1024 | d0e60cfd3ed92fcd | bd582c4670dfeb75 | 79c784985d39f0b8 |
+| `b-lomo-cerdo` | Lomo de cerdo asado | 1024 × 1024 | 16181eaec80c77da | 0c7b216a63f101e6 | 1236d811847c78c1 |
+| `b-pavo-pechuga` | Pechuga de pavo asada | 1024 × 1024 | 459cd524349ca602 | a1ed53aab016331d | c8f42dfbb3adbac5 |
+| `b-jamon-pavo` | Jamón de pavo | 1024 × 1024 | cc0841eedd7a6dd0 | 0429f9fbbe26d536 | d904860d85c7aede |
+| `b-salami` | Salami dominicano (sin freír) | 1024 × 1024 | 6c206095d3060fe3 | 2360dffa62676259 | 6e6c30ada8c3936a |
+| `b-atun-agua` | Atún en agua (escurrido) | 1024 × 1024 | eb6a5889f0c581af | 77fd1221012b1dbd | d9ef61b7351ccd2a |
+| `b-atun-aceite` | Atún en aceite (escurrido) | 1024 × 1024 | 5135e548cfa17f12 | c3cc52a03034de4d | 13f08b947d3c0de5 |
+
+**Pruebas:**
+
+- `npx tsc --noEmit`, `npx eslint . --max-warnings=0` y `npx jest` (37 archivos, 359 pruebas): sin errores.
+- `npx expo export --platform web`: el paquete lleva 228 WebP.
+- Capturas de la versión web: búsqueda («atún», «pechuga») y fichas de la clara de huevo, el bizcocho
+  de tres leches y el salmón al horno (este último con su dibujo). Las listas piden solo archivos de
+  384 px y las fichas los de 1024 px. Sin errores en la página.
+- No probado en teléfonos.
+
+**Anexo recibido con la Tanda 5 parcial** (`integration/ANEXO_AUDITORIA.txt`, copiado tal cual):
+
+```text
+TANDA 5 — 13 FOTOS ESPECÍFICAS
+Origen: Higgsfield GPT Image 2.5; 2026-10-02; calidad máxima, ajuste 1K.
+Recursos revisados; integración no realizada en esta entrega.
+la-tres-leches.png — Bizcocho de tres leches — 90a80ba37946ce535d56971108789f6487600eed0048c60ca6c927f94aaacd1f
+la-guacamole.png — Guacamole — 5c518af749274687ef61c0c54410aae298583de16261ee4341c319b1c17521ff
+b-clara-huevo.png — Clara de huevo — 4fa7de486eee49052a20ec470a70493a78e4db657fd6de315fc48450c7406867
+b-pechuga-plancha.png — Pechuga de pollo a la plancha — 84e6e540821098d3e7d97cc73b5d4065d409b7a99dc57df1d9a7f333c77b1263
+b-muslo-sin-piel.png — Muslo de pollo sin piel — 2976dcd4826045d8580a8f83aa3062a64033be79d08b92f6e5c5e0205fa6e010
+b-res-magra.png — Carne de res magra a la plancha — 0fb39a9337bd5cc0d65e94b9e6962b54ecd0028cdf4e6d6a5b14d77858921519
+b-carne-molida-80-20.png — Carne molida 80/20 cocida — d0e60cfd3ed92fcdc536328dad2d452f4909605ffaeb30c84e8e76f7282a9ce2
+b-lomo-cerdo.png — Lomo de cerdo asado — 16181eaec80c77da0a5489787e0e9bba9d819c68cbf41a5cdb896eee697a413e
+b-pavo-pechuga.png — Pechuga de pavo asada — 459cd524349ca602bb98b194a9dbee26f8859ec2404cb513d98b234ad29c86f0
+b-jamon-pavo.png — Jamón de pavo — cc0841eedd7a6dd0c4416dc36921c58ff2b422fca86050f4046c52d5192614c4
+b-salami.png — Salami dominicano (sin freír) — 6c206095d3060fe3ad9a6008d8748bf907ee22f9335815f174c5825bff38d909
+b-atun-agua.png — Atún en agua (escurrido) — eb6a5889f0c581afe67f7cf242020a1fa4c16a4c5348155e46ea58a7c109f0a3
+b-atun-aceite.png — Atún en aceite (escurrido) — 5135e548cfa17f12eef3a83bcbf1e87c6c662bc35436475a504da1f72cd714b6
+Fecha de integración y resultados: completar con evidencia real.
+```
+
+Fecha de integración: 2 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`. Resultados:
+los de este apartado.

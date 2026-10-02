@@ -1,6 +1,325 @@
 {
  "photos": [
   {
+   "food": "b-atun-aceite",
+   "file": "b-atun-aceite.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "c3cc52a03034de4daf971b5cb3927c797640bd58c51ad608191b46d7e0fb24af",
+    "detail": 36.7,
+    "fineRatio": 0.892
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-atun-aceite.webp",
+     "bytes": 281548,
+     "sha256": "c3cc52a03034de4daf971b5cb3927c797640bd58c51ad608191b46d7e0fb24af",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-atun-aceite.webp",
+     "bytes": 41694,
+     "sha256": "13f08b947d3c0de52cdac7ecaa40f4c18e3f4c4fcce59424635c2a7ab080e9d7",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-atun-agua",
+   "file": "b-atun-agua.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "77fd1221012b1dbd0d4541eba8a98255984ec11e51205dcd7708a468a522f9b4",
+    "detail": 36.9,
+    "fineRatio": 0.874
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-atun-agua.webp",
+     "bytes": 298484,
+     "sha256": "77fd1221012b1dbd0d4541eba8a98255984ec11e51205dcd7708a468a522f9b4",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-atun-agua.webp",
+     "bytes": 43378,
+     "sha256": "d9ef61b7351ccd2ad06250ffd19d31c911269e4f537fcf6591b791f7492998c8",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-carne-molida-80-20",
+   "file": "b-carne-molida-80-20.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "bd582c4670dfeb7587844d647e33beaebc057e69c62e7047693f67188fd9dbfc",
+    "detail": 41.9,
+    "fineRatio": 0.834
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-carne-molida-80-20.webp",
+     "bytes": 317512,
+     "sha256": "bd582c4670dfeb7587844d647e33beaebc057e69c62e7047693f67188fd9dbfc",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-carne-molida-80-20.webp",
+     "bytes": 46602,
+     "sha256": "79c784985d39f0b81d1808480a7d9b4fe56b8651c3b43f7a43ab6bc69439a3e7",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-clara-huevo",
+   "file": "b-clara-huevo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "6a895a3525baa6b0c37c05c36280df0ff4261c304af103bb618dfe1eb01f133b",
+    "detail": 32.3,
+    "fineRatio": 0.941
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-clara-huevo.webp",
+     "bytes": 235458,
+     "sha256": "6a895a3525baa6b0c37c05c36280df0ff4261c304af103bb618dfe1eb01f133b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-clara-huevo.webp",
+     "bytes": 33756,
+     "sha256": "b8a56867f46106038fea0f445538b99f7cbb69a02ed3c589c363cb64b2af2e7a",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-jamon-pavo",
+   "file": "b-jamon-pavo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "0429f9fbbe26d536e792f0384bb306bfee066ad363253ba407c09ab6a2b4c305",
+    "detail": 29.9,
+    "fineRatio": 0.947
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-jamon-pavo.webp",
+     "bytes": 213126,
+     "sha256": "0429f9fbbe26d536e792f0384bb306bfee066ad363253ba407c09ab6a2b4c305",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-jamon-pavo.webp",
+     "bytes": 28372,
+     "sha256": "d904860d85c7aede6345d1deb1b8898b534eebd857f99043c52974ea8e971031",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-lomo-cerdo",
+   "file": "b-lomo-cerdo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "0c7b216a63f101e6ee2464e547ad35d143406a907507c27b7ee9ddb24ed37ff3",
+    "detail": 37.6,
+    "fineRatio": 0.955
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-lomo-cerdo.webp",
+     "bytes": 286940,
+     "sha256": "0c7b216a63f101e6ee2464e547ad35d143406a907507c27b7ee9ddb24ed37ff3",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-lomo-cerdo.webp",
+     "bytes": 36766,
+     "sha256": "1236d811847c78c1708e26fdf948362fdcc73cdf79e7436ef6b514bd61b10614",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-muslo-sin-piel",
+   "file": "b-muslo-sin-piel.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "b25d83faf1ffe28917ac6b2ee576a6d9ff6eeea043e61a4162c00d03c2f224fd",
+    "detail": 35.6,
+    "fineRatio": 0.942
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-muslo-sin-piel.webp",
+     "bytes": 272196,
+     "sha256": "b25d83faf1ffe28917ac6b2ee576a6d9ff6eeea043e61a4162c00d03c2f224fd",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-muslo-sin-piel.webp",
+     "bytes": 35466,
+     "sha256": "d09b4214bfba7d3ef110bed5af172176628c14df1b0339805c0d00c283650d9b",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-pavo-pechuga",
+   "file": "b-pavo-pechuga.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "a1ed53aab016331d6c30a5179a433852b502505f671d4b6123a974baf180d11c",
+    "detail": 36.4,
+    "fineRatio": 0.97
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-pavo-pechuga.webp",
+     "bytes": 256936,
+     "sha256": "a1ed53aab016331d6c30a5179a433852b502505f671d4b6123a974baf180d11c",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-pavo-pechuga.webp",
+     "bytes": 36324,
+     "sha256": "c8f42dfbb3adbac505f29f62ad9f2526cbc703272ba9380223fac7fa19191814",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-pechuga-plancha",
+   "file": "b-pechuga-plancha.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2893b00f34f284d6ef477d088d936b6be965b396605ddb4fb3dfc32e41d7152b",
+    "detail": 38.8,
+    "fineRatio": 0.974
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-pechuga-plancha.webp",
+     "bytes": 264990,
+     "sha256": "2893b00f34f284d6ef477d088d936b6be965b396605ddb4fb3dfc32e41d7152b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-pechuga-plancha.webp",
+     "bytes": 33650,
+     "sha256": "9773712b9df8bfce54b5f86984164961b214116403bc5fed528ffe81de05aa50",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-res-magra",
+   "file": "b-res-magra.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "c2e1c3d03675767342bf8fb83c4c147ae9f1cb6b91fcbac94af63c2dcf887c7d",
+    "detail": 44.3,
+    "fineRatio": 0.96
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-res-magra.webp",
+     "bytes": 290844,
+     "sha256": "c2e1c3d03675767342bf8fb83c4c147ae9f1cb6b91fcbac94af63c2dcf887c7d",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-res-magra.webp",
+     "bytes": 38774,
+     "sha256": "bd25e2a96688ad856faaf1d7c6120d6191a5dd27782fa21847e5965e38353b42",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-salami",
+   "file": "b-salami.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2360dffa6267625908df29669d9d64fb4fc224a4488e1648df4692e7524be363",
+    "detail": 39.6,
+    "fineRatio": 0.984
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-salami.webp",
+     "bytes": 298408,
+     "sha256": "2360dffa6267625908df29669d9d64fb4fc224a4488e1648df4692e7524be363",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-salami.webp",
+     "bytes": 38082,
+     "sha256": "6e6c30ada8c3936a416d0d6dbb99ff7ac28e24f9951f68868412ebf491b7af56",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "do-arenque-guisado",
    "file": "do-arenque-guisado.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -2031,6 +2350,35 @@
    }
   },
   {
+   "food": "la-guacamole",
+   "file": "la-guacamole.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "f7c1d61e6141c760c542b554fc272f792a58cac069463befd3e8e89e678e2ac0",
+    "detail": 35.7,
+    "fineRatio": 0.885
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/la-guacamole.webp",
+     "bytes": 287364,
+     "sha256": "f7c1d61e6141c760c542b554fc272f792a58cac069463befd3e8e89e678e2ac0",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/la-guacamole.webp",
+     "bytes": 43282,
+     "sha256": "8424c3e02808ad54c3c862443bbb5359dd0fcd1f504ad27fb234c35d1dfa853f",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "la-mofongo-camarones",
    "file": "la-mofongo-camarones.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -2316,6 +2664,35 @@
      "path": "assets/food-photos/thumbs/la-tortilla-maiz.webp",
      "bytes": 38944,
      "sha256": "50570667a35f5566d6321e54f84c88f88f69b5401cff1bd470858046b846932e",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "la-tres-leches",
+   "file": "la-tres-leches.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 5 (parcial, 13 de 20)",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "dc9c30f74b1c33ad69735f8fd51b0c11c5206ab929d9f279fa148faf4282a887",
+    "detail": 31.6,
+    "fineRatio": 0.993
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/la-tres-leches.webp",
+     "bytes": 215858,
+     "sha256": "dc9c30f74b1c33ad69735f8fd51b0c11c5206ab929d9f279fa148faf4282a887",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/la-tres-leches.webp",
+     "bytes": 30088,
+     "sha256": "b4de0036e4520157f58305964ef6cd8d2339182ff20ddb68c66ee14a1e029cea",
      "copiedFromBatch": true
     }
    }
