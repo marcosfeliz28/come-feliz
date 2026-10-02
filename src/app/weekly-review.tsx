@@ -1,7 +1,8 @@
 import { Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { Button, Card, Chip, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { getDailyTotals, kvGet, kvSet, listCompleteDays, listWeights } from '../db/repo';

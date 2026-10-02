@@ -94,3 +94,30 @@ describe('suggestions from the app’s food list', () => {
     expect(both.every((s) => s.category === 'dominican' && /pollo/i.test(s.name))).toBe(true);
   });
 });
+
+describe('the order of the ideas, chosen by the person (redesign, IDE02)', () => {
+  const left = { kcal: 900, protein: 100, carbs: 100, fat: 40 };
+  const foods = [food('lean', 'protein', 165, 31), food('mangu', 'dominican', 155, 1), food('yuca', 'grain', 160, 1.4), food('tuna', 'protein', 116, 26)];
+
+  it('nutrition (the default): most protein per calorie first', () => {
+    expect(suggestFoods(foods, left, 'es').items.map((s) => s.key)).toEqual(['local:tuna', 'local:lean', 'local:yuca', 'local:mangu']);
+  });
+
+  it('the foods the person logs most come first; ties keep the nutrition order', () => {
+    const uses = new Map([
+      ['local:mangu', 9],
+      ['local:yuca', 3],
+    ]);
+    expect(suggestFoods(foods, left, 'es', { sort: 'usual', uses }).items.map((s) => s.key)).toEqual(['local:mangu', 'local:yuca', 'local:tuna', 'local:lean']);
+  });
+
+  it('Dominican and Latin dishes first', () => {
+    expect(suggestFoods(foods, left, 'es', { sort: 'local' }).items.map((s) => s.key)[0]).toBe('local:mangu');
+  });
+
+  it('no order hides a food: roots and grains are always there', () => {
+    for (const sort of ['nutrition', 'usual', 'local'] as const) {
+      expect(suggestFoods(foods, left, 'es', { sort }).items.map((s) => s.key)).toContain('local:yuca');
+    }
+  });
+});

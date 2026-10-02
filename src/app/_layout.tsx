@@ -12,8 +12,10 @@ import { Body, Button } from '../components/ui';
 import { useStartup } from '../lib/startup';
 import { useApp } from '../store/app';
 import { palettes, spacing, useColors } from '../theme';
+import { loadAppFonts } from '../theme/loadFonts';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
+loadAppFonts();
 
 export default function RootLayout() {
   const { t } = useTranslation();

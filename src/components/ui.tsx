@@ -1,24 +1,25 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ComponentProps, ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import type React from 'react';
 import {
   ActivityIndicator,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
   Switch,
-  Text,
-  TextInput,
   useWindowDimensions,
   View,
   type ScrollViewProps,
   type StyleProp,
+  type TextInput as RNTextInput,
   type TextInputProps,
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
 
-import { font, radius, spacing, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors } from '../theme';
+import { Text, TextInput } from './typography';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
@@ -34,12 +35,21 @@ export function useTextScale(): number {
  */
 export const SWITCH_THUMB = { thumbColor: '#FFFFFF', activeThumbColor: '#FFFFFF' } as { thumbColor: string };
 
+/**
+ * A scrolling screen: 20 of side padding (16 on 320-wide phones), 24 between sections, and the
+ * content centered and kept to a phone-like width on tablets and computers.
+ */
 export function Screen({ children, contentStyle, ...rest }: ScrollViewProps & { contentStyle?: StyleProp<ViewStyle> }) {
   const c = useColors();
+  const { width } = useWindowDimensions();
+  const pad = screenPadding(width);
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: c.background }}
-      contentContainerStyle={[{ padding: spacing.lg, paddingBottom: spacing.xxl * 2, gap: spacing.lg }, contentStyle]}
+      contentContainerStyle={[
+        { padding: pad, paddingBottom: spacing.xxl * 2, gap: spacing.xl, width: '100%', maxWidth: CONTENT_MAX_WIDTH + pad * 2, alignSelf: 'center' },
+        contentStyle,
+      ]}
       keyboardShouldPersistTaps="handled"
       {...rest}
     >
@@ -90,7 +100,7 @@ export function Body({
   return (
     <Text
       accessibilityLiveRegion={accessibilityLiveRegion}
-      style={[{ color: muted ? c.textMuted : c.text, fontSize: font.body, lineHeight: 22 }, center && { textAlign: 'center' }, style]}
+      style={[{ color: muted ? c.textMuted : c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.5) }, center && { textAlign: 'center' }, style]}
     >
       {children}
     </Text>
@@ -99,7 +109,7 @@ export function Body({
 
 export function Small({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.textMuted, fontSize: font.small, lineHeight: 18 }, style]}>{children}</Text>;
+  return <Text style={[{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }, style]}>{children}</Text>;
 }
 
 /**
@@ -114,12 +124,12 @@ export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: stri
         <Text style={{ color: c.textMuted, fontSize: font.small - 1, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
       ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.hero - 4, fontWeight: '800', letterSpacing: -1, flexShrink: 1 }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '800', letterSpacing: -0.8, flexShrink: 1 }}>
           {title}
         </Text>
         {right}
       </View>
-      {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.body }}>{subtitle}</Text> : null}
+      {subtitle ? <Text style={{ color: c.textMuted, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{subtitle}</Text> : null}
     </View>
   );
 }
@@ -151,9 +161,18 @@ type ButtonProps = {
 
 export function Button({ title, onPress, variant = 'primary', icon, loading, disabled, style, small, accessibilityLabel }: ButtonProps) {
   const c = useColors();
-  const bg =
-    variant === 'primary' ? c.primary : variant === 'secondary' ? c.primarySoft : variant === 'danger' ? c.danger : 'transparent';
-  const fg = variant === 'primary' ? c.onPrimary : variant === 'danger' ? '#FFFFFF' : c.primary;
+  // Disabled: secondary text on sage, legible, instead of a faded copy (the reason goes beside it).
+  const off = !!disabled && !loading;
+  const bg = off
+    ? c.surfaceAlt
+    : variant === 'primary'
+      ? c.primary
+      : variant === 'secondary'
+        ? c.primarySoft
+        : variant === 'danger'
+          ? c.danger
+          : 'transparent';
+  const fg = off ? c.textMuted : variant === 'primary' ? c.onPrimary : variant === 'danger' ? '#FFFFFF' : c.primary;
   const inactive = disabled || loading;
   return (
     <Pressable
@@ -165,15 +184,18 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
       style={({ pressed }) => [
         {
           backgroundColor: bg,
-          borderRadius: small ? radius.md : radius.lg,
-          paddingVertical: small ? spacing.sm : spacing.md + 2,
+          borderRadius: radius.md,
+          borderWidth: variant === 'secondary' && !off ? 1 : 0,
+          borderColor: c.primary,
+          paddingVertical: small ? spacing.sm : spacing.md,
           paddingHorizontal: small ? spacing.md : spacing.xl,
           flexDirection: 'row',
           alignItems: 'center',
           justifyContent: 'center',
           gap: spacing.sm,
-          opacity: inactive ? 0.5 : pressed ? 0.85 : 1,
-          minHeight: small ? 44 : 52,
+          opacity: loading ? 0.85 : pressed ? 0.85 : 1,
+          minHeight: small ? 48 : 52,
+          minWidth: 44,
           maxWidth: '100%',
         },
         style,
@@ -183,7 +205,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
         <ActivityIndicator color={fg} />
       ) : (
         <>
-          {icon && <Ionicons name={icon} size={small ? 16 : 20} color={fg} />}
+          {icon && <Ionicons name={icon} size={small ? 18 : 20} color={fg} />}
           <Text style={{ color: fg, fontSize: small ? font.small + 1 : font.body, fontWeight: '700', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
         </>
       )}
@@ -222,40 +244,62 @@ export function IconButton({
   );
 }
 
+/** On the web, the field's box shows the focus; the browser's ring around the inner text is removed. */
+const NO_WEB_OUTLINE = (Platform.OS === 'web' ? { outlineStyle: 'none' } : null) as StyleProp<TextStyle>;
+
 type FieldProps = TextInputProps & {
   label?: string;
   error?: string | null;
   suffix?: string;
   containerStyle?: StyleProp<ViewStyle>;
-  ref?: React.Ref<TextInput>;
+  ref?: React.Ref<RNTextInput>;
+  /** Decorative icon at the start (a magnifier in a search box). */
+  icon?: IconName;
+  /** A control at the end, inside the box (e.g. a button to clear the text). */
+  right?: ReactNode;
 };
 
-export function Field({ label, error, suffix, containerStyle, style, ...input }: FieldProps) {
+export function Field({ label, error, suffix, containerStyle, style, icon, right, ...input }: FieldProps) {
   const c = useColors();
+  // The whole box shows the focus (a thicker terracotta border), instead of the browser's own ring
+  // around the inner text only.
+  const [focused, setFocused] = useState(false);
   return (
     <View style={[{ gap: spacing.xs }, containerStyle]}>
-      {label && <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{label}</Text>}
+      {label && <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>}
       <View
         style={{
           flexDirection: 'row',
           alignItems: 'center',
           backgroundColor: c.surface,
           borderRadius: radius.md,
-          borderWidth: 1,
-          borderColor: error ? c.danger : c.border,
-          paddingHorizontal: spacing.md,
+          borderWidth: focused || error ? 2 : 1,
+          borderColor: error ? c.danger : focused ? c.primary : c.controlBorder,
+          // Keeps the text still when the border gets thicker.
+          paddingHorizontal: focused || error ? spacing.md - 1 : spacing.md,
+          gap: spacing.sm,
         }}
       >
+        {icon ? <Ionicons name={icon} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" /> : null}
         <TextInput
           placeholderTextColor={c.textMuted}
-          style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, style]}
+          style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 46 }, NO_WEB_OUTLINE, style]}
           {...input}
+          onFocus={(e) => {
+            setFocused(true);
+            input.onFocus?.(e);
+          }}
+          onBlur={(e) => {
+            setFocused(false);
+            input.onBlur?.(e);
+          }}
           // After the spread: an error is always read, even when the caller passes its own hint. The
           // unit is part of the name («Peso, kg»), so a screen reader says what to type.
           accessibilityLabel={input.accessibilityLabel ?? ([label?.trim(), suffix].filter(Boolean).join(', ') || undefined)}
           accessibilityHint={error ? [error, input.accessibilityHint].filter(Boolean).join('. ') : input.accessibilityHint}
         />
-        {suffix && <Text style={{ color: c.textMuted, fontSize: font.body, marginLeft: spacing.sm }}>{suffix}</Text>}
+        {suffix && <Text style={{ color: c.textMuted, fontSize: font.body }}>{suffix}</Text>}
+        {right}
       </View>
       {error ? (
         <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small }}>
@@ -292,7 +336,7 @@ export function Segmented<T extends string | number>({
     );
   }
   return (
-    <View style={{ flexDirection: 'row', backgroundColor: c.surfaceAlt, borderRadius: radius.pill, padding: 3 }}>
+    <View style={{ flexDirection: 'row', backgroundColor: c.primarySoft, borderRadius: radius.pill, padding: 3 }}>
       {options.map((o) => {
         const active = o.value === value;
         return (
@@ -307,11 +351,11 @@ export function Segmented<T extends string | number>({
               justifyContent: 'center',
               paddingVertical: spacing.sm,
               borderRadius: radius.pill,
-              backgroundColor: active ? c.surface : 'transparent',
+              backgroundColor: active ? c.primary : 'transparent',
               alignItems: 'center',
             }}
           >
-            <Text numberOfLines={1} style={{ color: active ? c.text : c.textMuted, fontWeight: active ? '700' : '500', fontSize: font.small + 1 }}>
+            <Text numberOfLines={1} style={{ color: active ? c.onPrimary : c.text, fontWeight: active ? '700' : '500', fontSize: font.small + 1 }}>
               {o.label}
             </Text>
           </Pressable>
@@ -501,14 +545,149 @@ export function Badge({ label, color }: { label: string; color?: string }) {
   );
 }
 
-export function EmptyState({ icon, text }: { icon: IconName; text: string }) {
+/** Nothing here yet: a short explanation and, when there is one, the first useful action. */
+export function EmptyState({
+  icon,
+  title,
+  text,
+  action,
+}: {
+  icon: IconName;
+  title?: string;
+  text: string;
+  action?: { title: string; onPress: () => void; icon?: IconName };
+}) {
   const c = useColors();
   return (
-    <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xxl }}>
-      <Ionicons name={icon} size={40} color={c.textMuted} />
+    <View style={{ alignItems: 'center', gap: spacing.md, paddingVertical: spacing.xxl, paddingHorizontal: spacing.md }}>
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={{ width: 64, height: 64, borderRadius: 32, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
+      >
+        <Ionicons name={icon} size={30} color={c.brand} />
+      </View>
+      {title ? (
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800', textAlign: 'center' }}>
+          {title}
+        </Text>
+      ) : null}
       <Body muted center>
         {text}
       </Body>
+      {action && <Button title={action.title} icon={action.icon} onPress={action.onPress} />}
+    </View>
+  );
+}
+
+/**
+ * Something failed: what failed, that nothing was lost (when true; the caller says so) and a way to
+ * try again. Announced to screen readers when it appears.
+ */
+export function ErrorNote({ text, onRetry, retryLabel }: { text: string; onRetry?: () => void; retryLabel?: string }) {
+  const c = useColors();
+  return (
+    <View
+      accessibilityLiveRegion="polite"
+      style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, borderWidth: 1, borderColor: c.danger, backgroundColor: c.surface }}
+    >
+      <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
+        <Ionicons name="alert-circle-outline" size={22} color={c.danger} accessibilityElementsHidden importantForAccessibility="no" />
+        <Text style={{ flex: 1, color: c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.45) }}>{text}</Text>
+      </View>
+      {onRetry && retryLabel ? <Button title={retryLabel} icon="refresh" variant="secondary" small onPress={onRetry} /> : null}
+    </View>
+  );
+}
+
+/**
+ * A calm note on a sage surface: a tip, what a number means, why something is off. Not a warning
+ * (those use ErrorNote) and never the only place an action lives.
+ */
+export function InfoNote({
+  icon = 'information-circle-outline',
+  title,
+  text,
+  onPress,
+  tone = 'sage',
+}: {
+  icon?: IconName;
+  title?: string;
+  text: string;
+  onPress?: () => void;
+  tone?: 'sage' | 'peach';
+}) {
+  const c = useColors();
+  const body = (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignItems: 'flex-start',
+        gap: spacing.md,
+        padding: spacing.lg,
+        borderRadius: radius.xl,
+        backgroundColor: tone === 'peach' ? c.primarySoft : c.surfaceAlt,
+      }}
+    >
+      <Ionicons name={icon} size={24} color={tone === 'peach' ? c.primary : c.brand} accessibilityElementsHidden importantForAccessibility="no" />
+      <View style={{ flex: 1, gap: 2 }}>
+        {title ? <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text> : null}
+        <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{text}</Text>
+      </View>
+      {onPress ? <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" /> : null}
+    </View>
+  );
+  if (!onPress) return body;
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={[title, text].filter(Boolean).join('. ')} style={({ pressed }) => ({ opacity: pressed ? 0.75 : 1 })}>
+      {body}
+    </Pressable>
+  );
+}
+
+/** Initials in a round green badge (the coach is «MF» until there is an approved photo). */
+export function Avatar({ initials, size = 48, onDark = false }: { initials: string; size?: number; onDark?: boolean }) {
+  const c = useColors();
+  return (
+    <View
+      accessibilityElementsHidden
+      importantForAccessibility="no-hide-descendants"
+      style={{
+        width: size,
+        height: size,
+        borderRadius: size / 2,
+        backgroundColor: c.brand,
+        borderWidth: onDark ? 2 : 0,
+        borderColor: c.onInverse,
+        alignItems: 'center',
+        justifyContent: 'center',
+      }}
+    >
+      <Text style={{ color: c.background, fontSize: Math.round(size * 0.38), fontWeight: '800', letterSpacing: 0.5 }}>{initials}</Text>
+    </View>
+  );
+}
+
+/** A short status in a pill, always with words (and an icon when it helps): «Pendiente de revisar». */
+export function StatusPill({ label, icon, tone = 'peach' }: { label: string; icon?: IconName; tone?: 'peach' | 'sage' | 'neutral' }) {
+  const c = useColors();
+  const bg = tone === 'peach' ? c.primarySoft : tone === 'sage' ? c.surfaceAlt : c.background;
+  const fg = tone === 'peach' ? c.primary : tone === 'sage' ? c.brand : c.textMuted;
+  return (
+    <View
+      style={{
+        flexDirection: 'row',
+        alignSelf: 'flex-start',
+        alignItems: 'center',
+        gap: 4,
+        backgroundColor: bg,
+        borderRadius: radius.pill,
+        paddingHorizontal: spacing.md,
+        paddingVertical: 4,
+      }}
+    >
+      {icon ? <Ionicons name={icon} size={14} color={fg} accessibilityElementsHidden importantForAccessibility="no" /> : null}
+      <Text style={{ color: fg, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
     </View>
   );
 }

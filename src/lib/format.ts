@@ -11,6 +11,22 @@ export function formatNumber(n: number, locale: Locale, decimals = 0): string {
   }).format(n);
 }
 
+/** e.g. "26 sept" / "Sep 26": a day in a range or a badge, short but unambiguous. */
+export function formatDayMonth(key: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short' }).format(fromDateKey(key));
+}
+
+/** e.g. "lun" / "Mon". */
+export function formatWeekdayShort(key: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'short' }).format(fromDateKey(key)).replace('.', '');
+}
+
+/** Always with the same decimals («1.0 L», not «1 L»), for amounts shown next to each other. */
+export function formatFixed(n: number, locale: Locale, decimals: number): string {
+  if (!Number.isFinite(n)) return '–';
+  return new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: decimals, maximumFractionDigits: decimals }).format(n);
+}
+
 /** e.g. "martes, 30 de septiembre" / "Tuesday, September 30". */
 export function formatDateLong(key: string, locale: Locale): string {
   const s = new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'long', day: 'numeric', month: 'long' }).format(
@@ -32,4 +48,24 @@ export function formatDateFull(key: string | Date, locale: Locale): string {
 
 export function formatTime(hour: number, minute: number): string {
   return `${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+}
+
+/**
+ * Whole percentages of some shares that add up to exactly 100 (largest remainder): each share is
+ * rounded down, and the points left go to the largest remainders. Shares of zero stay at zero; all
+ * zero gives all zero. The rule is written next to every legend that uses it.
+ */
+export function percentsTo100(values: readonly number[]): number[] {
+  const total = values.reduce((s, v) => s + (v > 0 ? v : 0), 0);
+  if (total <= 0) return values.map(() => 0);
+  const exact = values.map((v) => ((v > 0 ? v : 0) / total) * 100);
+  const out = exact.map(Math.floor);
+  let left = 100 - out.reduce((s, v) => s + v, 0);
+  const order = exact.map((v, i) => ({ i, r: v - Math.floor(v) })).filter(({ i }) => exact[i] > 0).sort((a, b) => b.r - a.r || a.i - b.i);
+  for (const { i } of order) {
+    if (left <= 0) break;
+    out[i] += 1;
+    left -= 1;
+  }
+  return out;
 }

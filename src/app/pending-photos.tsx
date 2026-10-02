@@ -2,11 +2,12 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, StyleSheet, Text, View } from 'react-native';
+import { Alert, Image, Linking, StyleSheet, View } from 'react-native';
+import { Text } from '../components/typography';
 
-import { Button, Chip, EmptyState, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Chip, EmptyState, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, StatusPill } from '../components/ui';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { daysBetween, todayKey } from '../lib/dates';
 import { formatDateLong } from '../lib/format';
 import { isMealType, suggestedMeal } from '../lib/meals';
 import { addPendingPhoto, deletePendingPhoto, listPendingPhotos, type PendingPhoto } from '../lib/pendingPhotos';
@@ -29,12 +30,21 @@ export default function PendingPhotosScreen() {
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : suggestedMeal());
   const [photos, setPhotos] = useState<PendingPhoto[] | null>(null);
   const [busy, setBusy] = useState(false);
+  /** The camera permission was refused: explain, offer the phone's settings and the gallery (asked again only on a tap). */
+  const [cameraDenied, setCameraDenied] = useState<null | { canAskAgain: boolean }>(null);
+  const [error, setError] = useState<null | 'load' | 'save'>(null);
   const date = params.date ?? todayKey();
 
   const reload = useCallback(() => {
     listPendingPhotos()
-      .then(setPhotos)
-      .catch(() => setPhotos([]));
+      .then((list) => {
+        setPhotos(list);
+        setError((e) => (e === 'load' ? null : e));
+      })
+      .catch(() => {
+        setPhotos((p) => p ?? []);
+        setError('load');
+      });
   }, []);
   useFocusEffect(reload);
 
@@ -44,9 +54,10 @@ export default function PendingPhotosScreen() {
     if (source === 'camera') {
       const perm = await ImagePicker.requestCameraPermissionsAsync();
       if (!perm.granted) {
-        Alert.alert(t('pending.cameraDenied'));
+        setCameraDenied({ canAskAgain: perm.canAskAgain });
         return;
       }
+      setCameraDenied(null);
       result = await ImagePicker.launchCameraAsync({ mediaTypes: ['images'], quality: 0.9 });
     } else {
       result = await ImagePicker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.9 });
@@ -56,10 +67,11 @@ export default function PendingPhotosScreen() {
     setBusy(true);
     try {
       await addPendingPhoto({ uri: asset.uri, width: asset.width, height: asset.height }, date, meal);
+      setError(null);
       reload();
       touchData();
     } catch {
-      Alert.alert(t('pending.saveError'));
+      setError('save');
     } finally {
       setBusy(false);
     }
@@ -91,44 +103,66 @@ export default function PendingPhotosScreen() {
             <Chip key={m} tone="strong" label={t(`meals.${m}`)} selected={meal === m} onPress={() => setMeal(m)} />
           ))}
         </View>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          <Button title={t('pending.takePhoto')} icon="camera-outline" onPress={() => add('camera')} loading={busy} style={{ flexGrow: 1 }} />
-          <Button title={t('pending.pickPhoto')} icon="images-outline" variant="secondary" onPress={() => add('library')} disabled={busy} style={{ flexGrow: 1 }} />
-        </View>
+        <Button title={t('pending.takePhoto')} icon="camera-outline" onPress={() => add('camera')} loading={busy} />
+        <Button title={t('pending.pickPhoto')} icon="images-outline" variant="secondary" onPress={() => add('library')} disabled={busy} />
+        {cameraDenied && (
+          <View style={{ gap: spacing.sm }}>
+            <InfoNote
+              icon="camera-outline"
+              tone="peach"
+              title={t('pending.cameraDeniedTitle')}
+              text={cameraDenied.canAskAgain ? t('pending.cameraDeniedAgain') : t('pending.cameraDeniedSettings')}
+            />
+            {!cameraDenied.canAskAgain && (
+              <Button title={t('pending.openSettings')} icon="settings-outline" variant="secondary" small onPress={() => Linking.openSettings().catch(() => {})} />
+            )}
+          </View>
+        )}
+        {error === 'save' && <ErrorNote text={t('pending.saveError')} />}
         <Small>{t('pending.privacy')}</Small>
       </View>
 
+      {error === 'load' && <ErrorNote text={t('pending.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
       {photos && photos.length > 0 && <SectionTitle>{t('pending.waiting', { count: photos.length })}</SectionTitle>}
-      {photos && photos.length === 0 && <EmptyState icon="images-outline" text={t('pending.empty')} />}
-      {photos?.map((photo) => (
-        <View
-          key={photo.id}
-          style={{
-            backgroundColor: c.surface,
-            borderRadius: radius.xl,
-            borderWidth: StyleSheet.hairlineWidth,
-            borderColor: c.border,
-            overflow: 'hidden',
-          }}
-        >
-          <Image
-            source={{ uri: photo.uri }}
-            style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
-            resizeMode="cover"
-            accessible
-            accessibilityLabel={t('pending.photoOf', { meal: t(`meals.${photo.meal}`), date: formatDateLong(photo.date, locale) })}
-          />
-          <View style={{ padding: spacing.lg, gap: spacing.md }}>
-            <View>
-              <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{t(`meals.${photo.meal}`)}</Text>
-              <Text style={{ color: c.textMuted, fontSize: font.small + 1 }}>{formatDateLong(photo.date, locale)}</Text>
+      {photos && photos.length === 0 && !error && <EmptyState icon="images-outline" title={t('pending.emptyTitle')} text={t('pending.empty')} />}
+      {photos?.map((photo) => {
+        const age = daysBetween(photo.date, todayKey());
+        const when = age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(photo.date, locale);
+        return (
+          <View
+            key={photo.id}
+            style={{
+              backgroundColor: c.surface,
+              borderRadius: radius.xl,
+              borderWidth: StyleSheet.hairlineWidth,
+              borderColor: c.border,
+              padding: spacing.md,
+              gap: spacing.md,
+            }}
+          >
+            <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
+              <Image
+                source={{ uri: photo.uri }}
+                style={{ width: 104, height: 84, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}
+                resizeMode="cover"
+                accessible
+                accessibilityLabel={t('pending.photoOf', { meal: t(`meals.${photo.meal}`), date: when })}
+              />
+              <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+                <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>{t(`meals.${photo.meal}`)}</Text>
+                <Text style={{ color: c.textMuted, fontSize: font.small }}>{when}</Text>
+                <StatusPill label={t('pending.status')} icon="time-outline" />
+              </View>
+              <IconButton icon="trash-outline" color={c.textMuted} label={t('pending.removeA11y', { meal: t(`meals.${photo.meal}`) })} onPress={() => done(photo)} />
             </View>
-            <Button
-              title={t('pending.log')}
-              icon="add"
-              onPress={() => router.push({ pathname: '/add', params: { meal: photo.meal, date: photo.date, photo: photo.uri } })}
-            />
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+              <Button
+                title={t('pending.log')}
+                icon="add"
+                small
+                onPress={() => router.push({ pathname: '/add', params: { meal: photo.meal, date: photo.date, photo: photo.uri } })}
+                style={{ flexGrow: 1 }}
+              />
               <Button
                 title={t('pending.analyze')}
                 icon="sparkles-outline"
@@ -137,11 +171,11 @@ export default function PendingPhotosScreen() {
                 onPress={() => router.push({ pathname: '/photo', params: { meal: photo.meal, date: photo.date, uri: photo.uri } })}
                 style={{ flexGrow: 1 }}
               />
-              <Button title={t('pending.done')} icon="checkmark" variant="secondary" small onPress={() => done(photo)} style={{ flexGrow: 1 }} />
             </View>
           </View>
-        </View>
-      ))}
+        );
+      })}
+      <InfoNote icon="sparkles-outline" title={t('pending.aiNoteTitle')} text={t('pending.aiNote')} />
     </Screen>
   );
 }

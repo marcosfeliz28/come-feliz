@@ -6,6 +6,8 @@
 import { GROUPED_IDS } from '../../data/foodGroups';
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import { foodLight, nrfScore, plateOf, type FoodQuality } from '../foodQuality';
+import { formatNumber, percentsTo100 } from '../format';
+import { macroEnergyShare } from '../nutrition';
 import { qualityOf, type FoodRow } from '../genericFoods';
 import { localFoodToItem } from '../search';
 
@@ -142,7 +144,7 @@ describe('food groups of the generic list (scripts/food-groups.js)', () => {
 });
 
 describe('Plato Come Feliz (improvement 21)', () => {
-  it('grams of each part; drinks aren’t on the plate; foods without a group are counted apart', () => {
+  it('grams of each part; drinks aren’t on the plate; foods without a group are «Sin clasificar»', () => {
     const p = plateOf([
       { grams: 130, group: 'protein' },
       { grams: 100, group: 'veg' },
@@ -151,7 +153,9 @@ describe('Plato Come Feliz (improvement 21)', () => {
       { grams: 50, group: 'fat' },
       { grams: 80, group: null },
     ]);
-    expect(p).toMatchObject({ grams: { protein: 130, vegFruit: 100, starch: 158, fat: 50, mixed: 0, other: 0 }, total: 438, unknown: 1, hint: 'lessStarch' });
+    expect(p).toMatchObject({ grams: { protein: 130, vegFruit: 100, starch: 158, fat: 50, mixed: 0, other: 0, unclassified: 80 }, total: 518, unknown: 1, hint: 'lessStarch' });
+    // Only foods without a group: nothing to draw.
+    expect(plateOf([{ grams: 200, group: null }])).toBeNull();
   });
 
   it('the hint: protein and vegetables first, roots and grains small', () => {
@@ -161,5 +165,21 @@ describe('Plato Come Feliz (improvement 21)', () => {
     expect(plateOf([{ grams: 300, group: 'mixed' }, { grams: 50, group: 'veg' }])?.hint).toBe('mixed');
     expect(plateOf([{ grams: 250, group: 'drink' }])).toBeNull();
     expect(plateOf([])).toBeNull();
+  });
+});
+
+describe('percentages that add up to 100 (redesign, REG05 and REG06)', () => {
+  it('the spec’s lunch: 50 g protein, 75 g carbohydrates, 30 g fat → 26 / 39 / 35 % of the energy', () => {
+    const share = macroEnergyShare({ kcal: 770, protein: 50, carbs: 75, fat: 30 });
+    expect(percentsTo100([share.protein, share.carbs, share.fat])).toEqual([26, 39, 35]);
+    // 770 of a 2,000 kcal goal is 38.5 %.
+    expect(formatNumber((770 / 2000) * 100, 'es', 1)).toBe('38.5');
+  });
+
+  it('always 100: the largest remainders get the points left; zero stays zero', () => {
+    expect(percentsTo100([1, 1, 1])).toEqual([34, 33, 33]);
+    expect(percentsTo100([130, 100, 158, 50, 80]).reduce((s, v) => s + v, 0)).toBe(100);
+    expect(percentsTo100([0, 5, 0])).toEqual([0, 100, 0]);
+    expect(percentsTo100([0, 0])).toEqual([0, 0]);
   });
 });

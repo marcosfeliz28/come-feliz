@@ -1,7 +1,8 @@
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { Body, Button, Card, EmptyState, Screen, Small } from '../components/ui';
 import { copyMeal, type DayMeal, listDayMeals } from '../db/repo';

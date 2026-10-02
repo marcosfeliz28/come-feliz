@@ -3,7 +3,8 @@ import { useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Platform, ScrollView, Text, View } from 'react-native';
+import { Alert, Platform, ScrollView, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { PhotoPackCard } from '../components/PhotoPackCard';
 import { Body, Button, Card, Small, Title } from '../components/ui';

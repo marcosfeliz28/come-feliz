@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from './typography';
 
 import { todayKey } from '../lib/dates';
 import { suggestedMeal } from '../lib/meals';
@@ -9,7 +10,8 @@ import { radius, useColors } from '../theme';
 
 /**
  * The "+" in the middle of the tab bar: opens «Registrar comida» for today, on the meal that fits
- * the time of day (changeable there). It has a visible label like the other tabs.
+ * the time of day (changeable there). It is an action, not a tab: its label has the color of the
+ * tabs that aren't shown, so only the current tab looks (and is announced as) selected.
  */
 export function LogTabButton() {
   const { t } = useTranslation();
@@ -23,7 +25,7 @@ export function LogTabButton() {
     >
       {/* Where the other tabs have their icon; the round button sits above the bar. */}
       <View style={{ height: 26 }} />
-      <Text style={{ color: c.primary, fontSize: 11, fontWeight: '700' }} numberOfLines={1}>
+      <Text style={{ color: c.textMuted, fontSize: 11, fontWeight: '600' }} numberOfLines={1}>
         {t('tabs.log')}
       </Text>
       <View

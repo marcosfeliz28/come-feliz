@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from './typography';
 
 import type { Light } from '../lib/foodQuality';
 import { font, radius, spacing, useColors, type Colors } from '../theme';

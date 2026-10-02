@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Text, View, type LayoutChangeEvent } from 'react-native';
+import { View, type LayoutChangeEvent } from 'react-native';
+import { Text } from './typography';
 import Svg, { Circle, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
 
+import { percentsTo100 } from '../lib/format';
 import { useTween } from '../lib/motion';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, FONT_FAMILY, radius, spacing, useColors } from '../theme';
 
 /** One ring of a progress chart; the arc moves smoothly to a new value (at once with reduced motion). */
 function Arc({ center, r, stroke, progress, color }: { center: number; r: number; stroke: number; progress: number; color: string }) {
@@ -38,19 +40,22 @@ export function ProgressRing({
   size = 170,
   stroke = 14,
   color,
+  overColor,
   children,
 }: {
   progress: number;
   size?: number;
   stroke?: number;
   color?: string;
+  /** Color once past 100 % (red unless given: Today keeps its green, without judging). */
+  overColor?: string;
   children?: React.ReactNode;
 }) {
   const c = useColors();
   return (
     <View style={{ width: size, height: size, alignItems: 'center', justifyContent: 'center' }}>
       <Svg width={size} height={size} style={{ position: 'absolute' }}>
-        <Arc center={size / 2} r={(size - stroke) / 2} stroke={stroke} progress={progress} color={progress > 1 ? c.danger : (color ?? c.primary)} />
+        <Arc center={size / 2} r={(size - stroke) / 2} stroke={stroke} progress={progress} color={progress > 1 ? (overColor ?? c.danger) : (color ?? c.primary)} />
       </Svg>
       {children}
     </View>
@@ -165,7 +170,7 @@ export function BarChart({
           )}
           {data.map((d, i) =>
             i % labelEvery === 0 ? (
-              <SvgText key={`l${i}`} x={i * slot + slot / 2} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor="middle">
+              <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} x={i * slot + slot / 2} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor="middle">
                 {d.label}
               </SvgText>
             ) : null,
@@ -225,16 +230,16 @@ export function LineChart({
           {points.map((p, i) => (
             <Circle key={i} cx={px(p.x)} cy={py(p.value)} r={points.length > 30 ? 2 : 3.5} fill={smooth ? c.textMuted : c.primary} opacity={smooth ? 0.6 : 1} />
           ))}
-          <SvgText x={px(last.x)} y={py(lastValue) - 8} fontSize={11} fontWeight="bold" fill={c.text} textAnchor="end">
+          <SvgText fontFamily={FONT_FAMILY} x={px(last.x)} y={py(lastValue) - 8} fontSize={11} fontWeight="bold" fill={c.text} textAnchor="end">
             {formatValue(lastValue)}
           </SvgText>
           {first.label && (
-            <SvgText x={padX} y={height - 4} fontSize={10} fill={c.textMuted}>
+            <SvgText fontFamily={FONT_FAMILY} x={padX} y={height - 4} fontSize={10} fill={c.textMuted}>
               {first.label}
             </SvgText>
           )}
           {last.label && points.length > 1 && (
-            <SvgText x={width - padX} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor="end">
+            <SvgText fontFamily={FONT_FAMILY} x={width - padX} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor="end">
               {last.label}
             </SvgText>
           )}
@@ -247,10 +252,12 @@ export function LineChart({
 /** Horizontal stacked bar showing the calorie share of each macro. */
 export function MacroSplit({ protein, carbs, fat, labels }: { protein: number; carbs: number; fat: number; labels: { protein: string; carbs: string; fat: string } }) {
   const c = useColors();
+  // Whole percentages that add up to 100 (largest remainder): 26 / 39 / 35, never 26 / 39 / 36.
+  const pcts = percentsTo100([protein, carbs, fat]);
   const parts = [
-    { key: 'protein', value: protein, color: c.protein, label: labels.protein },
-    { key: 'carbs', value: carbs, color: c.carbs, label: labels.carbs },
-    { key: 'fat', value: fat, color: c.fat, label: labels.fat },
+    { key: 'protein', value: protein, pct: pcts[0], color: c.protein, label: labels.protein },
+    { key: 'carbs', value: carbs, pct: pcts[1], color: c.carbs, label: labels.carbs },
+    { key: 'fat', value: fat, pct: pcts[2], color: c.fat, label: labels.fat },
   ];
   return (
     <View style={{ gap: spacing.sm }}>
@@ -264,7 +271,7 @@ export function MacroSplit({ protein, carbs, fat, labels }: { protein: number; c
           <View key={p.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: p.color }} />
             <Text style={{ color: c.text, fontSize: font.small }}>
-              {`${p.label}\u00A0${Math.round(p.value * 100)}\u00A0%`}
+              {`${p.label}\u00A0${p.pct}\u00A0%`}
             </Text>
           </View>
         ))}

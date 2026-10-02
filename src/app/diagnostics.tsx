@@ -1,7 +1,8 @@
 import Constants from 'expo-constants';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Share, Text, View } from 'react-native';
+import { Platform, Share, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { Body, Button, Card, Screen, Small, Title } from '../components/ui';
 import { SCHEMA_VERSION } from '../db/schema';

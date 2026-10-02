@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Text, View } from 'react-native';
+import { Alert, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { Body, Button, Card, EmptyState, IconButton, Screen, Small } from '../components/ui';
 import { deleteSavedMeal, listSavedMeals, logSavedMeal, type SavedMeal } from '../db/repo';

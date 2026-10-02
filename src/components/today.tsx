@@ -1,17 +1,19 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ReactNode } from 'react';
+import { useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { SvgXml } from 'react-native-svg';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
-import { formatNumber } from '../lib/format';
+import { mealArtFor } from '../lib/foodArt';
+import { formatFixed, formatNumber } from '../lib/format';
 import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
+import { parseDecimal } from '../lib/units';
 import { font, radius, spacing, useColors } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { WaterTank } from './diary';
-import { PLATE_ILLUSTRATION } from './illustrations';
-import { Button, IconButton, useTextScale, type IconName } from './ui';
+import { FoodArt } from './FoodArt';
+import { Button, Field, IconButton, useTextScale, type IconName } from './ui';
 
 /**
  * Pieces of the Today screen in the new design (ChatGPT review with Gemini's proposal). Every number
@@ -97,7 +99,7 @@ export function DayHeader({
   return (
     <View style={{ gap: 2 }}>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.hero - 2, fontWeight: '800', letterSpacing: -1 }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page + 2, fontWeight: '800', letterSpacing: -1 }}>
           {title}
         </Text>
         {aside}
@@ -134,18 +136,23 @@ export function MacroCell({ label, value, goal, color }: { label: string; value:
 }
 
 /**
- * The day at a glance: calories left as the dominant number in the ring (its arc is eaten ÷ goal),
- * eaten and goal, and the three macros. Tapping the ring switches to the three macro rings.
+ * The day at a glance (redesign of 2 October 2026, owner's choice): the calories logged are the big
+ * number, the goal beside them, and what is left (or above the goal) in neutral words, never red.
+ * A day with nothing logged says so instead of showing a zero. Tapping the ring switches to the three
+ * macro rings.
  */
 export function DaySummaryCard({
   totals,
   goals,
+  empty,
   view,
   onToggleView,
   onEditGoal,
 }: {
   totals: MacroTotals;
   goals: Pick<Goals, 'kcal' | 'protein' | 'carbs' | 'fat'>;
+  /** Nothing logged on this day (not the same as logging zero). */
+  empty: boolean;
   view: 'kcal' | 'macros';
   onToggleView: () => void;
   onEditGoal: () => void;
@@ -156,8 +163,7 @@ export function DaySummaryCard({
   const scale = useTextScale();
   // The ring grows with the text so the number and its words still fit inside.
   const ring = Math.round(RING * Math.min(scale, 1.3));
-  const remaining = goals.kcal - totals.kcal;
-  const over = remaining < 0;
+  const remaining = Math.round(goals.kcal - totals.kcal);
   const progress = goals.kcal > 0 ? totals.kcal / goals.kcal : 0;
   const macros = [
     { key: 'protein', value: totals.protein, goal: goals.protein, color: c.protein },
@@ -165,9 +171,16 @@ export function DaySummaryCard({
     { key: 'fat', value: totals.fat, goal: goals.fat, color: c.fat },
   ] as const;
   const pct = (value: number, goal: number) => (goal > 0 ? Math.round((value / goal) * 100) : 0);
+  const balance = empty
+    ? t('diary.noEntriesYet')
+    : remaining >= 0
+      ? t('diary.leftKcal', { amount: formatNumber(remaining, locale) })
+      : t('diary.aboveGoal', { amount: formatNumber(-remaining, locale) });
   const ringLabel =
     view === 'kcal'
-      ? `${t('diary.ringKcal', { eaten: formatNumber(totals.kcal, locale), goal: formatNumber(goals.kcal, locale) })}. ${t('diary.ringPercent', { pct: pct(totals.kcal, goals.kcal) })}`
+      ? empty
+        ? `${t('diary.noEntriesYet')}. ${t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) }).split('.')[0]}`
+        : `${t('diary.ringKcal', { eaten: formatNumber(totals.kcal, locale), goal: formatNumber(goals.kcal, locale) })}. ${balance}`
       : macros.map((m) => `${t(`macros.${m.key}`)} ${pct(m.value, m.goal)}%`).join(', ');
 
   return (
@@ -185,24 +198,24 @@ export function DaySummaryCard({
       <View style={{ alignItems: 'center' }}>
         <Pressable onPress={onToggleView} accessibilityRole="button" accessibilityLabel={ringLabel} accessibilityHint={t('diary.ringHint')}>
           {view === 'kcal' ? (
-            <ProgressRing progress={progress} size={ring} stroke={11}>
-              <Text
-                numberOfLines={1}
-                adjustsFontSizeToFit
-                style={{
-                  color: over ? c.danger : c.text,
-                  fontSize: font.hero + 10,
-                  fontWeight: '800',
-                  letterSpacing: -1.5,
-                  maxWidth: ring - 30,
-                  fontVariant: ['tabular-nums'],
-                }}
-              >
-                {formatNumber(Math.abs(remaining), locale)}
-              </Text>
-              <Text style={{ color: c.textMuted, fontSize: font.small - 1, textAlign: 'center', maxWidth: ring - 40 }}>
-                {over ? t('diary.overKcal') : t('diary.remainingKcal')}
-              </Text>
+            <ProgressRing progress={empty ? 0 : progress} size={ring} stroke={12} color={c.brand} overColor={c.brand}>
+              {empty ? (
+                <>
+                  <Ionicons name="restaurant-outline" size={28} color={c.textMuted} />
+                  <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center', maxWidth: ring - 40, marginTop: 4 }}>{t('diary.noEntriesShort')}</Text>
+                </>
+              ) : (
+                <>
+                  <Text
+                    numberOfLines={1}
+                    adjustsFontSizeToFit
+                    style={{ color: c.text, fontSize: font.hero + 8, fontWeight: '800', letterSpacing: -1.5, maxWidth: ring - 30, fontVariant: ['tabular-nums'] }}
+                  >
+                    {formatNumber(totals.kcal, locale)}
+                  </Text>
+                  <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center', maxWidth: ring - 40 }}>{t('diary.kcalRegistered')}</Text>
+                </>
+              )}
             </ProgressRing>
           ) : (
             <MultiRing size={ring} rings={macros.map((m) => ({ progress: m.goal > 0 ? m.value / m.goal : 0, color: m.color }))}>
@@ -227,8 +240,8 @@ export function DaySummaryCard({
           borderTopColor: c.border,
         }}
       >
-        <Text style={{ color: c.text, fontSize: font.small + 1, fontVariant: ['tabular-nums'] }}>
-          <Text style={{ fontWeight: '800' }}>{formatNumber(totals.kcal, locale)}</Text> {t('diary.registered')}
+        <Text accessibilityLiveRegion="polite" style={{ flexShrink: 1, color: c.text, fontSize: font.small + 1, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
+          {balance}
         </Text>
         <Pressable
           onPress={onEditGoal}
@@ -237,7 +250,7 @@ export function DaySummaryCard({
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: TOUCH, opacity: pressed ? 0.6 : 1 })}
         >
           <Text style={{ color: c.text, fontSize: font.small + 1 }}>
-            {t('diary.goal')} <Text style={{ fontWeight: '800' }}>{formatNumber(goals.kcal, locale)}</Text>
+            {t('diary.goal')} <Text style={{ fontWeight: '800' }}>{`${formatNumber(goals.kcal, locale)}\u00A0${t('common.kcal')}`}</Text>
           </Text>
           <Ionicons name="create-outline" size={16} color={c.primary} style={{ marginLeft: 4 }} />
         </Pressable>
@@ -253,30 +266,39 @@ export function DaySummaryCard({
 
 export type QuickAction = { icon: IconName; label: string; onPress: () => void };
 
-/** The main action (log food) and, with less weight, the other ways to log: scan, photo, voice. */
+/**
+ * The main action (log food) and, below it, the other ways to log (scan, photo, voice) as three
+ * equal tiles. Each opens its own flow; none logs anything by itself.
+ */
 export function LogActions({ onLog, quick }: { onLog: () => void; quick: QuickAction[] }) {
   const { t } = useTranslation();
   const c = useColors();
   return (
-    <View style={{ gap: spacing.xs }}>
-      <Button title={t('diary.logFood')} icon="add" onPress={onLog} style={{ minHeight: 56, borderRadius: radius.lg }} />
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.sm }}>
+    <View style={{ gap: spacing.md }}>
+      <Button title={t('diary.logFood')} icon="add" onPress={onLog} style={{ minHeight: 56 }} />
+      <View style={{ flexDirection: 'row', gap: spacing.sm }}>
         {quick.map((q) => (
           <Pressable
             key={q.label}
             onPress={q.onPress}
             accessibilityRole="button"
             style={({ pressed }) => ({
-              flexDirection: 'row',
+              flex: 1,
               alignItems: 'center',
-              gap: 6,
-              minHeight: TOUCH,
-              paddingHorizontal: spacing.md,
-              opacity: pressed ? 0.6 : 1,
+              justifyContent: 'center',
+              gap: 4,
+              minHeight: 68,
+              paddingHorizontal: spacing.xs,
+              paddingVertical: spacing.sm,
+              borderRadius: radius.md,
+              backgroundColor: c.primarySoft,
+              opacity: pressed ? 0.7 : 1,
             })}
           >
-            <Ionicons name={q.icon} size={18} color={c.primary} />
-            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{q.label}</Text>
+            <Ionicons name={q.icon} size={22} color={c.primary} />
+            <Text numberOfLines={2} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>
+              {q.label}
+            </Text>
           </Pressable>
         ))}
       </View>
@@ -284,16 +306,18 @@ export function LogActions({ onLog, quick }: { onLog: () => void; quick: QuickAc
   );
 }
 
-/** Entry to «¿Qué como ahora?», with a decorative plate (not a photo of any food). */
-export function WhatToEatCard({ remainingKcal, onPress }: { remainingKcal: number; onPress: () => void }) {
+/**
+ * Entry to «¿Qué como ahora?»: Dominican ideas, with a drawing of a plate (not a photo of any dish,
+ * and not a portion). The person chooses what and how much.
+ */
+export function WhatToEatCard({ onPress }: { onPress: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
-  const locale = currentLocale();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${t('whatToEat.title')}. ${t('diary.whatToEatHint', { kcal: formatNumber(remainingKcal, locale) })}`}
+      accessibilityLabel={`${t('whatToEat.title')}. ${t('diary.whatToEatHint')}`}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
@@ -305,29 +329,25 @@ export function WhatToEatCard({ remainingKcal, onPress }: { remainingKcal: numbe
         opacity: pressed ? 0.85 : 1,
       })}
     >
-      <View style={{ flex: 1, gap: 4 }}>
+      <View style={{ flex: 1, gap: 6 }}>
         <Eyebrow color={c.primary}>{t('whatToEat.eyebrow')}</Eyebrow>
-        <Text style={{ color: c.text, fontSize: font.title - 1, fontWeight: '800', letterSpacing: -0.4 }}>{t('whatToEat.title')}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('diary.whatToEatHint', { kcal: formatNumber(remainingKcal, locale) })}</Text>
+        <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800', letterSpacing: -0.4 }}>{t('whatToEat.title')}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{t('diary.whatToEatHint')}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
+          <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '800' }}>{t('diary.seeIdeas')}</Text>
+          <Ionicons name="arrow-forward" size={16} color={c.primary} />
+        </View>
       </View>
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 96, height: 80, borderRadius: radius.lg, overflow: 'hidden' }}>
-        <SvgXml xml={PLATE_ILLUSTRATION} width={124} height={80} style={{ marginLeft: -14 }} />
-      </View>
+      <FoodArt kind="plate" width={112} rounded={radius.lg} />
     </Pressable>
   );
 }
 
-const MEAL_ICONS: Record<MealType, IconName> = {
-  breakfast: 'sunny-outline',
-  lunch: 'restaurant-outline',
-  dinner: 'moon-outline',
-  snack: 'nutrition-outline',
-};
-
 /**
- * One meal as a compact row: name, what was eaten and calories. Tapping it opens «Tu plato», with
- * its foods (each one editable) and its actions. An empty meal opens «Añadir» directly and offers
- * to copy from another day.
+ * One meal as a compact row: a drawing of its main food, name, what was eaten and calories. Tapping
+ * it opens «Tu plato», with its foods (each one editable) and its actions. A meal with nothing
+ * logged says «Sin registrar» (not zero calories), opens «Añadir» directly and offers to copy from
+ * another day (which shows a preview before adding anything).
  */
 export function MealRow({
   meal,
@@ -353,12 +373,13 @@ export function MealRow({
   const name = t(`meals.${meal}`);
   const total = entries.reduce((s, e) => s + e.kcal, 0);
   const empty = entries.length === 0;
-  const summary = empty ? t('diary.mealEmptyHint') : entries.map((e) => e.name).join(', ');
+  const summary = empty ? t('diary.notLogged') : entries.map((e) => e.name).join(', ');
   const protein = entries.reduce((s, e) => s + e.protein, 0);
   const proteinLine =
     proteinTarget && proteinTarget > 0
       ? t('proteinSplit.mealProgress', { eaten: formatNumber(protein, locale), target: formatNumber(proteinTarget, locale) })
       : null;
+  const thumb = 56;
 
   return (
     <View style={{ borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border, paddingVertical: spacing.xs }}>
@@ -366,29 +387,35 @@ export function MealRow({
         onPress={empty ? onAdd : onOpen}
         accessibilityRole="button"
         accessibilityLabel={
-          (empty ? t(`diary.addMeal.${meal}`) : t('diary.mealA11y', { meal: name, kcal: formatNumber(total, locale), count: entries.length })) +
+          (empty ? t('diary.mealEmptyA11y', { meal: name }) : t('diary.mealA11y', { meal: name, kcal: formatNumber(total, locale), count: entries.length })) +
           (proteinLine ? `. ${proteinLine}` : '')
         }
-        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, opacity: pressed ? 0.7 : 1 })}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 72, opacity: pressed ? 0.7 : 1 })}
       >
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={{ width: 52, height: 52, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
-        >
-          <Ionicons name={empty ? 'add' : MEAL_ICONS[meal]} size={24} color={c.primary} />
-        </View>
+        {empty ? (
+          <View
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={{ width: thumb, height: thumb, borderRadius: radius.lg, backgroundColor: c.primarySoft, alignItems: 'center', justifyContent: 'center' }}
+          >
+            <Ionicons name="add" size={26} color={c.primary} />
+          </View>
+        ) : (
+          <FoodArt kind={mealArtFor(entries)} width={thumb} rounded={radius.lg} />
+        )}
         <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{empty ? t(`diary.addMeal.${meal}`) : name}</Text>
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{name}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
             {summary}
           </Text>
           {proteinLine && (
-            <Text style={{ color: protein >= (proteinTarget ?? 0) ? c.success : c.protein, fontSize: font.small, fontWeight: '700' }}>{proteinLine}</Text>
+            <Text style={{ color: protein >= (proteinTarget ?? 0) ? c.success : c.textMuted, fontSize: font.small, fontWeight: protein >= (proteinTarget ?? 0) ? '700' : '400' }}>
+              {proteinLine}
+            </Text>
           )}
         </View>
         {empty ? (
-          <Ionicons name="arrow-forward" size={20} color={c.text} />
+          <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
         ) : (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
             <Text style={{ color: c.text, fontSize: font.small + 1, fontWeight: '800', fontVariant: ['tabular-nums'] }}>
@@ -401,7 +428,7 @@ export function MealRow({
       </Pressable>
 
       {empty && (
-        <View style={{ flexDirection: 'row', paddingLeft: 52 + spacing.md }}>
+        <View style={{ flexDirection: 'row', paddingLeft: thumb + spacing.md }}>
           <Pressable
             onPress={onCopy}
             accessibilityRole="button"
@@ -418,41 +445,122 @@ export function MealRow({
 }
 
 const GLASS_ML = 250;
+/** Most water a day can hold (the database accepts the same). */
+const MAX_WATER_ML = 10000;
 
-/** Water in one row: level, amount and buttons to add or take away a glass (the latter undoes a tap). */
-export function WaterRow({ ml, goalMl, onChange }: { ml: number; goalMl: number; onChange: (ml: number) => void }) {
+/**
+ * Water: amount against the person's own goal (from their profile, not a universal «8 glasses»),
+ * +250 ml in one tap, and a way to take one back or type the day's total. While a change is being
+ * saved, further taps wait: a double tap can't add the same glass twice.
+ */
+export function WaterRow({ ml, goalMl, onChange }: { ml: number; goalMl: number; onChange: (ml: number) => Promise<void> | void }) {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
-  const round = (icon: IconName, label: string, onPress: () => void, disabled = false) => (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      accessibilityState={{ disabled }}
-      style={({ pressed }) => ({
-        width: TOUCH,
-        height: TOUCH,
-        borderRadius: radius.lg,
-        backgroundColor: c.surface,
-        alignItems: 'center',
-        justifyContent: 'center',
-        opacity: disabled ? 0.4 : pressed ? 0.7 : 1,
-      })}
-    >
-      <Ionicons name={icon} size={22} color={c.water} />
-    </Pressable>
-  );
+  const busy = useRef(false);
+  const [editing, setEditing] = useState(false);
+  const [text, setText] = useState('');
+  const liters = (v: number) => formatFixed(v / 1000, locale, 1);
+  const share = goalMl > 0 ? Math.min(ml / goalMl, 1) : 0;
+
+  const change = async (next: number) => {
+    if (busy.current) return;
+    busy.current = true;
+    try {
+      await onChange(Math.max(0, Math.min(MAX_WATER_ML, Math.round(next))));
+    } finally {
+      busy.current = false;
+    }
+  };
+  const typed = parseDecimal(text);
+  const typedValid = Number.isFinite(typed) && typed >= 0 && typed <= MAX_WATER_ML;
+
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.md, borderRadius: radius.xl, backgroundColor: c.waterSoft }}>
-      <WaterTank ml={ml} goalMl={goalMl} />
-      <View style={{ flex: 1, minWidth: 0 }} accessible accessibilityLabel={t('diary.waterA11y', { current: formatNumber(ml, locale), goal: formatNumber(goalMl, locale) })}>
-        <Text style={{ color: c.water, fontSize: font.body, fontWeight: '800' }}>{t('diary.water')}</Text>
-        <Text style={{ color: c.water, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${formatNumber(ml, locale)} / ${formatNumber(goalMl, locale)} ml`}</Text>
+    <View style={{ gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+        <View style={{ borderRadius: radius.lg, backgroundColor: c.waterSoft, padding: 6 }}>
+          <WaterTank ml={ml} goalMl={goalMl} />
+        </View>
+        <View
+          style={{ flex: 1, minWidth: 0, gap: 4 }}
+          accessible
+          accessibilityLabel={t('diary.waterA11y', { current: formatNumber(ml, locale), goal: formatNumber(goalMl, locale) })}
+        >
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{t('diary.water')}</Text>
+          <Text style={{ color: c.text, fontSize: font.small + 1, fontVariant: ['tabular-nums'] }}>
+            <Text style={{ fontWeight: '800' }}>{liters(ml)}</Text>
+            {` / ${liters(goalMl)} L`}
+          </Text>
+          <View style={{ height: 6, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
+            <View style={{ width: `${share * 100}%`, height: '100%', backgroundColor: c.water, borderRadius: radius.pill }} />
+          </View>
+        </View>
+        <Pressable
+          onPress={() => change(ml + GLASS_ML)}
+          accessibilityRole="button"
+          accessibilityLabel={t('diary.waterAdd')}
+          style={({ pressed }) => ({
+            minHeight: TOUCH,
+            minWidth: 84,
+            paddingHorizontal: spacing.md,
+            borderRadius: radius.md,
+            backgroundColor: c.surfaceAlt,
+            alignItems: 'center',
+            justifyContent: 'center',
+            opacity: pressed ? 0.7 : 1,
+          })}
+        >
+          <Text style={{ color: c.brand, fontSize: font.small + 1, fontWeight: '800' }}>{t('diary.waterAddShort')}</Text>
+        </Pressable>
       </View>
-      {round('remove', t('diary.waterRemove'), () => onChange(Math.max(0, ml - GLASS_ML)), ml <= 0)}
-      {round('add', t('diary.waterAdd'), () => onChange(ml + GLASS_ML))}
+      {editing ? (
+        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
+          <Field
+            label={t('diary.waterEditLabel')}
+            value={text}
+            onChangeText={setText}
+            keyboardType="number-pad"
+            suffix="ml"
+            autoFocus
+            containerStyle={{ flex: 1 }}
+            error={text !== '' && !typedValid ? t('diary.waterInvalid', { max: formatNumber(MAX_WATER_ML, locale) }) : null}
+          />
+          <Button
+            title={t('common.save')}
+            small
+            disabled={!typedValid}
+            onPress={async () => {
+              await change(typed);
+              setEditing(false);
+            }}
+          />
+          <IconButton icon="close" label={t('common.cancel')} color={c.textMuted} onPress={() => setEditing(false)} />
+        </View>
+      ) : (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'flex-end', columnGap: spacing.md }}>
+          <Pressable
+            onPress={() => change(ml - GLASS_ML)}
+            disabled={ml <= 0}
+            accessibilityRole="button"
+            accessibilityLabel={t('diary.waterRemove')}
+            accessibilityState={{ disabled: ml <= 0 }}
+            style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', opacity: ml <= 0 ? 0.45 : pressed ? 0.6 : 1 })}
+          >
+            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.waterRemoveShort')}</Text>
+          </Pressable>
+          <Pressable
+            onPress={() => {
+              setText(String(ml));
+              setEditing(true);
+            }}
+            accessibilityRole="button"
+            accessibilityLabel={t('diary.waterEditA11y')}
+            style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+          >
+            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('common.edit')}</Text>
+          </Pressable>
+        </View>
+      )}
     </View>
   );
 }

@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
 import { Button, Card, EmptyState, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';

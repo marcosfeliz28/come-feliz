@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
 import { fastStatus, splitDuration, windowLabel, type Fast } from '../lib/fasting';

@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Text, View } from 'react-native';
+import { Alert, View } from 'react-native';
+import { Text } from './typography';
 import type { PurchasesStoreProduct } from 'react-native-purchases';
 
 import { refreshCredits } from '../lib/credits';

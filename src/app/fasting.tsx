@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, StyleSheet, Text, View } from 'react-native';
+import { Alert, StyleSheet, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { ProgressRing } from '../components/charts';
 import { Button, Card, Chip, IconButton, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';

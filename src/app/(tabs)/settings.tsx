@@ -4,7 +4,8 @@ import { router, useFocusEffect } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, Text, View } from 'react-native';
+import { Alert, Pressable, View } from 'react-native';
+import { Text } from '../../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountCard } from '../../components/AccountCard';

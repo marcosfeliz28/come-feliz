@@ -1,7 +1,8 @@
 import { router, Stack, useLocalSearchParams, useNavigation } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Platform, Text, View } from 'react-native';
+import { Alert, Platform, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { Button, Card, Divider, EmptyState, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteRecipe, getRecipe, saveRecipe } from '../db/repo';

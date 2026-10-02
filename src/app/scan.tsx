@@ -2,7 +2,8 @@ import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'ex
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { Body, Button, Card, Title } from '../components/ui';
 import { findCustomFoodByBarcode, getCachedFood } from '../db/repo';

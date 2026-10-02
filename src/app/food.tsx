@@ -1,11 +1,14 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Pressable, Text, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, useWindowDimensions, View } from 'react-native';
+import { Text } from '../components/typography';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Body, Button, Card, EmptyState, Field, IconButton, Loading, Screen, Segmented, Small, useTextScale } from '../components/ui';
+import { FoodArt } from '../components/FoodArt';
+import { Body, Button, Card, EmptyState, Field, IconButton, InfoNote, Loading, Screen, Segmented, Small, useTextScale } from '../components/ui';
 import {
   addEntry,
   cacheFood,
@@ -23,6 +26,7 @@ import {
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { parseReference } from '../lib/dataSources';
+import { foodArtFor } from '../lib/foodArt';
 import { entryToItem, resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
@@ -32,7 +36,7 @@ import { parseDecimal } from '../lib/units';
 import { CUSTOM_PORTION_LIMITS } from '../lib/validate';
 import { useApp } from '../store/app';
 import { useRecipeDraft } from '../store/recipeDraft';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, screenPadding, spacing, useColors } from '../theme';
 import { FoodLightCard } from '../components/FoodLight';
 import { foodLight } from '../lib/foodQuality';
 
@@ -43,7 +47,13 @@ export default function FoodScreen() {
   const params = useLocalSearchParams<{ key?: string; entryId?: string; meal?: string; date?: string; mode?: string }>();
   const recipeMode = params.mode === 'recipe';
   const touchData = useApp((s) => s.touchData);
+  const setUndo = useApp((s) => s.setUndo);
   const showFoodLight = useApp((s) => s.showFoodLight);
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  /** A save in progress: a second tap (before the screen updates) doesn't log the food twice. */
+  const savingRef = useRef(false);
+  const [sourceOpen, setSourceOpen] = useState(false);
   const addRecipeItem = useRecipeDraft((s) => s.addItem);
 
   const [loading, setLoading] = useState(true);
@@ -149,7 +159,8 @@ export default function FoodScreen() {
   });
 
   const save = async () => {
-    if (!validQty) return;
+    if (!validQty || savingRef.current) return;
+    savingRef.current = true;
     setSaving(true);
     try {
       if (recipeMode) {
@@ -165,11 +176,14 @@ export default function FoodScreen() {
         touchData();
         router.back();
       } else {
-        await addEntry(buildEntry());
+        const id = await addEntry(buildEntry());
         touchData();
+        // Back to Today (on the same day), with a confirmation that can undo exactly this entry.
+        setUndo({ message: t('food.addedTo', { name: food.name, meal: t(`meals.${meal}`) }), ids: [id] });
         router.dismissTo('/');
       }
     } finally {
+      savingRef.current = false;
       setSaving(false);
     }
   };
@@ -198,7 +212,13 @@ export default function FoodScreen() {
 
   const f1 = (n: number) => formatNumber(n, locale, 1);
 
+  const missingMicros = (['fiber', 'sugar', 'sodium'] as const).filter((k) => food.per100g[k] === undefined);
+  const footerPad = Math.max(insets.bottom, spacing.md);
+  const pad = screenPadding(width);
+  const heroWidth = Math.min(width - pad * 2, 720);
+
   return (
+    <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined} keyboardVerticalOffset={Platform.OS === 'ios' ? 90 : 0}>
     <Screen>
       <Stack.Screen
         options={{
@@ -208,23 +228,47 @@ export default function FoodScreen() {
           ),
         }}
       />
-      <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
-        {food.imageUrl ? (
-          <Image source={{ uri: food.imageUrl }} accessible={false} style={{ width: 64, height: 64, borderRadius: radius.md, backgroundColor: c.surfaceAlt }} />
-        ) : null}
-        <View style={{ flex: 1, gap: 4 }}>
-          {!recipeMode && (
-            <Text style={{ color: c.textMuted, fontSize: font.small - 1, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>
-              {entry ? t('food.eyebrowEdit') : t('food.eyebrowReview')}
+      {/* A drawing of the kind of food (or the product's own photo): never its portion. */}
+      {food.imageUrl ? (
+        <Image source={{ uri: food.imageUrl }} accessible={false} resizeMode="contain" style={{ width: '100%', height: 168, borderRadius: radius.xl, backgroundColor: c.surface }} />
+      ) : (
+        <FoodArt kind={foodArtFor({ name: food.name, group: catalogFood?.quality?.group })} width={heroWidth} height={150} rounded={radius.xl} />
+      )}
+      <View style={{ gap: spacing.sm }}>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-start', justifyContent: 'space-between', gap: spacing.sm }}>
+          <View style={{ flex: 1, minWidth: 180, gap: 4 }}>
+            {!recipeMode && (
+              <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>
+                {entry ? t('food.eyebrowEdit') : t('food.eyebrowReview')}
+              </Text>
+            )}
+            <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '800', letterSpacing: -0.6 }}>
+              {food.name}
             </Text>
-          )}
-          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title + 4, fontWeight: '800', letterSpacing: -0.6 }}>
-            {food.name}
-          </Text>
-          {food.brand ? <Body muted>{food.brand}</Body> : null}
-          <SourceLine food={food} />
-          {food.imageUrl && food.source === 'off' ? <Small>{t('food.offPhotoCredit')}</Small> : null}
+            {food.brand ? <Body muted>{food.brand}</Body> : null}
+          </View>
+          <Pressable
+            onPress={() => setSourceOpen((o) => !o)}
+            accessibilityRole="button"
+            accessibilityState={{ expanded: sourceOpen }}
+            accessibilityLabel={t('food.sourceButtonA11y')}
+            style={({ pressed }) => ({
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 4,
+              minHeight: 44,
+              paddingHorizontal: spacing.md,
+              borderRadius: radius.pill,
+              backgroundColor: c.primarySoft,
+              opacity: pressed ? 0.7 : 1,
+            })}
+          >
+            <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700' }}>{t('food.sourceButton')}</Text>
+            <Ionicons name={sourceOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} />
+          </Pressable>
         </View>
+        {sourceOpen && <SourcePanel food={food} />}
+        {food.imageUrl && food.source === 'off' ? <Small>{t('food.offPhotoCredit')}</Small> : null}
       </View>
 
       {/* The traffic light of the food as it is in the catalog (improvement 24). */}
@@ -367,15 +411,33 @@ export default function FoodScreen() {
         )}
       </Card>
 
+      {missingMicros.length > 0 && (
+        <InfoNote title={t('food.partialTitle')} text={t('food.partialText', { fields: missingMicros.map((m) => t(`macros.${m}`).toLowerCase()).join(', ') })} />
+      )}
+
+      {entry && <Button title={t('food.deleteEntry')} variant="ghost" icon="trash-outline" onPress={remove} />}
+    </Screen>
+    {/* Fixed at the bottom, above the keyboard and the phone's home bar. */}
+    <View
+      style={{
+        paddingHorizontal: pad,
+        paddingTop: spacing.md,
+        paddingBottom: footerPad,
+        backgroundColor: c.background,
+        borderTopWidth: 1,
+        borderTopColor: c.border,
+      }}
+    >
       <Button
-        title={recipeMode ? t('food.addToRecipe') : entry ? t('food.update') : t('food.addToDiary')}
+        title={recipeMode ? t('food.addToRecipe') : entry ? t('food.update') : t('food.addToMeal', { meal: t(`meals.${meal}`) })}
         icon={entry ? 'checkmark' : 'add'}
         onPress={save}
         loading={saving}
         disabled={!validQty}
+        style={{ alignSelf: 'center', width: '100%', maxWidth: 720 }}
       />
-      {entry && <Button title={t('food.deleteEntry')} variant="ghost" icon="trash-outline" onPress={remove} />}
-    </Screen>
+    </View>
+    </KeyboardAvoidingView>
   );
 }
 
@@ -391,19 +453,37 @@ function Macro({ label, value, color }: { label: string; value: string; color: s
   );
 }
 
-/** Where the values come from; an official record links to its public page. */
-function SourceLine({ food }: { food: FoodItem }) {
+/**
+ * «Ver fuente»: where the values come from (with the official record's page when there is one),
+ * what they are measured on, and their limits. Only what the app knows; nothing is guessed.
+ */
+function SourcePanel({ food }: { food: FoodItem }) {
   const { t } = useTranslation();
   const c = useColors();
   const reference = parseReference(food.reference);
-  if (!reference) return <Small>{t(`food.source.${food.source}`)}</Small>;
-  const text = t('food.reference', { table: reference.table, id: reference.id });
-  if (!reference.url) return <Small>{text}</Small>;
-  const url = reference.url;
+  const row = (label: string, value: string) => (
+    <View style={{ gap: 2 }}>
+      <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 0.8, textTransform: 'uppercase' }}>{label}</Text>
+      <Text style={{ color: c.text, fontSize: font.small, lineHeight: Math.round(font.small * 1.45) }}>{value}</Text>
+    </View>
+  );
   return (
-    <Pressable onPress={() => WebBrowser.openBrowserAsync(url).catch(() => {})} accessibilityRole="link" hitSlop={6}>
-      <Small style={{ color: c.primary, textDecorationLine: 'underline' }}>{text}</Small>
-    </Pressable>
+    <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }}>
+      {row(t('food.sourceBase'), t(`food.source.${food.source}`))}
+      {reference && (
+        <View style={{ gap: 2 }}>
+          {row(t('food.sourceRecord'), t('food.reference', { table: reference.table, id: reference.id }))}
+          {reference.url ? (
+            <Pressable onPress={() => WebBrowser.openBrowserAsync(reference.url as string).catch(() => {})} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textDecorationLine: 'underline' }}>{t('food.sourceOpen')}</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      )}
+      {food.source === 'generic' && row(t('food.sourceVersion'), t('food.sourceVersionUsda'))}
+      {row(t('food.sourcePrep'), t(`food.prep.${food.source}`))}
+      {row(t('food.sourceLimits'), t('food.sourceLimitsText'))}
+    </View>
   );
 }
 

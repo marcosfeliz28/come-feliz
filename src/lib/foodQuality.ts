@@ -165,8 +165,12 @@ export function foodLight(food: { per100g: Nutrients; quality?: FoodQuality }): 
 
 /* ---------- Plato Come Feliz ---------- */
 
-/** The parts of the plate, as the 2026 pyramid orders them. Drinks aren't on the plate. */
-export const PLATE_PARTS = ['protein', 'vegFruit', 'starch', 'fat', 'mixed', 'other'] as const;
+/**
+ * The parts of the plate, in the order of the 2025–2030 US guidelines' pyramid. Drinks aren't on the
+ * plate. Foods without a group (own foods, recipes, AI photos) are «Sin clasificar»: drawn, not
+ * guessed.
+ */
+export const PLATE_PARTS = ['protein', 'vegFruit', 'starch', 'fat', 'mixed', 'other', 'unclassified'] as const;
 export type PlatePart = (typeof PLATE_PARTS)[number];
 
 export function platePart(group: FoodGroup): PlatePart | null {
@@ -194,15 +198,18 @@ export function platePart(group: FoodGroup): PlatePart | null {
 export type Plate = {
   /** Grams of each part. */
   grams: Record<PlatePart, number>;
+  /** Grams on the plate, «Sin clasificar» included. */
   total: number;
-  /** Foods with no group (own foods, recipes, AI photos): not drawn. */
+  /** How many foods have no group (own foods, recipes, AI photos): their grams are «Sin clasificar». */
   unknown: number;
   hint: 'good' | 'addVeg' | 'addProtein' | 'lessStarch' | 'mixed';
 };
 
 /**
- * The plate of a meal by weight of each part. The hint describes, without judging: protein and
- * vegetables first, roots and grains in a small portion.
+ * The plate of a meal by weight of each part (only the grams logged; nothing is estimated). Foods
+ * without a group go to «Sin clasificar». No plate when nothing logged has a group. The hint looks at
+ * the classified part only and describes, without judging: protein and vegetables first, roots and
+ * grains in a small portion (Come Feliz's own guide, not an official recommendation).
  */
 export function plateOf(items: readonly { grams: number; group: FoodGroup | null }[]): Plate | null {
   const grams = Object.fromEntries(PLATE_PARTS.map((p) => [p, 0])) as Record<PlatePart, number>;
@@ -210,15 +217,17 @@ export function plateOf(items: readonly { grams: number; group: FoodGroup | null
   for (const i of items) {
     if (!i.group) {
       unknown++;
+      if (i.grams > 0) grams.unclassified += i.grams;
       continue;
     }
     const part = platePart(i.group);
     if (part && i.grams > 0) grams[part] += i.grams;
   }
-  const total = PLATE_PARTS.reduce((s, p) => s + grams[p], 0);
-  if (total <= 0) return null;
+  const classified = PLATE_PARTS.reduce((s, p) => s + (p === 'unclassified' ? 0 : grams[p]), 0);
+  if (classified <= 0) return null;
+  const total = classified + grams.unclassified;
   let hint: Plate['hint'] = 'good';
-  if (grams.mixed >= total / 2) hint = 'mixed';
+  if (grams.mixed >= classified / 2) hint = 'mixed';
   else if (grams.vegFruit === 0) hint = 'addVeg';
   else if (grams.protein === 0) hint = 'addProtein';
   else if (grams.starch > grams.protein && grams.starch > grams.vegFruit) hint = 'lessStarch';

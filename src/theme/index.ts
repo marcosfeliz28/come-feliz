@@ -1,4 +1,4 @@
-import { useColorScheme } from 'react-native';
+import { Platform, useColorScheme } from 'react-native';
 
 export type Colors = {
   background: string;
@@ -26,6 +26,10 @@ export type Colors = {
   inverse: string;
   onInverse: string;
   onInverseMuted: string;
+  /** The brand's deep green (2 October 2026 redesign): ring arcs, dark cards, chosen chips. */
+  brand: string;
+  /** Visible border of input fields (3:1 against the field and the page). */
+  controlBorder: string;
   /** Traffic light dots (always next to their words) and the Plato Come Feliz parts. */
   lightGreen: string;
   lightYellow: string;
@@ -36,33 +40,37 @@ export type Colors = {
 };
 
 /*
- * New design (ChatGPT review with Gemini's proposal, 1 October 2026): orange and cream kept, warmer
- * neutrals, and macros in sage, ochre and blue that differ in lightness. Every text pair below was
- * measured at 4.5:1 or more (white on orange 5.6:1; secondary text on cream 5.3:1).
+ * Redesign of 2 October 2026 (owner's package «Paquete_Rediseno_Come_Feliz_Claude», tokens.json):
+ * canvas, deep green and terracotta, sage and peach support surfaces. Every text pair was measured at
+ * 4.5:1 or more and every bar, ring and field border at 3:1 or more, in light and dark
+ * (docs/AUDITORIA.md, «Rediseño»). Macros differ in lightness as well as hue: dark green protein,
+ * terracotta carbohydrates, light gold fat.
  */
 const light: Colors = {
-  background: '#FAF6EF',
+  background: '#F7F5F1',
   surface: '#FFFFFF',
-  surfaceAlt: '#F3EBDF',
-  border: '#E8E4DC',
-  text: '#272B25',
-  textMuted: '#63685E',
-  primary: '#B4431F',
+  surfaceAlt: '#E7F0E9',
+  border: '#DCE3DD',
+  text: '#182B25',
+  textMuted: '#52645C',
+  primary: '#B74426',
   onPrimary: '#FFFFFF',
-  primarySoft: '#F8E8DC',
-  success: '#47664D',
-  danger: '#C92A2A',
+  primarySoft: '#FBECE3',
+  success: '#2E6A4F',
+  danger: '#9C2C2C',
   warning: '#E67700',
   warningText: '#8C621F',
-  protein: '#47664D',
-  carbs: '#8C621F',
-  fat: '#416780',
-  water: '#416780',
-  waterSoft: '#EAF0F3',
-  track: '#EEE8DF',
-  inverse: '#292F29',
+  protein: '#2E6A4F',
+  carbs: '#C0582F',
+  fat: '#A87B0C',
+  water: '#2F6690',
+  waterSoft: '#E8F0F5',
+  track: '#E8ECE8',
+  inverse: '#183E33',
   onInverse: '#FFFFFF',
-  onInverseMuted: '#DCE0D3',
+  onInverseMuted: '#C8D9CF',
+  brand: '#183E33',
+  controlBorder: '#7A8B83',
   lightGreen: '#2F7D46',
   lightYellow: '#B8860B',
   lightOrange: '#D9480F',
@@ -71,30 +79,32 @@ const light: Colors = {
   plateOther: '#8A8F86',
 };
 
-// Same meanings in dark mode: lighter sage, ochre and blue.
+// Same meanings in dark mode: a green-black page, lighter green, terracotta and gold.
 const dark: Colors = {
-  background: '#141216',
-  surface: '#1F1C22',
-  surfaceAlt: '#29252D',
-  border: '#37323B',
-  text: '#F4F1F5',
-  textMuted: '#A9A2AD',
-  primary: '#FF8A4C',
-  onPrimary: '#1B1B1F',
-  primarySoft: '#3D2419',
-  success: '#8FBF98',
-  danger: '#FF8787',
+  background: '#0F1714',
+  surface: '#17211D',
+  surfaceAlt: '#1E2B26',
+  border: '#2B3933',
+  text: '#EEF3F0',
+  textMuted: '#A9B8B0',
+  primary: '#F0875F',
+  onPrimary: '#1A0E08',
+  primarySoft: '#3B231A',
+  success: '#8FCBA8',
+  danger: '#FF8A80',
   warning: '#FFC078',
   warningText: '#E3B565',
-  protein: '#8FBF98',
-  carbs: '#E3B565',
-  fat: '#8CB4D0',
+  protein: '#8FCBA8',
+  carbs: '#F0A07A',
+  fat: '#E3C25B',
   water: '#8CB4D0',
-  waterSoft: '#1E2A33',
-  track: '#332E37',
-  inverse: '#F3EEE4',
-  onInverse: '#1E221D',
-  onInverseMuted: '#4E5449',
+  waterSoft: '#1B2A33',
+  track: '#2A3631',
+  inverse: '#21503F',
+  onInverse: '#FFFFFF',
+  onInverseMuted: '#C9DCD2',
+  brand: '#7CC4A0',
+  controlBorder: '#6F827A',
   lightGreen: '#7FD18F',
   lightYellow: '#F2C94C',
   lightOrange: '#FFA94D',
@@ -111,14 +121,35 @@ export function useColors(): Colors {
 
 export const spacing = { xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 };
 
-export const radius = { sm: 8, md: 12, lg: 16, xl: 24, pill: 999 };
+/** Side padding of a screen: 20, or 16 on the narrowest phones (320 wide). */
+export const screenPadding = (width: number) => (width < 360 ? 16 : 20);
 
+/** Content stops growing here on tablets and computers; wider, it is centered. */
+export const CONTENT_MAX_WIDTH = 720;
+
+/** Controls 12, cards 20, sheets 24 (tokens.json). */
+export const radius = { sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, pill: 999 };
+
+/**
+ * The app's font (owner's choice, 2 October 2026: close to the redesign boards): Plus Jakarta Sans,
+ * embedded on Android and iOS by the expo-font plugin (app.config.ts) and loaded on the web by
+ * src/theme/loadFonts.web.ts. Android names the family in its font XML; iOS reads it from the files.
+ */
+export const FONT_FAMILY = Platform.select({
+  android: 'PlusJakartaSans',
+  ios: 'Plus Jakarta Sans',
+  default: "'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+});
+
+/** Body 16, secondary 14, metadata 12 (auxiliary only), page titles 28, featured numbers 36. */
 const BASE_FONT = {
-  small: 13,
+  meta: 12,
+  small: 14,
   body: 16,
   large: 18,
   title: 22,
-  hero: 34,
+  page: 28,
+  hero: 36,
 };
 
 /** The app's text size setting (improvement 29), on top of the phone's own text size. */

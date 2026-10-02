@@ -1,17 +1,20 @@
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from './typography';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { currentLocale } from '../i18n';
 import { PLATE_PARTS, type Plate, type PlatePart } from '../lib/foodQuality';
-import { formatNumber } from '../lib/format';
+import { formatNumber, percentsTo100 } from '../lib/format';
 import { font, radius, spacing, useColors, type Colors } from '../theme';
 import { useTextScale } from './ui';
 
 /**
- * «Plato Come Feliz» (improvement 21): one meal drawn as a plate, each part by its weight, in the
- * order of the 2026 pyramid. A legend with the percentages says the same in words, and a line
- * describes the plate without judging it. Rules: src/lib/foodQuality.ts (plateOf).
+ * «Plato Come Feliz» (improvement 21): one meal drawn as a plate, each part by the grams logged, in
+ * the order of the pyramid of the 2025–2030 US guidelines. Foods without a group show as «Sin
+ * clasificar». A legend with whole percentages that add up to 100 (largest remainder) says the same
+ * in words; a line describes the plate without judging it, as Come Feliz's own guide, not an
+ * official recommendation. Rules: src/lib/foodQuality.ts (plateOf).
  */
 
 export function partColor(c: Colors, part: PlatePart): string {
@@ -26,6 +29,8 @@ export function partColor(c: Colors, part: PlatePart): string {
       return c.fat;
     case 'mixed':
       return c.primary;
+    case 'unclassified':
+      return c.controlBorder;
     default:
       return c.plateOther;
   }
@@ -46,7 +51,8 @@ export function PlateCard({ plate }: { plate: Plate }) {
   const scale = useTextScale();
   const size = 140;
   const parts = PLATE_PARTS.filter((p) => plate.grams[p] > 0);
-  const pct = (p: PlatePart) => Math.round((plate.grams[p] / plate.total) * 100);
+  const rounded = percentsTo100(parts.map((p) => plate.grams[p]));
+  const pct = (p: PlatePart) => rounded[parts.indexOf(p)];
   const summary = parts.map((p) => `${t(`plate.part.${p}`)} ${pct(p)} %`).join(', ');
 
   // Each slice starts where the ones before it end.
@@ -67,9 +73,12 @@ export function PlateCard({ plate }: { plate: Plate }) {
         gap: spacing.md,
       }}
     >
-      <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>
-        {t('plate.title')}
-      </Text>
+      <View style={{ gap: 2 }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>
+          {t('plate.title')}
+        </Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('plate.subtitle')}</Text>
+      </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.lg }}>
         <View accessible accessibilityLabel={`${t('plate.title')}: ${summary}`} style={{ width: size, height: size }}>
           <Svg width={size} height={size}>

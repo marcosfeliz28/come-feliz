@@ -3,7 +3,8 @@ import * as Sharing from 'expo-sharing';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Platform, Text, useWindowDimensions, View } from 'react-native';
+import { Platform, useWindowDimensions, View } from 'react-native';
+import { Text } from '../components/typography';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { captureRef, releaseCapture } from 'react-native-view-shot';
 

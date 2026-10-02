@@ -5,7 +5,8 @@ import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Image, Platform, Pressable, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Platform, Pressable, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { LockedCard } from '../components/LockedCard';
 import { PhotoPackCard } from '../components/PhotoPackCard';

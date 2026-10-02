@@ -2,7 +2,8 @@ import { useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Text, View } from 'react-native';
+import { Alert, Image, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { Button, Card, EmptyState, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';

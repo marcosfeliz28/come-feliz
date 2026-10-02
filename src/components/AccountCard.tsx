@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Text, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, Alert, useColorScheme, View } from 'react-native';
+import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
 import {

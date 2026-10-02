@@ -46,6 +46,8 @@ export type BadgeId =
 export type Badge = {
   id: BadgeId;
   earned: boolean;
+  /** The day it was first earned ('YYYY-MM-DD'), checkable in the diary; null while not earned. */
+  earnedOn: string | null;
   /** Days towards it now (for one not earned yet) and how many it needs. */
   progress: number;
   target: number;
@@ -59,6 +61,19 @@ const STREAK_BADGES: [BadgeId, number][] = [
   ['streak60', 60],
   ['streak100', 100],
 ];
+
+/** The first day on which a run of consecutive days in `days` reached `target` days (null: never). */
+export function firstRunReaching(days: Iterable<string>, target: number): string | null {
+  const sorted = [...new Set(days)].sort();
+  let run = 0;
+  let prev: string | null = null;
+  for (const day of sorted) {
+    run = prev !== null && addDays(prev, 1) === day ? run + 1 : 1;
+    if (run >= target) return day;
+    prev = day;
+  }
+  return null;
+}
 
 /** The run of consecutive days that reaches today (or yesterday, while today is still open). */
 function currentRun(days: Set<string>, today: string): number {
@@ -79,17 +94,17 @@ export function computeBadges(input: { loggedDays: Iterable<string>; completeDay
   const logged = new Set(input.loggedDays);
   const complete = new Set(input.completeDays);
   const water = new Set(input.waterDays);
-  const loggedBest = longestRun(logged);
   const loggedNow = currentRun(logged, input.today);
-  const badges: Badge[] = STREAK_BADGES.map(([id, target]) => ({
-    id,
-    earned: loggedBest >= target,
-    progress: Math.min(loggedNow, target),
-    target,
-  }));
-  badges.push({ id: 'firstComplete', earned: complete.size > 0, progress: Math.min(complete.size, 1), target: 1 });
-  badges.push({ id: 'completeWeek', earned: longestRun(complete) >= 7, progress: Math.min(currentRun(complete, input.today), 7), target: 7 });
-  badges.push({ id: 'water7', earned: longestRun(water) >= 7, progress: Math.min(currentRun(water, input.today), 7), target: 7 });
+  const badges: Badge[] = STREAK_BADGES.map(([id, target]) => {
+    const earnedOn = firstRunReaching(logged, target);
+    return { id, earned: earnedOn !== null, earnedOn, progress: Math.min(loggedNow, target), target };
+  });
+  const firstComplete = firstRunReaching(complete, 1);
+  badges.push({ id: 'firstComplete', earned: firstComplete !== null, earnedOn: firstComplete, progress: Math.min(complete.size, 1), target: 1 });
+  const completeWeek = firstRunReaching(complete, 7);
+  badges.push({ id: 'completeWeek', earned: completeWeek !== null, earnedOn: completeWeek, progress: Math.min(currentRun(complete, input.today), 7), target: 7 });
+  const water7 = firstRunReaching(water, 7);
+  badges.push({ id: 'water7', earned: water7 !== null, earnedOn: water7, progress: Math.min(currentRun(water, input.today), 7), target: 7 });
   return badges;
 }
 

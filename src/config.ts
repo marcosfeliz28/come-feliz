@@ -8,6 +8,8 @@ import { Platform } from 'react-native';
 export const BRAND = {
   appName: 'Come Feliz',
   coachName: 'Marcos Feliz',
+  /** Shown in a round badge instead of a photo until the coach approves one (redesign, HOY05). */
+  coachInitials: 'MF',
   /** Country code + number, digits only (wa.me format). */
   whatsappNumber: '18296101655',
   whatsappDisplay: '+1 (829) 610-1655',

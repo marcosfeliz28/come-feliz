@@ -1,0 +1,62 @@
+/// <reference types="jest" />
+import { foodArtXml } from '../../components/foodArt';
+import { localFoodGroup } from '../../data/foodGroups';
+import { LOCAL_FOODS } from '../../data/foods-latam';
+import { FOOD_ART_KINDS, foodArtFor, mealArtFor } from '../foodArt';
+
+describe('food drawings (redesign of 2 October 2026)', () => {
+  it('every kind has its drawing', () => {
+    for (const kind of FOOD_ART_KINDS) expect(foodArtXml(kind)).toMatch(/^<svg [^>]*viewBox="0 0 200 200"/);
+  });
+
+  it('Dominican dishes get their own drawing, by name', () => {
+    const cases: [string, string][] = [
+      ['Mangú', 'viveres'],
+      ['Tostones', 'tostones'],
+      ['Sancocho', 'soup'],
+      ['Habichuelas rojas guisadas', 'beans'],
+      ['Habichuelas con dulce', 'sweet'],
+      ['Arroz con leche', 'sweet'],
+      ['Arroz blanco', 'rice'],
+      ['Moro de guandules', 'plate'],
+      ['Pollo guisado', 'chicken'],
+      ['Huevo frito', 'eggs'],
+      ['Bacalao guisado', 'fish'],
+      ['Chuleta frita', 'meat'],
+      ['Ensalada verde', 'salad'],
+      ['Mango', 'fruit'],
+      ['Jugo de chinola', 'drink'],
+      ['Café con leche', 'coffee'],
+      ['Queso frito', 'dairy'],
+      ['Pan de agua', 'bread'],
+      ['Avena con plátano', 'oats'],
+    ];
+    for (const [name, kind] of cases) expect([name, foodArtFor({ name })]).toEqual([name, kind]);
+  });
+
+  it('without a known word, the food group decides; otherwise a plate', () => {
+    expect(foodArtFor({ name: 'Kale crudo', group: 'veg' })).toBe('salad');
+    expect(foodArtFor({ name: 'Producto X', group: 'treat' })).toBe('sweet');
+    expect(foodArtFor({ name: 'Producto X' })).toBe('plate');
+  });
+
+  it('a meal shows the drawing of its food with the most calories', () => {
+    expect(mealArtFor([])).toBe('plate');
+    expect(
+      mealArtFor([
+        { name: 'Ensalada verde', kcal: 40 },
+        { name: 'Pollo guisado', kcal: 241 },
+        { name: 'Arroz blanco', kcal: 205 },
+      ]),
+    ).toBe('chicken');
+  });
+
+  it('most built-in foods get a specific drawing, not the generic plate', () => {
+    // Mixed dishes (moro, locrio, quipe, tacos…) are a plate on purpose.
+    const generic = LOCAL_FOODS.filter((f) => {
+      const group = localFoodGroup(f.id, f.category).group;
+      return group !== 'mixed' && foodArtFor({ name: f.name.es, group }) === 'plate';
+    });
+    expect(generic.map((f) => f.id).length).toBeLessThanOrEqual(LOCAL_FOODS.length * 0.05);
+  });
+});

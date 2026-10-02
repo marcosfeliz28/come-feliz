@@ -53,7 +53,10 @@ type AppState = {
   celebrations: boolean;
   /** Badges shown on «Tu constancia» (they can be hidden). */
   showBadges: boolean;
-  /** The food traffic light (improvement 24; on unless the person turns it off). */
+  /**
+   * The food traffic light (improvement 24). Off unless the person turns it on: its criteria await a
+   * professional review (owner's decision, 2 October 2026, with the redesign package).
+   */
   showFoodLight: boolean;
   /** The coach's message of the day on Today (on unless the person turns it off). */
   showCoachTip: boolean;
@@ -99,7 +102,7 @@ export const useApp = create<AppState>((set, get) => ({
   dataVersion: 0,
   celebrations: true,
   showBadges: true,
-  showFoodLight: true,
+  showFoodLight: false,
   showCoachTip: true,
   mode: 'simple',
   textSize: 'normal',
@@ -140,7 +143,7 @@ export const useApp = create<AppState>((set, get) => ({
       coachUntil: sanitizeDateTime(rawCoachUntil),
       celebrations: rawCelebrations !== false,
       showBadges: rawShowBadges !== false,
-      showFoodLight: rawShowFoodLight !== false,
+      showFoodLight: rawShowFoodLight === true,
       showCoachTip: rawShowCoachTip !== false,
       mode: sanitizeMode(rawMode),
       textSize,

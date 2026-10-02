@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, View } from 'react-native';
+import { Text } from './typography';
 
 import { milestoneMessageKey, type Streak } from '../lib/streak';
 import { font, radius, spacing, useColors } from '../theme';
@@ -35,7 +36,7 @@ export function StreakLine({ streak, align = 'center', onPress, hint }: { streak
     paddingHorizontal: spacing.md,
     paddingVertical: 6,
     borderRadius: radius.pill,
-    backgroundColor: active ? c.primarySoft : c.surfaceAlt,
+    backgroundColor: c.surfaceAlt,
   };
   if (onPress) {
     return (

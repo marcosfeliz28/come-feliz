@@ -2,11 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, ScrollView, Text, View, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, View, type ListRenderItemInfo } from 'react-native';
+import { Text } from '../components/typography';
 
 import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
-import { Divider, EmptyState, Field, PageHeader, Segmented, Small, type IconName } from '../components/ui';
+import { Divider, EmptyState, Field, IconButton, InfoNote, PageHeader, Segmented, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -25,6 +26,7 @@ type Tab = 'search' | 'recent' | 'favorites' | 'mine';
 type Row =
   | { kind: 'label'; key: string; text: string }
   | { kind: 'empty'; key: string; text: string }
+  | { kind: 'tip'; key: string }
   | { kind: 'food'; key: string; item: FoodItem; divider: boolean };
 
 const keyExtractor = (row: Row) => row.key;
@@ -140,6 +142,9 @@ export default function AddScreen() {
     if (genericItems.length > 0) out.push({ kind: 'label', key: 'label:generic', text: t('add.genericResults') }, ...foodRows('generic', genericItems));
     if (mineResults.length === 0 && localResults.length === 0 && genericItems.length === 0 && !online?.items.length) {
       out.push({ kind: 'empty', key: 'empty', text: t('add.noResults', { query: trimmed }) });
+    } else {
+      // How it was cooked changes the calories more than people expect: said once, after the results.
+      out.push({ kind: 'tip', key: 'tip' });
     }
     out.push({ kind: 'label', key: 'label:online', text: t('add.onlineResults') }, ...foodRows('online', onlineItems ?? []));
     return out;
@@ -150,11 +155,24 @@ export default function AddScreen() {
       row.kind === 'label' ? (
         <SectionLabel text={row.text} />
       ) : row.kind === 'empty' ? (
-        <EmptyState icon="search" text={row.text} />
+        <EmptyState
+          icon="search"
+          title={t('add.noResultsTitle')}
+          text={row.text}
+          action={{
+            title: t('add.createManual'),
+            icon: 'create-outline',
+            onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }),
+          }}
+        />
+      ) : row.kind === 'tip' ? (
+        <View style={{ marginTop: spacing.lg }}>
+          <InfoNote icon="flame-outline" title={t('add.oilTipTitle')} text={t('add.oilTip')} />
+        </View>
       ) : (
         <FoodListRow item={row.item} divider={row.divider} onOpen={open} />
       ),
-    [open],
+    [open, t, recipeMode, meal, date],
   );
 
   const actions: { icon: IconName; label: string; onPress: () => void }[] = [
@@ -191,7 +209,7 @@ export default function AddScreen() {
     <View style={{ flex: 1, backgroundColor: c.background }}>
       {/* The bar keeps its title for screen readers and the back button; the page shows it big. */}
       <Stack.Screen options={{ title: '' }} />
-      <View style={{ padding: spacing.lg, gap: spacing.md, paddingBottom: spacing.sm }}>
+      <View style={{ padding: spacing.lg + 4, gap: spacing.md, paddingBottom: spacing.sm, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
         <PageHeader
           eyebrow={recipeMode ? undefined : t('diary.logFood')}
           title={recipeMode ? t('add.titleRecipe') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
@@ -217,9 +235,23 @@ export default function AddScreen() {
           placeholder={t('add.searchPlaceholder')}
           returnKeyType="search"
           autoCorrect={false}
-          clearButtonMode="while-editing"
           onSubmitEditing={() => searching && searchOnline()}
           accessibilityLabel={t('add.searchPlaceholder')}
+          icon="search"
+          right={
+            query ? (
+              <IconButton
+                icon="close-circle"
+                size={22}
+                color={c.textMuted}
+                label={t('add.clearSearch')}
+                onPress={() => {
+                  setQuery('');
+                  setTab('recent');
+                }}
+              />
+            ) : null
+          }
         />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
           {actions.map((a) => (
@@ -239,7 +271,7 @@ export default function AddScreen() {
               })}
             >
               <Ionicons name={a.icon} size={18} color={c.primary} />
-              <Text style={{ color: c.text, fontWeight: '600', fontSize: font.small + 1 }}>{a.label}</Text>
+              <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.small + 1 }}>{a.label}</Text>
             </Pressable>
           ))}
         </ScrollView>

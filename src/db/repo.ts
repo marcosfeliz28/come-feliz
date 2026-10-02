@@ -264,6 +264,13 @@ export async function getRecentEntries(limit = 40): Promise<LogEntry[]> {
   return rows.map(toEntry);
 }
 
+/** How many times each food was logged (for «Las que más anotas» in the ideas). */
+export async function listFoodUseCounts(): Promise<Map<string, number>> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{ food_key: string; n: number }>('SELECT food_key, COUNT(*) AS n FROM entries GROUP BY food_key');
+  return new Map(rows.map((r) => [r.food_key, r.n]));
+}
+
 /** Days with at least one food logged, up to `until` (included), newest first. For the logging streak. */
 export async function listLoggedDays(until: string): Promise<string[]> {
   const db = await getDb();

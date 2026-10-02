@@ -2,17 +2,20 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { Text } from '../components/typography';
 
 import { MacroBar, MacroSplit } from '../components/charts';
+import { FoodArt } from '../components/FoodArt';
 import { LightDot } from '../components/FoodLight';
 import { MicrosCard } from '../components/MicrosCard';
 import { PlateCard } from '../components/PlateCard';
-import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale } from '../components/ui';
 import { getEntriesForDate } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
+import { foodArtFor } from '../lib/foodArt';
 import { foodLight, plateOf } from '../lib/foodQuality';
 import { resolveFood } from '../lib/foods';
 import { isMealType } from '../lib/meals';
@@ -39,6 +42,7 @@ export default function MealScreen() {
   const goals = useApp((s) => s.goals);
   const dataVersion = useApp((s) => s.dataVersion);
   const advanced = useAdvanced();
+  const scale = useTextScale();
   const proteinSplit = useApp((s) => s.proteinSplit);
   const [entries, setEntries] = useState<LogEntry[] | null>(null);
   const showFoodLight = useApp((s) => s.showFoodLight);
@@ -81,7 +85,8 @@ export default function MealScreen() {
     return item ? foodLight(item) : null;
   };
   const share = macroEnergyShare(totals);
-  const ofDay = goals && goals.kcal > 0 ? Math.round((totals.kcal / goals.kcal) * 100) : null;
+  // Share of the day's goal with one decimal (770 of 2,000 → 38.5 %).
+  const ofDay = goals && goals.kcal > 0 ? (totals.kcal / goals.kcal) * 100 : null;
   const n = (v: number, d = 0) => formatNumber(v, locale, d);
 
   const addFood = () => router.push({ pathname: '/add', params: { meal, date } });
@@ -112,7 +117,7 @@ export default function MealScreen() {
                 <Text style={{ fontSize: font.hero + 6, fontWeight: '800', letterSpacing: -1.5 }}>{n(totals.kcal)}</Text>
                 {`${NBSP}${t('common.kcal')}`}
               </Text>
-              {ofDay !== null && <Small>{t('meal.ofDay', { pct: ofDay })}</Small>}
+              {ofDay !== null && <Small>{t('meal.ofDay', { pct: n(ofDay, 1) })}</Small>}
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
               {(
@@ -122,10 +127,10 @@ export default function MealScreen() {
                   ['fat', totals.fat, c.fat],
                 ] as const
               ).map(([key, value, color]) => (
-                <View key={key} style={{ flexGrow: 1, flexBasis: 80, gap: 2 }}>
+                <View key={key} style={{ flexGrow: 1, flexBasis: Math.round(112 * scale), minWidth: 0, gap: 2 }}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: color }} />
-                    <Text style={{ color: c.textMuted, fontSize: font.small }}>{t(`macros.${key}`)}</Text>
+                    <Text style={{ flexShrink: 1, color: c.textMuted, fontSize: font.small }}>{t(`macros.${key}`)}</Text>
                   </View>
                   <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
                 </View>
@@ -144,7 +149,7 @@ export default function MealScreen() {
             )}
           </View>
 
-          {/* Plato Come Feliz (improvement 21): the meal by parts of the 2026 pyramid. */}
+          {/* Plato Come Feliz (improvement 21): the meal by parts, by the grams logged. */}
           {plate && <PlateCard plate={plate} />}
 
           {/* Avanzado: this meal's protein against the person's own split (or a way to set one). */}
@@ -190,6 +195,7 @@ export default function MealScreen() {
                   opacity: pressed ? 0.6 : 1,
                 })}
               >
+                <FoodArt kind={foodArtFor({ name: e.name, group: catalog.get(e.foodKey)?.quality?.group })} width={48} rounded={radius.md} />
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                   <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{e.name}</Text>
                   <Text style={{ color: c.textMuted, fontSize: font.small }}>

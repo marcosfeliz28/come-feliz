@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Text } from './typography';
 
 import { BRAND } from '../config';
 import { currentLocale } from '../i18n';
@@ -8,24 +9,37 @@ import type { LiveMessage } from '../lib/coachMessages';
 import { toDateKey } from '../lib/dates';
 import { formatDateLong } from '../lib/format';
 import { font, radius, spacing, useColors } from '../theme';
-import { Button } from './ui';
+import { Avatar, Button } from './ui';
 
-/** A message the coach sent from his panel: stands out, and can be closed. */
+/**
+ * A message the coach sent from his panel, with his name, the «MF» badge (until there is a photo he
+ * approves) and the date. It can be closed. Shown only when the feature is on and there is a message.
+ */
 export function CoachMessageCard({ message, onClose }: { message: LiveMessage; onClose: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
   const date = formatDateLong(toDateKey(new Date(message.createdAt)), currentLocale());
   return (
     <View
-      style={{ backgroundColor: c.inverse, borderRadius: radius.xl, padding: spacing.lg + 4, gap: spacing.sm }}
+      style={{
+        backgroundColor: c.surface,
+        borderRadius: radius.xl,
+        borderWidth: StyleSheet.hairlineWidth,
+        borderColor: c.border,
+        padding: spacing.lg + 4,
+        gap: spacing.md,
+      }}
     >
-      <View accessible accessibilityLabel={`${t('coachMsg.from', { name: BRAND.coachName })}, ${date}. ${message.text}`} style={{ gap: spacing.sm }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-          <Ionicons name="chatbubble-ellipses" size={20} color={c.onInverse} />
-          <Text style={{ flex: 1, color: c.onInverse, fontSize: font.small + 1, fontWeight: '800' }}>{t('coachMsg.from', { name: BRAND.coachName })}</Text>
+      <View accessible accessibilityLabel={`${t('coachMsg.from', { name: BRAND.coachName })}, ${date}. ${message.text}`} style={{ gap: spacing.md }}>
+        <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{t('coachMsg.eyebrow')}</Text>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+          <Avatar initials={BRAND.coachInitials} size={44} />
+          <View style={{ flex: 1 }}>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{BRAND.coachName}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{date}</Text>
+          </View>
         </View>
-        <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '600' }}>{message.text}</Text>
-        <Text style={{ color: c.onInverseMuted, fontSize: font.small }}>{date}</Text>
+        <Text style={{ color: c.text, fontSize: font.large, lineHeight: Math.round(font.large * 1.4) }}>{message.text}</Text>
       </View>
       <Button title={t('coachMsg.close')} variant="secondary" small onPress={onClose} style={{ alignSelf: 'flex-start' }} />
     </View>

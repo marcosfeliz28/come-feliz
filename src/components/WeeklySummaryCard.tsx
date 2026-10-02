@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useTranslation } from 'react-i18next';
-import { Text, View } from 'react-native';
+import { View } from 'react-native';
+import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
 import { formatDateShort, formatNumber } from '../lib/format';

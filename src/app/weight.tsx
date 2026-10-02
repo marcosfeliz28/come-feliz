@@ -1,7 +1,8 @@
 import { useFocusEffect } from 'expo-router';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Text, View, type ListRenderItemInfo } from 'react-native';
+import { Alert, View, type ListRenderItemInfo } from 'react-native';
+import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
 import { CardRow, ListScreen } from '../components/ListScreen';

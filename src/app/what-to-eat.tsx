@@ -2,21 +2,24 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, Text, View, type ListRenderItemInfo } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ListRenderItemInfo } from 'react-native';
+import { Text } from '../components/typography';
 
+import { FoodArt } from '../components/FoodArt';
 import { ListScreen } from '../components/ListScreen';
 import { Eyebrow } from '../components/today';
 import { Button, Chip, EmptyState, Field, Loading, PageHeader, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
-import { getEntriesForDate } from '../db/repo';
+import { getEntriesForDate, kvGet, kvSet, listFoodUseCounts } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
+import { foodArtFor } from '../lib/foodArt';
 import { formatNumber } from '../lib/format';
 import { isMealType, suggestedMeal } from '../lib/meals';
-import { remainingToday, suggestFoods, type Suggestion } from '../lib/suggest';
+import { isSuggestionSort, remainingToday, suggestFoods, SUGGESTION_SORTS, type Suggestion, type SuggestionSort } from '../lib/suggest';
 import { MEAL_TYPES, type FoodCategory, type LogEntry, type MacroTotals, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, radius, screenPadding, spacing, useColors } from '../theme';
 
 /**
  * «¿Qué como ahora?» (improvement 22): foods from the app's list whose usual serving fits in what is
@@ -24,7 +27,7 @@ import { font, radius, spacing, useColors } from '../theme';
  * the serving is reviewed (and can be changed) before anything is logged.
  */
 
-/** One icon per kind of food, from the same icon set as the rest of the app (no photos yet). */
+/** One icon per kind of food in the filter chips. */
 const CATEGORY_ICONS: Record<FoodCategory, IconName> = {
   dominican: 'restaurant-outline',
   latin: 'earth-outline',
@@ -39,15 +42,6 @@ const CATEGORY_ICONS: Record<FoodCategory, IconName> = {
   fat: 'water-outline',
   other: 'ellipse-outline',
 };
-
-/** Fish and seafood, and eggs, get their own icon; other protein foods (meats) a plate. */
-const FISH = /pescado|at[uú]n|tilapia|salm[oó]n|camar[oó]n|sardina|bacalao|ceviche|mariscos|\bfish\b|tuna|shrimp|\bcod\b|salmon|sardine/i;
-const EGG = /huevo|\bclara\b|\begg/i;
-function ideaIcon(item: Suggestion): IconName {
-  if (FISH.test(item.name)) return 'fish-outline';
-  if (EGG.test(item.name)) return 'egg-outline';
-  return item.category === 'protein' ? 'restaurant-outline' : CATEGORY_ICONS[item.category];
-}
 
 /** Keeps a number and its unit on the same line. */
 const NBSP = ' ';
@@ -65,6 +59,13 @@ export default function WhatToEatScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FoodCategory | null>(null);
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : suggestedMeal());
+  /** What to see first (kept on this phone between visits) and how often each food was logged. */
+  const [sort, setSortState] = useState<SuggestionSort>('nutrition');
+  const [uses, setUses] = useState<Map<string, number>>(new Map());
+  const setSort = (next: SuggestionSort) => {
+    setSortState(next);
+    kvSet('ideasSort', next).catch(() => {});
+  };
 
   // Read the day again when coming back from the food screen: something may have been logged.
   useFocusEffect(
@@ -73,6 +74,13 @@ export default function WhatToEatScreen() {
       getEntriesForDate(date).then((e) => {
         if (alive) setEntries(e);
       });
+      Promise.all([listFoodUseCounts(), kvGet<unknown>('ideasSort')])
+        .then(([counts, saved]) => {
+          if (!alive) return;
+          setUses(counts);
+          if (isSuggestionSort(saved)) setSortState(saved);
+        })
+        .catch(() => {});
       return () => {
         alive = false;
       };
@@ -87,8 +95,8 @@ export default function WhatToEatScreen() {
   const categories = useMemo(() => suggestFoods(LOCAL_FOODS, remaining, locale).categories, [remaining, locale]);
   const activeCategory = category && categories.includes(category) ? category : null;
   const result = useMemo(
-    () => suggestFoods(LOCAL_FOODS, remaining, locale, { query, category: activeCategory, limit: 20 }),
-    [remaining, locale, query, activeCategory],
+    () => suggestFoods(LOCAL_FOODS, remaining, locale, { query, category: activeCategory, limit: 20, sort, uses }),
+    [remaining, locale, query, activeCategory, sort, uses],
   );
 
   const open = useCallback((s: Suggestion) => router.push({ pathname: '/food', params: { key: s.key, meal, date } }), [meal, date]);
@@ -118,7 +126,7 @@ export default function WhatToEatScreen() {
             placeholder={t('whatToEat.searchPlaceholder')}
             returnKeyType="search"
             autoCorrect={false}
-            clearButtonMode="while-editing"
+            icon="search"
           />
           {categories.length > 0 && (
             <View style={{ gap: spacing.sm }}>
@@ -137,15 +145,32 @@ export default function WhatToEatScreen() {
               </ScrollView>
             </View>
           )}
+          {/* One row each, scrolling sideways, so the ideas start sooner. */}
           <View style={{ gap: spacing.sm }}>
             {label(t('whatToEat.logTo'))}
-            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
               {MEAL_TYPES.map((m) => (
                 <Chip key={m} tone="strong" label={t(`meals.${m}`)} selected={meal === m} onPress={() => setMeal(m)} />
               ))}
-            </View>
+            </ScrollView>
           </View>
-          <Small>{`${t(result.order === 'protein' ? 'whatToEat.orderProtein' : 'whatToEat.orderLight')} ${t('whatToEat.servingNote')}`}</Small>
+          <View style={{ gap: spacing.sm }}>
+            {label(t('whatToEat.sortLabel'))}
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
+              {SUGGESTION_SORTS.map((o) => (
+                <Chip key={o} label={t(`whatToEat.sort.${o}`)} selected={sort === o} onPress={() => setSort(o)} />
+              ))}
+            </ScrollView>
+          </View>
+          <Small>
+            {`${
+              sort === 'usual'
+                ? t('whatToEat.orderUsual')
+                : sort === 'local'
+                  ? t('whatToEat.orderLocal')
+                  : t(result.order === 'protein' ? 'whatToEat.orderProtein' : 'whatToEat.orderLight')
+            } ${t('whatToEat.servingNote')}`}
+          </Small>
         </>
       )}
     </View>
@@ -163,6 +188,7 @@ export default function WhatToEatScreen() {
   const footer = (
     <View style={{ gap: spacing.md, marginTop: spacing.md }}>
       <Small>{t('whatToEat.preferencesNote')}</Small>
+      <Small>{t('whatToEat.drawingsNote')}</Small>
       <Button title={t('whatToEat.searchOther')} variant="secondary" icon="search" onPress={searchElsewhere} style={{ borderRadius: radius.lg }} />
       {result.items.length > 0 && <Small style={{ textAlign: 'center' }}>{t('whatToEat.source')}</Small>}
     </View>
@@ -239,24 +265,14 @@ function useIdeaText(item: Suggestion) {
   };
 }
 
-function IdeaIcon({ item, size }: { item: Suggestion; size: number }) {
-  const c = useColors();
-  return (
-    <View
-      accessibilityElementsHidden
-      importantForAccessibility="no-hide-descendants"
-      style={{ width: size, height: size, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
-    >
-      <Ionicons name={ideaIcon(item)} size={Math.round(size * 0.45)} color={c.primary} />
-    </View>
-  );
-}
-
 /** The first idea, bigger, with its main button. */
 const FeaturedIdea = memo(function FeaturedIdea({ item, onOpen }: { item: Suggestion; onOpen: (s: Suggestion) => void }) {
   const { t } = useTranslation();
   const c = useColors();
   const text = useIdeaText(item);
+  const { width } = useWindowDimensions();
+  // The card's inner width: the screen minus its padding and the card's own.
+  const heroWidth = Math.min(width, 760) - screenPadding(width) * 2 - spacing.lg * 2;
   return (
     <View
       style={{
@@ -269,8 +285,8 @@ const FeaturedIdea = memo(function FeaturedIdea({ item, onOpen }: { item: Sugges
         marginBottom: spacing.md,
       }}
     >
+      <FoodArt kind={foodArtFor({ name: item.name })} width={heroWidth} height={150} rounded={radius.lg} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <IdeaIcon item={item} size={64} />
         <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
           <Eyebrow>{t('whatToEat.firstIdea')}</Eyebrow>
           <Text style={{ color: c.text, fontSize: font.large + 2, fontWeight: '800', letterSpacing: -0.3 }}>{item.name}</Text>
@@ -305,7 +321,7 @@ const IdeaRow = memo(function IdeaRow({ item, onOpen }: { item: Suggestion; onOp
         borderColor: c.border,
       }}
     >
-      <IdeaIcon item={item} size={56} />
+      <FoodArt kind={foodArtFor({ name: item.name })} width={84} height={76} rounded={radius.lg} />
       <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800' }}>{item.name}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>

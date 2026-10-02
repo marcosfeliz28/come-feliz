@@ -40,6 +40,16 @@ export type Suggestion = {
  */
 export type SuggestionOrder = 'protein' | 'light';
 
+/**
+ * What the person chose to see first (redesign, IDE02: the criterion is said and can be changed):
+ * 'nutrition' — the order above; 'usual' — the foods they log most; 'local' — Dominican and Latin
+ * dishes. Within each, the nutrition order breaks ties. No choice ever hides a food (roots and grains
+ * included): it only changes the order.
+ */
+export type SuggestionSort = 'nutrition' | 'usual' | 'local';
+export const SUGGESTION_SORTS: readonly SuggestionSort[] = ['nutrition', 'usual', 'local'];
+export const isSuggestionSort = (v: unknown): v is SuggestionSort => typeof v === 'string' && (SUGGESTION_SORTS as readonly string[]).includes(v);
+
 /** Goal minus what was eaten (negative when over). */
 export function remainingToday(goals: Pick<Goals, 'kcal' | 'protein' | 'carbs' | 'fat'>, eaten: readonly MacroTotals[]): MacroTotals {
   const totals = sumTotals([...eaten]);
@@ -55,7 +65,7 @@ export function suggestFoods(
   foods: readonly LocalFood[],
   remaining: MacroTotals,
   locale: Locale,
-  options: { query?: string; category?: FoodCategory | null; limit?: number } = {},
+  options: { query?: string; category?: FoodCategory | null; limit?: number; sort?: SuggestionSort; uses?: ReadonlyMap<string, number> } = {},
 ): { order: SuggestionOrder; categories: FoodCategory[]; items: Suggestion[] } {
   const order: SuggestionOrder = remaining.protein > 0 ? 'protein' : 'light';
   if (!(remaining.kcal > 0)) return { order, categories: [], items: [] };
@@ -77,8 +87,16 @@ export function suggestFoods(
 
   const inCategory = options.category ? fitting.filter((f) => f.food.category === options.category) : fitting;
   const density = (s: Suggestion) => (s.kcal > 0 ? s.protein / s.kcal : 0);
-  const byOrder = (a: Suggestion, b: Suggestion) =>
+  const byNutrition = (a: Suggestion, b: Suggestion) =>
     order === 'protein' ? density(b) - density(a) || a.kcal - b.kcal : a.kcal - b.kcal || density(b) - density(a);
+  const isLocal = (s: Suggestion) => (s.category === 'dominican' || s.category === 'latin' ? 1 : 0);
+  const uses = (s: Suggestion) => options.uses?.get(s.key) ?? 0;
+  const byOrder = (a: Suggestion, b: Suggestion) =>
+    options.sort === 'usual'
+      ? uses(b) - uses(a) || byNutrition(a, b)
+      : options.sort === 'local'
+        ? isLocal(b) - isLocal(a) || byNutrition(a, b)
+        : byNutrition(a, b);
 
   const query = normalizeText(options.query ?? '');
   const items = query

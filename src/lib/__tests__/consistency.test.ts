@@ -4,7 +4,7 @@
  * finishing the day's log and drinking water, never eating more or less.
  */
 import { addDays } from '../dates';
-import { computeBadges, longestRun, visibleBadges, waterGoalDays } from '../consistency';
+import { computeBadges, firstRunReaching, longestRun, visibleBadges, waterGoalDays } from '../consistency';
 
 const run = (start: string, n: number) => Array.from({ length: n }, (_, i) => addDays(start, i));
 const today = '2026-10-02';
@@ -53,8 +53,26 @@ describe('badges', () => {
   it('complete days and water days have their own badges', () => {
     const badges = computeBadges({ loggedDays: run('2026-09-20', 13), completeDays: run('2026-09-20', 7), waterDays: run('2026-09-26', 6), today });
     const by = Object.fromEntries(badges.map((b) => [b.id, b]));
-    expect(by.firstComplete.earned).toBe(true);
-    expect(by.completeWeek.earned).toBe(true);
-    expect(by.water7.earned).toBe(false);
+    expect(by.firstComplete).toMatchObject({ earned: true, earnedOn: '2026-09-20' });
+    expect(by.completeWeek).toMatchObject({ earned: true, earnedOn: '2026-09-26' });
+    expect(by.water7).toMatchObject({ earned: false, earnedOn: null });
+  });
+});
+
+describe('the day each badge was earned (redesign, HAB02: a criterion and a date that can be checked)', () => {
+  it('is the day the run first reached its length', () => {
+    expect(firstRunReaching([], 3)).toBeNull();
+    expect(firstRunReaching(run('2026-09-10', 8), 3)).toBe('2026-09-12');
+    expect(firstRunReaching(['2026-09-10', '2026-09-12', '2026-09-13'], 2)).toBe('2026-09-13');
+    // Across a month change, in any order.
+    expect(firstRunReaching(run('2026-02-26', 6).reverse(), 6)).toBe('2026-03-03');
+  });
+
+  it('streak badges keep the day of their first run, even after it broke', () => {
+    const logged = [...run('2026-09-10', 8), ...run('2026-10-01', 2)];
+    const by = Object.fromEntries(computeBadges({ loggedDays: logged, completeDays: [], waterDays: [], today }).map((b) => [b.id, b]));
+    expect(by.streak3.earnedOn).toBe('2026-09-12');
+    expect(by.streak7.earnedOn).toBe('2026-09-16');
+    expect(by.streak14.earnedOn).toBeNull();
   });
 });
