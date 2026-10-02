@@ -1120,6 +1120,8 @@ export const es = {
     cameraDeniedSettings: 'La cámara está bloqueada para Come Feliz. Puedes permitirla en los ajustes del teléfono o elegir una foto de la galería.',
     openSettings: 'Abrir ajustes del teléfono',
     loadError: 'No pudimos leer tus fotos por anotar. No se borró ninguna.',
+    webTitle: 'En la web no se guardan fotos',
+    webText: 'Las fotos por anotar se guardan solo en tu teléfono. Usa la app de Come Feliz en tu iPhone o tu Android.',
     emptyTitle: 'Nada pendiente',
     status: 'Pendiente de revisar',
     removeA11y: 'Ya la anoté: borrar la foto de {{meal}}',

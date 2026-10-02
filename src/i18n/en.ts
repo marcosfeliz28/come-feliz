@@ -1122,6 +1122,8 @@ export const en: Translation = {
     cameraDeniedSettings: 'The camera is blocked for Come Feliz. You can allow it in the phone’s settings or pick a photo from the gallery.',
     openSettings: 'Open phone settings',
     loadError: 'We couldn’t read your photos to log. None was deleted.',
+    webTitle: 'Photos aren’t saved on the web',
+    webText: 'Photos to log later are saved only on your phone. Use the Come Feliz app on your iPhone or Android.',
     emptyTitle: 'Nothing pending',
     status: 'Waiting to be logged',
     removeA11y: 'Already logged: delete the {{meal}} photo',

@@ -3,7 +3,7 @@ import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Linking, Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Image, Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { Button, Chip, EmptyState, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, StatusPill } from '../components/ui';
@@ -15,6 +15,9 @@ import { addPendingPhoto, deletePendingPhoto, listPendingPhotos, type PendingPho
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
+
+/** The photos live in the phone's files (src/lib/photoStore.ts), which the web version doesn't have. */
+const WEB = Platform.OS === 'web';
 
 /**
  * Improvement 28, «Foto ahora, anotar después»: take (or pick) a photo of the plate when there is no
@@ -38,6 +41,7 @@ export default function PendingPhotosScreen() {
   const date = params.date ?? todayKey();
 
   const reload = useCallback(() => {
+    if (WEB) return;
     listPendingPhotos()
       .then((list) => {
         setPhotos(list);
@@ -98,30 +102,34 @@ export default function PendingPhotosScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader title={t('pending.title')} subtitle={t('pending.subtitle')} />
 
-      <View style={{ gap: spacing.md }}>
-        <SectionTitle>{t('pending.newPhoto')}</SectionTitle>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          {MEAL_TYPES.map((m) => (
-            <Chip key={m} tone="strong" label={t(`meals.${m}`)} selected={meal === m} onPress={() => setMeal(m)} />
-          ))}
-        </View>
-        <Button title={t('pending.takePhoto')} icon="camera-outline" onPress={() => add('camera')} loading={busy} />
-        <Button title={t('pending.pickPhoto')} icon="images-outline" variant="secondary" onPress={() => add('library')} disabled={busy} />
-        {cameraDenied && (
-          <View style={{ gap: spacing.sm }}>
-            <InfoNote
-              icon="camera-outline"
-              tone="peach"
-              title={t('pending.cameraDeniedTitle')}
-              text={cameraDenied.canAskAgain ? t('pending.cameraDeniedAgain') : t('pending.cameraDeniedSettings')}
-            />
-            {!cameraDenied.canAskAgain && (
-              <Button title={t('pending.openSettings')} icon="settings-outline" variant="secondary" small onPress={() => Linking.openSettings().catch(() => {})} />
-            )}
+      {WEB ? (
+        <InfoNote icon="phone-portrait-outline" tone="peach" title={t('pending.webTitle')} text={t('pending.webText')} />
+      ) : (
+        <View style={{ gap: spacing.md }}>
+          <SectionTitle>{t('pending.newPhoto')}</SectionTitle>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+            {MEAL_TYPES.map((m) => (
+              <Chip key={m} tone="strong" label={t(`meals.${m}`)} selected={meal === m} onPress={() => setMeal(m)} />
+            ))}
           </View>
-        )}
-        {error === 'save' && <ErrorNote text={t('pending.saveError')} />}
-      </View>
+          <Button title={t('pending.takePhoto')} icon="camera-outline" onPress={() => add('camera')} loading={busy} />
+          <Button title={t('pending.pickPhoto')} icon="images-outline" variant="secondary" onPress={() => add('library')} disabled={busy} />
+          {cameraDenied && (
+            <View style={{ gap: spacing.sm }}>
+              <InfoNote
+                icon="camera-outline"
+                tone="peach"
+                title={t('pending.cameraDeniedTitle')}
+                text={cameraDenied.canAskAgain ? t('pending.cameraDeniedAgain') : t('pending.cameraDeniedSettings')}
+              />
+              {!cameraDenied.canAskAgain && (
+                <Button title={t('pending.openSettings')} icon="settings-outline" variant="secondary" small onPress={() => Linking.openSettings().catch(() => {})} />
+              )}
+            </View>
+          )}
+          {error === 'save' && <ErrorNote text={t('pending.saveError')} />}
+        </View>
+      )}
 
       {error === 'load' && <ErrorNote text={t('pending.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
       {photos && photos.length > 0 && <SectionTitle>{t('pending.waiting', { count: photos.length })}</SectionTitle>}

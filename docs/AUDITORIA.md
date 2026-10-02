@@ -744,8 +744,14 @@ los datos reales de cada persona (los fixtures solo se usan en las pruebas).
   licencia SIL Open Font License 1.1 (texto completo y aviso de copyright en
   `assets/fonts/OFL.txt`). Se puede incluir en la app y venderla con ella; no se puede vender la
   letra sola. Los archivos de Plus Jakarta Sans se quitaron.
-- Dibujos de comida: 18 dibujos SVG hechos para esta app (`src/components/foodArt.ts`), sin fuentes
-  externas. Se reemplazan solos cuando se registra una foto en `src/components/foodPhotos.ts`.
+- Letra de la tarjeta para compartir: DM Serif Display, solo en el titular de la tarjeta (como en
+  la lámina de Progreso). Copia sin modificar del paquete npm `@expo-google-fonts/dm-serif-display`
+  0.4.2, licencia SIL Open Font License 1.1 (aviso y texto en `assets/fonts/OFL-DMSerifDisplay.txt`).
+- Dibujos de comida: 21 dibujos SVG hechos para esta app (`src/components/foodArt.ts`), sin fuentes
+  externas; huevo frito, huevos revueltos y aceite se añadieron al acercar la app a las láminas. Se
+  reemplazan solos cuando se registra una foto en `src/components/foodPhotos.ts`.
+- Ramita de hojas (`src/components/LeafArt.tsx`): dibujo SVG propio, de trazo fino, para «Tu
+  constancia» y la tarjeta para compartir.
 - Fotos: ninguna todavía. Los bancos de fotos (por ejemplo `commons.wikimedia.org` y
   `upload.wikimedia.org`) estaban bloqueados por la red del entorno de trabajo.
 
@@ -779,6 +785,33 @@ versión web y con pruebas automáticas donde las hay; **nada se probó en un te
 | REC01 | Implementado | `src/app/reminders.tsx`, `src/lib/notifications.ts` | Permiso (pedirlo, bloqueado → ajustes, web), cuántos avisos hay programados de verdad, aviso en las filas que no sonarán, agua cada 2 o 3 horas, descanso y días |
 | REC02 | Parcial | `src/lib/reminderPlan.ts`, `src/lib/startup.ts` | Se guarda la zona horaria del último plan; se vuelve a planear al abrir la app o anotar, y una comida anotada deja de avisar. **A VERIFICAR en teléfono:** viajes, cambio de hora y reinicio |
 
+**Acercamiento a las láminas («parecido muy alto»).** Después de la primera versión, el dueño pidió
+que la app se pareciera mucho más a las cinco láminas. Se hizo en seis tandas, comparando cada vez la
+lámina con capturas de la versión web (hojas de comparación lámina arriba, app abajo). ChatGPT solo
+aporta las fotos de comida (`docs/FOTOS_PARA_CHATGPT.md`, ahora 21); todo lo demás está en el código.
+
+| Lámina | Qué cambió | Dónde |
+|---|---|---|
+| Todas | Barra superior propia en todas las pantallas: hoja y «Come Feliz» (o flecha atrás) a la izquierda, perfil a la derecha, y título grande dentro de la página. Planes deja de abrirse como hoja modal | `src/components/AppHeader.tsx`, `src/app/_layout.tsx` |
+| 1 · Hoy | Meta centrada bajo el aro; «Registrar comida» bajo el resumen; «Tus comidas» con una idea de aquí en grande (con dibujo), los tres accesos y la lista; «Tu próximo paso» que nombra la comida que falta; el resto debajo | `src/app/(tabs)/index.tsx`, `src/components/today.tsx` |
+| 2 · Registro | Resultados en una tarjeta con divisiones; accesos Escanear, Foto IA y Voz como baldosas; macros del alimento con divisiones; en «Tu plato», la lista de alimentos debajo del reparto | `src/app/add.tsx`, `src/app/food.tsx`, `src/app/meal.tsx` |
+| 3 · Ideas | Tarjetas de idea con imagen, cifras y franja «Ideas de aquí»; tres ideas y «Explorar ideas»; orden por defecto «Comida de aquí». Constancia con la ramita de hojas y marcas rellenas. Fotos por anotar con «Ver privacidad» plegable | `src/app/what-to-eat.tsx`, `src/app/consistency.tsx`, `src/app/pending-photos.tsx` |
+| 4 · Progreso | Selector de días y promedio arriba; tres baldosas; resumen semanal y constancia tras las gráficas. Peso: tarjeta verde para anotar con el último peso ya escrito en el campo, cifras con divisiones. Tarjeta para compartir con titular en letra con remates, ramita y bandera | `src/app/(tabs)/progress.tsx`, `src/app/weight.tsx`, `src/app/share.tsx` |
+| 5 · Coach | Planes: ícono a la izquierda, nombre con su estado a la derecha, beneficios debajo y «Ver beneficios» como botón principal. Recordatorios: enlace «Editar horarios» junto a «Comidas» | `src/app/premium.tsx`, `src/app/reminders.tsx` |
+
+**Diferencias que se mantienen a propósito** (por la especificación o por decisión del dueño):
+
+- «Meta» en vez de «Referencia», y las cifras reales de cada persona en vez de las de las láminas.
+- Sin mensaje del coach inventado: el bloque solo sale con un mensaje real.
+- En Planes, estados honestos («Solo en la app» en la web, «No disponible en esta versión», «Precio
+  no disponible») en vez de «Próximamente»; ningún precio de ejemplo.
+- «Copiar de otro día» sigue en Añadir y en la comida, aunque las láminas no lo muestran.
+- En «Tu plato», gráfica circular en vez de la foto de un plato real.
+- Fotos de comida: dibujos propios hasta que lleguen las de ChatGPT.
+- En la web, «Fotos por anotar» dice que las fotos se guardan solo en el teléfono y no muestra los
+  botones de cámara y galería, porque la web no tiene dónde guardarlas (antes salía un error falso,
+  «No pudimos leer tus fotos»). En el teléfono la pantalla es la de la lámina.
+
 **Pendiente de decidir o de verificar.**
 
 - **Copia de seguridad del sistema.** Android tiene `allowBackup` activado por defecto y iOS copia la
@@ -794,7 +827,14 @@ versión web y con pruebas automáticas donde las hay; **nada se probó en un te
 - **Notificaciones:** permiso, avisos que suenan o no, zona horaria y reinicio, en iPhone y Android.
 - **Lectores de pantalla:** VoiceOver y TalkBack no se usaron. En la web, los chips de los días
   anuncian su nombre pero no si están elegidos (en el teléfono se anuncia «seleccionado»).
-- **Fotos de ChatGPT:** pendientes de que el dueño las mande.
+- **Fotos de ChatGPT:** pendientes de que el dueño las mande (21, incluidas huevo frito, huevos
+  revueltos y aceite).
+- **Letra con remates de la tarjeta:** que iOS y Android encuentren «DM Serif Display» y que la
+  imagen compartida la use.
+- **Fotos de progreso en la web:** igual que «Fotos por anotar» antes de este cambio, la pantalla
+  intenta leer archivos que la web no tiene; falta darle el mismo aviso.
+- **Textos recortados a propósito:** en filas de comida y de resultados, la descripción se corta a
+  dos líneas con puntos suspensivos (el texto completo va en la etiqueta para lectores de pantalla).
 - **Revisión profesional** del semáforo y de los criterios de la revisión semanal.
 
 **Comprobaciones hechas (versión web con datos de ejemplo, reloj fijado al 2 de octubre de 2026).**
@@ -809,6 +849,9 @@ versión web y con pruebas automáticas donde las hay; **nada se probó en un te
 | Web | Modo oscuro, 16 pantallas a 390 | Igual que en claro |
 | Web | Letra «Muy grande» a 320 y 390 | Corregidos: palabras partidas en las macros de Hoy, el agua de Hoy sin sitio para «2.8 L» y una insignia que se salía en Progreso |
 | Web | Teclado (Tab) en Hoy, Recordatorios y Revisar antes de enviar | Orden lógico y anillo de foco visible |
+| Web | Tras el acercamiento a las láminas: 16 pantallas a 320, 390 y 768 en claro y a 320 y 390 en oscuro | Nada se sale de la pantalla; ningún control sin nombre; mismas barras de 29–38 px de la gráfica de 7 días |
+| Web | Tras el acercamiento: letra «Muy grande» a 320 y 390 en Hoy, Progreso, Recordatorios, Revisar antes de enviar y Planes | Nada se sale de la pantalla |
+| Web | Hojas de comparación lámina / app de las cinco láminas | Revisadas a ojo; la mayor diferencia que queda son las fotos de comida |
 | Web | Árbol de accesibilidad (Playwright) de Recordatorios, Revisar antes de enviar y Progreso | Títulos, interruptores y botones con nombre |
 
 Las capturas de 30 y 90 días y las del coach con plan se hicieron con una copia del paquete web en la

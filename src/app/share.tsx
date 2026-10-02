@@ -131,8 +131,9 @@ export default function ShareScreen() {
               <Text style={{ color: CARD_TEXT, fontSize: 14 * s, fontWeight: '700', letterSpacing: 2.5 * s, textTransform: 'uppercase' }}>{BRAND.appName}</Text>
             </View>
 
-            <View style={{ gap: 18 * s, maxWidth: '84%' }}>
-              <Text style={{ color: CARD_TEXT, fontFamily: FONT_SERIF, fontSize: 34 * s, fontWeight: '400', lineHeight: 40 * s }}>{t(content.headlineKey)}</Text>
+            <View style={{ gap: 18 * s, maxWidth: '88%' }}>
+              {/* 32 keeps «mi alimentación» on one line, as on the board. */}
+              <Text style={{ color: CARD_TEXT, fontFamily: FONT_SERIF, fontSize: 32 * s, fontWeight: '400', lineHeight: 38 * s }}>{t(content.headlineKey)}</Text>
               {content.numbers && (
                 <View style={{ gap: 4 * s }}>
                   <Text style={{ color: CARD_TEXT, fontSize: 28 * s, fontWeight: '700' }}>
