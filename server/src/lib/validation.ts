@@ -36,7 +36,8 @@ export function sniffMediaType(base64: string): MediaType | null {
   return null;
 }
 
-function normalizeLocale(value: unknown): Locale {
+/** "en" for any value starting with "en" (en, en-US…), otherwise "es". */
+export function normalizeLocale(value: unknown): Locale {
   if (typeof value === "string" && value.trim().toLowerCase().startsWith("en")) return "en";
   return "es";
 }

@@ -116,8 +116,8 @@ Y una cuarta para el aviso automático de RevenueCat (ver «Aviso de RevenueCat 
 npx wrangler secret put REVENUECAT_WEBHOOK_SECRET
 ```
 
-Solo si algún día reactivas los códigos antiguos y el panel `/admin` (`COACH_CODES_ENABLED = "true"`)
-necesitarás también `ADMIN_PASSWORD` (la contraseña del panel).
+Para los mensajes del coach (`/panel`, ver «Mensajes del coach» más abajo) o si algún día reactivas los
+códigos antiguos y el panel `/admin`, necesitarás también `ADMIN_PASSWORD` (la contraseña del panel).
 
 Opcionales, para que al «Eliminar cuenta vinculada» el servidor revoque también el token de «Iniciar
 sesión con Apple» (Apple Developer → *Keys* → clave con *Sign in with Apple*; ver docs/PUBLICAR.md, paso 4.4):
@@ -262,6 +262,25 @@ necesitan sesión.
 
 ---
 
+## Mensajes del coach (todavía sin activar)
+
+Panel `/panel` para escribir mensajes cortos que la app muestra al abrirse, para todos o solo para tus
+clientes del plan Coach, y que también pueden llegar como notificación a quien las activó en la app
+(detalles y privacidad: `docs/API.md`, «Mensajes del coach»). Mientras `COACH_MESSAGES_ENABLED` sea
+`"false"`, `/panel` responde `404` y la app no muestra nada de esto. Para activarlo:
+
+1. `npx wrangler d1 migrations apply come-feliz --remote` (crea `coach_messages` y `push_tokens`).
+2. `npx wrangler secret put ADMIN_PASSWORD` (la contraseña del panel), si no la tienes.
+3. Opcional: `npx wrangler secret put EXPO_ACCESS_TOKEN`, solo si en Expo activas «Enhanced push
+   security» (el token se crea en expo.dev, en *Access tokens*).
+4. Pon `"COACH_MESSAGES_ENABLED": "true"` en `wrangler.jsonc` y publica (`npx wrangler deploy`).
+5. Abre `https://<tu-servidor>/panel` en el teléfono y entra con la contraseña.
+
+Un mensaje borrado deja de verse en la app al momento, pero una notificación que ya llegó no se puede
+quitar.
+
+---
+
 ## Cambiar el modelo de IA, los créditos o los límites
 
 Estos valores están en `wrangler.jsonc`, en la sección `"vars"`. Cámbialos y vuelve a publicar con
@@ -287,6 +306,7 @@ Estos valores están en `wrangler.jsonc`, en la sección `"vars"`. Cámbialos y 
 | `COACH_MONTH_PHOTOS` | Créditos por cada mes de Coach `comefeliz_coach_1m`. | `60` |
 | `COACH_MONTH_DAYS` | Días de Coach por cada `comefeliz_coach_1m`. | `30` |
 | `COACH_CODES_ENABLED` | `"true"` reactiva los códigos antiguos `MF-XXXX` y el panel `/admin`. | `"false"` |
+| `COACH_MESSAGES_ENABLED` | `"true"` activa los mensajes del coach y su panel `/panel` (ver «Mensajes del coach»). | `"false"` |
 | `WHATSAPP_NUMBER` | Número de soporte (solo dígitos, con código de país). | `18296101655` |
 | `APP_NAME`, `COACH_NAME` | Nombres que aparecen en las páginas públicas. | `Come Feliz`, `Marcos Feliz` |
 | `APPLE_BUNDLE_ID` | Bundle ID de la app iOS que se acepta en «Iniciar sesión con Apple» (varios separados por comas, p. ej. también el `.dev`). Vacío = el botón de Apple responde `503`. | `com.marcosfeliz.comefeliz` |
@@ -487,7 +507,9 @@ lista a medio cargar.
   - **cada día** (`17 8 * * *`, hora UTC): lo mismo y además borra los datos viejos: registros de análisis
     (2–3 días; nunca los que siguen abiertos o deben una devolución), llamadas a Claude `ai_calls` (90 días),
     avisos de RevenueCat `revenuecat_events` (30 días), intentos por IP (48–72 horas), caché de RevenueCat
-    vencida, contadores de fotos (45 días) y la hora de la última sesión de cada teléfono (1–2 días).
+    vencida, contadores de fotos (45 días), la hora de la última sesión de cada teléfono (1–2 días), tokens
+    de notificaciones sin usar en 60 días (`push_tokens`) y mensajes del coach 30 días después de dejar de
+    mostrarse (`coach_messages`).
 - Qué guarda cada tabla que sirve para no cobrar dos veces, y cuánto tiempo:
   `ai_requests` (usuario de RevenueCat, clave de la foto, bolsa de la que salió el crédito, resultado o
   error, tokens: 2–3 días), `credit_pools` (número de transacción de la tienda y créditos usados: mientras
@@ -497,7 +519,7 @@ lista a medio cargar.
   migraciones nuevas y luego publica:
   `npx wrangler d1 migrations apply come-feliz --remote` y `npx wrangler deploy`.
   Wrangler aplica las pendientes en orden (`0002_hardening` → `0003_credits` → `0004_credit_pools` →
-  `0005_sessions` → `0006_attempts` → `0007_accounts`).
+  `0005_sessions` → `0006_attempts` → `0007_accounts` → … → `0010_coach_messages`).
 - **Esta versión necesita `0006_attempts.sql` antes del `deploy`** (reconstruye `ai_requests` conservando
   sus filas y crea `ai_calls` y `revenuecat_events`). Orden: 1) `npx wrangler secret put
   REVENUECAT_WEBHOOK_SECRET`; 2) `npx wrangler d1 migrations apply come-feliz --remote`; 3) `npx wrangler
@@ -521,7 +543,7 @@ lista a medio cargar.
 - Si alguien pide borrar sus datos del servidor, necesitas su identificador de compras de RevenueCat
   (RevenueCat → Customers; en la app nueva empieza por `cf_`). Con él (`ID`) puedes borrar sus registros
   de análisis, contadores, caché y la hora de su última sesión:
-  `npx wrangler d1 execute come-feliz --remote --command "DELETE FROM ai_requests WHERE usage_key = 'rc:ID'; DELETE FROM usage WHERE usage_key IN ('rc:ID', 'attempts:rc:ID'); DELETE FROM entitlement_cache WHERE canonical_id = 'ID' OR app_user_id = 'ID'; DELETE FROM session_timestamps WHERE app_user_id = 'ID'"`.
+  `npx wrangler d1 execute come-feliz --remote --command "DELETE FROM ai_requests WHERE usage_key = 'rc:ID'; DELETE FROM usage WHERE usage_key IN ('rc:ID', 'attempts:rc:ID'); DELETE FROM entitlement_cache WHERE canonical_id = 'ID' OR app_user_id = 'ID'; DELETE FROM session_timestamps WHERE app_user_id = 'ID'; DELETE FROM push_tokens WHERE app_user_id = 'ID'"`.
   Las bolsas de créditos (`credit_pools`) no guardan el identificador de la persona (solo el número de
   transacción de la tienda); no las borres o esa compra volvería a dar sus créditos.
   Si vinculó sus compras con Apple o Google, lo normal es que lo haga él mismo en la app (Ajustes →
@@ -542,8 +564,9 @@ npx wrangler deploy --dry-run --outdir /tmp/come-feliz-dry   # comprobar que emp
 ```
 
 Las pruebas de `test/quota.test.ts`, `test/credits.test.ts`, `test/idempotency.test.ts`,
-`test/identity.test.ts`, `test/session.test.ts`, `test/account.test.ts`, `test/legacy.test.ts` y `test/limiter.test.ts` ejecutan las rutas reales con el SQL real sobre SQLite (`node:sqlite`, ver
-`test/helpers/d1.ts`) y un transporte falso para Claude y RevenueCat: no llaman a ninguna API externa.
+`test/identity.test.ts`, `test/session.test.ts`, `test/account.test.ts`, `test/legacy.test.ts`, `test/limiter.test.ts`,
+`test/coach-messages.test.ts` y `test/push.test.ts` ejecutan las rutas reales con el SQL real sobre SQLite (`node:sqlite`, ver
+`test/helpers/d1.ts`) y un transporte falso para Claude, RevenueCat y Expo: no llaman a ninguna API externa.
 Las sesiones de prueba se firman con claves Ed25519 reales (Web Crypto de Node, como en Workers);
 `auth(id)` en `test/helpers/setup.ts` crea un token de sesión directamente para las demás pruebas.
 `test/products.test.ts` usa la base de productos con su esquema real (`migrations-products/`), y
@@ -570,7 +593,9 @@ Estructura:
   `src/lib/maintenance.ts` — tareas programadas; `src/routes/webhooks.ts` — webhook de RevenueCat;
   `src/ai/pricing.ts` — precios para el costo estimado de cada llamada.
 - `src/lib/` — tokens firmados, códigos, fechas (hora de RD), límites.
-- `src/pages/` — páginas públicas y el panel `/admin` (desactivado).
+- `src/pages/` — páginas públicas, el panel de mensajes `/panel` y el panel `/admin` (desactivado).
+- `src/routes/coachMessages.ts`, `src/routes/panel.ts`, `src/lib/coachMessages.ts`, `src/lib/push.ts` —
+  mensajes del coach: lo que pide la app, el API del panel y el envío de notificaciones por Expo.
 - `migrations/` — esquema de la base de datos D1.
 - `src/routes/products.ts`, `src/lib/barcode.ts` — productos de marca por código de barras (opcional).
   `migrations-products/` — esquema de su base aparte; `products/` — el importador del paquete de datos.

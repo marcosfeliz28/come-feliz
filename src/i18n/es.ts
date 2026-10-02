@@ -880,6 +880,16 @@ export const es = {
     unknown_one: '{{count}} alimento no se dibuja (los alimentos propios y las fotos con IA no tienen grupo).',
     unknown_other: '{{count}} alimentos no se dibujan (los alimentos propios y las fotos con IA no tienen grupo).',
   },
+  coachMsg: {
+    from: 'Mensaje de {{name}}',
+    close: 'Cerrar',
+    tipTitle: 'Consejo del día',
+    tipSetting: 'Consejo del día',
+    tipSettingHint: 'Un mensaje corto de {{name}} en Hoy, cada día.',
+    pushSetting: 'Mensajes de {{name}} como notificación',
+    pushSettingHint: 'Te llegan aunque la app esté cerrada. Para eso guardamos un identificador de este teléfono en nuestro servidor; al apagarlo, lo borramos.',
+    pushFailed: 'No se pudo activar. Revisa tu conexión e inténtalo de nuevo.',
+  },
   micros: {
     dayTitle: 'Fibra, azúcares y sodio de hoy',
     mealTitle: 'Fibra, azúcares y sodio',

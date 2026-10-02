@@ -200,6 +200,7 @@ permite relacionarlo con una persona, un dispositivo o una compra: el ID anónim
 | Salud y forma física → Forma física (resultado nutricional del análisis, 2–3 días en el servidor) | Nuestro servidor | Funcionalidad de la app | **Sí** | No |
 | Identificadores → ID de usuario | RevenueCat y nuestro servidor (ID anónimo de compras, para las fotos con IA) | Funcionalidad de la app | **Sí** | No |
 | Identificadores → ID de usuario | Nuestro servidor, **solo si el usuario vincula sus compras** con Apple o Google (identificador opaco del proveedor; sin correo ni nombre) | Funcionalidad de la app | **Sí** | No |
+| Identificadores → ID del dispositivo | Nuestro servidor y Expo, **solo si el usuario activa los mensajes del coach como notificación** (identificador de notificaciones del teléfono; **A VERIFICAR** al activar `FEATURES.coachMessages`) | Funcionalidad de la app | **Sí** | No |
 | Salud y forma física → Salud | El usuario lo envía por WhatsApp al coach, solo si lo decide | Funcionalidad de la app | Sí | No |
 
 En App Store Connect cada tipo de dato se contesta una sola vez: como la vinculación opcional con Apple o
@@ -227,7 +228,7 @@ vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la a
 |---|---|---|---|
 | Fotos y videos → Fotos | Recogido y compartido (Anthropic). Nuestro servidor no la guarda; **no marques «procesado de forma efímera»** hasta verificar la retención de Anthropic | Sí | Funcionalidad de la app |
 | Salud y forma física → Información de nutrición (resultado del análisis) | Recogido (nuestro servidor, 2–3 días) | Sí | Funcionalidad de la app |
-| Identificadores del dispositivo u otros | Recogido y compartido (AdMob, RevenueCat) | No | Publicidad, funcionalidad, analítica |
+| Identificadores del dispositivo u otros | Recogido y compartido (AdMob, RevenueCat) | No | Publicidad, funcionalidad, analítica | Si se activan los mensajes del coach como notificación: también el identificador de notificaciones (opcional, para funcionalidad; **A VERIFICAR** al activarlo).
 | Actividad en la app → Interacciones | Compartido (AdMob) | No | Publicidad, analítica |
 | Información de la app y rendimiento → Registros de fallos, diagnóstico | Compartido (AdMob) | No | Analítica |
 | Información financiera → Historial de compras | Recogido (RevenueCat y nuestro servidor, para contar las fotos con IA) | Sí | Funcionalidad de la app |

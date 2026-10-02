@@ -15,8 +15,14 @@ TOKEN_SECRET=cambia-esto-por-una-cadena-larga-y-aleatoria
 # Authorization debe ser exactamente: Bearer <este valor>. Genéralo con: openssl rand -hex 32
 REVENUECAT_WEBHOOK_SECRET=cambia-esto-por-otra-cadena-larga-y-aleatoria
 
-# Solo para los códigos antiguos MF-XXXX y el panel /admin (COACH_CODES_ENABLED="true").
+# Contraseña del panel de mensajes /panel (COACH_MESSAGES_ENABLED="true") y del panel antiguo /admin
+# (COACH_CODES_ENABLED="true").
 ADMIN_PASSWORD=cambia-esto-por-otra-cadena-larga-y-aleatoria
+
+# Opcional: token de acceso de Expo para las notificaciones del coach (solo si el proyecto de Expo tiene
+# activada «Enhanced push security»). Ojo: con COACH_MESSAGES_ENABLED="true", crear un mensaje con
+# notificación en local la envía de verdad a los teléfonos registrados en la base local.
+# EXPO_ACCESS_TOKEN=...
 
 # Vincular compras con Apple / Google: las variables públicas APPLE_BUNDLE_ID y GOOGLE_CLIENT_IDS
 # están en wrangler.jsonc; aquí puedes sobrescribirlas para desarrollo (separa varios valores con comas).

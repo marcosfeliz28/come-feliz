@@ -39,6 +39,11 @@ export interface Env {
   COACH_MONTH_DAYS?: string;
   /** "true" re-enables the legacy MF-XXXX coach codes and the /admin panel. Default "false". */
   COACH_CODES_ENABLED?: string;
+  /**
+   * "true" turns on coach messages: the /panel page, POST /v1/coach/messages and POST /v1/push/register.
+   * Default "false" (/panel answers 404, the app gets `{ enabled: false }`).
+   */
+  COACH_MESSAGES_ENABLED?: string;
   WHATSAPP_NUMBER?: string;
   APP_NAME?: string;
   COACH_NAME?: string;
@@ -60,7 +65,13 @@ export interface Env {
   REVENUECAT_SECRET_KEY?: string;
   /** Signs session tokens (and the legacy coach tokens). Required for AI photos and credits. */
   TOKEN_SECRET?: string;
+  /** Password of the /panel (coach messages) and legacy /admin pages. Unset → their APIs answer 503. */
   ADMIN_PASSWORD?: string;
+  /**
+   * Optional: Expo access token, sent as `Authorization: Bearer` to Expo's push API (required by Expo only
+   * when "Enhanced push security" is on for the project).
+   */
+  EXPO_ACCESS_TOKEN?: string;
   /** RevenueCat webhook: RevenueCat sends `Authorization: Bearer <this>`. Unset → the webhook answers 503. */
   REVENUECAT_WEBHOOK_SECRET?: string;
   /**
@@ -158,6 +169,11 @@ export function revenueCatTimeoutMs(env: Pick<Env, "RC_TIMEOUT_MS">): number {
 /** Legacy MF-XXXX coach codes, /v1/redeem-code, /v1/code-status and /admin. Off unless "true". */
 export function coachCodesEnabled(env: Env): boolean {
   return ["true", "1", "yes"].includes((env.COACH_CODES_ENABLED ?? "").trim().toLowerCase());
+}
+
+/** Coach messages: /panel, POST /v1/coach/messages and POST /v1/push/register. Off unless "true". */
+export function coachMessagesEnabled(env: Env): boolean {
+  return ["true", "1", "yes"].includes((env.COACH_MESSAGES_ENABLED ?? "").trim().toLowerCase());
 }
 
 /**

@@ -882,6 +882,16 @@ export const en: Translation = {
     unknown_one: '{{count}} food isn’t drawn (your own foods and AI photos have no group).',
     unknown_other: '{{count}} foods aren’t drawn (your own foods and AI photos have no group).',
   },
+  coachMsg: {
+    from: 'Message from {{name}}',
+    close: 'Close',
+    tipTitle: 'Tip of the day',
+    tipSetting: 'Tip of the day',
+    tipSettingHint: 'A short message from {{name}} on Today, every day.',
+    pushSetting: 'Messages from {{name}} as notifications',
+    pushSettingHint: 'They arrive even when the app is closed. For that we keep an identifier of this phone on our server; turning it off deletes it.',
+    pushFailed: 'It couldn’t be turned on. Check your connection and try again.',
+  },
   micros: {
     dayTitle: 'Today’s fiber, sugars and sodium',
     mealTitle: 'Fiber, sugars and sodium',

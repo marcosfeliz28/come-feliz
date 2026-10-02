@@ -90,6 +90,13 @@ export const RETENTION = {
   webhookEventDays: 30,
   /** Last accepted session timestamp per app user id (older ones are outside the ±5 min window anyway). */
   sessionTimestampDays: 1,
+  /**
+   * Expo push tokens (`push_tokens`: app user id, token, locale, Coach status) not updated for this long:
+   * the app was not opened in that time. Older tokens are not used for sending either.
+   */
+  pushTokenDays: 60,
+  /** Coach messages, counted from when they stopped being shown (expired or deleted). */
+  coachMessageDays: 30,
 } as const;
 
 /** Deletes stale rows. Called once a day by the cron trigger. */
@@ -109,5 +116,11 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
     db.prepare("DELETE FROM ai_calls WHERE started_at < ?").bind(now - RETENTION.aiCallDays * day),
     db.prepare("DELETE FROM revenuecat_events WHERE received_at < ?").bind(now - RETENTION.webhookEventDays * day),
     db.prepare("DELETE FROM session_timestamps WHERE last_timestamp < ?").bind(now - RETENTION.sessionTimestampDays * day),
+  ]);
+  // A batch of its own: if migration 0010 is not applied yet, only this one fails (the deletions above
+  // are already committed). A soft delete moves expires_at to the moment of the deletion.
+  await db.batch([
+    db.prepare("DELETE FROM push_tokens WHERE updated_at < ?").bind(now - RETENTION.pushTokenDays * day),
+    db.prepare("DELETE FROM coach_messages WHERE expires_at < ?").bind(now - RETENTION.coachMessageDays * day),
   ]);
 }

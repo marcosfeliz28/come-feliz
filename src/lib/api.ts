@@ -129,6 +129,28 @@ export function getCredits(refresh = false): Promise<CreditsResult> {
   return authorized<CreditsResult>('/v1/credits', refresh ? { refresh: true } : {}, {}, 15_000);
 }
 
+/* ---------- messages from the coach (docs/API.md «Mensajes del coach») ---------- */
+
+export type CoachMessageResult = {
+  enabled: boolean;
+  message: { id: string; text: string; createdAt: string; audience: 'all' | 'coach' } | null;
+};
+
+/** The coach's current message for this user (all users, or only Coach clients), in their language. */
+export function getCoachMessage(locale: Locale): Promise<CoachMessageResult> {
+  return authorized<CoachMessageResult>('/v1/coach/messages', { locale }, {}, 15_000);
+}
+
+/** Saves this phone's Expo push token so the coach's messages also arrive as notifications. */
+export function registerPushToken(token: string, locale: Locale): Promise<{ ok: boolean }> {
+  return authorized<{ ok: boolean }>('/v1/push/register', { token, locale }, {}, 15_000);
+}
+
+/** Forgets this phone's push token on the server. */
+export function unregisterPushToken(): Promise<{ ok: boolean }> {
+  return authorized<{ ok: boolean }>('/v1/push/unregister', {}, {}, 15_000);
+}
+
 /* ---------- optional linked account (docs/API.md «Cuenta vinculada») ---------- */
 
 export type AccountProviderName = 'apple' | 'google';

@@ -9,12 +9,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountCard } from '../../components/AccountCard';
 import { Card, Divider, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
-import { AI_PROVIDER, BRAND, LEGAL_URLS } from '../../config';
+import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
 import { aiConsentIsCurrent } from '../../lib/aiConsent';
 import { createBackup, entriesToCsv, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../../lib/backup';
+import { setCoachPush } from '../../lib/coachMessages';
 import { todayKey } from '../../lib/dates';
 import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
 import { formatDateFull, formatNumber } from '../../lib/format';
@@ -39,6 +40,17 @@ export default function SettingsScreen() {
   const setCelebrations = useApp((s) => s.setCelebrations);
   const showFoodLight = useApp((s) => s.showFoodLight);
   const setShowFoodLight = useApp((s) => s.setShowFoodLight);
+  const showCoachTip = useApp((s) => s.showCoachTip);
+  const setShowCoachTip = useApp((s) => s.setShowCoachTip);
+  /** The coach's messages as notifications (only once the server part is on). */
+  const [coachPush, setCoachPushState] = useState(false);
+  const toggleCoachPush = async (on: boolean) => {
+    setCoachPushState(on);
+    const result = await setCoachPush(on, currentLocale());
+    if (result === 'denied') Alert.alert(t('reminders.permissionDenied'));
+    if (result === 'failed') Alert.alert(t('coachMsg.pushFailed'));
+    setCoachPushState(result === 'on');
+  };
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
   const [hasUndo, setHasUndo] = useState(false);
   const [aiConsented, setAiConsented] = useState(false);
@@ -48,6 +60,7 @@ export default function SettingsScreen() {
     adPrivacyOptionsRequired().then((required) => setShowAdPrivacy(required));
     kvGet<unknown>('lastAutoBackup').then((v) => setHasUndo(typeof v === 'string'));
     kvGet<unknown>('aiConsent').then((v) => setAiConsented(aiConsentIsCurrent(v)));
+    kvGet<unknown>('coachPush').then((v) => setCoachPushState(v === true));
   }, [setShowAdPrivacy, setHasUndo, setAiConsented]);
   useFocusEffect(refreshState);
 
@@ -245,6 +258,26 @@ export default function SettingsScreen() {
           value={showFoodLight}
           onValueChange={setShowFoodLight}
         />
+        <Divider />
+        <SwitchRow
+          icon="bulb-outline"
+          title={t('coachMsg.tipSetting')}
+          subtitle={t('coachMsg.tipSettingHint', { name: BRAND.coachName })}
+          value={showCoachTip}
+          onValueChange={setShowCoachTip}
+        />
+        {FEATURES.coachMessages && (
+          <>
+            <Divider />
+            <SwitchRow
+              icon="chatbubble-ellipses-outline"
+              title={t('coachMsg.pushSetting', { name: BRAND.coachName })}
+              subtitle={t('coachMsg.pushSettingHint')}
+              value={coachPush}
+              onValueChange={toggleCoachPush}
+            />
+          </>
+        )}
       </Card>
 
       <SectionTitle>{t('settings.modeTitle')}</SectionTitle>

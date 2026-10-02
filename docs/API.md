@@ -158,7 +158,7 @@ hayan caducado.
 cual y el de sesión firma `"session." + segmento` (un segmento base64url nunca contiene `.`), y además
 se exige `typ: "session"`. Un token de coach nunca vale como sesión ni una sesión como token de coach.
 
-### Rutas protegidas (`/v1/analyze-photo`, `/v1/credits`, `/v1/account/*`)
+### Rutas protegidas (`/v1/analyze-photo`, `/v1/credits`, `/v1/account/*`, `/v1/coach/messages`, `/v1/push/*`)
 
 Cabecera `Authorization: Bearer <token de sesión>`; el app user id es su `sub`. Se comprueba solo con
 las cabeceras, antes de leer el cuerpo:
@@ -632,6 +632,145 @@ Webhook de RevenueCat (lo llama RevenueCat, no la app). Configuración: `server/
 - Respuesta rápida: `200 { "ok": true, "duplicate": false }` (`true` si el evento ya se había recibido).
 - Registra solo el tipo de evento, nunca ids.
 
+## Mensajes del coach (`COACH_MESSAGES_ENABLED`)
+
+Decisión del propietario (2 de octubre de 2026): Marcos escribe mensajes cortos desde un panel web
+(`/panel`), para **todos los que usan la app** o **solo para sus clientes del plan Coach**; la app muestra
+el mensaje vigente al abrirse y, si la persona activó las notificaciones, también le llega como
+notificación.
+
+Con `COACH_MESSAGES_ENABLED = "false"` (por defecto):
+
+- `POST /v1/coach/messages` responde `200 { "enabled": false, "message": null }` sin mirar la sesión ni
+  el cuerpo, sin leer la base de datos y sin llamar a RevenueCat;
+- `POST /v1/push/register` responde `503 { "error": "not_enabled" }` y no guarda nada;
+- `POST /v1/push/unregister` **sigue funcionando** (para que la app siempre pueda borrar su token);
+- `GET /panel` y todo `/panel/api/*` responden `404 { "error": "not_found" }`, con cualquier método; la
+  ruta se compara decodificada y en minúsculas, sin segmentos vacíos (igual que `/admin`: `/PANEL`,
+  `//panel`, `/%70anel`, `/panel%2Fapi/messages` reciben lo mismo).
+
+Para activarlo: aplicar la migración `0010_coach_messages.sql`, configurar `ADMIN_PASSWORD`, poner la
+variable en `"true"` y publicar.
+
+### `POST /v1/coach/messages`
+
+El mensaje del coach que le toca a este usuario ahora. La app lo pide al abrirse.
+
+Cabeceras: `Authorization: Bearer <token de sesión>` (obligatoria con la función activada).
+
+Cuerpo (opcional): `{ "locale": "es" | "en" }`. Cualquier valor que empiece por `en` cuenta como inglés;
+lo demás (o sin cuerpo), español.
+
+Respuesta `200`:
+
+```json
+{
+  "enabled": true,
+  "message": { "id": "6f1c…", "text": "¡Buenos días! Hoy toca tomar mucha agua 💧", "createdAt": "2026-10-02T12:00:00.000Z", "audience": "all" }
+}
+```
+
+- `message`: el **más reciente** que no esté borrado ni vencido y cuyo `audience` sea `all`, o `coach` si
+  el nivel efectivo del usuario es `coach` (compra única de Coach o meses de Coach vigentes). `null` si
+  no hay ninguno.
+- `text`: el texto en inglés si `locale` es inglés y el coach lo escribió; si no, el español.
+- `audience`: `all` (todos) o `coach` (solo clientes del plan Coach).
+- El nivel sale de la consulta a RevenueCat **con caché**, como `/v1/credits`. Si RevenueCat no está
+  configurado, falla o se pasó el límite por IP, el usuario cuenta como **no Coach**: recibe los mensajes
+  para todos y la petición no falla por eso.
+- Si el usuario tiene un token de notificaciones guardado, se actualiza su fila (`updated_at`, si es
+  cliente Coach y hasta cuándo, y el idioma si el cuerpo trae `locale`), para que las notificaciones
+  `coach` lleguen a quien corresponde y el token no caduque. Si RevenueCat no respondió, solo se
+  actualizan la fecha y el idioma.
+
+Errores: `400 bad_request` (cuerpo que no es JSON), `401` de sesión (ver «Rutas protegidas»), `413
+payload_too_large` (más de 4 KiB), `503 not_configured` (falta `TOKEN_SECRET`).
+
+### `POST /v1/push/register`
+
+Guarda el token de notificaciones de Expo de este usuario. La app lo envía **solo si la persona activa
+las notificaciones del coach**.
+
+Cabeceras: `Authorization: Bearer <token de sesión>`.
+Cuerpo: `{ "token": "ExponentPushToken[xxxxxxxxxxxxxxxxxxxxxx]", "locale": "es" | "en" }`.
+
+- `token` debe cumplir `^Expo(nent)?PushToken\[[A-Za-z0-9_-]{10,200}\]$` (se ignoran espacios
+  alrededor); si no, `400 bad_request`.
+- Un token por app user id: el último registrado reemplaza al anterior (con una cuenta vinculada en
+  varios teléfonos, solo el último recibe las notificaciones). Si el mismo token estaba guardado con otro
+  app user id (por ejemplo, el teléfono pasó a usar el id de su cuenta vinculada), se quita de ese.
+- Guarda también si es cliente Coach y hasta cuándo (RevenueCat con caché). Si RevenueCat no responde,
+  una fila nueva queda como no Coach y una existente conserva lo que tenía.
+- Máximo **10 por app user id y hora** (también cuentan los inválidos): después, `429 too_many_requests`.
+- Respuesta `200 { "ok": true }`.
+
+Errores: `400 bad_request`, `401` de sesión, `413 payload_too_large` (más de 4 KiB), `429
+too_many_requests`, `503 not_enabled` (función desactivada) o `503 not_configured` (falta `TOKEN_SECRET`).
+
+### `POST /v1/push/unregister`
+
+Borra el token de notificaciones de este usuario (la app lo llama al desactivarlas). No lee el cuerpo.
+Funciona aunque la función esté desactivada. Respuesta `200 { "ok": true }` (también si no había token).
+Errores: los de sesión.
+
+### Notificaciones (Expo)
+
+Cuando Marcos crea un mensaje con «Enviar también como notificación», el servidor responde enseguida y
+envía las notificaciones después (`ctx.waitUntil`, `server/src/lib/push.ts`):
+
+- `POST https://exp.host/--/api/v2/push/send` con una lista JSON de **máximo 100** mensajes por
+  petición (cabeceras `Accept` y `Content-Type: application/json`, y
+  `Authorization: Bearer <EXPO_ACCESS_TOKEN>` si ese secreto existe). Cada mensaje:
+  `{ "to": "<token>", "title": "<COACH_NAME>", "body": "<texto en el idioma del token, o español>",
+  "sound": "default", "data": { "type": "coach_message", "id": "<id del mensaje>" } }`.
+- Destinatarios: tokens actualizados en los **últimos 60 días**. Para `coach`, solo los marcados como
+  clientes Coach cuyos meses de Coach no han terminado (`coach_until` vacío = Coach de compra única).
+  Como máximo **5000** por mensaje (los usados más recientemente); si hay más, se registra cuántos.
+- Cada respuesta (*ticket*) de Expo cuenta como enviada (`ok`) o fallida (error, o petición entera
+  fallida); los totales se guardan en el mensaje (`push_sent`, `push_failed`) y el panel los muestra.
+  Los tokens con error `DeviceNotRegistered` (app desinstalada o notificaciones desactivadas en el
+  teléfono) se borran. No se consultan los recibos (*receipts*) de Expo.
+- Los registros del Worker solo llevan conteos: nunca tokens, app user ids ni el texto.
+
+### Panel `/panel` (para Marcos)
+
+- `GET /panel`: página HTML en español (funciona en el móvil, CSP con nonce, todo el texto se pinta con
+  `textContent`). Pide la contraseña de administrador (`ADMIN_PASSWORD`) una vez y la guarda en
+  `sessionStorage`. Formulario: «Mensaje (español)» (obligatorio, máximo 280 caracteres), «Mensaje en
+  inglés (opcional)» (máximo 280), «¿Para quién?» («Todos los que usan la app» / «Solo mis clientes del
+  plan Coach»), «Mostrar durante» (1, 3 o 7 días; 1 por defecto) y «Enviar también como notificación»,
+  con contador de caracteres. Debajo, «Mensajes recientes» (los últimos 30) con texto, para quién,
+  fechas, notificaciones enviadas/fallidas y el botón «Borrar».
+- API del panel, con cabecera `Authorization: Bearer <ADMIN_PASSWORD>` (mismo límite de fuerza bruta que
+  `/admin`: 20 contraseñas incorrectas por IP y hora, después `429 too_many_attempts`; sin
+  `ADMIN_PASSWORD`, `503 not_configured`):
+  - `GET /panel/api/messages` → `{ "messages": [...] }`: los 30 más recientes, borrados incluidos.
+  - `POST /panel/api/messages` `{ "textEs": "…", "textEn": "…", "audience": "all" | "coach", "days": 1 | 3 | 7, "push": false }`
+    → `201 { "message": {...} }`. Los textos se limpian (los caracteres de control y saltos de línea pasan
+    a ser un espacio, se quitan los espacios de los extremos) y se cuentan por caracteres Unicode (un
+    emoji = 1): más de 280 → `400 bad_request`. `textEn` vacío = sin texto en inglés.
+  - `POST /panel/api/messages/:id/delete` → `{ "message": {...} }`: borrado suave; la app deja de
+    mostrarlo al momento (su fin pasa a ser la hora del borrado). Las notificaciones ya enviadas no se
+    pueden quitar. Id desconocido → `404 not_found`.
+- Cada mensaje trae `id, textEs, textEn, audience, createdAt, expiresAt, push, pushSent, pushFailed` y
+  `status`: `active` (se está mostrando), `expired` (terminó) o `deleted` (borrado).
+- Errores de validación (`400 bad_request`, con `message` en español): falta el texto en español, un
+  texto de más de 280 caracteres, `audience` distinto de `all`/`coach`, `days` distinto de 1/3/7, `push`
+  que no es booleano.
+
+### Privacidad
+
+- El token de notificaciones se guarda con el app user id **solo si la persona activa las
+  notificaciones del coach en la app**, junto con su idioma y si es cliente del plan Coach (y hasta
+  cuándo). Nada más: ni nombre, ni correo, ni datos del diario.
+- Se borra al desactivarlas (`POST /v1/push/unregister`), cuando Expo dice que el teléfono ya no está
+  registrado (`DeviceNotRegistered`) o, si no, **60 días después de la última vez que se abrió la app**
+  (tarea diaria).
+- El texto del mensaje viaja por el servicio de notificaciones de **Expo**, que lo entrega a **Apple**
+  (APNs) o **Google** (FCM) junto con el token del teléfono.
+- Los mensajes del coach se borran de la base 30 días después de dejar de mostrarse (vencidos o
+  borrados).
+
 ## Códigos antiguos `MF-XXXX-XXXX` y panel `/admin` (desactivados)
 
 Sustituidos por los códigos oficiales de Apple y Google para `comefeliz_coach_1m`. Con
@@ -723,13 +862,16 @@ intercambiable con el token de sesión (ver «Token de sesión»).
 | `COACH_MONTH_PHOTOS` | `60` | Créditos por compra de `comefeliz_coach_1m` |
 | `COACH_MONTH_DAYS` | `30` | Días de `coach` por compra de `comefeliz_coach_1m` |
 | `COACH_CODES_ENABLED` | `false` | Reactiva los códigos antiguos y `/admin` |
-| `WHATSAPP_NUMBER`, `APP_NAME`, `COACH_NAME` | — | Textos de las páginas públicas |
+| `COACH_MESSAGES_ENABLED` | `false` | Activa los mensajes del coach: `/panel`, `/v1/coach/messages` y `/v1/push/register` (ver «Mensajes del coach») |
+| `WHATSAPP_NUMBER`, `APP_NAME`, `COACH_NAME` | — | Textos de las páginas públicas; `COACH_NAME` es también el título de las notificaciones del coach |
 | `APPLE_BUNDLE_ID` | `com.marcosfeliz.comefeliz` | `aud` aceptado para «Iniciar sesión con Apple» (varios separados por comas). Vacío → `503` |
 | `GOOGLE_CLIENT_IDS` | vacío | `aud` aceptados para Google (IDs de cliente OAuth «Web» e «iOS», separados por comas). Vacío → `503` |
 
 Secretos: `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY`, `TOKEN_SECRET` (firma las sesiones; obligatorio),
 `REVENUECAT_WEBHOOK_SECRET` (webhook de RevenueCat; sin él la ruta responde `503`) y `ADMIN_PASSWORD`
-(solo para los códigos antiguos). Opcionales, para revocar el token de Apple al
+(contraseña de `/panel` y de los códigos antiguos). Opcional: `EXPO_ACCESS_TOKEN` (se envía a Expo como
+`Authorization: Bearer`; solo hace falta si el proyecto de Expo tiene activada «Enhanced push
+security»). Opcionales, para revocar el token de Apple al
 eliminar una cuenta vinculada: `APPLE_TEAM_ID`, `APPLE_SIGNIN_KEY_ID` y `APPLE_SIGNIN_PRIVATE_KEY`
 (contenido del `.p8`).
 
@@ -740,7 +882,9 @@ durable de cada análisis (dueño `attempt_id`, estado, unidades tomadas, bolsa,
 `release_pending`), `ai_calls` (una fila por llamada a Claude, sin identidad, 90 días) y
 `revenuecat_events` (ids de eventos del webhook, 30 días) (migración `0006_attempts.sql`); `accounts`, `account_identities`,
 `account_devices`, `auth_nonces` y `auth_used_tokens` (migración `0007_accounts.sql`, ver «Cuenta
-vinculada»).
+vinculada»); `coach_messages` (mensajes del coach: textos, para quién, fechas, conteo de notificaciones;
+30 días después de dejar de mostrarse) y `push_tokens` (token de Expo por app user id, idioma y si es
+cliente Coach; 60 días sin abrir la app) (migración `0010_coach_messages.sql`, ver «Mensajes del coach»).
 
 ## Páginas públicas (para las tiendas)
 

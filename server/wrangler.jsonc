@@ -38,7 +38,9 @@
   // `npx wrangler secret put NOMBRE`: ANTHROPIC_API_KEY, REVENUECAT_SECRET_KEY y TOKEN_SECRET
   // (firma las sesiones de la app; sin él no funcionan las fotos con IA ni /v1/credits), y
   // REVENUECAT_WEBHOOK_SECRET (webhook de RevenueCat; sin él /v1/webhooks/revenuecat responde 503).
-  // ADMIN_PASSWORD solo hace falta si COACH_CODES_ENABLED = "true".
+  // ADMIN_PASSWORD (contraseña del panel) solo hace falta si COACH_MESSAGES_ENABLED o
+  // COACH_CODES_ENABLED = "true". EXPO_ACCESS_TOKEN es opcional: solo si en Expo activas
+  // «Enhanced push security» para las notificaciones.
   "vars": {
     "CLAUDE_MODEL": "claude-opus-5-5",
     "CLAUDE_EFFORT": "medium",
@@ -72,6 +74,10 @@
     // Códigos propios MF-XXXX y panel /admin (sustituidos por códigos oficiales de Apple/Google).
     // "true" los vuelve a activar.
     "COACH_CODES_ENABLED": "false",
+    // Mensajes del coach: panel /panel para escribir mensajes cortos (a todos o solo a los clientes del
+    // plan Coach), que la app muestra al abrirse y que también pueden salir como notificación.
+    // "true" lo activa (necesita la migración 0010 y ADMIN_PASSWORD).
+    "COACH_MESSAGES_ENABLED": "false",
     "WHATSAPP_NUMBER": "18296101655",
     "APP_NAME": "Come Feliz",
     "COACH_NAME": "Marcos Feliz",

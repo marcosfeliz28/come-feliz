@@ -111,7 +111,9 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
     *Lifesum (Life Score)*
 24. **Semáforo de alimentos** (fase 7, **hecho**: verde, amarillo, naranja y rojo con palabras, según la
     pirámide de 2026 y las vitaminas y minerales por caloría; solo con datos) — *Noom*
-25. **Consejo del coach del día** (fase 7) — mensaje corto diario. *Noom (lecciones)*
+25. **Consejo del coach del día** (fase 7, **hecho**: 200 mensajes de reserva en borrador para revisar
+    con el coach, y mensajes en tiempo real desde su panel, para todos o solo sus clientes, también como
+    notificación; la parte del servidor queda apagada hasta desplegarlo) — mensaje corto diario. *Noom (lecciones)*
 26. **Insignias y logros** (fase 7; **hecha la primera parte** en «Tu constancia»: rachas, días completos
     y agua; nada premia comer más o menos). *Lose It!*
 27. **Recordatorios inteligentes** (fase 7, **hecho**) — solo si no se ha anotado una comida a su hora;

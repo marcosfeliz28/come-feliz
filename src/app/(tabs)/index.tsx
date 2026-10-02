@@ -7,6 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
 import { AdvancedTools } from '../../components/AdvancedTools';
+import { CoachMessageCard, CoachTipCard } from '../../components/CoachCard';
 import { Confetti } from '../../components/Confetti';
 import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
@@ -14,7 +15,7 @@ import { MilestoneCard, StreakLine } from '../../components/StreakCard';
 import { BrandBar, DayHeader, DaySummaryCard, LogActions, MealRow, WaterRow, WhatToEatCard, type QuickAction } from '../../components/today';
 import { Card, Screen, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
-import { FREE_HISTORY_DAYS } from '../../config';
+import { FEATURES, FREE_HISTORY_DAYS } from '../../config';
 import {
   getActiveFast,
   getDailyTotals,
@@ -33,6 +34,7 @@ import {
   type WeightRow,
 } from '../../db/repo';
 import { currentLocale } from '../../i18n';
+import { currentCoachMessage, dismissCoachMessage, tipOfDay, type LiveMessage } from '../../lib/coachMessages';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
 import type { Fast } from '../../lib/fasting';
 import { sanitizeGoals } from '../../lib/validate';
@@ -64,6 +66,9 @@ export default function TodayScreen() {
   const advanced = useAdvanced();
   const touchData = useApp((s) => s.touchData);
   const proteinSplit = useApp((s) => s.proteinSplit);
+  const showCoachTip = useApp((s) => s.showCoachTip);
+  /** A message the coach sent from his panel (none while the server part is off). */
+  const [coachMessage, setCoachMessage] = useState<LiveMessage | null>(null);
   const reducedMotion = useReducedMotion();
 
   const [date, setDate] = useState(todayKey());
@@ -102,6 +107,7 @@ export default function TodayScreen() {
     ]);
     setPendingPhotos(pending.length);
     setFast(activeFast);
+    currentCoachMessage(currentLocale(), FEATURES.coachMessages).then(setCoachMessage, () => setCoachMessage(null));
     const reviewState = sanitizeReviewState(rawReview, sanitizeGoals);
     const reviewDay = sanitizeReviewDay(rawReviewDay);
     // Avanzado only: is there enough data (2 weeks) for the review?
@@ -223,6 +229,16 @@ export default function TodayScreen() {
               onEditGoal={() => router.push('/goals')}
             />
 
+            {age === 0 && coachMessage && (
+              <CoachMessageCard
+                message={coachMessage}
+                onClose={() => {
+                  dismissCoachMessage(coachMessage.id);
+                  setCoachMessage(null);
+                }}
+              />
+            )}
+
             {advanced && entries.length > 0 && <MicrosCard entries={entries} title={t('micros.dayTitle')} />}
 
             <LogActions onLog={() => openAdd(suggestedMeal())} quick={quick} />
@@ -244,6 +260,9 @@ export default function TodayScreen() {
             {age === 0 && remaining > 0 && (
               <WhatToEatCard remainingKcal={remaining} onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />
             )}
+
+            {/* The coach's message of the day, from the 200 reserve messages, when he didn't send one. */}
+            {age === 0 && !coachMessage && showCoachTip && <CoachTipCard text={tipOfDay(today)[locale]} />}
 
             <SectionTitle
               right={

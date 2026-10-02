@@ -71,6 +71,12 @@ export const FEATURES = {
    * (Plans screen and Coach tab). The app's own MF-XXXX codes stay off on the server.
    */
   codeRedemption: true,
+  /**
+   * Messages from the coach sent from the server's panel, and their notifications (src/lib/coachMessages.ts).
+   * Off until the server is deployed with COACH_MESSAGES_ENABLED = "true" (docs/API.md). The 200 reserve
+   * messages of src/data/coachTips.ts don't need it.
+   */
+  coachMessages: false,
 };
 
 /** Days of history available on the free tier (today included). */

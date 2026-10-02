@@ -44,6 +44,8 @@ vinculado»; tampoco «se procesa para dar la función».
 | Nonces y hashes de comprobantes usados | Un solo uso | Sí, temporal | ≤ 1 h + limpieza ≤ 24 h | Automático |
 | Avisos de RevenueCat (`revenuecat_events`: solo el número del aviso) | No procesar dos veces | No | 30 días | Automático |
 | Contadores por IP | Evitar abusos | Sí, a la IP | 48–72 h | Automático |
+| Mensajes del coach (`coach_messages`: texto, para quién, fechas, cuántas notificaciones salieron) | Mostrar en la app el mensaje que escribe el coach | No (no llevan datos de nadie) | Hasta 30 días después de caducar o borrarse | Automático; el coach los borra en su panel |
+| Identificador de notificaciones del teléfono (`push_tokens`: token de Expo, ID de compras, idioma, si es cliente Coach), **solo si la persona activa «Mensajes del coach como notificación»** | Enviarle los mensajes del coach como notificación | **Sí** | Hasta que lo apague, o 60 días sin abrir la app | En la app: apagar el interruptor (lo borra del servidor); automático |
 | Código de barras escaneado (`GET /v1/products/:code`, sin sesión ni IDs) | Buscar el producto en nuestra lista (USDA y copia de Open Food Facts) | No | No se guarda (solo puede aparecer en la ruta de los registros de Cloudflare) | — |
 | Registros de Cloudflare (IP, ruta, estado) | Operar el servicio | Sí, a la IP | Según el plan de Cloudflare | — |
 
@@ -59,6 +61,7 @@ créditos ni identificadores de Apple o Google.
 | Apple / Google (compras) | La compra, en su tienda | Cobrar | — (lo declara la tienda) | No | — |
 | Apple / Google (inicio de sesión, opcional) | Su propio inicio de sesión; nos envían un comprobante con un ID opaco | Vincular la cuenta | **Sí** | No | Nosotros: ver §2 |
 | Google AdMob (solo plan gratis) | iPhone: IDFA solo si se acepta ATT. **Android: el ID de publicidad**, salvo que la persona lo borre en los ajustes del teléfono (no hay ATT, y en RD no se exige el formulario de Google). Además, datos del dispositivo, interacción con anuncios y diagnóstico | Publicidad y medición | Según la guía de AdMob | iPhone: **sí, solo si se acepta ATT** (sin ATT, anuncios no personalizados). **Android: sí por defecto** donde no se exige el formulario; declararlo así en Google Play («Seguridad de los datos»: ID de dispositivo u otros identificadores, publicidad) | Según Google |
+| Expo (servicio de notificaciones), y Apple/Google para entregarlas | El identificador de notificaciones del teléfono y el texto del mensaje del coach, **solo si la persona activó esas notificaciones** | Entregar la notificación | **Sí** (el identificador es de ese teléfono) | No | Según Expo, Apple y Google |
 | Open Food Facts | El código de barras si nuestro servidor no tiene el producto (o no responde), el texto de «buscar en productos de supermercado», y la IP | Buscar productos | No (sin IDs) | No | Según Open Food Facts |
 | WhatsApp (Marcos Feliz) | El resumen que la persona decide enviar, desde su propia cuenta | Seguimiento de coaching | Sí (es su WhatsApp) | No | Según el chat |
 | Apple / Google (dictado del teclado) | La voz, si la persona usa el micrófono **de su teclado**; la procesa el sistema según sus ajustes | Convertir voz en texto | — (servicio del sistema; la app no recibe audio ni pide permiso de micrófono) | No | Según Apple o Google |
