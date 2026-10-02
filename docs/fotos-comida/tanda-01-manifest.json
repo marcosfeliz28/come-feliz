@@ -1,0 +1,980 @@
+{
+  "tanda": 1,
+  "count": 20,
+  "status": "assets_ready_app_integration_not_performed",
+  "assets": [
+    {
+      "index": 1,
+      "file": "do-salami-frito.png",
+      "food": "Salami dominicano frito",
+      "description": "rodajas de salami dominicano fritas, doradas en los bordes, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1931144,
+      "sha256": "5df0e8d86bfb3ea0ab98470c71c53f7dbb000cda9aa88ee5c3aff7bf72f1701d",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "f29a5176-1e01-4a38-ba26-b2fd70c6faac",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: rodajas de salami dominicano fritas, doradas en los bordes, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-salami-frito",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-salami-frito.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 305500,
+          "sha256": "621d68ec7de46a599cf151c7b46d136a5f31e45238c427cc9cc642f1cbce835e"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-salami-frito.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 39438,
+          "sha256": "31a0757bf8833f21455a306c26e04d3032bfeb162ab2dc29daa857de7bb8a058"
+        }
+      }
+    },
+    {
+      "index": 2,
+      "file": "do-concon.png",
+      "food": "Concón",
+      "description": "concón: trozos de arroz dorado y crujiente del fondo del caldero, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1865745,
+      "sha256": "f98b9e9c96937742ad0a4def7b9a408dfd2a0587d56e24c8d6b941a143845a13",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "90724622-0b80-493a-b3ba-3aab509cba74",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: concón: trozos de arroz dorado y crujiente del fondo del caldero, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-concon",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-concon.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 290382,
+          "sha256": "03b2fe18d4e7cfd0f5ff901a490be3454fe7b92b553e1dd99ff4bf89d2b44db7"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-concon.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 39498,
+          "sha256": "455d0d32d17bbe5bc13a8e69660389af0cceda7f38c0aa3180fc9fe30cac0f64"
+        }
+      }
+    },
+    {
+      "index": 3,
+      "file": "do-moro-guandules.png",
+      "food": "Moro de guandules",
+      "description": "moro de guandules: arroz cocido junto con guandules verdes, color marrón claro, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1820764,
+      "sha256": "3895ec3fcb485090f21e87fd92ceb405e6b4165ecbdb991fbfd0d83d14b1976d",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "31a5081a-3919-4bcc-b6b5-71c13a1dd559",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: moro de guandules: arroz cocido junto con guandules verdes, color marrón claro, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-moro-guandules",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-moro-guandules.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 276338,
+          "sha256": "bd5f61854dcccbc4bedb38deda0c3351bef0667ae35511daa6e943d4ee4b86fc"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-moro-guandules.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 39844,
+          "sha256": "857d389fa5b9c0251523916bdf9d4945c32a5145c819f5a401e5300308c15e2f"
+        }
+      }
+    },
+    {
+      "index": 4,
+      "file": "do-moro-habichuelas-rojas.png",
+      "food": "Moro de habichuelas rojas",
+      "description": "moro de habichuelas rojas: arroz cocido junto con habichuelas rojas, color rojizo, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1861931,
+      "sha256": "aed0d1a3abf7fa7be067426df038c1c935b59c1a2e1709794ee921c40107bdd0",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "93e34396-3302-4db8-868c-7fb8974466fc",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: moro de habichuelas rojas: arroz cocido junto con habichuelas rojas, color rojizo, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-moro-habichuelas-rojas",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-moro-habichuelas-rojas.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 290124,
+          "sha256": "08ca1f1dadfc926cfba6529c0dedab4eede2790e32f19f437abb4a645eeb397e"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-moro-habichuelas-rojas.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 42548,
+          "sha256": "02752cd9a0be96490930f200978829619a5350bc36d44b5a54699ddd7362f275"
+        }
+      }
+    },
+    {
+      "index": 5,
+      "file": "do-moro-habichuelas-negras.png",
+      "food": "Moro de habichuelas negras",
+      "description": "moro de habichuelas negras: arroz oscuro cocido con habichuelas negras, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1871700,
+      "sha256": "c12fbbcd0a0bbe8ff23b88079901ef38da5cfe1f580adf968ff608e90b1f0519",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "74b80170-c021-445d-a7d6-35cdad6f0959",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: moro de habichuelas negras: arroz oscuro cocido con habichuelas negras, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-moro-habichuelas-negras",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-moro-habichuelas-negras.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 286228,
+          "sha256": "2c43eaf8162937aab8d6915eb2b75ada5b6974efe07f98d0e88ab730f493efd8"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-moro-habichuelas-negras.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 41882,
+          "sha256": "6506ae6bc71c5f126a5702fd830a9710358a40cac4fd406055787f3ecccffbd8"
+        }
+      }
+    },
+    {
+      "index": 6,
+      "file": "do-locrio-pollo.png",
+      "food": "Locrio de pollo",
+      "description": "locrio de pollo: arroz rojizo cocido con trozos de pollo, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1863618,
+      "sha256": "9ef64f927d582d8da307d55e47de27d4d9621a1a73dbca71bc074b5103d4deeb",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "3d08a4e8-1b71-44b1-8c06-5541b2d1d336",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: locrio de pollo: arroz rojizo cocido con trozos de pollo, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-locrio-pollo",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-locrio-pollo.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 293352,
+          "sha256": "25822fb0e62c9a799b545fd1518dd8b2a4cbfb14c7eaaf167d906e2389966b8b"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-locrio-pollo.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 42396,
+          "sha256": "08244c8a1bd4ca3b86365c207716e7f06b96929a6ee2c4595dc6fdb1609de3ee"
+        }
+      }
+    },
+    {
+      "index": 7,
+      "file": "do-locrio-salami.png",
+      "food": "Locrio de salami",
+      "description": "locrio de salami: arroz rojizo cocido con trocitos de salami, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1822230,
+      "sha256": "d024055cf242a59aa8666657ae125197758346eeafdc94ad9175f02d85d5ba56",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "169020e0-88ae-4df2-9699-56856a074d7d",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: locrio de salami: arroz rojizo cocido con trocitos de salami, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-locrio-salami",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-locrio-salami.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 279840,
+          "sha256": "12a79617253703daf51b9106eb68eaebede5ea78b3526e255442fe8515f49b34"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-locrio-salami.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 39252,
+          "sha256": "f8a84b370b3d3f9d52c23a79520019cd64c0ad5628ba5a652bcd92ae6bd91761"
+        }
+      }
+    },
+    {
+      "index": 8,
+      "file": "do-arroz-con-pollo.png",
+      "food": "Arroz con pollo",
+      "description": "arroz con pollo amarillo con trozos de pollo, pimiento y guisantes, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1834150,
+      "sha256": "ad1f782202d0e12619fa54dfad50aa7631cd9311bc80a043c2471b9d3ea74225",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "73e2a403-2713-45b8-9203-4b7b607f47c1",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: arroz con pollo amarillo con trozos de pollo, pimiento y guisantes, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-arroz-con-pollo",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-arroz-con-pollo.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 288568,
+          "sha256": "7017da34ca9ec28b9f82a0549a49c342442bafc7644aece092847d6a6bb5d883"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-arroz-con-pollo.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 41672,
+          "sha256": "32e452a0c603295ee63939c34a8e3ba23e2af2792d34f03cffda1c7f75e9029e"
+        }
+      }
+    },
+    {
+      "index": 9,
+      "file": "do-asopao-pollo.png",
+      "food": "Asopao de pollo",
+      "description": "asopao de pollo: arroz caldoso con trozos de pollo, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1915223,
+      "sha256": "eabcb7a7509a6a7787a9f3e88fbec5f4eeeffbc09aaf59241892da95840f529b",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "4c82c00f-c206-4591-8076-76bf75ed3f1c",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: asopao de pollo: arroz caldoso con trozos de pollo, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-asopao-pollo",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-asopao-pollo.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 309534,
+          "sha256": "7e98c69dd40a2300b81debb48d8cd890a65af6fba9472956f13b2c42de2e3dc4"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-asopao-pollo.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 42852,
+          "sha256": "48c22587893ba695f18e50ed3764cac3dde38a99f443b3f7ad5919364ea53c6c"
+        }
+      }
+    },
+    {
+      "index": 10,
+      "file": "do-pollo-frito.png",
+      "food": "Pollo frito",
+      "description": "dos presas de pollo frito dominicano, doradas, sin empanizado grueso, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1843939,
+      "sha256": "3006d93308a26380d65a6aa521d412252bedc0f6046c9604602c8bb08a9efc91",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "7f3068b1-0616-4544-bda4-79958078ebc3",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: dos presas de pollo frito dominicano, doradas, sin empanizado grueso, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-pollo-frito",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-pollo-frito.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 287828,
+          "sha256": "7970ce19e3d1c7164741e50c4c7f5b9002eea45ed99fc54cb49c1ea59b9f0280"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-pollo-frito.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 37394,
+          "sha256": "d4e6a58664b1419808977118260b3acbc753af23b806a7677715549231e3e9cf"
+        }
+      }
+    },
+    {
+      "index": 11,
+      "file": "do-pica-pollo.png",
+      "food": "Pica pollo",
+      "description": "pica pollo: trozos de pollo frito con empanizado crujiente, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1922217,
+      "sha256": "e1d3a3ca43a1d3ea622ea41aeedad04c49ee5a0b0fcbdd72d4adc94fac6deba6",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "0ec592be-72e5-4caf-92a1-108b441d2443",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: pica pollo: trozos de pollo frito con empanizado crujiente, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-pica-pollo",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-pica-pollo.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 307864,
+          "sha256": "63ecba836dc99b550be2c0d2ccbf081cf51fc705ec639addd45eb41d54faa1af"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-pica-pollo.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 42682,
+          "sha256": "aecd1e2725f7dcd72089fea2602b4e9507acef1d87a8bb3a2edd05c4d9ee41e5"
+        }
+      }
+    },
+    {
+      "index": 12,
+      "file": "do-pollo-horno.png",
+      "food": "Pollo al horno",
+      "description": "un muslo y un contramuslo de pollo al horno, piel dorada, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1816311,
+      "sha256": "d84e10f75399a412e97ebe075e85aba671319f21f6c7cc660e025e2d3d492f9c",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "d80cf42b-22c4-4958-a372-270afdbf4c70",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un muslo y un contramuslo de pollo al horno, piel dorada, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-pollo-horno",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-pollo-horno.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 272710,
+          "sha256": "d7bd75a888dfc01689cd24cb9f1f3adc30d60a6bd9fa7aae3a222a536e417511"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-pollo-horno.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 35768,
+          "sha256": "c733af81b388e3b13f2b4f6c6be6547257d7df407aed93d05be8268b5937d8e5"
+        }
+      }
+    },
+    {
+      "index": 13,
+      "file": "do-carne-molida.png",
+      "food": "Carne molida guisada",
+      "description": "carne molida guisada con sofrito y pimiento, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1886676,
+      "sha256": "9ebeee86c2563ed6dd82792acbf7ed463ac6519f1be24c2718148e82a7b2104a",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "c65d876d-5b96-425c-870f-b62cbad5fc9e",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: carne molida guisada con sofrito y pimiento, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-carne-molida",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-carne-molida.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 296580,
+          "sha256": "ca14f7aacb9ed2fec961105913892d7e11071341475ec2b88aac2a8853b1c536"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-carne-molida.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 41768,
+          "sha256": "2b570060c557ca8ed00ab52234dee1d0c6fe7eb2570358df362957c5ef82bfde"
+        }
+      }
+    },
+    {
+      "index": 14,
+      "file": "do-chuleta-frita.png",
+      "food": "Chuleta frita",
+      "description": "una chuleta de cerdo frita con hueso, dorada, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1912408,
+      "sha256": "db392c71af664404eb1c35a7901f0d31a4f91db51ac65919fb93af5f45e346d4",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "7e1b1357-d49e-4945-be60-0f99b5f27ecc",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: una chuleta de cerdo frita con hueso, dorada, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-chuleta-frita",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-chuleta-frita.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 304524,
+          "sha256": "8a2622a7ea3695f1748758a45cc8c350e5cac434ce2432c9e832837c1278148d"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-chuleta-frita.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 39852,
+          "sha256": "7721815f6bf09a752db974b705dcae51e3611adefe320bc03a64272ffba58c52"
+        }
+      }
+    },
+    {
+      "index": 15,
+      "file": "do-chicharron-cerdo.png",
+      "food": "Chicharrón de cerdo",
+      "description": "trozos de chicharrón de cerdo crujiente, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1903664,
+      "sha256": "283f5afe64483ca82cd5a9ded129471bbc3df38c8f68882b8017941eb44ad7c3",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "9b6224b5-bcc9-4146-be85-fce2b10a7456",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: trozos de chicharrón de cerdo crujiente, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-chicharron-cerdo",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-chicharron-cerdo.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 299230,
+          "sha256": "f3c21befede2152c69bc1e1d4adc3b5c8888aa9a4877ece320f87acc02914a59"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-chicharron-cerdo.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 41280,
+          "sha256": "2ff91d88196e6b287abd0dc2693589e12e76830d570719d3d7541cec73d75d45"
+        }
+      }
+    },
+    {
+      "index": 16,
+      "file": "do-chicharron-pollo.png",
+      "food": "Chicharrón de pollo",
+      "description": "trozos de chicharrón de pollo fritos y dorados, con una rodaja de limón verde, en un plato llano",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1897123,
+      "sha256": "6a10553483fa48c413220e19c3f8b1cf346d3035a87020cb1213d14786eda6db",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "5c150057-74ae-4de1-b266-469a50db3f29",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: trozos de chicharrón de pollo fritos y dorados, con una rodaja de limón verde, en un plato llano. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-chicharron-pollo",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-chicharron-pollo.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 294852,
+          "sha256": "abf3b8f9a715d9c87c4d595af87b756c53731c5b4115ca3a25c226c477efdcf7"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-chicharron-pollo.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 40128,
+          "sha256": "e5ad9668bf032dc056908b48e9a36c095ccfa28a9f5dfdb689a39912e0568f92"
+        }
+      }
+    },
+    {
+      "index": 17,
+      "file": "do-pescado-frito.png",
+      "food": "Pescado frito",
+      "description": "un pescado entero frito, crujiente, con una rodaja de limón verde, en un plato llano ovalado",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1987155,
+      "sha256": "47899463a83eabf48499ff9951f20dea5a26b68018ed3b21935b72c98ab991dc",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "9b62df64-8236-426e-9235-ba16a4cd151f",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un pescado entero frito, crujiente, con una rodaja de limón verde, en un plato llano ovalado. Correction: the reference fish tail is clipped at the right edge. Recompose the entire photograph so the WHOLE fried fish, from mouth through the entire tail fin, and the ENTIRE white oval plate fit comfortably within the square frame, with a generous visible wooden table margin on ALL FOUR SIDES. The whole fish should occupy no more than 65 percent of image width. Keep exactly one fried whole fish and one slice of green lime, natural crispy skin, overhead camera, matching cream linen and upper-left soft window light. No extra food or objects. Do not crop any part of the fish or plate.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Foto repetida y revisada: pez entero con cabeza y cola completas.",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": true,
+      "correction_reason": "Reencuadrar para incluir cola completa",
+      "previous_sha256": "53af04ee0750aeb303d75e4bb8a9d3f7ce3c1d3d829148aa8d9ddbc78fc1bf5e",
+      "original_request_params": {
+        "model": "gpt_image_2_5",
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "quality": "max",
+        "resolution": "1k",
+        "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un pescado entero frito, crujiente, con una rodaja de limón verde, en un plato llano ovalado. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+        "medias": [
+          {
+            "role": "image",
+            "value": "94ebbcfa-678b-45d7-971d-e76d59cf61c4"
+          }
+        ]
+      },
+      "key": "do-pescado-frito",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-pescado-frito.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 348564,
+          "sha256": "a7572ec3784be2528e2c423366e8c1628aee55eb46850377c60eb1006dcf0b43"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-pescado-frito.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 36910,
+          "sha256": "acc4d726b7d3978d9f91846f32669e8230c19c4dc510023ebb0ab361ba3a9417"
+        }
+      }
+    },
+    {
+      "index": 18,
+      "file": "do-bacalao-guisado.png",
+      "food": "Bacalao guisado",
+      "description": "bacalao guisado desmenuzado con tomate, cebolla y pimiento, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1855427,
+      "sha256": "2866484b6488ed9d9fa61eadb46546a1f48c0c0225fc892c455ac0f34007f314",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "525ef820-35fa-410e-a556-cfa8620949fd",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: bacalao guisado desmenuzado con tomate, cebolla y pimiento, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-bacalao-guisado",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-bacalao-guisado.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 289794,
+          "sha256": "37106b682072c4af35ecb1b6689258798bc447473c699792d7f34f0b2ec8257a"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-bacalao-guisado.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 40386,
+          "sha256": "7f0e952e2b15b3b61488a07d618a40aeb63c97e757f7043a74765d8611f1a010"
+        }
+      }
+    },
+    {
+      "index": 19,
+      "file": "do-arenque-guisado.png",
+      "food": "Arenque guisado",
+      "description": "arenque ahumado guisado desmenuzado con cebolla y pimiento, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1877668,
+      "sha256": "cc3de8ef21cfdf48189d0c25ec18455a014f22592e9dea4b7433ebf1ab71fff3",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "db968acd-20f6-4d50-81cf-d7cf5ddc7c80",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: arenque ahumado guisado desmenuzado con cebolla y pimiento, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-arenque-guisado",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-arenque-guisado.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 289818,
+          "sha256": "905ab5a809393c2c55fa7ec80a06bac6912c5f3f82cf9ff44bae07d4f8c0346f"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-arenque-guisado.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 41032,
+          "sha256": "577ddfb96a5887c0943d2efb7a47a161c0deb0cea1e6a8666aa6404df2372fda"
+        }
+      }
+    },
+    {
+      "index": 20,
+      "file": "do-camarones-guisados.png",
+      "food": "Camarones guisados",
+      "description": "camarones guisados en salsa criolla roja, en un plato hondo",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "size_bytes": 1857902,
+      "sha256": "00e99afa48036be45a205678828d62a51ae722e6e44f94ea412968e04ab5ef3b",
+      "origin": "Higgsfield",
+      "generated_date": "2026-10-02",
+      "model": "gpt_image_2_5",
+      "job_id": "53011d1b-1528-430f-8a48-a2ccceae17b3",
+      "quality_requested": "max",
+      "resolution_requested": "1k",
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: camarones guisados en salsa criolla roja, en un plato hondo. Composition and details: Vista cenital. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, tabletop, white dish and cream linen styling of the reference; replace its food entirely with the requested subject, and remove any objects not requested.",
+      "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "illustrative": true,
+      "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+      "original_bytes_preserved": true,
+      "repeated_for_visual_correction": false,
+      "correction_reason": null,
+      "previous_sha256": null,
+      "original_request_params": null,
+      "key": "do-camarones-guisados",
+      "variants": {
+        "webp": {
+          "path": "assets/food-photos/webp/do-camarones-guisados.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 291164,
+          "sha256": "8a48a08efe52c14f6c631519d4bb8a735d7e869c4fef9253ae6c33b295cfd167"
+        },
+        "thumbs": {
+          "path": "assets/food-photos/thumbs/do-camarones-guisados.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 39548,
+          "sha256": "0f86e9dc3bc5489a3ab4903f9e58ffa110dcbd87dc3c917ab07a08cf071acc98"
+        }
+      }
+    }
+  ]
+}

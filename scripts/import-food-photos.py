@@ -10,7 +10,9 @@ Each photo must:
   - not repeat another photo of the batch (same SHA-256).
 
 With --apply, the accepted ones are reduced (Lanczos) to WebP of 1024 px (assets/food-photos/webp)
-and 384 px (assets/food-photos/thumbs); their origin goes to docs/fotos-comida/tandas.json, and
+and 384 px (assets/food-photos/thumbs). A batch that already brings both WebP (webp/<id>.webp of 1024
+px and thumbs/<id>.webp of 384 px) is copied byte for byte instead, so it is not compressed twice;
+the check then runs on its 1024 px file. Their origin goes to docs/fotos-comida/tandas.json, and
 src/lib/foodPhotoIds.ts and src/components/foodPhotosByFood.ts are rewritten from the files present.
 Without --apply it only reports. A contact sheet (--sheet) helps review every photo by eye, which
 this script does not replace.
@@ -54,7 +56,8 @@ def local_food_ids(root):
 
 
 def read_batch(path):
-    """(file name, bytes) of every image in a folder or a .zip, ignoring folders inside it."""
+    """(folder, file name, bytes) of every image in a folder or a .zip, at any depth; the folder is
+    the one holding the file ('webp' and 'thumbs' are a batch's own reduced copies)."""
     if zipfile.is_zipfile(path):
         with zipfile.ZipFile(path) as z:
             bad = z.testzip()
@@ -63,12 +66,22 @@ def read_batch(path):
             for info in z.infolist():
                 name = os.path.basename(info.filename)
                 if name.lower().endswith(IMAGE_EXT) and not name.startswith('.'):
-                    yield name, z.read(info)
+                    yield os.path.basename(os.path.dirname(info.filename)), name, z.read(info)
     else:
-        for name in sorted(os.listdir(path)):
-            if name.lower().endswith(IMAGE_EXT) and not name.startswith('.'):
-                with open(os.path.join(path, name), 'rb') as f:
-                    yield name, f.read()
+        for folder, _, names in sorted(os.walk(path)):
+            for name in sorted(names):
+                if name.lower().endswith(IMAGE_EXT) and not name.startswith('.'):
+                    with open(os.path.join(folder, name), 'rb') as f:
+                        yield os.path.basename(folder), name, f.read()
+
+
+def ready_copy(data, side):
+    """The batch's own WebP of exactly side × side px, or None."""
+    try:
+        img = Image.open(io.BytesIO(data))
+        return data if img.format == 'WEBP' and img.size == (side, side) else None
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def edges(img, size):
@@ -120,7 +133,18 @@ def check(name, data, ids, seen):
     return (stem if not problems else None), problems, details
 
 
-def save_variants(root, food_id, data):
+def save_variants(root, food_id, data, ready=None):
+    """Writes the two WebP: the batch's own copies byte for byte when it brings both, else reduced
+    from the photo."""
+    if ready:
+        out = {}
+        for folder, copy in (('webp', ready[0]), ('thumbs', ready[1])):
+            path = os.path.join(root, 'assets', 'food-photos', folder, f'{food_id}.webp')
+            with open(path, 'wb') as f:
+                f.write(copy)
+            out[folder] = {'path': os.path.relpath(path, root), 'bytes': len(copy), 'sha256': hashlib.sha256(copy).hexdigest(),
+                           'copiedFromBatch': True}
+        return out
     img = Image.open(io.BytesIO(data)).convert('RGB')
     side = min(img.size)
     left, top = (img.width - side) // 2, (img.height - side) // 2
@@ -192,19 +216,40 @@ def main():
     root = os.path.abspath(args.root)
     ids = local_food_ids(root)
 
+    # One photo per food: its original if the batch has one, else its 1024 px WebP; plus the batch's
+    # own reduced copies when it brings them.
+    photos, large, small = {}, {}, {}
+    for folder, name, data in read_batch(args.batch):
+        stem = os.path.splitext(name)[0]
+        if folder == 'thumbs':
+            small[stem] = data
+        elif folder == 'webp':
+            large[stem] = data
+            photos.setdefault(stem, (name, data))
+        else:
+            photos[stem] = (name, data)
+
     seen, rows, data_by_name, accepted = {}, [], {}, []
-    for name, data in read_batch(args.batch):
+    for stem in sorted(photos):
+        name, data = photos[stem]
         data_by_name[name] = data
         food_id, problems, details = check(name, data, ids, seen)
+        ready = None
+        if stem in large or stem in small:
+            big, little = ready_copy(large.get(stem, b''), LARGE), ready_copy(small.get(stem, b''), SMALL)
+            if big and little:
+                ready = (big, little)
+            elif food_id:
+                problems.append('sus copias reducidas no son WebP de 1024 y 384 px; se harán aquí desde la foto')
         rows.append((name, food_id is not None, problems, details))
         if food_id:
-            accepted.append((food_id, name, data, details))
+            accepted.append((food_id, name, data, details, ready))
 
     for name, ok, problems, details in rows:
         size = f"{details.get('width', '?')}×{details.get('height', '?')}"
-        note = '' if ok else '  -> ' + '; '.join(problems)
+        note = ('  -> ' if not ok else '  (') + '; '.join(problems) + ('' if not ok else ')') if problems else ''
         if ok and details.get('review'):
-            note = '  (' + details['review'] + ')'
+            note += '  (' + details['review'] + ')'
         print(f"{'OK       ' if ok else 'RECHAZADA'} {name:40} {size:>11}  detalle {details.get('sharpness', '-')}"
               f" / fino {details.get('fineRatio', '-')}{note}")
     print(f'\n{len(accepted)} aceptadas, {len(rows) - len(accepted)} rechazadas, de {len(rows)}.')
@@ -218,8 +263,8 @@ def main():
     log_path = os.path.join(root, 'docs', 'fotos-comida', 'tandas.json')
     log = json.load(open(log_path, encoding='utf8')) if os.path.exists(log_path) else {'photos': []}
     today = datetime.date.today().isoformat()
-    for food_id, name, data, details in accepted:
-        variants = save_variants(root, food_id, data)
+    for food_id, name, data, details, ready in accepted:
+        variants = save_variants(root, food_id, data, ready)
         log['photos'] = [p for p in log['photos'] if p['food'] != food_id]
         log['photos'].append({
             'food': food_id, 'file': name, 'origin': args.origin, 'batch': args.batch_name, 'received': today,

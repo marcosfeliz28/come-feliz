@@ -2,4 +2,85 @@
 import type { FoodPhotoFiles } from './foodPhotos';
 
 /** Each built-in food's own photo (same ids as src/lib/foodPhotoIds.ts): 384 px and 1024 px WebP. */
-export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {};
+export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
+  'do-arenque-guisado': {
+    small: require('../../assets/food-photos/thumbs/do-arenque-guisado.webp'),
+    large: require('../../assets/food-photos/webp/do-arenque-guisado.webp'),
+  },
+  'do-arroz-con-pollo': {
+    small: require('../../assets/food-photos/thumbs/do-arroz-con-pollo.webp'),
+    large: require('../../assets/food-photos/webp/do-arroz-con-pollo.webp'),
+  },
+  'do-asopao-pollo': {
+    small: require('../../assets/food-photos/thumbs/do-asopao-pollo.webp'),
+    large: require('../../assets/food-photos/webp/do-asopao-pollo.webp'),
+  },
+  'do-bacalao-guisado': {
+    small: require('../../assets/food-photos/thumbs/do-bacalao-guisado.webp'),
+    large: require('../../assets/food-photos/webp/do-bacalao-guisado.webp'),
+  },
+  'do-camarones-guisados': {
+    small: require('../../assets/food-photos/thumbs/do-camarones-guisados.webp'),
+    large: require('../../assets/food-photos/webp/do-camarones-guisados.webp'),
+  },
+  'do-carne-molida': {
+    small: require('../../assets/food-photos/thumbs/do-carne-molida.webp'),
+    large: require('../../assets/food-photos/webp/do-carne-molida.webp'),
+  },
+  'do-chicharron-cerdo': {
+    small: require('../../assets/food-photos/thumbs/do-chicharron-cerdo.webp'),
+    large: require('../../assets/food-photos/webp/do-chicharron-cerdo.webp'),
+  },
+  'do-chicharron-pollo': {
+    small: require('../../assets/food-photos/thumbs/do-chicharron-pollo.webp'),
+    large: require('../../assets/food-photos/webp/do-chicharron-pollo.webp'),
+  },
+  'do-chuleta-frita': {
+    small: require('../../assets/food-photos/thumbs/do-chuleta-frita.webp'),
+    large: require('../../assets/food-photos/webp/do-chuleta-frita.webp'),
+  },
+  'do-concon': {
+    small: require('../../assets/food-photos/thumbs/do-concon.webp'),
+    large: require('../../assets/food-photos/webp/do-concon.webp'),
+  },
+  'do-locrio-pollo': {
+    small: require('../../assets/food-photos/thumbs/do-locrio-pollo.webp'),
+    large: require('../../assets/food-photos/webp/do-locrio-pollo.webp'),
+  },
+  'do-locrio-salami': {
+    small: require('../../assets/food-photos/thumbs/do-locrio-salami.webp'),
+    large: require('../../assets/food-photos/webp/do-locrio-salami.webp'),
+  },
+  'do-moro-guandules': {
+    small: require('../../assets/food-photos/thumbs/do-moro-guandules.webp'),
+    large: require('../../assets/food-photos/webp/do-moro-guandules.webp'),
+  },
+  'do-moro-habichuelas-negras': {
+    small: require('../../assets/food-photos/thumbs/do-moro-habichuelas-negras.webp'),
+    large: require('../../assets/food-photos/webp/do-moro-habichuelas-negras.webp'),
+  },
+  'do-moro-habichuelas-rojas': {
+    small: require('../../assets/food-photos/thumbs/do-moro-habichuelas-rojas.webp'),
+    large: require('../../assets/food-photos/webp/do-moro-habichuelas-rojas.webp'),
+  },
+  'do-pescado-frito': {
+    small: require('../../assets/food-photos/thumbs/do-pescado-frito.webp'),
+    large: require('../../assets/food-photos/webp/do-pescado-frito.webp'),
+  },
+  'do-pica-pollo': {
+    small: require('../../assets/food-photos/thumbs/do-pica-pollo.webp'),
+    large: require('../../assets/food-photos/webp/do-pica-pollo.webp'),
+  },
+  'do-pollo-frito': {
+    small: require('../../assets/food-photos/thumbs/do-pollo-frito.webp'),
+    large: require('../../assets/food-photos/webp/do-pollo-frito.webp'),
+  },
+  'do-pollo-horno': {
+    small: require('../../assets/food-photos/thumbs/do-pollo-horno.webp'),
+    large: require('../../assets/food-photos/webp/do-pollo-horno.webp'),
+  },
+  'do-salami-frito': {
+    small: require('../../assets/food-photos/thumbs/do-salami-frito.webp'),
+    large: require('../../assets/food-photos/webp/do-salami-frito.webp'),
+  },
+};

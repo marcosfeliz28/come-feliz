@@ -1,0 +1,584 @@
+{
+ "photos": [
+  {
+   "food": "do-arenque-guisado",
+   "file": "do-arenque-guisado.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "905ab5a809393c2c55fa7ec80a06bac6912c5f3f82cf9ff44bae07d4f8c0346f",
+    "detail": 39.9,
+    "fineRatio": 0.927
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-arenque-guisado.webp",
+     "bytes": 289818,
+     "sha256": "905ab5a809393c2c55fa7ec80a06bac6912c5f3f82cf9ff44bae07d4f8c0346f",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-arenque-guisado.webp",
+     "bytes": 41032,
+     "sha256": "577ddfb96a5887c0943d2efb7a47a161c0deb0cea1e6a8666aa6404df2372fda",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-arroz-con-pollo",
+   "file": "do-arroz-con-pollo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "7017da34ca9ec28b9f82a0549a49c342442bafc7644aece092847d6a6bb5d883",
+    "detail": 36.4,
+    "fineRatio": 0.895
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-arroz-con-pollo.webp",
+     "bytes": 288568,
+     "sha256": "7017da34ca9ec28b9f82a0549a49c342442bafc7644aece092847d6a6bb5d883",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-arroz-con-pollo.webp",
+     "bytes": 41672,
+     "sha256": "32e452a0c603295ee63939c34a8e3ba23e2af2792d34f03cffda1c7f75e9029e",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-asopao-pollo",
+   "file": "do-asopao-pollo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "7e98c69dd40a2300b81debb48d8cd890a65af6fba9472956f13b2c42de2e3dc4",
+    "detail": 37.7,
+    "fineRatio": 0.933
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-asopao-pollo.webp",
+     "bytes": 309534,
+     "sha256": "7e98c69dd40a2300b81debb48d8cd890a65af6fba9472956f13b2c42de2e3dc4",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-asopao-pollo.webp",
+     "bytes": 42852,
+     "sha256": "48c22587893ba695f18e50ed3764cac3dde38a99f443b3f7ad5919364ea53c6c",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-bacalao-guisado",
+   "file": "do-bacalao-guisado.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "37106b682072c4af35ecb1b6689258798bc447473c699792d7f34f0b2ec8257a",
+    "detail": 38.2,
+    "fineRatio": 0.942
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-bacalao-guisado.webp",
+     "bytes": 289794,
+     "sha256": "37106b682072c4af35ecb1b6689258798bc447473c699792d7f34f0b2ec8257a",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-bacalao-guisado.webp",
+     "bytes": 40386,
+     "sha256": "7f0e952e2b15b3b61488a07d618a40aeb63c97e757f7043a74765d8611f1a010",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-camarones-guisados",
+   "file": "do-camarones-guisados.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "8a48a08efe52c14f6c631519d4bb8a735d7e869c4fef9253ae6c33b295cfd167",
+    "detail": 37.5,
+    "fineRatio": 0.964
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-camarones-guisados.webp",
+     "bytes": 291164,
+     "sha256": "8a48a08efe52c14f6c631519d4bb8a735d7e869c4fef9253ae6c33b295cfd167",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-camarones-guisados.webp",
+     "bytes": 39548,
+     "sha256": "0f86e9dc3bc5489a3ab4903f9e58ffa110dcbd87dc3c917ab07a08cf071acc98",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-carne-molida",
+   "file": "do-carne-molida.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "ca14f7aacb9ed2fec961105913892d7e11071341475ec2b88aac2a8853b1c536",
+    "detail": 40.4,
+    "fineRatio": 0.898
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-carne-molida.webp",
+     "bytes": 296580,
+     "sha256": "ca14f7aacb9ed2fec961105913892d7e11071341475ec2b88aac2a8853b1c536",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-carne-molida.webp",
+     "bytes": 41768,
+     "sha256": "2b570060c557ca8ed00ab52234dee1d0c6fe7eb2570358df362957c5ef82bfde",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-chicharron-cerdo",
+   "file": "do-chicharron-cerdo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "f3c21befede2152c69bc1e1d4adc3b5c8888aa9a4877ece320f87acc02914a59",
+    "detail": 40.7,
+    "fineRatio": 0.943
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-chicharron-cerdo.webp",
+     "bytes": 299230,
+     "sha256": "f3c21befede2152c69bc1e1d4adc3b5c8888aa9a4877ece320f87acc02914a59",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-chicharron-cerdo.webp",
+     "bytes": 41280,
+     "sha256": "2ff91d88196e6b287abd0dc2693589e12e76830d570719d3d7541cec73d75d45",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-chicharron-pollo",
+   "file": "do-chicharron-pollo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "abf3b8f9a715d9c87c4d595af87b756c53731c5b4115ca3a25c226c477efdcf7",
+    "detail": 41.6,
+    "fineRatio": 0.962
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-chicharron-pollo.webp",
+     "bytes": 294852,
+     "sha256": "abf3b8f9a715d9c87c4d595af87b756c53731c5b4115ca3a25c226c477efdcf7",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-chicharron-pollo.webp",
+     "bytes": 40128,
+     "sha256": "e5ad9668bf032dc056908b48e9a36c095ccfa28a9f5dfdb689a39912e0568f92",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-chuleta-frita",
+   "file": "do-chuleta-frita.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "8a2622a7ea3695f1748758a45cc8c350e5cac434ce2432c9e832837c1278148d",
+    "detail": 43.8,
+    "fineRatio": 0.982
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-chuleta-frita.webp",
+     "bytes": 304524,
+     "sha256": "8a2622a7ea3695f1748758a45cc8c350e5cac434ce2432c9e832837c1278148d",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-chuleta-frita.webp",
+     "bytes": 39852,
+     "sha256": "7721815f6bf09a752db974b705dcae51e3611adefe320bc03a64272ffba58c52",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-concon",
+   "file": "do-concon.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "03b2fe18d4e7cfd0f5ff901a490be3454fe7b92b553e1dd99ff4bf89d2b44db7",
+    "detail": 40.7,
+    "fineRatio": 0.977
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-concon.webp",
+     "bytes": 290382,
+     "sha256": "03b2fe18d4e7cfd0f5ff901a490be3454fe7b92b553e1dd99ff4bf89d2b44db7",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-concon.webp",
+     "bytes": 39498,
+     "sha256": "455d0d32d17bbe5bc13a8e69660389af0cceda7f38c0aa3180fc9fe30cac0f64",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-locrio-pollo",
+   "file": "do-locrio-pollo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "25822fb0e62c9a799b545fd1518dd8b2a4cbfb14c7eaaf167d906e2389966b8b",
+    "detail": 36.9,
+    "fineRatio": 0.884
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-locrio-pollo.webp",
+     "bytes": 293352,
+     "sha256": "25822fb0e62c9a799b545fd1518dd8b2a4cbfb14c7eaaf167d906e2389966b8b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-locrio-pollo.webp",
+     "bytes": 42396,
+     "sha256": "08244c8a1bd4ca3b86365c207716e7f06b96929a6ee2c4595dc6fdb1609de3ee",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-locrio-salami",
+   "file": "do-locrio-salami.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "12a79617253703daf51b9106eb68eaebede5ea78b3526e255442fe8515f49b34",
+    "detail": 36.6,
+    "fineRatio": 0.911
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-locrio-salami.webp",
+     "bytes": 279840,
+     "sha256": "12a79617253703daf51b9106eb68eaebede5ea78b3526e255442fe8515f49b34",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-locrio-salami.webp",
+     "bytes": 39252,
+     "sha256": "f8a84b370b3d3f9d52c23a79520019cd64c0ad5628ba5a652bcd92ae6bd91761",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-moro-guandules",
+   "file": "do-moro-guandules.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "bd5f61854dcccbc4bedb38deda0c3351bef0667ae35511daa6e943d4ee4b86fc",
+    "detail": 37.8,
+    "fineRatio": 0.904
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-moro-guandules.webp",
+     "bytes": 276338,
+     "sha256": "bd5f61854dcccbc4bedb38deda0c3351bef0667ae35511daa6e943d4ee4b86fc",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-moro-guandules.webp",
+     "bytes": 39844,
+     "sha256": "857d389fa5b9c0251523916bdf9d4945c32a5145c819f5a401e5300308c15e2f",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-moro-habichuelas-negras",
+   "file": "do-moro-habichuelas-negras.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2c43eaf8162937aab8d6915eb2b75ada5b6974efe07f98d0e88ab730f493efd8",
+    "detail": 40.3,
+    "fineRatio": 0.872
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-moro-habichuelas-negras.webp",
+     "bytes": 286228,
+     "sha256": "2c43eaf8162937aab8d6915eb2b75ada5b6974efe07f98d0e88ab730f493efd8",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-moro-habichuelas-negras.webp",
+     "bytes": 41882,
+     "sha256": "6506ae6bc71c5f126a5702fd830a9710358a40cac4fd406055787f3ecccffbd8",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-moro-habichuelas-rojas",
+   "file": "do-moro-habichuelas-rojas.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "08ca1f1dadfc926cfba6529c0dedab4eede2790e32f19f437abb4a645eeb397e",
+    "detail": 38.0,
+    "fineRatio": 0.862
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-moro-habichuelas-rojas.webp",
+     "bytes": 290124,
+     "sha256": "08ca1f1dadfc926cfba6529c0dedab4eede2790e32f19f437abb4a645eeb397e",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-moro-habichuelas-rojas.webp",
+     "bytes": 42548,
+     "sha256": "02752cd9a0be96490930f200978829619a5350bc36d44b5a54699ddd7362f275",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-pescado-frito",
+   "file": "do-pescado-frito.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "a7572ec3784be2528e2c423366e8c1628aee55eb46850377c60eb1006dcf0b43",
+    "detail": 44.5,
+    "fineRatio": 1.074
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-pescado-frito.webp",
+     "bytes": 348564,
+     "sha256": "a7572ec3784be2528e2c423366e8c1628aee55eb46850377c60eb1006dcf0b43",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-pescado-frito.webp",
+     "bytes": 36910,
+     "sha256": "acc4d726b7d3978d9f91846f32669e8230c19c4dc510023ebb0ab361ba3a9417",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-pica-pollo",
+   "file": "do-pica-pollo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "63ecba836dc99b550be2c0d2ccbf081cf51fc705ec639addd45eb41d54faa1af",
+    "detail": 41.6,
+    "fineRatio": 0.946
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-pica-pollo.webp",
+     "bytes": 307864,
+     "sha256": "63ecba836dc99b550be2c0d2ccbf081cf51fc705ec639addd45eb41d54faa1af",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-pica-pollo.webp",
+     "bytes": 42682,
+     "sha256": "aecd1e2725f7dcd72089fea2602b4e9507acef1d87a8bb3a2edd05c4d9ee41e5",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-pollo-frito",
+   "file": "do-pollo-frito.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "7970ce19e3d1c7164741e50c4c7f5b9002eea45ed99fc54cb49c1ea59b9f0280",
+    "detail": 40.3,
+    "fineRatio": 0.991
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-pollo-frito.webp",
+     "bytes": 287828,
+     "sha256": "7970ce19e3d1c7164741e50c4c7f5b9002eea45ed99fc54cb49c1ea59b9f0280",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-pollo-frito.webp",
+     "bytes": 37394,
+     "sha256": "d4e6a58664b1419808977118260b3acbc753af23b806a7677715549231e3e9cf",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-pollo-horno",
+   "file": "do-pollo-horno.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "d7bd75a888dfc01689cd24cb9f1f3adc30d60a6bd9fa7aae3a222a536e417511",
+    "detail": 39.7,
+    "fineRatio": 0.955
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-pollo-horno.webp",
+     "bytes": 272710,
+     "sha256": "d7bd75a888dfc01689cd24cb9f1f3adc30d60a6bd9fa7aae3a222a536e417511",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-pollo-horno.webp",
+     "bytes": 35768,
+     "sha256": "c733af81b388e3b13f2b4f6c6be6547257d7df407aed93d05be8268b5937d8e5",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-salami-frito",
+   "file": "do-salami-frito.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 1",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "621d68ec7de46a599cf151c7b46d136a5f31e45238c427cc9cc642f1cbce835e",
+    "detail": 44.8,
+    "fineRatio": 0.985
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-salami-frito.webp",
+     "bytes": 305500,
+     "sha256": "621d68ec7de46a599cf151c7b46d136a5f31e45238c427cc9cc642f1cbce835e",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-salami-frito.webp",
+     "bytes": 39438,
+     "sha256": "31a0757bf8833f21455a306c26e04d3032bfeb162ab2dc29daa857de7bb8a058",
+     "copiedFromBatch": true
+    }
+   }
+  }
+ ]
+}

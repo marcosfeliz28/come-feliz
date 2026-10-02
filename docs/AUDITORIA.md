@@ -1113,3 +1113,92 @@ Fecha de integración y resultados: completar con evidencia del repositorio.
 | Chips: en la web anuncian si están elegidos (`aria-pressed`) | `src/components/ui.tsx` | Árbol de accesibilidad de Chromium en Recordatorios: «lunes: pulsado»… |
 | Importador de las 153 fotos con control de calidad: nombre del alimento, cuadrada, mínimo 1024 px, nitidez y sin ampliar, sin repetidas; WebP de 1024 y 384 px; registro de origen; cada alimento usa su propia foto antes que la de su grupo | `scripts/import-food-photos.py`, `src/lib/foodPhotoIds.ts`, `src/components/foodPhotosByFood.ts`, `src/lib/foodPhotoMatch.ts`, `src/components/FoodArt.tsx` | Tanda de prueba con 9 archivos: rechazó los 7 malos (baja resolución, desenfocada, ampliada desde 512 px, no cuadrada, nombre desconocido, foto por tipo, repetida) y aceptó 2; aplicada a la app, la lista cargó la miniatura propia y la ficha la grande. Se deshizo después: no hay fotos propias todavía. Pruebas nuevas en `foodPhotoMatch.test.ts` |
 
+## Fotos propias, Tanda 1 (2 de octubre de 2026)
+
+**Qué llegó.** `Come_Feliz_Tanda_01_Para_Claude.zip` (6,7 MB, completo): 20 fotos en WebP de 1024 y
+384 px, `manifest.json`, `PROCEDENCIA.json`, `integration/` e instrucciones. Los PNG originales vienen
+aparte y no se recibieron con esta tanda. El ZIP traía también 3 archivos vacíos terminados en
+`.pending`; no son imágenes y no se usaron. Origen según el manifiesto: Higgsfield, modelo GPT Image 2.5,
+calidad máxima, ajuste 1K (originales de 1024 × 1024), generadas una por una el 2 de octubre de 2026.
+Son imágenes sintéticas ilustrativas. Copia del manifiesto: `docs/fotos-comida/tanda-01-manifest.json`.
+
+**Comprobado.**
+
+- Las 40 WebP coinciden con el manifiesto (SHA-256 y medidas).
+- Las 20 claves son alimentos de `src/data/foods-latam.ts` y son exactamente las 20 de la Tanda 1 del
+  pedido.
+- Control de calidad de `scripts/import-food-photos.py`: las 20 pasan, con detalle 36,4 a 44,8 y
+  detalle fino 0,86 a 1,07 (mínimos 15 y 0,62).
+- Revisión a ojo: cada foto muestra su alimento (moros, locrios, concón, pollos, chicharrones, pescado
+  frito, bacalao, arenque y camarones), con el estilo de las 21 anteriores.
+
+**Integrado.** Las WebP se copiaron byte a byte, sin volver a comprimirlas, a
+`assets/food-photos/webp/` y `thumbs/`. Se regeneraron `src/lib/foodPhotoIds.ts` y
+`src/components/foodPhotosByFood.ts`, y el origen quedó en `docs/fotos-comida/tandas.json`. Cada uno de
+estos 20 alimentos muestra ahora su propia foto en Hoy, búsqueda, ficha, Tu plato e ideas. Se ve con el
+aviso «Imagen ilustrativa. La porción y los valores nutricionales corresponden a tu registro.»; los
+nutrientes siguen saliendo solo del registro.
+
+| Clave | Alimento | Original | SHA-256 original (16) | 1024 px (16) | 384 px (16) |
+|---|---|---|---|---|---|
+| `do-salami-frito` | Salami dominicano frito | 1024 × 1024 | 5df0e8d86bfb3ea0 | 621d68ec7de46a59 | 31a0757bf8833f21 |
+| `do-concon` | Concón | 1024 × 1024 | f98b9e9c96937742 | 03b2fe18d4e7cfd0 | 455d0d32d17bbe5b |
+| `do-moro-guandules` | Moro de guandules | 1024 × 1024 | 3895ec3fcb485090 | bd5f61854dcccbc4 | 857d389fa5b9c025 |
+| `do-moro-habichuelas-rojas` | Moro de habichuelas rojas | 1024 × 1024 | aed0d1a3abf7fa7b | 08ca1f1dadfc926c | 02752cd9a0be9649 |
+| `do-moro-habichuelas-negras` | Moro de habichuelas negras | 1024 × 1024 | c12fbbcd0a0bbe8f | 2c43eaf8162937aa | 6506ae6bc71c5f12 |
+| `do-locrio-pollo` | Locrio de pollo | 1024 × 1024 | 9ef64f927d582d8d | 25822fb0e62c9a79 | 08244c8a1bd4ca3b |
+| `do-locrio-salami` | Locrio de salami | 1024 × 1024 | d024055cf242a59a | 12a79617253703da | f8a84b370b3d3f9d |
+| `do-arroz-con-pollo` | Arroz con pollo | 1024 × 1024 | ad1f782202d0e126 | 7017da34ca9ec28b | 32e452a0c603295e |
+| `do-asopao-pollo` | Asopao de pollo | 1024 × 1024 | eabcb7a7509a6a77 | 7e98c69dd40a2300 | 48c22587893ba695 |
+| `do-pollo-frito` | Pollo frito | 1024 × 1024 | 3006d93308a26380 | 7970ce19e3d1c716 | d4e6a58664b14198 |
+| `do-pica-pollo` | Pica pollo | 1024 × 1024 | e1d3a3ca43a1d3ea | 63ecba836dc99b55 | aecd1e2725f7dcd7 |
+| `do-pollo-horno` | Pollo al horno | 1024 × 1024 | d84e10f75399a412 | d7bd75a888dfc016 | c733af81b388e3b1 |
+| `do-carne-molida` | Carne molida guisada | 1024 × 1024 | 9ebeee86c2563ed6 | ca14f7aacb9ed2fe | 2b570060c557ca8e |
+| `do-chuleta-frita` | Chuleta frita | 1024 × 1024 | db392c71af664404 | 8a2622a7ea3695f1 | 7721815f6bf09a75 |
+| `do-chicharron-cerdo` | Chicharrón de cerdo | 1024 × 1024 | 283f5afe64483ca8 | f3c21befede2152c | 2ff91d88196e6b28 |
+| `do-chicharron-pollo` | Chicharrón de pollo | 1024 × 1024 | 6a10553483fa48c4 | abf3b8f9a715d9c8 | e5ad9668bf032dc0 |
+| `do-pescado-frito` | Pescado frito | 1024 × 1024 | 47899463a83eabf4 | a7572ec3784be252 | acc4d726b7d3978d |
+| `do-bacalao-guisado` | Bacalao guisado | 1024 × 1024 | 2866484b6488ed9d | 37106b682072c4af | 7f0e952e2b15b3b6 |
+| `do-arenque-guisado` | Arenque guisado | 1024 × 1024 | cc3de8ef21cfdf48 | 905ab5a809393c2c | 577ddfb96a5887c0 |
+| `do-camarones-guisados` | Camarones guisados | 1024 × 1024 | 00e99afa48036be4 | 8a48a08efe52c14f | 0f86e9dc3bc5489a |
+
+**Pruebas:**
+
+- `npx tsc --noEmit`, `npx eslint . --max-warnings=0` y `npx jest` (37 archivos, 359 pruebas): sin errores.
+- `npx expo export --platform web`: el paquete lleva 82 WebP.
+- Capturas de la versión web: búsqueda («pollo», «moro»), fichas del moro de guandules y de los
+  camarones guisados, Hoy (la idea «Camarones guisados» con su foto; el almuerzo sigue con la bandera) e
+  ideas. Sin errores en la página.
+- No probado en teléfonos.
+
+**Anexo recibido con la Tanda 1** (`integration/ANEXO_AUDITORIA.txt`, copiado tal cual):
+
+```text
+TANDA 1 — 20 FOTOS ESPECÍFICAS
+Origen: Higgsfield GPT Image 2.5; 2026-10-02; calidad máxima, ajuste 1K.
+Recursos revisados; integración no realizada en esta entrega.
+do-salami-frito.png — Salami dominicano frito — 5df0e8d86bfb3ea0ab98470c71c53f7dbb000cda9aa88ee5c3aff7bf72f1701d
+do-concon.png — Concón — f98b9e9c96937742ad0a4def7b9a408dfd2a0587d56e24c8d6b941a143845a13
+do-moro-guandules.png — Moro de guandules — 3895ec3fcb485090f21e87fd92ceb405e6b4165ecbdb991fbfd0d83d14b1976d
+do-moro-habichuelas-rojas.png — Moro de habichuelas rojas — aed0d1a3abf7fa7be067426df038c1c935b59c1a2e1709794ee921c40107bdd0
+do-moro-habichuelas-negras.png — Moro de habichuelas negras — c12fbbcd0a0bbe8ff23b88079901ef38da5cfe1f580adf968ff608e90b1f0519
+do-locrio-pollo.png — Locrio de pollo — 9ef64f927d582d8da307d55e47de27d4d9621a1a73dbca71bc074b5103d4deeb
+do-locrio-salami.png — Locrio de salami — d024055cf242a59aa8666657ae125197758346eeafdc94ad9175f02d85d5ba56
+do-arroz-con-pollo.png — Arroz con pollo — ad1f782202d0e12619fa54dfad50aa7631cd9311bc80a043c2471b9d3ea74225
+do-asopao-pollo.png — Asopao de pollo — eabcb7a7509a6a7787a9f3e88fbec5f4eeeffbc09aaf59241892da95840f529b
+do-pollo-frito.png — Pollo frito — 3006d93308a26380d65a6aa521d412252bedc0f6046c9604602c8bb08a9efc91
+do-pica-pollo.png — Pica pollo — e1d3a3ca43a1d3ea622ea41aeedad04c49ee5a0b0fcbdd72d4adc94fac6deba6
+do-pollo-horno.png — Pollo al horno — d84e10f75399a412e97ebe075e85aba671319f21f6c7cc660e025e2d3d492f9c
+do-carne-molida.png — Carne molida guisada — 9ebeee86c2563ed6dd82792acbf7ed463ac6519f1be24c2718148e82a7b2104a
+do-chuleta-frita.png — Chuleta frita — db392c71af664404eb1c35a7901f0d31a4f91db51ac65919fb93af5f45e346d4
+do-chicharron-cerdo.png — Chicharrón de cerdo — 283f5afe64483ca82cd5a9ded129471bbc3df38c8f68882b8017941eb44ad7c3
+do-chicharron-pollo.png — Chicharrón de pollo — 6a10553483fa48c413220e19c3f8b1cf346d3035a87020cb1213d14786eda6db
+do-pescado-frito.png — Pescado frito — 47899463a83eabf48499ff9951f20dea5a26b68018ed3b21935b72c98ab991dc
+do-bacalao-guisado.png — Bacalao guisado — 2866484b6488ed9d9fa61eadb46546a1f48c0c0225fc892c455ac0f34007f314
+do-arenque-guisado.png — Arenque guisado — cc3de8ef21cfdf48189d0c25ec18455a014f22592e9dea4b7433ebf1ab71fff3
+do-camarones-guisados.png — Camarones guisados — 00e99afa48036be45a205678828d62a51ae722e6e44f94ea412968e04ab5ef3b
+Fecha de integración y resultados: completar con evidencia real.
+```
+
+Fecha de integración: 2 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`. Resultados:
+los de este apartado.
