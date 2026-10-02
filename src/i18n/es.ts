@@ -710,7 +710,10 @@ export const es = {
   micros: {
     dayTitle: 'Fibra, azúcares y sodio de hoy',
     mealTitle: 'Fibra, azúcares y sodio',
-    coverage: 'En {{n}} de {{total}} alimentos',
+    coverageAll_one: 'El alimento tiene este dato',
+    coverageAll_other: 'Los {{count}} alimentos tienen este dato',
+    coveragePartial_one: 'Solo {{count}} de {{total}} alimentos tiene este dato',
+    coveragePartial_other: 'Solo {{count}} de {{total}} alimentos tienen este dato',
     noData: 'Sin dato',
     note: 'Solo cuentan los alimentos que tienen ese dato en la base de alimentos. Lo anotado antes de esta versión, las fotos con IA y tus alimentos propios no lo tienen.',
   },

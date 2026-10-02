@@ -98,7 +98,7 @@ export default function PendingPhotosScreen() {
         <Small>{t('pending.privacy')}</Small>
       </View>
 
-      <SectionTitle>{t('pending.waiting', { count: photos?.length ?? 0 })}</SectionTitle>
+      {photos && photos.length > 0 && <SectionTitle>{t('pending.waiting', { count: photos.length })}</SectionTitle>}
       {photos && photos.length === 0 && <EmptyState icon="images-outline" text={t('pending.empty')} />}
       {photos?.map((photo) => (
         <View

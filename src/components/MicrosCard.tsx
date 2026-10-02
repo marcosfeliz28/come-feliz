@@ -42,17 +42,23 @@ export function MicrosCard({ entries, title }: { entries: readonly LogEntry[]; t
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
         {items.map((i) => {
           const amount = i.value.withData > 0 ? `${formatNumber(i.value.amount, locale, i.decimals)} ${i.unit}` : t('micros.noData');
-          const coverage = t('micros.coverage', { n: i.value.withData, total: m.total });
+          // Say plainly when the amount only adds up some of the foods (e.g. sodium of 3 of 7).
+          const coverage =
+            i.value.withData === 0
+              ? ''
+              : i.value.withData === m.total
+                ? t('micros.coverageAll', { count: m.total })
+                : t('micros.coveragePartial', { count: i.value.withData, total: m.total });
           return (
             <View
               key={i.key}
               accessible
-              accessibilityLabel={`${i.label}: ${amount}. ${coverage}`}
+              accessibilityLabel={coverage ? `${i.label}: ${amount}. ${coverage}` : `${i.label}: ${amount}`}
               style={{ flexGrow: 1, flexBasis: Math.round(90 * scale), gap: 2 }}
             >
               <Text style={{ color: c.textMuted, fontSize: font.small }}>{i.label}</Text>
               <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800', fontVariant: ['tabular-nums'] }}>{amount}</Text>
-              <Text style={{ color: c.textMuted, fontSize: font.small - 1 }}>{coverage}</Text>
+              {coverage ? <Text style={{ color: c.textMuted, fontSize: font.small - 1 }}>{coverage}</Text> : null}
             </View>
           );
         })}

@@ -712,7 +712,10 @@ export const en: Translation = {
   micros: {
     dayTitle: 'Today’s fiber, sugars and sodium',
     mealTitle: 'Fiber, sugars and sodium',
-    coverage: 'In {{n}} of {{total}} foods',
+    coverageAll_one: 'The food has this value',
+    coverageAll_other: 'All {{count}} foods have this value',
+    coveragePartial_one: 'Only {{count}} of {{total}} foods has this value',
+    coveragePartial_other: 'Only {{count}} of {{total}} foods have this value',
     noData: 'No data',
     note: 'Only foods that have the value in the food list count. Entries from before this version, AI photos and your own foods don’t have it.',
   },
