@@ -37,6 +37,8 @@ export default function SettingsScreen() {
   const textSize = useApp((s) => s.textSize);
   const setTextSize = useApp((s) => s.setTextSize);
   const setCelebrations = useApp((s) => s.setCelebrations);
+  const showFoodLight = useApp((s) => s.showFoodLight);
+  const setShowFoodLight = useApp((s) => s.setShowFoodLight);
   const [showAdPrivacy, setShowAdPrivacy] = useState(false);
   const [hasUndo, setHasUndo] = useState(false);
   const [aiConsented, setAiConsented] = useState(false);
@@ -234,6 +236,14 @@ export default function SettingsScreen() {
           subtitle={t('settings.celebrationsHint')}
           value={celebrations}
           onValueChange={setCelebrations}
+        />
+        <Divider />
+        <SwitchRow
+          icon="ellipse-outline"
+          title={t('light.setting')}
+          subtitle={t('light.settingHint')}
+          value={showFoodLight}
+          onValueChange={setShowFoodLight}
         />
       </Card>
 

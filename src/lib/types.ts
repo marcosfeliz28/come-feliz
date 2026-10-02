@@ -1,3 +1,5 @@
+import type { FoodQuality } from './foodQuality';
+
 export type Locale = 'es' | 'en';
 
 export type LocalizedText = { es: string; en: string };
@@ -69,6 +71,8 @@ export type FoodItem = {
   missing?: MacroKey[];
   /** Official record the values come from (see LocalFood.source and dataSourceLabel). */
   reference?: string;
+  /** Food group and nutrients for the traffic light and the Plato Come Feliz (src/lib/foodQuality.ts). */
+  quality?: FoodQuality;
 };
 
 export type MacroKey = 'protein' | 'carbs' | 'fat';

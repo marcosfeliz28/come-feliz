@@ -26,6 +26,13 @@ export type Colors = {
   inverse: string;
   onInverse: string;
   onInverseMuted: string;
+  /** Traffic light dots (always next to their words) and the Plato Come Feliz parts. */
+  lightGreen: string;
+  lightYellow: string;
+  lightOrange: string;
+  lightRed: string;
+  plateVeg: string;
+  plateOther: string;
 };
 
 /*
@@ -56,6 +63,12 @@ const light: Colors = {
   inverse: '#292F29',
   onInverse: '#FFFFFF',
   onInverseMuted: '#DCE0D3',
+  lightGreen: '#2F7D46',
+  lightYellow: '#B8860B',
+  lightOrange: '#D9480F',
+  lightRed: '#C92A2A',
+  plateVeg: '#5E8C31',
+  plateOther: '#8A8F86',
 };
 
 // Same meanings in dark mode: lighter sage, ochre and blue.
@@ -82,6 +95,12 @@ const dark: Colors = {
   inverse: '#F3EEE4',
   onInverse: '#1E221D',
   onInverseMuted: '#4E5449',
+  lightGreen: '#7FD18F',
+  lightYellow: '#F2C94C',
+  lightOrange: '#FFA94D',
+  lightRed: '#FF8787',
+  plateVeg: '#B5D98A',
+  plateOther: '#7D8479',
 };
 
 export const palettes = { light, dark };

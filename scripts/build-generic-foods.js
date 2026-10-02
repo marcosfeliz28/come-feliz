@@ -12,6 +12,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { groupOf } = require('./food-groups');
+
 /** Same as normalizeText in src/lib/search.ts (tested against it). */
 function normalize(text) {
   return String(text ?? '')
@@ -75,6 +77,22 @@ function portionLabel(label) {
 
 const MAX_PORTIONS = 6;
 
+/** Food group (scripts/food-groups.js) and the nutrients the traffic light needs, per 100 g. */
+function qualityColumns(f) {
+  const g = groupOf({ category_es: f.categoria_es, name_es: f.nombre_es });
+  return {
+    grp: g.group,
+    flags: [g.fried && 'fried', g.solidFat && 'solidFat', g.sweetened && 'sweetened', g.alcohol && 'alcohol'].filter(Boolean).join(',') || null,
+    sat_fat: round(num(f.grasa_saturada_g)),
+    vit_a: round(num(f.vit_a_rae_ug), 1),
+    vit_c: round(num(f.vit_c_mg), 1),
+    calcium: round(num(f.calcio_mg), 1),
+    iron: round(num(f.hierro_mg)),
+    magnesium: round(num(f.magnesio_mg), 1),
+    potassium: round(num(f.potasio_mg), 1),
+  };
+}
+
 /** Rows ready to insert, from the CSV objects. Exported for tests. */
 function prepare(foods, portions, popular) {
   // The verified list of popular foods has short everyday names ("Habichuelas rojas, cocidas")
@@ -107,6 +125,8 @@ function prepare(foods, portions, popular) {
       sugar: round(num(f.azucares_g)),
       sodium: round(num(f.sodio_mg), 0),
       popular: pop || f.popular_rd === 'True' ? 1 : 0,
+      // For the traffic light and the Plato Come Feliz (src/lib/foodQuality.ts).
+      ...qualityColumns(f),
     });
   }
   const ids = new Set(outFoods.map((f) => f.id));
@@ -135,13 +155,15 @@ function build(folder, outFile) {
       id TEXT PRIMARY KEY, name_es TEXT NOT NULL, name_en TEXT NOT NULL, search TEXT NOT NULL,
       category_es TEXT, category_en TEXT,
       kcal REAL NOT NULL, protein REAL NOT NULL, carbs REAL NOT NULL, fat REAL NOT NULL,
-      fiber REAL, sugar REAL, sodium REAL, popular INTEGER NOT NULL
+      fiber REAL, sugar REAL, sodium REAL, popular INTEGER NOT NULL,
+      grp TEXT, flags TEXT, sat_fat REAL, vit_a REAL, vit_c REAL, calcium REAL, iron REAL, magnesium REAL, potassium REAL
     ) WITHOUT ROWID;
     CREATE TABLE portions (food_id TEXT NOT NULL, label_es TEXT NOT NULL, label_en TEXT NOT NULL, grams REAL NOT NULL);
   `);
   db.exec('BEGIN');
   const insFood = db.prepare(
-    `INSERT INTO foods VALUES (:id, :name_es, :name_en, :search, :category_es, :category_en, :kcal, :protein, :carbs, :fat, :fiber, :sugar, :sodium, :popular)`,
+    `INSERT INTO foods VALUES (:id, :name_es, :name_en, :search, :category_es, :category_en, :kcal, :protein, :carbs, :fat, :fiber, :sugar, :sodium, :popular,
+       :grp, :flags, :sat_fat, :vit_a, :vit_c, :calcium, :iron, :magnesium, :potassium)`,
   );
   for (const f of foods) insFood.run(f);
   const insPortion = db.prepare('INSERT INTO portions VALUES (:food_id, :label_es, :label_en, :grams)');
@@ -150,6 +172,7 @@ function build(folder, outFile) {
   insMeta.run('source', 'USDA FoodData Central (Foundation 2026-04, SR Legacy 2018-04, FNDDS 2021-2023), public domain');
   insMeta.run('foods', String(foods.length));
   insMeta.run('portions', String(portions.length));
+  insMeta.run('quality', 'grp + flags (scripts/food-groups.js) and per-100 g sat fat, vitamins A and C, calcium, iron, magnesium, potassium');
   db.exec('COMMIT');
   db.exec('CREATE INDEX portions_food ON portions(food_id); VACUUM;');
   db.close();

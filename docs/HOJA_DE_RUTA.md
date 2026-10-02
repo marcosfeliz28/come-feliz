@@ -102,14 +102,15 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 14. **Comidas guardadas** (fase 6, **hecho**) — «mi desayuno de siempre» se anota completo de una vez.
     *MyFitnessPal*
 15. **Widget en la pantalla del teléfono** (fase 10) — calorías que quedan y agua. *Yazio, Lifesum*
-21. ★ **Plato Come Feliz** (fase 7) — cada comida dibujada como la pirámide nueva: proteína y
+21. ★ **Plato Come Feliz** (fase 7, **hecho** en Tu plato) — cada comida dibujada como la pirámide nueva: proteína y
     vegetales primero, víveres y granos en pequeño. *Pirámide 2026, Lifesum*
 22. ★ **¿Qué como ahora?** (fase 7; **adelantada y hecha** en el primer lote del diseño nuevo) — sugiere platos dominicanos que encajan con lo que queda del día,
     sin IA y sin internet. *Fitia (con IA)*
 23. **Nota del día** (fase 7; **descartada por el dueño**: la sustituye Tu constancia) — de 0 a 100 según la
     calidad del día, no solo las calorías.
     *Lifesum (Life Score)*
-24. **Semáforo de alimentos** (fase 7) — verde, amarillo o rojo. *Noom*
+24. **Semáforo de alimentos** (fase 7, **hecho**: verde, amarillo, naranja y rojo con palabras, según la
+    pirámide de 2026 y las vitaminas y minerales por caloría; solo con datos) — *Noom*
 25. **Consejo del coach del día** (fase 7) — mensaje corto diario. *Noom (lecciones)*
 26. **Insignias y logros** (fase 7; **hecha la primera parte** en «Tu constancia»: rachas, días completos
     y agua; nada premia comer más o menos). *Lose It!*

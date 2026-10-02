@@ -33,6 +33,8 @@ import { CUSTOM_PORTION_LIMITS } from '../lib/validate';
 import { useApp } from '../store/app';
 import { useRecipeDraft } from '../store/recipeDraft';
 import { font, radius, spacing, useColors } from '../theme';
+import { FoodLightCard } from '../components/FoodLight';
+import { foodLight } from '../lib/foodQuality';
 
 export default function FoodScreen() {
   const { t } = useTranslation();
@@ -41,6 +43,7 @@ export default function FoodScreen() {
   const params = useLocalSearchParams<{ key?: string; entryId?: string; meal?: string; date?: string; mode?: string }>();
   const recipeMode = params.mode === 'recipe';
   const touchData = useApp((s) => s.touchData);
+  const showFoodLight = useApp((s) => s.showFoodLight);
   const addRecipeItem = useRecipeDraft((s) => s.addItem);
 
   const [loading, setLoading] = useState(true);
@@ -110,6 +113,8 @@ export default function FoodScreen() {
   const customPortion = portions.find((p) => p.label === serving?.label && !food?.servings.some((s) => s.label === p.label)) ?? null;
   const grams = serving && validQty ? serving.grams * quantity : 0;
   const totals = useMemo(() => (food ? nutrientsForGrams(food.per100g, grams) : null), [food, grams]);
+
+  const light = showFoodLight && catalogFood ? foodLight(catalogFood) : null;
 
   if (loading) return <Loading />;
   if (!food || !serving || !totals) {
@@ -221,6 +226,9 @@ export default function FoodScreen() {
           {food.imageUrl && food.source === 'off' ? <Small>{t('food.offPhotoCredit')}</Small> : null}
         </View>
       </View>
+
+      {/* The traffic light of the food as it is in the catalog (improvement 24). */}
+      {light && <FoodLightCard light={light} />}
 
       <Card style={{ gap: spacing.md }}>
         <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.serving')}</Text>

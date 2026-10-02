@@ -1,4 +1,6 @@
 import type { FoodItem, Locale, LocalFood } from './types';
+import { localFoodGroup } from '../data/foodGroups';
+import { LOCAL_NUTRIENTS } from '../data/localNutrients';
 
 /** Lowercase, no accents, single spaces — so "Plátano" matches "platano". */
 export function normalizeText(text: string): string {
@@ -50,6 +52,11 @@ export function localFoodToItem(food: LocalFood, locale: Locale): FoodItem {
       ...food.servings.map((s) => ({ label: s.label[locale], grams: s.grams })),
       { label: '100 g', grams: 100 },
     ],
+    // Traffic light and plate: the group always; vitamins and minerals only from a USDA record.
+    quality: {
+      ...localFoodGroup(food.id, food.category),
+      ...(LOCAL_NUTRIENTS[food.id] ? { nutrients: LOCAL_NUTRIENTS[food.id] } : {}),
+    },
   };
 }
 

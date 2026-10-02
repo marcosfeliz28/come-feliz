@@ -1,19 +1,23 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { MacroBar, MacroSplit } from '../components/charts';
+import { LightDot } from '../components/FoodLight';
 import { MicrosCard } from '../components/MicrosCard';
+import { PlateCard } from '../components/PlateCard';
 import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { getEntriesForDate } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
+import { foodLight, plateOf } from '../lib/foodQuality';
+import { resolveFood } from '../lib/foods';
 import { isMealType } from '../lib/meals';
 import { macroEnergyShare, sumTotals } from '../lib/nutrition';
-import type { LogEntry } from '../lib/types';
+import type { FoodItem, LogEntry } from '../lib/types';
 import { useAdvanced, useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -37,6 +41,21 @@ export default function MealScreen() {
   const advanced = useAdvanced();
   const proteinSplit = useApp((s) => s.proteinSplit);
   const [entries, setEntries] = useState<LogEntry[] | null>(null);
+  const showFoodLight = useApp((s) => s.showFoodLight);
+  /** Each logged food as it is in the catalog (built-in and generic foods: group and traffic light). */
+  const [catalog, setCatalog] = useState<Map<string, FoodItem | null>>(new Map());
+
+  useEffect(() => {
+    if (!entries) return;
+    let alive = true;
+    const keys = [...new Set(entries.map((e) => e.foodKey))].filter((k) => k.startsWith('local:') || k.startsWith('gen:'));
+    Promise.all(keys.map(async (k) => [k, await resolveFood(k, locale, '').catch(() => null)] as const)).then((pairs) => {
+      if (alive) setCatalog(new Map(pairs));
+    });
+    return () => {
+      alive = false;
+    };
+  }, [entries, locale]);
 
   // Read again on focus (after editing a food) and when a copy or an undo changes the diary.
   useFocusEffect(
@@ -56,6 +75,11 @@ export default function MealScreen() {
 
   const name = t(`meals.${meal}`);
   const totals = sumTotals(entries);
+  const plate = plateOf(entries.map((e) => ({ grams: e.grams, group: catalog.get(e.foodKey)?.quality?.group ?? null })));
+  const lightOf = (e: LogEntry) => {
+    const item = showFoodLight ? catalog.get(e.foodKey) : null;
+    return item ? foodLight(item) : null;
+  };
   const share = macroEnergyShare(totals);
   const ofDay = goals && goals.kcal > 0 ? Math.round((totals.kcal / goals.kcal) * 100) : null;
   const n = (v: number, d = 0) => formatNumber(v, locale, d);
@@ -120,6 +144,9 @@ export default function MealScreen() {
             )}
           </View>
 
+          {/* Plato Come Feliz (improvement 21): the meal by parts of the 2026 pyramid. */}
+          {plate && <PlateCard plate={plate} />}
+
           {/* Avanzado: this meal's protein against the person's own split (or a way to set one). */}
           {advanced &&
             (proteinSplit && proteinSplit[meal] > 0 ? (
@@ -150,7 +177,7 @@ export default function MealScreen() {
                   serving: e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`,
                   kcal: n(e.kcal),
                   protein: n(e.protein),
-                })}
+                }) + (lightOf(e) ? `. ${t(`light.short.${lightOf(e)}`)}` : '')}
                 accessibilityHint={t('diary.editEntryHint')}
                 style={({ pressed }) => ({
                   flexDirection: 'row',
@@ -173,6 +200,12 @@ export default function MealScreen() {
                   <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>
                     {`${t('macros.proteinShort')}${NBSP}${n(e.protein)}${NBSP}g · ${t('macros.carbsShort')}${NBSP}${n(e.carbs)}${NBSP}g · ${t('macros.fatShort')}${NBSP}${n(e.fat)}${NBSP}g`}
                   </Text>
+                  {lightOf(e) && (
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                      <LightDot light={lightOf(e)!} />
+                      <Text style={{ color: c.textMuted, fontSize: font.small }}>{t(`light.short.${lightOf(e)}`)}</Text>
+                    </View>
+                  )}
                 </View>
                 <View style={{ alignItems: 'flex-end', gap: 2 }}>
                   <Text style={{ color: c.text, fontSize: font.body, fontWeight: '800', fontVariant: ['tabular-nums'] }}>

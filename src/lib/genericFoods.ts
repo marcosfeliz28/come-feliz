@@ -1,5 +1,6 @@
 import { matchScore, normalizeText, singular } from './search';
 import type { FoodItem, Locale } from './types';
+import { isFoodGroup, type FoodQuality, type QualityNutrients } from './foodQuality';
 
 /*
  * 13.5 k generic foods from USDA FoodData Central (public domain), with Spanish and English names,
@@ -9,7 +10,8 @@ import type { FoodItem, Locale } from './types';
  */
 
 /** Bump when assets/data/generic-foods.db changes, so installed apps copy the new file. */
-export const GENERIC_DB_VERSION = 1;
+/** 2: food group and nutrients for the traffic light (October 2026). */
+export const GENERIC_DB_VERSION = 2;
 const DB_NAME = `generic-foods-${GENERIC_DB_VERSION}.db`;
 
 /** The subset of expo-sqlite's database used here (also met by node:sqlite in tests). */
@@ -17,7 +19,7 @@ export type Queryable = {
   getAllAsync<T>(sql: string, ...params: (string | number)[]): Promise<T[]>;
 };
 
-type FoodRow = {
+export type FoodRow = {
   id: string;
   name_es: string;
   name_en: string;
@@ -29,6 +31,15 @@ type FoodRow = {
   sugar: number | null;
   sodium: number | null;
   popular: number;
+  grp: string | null;
+  flags: string | null;
+  sat_fat: number | null;
+  vit_a: number | null;
+  vit_c: number | null;
+  calcium: number | null;
+  iron: number | null;
+  magnesium: number | null;
+  potassium: number | null;
 };
 type PortionRow = { food_id: string; label_es: string; label_en: string; grams: number };
 
@@ -54,6 +65,34 @@ export function genericDb(): Promise<Queryable> {
 
 const optional = (v: number | null) => (v === null || v === undefined ? undefined : v);
 
+const FOOD_COLUMNS =
+  'id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular, grp, flags, sat_fat, vit_a, vit_c, calcium, iron, magnesium, potassium';
+
+/** Group, flags and nutrients for the traffic light (src/lib/foodQuality.ts). */
+export function qualityOf(row: FoodRow): FoodQuality | undefined {
+  if (!isFoodGroup(row.grp)) return undefined;
+  const flags = new Set((row.flags ?? '').split(','));
+  const nutrients: QualityNutrients = {};
+  const put = (k: keyof QualityNutrients, v: number | null) => {
+    if (v !== null && v !== undefined) nutrients[k] = v;
+  };
+  put('satFat', row.sat_fat);
+  put('vitA', row.vit_a);
+  put('vitC', row.vit_c);
+  put('calcium', row.calcium);
+  put('iron', row.iron);
+  put('magnesium', row.magnesium);
+  put('potassium', row.potassium);
+  return {
+    group: row.grp,
+    ...(flags.has('fried') ? { fried: true } : {}),
+    ...(flags.has('solidFat') ? { solidFat: true } : {}),
+    ...(flags.has('sweetened') ? { sweetened: true } : {}),
+    ...(flags.has('alcohol') ? { alcohol: true } : {}),
+    nutrients,
+  };
+}
+
 function toItem(row: FoodRow, portions: PortionRow[], locale: Locale): FoodItem {
   return {
     key: `gen:${row.id}`,
@@ -73,6 +112,7 @@ function toItem(row: FoodRow, portions: PortionRow[], locale: Locale): FoodItem 
       { label: '100 g', grams: 100 },
     ],
     reference: /^US\d+$/.test(row.id) ? `usda:${row.id.slice(2)}` : undefined,
+    quality: qualityOf(row),
   };
 }
 
@@ -100,7 +140,7 @@ export async function searchGenericFoods(db: Queryable, query: string, locale: L
     .slice(0, 6);
   if (words.length === 0) return [];
   const rows = await db.getAllAsync<FoodRow>(
-    `SELECT id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular FROM foods
+    `SELECT ${FOOD_COLUMNS} FROM foods
      WHERE ${words.map(() => 'search LIKE ?').join(' AND ')}
      ORDER BY popular DESC, length(name_es) LIMIT 300`,
     ...words.map((w) => `%${w}%`),
@@ -129,7 +169,7 @@ export function withoutShownNames(generic: FoodItem[], shown: FoodItem[]): FoodI
 
 export async function getGenericFood(db: Queryable, id: string, locale: Locale): Promise<FoodItem | null> {
   const [row] = await db.getAllAsync<FoodRow>(
-    'SELECT id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular FROM foods WHERE id = ?',
+    `SELECT ${FOOD_COLUMNS} FROM foods WHERE id = ?`,
     id,
   );
   if (!row) return null;

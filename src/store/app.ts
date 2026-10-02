@@ -53,6 +53,8 @@ type AppState = {
   celebrations: boolean;
   /** Badges shown on «Tu constancia» (they can be hidden). */
   showBadges: boolean;
+  /** The food traffic light (improvement 24; on unless the person turns it off). */
+  showFoodLight: boolean;
   /** Sencillo or Avanzado: which tools are shown (types.ts AppMode). */
   mode: AppMode;
   /** The app's text size (improvement 29). */
@@ -71,6 +73,7 @@ type AppState = {
   setCredits: (credits: AppState['credits']) => void;
   setCelebrations: (on: boolean) => Promise<void>;
   setShowBadges: (on: boolean) => Promise<void>;
+  setShowFoodLight: (on: boolean) => Promise<void>;
   setMode: (mode: AppMode) => Promise<void>;
   setTextSize: (size: TextSize) => Promise<void>;
   setProteinSplit: (split: ProteinSplit | null) => Promise<void>;
@@ -93,6 +96,7 @@ export const useApp = create<AppState>((set, get) => ({
   dataVersion: 0,
   celebrations: true,
   showBadges: true,
+  showFoodLight: true,
   mode: 'simple',
   textSize: 'normal',
   proteinSplit: null,
@@ -100,7 +104,7 @@ export const useApp = create<AppState>((set, get) => ({
   clock: Date.now(),
 
   load: async () => {
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -112,6 +116,7 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>('textSize'),
       kvGet<unknown>('showBadges'),
       kvGet<unknown>('proteinSplit'),
+      kvGet<unknown>('showFoodLight'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -130,6 +135,7 @@ export const useApp = create<AppState>((set, get) => ({
       coachUntil: sanitizeDateTime(rawCoachUntil),
       celebrations: rawCelebrations !== false,
       showBadges: rawShowBadges !== false,
+      showFoodLight: rawShowFoodLight !== false,
       mode: sanitizeMode(rawMode),
       textSize,
       proteinSplit: sanitizeProteinSplit(rawProteinSplit),
@@ -176,6 +182,11 @@ export const useApp = create<AppState>((set, get) => ({
   setShowBadges: async (on) => {
     await kvSet('showBadges', on);
     set({ showBadges: on });
+  },
+
+  setShowFoodLight: async (on) => {
+    await kvSet('showFoodLight', on);
+    set({ showFoodLight: on });
   },
 
   setMode: async (mode) => {
