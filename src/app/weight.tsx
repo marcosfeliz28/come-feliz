@@ -1,27 +1,35 @@
 import { useFocusEffect } from 'expo-router';
-import { memo, useCallback, useMemo, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, View, type ListRenderItemInfo } from 'react-native';
+import { View, type ListRenderItemInfo } from 'react-native';
 import { Text } from '../components/typography';
 
 import { LineChart } from '../components/charts';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { WeightTrendNote } from '../components/WeightTrendNote';
-import { Button, Card, EmptyState, Field, IconButton, ListRow, SectionTitle } from '../components/ui';
+import { Button, Card, EmptyState, Field, IconButton, SectionTitle, Small } from '../components/ui';
 import { deleteWeight, listWeights, setWeight, type WeightRow } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { fromDateKey, todayKey } from '../lib/dates';
-import { formatDateLong, formatDateShort, formatNumber } from '../lib/format';
-import { type TrendPoint, weightTrend } from '../lib/trend';
+import { addDays, fromDateKey, todayKey } from '../lib/dates';
+import { formatDateLong, formatDateShort, formatDayMonth, formatNumber } from '../lib/format';
+import { type TrendPoint, trendShown, weightTrend } from '../lib/trend';
 import type { Locale, UnitSystem } from '../lib/types';
 import { displayWeight, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { font, radius, spacing, useColors } from '../theme';
 
 const formatWeight = (kg: number, units: UnitSystem, locale: Locale) =>
   `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
 
 const keyExtractor = (row: WeightRow) => row.date;
+
+/** Limits of a weigh-in, in kg (the same as the profile's). */
+const MIN_KG = 30;
+const MAX_KG = 300;
+/** How long «Deshacer» stays after deleting a weigh-in. */
+const UNDO_MS = 10_000;
+
+type Edit = { date: string; newDate: string; text: string };
 
 export default function WeightScreen() {
   const { t } = useTranslation();
@@ -63,37 +71,96 @@ export default function WeightScreen() {
     }
   };
 
+  /** The weigh-in being edited, the one asking «¿Borrar?», and the last one deleted (for «Deshacer»). */
+  const [editing, setEditing] = useState<Edit | null>(null);
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [undo, setUndo] = useState<WeightRow | null>(null);
+
+  useEffect(() => {
+    if (!undo) return;
+    const timer = setTimeout(() => setUndo(null), UNDO_MS);
+    return () => clearTimeout(timer);
+  }, [undo]);
+
+  /** The profile (and calculated goals) follow the latest weigh-in, whatever changed. */
+  const syncProfile = useCallback(
+    async (list: WeightRow[]) => {
+      const latest = list[list.length - 1];
+      if (profile && latest && profile.weightKg !== latest.kg) await saveProfile({ ...profile, weightKg: latest.kg });
+    },
+    [profile, saveProfile],
+  );
+
   const remove = useCallback(
-    (row: WeightRow) =>
-      Alert.alert(t('weight.deleteConfirm'), undefined, [
-        { text: t('common.cancel'), style: 'cancel' },
-        {
-          text: t('common.delete'),
-          style: 'destructive',
-          onPress: async () => {
-            await deleteWeight(row.date);
-            const remaining = await listWeights();
-            // If the latest weight was deleted, the profile (and goals) follow the new latest one.
-            const latest = remaining[remaining.length - 1];
-            if (profile && latest && rows[rows.length - 1]?.date === row.date) {
-              await saveProfile({ ...profile, weightKg: latest.kg });
-            }
-            setRows(remaining);
-          },
-        },
-      ]),
-    [t, profile, saveProfile, rows],
+    async (row: WeightRow) => {
+      setConfirming(null);
+      await deleteWeight(row.date);
+      const remaining = await listWeights();
+      await syncProfile(remaining);
+      setRows(remaining);
+      setUndo(row);
+    },
+    [syncProfile],
+  );
+
+  const restore = async () => {
+    if (!undo) return;
+    await setWeight(undo.date, undo.kg);
+    const list = await listWeights();
+    await syncProfile(list);
+    setRows(list);
+    setUndo(null);
+  };
+
+  const saveEdit = useCallback(
+    async (edit: Edit) => {
+      const kg = Math.round(inputWeightToKg(parseDecimal(edit.text), units) * 100) / 100;
+      if (!(kg >= MIN_KG && kg <= MAX_KG)) return;
+      if (edit.newDate !== edit.date) {
+        if (rows.some((r) => r.date === edit.newDate)) return;
+        await deleteWeight(edit.date);
+      }
+      await setWeight(edit.newDate, kg);
+      const list = await listWeights();
+      await syncProfile(list);
+      setRows(list);
+      setEditing(null);
+    },
+    [rows, units, syncProfile],
   );
 
   const history = useMemo(() => [...rows].reverse(), [rows]);
   const trend = useMemo(() => weightTrend(rows), [rows]);
   const lastIndex = history.length - 1;
 
+  const taken = useMemo(() => new Set(rows.map((r) => r.date)), [rows]);
   const renderItem = useCallback(
     ({ item, index }: ListRenderItemInfo<WeightRow>) => (
-      <HistoryRow row={item} first={index === 0} last={index === lastIndex} units={units} locale={locale} onDelete={remove} />
+      <HistoryRow
+        row={item}
+        first={index === 0}
+        last={index === lastIndex}
+        units={units}
+        locale={locale}
+        edit={editing?.date === item.date ? editing : null}
+        confirming={confirming === item.date}
+        dateTaken={!!editing && editing.date === item.date && editing.newDate !== item.date && taken.has(editing.newDate)}
+        onEdit={(row) => {
+          setConfirming(null);
+          setEditing({ date: row.date, newDate: row.date, text: formatNumber(displayWeight(row.kg, units), locale, 1).replace(/,/g, '') });
+        }}
+        onEditChange={setEditing}
+        onEditSave={saveEdit}
+        onEditCancel={() => setEditing(null)}
+        onAskDelete={(row) => {
+          setEditing(null);
+          setConfirming(row.date);
+        }}
+        onDelete={remove}
+        onCancelDelete={() => setConfirming(null)}
+      />
     ),
-    [lastIndex, units, locale, remove],
+    [lastIndex, units, locale, remove, editing, confirming, taken, saveEdit],
   );
 
   const first = rows[0];
@@ -132,17 +199,27 @@ export default function WeightScreen() {
                 <Stat
                   label={t('weight.change')}
                   value={`${diff > 0 ? '+' : diff < 0 ? '−' : ''}${formatNumber(Math.abs(diff), locale, 1)} ${unit}`}
-                  color={diff < 0 ? c.success : diff > 0 ? c.warning : undefined}
                 />
               </Card>
               <WeightTrendNote points={trend} units={units} />
-              {rows.length > 1 && <WeightChart rows={rows} trend={trend} units={units} locale={locale} />}
+              <WeightChart rows={rows} trend={trend} units={units} locale={locale} />
               <SectionTitle>{t('weight.history')}</SectionTitle>
             </>
           )}
         </View>
       }
       ListEmptyComponent={<EmptyState icon="scale-outline" text={t('weight.empty')} />}
+      ListFooterComponent={
+        undo ? (
+          <View
+            accessibilityLiveRegion="polite"
+            style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, marginTop: spacing.lg, padding: spacing.md, borderRadius: radius.lg, backgroundColor: c.text }}
+          >
+            <Text style={{ flex: 1, color: c.background, fontSize: font.body }}>{t('weight.deleted', { date: formatDayMonth(undo.date, locale) })}</Text>
+            <Button title={t('common.undo')} small variant="secondary" onPress={restore} />
+          </View>
+        ) : null
+      }
     />
   );
 }
@@ -169,38 +246,117 @@ const WeightChart = memo(function WeightChart({
           value: displayWeight(r.kg, units),
           label: formatDateShort(r.date, locale),
         }))}
-        trend={trend.map((p) => displayWeight(p.trend, units))}
+        trend={trendShown(rows) ? trend.map((p) => displayWeight(p.trend, units)) : undefined}
         formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
-        accessibilityLabel={t('trend.chartLabel')}
+        accessibilityLabel={trendShown(rows) ? t('trend.chartLabel') : t('trend.chartLabelPoints')}
+        legend={{ points: t('trend.legendPoints'), trend: t('trend.legendTrend') }}
       />
     </Card>
   );
 });
 
+/** One weigh-in: view, edit (weight and day) or «¿Borrar?» in the row itself (works on every platform). */
 const HistoryRow = memo(function HistoryRow({
   row,
   first,
   last,
   units,
   locale,
+  edit,
+  confirming,
+  dateTaken,
+  onEdit,
+  onEditChange,
+  onEditSave,
+  onEditCancel,
+  onAskDelete,
   onDelete,
+  onCancelDelete,
 }: {
   row: WeightRow;
   first: boolean;
   last: boolean;
   units: UnitSystem;
   locale: Locale;
+  edit: Edit | null;
+  confirming: boolean;
+  dateTaken: boolean;
+  onEdit: (row: WeightRow) => void;
+  onEditChange: (edit: Edit) => void;
+  onEditSave: (edit: Edit) => void;
+  onEditCancel: () => void;
+  onAskDelete: (row: WeightRow) => void;
   onDelete: (row: WeightRow) => void;
+  onCancelDelete: () => void;
 }) {
   const { t } = useTranslation();
   const c = useColors();
+  const unit = weightUnit(units);
+  const date = formatDayMonth(row.date, locale);
+  if (edit) {
+    const kg = inputWeightToKg(parseDecimal(edit.text), units);
+    const valid = Number.isFinite(kg) && kg >= MIN_KG && kg <= MAX_KG;
+    const today = todayKey();
+    return (
+      <CardRow first={first} last={last}>
+        <View style={{ gap: spacing.sm, paddingVertical: spacing.md }}>
+          <Field
+            label={t('weight.logTitle')}
+            value={edit.text}
+            onChangeText={(text) => onEditChange({ ...edit, text })}
+            keyboardType="decimal-pad"
+            suffix={unit}
+            autoFocus
+            error={
+              edit.text && !valid
+                ? t('weight.invalid', {
+                    min: formatNumber(displayWeight(MIN_KG, units), locale),
+                    max: formatNumber(displayWeight(MAX_KG, units), locale),
+                    unit,
+                  })
+                : null
+            }
+          />
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.xs }}>
+            <IconButton icon="chevron-back" label={t('weight.prevDay')} onPress={() => onEditChange({ ...edit, newDate: addDays(edit.newDate, -1) })} />
+            <Text style={{ flex: 1, textAlign: 'center', color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatDateLong(edit.newDate, locale)}</Text>
+            <IconButton
+              icon="chevron-forward"
+              label={t('weight.nextDay')}
+              disabled={edit.newDate >= today}
+              onPress={() => onEditChange({ ...edit, newDate: addDays(edit.newDate, 1) })}
+            />
+          </View>
+          {dateTaken && <Small style={{ color: c.danger }}>{t('weight.dateTaken')}</Small>}
+          <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+            <Button title={t('common.cancel')} variant="ghost" small onPress={onEditCancel} style={{ flex: 1 }} />
+            <Button title={t('common.save')} small disabled={!valid || dateTaken} onPress={() => onEditSave(edit)} style={{ flex: 1 }} />
+          </View>
+        </View>
+      </CardRow>
+    );
+  }
   return (
     <CardRow first={first} last={last}>
-      <ListRow
-        title={formatWeight(row.kg, units, locale)}
-        subtitle={formatDateLong(row.date, locale)}
-        right={<IconButton icon="trash-outline" label={t('common.delete')} color={c.textMuted} size={20} onPress={() => onDelete(row)} />}
-      />
+      <View style={{ paddingVertical: spacing.sm, gap: spacing.sm }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48 }}>
+          <View style={{ flex: 1, gap: 2 }} accessible accessibilityLabel={`${formatWeight(row.kg, units, locale)}, ${formatDateLong(row.date, locale)}`}>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatWeight(row.kg, units, locale)}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{formatDateLong(row.date, locale)}</Text>
+          </View>
+          <IconButton icon="create-outline" label={t('weight.editA11y', { date })} color={c.textMuted} size={20} onPress={() => onEdit(row)} />
+          <IconButton icon="trash-outline" label={t('weight.deleteA11y', { date })} color={c.textMuted} size={20} onPress={() => onAskDelete(row)} />
+        </View>
+        {confirming && (
+          <View accessibilityLiveRegion="polite" style={{ gap: spacing.sm }}>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('weight.deleteAsk')}</Text>
+            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+              <Button title={t('common.cancel')} variant="ghost" small onPress={onCancelDelete} style={{ flex: 1 }} />
+              <Button title={t('common.delete')} variant="danger" small onPress={() => onDelete(row)} style={{ flex: 1 }} />
+            </View>
+          </View>
+        )}
+      </View>
     </CardRow>
   );
 });

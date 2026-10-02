@@ -22,7 +22,7 @@ export function WeeklySummaryCard({ stats, goals, units }: { stats: PeriodStats;
   const achievements = weeklyAchievements(stats);
   const unit = weightUnit(units);
   const change = stats.weightChange === null ? null : displayWeight(stats.weightChange, units);
-  const range = `${formatDateShort(stats.from, locale)} – ${formatDateShort(stats.to, locale)}`;
+  const range = `${formatDateShort(stats.from, locale)}\u00A0–\u00A0${formatDateShort(stats.to, locale)}`;
   const rows: { label: string; value: string }[] = [
     { label: t('weekly.logged'), value: `${stats.logged}/${stats.days}` },
     { label: t('weekly.complete'), value: `${stats.complete}/${stats.days}` },

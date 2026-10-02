@@ -9,21 +9,25 @@ const totals = { kcal: 1850, protein: 92, carbs: 210, fat: 61 };
 
 describe('Stories card', () => {
   it('shows no figures until the user turns them on, and keeps the phrase', () => {
-    expect(shareCardContent(DEFAULT_SHARE_OPTIONS, totals, 5)).toEqual({ headlineKey: 'share.headline', numbers: null, streakDays: 5 });
+    // A neutral phrase by default (redesign COM01); the figures are off until chosen.
+    expect(shareCardContent(DEFAULT_SHARE_OPTIONS, totals, 5)).toEqual({ headlineKey: 'share.phrase.logged', numbers: null, streakDays: 5 });
+    expect(shareCardContent({ ...DEFAULT_SHARE_OPTIONS, phrase: 'healthy' }, totals, 5).headlineKey).toBe('share.phrase.healthy');
     expect(shareCardContent({ ...DEFAULT_SHARE_OPTIONS, numbers: true }, totals, 5).numbers).toEqual(totals);
   });
 
   it('can drop the "healthy" claim and the streak; never carries weight or identity', () => {
-    const content = shareCardContent({ healthyClaim: false, numbers: true, streak: false }, { ...totals, weightKg: 80, name: 'Ana' } as never, 5);
-    expect(content).toEqual({ headlineKey: 'share.headlinePlain', numbers: totals, streakDays: null });
+    const content = shareCardContent({ phrase: 'happy', numbers: true, streak: false }, { ...totals, weightKg: 80, name: 'Ana' } as never, 5);
+    expect(content).toEqual({ headlineKey: 'share.phrase.happy', numbers: totals, streakDays: null });
     expect(shareCardContent(DEFAULT_SHARE_OPTIONS, totals, 0).streakDays).toBeNull();
   });
 
   it('has the requested phrase and a matching English one', () => {
-    expect(es.share.headline).toBe('Hoy comí feliz y saludable en RD 🇩🇴');
-    expect(es.share.headlinePlain).not.toMatch(/saludable/);
-    expect(en.share.headline).toMatch(/happy and healthy/);
-    expect(en.share.headlinePlain).not.toMatch(/healthy/);
+    // The owner's phrase is still there to choose; the default one says nothing about health.
+    expect(es.share.phrase.healthy).toBe('Hoy comí feliz y saludable en RD 🇩🇴');
+    expect(es.share.phrase.happy).not.toMatch(/saludable/);
+    expect(es.share.phrase.logged).toBe('Hoy registré mi alimentación');
+    expect(en.share.phrase.healthy).toMatch(/happy and healthy/);
+    expect(en.share.phrase.logged).not.toMatch(/healthy|happy/);
   });
 
   it('is sized for Stories (9:16)', () => {

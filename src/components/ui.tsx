@@ -137,7 +137,7 @@ export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: stri
 export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   const c = useColors();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md, rowGap: 2 }}>
       <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800', flexShrink: 1 }}>
         {children}
       </Text>

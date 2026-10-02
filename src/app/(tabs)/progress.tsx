@@ -1,4 +1,5 @@
 import { router, useFocusEffect } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -6,26 +7,27 @@ import { Text } from '../../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
-import { BarChart, LineChart, MacroSplit } from '../../components/charts';
+import { CalorieChart, LineChart, MacroSplit, type ChartBar } from '../../components/charts';
 import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
-import { Card, Divider, EmptyState, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../../components/ui';
+import { Card, Chip, Divider, EmptyState, InfoNote, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
+import { averageOfLogged, dailyBars, weeklyBars } from '../../lib/chartData';
 import { fromDateKey, lastNDays, todayKey } from '../../lib/dates';
-import { formatDateShort, formatNumber } from '../../lib/format';
+import { formatDateLong, formatDateShort, formatDayMonth, formatFixed, formatNumber, formatWeekdayShort } from '../../lib/format';
 import { macroEnergyShare, sumTotals } from '../../lib/nutrition';
-import { buildDays, isOnTarget, type PeriodStats, periodStats, previousWeek } from '../../lib/periods';
-import { type TrendPoint, weightTrend } from '../../lib/trend';
+import { buildDays, type PeriodStats, periodStats, previousWeek } from '../../lib/periods';
+import { type TrendPoint, trendShown, weightTrend } from '../../lib/trend';
 import { hasFeature } from '../../lib/tiers';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp, useTier } from '../../store/app';
-import { font, spacing, useColors } from '../../theme';
+import { font, radius, spacing, useColors } from '../../theme';
 
 type Range = 7 | 30 | 90;
 
-type Data = { days: DayTotals[]; weights: WeightRow[]; avgWaterMl: number };
+type Data = { from: string; to: string; days: DayTotals[]; weights: WeightRow[]; avgWaterMl: number | null; complete: string[] };
 
 export default function ProgressScreen() {
   const { t } = useTranslation();
@@ -36,6 +38,8 @@ export default function ProgressScreen() {
   const goals = useApp((s) => s.goals);
   const profile = useApp((s) => s.profile);
   const [range, setRange] = useState<Range>(7);
+  /** Count only the days the person marked complete (PRO01), when there are some. */
+  const [onlyComplete, setOnlyComplete] = useState(false);
   const [data, setData] = useState<Data | null>(null);
   const [week, setWeek] = useState<PeriodStats | null>(null);
   const [trend, setTrend] = useState<TrendPoint[]>([]);
@@ -64,20 +68,39 @@ export default function ProgressScreen() {
       const keys = lastNDays(todayKey(), range);
       const from = keys[0];
       const to = keys[keys.length - 1];
-      Promise.all([getDailyTotals(from, to), listWeights(from, to), getWaterRange(from, to)]).then(([totals, weights, water]) => {
+      Promise.all([getDailyTotals(from, to), listWeights(from, to), getWaterRange(from, to), listCompleteDays(from, to)]).then(([totals, weights, water, complete]) => {
         const byDate = new Map(totals.map((d) => [d.date, d]));
         const days = keys.map((date) => byDate.get(date) ?? { date, kcal: 0, protein: 0, carbs: 0, fat: 0 });
+        // Water: the average of the days with water logged (none: no average, not zero).
         const waterDays = water.filter((w) => w.ml > 0);
-        const avgWaterMl = waterDays.length ? waterDays.reduce((s, w) => s + w.ml, 0) / waterDays.length : 0;
-        setData({ days, weights, avgWaterMl });
+        const avgWaterMl = waterDays.length ? waterDays.reduce((s, w) => s + w.ml, 0) / waterDays.length : null;
+        setData({ from, to, days, weights, avgWaterMl, complete });
       });
     }, [range, locked]),
   );
 
   const goal = goals?.kcal ?? 2000;
-  const logged = data?.days.filter((d) => d.kcal > 0) ?? [];
-  const avg = logged.length ? logged.reduce((s, d) => s + d.kcal, 0) / logged.length : 0;
-  const onTarget = logged.filter((d) => isOnTarget(d.kcal, goal)).length;
+  const completeSet = new Set(data?.complete ?? []);
+  const filter = onlyComplete && completeSet.size > 0 ? completeSet : undefined;
+  const logged = data?.days.filter((d) => d.kcal > 0 && (!filter || filter.has(d.date))) ?? [];
+  const bars = data ? (range === 90 ? weeklyBars(data.from, data.to, data.days, filter) : dailyBars(data.from, data.to, data.days, filter)) : [];
+  const avg = averageOfLogged(bars);
+  const loggedDays = data ? data.days.filter((d) => d.kcal > 0).length : 0;
+  const n = (v: number) => formatNumber(v, locale);
+  const chartBars: ChartBar[] = bars.map((b) =>
+    range === 90
+      ? {
+          label: formatDateShort(b.from, locale),
+          longLabel: t('progress.weekLabel', { from: formatDayMonth(b.from, locale), to: formatDayMonth(b.to, locale), count: b.days }),
+          value: b.value,
+        }
+      : {
+          label: range === 7 ? formatWeekdayShort(b.from, locale) : formatDateShort(b.from, locale),
+          sublabel: range === 7 ? formatDateShort(b.from, locale) : undefined,
+          longLabel: formatDateLong(b.from, locale),
+          value: b.value,
+        },
+  );
   const trendFor = (weights: WeightRow[]) => {
     const byDate = new Map(trend.map((p) => [p.date, p.trend]));
     const values = weights.map((w) => byDate.get(w.date));
@@ -112,23 +135,61 @@ export default function ProgressScreen() {
         <EmptyState icon="stats-chart-outline" text={t('progress.noData')} />
       ) : (
         <>
-          <View style={{ flexDirection: 'row', gap: spacing.md }}>
-            <Kpi label={t('progress.avgCalories')} value={`${formatNumber(avg, locale)}`} unit="kcal" />
-            <Kpi label={t('progress.daysOnTarget')} value={`${onTarget}/${logged.length}`} />
-            <Kpi label={t('progress.avgWater')} value={formatNumber(data.avgWaterMl / 1000, locale, 1)} unit="L" />
-          </View>
+          {/* The period and its average, with how many days it includes (PRO01). */}
+          <Card style={{ gap: spacing.sm }}>
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm }}>
+              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('progress.avgTitle')}</Text>
+              <Small>{`${formatDayMonth(data.from, locale)}\u00A0–\u00A0${formatDayMonth(data.to, locale)}`}</Small>
+            </View>
+            {avg.value !== null ? (
+              <>
+                <Text style={{ color: c.text, fontSize: font.body }}>
+                  <Text style={{ fontSize: font.hero, fontWeight: '800', letterSpacing: -1 }}>{n(avg.value)}</Text>
+                  {` ${t('common.kcal')}`}
+                </Text>
+                <Small>{t(filter ? 'progress.avgOfComplete' : 'progress.avgOf', { n: avg.days, total: data.days.length })}</Small>
+              </>
+            ) : (
+              <Text style={{ color: c.text, fontSize: font.body }}>{t('progress.avgNone')}</Text>
+            )}
+            <KpiGroup
+              items={[
+                {
+                  icon: 'water-outline',
+                  value: data.avgWaterMl === null ? '—' : formatFixed(data.avgWaterMl / 1000, locale, 1),
+                  unit: data.avgWaterMl === null ? undefined : 'L',
+                  label: t('progress.avgWater'),
+                },
+                { icon: 'calendar-outline', value: `${loggedDays}/${data.days.length}`, label: t('progress.daysLogged') },
+                { icon: 'checkmark-done-outline', value: `${completeSet.size}/${data.days.length}`, label: t('progress.daysComplete') },
+              ]}
+            />
+          </Card>
 
           <Card style={{ gap: spacing.md }}>
-            <SectionTitle right={<Small>{`— ${t('progress.goalLine')} ${formatNumber(goal, locale)}`}</Small>}>{t('progress.caloriesChart')}</SectionTitle>
-            <BarChart
-              data={data.days.map((d) => ({
-                label: range === 7 ? new Intl.DateTimeFormat(locale, { weekday: 'narrow' }).format(fromDateKey(d.date)) : formatDateShort(d.date, locale),
-                value: d.kcal,
-              }))}
+            <SectionTitle>{t('progress.caloriesChart')}</SectionTitle>
+            {range === 90 && <Small>{t('progress.weeklyNote')}</Small>}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm }}>
+              <Chip
+                icon="checkmark-done-outline"
+                label={t('progress.onlyComplete')}
+                selected={onlyComplete && completeSet.size > 0}
+                onPress={() => setOnlyComplete((v) => !v)}
+              />
+            </View>
+            {onlyComplete && completeSet.size === 0 && <Small>{t('progress.onlyCompleteNone')}</Small>}
+            <CalorieChart
+              bars={chartBars}
               goal={goal}
-              labelEvery={range === 7 ? 1 : range === 30 ? 7 : 21}
-              accessibilityLabel={`${t('progress.caloriesChart')}: ${t('progress.avgCalories')} ${formatNumber(avg, locale)} kcal`}
+              goalLabel={t('progress.goalLine', { kcal: n(goal) })}
+              formatValue={(v) => `${n(v)} ${t('common.kcal')}`}
+              noRecord={t('progress.noRecord')}
+              hint={t(range === 90 ? 'progress.chartHintWeek' : 'progress.chartHint')}
+              tableLabels={{ show: t('progress.showTable'), hide: t('progress.hideTable') }}
+              labelEvery={range === 7 ? 1 : range === 30 ? 7 : 3}
+              showValues={range === 7}
             />
+            <InfoNote icon="calendar-outline" title={t('progress.completeTitle', { n: completeSet.size, total: data.days.length })} text={t('progress.noZero')} />
           </Card>
 
           {logged.length > 0 && (
@@ -146,22 +207,18 @@ export default function ProgressScreen() {
           {data.weights.length > 0 && (
             <Card style={{ gap: spacing.md }}>
               <SectionTitle>{t('progress.weightChart')}</SectionTitle>
-              {data.weights.length > 1 ? (
-                <LineChart
-                  points={data.weights.map((w) => ({
-                    x: fromDateKey(w.date).getTime(),
-                    value: displayWeight(w.kg, units),
-                    label: formatDateShort(w.date, locale),
-                  }))}
-                  trend={trendFor(data.weights)}
-                  formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
-                  accessibilityLabel={t('trend.chartLabel')}
-                />
-              ) : (
-                <Text style={{ color: c.text, fontSize: font.title, fontWeight: '800' }}>
-                  {formatNumber(displayWeight(data.weights[0].kg, units), locale, 1)} {unit}
-                </Text>
-              )}
+              <Small>{trendShown(data.weights) ? t('trend.count', { count: data.weights.length }) : `${t('trend.count', { count: data.weights.length })} · ${t('trend.none')}`}</Small>
+              <LineChart
+                points={data.weights.map((w) => ({
+                  x: fromDateKey(w.date).getTime(),
+                  value: displayWeight(w.kg, units),
+                  label: formatDateShort(w.date, locale),
+                }))}
+                trend={trendShown(data.weights) ? trendFor(data.weights) : undefined}
+                formatValue={(v) => `${formatNumber(v, locale, 1)} ${unit}`}
+                accessibilityLabel={trendShown(data.weights) ? t('trend.chartLabel') : t('trend.chartLabelPoints')}
+                legend={{ points: t('trend.legendPoints'), trend: t('trend.legendTrend') }}
+              />
             </Card>
           )}
         </>
@@ -193,17 +250,57 @@ export default function ProgressScreen() {
   );
 }
 
-function Kpi({ label, value, unit }: { label: string; value: string; unit?: string }) {
+type KpiItem = { label: string; value: string; unit?: string; icon: IconName };
+
+/**
+ * Three small figures under the average. Side by side as tiles when each one has room for its label
+ * at the current text size; otherwise as rows (narrow phones, large text), so no label is ever cut.
+ */
+function KpiGroup({ items }: { items: KpiItem[] }) {
   const c = useColors();
+  const scale = useTextScale();
+  const [width, setWidth] = useState(0);
+  const tiles = width > 0 && (width - spacing.sm * (items.length - 1)) / items.length >= 112 * scale;
   return (
-    <Card style={{ flex: 1, padding: spacing.md, gap: 4 }}>
-      <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>
-        {value}
-        {unit ? <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '400' }}> {unit}</Text> : null}
-      </Text>
-      <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
-        {label}
-      </Text>
-    </Card>
+    <View
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+      style={tiles ? { flexDirection: 'row', gap: spacing.sm, marginTop: spacing.sm } : { marginTop: spacing.sm, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, paddingHorizontal: spacing.md }}
+    >
+      {items.map((k, i) => {
+        const a11y = `${k.label}: ${k.value}${k.unit ? ` ${k.unit}` : ''}`;
+        const value = (
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>
+            {k.value}
+            {k.unit ? <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '400' }}> {k.unit}</Text> : null}
+          </Text>
+        );
+        return tiles ? (
+          <View key={k.label} accessible accessibilityLabel={a11y} style={{ flex: 1, padding: spacing.md, gap: 4, borderRadius: radius.lg, backgroundColor: c.surfaceAlt }}>
+            <Ionicons name={k.icon} size={18} color={c.brand} />
+            {value}
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{k.label}</Text>
+          </View>
+        ) : (
+          <View
+            key={k.label}
+            accessible
+            accessibilityLabel={a11y}
+            style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: spacing.sm,
+              minHeight: 48,
+              paddingVertical: spacing.sm,
+              borderTopWidth: i === 0 ? 0 : 1,
+              borderTopColor: c.border,
+            }}
+          >
+            <Ionicons name={k.icon} size={18} color={c.brand} />
+            <Text style={{ flex: 1, color: c.textMuted, fontSize: font.body }}>{k.label}</Text>
+            {value}
+          </View>
+        );
+      })}
+    </View>
   );
 }

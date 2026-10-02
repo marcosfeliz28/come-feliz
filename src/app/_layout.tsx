@@ -11,7 +11,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Body, Button } from '../components/ui';
 import { useStartup } from '../lib/startup';
 import { useApp } from '../store/app';
-import { palettes, spacing, useColors } from '../theme';
+import { FONT_FAMILY, palettes, spacing, useColors } from '../theme';
 import { loadAppFonts } from '../theme/loadFonts';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -73,7 +73,7 @@ export default function RootLayout() {
           key={textSize}
           screenOptions={{
             headerTintColor: p.primary,
-            headerTitleStyle: { color: p.text },
+            headerTitleStyle: { color: p.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
             headerStyle: { backgroundColor: p.background },
             headerShadowVisible: false,
             headerBackTitle: t('common.back'),

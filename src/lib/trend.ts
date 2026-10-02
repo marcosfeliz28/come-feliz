@@ -17,6 +17,13 @@ export const RATE_MIN_SPAN_DAYS = 7;
 export const STABLE_KG_PER_WEEK = 0.1;
 
 export type TrendPoint = { date: string; kg: number; trend: number };
+
+/**
+ * Weigh-ins needed before the app shows a trend at all (redesign PES02): with fewer, it shows the
+ * weigh-ins and says «Aún sin tendencia», never a line or a direction made from one or two points.
+ */
+export const MIN_TREND_WEIGH_INS = 3;
+export const trendShown = (points: readonly unknown[]): boolean => points.length >= MIN_TREND_WEIGH_INS;
 export type TrendDirection = 'down' | 'up' | 'stable';
 
 /** The trend at each weigh-in, oldest first (`rows` in any order; one per day). */

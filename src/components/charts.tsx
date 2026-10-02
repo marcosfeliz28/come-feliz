@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { View, type LayoutChangeEvent } from 'react-native';
+import { Pressable, View, type LayoutChangeEvent } from 'react-native';
 import { Text } from './typography';
-import Svg, { Circle, Line, Path, Rect, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Line, Path, Text as SvgText } from 'react-native-svg';
 
+import { axisTicks, rangeTicks } from '../lib/chartData';
 import { percentsTo100 } from '../lib/format';
 import { useTween } from '../lib/motion';
 import { font, FONT_FAMILY, radius, spacing, useColors } from '../theme';
@@ -115,136 +116,292 @@ function useWidth(): [number, (e: LayoutChangeEvent) => void] {
   return [width, (e) => setWidth(e.nativeEvent.layout.width)];
 }
 
-/** Daily bars with a dashed goal line. */
-export function BarChart({
-  data,
+/** A bar with a 4 px rounded top and a square foot on the baseline. */
+function barPath(x: number, y: number, w: number, h: number): string {
+  const r = Math.min(4, w / 2, h);
+  return `M${x} ${y + h}V${y + r}Q${x} ${y} ${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h}Z`;
+}
+
+export type ChartBar = {
+  /** Under the bar (e.g. «Mié» and «30/9»); shown every `labelEvery` bars. */
+  label: string;
+  sublabel?: string;
+  /** What a screen reader and the readout say for this bar (e.g. «miércoles 30 sept»). */
+  longLabel: string;
+  /** Null: no record (no bar, and said in words). */
+  value: number | null;
+};
+
+/**
+ * Calories per day (or per week) for Progreso (redesign PRO02, dataviz guide): round ticks on a
+ * hairline grid, the person's goal as a solid labeled line, one terracotta bar per period (never red
+ * for going over), values on the bars only when there are few. Each bar can be tapped or reached
+ * with a screen reader, and «Ver tabla» lists every value in words.
+ */
+export function CalorieChart({
+  bars,
   goal,
-  height = 160,
+  goalLabel,
+  formatValue,
+  noRecord,
+  hint,
+  tableLabels,
   labelEvery = 1,
-  accessibilityLabel,
+  showValues = false,
+  height = 200,
 }: {
-  data: { label: string; value: number }[];
-  goal?: number;
-  height?: number;
+  bars: ChartBar[];
+  goal: number;
+  goalLabel: string;
+  formatValue: (v: number) => string;
+  noRecord: string;
+  hint: string;
+  tableLabels: { show: string; hide: string };
   labelEvery?: number;
-  accessibilityLabel?: string;
+  showValues?: boolean;
+  height?: number;
 }) {
   const c = useColors();
   const [width, onLayout] = useWidth();
-  const labelH = 18;
-  const chartH = height - labelH;
-  const max = Math.max(goal ?? 0, ...data.map((d) => d.value), 1) * 1.1;
-  const slot = data.length > 0 ? width / data.length : 0;
-  const barW = Math.max(2, Math.min(28, slot * 0.6));
+  const [selected, setSelected] = useState<number | null>(null);
+  const [table, setTable] = useState(false);
+  const axisW = 40;
+  const top = showValues ? 18 : 10;
+  const labelH = bars.some((b) => b.sublabel) ? 30 : 18;
+  const plotH = height - top - labelH;
+  const ticks = axisTicks(Math.max(goal, ...bars.map((b) => b.value ?? 0), 1));
+  const maxTick = ticks[ticks.length - 1];
+  const plotW = Math.max(0, width - axisW);
+  const slot = bars.length > 0 ? plotW / bars.length : 0;
+  const barW = Math.max(3, Math.min(24, slot * 0.6));
+  const yOf = (v: number) => top + plotH - (v / maxTick) * plotH;
+  const sel = selected !== null ? bars[selected] : null;
+  // Labels sit under their bar; with thin bars (labels every few) the first and last ones are kept
+  // inside the chart, aligned to its edges.
+  const labelAt = (i: number): { x: number; textAnchor: 'start' | 'middle' | 'end' } =>
+    labelEvery > 1 && i === bars.length - 1
+      ? { x: width - 1, textAnchor: 'end' }
+      : labelEvery > 1 && i === 0
+        ? { x: axisW + 1, textAnchor: 'start' }
+        : { x: axisW + i * slot + slot / 2, textAnchor: 'middle' };
+
   return (
-    <View onLayout={onLayout} style={{ height }} accessible accessibilityLabel={accessibilityLabel}>
-      {width > 0 && (
-        <Svg width={width} height={height}>
-          {data.map((d, i) => {
-            const h = (d.value / max) * chartH;
-            const x = i * slot + (slot - barW) / 2;
-            const over = goal !== undefined && d.value > goal * 1.05;
-            return (
-              <Rect
-                key={i}
-                x={x}
-                y={chartH - h}
-                width={barW}
-                height={Math.max(h, d.value > 0 ? 2 : 0)}
-                rx={Math.min(4, barW / 2)}
-                fill={over ? c.danger : c.primary}
-                opacity={d.value > 0 ? 1 : 0.3}
+    <View style={{ gap: spacing.sm }}>
+      {/* What the tapped bar says, in words (the same as the table). */}
+      <Text accessibilityLiveRegion="polite" style={{ color: sel ? c.text : c.textMuted, fontSize: font.small, fontWeight: sel ? '700' : '400', minHeight: 20 }}>
+        {sel ? `${sel.longLabel}: ${sel.value === null ? noRecord : formatValue(sel.value)}` : hint}
+      </Text>
+      <View onLayout={onLayout} style={{ height }}>
+        {width > 0 && (
+          <>
+            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute' }}>
+              <Svg width={width} height={height}>
+                {ticks.map((tk) => (
+                  <Line key={`g${tk}`} x1={axisW} x2={width} y1={yOf(tk)} y2={yOf(tk)} stroke={c.border} strokeWidth={1} />
+                ))}
+                {ticks.map((tk) => (
+                  <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={yOf(tk) + 4} fontSize={10} fill={c.textMuted} textAnchor="end">
+                    {formatAxis(tk)}
+                  </SvgText>
+                ))}
+                {bars.map((b, i) => {
+                  if (b.value === null || b.value <= 0) return null;
+                  const h = Math.max(2, (b.value / maxTick) * plotH);
+                  const x = axisW + i * slot + (slot - barW) / 2;
+                  return <Path key={`b${i}`} d={barPath(x, top + plotH - h, barW, h)} fill={selected === i ? c.brand : c.primary} />;
+                })}
+                {showValues &&
+                  bars.map((b, i) =>
+                    b.value !== null && b.value > 0 ? (
+                      <SvgText fontFamily={FONT_FAMILY} key={`v${i}`} x={axisW + i * slot + slot / 2} y={Math.max(10, yOf(b.value) - 5)} fontSize={10} fontWeight="bold" fill={c.text} textAnchor="middle">
+                        {formatAxis(b.value)}
+                      </SvgText>
+                    ) : null,
+                  )}
+                {goal > 0 && (
+                  <>
+                    <Line x1={axisW} x2={width} y1={yOf(goal)} y2={yOf(goal)} stroke={c.brand} strokeWidth={1.5} />
+                    <SvgText fontFamily={FONT_FAMILY} x={width - 2} y={yOf(goal) - 5} fontSize={10} fontWeight="bold" fill={c.brand} textAnchor="end">
+                      {goalLabel}
+                    </SvgText>
+                  </>
+                )}
+                {bars.map((b, i) =>
+                  (bars.length - 1 - i) % labelEvery === 0 ? (
+                    <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 13} fontSize={10} fill={c.textMuted}>
+                      {b.label}
+                    </SvgText>
+                  ) : null,
+                )}
+                {bars.map((b, i) =>
+                  b.sublabel && (bars.length - 1 - i) % labelEvery === 0 ? (
+                    <SvgText fontFamily={FONT_FAMILY} key={`s${i}`} {...labelAt(i)} y={top + plotH + 26} fontSize={10} fill={c.textMuted}>
+                      {b.sublabel}
+                    </SvgText>
+                  ) : null,
+                )}
+              </Svg>
+            </View>
+            {/* Each period's whole column can be touched (bigger than its bar) and read aloud. */}
+            {bars.map((b, i) => (
+              <Pressable
+                key={`p${i}`}
+                onPress={() => setSelected((s) => (s === i ? null : i))}
+                accessibilityRole="button"
+                accessibilityState={{ selected: selected === i }}
+                accessibilityLabel={`${b.longLabel}: ${b.value === null ? noRecord : formatValue(b.value)}`}
+                style={{ position: 'absolute', left: axisW + i * slot, top: 0, width: slot, height }}
               />
-            );
-          })}
-          {goal !== undefined && goal > 0 && (
-            <Line
-              x1={0}
-              x2={width}
-              y1={chartH - (goal / max) * chartH}
-              y2={chartH - (goal / max) * chartH}
-              stroke={c.success}
-              strokeWidth={1.5}
-              strokeDasharray="5 4"
-            />
-          )}
-          {data.map((d, i) =>
-            i % labelEvery === 0 ? (
-              <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} x={i * slot + slot / 2} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor="middle">
-                {d.label}
-              </SvgText>
-            ) : null,
-          )}
-        </Svg>
+            ))}
+          </>
+        )}
+      </View>
+      <Pressable
+        onPress={() => setTable((v) => !v)}
+        accessibilityRole="button"
+        accessibilityState={{ expanded: table }}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
+      >
+        <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{table ? tableLabels.hide : tableLabels.show}</Text>
+      </Pressable>
+      {table && (
+        <View>
+          {bars.map((b, i) => (
+            <View
+              key={`r${i}`}
+              accessible
+              accessibilityLabel={`${b.longLabel}: ${b.value === null ? noRecord : formatValue(b.value)}`}
+              style={{ flexDirection: 'row', justifyContent: 'space-between', gap: spacing.md, paddingVertical: 6, borderTopWidth: i === 0 ? 0 : 1, borderTopColor: c.border }}
+            >
+              <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>{b.longLabel}</Text>
+              <Text style={{ color: b.value === null ? c.textMuted : c.text, fontSize: font.small, fontWeight: b.value === null ? '400' : '700', fontVariant: ['tabular-nums'] }}>
+                {b.value === null ? noRecord : formatValue(b.value)}
+              </Text>
+            </View>
+          ))}
+        </View>
       )}
     </View>
   );
 }
 
-/** Line chart for weight (points at their date position). */
+/** Axis numbers without decimals and with thousands grouped (1,000 / 2,000). */
+function formatAxis(v: number): string {
+  return Math.round(v).toLocaleString('en-US');
+}
+
+/**
+ * Weight (or a measurement) over time, each point at its date (redesign PES02, dataviz guide): round
+ * ticks on a hairline grid around the values, every weigh-in as a dot with a ring, and the trend as a
+ * 2 px line only when there is one (`trend`, decided by the screen). Without a trend the dots stay
+ * apart: nothing is drawn between days that have no weigh-in. The last value is labeled; the screen's
+ * history list is the table.
+ */
 export function LineChart({
   points,
   trend,
-  height = 160,
+  height = 180,
   formatValue,
   accessibilityLabel,
+  legend,
 }: {
   points: { x: number; value: number; label?: string }[];
-  /**
-   * Optional smoothed values, one per point (the weight trend, improvement 1). With it, the points
-   * are drawn as light dots and the trend as the line, and the label shows the last trend value.
-   */
+  /** Smoothed values, one per point; omitted while there is no trend yet. */
   trend?: number[];
   height?: number;
   formatValue: (v: number) => string;
   accessibilityLabel?: string;
+  /** Names of the dots and the line, shown when the trend is drawn. */
+  legend?: { points: string; trend: string };
 }) {
   const c = useColors();
   const [width, onLayout] = useWidth();
-  const padX = 8;
-  const padTop = 16;
-  const padBottom = 18;
   if (points.length === 0) return null;
-  const xs = points.map((p) => p.x);
   const smooth = trend && trend.length === points.length ? trend : null;
   const vs = [...points.map((p) => p.value), ...(smooth ?? [])];
+  const ticks = rangeTicks(Math.min(...vs), Math.max(...vs));
+  const lo = ticks[0];
+  const hi = ticks[ticks.length - 1];
+  const decimals = ticks.length > 1 && ticks[1] - ticks[0] < 1 ? 1 : 0;
+  const axisW = 44;
+  const padR = 12;
+  const top = 18;
+  const bottom = 22;
+  const plotH = height - top - bottom;
+  const xs = points.map((p) => p.x);
   const minX = Math.min(...xs);
   const maxX = Math.max(...xs);
-  const minV = Math.min(...vs);
-  const maxV = Math.max(...vs);
-  // At least 1 unit tall, centered: a weight that barely moves is drawn in the middle, not at the bottom.
-  const spanV = Math.max(maxV - minV, 1);
-  const baseV = (minV + maxV) / 2 - spanV / 2;
-  const px = (x: number) => (maxX === minX ? width / 2 : padX + ((x - minX) / (maxX - minX)) * (width - padX * 2));
-  const py = (v: number) => padTop + (1 - (v - baseV) / spanV) * (height - padTop - padBottom);
-  const lineValue = (i: number) => (smooth ? smooth[i] : points[i].value);
-  const d = points.map((p, i) => `${i === 0 ? 'M' : 'L'}${px(p.x).toFixed(1)},${py(lineValue(i)).toFixed(1)}`).join(' ');
+  const plotW = Math.max(0, width - axisW - padR);
+  const px = (x: number) => (maxX === minX ? axisW + plotW / 2 : axisW + 8 + ((x - minX) / (maxX - minX)) * (plotW - 16));
+  const py = (v: number) => top + (1 - (v - lo) / (hi - lo || 1)) * plotH;
+  const d = smooth ? points.map((p, i) => `${i === 0 ? 'M' : 'L'}${px(p.x).toFixed(1)},${py(smooth[i]).toFixed(1)}`).join(' ') : '';
   const first = points[0];
   const last = points[points.length - 1];
-  const lastValue = lineValue(points.length - 1);
+  // The latest weigh-in is labelled beside its own dot (left of it, above, or below near the top),
+  // never the trend's value next to a dot that says something else.
+  const lastY = py(last.value);
+  const lastLabelY = lastY - 10 < 12 ? lastY + 18 : lastY - 10;
   return (
-    <View onLayout={onLayout} style={{ height }} accessible accessibilityLabel={accessibilityLabel}>
-      {width > 0 && (
-        <Svg width={width} height={height}>
-          <Path d={d} stroke={c.primary} strokeWidth={2.5} fill="none" strokeLinejoin="round" strokeLinecap="round" />
-          {points.map((p, i) => (
-            <Circle key={i} cx={px(p.x)} cy={py(p.value)} r={points.length > 30 ? 2 : 3.5} fill={smooth ? c.textMuted : c.primary} opacity={smooth ? 0.6 : 1} />
-          ))}
-          <SvgText fontFamily={FONT_FAMILY} x={px(last.x)} y={py(lastValue) - 8} fontSize={11} fontWeight="bold" fill={c.text} textAnchor="end">
-            {formatValue(lastValue)}
-          </SvgText>
-          {first.label && (
-            <SvgText fontFamily={FONT_FAMILY} x={padX} y={height - 4} fontSize={10} fill={c.textMuted}>
-              {first.label}
-            </SvgText>
-          )}
-          {last.label && points.length > 1 && (
-            <SvgText fontFamily={FONT_FAMILY} x={width - padX} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor="end">
-              {last.label}
-            </SvgText>
-          )}
-        </Svg>
+    <View style={{ gap: spacing.sm }}>
+      {smooth && legend && (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: c.textMuted }} />
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{legend.points}</Text>
+          </View>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <View style={{ width: 14, height: 2, borderRadius: 1, backgroundColor: c.brand }} />
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{legend.trend}</Text>
+          </View>
+        </View>
       )}
+      <View onLayout={onLayout} style={{ height }} accessible accessibilityLabel={accessibilityLabel}>
+        {width > 0 && (
+          <Svg width={width} height={height}>
+            {ticks.map((tk) => (
+              <Line key={`g${tk}`} x1={axisW} x2={width - padR} y1={py(tk)} y2={py(tk)} stroke={c.border} strokeWidth={1} />
+            ))}
+            {ticks.map((tk) => (
+              <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={py(tk) + 4} fontSize={10} fill={c.textMuted} textAnchor="end">
+                {tk.toFixed(decimals)}
+              </SvgText>
+            ))}
+            {smooth && <Path d={d} stroke={c.brand} strokeWidth={2} fill="none" strokeLinejoin="round" strokeLinecap="round" />}
+            {points.map((p, i) => (
+              <Circle
+                key={i}
+                cx={px(p.x)}
+                cy={py(p.value)}
+                r={points.length > 30 ? 3 : 4}
+                fill={smooth ? c.textMuted : c.brand}
+                stroke={c.surface}
+                strokeWidth={2}
+              />
+            ))}
+            <SvgText
+              fontFamily={FONT_FAMILY}
+              x={points.length > 1 ? px(last.x) - 8 : px(last.x)}
+              y={lastLabelY}
+              fontSize={11}
+              fontWeight="bold"
+              fill={c.text}
+              textAnchor={points.length > 1 ? 'end' : 'middle'}
+            >
+              {formatValue(last.value)}
+            </SvgText>
+            {first.label && (
+              <SvgText fontFamily={FONT_FAMILY} x={px(first.x)} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor={points.length > 1 ? 'start' : 'middle'}>
+                {first.label}
+              </SvgText>
+            )}
+            {last.label && points.length > 1 && (
+              <SvgText fontFamily={FONT_FAMILY} x={px(last.x)} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor="end">
+                {last.label}
+              </SvgText>
+            )}
+          </Svg>
+        )}
+      </View>
     </View>
   );
 }
