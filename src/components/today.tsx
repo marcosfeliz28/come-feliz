@@ -1,11 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
-import { mealArtFor } from '../lib/foodArt';
+import { mealArtFor, type FoodArtKind } from '../lib/foodArt';
 import { formatFixed, formatNumber } from '../lib/format';
 import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
@@ -187,33 +187,24 @@ export function DaySummaryCard({
           )}
         </Pressable>
       </View>
-      <View
-        style={{
-          flexDirection: 'row',
-          flexWrap: 'wrap',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          columnGap: spacing.md,
-          paddingTop: spacing.sm,
-          borderTopWidth: StyleSheet.hairlineWidth,
-          borderTopColor: c.border,
-        }}
-      >
-        <Text accessibilityLiveRegion="polite" style={{ flexShrink: 1, color: c.text, fontSize: font.small + 1, fontWeight: '600', fontVariant: ['tabular-nums'] }}>
-          {balance}
-        </Text>
+      {/* The goal under the ring, centred (as on the board), and what is left in words. */}
+      <View style={{ alignItems: 'center', gap: 2, marginTop: -spacing.sm }}>
         <Pressable
           onPress={onEditGoal}
           accessibilityRole="button"
           accessibilityLabel={t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) })}
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: TOUCH, opacity: pressed ? 0.6 : 1 })}
         >
-          <Text style={{ color: c.text, fontSize: font.small + 1 }}>
-            {t('diary.goal')} <Text style={{ fontWeight: '700' }}>{`${formatNumber(goals.kcal, locale)}\u00A0${t('common.kcal')}`}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.body }}>
+            {t('diary.goal')} <Text style={{ color: c.text, fontWeight: '700' }}>{`${formatNumber(goals.kcal, locale)}\u00A0${t('common.kcal')}`}</Text>
           </Text>
           <Ionicons name="create-outline" size={16} color={c.primary} style={{ marginLeft: 4 }} />
         </Pressable>
+        <Text accessibilityLiveRegion="polite" style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'], textAlign: 'center' }}>
+          {balance}
+        </Text>
       </View>
+      <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.border }} />
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
         {macros.map((m) => (
           <MacroCell key={m.key} label={t(`macros.${m.key}`)} value={m.value} goal={m.goal} color={m.color} />
@@ -225,79 +216,95 @@ export function DaySummaryCard({
 
 export type QuickAction = { icon: IconName; label: string; onPress: () => void };
 
-/**
- * The main action (log food) and, below it, the other ways to log (scan, photo, voice) as three
- * equal tiles. Each opens its own flow; none logs anything by itself.
- */
-export function LogActions({ onLog, quick }: { onLog: () => void; quick: QuickAction[] }) {
+/** The main action: log food (the board's big terracotta button). */
+export function LogButton({ onLog }: { onLog: () => void }) {
   const { t } = useTranslation();
+  return <Button title={t('diary.logFood')} icon="add" onPress={onLog} style={{ minHeight: 56 }} />;
+}
+
+/** The other ways to log (scan, photo, voice) as three equal tiles; none logs anything by itself. */
+export function QuickTiles({ quick }: { quick: QuickAction[] }) {
   const c = useColors();
   return (
-    <View style={{ gap: spacing.md }}>
-      <Button title={t('diary.logFood')} icon="add" onPress={onLog} style={{ minHeight: 56 }} />
-      <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-        {quick.map((q) => (
-          <Pressable
-            key={q.label}
-            onPress={q.onPress}
-            accessibilityRole="button"
-            style={({ pressed }) => ({
-              flex: 1,
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 4,
-              minHeight: 68,
-              paddingHorizontal: spacing.xs,
-              paddingVertical: spacing.sm,
-              borderRadius: radius.md,
-              backgroundColor: c.primarySoft,
-              opacity: pressed ? 0.7 : 1,
-            })}
-          >
-            <Ionicons name={q.icon} size={22} color={c.primary} />
-            <Text numberOfLines={2} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>
-              {q.label}
-            </Text>
-          </Pressable>
-        ))}
-      </View>
+    <View style={{ flexDirection: 'row', gap: spacing.sm }}>
+      {quick.map((q) => (
+        <Pressable
+          key={q.label}
+          onPress={q.onPress}
+          accessibilityRole="button"
+          style={({ pressed }) => ({
+            flex: 1,
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 6,
+            minHeight: 76,
+            paddingHorizontal: spacing.xs,
+            paddingVertical: spacing.sm,
+            borderRadius: radius.lg,
+            backgroundColor: c.primarySoft,
+            opacity: pressed ? 0.7 : 1,
+          })}
+        >
+          <Ionicons name={q.icon} size={26} color={c.primary} />
+          <Text numberOfLines={2} style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>
+            {q.label}
+          </Text>
+        </Pressable>
+      ))}
     </View>
   );
 }
 
 /**
- * Entry to «¿Qué como ahora?»: Dominican ideas, with a drawing of a plate (not a photo of any dish,
- * and not a portion). The person chooses what and how much.
+ * Entry to «¿Qué como ahora?» as on the board: one dish from here (the first idea of the «Comida de
+ * aquí» order for what is left today), its picture and «Ver ideas». The picture shows the kind of
+ * food, never a portion; the person chooses what and how much in the ideas screen.
  */
-export function WhatToEatCard({ onPress }: { onPress: () => void }) {
+export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: FoodArtKind } | null; onPress: () => void }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const { width } = useWindowDimensions();
+  const picture = Math.round(Math.min(168, Math.max(116, width * 0.36)));
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={`${t('diary.ideasEyebrow')}. ${idea ? idea.name : t('whatToEat.title')}. ${t('diary.whatToEatHint')}`}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'stretch', minHeight: 176, borderRadius: radius.xl, backgroundColor: c.primarySoft, overflow: 'hidden', opacity: pressed ? 0.85 : 1 })}
+    >
+      <View style={{ flex: 1, gap: 6, padding: spacing.lg, justifyContent: 'center' }}>
+        <Eyebrow color={c.primary}>{t('diary.ideasEyebrow')}</Eyebrow>
+        <Text style={{ color: c.text, fontSize: font.title - 2, fontWeight: '700', letterSpacing: -0.2 }}>{idea ? idea.name : t('whatToEat.title')}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{t('diary.whatToEatHint')}</Text>
+        <View style={{ alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: spacing.lg, minHeight: 44, justifyContent: 'center', borderRadius: radius.md, backgroundColor: c.primary }}>
+          <Text style={{ color: c.onPrimary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.seeIdeas')}</Text>
+        </View>
+      </View>
+      <FoodArt kind={idea?.kind ?? 'plate'} width={picture} height={176} rounded={0} />
+    </Pressable>
+  );
+}
+
+/**
+ * «Tu próximo paso» (board 1): one kind suggestion about logging, never about eating: log the first
+ * meal, complete the day, or mark it as complete once the main meals are in.
+ */
+export function NextStepCard({ text, onPress }: { text: string; onPress: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${t('whatToEat.title')}. ${t('diary.whatToEatHint')}`}
-      style={({ pressed }) => ({
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.md,
-        padding: spacing.lg,
-        borderRadius: radius.xl,
-        backgroundColor: c.primarySoft,
-        overflow: 'hidden',
-        opacity: pressed ? 0.85 : 1,
-      })}
+      accessibilityLabel={`${t('diary.nextStepTitle')}. ${text}`}
+      style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surfaceAlt, opacity: pressed ? 0.75 : 1 })}
     >
-      <View style={{ flex: 1, gap: 6 }}>
-        <Eyebrow color={c.primary}>{t('whatToEat.eyebrow')}</Eyebrow>
-        <Text style={{ color: c.text, fontSize: font.title, fontWeight: '700', letterSpacing: -0.2 }}>{t('whatToEat.title')}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{t('diary.whatToEatHint')}</Text>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 }}>
-          <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.seeIdeas')}</Text>
-          <Ionicons name="arrow-forward" size={16} color={c.primary} />
-        </View>
+      <Ionicons name="footsteps-outline" size={28} color={c.brand} />
+      <View style={{ flex: 1, gap: 2 }}>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.nextStepTitle')}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small }}>{text}</Text>
       </View>
-      <FoodArt kind="plate" width={112} rounded={radius.lg} />
+      <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
     </Pressable>
   );
 }
@@ -305,8 +312,8 @@ export function WhatToEatCard({ onPress }: { onPress: () => void }) {
 /**
  * One meal as a compact row: a drawing of its main food, name, what was eaten and calories. Tapping
  * it opens «Tu plato», with its foods (each one editable) and its actions. A meal with nothing
- * logged says «Sin registrar» (not zero calories), opens «Añadir» directly and offers to copy from
- * another day (which shows a preview before adding anything).
+ * logged says «Sin registrar» (not zero calories) and opens «Añadir» directly, where «Copiar de otro
+ * día» shows a preview before adding anything (as on board 1, the row itself has no other links).
  */
 export function MealRow({
   meal,
@@ -314,7 +321,6 @@ export function MealRow({
   first,
   onOpen,
   onAdd,
-  onCopy,
   proteinTarget,
 }: {
   meal: MealType;
@@ -322,7 +328,6 @@ export function MealRow({
   first: boolean;
   onOpen: () => void;
   onAdd: () => void;
-  onCopy: () => void;
   /** Grams of protein the person wants in this meal (Avanzado, «Proteína por comida»). */
   proteinTarget?: number;
 }) {
@@ -338,7 +343,7 @@ export function MealRow({
     proteinTarget && proteinTarget > 0
       ? t('proteinSplit.mealProgress', { eaten: formatNumber(protein, locale), target: formatNumber(proteinTarget, locale) })
       : null;
-  const thumb = 56;
+  const thumb = 64;
 
   return (
     <View style={{ borderTopWidth: first ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border, paddingVertical: spacing.xs }}>
@@ -386,19 +391,6 @@ export function MealRow({
         )}
       </Pressable>
 
-      {empty && (
-        <View style={{ flexDirection: 'row', paddingLeft: thumb + spacing.md }}>
-          <Pressable
-            onPress={onCopy}
-            accessibilityRole="button"
-            accessibilityLabel={`${t('diary.copyFromDay')}: ${name}`}
-            style={({ pressed }) => ({ flexDirection: 'row', flexShrink: 1, alignItems: 'center', gap: 4, minHeight: TOUCH, paddingRight: spacing.md, opacity: pressed ? 0.6 : 1 })}
-          >
-            <Ionicons name="copy-outline" size={18} color={c.primary} />
-            <Text style={{ flexShrink: 1, color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.copyFromDay')}</Text>
-          </Pressable>
-        </View>
-      )}
     </View>
   );
 }

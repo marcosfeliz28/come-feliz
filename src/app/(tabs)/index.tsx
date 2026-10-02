@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Text } from '../../components/typography';
@@ -14,7 +14,7 @@ import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
 import { BrandBar } from '../../components/AppHeader';
-import { DayHeader, DaySummaryCard, LogActions, MealRow, WaterRow, WhatToEatCard, type QuickAction } from '../../components/today';
+import { DayHeader, DaySummaryCard, LogButton, MealRow, NextStepCard, QuickTiles, WaterRow, WhatToEatCard, type QuickAction } from '../../components/today';
 import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, Screen, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
@@ -50,6 +50,10 @@ import { useReducedMotion } from '../../lib/motion';
 import { sumTotals } from '../../lib/nutrition';
 import { hasFeature } from '../../lib/tiers';
 import { suggestedMeal } from '../../lib/meals';
+import { foodArtFor } from '../../lib/foodArt';
+import { remainingToday, suggestFoods } from '../../lib/suggest';
+import { LOCAL_FOODS } from '../../data/foods-latam';
+import { localFoodGroup } from '../../data/foodGroups';
 import { computeStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } from '../../lib/streak';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
@@ -194,6 +198,37 @@ export default function TodayScreen() {
   const totals = sumTotals(entries);
   const dayGoals = { kcal: goals?.kcal ?? 2000, protein: goals?.protein ?? 0, carbs: goals?.carbs ?? 0, fat: goals?.fat ?? 0 };
   const remaining = dayGoals.kcal - totals.kcal;
+  // The dish on the ideas card: the first idea of the «Comida de aquí» order for what is left today.
+  const idea = useMemo(() => {
+    if (age !== 0 || !(remaining > 0)) return null;
+    const left = remainingToday(dayGoals, entries);
+    // A Dominican dish first (as on the board); any dish from here when none fits.
+    const first =
+      suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local', category: 'dominican' }).items[0] ??
+      suggestFoods(LOCAL_FOODS, left, locale, { limit: 1, sort: 'local' }).items[0];
+    if (!first) return null;
+    const food = LOCAL_FOODS.find((f) => `local:${f.id}` === first.key);
+    return { name: first.name, kind: foodArtFor({ name: food?.name.es ?? first.name, group: food ? localFoodGroup(food.id, food.category).group : null }) };
+    // dayGoals is rebuilt each render from goals; its numbers are what matter.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [age, remaining, entries, locale, goals]);
+  // «Tu próximo paso»: log the first meal, the next main meal still empty, or mark the day complete.
+  const nextStep = (() => {
+    if (age !== 0 || complete) return null;
+    if (entries.length === 0) return { text: t('diary.nextStepFirst'), onPress: () => openAdd(suggestedMeal()) };
+    const missing = (['breakfast', 'lunch', 'dinner'] as const).find((m) => !entries.some((e) => e.meal === m));
+    if (missing) return { text: t('diary.nextStepMeal', { missing: t(`diary.missing.${missing}`) }), onPress: () => openAdd(missing) };
+    return {
+      text: t('diary.nextStepMark'),
+      onPress: () => {
+        setComplete(true);
+        setDayComplete(date, true).catch(() => {
+          setComplete(false);
+          setLoadError(true);
+        });
+      },
+    };
+  })();
 
   const dayLabel = age === 0 ? t('common.today') : age === 1 ? t('common.yesterday') : formatDateLong(date, locale);
 
@@ -259,6 +294,11 @@ export default function TodayScreen() {
         <View accessibilityLabel={t('common.loading')} style={{ height: 380, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }} />
       )}
 
+      <LogButton onLog={() => openAdd(suggestedMeal())} />
+
+      <WaterRow ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
+
+      {/* A message from the coach only when there is a real one (board 1, third view). */}
       {age === 0 && coachMessage && (
         <CoachMessageCard
           message={coachMessage}
@@ -269,35 +309,29 @@ export default function TodayScreen() {
         />
       )}
 
-      <LogActions onLog={() => openAdd(suggestedMeal())} quick={quick} />
-
-      <WaterRow ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
-
-      {advanced && entries.length > 0 && <MicrosCard entries={entries} title={t('micros.dayTitle')} />}
     </>
   );
   const second = (
     <>
-      {/* Ideas only for today and while there are calories left: never to eat past the goal. */}
-      {age === 0 && remaining > 0 && <WhatToEatCard onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />}
-
-      {/* The coach's message of the day, from the 200 reserve messages, when he didn't send one. */}
-      {age === 0 && !coachMessage && showCoachTip && <CoachTipCard text={tipOfDay(today)[locale]} />}
-
       <View style={{ gap: spacing.md }}>
-        <SectionTitle
-          right={
-            <Pressable
-              onPress={() => router.push({ pathname: '/saved-meals', params: { meal: suggestedMeal(), date } })}
-              accessibilityRole="button"
-              style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
-            >
-              <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('add.savedMeals')}</Text>
-            </Pressable>
-          }
-        >
-          {t('diary.yourMeals')}
-        </SectionTitle>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: spacing.md }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title + 2, fontWeight: '700', letterSpacing: -0.3 }}>
+            {t('diary.yourMeals')}
+          </Text>
+          <Pressable
+            onPress={() => router.push({ pathname: '/saved-meals', params: { meal: suggestedMeal(), date } })}
+            accessibilityRole="button"
+            style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+          >
+            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('add.savedMeals')}</Text>
+          </Pressable>
+        </View>
+
+        {/* Ideas only for today and while there are calories left: never to eat past the goal. */}
+        {age === 0 && remaining > 0 && <WhatToEatCard idea={idea} onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />}
+
+        <QuickTiles quick={quick} />
+
         <Card style={{ paddingVertical: spacing.xs }}>
           {MEAL_TYPES.map((meal, i) => (
             <MealRow
@@ -307,12 +341,18 @@ export default function TodayScreen() {
               entries={entries.filter((e) => e.meal === meal)}
               onOpen={() => router.push({ pathname: '/meal', params: { meal, date } })}
               onAdd={() => openAdd(meal)}
-              onCopy={() => router.push({ pathname: '/copy-meal', params: { meal, date } })}
               proteinTarget={advanced && proteinSplit ? proteinSplit[meal] : undefined}
             />
           ))}
         </Card>
       </View>
+
+      {nextStep && <NextStepCard text={nextStep.text} onPress={nextStep.onPress} />}
+
+      {/* The coach's message of the day, from the 200 reserve messages, when he didn't send one. */}
+      {age === 0 && !coachMessage && showCoachTip && <CoachTipCard text={tipOfDay(today)[locale]} />}
+
+      {advanced && entries.length > 0 && <MicrosCard entries={entries} title={t('micros.dayTitle')} />}
 
       {advanced && age === 0 && <AdvancedTools fast={fast} proteinSplit={proteinSplit} review={review} />}
 
