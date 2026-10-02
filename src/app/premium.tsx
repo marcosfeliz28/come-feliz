@@ -243,7 +243,7 @@ export default function PremiumScreen() {
       )}
 
       <Small style={{ textAlign: 'center' }}>{t('premium.legal')}</Small>
-      <View style={{ flexDirection: 'row', justifyContent: 'center', gap: spacing.lg }}>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.lg }}>
         <Button
           title={t('settings.terms')}
           variant="ghost"

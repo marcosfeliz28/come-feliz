@@ -24,12 +24,12 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
     >
       <View style={{ flex: 1, gap: 2 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-          <Text style={{ color: c.text, fontSize: font.body, flexShrink: 1 }} numberOfLines={2}>
+          <Text style={{ color: c.text, fontSize: font.body, flexShrink: 1 }} numberOfLines={3}>
             {item.name}
           </Text>
           {tag && <Badge label={tag} />}
         </View>
-        <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={1}>
+        <Text style={{ color: c.textMuted, fontSize: font.small }} numberOfLines={2}>
           {[item.brand, serving.label].filter(Boolean).join(' · ')}
         </Text>
       </View>

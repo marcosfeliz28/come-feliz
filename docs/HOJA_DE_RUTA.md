@@ -1,4 +1,4 @@
-# Come Feliz: hoja de ruta (1 de octubre de 2026)
+# Come Feliz: hoja de ruta (2 de octubre de 2026)
 
 > **Actualizada con la resolución de la doble auditoría** (ChatGPT y Gemini, consolidada por el
 > dueño). Cambios: se añade una **fase 0 de estabilización**; «gasto real» pasa a llamarse **gasto
@@ -110,12 +110,17 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
     *Lifesum (Life Score)*
 24. **Semáforo de alimentos** (fase 7) — verde, amarillo o rojo. *Noom*
 25. **Consejo del coach del día** (fase 7) — mensaje corto diario. *Noom (lecciones)*
-26. **Insignias y logros** (fase 7). *Lose It!*
-27. **Recordatorios inteligentes** (fase 7) — solo si no se ha anotado una comida a su hora.
+26. **Insignias y logros** (fase 7; **hecha la primera parte** en «Tu constancia»: rachas, días completos
+    y agua; nada premia comer más o menos). *Lose It!*
+27. **Recordatorios inteligentes** (fase 7, **hecho**) — solo si no se ha anotado una comida a su hora;
+    los de agua paran al llegar a la meta.
     *MyFitnessPal, Lose It!*
-28. **Foto ahora, anotar después** (fase 7). *MyFitnessPal*
-29. **Letra grande y accesibilidad** (desde la fase 6; **hecha la primera parte**) — para personas mayores o con poca vista, y
-    lectores de pantalla en toda la app.
+28. **Foto ahora, anotar después** (fase 7, **hecho**) — fotos privadas en el teléfono, fuera de los
+    respaldos. *MyFitnessPal*
+29. **Letra grande y accesibilidad** (desde la fase 6; **hechas la primera y la segunda parte**: letra
+    grande y 320 de ancho revisados en todas las pantallas, y nombres para lectores de pantalla
+    comprobados con pruebas automáticas) — para personas mayores o con poca vista. Falta probarlo con
+    TalkBack y VoiceOver en teléfonos.
 30. **Comida rápida y restaurantes dominicanos** (fase 8) — pica pollo, chimi, yaroa, cadenas locales.
     *Fitia*
 
@@ -134,7 +139,8 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 18. **Metas de día de entreno y de descanso** (fase 7). *MacroFactor, Carbon*
 19. **Proteína por comida** (fase 7). *MyFitnessPal*
 20. **Retos en grupo** (fase 10) — amigos o clientes compiten por rachas. *Lose It!*
-31. **Micronutrientes** (fase 7) — fibra, sodio, azúcar añadida, vitaminas. *Cronometer*
+31. **Micronutrientes** (fase 7; **hecha la primera parte**: fibra, azúcares totales y sodio, sin
+    metas) — falta azúcar añadida, vitaminas y minerales. *Cronometer*
 32. **Acompañamiento GLP-1** (pendiente clínico) — Ozempic o Mounjaro: registro y recordatorio, sin
     ajustar dosis. *MyFitnessPal (2026)*
 33. **Glucosa y diabetes** (pendiente clínico) — registro de glucosa junto a los carbohidratos, sin
@@ -165,7 +171,13 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
 una compilación nueva (V9). Los bocetos de la fase 7 están en un Artifact privado del dueño.
 
 **Diseño nuevo, primer lote: hecho** (Hoy y «¿Qué como ahora?»; detalle en `docs/AUDITORIA.md`).
-Siguen Tu plato, Tu constancia, Hoy avanzado y Revisión semanal.
+
+**Fase 7, lo que no esperaba decisiones: hecho** (2 de octubre de 2026): Tu plato, Tu constancia,
+el diseño nuevo en el resto de la app y las mejoras 26 (primera parte), 27, 28 y 31 (primera parte),
+más una revisión general de textos, letra grande y lectores de pantalla. Detalle en
+`docs/AUDITORIA.md`, «Diseño nuevo: resto de pantallas». Siguen, cuando el dueño decida: Hoy avanzado
+(ayuno, semana flexible, proteína por comida), Revisión semanal (gasto estimado, propuesta de meta,
+fecha), consejo del coach, nota del día y semáforo.
 
 Las fases 6 y 7 funcionan en el teléfono, sin servidor ni cuentas nuevas. Una fase propuesta no
 autoriza a programar todo lo que contiene: cada fase se confirma con el dueño.

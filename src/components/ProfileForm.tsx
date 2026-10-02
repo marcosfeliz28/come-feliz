@@ -202,12 +202,14 @@ export function AboutYouFields({ form }: { form: ProfileFormState }) {
             onChangeText={(v) => set('heightFt', v.replace(/\D/g, '').slice(0, 1))}
             keyboardType="number-pad"
             suffix={t('profile.ft')}
+            accessibilityLabel={t('profile.heightFeetA11y')}
             placeholder="5"
             containerStyle={{ flex: 1 }}
             error={err(errors.height)}
           />
           <Field
             label=" "
+            accessibilityLabel={t('profile.heightInchesA11y')}
             value={values.heightIn}
             onChangeText={(v) => set('heightIn', v.replace(/\D/g, '').slice(0, 2))}
             keyboardType="number-pad"

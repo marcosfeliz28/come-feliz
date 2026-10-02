@@ -25,6 +25,18 @@ export function MicrosCard({ entries, title }: { entries: readonly LogEntry[]; t
     { key: 'sugar', label: t('macros.sugar'), value: m.sugar, unit: 'g', decimals: 1 },
     { key: 'sodium', label: t('macros.sodium'), value: m.sodium, unit: 'mg', decimals: 0 },
   ] as const;
+  // None of the foods has any of the three: one plain sentence instead of three «no data».
+  const none = items.every((i) => i.value.withData === 0);
+  if (none) {
+    return (
+      <View style={{ backgroundColor: c.surface, borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, padding: spacing.lg + 4, gap: spacing.sm }}>
+        <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '800' }}>
+          {title}
+        </Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('micros.none', { count: m.total })}</Text>
+      </View>
+    );
+  }
   return (
     <View
       style={{

@@ -205,7 +205,7 @@ export default function FoodScreen() {
       />
       <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
         {food.imageUrl ? (
-          <Image source={{ uri: food.imageUrl }} style={{ width: 64, height: 64, borderRadius: radius.md, backgroundColor: c.surfaceAlt }} />
+          <Image source={{ uri: food.imageUrl }} accessible={false} style={{ width: 64, height: 64, borderRadius: radius.md, backgroundColor: c.surfaceAlt }} />
         ) : null}
         <View style={{ flex: 1, gap: 4 }}>
           {!recipeMode && (

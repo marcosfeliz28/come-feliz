@@ -115,6 +115,7 @@ export default function PendingPhotosScreen() {
             source={{ uri: photo.uri }}
             style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
             resizeMode="cover"
+            accessible
             accessibilityLabel={t('pending.photoOf', { meal: t(`meals.${photo.meal}`), date: formatDateLong(photo.date, locale) })}
           />
           <View style={{ padding: spacing.lg, gap: spacing.md }}>

@@ -394,10 +394,10 @@ export function MealRow({
             onPress={onCopy}
             accessibilityRole="button"
             accessibilityLabel={`${t('diary.copyFromDay')}: ${name}`}
-            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: TOUCH, paddingRight: spacing.md, opacity: pressed ? 0.6 : 1 })}
+            style={({ pressed }) => ({ flexDirection: 'row', flexShrink: 1, alignItems: 'center', gap: 4, minHeight: TOUCH, paddingRight: spacing.md, opacity: pressed ? 0.6 : 1 })}
           >
             <Ionicons name="copy-outline" size={18} color={c.primary} />
-            <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.copyFromDay')}</Text>
+            <Text style={{ flexShrink: 1, color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.copyFromDay')}</Text>
           </Pressable>
         </View>
       )}

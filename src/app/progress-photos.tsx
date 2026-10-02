@@ -74,6 +74,7 @@ export default function ProgressPhotosScreen() {
       source={{ uri: photo.uri }}
       style={{ width: '100%', height, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
       resizeMode="cover"
+      accessible
       accessibilityLabel={t('progressPhotos.photoOf', { date: formatDateLong(photo.date, locale) })}
     />
   );

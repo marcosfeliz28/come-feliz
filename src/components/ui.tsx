@@ -174,6 +174,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
           gap: spacing.sm,
           opacity: inactive ? 0.5 : pressed ? 0.85 : 1,
           minHeight: small ? 44 : 52,
+          maxWidth: '100%',
         },
         style,
       ]}
@@ -183,7 +184,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
       ) : (
         <>
           {icon && <Ionicons name={icon} size={small ? 16 : 20} color={fg} />}
-          <Text style={{ color: fg, fontSize: small ? font.small + 1 : font.body, fontWeight: '700' }}>{title}</Text>
+          <Text style={{ color: fg, fontSize: small ? font.small + 1 : font.body, fontWeight: '700', flexShrink: 1, textAlign: 'center' }}>{title}</Text>
         </>
       )}
     </Pressable>
@@ -249,8 +250,9 @@ export function Field({ label, error, suffix, containerStyle, style, ...input }:
           placeholderTextColor={c.textMuted}
           style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, style]}
           {...input}
-          // After the spread: an error is always read, even when the caller passes its own hint.
-          accessibilityLabel={input.accessibilityLabel ?? label}
+          // After the spread: an error is always read, even when the caller passes its own hint. The
+          // unit is part of the name («Peso, kg»), so a screen reader says what to type.
+          accessibilityLabel={input.accessibilityLabel ?? ([label?.trim(), suffix].filter(Boolean).join(', ') || undefined)}
           accessibilityHint={error ? [error, input.accessibilityHint].filter(Boolean).join('. ') : input.accessibilityHint}
         />
         {suffix && <Text style={{ color: c.textMuted, fontSize: font.body, marginLeft: spacing.sm }}>{suffix}</Text>}
@@ -275,8 +277,11 @@ export function Segmented<T extends string | number>({
 }) {
   const c = useColors();
   const { width } = useWindowDimensions();
-  // Room for every label on one line: about 96 points per option at normal size, more with big text.
-  const crowded = options.length * 96 * useTextScale() > width - spacing.lg * 2;
+  // Room for every label on one line: at least 96 points per option, or what its words need (about
+  // 9 points a letter plus padding at normal size), more with big text.
+  const scale = useTextScale();
+  const needed = options.reduce((sum, o) => sum + Math.max(96, o.label.length * 9 + 28) * scale, 0);
+  const crowded = needed > width - spacing.lg * 2;
   if (crowded) {
     return (
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>

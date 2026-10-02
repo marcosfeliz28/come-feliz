@@ -55,11 +55,11 @@ export default function RemindersScreen() {
                 <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{t(`meals.${meal}`)}</Text>
                 {r.enabled && (
                   <>
-                    <IconButton icon="remove-circle-outline" label="−15 min" onPress={() => shift(meal, -15)} />
+                    <IconButton icon="remove-circle-outline" label={t('reminders.earlier', { meal: t(`meals.${meal}`) })} onPress={() => shift(meal, -15)} />
                     <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', minWidth: 52, textAlign: 'center' }}>
                       {formatTime(r.hour, r.minute)}
                     </Text>
-                    <IconButton icon="add-circle-outline" label="+15 min" onPress={() => shift(meal, 15)} />
+                    <IconButton icon="add-circle-outline" label={t('reminders.later', { meal: t(`meals.${meal}`) })} onPress={() => shift(meal, 15)} />
                   </>
                 )}
                 <Switch
@@ -67,7 +67,7 @@ export default function RemindersScreen() {
                   onValueChange={(on) => apply({ ...reminders, [meal]: { ...r, enabled: on } }, on)}
                   trackColor={{ true: c.primary, false: c.border }}
                   {...SWITCH_THUMB}
-                  accessibilityLabel={t(`meals.${meal}`)}
+                  accessibilityLabel={t('reminders.mealA11y', { meal: t(`meals.${meal}`) })}
                 />
               </View>
             </View>
@@ -85,8 +85,8 @@ export default function RemindersScreen() {
             value={reminders.water.enabled}
             onValueChange={(on) => apply({ ...reminders, water: { enabled: on } }, on)}
             trackColor={{ true: c.primary, false: c.border }}
-                  {...SWITCH_THUMB}
-            accessibilityLabel={t('reminders.water')}
+            {...SWITCH_THUMB}
+            accessibilityLabel={t('reminders.waterA11y')}
           />
         </View>
       </Card>

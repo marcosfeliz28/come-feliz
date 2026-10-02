@@ -283,7 +283,13 @@ export default function PhotoScreen() {
       {phase.kind === 'idle' && params.uri ? (
         <View style={{ gap: spacing.md }}>
           <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
-            <Image source={{ uri: params.uri }} style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }} resizeMode="cover" />
+            <Image
+              source={{ uri: params.uri }}
+              style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
+              resizeMode="cover"
+              accessible
+              accessibilityLabel={t('pending.yourPhoto')}
+            />
           </View>
           <Button title={t('photo.analyzeSaved')} icon="sparkles-outline" onPress={() => analyzeSaved(params.uri!)} disabled={outOfCredits} />
           <Small>{t('photo.analyzeSavedHint')}</Small>
@@ -306,6 +312,8 @@ export default function PhotoScreen() {
             source={{ uri: phase.uri }}
             style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
             resizeMode="cover"
+            accessible
+            accessibilityLabel={t('pending.yourPhoto')}
           />
           {phase.kind === 'analyzing' && <ScanOverlay />}
         </View>

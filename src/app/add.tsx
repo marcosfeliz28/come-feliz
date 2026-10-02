@@ -202,6 +202,7 @@ export default function AddScreen() {
               source={{ uri: params.photo }}
               style={{ width: 88, height: 66, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
               resizeMode="cover"
+              accessible
               accessibilityLabel={t('pending.yourPhoto')}
             />
             <Small style={{ flex: 1 }}>{t('pending.logHint')}</Small>

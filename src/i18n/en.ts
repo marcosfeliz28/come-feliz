@@ -78,6 +78,8 @@ export const en: Translation = {
     imperial: 'Pounds & feet',
     metric: 'Kilograms & cm',
     ft: 'ft',
+    heightFeetA11y: 'Height, feet',
+    heightInchesA11y: 'Height, inches',
     in: 'in',
     activityTitle: 'How active are you?',
     activity: {
@@ -717,6 +719,8 @@ export const en: Translation = {
     coveragePartial_one: 'Only {{count}} of {{total}} foods has this value',
     coveragePartial_other: 'Only {{count}} of {{total}} foods have this value',
     noData: 'No data',
+    none_one: 'This food has no fiber, sugars or sodium in the food database (your own foods and AI photos don’t have them).',
+    none_other: 'These foods have no fiber, sugars or sodium in the food database (your own foods and AI photos don’t have them).',
     note: 'Only foods that have the value in the food list count. Entries from before this version, AI photos and your own foods don’t have it.',
   },
   pending: {
@@ -875,6 +879,10 @@ export const en: Translation = {
     meals: 'Meals',
     water: 'Water',
     waterHint: 'Every 2 hours, 10:00–20:00',
+    mealA11y: 'Reminder: {{meal}}',
+    waterA11y: 'Water reminders',
+    earlier: '{{meal}}: 15 minutes earlier',
+    later: '{{meal}}: 15 minutes later',
     permissionDenied: 'Turn on notifications for Come Feliz in your phone settings.',
     notif: {
       breakfast: 'What did you have for breakfast? 🍳',

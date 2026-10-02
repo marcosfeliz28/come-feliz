@@ -3,6 +3,8 @@
  * Improvement 29 (accessibility), checked on the source of every screen and component:
  *   - every pressable element tells screen readers what it is (accessibilityRole);
  *   - every text field has a name a screen reader can read (label or accessibilityLabel);
+ *   - a button with no visible text has a name, every image says what it shows (or is decorative),
+ *     and what screen readers say comes from the translations;
  *   - nothing turns off the phone's text size (allowFontScaling={false});
  * and the app's own text size setting scales every font size.
  * Static checks: they don't replace trying the app with TalkBack and VoiceOver (pending on phones).
@@ -72,10 +74,58 @@ describe('accessibility of every screen and component (improvement 29)', () => {
     for (const file of files) {
       const text = fs.readFileSync(file, 'utf8');
       for (const { tag, line } of openingTags(text, 'Field')) {
-        if (!/\blabel=/.test(tag) && !tag.includes('accessibilityLabel')) missing.push(`${file}:${line}`);
+        // A blank label (`label=" "`, used to line up two fields) is no name.
+        if (!/\blabel=(?!" ")/.test(tag) && !tag.includes('accessibilityLabel')) missing.push(`${file}:${line}`);
       }
     }
     expect(missing).toEqual([]);
+  });
+
+  it('a button with no visible text has a name', () => {
+    const missing: string[] = [];
+    for (const file of files) {
+      const text = fs.readFileSync(file, 'utf8');
+      for (const { tag, line } of openingTags(text, 'Pressable')) {
+        if (tag.includes('accessibilityLabel') || tag.includes('accessible={false}')) continue;
+        const start = text.indexOf(tag) + tag.length;
+        // The body up to the matching </Pressable> (pressables can be nested).
+        const re = /<Pressable\b|<\/Pressable>/g;
+        re.lastIndex = start;
+        let depth = 1;
+        let end = start;
+        for (let m = re.exec(text); m; m = re.exec(text)) {
+          depth += m[0] === '</Pressable>' ? -1 : 1;
+          if (depth === 0) {
+            end = m.index;
+            break;
+          }
+        }
+        if (!tag.endsWith('/>') && !/<Text\b|<Small\b|\btitle=|\blabel=/.test(text.slice(start, end))) missing.push(`${file}:${line}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('every image says what it shows, or is marked as decorative', () => {
+    const missing: string[] = [];
+    for (const file of files) {
+      const text = fs.readFileSync(file, 'utf8');
+      for (const { tag, line } of openingTags(text, 'Image')) {
+        const named = /\baccessible\b(?!=\{false\})/.test(tag) && tag.includes('accessibilityLabel');
+        if (!named && !tag.includes('accessible={false}')) missing.push(`${file}:${line}`);
+      }
+    }
+    expect(missing).toEqual([]);
+  });
+
+  it('what screen readers say is translated, not written in the code', () => {
+    const literal: string[] = [];
+    for (const file of files) {
+      const text = fs.readFileSync(file, 'utf8');
+      for (const m of text.matchAll(/accessibility(?:Label|Hint)="[^"]*"/g)) literal.push(`${file}: ${m[0]}`);
+      for (const { tag, line } of openingTags(text, 'IconButton')) if (/\blabel="/.test(tag)) literal.push(`${file}:${line}`);
+    }
+    expect(literal).toEqual([]);
   });
 
   it('nothing turns off the phone’s text size', () => {

@@ -76,6 +76,8 @@ export const es = {
     imperial: 'Libras y pies',
     metric: 'Kilos y cm',
     ft: 'pies',
+    heightFeetA11y: 'Estatura, pies',
+    heightInchesA11y: 'Estatura, pulgadas',
     in: 'pulg.',
     activityTitle: '¿Qué tan activo eres?',
     activity: {
@@ -715,6 +717,8 @@ export const es = {
     coveragePartial_one: 'Solo {{count}} de {{total}} alimentos tiene este dato',
     coveragePartial_other: 'Solo {{count}} de {{total}} alimentos tienen este dato',
     noData: 'Sin dato',
+    none_one: 'Este alimento no tiene fibra, azúcares ni sodio en la base de alimentos (los alimentos propios y las fotos con IA no los tienen).',
+    none_other: 'Estos alimentos no tienen fibra, azúcares ni sodio en la base de alimentos (los alimentos propios y las fotos con IA no los tienen).',
     note: 'Solo cuentan los alimentos que tienen ese dato en la base de alimentos. Lo anotado antes de esta versión, las fotos con IA y tus alimentos propios no lo tienen.',
   },
   pending: {
@@ -873,6 +877,10 @@ export const es = {
     meals: 'Comidas',
     water: 'Agua',
     waterHint: 'Cada 2 horas, de 10:00 a 20:00',
+    mealA11y: 'Recordatorio: {{meal}}',
+    waterA11y: 'Recordatorios de agua',
+    earlier: '{{meal}}: 15 minutos antes',
+    later: '{{meal}}: 15 minutos después',
     permissionDenied: 'Activa las notificaciones de Come Feliz en los ajustes del teléfono.',
     notif: {
       breakfast: '¿Qué desayunaste? 🍳',
