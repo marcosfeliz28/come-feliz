@@ -19,6 +19,18 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-bacalao-guisado.webp'),
     large: require('../../assets/food-photos/webp/do-bacalao-guisado.webp'),
   },
+  'do-batata-hervida': {
+    small: require('../../assets/food-photos/thumbs/do-batata-hervida.webp'),
+    large: require('../../assets/food-photos/webp/do-batata-hervida.webp'),
+  },
+  'do-berenjena-guisada': {
+    small: require('../../assets/food-photos/thumbs/do-berenjena-guisada.webp'),
+    large: require('../../assets/food-photos/webp/do-berenjena-guisada.webp'),
+  },
+  'do-bollitos-yuca': {
+    small: require('../../assets/food-photos/thumbs/do-bollitos-yuca.webp'),
+    large: require('../../assets/food-photos/webp/do-bollitos-yuca.webp'),
+  },
   'do-camarones-guisados': {
     small: require('../../assets/food-photos/thumbs/do-camarones-guisados.webp'),
     large: require('../../assets/food-photos/webp/do-camarones-guisados.webp'),
@@ -26,6 +38,14 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'do-carne-molida': {
     small: require('../../assets/food-photos/thumbs/do-carne-molida.webp'),
     large: require('../../assets/food-photos/webp/do-carne-molida.webp'),
+  },
+  'do-casabe': {
+    small: require('../../assets/food-photos/thumbs/do-casabe.webp'),
+    large: require('../../assets/food-photos/webp/do-casabe.webp'),
+  },
+  'do-catibia': {
+    small: require('../../assets/food-photos/thumbs/do-catibia.webp'),
+    large: require('../../assets/food-photos/webp/do-catibia.webp'),
   },
   'do-chicharron-cerdo': {
     small: require('../../assets/food-photos/thumbs/do-chicharron-cerdo.webp'),
@@ -43,6 +63,14 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-concon.webp'),
     large: require('../../assets/food-photos/webp/do-concon.webp'),
   },
+  'do-espaguetis': {
+    small: require('../../assets/food-photos/thumbs/do-espaguetis.webp'),
+    large: require('../../assets/food-photos/webp/do-espaguetis.webp'),
+  },
+  'do-guineitos-hervidos': {
+    small: require('../../assets/food-photos/thumbs/do-guineitos-hervidos.webp'),
+    large: require('../../assets/food-photos/webp/do-guineitos-hervidos.webp'),
+  },
   'do-locrio-pollo': {
     small: require('../../assets/food-photos/thumbs/do-locrio-pollo.webp'),
     large: require('../../assets/food-photos/webp/do-locrio-pollo.webp'),
@@ -50,6 +78,18 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'do-locrio-salami': {
     small: require('../../assets/food-photos/thumbs/do-locrio-salami.webp'),
     large: require('../../assets/food-photos/webp/do-locrio-salami.webp'),
+  },
+  'do-longaniza-frita': {
+    small: require('../../assets/food-photos/thumbs/do-longaniza-frita.webp'),
+    large: require('../../assets/food-photos/webp/do-longaniza-frita.webp'),
+  },
+  'do-maduros-fritos': {
+    small: require('../../assets/food-photos/thumbs/do-maduros-fritos.webp'),
+    large: require('../../assets/food-photos/webp/do-maduros-fritos.webp'),
+  },
+  'do-mofongo': {
+    small: require('../../assets/food-photos/thumbs/do-mofongo.webp'),
+    large: require('../../assets/food-photos/webp/do-mofongo.webp'),
   },
   'do-moro-guandules': {
     small: require('../../assets/food-photos/thumbs/do-moro-guandules.webp'),
@@ -63,6 +103,18 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-moro-habichuelas-rojas.webp'),
     large: require('../../assets/food-photos/webp/do-moro-habichuelas-rojas.webp'),
   },
+  'do-pasteles-en-hoja': {
+    small: require('../../assets/food-photos/thumbs/do-pasteles-en-hoja.webp'),
+    large: require('../../assets/food-photos/webp/do-pasteles-en-hoja.webp'),
+  },
+  'do-pastelito-pollo': {
+    small: require('../../assets/food-photos/thumbs/do-pastelito-pollo.webp'),
+    large: require('../../assets/food-photos/webp/do-pastelito-pollo.webp'),
+  },
+  'do-pastelon-maduro': {
+    small: require('../../assets/food-photos/thumbs/do-pastelon-maduro.webp'),
+    large: require('../../assets/food-photos/webp/do-pastelon-maduro.webp'),
+  },
   'do-pescado-frito': {
     small: require('../../assets/food-photos/thumbs/do-pescado-frito.webp'),
     large: require('../../assets/food-photos/webp/do-pescado-frito.webp'),
@@ -70,6 +122,14 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'do-pica-pollo': {
     small: require('../../assets/food-photos/thumbs/do-pica-pollo.webp'),
     large: require('../../assets/food-photos/webp/do-pica-pollo.webp'),
+  },
+  'do-platano-maduro-hervido': {
+    small: require('../../assets/food-photos/thumbs/do-platano-maduro-hervido.webp'),
+    large: require('../../assets/food-photos/webp/do-platano-maduro-hervido.webp'),
+  },
+  'do-platano-verde-hervido': {
+    small: require('../../assets/food-photos/thumbs/do-platano-verde-hervido.webp'),
+    large: require('../../assets/food-photos/webp/do-platano-verde-hervido.webp'),
   },
   'do-pollo-frito': {
     small: require('../../assets/food-photos/thumbs/do-pollo-frito.webp'),
@@ -79,8 +139,28 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/do-pollo-horno.webp'),
     large: require('../../assets/food-photos/webp/do-pollo-horno.webp'),
   },
+  'do-quipe': {
+    small: require('../../assets/food-photos/thumbs/do-quipe.webp'),
+    large: require('../../assets/food-photos/webp/do-quipe.webp'),
+  },
   'do-salami-frito': {
     small: require('../../assets/food-photos/thumbs/do-salami-frito.webp'),
     large: require('../../assets/food-photos/webp/do-salami-frito.webp'),
+  },
+  'do-tayota-guisada': {
+    small: require('../../assets/food-photos/thumbs/do-tayota-guisada.webp'),
+    large: require('../../assets/food-photos/webp/do-tayota-guisada.webp'),
+  },
+  'do-yaniqueque': {
+    small: require('../../assets/food-photos/thumbs/do-yaniqueque.webp'),
+    large: require('../../assets/food-photos/webp/do-yaniqueque.webp'),
+  },
+  'do-yautia-hervida': {
+    small: require('../../assets/food-photos/thumbs/do-yautia-hervida.webp'),
+    large: require('../../assets/food-photos/webp/do-yautia-hervida.webp'),
+  },
+  'do-yuca-hervida': {
+    small: require('../../assets/food-photos/thumbs/do-yuca-hervida.webp'),
+    large: require('../../assets/food-photos/webp/do-yuca-hervida.webp'),
   },
 };

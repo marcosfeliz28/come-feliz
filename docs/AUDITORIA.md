@@ -1202,3 +1202,101 @@ Fecha de integración y resultados: completar con evidencia real.
 
 Fecha de integración: 2 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`. Resultados:
 los de este apartado.
+
+## Fotos propias, Tanda 2 (2 de octubre de 2026)
+
+**Qué llegó.** `Come_Feliz_Tanda_02_Para_Claude.zip` (6,0 MB, completo): 20 fotos en WebP de 1024 y
+384 px, `manifest.json`, `PROCEDENCIA.json`, `integration/` e instrucciones (iguales a las de la
+Tanda 1). Los PNG originales vienen aparte y no se recibieron con esta tanda. El ZIP traía también un
+archivo vacío, `do-batata-hervida.webp.pending` (0 bytes); no es una imagen y no se usó: la batata
+entró con sus dos WebP normales. Origen según el manifiesto: Higgsfield, modelo GPT Image 2.5, calidad
+máxima, ajuste 1K (originales de 1024 × 1024), generadas una por una el 2 de octubre de 2026. Son
+imágenes sintéticas ilustrativas. Copia del manifiesto: `docs/fotos-comida/tanda-02-manifest.json`.
+
+Según el manifiesto, dos fotos se repitieron antes de la entrega para corregirlas a ojo:
+`do-yautia-hervida` («Representar yautía y diferenciarla de yuca»; versión anterior ac0f6d7667072d4f) y
+`do-casabe` («Casabe sobre tabla de madera, sin plato, según la descripción.»; versión anterior
+37f09eab429fc379). Llegaron solo las versiones corregidas.
+
+**Comprobado.**
+
+- Las 40 WebP coinciden con el manifiesto (SHA-256 y medidas).
+- Las 20 claves son alimentos de `src/data/foods-latam.ts` y son exactamente las 20 de la Tanda 2 del
+  pedido (fotos 21 a 40).
+- Control de calidad de `scripts/import-food-photos.py`: las 20 pasan, con detalle 29,7 a 42,4 y
+  detalle fino 0,93 a 1,03 (mínimos 15 y 0,62).
+- Revisión a ojo: cada foto muestra su alimento. La yautía se ve gris y distinta de la yuca; el casabe
+  está sobre una tabla, sin plato; los guineítos se distinguen de los plátanos. La cebolla roja de la
+  yuca y el queso de los bollitos estaban en el pedido.
+
+**Integrado.** Las WebP se copiaron byte a byte, sin volver a comprimirlas, a
+`assets/food-photos/webp/` y `thumbs/`. Se regeneraron `src/lib/foodPhotoIds.ts` y
+`src/components/foodPhotosByFood.ts` (ahora 40 alimentos con foto propia), y el origen quedó en
+`docs/fotos-comida/tandas.json`. Cada uno de estos 20 alimentos muestra ahora su propia foto en Hoy,
+búsqueda, ficha, Tu plato e ideas, con el mismo aviso de imagen ilustrativa; los nutrientes siguen
+saliendo solo del registro. Los alimentos parecidos que aún no tienen foto (por ejemplo, «Yuca frita» o
+«Guineo maduro») siguen con su dibujo.
+
+| Clave | Alimento | Original | SHA-256 original (16) | 1024 px (16) | 384 px (16) |
+|---|---|---|---|---|---|
+| `do-longaniza-frita` | Longaniza frita | 1024 × 1024 | 0722d4e05015efea | d333ca7ce47aabaa | 774d4dc95ca0e249 |
+| `do-maduros-fritos` | Plátano maduro frito | 1024 × 1024 | 2ef7c971b6f600f4 | 2f5534452e281dae | a08a93ebf2a4e8f5 |
+| `do-platano-verde-hervido` | Plátano verde hervido | 1024 × 1024 | 320a6369e3611f36 | 2b14e7aebc62bfbf | 59712a15d18e3585 |
+| `do-platano-maduro-hervido` | Plátano maduro hervido | 1024 × 1024 | 4555988d2c04d7f6 | 778e394d994f4485 | 7c2d68c4446b5686 |
+| `do-yuca-hervida` | Yuca hervida | 1024 × 1024 | f845f65b9d06b381 | 32df593a1e6cd353 | 00fa5d446f6e1eb0 |
+| `do-batata-hervida` | Batata hervida | 1024 × 1024 | 45abcafcaebaa278 | d97bc50d5020bcff | f5ef7b22de55a888 |
+| `do-yautia-hervida` | Yautía hervida | 1024 × 1024 | 214fd8320f61d3b0 | 26249caa58b2d4cc | a4af793d63d21122 |
+| `do-guineitos-hervidos` | Guineítos verdes hervidos | 1024 × 1024 | cae191b19c6f5067 | cad70b1f043407f4 | da9c7f6787d2ac33 |
+| `do-mofongo` | Mofongo | 1024 × 1024 | 1b65dace783c4595 | 71b4ff914f012605 | d53e212a0465ab9e |
+| `do-pastelon-maduro` | Pastelón de plátano maduro | 1024 × 1024 | 9683d59c3feb9e14 | 4d90c69ff10ddf1c | afa6a83ca104edfe |
+| `do-pasteles-en-hoja` | Pasteles en hoja | 1024 × 1024 | bfdedecf844d282f | 82d2fb85ce61c748 | f763fe4788e27cbb |
+| `do-quipe` | Quipe | 1024 × 1024 | ce7a6b3ecd6edee5 | dedbe324927834bb | 87a91f5e0a83b3c7 |
+| `do-pastelito-pollo` | Pastelito de pollo (empanada frita) | 1024 × 1024 | 224d707cd42f1500 | bc8e6e4e048407be | fc4f02aabe0ae3ef |
+| `do-catibia` | Catibía (empanada de yuca) | 1024 × 1024 | 4158255f85ba1889 | 20383fddf89ca882 | 433596b4199ad7a7 |
+| `do-yaniqueque` | Yaniqueque | 1024 × 1024 | c88f47bbefa6874f | 982e20eae0478e33 | 1ca99fd7c51500b6 |
+| `do-bollitos-yuca` | Bollitos de yuca | 1024 × 1024 | 33e2af99c4931159 | 9fcec637d6b90bb9 | cd1c7f6d9fa95856 |
+| `do-casabe` | Casabe | 1024 × 1024 | 98fca40b48b750a7 | a956697345078d68 | dac1950be4189338 |
+| `do-espaguetis` | Espaguetis a la dominicana | 1024 × 1024 | 20c96736ad17e8e9 | f7cdb5047e1efa6c | b8c12d1721aa2c03 |
+| `do-berenjena-guisada` | Berenjena guisada | 1024 × 1024 | 93b2768c3ab8e789 | 69e6700e3900be22 | 95c11301c35ded1a |
+| `do-tayota-guisada` | Tayota guisada | 1024 × 1024 | 3d3700c7bfa1e53f | 320ba979ad4f17eb | 0ededd4bc132edd5 |
+
+**Pruebas:**
+
+- `npx tsc --noEmit`, `npx eslint . --max-warnings=0` y `npx jest` (37 archivos, 359 pruebas): sin errores.
+- `npx expo export --platform web`: el paquete lleva 122 WebP.
+- Capturas de la versión web: búsqueda («yuca», «plátano»; también en modo oscuro a 320 px de ancho),
+  fichas del mofongo, el casabe y la yautía. Las listas piden los archivos de 384 px y las fichas los de
+  1024 px. Sin errores en la página.
+- No probado en teléfonos.
+
+**Anexo recibido con la Tanda 2** (`integration/ANEXO_AUDITORIA.txt`, copiado tal cual):
+
+```text
+TANDA 2 — 20 FOTOS ESPECÍFICAS
+Origen: Higgsfield GPT Image 2.5; 2026-10-02; calidad máxima, ajuste 1K.
+Recursos revisados; integración no realizada en esta entrega.
+do-longaniza-frita.png — Longaniza frita — 0722d4e05015efea4a49ddcaf841d0f08e979a40d458773f2b90b8a1989269f8
+do-maduros-fritos.png — Plátano maduro frito — 2ef7c971b6f600f42126d18c6ae39fd901dec0c922fcacd8e35759af27939765
+do-platano-verde-hervido.png — Plátano verde hervido — 320a6369e3611f368e0eb4057269660b8222e9f98e3dbe3330eff3e68eb750ec
+do-platano-maduro-hervido.png — Plátano maduro hervido — 4555988d2c04d7f6ca0403bfdac7b3af0455bdd8a280194af05af5a0b55e6cb6
+do-yuca-hervida.png — Yuca hervida — f845f65b9d06b381479a11777e7b2b874d18cf34ba7abc0e8e5f456a80d2a65a
+do-batata-hervida.png — Batata hervida — 45abcafcaebaa27863502173568f6e92d76f1e1b1f58acedefa7ff13e62ebbcd
+do-yautia-hervida.png — Yautía hervida — 214fd8320f61d3b04932872e1fe904bca78fa1a6c7d2ecf138c0838b533af9d9
+do-guineitos-hervidos.png — Guineítos verdes hervidos — cae191b19c6f506779ceff761e05ce3ef77f29be9d245ab28d88b2caf02b7f0d
+do-mofongo.png — Mofongo — 1b65dace783c4595f950cb141868ce1df7e8bf3b1ff4a17e0056c835c31400d5
+do-pastelon-maduro.png — Pastelón de plátano maduro — 9683d59c3feb9e14f886d57589d51cd6022b60b4ca3e3c8113aef85402ad7b13
+do-pasteles-en-hoja.png — Pasteles en hoja — bfdedecf844d282ffa7af63ea99504cc4eb6d4e1365c913f241182a011426b57
+do-quipe.png — Quipe — ce7a6b3ecd6edee5d784f7c642b1b003a9f18b8073fca4950a681e0af48cf43d
+do-pastelito-pollo.png — Pastelito de pollo (empanada frita) — 224d707cd42f1500dc7f22cd0f17b7369459e09e7fe356a4065257b3f820cf50
+do-catibia.png — Catibía (empanada de yuca) — 4158255f85ba1889d1eb727992b7754639941b52a62df846fee78af0bf3898a1
+do-yaniqueque.png — Yaniqueque — c88f47bbefa6874f949d17227b40452ffddb8398755d96f3e368296455e62462
+do-bollitos-yuca.png — Bollitos de yuca — 33e2af99c49311596763e5c57a5c3ea23c0e21badb0d4cbc3668b7cee33368ae
+do-casabe.png — Casabe — 98fca40b48b750a7d1f6fefa9faf45f8d78b65926a64275a2a91a1530a6d8874
+do-espaguetis.png — Espaguetis a la dominicana — 20c96736ad17e8e96ef1cf4a255a0d8aa51c1a65cef37fa16187ffdb0d448180
+do-berenjena-guisada.png — Berenjena guisada — 93b2768c3ab8e7891ad58c41d1ab317f151dbf5c31097bcfa8fc441b09d608ba
+do-tayota-guisada.png — Tayota guisada — 3d3700c7bfa1e53f5bacb8a306597e865955996949677e9066a789365978e62a
+Fecha de integración y resultados: completar con evidencia real.
+```
+
+Fecha de integración: 2 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`. Resultados:
+los de este apartado.

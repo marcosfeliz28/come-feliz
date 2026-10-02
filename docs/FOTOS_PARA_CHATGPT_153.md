@@ -7,7 +7,7 @@ Estilo común: el mismo de las 18 fotos de ChatGPT (ver `docs/FOTOS_PARA_CHATGPT
 a WebP de 1024 y 384 px, registrar en `src/components/foodPhotos.ts` y `src/lib/foodPhotoMatch.ts`
 y anotar el origen en `docs/AUDITORIA.md`.
 
-**Estado:** Tanda 1 (fotos 1 a 20) en la app el 2 de octubre de 2026. Faltan las tandas 2 a 8.
+**Estado:** Tandas 1 y 2 (fotos 1 a 40) en la app el 2 de octubre de 2026. Faltan las tandas 3 a 8.
 
 ## Cómo entra cada tanda (solo fotos de alta calidad)
 

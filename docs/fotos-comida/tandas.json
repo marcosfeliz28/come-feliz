@@ -117,6 +117,93 @@
    }
   },
   {
+   "food": "do-batata-hervida",
+   "file": "do-batata-hervida.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "d97bc50d5020bcffb93839a1ee31bfbf3b68eeefcaa1abd380a59b610ca692dd",
+    "detail": 34.7,
+    "fineRatio": 0.961
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-batata-hervida.webp",
+     "bytes": 242236,
+     "sha256": "d97bc50d5020bcffb93839a1ee31bfbf3b68eeefcaa1abd380a59b610ca692dd",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-batata-hervida.webp",
+     "bytes": 32858,
+     "sha256": "f5ef7b22de55a88836de9913b8516560c0ddafe0db8688702cdca855bd40009f",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-berenjena-guisada",
+   "file": "do-berenjena-guisada.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "69e6700e3900be2210fae0492ded2fe176acd50500cb71b8f16658b29d690dd7",
+    "detail": 37.5,
+    "fineRatio": 0.955
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-berenjena-guisada.webp",
+     "bytes": 275246,
+     "sha256": "69e6700e3900be2210fae0492ded2fe176acd50500cb71b8f16658b29d690dd7",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-berenjena-guisada.webp",
+     "bytes": 37820,
+     "sha256": "95c11301c35ded1a0185f5a9e45adf7a1f3df59d3d9db7a51ade9ebf36ccb3ed",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-bollitos-yuca",
+   "file": "do-bollitos-yuca.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "9fcec637d6b90bb98eedf47184fa1ec5eb220a6e7954661957c74bae88898a47",
+    "detail": 35.6,
+    "fineRatio": 0.985
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-bollitos-yuca.webp",
+     "bytes": 251302,
+     "sha256": "9fcec637d6b90bb98eedf47184fa1ec5eb220a6e7954661957c74bae88898a47",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-bollitos-yuca.webp",
+     "bytes": 33436,
+     "sha256": "cd1c7f6d9fa95856e4165effb8a5e2ab222ad8ea82f397d19cacaf3f7315e9c4",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "do-camarones-guisados",
    "file": "do-camarones-guisados.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -170,6 +257,64 @@
      "path": "assets/food-photos/thumbs/do-carne-molida.webp",
      "bytes": 41768,
      "sha256": "2b570060c557ca8ed00ab52234dee1d0c6fe7eb2570358df362957c5ef82bfde",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-casabe",
+   "file": "do-casabe.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "a956697345078d680fefd088992c7379aefa74ab916bfc9cded947ec6d0f216d",
+    "detail": 42.4,
+    "fineRatio": 1.028
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-casabe.webp",
+     "bytes": 403106,
+     "sha256": "a956697345078d680fefd088992c7379aefa74ab916bfc9cded947ec6d0f216d",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-casabe.webp",
+     "bytes": 49398,
+     "sha256": "dac1950be4189338314202d9fd15e59a28fa4d8f983fff71ac920f9baa1be234",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-catibia",
+   "file": "do-catibia.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "20383fddf89ca8820a7b33adb3e00bfa67d1cb0f946f7f4776f7db2b4f8dc4a0",
+    "detail": 38.3,
+    "fineRatio": 0.991
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-catibia.webp",
+     "bytes": 286522,
+     "sha256": "20383fddf89ca8820a7b33adb3e00bfa67d1cb0f946f7f4776f7db2b4f8dc4a0",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-catibia.webp",
+     "bytes": 36836,
+     "sha256": "433596b4199ad7a731fbc19626d03b728ea5f69cfc4901d9f7f9c9ac2b05fc0b",
      "copiedFromBatch": true
     }
    }
@@ -291,6 +436,64 @@
    }
   },
   {
+   "food": "do-espaguetis",
+   "file": "do-espaguetis.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "f7cdb5047e1efa6c590c1ecb7c68726cdeb2779a8190099979c6c9c4943ee438",
+    "detail": 38.9,
+    "fineRatio": 0.94
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-espaguetis.webp",
+     "bytes": 301426,
+     "sha256": "f7cdb5047e1efa6c590c1ecb7c68726cdeb2779a8190099979c6c9c4943ee438",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-espaguetis.webp",
+     "bytes": 41844,
+     "sha256": "b8c12d1721aa2c03d3bcd98e555ac246c3fa77fb1e4074e17eeb827690fec9ef",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-guineitos-hervidos",
+   "file": "do-guineitos-hervidos.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "cad70b1f043407f43652150dd29cc07989352b4f88bb3c8fab84424775d6e53c",
+    "detail": 32.4,
+    "fineRatio": 0.933
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-guineitos-hervidos.webp",
+     "bytes": 244640,
+     "sha256": "cad70b1f043407f43652150dd29cc07989352b4f88bb3c8fab84424775d6e53c",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-guineitos-hervidos.webp",
+     "bytes": 33606,
+     "sha256": "da9c7f6787d2ac33f4036f70d32d864e404a63aba1afb7e5efabdc2cbd93d6d9",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "do-locrio-pollo",
    "file": "do-locrio-pollo.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -344,6 +547,93 @@
      "path": "assets/food-photos/thumbs/do-locrio-salami.webp",
      "bytes": 39252,
      "sha256": "f8a84b370b3d3f9d52c23a79520019cd64c0ad5628ba5a652bcd92ae6bd91761",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-longaniza-frita",
+   "file": "do-longaniza-frita.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "d333ca7ce47aabaa36244cadaaf28130e2c162a781f525c3905a9306225900c2",
+    "detail": 40.3,
+    "fineRatio": 0.952
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-longaniza-frita.webp",
+     "bytes": 285338,
+     "sha256": "d333ca7ce47aabaa36244cadaaf28130e2c162a781f525c3905a9306225900c2",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-longaniza-frita.webp",
+     "bytes": 37602,
+     "sha256": "774d4dc95ca0e24913014379d90e07ec8b22e42f4ebe6ac305cfd9b6f8e48874",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-maduros-fritos",
+   "file": "do-maduros-fritos.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2f5534452e281daeb5d933c29a759e2a276312bdb692ca6d70d98e8ef6c25c56",
+    "detail": 42.4,
+    "fineRatio": 0.996
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-maduros-fritos.webp",
+     "bytes": 294854,
+     "sha256": "2f5534452e281daeb5d933c29a759e2a276312bdb692ca6d70d98e8ef6c25c56",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-maduros-fritos.webp",
+     "bytes": 38540,
+     "sha256": "a08a93ebf2a4e8f50cb692939cd119938267f23afb86c7e94614619040215c6c",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-mofongo",
+   "file": "do-mofongo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "71b4ff914f012605126466e9a4dcf319070dc84609dfde43ef3f85e6bc9ee162",
+    "detail": 35.3,
+    "fineRatio": 0.934
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-mofongo.webp",
+     "bytes": 231072,
+     "sha256": "71b4ff914f012605126466e9a4dcf319070dc84609dfde43ef3f85e6bc9ee162",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-mofongo.webp",
+     "bytes": 32602,
+     "sha256": "d53e212a0465ab9e8e305bffac0b5873eb69585ba68e5e0c07b5a44c0baccd22",
      "copiedFromBatch": true
     }
    }
@@ -436,6 +726,93 @@
    }
   },
   {
+   "food": "do-pasteles-en-hoja",
+   "file": "do-pasteles-en-hoja.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "82d2fb85ce61c74860c91a1cd4cf1bf17548ca51238c856d5308ad1617c2df4e",
+    "detail": 37.2,
+    "fineRatio": 0.926
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-pasteles-en-hoja.webp",
+     "bytes": 295824,
+     "sha256": "82d2fb85ce61c74860c91a1cd4cf1bf17548ca51238c856d5308ad1617c2df4e",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-pasteles-en-hoja.webp",
+     "bytes": 40166,
+     "sha256": "f763fe4788e27cbb139539775c75bed4627d05979998ec2e3f2eabd3c1501a10",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-pastelito-pollo",
+   "file": "do-pastelito-pollo.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "bc8e6e4e048407be41bde71325e23a38be768229d48b41b34bc9472c5752e6b5",
+    "detail": 36.4,
+    "fineRatio": 0.947
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-pastelito-pollo.webp",
+     "bytes": 276242,
+     "sha256": "bc8e6e4e048407be41bde71325e23a38be768229d48b41b34bc9472c5752e6b5",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-pastelito-pollo.webp",
+     "bytes": 35926,
+     "sha256": "fc4f02aabe0ae3efc5735b7d09257eb5b0d1c5d36b642eb995730587c06a2fd3",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-pastelon-maduro",
+   "file": "do-pastelon-maduro.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "4d90c69ff10ddf1c1bd423458bf7bdb94b178a5d5365c32c693fdc5d20cd247b",
+    "detail": 38.2,
+    "fineRatio": 0.965
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-pastelon-maduro.webp",
+     "bytes": 266882,
+     "sha256": "4d90c69ff10ddf1c1bd423458bf7bdb94b178a5d5365c32c693fdc5d20cd247b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-pastelon-maduro.webp",
+     "bytes": 34712,
+     "sha256": "afa6a83ca104edfe30cc29f0765ed0e66fc36a037af23522bd98d263e36ce8e8",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "do-pescado-frito",
    "file": "do-pescado-frito.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -489,6 +866,64 @@
      "path": "assets/food-photos/thumbs/do-pica-pollo.webp",
      "bytes": 42682,
      "sha256": "aecd1e2725f7dcd72089fea2602b4e9507acef1d87a8bb3a2edd05c4d9ee41e5",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-platano-maduro-hervido",
+   "file": "do-platano-maduro-hervido.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "778e394d994f4485664c31be1443892c4eb8dd6794603629a0639f913104f93f",
+    "detail": 31.1,
+    "fineRatio": 0.999
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-platano-maduro-hervido.webp",
+     "bytes": 193662,
+     "sha256": "778e394d994f4485664c31be1443892c4eb8dd6794603629a0639f913104f93f",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-platano-maduro-hervido.webp",
+     "bytes": 24964,
+     "sha256": "7c2d68c4446b56865bdfaba9dfef40e4747120913521fb0dbdd081d6ea7c769c",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-platano-verde-hervido",
+   "file": "do-platano-verde-hervido.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2b14e7aebc62bfbf327183afa717b6b00671f17eae7a3d58603b1fb9e31491bf",
+    "detail": 31.5,
+    "fineRatio": 0.965
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-platano-verde-hervido.webp",
+     "bytes": 222684,
+     "sha256": "2b14e7aebc62bfbf327183afa717b6b00671f17eae7a3d58603b1fb9e31491bf",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-platano-verde-hervido.webp",
+     "bytes": 30244,
+     "sha256": "59712a15d18e3585d2e6f2d1fabd37f1856948a70d1c1a272af237bc9cf11988",
      "copiedFromBatch": true
     }
    }
@@ -552,6 +987,35 @@
    }
   },
   {
+   "food": "do-quipe",
+   "file": "do-quipe.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "dedbe324927834bbf9b3fe8d53a091cf94e4fdf2417f17a72c92d30795c62805",
+    "detail": 40.4,
+    "fineRatio": 0.969
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-quipe.webp",
+     "bytes": 271686,
+     "sha256": "dedbe324927834bbf9b3fe8d53a091cf94e4fdf2417f17a72c92d30795c62805",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-quipe.webp",
+     "bytes": 34850,
+     "sha256": "87a91f5e0a83b3c717b3fa0f8851e2916c838c516750f87ad1e567c1dd962194",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "do-salami-frito",
    "file": "do-salami-frito.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -576,6 +1040,122 @@
      "path": "assets/food-photos/thumbs/do-salami-frito.webp",
      "bytes": 39438,
      "sha256": "31a0757bf8833f21455a306c26e04d3032bfeb162ab2dc29daa857de7bb8a058",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-tayota-guisada",
+   "file": "do-tayota-guisada.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "320ba979ad4f17eb3994091c6959900aab2f759d745abc7e03ddbdeae35b693b",
+    "detail": 32.5,
+    "fineRatio": 0.943
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-tayota-guisada.webp",
+     "bytes": 245254,
+     "sha256": "320ba979ad4f17eb3994091c6959900aab2f759d745abc7e03ddbdeae35b693b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-tayota-guisada.webp",
+     "bytes": 34006,
+     "sha256": "0ededd4bc132edd564e80049f8da4234ad74b8f04981a9b6148352a094297f15",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-yaniqueque",
+   "file": "do-yaniqueque.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "982e20eae0478e33c3c62667e8681baa9f3f4940cb7ad02db7afe24f360fce69",
+    "detail": 36.3,
+    "fineRatio": 0.961
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-yaniqueque.webp",
+     "bytes": 286324,
+     "sha256": "982e20eae0478e33c3c62667e8681baa9f3f4940cb7ad02db7afe24f360fce69",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-yaniqueque.webp",
+     "bytes": 36640,
+     "sha256": "1ca99fd7c51500b6eb847a7595d7242713d7eaa4f0bdc609f03e6781aebbbe25",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-yautia-hervida",
+   "file": "do-yautia-hervida.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "26249caa58b2d4ccc4041918fcd918be10f4c18fe86e846f2778249af4af3b2b",
+    "detail": 29.7,
+    "fineRatio": 0.932
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-yautia-hervida.webp",
+     "bytes": 211848,
+     "sha256": "26249caa58b2d4ccc4041918fcd918be10f4c18fe86e846f2778249af4af3b2b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-yautia-hervida.webp",
+     "bytes": 29176,
+     "sha256": "a4af793d63d21122f8bb0dfdf9ebc8eef91dfe892f648b66d948391fc33c677c",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "do-yuca-hervida",
+   "file": "do-yuca-hervida.webp",
+   "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
+   "batch": "Tanda 2",
+   "received": "2026-10-02",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "32df593a1e6cd3531474a014e5ec256f2824963e44475a1edc0338ac5945bb9e",
+    "detail": 31.2,
+    "fineRatio": 0.938
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/do-yuca-hervida.webp",
+     "bytes": 222472,
+     "sha256": "32df593a1e6cd3531474a014e5ec256f2824963e44475a1edc0338ac5945bb9e",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/do-yuca-hervida.webp",
+     "bytes": 32016,
+     "sha256": "00fa5d446f6e1eb0ad8c97adb7d9cace358fdfd40a5851488a98aa686c171f43",
      "copiedFromBatch": true
     }
    }
