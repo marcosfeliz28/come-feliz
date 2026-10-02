@@ -1,0 +1,1002 @@
+{
+  "created": "2026-10-02",
+  "count": 21,
+  "status": "assets_ready_app_integration_not_performed",
+  "photography": "AI-generated photorealistic illustrations",
+  "assets": [
+    {
+      "key": "plato",
+      "requestedFilename": "plato.jpg",
+      "depicts": "un plato de la bandera dominicana: arroz blanco, habichuelas rojas guisadas, pollo guisado con su salsa y un poco de ensalada verde con tomate",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "a5976ba5eb3e1ddc4782ccac7729e564b43a849ab4182730079c2f09e27cb76a",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/plato.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 562095,
+          "sha256": "e8f88892eff2f7e5e03bc6bd8f8b456f93c65172b07b265b9143c008ada920c6"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/plato.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 278522,
+          "sha256": "d5f85858d50b68db1e1f550286c123829810f4394e6c2bd61104f92d929b9d81"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/plato.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 49254,
+          "sha256": "5f0fcb43462c1c1074ff88f29f8e0325d5cfc9a07bc9567d1850bcf821e3c0f2"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un plato de la bandera dominicana: arroz blanco, habichuelas rojas guisadas, pollo guisado con su salsa y un poco de ensalada verde con tomate. Composition and details: Vista cenital; un único plato llano blanco. Los cuatro componentes claramente distinguibles, presentación casera natural.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "arroz",
+      "requestedFilename": "arroz.jpg",
+      "depicts": "arroz blanco cocido, suelto, servido solo",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "7deb7e80c9aafbe6903b93db89b777bac5d0650e358ba7a891ced02fad7996bd",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/arroz.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 394119,
+          "sha256": "e60a84019dc569e4b0ec765d671a20b82f38f4dedaa509b697def285a1360cc6"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/arroz.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 180656,
+          "sha256": "ecf67898212a140e841ea09ee19dae813fd2008a09f77a93f61625b54ef4951c"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/arroz.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 36160,
+          "sha256": "e771644bbfdbb1921a96a6693f49fc46c880603ac4596d89d70faec89bb85cd4"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: arroz blanco cocido, suelto, servido solo. Composition and details: Vista cenital; arroz de grano largo con textura reconocible y sin guarniciones.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "habichuelas",
+      "requestedFilename": "habichuelas.jpg",
+      "depicts": "habichuelas rojas guisadas en un plato hondo",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "b8b86d5272a671ce2bec620129ec0075327dbe2ccaa410e8dd6231639b956193",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/habichuelas.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 541236,
+          "sha256": "4e09900d024aa4c4a962c2e8d13e9858aa06fcc0b00d93faa3c94a552f070f14"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/habichuelas.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 283556,
+          "sha256": "0a35de7bf750578f0d4b44528d5c04e352113d91129606fd6b9fc36a97631723"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/habichuelas.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 46428,
+          "sha256": "d7e273232c7502af00d360ba615c8cb99b249a6ee8ab6bb49eb52d605ba52d7b"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: habichuelas rojas guisadas en un plato hondo. Composition and details: Vista cenital; habichuelas enteras visibles en una salsa casera moderadamente espesa.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "pollo",
+      "requestedFilename": "pollo.jpg",
+      "depicts": "pollo guisado dominicano, dos muslos con su salsa y un poco de cilantro",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "9790d61fad950b494da26b5adb44f1900c841994a345c041b15ccc99bf109aaa",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/pollo.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 539551,
+          "sha256": "6127dd1220ddf4c6d58b7fc4d30ba032f6f06aff6a54baea25252ec514fdac32"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/pollo.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 287052,
+          "sha256": "0b36275e2f4885c789bdf38534d02f32caa7b99fe3f5b2c14d5f00efbf0e10fa"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/pollo.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 41410,
+          "sha256": "fc06c9a7aec1f2cc7ed88651d3ab8b7d6cb5069380ebc537ad3d049c65ffc5f2"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: pollo guisado dominicano, dos muslos con su salsa y un poco de cilantro. Composition and details: Vista cenital; exactamente dos muslos reconocibles con hueso, salsa de guiso natural, muy poco cilantro.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "huevos",
+      "requestedFilename": "huevos.jpg",
+      "depicts": "dos huevos hervidos pelados y cortados por la mitad",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "5689c530f00ad60fe9710cbda5d80e10dc7123dd8345eed35ca82000c882d30f",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/huevos.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 371268,
+          "sha256": "6716d250e7805616522315e61a069eff4eaf7a852c87b99f14da80193bba9f22"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/huevos.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 159900,
+          "sha256": "a295f332be7041197f624f730835207312a84741e44123b2261d9cd6e2037929"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/huevos.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 27118,
+          "sha256": "9208bd2c3554808a7f7dbbe41621f351eb07de1b02dd5dc49acb1c9e397b086e"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: dos huevos hervidos pelados y cortados por la mitad. Composition and details: Vista cenital; exactamente cuatro mitades equivalentes a dos huevos, claras y yemas naturales, sin otro alimento.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "pescado",
+      "requestedFilename": "pescado.jpg",
+      "depicts": "un filete de pescado a la plancha con una rodaja de limón",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "2d8f73a0303dfe6692b67e8d9e0cbfe6a6240b8dcc67ea8a5172f6225bd9ab1b",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/pescado.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 550948,
+          "sha256": "628058ec1c6b87de1ed7f28452ab14003c1e5ee451f926d66ca8885e7da6507c"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/pescado.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 281360,
+          "sha256": "84b1d15762cdad87b2aad2c99a749ce85211264cb80819c47967304abf4015d5"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/pescado.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 40648,
+          "sha256": "17593bf0de13ad25fc2e9bcaf41e31113834a7d4e442282d219f03447ec05ddc"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un filete de pescado a la plancha con una rodaja de limón. Composition and details: Vista cenital; un solo filete con dorado leve y una rodaja de limón; sin ensalada ni guarnición.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "carne",
+      "requestedFilename": "carne.jpg",
+      "depicts": "carne de res guisada en trozos, con su salsa y ají",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "1553f1179df1b33f2faecbd6977fa74b504a3a8387732a72291132a6fd62d110",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/carne.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 624871,
+          "sha256": "8b1601ab8092e2b0aa34e4019c0b765800d98af63d2fb166fc0d3af3fdc72f0d"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/carne.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 341270,
+          "sha256": "6978c53d5134614ba9be526a7f4d48e1a45e5bce18b5f65ceec1c66aa7b5ca43"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/carne.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 52998,
+          "sha256": "84961e4b2c74b38930c7112e274ad72c7d4d8017f0d1a8ccac9880463390d88a"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: carne de res guisada en trozos, con su salsa y ají. Composition and details: Vista cenital; trozos de res reconocibles, salsa casera y trocitos de ají.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "ensalada",
+      "requestedFilename": "ensalada.jpg",
+      "depicts": "ensalada verde con lechuga, tomate, pepino y cebolla morada",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "b44e642ba89c6fa3622b3b887c339b322602d2ee98e4e11dec0f897e63d5a252",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/ensalada.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 536711,
+          "sha256": "4226f67f5bcdce850751fcc8539c5d8e0ad48a16caa6c1a0bad47b5af32bc95c"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/ensalada.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 269314,
+          "sha256": "9a9004b1c8e2256c2d37ab412d57e2944a6ea8d98840c3f01fb786a87980a4bb"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/ensalada.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 52002,
+          "sha256": "5051cfd5f0ac75347704d06d9d075a15a9c97ccbcfde91048c172f8a8286dc29"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: ensalada verde con lechuga, tomate, pepino y cebolla morada. Composition and details: Vista cenital; solo esos cuatro vegetales frescos, cortes naturales y presentación casera.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "viveres",
+      "requestedFilename": "viveres.jpg",
+      "depicts": "mangú, puré de plátano verde, con cebolla morada salteada encima",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "446d122cf129a6d9c26f1ecafccbea9c8a19ddb3e2147c80ae7e6135fb32adfd",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/viveres.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 509283,
+          "sha256": "15eb42670a94ece91ef01ee245488d9f224b5f99bb10097cb8bb0c61ed729fb7"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/viveres.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 275780,
+          "sha256": "8d20f0f5ff57ec5698224bfdd9ec6de00fccb09a16f837e9d6c32a1854a4d9e2"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/viveres.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 42818,
+          "sha256": "45d57097b2d000521229b91880854d9091486f09e4f29f35d3d8510eaf93e79f"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: mangú, puré de plátano verde, con cebolla morada salteada encima. Composition and details: Vista cenital; mangú color crema pálido con textura rústica suave; cebolla morada salteada arriba; sin huevos, salami ni queso.",
+      "correctionPrompt": "Use case: precise-object-edit. Correct only the mangú on the supplied photo. It must unmistakably be traditional Dominican mangú made from BOILED GREEN UNRIPE PLANTAIN, mashed thoroughly into a smooth dense rustic puree. Change the current bright yellow grainy chunks into pale ivory/beige creamy mashed green plantain with subtle small natural lumps and spoon-made smooth swirls. Not scrambled eggs, not yellow corn polenta, not oatmeal, not ripe banana. Preserve all red sautéed onion slices above it exactly, same amount, position and realistic texture. Preserve white plate, top-down composition, light wood, cream linen, crop and natural window light. No new ingredients, no garnish, no text. Photorealistic appetizing Dominican food."
+    },
+    {
+      "key": "tostones",
+      "requestedFilename": "tostones.jpg",
+      "depicts": "unos cinco tostones de plátano verde frito y aplastado",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "cded90a7038f7e0a5589b7ea5a618466cdfd6fb0550faadd1a209174375379b5",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/tostones.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 588454,
+          "sha256": "a960d6e865b363a5f4270b5420d5dafcd9d9103749dc1958180f9c40506f58d0"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/tostones.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 309340,
+          "sha256": "3846e417fcb99cd5dc99c86d842ae17739c2a74900562655be3a701a69362602"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/tostones.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 45718,
+          "sha256": "ee899085cf6d1cb63b5f1b103172a13856cecfe1f6671b87bc096bdc4716d67c"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: unos cinco tostones de plátano verde frito y aplastado. Composition and details: Vista cenital; exactamente cinco discos irregulares de plátano aplastado, dorados, con fibras reales; sin salsa ni otro alimento.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "avena",
+      "requestedFilename": "avena.jpg",
+      "depicts": "avena cocida en un bol con rodajas de guineo maduro y un poco de canela",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "6223bd341fec34cd454f725fec58fa727a5903cbe761c9fcc8804062dc7c3c01",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/avena.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 490598,
+          "sha256": "8db012a339817305ce0929bd915751cf3971801bd6b3d5fd03f096cdc5ac978b"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/avena.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 252272,
+          "sha256": "2b04beed68a2a367e9b8bcd0835c95bc3af4f672db6624a99d20ac2211c3b371"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/avena.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 43516,
+          "sha256": "d7f34617599a261c8b3e4bde83ff9e8b30b75cab4798178165673dbc53696390"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: avena cocida en un bol con rodajas de guineo maduro y un poco de canela. Composition and details: Vista cenital; un solo bol blanco de avena cremosa con unas rodajas de guineo y canela; sin añadidos.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "fruta",
+      "requestedFilename": "fruta.jpg",
+      "depicts": "un mango maduro cortado en cubitos",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "0ae7a71f5b17bdfe2bc1c4d83375b4e6b1a409b01e8d6dfe45b4099eed57ceb5",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/fruta.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 460892,
+          "sha256": "61c07fedce1831bc413a8cd5a2b9afba5917edeea3f9189561e7a0fa14a71541"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/fruta.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 218826,
+          "sha256": "68de3442123bac2a4e88242bd6e1fa4af48e88fb5766d3c11c9e781cfbdc7df6"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/fruta.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 33600,
+          "sha256": "9c0dc500b8aeebf37969a319703328fb028b7da0145fa55d8344dcefd224b0f8"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un mango maduro cortado en cubitos. Composition and details: Vista cenital; cubitos de mango amarillo natural en un plato blanco, sin fruta entera ni otros alimentos.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "sopa",
+      "requestedFilename": "sopa.jpg",
+      "depicts": "sancocho dominicano en un plato hondo con trozos de carne, yuca, plátano y mazorca de maíz",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "5afaa07a74abb58121bde43e8a88ddc9569434e11a9e7f34b26e4d21ca5577a3",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/sopa.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 535002,
+          "sha256": "e21e327aecabbdacb40d5f48f2075ac3e7c9a851b25832e9b5b03091ab21f763"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/sopa.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 270516,
+          "sha256": "f5c4177a69224f348cccb47157aaa940d6e18e9bcbc83a5ded5ed5f704701ca1"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/sopa.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 45180,
+          "sha256": "9a9b956f64e89cb82a63e2bb34e5d80a673ae85e44f1f3844b734259f678fbcb"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: sancocho dominicano en un plato hondo con trozos de carne, yuca, plátano y mazorca de maíz. Composition and details: Vista cenital; caldo de sancocho natural con todos esos ingredientes reconocibles, no un estofado seco.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "pan",
+      "requestedFilename": "pan.jpg",
+      "depicts": "tres panes de agua dominicanos sobre una tabla de madera, sin plato",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "cd235d800a839947bd167a1834d3246d0055ea770eb17061d9e71d422fd28e6f",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/pan.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 559162,
+          "sha256": "6a13c30898a24cba60dba71fb117350eb8f6cc7255d8638147ef52137bca2284"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/pan.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 305164,
+          "sha256": "21d757ca96a53c93a92d0dc78d8a1c61202e5214852bfea64fe815a03d1f2e07"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/pan.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 44712,
+          "sha256": "453dea6f298bef99dec17abb45e8bb0a8493274e8e0c27101e672236a42d43a4"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: tres panes de agua dominicanos sobre una tabla de madera, sin plato. Composition and details: Vista cenital; exactamente tres panes de agua dominicanos ovalados pequeños con corteza dorada fina y un corte longitudinal, sin mantequilla, sin acompañantes. Excepción: tabla de madera en lugar de cerámica.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "lacteos",
+      "requestedFilename": "lacteos.jpg",
+      "depicts": "un vaso de leche y un trozo de queso blanco de freír, vistos un poco de lado",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "36150e5185481ca68e09030bae31dce1b92dd9684c323e46d1571d349870b3c1",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/lacteos.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 379084,
+          "sha256": "d9c25b42687a1ba87a5f0cf330989f4c3c55c61b6310c24f614c5220e2c54413"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/lacteos.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 165552,
+          "sha256": "8b713cd08f5fbd8c3406a79e227fe49c9e15e981b7f86b763a0e803306cdd469"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/lacteos.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 30276,
+          "sha256": "099d84b217701e994c2b9ed3cdcbb2d4fa8be19e5993f9e017b7941c230401d6"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un vaso de leche y un trozo de queso blanco de freír, vistos un poco de lado. Composition and details: Ángulo suave de tres cuartos desde arriba; un único vaso de leche blanca y un único trozo de queso blanco de freír SIN freír, textura firme blanca. Queso en un pequeño plato blanco y vaso a su lado; no agregar otro plato.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "bebida",
+      "requestedFilename": "bebida.jpg",
+      "depicts": "un vaso de jugo de chinola con hielo, visto un poco de lado",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "14723281b09268024b5c41ae9b7272edc3534fb367d899829173ed1729ef0da0",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/bebida.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 375133,
+          "sha256": "bbe4293c1e831edf61fd7fefb12200a23c24b9253f52fb7cf6abb62df903a68b"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/bebida.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 164324,
+          "sha256": "3d2feb02b9931d8c447bff3bdda9e83d14f3f2c1d45bdd9ff062020d5fa2bf14"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/bebida.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 28486,
+          "sha256": "7366cbec81282ead425586f8c18971d720c13b4b7f7038dba0f03703f2aac6fc"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un vaso de jugo de chinola con hielo, visto un poco de lado. Composition and details: Ángulo suave de tres cuartos; un solo vaso transparente de jugo de chinola amarillo con algunos hielos, sin pajilla, sin frutas ni otro alimento; excepción vaso en lugar de plato.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "cafe",
+      "requestedFilename": "cafe.jpg",
+      "depicts": "una taza de café negro en su platito, vista desde arriba",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "707159a1c1a2a28e7c77ae53431048c403f570bfeae2e06d857a74eb24569f76",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/cafe.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 367854,
+          "sha256": "e88f781e9919ba703ea1d526ac9396c25f1fbae765ac30de44cebce0caee1692"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/cafe.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 172936,
+          "sha256": "f7e80396ba454ae788d6c573d559aa0d8666bab61a46e92c6d7c334badad3704"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/cafe.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 30082,
+          "sha256": "a39128dbb536809bd7827583695aa3960322a33ff3f6342bf5b12d0890169f4e"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: una taza de café negro en su platito, vista desde arriba. Composition and details: Vista cenital; una sola taza blanca con café negro sin leche ni espuma en un único platillo blanco, sin azúcar, sin cuchara.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "dulce",
+      "requestedFilename": "dulce.jpg",
+      "depicts": "un flan con caramelo en un plato de postre",
+      "illustrative": true,
+      "origin": "ChatGPT image generation",
+      "generatedDate": "2026-10-02",
+      "method": "built-in image_gen; generated individually",
+      "nativeDimensions": [
+        1254,
+        1254
+      ],
+      "originalSha256": "8b63ce0ee03ddb6eb5c81399d426300ca9e7dce45428ee11b199b61017b015f1",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/dulce.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 395417,
+          "sha256": "518e1394a787eebe4cc625f1358876df433a1e3dd77c075dc06ccd40ef922850"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/dulce.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 187668,
+          "sha256": "9f978c85882e74153778552e1976ba27393df4d0430c1b162b061fee37a61f2b"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/dulce.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 29408,
+          "sha256": "ceaf150051ff07b9e1f671976bbb196f9fa53c8d9175a37778f805305c0f94b9"
+        }
+      },
+      "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un flan con caramelo en un plato de postre. Composition and details: Vista cenital; un flan individual clásico, textura suave, caramelo ámbar moderado, sin frutas, nata ni cubiertos.",
+      "correctionPrompt": null
+    },
+    {
+      "key": "huevo-frito",
+      "requestedFilename": "huevo-frito.jpg",
+      "depicts": "Un huevo frito con la yema entera en un plato pequeño.",
+      "illustrative": true,
+      "origin": "Higgsfield",
+      "model": "gpt_image_2_5",
+      "generatedDate": "2026-10-02",
+      "method": "Independent high-resolution image generation with a composition reference; quality=max, resolution=4k requested",
+      "jobId": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "nativeDimensions": [
+        2880,
+        2880
+      ],
+      "originalSha256": "f9000a9e2b0b3191f420697796a5c2ca163e308dce876ef564b15d9c4bcf0d6d",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/huevo-frito.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 460718,
+          "sha256": "0e038f92a0cbf9df81b9e3339d2b65781a28dc35ed7e685782462a39ef34c450"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/huevo-frito.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 218554,
+          "sha256": "960736a2ad2dee747739ff0b19b8d7d97fd3b3617fbfd67b6e9bb71399fc3296"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/huevo-frito.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 32212,
+          "sha256": "ce2e5df1e09710a645ae8e7e178db81738ad761d7ad815cbd82280e0a3b46556"
+        }
+      },
+      "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: exactly ONE sunny-side-up fried egg, intact round golden yolk, opaque white with gently crisp golden edge; no garnish, bread, bacon, sauce or extra food. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+      "generationParams": {
+        "model": "gpt_image_2_5",
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: exactly ONE sunny-side-up fried egg, intact round golden yolk, opaque white with gently crisp golden edge; no garnish, bread, bacon, sauce or extra food. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+        "quality": "max",
+        "resolution": "4k",
+        "medias": [
+          {
+            "role": "image",
+            "value": "d84048d8-4e14-4cce-9198-38f44deae8f0"
+          }
+        ]
+      },
+      "correctionPrompt": null
+    },
+    {
+      "key": "huevo-revuelto",
+      "requestedFilename": "huevo-revuelto.jpg",
+      "depicts": "Huevos revueltos dorados y cremosos en un plato pequeño.",
+      "illustrative": true,
+      "origin": "Higgsfield",
+      "model": "gpt_image_2_5",
+      "generatedDate": "2026-10-02",
+      "method": "Independent high-resolution image generation with a composition reference; quality=max, resolution=4k requested",
+      "jobId": "ad79524d-0d0f-438a-a2c5-bcb7c4c9e1aa",
+      "nativeDimensions": [
+        2880,
+        2880
+      ],
+      "originalSha256": "2187c3db5f2d334ef2e7a6a217430229c98ba07064cb893c522e44772c734d2c",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/huevo-revuelto.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 509464,
+          "sha256": "44842bf6ddc39ee0434201d6a8fac954994519045fd23d4dc831b896ad8bde71"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/huevo-revuelto.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 233338,
+          "sha256": "4f31c559a987b91ff50ca5f45ead9e5927588f54bb77dbb5e0d9459c5a81fcf5"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/huevo-revuelto.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 34102,
+          "sha256": "ec4678ea04322bf56a0f636931b8b50eba57b8a62f1d109bbada29530acf079b"
+        }
+      },
+      "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: a normal modest serving of golden creamy scrambled eggs, soft distinct irregular curds, naturally moist tender texture, not an omelet, not a fried egg; no garnish or other ingredients. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+      "generationParams": {
+        "model": "gpt_image_2_5",
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: a normal modest serving of golden creamy scrambled eggs, soft distinct irregular curds, naturally moist tender texture, not an omelet, not a fried egg; no garnish or other ingredients. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+        "quality": "max",
+        "resolution": "4k",
+        "medias": [
+          {
+            "role": "image",
+            "value": "dfd5f9ed-2033-4e5d-9d2a-19214398a8c4"
+          }
+        ]
+      },
+      "correctionPrompt": null
+    },
+    {
+      "key": "aceite",
+      "requestedFilename": "aceite.jpg",
+      "depicts": "Una cucharada de aceite vegetal dorado sobre un platito, con la cuchara.",
+      "illustrative": true,
+      "origin": "Higgsfield",
+      "model": "gpt_image_2_5",
+      "generatedDate": "2026-10-02",
+      "method": "Independent high-resolution image generation with a composition reference; quality=max, resolution=4k requested",
+      "jobId": "b6ea9e40-03bb-46e6-9f1c-0b29af30838e",
+      "nativeDimensions": [
+        2880,
+        2880
+      ],
+      "originalSha256": "eebcd3d6ff1e1c6f53cdbcef778b5c9d55d3b457812e8ee330051a387b79eb24",
+      "variants": {
+        "jpg": {
+          "path": "assets/food-photos/aceite.jpg",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 459721,
+          "sha256": "43c6c1c586e5eac301f875ff2039b45318cd99fbb9265790c59f95d19df8a932"
+        },
+        "webp": {
+          "path": "assets/food-photos/webp/aceite.webp",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "bytes": 226592,
+          "sha256": "81b4d8968b65c26ff40117574cea62aeba00c92c96a75d6bb70be1271372906b"
+        },
+        "thumb": {
+          "path": "assets/food-photos/thumbs/aceite.webp",
+          "dimensions": [
+            384,
+            384
+          ],
+          "bytes": 28820,
+          "sha256": "0c1aa363061675fb8accd344184576cec2b9bc1aeda8ac40bac5ce7114c6d801"
+        }
+      },
+      "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: a shallow white ceramic saucer with a small natural glossy pool of transparent golden vegetable oil representing one tablespoon; exactly ONE clean stainless-steel tablespoon resting on the saucer with its bowl over the oil and handle extending toward lower right. The spoon is an intentional permitted cutlery exception. Physically correct reflective steel and translucent oil; no bottle, butter, margarine, food or other objects. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+      "generationParams": {
+        "model": "gpt_image_2_5",
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: a shallow white ceramic saucer with a small natural glossy pool of transparent golden vegetable oil representing one tablespoon; exactly ONE clean stainless-steel tablespoon resting on the saucer with its bowl over the oil and handle extending toward lower right. The spoon is an intentional permitted cutlery exception. Physically correct reflective steel and translucent oil; no bottle, butter, margarine, food or other objects. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+        "quality": "max",
+        "resolution": "4k",
+        "medias": [
+          {
+            "role": "image",
+            "value": "5ab7fc81-d47d-449d-aa96-6bfdf41a8a7d"
+          }
+        ]
+      },
+      "correctionPrompt": null
+    }
+  ],
+  "update": "18 retained unchanged; 3 additional assets generated with Higgsfield"
+}

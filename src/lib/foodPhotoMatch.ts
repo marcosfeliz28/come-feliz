@@ -1,17 +1,20 @@
 import type { FoodArtKind } from './foodArt';
 
 /**
- * Which foods may show one of the app's food photos (assets/food-photos, made with ChatGPT on
- * 2 October 2026; see docs/AUDITORIA.md). Unlike the drawings (src/lib/foodArt.ts), which follow
- * name rules and are plainly drawings, a photo looks like the real thing, so it is shown only for
- * foods reviewed one by one, by key, against what the photo shows:
+ * Which foods may show one of the app's 21 food photos (assets/food-photos, received on 2 October
+ * 2026: 18 made with ChatGPT, 3 with Higgsfield; see docs/AUDITORIA.md). Unlike the drawings
+ * (src/lib/foodArt.ts), which follow name rules and are plainly drawings, a photo looks like the real
+ * thing, so it is shown only for foods reviewed one by one, by key, against what the photo shows.
+ * The most specific photo wins: a fried egg shows the fried egg, never the boiled ones.
  *
  * - `exact`: the photo shows this food (white rice for «Arroz blanco», diced mango for «Mango»).
  * - a `group`: the photo shows another food of the same group (stewed red beans for «Lentejas
  *   cocidas»); the food's screen says so in words, and never calls it a photo of that food.
  *
  * Every other food keeps its drawing, also when a photo of its kind exists (an apple never shows
- * the mango). A photo never stands for the portion, the ingredients or the nutrition logged.
+ * the mango, an omelet never shows the scrambled eggs, butter never shows the oil). The same choice
+ * is used everywhere (Hoy, search, the food's screen, Tu plato, ideas). A photo never stands for the
+ * portion, the ingredients or the nutrition logged.
  */
 
 /** The photo kinds, one per file: what each one shows is `photo.shows.<kind>` in src/i18n. */
@@ -35,6 +38,9 @@ export type FoodPhotoKind = Extract<
   | 'drink'
   | 'coffee'
   | 'sweet'
+  | 'friedEgg'
+  | 'scrambledEgg'
+  | 'oil'
 >;
 
 /** Groups a photo may illustrate for a food it doesn't show: `photo.group.<group>` in src/i18n. */
@@ -48,7 +54,9 @@ const group = (kind: FoodPhotoKind, g: FoodPhotoGroup): FoodPhotoMatch => ({ kin
 /**
  * Reviewed against src/data/foods-latam.ts and assets/data/generic-foods.db (October 2026). Left
  * out on purpose, among others: brown rice, concón and chofán (they look different), refried beans,
- * egg whites, ground beef, sliced bread, yogurt, other fruits and juices, and raw ingredients.
+ * egg whites, eggs whose preparation is unknown or mixed («hervido o escalfado», «tortilla de huevo o
+ * huevos revueltos»), omelets, butter, margarine and cooking spray, ground beef, sliced bread,
+ * yogurt, other fruits and juices, and raw ingredients.
  */
 const BY_KEY: Record<string, FoodPhotoMatch> = {
   // Arroz blanco cocido.
@@ -68,10 +76,31 @@ const BY_KEY: Record<string, FoodPhotoMatch> = {
   'local:b-lentejas': group('beans', 'legumes'),
   'gen:US174285': group('beans', 'legumes'),
   'gen:US175194': group('beans', 'legumes'),
-  // Huevos hervidos.
+  // Huevos hervidos, huevo frito y huevos revueltos: each egg its own photo.
   'local:b-huevo-hervido': exact('eggs'),
   'gen:US173424': exact('eggs'),
-  'gen:US2707154': exact('eggs'),
+  'local:do-huevo-frito': exact('friedEgg'),
+  'gen:US173423': exact('friedEgg'),
+  'local:b-huevos-revueltos': exact('scrambledEgg'),
+  'gen:US172187': exact('scrambledEgg'),
+  // Aceite vegetal (liquid cooking oils only).
+  'local:b-aceite': exact('oil'),
+  'gen:US171025': exact('oil'),
+  'gen:US171029': exact('oil'),
+  'gen:US171411': exact('oil'),
+  'gen:US171413': exact('oil'),
+  'gen:US172336': exact('oil'),
+  // Pollo guisado.
+  'local:do-pollo-guisado': exact('chicken'),
+  'gen:US2706710': exact('chicken'),
+  // Un filete de pescado a la plancha.
+  'local:b-tilapia': group('fish', 'fish'),
+  // Mangú, tostones y sancocho.
+  'local:do-mangu': exact('viveres'),
+  'local:do-tostones': exact('tostones'),
+  'gen:US168199': exact('tostones'),
+  'local:do-sancocho': exact('soup'),
+  'gen:US2707128': exact('soup'),
   // Res guisada.
   'local:do-res-guisada': exact('meat'),
   'local:do-chivo-guisado': group('meat', 'stewedMeat'),
@@ -111,16 +140,6 @@ const BY_KEY: Record<string, FoodPhotoMatch> = {
   // Flan.
   'local:la-flan': exact('sweet'),
   'gen:US167574': exact('sweet'),
-  // Photos still to arrive: until their file is added (src/components/foodPhotos.ts) these foods
-  // keep their drawing.
-  'local:do-pollo-guisado': exact('chicken'),
-  'gen:US2706710': exact('chicken'),
-  'local:b-tilapia': group('fish', 'fish'),
-  'local:do-mangu': exact('viveres'),
-  'local:do-tostones': exact('tostones'),
-  'gen:US168199': exact('tostones'),
-  'local:do-sancocho': exact('soup'),
-  'gen:US2707128': exact('soup'),
 };
 
 /** The photo a food may show, by its key (`local:…`, `gen:…`); null for every other food. */
@@ -128,9 +147,15 @@ export function foodPhotoFor(key: string | null | undefined): FoodPhotoMatch | n
   return (key && BY_KEY[key]) || null;
 }
 
-/** A meal's photo: that of its food with the most calories (the same food as mealArtFor's drawing). */
+/**
+ * A meal's photo. A meal with white rice, beans and chicken or meat is the «bandera»: the photo of
+ * that plate. Any other meal shows the photo of its food with the most calories (the same food as
+ * mealArtFor's drawing), or none.
+ */
 export function mealPhotoFor(entries: readonly { foodKey: string; kcal: number }[]): FoodPhotoMatch | null {
   if (entries.length === 0) return null;
+  const kinds = new Set(entries.map((e) => foodPhotoFor(e.foodKey)?.kind));
+  if (kinds.has('rice') && kinds.has('beans') && (kinds.has('chicken') || kinds.has('meat'))) return exact('plate');
   const main = entries.reduce((a, b) => (b.kcal > a.kcal ? b : a));
   return foodPhotoFor(main.foodKey);
 }

@@ -1,0 +1,98 @@
+{
+  "subjects": [
+    {
+      "index": 19,
+      "key": "huevo-frito",
+      "description": "Un huevo frito con la yema entera en un plato pequeño.",
+      "subject": "exactly ONE sunny-side-up fried egg, intact round golden yolk, opaque white with gently crisp golden edge; no garnish, bread, bacon, sauce or extra food."
+    },
+    {
+      "index": 20,
+      "key": "huevo-revuelto",
+      "description": "Huevos revueltos dorados y cremosos en un plato pequeño.",
+      "subject": "a normal modest serving of golden creamy scrambled eggs, soft distinct irregular curds, naturally moist tender texture, not an omelet, not a fried egg; no garnish or other ingredients."
+    },
+    {
+      "index": 21,
+      "key": "aceite",
+      "description": "Una cucharada de aceite vegetal dorado sobre un platito, con la cuchara.",
+      "subject": "a shallow white ceramic saucer with a small natural glossy pool of transparent golden vegetable oil representing one tablespoon; exactly ONE clean stainless-steel tablespoon resting on the saucer with its bowl over the oil and handle extending toward lower right. The spoon is an intentional permitted cutlery exception. Physically correct reflective steel and translucent oil; no bottle, butter, margarine, food or other objects."
+    }
+  ],
+  "requests": [
+    {
+      "index": 19,
+      "params": {
+        "model": "gpt_image_2_5",
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: exactly ONE sunny-side-up fried egg, intact round golden yolk, opaque white with gently crisp golden edge; no garnish, bread, bacon, sauce or extra food. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+        "quality": "max",
+        "resolution": "4k",
+        "medias": [
+          {
+            "role": "image",
+            "value": "d84048d8-4e14-4cce-9198-38f44deae8f0"
+          }
+        ]
+      }
+    },
+    {
+      "index": 20,
+      "params": {
+        "model": "gpt_image_2_5",
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: a normal modest serving of golden creamy scrambled eggs, soft distinct irregular curds, naturally moist tender texture, not an omelet, not a fried egg; no garnish or other ingredients. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+        "quality": "max",
+        "resolution": "4k",
+        "medias": [
+          {
+            "role": "image",
+            "value": "dfd5f9ed-2033-4e5d-9d2a-19214398a8c4"
+          }
+        ]
+      }
+    },
+    {
+      "index": 21,
+      "params": {
+        "model": "gpt_image_2_5",
+        "aspect_ratio": "1:1",
+        "count": 1,
+        "prompt": "Standalone premium photorealistic editorial food photograph for the Dominican nutrition app Come Feliz, one subject, never a collage or app screen. Square 1:1. Warm-neutral natural window light from upper left, soft realistic shadows. A small pure white ceramic plate on pale blond wooden table with a little cream linen cloth visible at one edge. Direct overhead flat-lay; centered dish with whole rim visible, occupies roughly two thirds of frame. Natural appetizing food textures, accurate material detail, clean light airy visual style, no heavy filters, no oversaturation. No text, logo, watermark, people, hands, decorative props, other plates, drinks or cutlery unless specifically permitted for the oil subject. Subject: a shallow white ceramic saucer with a small natural glossy pool of transparent golden vegetable oil representing one tablespoon; exactly ONE clean stainless-steel tablespoon resting on the saucer with its bowl over the oil and handle extending toward lower right. The spoon is an intentional permitted cutlery exception. Physically correct reflective steel and translucent oil; no bottle, butter, margarine, food or other objects. Use the reference only to preserve this composition, dish, styling and subject; render a new finished image at maximum quality with finely resolved natural textures. Keep the subject entirely visible. Do not introduce extra ingredients or objects.",
+        "quality": "max",
+        "resolution": "4k",
+        "medias": [
+          {
+            "role": "image",
+            "value": "5ab7fc81-d47d-449d-aa96-6bfdf41a8a7d"
+          }
+        ]
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "index": 19,
+      "job_id": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5"
+    },
+    {
+      "index": 20,
+      "job_id": "ad79524d-0d0f-438a-a2c5-bcb7c4c9e1aa",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5"
+    },
+    {
+      "index": 21,
+      "job_id": "b6ea9e40-03bb-46e6-9f1c-0b29af30838e",
+      "status": "completed",
+      "type": "image",
+      "model": "gpt_image_2_5"
+    }
+  ]
+}

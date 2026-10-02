@@ -766,7 +766,7 @@ export const es = {
     share: 'Compartir resultado',
   },
   foodPhoto: {
-    note: 'Imagen ilustrativa de la categoría. La porción y los valores nutricionales corresponden a tu registro.',
+    note: 'Imagen ilustrativa. La porción y los valores nutricionales corresponden a tu registro.',
     groupCaption: 'Imagen ilustrativa del grupo {{group}}: muestra {{shows}}.',
     groupNote: 'Imagen ilustrativa del grupo {{group}}: muestra {{shows}}. La porción y los valores nutricionales corresponden a tu registro.',
     ideasNote: 'Las fotos y los dibujos son ilustrativos de cada categoría: no muestran la porción ni los ingredientes. La porción y los valores nutricionales son los escritos en cada idea.',
@@ -790,6 +790,9 @@ export const es = {
       drink: 'jugo de chinola',
       coffee: 'café negro',
       sweet: 'flan',
+      friedEgg: 'un huevo frito',
+      scrambledEgg: 'huevos revueltos',
+      oil: 'una cucharada de aceite vegetal',
     },
   },
   whatToEat: {

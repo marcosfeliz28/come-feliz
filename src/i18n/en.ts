@@ -768,7 +768,7 @@ export const en: Translation = {
     share: 'Share result',
   },
   foodPhoto: {
-    note: 'Illustrative picture of the category. The portion and the nutrition values are those of your log.',
+    note: 'Illustrative picture. The portion and the nutrition values are those of your log.',
     groupCaption: 'Illustrative picture of the {{group}} group: it shows {{shows}}.',
     groupNote: 'Illustrative picture of the {{group}} group: it shows {{shows}}. The portion and the nutrition values are those of your log.',
     ideasNote: 'The photos and drawings illustrate each category: they don’t show the portion or the ingredients. The portion and the nutrition values are the ones written on each idea.',
@@ -792,6 +792,9 @@ export const en: Translation = {
       drink: 'passion fruit juice',
       coffee: 'black coffee',
       sweet: 'flan',
+      friedEgg: 'a fried egg',
+      scrambledEgg: 'scrambled eggs',
+      oil: 'a spoonful of vegetable oil',
     },
   },
   whatToEat: {

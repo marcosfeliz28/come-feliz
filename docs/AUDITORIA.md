@@ -449,7 +449,7 @@ Native y todos los números salen del diario y de las metas guardadas.
 | Toques y letra grande | **Hecho** (teléfonos **A VERIFICAR**) | `src/components/ui.tsx`, `today.tsx` | Objetivos de toque de 48 en filas, chips, selector y botones nuevos. Con letra grande (de la app o del teléfono) el aro crece y las macros se reparten en más filas, sin alturas fijas que recorten. | Capturas a 320, 360, 390 y 430 de ancho, con letra «Muy grande» y en oscuro |
 | Iconos | **Hecho** | — | Juego único (Ionicons de contorno) en la barra, las comidas y las ideas; pescados y huevos con su propio icono. | — |
 | Ilustración | **Hecho** | `src/components/illustrations.ts` | El plato vectorial de la propuesta, solo decorativo, en la tarjeta de Hoy; oculto a los lectores de pantalla. No representa ningún plato registrado o sugerido. | — |
-| Fotos de comida | **Parcial** (ver «Fotos de comida de ChatGPT», 2 de octubre de 2026) | `src/components/foodPhotos.ts` | Las fotos de la propuesta eran ilustrativas. Llegaron 12 de las 18 fotos generadas para la app; el resto sigue con dibujos. | — |
+| Fotos de comida | **Hecho en la web** (teléfonos **A VERIFICAR**; ver «Las 21 fotos de comida», 2 de octubre de 2026) | `src/components/foodPhotos.ts`, `src/lib/foodPhotoMatch.ts` | Las fotos de la propuesta eran ilustrativas. La app tiene las 21 fotos generadas para ella, solo en los alimentos revisados; los demás conservan su dibujo. | — |
 | No adoptado de la propuesta | **Decisión** | — | La fuente del prototipo (se mantiene la del sistema); el botón de filtros por preferencias o alergias (la app no tiene esos datos y no se inventan); las pestañas Cena/Merienda como filtro (aquí eligen dónde anotar); el «+» sin etiqueta (se mantiene «Registrar»). | — |
 
 ## Diseño nuevo: resto de pantallas y mejoras sin decisiones pendientes
@@ -735,7 +735,7 @@ los datos reales de cada persona (los fixtures solo se usan en las pruebas).
 | Semáforo de alimentos | **Apagado de inicio.** Cada persona lo enciende en Ajustes; el texto dice que los criterios son propios de Come Feliz, inspirados en las Guías Alimentarias de EE. UU. 2025–2030 (HHS/USDA, enero de 2026), y que están en revisión profesional. |
 | Número grande de Hoy | **Lo registrado** («677 kcal registradas»), con «Te quedan…» o «… por encima de tu meta» debajo, sin lenguaje de fracaso. |
 | Palabra para la referencia | Se mantiene **«Meta»**. |
-| Fotos de comida | **Las genera ChatGPT**, una por una, y el dueño las manda (`docs/FOTOS_PARA_CHATGPT.md`). Las que faltan siguen como dibujos propios. |
+| Fotos de comida | **Las genera ChatGPT**, una por una, y el dueño las manda (`docs/FOTOS_PARA_CHATGPT.md`). Las tres añadidas (huevo frito, huevos revueltos y aceite) se hicieron con Higgsfield. |
 | Letra | Primero, parecida a la de las láminas (Plus Jakarta Sans). Después, al pedir una letra **más profesional**, el dueño eligió **Inter** entre cuatro opciones vistas sobre la pantalla de Hoy. Con ella, el grosor máximo baja a negrita (antes había 66 textos en «extra negrita») y los títulos grandes se aprietan la mitad que antes. |
 
 **Origen de lo que se añadió.**
@@ -752,8 +752,8 @@ los datos reales de cada persona (los fixtures solo se usan en las pruebas).
   reemplazan solos cuando se registra una foto en `src/components/foodPhotos.ts`.
 - Ramita de hojas (`src/components/LeafArt.tsx`): dibujo SVG propio, de trazo fino, para «Tu
   constancia» y la tarjeta para compartir.
-- Fotos de comida: 12 fotos generadas con ChatGPT, recibidas el 2 de octubre de 2026 (detalle en
-  «Fotos de comida de ChatGPT», más abajo).
+- Fotos de comida: 21 fotos (18 de ChatGPT y 3 de Higgsfield), recibidas el 2 de octubre de 2026
+  (detalle en «Las 21 fotos de comida», más abajo).
 
 **Estado por punto de la especificación.** «Implementado» quiere decir hecho y comprobado en la
 versión web y con pruebas automáticas donde las hay; **nada se probó en un teléfono**.
@@ -807,7 +807,7 @@ aporta las fotos de comida (`docs/FOTOS_PARA_CHATGPT.md`, ahora 21); todo lo dem
   no disponible») en vez de «Próximamente»; ningún precio de ejemplo.
 - «Copiar de otro día» sigue en Añadir y en la comida, aunque las láminas no lo muestran.
 - En «Tu plato», gráfica circular en vez de la foto de un plato real.
-- Fotos de comida: 12 fotos de ChatGPT, solo en los alimentos revisados; el resto, dibujos propios.
+- Fotos de comida: las 21 fotos recibidas, solo en los alimentos revisados; el resto, dibujos propios.
 - En la web, «Fotos por anotar» dice que las fotos se guardan solo en el teléfono y no muestra los
   botones de cámara y galería, porque la web no tiene dónde guardarlas (antes salía un error falso,
   «No pudimos leer tus fotos»). En el teléfono la pantalla es la de la lámina.
@@ -827,8 +827,8 @@ aporta las fotos de comida (`docs/FOTOS_PARA_CHATGPT.md`, ahora 21); todo lo dem
 - **Notificaciones:** permiso, avisos que suenan o no, zona horaria y reinicio, en iPhone y Android.
 - **Lectores de pantalla:** VoiceOver y TalkBack no se usaron. En la web, los chips de los días
   anuncian su nombre pero no si están elegidos (en el teléfono se anuncia «seleccionado»).
-- **Fotos de ChatGPT:** faltan plato, pollo, pescado, víveres (mangú), tostones y sopa (no
-  llegaron completas), y las tres añadidas al pedido: huevo frito, huevos revueltos y aceite.
+- **Fotos de comida en el teléfono:** que iOS y Android muestren las WebP, con buena nitidez en
+  pantallas de alta densidad; en la web ya se comprobó (ver «Las 21 fotos de comida»).
 - **Letra con remates de la tarjeta:** que iOS y Android encuentren «DM Serif Display» y que la
   imagen compartida la use.
 - **Fotos de progreso en la web:** igual que «Fotos por anotar» antes de este cambio, la pantalla
@@ -861,6 +861,9 @@ que se forzó el plan solo para la captura; el código de la app no se cambió p
 reales ni ningún despliegue.
 
 ## Fotos de comida de ChatGPT (2 de octubre de 2026)
+
+> Primera entrega, con 12 fotos. El mismo día la sustituyó el paquete de 21 fotos: ver «Las 21
+> fotos de comida», más abajo. Lo que sigue queda como registro de esa primera integración.
 
 **Qué llegó.** El dueño mandó `Instrucciones_Fotos_Come_Feliz_Claude.txt` y
 `Come_Feliz_18_Fotos_Originales.zip` (28,9 MB). El ZIP llegó **cortado**: le falta el índice final y
@@ -950,3 +953,152 @@ Native no ofrece esas opciones en la web.
 
 **No probado:** teléfonos Android o iPhone (ni pantallas retina reales), VoiceOver y TalkBack, y la
 app sin conexión en un teléfono (allí las fotos van dentro de la app y no necesitan internet).
+
+## Las 21 fotos de comida (2 de octubre de 2026)
+
+**Qué llegó y cómo se comprobó.**
+
+- `Come_Feliz_21_Fotos_Para_Claude.zip` (16,1 MB, completo; `unzip -t` sin errores) con
+  `INSTRUCCIONES_PARA_CLAUDE.txt` (igual al archivo de instrucciones enviado aparte), `manifest.json`,
+  `integration/` y `docs/`. Los 63 archivos de imagen (21 JPG y 21 WebP de 1024 px, 21 WebP de
+  384 px) coinciden con `manifest.json` en SHA-256, bytes y dimensiones.
+- `Come_Feliz_6_Originales_Pendientes.zip` (15,5 MB, completo) con los 6 PNG que faltaban: su SHA-256
+  es el de `PROCEDENCIA.json` y el de `manifest.json`. Con ellos y los 12 PNG de la primera entrega,
+  las 18 copias WebP de 1024 px se compararon con su original reducido al mismo tamaño: entre 36,8 y
+  41,7 dB de fidelidad (PSNR), es decir, la misma imagen solo reducida y comprimida, sin recortes ni
+  retoques.
+- No se recibieron los PNG originales de las 3 fotos de Higgsfield (2880 × 2880): sus copias se
+  comprobaron con `manifest.json`, no contra el original.
+
+**Procedencia por archivo** (copia del manifiesto en `docs/fotos-comida/manifest.json`; las
+generaciones de Higgsfield en `docs/fotos-comida/HIGGSFIELD_GENERACIONES_FINALES.json`). Son imágenes
+sintéticas ilustrativas, no fotos de porciones medidas. «4K» era la resolución pedida a Higgsfield;
+sus originales miden 2880 × 2880 y los de ChatGPT 1254 × 1254.
+
+| Archivo | Muestra | Origen | Original | SHA-256 del original (16) | 1024 px WebP (16) | 384 px WebP (16) |
+|---|---|---|---|---|---|---|
+| `plato` | un plato de la bandera dominicana: arroz blanco, habichuelas rojas guisadas, pollo guisado con su salsa y un poco de ensalada verde con tomate | ChatGPT | 1254 × 1254 | a5976ba5eb3e1ddc | d5f85858d50b68db | 5f0fcb43462c1c10 |
+| `arroz` | arroz blanco cocido, suelto, servido solo | ChatGPT | 1254 × 1254 | 7deb7e80c9aafbe6 | ecf67898212a140e | e771644bbfdbb192 |
+| `habichuelas` | habichuelas rojas guisadas en un plato hondo | ChatGPT | 1254 × 1254 | b8b86d5272a671ce | 0a35de7bf750578f | d7e273232c7502af |
+| `pollo` | pollo guisado dominicano, dos muslos con su salsa y un poco de cilantro | ChatGPT | 1254 × 1254 | 9790d61fad950b49 | 0b36275e2f4885c7 | fc06c9a7aec1f2cc |
+| `huevos` | dos huevos hervidos pelados y cortados por la mitad | ChatGPT | 1254 × 1254 | 5689c530f00ad60f | a295f332be704119 | 9208bd2c3554808a |
+| `pescado` | un filete de pescado a la plancha con una rodaja de limón | ChatGPT | 1254 × 1254 | 2d8f73a0303dfe66 | 84b1d15762cdad87 | 17593bf0de13ad25 |
+| `carne` | carne de res guisada en trozos, con su salsa y ají | ChatGPT | 1254 × 1254 | 1553f1179df1b33f | 6978c53d5134614b | 84961e4b2c74b389 |
+| `ensalada` | ensalada verde con lechuga, tomate, pepino y cebolla morada | ChatGPT | 1254 × 1254 | b44e642ba89c6fa3 | 9a9004b1c8e2256c | 5051cfd5f0ac7534 |
+| `viveres` | mangú, puré de plátano verde, con cebolla morada salteada encima | ChatGPT | 1254 × 1254 | 446d122cf129a6d9 | 8d20f0f5ff57ec56 | 45d57097b2d00052 |
+| `tostones` | unos cinco tostones de plátano verde frito y aplastado | ChatGPT | 1254 × 1254 | cded90a7038f7e0a | 3846e417fcb99cd5 | ee899085cf6d1cb6 |
+| `avena` | avena cocida en un bol con rodajas de guineo maduro y un poco de canela | ChatGPT | 1254 × 1254 | 6223bd341fec34cd | 2b04beed68a2a367 | d7f34617599a261c |
+| `fruta` | un mango maduro cortado en cubitos | ChatGPT | 1254 × 1254 | 0ae7a71f5b17bdfe | 68de3442123bac2a | 9c0dc500b8aeebf3 |
+| `sopa` | sancocho dominicano en un plato hondo con trozos de carne, yuca, plátano y mazorca de maíz | ChatGPT | 1254 × 1254 | 5afaa07a74abb581 | f5c4177a69224f34 | 9a9b956f64e89cb8 |
+| `pan` | tres panes de agua dominicanos sobre una tabla de madera, sin plato | ChatGPT | 1254 × 1254 | cd235d800a839947 | 21d757ca96a53c93 | 453dea6f298bef99 |
+| `lacteos` | un vaso de leche y un trozo de queso blanco de freír, vistos un poco de lado | ChatGPT | 1254 × 1254 | 36150e5185481ca6 | 8b713cd08f5fbd8c | 099d84b217701e99 |
+| `bebida` | un vaso de jugo de chinola con hielo, visto un poco de lado | ChatGPT | 1254 × 1254 | 14723281b0926802 | 3d2feb02b9931d8c | 7366cbec81282ead |
+| `cafe` | una taza de café negro en su platito, vista desde arriba | ChatGPT | 1254 × 1254 | 707159a1c1a2a28e | f7e80396ba454ae7 | a39128dbb536809b |
+| `dulce` | un flan con caramelo en un plato de postre | ChatGPT | 1254 × 1254 | 8b63ce0ee03ddb6e | 9f978c85882e7415 | ceaf150051ff07b9 |
+| `huevo-frito` | Un huevo frito con la yema entera en un plato pequeño | Higgsfield (GPT Image 2.5) | 2880 × 2880 | f9000a9e2b0b3191 | 960736a2ad2dee74 | ce2e5df1e09710a6 |
+| `huevo-revuelto` | Huevos revueltos dorados y cremosos en un plato pequeño | Higgsfield (GPT Image 2.5) | 2880 × 2880 | 2187c3db5f2d334e | 4f31c559a987b91f | ec4678ea04322bf5 |
+| `aceite` | Una cucharada de aceite vegetal dorado sobre un platito, con la cuchara | Higgsfield (GPT Image 2.5) | 2880 × 2880 | eebcd3d6ff1e1c6f | 81b4d8968b65c26f | 0c1aa363061675fb |
+
+**Qué se integró** (`assets/food-photos/`, 5,8 MB):
+
+- Las 21 en WebP, tal como llegaron: `webp/` (1024 px) para la ficha y la idea de Hoy, `thumbs/`
+  (384 px) para las listas. Las copias JPG del paquete no se incluyen, y las 24 JPG de la primera
+  entrega se quitaron.
+- `src/components/foodPhotos.ts`: el registro de las 21, con las rutas reales. La referencia del
+  paquete (`integration/foodPhotos.reference.ts`) no se copió: se adaptó a los contratos que ya había.
+- `src/lib/foodPhotoMatch.ts`: la foto más específica primero.
+  - Huevo hervido → `huevos`; huevo frito → `huevo-frito`; huevos revueltos → `huevo-revuelto`;
+    aceite líquido (vegetal, soya, maíz, girasol, canola, oliva) → `aceite`.
+  - Conservan su dibujo: omelet y «tortilla de huevo o huevos revueltos», huevos de preparación
+    desconocida («hervido o escalfado», pochado), clara, mantequilla, margarina y aceite en aerosol.
+  - Pollo guisado → `pollo`; tilapia a la plancha → `pescado`, con su aviso de grupo; mangú →
+    `viveres`; tostones y sancocho → los suyos. Pavo, papa, otras frutas y otros pescados conservan
+    su dibujo.
+  - Una comida con arroz blanco, habichuelas y pollo o carne muestra `plato` (la bandera). Las demás
+    comidas muestran la foto de su alimento principal.
+- Avisos visibles: «Ver fuente» → «Imagen»: «Imagen ilustrativa. La porción y los valores
+  nutricionales corresponden a tu registro.» (con el grupo cuando la foto muestra otro alimento), y
+  la nota de «¿Qué como ahora?».
+- El avatar del coach sigue con sus iniciales «MF».
+
+**Comprobado** (versión web con datos de ejemplo, densidad de pantalla 3 como un teléfono):
+
+| Prueba | Resultado |
+|---|---|
+| `npx tsc --noEmit`, `npx eslint . --max-warnings=0`, `npx jest` | Sin errores; 37 archivos y 356 pruebas pasan. `src/lib/__tests__/foodPhotoMatch.test.ts` comprueba las 42 rutas contra el manifiesto (SHA-256 y medidas WebP), cada huevo con su foto, que omelet, mantequilla, margarina y aceite en aerosol no tienen foto, la bandera, y que elegir una foto no cambia los datos |
+| `npx expo export --platform web` | Entran las 42 WebP y ninguna JPG |
+| Archivos pedidos | Hoy, búsqueda («huevo», «aceite»), Tu plato e ideas: solo `thumbs/`; las fichas: solo `webp/`; mantequilla y omelet no piden ninguna |
+| Carga lenta (2 s por foto) | El hueco de la imagen está reservado: el título de la ficha queda en el mismo sitio antes y después de cargar (273 px) |
+| Fotos que fallan | Salen los dibujos; un intento por foto y ninguno más; sin errores en la página |
+| Mismo registro con y sin fotos | Anotar «Huevo frito» en la cena con las fotos y con las fotos fallando deja el mismo texto en la comida: 1 huevo, 46 g, 90 kcal, mismas macros y mismo reparto |
+| Capturas | Hoy (bandera en el almuerzo), búsqueda, fichas de huevo frito, revuelto, aceite, pollo, tilapia, mangú, tostones, sancocho, mantequilla y omelet (dibujos), Tu plato, ideas, carga lenta, errores, oscuro a 320 px |
+
+**No probado:** teléfonos Android o iPhone (que las WebP se vean en ellos y su nitidez real), carga
+diferida y decodificación asíncrona explícitas (React Native no las ofrece en la web; las fotos van
+dentro de la app), VoiceOver y TalkBack. Sin conexión: en el teléfono las fotos van dentro de la app;
+en la web no hay caché propia, y si no cargan salen los dibujos.
+
+**Anexo recibido en el paquete de 21** (`integration/ANEXO_AUDITORIA.txt`, copiado tal cual):
+
+```text
+COME FELIZ — PROCEDENCIA DE 21 RECURSOS
+Fecha: 2 de octubre de 2026.
+Primeros 18: generación de imágenes de ChatGPT; se conservan sus bytes.
+Últimos 3: Higgsfield GPT Image 2.5, calidad máxima, resolución 4K solicitada;
+cada sujeto tiene una generación independiente. Una versión inicial de 1K sirvió
+como referencia de composición. Solo se entregan las versiones finales.
+Las tres nuevas salidas miden 2880 × 2880, pese a la etiqueta “4K” del proveedor.
+Dimensiones efectivas y hashes en manifest.json. No se amplió ninguna foto con
+Pillow para anunciar 4K; sus derivados para app se reducen a 1024 y 384.
+La cuchara de aceite es una excepción intencional. Las imágenes son sintéticas,
+sin relación de medición con nutrición, porción, ingredientes o alérgenos.
+No se generó retrato del coach; se conserva MF.
+
+ARCHIVOS ENTREGADOS
+- plato.jpg — un plato de la bandera dominicana: arroz blanco, habichuelas rojas guisadas, pollo guisado con su salsa y un poco de ensalada verde con tomate — ChatGPT image generation
+- arroz.jpg — arroz blanco cocido, suelto, servido solo — ChatGPT image generation
+- habichuelas.jpg — habichuelas rojas guisadas en un plato hondo — ChatGPT image generation
+- pollo.jpg — pollo guisado dominicano, dos muslos con su salsa y un poco de cilantro — ChatGPT image generation
+- huevos.jpg — dos huevos hervidos pelados y cortados por la mitad — ChatGPT image generation
+- pescado.jpg — un filete de pescado a la plancha con una rodaja de limón — ChatGPT image generation
+- carne.jpg — carne de res guisada en trozos, con su salsa y ají — ChatGPT image generation
+- ensalada.jpg — ensalada verde con lechuga, tomate, pepino y cebolla morada — ChatGPT image generation
+- viveres.jpg — mangú, puré de plátano verde, con cebolla morada salteada encima — ChatGPT image generation
+- tostones.jpg — unos cinco tostones de plátano verde frito y aplastado — ChatGPT image generation
+- avena.jpg — avena cocida en un bol con rodajas de guineo maduro y un poco de canela — ChatGPT image generation
+- fruta.jpg — un mango maduro cortado en cubitos — ChatGPT image generation
+- sopa.jpg — sancocho dominicano en un plato hondo con trozos de carne, yuca, plátano y mazorca de maíz — ChatGPT image generation
+- pan.jpg — tres panes de agua dominicanos sobre una tabla de madera, sin plato — ChatGPT image generation
+- lacteos.jpg — un vaso de leche y un trozo de queso blanco de freír, vistos un poco de lado — ChatGPT image generation
+- bebida.jpg — un vaso de jugo de chinola con hielo, visto un poco de lado — ChatGPT image generation
+- cafe.jpg — una taza de café negro en su platito, vista desde arriba — ChatGPT image generation
+- dulce.jpg — un flan con caramelo en un plato de postre — ChatGPT image generation
+- huevo-frito.jpg — Un huevo frito con la yema entera en un plato pequeño. — Higgsfield
+- huevo-revuelto.jpg — Huevos revueltos dorados y cremosos en un plato pequeño. — Higgsfield
+- aceite.jpg — Una cucharada de aceite vegetal dorado sobre un platito, con la cuchara. — Higgsfield
+
+Fecha de integración en la app: completar después de implementarla.
+Archivos realmente integrados y validación: completar con resultados reales.
+Estado de esta entrega: recursos listos; integración en la app no realizada.
+```
+
+Lo que el anexo deja por completar: integración hecha el 2 de octubre de 2026 en la rama
+`claude/expo-calorie-counter-app-8ltevm`. Archivos y validación: los de este apartado. Estado: las 21
+fotos integradas y comprobadas en la versión web; sin publicar ni desplegar.
+
+**Anexo recibido con los 6 originales** (`integration/ANEXO_AUDITORIA.txt`, copiado tal cual):
+
+```text
+REENVÍO VERIFICADO — 2026-10-02
+Seis originales de ChatGPT, sin regeneración ni cambios de bytes:
+plato.png — SHA-256 a5976ba5eb3e1ddc4782ccac7729e564b43a849ab4182730079c2f09e27cb76a
+pollo.png — SHA-256 9790d61fad950b494da26b5adb44f1900c841994a345c041b15ccc99bf109aaa
+pescado.png — SHA-256 2d8f73a0303dfe6692b67e8d9e0cbfe6a6240b8dcc67ea8a5172f6225bd9ab1b
+viveres.png — SHA-256 446d122cf129a6d9c26f1ecafccbea9c8a19ddb3e2147c80ae7e6135fb32adfd
+tostones.png — SHA-256 cded90a7038f7e0a5589b7ea5a618466cdfd6fb0550faadd1a209174375379b5
+sopa.png — SHA-256 5afaa07a74abb58121bde43e8a88ddc9569434e11a9e7f34b26e4d21ca5577a3
+
+Tres PNG de Higgsfield ya generados, entregados por separado.
+No confundir entrega de recursos con integración ejecutada.
+Fecha de integración y resultados: completar con evidencia del repositorio.
+```
