@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { BRAND } from '../config';
 import { useApp } from '../store/app';
 import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors } from '../theme';
 import { Text } from './typography';
@@ -38,12 +39,12 @@ export function BrandBar({ back, onBack, right }: { back?: boolean; onBack?: () 
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: TOUCH, paddingRight: spacing.sm, opacity: pressed ? 0.6 : 1 })}
         >
           <Ionicons name="arrow-back" size={24} color={c.primary} />
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>Come Feliz</Text>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{BRAND.appName}</Text>
         </Pressable>
       ) : (
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }} accessible accessibilityRole="header" accessibilityLabel="Come Feliz">
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }} accessible accessibilityRole="header" accessibilityLabel={BRAND.appName}>
           <Ionicons name="leaf-outline" size={22} color={c.primary} />
-          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>Come Feliz</Text>
+          <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{BRAND.appName}</Text>
         </View>
       )}
       {right ?? (
