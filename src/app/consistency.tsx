@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
 
+import { LeafArt } from '../components/LeafArt';
 import { Card, Loading, PageHeader, Screen, SectionTitle, Small, SwitchRow, type IconName } from '../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listLoggedDays } from '../db/repo';
 import { type Badge, type BadgeId, computeBadges, longestRun, visibleBadges, waterGoalDays } from '../lib/consistency';
@@ -89,12 +90,18 @@ export default function ConsistencyScreen() {
               ? t('consistency.restart')
               : t('consistency.firstLog')
         }
-        style={{ backgroundColor: c.inverse, borderRadius: radius.xl, padding: spacing.xl - 2, gap: spacing.xs }}
+        style={{ backgroundColor: c.inverse, borderRadius: radius.xl, padding: spacing.xl - 2, gap: spacing.xs, overflow: 'hidden' }}
       >
-        <Ionicons name="flame" size={28} color={c.onInverse} />
+        {/* The board's sprig of leaves, as decoration at the right. */}
+        <View style={{ position: 'absolute', right: spacing.md, top: spacing.md, bottom: spacing.md, justifyContent: 'center' }}>
+          <LeafArt width={92} height={124} color={c.onInverseMuted} strokeWidth={2.4} />
+        </View>
         {streak.days > 0 ? (
           <>
-            <Text style={{ color: c.onInverse, fontSize: font.hero + 20, fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <Ionicons name="flame" size={44} color={c.onInverse} />
+              <Text style={{ color: c.onInverse, fontSize: font.hero + 20, fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
+            </View>
             <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '700' }}>{t('consistency.streakLabel', { count: streak.days })}</Text>
             <Text style={{ color: c.onInverseMuted, fontSize: font.small + 1 }}>
               {streak.loggedToday ? t('consistency.best', { count: Math.max(best, streak.days) }) : t('consistency.keepGoing')}
@@ -102,7 +109,7 @@ export default function ConsistencyScreen() {
           </>
         ) : (
           // Never logged: the first one can be today. After a pause: pick it up, without guilt.
-          <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '700' }}>{best > 0 ? t('consistency.restart') : t('consistency.firstLog')}</Text>
+          <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '700', paddingRight: 96 }}>{best > 0 ? t('consistency.restart') : t('consistency.firstLog')}</Text>
         )}
       </View>
 
@@ -291,13 +298,14 @@ function Mark({ kind, size }: { kind: 'complete' | 'logged' | 'none'; size: numb
         borderRadius: size / 2,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: kind === 'complete' ? c.brand : 'transparent',
-        borderWidth: kind === 'complete' ? 0 : 2,
-        borderColor: kind === 'logged' ? c.brand : c.controlBorder,
+        // Logged days filled in green (as on the board); a complete day has a double check.
+        backgroundColor: kind === 'none' ? 'transparent' : c.brand,
+        borderWidth: kind === 'none' ? 2 : 0,
+        borderColor: c.controlBorder,
         borderStyle: kind === 'none' ? 'dashed' : 'solid',
       }}
     >
-      {kind !== 'none' && <Ionicons name="checkmark" size={Math.round(size * 0.55)} color={kind === 'complete' ? c.background : c.brand} />}
+      {kind !== 'none' && <Ionicons name={kind === 'complete' ? 'checkmark-done' : 'checkmark'} size={Math.round(size * 0.55)} color={c.surface} />}
     </View>
   );
 }

@@ -1,8 +1,9 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Linking, StyleSheet, View } from 'react-native';
+import { Alert, Image, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { Button, Chip, EmptyState, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, StatusPill } from '../components/ui';
@@ -27,6 +28,7 @@ export default function PendingPhotosScreen() {
   const locale = currentLocale();
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const touchData = useApp((s) => s.touchData);
+  const [privacyOpen, setPrivacyOpen] = useState(false);
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : suggestedMeal());
   const [photos, setPhotos] = useState<PendingPhoto[] | null>(null);
   const [busy, setBusy] = useState(false);
@@ -119,7 +121,6 @@ export default function PendingPhotosScreen() {
           </View>
         )}
         {error === 'save' && <ErrorNote text={t('pending.saveError')} />}
-        <Small>{t('pending.privacy')}</Small>
       </View>
 
       {error === 'load' && <ErrorNote text={t('pending.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
@@ -176,6 +177,20 @@ export default function PendingPhotosScreen() {
         );
       })}
       <InfoNote icon="sparkles-outline" title={t('pending.aiNoteTitle')} text={t('pending.aiNote')} />
+      {/* «Ver privacidad» (board 3): where the photos are kept, folded under one row. */}
+      <View style={{ gap: spacing.sm }}>
+        <Pressable
+          onPress={() => setPrivacyOpen((v) => !v)}
+          accessibilityRole="button"
+          accessibilityState={{ expanded: privacyOpen }}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48, opacity: pressed ? 0.6 : 1 })}
+        >
+          <Ionicons name="lock-closed-outline" size={22} color={c.text} />
+          <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('pending.seePrivacy')}</Text>
+          <Ionicons name={privacyOpen ? 'chevron-up' : 'chevron-forward'} size={20} color={c.textMuted} />
+        </Pressable>
+        {privacyOpen && <Small>{t('pending.privacy')}</Small>}
+      </View>
     </Screen>
   );
 }

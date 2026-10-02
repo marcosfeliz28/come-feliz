@@ -766,6 +766,10 @@ export const en: Translation = {
     share: 'Share result',
   },
   whatToEat: {
+    explore: 'Explore ideas',
+    exploreLess: 'Show fewer ideas',
+    portionTitle: 'You choose the portion',
+    portionText: 'Each idea comes with its usual portion; you can change it before logging.',
     title: 'What can I eat now?',
     left: '{{amount}} g',
     over: '{{amount}} g over',
@@ -1088,8 +1092,9 @@ export const en: Translation = {
   pending: {
     eyebrow: 'Photo now, log later',
     title: 'Photos to log',
-    subtitle: 'Take a photo of your plate when you have no time, and log it later.',
-    newPhoto: 'Save a photo',
+    subtitle: 'Save your plate and look at it later.',
+    newPhoto: 'Save a photo to',
+    seePrivacy: 'See privacy',
     takePhoto: 'Take photo',
     pickPhoto: 'Choose from gallery',
     privacy: 'The app keeps a new copy of the photo in its private folder on the phone. It isn’t in Come Feliz backups and isn’t sent to anyone, unless you choose to analyze it with AI.',

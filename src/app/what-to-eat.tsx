@@ -2,13 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ListRenderItemInfo } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
 import { Text } from '../components/typography';
 
 import { FoodArt } from '../components/FoodArt';
 import { ListScreen } from '../components/ListScreen';
-import { Eyebrow } from '../components/today';
-import { Button, Chip, EmptyState, Field, Loading, PageHeader, Small, type IconName } from '../components/ui';
+import { Button, Chip, EmptyState, Field, InfoNote, Loading, PageHeader, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getEntriesForDate, kvGet, kvSet, listFoodUseCounts } from '../db/repo';
 import { currentLocale } from '../i18n';
@@ -19,7 +18,7 @@ import { isMealType, suggestedMeal } from '../lib/meals';
 import { isSuggestionSort, remainingToday, suggestFoods, SUGGESTION_SORTS, type Suggestion, type SuggestionSort } from '../lib/suggest';
 import { MEAL_TYPES, type FoodCategory, type LogEntry, type MacroTotals, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, radius, screenPadding, spacing, useColors } from '../theme';
+import { font, radius, spacing, useColors } from '../theme';
 
 /**
  * «¿Qué como ahora?» (improvement 22): foods from the app's list whose usual serving fits in what is
@@ -46,6 +45,8 @@ const CATEGORY_ICONS: Record<FoodCategory, IconName> = {
 /** Keeps a number and its unit on the same line. */
 const NBSP = ' ';
 const keyExtractor = (s: Suggestion) => s.key;
+/** Ideas shown before «Explorar ideas» (board 3 shows two or three). */
+const SHOWN = 3;
 
 export default function WhatToEatScreen() {
   const { t } = useTranslation();
@@ -59,8 +60,8 @@ export default function WhatToEatScreen() {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<FoodCategory | null>(null);
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : suggestedMeal());
-  /** What to see first (kept on this phone between visits) and how often each food was logged. */
-  const [sort, setSortState] = useState<SuggestionSort>('nutrition');
+  /** What to see first (kept on this phone between visits; food from here until chosen, as on board 3) and how often each food was logged. */
+  const [sort, setSortState] = useState<SuggestionSort>('local');
   const [uses, setUses] = useState<Map<string, number>>(new Map());
   const setSort = (next: SuggestionSort) => {
     setSortState(next);
@@ -100,10 +101,9 @@ export default function WhatToEatScreen() {
   );
 
   const open = useCallback((s: Suggestion) => router.push({ pathname: '/food', params: { key: s.key, meal, date } }), [meal, date]);
-  const renderItem = useCallback(
-    ({ item, index }: ListRenderItemInfo<Suggestion>) => (index === 0 ? <FeaturedIdea item={item} onOpen={open} /> : <IdeaRow item={item} onOpen={open} />),
-    [open],
-  );
+  const renderItem = useCallback(({ item }: ListRenderItemInfo<Suggestion>) => <IdeaCard item={item} onOpen={open} />, [open]);
+  /** Board 3 shows a few ideas; «Explorar ideas» opens the rest, what is left today and the order. */
+  const [explore, setExplore] = useState(false);
 
   if (!entries) return <Loading />;
 
@@ -116,11 +116,11 @@ export default function WhatToEatScreen() {
   const header = (
     <View style={{ gap: spacing.lg, marginBottom: spacing.md }}>
       <PageHeader title={t('whatToEat.title')} subtitle={t('whatToEat.subtitle', { meal: t(`whatToEat.for.${meal}`) })} />
-      <BudgetCard remaining={remaining} />
+      {(explore || goalReached) && <BudgetCard remaining={remaining} />}
       {!goalReached && (
         <>
           <Field
-            label={t('whatToEat.search')}
+            accessibilityLabel={t('whatToEat.search')}
             value={query}
             onChangeText={setQuery}
             placeholder={t('whatToEat.searchPlaceholder')}
@@ -154,6 +154,8 @@ export default function WhatToEatScreen() {
               ))}
             </ScrollView>
           </View>
+          {explore && (
+          <>
           <View style={{ gap: spacing.sm }}>
             {label(t('whatToEat.sortLabel'))}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
@@ -171,6 +173,8 @@ export default function WhatToEatScreen() {
                   : t(result.order === 'protein' ? 'whatToEat.orderProtein' : 'whatToEat.orderLight')
             } ${t('whatToEat.servingNote')}`}
           </Small>
+          </>
+          )}
         </>
       )}
     </View>
@@ -187,6 +191,15 @@ export default function WhatToEatScreen() {
 
   const footer = (
     <View style={{ gap: spacing.md, marginTop: spacing.md }}>
+      {!goalReached && result.items.length > SHOWN && (
+        <Button
+          title={t(explore ? 'whatToEat.exploreLess' : 'whatToEat.explore')}
+          icon={explore ? 'chevron-up' : 'options-outline'}
+          onPress={() => setExplore((v) => !v)}
+          style={{ minHeight: 56 }}
+        />
+      )}
+      <InfoNote tone="peach" icon="restaurant-outline" title={t('whatToEat.portionTitle')} text={t('whatToEat.portionText')} />
       <Small>{t('whatToEat.preferencesNote')}</Small>
       <Small>{t('whatToEat.drawingsNote')}</Small>
       <Button title={t('whatToEat.searchOther')} variant="secondary" icon="search" onPress={searchElsewhere} style={{ borderRadius: radius.lg }} />
@@ -198,7 +211,7 @@ export default function WhatToEatScreen() {
     <View style={{ flex: 1, backgroundColor: c.background }}>
       <Stack.Screen options={{ title: '' }} />
       <ListScreen
-        data={result.items}
+        data={explore ? result.items : result.items.slice(0, SHOWN)}
         keyExtractor={keyExtractor}
         renderItem={renderItem}
         ListHeaderComponent={header}
@@ -265,77 +278,47 @@ function useIdeaText(item: Suggestion) {
   };
 }
 
-/** The first idea, bigger, with its main button. */
-const FeaturedIdea = memo(function FeaturedIdea({ item, onOpen }: { item: Suggestion; onOpen: (s: Suggestion) => void }) {
+/**
+ * One idea as on board 3: its picture on the left, name, portion and calories, and under them a
+ * strip that says where it is from. The whole card opens the food to choose the portion.
+ */
+const IdeaCard = memo(function IdeaCard({ item, onOpen }: { item: Suggestion; onOpen: (s: Suggestion) => void }) {
   const { t } = useTranslation();
   const c = useColors();
   const text = useIdeaText(item);
-  const { width } = useWindowDimensions();
-  // The card's inner width: the screen minus its padding and the card's own.
-  const heroWidth = Math.min(width, 760) - screenPadding(width) * 2 - spacing.lg * 2;
+  const local = item.category === 'dominican' || item.category === 'latin';
   return (
-    <View
-      style={{
-        backgroundColor: c.surface,
-        borderRadius: radius.xl,
-        borderWidth: StyleSheet.hairlineWidth,
-        borderColor: c.border,
-        padding: spacing.lg,
-        gap: spacing.md,
+    <Pressable
+      onPress={() => onOpen(item)}
+      accessibilityRole="button"
+      accessibilityLabel={text.a11y}
+      accessibilityHint={t('whatToEat.viewPortion')}
+      style={({ pressed }) => ({
         marginBottom: spacing.md,
-      }}
-    >
-      <FoodArt kind={foodArtFor({ name: item.name })} width={heroWidth} height={150} rounded={radius.lg} />
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-          <Eyebrow>{t('whatToEat.firstIdea')}</Eyebrow>
-          <Text style={{ color: c.text, fontSize: font.large + 2, fontWeight: '700', letterSpacing: -0.1 }}>{item.name}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
-        </View>
-      </View>
-      <Text style={{ color: c.textMuted, fontSize: font.small + 1, fontVariant: ['tabular-nums'] }}>
-        <Text style={{ color: c.primary, fontSize: font.large, fontWeight: '700' }}>{text.kcal}</Text>
-        {` · ${text.protein}`}
-      </Text>
-      <Button title={t('whatToEat.viewAndAdjust')} icon="arrow-forward" onPress={() => onOpen(item)} accessibilityLabel={text.a11y} style={{ borderRadius: radius.lg }} />
-    </View>
-  );
-});
-
-/** Every other idea, compact, with a text button. */
-const IdeaRow = memo(function IdeaRow({ item, onOpen }: { item: Suggestion; onOpen: (s: Suggestion) => void }) {
-  const { t } = useTranslation();
-  const c = useColors();
-  const text = useIdeaText(item);
-  return (
-    <View
-      style={{
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.md,
-        padding: spacing.md,
-        marginBottom: spacing.sm,
+        padding: spacing.sm,
+        gap: spacing.sm,
         backgroundColor: c.surface,
         borderRadius: radius.xl,
         borderWidth: StyleSheet.hairlineWidth,
         borderColor: c.border,
-      }}
+        opacity: pressed ? 0.75 : 1,
+      })}
     >
-      <FoodArt kind={foodArtFor({ name: item.name })} width={84} height={76} rounded={radius.lg} />
-      <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{item.name}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
-        <Text style={{ color: c.text, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>
-        <Pressable
-          onPress={() => onOpen(item)}
-          accessibilityRole="button"
-          accessibilityLabel={text.a11y}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
-        >
-          <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('whatToEat.viewPortion')}</Text>
-          <Ionicons name="chevron-forward" size={16} color={c.primary} />
-        </Pressable>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+        <FoodArt kind={foodArtFor({ name: item.name })} width={128} height={92} rounded={radius.lg} />
+        <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+          <Text style={{ color: c.text, fontSize: font.body + 1, fontWeight: '700' }}>{item.name}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
+          <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>
+        </View>
+        <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
       </View>
-    </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
+        <Ionicons name="bulb-outline" size={16} color={c.brand} />
+        <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>
+          {local ? `${t('diary.ideasEyebrow')} · ${t(`whatToEat.categories.${item.category}`)}` : t(`whatToEat.categories.${item.category}`)}
+        </Text>
+      </View>
+    </Pressable>
   );
 });

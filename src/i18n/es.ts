@@ -764,6 +764,10 @@ export const es = {
     share: 'Compartir resultado',
   },
   whatToEat: {
+    explore: 'Explorar ideas',
+    exploreLess: 'Ver menos ideas',
+    portionTitle: 'Tú eliges la porción',
+    portionText: 'Cada idea trae su porción habitual; antes de anotar puedes cambiarla.',
     title: '¿Qué como ahora?',
     left: '{{amount}} g',
     over: '{{amount}} g de más',
@@ -1086,8 +1090,9 @@ export const es = {
   pending: {
     eyebrow: 'Foto ahora, anotar después',
     title: 'Fotos por anotar',
-    subtitle: 'Toma una foto de tu plato cuando no tengas tiempo y anótalo más tarde.',
-    newPhoto: 'Guardar una foto',
+    subtitle: 'Guarda tu plato y revísalo después.',
+    newPhoto: 'Guardar una foto en',
+    seePrivacy: 'Ver privacidad',
     takePhoto: 'Tomar foto',
     pickPhoto: 'Elegir de la galería',
     privacy: 'La app guarda una copia nueva de la foto en su carpeta privada del teléfono. No va en los respaldos de Come Feliz y no se envía a nadie, salvo que elijas analizarla con IA.',
