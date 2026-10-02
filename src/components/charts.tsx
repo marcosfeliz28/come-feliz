@@ -407,7 +407,20 @@ export function LineChart({
 }
 
 /** Horizontal stacked bar showing the calorie share of each macro. */
-export function MacroSplit({ protein, carbs, fat, labels }: { protein: number; carbs: number; fat: number; labels: { protein: string; carbs: string; fat: string } }) {
+export function MacroSplit({
+  protein,
+  carbs,
+  fat,
+  labels,
+  under = false,
+}: {
+  protein: number;
+  carbs: number;
+  fat: number;
+  labels: { protein: string; carbs: string; fat: string };
+  /** Percentages under their own part of the bar instead of a legend (the names are said above it). */
+  under?: boolean;
+}) {
   const c = useColors();
   // Whole percentages that add up to 100 (largest remainder): 26 / 39 / 35, never 26 / 39 / 36.
   const pcts = percentsTo100([protein, carbs, fat]);
@@ -423,6 +436,20 @@ export function MacroSplit({ protein, carbs, fat, labels }: { protein: number; c
           <View key={p.key} style={{ flex: p.value, backgroundColor: p.color }} />
         ))}
       </View>
+      {under ? (
+        <View
+          style={{ flexDirection: 'row' }}
+          accessible
+          accessibilityLabel={parts.map((p) => `${p.label} ${p.pct} %`).join(', ')}
+        >
+          {parts.map((p) => (
+            // A small part still gets room for its number.
+            <View key={p.key} style={{ flex: Math.max(p.value, (protein + carbs + fat) * 0.16), minWidth: 0, alignItems: 'center' }}>
+              <Text numberOfLines={1} style={{ color: c.text, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${p.pct}\u00A0%`}</Text>
+            </View>
+          ))}
+        </View>
+      ) : (
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: spacing.lg, rowGap: spacing.xs }}>
         {parts.map((p) => (
           <View key={p.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -433,6 +460,7 @@ export function MacroSplit({ protein, carbs, fat, labels }: { protein: number; c
           </View>
         ))}
       </View>
+      )}
     </View>
   );
 }

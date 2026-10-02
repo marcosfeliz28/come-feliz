@@ -882,6 +882,9 @@ export const en: Translation = {
     caloriesFrom: 'Where its calories come from',
     foods_one: '1 food',
     foods_other: '{{count}} foods',
+    foodsIn_one: '1 food {{meal}}',
+    foodsIn_other: '{{count}} foods {{meal}}',
+    in: { breakfast: 'in your breakfast', lunch: 'in your lunch', dinner: 'in your dinner', snack: 'in your snacks' },
     foodA11y: '{{name}}, {{serving}}: {{kcal}} kcal and {{protein}} grams of protein',
     note: 'Values are estimates from the servings you logged. Tap a food to change its serving or delete it.',
   },
@@ -1037,8 +1040,8 @@ export const en: Translation = {
     settingHint: 'Off to start. A color with words next to each food with data. Its criteria are under professional review.',
   },
   plate: {
-    subtitle: 'Logged distribution, by weight of what you logged',
-    title: 'Come Feliz plate',
+    subtitle: 'From the foods you logged, by weight',
+    title: 'Logged distribution',
     part: {
       protein: 'Protein and dairy',
       vegFruit: 'Vegetables and fruit',

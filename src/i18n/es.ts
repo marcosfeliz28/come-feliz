@@ -880,6 +880,9 @@ export const es = {
     caloriesFrom: 'De dónde vienen sus calorías',
     foods_one: '1 alimento',
     foods_other: '{{count}} alimentos',
+    foodsIn_one: '1 alimento {{meal}}',
+    foodsIn_other: '{{count}} alimentos {{meal}}',
+    in: { breakfast: 'en tu desayuno', lunch: 'en tu almuerzo', dinner: 'en tu cena', snack: 'en tus meriendas' },
     foodA11y: '{{name}}, {{serving}}: {{kcal}} kcal y {{protein}} gramos de proteína',
     note: 'Los valores son estimaciones según las porciones que anotaste. Toca un alimento para cambiar su porción o borrarlo.',
   },
@@ -1035,8 +1038,8 @@ export const es = {
     settingHint: 'Apagado de inicio. Un color con palabras junto a cada alimento con datos. Sus criterios están en revisión profesional.',
   },
   plate: {
-    subtitle: 'Distribución registrada, por peso de lo que anotaste',
-    title: 'Plato Come Feliz',
+    subtitle: 'Según los alimentos registrados, por peso',
+    title: 'Distribución registrada',
     part: {
       protein: 'Proteína y lácteos',
       vegFruit: 'Vegetales y frutas',

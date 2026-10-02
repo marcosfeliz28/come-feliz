@@ -127,12 +127,13 @@ export default function MealScreen() {
                   ['fat', totals.fat, c.fat],
                 ] as const
               ).map(([key, value, color]) => (
-                <View key={key} style={{ flexGrow: 1, flexBasis: Math.round(112 * scale), minWidth: 0, gap: 2 }}>
+                // The name on its own line (so «Carbohidratos» never runs into «Grasa»), the colour by the amount.
+                <View key={key} style={{ flexGrow: 1, flexBasis: Math.round(84 * scale), minWidth: 0, gap: 2 }}>
+                  <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t(`macros.${key}`)}</Text>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: color }} />
-                    <Text style={{ flexShrink: 1, color: c.textMuted, fontSize: font.small }}>{t(`macros.${key}`)}</Text>
+                    <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
                   </View>
-                  <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>
                 </View>
               ))}
             </View>
@@ -144,6 +145,7 @@ export default function MealScreen() {
                   carbs={share.carbs}
                   fat={share.fat}
                   labels={{ protein: t('macros.protein'), carbs: t('macros.carbs'), fat: t('macros.fat') }}
+                  under
                 />
               </View>
             )}
@@ -152,25 +154,10 @@ export default function MealScreen() {
           {/* Plato Come Feliz (improvement 21): the meal by parts, by the grams logged. */}
           {plate && <PlateCard plate={plate} />}
 
-          {/* Avanzado: this meal's protein against the person's own split (or a way to set one). */}
-          {advanced &&
-            (proteinSplit && proteinSplit[meal] > 0 ? (
-              <Card style={{ gap: spacing.sm }}>
-                <MacroBar label={t('proteinSplit.mealTitle')} value={totals.protein} goal={proteinSplit[meal]} color={c.protein} />
-                <Pressable onPress={() => router.push('/protein-split')} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
-                  <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('proteinSplit.change')}</Text>
-                </Pressable>
-              </Card>
-            ) : (
-              <Button title={t('proteinSplit.setUp')} variant="secondary" icon="barbell-outline" onPress={() => router.push('/protein-split')} />
-            ))}
-
-          {advanced && <MicrosCard entries={entries} title={t('micros.mealTitle')} />}
-
           {/* The foods, each one editable. */}
           <Card style={{ paddingVertical: spacing.xs }}>
             <View style={{ paddingTop: spacing.md }}>
-              <SectionTitle>{t('meal.foods', { count: entries.length })}</SectionTitle>
+              <SectionTitle>{t('meal.foodsIn', { count: entries.length, meal: t(`meal.in.${meal}`) })}</SectionTitle>
             </View>
             {entries.map((e, i) => (
               <Pressable
@@ -195,16 +182,13 @@ export default function MealScreen() {
                   opacity: pressed ? 0.6 : 1,
                 })}
               >
-                <FoodArt kind={foodArtFor({ name: e.name, group: catalog.get(e.foodKey)?.quality?.group })} width={48} rounded={radius.md} />
+                <FoodArt kind={foodArtFor({ name: e.name, group: catalog.get(e.foodKey)?.quality?.group })} width={52} rounded={radius.md} />
                 <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                   <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{e.name}</Text>
                   <Text style={{ color: c.textMuted, fontSize: font.small }}>
                     {e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`}
                     {` · ${n(e.grams)}${NBSP}g`}
                     {e.brand ? ` · ${e.brand}` : ''}
-                  </Text>
-                  <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>
-                    {`${t('macros.proteinShort')}${NBSP}${n(e.protein)}${NBSP}g · ${t('macros.carbsShort')}${NBSP}${n(e.carbs)}${NBSP}g · ${t('macros.fatShort')}${NBSP}${n(e.fat)}${NBSP}g`}
                   </Text>
                   {lightOf(e) && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
@@ -213,19 +197,31 @@ export default function MealScreen() {
                     </View>
                   )}
                 </View>
-                <View style={{ alignItems: 'flex-end', gap: 2 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                   <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
                     {n(e.kcal)}
                     <Text style={{ fontWeight: '400', color: c.textMuted, fontSize: font.small }}>{`${NBSP}${t('common.kcal')}`}</Text>
                   </Text>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-                    <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700' }}>{t('common.edit')}</Text>
-                    <Ionicons name="chevron-forward" size={14} color={c.primary} />
-                  </View>
+                  <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
                 </View>
               </Pressable>
             ))}
           </Card>
+
+          {/* Avanzado: this meal's protein against the person's own split (or a way to set one). */}
+          {advanced &&
+            (proteinSplit && proteinSplit[meal] > 0 ? (
+              <Card style={{ gap: spacing.sm }}>
+                <MacroBar label={t('proteinSplit.mealTitle')} value={totals.protein} goal={proteinSplit[meal]} color={c.protein} />
+                <Pressable onPress={() => router.push('/protein-split')} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
+                  <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('proteinSplit.change')}</Text>
+                </Pressable>
+              </Card>
+            ) : (
+              <Button title={t('proteinSplit.setUp')} variant="secondary" icon="barbell-outline" onPress={() => router.push('/protein-split')} />
+            ))}
+
+          {advanced && <MicrosCard entries={entries} title={t('micros.mealTitle')} />}
 
           <View style={{ gap: spacing.sm }}>
             <Button title={t('diary.addTo', { meal: name })} icon="add" onPress={addFood} style={{ borderRadius: radius.lg }} />

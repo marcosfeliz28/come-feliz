@@ -2,11 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, ScrollView, View, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
 import { Text } from '../components/typography';
 
 import { FoodRow } from '../components/FoodRow';
 import { ListScreen } from '../components/ListScreen';
+import { QuickTiles } from '../components/today';
 import { Divider, EmptyState, Field, IconButton, InfoNote, PageHeader, Segmented, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
@@ -27,12 +28,12 @@ type Row =
   | { kind: 'label'; key: string; text: string }
   | { kind: 'empty'; key: string; text: string }
   | { kind: 'tip'; key: string }
-  | { kind: 'food'; key: string; item: FoodItem; divider: boolean };
+  | { kind: 'food'; key: string; item: FoodItem; divider: boolean; last: boolean };
 
 const keyExtractor = (row: Row) => row.key;
 
 const foodRows = (section: string, items: FoodItem[]): Row[] =>
-  items.map((item, i) => ({ kind: 'food', key: `${section}:${item.key}`, item, divider: i > 0 }));
+  items.map((item, i) => ({ kind: 'food', key: `${section}:${item.key}`, item, divider: i > 0, last: i === items.length - 1 }));
 
 export default function AddScreen() {
   const { t } = useTranslation();
@@ -170,7 +171,7 @@ export default function AddScreen() {
           <InfoNote icon="flame-outline" title={t('add.oilTipTitle')} text={t('add.oilTip')} />
         </View>
       ) : (
-        <FoodListRow item={row.item} divider={row.divider} onOpen={open} />
+        <FoodListRow item={row.item} divider={row.divider} last={row.last} onOpen={open} />
       ),
     [open, t, recipeMode, meal, date],
   );
@@ -195,6 +196,13 @@ export default function AddScreen() {
       ? []
       : [{ icon: 'book-outline' as IconName, label: t('add.createRecipe'), onPress: () => router.push({ pathname: '/recipe', params: { meal, date } }) }]),
   ];
+
+  // Scan, photo and voice as tiles (board 2); everything else as chips under them.
+  const TILE_ICONS = new Set<IconName>(['barcode-outline', 'camera', 'mic']);
+  const tiles = (['barcode-outline', 'camera', 'mic'] as IconName[])
+    .map((icon) => actions.find((a) => a.icon === icon))
+    .filter((a): a is (typeof actions)[number] => !!a);
+  const more = actions.filter((a) => !TILE_ICONS.has(a.icon));
 
   const empty =
     shown === 'favorites' ? (
@@ -253,8 +261,9 @@ export default function AddScreen() {
             ) : null
           }
         />
+        <QuickTiles quick={tiles} />
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
-          {actions.map((a) => (
+          {more.map((a) => (
             <Pressable
               key={a.label}
               onPress={a.onPress}
@@ -331,9 +340,26 @@ export default function AddScreen() {
   );
 }
 
-const FoodListRow = memo(function FoodListRow({ item, divider, onOpen }: { item: FoodItem; divider: boolean; onOpen: (item: FoodItem) => void }) {
+/** One result; the results of a section sit together in one white card (as on board 2). */
+const FoodListRow = memo(function FoodListRow({ item, divider, last, onOpen }: { item: FoodItem; divider: boolean; last: boolean; onOpen: (item: FoodItem) => void }) {
+  const c = useColors();
+  const r = radius.xl;
   return (
-    <View>
+    <View
+      style={{
+        backgroundColor: c.surface,
+        paddingHorizontal: spacing.md,
+        borderColor: c.border,
+        borderLeftWidth: StyleSheet.hairlineWidth,
+        borderRightWidth: StyleSheet.hairlineWidth,
+        borderTopWidth: divider ? 0 : StyleSheet.hairlineWidth,
+        borderBottomWidth: last ? StyleSheet.hairlineWidth : 0,
+        borderTopLeftRadius: divider ? 0 : r,
+        borderTopRightRadius: divider ? 0 : r,
+        borderBottomLeftRadius: last ? r : 0,
+        borderBottomRightRadius: last ? r : 0,
+      }}
+    >
       {divider && <Divider />}
       <FoodRow item={item} onPress={() => onOpen(item)} />
     </View>
@@ -343,7 +369,7 @@ const FoodListRow = memo(function FoodListRow({ item, divider, onOpen }: { item:
 function SectionLabel({ text }: { text: string }) {
   const c = useColors();
   return (
-    <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700', textTransform: 'uppercase', marginTop: spacing.lg, marginBottom: spacing.xs }}>
+    <Text style={{ color: c.textMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase', marginTop: spacing.lg, marginBottom: spacing.sm }}>
       {text}
     </Text>
   );

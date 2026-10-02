@@ -3,7 +3,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, useWindowDimensions, View } from 'react-native';
+import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -274,7 +274,8 @@ export default function FoodScreen() {
       {/* The traffic light of the food as it is in the catalog (improvement 24). */}
       {light && <FoodLightCard light={light} />}
 
-      <Card style={{ gap: spacing.md }}>
+      {/* Portion, amount and meal straight on the page, as on board 2. */}
+      <View style={{ gap: spacing.md }}>
         <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.serving')}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {servings.map((s, i) => {
@@ -378,7 +379,7 @@ export default function FoodScreen() {
             <Segmented<MealType> value={meal} onChange={setMeal} options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
           </>
         )}
-      </Card>
+      </View>
 
       {food.missing && food.missing.length > 0 && (
         <Card style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', borderColor: c.warning }}>
@@ -396,9 +397,9 @@ export default function FoodScreen() {
           {formatNumber(totals.kcal, locale)} <Text style={{ fontSize: font.body, color: c.textMuted }}>{t('common.kcal')}</Text>
         </Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', rowGap: spacing.md }}>
-          <Macro label={t('macros.protein')} value={`${f1(totals.protein)} g`} color={c.protein} />
-          <Macro label={t('macros.carbs')} value={`${f1(totals.carbs)} g`} color={c.carbs} />
-          <Macro label={t('macros.fat')} value={`${f1(totals.fat)} g`} color={c.fat} />
+          <Macro first label={t('macros.protein')} value={`${f1(totals.protein)} g`} />
+          <Macro label={t('macros.carbs')} value={`${f1(totals.carbs)} g`} />
+          <Macro label={t('macros.fat')} value={`${f1(totals.fat)} g`} />
         </View>
         {(food.per100g.fiber !== undefined || food.per100g.sugar !== undefined || food.per100g.sodium !== undefined) && (
           <View style={{ gap: 4 }}>
@@ -409,11 +410,11 @@ export default function FoodScreen() {
             )}
           </View>
         )}
+        {/* What this food has no data for, inside the card (as on board 2). */}
+        {missingMicros.length > 0 && (
+          <InfoNote title={t('food.partialTitle')} text={t('food.partialText', { fields: missingMicros.map((m) => t(`macros.${m}`).toLowerCase()).join(', ') })} />
+        )}
       </Card>
-
-      {missingMicros.length > 0 && (
-        <InfoNote title={t('food.partialTitle')} text={t('food.partialText', { fields: missingMicros.map((m) => t(`macros.${m}`).toLowerCase()).join(', ') })} />
-      )}
 
       {entry && <Button title={t('food.deleteEntry')} variant="ghost" icon="trash-outline" onPress={remove} />}
     </Screen>
@@ -441,14 +442,23 @@ export default function FoodScreen() {
   );
 }
 
-function Macro({ label, value, color }: { label: string; value: string; color: string }) {
+/** One macro: its name over its amount, the three split by thin lines (as on board 2). */
+function Macro({ label, value, first = false }: { label: string; value: string; first?: boolean }) {
   const c = useColors();
   const scale = useTextScale();
   return (
-    <View style={{ alignItems: 'center', flexGrow: 1, flexBasis: Math.round(96 * scale), gap: 2 }}>
-      <View style={{ width: 10, height: 10, borderRadius: 5, backgroundColor: color }} />
-      <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>{value}</Text>
-      <Text style={{ color: c.textMuted, fontSize: font.small }}>{label}</Text>
+    <View
+      style={{
+        flexGrow: 1,
+        flexBasis: Math.round(92 * scale),
+        gap: 2,
+        paddingLeft: first ? 0 : spacing.md,
+        borderLeftWidth: first ? 0 : StyleSheet.hairlineWidth,
+        borderLeftColor: c.border,
+      }}
+    >
+      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
+      <Text style={{ color: c.text, fontWeight: '700', fontSize: font.large }}>{value}</Text>
     </View>
   );
 }
