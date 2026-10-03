@@ -71,7 +71,7 @@ Tu diario se guarda solo en tu teléfono y no necesitas crear una cuenta. Haz un
 
 PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
 • Básico: sin anuncios, historial completo, estadísticas de 30 y 90 días y comparar periodos.
-• Plus: todo lo de Básico + foto con IA, con 150 fotos incluidas.
+• Plus: todo lo de Básico + foto con IA, con 150 fotos incluidas (hasta 30 al día).
 • Coach: todo lo de Plus + WhatsApp directo con Marcos Feliz para enviarle tu resumen.
 • ¿Necesitas más fotos? Paquetes de 100 fotos con IA, de pago único.
 
@@ -141,7 +141,7 @@ Your diary is stored only on your phone and no account is needed. Back it up any
 
 ONE-TIME PLANS, NO SUBSCRIPTIONS
 • Basic: no ads, full history, 30- and 90-day stats and period comparison.
-• Plus: everything in Basic + AI photo, with 150 photos included.
+• Plus: everything in Basic + AI photo, with 150 photos included (up to 30 a day).
 • Coach: everything in Plus + direct WhatsApp with Marcos Feliz to send him your summary.
 • Need more photos? One-time packs of 100 AI photos.
 
@@ -175,23 +175,24 @@ límite de la tienda.
 
 Las compras se pueden probar sin pagar (sandbox de Apple, *Prueba de licencias* de Google).
 Si ocultas el canje dentro de la app (`FEATURES.codeRedemption = false`), cambia en el texto de abajo
-«Codes are redeemed in the app: Plans screen > "Are you an online coaching client?" > "Redeem code"»
-por «Codes are redeemed in the App Store / Google Play redemption screen». Si
+«Codes are redeemed from the app: Plans screen > "I have a code" > "Redeem in the App Store" (iOS) or
+"Redeem in Google Play" (Android), which opens the store's own redemption screen» por «Codes are
+redeemed in the App Store / Google Play redemption screen». Si
 quieres que prueben el canje de códigos, crea un código de oferta de `comefeliz_coach_1m` (Apple) o
 un código promocional (Google) y ponlo donde dice `CODE-HERE`; si no, borra esa línea.
 
 ```
-Come Feliz is a calorie and macro tracker. All diary data (food, weight, water, profile) is stored on the device; there are no user accounts.
+Come Feliz is a calorie and macro tracker. No account is required: all diary data (food, weight, water, profile) is stored on the device. The optional Sign in with Apple or Google (see below) only moves purchases and AI photo credits to another phone.
 
 In-app purchases:
-- Basic, Plus and Coach are one-time, non-consumable plans. Plus and Coach include 150 AI photo credits.
+- Basic, Plus and Coach are one-time, non-consumable plans. Plus and Coach include 150 AI photo credits. To control costs, AI photos are limited to 30 per person per day; credits not used that day are kept.
 - "100 AI Photos" is a consumable pack of AI photo credits, offered on the Plans screen and when the credits run out.
-- "Coach: 1 Month" gives 30 days of the Coach plan and 60 AI photo credits. Marcos Feliz, the fitness coach behind the app, gives official App Store offer codes / Google Play promo codes for it to clients of his online personal-training program (a real-time, person-to-person service paid outside the app). Codes are redeemed in the app: Plans screen > "Are you an online coaching client?" > "Redeem code". The Coach plan itself is always available for purchase in the app.
+- "Coach: 1 Month" gives 30 days of the Coach plan and 60 AI photo credits. Marcos Feliz, the fitness coach behind the app, gives official App Store offer codes / Google Play promo codes for it to clients of his online personal-training program (a real-time, person-to-person service paid outside the app). Codes are redeemed from the app: Plans screen > "I have a code" > "Redeem in the App Store" (iOS) or "Redeem in Google Play" (Android), which opens the store's own redemption screen. The Coach plan itself is always available for purchase in the app.
 "Restore purchases" is on the Plans screen (Settings > See plans). The app does not link to, or mention prices for, any payment method outside the app.
 
 Offer code for review (optional): CODE-HERE
 
-The AI photo feature asks for explicit permission before the first photo is sent (it names the AI provider). It then sends the chosen photo to our server and to Anthropic's Claude API only to estimate nutrition. Photos are not stored by us.
+The AI photo feature asks for explicit permission before the first photo is sent (it names the AI provider). It then sends the chosen photo to our server, with the anonymous purchase ID, and from there only the photo to Anthropic's Claude API, only to estimate nutrition. Photos are not stored by us.
 
 "Log by voice" uses the dictation of the system keyboard: the app never accesses the microphone and requests no microphone permission. The resulting text is interpreted on the device (no AI, no network) and nothing is saved until the user confirms. The "Share your day" card is created only when the user taps Share and leaves the app only through the system share sheet; figures are off by default and it never includes name, weight or profile.
 
@@ -201,7 +202,7 @@ Ads (free plan only): Google's consent form where required by law, then the App 
 
 Goals: the default macro split is "High protein" and shows a notice that it is more protein than official guidelines recommend (kidney disease, pregnancy, diabetes or blood-pressure medication: talk to a doctor first). "Balanced" can be chosen in Goals. The fasting timer (Advanced mode) only counts time: before first use it shows a safety notice that must be accepted, and it never changes calorie goals.
 
-Food pictures are illustrative images bundled with the app; the app says so (food screen, under "See source", and the ideas screen), and serving and nutrition always come from the user's log, never from the picture.
+Food pictures are illustrative images bundled with the app; the app says so (food screen, right under the picture, and the ideas screen), and serving and nutrition always come from the user's log, never from the picture.
 ```
 
 ## Privacidad
@@ -222,8 +223,9 @@ permite relacionarlo con una persona, un dispositivo o una compra: el ID anónim
 
 | Tipo de dato | Quién | Uso | ¿Vinculado al usuario? | ¿Rastreo? |
 |---|---|---|---|---|
-| Identificadores → ID del dispositivo | AdMob (solo plan gratis) | Publicidad de terceros | No | Sí, si acepta ATT |
-| Datos de uso → Datos de publicidad / Interacción | AdMob | Publicidad de terceros, analítica | No | Sí, si acepta ATT |
+| Identificadores → ID del dispositivo | AdMob (solo plan gratis) | Publicidad de terceros | No | **Sí** |
+| Datos de uso → Datos de publicidad / Interacción | AdMob | Publicidad de terceros, analítica | No | **Sí** |
+| Ubicación → Ubicación aproximada | AdMob (solo plan gratis; la deduce de la dirección IP) | Publicidad de terceros, analítica (**A VERIFICAR** con la guía de AdMob) | No | **Sí** |
 | Diagnóstico → Fallos / Rendimiento | AdMob | Analítica | No | No |
 | Compras → Historial de compras | RevenueCat y nuestro servidor (para contar las fotos con IA) | Funcionalidad de la app | **Sí** | No |
 | Fotos o videos → Fotos | Nuestro servidor + Anthropic (foto con IA; llega con la sesión del ID de compras) | Funcionalidad de la app | **Sí** | No |
@@ -232,6 +234,11 @@ permite relacionarlo con una persona, un dispositivo o una compra: el ID anónim
 | Identificadores → ID de usuario | Nuestro servidor, **solo si el usuario vincula sus compras** con Apple o Google (identificador opaco del proveedor; sin correo ni nombre) | Funcionalidad de la app | **Sí** | No |
 | Identificadores → ID del dispositivo | Nuestro servidor y Expo, **solo si el usuario activa los mensajes del coach como notificación** (identificador de notificaciones del teléfono; **A VERIFICAR** al activar `FEATURES.coachMessages`) | Funcionalidad de la app | **Sí** | No |
 | Salud y forma física → Salud | El usuario lo envía por WhatsApp al coach, solo si lo decide | Funcionalidad de la app | Sí | No |
+
+**Rastreo.** En App Store Connect la pregunta es sí o no por cada tipo de dato. Como la app pide permiso
+con ATT y, si se da, AdMob usa esos datos para anuncios personalizados, contesta **Sí** en el ID del
+dispositivo, los datos de publicidad y la ubicación aproximada de AdMob. Que el usuario pueda negarse no
+cambia la respuesta.
 
 En App Store Connect cada tipo de dato se contesta una sola vez: como la vinculación opcional con Apple o
 Google guarda un ID de usuario asociado a la persona, declara **Identificadores → ID de usuario →
@@ -250,20 +257,21 @@ vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la a
   (opcional) se elimina desde la app: Ajustes → «Eliminar cuenta vinculada».
 - **Eliminación de cuenta** (Google la pide si la app permite crear una cuenta): la vinculación con Apple
   o Google es una cuenta opcional. Enlace web para pedir la eliminación: la política de privacidad
-  (`https://TU-SERVIDOR/privacy#borrar`, sección «Cómo borrar tus datos»), que explica cómo borrarla en la app, también desde un
+  (`https://TU-SERVIDOR/privacy#borrar` en español, `https://TU-SERVIDOR/privacy?lang=en#delete` en inglés; sección «Cómo borrar tus datos»), que explica cómo borrarla en la app, también desde un
   teléfono nuevo después de vincularlo, o pedirlo por WhatsApp. **A VERIFICAR** que Play Console acepte
   ese enlace.
 
 | Categoría → dato | Recogido / compartido | Opcional | Propósito |
 |---|---|---|---|
 | Fotos y videos → Fotos | Recogido y compartido (Anthropic). Nuestro servidor no la guarda; **no marques «procesado de forma efímera»** hasta verificar la retención de Anthropic | Sí | Funcionalidad de la app |
-| Salud y forma física → Información de nutrición (resultado del análisis) | Recogido (nuestro servidor, 2–3 días) | Sí | Funcionalidad de la app |
-| Identificadores del dispositivo u otros | Recogido y compartido (AdMob, RevenueCat) | No | Publicidad, funcionalidad, analítica | Si se activan los mensajes del coach como notificación: también el identificador de notificaciones (opcional, para funcionalidad; **A VERIFICAR** al activarlo).
+| Salud y forma física → Información de salud (resultado nutricional del análisis) | Recogido (nuestro servidor, 2–3 días) | Sí | Funcionalidad de la app |
+| Identificadores del dispositivo u otros | Recogido y compartido (AdMob, RevenueCat). Si se activan los mensajes del coach como notificación, también el identificador de notificaciones (**A VERIFICAR** al activarlo) | No | Publicidad, funcionalidad, analítica |
+| Ubicación → Ubicación aproximada | Recogido y compartido (AdMob, solo plan gratis; la deduce de la dirección IP) | No | Publicidad, analítica, prevención de fraude (**A VERIFICAR** con la guía de AdMob) |
 | Actividad en la app → Interacciones | Compartido (AdMob) | No | Publicidad, analítica |
 | Información de la app y rendimiento → Registros de fallos, diagnóstico | Compartido (AdMob) | No | Analítica |
 | Información financiera → Historial de compras | Recogido (RevenueCat y nuestro servidor, para contar las fotos con IA) | Sí | Funcionalidad de la app |
 | Información personal → ID de usuario | Recogido (nuestro servidor), solo si el usuario vincula sus compras con Apple o Google: identificador opaco del proveedor, sin correo ni nombre | Sí (opcional) | Funcionalidad de la app, gestión de la cuenta |
-| Información de salud y forma física | Recogido solo si el usuario envía su resumen al coach | Sí | Funcionalidad de la app |
+| Salud y forma física → Información de salud | Enviado por el propio usuario a su coach por WhatsApp, solo si lo decide (no pasa por nuestro servidor; **A VERIFICAR** si Play lo cuenta como recogido) | Sí | Funcionalidad de la app |
 
 ## Capturas de pantalla
 
@@ -317,7 +325,7 @@ Se revisaron los textos contra el código de la rama:
   | Subtítulo | 29 | 28 | 30 |
   | Descripción corta (Google) | 73 | 76 | 80 |
   | Texto promocional | 140 | 151 | 170 |
-  | Descripción | 2940 | 2779 | 4000 |
+  | Descripción | 2958 | 2796 | 4000 |
   | Palabras clave | 94 | 94 | 100 |
 
   Las descripciones de los productos caben en los 45 caracteres de Apple (la más larga tiene 34).

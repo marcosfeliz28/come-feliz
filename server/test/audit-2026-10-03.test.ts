@@ -7,6 +7,7 @@ import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { creditConfig, MIN_TOKEN_SECRET_LENGTH, usableTokenSecret } from "../src/env";
 import { HttpError, limiterIp } from "../src/lib/http";
+import { renderLegalPage } from "../src/pages/legal";
 import { recordWebhookEvent, resolveRevenueCat } from "../src/lib/revenuecat";
 import { cleanup } from "../src/lib/usage";
 import { handleSession } from "../src/routes/session";
@@ -99,5 +100,27 @@ describe("deploying", () => {
   it("applies the migrations before publishing the Worker (0011 and 0012 are needed by this code)", () => {
     const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { scripts: Record<string, string> };
     expect(pkg.scripts.deploy).toBe("wrangler d1 migrations apply come-feliz --remote && wrangler deploy");
+  });
+});
+
+describe("the public privacy policy (documents batch)", () => {
+  const page = (lang: "es" | "en") => renderLegalPage("privacy", lang, makeEnv().env);
+
+  it("discloses the record of phones removed from an account, kept after deleting it", () => {
+    expect(page("es")).toContain("Teléfonos quitados de una cuenta vinculada");
+    expect(page("es")).toContain("ese registro se conserva aunque elimines la cuenta");
+    expect(page("en")).toContain("Phones removed from a linked account");
+    expect(page("en")).toContain("this record is kept even if you delete the account");
+  });
+
+  it("separates Come Feliz backups from the phone's own backup", () => {
+    expect(page("es")).toContain("no van en las copias de seguridad de Come Feliz");
+    expect(page("es")).toContain("En Android, la copia de Google no incluye tu diario ni tus fotos");
+    expect(page("en")).toContain("On Android, the Google backup does not include your diary or your photos");
+  });
+
+  it("says what the coach summary carries, with weight off unless turned on", () => {
+    expect(page("es")).toContain("el peso, solo si lo activas");
+    expect(page("en")).toContain("weight, only if you turn it on");
   });
 });

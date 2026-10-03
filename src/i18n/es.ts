@@ -408,12 +408,12 @@ export const es = {
     gramsOf: 'Gramos de {{name}}',
     consent: {
       title: 'Antes de usar la foto con IA',
-      body: 'Para estimar las calorías, la foto que elijas se envía a nuestro servidor y a {{provider}}, una empresa de inteligencia artificial. Solo les llega la foto: ni tu nombre ni tu diario. Se usa únicamente para analizar tu comida; nosotros no guardamos la foto y el resultado del análisis se borra en pocos días. ¿Estás de acuerdo?',
+      body: 'Para estimar las calorías, la foto que elijas se envía a nuestro servidor, con tu identificador anónimo de compras, y desde allí a {{provider}}, una empresa de inteligencia artificial. A {{provider}} solo le llega la foto: ni tu nombre, ni tu diario, ni tus identificadores. Se usa únicamente para analizar tu comida; nosotros no guardamos la foto y el resultado del análisis se borra en pocos días. ¿Estás de acuerdo?',
       accept: 'Acepto',
       decline: 'Ahora no',
     },
     lockedTitle: 'Foto con IA',
-    lockedBody: 'Toma una foto y obtén calorías y macros al instante. Los planes Plus y Coach incluyen 150 fotos.',
+    lockedBody: 'Toma una foto y obtén calorías y macros al instante. Los planes Plus y Coach incluyen 150 fotos (hasta 30 al día).',
     errors: {
       daily_limit: 'Llegaste al límite de {{limit}} fotos por día. Vuelve mañana.',
       no_credits: 'Ya usaste todas tus fotos con IA. Compra un paquete de 100 fotos para seguir.',
@@ -635,7 +635,7 @@ export const es = {
     features: {
       free: ['Base de datos con comida dominicana', 'Escáner de código de barras', 'Agua, peso y recordatorios', 'Últimos 7 días de historial'],
       basic: ['Sin anuncios', 'Historial completo', 'Estadísticas de 30 y 90 días'],
-      plus: ['Todo lo del plan Básico', 'Foto con IA: 150 fotos incluidas', 'Paquetes de 100 fotos extra cuando las necesites'],
+      plus: ['Todo lo del plan Básico', 'Foto con IA: 150 fotos incluidas (hasta 30 al día)', 'Paquetes de 100 fotos extra cuando las necesites'],
       coach: ['Todo lo del plan Plus', 'WhatsApp directo con {{coach}}', 'Envía tu resumen al coach con un toque'],
     },
     buy: 'Comprar por {{price}}',

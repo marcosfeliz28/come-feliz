@@ -410,12 +410,12 @@ export const en: Translation = {
     gramsOf: 'Grams of {{name}}',
     consent: {
       title: 'Before using AI photo',
-      body: 'To estimate calories, the photo you choose is sent to our server and to {{provider}}, an artificial intelligence company. Only the photo is sent: not your name or your diary. It is used only to analyze your food; we don’t keep the photo, and the analysis result is deleted within a few days. Do you agree?',
+      body: 'To estimate calories, the photo you choose is sent to our server, with your anonymous purchase ID, and from there to {{provider}}, an artificial intelligence company. {{provider}} only receives the photo: not your name, your diary or your identifiers. It is used only to analyze your food; we don’t keep the photo, and the analysis result is deleted within a few days. Do you agree?',
       accept: 'I agree',
       decline: 'Not now',
     },
     lockedTitle: 'AI photo',
-    lockedBody: 'Snap a photo and get calories and macros instantly. The Plus and Coach plans include 150 photos.',
+    lockedBody: 'Snap a photo and get calories and macros instantly. The Plus and Coach plans include 150 photos (up to 30 a day).',
     errors: {
       daily_limit: 'You reached the limit of {{limit}} photos per day. Come back tomorrow.',
       no_credits: 'You’ve used all your AI photos. Buy a pack of 100 photos to keep going.',
@@ -637,7 +637,7 @@ export const en: Translation = {
     features: {
       free: ['Database with Dominican food', 'Barcode scanner', 'Water, weight and reminders', 'Last 7 days of history'],
       basic: ['No ads', 'Full history', '30- and 90-day stats'],
-      plus: ['Everything in Basic', 'AI photo: 150 photos included', 'Packs of 100 extra photos whenever you need them'],
+      plus: ['Everything in Basic', 'AI photo: 150 photos included (up to 30 a day)', 'Packs of 100 extra photos whenever you need them'],
       coach: ['Everything in Plus', 'Direct WhatsApp with {{coach}}', 'Send your summary to the coach in one tap'],
     },
     buy: 'Buy for {{price}}',

@@ -15,6 +15,10 @@ const EAS_PROJECT_ID = 'd8152fd0-b4a4-443e-a16c-11dd449dec35';
 // Google's sample AdMob app ids (safe for development). Replace with your own via env vars.
 const ADMOB_ANDROID_APP_ID = process.env.ADMOB_ANDROID_APP_ID ?? 'ca-app-pub-3940256099942544~3347511713';
 const ADMOB_IOS_APP_ID = process.env.ADMOB_IOS_APP_ID ?? 'ca-app-pub-3940256099942544~1458002511';
+// A store build with the sample ids would never show a real ad: say so in the build log.
+if (process.env.EAS_BUILD_PROFILE === 'production' && (!process.env.ADMOB_ANDROID_APP_ID || !process.env.ADMOB_IOS_APP_ID)) {
+  console.warn('ADMOB_ANDROID_APP_ID / ADMOB_IOS_APP_ID are missing: this production build uses Google’s sample AdMob ids (docs/PUBLICAR.md, step 6).');
+}
 
 // Google Sign-In on iOS needs the reversed iOS client id as a URL scheme
 // ("123-abc.apps.googleusercontent.com" → "com.googleusercontent.apps.123-abc"). Without the id, the
@@ -39,6 +43,9 @@ const config: ExpoConfig = {
     usesAppleSignIn: true,
     infoPlist: {
       ITSAppUsesNonExemptEncryption: false,
+      // «Guardar imagen» in the share sheet (the card to share your day) needs it; translated in locales/.
+      NSPhotoLibraryAddUsageDescription:
+        'Come Feliz guarda en tus fotos solo las imágenes que tú decidas guardar, como la tarjeta para compartir tu día.',
     },
     // App-level privacy manifest (App Store Connect rejects uploads that use "required reason" APIs
     // without declaring them). These are the reasons declared by the linked libraries' own manifests

@@ -385,7 +385,9 @@ teléfono; anota lo que falle y compártelo antes de enviar.
    - **Información de la app**: categoría *Salud y forma física*, URL de privacidad
      (`https://TU-SERVIDOR/privacy`), URL de soporte (`https://TU-SERVIDOR/support`).
    - **Privacidad de la app**: respuestas de TIENDAS.md.
-   - **Clasificación por edad**: responde el cuestionario (debería salir 4+ o 12+).
+   - **Clasificación por edad**: responde el cuestionario con lo que la app tiene. La app es solo para
+     mayores de 18 años (lo pide al empezar): si App Store Connect deja subir la clasificación, elige 18+
+     (**A VERIFICAR** en App Store Connect).
    - **Precio**: *Gratis*.
    - Textos y capturas de TIENDAS.md.
    - En **Compras dentro de la app**, marca los 5 productos para que se revisen con esta versión.

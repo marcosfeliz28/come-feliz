@@ -4,7 +4,8 @@ import { AI_PROVIDER } from '../config';
  * Explicit permission before any photo goes to the AI provider. It is tied to the consent text
  * version and to the provider: changing either asks again. Separate from ATT and from purchases.
  */
-export const AI_CONSENT_VERSION = 2;
+// 3: the text says our server receives the photo with the anonymous purchase ID (audit, 3 October 2026).
+export const AI_CONSENT_VERSION = 3;
 
 export type AiConsent = { version: number; provider: string; acceptedAt: string };
 

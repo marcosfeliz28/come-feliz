@@ -3,6 +3,7 @@
     "CFBundleDisplayName": "Come Feliz",
     "NSCameraUsageDescription": "Come Feliz usa la cámara para escanear códigos de barras y tomar fotos de tus comidas.",
     "NSPhotoLibraryUsageDescription": "Come Feliz usa tus fotos para analizar las comidas que elijas.",
+    "NSPhotoLibraryAddUsageDescription": "Come Feliz guarda en tus fotos solo las imágenes que tú decidas guardar, como la tarjeta para compartir tu día.",
     "NSUserTrackingUsageDescription": "Esto permite mostrarte anuncios más relevantes en la versión gratis. Puedes decir que no y la app funciona igual."
   }
 }

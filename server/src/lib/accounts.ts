@@ -259,7 +259,6 @@ export async function accountOfAppUserId(db: D1Database, appUserId: string): Pro
   return accountByAppUserId(db, appUserId);
 }
 
-/** Removes this device from its account (if any). The account and its identities stay. */
 /**
  * This device leaves its account. Recorded like a removal (audit, 3 October 2026): the purchases id of
  * the account is not this phone's any more, even if it founded it, until it signs in again with the

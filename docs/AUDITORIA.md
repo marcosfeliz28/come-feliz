@@ -2202,3 +2202,50 @@ Android, iOS ni con lector de pantalla.
 
 **Comprobaciones:** `tsc` y `eslint` limpios; app 42/427 pruebas; versión web exportada y revisada
 con Playwright.
+
+### Tanda 5 hecha: textos, tiendas y documentos (3 de octubre de 2026)
+
+| ID | Arreglo | Prueba |
+|---|---|---|
+| D2 | `TIENDAS.md`: ubicación aproximada de AdMob en las tablas de Apple y de Google (**A VERIFICAR** con las guías de AdMob). La pregunta de rastreo de Apple se contesta **Sí** en el ID del dispositivo, los datos de publicidad y la ubicación de AdMob, con la explicación | — |
+| D5 | Notas para el revisor: el canje es Planes → «I have a code» → «Redeem in the App Store» o «Redeem in Google Play», que abre la pantalla de canje de la tienda | Comparado con `premium.tsx` y `en.ts` |
+| D6 | Notas: «No account is required…»; el inicio de sesión opcional solo pasa las compras y los créditos a otro teléfono | — |
+| D7 | Texto del permiso de iOS para guardar en Fotos (`NSPhotoLibraryAddUsageDescription`) en `app.config.ts` y en `locales/es.json` y `en.json` | `expo config --type introspect` lo muestra. **Pendiente:** «Guardar imagen» en un iPhone |
+| D8 y C7 | La política pública (español e inglés) dice que se guarda el registro de los teléfonos quitados (resumen de la clave, ID de compras de la cuenta y fecha), que se conserva aunque se elimine la cuenta y que se borra si ese teléfono vuelve a iniciar sesión. También en la lista de plazos | `audit-2026-10-03.test.ts` |
+| D12 | El consentimiento de IA dice que la foto llega a nuestro servidor con el ID anónimo de compras y que a Anthropic solo le llega la foto. Versión 3: quien aceptó el texto anterior lo vuelve a ver | `aiConsent.test.ts` |
+| D13 | La política distingue los respaldos de Come Feliz de la copia del propio teléfono: en iPhone, la copia de iCloud incluye los datos de la app; en Android, la copia de Google no incluye el diario ni las fotos (reglas de `expo-secure-store`: solo preferencias). Leído en la configuración, **no probado en un teléfono**. La decisión de qué debe ir en esa copia sigue abierta | `audit-2026-10-03.test.ts` |
+| D14 | «150 fotos (hasta 30 al día)» en la app, en las descripciones de las tiendas y en las notas para el revisor | — |
+| D15 | Enlace de borrado en inglés (`?lang=en#delete`); la fila de 5 celdas de Play arreglada; «Información de salud» en lugar de «Información de nutrición»; ubicación aproximada en la tabla de Play | — |
+| D16 | La política dice qué lleva el resumen para el coach: nombre si lo escribió, fechas, calorías y macros, días anotados y agua; el peso, solo si se activa | `audit-2026-10-03.test.ts` |
+| D17 | `HOJA_DE_RUTA.md` (187 alimentos, proteína que sobra a carbohidratos hasta el 26 %, lo que ya se hizo), `README.md` (13.552 genéricos), `PUBLICAR.md` (clasificación 18+) y `PRIVACIDAD.md` (fecha, copias del teléfono, consentimiento versión 3) | — |
+| D18 | Una compilación de producción sin los ID de AdMob del dueño avisa en el registro de compilación | `EAS_BUILD_PROFILE=production npx expo config` muestra el aviso |
+
+**Correcciones a secciones anteriores de este documento** (no se borra el texto original):
+
+- La tabla de la Fase 0 dice `FEATURES.codeRedemption = false`; hoy es `true` (`src/config.ts`).
+- Donde dice que la app espera 40 s a la foto con IA, hoy son 50 s (`src/lib/api.ts`).
+- Las migraciones del servidor llegan hoy a `0012_entitlement_invalidations`, no a la 0007.
+- La lista de permisos de Android no incluye los que añaden las bibliotecas al compilar:
+  - `POST_NOTIFICATIONS` y `RECEIVE_BOOT_COMPLETED` (expo-notifications);
+  - `WAKE_LOCK` y `ACCESS_NETWORK_STATE` (AdMob);
+  - `BILLING` (la facturación de Google, a través de RevenueCat).
+  **A VERIFICAR** en el manifiesto final de la compilación.
+
+**Bebidas (regla del documento del semáforo).** El semáforo puntúa por cada 100 kcal, así que no
+depende de si los datos vienen por 100 g o por 100 ml. Las porciones de las bebidas de la lista propia
+usan 1 ml ≈ 1 g. Un refresco pesa cerca de un 4 % más y la leche cerca de un 3 % más, así que esas
+porciones quedan un poco cortas en calorías. No se cambiaron los datos.
+
+**Sin cambio, para el dueño:**
+- La lista completa de SKAdNetwork de AdMob se copia de su página antes de publicar (hoy solo está la de
+  Google).
+- El texto de red local del cliente de desarrollo (`NSLocalNetworkUsageDescription`) sale también en la
+  compilación de tienda.
+- `expo-build-properties` está instalado sin uso.
+- El tope global de 300 fotos al día para todos puede dejar sin fotos a quien pagó: subirlo cuando haya
+  usuarios.
+
+**Comprobaciones:**
+- `tsc` y `eslint` limpios.
+- App: 42 archivos y 427 pruebas.
+- Servidor: `tsc` limpio, 33 archivos y 676 pruebas.

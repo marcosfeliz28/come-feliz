@@ -8,7 +8,7 @@ Hecha con [Expo](https://expo.dev) (React Native) para **Android y iPhone**.
 ## Qué hace
 
 - **Registrar comida** de varias formas:
-  - Búsqueda en una base propia de 187 alimentos (69 platos dominicanos: mangú, moro, habichuelas, sancocho, tostones…) y en los productos de supermercado de [Open Food Facts](https://openfoodfacts.org).
+  - Búsqueda sin internet en una base propia de 187 alimentos (69 platos dominicanos: mangú, moro, habichuelas, sancocho, tostones…; 21 latinos) y en 13.552 alimentos genéricos del USDA; con internet, también en los productos de supermercado de [Open Food Facts](https://openfoodfacts.org).
   - Escáner de código de barras.
   - **Foto con IA**: Claude estima las calorías y los macros de cada alimento del plato.
   - Alimentos y recetas propios, favoritos y recientes.

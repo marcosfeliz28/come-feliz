@@ -36,7 +36,8 @@ Si no estás seguro de algo (precios, reglas actuales de las tiendas), dilo en v
 - **Sin cuenta obligatoria:** el diario, el peso y el perfil se quedan en el teléfono. Iniciar sesión
   con Apple o Google es opcional y hoy solo sirve para recuperar las compras.
 - **Anotar comida:**
-  - Búsqueda en 187 platos dominicanos y latinos, más 13.552 alimentos del USDA, sin internet.
+  - Búsqueda en 187 alimentos propios (90 platos dominicanos y latinos), más 13.552 alimentos del USDA,
+    sin internet.
   - Escáner de código de barras (Open Food Facts; se preparó una base propia de 2,1 millones de
     productos).
   - Voz con el dictado del teclado, interpretada en el teléfono y sin IA. Entiende diminutivos como
@@ -72,7 +73,8 @@ Si no estás seguro de algo (precios, reglas actuales de las tiendas), dilo en v
   semana según el objetivo. Mínimo: 1.500 kcal en hombres y 1.200 en mujeres.
 - **Reparto por defecto «Alta en proteína»:** proteína al 50 % de las calorías (rango del dueño:
   45–55 %), carbohidratos al 23 % (rango 20–26 %) y grasa el resto (cerca del 27 %).
-  - Tope de 3 g de proteína por kg de peso; lo que sobra va a grasa.
+  - Tope de 3 g de proteína por kg de peso; lo que sobra va primero a carbohidratos, hasta el 26 %, y el
+    resto a grasa (`goalsForCalories` en `src/lib/nutrition.ts`).
   - Lleva un aviso: es más de lo que recomiendan las guías oficiales; quien tenga enfermedad renal,
     esté embarazada o tome medicamentos para la diabetes o la presión debe consultar a su médico.
 - **Opción «Equilibrado»:** proteína 1,6 g/kg (como máximo el 35 % de las calorías), grasa al 27 % y
@@ -182,9 +184,10 @@ una compilación nueva (V9). Los bocetos de la fase 7 están en un Artifact priv
 **Fase 7, lo que no esperaba decisiones: hecho** (2 de octubre de 2026): Tu plato, Tu constancia,
 el diseño nuevo en el resto de la app y las mejoras 26 (primera parte), 27, 28 y 31 (primera parte),
 más una revisión general de textos, letra grande y lectores de pantalla. Detalle en
-`docs/AUDITORIA.md`, «Diseño nuevo: resto de pantallas». Siguen, cuando el dueño decida: Hoy avanzado
-(ayuno, semana flexible, proteína por comida), Revisión semanal (gasto estimado, propuesta de meta,
-fecha), consejo del coach, nota del día y semáforo.
+`docs/AUDITORIA.md`, «Diseño nuevo: resto de pantallas». Después, con la decisión del dueño, se hicieron
+el ayuno y la proteína por comida (tanda E), la revisión semanal con gasto estimado (tanda F), el
+semáforo (tanda G y versión 2) y los mensajes y consejos del coach (tanda H). La semana flexible y la
+nota del día las descartó el dueño (Tu constancia sustituye a la nota).
 
 Las fases 6 y 7 funcionan en el teléfono, sin servidor ni cuentas nuevas. Una fase propuesta no
 autoriza a programar todo lo que contiene: cada fase se confirma con el dueño.

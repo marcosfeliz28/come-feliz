@@ -3,7 +3,15 @@
 Qué datos maneja la app, quién los recibe, para qué, si quedan vinculados a la persona, cuánto se
 guardan y cómo se borran. Es la base de la política de privacidad (`server/src/pages/legal.ts`) y de
 las respuestas de las tiendas ([TIENDAS.md](TIENDAS.md)). Si cambia el código o un proveedor, cambia
-primero esta tabla. Estado: 30 de septiembre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`.
+primero esta tabla. Estado: 3 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`.
+
+**Copia de seguridad del propio teléfono** (no es el respaldo de Come Feliz): en iPhone, la copia de
+iCloud incluye los datos de la app (el SQLite y las carpetas `progreso/` y `por-anotar/`) si la persona
+la tiene activada. En Android, las reglas de copia que pone `expo-secure-store` incluyen solo las
+preferencias (`sharedpref`, menos SecureStore): el diario y las fotos no van en la copia de Google ni en
+la transferencia a otro teléfono. Leído en la configuración, **A VERIFICAR en un teléfono**. Qué debe ir
+en esa copia es una decisión pendiente del dueño (A5 y D13 de `AUDITORIA.md`); la política pública ya
+dice lo de arriba.
 
 **Criterio de «vinculado»:** un dato se declara vinculado si viaja o se guarda junto a un identificador
 que permite relacionarlo con una persona, un dispositivo o una compra: el ID anónimo de compras, la
@@ -19,8 +27,8 @@ vinculado»; tampoco «se procesa para dar la función».
 | Consentimiento de IA (versión y proveedor), estado de la cuenta vinculada, plan comprado en caché | SQLite local, fuera de los respaldos | Idem | Idem |
 | Racha de registro (se calcula del diario, no se guarda), último hito celebrado y preferencia de confeti | SQLite local (viajan en los respaldos) | Idem | Idem |
 | Medidas del cuerpo (modo Avanzado) | SQLite local (viajan en los respaldos) | Hasta que la persona las borre o desinstale | Borrar el día en Medidas; desinstalar |
-| Fotos de progreso (modo Avanzado) | Carpeta privada de la app (`progreso/`), copia vuelta a codificar (eso normalmente quita los metadatos y la ubicación: **A VERIFICAR** el EXIF en un teléfono); filas en SQLite. **No** van en los respaldos de Come Feliz ni salen del teléfono. La copia de seguridad del propio teléfono (iCloud, copia de Android) puede incluir la carpeta de la app: **A VERIFICAR** y decidir (`docs/AUDITORIA.md`, rediseño del 2 de octubre) | Hasta que la persona las borre o desinstale | Borrar la foto (borra fila y archivo); desinstalar |
-| Fotos «para anotar después» | Carpeta privada de la app (`por-anotar/`), copia vuelta a codificar (**A VERIFICAR** en un teléfono que no quede ubicación en el EXIF); filas en SQLite (fecha, comida, nombre del archivo). **No** van en los respaldos de Come Feliz ni salen del teléfono (la copia de seguridad del propio teléfono puede incluirlas: **A VERIFICAR**), salvo que la persona toque «Analizar con IA» (entonces se aplica la fila «Foto de la comida» de abajo, con el mismo aviso y los mismos créditos) | Hasta que la persona toque «Ya la anoté» o desinstale | «Ya la anoté» (borra fila y archivo); desinstalar |
+| Fotos de progreso (modo Avanzado) | Carpeta privada de la app (`progreso/`), copia vuelta a codificar (eso normalmente quita los metadatos y la ubicación: **A VERIFICAR** el EXIF en un teléfono); filas en SQLite. **No** van en los respaldos de Come Feliz ni salen del teléfono. Copia del propio teléfono: en iPhone van en la de iCloud (si está activada); en Android no (ver arriba) | Hasta que la persona las borre o desinstale | Borrar la foto (borra fila y archivo); desinstalar |
+| Fotos «para anotar después» | Carpeta privada de la app (`por-anotar/`), copia vuelta a codificar (**A VERIFICAR** en un teléfono que no quede ubicación en el EXIF); filas en SQLite (fecha, comida, nombre del archivo). **No** van en los respaldos de Come Feliz ni salen del teléfono (copia del propio teléfono: en iPhone sí, en la de iCloud; en Android no, ver arriba), salvo que la persona toque «Analizar con IA» (entonces se aplica la fila «Foto de la comida» de abajo, con el mismo aviso y los mismos créditos) | Hasta que la persona toque «Ya la anoté» o desinstale | «Ya la anoté» (borra fila y archivo); desinstalar |
 | Fibra, azúcares y sodio de cada alimento anotado (cuando el alimento los trae) | SQLite local, dentro del diario (viajan en los respaldos) | Idem | Idem |
 | Ayunos (modo Avanzado: hora de inicio y fin, horas elegidas), reparto de proteína por comida, peso meta y estado de la revisión semanal (día elegido, si está en pausa, la meta anterior para deshacer) | SQLite local (viajan en los respaldos) | Hasta que la persona los borre o desinstale | Borrar el ayuno; quitar el reparto; desinstalar |
 | Recordatorios | Notificaciones locales programadas en el teléfono (horas, días, frecuencia del agua y horario de descanso). Para no avisar de una comida ya anotada ni del agua ya cumplida, la app mira el diario **en el teléfono**, sin red. Guarda también cuántos avisos programó y en qué zona horaria, para mostrarlo | Se vuelven a programar al cambiar el diario o al abrir la app | Apagarlos en Recordatorios; desinstalar |
@@ -73,6 +81,8 @@ créditos ni identificadores de Apple o Google.
 - **IA:** aviso explícito antes de la primera foto, con el nombre del proveedor. Se guarda la versión
   del texto y el proveedor; si cambia cualquiera de los dos, se vuelve a pedir
   (`src/lib/aiConsent.ts`). Sin aceptar, no se envía nada. Se puede retirar en Ajustes → «Fotos con IA».
+  Versión 3 desde el 3 de octubre de 2026: el texto dice que la foto llega a nuestro servidor con el ID
+  anónimo de compras y que a Anthropic solo le llega la foto. Quien aceptó la versión 2 lo vuelve a ver.
 - **Anuncios:** formulario de Google (UMP) donde la ley lo exige; en iPhone, permiso de rastreo (ATT).
   Sin ATT, anuncios no personalizados. Cambiar la elección recarga el banner (`src/lib/ads.ts`). En
   Android, donde no se exige el formulario, no hay un consentimiento previo de la app: AdMob usa el ID
@@ -82,7 +92,8 @@ créditos ni identificadores de Apple o Google.
 - **Compras:** las gestionan Apple y Google.
 - **Voz y tarjeta para compartir:** no necesitan permisos. La voz entra por el dictado del teclado
   (la app no usa el micrófono) y la tarjeta sale solo por la hoja de compartir del sistema, cuando
-  la persona toca «Compartir».
+  la persona toca «Compartir». Si en iPhone elige «Guardar imagen», el sistema pide el permiso de añadir a
+  Fotos (`NSPhotoLibraryAddUsageDescription`, texto en `locales/`).
 
 ## 5. Pendiente de verificar
 
