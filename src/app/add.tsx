@@ -206,7 +206,7 @@ export default function AddScreen() {
 
   const empty =
     shown === 'favorites' ? (
-      <EmptyState icon="star-outline" text={t('add.emptyFavorites')} />
+      <EmptyState icon="heart-outline" text={t('add.emptyFavorites')} />
     ) : shown === 'mine' ? (
       <EmptyState icon="create-outline" text={t('add.emptyMine')} />
     ) : (

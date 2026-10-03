@@ -9,17 +9,18 @@ import { FoodArt } from '../components/FoodArt';
 import { ListScreen } from '../components/ListScreen';
 import { Button, Chip, EmptyState, Field, InfoNote, Loading, PageHeader, Small, type IconName } from '../components/ui';
 import { LOCAL_FOODS } from '../data/foods-latam';
-import { getEntriesForDate, kvGet, kvSet, listFoodUseCounts } from '../db/repo';
+import { getEntriesForDate, kvGet, kvSet, listFavoriteKeys, listFoodUseCounts, setFavorite } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
 import { isMealType, suggestedMeal } from '../lib/meals';
+import { localFoodToItem } from '../lib/search';
 import { isSuggestionSort, remainingToday, suggestFoods, SUGGESTION_SORTS, type Suggestion, type SuggestionSort } from '../lib/suggest';
 import { MEAL_TYPES, type FoodCategory, type LogEntry, type MacroTotals, type MealType } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, palettes, radius, spacing, useColors } from '../theme';
 
 /**
  * «¿Qué como ahora?» (improvement 22): foods from the app's list whose usual serving fits in what is
@@ -48,6 +49,8 @@ const NBSP = ' ';
 const keyExtractor = (s: Suggestion) => s.key;
 /** Ideas shown before «Explorar ideas» (board 3 shows two or three). */
 const SHOWN = 3;
+/** The heart sits on a light circle over the photo in both themes, so it keeps the light theme's brand color (5.4:1 on white). */
+const HEART = palettes.light.primary;
 
 export default function WhatToEatScreen() {
   const { t } = useTranslation();
@@ -59,7 +62,9 @@ export default function WhatToEatScreen() {
 
   const [entries, setEntries] = useState<LogEntry[] | null>(null);
   const [query, setQuery] = useState('');
-  const [category, setCategory] = useState<FoodCategory | null>(null);
+  /** A kind of food, or only the person's favorites (the same list as the heart on a food's screen). */
+  const [category, setCategory] = useState<FoodCategory | 'favorites' | null>(null);
+  const [favorites, setFavorites] = useState<ReadonlySet<string>>(new Set());
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : suggestedMeal());
   /** What to see first (kept on this phone between visits; food from here until chosen, as on board 3) and how often each food was logged. */
   const [sort, setSortState] = useState<SuggestionSort>('local');
@@ -76,11 +81,12 @@ export default function WhatToEatScreen() {
       getEntriesForDate(date).then((e) => {
         if (alive) setEntries(e);
       });
-      Promise.all([listFoodUseCounts(), kvGet<unknown>('ideasSort')])
-        .then(([counts, saved]) => {
+      Promise.all([listFoodUseCounts(), kvGet<unknown>('ideasSort'), listFavoriteKeys()])
+        .then(([counts, saved, favs]) => {
           if (!alive) return;
           setUses(counts);
           if (isSuggestionSort(saved)) setSortState(saved);
+          setFavorites(new Set(favs));
         })
         .catch(() => {});
       return () => {
@@ -93,16 +99,38 @@ export default function WhatToEatScreen() {
     () => remainingToday({ kcal: goals?.kcal ?? 2000, protein: goals?.protein ?? 0, carbs: goals?.carbs ?? 0, fat: goals?.fat ?? 0 }, entries ?? []),
     [goals, entries],
   );
-  // Every kind that has something that fits; a chosen kind that no longer has anything goes back to all.
-  const categories = useMemo(() => suggestFoods(LOCAL_FOODS, remaining, locale).categories, [remaining, locale]);
-  const activeCategory = category && categories.includes(category) ? category : null;
+  // Every kind that has something that fits (and the favorites, when one fits); a chosen one that no longer has anything goes back to all.
+  const { categories, hasFavorites } = useMemo(() => suggestFoods(LOCAL_FOODS, remaining, locale, { favorites }), [remaining, locale, favorites]);
+  const onlyFavorites = category === 'favorites' && hasFavorites;
+  const activeCategory = category && category !== 'favorites' && categories.includes(category) ? category : null;
   const result = useMemo(
-    () => suggestFoods(LOCAL_FOODS, remaining, locale, { query, category: activeCategory, limit: 20, sort, uses }),
-    [remaining, locale, query, activeCategory, sort, uses],
+    () => suggestFoods(LOCAL_FOODS, remaining, locale, { query, category: activeCategory, limit: 20, sort, uses, favorites, onlyFavorites }),
+    [remaining, locale, query, activeCategory, sort, uses, favorites, onlyFavorites],
   );
 
   const open = useCallback((s: Suggestion) => router.push({ pathname: '/food', params: { key: s.key, meal, date } }), [meal, date]);
-  const renderItem = useCallback(({ item }: ListRenderItemInfo<Suggestion>) => <IdeaCard item={item} onOpen={open} />, [open]);
+  /** The heart on an idea: the same favorite as on the food's screen, saved on this phone. */
+  const toggleFavorite = useCallback(
+    (s: Suggestion) => {
+      const local = LOCAL_FOODS.find((f) => `local:${f.id}` === s.key);
+      if (!local) return;
+      const next = !favorites.has(s.key);
+      const update = (on: boolean) =>
+        setFavorites((prev) => {
+          const copy = new Set(prev);
+          if (on) copy.add(s.key);
+          else copy.delete(s.key);
+          return copy;
+        });
+      update(next);
+      setFavorite(localFoodToItem(local, locale), next).catch(() => update(!next));
+    },
+    [favorites, locale],
+  );
+  const renderItem = useCallback(
+    ({ item }: ListRenderItemInfo<Suggestion>) => <IdeaCard item={item} onOpen={open} favorite={favorites.has(item.key)} onToggleFavorite={toggleFavorite} />,
+    [open, favorites, toggleFavorite],
+  );
   /** Board 3 shows a few ideas; «Explorar ideas» opens the rest, what is left today and the order. */
   const [explore, setExplore] = useState(false);
 
@@ -133,7 +161,10 @@ export default function WhatToEatScreen() {
             <View style={{ gap: spacing.sm }}>
               {label(t('whatToEat.kind'))}
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
-                <Chip label={t('whatToEat.categories.all')} selected={!activeCategory} onPress={() => setCategory(null)} />
+                <Chip label={t('whatToEat.categories.all')} selected={!activeCategory && !onlyFavorites} onPress={() => setCategory(null)} />
+                {hasFavorites && (
+                  <Chip icon="heart" label={t('whatToEat.favorites')} selected={onlyFavorites} onPress={() => setCategory('favorites')} />
+                )}
                 {categories.map((cat) => (
                   <Chip
                     key={cat}
@@ -283,43 +314,69 @@ function useIdeaText(item: Suggestion) {
  * One idea as on board 3: its picture on the left, name, portion and calories, and under them a
  * strip that says where it is from. The whole card opens the food to choose the portion.
  */
-const IdeaCard = memo(function IdeaCard({ item, onOpen }: { item: Suggestion; onOpen: (s: Suggestion) => void }) {
+const IdeaCard = memo(function IdeaCard({
+  item,
+  onOpen,
+  favorite,
+  onToggleFavorite,
+}: {
+  item: Suggestion;
+  onOpen: (s: Suggestion) => void;
+  favorite: boolean;
+  onToggleFavorite: (s: Suggestion) => void;
+}) {
   const { t } = useTranslation();
   const c = useColors();
   const text = useIdeaText(item);
   const local = item.category === 'dominican' || item.category === 'latin';
   return (
-    <Pressable
-      onPress={() => onOpen(item)}
-      accessibilityRole="button"
-      accessibilityLabel={text.a11y}
-      accessibilityHint={t('whatToEat.viewPortion')}
-      style={({ pressed }) => ({
-        marginBottom: spacing.md,
-        padding: spacing.sm,
-        gap: spacing.sm,
-        backgroundColor: c.surface,
-        borderRadius: radius.xl,
-        borderWidth: StyleSheet.hairlineWidth,
-        borderColor: c.border,
-        opacity: pressed ? 0.75 : 1,
-      })}
-    >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-        <FoodArt kind={foodArtFor({ name: item.name })} photo={foodPhotoFor(item.key)} width={128} height={92} rounded={radius.lg} />
-        <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
-          <Text style={{ color: c.text, fontSize: font.body + 1, fontWeight: '700' }}>{item.name}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
-          <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>
+    <View style={{ marginBottom: spacing.md, backgroundColor: c.surface, borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}>
+      <Pressable
+        onPress={() => onOpen(item)}
+        accessibilityRole="button"
+        accessibilityLabel={text.a11y}
+        accessibilityHint={t('whatToEat.viewPortion')}
+        style={({ pressed }) => ({ padding: spacing.sm, gap: spacing.sm, borderRadius: radius.xl, opacity: pressed ? 0.75 : 1 })}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+          {/* At the top, so the heart button over it stays on the photo when the name takes several lines. */}
+          <FoodArt kind={foodArtFor({ name: item.name })} photo={foodPhotoFor(item.key)} width={128} height={92} rounded={radius.lg} style={{ alignSelf: 'flex-start' }} />
+          <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
+            <Text style={{ color: c.text, fontSize: font.body + 1, fontWeight: '700' }}>{item.name}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>
+          </View>
+          <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
         </View>
-        <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
-      </View>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
-        <Ionicons name="bulb-outline" size={16} color={c.brand} />
-        <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>
-          {local ? `${t('diary.ideasEyebrow')} · ${t(`whatToEat.categories.${item.category}`)}` : t(`whatToEat.categories.${item.category}`)}
-        </Text>
-      </View>
-    </Pressable>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
+          <Ionicons name="bulb-outline" size={16} color={c.brand} />
+          <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>
+            {local ? `${t('diary.ideasEyebrow')} · ${t(`whatToEat.categories.${item.category}`)}` : t(`whatToEat.categories.${item.category}`)}
+          </Text>
+        </View>
+      </Pressable>
+      {/* Beside the card's button, not inside it: two separate buttons for screen readers. */}
+      <Pressable
+        onPress={() => onToggleFavorite(item)}
+        accessibilityRole="button"
+        // The label says what a tap does («Quitar … de favoritos»), so it is not also announced as pressed.
+        accessibilityLabel={t(favorite ? 'whatToEat.removeFavorite' : 'whatToEat.addFavorite', { name: item.name })}
+        hitSlop={6}
+        style={({ pressed }) => ({
+          position: 'absolute',
+          top: spacing.sm + 4,
+          left: spacing.sm + 4,
+          width: 36,
+          height: 36,
+          borderRadius: 18,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: 'rgba(255,255,255,0.92)',
+          opacity: pressed ? 0.7 : 1,
+        })}
+      >
+        <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={20} color={HEART} />
+      </Pressable>
+    </View>
   );
 });

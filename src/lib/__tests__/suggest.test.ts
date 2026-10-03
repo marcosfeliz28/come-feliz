@@ -121,3 +121,34 @@ describe('the order of the ideas, chosen by the person (redesign, IDE02)', () =>
     }
   });
 });
+
+describe('favorite ideas (the same favorites as the heart on a food’s screen)', () => {
+  const left = { kcal: 300, protein: 100, carbs: 100, fat: 40 };
+  // big's serving (400 kcal) does not fit in the 300 left today.
+  const foods = [food('lean', 'protein', 165, 31), food('mangu', 'dominican', 155, 1), food('yuca', 'grain', 160, 1.4), food('big', 'dominican', 400, 10)];
+  const favorites = new Set(['local:mangu', 'local:big', 'custom:7']);
+
+  it('only favorites, in the same order and with the same values as without the filter', () => {
+    const all = suggestFoods(foods, left, 'es', { sort: 'nutrition' }).items;
+    const fav = suggestFoods(foods, left, 'es', { sort: 'nutrition', favorites, onlyFavorites: true });
+    expect(fav.hasFavorites).toBe(true);
+    expect(fav.items.map((s) => s.key)).toEqual(['local:mangu']);
+    expect(fav.items[0]).toEqual(all.find((s) => s.key === 'local:mangu'));
+  });
+
+  it('a favorite whose serving does not fit today is not offered, and no fitting favorite means no filter', () => {
+    expect(suggestFoods(foods, left, 'es', { favorites: new Set(['local:big']) }).hasFavorites).toBe(false);
+    expect(suggestFoods(foods, left, 'es', { favorites: new Set(['local:big']), onlyFavorites: true }).items).toEqual([]);
+    expect(suggestFoods(foods, left, 'es').hasFavorites).toBe(false);
+    expect(suggestFoods(foods, { ...left, kcal: 0 }, 'es', { favorites }).hasFavorites).toBe(false);
+  });
+
+  it('favorites never change the ideas or their order when the filter is off', () => {
+    expect(suggestFoods(foods, left, 'es', { favorites }).items).toEqual(suggestFoods(foods, left, 'es').items);
+  });
+
+  it('the search still works inside the favorites', () => {
+    const both = new Set(['local:mangu', 'local:yuca']);
+    expect(suggestFoods(foods, left, 'es', { favorites: both, onlyFavorites: true, query: 'yuc' }).items.map((s) => s.key)).toEqual(['local:yuca']);
+  });
+});

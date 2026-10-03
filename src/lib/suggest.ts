@@ -65,10 +65,20 @@ export function suggestFoods(
   foods: readonly LocalFood[],
   remaining: MacroTotals,
   locale: Locale,
-  options: { query?: string; category?: FoodCategory | null; limit?: number; sort?: SuggestionSort; uses?: ReadonlyMap<string, number> } = {},
-): { order: SuggestionOrder; categories: FoodCategory[]; items: Suggestion[] } {
+  options: {
+    query?: string;
+    category?: FoodCategory | null;
+    limit?: number;
+    sort?: SuggestionSort;
+    uses?: ReadonlyMap<string, number>;
+    /** The person's favorite foods (the same list as the heart on a food's screen), by key. */
+    favorites?: ReadonlySet<string>;
+    /** Only favorites, instead of a kind of food. */
+    onlyFavorites?: boolean;
+  } = {},
+): { order: SuggestionOrder; categories: FoodCategory[]; hasFavorites: boolean; items: Suggestion[] } {
   const order: SuggestionOrder = remaining.protein > 0 ? 'protein' : 'light';
-  if (!(remaining.kcal > 0)) return { order, categories: [], items: [] };
+  if (!(remaining.kcal > 0)) return { order, categories: [], hasFavorites: false, items: [] };
 
   const fitting: { s: Suggestion; food: LocalFood }[] = [];
   for (const food of foods) {
@@ -84,8 +94,15 @@ export function suggestFoods(
   // Chips only for categories that have something that fits (before the search, so they don't jump while typing).
   const present = new Set(fitting.map((f) => f.food.category));
   const categories = CATEGORY_ORDER.filter((cat) => present.has(cat));
+  // A favorite is offered like any other idea: only when its serving fits, with the same values.
+  const isFavorite = (f: { s: Suggestion }) => options.favorites?.has(f.s.key) ?? false;
+  const hasFavorites = fitting.some(isFavorite);
 
-  const inCategory = options.category ? fitting.filter((f) => f.food.category === options.category) : fitting;
+  const inCategory = options.onlyFavorites
+    ? fitting.filter(isFavorite)
+    : options.category
+      ? fitting.filter((f) => f.food.category === options.category)
+      : fitting;
   const density = (s: Suggestion) => (s.kcal > 0 ? s.protein / s.kcal : 0);
   const byNutrition = (a: Suggestion, b: Suggestion) =>
     order === 'protein' ? density(b) - density(a) || a.kcal - b.kcal : a.kcal - b.kcal || density(b) - density(a);
@@ -106,5 +123,5 @@ export function suggestFoods(
         .sort((a, b) => b.score - a.score || byOrder(a.s, b.s))
         .map((x) => x.s)
     : inCategory.map((f) => f.s).sort(byOrder);
-  return { order, categories, items: items.slice(0, options.limit ?? 40) };
+  return { order, categories, hasFavorites, items: items.slice(0, options.limit ?? 40) };
 }

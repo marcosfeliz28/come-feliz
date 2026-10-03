@@ -1561,3 +1561,38 @@ Fecha de integración y resultados: completar con evidencia real.
 
 Fecha de integración: 2 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`. Resultados:
 los de este apartado.
+
+## Ideas favoritas en «¿Qué como ahora?» (3 de octubre de 2026)
+
+Completa la parte de favoritos de IDE01–IDE02 (en la tabla del rediseño figuraba «Sin favoritos»). Los
+filtros dietéticos siguen sin hacerse: no hay datos fiables de alérgenos.
+
+**Qué hace.** Cada idea lleva un corazón sobre su foto. Tocarlo la marca como favorita y el chip
+«Favoritos» aparece entre los tipos de comida para ver solo esas. Es la misma lista de favoritos que el
+corazón de la ficha del alimento y la pestaña «Favoritos» de la búsqueda (tabla `favorites`, en el
+teléfono, ya incluida en los respaldos): no hay tabla nueva ni migración. Una favorita se ofrece como
+cualquier otra idea: solo si su porción cabe en lo que queda del día y con los mismos valores; el chip
+solo aparece cuando alguna cabe. Sin el filtro, marcar favoritas no cambia ni el orden ni las ideas.
+
+**Accesibilidad.** El corazón es un botón aparte, al lado del botón de la tarjeta y no dentro de él. Su
+nombre dice lo que hará («Añadir Ceviche de pescado a favoritos» / «Quitar … de favoritos»). Va sobre un
+círculo claro con el color de la marca del tema claro en los dos temas (contraste 5,4:1 sobre blanco) y
+mide 36 px con margen táctil hasta 48 px. La foto de cada idea queda arriba, para que el corazón siga
+sobre ella cuando el nombre ocupa varias líneas (visto a 320 px).
+
+**De paso.** La pestaña «Favoritos» de la búsqueda, vacía, decía «Marca alimentos con ★» y mostraba una
+estrella, pero la app marca favoritos con un corazón: ahora dice «Toca el corazón de un alimento para
+tenerlo a mano.» con el icono del corazón (también en inglés).
+
+**Archivos.** `src/lib/suggest.ts` (opciones `favorites` y `onlyFavorites`, y `hasFavorites`),
+`src/app/what-to-eat.tsx`, `src/app/add.tsx`, `src/i18n/es.ts` y `en.ts`, y
+`src/lib/__tests__/suggest.test.ts` (4 pruebas nuevas: solo favoritas con el mismo orden y valores; una
+favorita que no cabe no se ofrece; sin filtro nada cambia; la búsqueda funciona dentro de las favoritas).
+
+**Pruebas:**
+
+- `npx tsc --noEmit`, `npx eslint . --max-warnings=0` y `npx jest` (37 archivos, 363 pruebas): sin errores.
+- Versión web con Playwright: el corazón cambia de «Añadir» a «Quitar», el chip aparece y filtra (1
+  idea), la favorita sigue tras recargar, aparece en la pestaña «Favoritos» de la búsqueda y, al
+  quitarla, el chip desaparece. Capturas en claro y en oscuro a 320 px. Sin errores en la página.
+- No probado en teléfonos ni con lector de pantalla.
