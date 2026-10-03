@@ -2305,3 +2305,11 @@ de la app» ni en «Seguridad de los datos».
 - App: 43 archivos y 434 pruebas.
 - Servidor: 33 archivos y 676 pruebas.
 - Versión web exportada y revisada.
+
+### Primera prueba en un teléfono real (3 de octubre de 2026)
+
+El dueño compiló la versión de prueba en EAS desde su PC (perfil `preview`, Android, build
+`c1df284d-a5cd-44f8-b913-e4f60713f6ac`, código `d79239b`), la instaló en su Android y dice que la probó y
+le gustó. No informó de fallos ni dio el detalle de qué pasos de la lista probó. Esta versión no tiene
+servidor: la foto con IA, las compras, el inicio de sesión y los anuncios no se pudieron probar. D3 sigue
+abierto para iPhone, para esas funciones y para TalkBack.
