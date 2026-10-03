@@ -80,21 +80,28 @@ async function accountByAppUserId(db: D1Database, appUserId: string): Promise<Ac
   return db.prepare("SELECT id, app_user_id FROM accounts WHERE app_user_id = ?").bind(appUserId).first<AccountRow>();
 }
 
+/** Whether this device was removed from the account whose purchases id is `appUserId` (migration 0011). */
+async function wasRevoked(db: D1Database, appUserId: string, keyHash: string): Promise<boolean> {
+  const row = await db.prepare("SELECT 1 AS ok FROM device_revocations WHERE app_user_id = ? AND key_hash = ?").bind(appUserId, keyHash).first();
+  return row !== null;
+}
+
 /**
  * Whether this device may act as `appUserId`: as a member of the account with that id (it must be one
  * of its registered devices: a removed device is refused at once, even with an unexpired session),
- * or as itself (one of its own ids that no account it was removed from holds).
+ * or as itself (one of its own ids that no account holds and that it was never removed from: deleting
+ * the account later doesn't give a removed phone the account's purchases back).
  */
 export async function deviceMayUse(db: D1Database, appUserId: string, keyHash: string): Promise<boolean> {
   const account = await accountByAppUserId(db, appUserId);
   if (account) return isDeviceOfAccount(db, appUserId, keyHash);
-  return (await derivedAppUserIds(keyHash)).includes(appUserId);
+  return (await derivedAppUserIds(keyHash)).includes(appUserId) && !(await wasRevoked(db, appUserId, keyHash));
 }
 
-/** The id this device uses when it is in no account: its own id, unless an account it left holds it. */
+/** The id this device uses when it is in no account: its own id, unless an account holds it or it was removed from it. */
 export async function standaloneAppUserId(db: D1Database, keyHash: string): Promise<string> {
   for (const id of await derivedAppUserIds(keyHash)) {
-    if (!(await accountByAppUserId(db, id))) return id;
+    if (!(await accountByAppUserId(db, id)) && !(await wasRevoked(db, id, keyHash))) return id;
   }
   throw new HttpError(409, "too_many_accounts", "Este teléfono ya no puede crear otra cuenta vinculada.");
 }
@@ -176,10 +183,13 @@ async function linkOnce(db: D1Database, { provider, subject, keyHash, now }: Lin
       await touchDevice(db, keyHash, now);
       return { account: byIdentity, outcome: "existing" as const };
     }
-    await db
-      .prepare("INSERT INTO account_devices (account_id, key_hash, created_at, last_seen) VALUES (?, ?, ?, ?)")
-      .bind(byIdentity.id, keyHash, now, now)
-      .run();
+    // Signed in again with the account's identity: a member again, so an earlier removal no longer applies.
+    await db.batch([
+      db
+        .prepare("INSERT INTO account_devices (account_id, key_hash, created_at, last_seen) VALUES (?, ?, ?, ?)")
+        .bind(byIdentity.id, keyHash, now, now),
+      db.prepare("DELETE FROM device_revocations WHERE app_user_id = ? AND key_hash = ?").bind(byIdentity.app_user_id, keyHash),
+    ]);
     return { account: byIdentity, outcome: "joined" as const };
   }
 
@@ -243,15 +253,23 @@ export async function listDevices(db: D1Database, accountId: string, currentKeyH
 
 /**
  * Removes one device from an account by its handle. The account, its identities and its purchases
- * stay; the device loses access at once (deviceMayUse), including the one that founded the account.
+ * stay; the device loses access at once (deviceMayUse), including the one that founded the account,
+ * and for good: also after the account is deleted (device_revocations), until it signs in again.
  * Returns the removed key hash, or null if no device of that account has that handle.
  */
-export async function revokeDevice(db: D1Database, accountId: string, deviceId: string): Promise<string | null> {
-  const row = await db
-    .prepare("DELETE FROM account_devices WHERE account_id = ? AND substr(key_hash, 1, 16) = ? RETURNING key_hash")
-    .bind(accountId, deviceId)
-    .first<{ key_hash: string }>();
-  return row?.key_hash ?? null;
+export async function revokeDevice(db: D1Database, accountId: string, deviceId: string, now: number): Promise<string | null> {
+  // The removal is recorded before the device row goes, in the same transaction (device_revocations).
+  const [, removed] = await db.batch([
+    db
+      .prepare(
+        `INSERT OR IGNORE INTO device_revocations (app_user_id, key_hash, revoked_at)
+         SELECT a.app_user_id, d.key_hash, ? FROM account_devices d JOIN accounts a ON a.id = d.account_id
+         WHERE d.account_id = ? AND substr(d.key_hash, 1, 16) = ?`,
+      )
+      .bind(now, accountId, deviceId),
+    db.prepare("DELETE FROM account_devices WHERE account_id = ? AND substr(key_hash, 1, 16) = ? RETURNING key_hash").bind(accountId, deviceId),
+  ]);
+  return (removed?.results[0] as { key_hash: string } | undefined)?.key_hash ?? null;
 }
 
 export async function accountOfAppUserId(db: D1Database, appUserId: string): Promise<AccountRow | null> {
@@ -271,6 +289,18 @@ export async function deleteAccount(db: D1Database, accountId: string): Promise<
     db.prepare("DELETE FROM account_devices WHERE account_id = ?").bind(accountId),
     db.prepare("DELETE FROM accounts WHERE id = ?").bind(accountId),
   ]);
+}
+
+/**
+ * Deletes the push token of `appUserId` when the phone that registered it may no longer act as that id
+ * (removed from the account, or the account deleted), or is unknown (tokens stored before migration
+ * 0011). Conditional on that same phone, so a token registered meanwhile by a member stays.
+ */
+export async function dropOrphanPushToken(db: D1Database, appUserId: string): Promise<void> {
+  const row = await db.prepare("SELECT key_hash FROM push_tokens WHERE app_user_id = ?").bind(appUserId).first<{ key_hash: string | null }>();
+  if (!row) return;
+  if (row.key_hash && (await deviceMayUse(db, appUserId, row.key_hash))) return;
+  await db.prepare("DELETE FROM push_tokens WHERE app_user_id = ? AND key_hash IS ?").bind(appUserId, row.key_hash).run();
 }
 
 /** Drops expired nonces and used-token records. Called by the daily cron. */

@@ -24,6 +24,20 @@ export async function listPendingPhotos(): Promise<PendingPhoto[]> {
   return (await store.list()).map((p) => ({ id: p.id, date: p.date, meal: p.meal, uri: p.uri }));
 }
 
+/**
+ * The file of a saved photo, by its id; null for anything else. Screens receive the id, never a file
+ * address: a link from outside the app (comefeliz://photo?…) could otherwise put any image, from the
+ * internet or another folder, in front of «Analizar» (security review, 3 October 2026).
+ */
+export async function pendingPhotoUri(id: unknown): Promise<string | null> {
+  if (typeof id !== 'string' || !/^[1-9]\d{0,15}$/.test(id)) return null;
+  try {
+    return (await listPendingPhotos()).find((p) => String(p.id) === id)?.uri ?? null;
+  } catch {
+    return null;
+  }
+}
+
 export function deletePendingPhoto(photo: PendingPhoto): Promise<void> {
   return store.remove(photo);
 }

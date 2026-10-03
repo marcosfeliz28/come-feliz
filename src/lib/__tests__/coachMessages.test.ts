@@ -43,3 +43,25 @@ describe('a message from the coach', () => {
     expect(sanitizeLiveMessage(null)).toBeNull();
   });
 });
+
+describe('when the coach message is asked for again', () => {
+  // Imported here: the module also loads the notifications library.
+  const { FETCH_EVERY_MS, needsFetch } = require('../coachMessages') as typeof import('../coachMessages'); // eslint-disable-line @typescript-eslint/no-require-imports
+  const now = Date.parse('2026-10-03T12:00:00Z');
+
+  it('never fetched, too old, or dated in the future (a restored or edited file): ask again', () => {
+    expect(needsFetch(undefined, now)).toBe(true);
+    expect(needsFetch('2026-10-03', now)).toBe(true);
+    expect(needsFetch(Number.NaN, now)).toBe(true);
+    expect(needsFetch(now - FETCH_EVERY_MS - 1, now)).toBe(true);
+    expect(needsFetch(now + 1, now)).toBe(true);
+    expect(needsFetch(Date.parse('2099-01-01T00:00:00Z'), now)).toBe(true);
+    expect(needsFetch(now - 60_000, now)).toBe(false);
+    expect(needsFetch(now, now)).toBe(false);
+  });
+
+  it('the last message, the notifications switch and the reminders stay on the phone: a backup never carries them', () => {
+    const { DEVICE_ONLY_KV } = require('../backup') as typeof import('../backup'); // eslint-disable-line @typescript-eslint/no-require-imports
+    for (const key of ['coachMessage', 'coachPush', 'remindersPlanned']) expect(DEVICE_ONLY_KV.has(key)).toBe(true);
+  });
+});

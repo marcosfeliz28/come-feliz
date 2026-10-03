@@ -5,8 +5,24 @@ import { BACKUP_COLUMNS, BACKUP_TABLES, checkBackupTables, RECIPE_DRAFT_KV_PREFI
 /** Tables included in a backup, in insert order (parents before children). */
 const TABLES = BACKUP_TABLES;
 
-/** Settings that belong to this device/purchase and must not travel in a backup. */
-export const DEVICE_ONLY_KV = new Set(['deviceId', 'coachAccess', 'coachUntil', 'purchasedTier', 'aiConsent', 'lastAutoBackup', 'linkedAccount', 'standaloneAppUserId']);
+/**
+ * Settings that belong to this device/purchase and must not travel in a backup. Also what this phone
+ * received or scheduled (security review, 3 October 2026): the coach's last message (a backup could
+ * otherwise pin a made-up one), whether this phone sent its notifications token, and its reminders.
+ */
+export const DEVICE_ONLY_KV = new Set([
+  'deviceId',
+  'coachAccess',
+  'coachUntil',
+  'purchasedTier',
+  'aiConsent',
+  'lastAutoBackup',
+  'linkedAccount',
+  'standaloneAppUserId',
+  'coachMessage',
+  'coachPush',
+  'remindersPlanned',
+]);
 
 /** Unsaved recipe drafts are never exported, and a restore drops them (their recipe ids may not match). */
 const notExported = (key: unknown) => DEVICE_ONLY_KV.has(String(key)) || String(key).startsWith(RECIPE_DRAFT_KV_PREFIX);
@@ -135,9 +151,16 @@ export async function restoreBackupKeepingCopy(
   return { undoAvailable };
 }
 
+/** Text a spreadsheet would run as a formula: it starts with =, +, -, @, a tab or a carriage return. */
+const FORMULA_START = /^[=+\-@\t\r]/;
+
 const csvCell = (v: string | number | null | undefined) => {
-  const s = v === null || v === undefined ? '' : String(v);
-  return /[",\n;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  let s = v === null || v === undefined ? '' : String(v);
+  // Food names can come from Open Food Facts, the AI or a backup: a leading ' keeps Excel and Google
+  // Sheets from running one as a formula when the coach opens the file (security review, 3 October 2026).
+  // Numbers are written as they are.
+  if (typeof v === 'string' && FORMULA_START.test(s)) s = `'${s}`;
+  return /[",\n\r;]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
 
 export function entriesToCsv(

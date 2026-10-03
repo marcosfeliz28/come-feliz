@@ -169,7 +169,7 @@ export default function PendingPhotosScreen() {
                 title={t('pending.log')}
                 icon="add"
                 small
-                onPress={() => router.push({ pathname: '/add', params: { meal: photo.meal, date: photo.date, photo: photo.uri } })}
+                onPress={() => router.push({ pathname: '/add', params: { meal: photo.meal, date: photo.date, pending: String(photo.id) } })}
                 style={{ flexGrow: 1 }}
               />
               <Button
@@ -177,7 +177,7 @@ export default function PendingPhotosScreen() {
                 icon="sparkles-outline"
                 variant="secondary"
                 small
-                onPress={() => router.push({ pathname: '/photo', params: { meal: photo.meal, date: photo.date, uri: photo.uri } })}
+                onPress={() => router.push({ pathname: '/photo', params: { meal: photo.meal, date: photo.date, pending: String(photo.id) } })}
                 style={{ flexGrow: 1 }}
               />
             </View>

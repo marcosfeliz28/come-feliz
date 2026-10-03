@@ -27,6 +27,7 @@ import {
 import { handleCredits } from "../src/routes/credits";
 import { handleSession } from "../src/routes/session";
 import { APPLE_AUD, claimsFor, fakeJwks, GOOGLE_WEB_CLIENT, type RsaKey, rsaKey, signJwt } from "./helpers/oidc";
+import { FakeD1 } from "./helpers/d1";
 import { type Device, fakeRevenueCat, makeEnv, newDevice, NOW, sessionBody, sessionRequest, subscriber, TOKEN_SECRET } from "./helpers/setup";
 
 type Handler = (request: Request, env: Env, deps?: AccountDeps) => Promise<Response>;
@@ -602,6 +603,96 @@ describe("POST /v1/account/devices and /v1/account/revoke", () => {
     const res = await revoke(w, bOnX, b.appUserId.slice(3, 19));
     expect(res).toEqual({ status: 200, json: { revoked: true, thisDevice: true, appUserId: b.appUserId } });
     expect(await call(w, handleAccountNonce, "/v1/account/nonce", bOnX)).toMatchObject({ status: 401 });
+  });
+});
+
+describe("removing a phone is for good (security review, 3 October 2026)", () => {
+  async function revoke(w: World, auth: Record<string, string>, deviceId: string) {
+    const nonce = await nonceFor(w, auth);
+    const token = await idToken(w, "apple", APPLE_SUB, nonce);
+    return call(w, handleAccountRevoke, "/v1/account/revoke", auth, { deviceId, provider: "apple", idToken: token, nonce });
+  }
+  async function founderRemovedFromB(w: World) {
+    const a = await newDevice();
+    const b = await newDevice();
+    const x = a.appUserId;
+    await link(w, await bearer(w, a), "apple", APPLE_SUB);
+    await link(w, await bearer(w, b), "apple", APPLE_SUB);
+    const aOnX = await bearer(w, a);
+    const bOnX = await bearer(w, b, x);
+    expect((await revoke(w, bOnX, a.appUserId.slice(3, 19))).status).toBe(200);
+    return { a, b, x, aOnX, bOnX };
+  }
+
+  it("a removed founding phone does not get the account's purchases id back when the account is deleted", async () => {
+    const w = world();
+    const { a, b, x, aOnX, bOnX } = await founderRemovedFromB(w);
+    expect(w.d1.query("SELECT app_user_id, key_hash FROM device_revocations")).toEqual([{ app_user_id: x, key_hash: a.appUserId.slice(3) }]);
+    expect((await del(w, bOnX, "apple", APPLE_SUB)).json).toMatchObject({ deleted: true, appUserId: b.appUserId });
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM accounts")).toEqual([{ n: 0 }]);
+    // Its old session for X stays refused, and it cannot open a new one: X is no longer its id.
+    expect(await call(w, handleAccountNonce, "/v1/account/nonce", aOnX)).toMatchObject({ status: 401, json: { reason: "device_revoked" } });
+    const again = await openSession(w, a, x);
+    expect(again).toMatchObject({ status: 401, json: { reason: "device_revoked" } });
+    const own = again.json.appUserId as string;
+    expect(own).not.toBe(x);
+    // It keeps working with an id of its own, without the account's purchases.
+    expect((await openSession(w, a, own)).status).toBe(200);
+  });
+
+  it("signing in again with the account's identity makes it a member again; after a delete it keeps its own id", async () => {
+    const w = world();
+    const { a, x, aOnX } = await founderRemovedFromB(w);
+    const aAlone = await bearer(w, a, (await openSession(w, a, x)).json.appUserId as string);
+    expect((await link(w, aAlone, "apple", APPLE_SUB)).json).toEqual({ appUserId: x, switched: true });
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM device_revocations")).toEqual([{ n: 0 }]);
+    expect((await call(w, handleAccountNonce, "/v1/account/nonce", aOnX)).status).toBe(200);
+    // Deleted from A itself: the founding phone keeps its own id (= X), as before this change.
+    expect((await del(w, await bearer(w, a, x), "apple", APPLE_SUB)).json).toMatchObject({ deleted: true, appUserId: x });
+    expect((await openSession(w, a, x)).status).toBe(200);
+  });
+
+  it("migration 0011 on a database at 0010 keeps every account, phone and notifications token", () => {
+    const d1 = new FakeD1({ upTo: "0010_coach_messages.sql" });
+    d1.execSql("INSERT INTO accounts (id, app_user_id, created_at) VALUES ('acc', 'cf_x', 1)");
+    d1.execSql("INSERT INTO account_devices (account_id, key_hash, created_at, last_seen) VALUES ('acc', 'k1', 1, 2)");
+    d1.execSql(
+      "INSERT INTO push_tokens (app_user_id, token, locale, is_coach, coach_until, created_at, updated_at) VALUES ('cf_x', 'ExponentPushToken[aaaaaaaaaaaaaaaaaaaaaa]', 'es', 0, NULL, 1, 1)",
+    );
+    d1.migrate("0011_device_revocations.sql");
+    expect(d1.query("SELECT app_user_id FROM accounts")).toEqual([{ app_user_id: "cf_x" }]);
+    expect(d1.query("SELECT key_hash FROM account_devices")).toEqual([{ key_hash: "k1" }]);
+    expect(d1.query("SELECT app_user_id, key_hash FROM push_tokens")).toEqual([{ app_user_id: "cf_x", key_hash: null }]);
+    expect(d1.query("SELECT COUNT(*) AS n FROM device_revocations")).toEqual([{ n: 0 }]);
+  });
+
+  it("a coach-notifications token goes when the phone that registered it can no longer use the id", async () => {
+    const w = world();
+    const a = await newDevice();
+    const b = await newDevice();
+    const c = await newDevice();
+    const x = a.appUserId;
+    for (const d of [a, b, c]) await link(w, await bearer(w, d), "apple", APPLE_SUB);
+    const bOnX = await bearer(w, b, x);
+    const pushRow = (keyHash: string | null) =>
+      w.env.DB.prepare(
+        `INSERT OR REPLACE INTO push_tokens (app_user_id, token, locale, is_coach, coach_until, created_at, updated_at, key_hash)
+         VALUES (?, 'ExponentPushToken[aaaaaaaaaaaaaaaaaaaaaa]', 'es', 0, NULL, ?, ?, ?)`,
+      )
+        .bind(x, NOW, NOW, keyHash)
+        .run();
+    const tokens = () => w.d1.query("SELECT key_hash FROM push_tokens");
+    // Registered by B: removing A leaves it; removing C, who registered it, takes it away.
+    await pushRow(b.appUserId.slice(3));
+    expect((await revoke(w, bOnX, a.appUserId.slice(3, 19))).status).toBe(200);
+    expect(tokens()).toEqual([{ key_hash: b.appUserId.slice(3) }]);
+    await pushRow(c.appUserId.slice(3));
+    expect((await revoke(w, bOnX, c.appUserId.slice(3, 19))).status).toBe(200);
+    expect(tokens()).toEqual([]);
+    // Registered by B, then the account is deleted: B goes back to its own id, so the token goes too.
+    await pushRow(b.appUserId.slice(3));
+    expect((await del(w, bOnX, "apple", APPLE_SUB)).status).toBe(200);
+    expect(tokens()).toEqual([]);
   });
 });
 

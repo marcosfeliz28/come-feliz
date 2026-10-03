@@ -16,6 +16,7 @@ import { todayKey } from '../lib/dates';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType } from '../lib/meals';
+import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { searchProducts } from '../lib/openfoodfacts';
 import { searchItems, searchLocalFoods } from '../lib/search';
 import type { FoodItem } from '../lib/types';
@@ -40,7 +41,19 @@ export default function AddScreen() {
   const c = useColors();
   const locale = currentLocale();
   // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
-  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; photo?: string }>();
+  // `pending`: the id of a photo saved to log later; its file is looked up on this phone (never taken from the link).
+  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; pending?: string }>();
+  const [pendingUri, setPendingUri] = useState<string | null>(null);
+  useEffect(() => {
+    if (!params.pending) return;
+    let alive = true;
+    pendingPhotoUri(params.pending).then((uri) => {
+      if (alive) setPendingUri(uri);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [params.pending]);
   const meal = isMealType(params.meal) ? params.meal : 'snack';
   const date = params.date ?? todayKey();
   const recipeMode = params.mode === 'recipe';
@@ -222,10 +235,10 @@ export default function AddScreen() {
           eyebrow={recipeMode ? undefined : t('diary.logFood')}
           title={recipeMode ? t('add.titleRecipe') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
         />
-        {params.photo ? (
+        {pendingUri ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <Image
-              source={{ uri: params.photo }}
+              source={{ uri: pendingUri }}
               style={{ width: 88, height: 66, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}
               resizeMode="cover"
               accessible

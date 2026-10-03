@@ -61,26 +61,29 @@ export function coachStatus(rc: Pick<RcLookup, "tier" | "entitlementTier" | "coa
  */
 export async function upsertPushToken(
   db: D1Database,
-  input: { appUserId: string; token: string; locale: Locale; coach: CoachStatus | null; now: number },
+  input: { appUserId: string; token: string; locale: Locale; coach: CoachStatus | null; now: number; keyHash?: string | null },
 ): Promise<void> {
   const { appUserId, token, locale, coach, now } = input;
+  // The phone that registered it (migration 0011): the token goes when that phone can no longer act as appUserId.
+  const keyHash = input.keyHash ?? null;
   const upsert = coach
     ? db
         .prepare(
-          `INSERT INTO push_tokens (app_user_id, token, locale, is_coach, coach_until, created_at, updated_at)
-           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6)
+          `INSERT INTO push_tokens (app_user_id, token, locale, is_coach, coach_until, created_at, updated_at, key_hash)
+           VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?6, ?7)
            ON CONFLICT(app_user_id) DO UPDATE SET token = excluded.token, locale = excluded.locale,
-             is_coach = excluded.is_coach, coach_until = excluded.coach_until, updated_at = excluded.updated_at`,
+             is_coach = excluded.is_coach, coach_until = excluded.coach_until, updated_at = excluded.updated_at,
+             key_hash = excluded.key_hash`,
         )
-        .bind(appUserId, token, locale, coach.isCoach ? 1 : 0, coach.coachUntil, now)
+        .bind(appUserId, token, locale, coach.isCoach ? 1 : 0, coach.coachUntil, now, keyHash)
     : db
         .prepare(
-          `INSERT INTO push_tokens (app_user_id, token, locale, is_coach, coach_until, created_at, updated_at)
-           VALUES (?1, ?2, ?3, 0, NULL, ?4, ?4)
+          `INSERT INTO push_tokens (app_user_id, token, locale, is_coach, coach_until, created_at, updated_at, key_hash)
+           VALUES (?1, ?2, ?3, 0, NULL, ?4, ?4, ?5)
            ON CONFLICT(app_user_id) DO UPDATE SET token = excluded.token, locale = excluded.locale,
-             updated_at = excluded.updated_at`,
+             updated_at = excluded.updated_at, key_hash = excluded.key_hash`,
         )
-        .bind(appUserId, token, locale, now);
+        .bind(appUserId, token, locale, now, keyHash);
   await db.batch([
     db.prepare("DELETE FROM push_tokens WHERE token = ?1 AND app_user_id <> ?2").bind(token, appUserId),
     upsert,

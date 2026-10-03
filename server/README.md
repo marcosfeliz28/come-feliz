@@ -270,7 +270,8 @@ clientes del plan Coach, y que también pueden llegar como notificación a quien
 `"false"`, `/panel` responde `404` y la app no muestra nada de esto. Para activarlo:
 
 1. `npx wrangler d1 migrations apply come-feliz --remote` (crea `coach_messages` y `push_tokens`).
-2. `npx wrangler secret put ADMIN_PASSWORD` (la contraseña del panel), si no la tienes.
+2. `npx wrangler secret put ADMIN_PASSWORD` (la contraseña del panel, **de al menos 16 caracteres**; con
+   una más corta el panel no abre), si no la tienes.
 3. Opcional: `npx wrangler secret put EXPO_ACCESS_TOKEN`, solo si en Expo activas «Enhanced push
    security» (el token se crea en expo.dev, en *Access tokens*).
 4. Pon `"COACH_MESSAGES_ENABLED": "true"` en `wrangler.jsonc` y publica (`npx wrangler deploy`).
@@ -519,7 +520,12 @@ lista a medio cargar.
   migraciones nuevas y luego publica:
   `npx wrangler d1 migrations apply come-feliz --remote` y `npx wrangler deploy`.
   Wrangler aplica las pendientes en orden (`0002_hardening` → `0003_credits` → `0004_credit_pools` →
-  `0005_sessions` → `0006_attempts` → `0007_accounts` → … → `0010_coach_messages`).
+  `0005_sessions` → `0006_attempts` → `0007_accounts` → … → `0010_coach_messages` →
+  `0011_device_revocations`).
+- **`0011_device_revocations.sql` va antes del `deploy` de esta versión** (revisión de seguridad del 3 de
+  octubre de 2026): el código nuevo consulta la tabla `device_revocations` en cada sesión y escribe la
+  columna `push_tokens.key_hash`; si se publica sin la migración, las sesiones fallan. Solo añade una tabla
+  y una columna: no cambia ni borra filas.
 - **Esta versión necesita `0006_attempts.sql` antes del `deploy`** (reconstruye `ai_requests` conservando
   sus filas y crea `ai_calls` y `revenuecat_events`). Orden: 1) `npx wrangler secret put
   REVENUECAT_WEBHOOK_SECRET`; 2) `npx wrangler d1 migrations apply come-feliz --remote`; 3) `npx wrangler

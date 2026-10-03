@@ -19,7 +19,7 @@ import { hourBucket } from "../lib/dates";
 import { HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
 import { type IdentityDeps, lookupRevenueCat } from "../lib/identity";
 import { type CoachStatus, coachStatus, deletePushToken, isValidPushToken, refreshPushToken, upsertPushToken } from "../lib/push";
-import { requireSession } from "../lib/session";
+import { requireSession, requireSessionIdentity } from "../lib/session";
 import { reserveAttempt } from "../lib/usage";
 import { normalizeLocale } from "../lib/validation";
 
@@ -73,7 +73,7 @@ export async function handlePushRegister(request: Request, env: Env, deps: Coach
     throw new HttpError(503, "not_enabled", "Las notificaciones del coach no están activadas.");
   }
   const now = (deps.now ?? Date.now)();
-  const appUserId = await requireSession(request, env, now);
+  const { appUserId, keyHash } = await requireSessionIdentity(request, env, now);
   const key = `push-register:${appUserId}`;
   if ((await reserveAttempt(env.DB, key, hourBucket(now), PUSH_REGISTRATIONS_PER_USER_PER_HOUR)) === null) {
     throw rateLimited("push_register_user");
@@ -85,7 +85,7 @@ export async function handlePushRegister(request: Request, env: Env, deps: Coach
   const locale = normalizeLocale(isRecord(body) ? body.locale : undefined);
 
   const coach = await lookupCoachStatus(request, env, appUserId, now, deps);
-  await upsertPushToken(env.DB, { appUserId, token, locale, coach, now });
+  await upsertPushToken(env.DB, { appUserId, token, locale, coach, now, keyHash });
   return json({ ok: true });
 }
 

@@ -273,7 +273,9 @@ vincular, se quedan en la cuenta.
 Cuerpo: `{ "provider", "idToken", "nonce", "authorizationCode"? }` — un inicio de sesión **nuevo** (con su
 nonce) con una identidad de la cuenta, y una sesión cuyo `sub` sea el `app_user_id` de esa cuenta.
 Borra la cuenta, sus identidades y sus teléfonos; las compras siguen en las tiendas y en RevenueCat (y el
-id de compras queda libre: vuelve a ser el id independiente del teléfono que la fundó). Respuesta
+id de compras queda libre: vuelve a ser el id independiente del teléfono que la fundó, **salvo que ese
+teléfono se hubiera quitado** con `revoke`: entonces nadie lo recupera). El identificador de notificaciones
+de la cuenta se borra si lo registró un teléfono que ya no puede usar ese id. Respuesta
 `{ "deleted": true, "appUserId": "<id independiente del teléfono>", "appleTokenRevoked": true | false | null }`.
 
 `appleTokenRevoked`: con Apple y `authorizationCode`, si están configurados `APPLE_TEAM_ID`,
@@ -300,7 +302,11 @@ la fundó**. La cuenta, sus identidades, sus compras y los demás teléfonos se 
 pierde el acceso al momento: su siguiente petición da `401 session_invalid` (`device_revoked`) aunque su
 sesión no haya caducado, y su siguiente `POST /v1/session` para la cuenta da `key_mismatch` (o
 `device_revoked` con su nuevo id independiente si la fundó). Solo vuelve iniciando sesión con una
-identidad de la cuenta. Respuesta
+identidad de la cuenta. La retirada **queda registrada** (`device_revoked`, migración 0011): aunque
+después se elimine la cuenta, ese teléfono no recupera el id de compras de la cuenta (ni siquiera si era
+su propio id porque la fundó); usa otro id independiente. Si vuelve a iniciar sesión con una identidad de
+la cuenta, el registro se borra. Si el teléfono quitado era el que registró el identificador de
+notificaciones de la cuenta, ese identificador se borra. Respuesta
 `{ "revoked": true, "thisDevice": true | false, "appUserId": "<id que usa ahora este teléfono>" }`
 (igual que antes, salvo que se haya quitado a sí mismo). `404 device_not_found` si ese teléfono no está
 en la cuenta.
@@ -742,8 +748,9 @@ envía las notificaciones después (`ctx.waitUntil`, `server/src/lib/push.ts`):
   con contador de caracteres. Debajo, «Mensajes recientes» (los últimos 30) con texto, para quién,
   fechas, notificaciones enviadas/fallidas y el botón «Borrar».
 - API del panel, con cabecera `Authorization: Bearer <ADMIN_PASSWORD>` (mismo límite de fuerza bruta que
-  `/admin`: 20 contraseñas incorrectas por IP y hora, después `429 too_many_attempts`; sin
-  `ADMIN_PASSWORD`, `503 not_configured`):
+  `/admin`: 20 contraseñas incorrectas por dirección IPv4 o red IPv6 /64 y hora, y 100 entre todas;
+  después `429 too_many_attempts`; sin `ADMIN_PASSWORD`, `503 not_configured`; con una de menos de 16
+  caracteres, `503 weak_password`):
   - `GET /panel/api/messages` → `{ "messages": [...] }`: los 30 más recientes, borrados incluidos.
   - `POST /panel/api/messages` `{ "textEs": "…", "textEn": "…", "audience": "all" | "coach", "days": 1 | 3 | 7, "push": false }`
     → `201 { "message": {...} }`. Los textos se limpian (los caracteres de control y saltos de línea pasan
@@ -845,6 +852,12 @@ intercambiable con el token de sesión (ver «Token de sesión»).
   `id, code, clientName, note, createdAt, expiresAt, expiresOn (dd/mm/aaaa), status, devices, maxDevices`.
 - Límite de fuerza bruta: 20 contraseñas incorrectas por IP y hora; después, `429 too_many_attempts` hasta la
   hora siguiente (incluso con la contraseña correcta). Las peticiones con la contraseña correcta no cuentan.
+  Desde el 3 de octubre de 2026 una dirección IPv6 cuenta por su red /64 (quien tiene una conexión suele
+  tener millones de direcciones de la misma /64) y hay además un tope de 100 contraseñas incorrectas por
+  hora entre todas las direcciones: si se alcanza, el panel espera a la hora siguiente también para su
+  dueño (queda en los registros como `{ event: "rate_limited", limiter: "admin_all" }`).
+- `ADMIN_PASSWORD` debe tener **al menos 16 caracteres**; si es más corta, el panel no abre
+  (`503 weak_password`).
 
 ## Variables de configuración (`server/wrangler.jsonc` → `vars`)
 

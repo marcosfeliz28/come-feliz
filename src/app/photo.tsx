@@ -27,6 +27,7 @@ import { canUseAiPhotos } from '../lib/tiers';
 import { MEAL_TYPES, type MealType } from '../lib/types';
 import { aiConsentIsCurrent, newAiConsent } from '../lib/aiConsent';
 import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';
+import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { parseDecimal } from '../lib/units';
 import { useApp, useTier } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
@@ -59,8 +60,21 @@ export default function PhotoScreen() {
   const credits = useApp((s) => s.credits);
   const setCredits = useApp((s) => s.setCredits);
   const touchData = useApp((s) => s.touchData);
-  // `uri`: a photo saved earlier to log later (improvement 28), analyzed only if the user asks.
-  const params = useLocalSearchParams<{ meal?: string; date?: string; uri?: string }>();
+  // `pending`: the id of a photo saved earlier to log later (improvement 28), analyzed only if the user
+  // asks. Only the id comes in the link; the file is looked up among this phone's saved photos.
+  const params = useLocalSearchParams<{ meal?: string; date?: string; pending?: string }>();
+  /** The saved photo's file: undefined while it is looked up, null if there is none. */
+  const [savedUri, setSavedUri] = useState<string | null | undefined>(params.pending ? undefined : null);
+  useEffect(() => {
+    if (!params.pending) return;
+    let alive = true;
+    pendingPhotoUri(params.pending).then((uri) => {
+      if (alive) setSavedUri(uri);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [params.pending]);
   const [meal, setMeal] = useState<MealType>(isMealType(params.meal) ? params.meal : 'snack');
   const [phase, setPhase] = useState<Phase>({ kind: 'idle' });
   const [saving, setSaving] = useState(false);
@@ -281,23 +295,23 @@ export default function PhotoScreen() {
       {credits && <Small style={{ textAlign: 'center' }}>{t('credits.remaining', { count: credits.remaining })}</Small>}
       {outOfCredits && <PhotoPackCard emphasis />}
 
-      {phase.kind === 'idle' && params.uri ? (
+      {phase.kind === 'idle' && savedUri ? (
         <View style={{ gap: spacing.md }}>
           <View style={{ borderRadius: radius.lg, overflow: 'hidden' }}>
             <Image
-              source={{ uri: params.uri }}
+              source={{ uri: savedUri }}
               style={{ width: '100%', aspectRatio: 4 / 3, backgroundColor: c.surfaceAlt }}
               resizeMode="cover"
               accessible
               accessibilityLabel={t('pending.yourPhoto')}
             />
           </View>
-          <Button title={t('photo.analyzeSaved')} icon="sparkles-outline" onPress={() => analyzeSaved(params.uri!)} disabled={outOfCredits} />
+          <Button title={t('photo.analyzeSaved')} icon="sparkles-outline" onPress={() => analyzeSaved(savedUri)} disabled={outOfCredits} />
           <Small>{t('photo.analyzeSavedHint')}</Small>
         </View>
       ) : null}
 
-      {phase.kind === 'idle' && !params.uri && (
+      {phase.kind === 'idle' && savedUri === null && (
         <Card style={{ alignItems: 'center', gap: spacing.lg }}>
           <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.lg }}>
             <Ionicons name="camera" size={40} color={c.primary} />

@@ -1596,3 +1596,93 @@ favorita que no cabe no se ofrece; sin filtro nada cambia; la búsqueda funciona
   idea), la favorita sigue tras recargar, aparece en la pestaña «Favoritos» de la búsqueda y, al
   quitarla, el chip desaparece. Capturas en claro y en oscuro a 320 px. Sin errores en la página.
 - No probado en teléfonos ni con lector de pantalla.
+
+## Revisión de seguridad (3 de octubre de 2026)
+
+Revisión de solo lectura del servidor y de la app hecha por un agente, que no ve lo ya corregido o aceptado
+(S1–S5, V01–V12, D-2, D-3, límites V07). **Cada hallazgo se volvió a comprobar en el código antes de
+tocarlo**; uno no se reprodujo y se descartó. Nada se desplegó.
+
+| # | Hallazgo | Gravedad | Estado | Dónde |
+|---|---|---|---|---|
+| 1 | Al eliminar una cuenta vinculada, un teléfono que se había quitado de ella (por ejemplo, robado) recuperaba el ID de compras de la cuenta si era el que la fundó: su sesión vieja volvía a valer. Comprobado con una prueba antes del arreglo | Media | **Corregido** | `server/src/lib/accounts.ts`, `routes/account.ts`, migración `0011_device_revocations.sql` |
+| 2 | Contraseña del panel: límite solo por IP (con IPv6 se cambia de dirección sin límite), sin tope global ni largo mínimo. Solo importa cuando se active el panel | Baja | **Corregido** | `server/src/routes/admin.ts` |
+| 3 | El CSV para el coach podía llevar fórmulas de hoja de cálculo en el nombre de un alimento (Open Food Facts, la IA o un respaldo) | Baja | **Corregido** | `src/lib/backup.ts` |
+| 4 | Un enlace `comefeliz://photo?uri=…` ponía cualquier imagen (de internet o de otra carpeta, como las fotos de progreso) delante de «Analizar» | Baja | **Corregido** | `src/app/photo.tsx`, `add.tsx`, `pending-photos.tsx`, `src/lib/pendingPhotos.ts` |
+| 5 | Un respaldo podía traer un mensaje del coach con fecha futura que no se renovaba nunca (inerte con `FEATURES.coachMessages = false`) | Baja | **Corregido** | `src/lib/backup.ts`, `src/lib/coachMessages.ts` |
+| 6 | El identificador de notificaciones seguía en la cuenta tras quitar el teléfono que lo registró, o tras eliminarla | Informativo | **Corregido** | `server/src/lib/push.ts`, `accounts.ts`, `routes/coachMessages.ts` |
+| 7 | Google sin `nonce` en el token | Informativo | Ya documentado y aceptado; sin cambios | `server/src/lib/oidc.ts` |
+| — | «`save_variants` del importador de fotos devuelve `None` al recomprimir» | — | **No se reproduce**: se ejecutó esa rama y devuelve los dos archivos; los 93 registros de `tandas.json` los tienen | `scripts/import-food-photos.py` |
+
+**Cómo quedó cada arreglo.**
+
+1. **Retirada para siempre.** Al quitar un teléfono se guarda en `device_revocations` (ID de compras de
+   la cuenta y hash de la clave del teléfono), en la misma transacción que lo quita.
+   - `deviceMayUse` y `standaloneAppUserId` no le dejan usar ese ID nunca más, aunque la cuenta se
+     elimine: el teléfono pasa a otro ID propio, sin las compras de la cuenta.
+   - Si vuelve a iniciar sesión con una identidad de la cuenta, es miembro otra vez y el registro se borra.
+   - El teléfono que fundó la cuenta **y no se quitó** sigue recuperando su ID al eliminarla, como antes.
+   - **La migración `0011` debe aplicarse antes de publicar el servidor** (lo dice `server/README.md`).
+2. **Panel.**
+   - Una dirección IPv6 cuenta por su red /64.
+   - Hay un tope de 100 contraseñas incorrectas por hora entre todas las direcciones. Al alcanzarlo, el
+     panel espera a la hora siguiente también para su dueño; es el precio de no dejar adivinar, y queda
+     en los registros como `admin_all`.
+   - `ADMIN_PASSWORD` necesita al menos 16 caracteres (`503 weak_password`).
+3. **CSV.** Un texto que empieza por `=`, `+`, `-`, `@`, tabulador o retorno se escribe con `'` delante,
+   así Excel y Google Sheets lo muestran como texto. Los números se escriben como están.
+4. **Fotos guardadas.** Las pantallas reciben el número de la foto guardada (`pending=12`), nunca su
+   dirección, y el archivo se busca entre las fotos guardadas del teléfono. Un número desconocido, una
+   dirección o cualquier otra cosa muestran la pantalla normal de tomar foto. En la versión web, con
+   Playwright, los enlaces `photo?uri=https://…`, `photo?pending=https://…`, `photo?pending=999` y
+   `add?photo=https://…` no pidieron nada a ese servidor ni mostraron su imagen.
+5. **Respaldos.** El último mensaje del coach, el interruptor de sus notificaciones y los recordatorios
+   programados se quedan en el teléfono (`DEVICE_ONLY_KV`): ni salen en un respaldo ni se restauran. Un
+   mensaje guardado con fecha futura se pide otra vez.
+6. **Notificaciones.** `push_tokens` guarda qué teléfono registró el identificador (`key_hash`). Al
+   quitar un teléfono o eliminar la cuenta, se borra si ese teléfono ya no puede usar el ID; los
+   anteriores a la migración no lo tienen y se borran en ese momento.
+
+**Dependencias.**
+
+- `npm audit --omit=dev`:
+  - **Servidor:** 0 avisos.
+  - **App:** 19 avisos (6 altos y 13 moderados), casi todos en herramientas de compilación de Expo
+    (`@expo/cli`, `config-plugins`, `node-forge`, `xcode`/`uuid`), que no van dentro de la app.
+- El único que va dentro es `decode-uri-component@0.2.2` (vía `expo-router` → `query-string`).
+  - **Riesgo:** un enlace con codificación `%` malformada podría colgar la app del propio usuario. No
+    da acceso a datos.
+  - **Por qué no se fuerza:** las versiones corregidas son de otro formato de módulo y romperían
+    `query-string@7`, y las «soluciones» de `npm audit` son versiones viejas de Expo.
+  - **Pendiente:** revisarlo al actualizar Expo.
+
+**Comprobado y sin problemas** (según el informe del agente y, en lo marcado, repetido aquí):
+
+- Rutas apagadas: `/admin`, `/v1/redeem-code`, `/v1/code-status` y `/panel` responden 404 o 503 con 24
+  formas de escribir la ruta.
+- Sesiones Ed25519 con marcas de tiempo crecientes.
+- Tokens de Apple y Google: algoritmo, emisor, audiencia y fechas; `nonce` de Apple de un solo uso.
+- Reservas de créditos atómicas.
+- Webhook de RevenueCat: comparación en tiempo constante, 128 KiB e id único.
+- Límites de tamaño en todas las rutas.
+- La IA se muestra como texto plano; no hay WebView.
+- Páginas HTML con CSP y escapado.
+- Registros sin ids ni tokens.
+- Clave del teléfono en SecureStore.
+- Importación de respaldos validada (Zod, columnas del esquema, parámetros SQL, una transacción).
+- El importador de fotos no extrae archivos del ZIP: no hay *zip slip*.
+- No hay secretos en el repositorio.
+
+**Pruebas:**
+
+- **App:** `npx tsc --noEmit`, `npx eslint . --max-warnings=0` y `npx jest` (38 archivos, 369 pruebas):
+  sin errores.
+  - Nuevas: fórmulas en el CSV; foto guardada por número (`pendingPhotos.test.ts`); claves que no
+    viajan en el respaldo y mensaje con fecha futura.
+- **Servidor:** `npx tsc --noEmit` y `npx vitest run` (32 archivos, 665 pruebas): sin errores.
+  - Nuevas: un teléfono quitado no recupera el ID al eliminar la cuenta; vuelve a ser miembro si inicia
+    sesión; identificador de notificaciones; migración `0011` sobre una base en `0010`; IPv6 por /64;
+    tope global; contraseña corta.
+  - La prueba con la que el agente demostró el fallo 1 ahora falla con `401 session_invalid`.
+- `npx expo export --platform web`: sin errores.
+- No probado en teléfonos.

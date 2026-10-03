@@ -282,4 +282,30 @@ describe('csv', () => {
     expect(lines[0]).toBe('Fecha,Comida,Alimento,Marca,Cantidad,Porción,Gramos,Calorías,P,C,G');
     expect(lines[1]).toBe('2026-09-30,Almuerzo,"Mangú, con ""cebollita""",,1,1 taza,230,357,2.3,62.1,12');
   });
+
+  it('text that a spreadsheet would run as a formula is written as text; numbers stay numbers', () => {
+    const base: LogEntry = {
+      id: 1,
+      date: '2026-09-30',
+      meal: 'lunch',
+      foodKey: 'off:1',
+      name: 'x',
+      brand: null,
+      grams: 100,
+      servingLabel: '100 g',
+      quantity: 1,
+      kcal: 100,
+      protein: 1,
+      carbs: 1,
+      fat: 1,
+      createdAt: 0,
+    };
+    const row = (e: Partial<LogEntry>) => entriesToCsv([{ ...base, ...e }], ['h'], () => 'Almuerzo').split('\n')[1];
+    expect(row({ name: '=HYPERLINK("https://x.test","Ver")' })).toBe(`2026-09-30,Almuerzo,"'=HYPERLINK(""https://x.test"",""Ver"")",,1,100 g,100,100,1,1,1`);
+    expect(row({ name: '+1+1', brand: '@SUM(A1)' })).toBe("2026-09-30,Almuerzo,'+1+1,'@SUM(A1),1,100 g,100,100,1,1,1");
+    expect(row({ name: '-2', servingLabel: '\tx' })).toBe("2026-09-30,Almuerzo,'-2,,1,'\tx,100,100,1,1,1");
+    expect(row({ name: '\rcmd' })).toBe(`2026-09-30,Almuerzo,"'\rcmd",,1,100 g,100,100,1,1,1`);
+    // An ordinary name, and numbers (never prefixed), are unchanged.
+    expect(row({ name: 'Pollo guisado', quantity: 0.5 })).toBe('2026-09-30,Almuerzo,Pollo guisado,,0.5,100 g,100,100,1,1,1');
+  });
 });

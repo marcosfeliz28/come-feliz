@@ -23,6 +23,11 @@ export const FETCH_EVERY_MS = 30 * 60 * 1000;
 
 type Cached = { message: LiveMessage | null; fetchedAt: number };
 
+/** Whether the saved message must be asked for again: never fetched, too old, or dated in the future (a clock or file that can't be trusted). */
+export function needsFetch(fetchedAt: unknown, now: number): boolean {
+  return typeof fetchedAt !== 'number' || !Number.isFinite(fetchedAt) || fetchedAt > now || now - fetchedAt > FETCH_EVERY_MS;
+}
+
 /**
  * The coach's current message: from the server at most every 30 minutes, otherwise the last one
  * received. Null when there is none, the feature is off or the person closed it.
@@ -32,7 +37,7 @@ export async function currentCoachMessage(locale: Locale, enabled: boolean, now 
   const [cachedRaw, dismissed] = await Promise.all([kvGet<unknown>('coachMessage'), kvGet<unknown>('coachMessageDismissed')]);
   const cached = cachedRaw && typeof cachedRaw === 'object' ? (cachedRaw as Partial<Cached>) : {};
   let message = sanitizeLiveMessage(cached.message);
-  if (typeof cached.fetchedAt !== 'number' || now - cached.fetchedAt > FETCH_EVERY_MS) {
+  if (needsFetch(cached.fetchedAt, now)) {
     try {
       const res = await getCoachMessage(locale);
       message = res.enabled ? sanitizeLiveMessage(res.message) : null;

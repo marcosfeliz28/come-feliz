@@ -26,6 +26,7 @@ import {
   markTokenUsed,
   NONCE_RE,
   revokeDevice,
+  dropOrphanPushToken,
   standaloneAppUserId,
   unlinkDevice,
 } from "../lib/accounts";
@@ -221,6 +222,8 @@ export async function handleAccountDelete(request: Request, env: Env, deps: Acco
     throw new HttpError(403, "account_mismatch", "Esa cuenta no es la que está vinculada con este teléfono.");
   }
   await deleteAccount(env.DB, account.id);
+  // A coach-notifications token registered by a phone that now goes back to its own id stops getting them.
+  await dropOrphanPushToken(env.DB, account.app_user_id);
 
   let appleTokenRevoked: boolean | null = null;
   const revoke = body.provider === "apple" ? appleRevokeConfig(env) : null;
@@ -264,8 +267,10 @@ export async function handleAccountRevoke(request: Request, env: Env, deps: Acco
   if (account.app_user_id !== session.appUserId) {
     throw new HttpError(403, "account_mismatch", "Esa cuenta no es la que está vinculada con este teléfono.");
   }
-  const removed = await revokeDevice(env.DB, account.id, deviceId);
+  const removed = await revokeDevice(env.DB, account.id, deviceId, now);
   if (!removed) throw new HttpError(404, "device_not_found", "Ese teléfono ya no está vinculado con la cuenta.");
+  // If the removed phone registered the account's coach-notifications token, it stops getting them.
+  await dropOrphanPushToken(env.DB, account.app_user_id);
   const thisDevice = removed === keyHash;
   console.log("account_revoke", { thisDevice });
   return json({
