@@ -23,6 +23,7 @@ export const DEVICE_ONLY_KV = new Set([
   'coachMessage',
   'coachPush',
   'remindersPlanned',
+  'deviceBinding',
 ]);
 
 /** Unsaved recipe drafts are never exported, and a restore drops them (their recipe ids may not match). */

@@ -95,6 +95,12 @@ export async function setStandaloneAppUserId(appUserId: string): Promise<void> {
   }
 }
 
+/** Forgets what was read, so the next calls read the kv again (src/lib/deviceBinding.ts). */
+export function resetAccountStateCache(): void {
+  loaded = null;
+  standalone = null;
+}
+
 export function subscribeLinkedAccount(listener: (account: LinkedAccount | null) => void): () => void {
   listeners.add(listener);
   return () => {

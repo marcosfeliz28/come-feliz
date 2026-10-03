@@ -67,7 +67,7 @@ TODO EN UN SOLO LUGAR
 • Letra más grande si la necesitas, modo oscuro. En español e inglés.
 
 TUS DATOS SON TUYOS
-Tu diario se guarda solo en tu teléfono y no necesitas crear una cuenta. Haz un respaldo cuando quieras. Si quieres, vincula tus compras con Apple o Google para usarlas en otro teléfono.
+Tu diario se guarda en tu teléfono (y en su copia de iCloud o Google), no en nuestros servidores, y no necesitas crear una cuenta. Haz un respaldo cuando quieras. Si quieres, vincula tus compras con Apple o Google para usarlas en otro teléfono.
 
 PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
 • Básico: sin anuncios, historial completo, estadísticas de 30 y 90 días y comparar periodos.
@@ -137,7 +137,7 @@ EVERYTHING IN ONE PLACE
 • Larger text if you need it, dark mode. Spanish and English.
 
 YOUR DATA STAYS YOURS
-Your diary is stored only on your phone and no account is needed. Back it up anytime. If you like, link your purchases with Apple or Google to use them on another phone.
+Your diary is stored on your phone (and in its iCloud or Google backup), not on our servers, and no account is needed. Back it up anytime. If you like, link your purchases with Apple or Google to use them on another phone.
 
 ONE-TIME PLANS, NO SUBSCRIPTIONS
 • Basic: no ads, full history, 30- and 90-day stats and period comparison.
@@ -182,7 +182,7 @@ quieres que prueben el canje de códigos, crea un código de oferta de `comefeli
 un código promocional (Google) y ponlo donde dice `CODE-HERE`; si no, borra esa línea.
 
 ```
-Come Feliz is a calorie and macro tracker. No account is required: all diary data (food, weight, water, profile) is stored on the device. The optional Sign in with Apple or Google (see below) only moves purchases and AI photo credits to another phone.
+Come Feliz is a calorie and macro tracker. No account is required: all diary data (food, weight, water, profile) is stored on the device (and in the phone's own iCloud or Google backup, if the user has it on); it is never sent to our server. The optional Sign in with Apple or Google (see below) only moves purchases and AI photo credits to another phone.
 
 In-app purchases:
 - Basic, Plus and Coach are one-time, non-consumable plans. Plus and Coach include 150 AI photo credits. To control costs, AI photos are limited to 30 per person per day; credits not used that day are kept.
@@ -214,6 +214,9 @@ y [RevenueCat](https://www.revenuecat.com/docs/platform-resources/apple-platform
 porque cambian con sus versiones. La responsabilidad de declararlas es del dueño de la app.
 
 **Lo que NO se recoge:** el diario, las calorías, el peso, el agua y el perfil se quedan en el teléfono.
+También van en la copia de seguridad del propio teléfono (iCloud, o Google en Android), que hacen Apple
+o Google en la cuenta de la persona: nosotros no la recibimos. **A VERIFICAR** con las guías de cada
+tienda que esa copia del sistema no se declara como dato recogido.
 
 El detalle de cada dato (quién lo recibe, vinculación, retención y borrado) está en
 [PRIVACIDAD.md](PRIVACIDAD.md). **Vinculado** significa que viaja o se guarda con un identificador que
@@ -325,7 +328,7 @@ Se revisaron los textos contra el código de la rama:
   | Subtítulo | 29 | 28 | 30 |
   | Descripción corta (Google) | 73 | 76 | 80 |
   | Texto promocional | 140 | 151 | 170 |
-  | Descripción | 2958 | 2796 | 4000 |
+  | Descripción | 3016 | 2849 | 4000 |
   | Palabras clave | 94 | 94 | 100 |
 
   Las descripciones de los productos caben en los 45 caracteres de Apple (la más larga tiene 34).

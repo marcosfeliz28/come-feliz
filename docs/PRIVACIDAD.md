@@ -5,13 +5,29 @@ guardan y cómo se borran. Es la base de la política de privacidad (`server/src
 las respuestas de las tiendas ([TIENDAS.md](TIENDAS.md)). Si cambia el código o un proveedor, cambia
 primero esta tabla. Estado: 3 de octubre de 2026, rama `claude/expo-calorie-counter-app-8ltevm`.
 
-**Copia de seguridad del propio teléfono** (no es el respaldo de Come Feliz): en iPhone, la copia de
-iCloud incluye los datos de la app (el SQLite y las carpetas `progreso/` y `por-anotar/`) si la persona
-la tiene activada. En Android, las reglas de copia que pone `expo-secure-store` incluyen solo las
-preferencias (`sharedpref`, menos SecureStore): el diario y las fotos no van en la copia de Google ni en
-la transferencia a otro teléfono. Leído en la configuración, **A VERIFICAR en un teléfono**. Qué debe ir
-en esa copia es una decisión pendiente del dueño (A5 y D13 de `AUDITORIA.md`); la política pública ya
-dice lo de arriba.
+**Copia de seguridad del propio teléfono** (no es el respaldo de Come Feliz). Decisión del dueño del 3 de
+octubre de 2026: que cada persona pueda recuperar su diario y sus fotos, dentro de las reglas de Apple y
+Google. La hacen Apple o Google en la cuenta de la persona; nosotros no la recibimos.
+
+| Qué | iPhone (iCloud) | Android: copia de Google | Android: de teléfono a teléfono |
+|---|---|---|---|
+| Diario (`SQLite/comefeliz.db` y su `-wal`) | Sí | Sí, solo con cifrado de extremo a extremo (bloqueo de pantalla) | Sí |
+| Fotos de progreso (`progreso/`) | Sí | No (Google guarda como mucho 25 MB por app y, si se pasa, deja de copiarla entera) | Sí |
+| Fotos «para anotar después» (`por-anotar/`) | Sí | No | No |
+| Clave del dispositivo (SecureStore / Keychain) | No (`THIS_DEVICE_ONLY`) | No | No |
+| Lista de alimentos genéricos (7 MB) | No: está en la carpeta de caché | No | No |
+
+- Android: `plugins/withBackupRules.js` (reemplaza las reglas de `expo-secure-store`). iPhone: la lista
+  genérica vive en `Library/Caches` (`genericDbDirectory` en `src/lib/genericFoods.ts`), como pide Apple
+  para lo que la app puede volver a crear.
+- Cualquier foto de progreso se puede guardar donde la persona quiera con su botón de compartir (hoja de
+  compartir del sistema; la app no pide permiso de galería en Android).
+- En el teléfono nuevo, la clave del dispositivo es otra. La app lo nota (`src/lib/deviceBinding.ts`) y
+  borra los valores que solo valían para el teléfono anterior (`DEVICE_ONLY_KV`): cuenta vinculada,
+  compras y fechas de Coach guardadas, consentimiento de IA, recordatorios programados, copia para
+  deshacer. Las compras se comprueban otra vez y el consentimiento se vuelve a pedir.
+- Leído en la configuración y probado con pruebas automáticas; **A VERIFICAR en teléfonos reales**:
+  restaurar desde iCloud, desde Google y de teléfono a teléfono.
 
 **Criterio de «vinculado»:** un dato se declara vinculado si viaja o se guarda junto a un identificador
 que permite relacionarlo con una persona, un dispositivo o una compra: el ID anónimo de compras, la
@@ -27,8 +43,8 @@ vinculado»; tampoco «se procesa para dar la función».
 | Consentimiento de IA (versión y proveedor), estado de la cuenta vinculada, plan comprado en caché | SQLite local, fuera de los respaldos | Idem | Idem |
 | Racha de registro (se calcula del diario, no se guarda), último hito celebrado y preferencia de confeti | SQLite local (viajan en los respaldos) | Idem | Idem |
 | Medidas del cuerpo (modo Avanzado) | SQLite local (viajan en los respaldos) | Hasta que la persona las borre o desinstale | Borrar el día en Medidas; desinstalar |
-| Fotos de progreso (modo Avanzado) | Carpeta privada de la app (`progreso/`), copia vuelta a codificar (eso normalmente quita los metadatos y la ubicación: **A VERIFICAR** el EXIF en un teléfono); filas en SQLite. **No** van en los respaldos de Come Feliz ni salen del teléfono. Copia del propio teléfono: en iPhone van en la de iCloud (si está activada); en Android no (ver arriba) | Hasta que la persona las borre o desinstale | Borrar la foto (borra fila y archivo); desinstalar |
-| Fotos «para anotar después» | Carpeta privada de la app (`por-anotar/`), copia vuelta a codificar (**A VERIFICAR** en un teléfono que no quede ubicación en el EXIF); filas en SQLite (fecha, comida, nombre del archivo). **No** van en los respaldos de Come Feliz ni salen del teléfono (copia del propio teléfono: en iPhone sí, en la de iCloud; en Android no, ver arriba), salvo que la persona toque «Analizar con IA» (entonces se aplica la fila «Foto de la comida» de abajo, con el mismo aviso y los mismos créditos) | Hasta que la persona toque «Ya la anoté» o desinstale | «Ya la anoté» (borra fila y archivo); desinstalar |
+| Fotos de progreso (modo Avanzado) | Carpeta privada de la app (`progreso/`), copia vuelta a codificar (eso normalmente quita los metadatos y la ubicación: **A VERIFICAR** el EXIF en un teléfono); filas en SQLite. **No** van en los respaldos de Come Feliz ni salen del teléfono, salvo que la persona comparta una. Copia del propio teléfono: ver la tabla de arriba | Hasta que la persona las borre o desinstale | Borrar la foto (borra fila y archivo); desinstalar |
+| Fotos «para anotar después» | Carpeta privada de la app (`por-anotar/`), copia vuelta a codificar (**A VERIFICAR** en un teléfono que no quede ubicación en el EXIF); filas en SQLite (fecha, comida, nombre del archivo). **No** van en los respaldos de Come Feliz ni salen del teléfono (copia del propio teléfono: ver la tabla de arriba), salvo que la persona toque «Analizar con IA» (entonces se aplica la fila «Foto de la comida» de abajo, con el mismo aviso y los mismos créditos) | Hasta que la persona toque «Ya la anoté» o desinstale | «Ya la anoté» (borra fila y archivo); desinstalar |
 | Fibra, azúcares y sodio de cada alimento anotado (cuando el alimento los trae) | SQLite local, dentro del diario (viajan en los respaldos) | Idem | Idem |
 | Ayunos (modo Avanzado: hora de inicio y fin, horas elegidas), reparto de proteína por comida, peso meta y estado de la revisión semanal (día elegido, si está en pausa, la meta anterior para deshacer) | SQLite local (viajan en los respaldos) | Hasta que la persona los borre o desinstale | Borrar el ayuno; quitar el reparto; desinstalar |
 | Recordatorios | Notificaciones locales programadas en el teléfono (horas, días, frecuencia del agua y horario de descanso). Para no avisar de una comida ya anotada ni del agua ya cumplida, la app mira el diario **en el teléfono**, sin red. Guarda también cuántos avisos programó y en qué zona horaria, para mostrarlo | Se vuelven a programar al cambiar el diario o al abrir la app | Apagarlos en Recordatorios; desinstalar |

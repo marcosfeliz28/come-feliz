@@ -2,6 +2,7 @@ import { create } from 'zustand';
 
 import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
+import { checkDeviceBinding } from '../lib/deviceBinding';
 import { calculateGoals } from '../lib/nutrition';
 import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
@@ -110,6 +111,8 @@ export const useApp = create<AppState>((set, get) => ({
   clock: Date.now(),
 
   load: async () => {
+    // A diary restored from another phone's backup drops what belonged to that phone (deviceBinding.ts).
+    await checkDeviceBinding().catch((error: unknown) => console.warn('Device binding check failed', error));
     const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),

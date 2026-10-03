@@ -1,5 +1,6 @@
 import { useFocusEffect } from 'expo-router';
 import * as ImagePicker from 'expo-image-picker';
+import * as Sharing from 'expo-sharing';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Image, Platform, View } from 'react-native';
@@ -70,6 +71,16 @@ export default function ProgressPhotosScreen() {
       },
     ]);
 
+  // The person decides where a copy goes (gallery, Files, Drive…): the system's share sheet.
+  const save = async (photo: ProgressPhoto) => {
+    try {
+      if (!(await Sharing.isAvailableAsync())) throw new Error('sharing_unavailable');
+      await Sharing.shareAsync(photo.uri, { mimeType: 'image/jpeg', UTI: 'public.jpeg', dialogTitle: t('progressPhotos.saveTitle') });
+    } catch {
+      Alert.alert(t('progressPhotos.saveFailed'));
+    }
+  };
+
   const first = photos?.[0];
   const last = photos?.[photos.length - 1];
   const newestFirst = photos ? [...photos].reverse() : [];
@@ -121,6 +132,7 @@ export default function ProgressPhotosScreen() {
             <Photo photo={p} height={180} />
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small }}>{formatDateShort(p.date, locale)}</Text>
+              <IconButton icon="share-outline" label={t('progressPhotos.save', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => save(p)} />
               <IconButton icon="trash-outline" label={t('progressPhotos.delete', { date: formatDateLong(p.date, locale) })} color={c.textMuted} size={20} onPress={() => remove(p)} />
             </View>
           </View>

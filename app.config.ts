@@ -117,9 +117,12 @@ const config: ExpoConfig = {
         },
       },
     ],
-    // Keeps the device key (src/lib/identity.ts) out of Android Auto Backup: a restored copy could not be
-    // decrypted on another device. No Face ID: the key is read without biometrics.
-    ['expo-secure-store', { faceIDPermission: false }],
+    // No Face ID: the device key (src/lib/identity.ts) is read without biometrics. Its Android backup
+    // rules are replaced by ours (next plugin), which leave the key out too: a restored copy could not be
+    // decrypted on another device.
+    ['expo-secure-store', { faceIDPermission: false, configureAndroidBackup: false }],
+    // The phone's own backup on Android: only the diary, encrypted; photos only phone to phone.
+    './plugins/withBackupRules',
     [
       'expo-splash-screen',
       {

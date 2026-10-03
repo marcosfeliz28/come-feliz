@@ -115,8 +115,10 @@ describe("the public privacy policy (documents batch)", () => {
 
   it("separates Come Feliz backups from the phone's own backup", () => {
     expect(page("es")).toContain("no van en las copias de seguridad de Come Feliz");
-    expect(page("es")).toContain("En Android, la copia de Google no incluye tu diario ni tus fotos");
-    expect(page("en")).toContain("On Android, the Google backup does not include your diary or your photos");
+    expect(page("es")).toContain("En Android, la copia de Google incluye solo tu diario, y solo si el teléfono tiene bloqueo de pantalla");
+    expect(page("en")).toContain("On Android, the Google backup includes only your diary, and only if the phone has a screen lock");
+    expect(page("es")).toContain("no pasa al nuevo");
+    expect(page("en")).toContain("does not move to the new one");
   });
 
   it("says what the coach summary carries, with weight off unless turned on", () => {

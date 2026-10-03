@@ -2260,3 +2260,48 @@ revise el semáforo, el plato y la revisión semanal.
 
 Siguen abiertas las otras dos decisiones: la copia del propio teléfono (A5 y D13) y el rótulo del plato
 (D11).
+
+### Tanda 6 hecha: copia del propio teléfono (3 de octubre de 2026)
+
+**Decisión del dueño (A5 y D13):** «en ambos, donde ellos puedan tener acceso, si es posible, a sus fotos
+y bases de datos, sin violar ningún código ni ninguna política de las empresas». Cerrado así:
+
+| Qué | iPhone (iCloud) | Android: copia de Google | Android: de teléfono a teléfono |
+|---|---|---|---|
+| Diario | Sí | Sí, solo cifrada de extremo a extremo (con bloqueo de pantalla) | Sí |
+| Fotos de progreso | Sí | No (tope de 25 MB por app) | Sí |
+| Fotos «para anotar después» | Sí | No | No |
+| Clave del dispositivo | No | No | No |
+| Lista de 13.552 alimentos | No (carpeta de caché) | No | No |
+
+| Cambio | Archivo | Prueba |
+|---|---|---|
+| Reglas de copia de Android: solo el diario a Google, y solo cifrado; diario y fotos de progreso de teléfono a teléfono. Reemplazan las de `expo-secure-store` (`configureAndroidBackup: false`) | `plugins/withBackupRules.js`, `app.config.ts` | `phoneBackup.test.ts`; `expo prebuild` en una copia aparte genera los dos XML y el manifiesto los usa |
+| La lista de alimentos genéricos pasa a la carpeta de caché, fuera de iCloud y de Google (Apple pide no copiar lo que la app puede recrear). Si el teléfono la borra, se vuelve a copiar. Las copias de la carpeta anterior se borran | `src/lib/genericFoods.ts` | `phoneBackup.test.ts`; versión web: la búsqueda sigue funcionando |
+| Un diario restaurado en otro teléfono borra lo que solo valía para el anterior (cuenta vinculada, compras guardadas, consentimiento de IA, recordatorios, copia para deshacer); el diario y los ajustes se quedan | `src/lib/deviceBinding.ts`, `src/store/app.ts`, `src/lib/accountState.ts`, `src/lib/backup.ts` | `phoneBackup.test.ts` |
+| Botón de compartir en cada foto de progreso, para guardarla donde la persona quiera (galería, Archivos, Drive…), sin pedir permiso de galería en Android | `src/app/progress-photos.tsx` | — |
+| Textos de la app (Ajustes, Fotos de progreso), política pública, `PRIVACIDAD.md` y `TIENDAS.md` | `src/i18n`, `server/src/pages/legal.ts`, `docs` | `audit-2026-10-03.test.ts` |
+
+**Límites conocidos:**
+- Un diario de más de 25 MB dejaría de copiarse en Google. Con un uso normal son muchos años.
+- Un diario restaurado desde una copia hecha con una versión anterior de la app no trae la marca del
+  teléfono: la primera vez no se borran los valores del teléfono anterior. Como la app no se ha publicado,
+  nadie tiene esas copias.
+- En Android, una foto de progreso restaurada sin su archivo se quita de la lista sola (ya lo hacía
+  `photoStore`).
+
+**Pendiente de verificar en teléfonos reales (no probado):**
+- restaurar un iPhone desde iCloud;
+- restaurar un Android desde Google (`adb shell bmgr backupnow` y `bmgr restore`);
+- pasar de un Android a otro con cable;
+- la hoja de compartir con una foto de progreso;
+- que la lista de alimentos se vuelva a copiar si el teléfono vacía la caché.
+
+**A VERIFICAR con las tiendas:** que la copia del sistema no se declare como dato recogido en «Privacidad
+de la app» ni en «Seguridad de los datos».
+
+**Comprobaciones:**
+- `tsc` y `eslint` limpios.
+- App: 43 archivos y 434 pruebas.
+- Servidor: 33 archivos y 676 pruebas.
+- Versión web exportada y revisada.

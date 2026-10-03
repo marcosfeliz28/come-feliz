@@ -1,3 +1,5 @@
+import { Platform } from 'react-native';
+
 import { matchScore, normalizeText, singular } from './search';
 import type { FoodItem, Locale } from './types';
 import { isFoodGroup, type AddedSugar, type FoodQuality, type Preparation, type QualityNutrients } from './foodQuality';
@@ -49,6 +51,19 @@ type PortionRow = { food_id: string; label_es: string; label_en: string; grams: 
 
 let opening: Promise<Queryable> | null = null;
 
+/**
+ * Folder of the copy: the phone's cache, which neither iCloud nor Google back up. Apple asks that data
+ * the app can re-create stays out of backups, and the 7 MB would count against the 25 MB that Google
+ * keeps per app. If the phone clears its cache, the next use copies the file again. Undefined on the
+ * web (expo-sqlite's own folder).
+ */
+export function genericDbDirectory(platform: string = Platform.OS, cacheUri?: string): string | undefined {
+  if (platform === 'web') return undefined;
+  /* eslint-disable-next-line @typescript-eslint/no-require-imports -- loaded on first use only */
+  const uri = cacheUri ?? (require('expo-file-system') as typeof import('expo-file-system')).Paths.cache.uri;
+  return `${decodeURIComponent(uri.replace(/^file:\/\//, '')).replace(/\/+$/, '')}/SQLite`;
+}
+
 /** Copies the bundled file on first use (once per version) and opens it. */
 export function genericDb(): Promise<Queryable> {
   opening ??= (async () => {
@@ -56,18 +71,24 @@ export function genericDb(): Promise<Queryable> {
     const SQLite = require('expo-sqlite') as typeof import('expo-sqlite');
     const asset = require('../../assets/data/generic-foods.db') as number;
     /* eslint-enable @typescript-eslint/no-require-imports */
-    await SQLite.importDatabaseFromAssetAsync(DB_NAME, { assetId: asset });
-    let db = await SQLite.openDatabaseAsync(DB_NAME);
+    const dir = genericDbDirectory();
+    await SQLite.importDatabaseFromAssetAsync(DB_NAME, { assetId: asset }, dir);
+    let db = await SQLite.openDatabaseAsync(DB_NAME, undefined, dir);
     // The copy is not atomic on Android: a full disk or a killed app can leave half a file that would be
     // kept forever. If it doesn't read like this version's list, it is copied again over itself.
     if (!(await isComplete(db))) {
       await db.closeAsync().catch(() => {});
-      await SQLite.importDatabaseFromAssetAsync(DB_NAME, { assetId: asset, forceOverwrite: true });
-      db = await SQLite.openDatabaseAsync(DB_NAME);
+      await SQLite.importDatabaseFromAssetAsync(DB_NAME, { assetId: asset, forceOverwrite: true }, dir);
+      db = await SQLite.openDatabaseAsync(DB_NAME, undefined, dir);
       if (!(await isComplete(db))) throw new Error('generic_db_incomplete');
     }
-    // Only now, with a good copy, the copies of earlier versions go (6–7 MB each).
-    for (let v = 1; v < GENERIC_DB_VERSION; v++) await SQLite.deleteDatabaseAsync(`generic-foods-${v}.db`).catch(() => {});
+    // Only now, with a good copy, the copies of earlier versions go (6–7 MB each), and on the phone
+    // also the ones in expo-sqlite's own folder (before 3 October 2026), which went into backups.
+    for (let v = 1; v <= GENERIC_DB_VERSION; v++) {
+      const name = `generic-foods-${v}.db`;
+      if (v < GENERIC_DB_VERSION) await SQLite.deleteDatabaseAsync(name, dir).catch(() => {});
+      if (dir) await SQLite.deleteDatabaseAsync(name).catch(() => {});
+    }
     return db;
   })().catch((error) => {
     opening = null;
