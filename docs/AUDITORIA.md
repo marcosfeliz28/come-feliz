@@ -2402,3 +2402,14 @@ lleguen, la muestra usa dibujos propios.
   Los dos pueden seguir en su web y en su WhatsApp.
 - **Versión 4 de la muestra:** «Retos y planes» tiene tres tarjetas: Reto de 21 días, Plan aumento de
   glúteos y Plan personalizado. Los cuadros de «Todos los planes incluyen» pasan a la ficha de cada plan.
+
+**Paquete para ChatGPT (3 de octubre).** Marcos quiere llevar la muestra a ChatGPT para subir la calidad
+del diseño. El paquete tiene:
+- el pedido: `docs/DISENO_FUTURISTA_PARA_CHATGPT.md`, con los textos exactos de cada pantalla y las
+  reglas de marca, salud, accesibilidad y React Native;
+- las 4 capturas de la versión 6 de la muestra: `docs/diseno-futurista/`, a 780 × 1688.
+
+Las capturas salen de la propia muestra, abierta en Chromium en esta sesión. Al hacerlas se vieron dos
+textos que se partían mal y se corrigieron en la muestra («30 cupos por reto» y las series del
+ejercicio). Lo que devuelva ChatGPT es una propuesta: Claude la revisa contra las reglas antes de que
+Marcos la apruebe.
