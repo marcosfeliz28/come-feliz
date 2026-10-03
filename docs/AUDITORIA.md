@@ -2379,3 +2379,26 @@ lleguen, la muestra usa dibujos propios.
 - **Guía alimenticia.** Falta saber si es lo mismo que el Reto de 21 días o un producto aparte.
 - **Textos de las tiendas.** Siguen hablando de comida dominicana. Cambiarlos es otra decisión, y no se
   publica nada.
+
+**Respuesta del dueño (3 de octubre, después de la versión 3):**
+- **Regla nueva del dueño.** En la app no va nada que dependa de excepciones de las tiendas ni de otros
+  profesionales (por ejemplo, del visto bueno de un médico).
+- **Plan de fertilidad: fuera.** Ya no sale en la muestra.
+- **Guía alimenticia = Reto de 21 días.** Es el mismo producto.
+- **Producto nuevo propuesto: «Plan aumento de glúteos».** Tiene precio propio e incluye dieta y una
+  rutina enfocada en glúteos. Para las tiendas es un programa de ejercicio normal, con estas condiciones:
+  - el cobro va dentro de la app;
+  - no se prometen resultados;
+  - las imágenes son deportivas y no sugerentes (se usa el muñequito animado; nada de fotos centradas en
+    el cuerpo), también en las capturas de la tienda y en los anuncios;
+  - la app sigue siendo para mayores de 18 años.
+
+  Aún no está en el código: `src/lib/plans.ts` solo tiene los retos y los planes de 4, 8, 12 y 16
+  semanas.
+- **Propuesta aplicando la misma regla (falta que Marcos la confirme):**
+  - dejar fuera de la app el reto Post Parto, porque necesita el visto bueno del médico;
+  - dejar fuera el protocolo de suplementos.
+
+  Los dos pueden seguir en su web y en su WhatsApp.
+- **Versión 4 de la muestra:** «Retos y planes» tiene tres tarjetas: Reto de 21 días, Plan aumento de
+  glúteos y Plan personalizado. Los cuadros de «Todos los planes incluyen» pasan a la ficha de cada plan.
