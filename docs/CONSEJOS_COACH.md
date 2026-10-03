@@ -1,11 +1,12 @@
-# Mensajes de reserva del coach (borrador para revisar)
+# Mensajes de reserva del coach (revisados por el dueño)
 
 Estos son los 200 mensajes que la app muestra en Hoy, uno por día, cuando Marcos no envía uno desde
 su panel. Los redactó Claude con el estilo de Come Feliz para revisarlos **entre los dos**: cambia,
 tacha o reescribe lo que quieras y se actualizan en `src/data/coachTips.ts`.
 
 Reglas que siguen: cortos (140 letras como máximo), de tú, sin prometer resultados, sin consejos
-médicos, sin culpa, con comida dominicana. **Antes de publicar la app hay que revisarlos todos.**
+médicos, sin culpa, con comida dominicana. **Revisados por Marcos el 3 de octubre de 2026.** Si cambias
+alguno, mándalo y se actualiza en `src/data/coachTips.ts`.
 
 ## Proteína
 

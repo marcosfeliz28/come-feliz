@@ -2249,3 +2249,14 @@ porciones quedan un poco cortas en calorías. No se cambiaron los datos.
 - `tsc` y `eslint` limpios.
 - App: 42 archivos y 427 pruebas.
 - Servidor: `tsc` limpio, 33 archivos y 676 pruebas.
+
+### Decisión del dueño sobre los consejos del coach (3 de octubre de 2026)
+
+**D10, cerrado.** El dueño dice que revisó los 200 mensajes de reserva del coach. Siguen activados por
+defecto. No mandó cambios al texto, así que `src/data/coachTips.ts` queda igual; solo se cambió la nota
+de «borrador» en el código, en `CONSEJOS_COACH.md` y en `HOJA_DE_RUTA.md`. El punto 5 de «Lo que falta
+antes de publicar» (más arriba) queda hecho en la parte del coach. Sigue pendiente que un profesional
+revise el semáforo, el plato y la revisión semanal.
+
+Siguen abiertas las otras dos decisiones: la copia del propio teléfono (A5 y D13) y el rótulo del plato
+(D11).

@@ -1,7 +1,7 @@
 /**
  * The 200 reserve messages of the coach (the owner's decision, 2 October 2026): when Marcos doesn't
  * send a message, Today shows one of these, one per day for everybody, in order. Drafted by Claude
- * in the coach's voice to be reviewed and edited together with him (docs/CONSEJOS_COACH.md): no
+ * in the coach's voice and reviewed by him (the owner, 3 October 2026; docs/CONSEJOS_COACH.md): no
  * medical claims, no promises of results, nothing that blames. When they run out, they start again
  * until the next 200 arrive.
  */
