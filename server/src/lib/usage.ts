@@ -123,4 +123,6 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
     db.prepare("DELETE FROM push_tokens WHERE updated_at < ?").bind(now - RETENTION.pushTokenDays * day),
     db.prepare("DELETE FROM coach_messages WHERE expires_at < ?").bind(now - RETENTION.coachMessageDays * day),
   ]);
+  // Its own batch too (migration 0012). The cache lives at most an hour: two hours is enough.
+  await db.batch([db.prepare("DELETE FROM entitlement_invalidations WHERE invalidated_at < ?").bind(now - 2 * 3600 * 1000)]);
 }

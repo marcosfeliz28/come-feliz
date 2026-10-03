@@ -16,10 +16,10 @@
  *   → timestamp strictly greater than the last accepted one for this key (atomic) → token.
  */
 import type { Env } from "../env";
-import { perIpHourlyLimit, secret } from "../env";
+import { perIpHourlyLimit, usableTokenSecret } from "../env";
 import { base64UrlToBytes, bytesToBase64Url } from "../lib/base64url";
 import { hourBucket } from "../lib/dates";
-import { clientIp, HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
+import { HttpError, isRecord, json, limiterIp, rateLimited, readJsonBody } from "../lib/http";
 import { accountOfAppUserId, deviceMayUse, derivedAppUserIds, standaloneAppUserId, touchDevice } from "../lib/accounts";
 import {
   acceptTimestamp,
@@ -54,7 +54,7 @@ const invalid = (reason: string, extra: Record<string, unknown> = {}) =>
 
 export async function handleSession(request: Request, env: Env, deps: SessionDeps = {}): Promise<Response> {
   const now = (deps.now ?? Date.now)();
-  const tokenSecret = secret(env.TOKEN_SECRET);
+  const tokenSecret = usableTokenSecret(env.TOKEN_SECRET);
   if (!tokenSecret) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
 
   const body = await readJsonBody(request, MAX_BODY_BYTES);
@@ -76,7 +76,7 @@ export async function handleSession(request: Request, env: Env, deps: SessionDep
   const known = signed && (await lastAcceptedTimestamp(env.DB, ownId)) > 0;
   const [limiterKey, limit] = known
     ? [`session-device:${keyHash}`, perIpHourlyLimit(env.SESSIONS_PER_DEVICE_PER_HOUR, SESSIONS_PER_DEVICE_PER_HOUR)]
-    : [`session:${clientIp(request)}`, perIpHourlyLimit(env.SESSIONS_PER_IP_PER_HOUR, SESSIONS_PER_IP_PER_HOUR)];
+    : [`session:${limiterIp(request)}`, perIpHourlyLimit(env.SESSIONS_PER_IP_PER_HOUR, SESSIONS_PER_IP_PER_HOUR)];
   if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), limit)) === null) {
     throw rateLimited(known ? "session_device" : "session_ip");
   }

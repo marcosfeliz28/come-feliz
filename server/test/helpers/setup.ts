@@ -9,7 +9,7 @@ import { FakeD1 } from "./d1";
 export const NOW = Date.UTC(2026, 9, 1, 15, 0, 0); // 2026-10-01 11:00 in the Dominican Republic
 export const DAY_MS = 24 * 3600 * 1000;
 export const TODAY = drDayString(NOW);
-export const TOKEN_SECRET = "test-token-secret-0123456789";
+export const TOKEN_SECRET = "test-token-secret-0123456789-abcdefghij";
 export const ADMIN_PASSWORD = "admin-pass-for-tests";
 
 export const VALID_BODY = { image: "/9j/4AAQSkZJRgABAQAAAQABAAD/", mediaType: "image/jpeg", locale: "es" };

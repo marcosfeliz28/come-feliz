@@ -5,7 +5,7 @@ import { getCodeWithDevices, listCodesWithDevices, toAdminCode } from "../lib/co
 import { generateCode } from "../lib/codes";
 import { timingSafeEqualStrings } from "../lib/crypto";
 import { addMonthsEndOfDayDR, extendExpiry, hourBucket } from "../lib/dates";
-import { clientIp, errorResponse, HttpError, isRecord, json, readJsonBody } from "../lib/http";
+import { errorResponse, HttpError, isRecord, json, limiterIp, readJsonBody } from "../lib/http";
 import { releaseAttempt, reserveAttempt } from "../lib/usage";
 
 export const MAX_FAILED_LOGINS_PER_HOUR = 20;
@@ -18,26 +18,7 @@ export const MAX_FAILED_LOGINS_ALL_PER_HOUR = 100;
 export const MIN_ADMIN_PASSWORD_LENGTH = 16;
 const MAX_BODY_BYTES = 16 * 1024;
 
-/**
- * Who a login attempt is counted against: an IPv4 address, or the /64 network of an IPv6 address (one
- * connection usually gets a whole /64, so counting single IPv6 addresses would let one person rotate
- * through millions of them). Anything that doesn't parse is counted as it came.
- */
-export function limiterAddress(ip: string): string {
-  if (!ip.includes(":")) return ip;
-  const addr = ip.toLowerCase().split("%")[0]!;
-  const halves = addr.split("::");
-  if (halves.length > 2) return ip;
-  const head = halves[0] ? halves[0].split(":") : [];
-  const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
-  // An embedded IPv4 address at the end takes two groups.
-  const tailGroups = tail.length > 0 && tail[tail.length - 1]!.includes(".") ? tail.length + 1 : tail.length;
-  const zeros = halves.length === 2 ? 8 - head.length - tailGroups : 0;
-  if (zeros < 0) return ip;
-  const groups = [...head, ...Array<string>(zeros).fill("0"), ...tail].slice(0, 4);
-  if (groups.length < 4 || groups.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return ip;
-  return `${groups.map((g) => parseInt(g, 16).toString(16)).join(":")}::/64`;
-}
+export { limiterAddress } from "../lib/http";
 
 /**
  * Throws an HttpError unless the request carries the admin password.
@@ -52,7 +33,7 @@ export async function requireAdmin(request: Request, env: Env, now: number = Dat
     throw new HttpError(503, "weak_password", `ADMIN_PASSWORD es demasiado corta: usa al menos ${MIN_ADMIN_PASSWORD_LENGTH} caracteres.`);
   }
 
-  const limiterKey = `admin:${limiterAddress(clientIp(request))}`;
+  const limiterKey = `admin:${limiterIp(request)}`;
   const allKey = "admin:*";
   const hour = hourBucket(now);
   if ((await reserveAttempt(env.DB, limiterKey, hour, MAX_FAILED_LOGINS_PER_HOUR)) === null) {

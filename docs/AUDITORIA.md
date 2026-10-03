@@ -2160,3 +2160,21 @@ A6 (favoritos de productos descargados al restaurar en otro teléfono) cambia el
 queda para una tanda propia.
 
 **Comprobaciones:** `tsc` y `eslint` limpios; app 41/419 pruebas.
+
+### Tanda 3 hecha: servidor (3 de octubre de 2026)
+
+| ID | Arreglo | Prueba |
+|---|---|---|
+| C1 | Un teléfono que ya está en una cuenta no puede añadirle una identidad nueva (`409 already_linked`, `reason: "device"`). La app nunca lo ofrecía: se pierde solo la posibilidad, que existía solo en el servidor, de «añadir Google desde un iPhone vinculado». Para eso se entra con Google en los dos teléfonos | `account.test.ts` |
+| C2 | Todos los límites por IP (sesiones, búsquedas en RevenueCat, cuentas, canje del coach) cuentan la red IPv6 /64 (`limiterIp`) | `audit-2026-10-03.test.ts` |
+| C3 | `npm run deploy` aplica las migraciones antes de publicar | `audit-2026-10-03.test.ts` |
+| C4 | Salir de una cuenta queda registrado como teléfono quitado: el fundador no recupera el id de compras | `account.test.ts` |
+| C5 | Al salir se borra el token de notificaciones de ese teléfono en la cuenta | `account.test.ts` |
+| C6 | Migración `0012_entitlement_invalidations`: una lectura de RevenueCat que empezó antes de un aviso (por ejemplo, un reembolso) no guarda su respuesta en caché. La limpieza diaria borra las marcas a las dos horas | `audit-2026-10-03.test.ts` |
+| C7 | `server/README.md` explica que `device_revocations` se conserva y por qué; la política pública se cambia en la tanda 5 | — |
+| C8 | `TOKEN_SECRET` de menos de 32 caracteres, o el de ejemplo, cuenta como si faltara (`503`) | `audit-2026-10-03.test.ts` |
+| C9 | Sin cambio. Con una contraseña del panel de 16 caracteres o más, el tope global protege poco; si molesta, se puede comparar la contraseña antes de contar el intento | — |
+
+**Antes de publicar el servidor:** migraciones `0011` y `0012` (`npm run deploy` ya las aplica).
+
+**Comprobaciones:** servidor `tsc` limpio, 33 archivos y 673 pruebas.

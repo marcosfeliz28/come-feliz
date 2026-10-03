@@ -295,6 +295,8 @@ export interface ResolveOptions {
   forceRefresh?: boolean;
   /** Time budget shared with the other RevenueCat calls of the request (default: a fresh 8 s one). */
   budget?: RcBudget;
+  /** The clock read when a RevenueCat request starts (tests); default Date.now. */
+  readStart?: () => number;
 }
 
 /**
@@ -330,6 +332,8 @@ export async function resolveRevenueCat(
   }
 
   await options.onCacheMiss?.();
+  // The moment this read starts: a webhook later than it makes its answer too old to cache.
+  const readStart = options.readStart?.() ?? Date.now();
   const timeoutMs = (options.budget ?? new RcBudget()).nextTimeoutMs();
   const info = await fetchSubscriber(appUserId, secretKey, options.fetchImpl ?? fetch, now, timeoutMs);
   if (info.purchases.skipped > 0) {
@@ -338,10 +342,12 @@ export async function resolveRevenueCat(
   }
   const canonicalId = info.canonicalId ?? appUserId;
   const access = computeAccess(info.tier, info.purchases, credits, now, `entitlement:${canonicalId}`);
+  // Not cached if a webhook invalidated this id (or its canonical id) after the read started.
   await db
     .prepare(
       `INSERT INTO entitlement_cache (app_user_id, tier, canonical_id, pools, coach_until, checked_at, expires_at)
-       VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7
+       WHERE NOT EXISTS (SELECT 1 FROM entitlement_invalidations WHERE app_user_id IN (?1, ?9) AND invalidated_at >= ?8)
        ON CONFLICT(app_user_id) DO UPDATE SET tier = excluded.tier, canonical_id = excluded.canonical_id,
          pools = excluded.pools, coach_until = excluded.coach_until,
          checked_at = excluded.checked_at, expires_at = excluded.expires_at`,
@@ -354,6 +360,8 @@ export async function resolveRevenueCat(
       access.coachUntil,
       now,
       cacheExpiry(info, access.coachUntil, now),
+      readStart,
+      canonicalId,
     )
     .run();
   return {
@@ -402,7 +410,7 @@ export async function recordWebhookEvent(
   now: number,
 ): Promise<{ duplicate: boolean; invalidated: number }> {
   const ids = JSON.stringify(appUserIds);
-  const [dropped, inserted] = await db.batch([
+  const [dropped, , inserted] = await db.batch([
     db
       .prepare(
         `DELETE FROM entitlement_cache
@@ -410,6 +418,14 @@ export async function recordWebhookEvent(
            AND NOT EXISTS (SELECT 1 FROM revenuecat_events WHERE event_id = ?2)`,
       )
       .bind(ids, eventId),
+    // Remembered so a RevenueCat read already under way can't put the old answer back (see resolveRevenueCat).
+    db
+      .prepare(
+        `INSERT INTO entitlement_invalidations (app_user_id, invalidated_at)
+         SELECT value, ?3 FROM json_each(?1) WHERE NOT EXISTS (SELECT 1 FROM revenuecat_events WHERE event_id = ?2)
+         ON CONFLICT(app_user_id) DO UPDATE SET invalidated_at = excluded.invalidated_at`,
+      )
+      .bind(ids, eventId, now),
     db
       .prepare(
         "INSERT INTO revenuecat_events (event_id, received_at) VALUES (?1, ?2) ON CONFLICT(event_id) DO NOTHING RETURNING event_id",

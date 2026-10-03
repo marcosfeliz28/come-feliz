@@ -247,9 +247,10 @@ Semántica (la clave es la del teléfono que hace la petición, sacada de la ses
 
 - Identidad ya vinculada a la cuenta X → este teléfono se registra en X. Respuesta
   `{ "appUserId": X, "switched": X !== sub }` (idempotente si ya estaba).
-- Identidad nueva y el teléfono ya está en una cuenta Y → la identidad se añade a Y (así un iPhone
-  vinculado con Apple puede añadir Google para un Android). `409` si Y ya tiene otra identidad de ese
-  proveedor.
+- Identidad nueva y el teléfono ya está en una cuenta Y → `409 already_linked` (`reason: "device"`).
+  Un teléfono de la cuenta no puede añadirle una identidad propia: con ella podría quitar los demás
+  teléfonos o borrar la cuenta (auditoría del 3 de octubre de 2026). La app nunca lo ofrece; para usar
+  las compras en un Android, se entra con Google en los dos teléfonos desde el principio.
 - Identidad nueva y teléfono sin cuenta → cuenta nueva con `app_user_id` = id independiente del
   teléfono; `{ "appUserId": <ese id>, "switched": <ese id ≠ sub> }`. Un teléfono que salió de una
   cuenta (aunque la fundara) **no** vuelve a ella añadiendo otra identidad: solo entrando con una
@@ -267,6 +268,12 @@ cuenta dejan de valer al momento; la app guarda ese id y lo usa (`Purchases.logI
 teléfono fundó la cuenta, ese id ya no es su id propio (que sigue siendo el de la cuenta) sino el
 siguiente id independiente: las compras de la cuenta, también las que hizo ese teléfono antes de
 vincular, se quedan en la cuenta.
+
+Salir de la cuenta queda registrado como «teléfono quitado» (`device_revocations`): el teléfono no vuelve
+a usar el id de compras de la cuenta, aunque la fundara, hasta que entre otra vez con la identidad de la
+cuenta. Si ese teléfono había registrado el token de notificaciones del coach en ese id, se borra
+(auditoría del 3 de octubre de 2026).
+
 
 ### `POST /v1/account/delete`
 
@@ -322,7 +329,7 @@ en la cuenta.
 | 403 | `account_mismatch` | (delete, revoke) La identidad es de otra cuenta que la de la sesión |
 | 404 | `account_not_found` | (delete, revoke) Esa identidad no está vinculada; (devices) la sesión no es de una cuenta |
 | 404 | `device_not_found` | (revoke) Ese teléfono no está en la cuenta |
-| 409 | `already_linked` + `reason` | (link) `device`: el teléfono está en otra cuenta; `provider`: la cuenta ya tiene otra identidad de ese proveedor; `conflict`: carrera que no se resolvió |
+| 409 | `already_linked` + `reason` | (link) `device`: el teléfono ya está en una cuenta (otra, o la suya con otra identidad); `conflict`: carrera que no se resolvió |
 | 409 | `too_many_accounts` | (link, unlink, delete, revoke) El teléfono ya fundó y dejó 5 cuentas: no le queda id independiente libre |
 | 413 | `payload_too_large` | Cuerpo de más de 16 KiB |
 | 429 | `too_many_requests` | Más de `ACCOUNT_REQUESTS_PER_IP_PER_HOUR` peticiones (60 por defecto) por IP y hora, o más de 10 nonces por usuario y hora |

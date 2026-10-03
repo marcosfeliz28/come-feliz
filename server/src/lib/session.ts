@@ -8,7 +8,7 @@
  * account on every request, so unlinking or deleting takes effect at once.
  */
 import type { Env } from "../env";
-import { secret } from "../env";
+import { usableTokenSecret } from "../env";
 import { deviceMayUse } from "./accounts";
 import { bytesToBase64Url } from "./base64url";
 import { HttpError } from "./http";
@@ -109,7 +109,7 @@ export interface SessionIdentity {
  * → 401 session_required / session_invalid / session_expired; 503 not_configured without TOKEN_SECRET.
  */
 export async function requireSessionIdentity(request: Request, env: Env, now: number): Promise<SessionIdentity> {
-  const tokenSecret = secret(env.TOKEN_SECRET);
+  const tokenSecret = usableTokenSecret(env.TOKEN_SECRET);
   if (!tokenSecret) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
   const token = bearerToken(request);
   if (!token) throw new HttpError(401, "session_required", "Falta la sesión de la app. Inténtalo de nuevo.");

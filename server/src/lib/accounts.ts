@@ -148,15 +148,15 @@ export interface LinkInput {
   now: number;
 }
 
-export type LinkOutcome = "created" | "joined" | "attached" | "existing";
+export type LinkOutcome = "created" | "joined" | "existing";
 
 const isConstraintError = (err: unknown) => err instanceof Error && /constraint/i.test(err.message);
 
 /**
  * Links a verified identity to this device:
  *   - identity already in account X → this device joins X (409 if it is registered in another account);
- *   - new identity, device in account Y → the identity is added to Y (409 if Y already has another
- *     identity of that provider);
+ *   - new identity, device in account Y → 409: a phone of the account can't add an identity of its own
+ *     (with it, it could remove the other phones or delete the account; audit, 3 October 2026);
  *   - new identity, device in no account → new account whose purchases id is the device's standalone
  *     id. A device removed from an account (even one it founded) gets back in only with an identity
  *     of that account, never by adding another identity.
@@ -193,26 +193,9 @@ async function linkOnce(db: D1Database, { provider, subject, keyHash, now }: Lin
     return { account: byIdentity, outcome: "joined" as const };
   }
 
-  const target = byDevice;
-  if (target) {
-    const taken = await db
-      .prepare("SELECT 1 AS ok FROM account_identities WHERE account_id = ? AND provider = ?")
-      .bind(target.id, provider)
-      .first();
-    if (taken) throw new AccountConflict("provider");
-    await db.batch([
-      db
-        .prepare("INSERT INTO account_identities (provider, subject, account_id, created_at) VALUES (?, ?, ?, ?)")
-        .bind(provider, subject, target.id, now),
-      db
-        .prepare(
-          `INSERT INTO account_devices (account_id, key_hash, created_at, last_seen) VALUES (?1, ?2, ?3, ?3)
-           ON CONFLICT(account_id, key_hash) DO UPDATE SET last_seen = ?3`,
-        )
-        .bind(target.id, keyHash, now),
-    ]);
-    return { account: target, outcome: "attached" as const };
-  }
+  // A phone already in an account never adds a new identity to it: whoever holds a member phone could
+  // otherwise take the account over. Signing in with the account's own identity is the only way in.
+  if (byDevice) throw new AccountConflict("device");
 
   const account: AccountRow = { id: bytesToBase64Url(randomBytes(16)), app_user_id: await standaloneAppUserId(db, keyHash) };
   await db.batch([
@@ -277,9 +260,21 @@ export async function accountOfAppUserId(db: D1Database, appUserId: string): Pro
 }
 
 /** Removes this device from its account (if any). The account and its identities stay. */
-export async function unlinkDevice(db: D1Database, keyHash: string): Promise<boolean> {
-  const row = await db.prepare("DELETE FROM account_devices WHERE key_hash = ? RETURNING key_hash").bind(keyHash).first();
-  return row !== null;
+/**
+ * This device leaves its account. Recorded like a removal (audit, 3 October 2026): the purchases id of
+ * the account is not this phone's any more, even if it founded it, until it signs in again with the
+ * account's identity. Returns the account's purchases id, or null if the phone was in none.
+ */
+export async function unlinkDevice(db: D1Database, keyHash: string, now: number): Promise<string | null> {
+  const account = await accountByDevice(db, keyHash);
+  if (!account) return null;
+  await db.batch([
+    db.prepare("DELETE FROM account_devices WHERE account_id = ? AND key_hash = ?").bind(account.id, keyHash),
+    db
+      .prepare("INSERT OR IGNORE INTO device_revocations (app_user_id, key_hash, revoked_at) VALUES (?, ?, ?)")
+      .bind(account.app_user_id, keyHash, now),
+  ]);
+  return account.app_user_id;
 }
 
 /** Deletes an account with its identities and devices (one transaction). */

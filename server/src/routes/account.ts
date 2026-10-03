@@ -32,7 +32,7 @@ import {
 } from "../lib/accounts";
 import { appleRevokeConfig, revokeAppleAuthorization } from "../lib/appleRevoke";
 import { hourBucket } from "../lib/dates";
-import { clientIp, HttpError, isRecord, json, rateLimited, readJsonBody } from "../lib/http";
+import { HttpError, isRecord, json, limiterIp, rateLimited, readJsonBody } from "../lib/http";
 import {
   checkNonce,
   ID_TOKEN_SKEW_MS,
@@ -71,7 +71,7 @@ export interface AccountDeps {
 async function start(request: Request, env: Env, now: number): Promise<SessionIdentity> {
   const session = await requireSessionIdentity(request, env, now);
   const ipLimit = perIpHourlyLimit(env.ACCOUNT_REQUESTS_PER_IP_PER_HOUR, ACCOUNT_REQUESTS_PER_IP_PER_HOUR);
-  if ((await reserveAttempt(env.DB, `account:${clientIp(request)}`, hourBucket(now), ipLimit)) === null) {
+  if ((await reserveAttempt(env.DB, `account:${limiterIp(request)}`, hourBucket(now), ipLimit)) === null) {
     throw rateLimited("account_ip");
   }
   return session;
@@ -199,7 +199,10 @@ export async function handleAccountUnlink(request: Request, env: Env, deps: Acco
   const session = await start(request, env, now);
   const keyHash = deviceOf(session);
   await readJsonBody(request, MAX_BODY_BYTES, "payload_too_large", true);
-  const unlinked = await unlinkDevice(env.DB, keyHash);
+  const left = await unlinkDevice(env.DB, keyHash, now);
+  const unlinked = left !== null;
+  // Its coach-notifications token on the account's id goes too, if this phone registered it.
+  if (left) await dropOrphanPushToken(env.DB, left);
   console.log("account_unlink", { unlinked });
   // Its own id, or (if it founded the account, whose id that is) its detached id.
   return json({ appUserId: await standaloneAppUserId(env.DB, keyHash), unlinked });

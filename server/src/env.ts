@@ -225,3 +225,22 @@ export function listVar(value: string | undefined): string[] {
 export function secret(value: string | undefined): string | null {
   return value && value.trim() !== "" ? value : null;
 }
+
+/** Shortest TOKEN_SECRET accepted (`openssl rand -hex 32` gives 64 characters). */
+export const MIN_TOKEN_SECRET_LENGTH = 32;
+const PLACEHOLDER_TOKEN_SECRET = "cambia-esto-por-una-cadena-larga-y-aleatoria";
+
+/**
+ * TOKEN_SECRET only if it is long enough and not the example's placeholder: a weak one could be guessed
+ * and used to forge sessions (audit, 3 October 2026). Otherwise the server works as if it were missing
+ * (503 not_configured), like the admin password.
+ */
+export function usableTokenSecret(value: string | undefined): string | null {
+  const v = secret(value);
+  if (!v) return null;
+  if (v.trim().length < MIN_TOKEN_SECRET_LENGTH || v.trim() === PLACEHOLDER_TOKEN_SECRET) {
+    console.warn({ event: "token_secret_weak" });
+    return null;
+  }
+  return v;
+}

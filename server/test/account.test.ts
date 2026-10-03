@@ -247,7 +247,7 @@ describe("POST /v1/account/link", () => {
     );
   });
 
-  it("a device already in another account → 409 already_linked (device); a second identity of a provider → 409 (provider)", async () => {
+  it("a device already in an account → 409 already_linked (device): another account's identity, or a new one", async () => {
     const w = world();
     const a = await newDevice();
     const b = await newDevice();
@@ -258,23 +258,31 @@ describe("POST /v1/account/link", () => {
       status: 409,
       json: { error: "already_linked", reason: "device" },
     });
-    // A's account already has an Apple identity.
+    // A new identity from a phone already in an account (audit, 3 October 2026).
     expect(await link(w, await bearer(w, a), "apple", "third-apple-user")).toMatchObject({
       status: 409,
-      json: { error: "already_linked", reason: "provider" },
+      json: { error: "already_linked", reason: "device" },
     });
     expect(w.d1.query("SELECT COUNT(*) AS n FROM account_identities")).toEqual([{ n: 2 }]);
   });
 
-  it("a linked iPhone can add Google, so an Android phone with that Google account joins the same purchases", async () => {
+  it("a member phone can't add an identity of its own to the account (audit, 3 October 2026: it could take the account over)", async () => {
     const w = world();
-    const iphone = await newDevice();
-    const android = await newDevice();
-    const x = iphone.appUserId;
-    await link(w, await bearer(w, iphone), "apple", APPLE_SUB);
-    expect(await link(w, await bearer(w, iphone, x), "google", GOOGLE_SUB)).toEqual({ status: 200, json: { appUserId: x, switched: false } });
-    expect(await link(w, await bearer(w, android), "google", GOOGLE_SUB)).toEqual({ status: 200, json: { appUserId: x, switched: true } });
-    expect((await openSession(w, android, x)).status).toBe(200);
+    const owner = await newDevice();
+    const member = await newDevice();
+    const x = owner.appUserId;
+    await link(w, await bearer(w, owner), "apple", APPLE_SUB);
+    await link(w, await bearer(w, member), "apple", APPLE_SUB);
+    // The member signs in with its own Google account: refused, nothing is added.
+    expect(await link(w, await bearer(w, member, x), "google", GOOGLE_SUB)).toMatchObject({
+      status: 409,
+      json: { error: "already_linked", reason: "device" },
+    });
+    expect(w.d1.query("SELECT provider FROM account_identities")).toEqual([{ provider: "apple" }]);
+    // So that Google account can't be used against the owner: on another phone it is its own new account.
+    const other = await newDevice();
+    expect((await link(w, await bearer(w, other), "google", GOOGLE_SUB)).json).toEqual({ appUserId: other.appUserId, switched: false });
+    expect((await openSession(w, other, x)).status).toBe(401);
   });
 
   it("concurrent first links of one new identity from two phones end in a single account", async () => {
@@ -306,8 +314,9 @@ describe("POST /v1/account/link", () => {
     // Same nonce again.
     expect(await call(w, handleAccountLink, "/v1/account/link", auth, body)).toMatchObject({ status: 401, json: { error: "nonce_invalid" } });
 
-    // Google (no nonce in the token): a token is accepted once, even with a new nonce.
-    const gAuth = await bearer(w, a, a.appUserId);
+    // Google (no nonce in the token): a token is accepted once, even with a new nonce (on a phone in no account).
+    const g = await newDevice();
+    const gAuth = await bearer(w, g);
     const n1 = await nonceFor(w, gAuth);
     const gToken = await idToken(w, "google", GOOGLE_SUB, n1);
     expect((await call(w, handleAccountLink, "/v1/account/link", gAuth, { provider: "google", idToken: gToken, nonce: n1 })).status).toBe(200);
@@ -498,6 +507,30 @@ describe("POST /v1/account/unlink", () => {
     // Unlinking again is harmless; linking again brings B back to X.
     expect((await call(w, handleAccountUnlink, "/v1/account/unlink", await bearer(w, b))).json).toEqual({ appUserId: b.appUserId, unlinked: false });
     expect((await link(w, await bearer(w, b), "apple", APPLE_SUB)).json).toEqual({ appUserId: x, switched: true });
+  });
+
+  it("leaving is recorded like a removal, and the phone's coach-notifications token on X goes (audit, 3 October 2026)", async () => {
+    const w = world();
+    const a = await newDevice();
+    const b = await newDevice();
+    const x = a.appUserId;
+    await link(w, await bearer(w, a), "apple", APPLE_SUB);
+    await link(w, await bearer(w, b), "apple", APPLE_SUB);
+    await w.env.DB.prepare(
+      `INSERT INTO push_tokens (app_user_id, token, locale, is_coach, coach_until, created_at, updated_at, key_hash)
+       VALUES (?, 'ExponentPushToken[bbbbbbbbbbbbbbbbbbbbbb]', 'es', 0, NULL, ?, ?, ?)`,
+    )
+      .bind(x, NOW, NOW, b.appUserId.slice(3))
+      .run();
+    expect((await call(w, handleAccountUnlink, "/v1/account/unlink", await bearer(w, b, x))).status).toBe(200);
+    expect(w.d1.query("SELECT app_user_id, key_hash FROM device_revocations")).toEqual([{ app_user_id: x, key_hash: b.appUserId.slice(3) }]);
+    expect(w.d1.query("SELECT COUNT(*) AS n FROM push_tokens")).toEqual([{ n: 0 }]);
+    // The founding phone leaves, then the account is deleted from B: A doesn't get X's purchases id back.
+    const out = await call(w, handleAccountUnlink, "/v1/account/unlink", await bearer(w, a));
+    expect(out.status).toBe(200);
+    await link(w, await bearer(w, b), "apple", APPLE_SUB);
+    expect((await del(w, await bearer(w, b, x), "apple", APPLE_SUB)).status).toBe(200);
+    expect(await openSession(w, a, x)).toMatchObject({ status: 401, json: { reason: "device_revoked" } });
   });
 
   it("the phone that founded the account loses it when it unlinks, and gets back only with the account's identity", async () => {

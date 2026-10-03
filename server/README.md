@@ -98,7 +98,7 @@ Tienes que hacerlo con estas tres claves:
 |---|---|
 | `ANTHROPIC_API_KEY` | [Anthropic Console](https://console.anthropic.com) → **API keys** → **Create Key**. Copia la clave (empieza con `sk-ant-`). En **Billing** añade crédito: sin crédito la foto con IA no funciona. |
 | `REVENUECAT_SECRET_KEY` | RevenueCat → tu proyecto → **Project settings** → **API keys** → clave **secreta** (empieza con `sk_`). Si tienes que crear una nueva y te pregunta la versión de la API, elige **V1**. ¡No uses la clave pública de la app! |
-| `TOKEN_SECRET` | Invéntala tú: una cadena larga y aleatoria, por ejemplo la que da `openssl rand -hex 32`. Firma las sesiones de la app; **sin ella no funcionan la foto con IA ni los créditos**. Si la cambias, las sesiones abiertas dejan de valer y la app pide otras sola (no se pierde nada). |
+| `TOKEN_SECRET` | Invéntala tú: una cadena larga y aleatoria, por ejemplo la que da `openssl rand -hex 32`. **Mínimo 32 caracteres**: una más corta, o la de ejemplo de `.dev.vars.example`, cuenta como si faltara (`503`). Firma las sesiones de la app; **sin ella no funcionan la foto con IA ni los créditos**. Si la cambias, las sesiones abiertas dejan de valer y la app pide otras sola (no se pierde nada). |
 
 ```bash
 npx wrangler secret put ANTHROPIC_API_KEY
@@ -131,8 +131,12 @@ Si falta alguna clave, el servidor no se cae: responde `503 not_configured` en l
 ### 7. Publica el servidor
 
 ```bash
-npx wrangler deploy
+npm run deploy
 ```
+
+`npm run deploy` aplica primero las migraciones pendientes (`wrangler d1 migrations apply come-feliz
+--remote`) y después publica (`wrangler deploy`): este código necesita sus tablas (auditoría del 3 de
+octubre de 2026). `npx wrangler deploy` a secas publica sin migrar.
 
 Al terminar verás una dirección como:
 
@@ -521,7 +525,11 @@ lista a medio cargar.
   `npx wrangler d1 migrations apply come-feliz --remote` y `npx wrangler deploy`.
   Wrangler aplica las pendientes en orden (`0002_hardening` → `0003_credits` → `0004_credit_pools` →
   `0005_sessions` → `0006_attempts` → `0007_accounts` → … → `0010_coach_messages` →
-  `0011_device_revocations`).
+  `0011_device_revocations` → `0012_entitlement_invalidations`). `npm run deploy` hace los dos pasos.
+- **`0012_entitlement_invalidations.sql` va antes del `deploy` de esta versión** (auditoría del 3 de
+  octubre de 2026): guarda cuándo un aviso de RevenueCat invalidó cada id, para que una lectura ya en
+  marcha no vuelva a guardar en caché una respuesta vieja (por ejemplo, tras un reembolso). Solo añade una
+  tabla; sus filas se borran a las dos horas.
 - **`0011_device_revocations.sql` va antes del `deploy` de esta versión** (revisión de seguridad del 3 de
   octubre de 2026): el código nuevo consulta la tabla `device_revocations` en cada sesión y escribe la
   columna `push_tokens.key_hash`; si se publica sin la migración, las sesiones fallan. Solo añade una tabla
@@ -555,6 +563,10 @@ lista a medio cargar.
   Si vinculó sus compras con Apple o Google, lo normal es que lo haga él mismo en la app (Ajustes →
   «Eliminar cuenta vinculada»). A mano, con el `ID` de la cuenta:
   `npx wrangler d1 execute come-feliz --remote --command "DELETE FROM account_identities WHERE account_id IN (SELECT id FROM accounts WHERE app_user_id = 'ID'); DELETE FROM account_devices WHERE account_id IN (SELECT id FROM accounts WHERE app_user_id = 'ID'); DELETE FROM accounts WHERE app_user_id = 'ID'"`.
+  Las filas de `device_revocations` (id de compras de la cuenta, huella de la clave del teléfono quitado y
+  fecha; nunca nombres ni correos) **se conservan**: sin ellas, un teléfono quitado de una cuenta podría
+  volver a usar sus compras. La política de privacidad lo dice. `entitlement_invalidations` solo guarda
+  ids por dos horas y se borra sola.
 
 ---
 

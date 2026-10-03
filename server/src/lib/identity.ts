@@ -8,10 +8,10 @@
  *     otherwise it is ignored. If it is valid it wins and no session is needed.
  */
 import type { Env } from "../env";
-import { coachCodesEnabled, creditConfig, perIpHourlyLimit, revenueCatTimeoutMs, secret } from "../env";
+import { coachCodesEnabled, creditConfig, perIpHourlyLimit, revenueCatTimeoutMs, secret, usableTokenSecret } from "../env";
 import { getCodeById, isDeviceBound } from "./codeStore";
 import { hourBucket } from "./dates";
-import { clientIp, HttpError, rateLimited } from "./http";
+import { HttpError, limiterIp, rateLimited } from "./http";
 import { type Budget, poolBalance, spendablePools } from "./credits";
 import { allowsPhotos, isValidAppUserId, RcBudget, type RcLookup, RevenueCatError, resolveRevenueCat } from "./revenuecat";
 import { requireSession } from "./session";
@@ -46,7 +46,7 @@ export async function checkCoachToken(
   token: string,
   now: number = Date.now(),
 ): Promise<Identity | null> {
-  const tokenSecret = secret(env.TOKEN_SECRET);
+  const tokenSecret = usableTokenSecret(env.TOKEN_SECRET);
   if (!tokenSecret) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
   const check = await verifyToken(token, tokenSecret, now);
   if (!check.ok) return null;
@@ -78,7 +78,7 @@ export async function lookupRevenueCat(
   const rcKey = secret(env.REVENUECAT_SECRET_KEY);
   if (!rcKey) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
 
-  const limiterKey = `rc-lookup:${clientIp(request)}`;
+  const limiterKey = `rc-lookup:${limiterIp(request)}`;
   const onCacheMiss = async () => {
     if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), perIpHourlyLimit(env.RC_LOOKUPS_PER_IP_PER_HOUR, RC_LOOKUPS_PER_HOUR))) === null) {
       throw rateLimited("rc_lookup_ip");

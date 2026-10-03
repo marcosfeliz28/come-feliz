@@ -151,3 +151,29 @@ export function rateLimited(limiter: string): HttpError {
 export function clientIp(request: Request): string {
   return request.headers.get("CF-Connecting-IP")?.trim() || "unknown";
 }
+
+/**
+ * Who a request is counted against by the per-IP limits: an IPv4 address, or the /64 network of an IPv6 address (one
+ * connection usually gets a whole /64, so counting single IPv6 addresses would let one person rotate
+ * through millions of them). Anything that doesn't parse is counted as it came.
+ */
+export function limiterAddress(ip: string): string {
+  if (!ip.includes(":")) return ip;
+  const addr = ip.toLowerCase().split("%")[0]!;
+  const halves = addr.split("::");
+  if (halves.length > 2) return ip;
+  const head = halves[0] ? halves[0].split(":") : [];
+  const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+  // An embedded IPv4 address at the end takes two groups.
+  const tailGroups = tail.length > 0 && tail[tail.length - 1]!.includes(".") ? tail.length + 1 : tail.length;
+  const zeros = halves.length === 2 ? 8 - head.length - tailGroups : 0;
+  if (zeros < 0) return ip;
+  const groups = [...head, ...Array<string>(zeros).fill("0"), ...tail].slice(0, 4);
+  if (groups.length < 4 || groups.some((g) => !/^[0-9a-f]{1,4}$/.test(g))) return ip;
+  return `${groups.map((g) => parseInt(g, 16).toString(16)).join(":")}::/64`;
+}
+
+/** The key of every per-IP limit: the client's IPv4 address or IPv6 /64 (audit, 3 October 2026). */
+export function limiterIp(request: Request): string {
+  return limiterAddress(clientIp(request));
+}

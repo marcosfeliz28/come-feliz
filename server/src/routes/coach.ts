@@ -4,7 +4,7 @@ import { secret } from "../env";
 import { bindDevice, getCodeById, getCodeByNormalized, isDeviceBound } from "../lib/codeStore";
 import { isWellFormedCode, normalizeCode } from "../lib/codes";
 import { hourBucket } from "../lib/dates";
-import { clientIp, errorResponse, isRecord, json, readJsonBody } from "../lib/http";
+import { errorResponse, isRecord, json, limiterIp, readJsonBody } from "../lib/http";
 import { signToken, verifyToken } from "../lib/token";
 import { reserveAttempt } from "../lib/usage";
 
@@ -31,7 +31,7 @@ export async function handleRedeemCode(request: Request, env: Env): Promise<Resp
 
   const now = Date.now();
   // Reserve the attempt atomically before looking at the code (brute-force protection).
-  if ((await reserveAttempt(env.DB, clientIp(request), hourBucket(now), MAX_REDEEM_ATTEMPTS_PER_HOUR)) === null) {
+  if ((await reserveAttempt(env.DB, limiterIp(request), hourBucket(now), MAX_REDEEM_ATTEMPTS_PER_HOUR)) === null) {
     return errorResponse(429, "too_many_attempts", "Demasiados intentos. Espera una hora e inténtalo de nuevo.");
   }
 
