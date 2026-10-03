@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { Body, Button, Card, EmptyState, Screen, Small } from '../components/ui';
 import { copyMeal, type DayMeal, listDayMeals } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { daysBetween, todayKey } from '../lib/dates';
+import { dateParam, daysBetween, todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { useApp } from '../store/app';
@@ -23,7 +23,7 @@ export default function CopyMealScreen() {
   const locale = currentLocale();
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const meal = isMealType(params.meal) ? params.meal : 'breakfast';
-  const date = params.date ?? todayKey();
+  const date = dateParam(params.date);
   const setUndo = useApp((s) => s.setUndo);
   const touchData = useApp((s) => s.touchData);
   const [days, setDays] = useState<DayMeal[] | null>(null);

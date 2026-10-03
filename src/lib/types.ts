@@ -73,6 +73,8 @@ export type FoodItem = {
   reference?: string;
   /** Food group and nutrients for the traffic light and the Plato Come Feliz (src/lib/foodQuality.ts). */
   quality?: FoodQuality;
+  /** Rebuilt from a past diary entry (entryToItem): only a fallback, never cached over the real food. */
+  fromEntry?: boolean;
 };
 
 export type MacroKey = 'protein' | 'carbs' | 'fat';

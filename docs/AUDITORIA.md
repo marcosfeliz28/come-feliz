@@ -2139,3 +2139,24 @@ volvieron a comprobar en esta sesión.
    de teléfono)? ¿Y las fotos de progreso?
 2. **D10.** ¿Consejos del coach apagados por defecto hasta revisarlos?
 3. **D11.** ¿Rótulo «experimental» en el plato, o quitar el veredicto hasta la revisión?
+
+### Tanda 2 hecha: datos de la app y pantallas (3 de octubre de 2026)
+
+| ID | Arreglo | Prueba |
+|---|---|---|
+| A1 | `entryToItem` lleva fibra, azúcares y sodio por 100 g. Editar sin tocar la porción ni la cantidad conserva la entrada exacta | `auditDataFixes.test.ts` |
+| A2 | Lo reconstruido de una entrada va marcado `fromEntry`: nunca tapa ni sobrescribe el producto guardado | `auditDataFixes.test.ts` |
+| A3 | El formulario de alimento propio tiene límites (`CUSTOM_FOOD_LIMITS`) y largos máximos. Los micronutrientes de una entrada admiten lo mismo que gramos y kcal. Las metas fuera de rango no se guardan. El respaldo se comprueba antes de compartirlo. Si los datos actuales no se pueden copiar, se avisa **antes** de restaurar que no habrá deshacer | `auditDataFixes`, `sqlite-integrity` |
+| A4 | La copia de la base genérica se comprueba (meta, columnas, filas) y se repite si está incompleta; las copias viejas se borran solo después. «Agregar» carga cada lista por separado. Una prueba fija la huella del archivo a su versión | `genericFoods.test.ts` |
+| A8 | «Deshacer la restauración» también guarda copia de los datos actuales | `sqlite-integrity` |
+| A9 | La clave de una foto sin respuesta se guarda 15 minutos en el teléfono (fuera de los respaldos): reenviarla no cobra dos veces | `auditDataFixes.test.ts` |
+| A10 | Cambiar la fecha de un peso es una sola transacción y nunca pisa otro día | `sqlite-integrity` |
+| B1 | El aviso «Imagen ilustrativa. La porción y los valores nutricionales corresponden a tu registro» va siempre bajo la foto de la ficha | Versión web |
+| B2, B3 | `dateParam` valida la fecha de los enlaces en 11 pantallas (una no válida se cambia por hoy) | `auditDataFixes`; versión web con `date=foo` |
+| B10 | La ficha atrapa el error de carga y dice «no encontrado» en vez de cargar sin fin | — |
+| B11 | Editar una receta que ya no existe muestra «no encontrado» y no toca otras | — |
+
+A6 (favoritos de productos descargados al restaurar en otro teléfono) cambia el formato del respaldo y
+queda para una tanda propia.
+
+**Comprobaciones:** `tsc` y `eslint` limpios; app 41/419 pruebas.

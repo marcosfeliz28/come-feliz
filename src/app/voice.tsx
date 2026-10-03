@@ -10,7 +10,7 @@ import { Badge, Body, Button, Card, Field, Screen, Segmented, Small, Title } fro
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { addEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { dateParam } from '../lib/dates';
 import { customFoodToItem, recipeToItem, rememberFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
@@ -145,7 +145,7 @@ export default function VoiceScreen() {
 
   const save = async () => {
     if (selected.length === 0 || invalid) return;
-    const date = params.date ?? todayKey();
+    const date = dateParam(params.date);
     setSaving(true);
     try {
       await addEntries(

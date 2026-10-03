@@ -57,14 +57,39 @@ export function genericDb(): Promise<Queryable> {
     const asset = require('../../assets/data/generic-foods.db') as number;
     /* eslint-enable @typescript-eslint/no-require-imports */
     await SQLite.importDatabaseFromAssetAsync(DB_NAME, { assetId: asset });
-    // The copies of earlier versions are not needed any more (6–7 MB each).
+    let db = await SQLite.openDatabaseAsync(DB_NAME);
+    // The copy is not atomic on Android: a full disk or a killed app can leave half a file that would be
+    // kept forever. If it doesn't read like this version's list, it is copied again over itself.
+    if (!(await isComplete(db))) {
+      await db.closeAsync().catch(() => {});
+      await SQLite.importDatabaseFromAssetAsync(DB_NAME, { assetId: asset, forceOverwrite: true });
+      db = await SQLite.openDatabaseAsync(DB_NAME);
+      if (!(await isComplete(db))) throw new Error('generic_db_incomplete');
+    }
+    // Only now, with a good copy, the copies of earlier versions go (6–7 MB each).
     for (let v = 1; v < GENERIC_DB_VERSION; v++) await SQLite.deleteDatabaseAsync(`generic-foods-${v}.db`).catch(() => {});
-    return SQLite.openDatabaseAsync(DB_NAME);
+    return db;
   })().catch((error) => {
     opening = null;
     throw error;
   });
   return opening;
+}
+
+/** Number of foods of the bundled list (its `meta` table says the same). */
+export const GENERIC_FOOD_COUNT = 13552;
+
+/** Whether an opened copy is this version's whole list: its meta count, its last columns and its rows. */
+export async function isComplete(db: Queryable): Promise<boolean> {
+  try {
+    const meta = await db.getAllAsync<{ value: string }>("SELECT value FROM meta WHERE key = 'foods'");
+    // Fails on an older or broken copy without this version's columns.
+    await db.getAllAsync('SELECT prep, added_sugar, data_set FROM foods LIMIT 1');
+    const rows = await db.getAllAsync<{ n: number }>('SELECT COUNT(*) AS n FROM foods');
+    return meta[0]?.value === String(GENERIC_FOOD_COUNT) && rows[0]?.n === GENERIC_FOOD_COUNT;
+  } catch {
+    return false;
+  }
 }
 
 const optional = (v: number | null) => (v === null || v === undefined ? undefined : v);

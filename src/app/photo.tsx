@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { randomUUID } from 'expo-crypto';
+import { CryptoDigestAlgorithm, digestStringAsync, randomUUID } from 'expo-crypto';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
@@ -14,10 +14,10 @@ import { PortionControl } from '../components/PortionControl';
 import { ScanOverlay } from '../components/ScanOverlay';
 import { Badge, Body, Button, Card, Screen, Segmented, Small, Title } from '../components/ui';
 import { AI_PROVIDER } from '../config';
-import { addEntries, kvGet, kvSet } from '../db/repo';
+import { addEntries, kvDelete, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { analyzePhoto, ApiError } from '../lib/api';
-import { todayKey } from '../lib/dates';
+import { dateParam } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { getAppUserId, refreshPurchases } from '../lib/purchases';
@@ -29,14 +29,15 @@ import { aiConsentIsCurrent, newAiConsent } from '../lib/aiConsent';
 import { compressForAnalysis, resizeTarget, SERVER_MAX_BASE64_CHARS } from '../lib/photoCompress';
 import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { parseDecimal } from '../lib/units';
+import { answerUnknown, PHOTO_ATTEMPT_KV, reusableKey } from '../lib/photoAttempt';
 import { useApp, useTier } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
 
 type Row = AiRow;
 
-/** A photo ready to send. The same idempotency key is reused when retrying it. */
-type Pending = { uri: string; base64: string; key: string };
+/** A photo ready to send. The same idempotency key is reused when retrying it (see src/lib/photoAttempt.ts). */
+type Pending = { uri: string; base64: string; key: string; hash: string };
 
 type Phase =
   | { kind: 'idle' }
@@ -141,7 +142,9 @@ export default function PhotoScreen() {
   const send = async (pending: Pending) => {
     setPhase({ kind: 'analyzing', uri: pending.uri, step: 'sending' });
     try {
+      await kvSet(PHOTO_ATTEMPT_KV, { hash: pending.hash, key: pending.key, at: Date.now() });
       const res = await analyzePhoto(pending.base64, locale, pending.key, await getAppUserId());
+      await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
       if (typeof res.creditsRemaining === 'number') {
         const granted = credits?.granted ?? res.creditsRemaining;
         setCredits({ granted, used: Math.max(0, granted - res.creditsRemaining), remaining: res.creditsRemaining });
@@ -159,6 +162,8 @@ export default function PhotoScreen() {
         refreshPurchases().then(() => refreshCredits(true));
       }
       const code = e instanceof ApiError ? e.code : null;
+      // With an answer (even an error) the key is spent; without one, it is kept for 15 minutes.
+      if (!answerUnknown(code)) await kvDelete(PHOTO_ATTEMPT_KV).catch(() => {});
       const retryable =
         code !== null &&
         [
@@ -175,7 +180,7 @@ export default function PhotoScreen() {
       // The server stores the answer to each Idempotency-Key and repeats it. Only without an answer
       // (network) or while it is still running is the same key reused; otherwise a retry is a new
       // analysis with a new key.
-      const retry = code === 'network' || code === 'in_progress' ? pending : { ...pending, key: randomUUID() };
+      const retry = answerUnknown(code) ? pending : { ...pending, key: randomUUID() };
       setPhase({ kind: 'error', uri: pending.uri, message: errorMessage(e), retry: retryable ? retry : undefined });
     }
   };
@@ -237,7 +242,10 @@ export default function PhotoScreen() {
       setPhase({ kind: 'error', uri: asset.uri, message: t('photo.errors.generic') });
       return;
     }
-    await send({ uri: asset.uri, base64, key: randomUUID() });
+    // The same photo sent again within 15 minutes, with no answer yet, keeps its key: never charged twice.
+    const hash = await digestStringAsync(CryptoDigestAlgorithm.SHA256, base64);
+    const key = reusableKey(await kvGet(PHOTO_ATTEMPT_KV), hash, Date.now()) ?? randomUUID();
+    await send({ uri: asset.uri, base64, key, hash });
   };
 
   /** Nutrients scaled to the grams the user typed (invalid input blocks saving; see `invalidRows`). */
@@ -254,7 +262,7 @@ export default function PhotoScreen() {
 
   const addSelected = async () => {
     if (phase.kind !== 'results') return;
-    const date = params.date ?? todayKey();
+    const date = dateParam(params.date);
     const stamp = Date.now();
     const rows = phase.rows.filter((r) => r.selected);
     if (rows.length === 0 || rows.some((r) => typedGrams(r) === null)) return;

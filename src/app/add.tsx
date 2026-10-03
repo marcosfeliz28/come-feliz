@@ -12,7 +12,7 @@ import { Divider, EmptyState, Field, IconButton, InfoNote, PageHeader, Segmented
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getRecentEntries, listCustomFoods, listRecipes } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { dateParam } from '../lib/dates';
 import { customFoodToItem, entryToItem, listFavoriteFoods, recipeToItem, rememberFood } from '../lib/foods';
 import { genericDb, searchGenericFoods, withoutShownNames } from '../lib/genericFoods';
 import { isMealType } from '../lib/meals';
@@ -55,7 +55,7 @@ export default function AddScreen() {
     };
   }, [params.pending]);
   const meal = isMealType(params.meal) ? params.meal : 'snack';
-  const date = params.date ?? todayKey();
+  const date = dateParam(params.date);
   const recipeMode = params.mode === 'recipe';
 
   // A search can arrive already typed (from «¿Qué como ahora?»: "search it in all foods").
@@ -75,12 +75,15 @@ export default function AddScreen() {
   useFocusEffect(
     useCallback(() => {
       (async () => {
-        const [entries, favs, customs, recipes] = await Promise.all([
-          getRecentEntries(),
-          listFavoriteFoods(locale, servingLabel),
-          listCustomFoods(),
-          listRecipes(),
-        ]);
+        // Each list on its own: if one fails (e.g. the bundled food list can't be opened for a favorite),
+        // the others still show.
+        const settled = await Promise.allSettled([getRecentEntries(), listFavoriteFoods(locale, servingLabel), listCustomFoods(), listRecipes()]);
+        const value = <T,>(r: PromiseSettledResult<T>, fallback: T): T => (r.status === 'fulfilled' ? r.value : fallback);
+        settled.forEach((r) => r.status === 'rejected' && console.warn('List unavailable', r.reason));
+        const entries = value(settled[0], []);
+        const favs = value(settled[1], []);
+        const customs = value(settled[2], []);
+        const recipes = value(settled[3], []);
         setRecent(entries.filter((e) => !recipeMode || !e.foodKey.startsWith('recipe:')).map(entryToItem));
         setFavorites(favs.filter((f) => !recipeMode || f.source !== 'recipe'));
         setMine([

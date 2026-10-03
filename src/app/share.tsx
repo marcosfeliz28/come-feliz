@@ -13,7 +13,7 @@ import { Body, Button, Card, Chip, Divider, InfoNote, PageHeader, Screen, Sectio
 import { BRAND } from '../config';
 import { getEntriesForDate, listLoggedDays } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { dateParam, todayKey } from '../lib/dates';
 import { formatDateFull, formatDateLong, formatNumber } from '../lib/format';
 import { sumTotals } from '../lib/nutrition';
 import { DEFAULT_SHARE_OPTIONS, SHARE_PHRASES, shareCardContent, STORY_SIZE, type ShareCardOptions } from '../lib/shareCard';
@@ -41,7 +41,7 @@ export default function ShareScreen() {
   const c = useColors();
   const locale = currentLocale();
   const params = useLocalSearchParams<{ date?: string }>();
-  const date = params.date ?? todayKey();
+  const date = dateParam(params.date);
   const { width: screenWidth } = useWindowDimensions();
   const cardWidth = Math.min(screenWidth - spacing.lg * 2, 320);
   const cardRef = useRef<View>(null);

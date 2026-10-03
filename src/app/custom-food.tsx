@@ -5,6 +5,7 @@ import { Alert, View } from 'react-native';
 
 import { Button, Card, Field, Screen, Small } from '../components/ui';
 import { deleteCustomFood, getCustomFood, saveCustomFood } from '../db/repo';
+import { CUSTOM_FOOD_LIMITS } from '../lib/validate';
 import { parseDecimal } from '../lib/units';
 import { spacing } from '../theme';
 
@@ -63,9 +64,11 @@ export default function CustomFoodScreen() {
   const num = (key: keyof Form) => parseDecimal(form[key] || (key === 'kcal' || key === 'servingGrams' ? '' : '0'));
   const errors: Partial<Record<keyof Form, string>> = {};
   if (!form.name.trim()) errors.name = t('common.required');
+  const L = CUSTOM_FOOD_LIMITS;
+  const maxOf = (key: keyof Form) => (key === 'servingGrams' ? L.servingGrams : key === 'kcal' ? L.kcal : L.macroGrams);
   for (const key of NUMERIC) {
     const v = num(key);
-    if (!Number.isFinite(v) || v < 0 || (key === 'servingGrams' && v <= 0)) errors[key] = t('common.invalidNumber');
+    if (!Number.isFinite(v) || v < 0 || (key === 'servingGrams' && v <= 0) || v > maxOf(key)) errors[key] = t('common.invalidNumber');
   }
   const valid = Object.keys(errors).length === 0;
   const show = (key: keyof Form) => (submitted ? errors[key] : null);
@@ -117,13 +120,14 @@ export default function CustomFoodScreen() {
     <Screen>
       <Stack.Screen options={{ title: editingId ? t('custom.titleEdit') : t('custom.titleNew') }} />
       <Card style={{ gap: spacing.md }}>
-        <Field label={t('custom.name')} value={form.name} onChangeText={set('name')} placeholder={t('custom.namePlaceholder')} error={show('name')} />
-        <Field label={`${t('custom.brand')} (${t('common.optional')})`} value={form.brand} onChangeText={set('brand')} />
+        <Field label={t('custom.name')} value={form.name} onChangeText={set('name')} placeholder={t('custom.namePlaceholder')} error={show('name')} maxLength={L.nameLength} />
+        <Field label={`${t('custom.brand')} (${t('common.optional')})`} value={form.brand} onChangeText={set('brand')} maxLength={L.brandLength} />
         <Field
           label={`${t('custom.barcode')} (${t('common.optional')})`}
           value={form.barcode}
           onChangeText={set('barcode')}
           keyboardType="number-pad"
+          maxLength={L.barcodeLength}
         />
       </Card>
       <Card style={{ gap: spacing.md }}>
@@ -135,6 +139,7 @@ export default function CustomFoodScreen() {
             onChangeText={set('servingLabel')}
             placeholder={t('custom.servingPlaceholder')}
             containerStyle={{ flex: 1.3 }}
+            maxLength={L.servingLabelLength}
           />
           <Field
             label={t('custom.servingGrams')}

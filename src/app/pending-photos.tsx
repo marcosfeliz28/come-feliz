@@ -8,7 +8,7 @@ import { Text } from '../components/typography';
 
 import { Button, Chip, EmptyState, ErrorNote, IconButton, InfoNote, PageHeader, Screen, SectionTitle, Small, StatusPill } from '../components/ui';
 import { currentLocale } from '../i18n';
-import { daysBetween, todayKey } from '../lib/dates';
+import { dateParam, daysBetween, todayKey } from '../lib/dates';
 import { formatDateLong } from '../lib/format';
 import { isMealType, suggestedMeal } from '../lib/meals';
 import { addPendingPhoto, deletePendingPhoto, listPendingPhotos, type PendingPhoto } from '../lib/pendingPhotos';
@@ -38,7 +38,7 @@ export default function PendingPhotosScreen() {
   /** The camera permission was refused: explain, offer the phone's settings and the gallery (asked again only on a tap). */
   const [cameraDenied, setCameraDenied] = useState<null | { canAskAgain: boolean }>(null);
   const [error, setError] = useState<null | 'load' | 'save'>(null);
-  const date = params.date ?? todayKey();
+  const date = dateParam(params.date);
 
   const reload = useCallback(() => {
     if (WEB) return;

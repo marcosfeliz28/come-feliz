@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 
 import { Button, Card, Field, Screen, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
@@ -9,7 +9,7 @@ import { formatNumber } from '../lib/format';
 import { calculateGoals, macroPercents } from '../lib/nutrition';
 import type { Goals } from '../lib/types';
 import { parseDecimal } from '../lib/units';
-import { GOAL_LIMITS } from '../lib/validate';
+import { GOAL_LIMITS, goalOutOfRange } from '../lib/validate';
 import { useAdvanced, useApp } from '../store/app';
 import { spacing } from '../theme';
 
@@ -65,6 +65,11 @@ export default function GoalsScreen() {
   const recalc = async () => {
     if (!profile) return;
     const g = calculateGoals(profile);
+    // Goals outside what the app can store and restore are never saved (audit, 3 October 2026).
+    if (goalOutOfRange(g)) {
+      Alert.alert(t('settings.goalsOutOfRange'));
+      return;
+    }
     await saveGoals(g);
     setForm(toForm(g));
   };

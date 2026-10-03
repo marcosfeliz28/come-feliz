@@ -27,6 +27,8 @@ export default function RecipeScreen() {
   const servingsText = draft.servingsText;
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
+  /** The recipe being edited no longer exists: nothing is shown, so a stale draft can't overwrite another one. */
+  const [notFound, setNotFound] = useState(false);
 
   // Initialize the draft once; it survives while ingredients are picked on other screens.
   // If the app was closed with unsaved changes to this recipe, offer to continue them.
@@ -37,7 +39,11 @@ export default function RecipeScreen() {
         editingId ? getRecipe(editingId) : Promise.resolve(null),
         loadSavedRecipeDraft(editingId),
       ]);
-      if (!active || (editingId && !recipe)) return;
+      if (!active) return;
+      if (editingId && !recipe) {
+        setNotFound(true);
+        return;
+      }
       const { start, resume } = useRecipeDraft.getState();
       start(recipe ?? undefined);
       if (!saved) return;
@@ -141,6 +147,14 @@ export default function RecipeScreen() {
   };
 
   const f = (n: number, d = 0) => formatNumber(n, locale, d);
+
+  if (notFound) {
+    return (
+      <Screen>
+        <EmptyState icon="alert-circle-outline" text={t('food.notFound')} />
+      </Screen>
+    );
+  }
 
   return (
     <Screen>

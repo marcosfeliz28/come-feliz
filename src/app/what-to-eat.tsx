@@ -11,7 +11,7 @@ import { Button, Chip, EmptyState, Field, InfoNote, Loading, PageHeader, Small, 
 import { LOCAL_FOODS } from '../data/foods-latam';
 import { getEntriesForDate, kvGet, kvSet, listFavoriteKeys, listFoodUseCounts, setFavorite } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { dateParam } from '../lib/dates';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
@@ -57,7 +57,7 @@ export default function WhatToEatScreen() {
   const c = useColors();
   const locale = currentLocale();
   const params = useLocalSearchParams<{ date?: string; meal?: string }>();
-  const date = params.date ?? todayKey();
+  const date = dateParam(params.date);
   const goals = useApp((s) => s.goals);
 
   const [entries, setEntries] = useState<LogEntry[] | null>(null);

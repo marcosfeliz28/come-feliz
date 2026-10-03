@@ -8,7 +8,7 @@ import { Text } from '../components/typography';
 import { Button, Card, Field, Screen, Small } from '../components/ui';
 import { getEntriesForDate, saveMeal } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { dateParam } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import type { LogEntry } from '../lib/types';
@@ -23,7 +23,7 @@ export default function SaveMealScreen() {
   const locale = currentLocale();
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const meal = isMealType(params.meal) ? params.meal : 'breakfast';
-  const date = params.date ?? todayKey();
+  const date = dateParam(params.date);
   const [entries, setEntries] = useState<LogEntry[]>([]);
   const [chosen, setChosen] = useState<Set<number>>(new Set());
   const [name, setName] = useState(() => t('saveMeal.defaultName', { meal: t(`meals.${meal}`) }));

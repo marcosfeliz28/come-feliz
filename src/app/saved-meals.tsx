@@ -8,7 +8,7 @@ import { Text } from '../components/typography';
 import { Body, Button, Card, EmptyState, IconButton, Screen, Small } from '../components/ui';
 import { deleteSavedMeal, listSavedMeals, logSavedMeal, type SavedMeal } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { dateParam } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
 import { useApp } from '../store/app';
@@ -24,7 +24,7 @@ export default function SavedMealsScreen() {
   const locale = currentLocale();
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const meal = isMealType(params.meal) ? params.meal : 'breakfast';
-  const date = params.date ?? todayKey();
+  const date = dateParam(params.date);
   const setUndo = useApp((s) => s.setUndo);
   const touchData = useApp((s) => s.touchData);
   const [meals, setMeals] = useState<SavedMeal[] | null>(null);

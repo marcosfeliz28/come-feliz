@@ -13,7 +13,7 @@ import { PlateCard } from '../components/PlateCard';
 import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale } from '../components/ui';
 import { getEntriesForDate, getRecipe } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { dateParam } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
@@ -53,7 +53,7 @@ export default function MealScreen() {
   const c = useColors();
   const locale = currentLocale();
   const params = useLocalSearchParams<{ date?: string; meal?: string }>();
-  const date = params.date ?? todayKey();
+  const date = dateParam(params.date);
   const meal = isMealType(params.meal) ? params.meal : 'lunch';
   const goals = useApp((s) => s.goals);
   const dataVersion = useApp((s) => s.dataVersion);

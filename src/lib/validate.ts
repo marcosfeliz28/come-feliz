@@ -265,6 +265,21 @@ export function sanitizeRecipeDraft(v: unknown): SavedRecipeDraft | null {
  */
 
 const MAX_NUMBER = 1e7;
+
+/**
+ * Limits of the custom-food form: well inside what backups accept (MAX_NUMBER, 1000-character brand and
+ * barcode), so a food saved by hand can always be restored. A barcode typed in the calories field is
+ * caught here instead of breaking every later backup.
+ */
+export const CUSTOM_FOOD_LIMITS = {
+  servingGrams: 5000,
+  kcal: 20000,
+  macroGrams: 5000,
+  nameLength: 200,
+  servingLabelLength: 60,
+  brandLength: 100,
+  barcodeLength: 32,
+} as const;
 const zInt = z.number().int().min(0).max(Number.MAX_SAFE_INTEGER);
 const zNum = z.number().finite().min(0).max(MAX_NUMBER);
 const zText = z.string().max(100_000);
@@ -283,7 +298,8 @@ const zMicro = (max: number) =>
     .max(max)
     .nullish()
     .transform((v) => v ?? null);
-const MICROS = { fiber: zMicro(1000), sugar: zMicro(1000), sodium: zMicro(100000) };
+// The same bound as grams and kcal: any entry the app can save can be restored (audit, 3 October 2026).
+const MICROS = { fiber: zMicro(MAX_NUMBER), sugar: zMicro(MAX_NUMBER), sodium: zMicro(MAX_NUMBER) };
 
 /** Row schema of each table restored from a backup. Their keys are the columns written to SQLite. */
 export const BACKUP_TABLE_SCHEMAS = {

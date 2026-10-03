@@ -24,7 +24,7 @@ import {
   updateEntry,
 } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { todayKey } from '../lib/dates';
+import { dateParam } from '../lib/dates';
 import { parseReference } from '../lib/dataSources';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor, type FoodPhotoMatch } from '../lib/foodPhotoMatch';
@@ -70,6 +70,8 @@ export default function FoodScreen() {
   /** The user's own household portions of this food ("1 cucharón de mi casa"), and the add form. */
   const [portions, setPortions] = useState<CustomPortion[]>([]);
   const [portionForm, setPortionForm] = useState<{ label: string; grams: string } | null>(null);
+  /** The amount as shown when an entry was opened, to tell whether it was changed. */
+  const loggedQuantityText = useRef<string | null>(null);
 
   useEffect(() => {
     if (food) listCustomPortions(food.key).then(setPortions);
@@ -78,6 +80,7 @@ export default function FoodScreen() {
   useEffect(() => {
     (async () => {
       const servingLabel = t('food.servingLabel');
+      try {
       if (params.entryId) {
         const e = await getEntry(Number(params.entryId));
         if (e) {
@@ -98,7 +101,9 @@ export default function FoodScreen() {
           setCatalogFood(current);
           setFood(item);
           setServingIndex(idx);
-          setQuantityText(String(Math.round(e.quantity * 100) / 100));
+          const shown = String(Math.round(e.quantity * 100) / 100);
+          loggedQuantityText.current = shown;
+          setQuantityText(shown);
           setMeal(e.meal);
           setFav(await isFavorite(item.key));
         }
@@ -108,7 +113,12 @@ export default function FoodScreen() {
         setFood(item);
         if (item) setFav(await isFavorite(item.key));
       }
-      setLoading(false);
+      } catch (error) {
+        // E.g. the bundled food list can't be opened: «not found» instead of loading forever.
+        console.warn('Food could not be loaded', error);
+      } finally {
+        setLoading(false);
+      }
     })();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [params.entryId, params.key]);
@@ -144,8 +154,15 @@ export default function FoodScreen() {
     await setFavorite(catalogFood ?? food, next);
   };
 
-  const buildEntry = (): NewEntry => ({
-    date: entry?.date ?? params.date ?? todayKey(),
+  const buildEntry = (): NewEntry => {
+    // Editing an entry without touching its portion or amount (e.g. moving it to another meal) keeps its
+    // logged values exactly: no rounding of the amount, no recalculation from a rebuilt food.
+    if (entry && servingIndex === 0 && quantityText === loggedQuantityText.current) {
+      const { id: _id, createdAt: _createdAt, ...logged } = entry;
+      return { ...logged, meal };
+    }
+    return {
+    date: entry?.date ?? dateParam(params.date),
     meal,
     foodKey: food.key,
     name: food.name,
@@ -158,7 +175,8 @@ export default function FoodScreen() {
     carbs: totals.carbs,
     fat: totals.fat,
     ...microsForGrams(food.per100g, grams),
-  });
+    };
+  };
 
   const save = async () => {
     if (!validQty || savingRef.current) return;
@@ -172,7 +190,7 @@ export default function FoodScreen() {
       }
       // Network foods are cached so they can be logged again offline. Not when editing an old entry:
       // its snapshot would overwrite the current version of the product.
-      if (!entry && (food.source === 'brand' || food.source === 'off' || food.source === 'ai')) await cacheFood(food);
+      if (!entry && !food.fromEntry && (food.source === 'brand' || food.source === 'off' || food.source === 'ai')) await cacheFood(food);
       if (entry) {
         await updateEntry(entry.id, buildEntry());
         touchData();
@@ -239,9 +257,13 @@ export default function FoodScreen() {
       ) : (
         <View style={{ gap: spacing.xs }}>
           <FoodArt kind={foodArtFor({ name: food.name, group: catalogFood?.quality?.group })} photo={photo} width={heroWidth} height={150} rounded={radius.xl} />
-          {/* A photo of another food of the group says so in words, under the picture. */}
-          {shownPhoto?.group && (
-            <Small>{t('foodPhoto.groupCaption', { group: t(`foodPhoto.group.${shownPhoto.group}`), shows: t(`foodPhoto.shows.${shownPhoto.kind}`) })}</Small>
+          {/* Every photo says under it that it is illustrative (the owner's rule); one of another food of the group also says which. */}
+          {shownPhoto && (
+            <Small>
+              {shownPhoto.group
+                ? t('foodPhoto.groupNote', { group: t(`foodPhoto.group.${shownPhoto.group}`), shows: t(`foodPhoto.shows.${shownPhoto.kind}`) })
+                : t('foodPhoto.note')}
+            </Small>
           )}
         </View>
       )}

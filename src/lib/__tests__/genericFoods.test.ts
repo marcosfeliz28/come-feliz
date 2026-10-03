@@ -4,12 +4,14 @@
  * (node:sqlite), and the script that builds it.
  */
 import { parseReference } from '../dataSources';
-import { getGenericFood, searchGenericFoods, withoutShownNames, type Queryable } from '../genericFoods';
+import { GENERIC_DB_VERSION, GENERIC_FOOD_COUNT, getGenericFood, isComplete, searchGenericFoods, withoutShownNames, type Queryable } from '../genericFoods';
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import { normalizeText, searchLocalFoods } from '../search';
 
 /* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins and a Node script; the app's tsconfig has no Node types */
 const path = require('node:path') as { join(...parts: string[]): string };
+const crypto = require('node:crypto') as { createHash(a: string): { update(b: unknown): { digest(e: string): string } } };
+const fs = require('node:fs') as { readFileSync(p: string): unknown };
 const { DatabaseSync } = require('node:sqlite') as {
   DatabaseSync: new (file: string, opts?: object) => { prepare: (sql: string) => { all: (...p: unknown[]) => unknown[] } };
 };
@@ -120,5 +122,29 @@ describe('generic foods builder (scripts/build-generic-foods.js)', () => {
     expect(foods.map((f) => f.name_es)).toEqual(['Corto 1', 'Nombre USDA US2']);
     expect(foods[0].search).toContain('moro');
     expect(foods.every((f) => f.popular === 1)).toBe(true);
+  });
+});
+
+describe('the bundled file and its version (audit, 3 October 2026)', () => {
+  // Installed apps copy the file once per GENERIC_DB_VERSION: a new file under the same version would never
+  // reach them. Changing the file means bumping the version and writing its new fingerprint here.
+  const FINGERPRINT: Record<number, string> = {
+    3: '6064de937572d72a521a0684533c54368328a292764705ef2f81282a09bfd5b4',
+  };
+
+  it('the file is the one of this version', () => {
+    const hash = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
+    expect(FINGERPRINT[GENERIC_DB_VERSION]).toBe(hash);
+  });
+
+  it('a complete copy passes the check; a broken or older one does not', async () => {
+    expect(await isComplete(db)).toBe(true);
+    // A copy of an earlier version: right count, but without this version's columns.
+    const old = new DatabaseSync(':memory:') as unknown as { exec(sql: string): void; prepare(sql: string): { all(...p: unknown[]): unknown[] } };
+    old.exec(`CREATE TABLE meta (key TEXT, value TEXT); INSERT INTO meta VALUES ('foods', '${GENERIC_FOOD_COUNT}'); CREATE TABLE foods (id TEXT, grp TEXT);`);
+    const oldDb: Queryable = { getAllAsync: async (sql: string, ...p: (string | number)[]) => old.prepare(sql).all(...p) as never };
+    expect(await isComplete(oldDb)).toBe(false);
+    const empty: Queryable = { getAllAsync: async () => [] as never };
+    expect(await isComplete(empty)).toBe(false);
   });
 });

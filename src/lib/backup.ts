@@ -16,6 +16,7 @@ export const DEVICE_ONLY_KV = new Set([
   'coachUntil',
   'purchasedTier',
   'aiConsent',
+  'photoAttempt',
   'lastAutoBackup',
   'linkedAccount',
   'standaloneAppUserId',

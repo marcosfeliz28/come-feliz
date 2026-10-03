@@ -7,17 +7,7 @@ import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
 import { resolveTier } from '../lib/tiers';
 import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
-import {
-  goalsForProfile,
-  sanitizeDateTime,
-  sanitizeGoals,
-  sanitizeLanguage,
-  sanitizeMode,
-  sanitizeProfile,
-  sanitizeReminders,
-  sanitizeTextSize,
-  sanitizeTier,
-} from '../lib/validate';
+import { goalOutOfRange, goalsForProfile, sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeMode, sanitizeProfile, sanitizeReminders, sanitizeTextSize, sanitizeTier } from '../lib/validate';
 import { applyTextSize } from '../theme';
 
 export type ReminderTime = { enabled: boolean; hour: number; minute: number };
@@ -168,6 +158,9 @@ export const useApp = create<AppState>((set, get) => ({
   },
 
   saveGoals: async (goals) => {
+    // Goals outside GOAL_LIMITS would make every later backup impossible to restore.
+    const bad = goalOutOfRange(goals);
+    if (bad) throw new Error(`goal_out_of_range:${bad}`);
     await kvSet('goals', goals);
     set({ goals });
   },

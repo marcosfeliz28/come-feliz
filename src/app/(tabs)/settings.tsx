@@ -16,7 +16,7 @@ import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
 import { adPrivacyOptionsRequired, showAdPrivacyOptions } from '../../lib/ads';
 import { aiConsentIsCurrent } from '../../lib/aiConsent';
-import { createBackup, entriesToCsv, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../../lib/backup';
+import { createBackup, entriesToCsv, inspectBackup, restoreBackupKeepingCopy } from '../../lib/backup';
 import { setCoachPush } from '../../lib/coachMessages';
 import { todayKey } from '../../lib/dates';
 import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
@@ -96,12 +96,21 @@ export default function SettingsScreen() {
   const exportBackup = async () => {
     try {
       const backup = await createBackup();
-      await shareTextFile(
-        `comefeliz-respaldo-${todayKey()}.json`,
-        JSON.stringify(backup),
-        'application/json',
-        t('settings.exportBackup'),
-      );
+      const share = () =>
+        shareTextFile(`comefeliz-respaldo-${todayKey()}.json`, JSON.stringify(backup), 'application/json', t('settings.exportBackup')).catch((e) => {
+          console.warn(e);
+          Alert.alert(t('settings.shareError'));
+        });
+      // The same check a restore makes: a file the app could not load back is never shared silently.
+      const check = inspectBackup(backup);
+      if (!check.ok) {
+        Alert.alert(t('settings.exportBackup'), t('settings.exportInvalid', { detail: check.detail ?? check.reason }), [
+          { text: t('common.cancel'), style: 'cancel' },
+          { text: t('settings.exportAnyway'), onPress: () => void share() },
+        ]);
+        return;
+      }
+      await share();
     } catch (e) {
       console.warn(e);
       Alert.alert(t('settings.shareError'));
@@ -109,7 +118,7 @@ export default function SettingsScreen() {
   };
 
   /** Validates the file completely, shows what it contains and only then replaces the data. */
-  const confirmAndRestore = (data: unknown, source: 'file' | 'undo') => {
+  const confirmAndRestore = async (data: unknown, source: 'file' | 'undo') => {
     const inspection = inspectBackup(data);
     if (!inspection.ok) {
       Alert.alert(inspection.reason === 'too_new' ? t('settings.importTooNew') : t('settings.importError'));
@@ -126,20 +135,23 @@ export default function SettingsScreen() {
     const cacheNote = inspection.ignored.food_cache
       ? `\n${t('settings.importCacheSkipped', { count: inspection.ignored.food_cache })}`
       : '';
-    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}\n\n${t('settings.importConfirm')}`, [
+    // Said before, not after: if the current data can't be copied as a valid backup, there will be no undo.
+    let noUndoNote = '';
+    try {
+      if (!inspectBackup(await createBackup()).ok) noUndoNote = `\n\n${t('settings.importNoUndo')}`;
+    } catch {
+      noUndoNote = `\n\n${t('settings.importNoUndo')}`;
+    }
+    Alert.alert(t('settings.importBackup'), `${summary}${cacheNote}\n\n${t('settings.importConfirm')}${noUndoNote}`, [
       { text: t('common.cancel'), style: 'cancel' },
       {
         text: t('common.confirm'),
         style: 'destructive',
         onPress: async () => {
           try {
-            let undoAvailable = false;
-            if (source === 'file') {
-              // Keeps a copy of the current data first, so this restore can be undone.
-              ({ undoAvailable } = await restoreBackupKeepingCopy(inspection.backup, (json) => saveAutoBackup(json)));
-            } else {
-              await restoreBackup(inspection.backup);
-            }
+            // Keeps a copy of the current data first, so this restore can be undone; an undo too, so the
+            // days logged since the restore are never lost without a copy (audit, 3 October 2026).
+            const { undoAvailable } = await restoreBackupKeepingCopy(inspection.backup, (json) => saveAutoBackup(json));
             // An older copy must never be offered for a newer restore.
             if (undoAvailable) await kvSet('lastAutoBackup', new Date().toISOString());
             else await kvDelete('lastAutoBackup');
@@ -166,14 +178,14 @@ export default function SettingsScreen() {
       Alert.alert(e instanceof Error && e.message === 'file_too_large' ? t('settings.importTooLarge') : t('settings.importError'));
       return;
     }
-    confirmAndRestore(data, 'file');
+    void confirmAndRestore(data, 'file');
   };
 
   const undoRestore = async () => {
     try {
       const text = await readAutoBackup();
       if (!text) return;
-      confirmAndRestore(JSON.parse(text), 'undo');
+      await confirmAndRestore(JSON.parse(text), 'undo');
     } catch {
       Alert.alert(t('settings.importError'));
     }

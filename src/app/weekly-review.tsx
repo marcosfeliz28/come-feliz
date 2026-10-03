@@ -1,7 +1,7 @@
 import { Stack, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Alert, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { Button, Card, Chip, Field, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
@@ -12,7 +12,7 @@ import { formatNumber } from '../lib/format';
 import { weightTrend, type TrendPoint } from '../lib/trend';
 import type { Goals } from '../lib/types';
 import { displayWeight, inputWeightToKg, parseDecimal, weightUnit } from '../lib/units';
-import { sanitizeGoals } from '../lib/validate';
+import { goalOutOfRange, sanitizeGoals } from '../lib/validate';
 import {
   estimateExpenditure,
   estimateGoalDate,
@@ -100,12 +100,16 @@ export default function WeeklyReviewScreen() {
     setData((d) => d && { ...d, state });
   };
   const accept = async (next: Goals) => {
+    if (goalOutOfRange(next)) {
+      Alert.alert(t('settings.goalsOutOfRange'));
+      return;
+    }
     await saveState({ ...data.state, week, previous: goals });
     await saveGoals(next);
   };
   const keep = () => saveState({ ...data.state, week, previous: null });
   const undo = async () => {
-    if (!data.state.previous) return;
+    if (!data.state.previous || goalOutOfRange(data.state.previous)) return;
     await saveGoals(data.state.previous);
     await saveState({ ...data.state, previous: null });
   };

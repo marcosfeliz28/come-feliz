@@ -9,9 +9,11 @@ const localById = new Map(LOCAL_FOODS.map((f) => [f.id, f]));
 
 /** In-memory cache for foods that came from the network during this session. */
 const sessionFoods = new Map<string, FoodItem>();
+/** Foods rebuilt from diary entries (Recents): used only when nothing better is found. */
+const entryFoods = new Map<string, FoodItem>();
 
 export function rememberFood(item: FoodItem) {
-  sessionFoods.set(item.key, item);
+  (item.fromEntry ? entryFoods : sessionFoods).set(item.key, item);
 }
 
 export function customFoodToItem(food: CustomFood): FoodItem {
@@ -69,16 +71,28 @@ export function recipeToItem(recipe: Recipe, servingLabel: string): FoodItem {
   };
 }
 
-/** A food rebuilt from a past diary entry (works for any source, e.g. AI estimates). */
+/**
+ * A food rebuilt from a past diary entry (works for any source, e.g. AI estimates), with the fiber,
+ * sugars and sodium the entry has (an absent one stays absent). Marked `fromEntry`: it never replaces
+ * the cached product it came from.
+ */
 export function entryToItem(entry: LogEntry): FoodItem {
   const source = (entry.foodKey.split(':')[0] || 'quick') as FoodItem['source'];
   const perServing = entry.quantity > 0 ? entry.grams / entry.quantity : entry.grams;
+  const per100 = (v: number | null | undefined) => (v === null || v === undefined || !Number.isFinite(v) || entry.grams <= 0 ? undefined : (v * 100) / entry.grams);
+  const micros = { fiber: per100(entry.fiber), sugar: per100(entry.sugar), sodium: per100(entry.sodium) };
   return {
     key: entry.foodKey,
     source,
     name: entry.name,
     brand: entry.brand ?? undefined,
-    per100g: per100gFromTotals(entry, entry.grams),
+    fromEntry: true,
+    per100g: {
+      ...per100gFromTotals(entry, entry.grams),
+      ...(micros.fiber !== undefined ? { fiber: micros.fiber } : {}),
+      ...(micros.sugar !== undefined ? { sugar: micros.sugar } : {}),
+      ...(micros.sodium !== undefined ? { sodium: micros.sodium } : {}),
+    },
     servings: [
       { label: entry.servingLabel, grams: Math.round(perServing * 10) / 10 },
       ...(Math.round(perServing) !== 100 ? [{ label: '100 g', grams: 100 }] : []),
@@ -106,7 +120,8 @@ export async function resolveFood(key: string, locale: Locale, servingLabel: str
     case 'gen':
       return getGenericFood(await genericDb(), id, locale);
     default:
-      return sessionFoods.get(key) ?? (await getCachedFood(key));
+      // The product as downloaded or cached first; a copy rebuilt from an entry only if there is none.
+      return sessionFoods.get(key) ?? (await getCachedFood(key)) ?? entryFoods.get(key) ?? null;
   }
 }
 

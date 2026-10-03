@@ -582,6 +582,27 @@ export function setWeight(date: string, kg: number): Promise<void> {
   });
 }
 
+/**
+ * Moves a weigh-in to another date (and sets its weight) in one transaction: if anything fails, the
+ * weigh-in stays where it was (audit, 3 October 2026). Refuses to overwrite another day's weigh-in.
+ */
+export async function moveWeight(fromDate: string, toDate: string, kg: number): Promise<void> {
+  await runInTransaction(async (tx) => {
+    if (fromDate !== toDate) {
+      const taken = await tx.getFirstAsync<{ n: number }>('SELECT COUNT(*) AS n FROM weights WHERE date = ?', toDate);
+      if ((taken?.n ?? 0) > 0) throw new Error('weight_date_taken');
+      await tx.runAsync('DELETE FROM weights WHERE date = ?', fromDate);
+    }
+    await tx.runAsync(
+      `INSERT INTO weights (date, kg, created_at) VALUES (?, ?, ?)
+     ON CONFLICT(date) DO UPDATE SET kg = excluded.kg, created_at = excluded.created_at`,
+      toDate,
+      kg,
+      Date.now(),
+    );
+  });
+}
+
 export function deleteWeight(date: string): Promise<void> {
   return write(async (db) => {
     await db.runAsync('DELETE FROM weights WHERE date = ?', date);

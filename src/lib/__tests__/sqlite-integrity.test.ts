@@ -63,9 +63,9 @@ jest.mock('../../db', () => ({
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { ORPHAN_CHECKS, ORPHAN_CLEANUP_SQL } from '../../db/integrity';
 import { runMigrations, userVersion } from '../../db/migrate';
-import { addEntries, deleteCustomFood, deleteRecipe, saveCustomFood, saveCustomPortion, saveRecipe, setFavorite } from '../../db/repo';
+import { addEntries, deleteCustomFood, deleteRecipe, moveWeight, saveCustomFood, saveCustomPortion, saveRecipe, setFavorite, setWeight } from '../../db/repo';
 import { MIGRATIONS, SCHEMA_VERSION } from '../../db/schema';
-import { createBackup, inspectBackup, restoreBackup } from '../backup';
+import { createBackup, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../backup';
 import type { FoodItem } from '../types';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -253,5 +253,55 @@ describe('restore and references', () => {
     await restoreBackup(backup);
     expect(db.prepare('SELECT food_key FROM favorites ORDER BY food_key').all().map((r) => r.food_key)).toEqual(['custom:1', 'local:do-mangu']);
     expect(orphanCounts(db)).toEqual({ recipe_items: 0, saved_meal_items: 0, favorites_custom: 0, favorites_recipe: 0, portions_custom: 0, portions_recipe: 0, recipe_drafts: 0 });
+  });
+});
+
+describe('audit of 3 October 2026: writes that must not lose data', () => {
+  it('moving a weigh-in to another date is one transaction, and never overwrites another day', async () => {
+    const db = openFile();
+    await migrate(db);
+    mockState.db = db;
+    await setWeight('2026-10-01', 78.2);
+    await setWeight('2026-10-02', 78.0);
+    await moveWeight('2026-10-01', '2026-09-30', 78.4);
+    expect(db.prepare('SELECT date, kg FROM weights ORDER BY date').all()).toEqual([
+      { date: '2026-09-30', kg: 78.4 },
+      { date: '2026-10-02', kg: 78 },
+    ]);
+    // Onto a day that already has one: refused, and the weigh-in stays where it was.
+    await expect(moveWeight('2026-09-30', '2026-10-02', 77)).rejects.toThrow('weight_date_taken');
+    expect(db.prepare('SELECT date, kg FROM weights ORDER BY date').all()).toEqual([
+      { date: '2026-09-30', kg: 78.4 },
+      { date: '2026-10-02', kg: 78 },
+    ]);
+  });
+
+  it('whatever the app lets you log can be backed up and restored (5 kg of sugar by voice included)', async () => {
+    const db = openFile();
+    await migrate(db);
+    mockState.db = db;
+    await addEntries([
+      { date: '2026-10-03', meal: 'snack', foodKey: 'local:b-azucar', name: 'Azúcar', grams: 5000, servingLabel: '100 g', quantity: 50, kcal: 19350, protein: 0, carbs: 5000, fat: 0, fiber: 0, sugar: 4990, sodium: 50 },
+    ]);
+    const backup = await createBackup();
+    expect(inspectBackup(backup).ok).toBe(true);
+  });
+
+  it('a restore keeps a copy of the current data that can itself be restored', async () => {
+    const db = openFile();
+    await migrate(db);
+    mockState.db = db;
+    await setWeight('2026-10-01', 80);
+    const before = await createBackup();
+    await setWeight('2026-10-02', 79);
+    let copy = '';
+    const { undoAvailable } = await restoreBackupKeepingCopy(before, (json) => {
+      copy = json;
+    });
+    expect(undoAvailable).toBe(true);
+    expect(db.prepare('SELECT date FROM weights').all()).toEqual([{ date: '2026-10-01' }]);
+    // Undoing goes back to the two weigh-ins: nothing logged before the restore is lost.
+    await restoreBackupKeepingCopy(JSON.parse(copy), () => {});
+    expect(db.prepare('SELECT date FROM weights ORDER BY date').all()).toEqual([{ date: '2026-10-01' }, { date: '2026-10-02' }]);
   });
 });

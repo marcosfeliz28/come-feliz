@@ -8,7 +8,7 @@ import { LineChart } from '../components/charts';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { WeightTrendNote } from '../components/WeightTrendNote';
 import { Button, Card, EmptyState, Field, IconButton, PageHeader, SectionTitle, Small } from '../components/ui';
-import { deleteWeight, listWeights, setWeight, type WeightRow } from '../db/repo';
+import { deleteWeight, listWeights, moveWeight, setWeight, type WeightRow } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { addDays, fromDateKey, todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort, formatDayMonth, formatNumber } from '../lib/format';
@@ -120,11 +120,9 @@ export default function WeightScreen() {
     async (edit: Edit) => {
       const kg = Math.round(inputWeightToKg(parseDecimal(edit.text), units) * 100) / 100;
       if (!(kg >= MIN_KG && kg <= MAX_KG)) return;
-      if (edit.newDate !== edit.date) {
-        if (rows.some((r) => r.date === edit.newDate)) return;
-        await deleteWeight(edit.date);
-      }
-      await setWeight(edit.newDate, kg);
+      if (edit.newDate !== edit.date && rows.some((r) => r.date === edit.newDate)) return;
+      // One transaction: a failure never loses the weigh-in.
+      await moveWeight(edit.date, edit.newDate, kg);
       const list = await listWeights();
       await syncProfile(list);
       setRows(list);

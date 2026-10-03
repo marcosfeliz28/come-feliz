@@ -36,3 +36,11 @@ export function lastNDays(end: string, count: number): string[] {
 export function isValidDateKey(key: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(key) && toDateKey(fromDateKey(key)) === key;
 }
+
+/**
+ * A date from a link or a screen parameter: a valid 'YYYY-MM-DD', or today. A bad one is never
+ * stored (it would make every later backup impossible to restore) nor shown (it would throw).
+ */
+export function dateParam(value: unknown, now?: Date): string {
+  return typeof value === 'string' && isValidDateKey(value) ? value : todayKey(now);
+}
