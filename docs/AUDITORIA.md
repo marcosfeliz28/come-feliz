@@ -2036,3 +2036,106 @@ y se volvió a generar la base, `motor.json`, el Excel y `cambios.csv`.
 
 Los IDs y los nutrientes de los 13.552 alimentos no cambiaron. El tope de «se bebe» queda definido así:
 bebidas y jugos de fruta o vegetales. La leche, las bebidas vegetales y los caldos van por su grupo.
+
+## Auditoría general (3 de octubre de 2026)
+
+**Alcance.** Se pidió a cinco revisores independientes que revisaran, sin cambiar nada:
+- A: datos y compras de la app;
+- B: pantallas, textos y accesibilidad;
+- C: servidor;
+- D: documentos y tiendas frente al código;
+- E: el semáforo v2.
+
+Cada uno comprobó sus hallazgos en el código y, cuando pudo, con una prueba aparte. Los más graves se
+volvieron a comprobar en esta sesión.
+
+**Estado de partida.**
+- `tsc` y `eslint` limpios; app 40/406 pruebas; servidor 665/665.
+- Los conteos de los documentos coinciden con los datos:
+  - 187 alimentos propios (90 platos) y 13.552 genéricos;
+  - 114 fotos, todas referenciadas;
+  - 200 consejos del coach.
+
+**Columna «Plan».** Dice en qué tanda se corrige cada hallazgo; «Dueño» = solo lo puede hacer el dueño;
+«Decisión» = espera una decisión del dueño.
+
+### A. Datos y compras de la app
+
+| ID | Grav. | Hallazgo | Plan |
+|---|---|---|---|
+| A1 | Media | Editar una entrada del diario borra su fibra, azúcares y sodio (`food.tsx` reconstruye el alimento sin esos datos) | Tanda 2 |
+| A2 | Media | Volver a anotar un producto desde «Recientes» reemplaza su copia guardada por una pobre (sin micros, foto ni semáforo) | Tanda 2 |
+| A3 | Media | La app acepta valores que el respaldo luego rechaza: el archivo exportado no se puede restaurar. Si los datos actuales no pasan la validación, la restauración no guarda copia para deshacer | Tanda 2 |
+| A4 | Media | La copia de la base genérica nueva no es atómica en Android; si queda a medias no se repara. Varias pantallas no atrapan el error | Tanda 2 |
+| A5 | Media | Copia del propio teléfono: Android no copia el diario ni las fotos (solo ajustes); iOS sí (iCloud). La política dice otra cosa | Decisión |
+| A6 | Baja | Favoritos de productos descargados o de IA se pierden al restaurar en otro teléfono | Tanda 2 |
+| A7 | Baja | Borrar la cuenta desde un teléfono que no la creó puede dejarlo sin las compras hechas mientras estuvo vinculado | Dueño (sandbox) |
+| A8 | Baja | «Deshacer restauración» no caduca y no guarda copia propia | Tanda 2 |
+| A9 | Baja | Una foto puede cobrarse dos veces si se reenvía tras un corte de red | Tanda 2 |
+| A10 | Baja | Cambiar la fecha de un peso son dos escrituras separadas | Tanda 2 |
+| A11 | Baja | En la web no hay respaldo (la web solo se usa para capturas) | Documentado |
+
+### B. Pantallas, textos y accesibilidad
+
+| ID | Grav. | Hallazgo | Plan |
+|---|---|---|---|
+| B1 | Media | El aviso «Imagen ilustrativa…» solo aparece al abrir «Ver fuente» (incumple la regla de fotos del dueño) | Tanda 2 |
+| B2 | Media | Una fecha no válida en un enlace se guarda tal cual y vuelve el respaldo irrestaurable | Tanda 2 |
+| B3 | Baja | Una fecha no válida cierra la pantalla de la comida y la de compartir | Tanda 2 |
+| B4 | Media | Contraste bajo: «Confianza baja» de la IA (2,58:1) y «Deshacer» (2,74:1) | Tanda 4 |
+| B5 | Baja | Si falla la carga de productos, el paquete de fotos dice «versión de prueba», sin reintentar | Tanda 4 |
+| B6 | Baja | El corazón de favorito no anuncia su estado | Tanda 4 |
+| B7 | Baja | Doble puntuación «¿Qué como ahora?.» en el lector de pantalla | Tanda 4 |
+| B8 | Baja | Seis botones de menos de 44 px | Tanda 4 |
+| B9 | Baja | En la web, las confirmaciones (`Alert`) no hacen nada | Tanda 4 |
+| B10 | Baja | La ficha puede quedarse cargando sin fin si falla la base genérica | Tanda 2 |
+| B11 | Baja | Editar una receta que ya no existe puede sobrescribir otra | Tanda 2 |
+| B12 | Baja | Plurales que faltan («Te quedan 1 fotos»); 43 textos sin uso | Tanda 4 |
+| B13 | Baja | Los enlaces legales fallan en silencio si falta la URL del servidor | Tanda 4 |
+
+### C. Servidor
+
+| ID | Grav. | Hallazgo | Plan |
+|---|---|---|---|
+| C1 | **Alta** | Un teléfono miembro puede añadir su propia identidad de Apple o Google a la cuenta sin volver a iniciar sesión con la de la cuenta. Con ella puede quitar los demás teléfonos o borrar la cuenta, y nada la quita después | Tanda 3 |
+| C2 | Media | Los límites por IP (sesiones, búsquedas en RevenueCat, cuentas) usan la IPv6 completa, no la red /64: se saltan y pueden agotar el límite de RevenueCat | Tanda 3 |
+| C3 | Media | `npm run deploy` no aplica las migraciones: sin la 0011, todas las sesiones fallan | Tanda 3 |
+| C4 | Baja | Salir de una cuenta no queda registrado como «teléfono quitado»: el fundador puede recuperar el ID de compras | Tanda 3 |
+| C5 | Baja | Al salir de una cuenta queda su token de notificaciones | Tanda 3 |
+| C6 | Baja | Un reembolso puede deshacerse en caché hasta 1 hora si coincide con una lectura de RevenueCat | Tanda 3 |
+| C7 | Baja | El registro de teléfonos quitados no tiene plazo ni figura en la política pública | Tanda 3 y 5 |
+| C8 | Baja | `TOKEN_SECRET` no exige un largo mínimo | Tanda 3 |
+| C9 | Nota | El tope global de intentos del panel se cuenta antes de comparar la contraseña: se puede bloquear al dueño | Tanda 3 |
+
+### D. Documentos y tiendas
+
+| ID | Grav. | Hallazgo | Plan |
+|---|---|---|---|
+| D1 | Bloqueo | Sin servidor publicado no hay URLs de privacidad, términos y soporte | Dueño |
+| D2 | Bloqueo | Formularios de privacidad: falta la ubicación aproximada de AdMob; la respuesta de rastreo de Apple es sí o no | Tanda 5 |
+| D3 | Bloqueo | Nada se ha probado en un teléfono real; no hay compilación de iOS | Dueño |
+| D4 | Bloqueo | Falta la revisión profesional (proteína por defecto, platos caseros, semáforo, plato, revisión semanal, consejos) | Dueño |
+| D5 | Alta | Las notas para el revisor de Apple dan una ruta de canje de códigos que no existe | Tanda 5 |
+| D6 | Alta | Las notas dicen «no hay cuentas» y más abajo describen el inicio de sesión opcional | Tanda 5 |
+| D7 | Alta | Falta en iOS el texto del permiso para guardar en Fotos; «Guardar imagen» desde la tarjeta para compartir puede cerrar la app | Tanda 5 |
+| D8 | Alta | La política pública no menciona el registro de teléfonos quitados (C7) | Tanda 5 |
+| D9 | Alta | La revocación de tokens de Apple al borrar la cuenta no está configurada | Dueño |
+| D10 | Alta | Los 200 consejos del coach, sin revisar, salen activados por defecto | Decisión |
+| D11 | Media | Los veredictos del plato («¡Plato Come Feliz!») no dicen que el criterio es experimental | Decisión |
+| D12 | Media | El consentimiento de IA dice «Solo les llega la foto», pero nuestro servidor también recibe el ID anónimo de compras | Tanda 5 |
+| D13 | Media | Copias del teléfono (A5): la política lo afirma como hecho | Decisión |
+| D14 | Media | El límite diario de fotos (30 por persona, 300 en total) no se menciona | Tanda 5 |
+| D15–D18 | Baja | Enlace de borrado y tabla de Play; política frente al código (resumen de WhatsApp); documentos desactualizados; restos de configuración (IDs de ejemplo de AdMob, SKAdNetwork, texto de red local) | Tanda 5 |
+
+### E. Semáforo v2
+
+| ID | Grav. | Hallazgo | Plan |
+|---|---|---|---|
+| E1–E10 | Alta a baja | Reglas de texto que clasificaban mal (repollo, lácteos con sabor, «dulce», anón, agua tónica, jugo de limón, escarchados, frituras, caldos) | **Corregido en la tanda 1** (`b8ce76b`) |
+
+### Decisiones del dueño
+
+1. **A5 y D13.** ¿El diario debe ir en la copia de Google o iCloud del teléfono (para no perderlo al cambiar
+   de teléfono)? ¿Y las fotos de progreso?
+2. **D10.** ¿Consejos del coach apagados por defecto hasta revisarlos?
+3. **D11.** ¿Rótulo «experimental» en el plato, o quitar el veredicto hasta la revisión?
