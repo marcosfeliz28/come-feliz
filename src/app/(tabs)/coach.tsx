@@ -7,7 +7,7 @@ import { Text } from '../../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BrandBar } from '../../components/AppHeader';
-import { Avatar, Button, PageHeader, Screen, StatusPill, type IconName } from '../../components/ui';
+import { Avatar, Button, PageHeader, Screen, SectionTitle, StatusPill, type IconName } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
 import { currentLocale } from '../../i18n';
 import { toDateKey } from '../../lib/dates';
@@ -48,6 +48,15 @@ export default function CoachScreen() {
           </View>
         </View>
       </View>
+
+      {FEATURES.plansPreview && (
+        <View style={{ gap: spacing.sm }}>
+          <SectionTitle>{t('plans.sectionTitle')}</SectionTitle>
+          <SoftRow icon="calendar-outline" title={t('plans.guideTitle')} text={t('plans.guideCard')} href={{ pathname: '/plan-product', params: { kind: 'guide' } }} />
+          <SoftRow icon="person-outline" title={t('plans.planTitle')} text={t('plans.planCard', { coach: coachFirst })} href={{ pathname: '/plan-product', params: { kind: 'plan' } }} />
+          <StatusPill tone="peach" icon="flask-outline" label={t('plans.previewBadge')} />
+        </View>
+      )}
 
       {unlocked && codeActive && <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('coach.codeActive', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />}
 

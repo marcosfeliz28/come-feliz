@@ -7,12 +7,13 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
 import { Body, Button, Card, OptionCard, Small, Title } from '../components/ui';
-import { BRAND } from '../config';
+import { BRAND, FEATURES } from '../config';
 import { setWeight } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { calculateGoals, MAX_PROTEIN_G, macroPercents, proteinCap } from '../lib/nutrition';
+import type { StartTab } from '../lib/plans';
 import type { AppMode } from '../lib/types';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -26,6 +27,10 @@ export default function OnboardingScreen() {
   const locale = currentLocale();
   const saveProfile = useApp((s) => s.saveProfile);
   const setMode = useApp((s) => s.setMode);
+  const setStartTab = useApp((s) => s.setStartTab);
+  // The two paths of the first screen (proposal v2, section 1): only where the plans preview is on.
+  const [path, setPath] = useState<StartTab | null>(FEATURES.plansPreview ? null : 'today');
+  const [pathError, setPathError] = useState(false);
   const [mode, chooseMode] = useState<AppMode>('simple');
   const form = useProfileForm();
   const [step, setStep] = useState(0);
@@ -36,6 +41,10 @@ export default function OnboardingScreen() {
   const percents = goals ? macroPercents(goals) : null;
 
   const next = () => {
+    if (step === 0 && !path) {
+      setPathError(true);
+      return;
+    }
     if (step === 1 && !form.aboutValid) {
       form.setShowErrors(true);
       return;
@@ -50,6 +59,7 @@ export default function OnboardingScreen() {
     try {
       await setWeight(todayKey(), profile.weightKg);
       await setMode(mode);
+      await setStartTab(path ?? 'today');
       // Saving the profile switches the navigator to the main tabs.
       await saveProfile(profile);
     } finally {
@@ -77,6 +87,32 @@ export default function OnboardingScreen() {
               {t('onboarding.welcomeBody')}
             </Body>
             <Small>{t('onboarding.byCoach', { coach: BRAND.coachName })}</Small>
+            {FEATURES.plansPreview && (
+              <View style={{ alignSelf: 'stretch', gap: spacing.md }}>
+                <Title style={{ fontSize: font.large }}>{t('onboarding.pathTitle')}</Title>
+                <OptionCard
+                  icon="barbell-outline"
+                  title={t('onboarding.pathPlans', { coach: BRAND.coachName.split(' ')[0] })}
+                  subtitle={t('onboarding.pathPlansHint')}
+                  selected={path === 'plans'}
+                  onPress={() => {
+                    setPath('plans');
+                    setPathError(false);
+                  }}
+                />
+                <OptionCard
+                  icon="restaurant-outline"
+                  title={t('onboarding.pathCounter')}
+                  subtitle={t('onboarding.pathCounterHint')}
+                  selected={path === 'today'}
+                  onPress={() => {
+                    setPath('today');
+                    setPathError(false);
+                  }}
+                />
+                <Small>{t(pathError ? 'onboarding.pathRequired' : 'onboarding.pathChange')}</Small>
+              </View>
+            )}
           </View>
         )}
 

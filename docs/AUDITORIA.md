@@ -2313,3 +2313,39 @@ El dueño compiló la versión de prueba en EAS desde su PC (perfil `preview`, A
 le gustó. No informó de fallos ni dio el detalle de qué pasos de la lista probó. Esta versión no tiene
 servidor: la foto con IA, las compras, el inicio de sesión y los anuncios no se pudieron probar. D3 sigue
 abierto para iPhone, para esas funciones y para TalkBack.
+
+## Retos y planes: propuesta y fase A1 (3 de octubre de 2026)
+
+**Propuesta.** El documento «Come Feliz: Retos y planes — propuesta de trabajo» (Claude Docs) va por la
+versión 2. Corrige los 35 hallazgos de la auditoría de ChatGPT del 3 de octubre: acepta 33 y 2 en
+parte, y ninguno se da por resuelto sin una prueba. Incluye:
+- estados del servicio, modelo de datos e inventario de privacidad;
+- sincronización y borrado, diseño del cifrado de extremo a extremo y registro de compras;
+- fases en texto, pruebas de aceptación y 20 decisiones abiertas.
+
+Marcos aprobó seguir con la fase A.
+
+**Riesgo nuevo sobre lo ya hecho (V11 de esa auditoría).** La regla 5.1.3 de Apple dice que una app no
+puede guardar información personal de salud en iCloud. Desde la tanda 6, la copia de iCloud del iPhone
+incluye el diario y las fotos (es lo que hace iOS por defecto). No está claro si la copia automática
+cuenta. Queda como decisión del dueño; mientras tanto, no se promete que esa copia recupere nada.
+
+**Fase A1 hecha (datos de ejemplo, sin cobros):**
+
+| Cambio | Archivo | Prueba |
+|---|---|---|
+| Bandera `FEATURES.plansPreview`: solo en desarrollo y en las versiones de prueba (`EXPO_PUBLIC_PLANS_PREVIEW=1` en el perfil `preview` de `eas.json`). En una compilación de tienda no se ve nada de esto | `src/config.ts`, `eas.json` | Versión web sin la variable: la bandera queda en `false` |
+| Bienvenida con dos caminos (opción C: «Quiero un plan con Marcos» y «Quiero contar mis calorías»); la app abre en «Retos y planes» o en «Hoy», y se cambia en Ajustes | `src/app/onboarding.tsx`, `src/app/(tabs)/index.tsx`, `src/app/(tabs)/settings.tsx`, `src/store/app.ts` | `plans.test.ts`; versión web |
+| «Retos y planes» en la pantalla del coach: Reto de 21 días y Plan personalizado | `src/app/(tabs)/coach.tsx` | Versión web |
+| Ficha de cada producto: qué incluye, qué no y qué necesitas, con los datos de marcosfeliz.com. No muestra precios: el precio lo da la tienda | `src/app/plan-product.tsx`, `src/components/PlanParts.tsx` | Versión web |
+| Preguntas de salud y permiso antes del botón de compra. «Comprar · Próximamente» sale solo si el resultado es «apto»; «revisión» no abre otra vía de compra. Las preguntas son de ejemplo y las respuestas no salen del teléfono | `src/app/plan-eligibility.tsx`, `src/lib/plans.ts` | `plans.test.ts`; versión web: con «No» en todo sale «Puedes seguir» y con un «Sí» que excluye, «Ahora no es para ti» |
+| El cargo del coach dice «Coach de fitness, nutricional y de transformación», como en su web. Número de WhatsApp de los retos (809-671-7597) guardado aparte del de coaching | `src/i18n`, `src/config.ts` | — |
+
+**Aviso técnico.** Al cambiar una variable `EXPO_PUBLIC_` hay que exportar con `--clear`: Metro guarda en
+caché el valor anterior. Las compilaciones de EAS empiezan sin esa caché.
+
+**Comprobaciones:**
+- `tsc` y `eslint` limpios.
+- App: 44 archivos y 441 pruebas.
+- Versión web exportada con la bandera y sin ella (con `--clear`).
+- No probado en Android ni iOS.

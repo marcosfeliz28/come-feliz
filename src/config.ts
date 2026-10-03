@@ -12,6 +12,8 @@ export const BRAND = {
   coachInitials: 'MF',
   /** Country code + number, digits only (wa.me format). */
   whatsappNumber: '18296101655',
+  /** The separate WhatsApp line of the 21-day challenges (marcosfeliz.com): never mixed with coaching. */
+  whatsappChallenges: '18096717597',
   whatsappDisplay: '+1 (829) 610-1655',
 };
 
@@ -79,6 +81,12 @@ export const FEATURES = {
    * messages of src/data/coachTips.ts don't need it.
    */
   coachMessages: false,
+  /**
+   * «Retos y planes», phase A of the proposal of 3 October 2026: the two paths of the first screen, the
+   * products and their health requirements, with example content and no real purchase. Shown only in
+   * development and in preview builds (EXPO_PUBLIC_PLANS_PREVIEW=1, eas.json), never in a store build.
+   */
+  plansPreview: __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
 };
 
 /** Days of history available on the free tier (today included). */

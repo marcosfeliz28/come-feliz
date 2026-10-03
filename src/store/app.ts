@@ -4,6 +4,7 @@ import { kvGet, kvSet, kvSetMany } from '../db/repo';
 import { setLanguage as applyLanguage, type LanguageSetting } from '../i18n';
 import { checkDeviceBinding } from '../lib/deviceBinding';
 import { calculateGoals } from '../lib/nutrition';
+import { sanitizeStartTab, type StartTab } from '../lib/plans';
 import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
 import { resolveTier } from '../lib/tiers';
@@ -68,6 +69,8 @@ type AppState = {
   proteinSplit: ProteinSplit | null;
   /** The last bulk add (a copied or saved meal), offered for undo on the Today screen. */
   undo: { message: string; ids: number[] } | null;
+  /** Where the app opens: «Hoy» or «Retos y planes» (only with FEATURES.plansPreview). */
+  startTab: StartTab;
 
   load: () => Promise<void>;
   saveProfile: (profile: Profile) => Promise<void>;
@@ -83,6 +86,7 @@ type AppState = {
   setMode: (mode: AppMode) => Promise<void>;
   setTextSize: (size: TextSize) => Promise<void>;
   setProteinSplit: (split: ProteinSplit | null) => Promise<void>;
+  setStartTab: (tab: StartTab) => Promise<void>;
   setUndo: (undo: AppState['undo']) => void;
   touchData: () => void;
   /** Time used to decide whether Coach months are still active. */
@@ -107,13 +111,14 @@ export const useApp = create<AppState>((set, get) => ({
   mode: 'simple',
   textSize: 'normal',
   proteinSplit: null,
+  startTab: 'today',
   undo: null,
   clock: Date.now(),
 
   load: async () => {
     // A diary restored from another phone's backup drops what belonged to that phone (deviceBinding.ts).
     await checkDeviceBinding().catch((error: unknown) => console.warn('Device binding check failed', error));
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -127,6 +132,7 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>('proteinSplit'),
       kvGet<unknown>('showFoodLight'),
       kvGet<unknown>('showCoachTip'),
+      kvGet<unknown>('startTab'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -150,6 +156,7 @@ export const useApp = create<AppState>((set, get) => ({
       mode: sanitizeMode(rawMode),
       textSize,
       proteinSplit: sanitizeProteinSplit(rawProteinSplit),
+      startTab: sanitizeStartTab(rawStartTab),
     });
   },
 
@@ -222,6 +229,11 @@ export const useApp = create<AppState>((set, get) => ({
   setProteinSplit: async (proteinSplit) => {
     await kvSet('proteinSplit', proteinSplit);
     set({ proteinSplit });
+  },
+
+  setStartTab: async (startTab) => {
+    await kvSet('startTab', startTab);
+    set({ startTab });
   },
 
   setUndo: (undo) => set({ undo }),

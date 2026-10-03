@@ -21,6 +21,7 @@ import { todayKey } from '../../lib/dates';
 import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
 import { formatDateFull, formatNumber } from '../../lib/format';
 import { openPage } from '../../lib/links';
+import type { StartTab } from '../../lib/plans';
 import type { AppMode, TextSize } from '../../lib/types';
 import { useApp, useTier } from '../../store/app';
 import { font, spacing, useColors } from '../../theme';
@@ -37,6 +38,8 @@ export default function SettingsScreen() {
   const celebrations = useApp((s) => s.celebrations);
   const mode = useApp((s) => s.mode);
   const setMode = useApp((s) => s.setMode);
+  const startTab = useApp((s) => s.startTab);
+  const setStartTab = useApp((s) => s.setStartTab);
   const textSize = useApp((s) => s.textSize);
   const setTextSize = useApp((s) => s.setTextSize);
   const setCelebrations = useApp((s) => s.setCelebrations);
@@ -305,6 +308,20 @@ export default function SettingsScreen() {
         ]}
       />
       <Small>{t(mode === 'advanced' ? 'settings.modeAdvancedHint' : 'settings.modeSimpleHint')}</Small>
+
+      {FEATURES.plansPreview && (
+        <>
+          <SectionTitle>{t('settings.startTitle')}</SectionTitle>
+          <Segmented<StartTab>
+            value={startTab}
+            onChange={setStartTab}
+            options={[
+              { value: 'today', label: t('settings.startToday') },
+              { value: 'plans', label: t('settings.startPlans') },
+            ]}
+          />
+        </>
+      )}
 
       <SectionTitle>{t('settings.textSizeTitle')}</SectionTitle>
       <Segmented<TextSize>
