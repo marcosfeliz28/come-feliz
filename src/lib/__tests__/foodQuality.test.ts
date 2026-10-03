@@ -168,10 +168,14 @@ describe('group and format: rules that cap, and none that lift', () => {
     expect(evaluateFood(scored(20, 0, { group: 'plantDrink', liquid: true }))).toMatchObject({ light: 'green', rule: 'score' });
   });
 
-  it('processed meats, sweets and snacks at most orange', () => {
+  it('processed meats, sweets and snacks at most orange; sweetened roots, grains and cereals too (kept from the first version)', () => {
     expect(evaluateFood(scored(20, 0, { group: 'processed' })).rule).toBe('processedCap');
     expect(evaluateFood(scored(20, 0, { group: 'treat' })).rule).toBe('treatCap');
     expect(evaluateFood(scored(0, 3, { group: 'treat' })).light).toBe('red');
+    expect(evaluateFood(scored(20, 0, { group: 'starch', sweetened: true }))).toMatchObject({ light: 'orange', rule: 'sweetenedCap' });
+    expect(evaluateFood(scored(20, 0, { group: 'fruit', sweetened: true })).light).toBe('green');
+    // Fortified corn flakes: green by their score, orange because they are sweetened.
+    expect(local('b-corn-flakes')).toMatchObject({ light: 'orange', rule: 'sweetenedCap' });
   });
 
   it('cooking: deep-fried, battered or breaded at most orange; pan-fried with its fat counted and no added fat by score', () => {

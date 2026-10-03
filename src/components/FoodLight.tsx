@@ -79,4 +79,4 @@ export function FoodLightCard({ evaluation: e }: { evaluation: FoodEvaluation })
 }
 
 /** Rules with their own sentence on the card (light.rule.*). */
-const RULE_TEXT = { score: 1, proteinCut: 1, drinkCap: 1, processedCap: 1, treatCap: 1, deepFriedCap: 1, alcohol: 1 } as const;
+const RULE_TEXT = { score: 1, proteinCut: 1, drinkCap: 1, processedCap: 1, treatCap: 1, sweetenedCap: 1, deepFriedCap: 1, alcohol: 1 } as const;

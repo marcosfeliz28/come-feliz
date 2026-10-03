@@ -1081,6 +1081,7 @@ export const en: Translation = {
       drinkCap: 'It’s drunk: orange at most (experimental cap; milk and plant drinks are judged by their group).',
       processedCap: 'Processed meat: orange at most (experimental cap).',
       treatCap: 'Sweet, dessert or snack: orange at most (experimental cap).',
+      sweetenedCap: 'Sweetened roots, grains or cereals: orange at most (experimental cap).',
       deepFriedCap: 'Deep-fried, breaded or battered: orange at most (experimental cap).',
       alcohol: 'According to the World Health Organization, no level of alcohol consumption is safe for health.',
     },

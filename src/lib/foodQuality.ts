@@ -20,7 +20,7 @@ import type { Nutrients } from './types';
  *   6. color by the cut points; protein foods and dairy turn green from their own (experimental) cut;
  *   7. caps, never a better color than orange (experimental, pending review): drinks and liquids
  *      (juices too; not milk nor plant drinks, judged by their group), processed meats, sweets and
- *      snacks, and battered, breaded or deep-fried foods.
+ *      snacks, sweetened roots, grains and cereals, and battered, breaded or deep-fried foods.
  * A group never makes a color better: there are no floors (a group doesn't cancel sodium, saturated
  * fat or sugar). Frying is read from how the record says it was cooked, never from the word alone.
  */
@@ -90,7 +90,7 @@ export type FoodQuality = {
   liquid?: boolean;
   /** Butter, lard, margarine (shown in the review; not a rule: saturated fat is in the score). */
   solidFat?: boolean;
-  /** In syrup or sweetened, by its name (makes the added sugar unknown). */
+  /** In syrup or sweetened, by its name (its added sugar is unknown; sweetened starches are capped). */
   sweetened?: boolean;
   nutrients?: QualityNutrients;
 };
@@ -194,6 +194,7 @@ export type RuleId =
   | 'drinkCap'
   | 'processedCap'
   | 'treatCap'
+  | 'sweetenedCap'
   | 'deepFriedCap';
 
 export type EvaluationStatus = 'complete' | 'incomplete' | 'notApplicable' | 'invalid';
@@ -224,6 +225,10 @@ const RANK: Record<Light, number> = { green: 0, yellow: 1, orange: 2, red: 3 };
 const capAt = (l: Light, cap: Light): Light => (RANK[l] < RANK[cap] ? cap : l);
 
 /** The values of the score, from the food's own values first, then its nutrient record. */
+export function scoreValues(food: Food): Record<ScoreNutrient, number | undefined> {
+  return scoreInputs(food.per100g, food.quality?.nutrients ?? {});
+}
+
 function scoreInputs(per100g: Nutrients, n: QualityNutrients): Record<ScoreNutrient, number | undefined> {
   return {
     protein: per100g.protein,
@@ -292,6 +297,8 @@ function colorOf(score: number, q: FoodQuality, c: Criteria): { light: Light; ru
   cap(q.group === 'drink' || (q.liquid === true && q.group !== 'dairy' && q.group !== 'plantDrink'), 'drinkCap');
   cap(q.group === 'processed', 'processedCap');
   cap(q.group === 'treat', 'treatCap');
+  // Kept from the first version: roots, grains and cereals sweetened by their name (granola, frosted cereals).
+  cap(q.group === 'starch' && q.sweetened === true, 'sweetenedCap');
   cap(q.preparation === 'deepFried', 'deepFriedCap');
   return { light, rule };
 }

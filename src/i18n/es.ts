@@ -1079,6 +1079,7 @@ export const es = {
       drinkCap: 'Se bebe: como máximo naranja (tope experimental; la leche y las bebidas vegetales se juzgan por su grupo).',
       processedCap: 'Carne procesada: como máximo naranja (tope experimental).',
       treatCap: 'Dulce, postre o snack: como máximo naranja (tope experimental).',
+      sweetenedCap: 'Víveres, granos o cereales endulzados: como máximo naranja (tope experimental).',
       deepFriedCap: 'Frito en abundante aceite, empanizado o rebozado: como máximo naranja (tope experimental).',
       alcohol: 'Según la Organización Mundial de la Salud, ningún nivel de consumo de alcohol es seguro para la salud.',
     },
