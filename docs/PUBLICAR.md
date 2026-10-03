@@ -2,7 +2,8 @@
 
 Guía paso a paso, en orden. Haz cada paso una sola vez; al final hay una sección para las
 actualizaciones. Los comandos se escriben en la Terminal (Mac) o PowerShell (Windows), dentro de la
-carpeta del proyecto, con [Node.js 20 o más reciente](https://nodejs.org) instalado.
+carpeta del proyecto, con [Node.js](https://nodejs.org) instalado: la versión LTS, o como mínimo 20.19.4,
+22.13 o 24.3 (lo pide React Native 0.86). Compruébalo con `node -v`.
 
 > Las tiendas cambian sus pantallas a menudo. Si un botón no se llama igual, busca la opción
 > parecida; los conceptos son los mismos.
