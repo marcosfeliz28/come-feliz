@@ -2349,3 +2349,33 @@ caché el valor anterior. Las compilaciones de EAS empiezan sin esa caché.
 - App: 44 archivos y 441 pruebas.
 - Versión web exportada con la bandera y sin ella (con `--clear`).
 - No probado en Android ni iOS.
+
+## Estilo futurista de Retos y planes: muestra visual (3 de octubre de 2026)
+
+Marcos pidió efectos 3D «muy galácticos» para Retos y planes y la bienvenida. Primero se hizo una muestra
+visual para aprobar (Claude Design, privada: «Come Feliz: estilo galáctico»). **No hay cambios en la
+app.**
+
+- **Versión 1:** fondo de espacio con planetas.
+- **Versión 2:** Marcos pidió que el tema sea comida y ejercicio. Los planetas pasan a ser íconos que
+  giran alrededor de la carita. Los colores tienen un significado fijo: comida en coral, ejercicio en
+  violeta, salud y agua en turquesa, motivación en dorado.
+- **Versión 3:** Marcos pidió:
+  - textos internacionales: la bienvenida ya no dice «comida dominicana»;
+  - «Retos, planes a tu medida, guía alimenticia y plan de fertilidad» en el camino del plan;
+  - «Quiero llevar mi nutrición al día» en lugar de «Quiero contar mis calorías»;
+  - íconos de balanza, medicina, salud, entrenamiento, nutrición y motivación.
+
+La base de alimentos dominicanos no cambia: solo cambia el texto de bienvenida.
+
+**Íconos de más calidad.** Se piden a ChatGPT (`docs/ICONOS_3D_PARA_CHATGPT.md`, 12 íconos). Mientras no
+lleguen, la muestra usa dibujos propios.
+
+**Decisiones nuevas (sin resolver):**
+- **Plan de fertilidad.** Es un producto nuevo y de salud. Su página debe decir que el plan se adapta, que
+  se coordina con su médico y que el coaching no sustituye la atención médica. Hay que revisar cómo
+  encaja con la pregunta de embarazo, que hoy excluye. También necesita revisión para las tiendas
+  (contenido de salud). Hasta decidirlo, solo aparece como nombre en la muestra.
+- **Guía alimenticia.** Falta saber si es lo mismo que el Reto de 21 días o un producto aparte.
+- **Textos de las tiendas.** Siguen hablando de comida dominicana. Cambiarlos es otra decisión, y no se
+  publica nada.
