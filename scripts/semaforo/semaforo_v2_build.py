@@ -41,7 +41,7 @@ CAT = {'dominican': 'Plato dominicano', 'latin': 'Plato latino', 'protein': 'Pro
 RULE = {
     'score': 'Puntuación',
     'proteinCut': 'Proteína o lácteo: verde desde el corte de proteínas',
-    'drinkCap': 'Se bebe: como máximo naranja',
+    'drinkCap': 'Bebida o jugo: como máximo naranja',
     'processedCap': 'Carne procesada: como máximo naranja',
     'treatCap': 'Dulce o picadera: como máximo naranja',
     'sweetenedCap': 'Víveres, granos o cereales endulzados: como máximo naranja',
@@ -232,7 +232,7 @@ def f_with_rules(r, s):
     g, h, i, sw = c('group', r), c('format', r), c('prep', r), c('sweetened', r)
     base = by_cuts(s)
     protein = f'IF(AND(OR({g}="Proteína",{g}="Lácteo"),{s}>={CUT_P}),"Verde",{base})'
-    capped = (f'OR({g}="Bebida",AND({h}="Líquido",{g}<>"Lácteo",{g}<>"Bebida vegetal"),{g}="Procesado (embutidos)",'
+    capped = (f'OR({g}="Bebida",AND({h}="Líquido",OR({g}="Fruta",{g}="Vegetal")),{g}="Procesado (embutidos)",'
               f'{g}="Dulce o picadera",AND({g}="Víveres y granos",{sw}="Sí"),{i}="Frito en abundante aceite")')
     return f'=IF(OR({CUTS_OK}<>"Correctos",{s}=""),"",IF(AND({capped},OR({protein}="Verde",{protein}="Amarillo")),"Naranja",{protein}))'
 
@@ -351,7 +351,7 @@ def rules_sheet(wb, data, version):
     ws.merge_cells('B8:G8')
     ws.conditional_formatting.add('B8', FormulaRule(formula=['LEFT(B8,5)="ERROR"'], fill=RED_FILL))
     put(ws, 9, 1, 'Versión del criterio', bold=True)
-    put(ws, 9, 2, f'=IF(COUNT(E3:E6)=0,"{version}","{version}+propuesta")', fill=CALC)
+    put(ws, 9, 2, f'=IF(AND(G3=B3,G4=B4,G5=B5,G6=B6),"{version}","{version}+propuesta")', fill=CALC)
     ws.merge_cells('B9:G9')
 
     section(ws, 11, 'VALORES DIARIOS DE LA PUNTUACIÓN (NRF8.3 por 100 kcal; fijos, no se editan) — fuente S2, A VERIFICAR', 7)
@@ -377,7 +377,7 @@ def rules_sheet(wb, data, version):
         ('R3', 'Colores por la puntuación', 'Con los cortes activos de arriba: verde, amarillo, naranja o rojo.', 'Los cortes son los mismos, ahora rotulados como experimentales.'),
         ('R4', 'Proteínas y lácteos', 'Verde desde el corte de proteínas (15). Pueden ser naranja o rojo por su puntuación: el grupo no anula sodio, grasa saturada ni azúcar.', 'Se quitó el mínimo amarillo.'),
         ('R5', 'Sin pisos por grupo', 'Vegetales, frutas, grasas y víveres van por su puntuación. Ningún grupo mejora un color; no hay verde por el nombre.', 'Se quitaron: vegetales y frutas nunca peor que amarillo; víveres y granos siempre amarillo; grasas amarillas; mantequilla naranja fija.'),
-        ('R6', 'Grupo y formato separados', 'Lo que se bebe (jugos, agua de coco, refrescos, café con azúcar): como máximo naranja. La leche es lácteo y líquido: se juzga como lácteo. Las bebidas vegetales (avena, almendra, soya, arroz, coco para beber) tienen su propio grupo y se juzgan por su puntuación.', 'Antes el agua de coco era «grasa» en la lista general, la mantequilla «lácteo», las leches vegetales repartidas entre lácteo, proteína y bebida, y los jugos dependían del conjunto de datos de USDA.'),
+        ('R6', 'Grupo y formato separados', 'Las bebidas (agua de coco, refrescos, café con azúcar) y los jugos de fruta o vegetales: como máximo naranja. La leche es lácteo y líquido: se juzga como lácteo. Las bebidas vegetales (avena, almendra, soya, arroz, coco para beber) tienen su propio grupo, y los caldos son platos mixtos: se juzgan por su puntuación. Lo que se bebe no entra en el plato.', 'Antes el agua de coco era «grasa» en la lista general, la mantequilla «lácteo», las leches vegetales repartidas entre lácteo, proteína y bebida, y los jugos dependían del conjunto de datos de USDA.'),
         ('R7', 'Carnes procesadas', 'Como máximo naranja.', 'Igual.'),
         ('R8', 'Dulces, postres y picaderas; víveres, granos y cereales endulzados', 'Como máximo naranja. Endulzado se lee del nombre (granola, cereales azucarados…).', 'Igual (el tope de los víveres y granos endulzados se conserva de la versión anterior).'),
         ('R9', 'Preparación', 'Frito en abundante aceite, empanizado o rebozado: como máximo naranja. Frito en sartén: por su puntuación (la grasa ya está en sus valores). Sin grasa añadida: por su puntuación. Se lee de la descripción del registro, nunca de la palabra «frito» sola.', 'Antes todo lo que decía «frito» era como máximo naranja, incluido el huevo frito sin grasa añadida.'),
@@ -625,7 +625,7 @@ def change_reason(x, old):
     if e['rule'] == 'deepFriedCap' and 'Frito' not in old_rule:
         parts.append('Frito en abundante aceite: tope naranja')
     if e['rule'] == 'drinkCap' and 'Bebida' not in old_rule:
-        parts.append('Se bebe: tope naranja (grupo y formato separados)')
+        parts.append('Bebida o jugo: tope naranja (grupo y formato separados)')
     if old_rule.startswith('Bebida con calorías') and e['rule'] != 'drinkCap':
         parts.append('Ya no lleva el tope de bebidas (leche o bebida vegetal: por su grupo)')
     if e['rule'] == 'alcohol' and old_color != 'Rojo':

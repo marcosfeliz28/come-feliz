@@ -1894,7 +1894,7 @@ Los cinco casos de la auditoría se buscaron en el Excel original y en el códig
 
 ### Resultado anterior y nuevo por ID
 
-- De las 836 filas del Excel, **180 cambian de resultado**: 22 de las 187 de la app y 158 de las 649 de
+- De las 836 filas del Excel, **177 cambian de resultado**: 23 de las 187 de la app y 154 de las 649 de
   la lista general.
 - La tabla completa, con su motivo, está en la hoja «6. Cambios» y en
   `docs/revision-nutricional/semaforo-v2/cambios.csv`.
@@ -1974,15 +1974,15 @@ Casos de la revisión:
 
 **Excel recalculado con LibreOffice.**
 - 8.434 fórmulas y ningún error.
-- `semaforo_v2.py verify`: las 836 filas dan el mismo color que la app, y las 631 puntuaciones con
+- `semaforo_v2.py verify`: las 836 filas dan el mismo color que la app, y las 633 puntuaciones con
   rango coinciden (tolerancia de 0,05).
 - `verify-scenarios`, cinco escenarios de propuestas con 0 diferencias frente al motor:
 
   | Propuesta | Filas que cambian |
   |---|---|
   | Corte de proteínas en 20 | 19 |
-  | Amarillo en 0 | 55 |
-  | Naranja en −20 y verde en 50 | 51 |
+  | Amarillo en 0 | 54 |
+  | Naranja en −20 y verde en 50 | 52 |
   | Verde en 5 (fuera de orden) | 836 («Cortes inválidos») |
   | Texto en vez de número | 0 |
 
@@ -2015,3 +2015,24 @@ Casos de la revisión:
   principio que remite a esta versión.
 - **Tamaño de la app:** la base de alimentos genéricos pasa de 7,19 MB a 7,43 MB, por las columnas
   nuevas.
+
+### Revisión independiente de esta versión (3 de octubre de 2026, tarde)
+
+Una revisión aparte de los cuatro commits encontró reglas de texto que clasificaban mal. Se corrigió todo
+y se volvió a generar la base, `motor.json`, el Excel y `cambios.csv`.
+
+| Hallazgo | Ejemplo | Ahora |
+|---|---|---|
+| «pollo» dentro de «repollo» | `US2709773` Repollo verde, crudo: proteína | Vegetal (27 ensaladas y repollos) |
+| Lácteos y cereales con sabor sin azúcar añadido | `US171285` Yogur de frutas: verde | Azúcar añadido desconocido |
+| «dulce» solo | `US169998` Maíz dulce, `US171719` cerezas dulces, pescado de agua dulce | Sin azúcar añadido |
+| «Sugar-apples» como azúcar | `US168175` Anón: sin color | Fruta, verde |
+| Agua tónica como agua | `US2710538`: naranja | Refresco con azúcar añadido |
+| `fr-limon` es «Limón (jugo)» | Verde, distinto del jugo genérico | Jugo y líquido, igual que `US167747` |
+| Cereales escarchados sin el tope de endulzados | `US172990` Frosted Flakes: amarillo | Naranja |
+| Frituras no marcadas | `US2708717` Bacalaítos fritos | Frito en abundante aceite |
+| Caldos y leche en polvo reconstituida | Contaban en el plato y en las recetas | Líquidos: fuera del plato; los caldos van por su puntuación |
+| Recetas con ingredientes sin grupo | Contaban una vez por ingrediente | Una vez por receta |
+
+Los IDs y los nutrientes de los 13.552 alimentos no cambiaron. El tope de «se bebe» queda definido así:
+bebidas y jugos de fruta o vegetales. La leche, las bebidas vegetales y los caldos van por su grupo.

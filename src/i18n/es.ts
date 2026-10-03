@@ -1076,7 +1076,7 @@ export const es = {
     rule: {
       score: 'Por los nutrientes que aporta por cada caloría.',
       proteinCut: 'Proteínas y lácteos pasan a verde desde una puntuación menor (parámetro experimental).',
-      drinkCap: 'Se bebe: como máximo naranja (tope experimental; la leche y las bebidas vegetales se juzgan por su grupo).',
+      drinkCap: 'Bebida o jugo: como máximo naranja (tope experimental; la leche, las bebidas vegetales y los caldos se juzgan por su grupo).',
       processedCap: 'Carne procesada: como máximo naranja (tope experimental).',
       treatCap: 'Dulce, postre o snack: como máximo naranja (tope experimental).',
       sweetenedCap: 'Víveres, granos o cereales endulzados: como máximo naranja (tope experimental).',
@@ -1094,7 +1094,7 @@ export const es = {
     },
     missing: 'Le falta: {{list}}. Un dato que falta no se cuenta como cero.',
     sugarRange: 'No sabemos cuánto de su azúcar es añadido: si todo lo fuera, sería «{{worst}}»; si nada, «{{best}}».',
-    noGroupHint: 'Alimentos propios, recetas y fotos con IA no tienen grupo, así que no se clasifican.',
+    noGroupHint: 'Los alimentos propios, las recetas, las fotos con IA, los productos de marca o escaneados y los registros rápidos no tienen grupo, así que no se clasifican.',
     nutrient: {
       protein: 'proteína',
       fiber: 'fibra',
@@ -1143,12 +1143,12 @@ export const es = {
       mixed: 'Lo clasificado es sobre todo un plato mixto.',
       none: 'No pudimos clasificar ningún alimento de esta comida.',
     },
-    drunk: 'Lo que se bebe (leche, jugos, bebidas) no entra en el plato.',
+    drunk: 'Lo que se bebe (leche, jugos, bebidas, caldos) no entra en el plato.',
     recipe_one: 'La receta «{{names}}» se reparte entre sus ingredientes según su peso crudo, sin el agua ni otros líquidos (aproximado).',
     recipe_other: 'Las recetas {{names}} se reparten entre sus ingredientes según su peso crudo, sin el agua ni otros líquidos (aproximado).',
     note: 'Guía propia de Come Feliz, no una recomendación oficial: proteína y vegetales primero, y víveres y granos en porción pequeña. Los porcentajes se redondean para sumar 100.',
-    unknown_one: '{{count}} alimento no tiene grupo (alimentos propios o fotos con IA): va como «Sin clasificar» y cuenta en el total.',
-    unknown_other: '{{count}} alimentos no tienen grupo (alimentos propios o fotos con IA): van como «Sin clasificar» y cuentan en el total.',
+    unknown_one: '{{count}} alimento no tiene grupo (propio, foto con IA, producto de marca, registro rápido o receta con ingredientes sin grupo): va como «Sin clasificar» y cuenta en el total.',
+    unknown_other: '{{count}} alimentos no tienen grupo (propios, fotos con IA, productos de marca, registros rápidos o recetas con ingredientes sin grupo): van como «Sin clasificar» y cuentan en el total.',
   },
   coachMsg: {
     eyebrow: 'Mensaje de tu coach',

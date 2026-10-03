@@ -166,6 +166,8 @@ describe('group and format: rules that cap, and none that lift', () => {
     expect(evaluateFood(scored(20, 0, { group: 'veg', liquid: true })).rule).toBe('drinkCap');
     expect(evaluateFood(scored(20, 0, { group: 'dairy', liquid: true }))).toMatchObject({ light: 'green', rule: 'score' });
     expect(evaluateFood(scored(20, 0, { group: 'plantDrink', liquid: true }))).toMatchObject({ light: 'green', rule: 'score' });
+    // A broth is a liquid (off the plate) but a mixed dish: judged by its score.
+    expect(evaluateFood(scored(20, 0, { group: 'mixed', liquid: true }))).toMatchObject({ light: 'green', rule: 'score' });
   });
 
   it('processed meats, sweets and snacks at most orange; sweetened roots, grains and cereals too (kept from the first version)', () => {
@@ -263,8 +265,10 @@ describe('P6: more cases, and when different preparations must differ', () => {
   it('lemon juice: a fruit juice in every data set (FNDDS files it as a condiment), capped as a liquid', () => {
     expect(treatment(generic('US167747'))).toEqual({ group: 'fruit', liquid: true, rule: 'drinkCap', light: 'orange' });
     expect(treatment(generic('US2709181'))).toEqual(treatment(generic('US167747')));
+    // The app's own «Limón (jugo)» is lime juice: the same treatment.
+    expect(treatment(local('fr-limon'))).toEqual(treatment(generic('US167747')));
     // The whole lemon is eaten, not drunk: green by its score. The difference is the (experimental) liquid cap.
-    expect(local('fr-limon')).toMatchObject({ light: 'green', rule: 'score' });
+    expect(generic('US167746')).toMatchObject({ light: 'green', rule: 'score', quality: { group: 'fruit' } });
   });
 
   it('tomato juice: a vegetable juice in both data sets (SR Legacy filed it with vegetables, without the cap)', () => {
@@ -359,6 +363,36 @@ describe('food groups of the generic list (scripts/food-groups.js)', () => {
     expect(groupOf({ category_es: 'Frutas y jugos de frutas', name_es: 'Peras, enlatadas, en almíbar' })).toMatchObject({ addedSugar: 'unknown', sweetened: true });
     expect(groupOf({ category_es: 'Productos de panadería', name_es: 'Pan, blanco' }).addedSugar).toBe('unknown');
     expect(groupOf({ category_es: 'Cereales y pasta', name_es: 'Arroz, blanco, cocido' }).addedSugar).toBe('none');
+  });
+
+  it('review of the review (3 October): words that misled the rules', () => {
+    const g = (category_es: string, name_es: string, name_en = '') => groupOf({ category_es, name_es, name_en });
+    // «repollo» is not «pollo».
+    expect(g('Repollo', 'Repollo verde, crudo').group).toBe('veg');
+    // Flavoured yogurt may have added sugar; sweet corn, sweet cherries and freshwater fish don't.
+    expect(g('Productos lácteos y huevos', 'Yogur, de frutas, bajo en grasa').addedSugar).toBe('unknown');
+    expect(g('Productos lácteos y huevos', 'Yogur, de vainilla, bajo en grasa').addedSugar).toBe('unknown');
+    expect(g('Vegetales y productos de vegetales', 'Maíz dulce, amarillo, crudo').addedSugar).toBe('none');
+    expect(g('Frutas y jugos de frutas', 'Cerezas, dulces, crudas').addedSugar).toBe('none');
+    expect(g('Productos de pescados y mariscos', 'Pescado, lubina de agua dulce, especies mixtas, crudo').addedSugar).toBe('none');
+    expect(g('Vegetales y productos de vegetales', 'Guisantes verdes dulces, enlatados, con sodio y azúcar añadidos').addedSugar).toBe('unknown');
+    // «Sugar-apples» is a fruit; a sugar substitute isn't sugar; sugar is.
+    expect(g('Frutas y jugos de frutas', 'Chirimoya de azúcar (sweetsop), cruda', 'Sugar-apples, (sweetsop), raw').addedSugar).toBe('none');
+    expect(g('Sustitutos de azúcar', 'Sustituto de azúcar, stevia, líquido', 'Sugar substitute, stevia, liquid').addedSugar).not.toBe('all');
+    expect(g('Azúcares y miel', 'Azúcares, granulados', 'Sugars, granulated').addedSugar).toBe('all');
+    // Tonic water is a sweetened soda; muffins and flavoured oatmeal are made starches.
+    expect(g('Agua saborizada o carbonatada', 'Agua tónica', 'Tonic water')).toMatchObject({ group: 'drink', addedSugar: 'all' });
+    expect(g('Productos de panadería', 'Muffins, de salvado de trigo, tipo tostadora con pasas').addedSugar).toBe('unknown');
+    expect(g('Cereales calientes', 'Avena, instantánea, sabor a arce').addedSugar).toBe('unknown');
+    // Frosted cereals are sweetened; fritters are deep-fried; frying oil is not «a fried food».
+    expect(g('Cereales de desayuno', 'Cereales listos para comer, Frosted Flakes (hojuelas escarchadas)', 'Cereals ready-to-eat, Frosted Flakes')).toMatchObject({ group: 'starch', sweetened: true });
+    expect(g('Platos mixtos de mariscos', 'Bacalaítos fritos').preparation).toBe('deepFried');
+    expect(g('Grasas y aceites', 'Aceite, industrial, soya, refinado, para wok y fritura ligera').preparation).toBeNull();
+    // Broths and reconstituted powdered milk are drunk; canned chicken «con caldo» and dry bouillon aren't.
+    expect(g('Sopas', 'Sopa, caldo de pollo, lista para servir')).toMatchObject({ group: 'mixed', liquid: true });
+    expect(g('Sopas', 'Sopa, caldo de pollo o bouillon, seco').liquid).toBe(false);
+    expect(g('Productos de aves', 'Pollo, enlatado, solo carne, con caldo').liquid).toBe(false);
+    expect(g('Productos lácteos y huevos', 'Leche, en polvo, reconstituida, entera')).toMatchObject({ group: 'dairy', liquid: true });
   });
 
   it('alcohol by its content when the record has it (from 0.5 g per 100 g), else by name', () => {

@@ -147,6 +147,8 @@ const BY_ID: Record<string, Entry> = {
   'dr-refresco-cola': ['drink', 'sugar:all'],
   // A 100 % juice keeps its group and is a liquid (as in the generic list); sweetened juices are drinks.
   'dr-jugo-naranja': ['fruit', 'liquid', 'sugar:none'],
+  // «Limón (jugo)»: lime juice, as the generic lemon and lime juices.
+  'fr-limon': ['fruit', 'liquid', 'sugar:none'],
   'dr-agua-coco': ['drink', 'sugar:none'],
   'dr-cafe-negro': ['drink', 'sugar:none'],
   'b-leche-entera': ['dairy', 'liquid'],

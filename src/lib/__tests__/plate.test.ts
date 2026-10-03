@@ -121,8 +121,10 @@ describe('recipes: split by their ingredients, only when the recipe exists', () 
   });
 
   it('an ingredient without a group stays unclassified; a recipe of liquids is drunk', () => {
-    const withCustom = { name: 'Mi sopa', items: [{ grams: 100, group: 'veg' as FoodGroup }, { grams: 100, group: null }] };
-    expect(plateOf(recipePlateItems(300, withCustom))).toMatchObject({ classifiedPct: 50, complete: false, unknown: 1 });
+    const withCustom = { name: 'Mi sopa', items: [{ grams: 100, group: 'veg' as FoodGroup }, { grams: 100, group: null }, { grams: 50, group: null }] };
+    // Two own ingredients, one logged recipe: counted once.
+    expect(plateOf(recipePlateItems(250, withCustom))).toMatchObject({ classifiedPct: 40, complete: false, unknown: 1 });
+    expect(plateOf([...recipePlateItems(250, withCustom), { grams: 50, group: null }])?.unknown).toBe(2);
     const smoothie = { name: 'Batido', items: [{ grams: 200, group: 'dairy' as FoodGroup, liquid: true }, { grams: 100, group: 'drink' as FoodGroup, liquid: true }] };
     expect(recipePlateItems(300, smoothie)).toEqual([{ grams: 300, group: null, liquid: true, recipe: 'Batido' }]);
     expect(plateOf(recipePlateItems(300, smoothie))).toBeNull();

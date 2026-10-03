@@ -111,7 +111,9 @@ export function PlateCard({ plate }: { plate: Plate }) {
         {[
           t('plate.note'),
           plate.unknown > 0 ? t('plate.unknown', { count: plate.unknown }) : null,
-          plate.recipes.length > 0 ? t('plate.recipe', { count: plate.recipes.length, names: plate.recipes.map((r) => `«${r}»`).join(', ').replace(/^«(.*)»$/, '$1') }) : null,
+          plate.recipes.length > 0
+            ? t('plate.recipe', { count: plate.recipes.length, names: plate.recipes.length === 1 ? plate.recipes[0] : plate.recipes.map((r) => `«${r}»`).join(', ') })
+            : null,
           plate.drunk > 0 ? t('plate.drunk') : null,
         ]
           .filter(Boolean)

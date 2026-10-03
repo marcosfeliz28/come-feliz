@@ -10,16 +10,17 @@ import type { Nutrients } from './types';
  * evaluateFood — and the app and the review workbook use it (src/lib/__tests__/semaforoExport.test.ts).
  *
  * Order, each step final (review of 3 October 2026):
- *   1. criteria or data that can't be used → no evaluation («invalid»);
- *   2. no group, group «other» (spices, condiments) or under 5 kcal per 100 g → no color;
+ *   1. criteria that can't be used → no evaluation («invalid»); no group → no color;
+ *   2. data that can't be right → no evaluation («invalid»); group «other» (spices, condiments) or
+ *      under 5 kcal per 100 g → no color;
  *   3. alcohol (by its content or the record) → red with its own message, before anything else;
  *   4. a nutrient the score needs is missing → «incomplete», naming it (missing is not zero);
  *   5. the score: NRF8.3 per 100 kcal. Added sugars aren't in the data, so the score is a range:
  *      with none of the sugar added and with all of it added (FDA: sugars naturally in milk, fruit
  *      and vegetables are not added). Both ends get a color; if they differ → «incomplete»;
  *   6. color by the cut points; protein foods and dairy turn green from their own (experimental) cut;
- *   7. caps, never a better color than orange (experimental, pending review): drinks and liquids
- *      (juices too; not milk nor plant drinks, judged by their group), processed meats, sweets and
+ *   7. caps, never a better color than orange (experimental, pending review): drinks and juices
+ *      (milk, plant drinks and broths are liquids too, judged by their group), processed meats, sweets and
  *      snacks, sweetened roots, grains and cereals, and battered, breaded or deep-fried foods.
  * A group never makes a color better: there are no floors (a group doesn't cancel sodium, saturated
  * fat or sugar). Frying is read from how the record says it was cooked, never from the word alone.
@@ -291,10 +292,10 @@ function colorOf(score: number, q: FoodQuality, c: Criteria): { light: Light; ru
       rule = id;
     }
   };
-  // Group and format are separate: a liquid milk is dairy AND a drink. Precedence (explicit): milk and
-  // plant drinks are judged by their group; any other liquid (juices, coconut water, sodas, coffee
-  // with sugar…) and the group «drink» at most orange.
-  cap(q.group === 'drink' || (q.liquid === true && q.group !== 'dairy' && q.group !== 'plantDrink'), 'drinkCap');
+  // Group and format are separate: a liquid milk is dairy AND a drink. Precedence (explicit): the group
+  // «drink» (coconut water, sodas, coffee with sugar…) and juices (fruit or vegetables, liquid) at most
+  // orange; milk, plant drinks and broths are judged by their group.
+  cap(q.group === 'drink' || (q.liquid === true && (q.group === 'fruit' || q.group === 'veg')), 'drinkCap');
   cap(q.group === 'processed', 'processedCap');
   cap(q.group === 'treat', 'treatCap');
   // Kept from the first version: roots, grains and cereals sweetened by their name (granola, frosted cereals).
@@ -385,7 +386,7 @@ export type Plate = {
   classifiedPct: number;
   /** True when every gram on the plate is classified: only then can the plate be judged as a whole. */
   complete: boolean;
-  /** How many foods have no group: their grams are «Sin clasificar». */
+  /** How many logged foods have no group, or recipes with an ingredient of unknown group: their grams are «Sin clasificar». */
   unknown: number;
   /** Grams left off the plate because they are drunk. */
   drunk: number;
@@ -435,6 +436,8 @@ export function plateOf(items: readonly PlateItem[]): Plate | null {
   let unknown = 0;
   let drunk = 0;
   const recipes = new Set<string>();
+  // A recipe with ingredients of unknown group counts once, as one logged food.
+  const recipesWithUnknown = new Set<string>();
   for (const i of items) {
     if (!(i.grams > 0)) continue;
     if (i.recipe) recipes.add(i.recipe);
@@ -443,7 +446,8 @@ export function plateOf(items: readonly PlateItem[]): Plate | null {
       continue;
     }
     if (!i.group) {
-      unknown++;
+      if (i.recipe) recipesWithUnknown.add(i.recipe);
+      else unknown++;
       grams.unclassified += i.grams;
       continue;
     }
@@ -451,6 +455,7 @@ export function plateOf(items: readonly PlateItem[]): Plate | null {
     if (part) grams[part] += i.grams;
     else drunk += i.grams;
   }
+  unknown += recipesWithUnknown.size;
   const classified = PLATE_PARTS.reduce((s, p) => s + (p === 'unclassified' ? 0 : grams[p]), 0);
   const total = classified + grams.unclassified;
   if (total <= 0) return null;

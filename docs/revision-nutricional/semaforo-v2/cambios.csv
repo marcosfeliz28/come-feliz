@@ -9,7 +9,7 @@ fr-guanabana,app,Guanábana,Verde,Verde,no,Puntuación,Sin cambio de color
 fr-guayaba,app,Guayaba,Verde,Verde,no,Puntuación,Sin cambio de color
 fr-guineo-maduro,app,Guineo maduro,Verde,Verde,no,Puntuación,Sin cambio de color
 fr-lechosa,app,Lechosa,Verde,Verde,no,Puntuación,Sin cambio de color
-fr-limon,app,Limón (jugo),Verde,Verde,no,Puntuación,Sin cambio de color
+fr-limon,app,Limón (jugo),Verde,Naranja,sí,Bebida o jugo: como máximo naranja,Bebida o jugo: tope naranja (grupo y formato separados)
 fr-mango,app,Mango,Verde,Verde,no,Puntuación,Sin cambio de color
 fr-manzana,app,Manzana,Verde,Verde,no,Puntuación,Sin cambio de color
 fr-nispero,app,Níspero,Verde,Verde,no,Puntuación,Sin cambio de color
@@ -65,8 +65,8 @@ do-platano-maduro-hervido,app,Plátano maduro hervido,Amarillo,Verde,sí,Puntuac
 b-pure-papa,app,Puré de papa,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
 la-tortilla-harina,app,Tortilla de harina,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
 la-tortilla-maiz,app,Tortilla de maíz,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
-dr-agua-coco,app,Agua de coco,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
-dr-jugo-naranja,app,Jugo de naranja natural,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+dr-agua-coco,app,Agua de coco,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Sin cambio de color
+dr-jugo-naranja,app,Jugo de naranja natural,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Grupo: Bebida → Fruta
 b-mantequilla,app,Mantequilla,Naranja,Rojo,sí,Puntuación,"Mantequilla y similares: por su puntuación (grasa saturada), sin color fijo"
 b-pizza-queso,app,Pizza de queso,Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
 b-jamon-pavo,app,Jamón de pavo,Naranja,Naranja,no,Puntuación,Sin cambio de color
@@ -195,20 +195,20 @@ US171276,general,"Leche, enlatada, evaporada, con vitamina D añadida y sin vita
 US172179,general,Queso cottage,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
 US173417,general,Queso cottage bajo en grasa (1%),Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
 US170848,general,Queso parmesano,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
-US2705431,general,Yogur griego de frutas,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US2705431,general,Yogur griego de frutas,Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,"El azúcar añadido no se conoce y cambia el color; Ya no aplica el corte de proteínas (no es proteína ni lácteo, o su puntuación ya no llega)"
 US170903,general,Yogur griego natural bajo en grasa,Verde,Verde,no,Puntuación,Sin cambio de color
 US170886,general,Yogur natural bajo en grasa,Verde,Verde,no,Puntuación,Sin cambio de color
-US2705427,general,"Yogur, de leche baja en grasa, de frutas",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
-US170174,general,Agua de coco,Verde,Naranja,sí,Se bebe: como máximo naranja,Se quitó el amarillo fijo de las grasas; Se bebe: tope naranja (grupo y formato separados); Grupo: Grasa → Bebida
+US2705427,general,"Yogur, de leche baja en grasa, de frutas",Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,"El azúcar añadido no se conoce y cambia el color; Ya no aplica el corte de proteínas (no es proteína ni lácteo, o su puntuación ya no llega)"
+US170174,general,Agua de coco,Verde,Naranja,sí,Bebida o jugo: como máximo naranja,Se quitó el amarillo fijo de las grasas; Bebida o jugo: tope naranja (grupo y formato separados); Grupo: Grasa → Bebida
 US171707,general,Aguacate criollo (tipo Florida),Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
 US170556,general,Semillas de auyama (calabaza),Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
 US169414,general,"Semillas, linaza",Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
 US170150,general,"Semillas, semillas de ajonjolí, enteras, secas",Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
-US168175,general,Anón,Verde,Sin color (faltan datos),sí,Faltan nutrientes (ausente no es cero),Faltan azúcares: ausente no es cero
+US168175,general,Anón,Verde,Verde,no,Puntuación,Sin cambio de color
 US171711,general,Arándanos azules,Verde,Verde,no,Puntuación,Sin cambio de color
 US171715,general,"Carambola, (fruta estrella), cruda",Verde,Verde,no,Puntuación,Sin cambio de color
 US171686,general,Cereza (acerola),Verde,Verde,no,Puntuación,Sin cambio de color
-US171719,general,Cereza dulce (importada),Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US171719,general,Cereza dulce (importada),Verde,Verde,no,Puntuación,Sin cambio de color
 US173953,general,Chirimoya,Verde,Verde,no,Puntuación,Sin cambio de color
 US169949,general,Ciruela,Verde,Verde,no,Puntuación,Sin cambio de color
 US169928,general,Durazno,Verde,Verde,no,Puntuación,Sin cambio de color
@@ -362,7 +362,7 @@ US174271,general,"Soya, madura, cocida, hervida, sin sal",Verde,Verde,no,Puntuac
 US174270,general,"Soya, semillas maduras, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
 US175177,general,"Tilapia, horneada",Verde,Verde,no,Puntuación,Sin cambio de color
 US169230,general,Ajo,Verde,Verde,no,Puntuación,Sin cambio de color
-US169383,general,Ají morrón amarillo,Verde,Sin color (faltan datos),sí,Faltan nutrientes (ausente no es cero),Faltan azúcares: ausente no es cero
+US169383,general,Ají morrón amarillo,Verde,Verde,no,Puntuación,Sin cambio de color
 US170108,general,Ají morrón rojo,Verde,Verde,no,Puntuación,Sin cambio de color
 US170427,general,Ají morrón verde,Verde,Verde,no,Puntuación,Sin cambio de color
 US170106,general,Ají picante,Verde,Verde,no,Puntuación,Sin cambio de color
@@ -397,11 +397,11 @@ US170017,general,"Guisantes, verdes, congelados, cocidos, hervidos, escurridos, 
 US169961,general,Habichuelas verdes (vainitas),Verde,Verde,no,Puntuación,Sin cambio de color
 US169141,general,Habichuelas verdes hervidas,Verde,Verde,no,Puntuación,Sin cambio de color
 US168576,general,Jalapeño,Verde,Verde,no,Puntuación,Sin cambio de color
-US170545,general,Jugo de tomate,Verde,Naranja,sí,Se bebe: como máximo naranja,Se bebe: tope naranja (grupo y formato separados)
+US170545,general,Jugo de tomate,Verde,Naranja,sí,Bebida o jugo: como máximo naranja,Bebida o jugo: tope naranja (grupo y formato separados)
 US169248,general,Lechuga repollada (iceberg),Verde,Verde,no,Puntuación,Sin cambio de color
 US169247,general,Lechuga romana,Verde,Verde,no,Puntuación,Sin cambio de color
-US169999,general,"Maíz dulce, amarillo, cocido, hervido, escurrido, sin sal",Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
-US169998,general,"Maíz dulce, amarillo, crudo",Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169999,general,"Maíz dulce, amarillo, cocido, hervido, escurrido, sin sal",Verde,Verde,no,Puntuación,Sin cambio de color
+US169998,general,"Maíz dulce, amarillo, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
 US169260,general,Molondrón,Verde,Verde,no,Puntuación,Sin cambio de color
 US169261,general,Molondrón hervido,Verde,Verde,no,Puntuación,Sin cambio de color
 US168569,general,Palmito enlatado,Verde,Verde,no,Puntuación,Sin cambio de color
@@ -582,27 +582,27 @@ US169985,general,"Yuca, cruda",Amarillo,Amarillo,no,Puntuación,Se quitó el ama
 US170072,general,Ñame hervido,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
 US170071,general,"Ñame, crudo",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
 US168556,general,Kétchup,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
-US169214,general,"Maíz dulce amarillo, enlatado, grano entero, sólidos escurridos",Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169214,general,"Maíz dulce amarillo, enlatado, grano entero, sólidos escurridos",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
 US169378,general,Pepinillos dulces,Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el mínimo amarillo del grupo
 US168558,general,Pepinillos encurtidos,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
-US2710384,general,Café con leche,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
-US171891,general,Café espresso,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
-US171893,general,Café instantáneo en polvo,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
-US2710602,general,Horchata,Naranja,Naranja,no,Se bebe: como máximo naranja,Se bebe: tope naranja (grupo y formato separados)
-US169110,general,Jugo de chinola natural,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
-US168156,general,"Jugo de lima, crudo",Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
-US167771,general,"Jugo de manzana, enlatado o embotellado, sin azúcar, con ácido ascórbico agregado",Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
-US169098,general,Jugo de naranja natural,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
-US169100,general,"Jugo de naranja, refrigerado, incluye de concentrado",Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
-US168187,general,Jugo de piña,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
-US168207,general,Jugo de uva,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+US2710384,general,Café con leche,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Sin cambio de color
+US171891,general,Café espresso,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Sin cambio de color
+US171893,general,Café instantáneo en polvo,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Sin cambio de color
+US2710602,general,Horchata,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Bebida o jugo: tope naranja (grupo y formato separados)
+US169110,general,Jugo de chinola natural,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Grupo: Bebida → Fruta
+US168156,general,"Jugo de lima, crudo",Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Grupo: Bebida → Fruta
+US167771,general,"Jugo de manzana, enlatado o embotellado, sin azúcar, con ácido ascórbico agregado",Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Grupo: Bebida → Fruta
+US169098,general,Jugo de naranja natural,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Grupo: Bebida → Fruta
+US169100,general,"Jugo de naranja, refrigerado, incluye de concentrado",Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Grupo: Bebida → Fruta
+US168187,general,Jugo de piña,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Grupo: Bebida → Fruta
+US168207,general,Jugo de uva,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Grupo: Bebida → Fruta
 US174832,general,Leche de almendras sin azúcar,Naranja,Verde,sí,Puntuación,Ya no lleva el tope de bebidas (leche o bebida vegetal: por su grupo); Grupo: Bebida → Bebida vegetal
 US171942,general,Leche de arroz,Naranja,Verde,sí,Puntuación,Ya no lleva el tope de bebidas (leche o bebida vegetal: por su grupo); Grupo: Bebida → Bebida vegetal
 US174116,general,Leche de coco (bebida),Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Ya no lleva el tope de bebidas (leche o bebida vegetal: por su grupo); Grupo: Bebida → Bebida vegetal
-US167785,general,Néctar de mango,Naranja,Naranja,no,Se bebe: como máximo naranja,Se bebe: tope naranja (grupo y formato separados)
-US173181,general,Proteína de soya en polvo,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
-US173177,general,Proteína whey aislada en polvo,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
-US173180,general,Proteína whey en polvo,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
+US167785,general,Néctar de mango,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Bebida o jugo: tope naranja (grupo y formato separados)
+US173181,general,Proteína de soya en polvo,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Sin cambio de color
+US173177,general,Proteína whey aislada en polvo,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Sin cambio de color
+US173180,general,Proteína whey en polvo,Naranja,Naranja,no,Bebida o jugo: como máximo naranja,Sin cambio de color
 US171401,general,Manteca de cerdo,Naranja,Rojo,sí,Puntuación,"Mantequilla y similares: por su puntuación (grasa saturada), sin color fijo"
 US171011,general,Manteca vegetal,Naranja,Rojo,sí,Puntuación,"Mantequilla y similares: por su puntuación (grasa saturada), sin color fijo"
 US172346,general,Margarina,Naranja,Naranja,no,Puntuación,"Mantequilla y similares: por su puntuación (grasa saturada), sin color fijo"

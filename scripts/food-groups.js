@@ -37,7 +37,7 @@ const CATEGORY_RULES = [
   [/productos lacteos y huevos/, 'dairy'],
   [/huevo|tortillas de huevo/, 'protein'],
   [/leche vegetal|yogur|queso|lacteo|leche/, 'dairy'],
-  [/carne|res\b|cordero|ternera|caza|aves|pollo|pavo|pato|cerdo|pescado|marisco|higado|visceras|legumbre|habichuelas, guisantes|soya y sustitutos/, 'protein'],
+  [/\b(carnes?|res|cordero|ternera|caza|aves|pollo|pavo|pato|cerdo|pescados?|mariscos?|higado|visceras|legumbres?)\b|habichuelas, guisantes|soya y sustitutos/, 'protein'],
   [/papa|almidon|maiz|vegetales fritos/, 'starch'],
   [/vegetal|lechuga|brocoli|espinaca|repollo|zanahoria|tomate|cebolla|habichuelas verdes|ensalada de repollo/, 'veg'],
   [/fruta|guineo|manzana|citrico|melon|mango|lechosa|pina|pera|uva|fresa|arandano|bayas|melocoton/, 'fruit'],
@@ -74,25 +74,30 @@ const NOT_PLAIN_JUICE = /bebida|coctel|ponche|refresco|nectar|mezcla|polvo|con l
 const VEG_JUICE = /^jugos? de (tomate|vegetales|zanahoria|remolacha|apio|pepino|repollo|chucrut|vegetal)/;
 // Drunk rather than eaten (not on the plate), by category or name; powders and cooking milks aside.
 const LIQUID_CATEGORY = /^(agua|batidos|bebidas|cafe$|cerveza$|jugo|otros jugos|otras bebidas|leche saborizada|leche,|leche vegetal$|licores|refrescos|te$|vino$)/;
-const NOT_LIQUID = /en polvo|polvo|evaporada|condensada|mezcla seca|concentrado congelado|granos de cafe|hojas de te|helad/;
+const NOT_LIQUID = /en polvo(?!.*reconstitu)|polvo(?!.*reconstitu)|evaporada|condensada|mezcla seca|concentrado congelado|granos de cafe|hojas de te|helad/;
+// Broth and stock (ready to serve, not cubes or powder): a liquid in a recipe, already in the cooked weight.
+const BROTH = /^(sopa, )?((sopa o |swanson, )?caldo|consome)\b/;
+const NOT_BROTH = /\bsec[oa]s?\b|\bdry\b|cubo|cubito|polvo|deshidratad|granulad|concentrad|pasta|sopa de|con (fideos|arroz|vegetales|verduras|pollo y|carne)/;
 const NUT_BUTTER = /^mantequillas? de (mani|almendras?|anacardo|sesamo|semillas|girasol|avellanas?|nueces|cacahuate|pistacho)\b/;
 const DAIRY_FAT = /^(mantequilla|margarina|manteca|ghee|sebo)\b(?! de)/;
 
 /** How it was cooked, from the record's own words (es and en): never «frito» alone for deep-frying. */
 const NO_ADDED_FAT = /sin grasa (anadida|agregada)|sin aceite|without (added )?fat|no added fat|cooked without fat/;
-const DEEP_FRIED = /empanizad|rebozad|apanad|capead|tempura|papitas|papas fritas|chicharr|frituras?\b|bunuelos?\b|croquetas?\b|nuggets?\b|tostones|breaded|battered|deep[- ]?fried|french[- ]fr(ied|ies)|fried, coated|coated, fried|(potato|tortilla|corn|plantain|banana) chips/;
+const DEEP_FRIED = /empanizad|rebozad|apanad|capead|tempura|papitas|papas fritas|chicharr|frituras?\b|bunuelos?\b|croquetas?\b|nuggets?\b|tostones|bacalaitos?|falafel|hush pupp|aros de cebolla|onion rings|breaded|battered|deep[- ]?fried|french[- ]fr(ied|ies)|fried, coated|coated, fried|(potato|tortilla|corn|plantain|banana) chips/;
 const FRIED = /\b(frit[oa]s?|sofrit[oa]s?|refrit[oa]s?|salteados?)\b|\b(fried|sauteed|stir[- ]fried|pan[- ]fried)\b|with added fat|made with (oil|butter|margarine)|cooked with (oil|fat|butter)/;
 
 /** Added sugars (FDA): which foods are sweeteners, which have only their own sugar. */
 const SWEETENER = /^(azucar|azucares|miel|sirope|jarabes?|melaza|panela|raspadura)\b(?!.*(sustituto|edulcorante|sin azucar))/;
-const SWEETENER_EN = /^(sugars?|honey|syrups?|molasses)\b/;
+const SWEETENER_EN = /^(sugars?|honey|syrups?|molasses)(,|$)(?!.*(substitute|sugar[- ]free|reduced[- ]sugar|sugar substitute))/;
 const REGULAR_SODA_EN = /^(beverages, )?(carbonated|soft drink|cola\b|soda\b|ginger ale|lemon-lime soda|root beer|tonic water)/;
-const NOT_REGULAR_SODA = /low calorie|diet|sugar[- ]free|zero|without sugar|unsweetened|club soda|seltzer|\bwater\b/;
-const SWEET_WORDS = /almibar|endulzad|azucarad|con azucar|confitad|glasead|en jarabe|saborizad|chocolate|dulce|caramel|miel\b|garapinad|frosted|sweetened|syrup|honey|candied|glazed|flavored/;
+const NOT_REGULAR_SODA = /low calorie|diet|sugar[- ]free|zero|without sugar|unsweetened|club soda|seltzer|(?<!tonic )\bwater\b/;
+const SWEET_WORDS = /almibar|endulzad|azucarad|con azucar|azucar(es)? anadid|anadid[oa]s? de azucar|receta dulce|added sugar|sugar added|confitad|glasead|escarchad|en jarabe|saborizad|chocolate|\bdulces? de\b|\ben dulce\b|\bcon dulce\b|salsa dulce|caramel|miel\b|garapinad|frosted|sweetened|syrup|honey|candied|glazed|flavored/;
+// Flavoured dairy and cereals: some of their sugar is likely added (fruit yogurt, vanilla, «sabor a…»).
+const FLAVORED = /\bde frutas?\b|con frutas?\b|frutos rojos|\bsabor(es)?\b|vainilla|fresa|melocoton|arandano|parfait|postre|batido|sundae|fruit|vanilla|strawberry|blueberry/;
 const UNSWEETENED = /sin azucar|sin endulzar|no endulzad|unsweetened|no sugar added|without added sugar|en agua\b|water pack/;
 const WHOLE_STARCH = /\b(yuca|mandioca|platanos?|batatas?|camote|papas?|name|yautia|malanga|taro|arroz|avena|quinoa|quinua|maiz|elote|cebada|trigo|bulgur|mijo|amaranto|cuscus|pasta|fideos|espaguetis?|macarrones|casabe|polenta|semola)\b/;
-const MADE_STARCH = /\b(pan|panes|galletas?|cereal(es)?|bizcocho|panecillos?|muffin|panqueques?|waffles?|barras?|pastel|bollos?|rosquillas?|tostadas?|croissant|pretzels?|mezcla|tortillas? de harina|granola)\b/;
-const PLAIN_DRINK = /^jugo de .*(crudo|natural|exprimido|100)|^agua\b|^cafe\b.*(colado|preparado|negro)|^te\b.*(preparado|infusion)|brewed|juice, (raw|fresh)|100% juice/;
+const MADE_STARCH = /\b(pan|panes|galletas?|cereal(es)?|bizcochos?|panecillos?|muffins?|bagels?|cookies?|panqueques?|waffles?|barras?|pastel(es)?|bollos?|rosquillas?|tostadas?|croissants?|pretzels?|mezcla|tortillas? de harina|granola|instantane[oa])\b/;
+const PLAIN_DRINK = /^jugo de .*(crudo|natural|exprimido|100)|^agua\b(?!.*(tonica|saborizad|con gas y sabor|vitamin|energ))|^cafe\b.*(colado|preparado|negro)|^te\b.*(preparado|infusion)|brewed|juice, (raw|fresh)|100% juice/;
 const SAUCE_OR_DRESSING = /aderezo|mayonesa|salsa|dressing|mayonnaise|sauce|ketchup|relish|encurtid|pickle/;
 const CANNED_FRUIT = /enlatad|canned|en jugo|juice pack|en almibar|syrup|confitad|candied/;
 
@@ -113,13 +118,14 @@ function addedSugarOf(group, name, nameEn) {
     case 'veg':
       return sweet || SAUCE_OR_DRESSING.test(name) ? 'unknown' : 'none';
     case 'dairy':
+      return sweet || FLAVORED.test(name) || FLAVORED.test(nameEn) || SAUCE_OR_DRESSING.test(name) ? 'unknown' : 'none';
     case 'protein':
       return sweet || SAUCE_OR_DRESSING.test(name) ? 'unknown' : 'none';
     case 'fat':
       if (NUT_BUTTER.test(name)) return UNSWEETENED.test(name) ? 'none' : 'unknown';
       return sweet || SAUCE_OR_DRESSING.test(name) ? 'unknown' : 'none';
     case 'starch':
-      return WHOLE_STARCH.test(name) && !MADE_STARCH.test(name) && !sweet ? 'none' : 'unknown';
+      return WHOLE_STARCH.test(name) && !MADE_STARCH.test(name) && !sweet && !FLAVORED.test(name) ? 'none' : 'unknown';
     case 'drink':
       return PLAIN_DRINK.test(name) && !sweet ? 'none' : 'unknown';
     case 'plantDrink':
@@ -159,7 +165,10 @@ function groupOf(food) {
     if (group === 'starch' && SWEET_BAKERY.test(name)) group = 'treat';
   }
   const words = `${name} ${nameEn}`;
-  const preparation = NO_ADDED_FAT.test(words)
+  const cookingFat = group === 'fat' && /^(aceite|grasa|manteca|margarina|shortening|oil|lard)\b/.test(name);
+  const preparation = cookingFat
+    ? null
+    : NO_ADDED_FAT.test(words)
     ? 'noAddedFat'
     : DEEP_FRIED.test(words)
       ? 'deepFried'
@@ -167,12 +176,13 @@ function groupOf(food) {
         ? 'fried'
         : null;
   const solidFat = group === 'fat' && DAIRY_FAT.test(name);
-  const sweetened = /almibar|endulzad|azucarad|con azucar|confitad|glasead|en jarabe|syrup/.test(name);
+  const sweetened = /almibar|endulzad|azucarad|con azucar|confitad|glasead|escarchad|en jarabe|syrup|frosted|sugar[- ]coated/.test(`${name} ${nameEn}`);
   const liquid =
     group === 'drink' ||
     group === 'plantDrink' ||
     (JUICE.test(name) && (group === 'fruit' || group === 'veg')) ||
-    (group === 'dairy' && /^(leche|bebida lactea|yogur bebible|kefir|suero de leche)\b/.test(name) && !/en polvo|condensada|evaporada|dulce|seca|polvo|helad/.test(name)) ||
+    (group === 'dairy' && /^(leche|bebida lactea|yogur bebible|kefir|suero de leche)\b/.test(name) && (/reconstitu/.test(name) || !/en polvo|condensada|evaporada|dulce|seca|polvo|helad/.test(name))) ||
+    (BROTH.test(name) && !NOT_BROTH.test(name)) ||
     (group !== 'fat' && LIQUID_CATEGORY.test(cat) && !NOT_LIQUID.test(name));
   // Alcohol by content where the record has it (half a gram per 100 g or more), else by name.
   const alcoholGrams = Number(food.alcohol_g);

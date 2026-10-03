@@ -1078,7 +1078,7 @@ export const en: Translation = {
     rule: {
       score: 'From the nutrients it brings for each calorie.',
       proteinCut: 'Protein foods and dairy turn green from a lower score (experimental parameter).',
-      drinkCap: 'It’s drunk: orange at most (experimental cap; milk and plant drinks are judged by their group).',
+      drinkCap: 'A drink or a juice: orange at most (experimental cap; milk, plant drinks and broths are judged by their group).',
       processedCap: 'Processed meat: orange at most (experimental cap).',
       treatCap: 'Sweet, dessert or snack: orange at most (experimental cap).',
       sweetenedCap: 'Sweetened roots, grains or cereals: orange at most (experimental cap).',
@@ -1096,7 +1096,7 @@ export const en: Translation = {
     },
     missing: 'Missing: {{list}}. A missing value is not counted as zero.',
     sugarRange: 'We don’t know how much of its sugar is added: if all of it were, it would be «{{worst}}»; if none, «{{best}}».',
-    noGroupHint: 'Your own foods, recipes and AI photos have no group, so they aren’t classified.',
+    noGroupHint: 'Your own foods, recipes, AI photos, branded or scanned products and quick entries have no group, so they aren’t classified.',
     nutrient: {
       protein: 'protein',
       fiber: 'fiber',
@@ -1145,12 +1145,12 @@ export const en: Translation = {
       mixed: 'What is classified is mostly a mixed dish.',
       none: 'We couldn’t classify any food in this meal.',
     },
-    drunk: 'What is drunk (milk, juices, drinks) isn’t on the plate.',
+    drunk: 'What is drunk (milk, juices, drinks, broths) isn’t on the plate.',
     recipe_one: 'The recipe «{{names}}» is split among its ingredients by their raw weight, without water or other liquids (approximate).',
     recipe_other: 'The recipes {{names}} are split among their ingredients by their raw weight, without water or other liquids (approximate).',
     note: 'Come Feliz’s own guide, not an official recommendation: protein and vegetables first, starchy roots and grains in a small portion. Percentages are rounded to add up to 100.',
-    unknown_one: '{{count}} food has no group (your own foods or AI photos): it shows as «Unclassified» and counts in the total.',
-    unknown_other: '{{count}} foods have no group (your own foods or AI photos): they show as «Unclassified» and count in the total.',
+    unknown_one: '{{count}} food has no group (your own, an AI photo, a branded product, a quick entry or a recipe with ingredients of no group): it shows as «Unclassified» and counts in the total.',
+    unknown_other: '{{count}} foods have no group (your own, AI photos, branded products, quick entries or recipes with ingredients of no group): they show as «Unclassified» and count in the total.',
   },
   coachMsg: {
     eyebrow: 'Message from your coach',
