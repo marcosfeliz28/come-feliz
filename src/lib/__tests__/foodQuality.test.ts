@@ -1,11 +1,14 @@
 /// <reference types="jest" />
 /*
- * The traffic light (improvement 24) and the Plato Come Feliz (improvement 21): the rules on made-up
- * foods, then real foods of the bundled generic list and the built-in list.
+ * The traffic light (improvement 24, experimental criterion reviewed on 3 October 2026) and the
+ * Plato Come Feliz (improvement 21): the documented rules on made-up foods with known scores, then
+ * the cases of the review (P1, P6) on real records of the bundled generic list and the built-in list.
+ * Each expected value comes from the rule as documented in src/lib/foodQuality.ts, not from what the
+ * screen showed before.
  */
-import { GROUPED_IDS } from '../../data/foodGroups';
+import { GROUPED_IDS, localFoodGroup } from '../../data/foodGroups';
 import { LOCAL_FOODS } from '../../data/foods-latam';
-import { foodLight, nrfScore, plateOf, type FoodQuality } from '../foodQuality';
+import { CRITERIA, criteriaErrors, evaluateFood, foodLight, NUTRIENT_UNITS, plateOf, withProposals, type Criteria, type FoodGroup, type FoodQuality } from '../foodQuality';
 import { formatNumber, percentsTo100 } from '../format';
 import { macroEnergyShare } from '../nutrition';
 import { qualityOf, type FoodRow } from '../genericFoods';
@@ -17,115 +20,308 @@ const { DatabaseSync } = require('node:sqlite') as {
 };
 /* eslint-enable @typescript-eslint/no-require-imports */
 
-const rich = { satFat: 0.1, vitA: 400, vitC: 30, calcium: 100, iron: 2, magnesium: 50, potassium: 500 };
-const food = (quality: FoodQuality, per100g = { kcal: 100, protein: 5, carbs: 10, fat: 1, fiber: 3, sugar: 2, sodium: 50 }) => ({ per100g, quality });
+/* ---------- Made-up foods with a score we can compute by hand ---------- */
 
-describe('the score: nutrients for their calories (NRF8.3)', () => {
-  it('needs every value; nothing for water, black coffee or diet drinks', () => {
-    expect(nrfScore({ kcal: 100, protein: 5, carbs: 10, fat: 1, sugar: 2, sodium: 50 }, { group: 'veg', nutrients: rich })).toBeNull();
-    expect(nrfScore({ kcal: 2, protein: 0, carbs: 0, fat: 0, fiber: 0, sugar: 0, sodium: 5 }, { group: 'drink', nutrients: rich })).toBeNull();
-    expect(nrfScore(food({ group: 'veg' }).per100g, { group: 'veg' })).toBeNull();
+// 100 kcal per 100 g and every other nutrient zero: score = 2 × protein − 5 × saturated fat.
+const ZERO = { fiber: 0, sugar: 0, sodium: 0, satFat: 0, vitA: 0, vitC: 0, calcium: 0, iron: 0, magnesium: 0, potassium: 0 };
+const scored = (protein: number, satFat = 0, quality: Partial<FoodQuality> = {}) => ({
+  per100g: { kcal: 100, protein, carbs: quality.nutrients?.sugar ?? 0, fat: satFat + 1 },
+  quality: { group: 'veg' as FoodGroup, addedSugar: 'none' as const, ...quality, nutrients: { ...ZERO, satFat, ...quality.nutrients } },
+});
+
+describe('the score and its cut points (experimental: 35 / 10 / −10)', () => {
+  it('the hand-computed score', () => {
+    expect(evaluateFood(scored(20)).score).toBe(40);
+    expect(evaluateFood(scored(0, 3)).score).toBe(-15);
+    expect(CRITERIA.version).toMatch(/experimental/);
   });
 
-  it('the sugar of fruit, vegetables and plain dairy is their own; in syrup it counts', () => {
-    const sweet = { kcal: 60, protein: 1, carbs: 15, fat: 0, fiber: 2, sugar: 13, sodium: 1 };
-    const plain = nrfScore(sweet, { group: 'fruit', nutrients: rich })!;
-    expect(plain).toBeGreaterThan(nrfScore(sweet, { group: 'fruit', sweetened: true, nutrients: rich })!);
-    expect(plain).toBeGreaterThan(nrfScore(sweet, { group: 'treat', nutrients: rich })!);
+  it('exact cuts and the values just above and below each one', () => {
+    const light = (protein: number, satFat = 0) => evaluateFood(scored(protein, satFat)).light;
+    expect(light(17.55)).toBe('green'); // 35.1
+    expect(light(17.5)).toBe('green'); // 35: the cut itself is green
+    expect(light(17.45)).toBe('yellow'); // 34.9
+    expect(light(5.05)).toBe('yellow'); // 10.1
+    expect(light(5)).toBe('yellow'); // 10
+    expect(light(4.95)).toBe('orange'); // 9.9
+    expect(light(0, 1.98)).toBe('orange'); // −9.9
+    expect(light(0, 2)).toBe('orange'); // −10
+    expect(light(0, 2.02)).toBe('red'); // −10.1
+  });
+
+  it('protein foods and dairy green from 15 (an experimental parameter); changing it changes those foods only', () => {
+    const protein = (p: number, c?: Criteria) => evaluateFood(scored(p, 0, { group: 'protein' }), c);
+    expect(protein(7.5)).toMatchObject({ light: 'green', rule: 'proteinCut' }); // 15
+    expect(protein(7.45)).toMatchObject({ light: 'yellow', rule: 'score' }); // 14.9
+    expect(evaluateFood(scored(7.5, 0, { group: 'dairy' })).rule).toBe('proteinCut');
+    expect(evaluateFood(scored(7.5, 0, { group: 'veg' })).light).toBe('yellow');
+    const at20 = withProposals(CRITERIA, { proteinGreenFrom: 20 });
+    expect(protein(7.5, at20).light).toBe('yellow');
+    expect(protein(10, at20)).toMatchObject({ light: 'green', rule: 'proteinCut' }); // 20
+    expect(evaluateFood(scored(10, 0, { group: 'veg' }), at20).light).toBe('yellow');
+  });
+
+  it('proposals: blank keeps the current value, 0 and negatives are kept, out of order is refused', () => {
+    expect(withProposals(CRITERIA, { green: '', yellow: null, orange: undefined })).toEqual(CRITERIA);
+    expect(withProposals(CRITERIA, { green: 'cuarenta' })).toEqual(CRITERIA);
+    const zero = withProposals(CRITERIA, { yellow: 0 });
+    expect(zero.cuts).toEqual({ green: 35, yellow: 0, orange: -10 });
+    expect(zero.version).toBe(`${CRITERIA.version}+propuesta`);
+    expect(evaluateFood(scored(0.5), zero).light).toBe('yellow'); // 1 ≥ 0
+    const negative = withProposals(CRITERIA, { orange: -20 });
+    expect(criteriaErrors(negative)).toEqual([]);
+    expect(evaluateFood(scored(0, 3), negative).light).toBe('orange'); // −15 ≥ −20
+    const disordered = withProposals(CRITERIA, { green: 5 });
+    expect(criteriaErrors(disordered)).toEqual(['cuts_out_of_order']);
+    expect(evaluateFood(scored(20), disordered)).toMatchObject({ status: 'invalid', light: null, rule: 'invalidCriteria' });
+    expect(criteriaErrors({ ...CRITERIA, cuts: { ...CRITERIA.cuts, yellow: Number.NaN } })).toEqual(['cuts_not_numbers']);
   });
 });
 
-describe('the 2026 pyramid adjusts the color', () => {
-  const poor = { satFat: 8, vitA: 0, vitC: 0, calcium: 5, iron: 0.2, magnesium: 3, potassium: 20 };
-  const poorPer100 = { kcal: 400, protein: 2, carbs: 60, fat: 15, fiber: 0, sugar: 35, sodium: 300 };
-
-  it('protein foods, dairy, vegetables and fruit are never orange or red', () => {
-    for (const group of ['protein', 'dairy', 'veg', 'fruit'] as const) expect(foodLight(food({ group, nutrients: poor }, poorPer100))).toBe('yellow');
+describe('what the score needs: missing is not zero', () => {
+  it('a missing nutrient makes the evaluation incomplete and names it; zero is a value', () => {
+    const missing = scored(20);
+    delete (missing.quality.nutrients as Partial<typeof ZERO>).vitA;
+    expect(evaluateFood(missing)).toMatchObject({ status: 'incomplete', light: null, rule: 'missingNutrients', missing: ['vitA'] });
+    expect(evaluateFood(scored(20))).toMatchObject({ status: 'complete', light: 'green' });
+    // Nothing known but the macronutrients: all the rest is missing (sugars too: their basis is unknown).
+    expect(evaluateFood({ per100g: { kcal: 100, protein: 5, carbs: 10, fat: 1 }, quality: { group: 'veg' } }).missing).toEqual(
+      Object.keys(NUTRIENT_UNITS).filter((k) => k !== 'protein'),
+    );
   });
 
-  it('roots and grains «con medida»; fried or sweetened, orange', () => {
-    expect(foodLight(food({ group: 'starch', nutrients: rich }))).toBe('yellow');
-    expect(foodLight(food({ group: 'starch', nutrients: poor }, poorPer100))).toBe('yellow');
-    expect(foodLight(food({ group: 'starch', fried: true, nutrients: rich }))).toBe('orange');
-    expect(foodLight(food({ group: 'starch', sweetened: true, nutrients: poor }, poorPer100))).toBe('red');
+  it('an incomplete result is never a color, whatever its partial score', () => {
+    const veryRich = scored(40);
+    delete (veryRich.quality.nutrients as Partial<typeof ZERO>).sodium;
+    expect(foodLight(veryRich)).toBeNull();
   });
 
-  it('healthy fats «con medida»; butter and lard orange', () => {
-    expect(foodLight(food({ group: 'fat', nutrients: poor }, poorPer100))).toBe('yellow');
-    expect(foodLight(food({ group: 'fat', solidFat: true, nutrients: rich }))).toBe('orange');
+  it('sugars: «none» doesn’t need them; unknown gives a range and no color when its ends differ', () => {
+    const noSugar = scored(20);
+    delete (noSugar.quality.nutrients as Partial<typeof ZERO>).sugar;
+    expect(evaluateFood(noSugar).status).toBe('complete');
+    noSugar.quality.addedSugar = 'unknown';
+    expect(evaluateFood(noSugar).missing).toEqual(['sugar']);
+    // 20 g of sugar per 100 kcal: −40 if all of it is added, 0 if none is.
+    const sweet = (addedSugar: 'none' | 'all' | 'unknown') => evaluateFood(scored(20, 0, { addedSugar, nutrients: { sugar: 20 } }));
+    expect(sweet('none')).toMatchObject({ status: 'complete', score: 40, scoreRange: [40, 40], light: 'green' });
+    expect(sweet('all')).toMatchObject({ status: 'complete', score: 0, scoreRange: [0, 0], light: 'orange' });
+    expect(sweet('unknown')).toMatchObject({ status: 'incomplete', light: null, rule: 'addedSugarUnknown', scoreRange: [0, 40], lightRange: ['orange', 'green'] });
+    // Same color at both ends: complete, with no single score.
+    expect(evaluateFood(scored(20, 0, { addedSugar: 'unknown', nutrients: { sugar: 1 } }))).toMatchObject({ status: 'complete', light: 'green', score: null, scoreRange: [38, 40] });
   });
 
-  it('sweets, processed meats and drinks at most orange; alcohol red; red when the score is very low', () => {
-    expect(foodLight(food({ group: 'treat', nutrients: rich }))).toBe('orange');
-    expect(foodLight(food({ group: 'treat', nutrients: poor }, poorPer100))).toBe('red');
-    expect(foodLight(food({ group: 'processed', nutrients: rich }))).toBe('orange');
-    expect(foodLight(food({ group: 'drink', nutrients: rich }))).toBe('orange');
-    expect(foodLight(food({ group: 'drink', alcohol: true, nutrients: rich }))).toBe('red');
-  });
-
-  it('anything fried at most orange; «other» (spices, baby food…) has no color', () => {
-    expect(foodLight(food({ group: 'protein', fried: true, nutrients: rich }))).toBe('orange');
-    expect(foodLight(food({ group: 'other', nutrients: rich }))).toBeNull();
-    expect(foodLight({ per100g: food({ group: 'veg' }).per100g })).toBeNull();
+  it('no color for zero or very low energy, foods without a group or in «other»', () => {
+    expect(evaluateFood({ ...scored(0), per100g: { kcal: 0, protein: 0, carbs: 0, fat: 0 } })).toMatchObject({ status: 'notApplicable', rule: 'lowEnergy' });
+    expect(evaluateFood({ ...scored(0), per100g: { kcal: 4.9, protein: 0, carbs: 1, fat: 0 } }).rule).toBe('lowEnergy');
+    expect(evaluateFood({ ...scored(0), per100g: { kcal: 5, protein: 0, carbs: 1, fat: 0.1 } }).status).toBe('complete');
+    expect(evaluateFood({ per100g: scored(10).per100g }).rule).toBe('noGroup');
+    expect(evaluateFood(scored(10, 0, { group: 'other' })).rule).toBe('otherGroup');
   });
 });
 
-describe('real foods', () => {
-  const db = new DatabaseSync('assets/data/generic-foods.db', { readOnly: true });
-  const generic = (name: string) => {
-    const row = db.prepare('SELECT * FROM foods WHERE name_es = ?').get(name) as FoodRow | undefined;
-    if (!row) throw new Error(`not in the list: ${name}`);
-    const per100g = { kcal: row.kcal, protein: row.protein, carbs: row.carbs, fat: row.fat, fiber: row.fiber ?? undefined, sugar: row.sugar ?? undefined, sodium: row.sodium ?? undefined };
-    return foodLight({ per100g, quality: qualityOf(row) });
+describe('invalid data and incompatible units', () => {
+  const invalid = (per100g: Partial<ReturnType<typeof scored>['per100g']>, nutrients: Partial<typeof ZERO> = {}) => {
+    const f = scored(10, 1, { nutrients });
+    return evaluateFood({ ...f, per100g: { ...f.per100g, ...per100g } });
   };
 
-  it('in the generic list', () => {
-    expect(generic('Espinaca, cruda')).toBe('green');
-    expect(generic('Leche, entera')).toBe('green');
-    expect(generic('Pan, blanco')).toBe('yellow');
-    expect(generic('Aceite de oliva')).toBe('yellow');
-    expect(generic('Tocineta (bacon), cruda')).not.toMatch(/green|yellow/);
-    expect(generic('Papa, papas fritas a la francesa, comida rápida')).toBe('orange');
-    expect(generic('Agua, del grifo')).toBeNull();
+  it('negative, not a number, or more than 100 g of macronutrients in 100 g', () => {
+    expect(invalid({}, { sodium: -1 })).toMatchObject({ status: 'invalid', light: null, rule: 'invalidData', problems: ['sodium_invalid'] });
+    expect(invalid({}, { vitC: Number.NaN }).problems).toEqual(['vitC_invalid']);
+    expect(invalid({ kcal: 950 }).problems).toEqual(['kcal_too_high']);
+    expect(invalid({ carbs: 95 }).problems).toEqual(['macros_over_100g']);
   });
 
-  const local = (id: string) => {
-    const f = LOCAL_FOODS.find((x) => x.id === id);
-    if (!f) throw new Error(id);
-    return foodLight(localFoodToItem(f, 'es'));
-  };
-
-  it('in the built-in list: only foods with a USDA record get a color', () => {
-    expect(local('b-huevo-hervido')).toBe('green');
-    expect(local('b-pechuga-plancha')).toBe('green');
-    expect(local('b-lentejas')).toBe('green');
-    expect(local('fr-mango')).toBe('green');
-    expect(local('b-arroz-blanco-hervido')).toBe('yellow');
-    expect(local('do-casabe')).toBe('yellow');
-    expect(local('do-tostones')).toBe('orange');
-    expect(local('b-mantequilla')).toBe('orange');
-    expect(local('b-azucar')).toBe('red');
-    expect(local('dr-refresco-cola')).toBe('red');
-    expect(local('dr-cerveza')).toBe('red');
-    // A home recipe with no USDA record: no color (the owner's decision).
-    expect(local('do-mangu')).toBeNull();
-    expect(local('do-sancocho')).toBeNull();
+  it('values in the wrong unit: saturated fat in mg, vitamin A in IU, sugars above the carbohydrates', () => {
+    expect(invalid({}, { satFat: 1500 }).problems).toEqual(['satFat_too_high', 'satFat_over_fat']);
+    expect(invalid({}, { vitA: 60_000 }).problems).toEqual(['vitA_too_high']);
+    expect(invalid({ carbs: 5 }, { sugar: 9 }).problems).toEqual(['sugar_over_carbs']);
   });
 
-  it('every food listed by id exists in the built-in list', () => {
+  it('the generic list takes vitamin A only in µg RAE and per 100 g, and never makes up a missing value', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const { qualityColumns } = require('../../../scripts/build-generic-foods.js') as { qualityColumns: (f: Record<string, string>) => Record<string, unknown> };
+    const row = { categoria_es: 'Vegetales y productos de vegetales', nombre_es: 'Zanahorias, crudas', nombre_en: 'Carrots, raw', fuente: 'USDA_SR_Legacy' };
+    expect(qualityColumns({ ...row, vit_a_rae_ug: '835', grasa_saturada_g: '0.04' })).toMatchObject({ vit_a: 835, sat_fat: 0.04, data_set: 'SR Legacy' });
+    // A value in IU (another column) is not converted: vitamin A stays missing.
+    expect(qualityColumns({ ...row, vit_a_iu: '16706' })).toMatchObject({ vit_a: null, sat_fat: null, potassium: null });
+    expect(NUTRIENT_UNITS).toMatchObject({ vitA: 'µg RAE', sodium: 'mg', satFat: 'g', sugar: 'g' });
+  });
+});
+
+describe('group and format: rules that cap, and none that lift', () => {
+  it('a group never makes a color better: no floors for protein, dairy, vegetables, fruit, fats or roots', () => {
+    for (const group of ['protein', 'dairy', 'veg', 'fruit', 'fat', 'starch'] as const) expect(evaluateFood(scored(0, 3, { group })).light).toBe('red');
+  });
+
+  it('roots and grains get the color of their score: no fixed yellow, no green by name', () => {
+    expect(evaluateFood(scored(20, 0, { group: 'starch' })).light).toBe('green');
+    expect(evaluateFood(scored(4, 0, { group: 'starch' })).light).toBe('orange');
+  });
+
+  it('liquids other than milk and plant drinks at most orange; milk and plant drinks by their group', () => {
+    expect(evaluateFood(scored(20, 0, { group: 'drink', liquid: true }))).toMatchObject({ light: 'orange', rule: 'drinkCap' });
+    expect(evaluateFood(scored(20, 0, { group: 'fruit', liquid: true }))).toMatchObject({ light: 'orange', rule: 'drinkCap' });
+    expect(evaluateFood(scored(20, 0, { group: 'veg', liquid: true })).rule).toBe('drinkCap');
+    expect(evaluateFood(scored(20, 0, { group: 'dairy', liquid: true }))).toMatchObject({ light: 'green', rule: 'score' });
+    expect(evaluateFood(scored(20, 0, { group: 'plantDrink', liquid: true }))).toMatchObject({ light: 'green', rule: 'score' });
+  });
+
+  it('processed meats, sweets and snacks at most orange', () => {
+    expect(evaluateFood(scored(20, 0, { group: 'processed' })).rule).toBe('processedCap');
+    expect(evaluateFood(scored(20, 0, { group: 'treat' })).rule).toBe('treatCap');
+    expect(evaluateFood(scored(0, 3, { group: 'treat' })).light).toBe('red');
+  });
+
+  it('cooking: deep-fried, battered or breaded at most orange; pan-fried with its fat counted and no added fat by score', () => {
+    expect(evaluateFood(scored(20, 0, { preparation: 'deepFried' }))).toMatchObject({ light: 'orange', rule: 'deepFriedCap' });
+    expect(evaluateFood(scored(20, 0, { preparation: 'fried' }))).toMatchObject({ light: 'green', rule: 'score' });
+    expect(evaluateFood(scored(20, 0, { preparation: 'noAddedFat' }))).toMatchObject({ light: 'green', rule: 'score' });
+  });
+
+  it('alcohol: red with its own rule, before everything else (also before missing values)', () => {
+    expect(evaluateFood({ per100g: { kcal: 230, protein: 0, carbs: 0, fat: 0 }, quality: { group: 'drink', liquid: true, alcohol: true } })).toMatchObject({
+      status: 'complete',
+      light: 'red',
+      rule: 'alcohol',
+    });
+  });
+});
+
+/* ---------- Real records: the review's cases ---------- */
+
+const db = new DatabaseSync('assets/data/generic-foods.db', { readOnly: true });
+const genericRow = (id: string) => {
+  const row = db.prepare('SELECT * FROM foods WHERE id = ?').get(id) as FoodRow | undefined;
+  if (!row) throw new Error(`not in the list: ${id}`);
+  return row;
+};
+const generic = (id: string) => {
+  const row = genericRow(id);
+  const per100g = { kcal: row.kcal, protein: row.protein, carbs: row.carbs, fat: row.fat, fiber: row.fiber ?? undefined, sugar: row.sugar ?? undefined, sodium: row.sodium ?? undefined };
+  const quality = qualityOf(row);
+  return { quality, ...evaluateFood({ per100g, quality }) };
+};
+const local = (id: string) => {
+  const f = LOCAL_FOODS.find((x) => x.id === id);
+  if (!f) throw new Error(id);
+  const item = localFoodToItem(f, 'es');
+  return { quality: item.quality, ...evaluateFood(item) };
+};
+/** What must match for two records to get «the same treatment». */
+const treatment = (r: ReturnType<typeof generic>) => ({ group: r.quality?.group, liquid: r.quality?.liquid ?? false, rule: r.rule, light: r.light });
+
+describe('P1: the five inconsistencies of the review', () => {
+  it('coconut water: a drink in both lists (it was a fat in the generic one), same rule and color', () => {
+    const expected = { group: 'drink', liquid: true, rule: 'drinkCap', light: 'orange' };
+    for (const id of ['US170174', 'US174831', 'US2707572']) expect(treatment(generic(id))).toEqual(expected);
+    expect(treatment(local('dr-agua-coco'))).toEqual(expected);
+    // Sweetened: its added sugar is unknown, the cap decides at both ends.
+    expect(generic('US2707573')).toMatchObject({ status: 'complete', light: 'orange', rule: 'drinkCap', quality: { addedSugar: 'unknown' } });
+  });
+
+  it('butter: a fat in both lists (the generic one called it dairy), by its score', () => {
+    for (const r of [generic('US173410'), generic('US173430'), local('b-mantequilla')]) {
+      expect(r).toMatchObject({ status: 'complete', light: 'red', rule: 'score', quality: { group: 'fat', solidFat: true } });
+    }
+  });
+
+  it('oat and unsweetened almond drinks: the same group and rules; their nutrients set the color', () => {
+    const oat = generic('US2705412');
+    const almond = generic('US174832');
+    expect(oat.quality).toMatchObject({ group: 'plantDrink', liquid: true, addedSugar: 'unknown' });
+    expect(almond.quality).toMatchObject({ group: 'plantDrink', liquid: true, addedSugar: 'none' });
+    expect([oat.rule, almond.rule]).toEqual(['score', 'score']);
+    // Different results are justified by the values: oat 25.7–34.8, unsweetened almond 110.3 (fortified, 15 kcal).
+    expect(oat).toMatchObject({ light: 'yellow', scoreRange: [25.7, 34.8] });
+    expect(almond).toMatchObject({ light: 'green', score: 110.3 });
+  });
+
+  it('sweetened coconut and fruit in syrup: their group no longer protects them', () => {
+    expect(generic('US168586')).toMatchObject({ status: 'complete', light: 'red', quality: { group: 'fat', addedSugar: 'unknown' } });
+    for (const id of ['US168178', 'US169112']) {
+      expect(generic(id)).toMatchObject({ status: 'incomplete', light: null, rule: 'addedSugarUnknown', lightRange: ['red', 'yellow'], quality: { group: 'fruit', sweetened: true } });
+    }
+  });
+
+  it('an egg fried with no added fat is not treated as fried: same as a hard-boiled egg', () => {
+    const noFat = generic('US2707156');
+    expect(noFat.quality?.preparation).toBe('noAddedFat');
+    expect(treatment(noFat)).toEqual(treatment(generic('US173424')));
+    expect(noFat).toMatchObject({ light: 'green', rule: 'proteinCut' });
+    // Fried in a pan with oil: its fat is in its values, no cap (it is not deep-fried).
+    expect(local('do-huevo-frito')).toMatchObject({ light: 'green', quality: { preparation: 'fried' } });
+  });
+});
+
+describe('P6: more cases, and when different preparations must differ', () => {
+  it('lemon juice: a fruit juice in every data set (FNDDS files it as a condiment), capped as a liquid', () => {
+    expect(treatment(generic('US167747'))).toEqual({ group: 'fruit', liquid: true, rule: 'drinkCap', light: 'orange' });
+    expect(treatment(generic('US2709181'))).toEqual(treatment(generic('US167747')));
+    // The whole lemon is eaten, not drunk: green by its score. The difference is the (experimental) liquid cap.
+    expect(local('fr-limon')).toMatchObject({ light: 'green', rule: 'score' });
+  });
+
+  it('tomato juice: a vegetable juice in both data sets (SR Legacy filed it with vegetables, without the cap)', () => {
+    for (const id of ['US170545', 'US2709728']) expect(treatment(generic(id))).toEqual({ group: 'veg', liquid: true, rule: 'drinkCap', light: 'orange' });
+  });
+
+  it('oils by their own values: olive, coconut and palm are not assumed to be the same', () => {
+    expect(generic('US171413')).toMatchObject({ light: 'orange', score: -7.5 });
+    expect(generic('US2710182')).toMatchObject({ light: 'red', score: -46 });
+    expect(generic('US171015')).toMatchObject({ light: 'red', score: -27.9 });
+    // A coconut oil record without fiber and vitamins A and C: incomplete, not «zero».
+    expect(generic('US330458')).toMatchObject({ status: 'incomplete', missing: ['fiber', 'vitA', 'vitC'] });
+  });
+
+  it('milk is dairy and a liquid: judged as dairy (no drink cap); a record without fiber is incomplete', () => {
+    expect(generic('US171265')).toMatchObject({ light: 'green', rule: 'proteinCut', quality: { group: 'dairy', liquid: true } });
+    expect(generic('US746782')).toMatchObject({ status: 'incomplete', missing: ['fiber', 'vitC'] });
+  });
+
+  it('deep-fried, the cap; water has no color', () => {
+    expect(generic('US2709461')).toMatchObject({ light: 'orange', rule: 'deepFriedCap', quality: { preparation: 'deepFried' } });
+    expect(local('do-tostones')).toMatchObject({ light: 'orange', rule: 'deepFriedCap' });
+    expect(generic('US2710707')).toMatchObject({ status: 'notApplicable', rule: 'lowEnergy' });
+  });
+
+  it('built-in foods without a USDA record: incomplete, naming what is missing (not «no USDA record»)', () => {
+    expect(local('do-mangu')).toMatchObject({ status: 'incomplete', rule: 'missingNutrients' });
+    expect(local('do-mangu').missing).toContain('vitA');
+    expect(local('dr-cerveza')).toMatchObject({ light: 'red', rule: 'alcohol' });
+    expect(local('b-azucar')).toMatchObject({ light: 'red', quality: { addedSugar: 'all' } });
+  });
+});
+
+describe('ids and lists', () => {
+  it('no repeated ids, in either list', () => {
+    const ids = LOCAL_FOODS.map((f) => f.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(db.prepare('SELECT id FROM foods GROUP BY id HAVING COUNT(*) > 1').all()).toEqual([]);
+  });
+
+  it('every food listed by id exists in the built-in list, and every built-in food has a group', () => {
     const ids = new Set(LOCAL_FOODS.map((f) => f.id));
     expect(GROUPED_IDS.filter((id) => !ids.has(id))).toEqual([]);
+    for (const f of LOCAL_FOODS) expect(localFoodGroup(f.id, f.category).group).toBeTruthy();
+  });
+
+  it('the generic list keeps its source: data set and USDA id', () => {
+    expect(genericRow('US170174')).toMatchObject({ data_set: 'SR Legacy' });
+    expect(genericRow('US2707156')).toMatchObject({ data_set: 'FNDDS' });
+    expect(genericRow('US2705412')).toMatchObject({ data_set: 'FNDDS' });
   });
 });
 
 describe('food groups of the generic list (scripts/food-groups.js)', () => {
+  type Out = { group: string; preparation: string | null; addedSugar: string; liquid: boolean; solidFat: boolean; sweetened: boolean; alcohol: boolean };
   // eslint-disable-next-line @typescript-eslint/no-require-imports
-  const { groupOf } = require('../../../scripts/food-groups.js') as { groupOf: (f: { category_es: string; name_es: string }) => { group: string; fried: boolean; solidFat: boolean; sweetened: boolean; alcohol: boolean } };
+  const { groupOf } = require('../../../scripts/food-groups.js') as { groupOf: (f: { category_es: string; name_es: string; name_en?: string; alcohol_g?: string }) => Out };
 
   it('category first, then the name: roots and plantains are starch, avocado a fat, bacon processed', () => {
     expect(groupOf({ category_es: 'Frutas y jugos de frutas', name_es: 'Mangos, crudos' }).group).toBe('fruit');
     expect(groupOf({ category_es: 'Frutas y jugos de frutas', name_es: 'Plátanos, verdes, hervidos' }).group).toBe('starch');
-    expect(groupOf({ category_es: 'Frutas y jugos de frutas', name_es: 'Jugo de naranja, crudo' }).group).toBe('drink');
     expect(groupOf({ category_es: 'Frutas y jugos de frutas', name_es: 'Aguacates, crudos' }).group).toBe('fat');
     expect(groupOf({ category_es: 'Productos lácteos y huevos', name_es: 'Huevo, entero, cocido, duro' }).group).toBe('protein');
     expect(groupOf({ category_es: 'Productos lácteos y huevos', name_es: 'Queso Oaxaca, sólido' }).group).toBe('dairy');
@@ -135,11 +331,37 @@ describe('food groups of the generic list (scripts/food-groups.js)', () => {
     expect(groupOf({ category_es: 'Platos mixtos con carne', name_es: 'Albóndigas, estilo puertorriqueño' }).group).toBe('mixed');
   });
 
-  it('flags: fried, butter and lard, sweetened, alcohol', () => {
-    expect(groupOf({ category_es: 'Vegetales fritos', name_es: 'Yuca frita' })).toMatchObject({ group: 'starch', fried: true });
-    expect(groupOf({ category_es: 'Mantequilla y grasas animales', name_es: 'Mantequilla, con sal' })).toMatchObject({ group: 'fat', solidFat: true });
-    expect(groupOf({ category_es: 'Peras', name_es: 'Pera, enlatada, en almíbar' })).toMatchObject({ group: 'fruit', sweetened: true });
-    expect(groupOf({ category_es: 'Cerveza', name_es: 'Cerveza, regular' })).toMatchObject({ group: 'drink', alcohol: true });
+  it('decided before the category: coconut water, plant drinks, nut butters, butter, juices', () => {
+    expect(groupOf({ category_es: 'Productos de nueces y semillas', name_es: 'Nueces, agua de coco (líquido de los cocos)' })).toMatchObject({ group: 'drink', liquid: true });
+    expect(groupOf({ category_es: 'Legumbres y productos de legumbres', name_es: 'Leche de soya, sin azúcar' })).toMatchObject({ group: 'plantDrink', addedSugar: 'none' });
+    expect(groupOf({ category_es: 'Leche vegetal', name_es: 'Leche de coco, para cocinar' })).toMatchObject({ group: 'fat', liquid: false });
+    expect(groupOf({ category_es: 'Legumbres y productos de legumbres', name_es: 'Mantequilla de maní, cremosa' })).toMatchObject({ group: 'fat', solidFat: false });
+    expect(groupOf({ category_es: 'Productos lácteos y huevos', name_es: 'Mantequilla, salada' })).toMatchObject({ group: 'fat', solidFat: true });
+    expect(groupOf({ category_es: 'Mostaza y otros condimentos', name_es: 'Jugo de limón, 100%, recién exprimido' })).toMatchObject({ group: 'fruit', liquid: true, addedSugar: 'none' });
+    expect(groupOf({ category_es: 'Vegetales y productos de vegetales', name_es: 'Jugo de tomate, enlatado' })).toMatchObject({ group: 'veg', liquid: true });
+  });
+
+  it('how it was cooked, from the record’s words: «sin grasa añadida» beats «frito»; breaded is deep-fried', () => {
+    expect(groupOf({ category_es: 'Huevos', name_es: 'Huevo, entero, frito sin grasa añadida', name_en: 'Egg, whole, fried, no added fat' }).preparation).toBe('noAddedFat');
+    expect(groupOf({ category_es: 'Pollo', name_es: 'Ala de pollo, frita, empanizada', name_en: 'Chicken wing, fried, coated' }).preparation).toBe('deepFried');
+    expect(groupOf({ category_es: 'Huevos', name_es: 'Huevo, entero, frito', name_en: 'Egg, whole, fried' }).preparation).toBe('fried');
+    expect(groupOf({ category_es: 'Pollo', name_es: 'Pollo, asado', name_en: 'Chicken, roasted' }).preparation).toBeNull();
+  });
+
+  it('added sugar: sweeteners all, plain foods none, the rest unknown', () => {
+    expect(groupOf({ category_es: 'Azúcares y miel', name_es: 'Miel', name_en: 'Honey' }).addedSugar).toBe('all');
+    expect(groupOf({ category_es: 'Refrescos', name_es: 'Refresco de cola', name_en: 'Beverages, carbonated, cola, regular' }).addedSugar).toBe('all');
+    expect(groupOf({ category_es: 'Frutas y jugos de frutas', name_es: 'Mangos, crudos' }).addedSugar).toBe('none');
+    expect(groupOf({ category_es: 'Frutas y jugos de frutas', name_es: 'Peras, enlatadas, en almíbar' })).toMatchObject({ addedSugar: 'unknown', sweetened: true });
+    expect(groupOf({ category_es: 'Productos de panadería', name_es: 'Pan, blanco' }).addedSugar).toBe('unknown');
+    expect(groupOf({ category_es: 'Cereales y pasta', name_es: 'Arroz, blanco, cocido' }).addedSugar).toBe('none');
+  });
+
+  it('alcohol by its content when the record has it (from 0.5 g per 100 g), else by name', () => {
+    expect(groupOf({ category_es: 'Cerveza', name_es: 'Cerveza, regular', alcohol_g: '3.9' }).alcohol).toBe(true);
+    expect(groupOf({ category_es: 'Cerveza', name_es: 'Cerveza sin alcohol', alcohol_g: '0.3' }).alcohol).toBe(false);
+    expect(groupOf({ category_es: 'Bebidas', name_es: 'Bebidas, carbonatadas, cerveza de raíz (root beer)', alcohol_g: '0' }).alcohol).toBe(false);
+    expect(groupOf({ category_es: 'Vino', name_es: 'Vino, tinto' }).alcohol).toBe(true);
   });
 });
 

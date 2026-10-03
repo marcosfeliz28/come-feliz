@@ -1,6 +1,6 @@
 import { matchScore, normalizeText, singular } from './search';
 import type { FoodItem, Locale } from './types';
-import { isFoodGroup, type FoodQuality, type QualityNutrients } from './foodQuality';
+import { isFoodGroup, type AddedSugar, type FoodQuality, type Preparation, type QualityNutrients } from './foodQuality';
 
 /*
  * 13.5 k generic foods from USDA FoodData Central (public domain), with Spanish and English names,
@@ -11,7 +11,8 @@ import { isFoodGroup, type FoodQuality, type QualityNutrients } from './foodQual
 
 /** Bump when assets/data/generic-foods.db changes, so installed apps copy the new file. */
 /** 2: food group and nutrients for the traffic light (October 2026). */
-export const GENERIC_DB_VERSION = 2;
+/** 3: preparation, added-sugar basis, plant drinks and data set (review of 3 October 2026). */
+export const GENERIC_DB_VERSION = 3;
 const DB_NAME = `generic-foods-${GENERIC_DB_VERSION}.db`;
 
 /** The subset of expo-sqlite's database used here (also met by node:sqlite in tests). */
@@ -32,7 +33,10 @@ export type FoodRow = {
   sodium: number | null;
   popular: number;
   grp: string | null;
+  prep: string | null;
+  added_sugar: string | null;
   flags: string | null;
+  data_set: string | null;
   sat_fat: number | null;
   vit_a: number | null;
   vit_c: number | null;
@@ -66,9 +70,12 @@ export function genericDb(): Promise<Queryable> {
 const optional = (v: number | null) => (v === null || v === undefined ? undefined : v);
 
 const FOOD_COLUMNS =
-  'id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular, grp, flags, sat_fat, vit_a, vit_c, calcium, iron, magnesium, potassium';
+  'id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular, grp, prep, added_sugar, flags, data_set, sat_fat, vit_a, vit_c, calcium, iron, magnesium, potassium';
 
-/** Group, flags and nutrients for the traffic light (src/lib/foodQuality.ts). */
+const isPreparation = (v: unknown): v is Preparation => v === 'deepFried' || v === 'fried' || v === 'noAddedFat';
+const isAddedSugar = (v: unknown): v is AddedSugar => v === 'none' || v === 'all' || v === 'unknown';
+
+/** Group, preparation, added-sugar basis, flags and nutrients for the traffic light (src/lib/foodQuality.ts). */
 export function qualityOf(row: FoodRow): FoodQuality | undefined {
   if (!isFoodGroup(row.grp)) return undefined;
   const flags = new Set((row.flags ?? '').split(','));
@@ -85,7 +92,9 @@ export function qualityOf(row: FoodRow): FoodQuality | undefined {
   put('potassium', row.potassium);
   return {
     group: row.grp,
-    ...(flags.has('fried') ? { fried: true } : {}),
+    ...(isPreparation(row.prep) ? { preparation: row.prep } : {}),
+    addedSugar: isAddedSugar(row.added_sugar) ? row.added_sugar : 'unknown',
+    ...(flags.has('liquid') ? { liquid: true } : {}),
     ...(flags.has('solidFat') ? { solidFat: true } : {}),
     ...(flags.has('sweetened') ? { sweetened: true } : {}),
     ...(flags.has('alcohol') ? { alcohol: true } : {}),
