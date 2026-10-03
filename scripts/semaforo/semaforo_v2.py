@@ -22,6 +22,9 @@ Review workbook of the traffic light, version 2 (review of 3 October 2026). Thre
       After recalculating the workbook (LibreOffice), checks that its formulas give, with the current
       cut points, the same score and color as the engine for every row.
 
+  python3 scripts/semaforo/semaforo_v2.py cambios
+      Writes the «6. Cambios» table (ID, previous and new result, reason) to semaforo-v2/cambios.csv.
+
   python3 scripts/semaforo/semaforo_v2.py scenarios <dir>
       Writes one copy per proposal scenario of motor.json (column E filled in, plus one with text in E3).
       Recalculate them with LibreOffice, then:
@@ -85,6 +88,10 @@ if __name__ == '__main__':
         from semaforo_v2_build import verify  # noqa: E402
 
         sys.exit(verify(sys.argv[2] if len(sys.argv) > 2 else OUT, MOTOR))
+    elif cmd == 'cambios':
+        from semaforo_v2_build import write_changes_csv  # noqa: E402
+
+        write_changes_csv(read_original(), MOTOR, os.path.join(DOCS, 'semaforo-v2', 'cambios.csv'))
     elif cmd == 'scenarios':
         from semaforo_v2_build import write_scenarios  # noqa: E402
 

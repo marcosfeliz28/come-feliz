@@ -110,7 +110,8 @@ Formato: número. nombre (modo, fase) — qué hace. *Qué app lo tiene.* (★ =
     calidad del día, no solo las calorías.
     *Lifesum (Life Score)*
 24. **Semáforo de alimentos** (fase 7, **hecho**: verde, amarillo, naranja y rojo con palabras, según la
-    pirámide de 2026 y las vitaminas y minerales por caloría; solo con datos) — *Noom*
+    pirámide de 2026 y las vitaminas y minerales por caloría; solo con datos. Versión 2 del 3 de octubre de
+    2026: criterio **experimental**, sin validar, con la regla y el motivo en pantalla; ver AUDITORIA.md) — *Noom*
 25. **Consejo del coach del día** (fase 7, **hecho**: 200 mensajes de reserva en borrador para revisar
     con el coach, y mensajes en tiempo real desde su panel, para todos o solo sus clientes, también como
     notificación; la parte del servidor queda apagada hasta desplegarlo) — mensaje corto diario. *Noom (lecciones)*

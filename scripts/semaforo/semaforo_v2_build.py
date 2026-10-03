@@ -812,3 +812,22 @@ def verify_scenarios(out_dir, motor_path):
             print('   ', d)
         failures += len(diff)
     return 1 if failures else 0
+
+
+def write_changes_csv(original, motor_path, csv_path):
+    """The «6. Cambios» table as CSV (same function as the sheet), for reading without a spreadsheet."""
+    import csv
+    data = json.load(open(motor_path, encoding='utf-8'))
+    old_by_id = {o['id']: o for lst in original.values() for o in lst}
+    with open(csv_path, 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['id', 'lista', 'alimento', 'resultado_anterior', 'resultado_nuevo', 'cambio', 'regla_nueva', 'motivo'])
+        for x in data['rows']:
+            if x['list'] == 'case':
+                continue
+            old = old_by_id[x['id']]
+            new = app_result(x['evaluation'])
+            changed = not (old['color'] == new or (old['color'] == 'Sin color' and new.startswith('Sin color')))
+            w.writerow([x['id'], 'app' if x['list'] == 'app' else 'general', x['name'], old['color'], new, 'sí' if changed else 'no',
+                        RULE[x['evaluation']['rule']], change_reason(x, old)])
+    print('→', csv_path)

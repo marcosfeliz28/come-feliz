@@ -1,0 +1,837 @@
+id,lista,alimento,resultado_anterior,resultado_nuevo,cambio,regla_nueva,motivo
+b-yogur-griego,app,Yogur griego natural (descremado),Verde,Verde,no,Puntuación,Sin cambio de color
+b-yogur-natural,app,Yogur natural (entero),Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+fr-aguacate,app,Aguacate,Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
+fr-china,app,China (naranja),Verde,Verde,no,Puntuación,Sin cambio de color
+fr-chinola,app,Chinola (pulpa),Verde,Verde,no,Puntuación,Sin cambio de color
+fr-fresas,app,Fresas,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-guanabana,app,Guanábana,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-guayaba,app,Guayaba,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-guineo-maduro,app,Guineo maduro,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-lechosa,app,Lechosa,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-limon,app,Limón (jugo),Verde,Verde,no,Puntuación,Sin cambio de color
+fr-mango,app,Mango,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-manzana,app,Manzana,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-nispero,app,Níspero,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-pina,app,Piña,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-sandia,app,Sandía,Verde,Verde,no,Puntuación,Sin cambio de color
+fr-zapote,app,Zapote (mamey),Verde,Verde,no,Puntuación,Sin cambio de color
+b-res-magra,app,Carne de res magra a la plancha,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-carne-molida-80-20,app,Carne molida 80/20 cocida,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-clara-huevo,app,Clara de huevo,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-huevo-hervido,app,Huevo hervido,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-huevos-revueltos,app,Huevos revueltos,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-lentejas,app,Lentejas cocidas,Verde,Verde,no,Puntuación,Sin cambio de color
+b-muslo-sin-piel,app,Muslo de pollo sin piel,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-pavo-pechuga,app,Pechuga de pavo asada,Verde,Verde,no,Puntuación,Sin cambio de color
+b-pechuga-plancha,app,Pechuga de pollo a la plancha,Verde,Verde,no,Puntuación,Sin cambio de color
+do-pollo-horno,app,Pollo al horno,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-salmon,app,Salmón al horno,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-sardinas,app,Sardinas en lata (en salsa de tomate),Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+b-tilapia,app,Tilapia a la plancha,Verde,Verde,no,Puntuación,Sin cambio de color
+b-auyama,app,Auyama hervida,Verde,Verde,no,Puntuación,Sin cambio de color
+b-brocoli,app,Brócoli al vapor,Verde,Verde,no,Puntuación,Sin cambio de color
+b-cebolla,app,Cebolla,Verde,Verde,no,Puntuación,Sin cambio de color
+b-lechuga,app,Lechuga,Verde,Verde,no,Puntuación,Sin cambio de color
+b-pepino,app,Pepino,Verde,Verde,no,Puntuación,Sin cambio de color
+b-remolacha,app,Remolacha hervida,Verde,Verde,no,Puntuación,Sin cambio de color
+b-repollo,app,Repollo,Verde,Verde,no,Puntuación,Sin cambio de color
+b-tomate,app,Tomate,Verde,Verde,no,Puntuación,Sin cambio de color
+b-vainitas,app,Vainitas hervidas,Verde,Verde,no,Puntuación,Sin cambio de color
+b-zanahoria,app,Zanahoria,Verde,Verde,no,Puntuación,Sin cambio de color
+b-queso-amarillo,app,"Queso amarillo (americano, en lonjas)",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+b-queso-blanco,app,Queso blanco / fresco,Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+b-queso-cheddar,app,Queso cheddar,Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+b-aceite,app,Aceite (vegetal o de oliva),Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+b-almendras,app,Almendras,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+fr-coco,app,Coco (pulpa),Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+b-mantequilla-mani,app,Mantequilla de maní,Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el amarillo fijo de las grasas
+b-mani,app,Maní tostado,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+b-mayonesa,app,Mayonesa,Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+fr-uvas,app,Uvas,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+b-arroz-blanco-hervido,app,Arroz blanco hervido (sin aceite),Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-arroz-integral,app,Arroz integral cocido,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-avena-cruda,app,Avena en hojuelas (cruda),Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+do-batata-hervida,app,Batata hervida,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+do-casabe,app,Casabe,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-galletas-soda,app,Galletas de soda,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-maiz,app,Maíz hervido (mazorca),Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-pan-blanco,app,Pan blanco de molde,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+do-pan-de-agua,app,Pan de agua,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-pan-integral,app,Pan integral (de molde),Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-papa-hervida,app,Papa hervida,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-pasta,app,Pasta cocida,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+do-platano-maduro-hervido,app,Plátano maduro hervido,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+b-pure-papa,app,Puré de papa,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+la-tortilla-harina,app,Tortilla de harina,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+la-tortilla-maiz,app,Tortilla de maíz,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+dr-agua-coco,app,Agua de coco,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
+dr-jugo-naranja,app,Jugo de naranja natural,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+b-mantequilla,app,Mantequilla,Naranja,Rojo,sí,Puntuación,"Mantequilla y similares: por su puntuación (grasa saturada), sin color fijo"
+b-pizza-queso,app,Pizza de queso,Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+b-jamon-pavo,app,Jamón de pavo,Naranja,Naranja,no,Puntuación,Sin cambio de color
+do-longaniza-frita,app,Longaniza frita,Naranja,Naranja,no,Puntuación,Sin cambio de color
+do-chuleta-frita,app,Chuleta frita,Naranja,Verde,sí,Proteína o lácteo: verde desde el corte de proteínas,Frito en sartén o sin grasa añadida: sin tope de frito; Verde por el corte de proteínas
+do-huevo-frito,app,Huevo frito,Naranja,Verde,sí,Proteína o lácteo: verde desde el corte de proteínas,Frito en sartén o sin grasa añadida: sin tope de frito; Verde por el corte de proteínas
+b-corn-flakes,app,Cereal de maíz (corn flakes),Naranja,Naranja,no,"Víveres, granos o cereales endulzados: como máximo naranja",Sin cambio de color
+b-papas-fritas,app,Papas fritas,Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Sin cambio de color
+do-tostones,app,Tostones,Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Sin cambio de color
+do-yuca-frita,app,Yuca frita,Naranja,Naranja,no,Puntuación,Sin cambio de color
+b-papitas,app,Papitas de bolsa,Naranja,Naranja,no,Dulce o picadera: como máximo naranja,Sin cambio de color
+dr-cerveza,app,Cerveza,Rojo,Rojo,no,"Alcohol: rojo, con mensaje propio",Sin cambio de color
+dr-limonada,app,Limonada (con azúcar),Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+dr-refresco-cola,app,Refresco de cola,Rojo,Rojo,no,Puntuación,Sin cambio de color
+dr-ron,app,Ron,Rojo,Rojo,no,"Alcohol: rojo, con mensaje propio",Sin cambio de color
+b-azucar,app,Azúcar blanca,Rojo,Rojo,no,Puntuación,Sin cambio de color
+b-chocolate-leche,app,Chocolate con leche (barra),Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+b-helado-vainilla,app,Helado de vainilla,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+b-miel,app,Miel de abeja,Rojo,Rojo,no,Puntuación,Sin cambio de color
+b-leche-descremada,app,Leche descremada,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+b-leche-entera,app,Leche entera,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+do-queso-frito,app,Queso de freír frito,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada: ausente no es cero"
+dr-avena-caliente,app,Avena caliente (con leche y azúcar),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+dr-batida-lechosa,app,Batida de lechosa,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+dr-cafe-azucar,app,Café con azúcar,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+dr-cafe-negro,app,Café sin azúcar,Sin color,Sin color (no aplica),no,Menos de 5 kcal por 100 g,Sin cambio de color
+dr-chocolate-caliente,app,Chocolate caliente con leche,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+dr-jugo-chinola,app,Jugo de chinola (con azúcar),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+dr-mabi,app,Mabí,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+dr-malta,app,Malta,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+dr-morir-sonando,app,Morir soñando,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+la-guacamole,app,Guacamole,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+fr-melon,app,Melón,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan grasa saturada: ausente no es cero
+la-arepa-queso,app,Arepa con queso,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-arroz-con-gandules,app,Arroz con gandules (boricua),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-arroz-con-pollo,app,Arroz con pollo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-asopao-pollo,app,Asopao de pollo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-bollitos-yuca,app,Bollitos de yuca,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-burrito,app,Burrito de frijoles y carne,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-catibia,app,Catibía (empanada de yuca),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-chimi,app,Chimi (hamburguesa dominicana),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-chofan,app,Chofán (arroz frito),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-empanada-carne,app,Empanada argentina de carne (horneada),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-ensalada-coditos,app,Ensalada de coditos,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-ensalada-rusa,app,Ensalada rusa,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-espaguetis,app,Espaguetis a la dominicana,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-gallo-pinto,app,Gallo pinto,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-locrio-pollo,app,Locrio de pollo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-locrio-salami,app,Locrio de salami,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-mofongo-camarones,app,Mofongo relleno de camarones,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-moro-guandules,app,Moro de guandules,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-moro-habichuelas-negras,app,Moro de habichuelas negras,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C: ausente no es cero"
+do-moro-habichuelas-rojas,app,Moro de habichuelas rojas,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-papa-huancaina,app,Papa a la huancaína,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-pasteles-en-hoja,app,Pasteles en hoja,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-pastelito-pollo,app,Pastelito de pollo (empanada frita),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-pastelon-maduro,app,Pastelón de plátano maduro,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-pozole,app,Pozole,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-pupusa-queso,app,Pupusa de queso,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-quesadilla,app,Quesadilla de queso,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-quipe,app,Quipe,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-sancocho,app,Sancocho,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-taco-pastor,app,Taco al pastor,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-taco-pollo,app,Taco de pollo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+la-tamal,app,Tamal,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+b-ketchup,app,Kétchup,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+b-whey,app,Proteína whey (en polvo),Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+do-arenque-guisado,app,Arenque guisado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+b-salami,app,Salami dominicano (sin freír),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares: ausente no es cero"
+do-salami-frito,app,Salami dominicano frito,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares: ausente no es cero"
+b-salchicha,app,Salchicha (hot dog),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares: ausente no es cero"
+b-atun-aceite,app,Atún en aceite (escurrido),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+b-atun-agua,app,Atún en agua (escurrido),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+do-bacalao-guisado,app,Bacalao guisado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-camarones-guisados,app,Camarones guisados,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-carne-molida,app,Carne molida guisada,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-cerdo-guisado,app,Cerdo guisado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+la-ceviche,app,Ceviche de pescado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-chicharron-cerdo,app,Chicharrón de cerdo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-chicharron-pollo,app,Chicharrón de pollo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-chivo-guisado,app,Chivo guisado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+la-frijoles-refritos,app,Frijoles refritos,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-guandules-guisados,app,Guandules guisados,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-habichuelas-blancas,app,Habichuelas blancas guisadas,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-habichuelas-negras,app,Habichuelas negras guisadas,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-habichuelas-rojas,app,Habichuelas rojas guisadas,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+b-lomo-cerdo,app,Lomo de cerdo asado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-mondongo,app,Mondongo guisado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-pescado-frito,app,Pescado frito,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-pica-pollo,app,Pica pollo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-pollo-frito,app,Pollo frito,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-pollo-guisado,app,Pollo guisado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-rabo-guisado,app,Rabo guisado (rabo encendido),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-res-guisada,app,Res guisada,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+la-arepa,app,Arepa (sin relleno),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina C: ausente no es cero
+do-arroz-blanco,app,Arroz blanco (con aceite),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-concon,app,Concón,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+b-granola,app,Granola,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-guineitos-hervidos,app,Guineítos verdes hervidos,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-mangu,app,Mangú,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-mofongo,app,Mofongo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-pan-sobao,app,Pan sobao,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-maduros-fritos,app,Plátano maduro frito,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina C: ausente no es cero
+do-platano-verde-hervido,app,Plátano verde hervido,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+do-yaniqueque,app,Yaniqueque,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-yautia-hervida,app,Yautía hervida,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-yuca-hervida,app,Yuca hervida,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-arroz-con-leche,app,Arroz con leche,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+la-tres-leches,app,Bizcocho de tres leches,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-bizcocho,app,Bizcocho dominicano con suspiro,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-dulce-leche-cortada,app,Dulce de leche cortada,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+la-flan,app,Flan de caramelo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+b-galletas-dulces,app,Galletas dulces,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, azúcares, sodio: ausente no es cero"
+do-habichuelas-con-dulce,app,Habichuelas con dulce,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-majarete,app,Majarete,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+b-aji,app,Ají morrón / pimiento,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, grasa saturada: ausente no es cero"
+do-berenjena-guisada,app,Berenjena guisada,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-ensalada-verde,app,Ensalada verde (sin aderezo),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+do-tayota-guisada,app,Tayota guisada,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+US2705412,general,Leche de avena,Verde,Amarillo,sí,Puntuación,"Ya no aplica el corte de proteínas (no es proteína ni lácteo, o su puntuación ya no llega); Grupo: Lácteo → Bebida vegetal"
+US171278,general,Leche de cabra,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US170877,general,Leche en polvo descremada,Verde,Verde,no,Puntuación,Sin cambio de color
+US170876,general,Leche en polvo entera,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US2705400,general,Leche evaporada light (2%),Verde,Verde,no,Puntuación,Sin cambio de color
+US171276,general,"Leche, enlatada, evaporada, con vitamina D añadida y sin vitamina A añadida",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172179,general,Queso cottage,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US173417,general,Queso cottage bajo en grasa (1%),Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US170848,general,Queso parmesano,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US2705431,general,Yogur griego de frutas,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US170903,general,Yogur griego natural bajo en grasa,Verde,Verde,no,Puntuación,Sin cambio de color
+US170886,general,Yogur natural bajo en grasa,Verde,Verde,no,Puntuación,Sin cambio de color
+US2705427,general,"Yogur, de leche baja en grasa, de frutas",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US170174,general,Agua de coco,Verde,Naranja,sí,Se bebe: como máximo naranja,Se quitó el amarillo fijo de las grasas; Se bebe: tope naranja (grupo y formato separados); Grupo: Grasa → Bebida
+US171707,general,Aguacate criollo (tipo Florida),Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170556,general,Semillas de auyama (calabaza),Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US169414,general,"Semillas, linaza",Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170150,general,"Semillas, semillas de ajonjolí, enteras, secas",Verde,Verde,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US168175,general,Anón,Verde,Sin color (faltan datos),sí,Faltan nutrientes (ausente no es cero),Faltan azúcares: ausente no es cero
+US171711,general,Arándanos azules,Verde,Verde,no,Puntuación,Sin cambio de color
+US171715,general,"Carambola, (fruta estrella), cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US171686,general,Cereza (acerola),Verde,Verde,no,Puntuación,Sin cambio de color
+US171719,general,Cereza dulce (importada),Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US173953,general,Chirimoya,Verde,Verde,no,Puntuación,Sin cambio de color
+US169949,general,Ciruela,Verde,Verde,no,Puntuación,Sin cambio de color
+US169928,general,Durazno,Verde,Verde,no,Puntuación,Sin cambio de color
+US167755,general,Frambuesas,Verde,Verde,no,Puntuación,Sin cambio de color
+US167762,general,Fresas,Verde,Verde,no,Puntuación,Sin cambio de color
+US171714,general,"Fruta del pan, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US169134,general,"Granadas, crudas",Verde,Verde,no,Puntuación,Sin cambio de color
+US167761,general,Guanábana,Verde,Verde,no,Puntuación,Sin cambio de color
+US173044,general,"Guayabas, común, crudas",Verde,Verde,no,Puntuación,Sin cambio de color
+US173944,general,Guineo maduro,Verde,Verde,no,Puntuación,Sin cambio de color
+US174665,general,Higos secos,Verde,Verde,no,Puntuación,Sin cambio de color
+US173021,general,"Higos, crudos",Verde,Verde,no,Puntuación,Sin cambio de color
+US168153,general,"Kiwi, verde, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US169926,general,Lechosa (papaya),Verde,Verde,no,Puntuación,Sin cambio de color
+US169086,general,Lichi,Verde,Verde,no,Puntuación,Sin cambio de color
+US167746,general,"Limones, crudos, sin cáscara",Verde,Verde,no,Puntuación,Sin cambio de color
+US168155,general,Limón,Verde,Verde,no,Puntuación,Sin cambio de color
+US169909,general,Mamey (mamey de Santo Domingo),Verde,Verde,no,Puntuación,Sin cambio de color
+US171725,general,Mamón / corazón de buey,Verde,Verde,no,Puntuación,Sin cambio de color
+US169105,general,Mandarina,Verde,Verde,no,Puntuación,Sin cambio de color
+US169910,general,Mango,Verde,Verde,no,Puntuación,Sin cambio de color
+US171688,general,Manzana con cáscara,Verde,Verde,no,Puntuación,Sin cambio de color
+US169108,general,"Maracuyá (granadilla), morada, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US169092,general,"Melones, cantalupo, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US169911,general,Melón verde (honeydew),Verde,Verde,no,Puntuación,Sin cambio de color
+US173946,general,Moras,Verde,Verde,no,Puntuación,Sin cambio de color
+US169097,general,Naranja,Verde,Verde,no,Puntuación,Sin cambio de color
+US167759,general,Níspero,Verde,Verde,no,Puntuación,Sin cambio de color
+US169126,general,Piña enlatada en su jugo,Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169124,general,"Piña, cruda, todas las variedades",Verde,Verde,no,Puntuación,Sin cambio de color
+US167765,general,Sandía,Verde,Verde,no,Puntuación,Sin cambio de color
+US173033,general,Toronja,Verde,Verde,no,Puntuación,Sin cambio de color
+US174687,general,"Yaca, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US167760,general,Zapote (mamey),Verde,Verde,no,Puntuación,Sin cambio de color
+US2707135,general,Sopa de pollo,Verde,Verde,no,Puntuación,Sin cambio de color
+US173668,general,Arenque ahumado,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US175116,general,"Arenque, crudo",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172429,general,"Arvejas secas partidas, cocidas",Verde,Verde,no,Puntuación,Sin cambio de color
+US172006,general,"Atún fresco, cocido",Verde,Verde,no,Puntuación,Sin cambio de color
+US175159,general,"Atún fresco, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US171956,general,"Bacalao fresco, horneado",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705831,general,"Bistec de pierna (round), cocido",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705834,general,"Bistec de res (sirloin), a la plancha, solo magro",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174205,general,"Cangrejo, hervido",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705848,general,Carne de res en olla (pot roast),Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US169473,general,"Carne de res molida 70% magra, cocida (sofrita)",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171799,general,"Carne de res molida 80% magra, cocida (sofrita)",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174034,general,"Carne de res molida 85% magra, cocida (sofrita)",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171794,general,"Carne de res molida 90% magra, cocida (sofrita)",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174030,general,"Carne de res molida 90% magra, cruda",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174755,general,"Carne de res molida 93% magra, cocida (sofrita)",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US173110,general,"Carne de res molida 93% magra, cruda",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174028,general,"Carne de res molida 95% magra, cocida (sofrita)",Verde,Verde,no,Puntuación,Sin cambio de color
+US171790,general,"Carne de res molida 95% magra, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US173111,general,"Carne de res molida 97% magra, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US171206,general,"Carne de res para guisar (chuck), cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705882,general,Cerdo asado (sin especificar),Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US167827,general,"Cerdo, fresco, lomo, centro del lomo (chuletas), con hueso, porción magra y grasa separables, cocido, a la parrilla",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US167818,general,"Cerdo, fresco, lomo, entero, porción magra y grasa separables, crudo",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US173698,general,"Chillo / pargo, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US2706283,general,"Chillo / pargo, frito",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US175304,general,"Chivo, asado",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705867,general,"Chuleta de cerdo, cocida (sin especificar)",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US168238,general,"Chuleta de cerdo, cruda",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172204,general,Clara de huevo en polvo,Verde,Verde,no,Puntuación,Sin cambio de color
+US2707170,general,"Claras de huevo, cocidas",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US168625,general,"Corazón de res, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705827,general,"Falda de res (flank), cocida",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US2705841,general,"Filete de res (tenderloin/lomito), cocido",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174736,general,"Filete de res (tenderloin/lomito), crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US173759,general,"Frijol carita, cocido",Verde,Verde,no,Puntuación,Sin cambio de color
+US173758,general,"Frijol carita, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US175194,general,"Frijoles rojos (kidney), semillas maduras, cocidos, hervidos, sin sal",Verde,Verde,no,Puntuación,Sin cambio de color
+US173744,general,"Frijoles, riñón, rojo, semillas maduras, crudos",Verde,Verde,no,Puntuación,Sin cambio de color
+US173757,general,"Garbanzos (chickpeas), semillas maduras, cocidos, hervidos, sin sal",Verde,Verde,no,Puntuación,Sin cambio de color
+US173756,general,"Garbanzos (chickpeas), semillas maduras, crudos",Verde,Verde,no,Puntuación,Sin cambio de color
+US173800,general,"Garbanzos, semillas maduras, enlatados, sólidos escurridos",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174253,general,"Habas lima grandes, semillas maduras, cocidas, hervidas, sin sal",Verde,Verde,no,Puntuación,Sin cambio de color
+US173753,general,"Habas secas, cocidas",Verde,Verde,no,Puntuación,Sin cambio de color
+US175203,general,"Habichuelas blancas, cocidas",Verde,Verde,no,Puntuación,Sin cambio de color
+US175202,general,"Habichuelas blancas, crudas",Verde,Verde,no,Puntuación,Sin cambio de color
+US175188,general,Habichuelas negras enlatadas,Verde,Verde,no,Puntuación,Sin cambio de color
+US173735,general,"Habichuelas negras, cocidas",Verde,Verde,no,Puntuación,Sin cambio de color
+US173734,general,"Habichuelas negras, crudas",Verde,Verde,no,Puntuación,Sin cambio de color
+US175200,general,"Habichuelas pintas/rosadas, cocidas",Verde,Verde,no,Puntuación,Sin cambio de color
+US175199,general,"Habichuelas pintas/rosadas, crudas",Verde,Verde,no,Puntuación,Sin cambio de color
+US171797,general,"Hamburguesa de res 80% magra, a la parrilla (solo carne)",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174031,general,"Hamburguesa de res 90% magra, a la parrilla (solo carne)",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172191,general,"Huevo de codorniz, crudo",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US173424,general,Huevo hervido,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172186,general,Huevo pochado,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172187,general,Huevo revuelto,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174289,general,"Hummus, comercial",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171061,general,"Hígado de pollo, hervido",Verde,Verde,no,Puntuación,Sin cambio de color
+US168626,general,"Hígado de res, guisado",Verde,Verde,no,Puntuación,Sin cambio de color
+US173720,general,"Lambí (caracol), cocido",Verde,Verde,no,Puntuación,Sin cambio de color
+US172456,general,Leche de soya,Verde,Verde,no,Puntuación,Grupo: Proteína → Bebida vegetal
+US172420,general,"Lentejas, crudas",Verde,Verde,no,Puntuación,Sin cambio de color
+US172421,general,"Lentejas, semillas maduras, cocidas, hervidas, sin sal",Verde,Verde,no,Puntuación,Sin cambio de color
+US167821,general,"Lomo de cerdo, asado",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US175119,general,"Macarela / caballa, cruda",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172430,general,Maní crudo,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US173806,general,Maní tostado sin sal,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174261,general,"Maní, todos los tipos, tostado en aceite, con sal",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171456,general,"Mollejas de pollo, crudas",Verde,Verde,no,Puntuación,Sin cambio de color
+US171457,general,"Mollejas de pollo, hervidas",Verde,Verde,no,Puntuación,Sin cambio de color
+US174223,general,"Moluscos, calamar, especies mixtas, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US174769,general,"Mondongo (tripa de res), cocido",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US170599,general,"Mondongo (tripa de res), crudo",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US173626,general,"Muslo de pollo con piel, guisado",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US173625,general,"Muslo de pollo con piel, horneado",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172389,general,"Muslo de pollo sin piel, guisado",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172388,general,"Muslo de pollo sin piel, horneado",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172185,general,Omelet / tortilla de huevo,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US167859,general,"Patas de cerdo, crudas",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171479,general,"Pavo entero con piel, asado",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172851,general,"Pavo molido 93% magro, cocido",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172850,general,"Pavo molido 93% magro, crudo",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171480,general,"Pavo, entero, solo carne, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705851,general,"Pecho de res (brisket), cocido",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US168607,general,"Pecho de res (brisket), crudo",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171496,general,"Pechuga de pavo, asada",Verde,Verde,no,Puntuación,Sin cambio de color
+US171098,general,"Pechuga de pavo, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US171076,general,"Pechuga de pollo con piel, guisada",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171075,general,"Pechuga de pollo con piel, horneada",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171477,general,"Pechuga de pollo sin piel, a la plancha",Verde,Verde,no,Puntuación,Sin cambio de color
+US171478,general,"Pechuga de pollo sin piel, guisada/hervida",Verde,Verde,no,Puntuación,Sin cambio de color
+US173708,general,"Pescado, atún, light, enlatado en aceite, sólidos escurridos",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US175168,general,"Pescado, salmón del Atlántico, de cultivo, cocido, calor seco",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US173614,general,"Pierna de pollo (drumstick) sin piel, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705936,general,"Pollo al carbón / rostizado, con piel",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171450,general,"Pollo con piel, asado/horneado",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171447,general,"Pollo entero con piel, crudo",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171052,general,"Pollo entero sin piel, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US171051,general,"Pollo guisado con piel, solo carne",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171117,general,"Pollo molido, cocido",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171116,general,"Pollo molido, crudo",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171054,general,"Pollo sin piel, asado/horneado",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171060,general,"Pollo, hígado, todas las clases, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US173612,general,"Pollo, pollos para asar o freír (broilers), muslo inferior (contramuslo), carne y piel, cocido, asado al horno",Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US172377,general,"Pollo, pollos para asar o freír (broilers), muslo inferior (contramuslo), solo carne, cocido, guisado",Verde,Verde,no,Puntuación,Sin cambio de color
+US174218,general,"Pulpo, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US174249,general,"Pulpo, hervido",Verde,Verde,no,Puntuación,Sin cambio de color
+US2705847,general,Res asada (roast beef),Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US171203,general,"Res, paleta para estofado, carne magra y grasa, todos los grados, cocida, braseada",Verde,Verde,no,Puntuación,Sin cambio de color
+US169451,general,"Res, vísceras y subproductos, hígado, crudo",Verde,Verde,no,Puntuación,Sin cambio de color
+US175175,general,Salmón enlatado,Verde,Verde,no,Puntuación,Sin cambio de color
+US175139,general,Sardinas enlatadas en aceite,Verde,Verde,no,Puntuación,Sin cambio de color
+US175140,general,Sardinas enlatadas en salsa de tomate,Verde,Verde,no,Proteína o lácteo: verde desde el corte de proteínas,Sin cambio de color
+US174271,general,"Soya, madura, cocida, hervida, sin sal",Verde,Verde,no,Puntuación,Sin cambio de color
+US174270,general,"Soya, semillas maduras, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US175177,general,"Tilapia, horneada",Verde,Verde,no,Puntuación,Sin cambio de color
+US169230,general,Ajo,Verde,Verde,no,Puntuación,Sin cambio de color
+US169383,general,Ají morrón amarillo,Verde,Sin color (faltan datos),sí,Faltan nutrientes (ausente no es cero),Faltan azúcares: ausente no es cero
+US170108,general,Ají morrón rojo,Verde,Verde,no,Puntuación,Sin cambio de color
+US170427,general,Ají morrón verde,Verde,Verde,no,Puntuación,Sin cambio de color
+US170106,general,Ají picante,Verde,Verde,no,Puntuación,Sin cambio de color
+US169988,general,Apio (céleri),Verde,Verde,no,Puntuación,Sin cambio de color
+US168448,general,Auyama,Verde,Verde,no,Puntuación,Sin cambio de color
+US168449,general,Auyama hervida,Verde,Verde,no,Puntuación,Sin cambio de color
+US169228,general,Berenjena,Verde,Verde,no,Puntuación,Sin cambio de color
+US169229,general,"Berenjena, cocida, hervida, escurrida, sin sal",Verde,Verde,no,Puntuación,Sin cambio de color
+US170068,general,Berro,Verde,Verde,no,Puntuación,Sin cambio de color
+US169957,general,Brotes de soya (frijol mungo),Verde,Verde,no,Puntuación,Sin cambio de color
+US170379,general,Brócoli,Verde,Verde,no,Puntuación,Sin cambio de color
+US169967,general,Brócoli hervido,Verde,Verde,no,Puntuación,Sin cambio de color
+US169291,general,Calabacín,Verde,Verde,no,Puntuación,Sin cambio de color
+US170488,general,Calabacín hervido,Verde,Verde,no,Puntuación,Sin cambio de color
+US169295,general,Calabaza butternut,Verde,Verde,no,Puntuación,Sin cambio de color
+US170000,general,Cebolla,Verde,Verde,no,Puntuación,Sin cambio de color
+US170001,general,Cebolla cocida,Verde,Verde,no,Puntuación,Sin cambio de color
+US170005,general,"Cebollas, de primavera o cebollinos (incluye tallos verdes y bulbo), crudas",Verde,Verde,no,Puntuación,Sin cambio de color
+US169251,general,Champiñones,Verde,Verde,no,Puntuación,Sin cambio de color
+US169997,general,Cilantro,Verde,Verde,no,Puntuación,Sin cambio de color
+US168421,general,Col rizada (kale),Verde,Verde,no,Puntuación,Sin cambio de color
+US169986,general,Coliflor,Verde,Verde,no,Puntuación,Sin cambio de color
+US170397,general,Coliflor hervida,Verde,Verde,no,Puntuación,Sin cambio de color
+US168411,general,"Edamame (soya verde), cocido",Verde,Verde,no,Puntuación,Sin cambio de color
+US168462,general,Espinaca,Verde,Verde,no,Puntuación,Sin cambio de color
+US168463,general,Espinaca hervida,Verde,Verde,no,Puntuación,Sin cambio de color
+US168389,general,Espárragos,Verde,Verde,no,Puntuación,Sin cambio de color
+US168390,general,Espárragos cocidos,Verde,Verde,no,Puntuación,Sin cambio de color
+US170430,general,"Guandules verdes, cocidos",Verde,Verde,no,Puntuación,Sin cambio de color
+US170025,general,"Guandules verdes, crudos",Verde,Verde,no,Puntuación,Sin cambio de color
+US170017,general,"Guisantes, verdes, congelados, cocidos, hervidos, escurridos, sin sal",Verde,Verde,no,Puntuación,Sin cambio de color
+US169961,general,Habichuelas verdes (vainitas),Verde,Verde,no,Puntuación,Sin cambio de color
+US169141,general,Habichuelas verdes hervidas,Verde,Verde,no,Puntuación,Sin cambio de color
+US168576,general,Jalapeño,Verde,Verde,no,Puntuación,Sin cambio de color
+US170545,general,Jugo de tomate,Verde,Naranja,sí,Se bebe: como máximo naranja,Se bebe: tope naranja (grupo y formato separados)
+US169248,general,Lechuga repollada (iceberg),Verde,Verde,no,Puntuación,Sin cambio de color
+US169247,general,Lechuga romana,Verde,Verde,no,Puntuación,Sin cambio de color
+US169999,general,"Maíz dulce, amarillo, cocido, hervido, escurrido, sin sal",Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169998,general,"Maíz dulce, amarillo, crudo",Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169260,general,Molondrón,Verde,Verde,no,Puntuación,Sin cambio de color
+US169261,general,Molondrón hervido,Verde,Verde,no,Puntuación,Sin cambio de color
+US168569,general,Palmito enlatado,Verde,Verde,no,Puntuación,Sin cambio de color
+US168409,general,Pepino,Verde,Verde,no,Puntuación,Sin cambio de color
+US170416,general,Perejil,Verde,Verde,no,Puntuación,Sin cambio de color
+US170459,general,"Productos de tomate, enlatados, pasta, sin sal añadida (incluye alimentos del Programa de Distribución de Alimentos del USDA)",Verde,Verde,no,Puntuación,Sin cambio de color
+US170460,general,"Productos de tomate, enlatados, puré, sin sal añadida",Verde,Verde,no,Puntuación,Sin cambio de color
+US169231,general,"Raíz de jengibre, cruda",Verde,Verde,no,Puntuación,Sin cambio de color
+US169145,general,Remolacha,Verde,Verde,no,Puntuación,Sin cambio de color
+US169146,general,Remolacha hervida,Verde,Verde,no,Puntuación,Sin cambio de color
+US169975,general,Repollo,Verde,Verde,no,Puntuación,Sin cambio de color
+US168514,general,Repollo cocido,Verde,Verde,no,Puntuación,Sin cambio de color
+US169977,general,Repollo morado,Verde,Verde,no,Puntuación,Sin cambio de color
+US169276,general,Rábano,Verde,Verde,no,Puntuación,Sin cambio de color
+US169387,general,Rúcula,Verde,Verde,no,Puntuación,Sin cambio de color
+US170054,general,Salsa de tomate enlatada,Verde,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US170402,general,Tayota,Verde,Verde,no,Puntuación,Sin cambio de color
+US170403,general,Tayota hervida,Verde,Verde,no,Puntuación,Sin cambio de color
+US170457,general,Tomate,Verde,Verde,no,Puntuación,Sin cambio de color
+US170050,general,Tomate cocido,Verde,Verde,no,Puntuación,Sin cambio de color
+US170051,general,Tomates enlatados,Verde,Verde,no,Puntuación,Sin cambio de color
+US170472,general,"Vegetales mixtos congelados, cocidos",Verde,Verde,no,Puntuación,Sin cambio de color
+US170393,general,Zanahoria,Verde,Verde,no,Puntuación,Sin cambio de color
+US170394,general,Zanahoria hervida,Verde,Verde,no,Puntuación,Sin cambio de color
+US170857,general,Crema de leche ligera,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US173410,general,Mantequilla con sal,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo; Grupo: Lácteo → Grasa
+US173430,general,Mantequilla sin sal,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo; Grupo: Lácteo → Grasa
+US2705755,general,Queso blanco del país,Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US173418,general,Queso crema,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US172223,general,Queso fresco,Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US171241,general,Queso gouda,Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US170845,general,Queso mozzarella (leche entera),Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US170851,general,Queso ricotta,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US173420,general,"Queso, feta",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US171016,general,Aceite de ajonjolí,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US172336,general,Aceite de canola,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171412,general,Aceite de coco,Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171025,general,Aceite de girasol,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171410,general,Aceite de maní,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171029,general,Aceite de maíz,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171413,general,Aceite de oliva,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171015,general,Aceite de palma,Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171411,general,Aceite de soya,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171430,general,Aceite vegetal en aerosol,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US169094,general,Aceitunas negras,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US169096,general,"Aceitunas, encurtidas, enlatadas o embotelladas, verdes",Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171019,general,Aderezo italiano,Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171402,general,"Aderezo para ensalada, mil islas (thousand island), comercial, regular",Amarillo,Sin color (datos inválidos),sí,Datos imposibles,Datos imposibles en USDA: sugar_over_carbs; Se quitó el amarillo fijo de las grasas
+US171705,general,Aguacate,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US171706,general,Aguacate Hass,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170581,general,Avellanas,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US169422,general,Cajuil tostado con sal,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US168586,general,Coco rallado endulzado,Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US170170,general,Coco rallado seco sin azúcar,Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US170169,general,"Coco, pulpa fresca",Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US171009,general,Mayonesa,Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US168094,general,Mayonesa light,Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US170585,general,Mezcla de nueces tostadas,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170187,general,Nueces,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170569,general,Nueces de Brasil,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170178,general,Nueces de macadamia,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de las grasas
+US170567,general,"Nueces, almendras",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170158,general,"Nueces, almendras, tostadas en seco, sin sal añadida",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170162,general,"Nueces, anacardos (nueces de la India), crudos",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170182,general,Pecanas,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170184,general,Pistachos,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US170562,general,"Semillas, granos de semilla de girasol, secos",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de las grasas
+US171723,general,Arándanos rojos deshidratados,Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el mínimo amarillo del grupo
+US168162,general,Ciruelas pasas,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US168178,general,Coctel de frutas en almíbar,Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el mínimo amarillo del grupo
+US171726,general,Dátiles,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US171689,general,Manzana sin cáscara,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US169112,general,"Melocotones, enlatados, en almíbar espeso, sólidos y líquido",Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el mínimo amarillo del grupo
+US168165,general,Pasas,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US167763,general,Tamarindo,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US174683,general,"Uvas, rojas o verdes (tipo europeo, como Thompson sin semilla), crudas",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2708974,general,Asopao de pollo,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706720,general,Bacalao guisado (estilo caribeño),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2708543,general,Burrito de pollo con queso,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2708537,general,Burrito de res con frijoles y queso,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706464,general,Cangrejo guisado (estilo caribeño),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706412,general,Cerdo guisado (estilo caribeño),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706414,general,Chivo guisado (estilo caribeño),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706661,general,Conejo guisado (estilo caribeño),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706870,general,Ensalada de pulpo (estilo caribeño),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706878,general,Mollejas guisadas (estilo caribeño),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706710,general,"Pollo guisado (estilo caribeño, con salsa)",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706578,general,Salmón guisado (estilo caribeño),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2707128,general,Sancocho / sopa de res con vegetales,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706965,general,Sándwich de jamón y queso,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2707005,general,Sándwich de pollo a la plancha,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2708519,general,Taco de pollo (tortilla de maíz),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2708515,general,Taco de res (tortilla de maíz),Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US168067,general,Tamal de cerdo,Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2706070,general,Alitas de pollo con salsa picante (búfalo),Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US2706057,general,"Alitas de pollo, horneadas",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US175118,general,Arenque en escabeche,Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US174190,general,Bacalao salado seco,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US2705833,general,"Bistec de res (sirloin), cocido, con grasa",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US168652,general,"Carne de res molida 70% magra, cruda",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US174036,general,"Carne de res molida 80% magra, cruda",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US171796,general,"Carne de res molida 85% magra, cruda",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US167903,general,"Cerdo molido, cocido",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US167843,general,"Cerdo, fresco, paleta, entera, porción magra y grasa separables, cruda",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US2705895,general,Chicharrón de cerdo,Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US172544,general,"Cordero molido, cocido",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2705906,general,"Cordero, chuleta",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2705894,general,Costillas de cerdo BBQ,Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US169178,general,"Costillas de cerdo, asadas",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US167853,general,"Costillas de cerdo, crudas",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US2705845,general,"Costillas de res (short ribs), cocidas",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US172458,general,Crema de maní reducida en grasa,Amarillo,Amarillo,no,Puntuación,Grupo: Proteína → Grasa
+US170598,general,"Lengua de res, cocida",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US172470,general,"Mantequilla de maní, estilo cremoso, sin sal",Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el mínimo amarillo del grupo; Grupo: Proteína → Grasa
+US167844,general,"Masa de cerdo (paleta), asada",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US167812,general,"Panceta / barriga de cerdo, cruda",Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US168290,general,"Patas de cerdo, hervidas",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US172390,general,"Pollo, pollos para asar o freír (broilers), ala, carne y piel, crudo",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2705843,general,"Rabo de res, cocido",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US2705829,general,"Ribeye (bife de costilla), cocido",Amarillo,Naranja,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US174277,general,Salsa de soya,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US2707208,general,"Tortilla de huevo o huevos revueltos con queso, hecha con aceite",Amarillo,Amarillo,no,Puntuación,Sin cambio de color
+US175043,general,"Agentes leudantes, levadura, de panadero, seca activa",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US172804,general,"Agentes leudantes, polvo de hornear, doble acción, fosfato simple",Amarillo,Rojo,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US2707828,general,Arepa dominicana,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168878,general,"Arroz blanco, cocido",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168877,general,"Arroz blanco, crudo",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169703,general,"Arroz integral, crudo",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169708,general,"Arroz parbolizado (precocido), cocido",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169707,general,"Arroz parbolizado (precocido), crudo",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169704,general,"Arroz, integral, grano largo, cocido (incluye alimentos del Programa de Distribución de Alimentos del USDA)",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US173905,general,Avena cocida con agua,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US173904,general,"Avena en hojuelas, cruda",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US171661,general,"Avena instantánea, seca",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US174899,general,Bagel,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168483,general,Batata asada/horneada,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168484,general,Batata hervida,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168482,general,"Batata, cruda",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US2709566,general,Casabe,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US170285,general,"Cebada perlada, cocida",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169700,general,"Cuscús, cocido",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168914,general,"Fideos de arroz, cocidos",Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168919,general,"Fideos de huevo, cocidos",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US172749,general,Galletas integrales,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US172746,general,"Galletas saladas, saladas (incluye de ostra, soda y sopa)",Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US171867,general,"Galletas, galleta Marie",Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el amarillo fijo de víveres y granos
+US171646,general,Granola,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168867,general,Harina de maíz amarilla (fina),Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169694,general,Harina de maíz precocida (masa),Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168894,general,Harina de trigo,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US174648,general,Hojuelas de maíz (corn flakes),Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169698,general,Maicena (almidón de maíz),Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169308,general,"Malanga (taro, yautía coco), cruda",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US2710139,general,Mofongo,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US174925,general,Pan blanco tostado,Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el amarillo fijo de víveres y granos
+US172675,general,Pan de agua / pan francés,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US172796,general,Pan de hamburguesa / perro caliente,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US170093,general,Papa horneada con piel,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US170026,general,"Papa, cruda",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US170440,general,"Papas, hervidas, cocidas sin cáscara, solo pulpa, sin sal",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169737,general,"Pasta (espaguetis, coditos), cocida",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169736,general,"Pasta (espaguetis, coditos), cruda",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168910,general,"Pasta integral, cocida",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169131,general,Plátano maduro al horno,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US2709558,general,Plátano maduro hervido,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169130,general,"Plátano maduro, crudo",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168555,general,Puré de papas,Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168917,general,"Quinoa, cocida",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168872,general,"Salvado de avena, crudo",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169722,general,Salvado de trigo,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169717,general,"Tapioca (perlas), cruda",Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168486,general,"Taro, cocido, sin sal",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US175036,general,Tortilla de maíz,Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US175037,general,"Tortillas, listas para hornear o freír, de harina, refrigeradas",Amarillo,Naranja,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US170287,general,"Trigo bulgur, cocido",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US2709564,general,"Yuca, cocida",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US169985,general,"Yuca, cruda",Amarillo,Amarillo,no,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US170072,general,Ñame hervido,Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US170071,general,"Ñame, crudo",Amarillo,Verde,sí,Puntuación,Se quitó el amarillo fijo de víveres y granos
+US168556,general,Kétchup,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US169214,general,"Maíz dulce amarillo, enlatado, grano entero, sólidos escurridos",Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169378,general,Pepinillos dulces,Amarillo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Se quitó el mínimo amarillo del grupo
+US168558,general,Pepinillos encurtidos,Amarillo,Rojo,sí,Puntuación,Se quitó el mínimo amarillo del grupo
+US2710384,general,Café con leche,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
+US171891,general,Café espresso,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
+US171893,general,Café instantáneo en polvo,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
+US2710602,general,Horchata,Naranja,Naranja,no,Se bebe: como máximo naranja,Se bebe: tope naranja (grupo y formato separados)
+US169110,general,Jugo de chinola natural,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+US168156,general,"Jugo de lima, crudo",Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+US167771,general,"Jugo de manzana, enlatado o embotellado, sin azúcar, con ácido ascórbico agregado",Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+US169098,general,Jugo de naranja natural,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+US169100,general,"Jugo de naranja, refrigerado, incluye de concentrado",Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+US168187,general,Jugo de piña,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+US168207,general,Jugo de uva,Naranja,Naranja,no,Se bebe: como máximo naranja,Grupo: Bebida → Fruta
+US174832,general,Leche de almendras sin azúcar,Naranja,Verde,sí,Puntuación,Ya no lleva el tope de bebidas (leche o bebida vegetal: por su grupo); Grupo: Bebida → Bebida vegetal
+US171942,general,Leche de arroz,Naranja,Verde,sí,Puntuación,Ya no lleva el tope de bebidas (leche o bebida vegetal: por su grupo); Grupo: Bebida → Bebida vegetal
+US174116,general,Leche de coco (bebida),Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; Ya no lleva el tope de bebidas (leche o bebida vegetal: por su grupo); Grupo: Bebida → Bebida vegetal
+US167785,general,Néctar de mango,Naranja,Naranja,no,Se bebe: como máximo naranja,Se bebe: tope naranja (grupo y formato separados)
+US173181,general,Proteína de soya en polvo,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
+US173177,general,Proteína whey aislada en polvo,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
+US173180,general,Proteína whey en polvo,Naranja,Naranja,no,Se bebe: como máximo naranja,Sin cambio de color
+US171401,general,Manteca de cerdo,Naranja,Rojo,sí,Puntuación,"Mantequilla y similares: por su puntuación (grasa saturada), sin color fijo"
+US171011,general,Manteca vegetal,Naranja,Rojo,sí,Puntuación,"Mantequilla y similares: por su puntuación (grasa saturada), sin color fijo"
+US172346,general,Margarina,Naranja,Naranja,no,Puntuación,"Mantequilla y similares: por su puntuación (grasa saturada), sin color fijo"
+US2706395,general,Albóndigas guisadas (estilo caribeño),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706754,general,Bistec encebollado (estilo caribeño),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706465,general,Camarones al ajillo (estilo caribeño),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US167660,general,Empanada / pastelito de carne,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706932,general,Hamburguesa casera en pan,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706889,general,"Hamburguesa con queso, de comida rápida, 1 carne pequeña",Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706921,general,Hamburguesa sencilla (comida rápida),Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US2707060,general,Hot dog en pan,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2708979,general,Locrio de longaniza/chorizo,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2708978,general,Locrio de salchichas,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706092,general,Nuggets de pollo,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US170698,general,Papas fritas (a la francesa),Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Frito en abundante aceite: tope naranja
+US2710141,general,Pasteles en hoja,Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US2710140,general,Pastelón de plátano maduro,Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US2706518,general,Patas de cerdo guisadas (estilo caribeño),Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US2706868,general,Pescado frito en salsa (estilo caribeño),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706396,general,Picadillo de res guisado (estilo caribeño),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2708649,general,Pizza con carne (pizzería),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2708638,general,Pizza de pepperoni (pizzería),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2708614,general,"Pizza, de queso, de restaurante o comida rápida, sin especificar tipo de masa",Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US2708716,general,Quipe (kibbeh),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706503,general,Res guisada con papas (estilo caribeño),Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US171610,general,Salsa inglesa,Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US171579,general,Salsa pesto,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US171192,general,"Salsa, para pasta, espagueti/marinara, lista para servir",Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US2706871,general,Serenata / ensalada de bacalao,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706973,general,Sándwich cubano,Naranja,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US2707003,general,Sándwich de pollo frito,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US170602,general,Carne en lata (corned beef),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US168223,general,"Cerdo, fresco, pierna (jamón), entero, porción magra y grasa separables, cocido, asado",Naranja,Naranja,no,Carne procesada: como máximo naranja,Sin cambio de color
+US173859,general,"Chorizo (fresco), crudo",Naranja,Naranja,no,Puntuación,Sin cambio de color
+US173864,general,Jamón cocido en lonchas (regular),Naranja,Naranja,no,Carne procesada: como máximo naranja,Sin cambio de color
+US168092,general,Jamón de pavo,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US172934,general,"Longaniza, cruda",Naranja,Naranja,no,Puntuación,Sin cambio de color
+US174578,general,"Longaniza, frita",Naranja,Naranja,no,Puntuación,Sin cambio de color
+US174572,general,Pechuga de pavo en lonchas (fiambre),Naranja,Naranja,no,Carne procesada: como máximo naranja,Sin cambio de color
+US168225,general,"Pernil de cerdo, asado, solo magro",Naranja,Naranja,no,Carne procesada: como máximo naranja,Sin cambio de color
+US172937,general,Salami de pavo,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US171625,general,Salchicha de pavo,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US171624,general,Salchicha de pollo,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US168322,general,"Tocineta (bacon), frita",Naranja,Naranja,no,Puntuación,Sin cambio de color
+US171639,general,"Tocineta de pavo, cocida",Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706065,general,"Alitas de pollo fritas, empanizadas",Naranja,Naranja,no,Puntuación,Sin cambio de color
+US171970,general,Camarones fritos empanizados,Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Sin cambio de color
+US2705870,general,Chuleta de cerdo empanizada,Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Sin cambio de color
+US168292,general,"Chuleta de cerdo, frita",Naranja,Verde,sí,Proteína o lácteo: verde desde el corte de proteínas,Frito en sartén o sin grasa añadida: sin tope de frito; Verde por el corte de proteínas
+US172438,general,Frijoles refritos enlatados,Naranja,Verde,sí,Puntuación,Frito en sartén o sin grasa añadida: sin tope de frito
+US173423,general,"Huevo, entero, cocido, frito",Naranja,Verde,sí,Proteína o lácteo: verde desde el corte de proteínas,Frito en sartén o sin grasa añadida: sin tope de frito; Verde por el corte de proteínas
+US2707156,general,"Huevo, entero, frito sin grasa añadida",Naranja,Verde,sí,Proteína o lácteo: verde desde el corte de proteínas,Frito en sartén o sin grasa añadida: sin tope de frito; Verde por el corte de proteínas
+US174491,general,"Hígado de pollo, frito",Naranja,Verde,sí,Puntuación,Frito en sartén o sin grasa añadida: sin tope de frito
+US168627,general,"Hígado de res, frito",Naranja,Verde,sí,Puntuación,Frito en sartén o sin grasa añadida: sin tope de frito
+US2706045,general,"Muslo de pollo frito, empanizado",Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2705973,general,"Pechuga de pollo empanizada, frita",Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Sin cambio de color
+US2706018,general,"Pierna de pollo (drumstick) frita, empanizada",Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Sin cambio de color
+US2705949,general,Pollo frito empanizado (pica pollo),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US2706322,general,"Tilapia, frita",Naranja,Amarillo,sí,Puntuación,Frito en sartén o sin grasa añadida: sin tope de frito
+US2709461,general,"Papa, papas fritas a la francesa, comida rápida",Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Sin cambio de color
+US2709458,general,Papas fritas caseras,Naranja,Naranja,no,"Frito en abundante aceite, empanizado o rebozado: como máximo naranja",Sin cambio de color
+US168199,general,Tostones (plátano verde frito),Naranja,Amarillo,sí,Puntuación,Frito en sartén o sin grasa añadida: sin tope de frito
+US2709565,general,Yuca frita,Naranja,Naranja,no,Puntuación,Frito en sartén o sin grasa añadida: sin tope de frito
+US169593,general,"Cacao, polvo seco, sin azúcar",Naranja,Naranja,no,Dulce o picadera: como máximo naranja,Sin cambio de color
+US2709563,general,Chips de plátano (platanitos),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US167961,general,Cuero de cerdo frito (snack de bolsa),Naranja,Naranja,no,Puntuación,Sin cambio de color
+US168820,general,Melaza,Naranja,Naranja,no,Puntuación,Sin cambio de color
+US167959,general,Palomitas de maíz (sin aceite),Naranja,Naranja,no,Dulce o picadera: como máximo naranja,Sin cambio de color
+US169861,general,Palomitas de maíz con aceite,Naranja,Naranja,no,Dulce o picadera: como máximo naranja,Sin cambio de color
+US169677,general,Papitas fritas de funda (chips),Naranja,Naranja,no,Dulce o picadera: como máximo naranja,Sin cambio de color
+US2710604,general,Avena fría (frescavena),Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US168746,general,"Bebida alcohólica, cerveza, regular, todas",Rojo,Rojo,no,"Alcohol: rojo, con mensaje propio",Sin cambio de color
+US173660,general,Bebida deportiva (tipo Gatorade),Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US173210,general,Bebida energizante,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US168749,general,Cerveza light,Rojo,Rojo,no,"Alcohol: rojo, con mensaje propio",Sin cambio de color
+US174863,general,Cerveza sin alcohol,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color; No tiene alcohol según su contenido (antes se decidía por el nombre)
+US174846,general,Ginger ale,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US2710570,general,Limonada,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US168196,general,Néctar de guanábana,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169107,general,Néctar de papaya,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US168752,general,Piña colada,Rojo,Rojo,no,"Alcohol: rojo, con mensaje propio",Sin cambio de color
+US171914,general,Ponche de frutas,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US174852,general,Refresco de cola,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US173205,general,Refresco de limón (lima-limón),Rojo,Rojo,no,Puntuación,Sin cambio de color
+US173199,general,Refresco rojo / cream soda,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US174817,general,Ron,Rojo,Rojo,no,"Alcohol: rojo, con mensaje propio",Sin cambio de color
+US174837,general,Vino blanco,Rojo,Rojo,no,"Alcohol: rojo, con mensaje propio",Sin cambio de color
+US173190,general,Vino tinto,Rojo,Rojo,no,"Alcohol: rojo, con mensaje propio",Sin cambio de color
+US171561,general,Cubito de res,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US174523,general,Salsa barbacoa,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US174524,general,Salsa mexicana (salsa roja),Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US174527,general,Salsa picante,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US171562,general,"Sopa, caldo de pollo o bouillon, seco",Rojo,Rojo,no,Puntuación,Sin cambio de color
+US172951,general,Carne de almuerzo enlatada (tipo Spam),Rojo,Rojo,no,Puntuación,Sin cambio de color
+US172013,general,Mortadela / bolonia,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US172936,general,"Salami dominicano (cocido, res y cerdo)",Rojo,Rojo,no,Puntuación,Sin cambio de color
+US174582,general,Salami seco/duro (tipo italiano),Rojo,Rojo,no,Puntuación,Sin cambio de color
+US174584,general,Salchicha ahumada de cerdo,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US172942,general,"Salchichas tipo Viena, enlatadas",Rojo,Rojo,no,Puntuación,Sin cambio de color
+US168277,general,"Tocineta (bacon), cruda",Rojo,Rojo,no,Puntuación,Sin cambio de color
+US169655,general,Azúcar blanca,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US169656,general,Azúcar en polvo (glas),Rojo,Rojo,no,Puntuación,Sin cambio de color
+US168833,general,Azúcar morena,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US167990,general,Caramelos duros,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US167587,general,Chocolate con leche,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US167976,general,Chocolate semiamargo,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US173461,general,Dulce de leche,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US170257,general,Edulcorante sucralosa (sobre),Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US168775,general,Gelatina en polvo (mezcla),Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US171275,general,Leche condensada,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US167995,general,Malvaviscos,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169641,general,Mermelada,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169640,general,Miel de abeja,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US2710307,general,Pasta de guayaba,Rojo,Sin color (depende del azúcar añadido),sí,Depende del azúcar añadido,El azúcar añadido no se conoce y cambia el color
+US169661,general,Sirope de maple,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US168837,general,Sirope de maíz,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US169578,general,Sirope para panqueques,Rojo,Rojo,no,Puntuación,Sin cambio de color
+US2346387,general,Crema agria,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US2346386,general,Crema de leche espesa,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US171314,general,Ghee (mantequilla clarificada),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, magnesio, potasio: ausente no es cero; Grupo: Lácteo → Grasa"
+US746772,general,Leche baja en grasa 1%,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US746776,general,Leche descremada,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US746782,general,Leche entera,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US746778,general,Leche semidescremada 2%,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US328637,general,Queso cheddar,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US172224,general,Queso de freír,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US329370,general,Queso mozzarella semidescremado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US325198,general,"Queso procesado pasteurizado, estilo americano, fortificado con vitamina D",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US330137,general,Yogur griego natural descremado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US2259794,general,Yogur griego natural entero,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US2647437,general,Yogur natural descremado,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US2259793,general,Yogur natural entero,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US174158,general,Agua,Sin color,Sin color (no aplica),no,Menos de 5 kcal por 100 g,Sin cambio de color
+US174842,general,Agua con gas (soda),Sin color,Sin color (no aplica),no,Menos de 5 kcal por 100 g,Sin cambio de color
+US171890,general,Café colado (negro),Sin color,Sin color (no aplica),no,Menos de 5 kcal por 100 g,Sin cambio de color
+US171887,general,Chocolate en polvo para bebida,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, magnesio: ausente no es cero"
+US325287,general,Jugo de toronja,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, grasa saturada: ausente no es cero; Grupo: Bebida → Fruta"
+US167784,general,Néctar de guayaba,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+US167786,general,Néctar de tamarindo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan grasa saturada: ausente no es cero
+US175099,general,Refresco de cola dietético,Sin color,Sin color (no aplica),no,Menos de 5 kcal por 100 g,Sin cambio de color
+US174854,general,Refresco de naranja,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan azúcares: ausente no es cero
+US174156,general,Té de hierbas (manzanilla),Sin color,Sin color (no aplica),no,Menos de 5 kcal por 100 g,Sin cambio de color
+US173227,general,Té negro,Sin color,Sin color (no aplica),no,Menos de 5 kcal por 100 g,Sin cambio de color
+US171917,general,Té verde,Sin color,Sin color (no aplica),no,Menos de 5 kcal por 100 g,Sin cambio de color
+US170173,general,"Nueces, leche de coco, enlatada (líquido extraído de la pulpa rallada y agua)",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan fibra: ausente no es cero
+US170554,general,Semillas de chía,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+US168604,general,"Semillas, mantequilla de ajonjolí, tahini, tipo de semilla no especificado",Sin color,Amarillo,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US167776,general,Pera,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan grasa saturada: ausente no es cero
+US168070,general,Arepa de maíz,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina C: ausente no es cero
+US167659,general,Arroz con pollo,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C: ausente no es cero"
+US171174,general,Sofrito,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, grasa saturada, azúcares: ausente no es cero"
+US171325,general,Ajo en polvo,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US172238,general,Alcaparras,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US2710733,general,Batido nutricional alto en proteína en polvo,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US171320,general,Canela en polvo,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US171321,general,Clavo dulce,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US170923,general,Comino,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US170924,general,Curry en polvo,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US172231,general,Cúrcuma,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US170926,general,"Especias, jengibre, molido",Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US173471,general,Extracto de vainilla,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US172234,general,Mostaza,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US171328,general,Orégano seco,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US171329,general,Pimentón (paprika),Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US170931,general,Pimienta negra,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US173468,general,Sal de mesa,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US172242,general,Sazón en polvo con culantro y achiote,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US172241,general,Vinagre balsámico,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US172237,general,Vinagre blanco,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US173469,general,Vinagre de manzana,Sin color,Sin color (no aplica),no,"Grupo «Otro» (especias, condimentos…)",Sin cambio de color
+US168222,general,"Cerdo, fresco, pierna (jamón), entero, porción magra y grasa separables, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan azúcares: ausente no es cero
+US746781,general,"Chorizo, cocido",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C, azúcares: ausente no es cero"
+US332397,general,Jamón cocido en lonchas (bajo en grasa),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, azúcares: ausente no es cero"
+US323121,general,Salchicha de res (hot dog),Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina C: ausente no es cero"
+US171975,general,"Almejas, cocidas",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US334194,general,Atún enlatado en agua,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US2684444,general,"Bacalao fresco, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US2727574,general,"Bistec de res (top sirloin), crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US171982,general,Calamares fritos,Sin color,Verde,sí,Proteína o lácteo: verde desde el corte de proteínas,Verde por el corte de proteínas; Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US175180,general,"Camarones, hervidos",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US174204,general,"Cangrejo, crudo",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US2514745,general,"Cerdo molido, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US173699,general,"Chillo / pargo, cocido",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US175303,general,"Chivo, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan magnesio: ausente no es cero
+US747997,general,"Claras de huevo, crudas",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+US2727570,general,"Cordero molido, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US324860,general,Crema de maní con sal,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C: ausente no es cero; Grupo: Proteína → Grasa"
+US2684443,general,"Crustáceos, camarones, de cultivo, crudos",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US171992,general,"Dorado (mahi-mahi), cocido",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US171959,general,"Dorado (mahi-mahi), crudo",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US175160,general,Ensalada de atún,Sin color,Amarillo,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US2646175,general,"Falda de res (flank), cruda",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US172437,general,"Guandules secos, cocidos",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US172436,general,"Guandules secos, crudos",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US173736,general,"Habichuelas moteadas (cranberry), cocidas",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+US174285,general,"Habichuelas rojas enlatadas, escurridas",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+US748967,general,"Huevo entero, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina C: ausente no es cero
+US167862,general,"Hígado de cerdo, crudo",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US167863,general,"Hígado de cerdo, guisado",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US174211,general,"Langosta, cruda",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US172009,general,"Langosta, hervida",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US173768,general,Leche de soya sin azúcar,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero; Grupo: Proteína → Bebida vegetal
+US170196,general,"Lengua de res, cruda",Sin color,Amarillo,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US174284,general,"Lentejas rojas, crudas",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US171963,general,"Mero, cocido",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US171962,general,"Mero, crudo",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US2727567,general,"Muslo de pollo con piel, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US2646171,general,"Muslo de pollo sin piel, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US2646170,general,"Pechuga de pollo sin piel, cruda",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US2727566,general,"Pollo, muslito (pierna), carne y piel, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US2727569,general,"Pollo, pechuga, carne y piel, cruda",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US2646173,general,"Res, redondo, top round, deshuesado, choice, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US2646172,general,"Res, ribeye, bistec, deshuesado, choice, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US171985,general,Salmón ahumado,Sin color,Rojo,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US2684441,general,"Salmón, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US2684442,general,"Tilapia, cruda",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C: ausente no es cero"
+US748236,general,"Yema de huevo, cruda",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, calcio, hierro, magnesio, potasio, grasa saturada, sodio: ausente no es cero"
+US2346396,general,"Avena en hojuelas (old fashioned), cruda",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US168892,general,"Germen de trigo, crudo",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US2512377,general,Harina de yuca,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C, grasa saturada: ausente no es cero"
+US325871,general,Pan blanco de molde,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C: ausente no es cero"
+US172816,general,Pan pita,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan azúcares: ausente no es cero
+US335240,general,"Pan, integral de trigo, de elaboración comercial",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C: ausente no es cero"
+US169738,general,"Pasta integral, cruda",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C: ausente no es cero"
+US168200,general,Plátano maduro frito,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina C: ausente no es cero
+US168216,general,Plátano verde hervido,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+US168215,general,"Plátano verde, crudo",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina A: ausente no es cero
+US168874,general,"Quinoa, cruda",Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),Faltan vitamina C: ausente no es cero
+US169401,general,"Yautía, cruda",Sin color,Verde,sí,Puntuación,Ya no hace falta el dato de azúcares: su azúcar no es añadido. El motivo anterior («sin registro USDA») era erróneo: tiene ID de USDA y le faltaba el dato de azúcares
+US173152,general,Chips de yuca,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, vitamina C: ausente no es cero"
+US170015,general,Guisantes verdes enlatados,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan fibra, vitamina A: ausente no es cero"
+US321360,general,Tomate cherry,Sin color,Sin color (faltan datos),no,Faltan nutrientes (ausente no es cero),"Faltan vitamina A, grasa saturada: ausente no es cero"

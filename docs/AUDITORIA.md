@@ -1727,3 +1727,291 @@ El semáforo está apagado de inicio y lo dice. Para pedir esa revisión se prep
 
 **Pendiente:** enviar la hoja y el documento al profesional. El documento es privado hasta que se
 comparta desde su menú.
+
+## Semáforo y Plato Come Feliz, versión 2 (3 de octubre de 2026)
+
+**Origen.** Instrucciones del dueño: «Instrucciones para Claude sobre el semáforo Come Feliz»:
+- prioridades P1 a P6;
+- el pedido de corregir primero los errores técnicos confirmados;
+- separar las decisiones nutricionales que aún necesitan respaldo.
+
+**Estado.** Criterio **experimental**, no validado. Su versión es `semaforo-experimental-2026-10-03`.
+No se publicó nada. El semáforo sigue apagado de inicio en la app.
+
+Commits:
+
+| Commit | Contenido |
+|---|---|
+| `70537e5` | S1: motor único y datos |
+| `eeb56a0` | S2: plato y textos |
+| `8100f66` | S3: Excel nuevo |
+
+Este apartado es la fase S4: documentación.
+
+### Lo que se comprobó antes de atribuir errores (P1)
+
+Los cinco casos de la auditoría se buscaron en el Excel original y en el código.
+
+**Agua de coco** (`US170174` y `dr-agua-coco`).
+- Antes: naranja en la lista de la app; verde en la lista general.
+- Causa: la categoría de USDA «Productos de nueces y semillas» la ponía en el grupo grasa. Por eso no
+  tenía el tope de bebidas y tenía el amarillo fijo de las grasas.
+- Ahora: es bebida y líquido en las dos listas. Las dos salen naranja por el tope de lo que se bebe.
+
+**Mantequilla** (`US173410`, `US173430` y `b-mantequilla`).
+- Antes: amarillo en la lista general; naranja en la de la app.
+- Causa: en la lista general, la categoría «Productos lácteos y huevos» la hacía lácteo, con el mínimo
+  amarillo. En la app, la regla fija «grasa sólida» la hacía naranja.
+- Ahora: es grasa en las dos listas y sale roja en las dos, por su puntuación (grasa saturada).
+
+**Leche de avena** (`US2705412`) **frente a leche de almendras sin azúcar** (`US174832`).
+- Antes: la de avena, verde; la de almendras, naranja.
+- Causa: la de avena era lácteo (verde desde 15); la de almendras era bebida (tope naranja). Las leches
+  vegetales estaban repartidas entre lácteo, proteína, bebida y dulce, según la categoría de USDA.
+- Ahora: las dos están en el grupo propio «bebida vegetal» y se juzgan por su puntuación:
+  - avena: amarillo (25,7 a 34,8);
+  - almendras: verde (110,3, fortificada, 15 kcal).
+
+**Coco endulzado y frutas en almíbar** (`US168586`, `US168178`, `US169112`).
+- Antes: los tres salían amarillos.
+- Causa: el grupo les ponía un mínimo, grasa o fruta.
+- Ahora:
+  - el coco sale rojo;
+  - las frutas en almíbar quedan sin color, porque dependen del azúcar añadido: con todo añadido serían
+    rojas; sin nada añadido, amarillas.
+
+**Huevo frito sin grasa añadida** (`US2707156`).
+- Antes: naranja.
+- Causa: la palabra «frito» activaba el tope de lo frito.
+- Ahora: la preparación se lee como «sin grasa añadida» y el huevo sale verde, igual que el huevo duro
+  `US173424`.
+
+### Errores técnicos corregidos
+
+1. **Un solo motor.** `evaluateFood` (`src/lib/foodQuality.ts`) devuelve:
+   - estado;
+   - color;
+   - puntuación o rango;
+   - regla aplicada;
+   - nutrientes que faltan;
+   - problemas de datos;
+   - versión del criterio.
+
+   La app y el Excel usan ese motor. El Excel sale de `motor.json`, que escribe una prueba de jest con
+   `evaluateFood`. La prueba falla si el archivo deja de coincidir con el motor.
+2. **Grupo nutricional y formato separados.** Una leche líquida es lácteo y además se bebe. La
+   precedencia es explícita:
+   - la leche y las bebidas vegetales se juzgan por su grupo;
+   - cualquier otro líquido lleva el tope a naranja: jugos, agua de coco, refrescos, café con azúcar.
+3. **Grupos corregidos en la lista general** (`scripts/food-groups.js`).
+   - Hay overrides antes de la categoría para:
+     - el agua de coco;
+     - las bebidas vegetales (51);
+     - las mantequillas de maní y de semillas, que pasan a grasa;
+     - la mantequilla, la margarina y la manteca, que pasan a grasa;
+     - la leche de coco para cocinar, que pasa a grasa.
+   - Los jugos de limón y de tomate tenían grupos distintos según el conjunto de datos de USDA. En SR
+     Legacy, el de limón era «bebida» y el de tomate «vegetal» sin tope. En FNDDS, el de limón era
+     «condimento» (sin color). Ahora son fruta o vegetal, más líquido, en todos los conjuntos.
+   - Los IDs y los nutrientes de los 13.552 alimentos no cambiaron (comprobado registro por registro).
+4. **Sin pisos por grupo.** Se quitaron:
+   - el mínimo amarillo de proteínas, lácteos, vegetales y frutas;
+   - el amarillo fijo de víveres y granos;
+   - el amarillo fijo de las grasas;
+   - el naranja fijo de la mantequilla.
+
+   Ningún grupo mejora un color.
+5. **Preparación leída de la descripción del registro**, nunca de la palabra «frito» sola. Hay tres
+   valores:
+   - frito en abundante aceite, empanizado o rebozado: 322;
+   - frito en sartén: 375;
+   - sin grasa añadida: 179.
+6. **Alcohol según su contenido** (desde 0,5 g por 100 g) cuando el registro lo trae. Antes, la cerveza
+   de raíz y la cerveza sin alcohol (0,3 g) salían como alcohol por el nombre.
+7. **Ausente no es cero.**
+   - Si falta un nutriente, el resultado queda incompleto y dice cuál falta.
+   - 20 alimentos con ID de USDA salían con el motivo «sin registro USDA». En realidad les faltaba solo
+     el azúcar, y ese dato no hace falta cuando su azúcar no es añadido.
+8. **Azúcares totales no tratados como añadidos.**
+   - La puntuación se calcula como un rango: todo el azúcar añadido frente a nada añadido.
+   - Si los dos extremos dan colores distintos, el alimento queda sin color y la app lo dice.
+9. **Datos imposibles detectados.** Son valores negativos, partes mayores que el todo o unidades
+   equivocadas. En la lista general hay 11 registros USDA con más azúcares que carbohidratos; quedan
+   como «datos inválidos».
+10. **Excel**:
+    - la validación de decimales «0 a 0» pasa a −1000 a 1000, con un mensaje útil;
+    - la columna de color por puntuación usa los cortes activos (G), no los actuales (B);
+    - una propuesta de 0 se conserva;
+    - hay control del orden de los cortes;
+    - hay listas para las categorías;
+    - hay control de los «No» sin color propuesto ni comentario.
+11. **Plato** (`plateOf`):
+    - Antes daba «¡Plato Come Feliz!» con solo el 2 % clasificado. Ahora solo da veredicto si todo está
+      clasificado; con menos, lo dice.
+    - Una comida 100 % sin clasificar quedaba oculta. Ahora se muestra.
+    - La leche contaba en el plato. Ahora lo que se bebe queda fuera.
+    - Las recetas iban como «sin clasificar». Ahora se reparten entre sus ingredientes.
+12. **Textos**:
+    - «Nutre y llena» pasa a «Rico en nutrientes» / «Aporta muchos nutrientes por cada caloría».
+    - El rojo dice «Limita su frecuencia y revisa la porción».
+    - El alcohol tiene su mensaje propio.
+    - En pantalla se muestran la regla aplicada y el motivo cuando no hay color.
+    - El criterio aparece rotulado como experimental, con su versión.
+
+### Decisiones nutricionales pendientes (no validadas; preguntas en «3. Casos para mirar»)
+
+1. **Cortes 35 / 10 / −10.**
+   - Se conservan, rotulados como experimentales.
+   - Ya no coinciden con percentiles de la lista. Hoy los percentiles 10 / 40 / 75 de las puntuaciones
+     únicas son 0,5 / 23,6 / 53,3.
+   - No son umbrales clínicos.
+2. **Corte de proteínas y lácteos en 15**, sin fuente. Si se sube a 20, cambian 19 de las 836 filas
+   del Excel.
+3. **Topes a naranja**, que se conservan de la versión anterior como experimentales:
+   - lo que se bebe, incluidos los jugos 100 % y el agua de coco;
+   - las carnes procesadas;
+   - los dulces y las picaderas;
+   - los víveres, granos y cereales endulzados (sin este tope, los corn flakes fortificados saldrían
+     verdes);
+   - lo frito en abundante aceite.
+4. **Azúcar añadido.**
+   - La base («ninguno», «todo» o «desconocido») se deduce del grupo y del nombre.
+   - Usar azúcares libres (OMS) sería un cambio de modelo y no se aplicó.
+5. **Fortificación.** El hierro y las vitaminas añadidas suben la puntuación (leche de almendras, corn
+   flakes).
+6. **Jugo de limón.** ¿Debe tratarse como condimento, sin color?
+7. **Frito en sartén.** No lleva tope, porque su grasa ya está en los valores. Ejemplo: «Calamares
+   fritos», cuyo registro no dice si van rebozados.
+8. **Datos que faltan.** Por ejemplo, la leche entera de Foundation no trae fibra ni vitamina C. ¿Se
+   acepta un 0 documentado?
+9. **Recetas dominicanas.**
+   - No hay recetas con ingredientes, pesos crudos y cocidos, agua, aceite y sal. Por eso los platos
+     dominicanos siguen sin color y no se descomponen.
+   - La hoja «8. Plantilla de recetas» está vacía a propósito.
+   - En el plato, una receta del usuario se reparte por el peso crudo de sus ingredientes, sin los
+     líquidos. Es aproximado y sin factores de retención.
+10. **Los 11 registros USDA inconsistentes.** ¿Se busca otro registro o se acepta una tolerancia?
+
+### Resultado anterior y nuevo por ID
+
+- De las 836 filas del Excel, **180 cambian de resultado**: 22 de las 187 de la app y 158 de las 649 de
+  la lista general.
+- La tabla completa, con su motivo, está en la hoja «6. Cambios» y en
+  `docs/revision-nutricional/semaforo-v2/cambios.csv`.
+
+Casos de la revisión:
+
+| ID | Alimento | Antes | Ahora | Motivo |
+|---|---|---|---|---|
+| `US170174` | Agua de coco (lista general) | Verde | Naranja | Grupo: grasa → bebida; tope de lo que se bebe |
+| `dr-agua-coco` | Agua de coco (app) | Naranja | Naranja | Sin cambio de color: ahora igual que la lista general |
+| `US173410` | Mantequilla con sal | Amarillo | Rojo | Grupo: lácteo → grasa; sin mínimo |
+| `US173430` | Mantequilla sin sal | Amarillo | Rojo | Ídem |
+| `b-mantequilla` | Mantequilla (app) | Naranja | Rojo | Por su puntuación, sin color fijo |
+| `US2705412` | Leche de avena | Verde | Amarillo | Grupo: lácteo → bebida vegetal; sin corte de proteínas |
+| `US174832` | Leche de almendras sin azúcar | Naranja | Verde | Grupo: bebida → bebida vegetal; sin tope de bebidas |
+| `US168586` | Coco rallado endulzado | Amarillo | Rojo | Sin el amarillo fijo de las grasas |
+| `US168178` | Cóctel de frutas en almíbar | Amarillo | Sin color (depende del azúcar añadido) | Rango de azúcar añadido; sin mínimo |
+| `US169112` | Melocotones en almíbar | Amarillo | Sin color (depende del azúcar añadido) | Ídem |
+| `US2707156` | Huevo frito sin grasa añadida | Naranja | Verde | Sin tope de frito; verde por el corte de proteínas |
+| `do-huevo-frito` | Huevo frito (en sartén) | Naranja | Verde | Ídem: su grasa ya está en sus valores |
+| `do-batata-hervida` | Batata hervida | Amarillo | Verde | Sin el amarillo fijo de víveres y granos |
+| `b-queso-amarillo` | Queso amarillo | Amarillo | Naranja | Sin el mínimo de los lácteos |
+| `b-aceite` | Aceite | Amarillo | Naranja | Sin el amarillo fijo de las grasas |
+| `b-mayonesa` | Mayonesa | Amarillo | Rojo | Ídem |
+| `fr-coco` | Coco (pulpa) | Amarillo | Rojo | Ídem |
+| `b-corn-flakes` | Corn flakes | Naranja | Naranja | Sin cambio (se conserva el tope de los víveres endulzados) |
+
+### Pruebas ejecutadas y resultados
+
+**Comprobaciones generales.**
+- `npx tsc --noEmit` ✓
+- `npx eslint . --max-warnings=0` ✓
+- `npx jest`: 40 suites, 405 pruebas ✓
+- Servidor: `npx tsc --noEmit` ✓ y `npx vitest run`, 665 pruebas ✓ (sin cambios en el servidor).
+
+**`src/lib/__tests__/foodQuality.test.ts` (38 pruebas).**
+- Puntuación calculada a mano.
+- Cada corte exacto, más un valor 0,1 por encima y 0,1 por debajo.
+- Corte de proteínas: 15, 14,9, y cambio a 20.
+- Propuestas vacías, con texto, con 0, negativas y fuera de orden.
+- Ausente frente a cero. Un resultado incompleto nunca da color.
+- Rango de azúcar añadido.
+- Energía 0, 4,9 y 5 kcal.
+- Datos inválidos: negativos, NaN, más de 100 g de macronutrientes.
+- Unidades: grasa saturada en mg, vitamina A en UI, azúcares mayores que los carbohidratos.
+- Vitamina A solo en µg RAE.
+- Topes de cada grupo y de cada preparación.
+- Alcohol.
+- Los cinco casos P1 y los de P6 por ID, comparando el trato de dos preparaciones equivalentes:
+  - agua de coco;
+  - mantequilla;
+  - leches vegetales;
+  - almíbar;
+  - huevo sin grasa;
+  - jugo de limón en SR Legacy y FNDDS;
+  - jugo de tomate;
+  - aceites de oliva, coco y palma;
+  - leche.
+- IDs repetidos en las dos listas.
+- Agrupación de la lista general.
+
+**`src/lib/__tests__/plate.test.ts` (11 pruebas).**
+- Partes del plato y conteo independiente (las partes suman el total y los porcentajes suman 100).
+- Comida sin nada clasificado.
+- **490 g sin clasificar + 5 g de proteína + 5 g de vegetales:** 2 %, sin felicitación (también
+  comprobado en el texto en español).
+- Menos del 1 %; 99,9 %.
+- Solo bebidas.
+- Receta con cambio de porción y de peso cocido.
+- Ingrediente sin grupo y receta líquida.
+- Crudo frente a cocido: la puntuación por 100 kcal no cambia con el agua; los gramos son los anotados.
+
+**`src/lib/__tests__/semaforoExport.test.ts` (3 pruebas).**
+- Las mismas 187 y 649 filas, en el mismo orden.
+- Un resultado incompleto nunca tiene color, y un dato ausente nunca sale como 0.
+- `motor.json` es igual a lo que da el motor hoy.
+
+**Excel recalculado con LibreOffice.**
+- 8.434 fórmulas y ningún error.
+- `semaforo_v2.py verify`: las 836 filas dan el mismo color que la app, y las 631 puntuaciones con
+  rango coinciden (tolerancia de 0,05).
+- `verify-scenarios`, cinco escenarios de propuestas con 0 diferencias frente al motor:
+
+  | Propuesta | Filas que cambian |
+  |---|---|
+  | Corte de proteínas en 20 | 19 |
+  | Amarillo en 0 | 55 |
+  | Naranja en −20 y verde en 50 | 51 |
+  | Verde en 5 (fuera de orden) | 836 («Cortes inválidos») |
+  | Texto en vez de número | 0 |
+
+**Versión web** (`expo export`, Playwright, 390 px).
+- Ficha del mangú: sin color, y nombra lo que falta.
+- Cerveza: alcohol, con su mensaje.
+- Mantequilla: rojo, por su puntuación.
+- Huevo sin grasa añadida: verde, por el corte de proteínas.
+- Frutas en almíbar: depende del azúcar añadido.
+- Agua de coco: tope de lo que se bebe.
+- Plato del almuerzo: «Clasificado: 100 %».
+- Cena con solo un alimento propio: «Clasificado: 0 %» y «No pudimos clasificar ningún alimento».
+- Cena con aguacate: «Clasificado: 14 %», sin felicitación.
+- Sin errores de página.
+
+### Lo que no se pudo verificar
+
+- **Fuentes S1–S6.** El entorno bloquea fda.gov, who.int, pubmed, fdc.nal.usda.gov y cdn.realfood.gov.
+  Todas quedan **A VERIFICAR**:
+  - la cifra de 50 g como valor diario de azúcares añadidos (FDA);
+  - que el alcohol no tiene un nivel seguro (OMS);
+  - la fórmula NRF.
+- **Android, iOS y lectores de pantalla reales: no probados.** Solo se revisó la versión web y sus
+  etiquetas de accesibilidad.
+- **Microsoft Excel: no probado.** El archivo se recalculó y comprobó con LibreOffice.
+- **Estado crudo o cocinado:** solo se deduce del nombre del registro.
+- **Bebidas.** USDA da los valores por 100 g, no por 100 ml, y no se convierte volumen a peso.
+- **Recetas dominicanas y factores de retención:** no hay datos.
+- **El documento de Claude Docs del 3 de octubre** describe la versión 1. Se le añadió una nota al
+  principio que remite a esta versión.
+- **Tamaño de la app:** la base de alimentos genéricos pasa de 7,19 MB a 7,43 MB, por las columnas
+  nuevas.
