@@ -1686,3 +1686,44 @@ tocarlo**; uno no se reprodujo y se descartó. Nada se desplegó.
   - La prueba con la que el agente demostró el fallo 1 ahora falla con `401 session_invalid`.
 - `npx expo export --platform web`: sin errores.
 - No probado en teléfonos.
+
+## Revisión profesional del semáforo: material preparado (3 de octubre de 2026)
+
+El semáforo de alimentos y el Plato Come Feliz (`src/lib/foodQuality.ts`) siguen sin revisión profesional.
+El semáforo está apagado de inicio y lo dice. Para pedir esa revisión se preparó:
+
+- **`docs/revision-nutricional/Come_Feliz_revision_semaforo.xlsx`**, con el mismo estilo que la hoja de
+  revisión nutricional. Pestañas:
+  - **Instrucciones:** con una fila de ejemplo.
+  - **«1. Reglas»:** 15 reglas, y los puntos de corte en celdas que se pueden cambiar.
+  - **«2. Alimentos de la app»:** los 187 alimentos propios, con grupo, marcas, kcal, puntuación,
+    color y la regla que lo decidió.
+  - **«3. Casos para mirar»:** 14 casos con su pregunta.
+  - **«4. Lista general»:** los 649 alimentos comunes de USDA.
+
+  Las celdas amarillas son para el profesional, con listas desplegables. La columna «Color solo por la
+  puntuación» es una fórmula sobre los puntos de corte. Datos de la hoja:
+  - Los colores y las puntuaciones salen del propio código de la app (`foodLight` y `nrfScore`) el 3 de
+    octubre.
+  - La regla que explica cada color se reprodujo aparte y se comprobó que da el mismo color que la app
+    en los 13.739 alimentos.
+  - Recalculada con LibreOffice: 848 fórmulas y ningún error.
+  - Los conteos coinciden con los de Python: 40, 26, 13, 8 y 100 sin color.
+- **Un documento (Claude Docs), «Revisión del semáforo de Come Feliz»:** qué se le pide al
+  profesional, cómo se decide el color (con la fórmula), un gráfico de cuántos alimentos quedan en cada
+  color, los diez casos dudosos, el Plato Come Feliz, los textos que ve la persona y los límites de lo
+  que sabemos.
+
+**Lo que mostró el material.**
+
+- **Sin color:** 100 de los 187 alimentos propios no tienen color. 97 son platos caseros sin datos USDA
+  de vitaminas y minerales, entre ellos casi toda la comida dominicana.
+- **Reglas que deciden en vez de la puntuación:**
+  - El jugo de naranja natural sale naranja (puntuación 89) mientras la china entera sale verde.
+  - La batata sale amarilla con 137.
+  - La mayonesa y el coco salen amarillos con puntuación negativa.
+
+  Son preguntas para el profesional; **no se cambió ningún criterio**.
+
+**Pendiente:** enviar la hoja y el documento al profesional. El documento es privado hasta que se
+comparta desde su menú.
