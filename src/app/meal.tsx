@@ -7,17 +7,17 @@ import { Text } from '../components/typography';
 
 import { MacroBar, MacroSplit } from '../components/charts';
 import { FoodArt } from '../components/FoodArt';
-import { LightDot } from '../components/FoodLight';
+import { LightDot, lightWords } from '../components/FoodLight';
 import { MicrosCard } from '../components/MicrosCard';
 import { PlateCard } from '../components/PlateCard';
 import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale } from '../components/ui';
-import { getEntriesForDate } from '../db/repo';
+import { getEntriesForDate, getRecipe } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
-import { foodLight, plateOf } from '../lib/foodQuality';
+import { evaluateFood, plateOf, recipePlateItems, type FoodGroup, type PlateItem } from '../lib/foodQuality';
 import { resolveFood } from '../lib/foods';
 import { isMealType } from '../lib/meals';
 import { macroEnergyShare, sumTotals } from '../lib/nutrition';
@@ -32,6 +32,21 @@ import { font, radius, spacing, useColors } from '../theme';
  */
 
 const NBSP = ' ';
+
+type RecipeParts = { name: string; items: { grams: number; group: FoodGroup | null; liquid?: boolean }[] };
+
+/** A recipe's ingredients with their groups (built-in and generic foods; the rest have none). */
+async function recipeParts(key: string, locale: ReturnType<typeof currentLocale>): Promise<RecipeParts | null> {
+  const recipe = await getRecipe(Number(key.slice('recipe:'.length)));
+  if (!recipe) return null;
+  const items = await Promise.all(
+    recipe.items.map(async (i) => {
+      const known = i.foodKey.startsWith('local:') || i.foodKey.startsWith('gen:') ? await resolveFood(i.foodKey, locale, '').catch(() => null) : null;
+      return { grams: i.grams, group: known?.quality?.group ?? null, liquid: known?.quality?.liquid };
+    }),
+  );
+  return { name: recipe.name, items };
+}
 
 export default function MealScreen() {
   const { t } = useTranslation();
@@ -49,6 +64,8 @@ export default function MealScreen() {
   const showFoodLight = useApp((s) => s.showFoodLight);
   /** Each logged food as it is in the catalog (built-in and generic foods: group and traffic light). */
   const [catalog, setCatalog] = useState<Map<string, FoodItem | null>>(new Map());
+  /** Logged recipes, with the group of each ingredient (for the plate: a recipe is split, never guessed). */
+  const [recipes, setRecipes] = useState<Map<string, RecipeParts>>(new Map());
 
   useEffect(() => {
     if (!entries) return;
@@ -56,6 +73,10 @@ export default function MealScreen() {
     const keys = [...new Set(entries.map((e) => e.foodKey))].filter((k) => k.startsWith('local:') || k.startsWith('gen:'));
     Promise.all(keys.map(async (k) => [k, await resolveFood(k, locale, '').catch(() => null)] as const)).then((pairs) => {
       if (alive) setCatalog(new Map(pairs));
+    });
+    const recipeKeys = [...new Set(entries.map((e) => e.foodKey))].filter((k) => k.startsWith('recipe:'));
+    Promise.all(recipeKeys.map(async (k) => [k, await recipeParts(k, locale).catch(() => null)] as const)).then((pairs) => {
+      if (alive) setRecipes(new Map(pairs.filter((p): p is [string, RecipeParts] => p[1] !== null)));
     });
     return () => {
       alive = false;
@@ -80,10 +101,19 @@ export default function MealScreen() {
 
   const name = t(`meals.${meal}`);
   const totals = sumTotals(entries);
-  const plate = plateOf(entries.map((e) => ({ grams: e.grams, group: catalog.get(e.foodKey)?.quality?.group ?? null })));
+  const plate = plateOf(
+    entries.flatMap((e): PlateItem[] => {
+      const recipe = recipes.get(e.foodKey);
+      if (recipe) return recipePlateItems(e.grams, recipe);
+      const quality = catalog.get(e.foodKey)?.quality;
+      return [{ grams: e.grams, group: quality?.group ?? null, liquid: quality?.liquid }];
+    }),
+  );
   const lightOf = (e: LogEntry) => {
     const item = showFoodLight ? catalog.get(e.foodKey) : null;
-    return item ? foodLight(item) : null;
+    if (!item) return null;
+    const evaluation = evaluateFood(item);
+    return evaluation.light ? { light: evaluation.light, words: lightWords(t, evaluation, 'short') } : null;
   };
   const share = macroEnergyShare(totals);
   // Share of the day's goal with one decimal (770 of 2,000 → 38.5 %).
@@ -170,7 +200,7 @@ export default function MealScreen() {
                   serving: e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`,
                   kcal: n(e.kcal),
                   protein: n(e.protein),
-                }) + (lightOf(e) ? `. ${t(`light.short.${lightOf(e)}`)}` : '')}
+                }) + (lightOf(e) ? `. ${lightOf(e)!.words}` : '')}
                 accessibilityHint={t('diary.editEntryHint')}
                 style={({ pressed }) => ({
                   flexDirection: 'row',
@@ -193,8 +223,8 @@ export default function MealScreen() {
                   </Text>
                   {lightOf(e) && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                      <LightDot light={lightOf(e)!} />
-                      <Text style={{ color: c.textMuted, fontSize: font.small }}>{t(`light.short.${lightOf(e)}`)}</Text>
+                      <LightDot light={lightOf(e)!.light} />
+                      <Text style={{ color: c.textMuted, fontSize: font.small }}>{lightOf(e)!.words}</Text>
                     </View>
                   )}
                 </View>

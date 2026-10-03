@@ -334,9 +334,9 @@ export function foodLight(food: Food, c: Criteria = CRITERIA): Light | null {
 /* ---------- Plato Come Feliz ---------- */
 
 /**
- * The parts of the plate, in the order of the 2025–2030 US guidelines' pyramid. Drinks aren't on the
- * plate. Foods without a group (own foods, recipes, AI photos) are «Sin clasificar»: drawn, not
- * guessed.
+ * The parts of the plate, in the order of the 2025–2030 US guidelines' pyramid. What is drunk (milk,
+ * juices, drinks) isn't on the plate. Foods without a group (own foods, AI photos, recipes without
+ * known ingredients) are «Sin clasificar»: drawn and counted, never guessed or left out.
  */
 export const PLATE_PARTS = ['protein', 'vegFruit', 'starch', 'fat', 'mixed', 'other', 'unclassified'] as const;
 export type PlatePart = (typeof PLATE_PARTS)[number];
@@ -364,41 +364,105 @@ export function platePart(group: FoodGroup): PlatePart | null {
   }
 }
 
+/** One logged food for the plate: its grams, its group (null = unknown) and whether it is drunk. */
+export type PlateItem = { grams: number; group: FoodGroup | null; liquid?: boolean; recipe?: string };
+
 export type Plate = {
   /** Grams of each part. */
   grams: Record<PlatePart, number>;
-  /** Grams on the plate, «Sin clasificar» included. */
+  /** Grams on the plate, «Sin clasificar» included (what is drunk is not). */
   total: number;
-  /** How many foods have no group (own foods, recipes, AI photos): their grams are «Sin clasificar». */
+  /** Grams with a known part. */
+  classified: number;
+  /** Whole percentage of the plate's grams that is classified, rounded down (never overstated). */
+  classifiedPct: number;
+  /** True when every gram on the plate is classified: only then can the plate be judged as a whole. */
+  complete: boolean;
+  /** How many foods have no group: their grams are «Sin clasificar». */
   unknown: number;
-  hint: 'good' | 'addVeg' | 'addProtein' | 'lessStarch' | 'mixed';
+  /** Grams left off the plate because they are drunk. */
+  drunk: number;
+  /** Recipes split into their ingredients (their names). */
+  recipes: string[];
+  /**
+   * Computed on the classified grams only. With unclassified grams the screen says it can't tell
+   * whether the meal is balanced and words the hint as a fact about the classified part.
+   */
+  hint: 'good' | 'addVeg' | 'addProtein' | 'lessStarch' | 'mixed' | 'none';
 };
 
 /**
- * The plate of a meal by weight of each part (only the grams logged; nothing is estimated). Foods
- * without a group go to «Sin clasificar». No plate when nothing logged has a group. The hint looks at
- * the classified part only and describes, without judging: protein and vegetables first, roots and
- * grains in a small portion (Come Feliz's own guide, not an official recommendation).
+ * A recipe eaten as `grams` (of the finished dish), split among its ingredients by their raw weight.
+ * Liquid ingredients (water, broth, milk…) are left out of the split: their weight is already in the
+ * cooked dish (absorbed or evaporated), so counting it again would count it twice. If every
+ * ingredient is a liquid, the dish is drunk. An approximation, labelled as such on screen: raw weights,
+ * no yield factor per ingredient. The cooked weight changes the grams of a serving, not the split.
  */
-export function plateOf(items: readonly { grams: number; group: FoodGroup | null }[]): Plate | null {
+export function recipePlateItems(grams: number, recipe: { name: string; items: readonly { grams: number; group: FoodGroup | null; liquid?: boolean }[] }): PlateItem[] {
+  const solid = recipe.items.filter((i) => i.grams > 0 && !i.liquid);
+  const raw = solid.reduce((s, i) => s + i.grams, 0);
+  if (!(grams > 0)) return [];
+  if (raw <= 0) return [{ grams, group: null, liquid: recipe.items.length > 0 && recipe.items.every((i) => i.liquid), recipe: recipe.name }];
+  return solid.map((i) => ({ grams: (grams * i.grams) / raw, group: i.group, recipe: recipe.name }));
+}
+
+/**
+ * What the plate card says (i18n keys), from the plate alone: a verdict only when every gram is
+ * classified; otherwise that balance can't be told, and a fact about the classified part.
+ */
+export function plateMessage(plate: Plate): string[] {
+  if (plate.complete) return [`plate.hint.${plate.hint}`];
+  if (plate.hint === 'none') return ['plate.partial.none'];
+  return ['plate.partial.lead', `plate.partial.${plate.hint}`];
+}
+
+/**
+ * The plate of a meal by the weight of each part: only the grams logged, not their calories nor the
+ * room they take on a plate. Foods without a group go to «Sin clasificar» and stay in the total. No
+ * plate when nothing is on it (nothing logged, or only drinks). The hint describes the classified part
+ * without judging it: protein and vegetables first, roots and grains in a small portion (Come Feliz's
+ * own guide, not an official recommendation).
+ */
+export function plateOf(items: readonly PlateItem[]): Plate | null {
   const grams = Object.fromEntries(PLATE_PARTS.map((p) => [p, 0])) as Record<PlatePart, number>;
   let unknown = 0;
+  let drunk = 0;
+  const recipes = new Set<string>();
   for (const i of items) {
+    if (!(i.grams > 0)) continue;
+    if (i.recipe) recipes.add(i.recipe);
+    if (i.liquid) {
+      drunk += i.grams;
+      continue;
+    }
     if (!i.group) {
       unknown++;
-      if (i.grams > 0) grams.unclassified += i.grams;
+      grams.unclassified += i.grams;
       continue;
     }
     const part = platePart(i.group);
-    if (part && i.grams > 0) grams[part] += i.grams;
+    if (part) grams[part] += i.grams;
+    else drunk += i.grams;
   }
   const classified = PLATE_PARTS.reduce((s, p) => s + (p === 'unclassified' ? 0 : grams[p]), 0);
-  if (classified <= 0) return null;
   const total = classified + grams.unclassified;
+  if (total <= 0) return null;
   let hint: Plate['hint'] = 'good';
-  if (grams.mixed >= classified / 2) hint = 'mixed';
+  if (classified <= 0) hint = 'none';
+  else if (grams.mixed >= classified / 2) hint = 'mixed';
   else if (grams.vegFruit === 0) hint = 'addVeg';
   else if (grams.protein === 0) hint = 'addProtein';
   else if (grams.starch > grams.protein && grams.starch > grams.vegFruit) hint = 'lessStarch';
-  return { grams, total, unknown, hint };
+  const complete = grams.unclassified === 0;
+  return {
+    grams,
+    total,
+    classified,
+    classifiedPct: complete ? 100 : Math.floor((classified / total) * 100),
+    complete,
+    unknown,
+    drunk,
+    recipes: [...recipes],
+    hint,
+  };
 }

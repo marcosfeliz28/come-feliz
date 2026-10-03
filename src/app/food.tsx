@@ -39,7 +39,7 @@ import { useApp } from '../store/app';
 import { useRecipeDraft } from '../store/recipeDraft';
 import { font, radius, screenPadding, spacing, useColors } from '../theme';
 import { FoodLightCard } from '../components/FoodLight';
-import { foodLight } from '../lib/foodQuality';
+import { evaluateFood } from '../lib/foodQuality';
 
 export default function FoodScreen() {
   const { t } = useTranslation();
@@ -125,7 +125,8 @@ export default function FoodScreen() {
   const grams = serving && validQty ? serving.grams * quantity : 0;
   const totals = useMemo(() => (food ? nutrientsForGrams(food.per100g, grams) : null), [food, grams]);
 
-  const light = showFoodLight && catalogFood ? foodLight(catalogFood) : null;
+  // With no color too: the card says why (missing data, added sugar, no group…).
+  const lightEvaluation = showFoodLight && catalogFood ? evaluateFood(catalogFood) : null;
 
   if (loading) return <Loading />;
   if (!food || !serving || !totals) {
@@ -282,7 +283,7 @@ export default function FoodScreen() {
       </View>
 
       {/* The traffic light of the food as it is in the catalog (improvement 24). */}
-      {light && <FoodLightCard light={light} />}
+      {lightEvaluation && <FoodLightCard evaluation={lightEvaluation} />}
 
       {/* Portion, amount and meal straight on the page, as on board 2. */}
       <View style={{ gap: spacing.md }}>

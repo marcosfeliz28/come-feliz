@@ -4,17 +4,19 @@ import { Text } from './typography';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { currentLocale } from '../i18n';
-import { PLATE_PARTS, type Plate, type PlatePart } from '../lib/foodQuality';
+import { PLATE_PARTS, plateMessage, type Plate, type PlatePart } from '../lib/foodQuality';
 import { formatNumber, percentsTo100 } from '../lib/format';
 import { font, radius, spacing, useColors, type Colors } from '../theme';
 import { useTextScale } from './ui';
 
 /**
- * «Plato Come Feliz» (improvement 21): one meal drawn as a plate, each part by the grams logged, in
- * the order of the pyramid of the 2025–2030 US guidelines. Foods without a group show as «Sin
- * clasificar». A legend with whole percentages that add up to 100 (largest remainder) says the same
- * in words; a line describes the plate without judging it, as Come Feliz's own guide, not an
- * official recommendation. Rules: src/lib/foodQuality.ts (plateOf).
+ * «Plato Come Feliz» (improvement 21): one meal drawn as a plate, each part by the grams logged (not
+ * calories, not room on the plate), in the order of the pyramid of the 2025–2030 US guidelines. Foods
+ * without a group show as «Sin clasificar» and stay in the total; how much of the weight is classified
+ * is always said. A legend with whole percentages that add up to 100 (largest remainder) says the same
+ * in words. Only a fully classified meal gets a verdict; otherwise the line speaks of the classified
+ * part only. Come Feliz's own guide, not an official recommendation. Rules: src/lib/foodQuality.ts
+ * (plateOf, recipePlateItems).
  */
 
 export function partColor(c: Colors, part: PlatePart): string {
@@ -101,10 +103,19 @@ export function PlateCard({ plate }: { plate: Plate }) {
           ))}
         </View>
       </View>
-      <Text style={{ color: c.text, fontSize: font.body }}>{t(`plate.hint.${plate.hint}`)}</Text>
+      <Text style={{ color: c.text, fontSize: font.small + 1, fontWeight: '700' }}>
+        {plate.classified > 0 && plate.classifiedPct === 0 ? t('plate.classifiedLess') : t('plate.classified', { pct: formatNumber(plate.classifiedPct, locale) })}
+      </Text>
+      <Text style={{ color: c.text, fontSize: font.body }}>{plateMessage(plate).map((k) => t(k)).join(' ')}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>
-        {t('plate.note')}
-        {plate.unknown > 0 ? ` ${t('plate.unknown', { count: plate.unknown })}` : ''}
+        {[
+          t('plate.note'),
+          plate.unknown > 0 ? t('plate.unknown', { count: plate.unknown }) : null,
+          plate.recipes.length > 0 ? t('plate.recipe', { count: plate.recipes.length, names: plate.recipes.map((r) => `«${r}»`).join(', ').replace(/^«(.*)»$/, '$1') }) : null,
+          plate.drunk > 0 ? t('plate.drunk') : null,
+        ]
+          .filter(Boolean)
+          .join(' ')}
       </Text>
     </View>
   );

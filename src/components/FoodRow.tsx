@@ -6,14 +6,14 @@ import { Text } from './typography';
 import { currentLocale } from '../i18n';
 import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor } from '../lib/foodPhotoMatch';
-import { foodLight } from '../lib/foodQuality';
+import { evaluateFood } from '../lib/foodQuality';
 import { formatNumber } from '../lib/format';
 import { defaultServing, nutrientsForGrams } from '../lib/nutrition';
 import type { FoodItem } from '../lib/types';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 import { FoodArt } from './FoodArt';
-import { LightDot } from './FoodLight';
+import { LightDot, lightWords } from './FoodLight';
 import { Badge } from './ui';
 
 /**
@@ -28,7 +28,9 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
   const serving = defaultServing(item);
   const kcal = nutrientsForGrams(item.per100g, serving.grams).kcal;
   const showFoodLight = useApp((s) => s.showFoodLight);
-  const light = showFoodLight ? foodLight(item) : null;
+  const evaluation = showFoodLight ? evaluateFood(item) : null;
+  const light = evaluation?.light ?? null;
+  const lightText = evaluation && light ? lightWords(t, evaluation, 'short') : '';
   const tag =
     item.source === 'recipe' ? t('add.recipeTag') : item.source === 'custom' ? t('add.customTag') : item.source === 'ai' ? t('add.aiTag') : null;
   // «1 huevo (50 g)», without repeating the grams when the portion is already in grams.
@@ -39,7 +41,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${item.name}${tag ? `, ${tag}` : ''}. ${details}. ${formatNumber(kcal, locale)} ${t('common.kcal')}${light ? `. ${t(`light.short.${light}`)}` : ''}`}
+      accessibilityLabel={`${item.name}${tag ? `, ${tag}` : ''}. ${details}. ${formatNumber(kcal, locale)} ${t('common.kcal')}${lightText ? `. ${lightText}` : ''}`}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 72, paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
     >
       <FoodArt kind={foodArtFor({ name: item.name, group: item.quality?.group })} photo={foodPhotoFor(item.key)} photoUri={item.imageUrl} width={52} rounded={radius.md} />
@@ -56,7 +58,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
         {light && (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             <LightDot light={light} />
-            <Text style={{ color: c.textMuted, fontSize: font.small }}>{t(`light.short.${light}`)}</Text>
+            <Text style={{ color: c.textMuted, fontSize: font.small }}>{lightText}</Text>
           </View>
         )}
       </View>

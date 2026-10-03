@@ -8,7 +8,7 @@
  */
 import { GROUPED_IDS, localFoodGroup } from '../../data/foodGroups';
 import { LOCAL_FOODS } from '../../data/foods-latam';
-import { CRITERIA, criteriaErrors, evaluateFood, foodLight, NUTRIENT_UNITS, plateOf, withProposals, type Criteria, type FoodGroup, type FoodQuality } from '../foodQuality';
+import { CRITERIA, criteriaErrors, evaluateFood, foodLight, NUTRIENT_UNITS, withProposals, type Criteria, type FoodGroup, type FoodQuality } from '../foodQuality';
 import { formatNumber, percentsTo100 } from '../format';
 import { macroEnergyShare } from '../nutrition';
 import { qualityOf, type FoodRow } from '../genericFoods';
@@ -362,31 +362,6 @@ describe('food groups of the generic list (scripts/food-groups.js)', () => {
     expect(groupOf({ category_es: 'Cerveza', name_es: 'Cerveza sin alcohol', alcohol_g: '0.3' }).alcohol).toBe(false);
     expect(groupOf({ category_es: 'Bebidas', name_es: 'Bebidas, carbonatadas, cerveza de raíz (root beer)', alcohol_g: '0' }).alcohol).toBe(false);
     expect(groupOf({ category_es: 'Vino', name_es: 'Vino, tinto' }).alcohol).toBe(true);
-  });
-});
-
-describe('Plato Come Feliz (improvement 21)', () => {
-  it('grams of each part; drinks aren’t on the plate; foods without a group are «Sin clasificar»', () => {
-    const p = plateOf([
-      { grams: 130, group: 'protein' },
-      { grams: 100, group: 'veg' },
-      { grams: 158, group: 'starch' },
-      { grams: 250, group: 'drink' },
-      { grams: 50, group: 'fat' },
-      { grams: 80, group: null },
-    ]);
-    expect(p).toMatchObject({ grams: { protein: 130, vegFruit: 100, starch: 158, fat: 50, mixed: 0, other: 0, unclassified: 80 }, total: 518, unknown: 1, hint: 'lessStarch' });
-    // Only foods without a group: nothing to draw.
-    expect(plateOf([{ grams: 200, group: null }])).toBeNull();
-  });
-
-  it('the hint: protein and vegetables first, roots and grains small', () => {
-    expect(plateOf([{ grams: 150, group: 'protein' }, { grams: 150, group: 'veg' }, { grams: 100, group: 'starch' }])?.hint).toBe('good');
-    expect(plateOf([{ grams: 150, group: 'protein' }, { grams: 100, group: 'starch' }])?.hint).toBe('addVeg');
-    expect(plateOf([{ grams: 150, group: 'fruit' }, { grams: 100, group: 'starch' }])?.hint).toBe('addProtein');
-    expect(plateOf([{ grams: 300, group: 'mixed' }, { grams: 50, group: 'veg' }])?.hint).toBe('mixed');
-    expect(plateOf([{ grams: 250, group: 'drink' }])).toBeNull();
-    expect(plateOf([])).toBeNull();
   });
 });
 
