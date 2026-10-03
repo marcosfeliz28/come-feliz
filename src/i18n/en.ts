@@ -2,6 +2,7 @@ import type { Translation } from './es';
 
 export const en: Translation = {
   common: {
+    linkFailed: 'Couldn’t open the page. Please try again later.',
     undo: 'Undo',
     save: 'Save',
     cancel: 'Cancel',
@@ -402,7 +403,8 @@ export const en: Translation = {
     adjust: 'Adjust the grams with the slider or type them, and untick what you did not eat.',
     addSelected: 'Add {{count}} to diary',
     nothingFound: 'We couldn’t find food in the photo.',
-    remaining: '{{count}} photos left today',
+    remaining_one: '1 photo left today',
+    remaining_other: '{{count}} photos left today',
     disclaimer: 'These are estimates: check portions and cooking oil.',
     another: 'Another photo',
     gramsOf: 'Grams of {{name}}',
@@ -700,7 +702,8 @@ export const en: Translation = {
     importError: 'This file isn’t a valid Come Feliz backup.',
     importTooNew: 'This backup comes from a newer version of Come Feliz. Update the app and try again.',
     importTooLarge: 'That file is too large to be a Come Feliz backup.',
-    importCacheSkipped: '{{count}} products saved from the internet aren’t copied: the app downloads them again when needed.',
+    importCacheSkipped_one: '1 product saved from the internet isn’t copied: the app downloads it again when needed.',
+    importCacheSkipped_other: '{{count}} products saved from the internet aren’t copied: the app downloads them again when needed.',
     importSummary: 'Backup from {{date}}: {{entries}} logged foods, {{weights}} weights, {{foods}} custom foods and {{recipes}} recipes.',
     importUndoHint: 'We kept a copy of your previous data. If this was a mistake, use “Undo restore” in Settings.',
     importFailed: 'The restore failed. Your data didn’t change.',

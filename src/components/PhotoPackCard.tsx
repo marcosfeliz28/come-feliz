@@ -15,16 +15,17 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
   const [product, setProduct] = useState<PurchasesStoreProduct | null>(null);
-  const [state, setState] = useState<'loading' | 'ready' | 'unavailable'>('loading');
+  // 'unavailable': this build has no store (test build); 'error': the store didn't answer (offline…), with a retry.
+  const [state, setState] = useState<'loading' | 'ready' | 'unavailable' | 'error'>('loading');
   const [buying, setBuying] = useState(false);
 
   const showProduct = useCallback((request: ReturnType<typeof loadProducts>) => {
     request
       .then((map) => {
         setProduct(map.photoPack ?? null);
-        setState(map.photoPack ? 'ready' : 'unavailable');
+        setState(!purchasesAvailable() ? 'unavailable' : map.photoPack ? 'ready' : 'error');
       })
-      .catch(() => setState('unavailable'));
+      .catch(() => setState(purchasesAvailable() ? 'error' : 'unavailable'));
   }, []);
 
   useEffect(() => {
@@ -61,6 +62,19 @@ export function PhotoPackCard({ emphasis }: { emphasis?: boolean }) {
       </View>
       {state === 'unavailable' ? (
         <Body muted>{t('premium.unavailable')}</Body>
+      ) : state === 'error' ? (
+        <View style={{ gap: spacing.sm }}>
+          <Body muted>{t('premium.productsError')}</Body>
+          <Button
+            title={t('common.retry')}
+            variant="secondary"
+            icon="refresh"
+            onPress={() => {
+              setState('loading');
+              showProduct(loadProducts());
+            }}
+          />
+        </View>
       ) : (
         <Button
           title={product ? t('credits.packBuy', { price: product.priceString }) : t('premium.priceLoading')}

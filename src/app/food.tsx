@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Image, KeyboardAvoidingView, Platform, Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
@@ -30,6 +29,7 @@ import { foodArtFor } from '../lib/foodArt';
 import { foodPhotoFor, type FoodPhotoMatch } from '../lib/foodPhotoMatch';
 import { entryToItem, resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
+import { openPage } from '../lib/links';
 import { isMealType } from '../lib/meals';
 import { microsForGrams, nutrientsForGrams } from '../lib/nutrition';
 import { MEAL_TYPES, type FoodItem, type LogEntry, type MealType } from '../lib/types';
@@ -247,7 +247,7 @@ export default function FoodScreen() {
         options={{
           title: '',
           headerRight: () => (
-            <IconButton icon={favorite ? 'heart' : 'heart-outline'} color={c.primary} label={t('food.favorite')} onPress={toggleFavorite} />
+            <IconButton icon={favorite ? 'heart' : 'heart-outline'} color={c.primary} label={t(favorite ? 'whatToEat.removeFavorite' : 'whatToEat.addFavorite', { name: food.name })} onPress={toggleFavorite} />
           ),
         }}
       />
@@ -365,6 +365,7 @@ export default function FoodScreen() {
               ])
             }
             accessibilityRole="button"
+            style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}
           >
             <Small style={{ color: c.danger }}>{t('portions.delete', { label: customPortion.label })}</Small>
           </Pressable>
@@ -416,7 +417,7 @@ export default function FoodScreen() {
 
       {food.missing && food.missing.length > 0 && (
         <Card style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', borderColor: c.warning }}>
-          <Ionicons name="warning-outline" size={22} color={c.warning} />
+          <Ionicons name="warning-outline" size={22} color={c.warningText} />
           <Small style={{ flex: 1 }}>{t('food.incomplete', { fields: food.missing.map((m) => t(`macros.${m}`)).join(', ') })}</Small>
         </Card>
       )}
@@ -517,7 +518,7 @@ function SourcePanel({ food, photo }: { food: FoodItem; photo: FoodPhotoMatch | 
         <View style={{ gap: 2 }}>
           {row(t('food.sourceRecord'), t('food.reference', { table: reference.table, id: reference.id }))}
           {reference.url ? (
-            <Pressable onPress={() => WebBrowser.openBrowserAsync(reference.url as string).catch(() => {})} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Pressable onPress={() => openPage(reference.url as string)} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
               <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textDecorationLine: 'underline' }}>{t('food.sourceOpen')}</Text>
             </Pressable>
           ) : null}

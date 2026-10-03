@@ -21,6 +21,8 @@ export function LogTabButton() {
       onPress={() => router.push({ pathname: '/add', params: { meal: suggestedMeal(), date: todayKey() } })}
       accessibilityRole="button"
       accessibilityLabel={t('diary.logFood')}
+      // The round button rises 22 px above the bar; this keeps that part tappable too.
+      hitSlop={{ top: 22 }}
       style={({ pressed }) => ({ flex: 1, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
     >
       {/* Where the other tabs have their icon; the round button sits above the bar. */}

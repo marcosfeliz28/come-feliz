@@ -1,5 +1,6 @@
 export const es = {
   common: {
+    linkFailed: 'No se pudo abrir la página. Inténtalo más tarde.',
     undo: 'Deshacer',
     save: 'Guardar',
     cancel: 'Cancelar',
@@ -400,7 +401,8 @@ export const es = {
     checkValues: 'Estos números no cuadran entre sí (por ejemplo, más calorías de las posibles para su peso). Revísalos antes de marcarlo.',
     addSelected: 'Añadir {{count}} al diario',
     nothingFound: 'No encontramos comida en la foto.',
-    remaining: 'Te quedan {{count}} fotos hoy',
+    remaining_one: 'Te queda 1 foto hoy',
+    remaining_other: 'Te quedan {{count}} fotos hoy',
     disclaimer: 'Son estimaciones: revisa las porciones y el aceite usado.',
     another: 'Otra foto',
     gramsOf: 'Gramos de {{name}}',
@@ -698,7 +700,8 @@ export const es = {
     importError: 'El archivo no es un respaldo válido de Come Feliz.',
     importTooNew: 'Este respaldo es de una versión más nueva de Come Feliz. Actualiza la app y vuelve a intentarlo.',
     importTooLarge: 'Ese archivo es demasiado grande para ser un respaldo de Come Feliz.',
-    importCacheSkipped: 'No se copian {{count}} productos guardados de internet: la app los vuelve a descargar cuando hacen falta.',
+    importCacheSkipped_one: 'No se copia 1 producto guardado de internet: la app lo vuelve a descargar cuando hace falta.',
+    importCacheSkipped_other: 'No se copian {{count}} productos guardados de internet: la app los vuelve a descargar cuando hacen falta.',
     importSummary: 'Respaldo del {{date}}: {{entries}} alimentos registrados, {{weights}} pesos, {{foods}} alimentos propios y {{recipes}} recetas.',
     importUndoHint: 'Guardamos una copia de tus datos anteriores. Si te equivocaste, usa «Deshacer la restauración» en Ajustes.',
     importFailed: 'No se pudo restaurar. Tus datos no cambiaron.',

@@ -1,7 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, View } from 'react-native';
@@ -21,6 +20,7 @@ import { setCoachPush } from '../../lib/coachMessages';
 import { todayKey } from '../../lib/dates';
 import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
 import { formatDateFull, formatNumber } from '../../lib/format';
+import { openPage } from '../../lib/links';
 import type { AppMode, TextSize } from '../../lib/types';
 import { useApp, useTier } from '../../store/app';
 import { font, spacing, useColors } from '../../theme';
@@ -66,7 +66,7 @@ export default function SettingsScreen() {
   }, [setShowAdPrivacy, setHasUndo, setAiConsented]);
   useFocusEffect(refreshState);
 
-  const open = (url: string) => WebBrowser.openBrowserAsync(url).catch(() => {});
+  const open = (url: string) => void openPage(url);
 
   const openAdPrivacy = async () => {
     try {

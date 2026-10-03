@@ -59,8 +59,16 @@ export function UndoBar() {
       }}
     >
       <Text style={{ flex: 1, color: c.background, fontSize: font.body }}>{undo.message}</Text>
-      <Pressable onPress={run} accessibilityRole="button" hitSlop={8} disabled={busy}>
-        <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('common.undo')}</Text>
+      {/* The bar's own text color, bold and underlined: readable on the dark bar in both themes (the
+          terracotta was 2.7:1; audit, 3 October 2026), and a 44 px target. */}
+      <Pressable
+        onPress={run}
+        accessibilityRole="button"
+        hitSlop={8}
+        disabled={busy}
+        style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: spacing.sm }}
+      >
+        <Text style={{ color: c.background, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
       </Pressable>
     </View>
   );

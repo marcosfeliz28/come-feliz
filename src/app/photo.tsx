@@ -385,11 +385,11 @@ export default function PhotoScreen() {
                       </View>
                       <Badge
                         label={t(`photo.confidence.${row.confidence}`)}
-                        color={row.confidence === 'low' ? c.warning : c.success}
+                        color={row.confidence === 'low' ? c.warningText : c.success}
                       />
                     </Pressable>
                     {row.check === 'inconsistent' && (
-                      <Text style={{ color: c.warning, fontSize: font.small }} accessibilityRole="alert">
+                      <Text style={{ color: c.warningText, fontSize: font.small }} accessibilityRole="alert">
                         {t('photo.checkValues')}
                       </Text>
                     )}

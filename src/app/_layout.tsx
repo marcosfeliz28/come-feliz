@@ -10,6 +10,7 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Body, Button } from '../components/ui';
 import { useStartup } from '../lib/startup';
+import { installWebAlert } from '../lib/webAlert';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
 import { FONT_FAMILY, palettes, spacing, useColors } from '../theme';
@@ -17,6 +18,7 @@ import { loadAppFonts } from '../theme/loadFonts';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 loadAppFonts();
+installWebAlert();
 
 export default function RootLayout() {
   const { t } = useTranslation();

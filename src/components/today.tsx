@@ -14,7 +14,11 @@ import { font, radius, spacing, useColors } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
 import { WaterTank } from './diary';
 import { FoodArt } from './FoodArt';
+
 import { Button, Field, IconButton, useTextScale, type IconName } from './ui';
+
+/** A label part as a sentence: a period only if it doesn't already end in one, «?» or «!» (no «?.»). */
+const sentence = (s: string) => (/[.?!…]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
 
 /**
  * Pieces of the Today screen in the new design (ChatGPT review with Gemini's proposal). Every number
@@ -270,7 +274,7 @@ export function WhatToEatCard({ idea, onPress }: { idea: { name: string; kind: F
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${t('diary.ideasEyebrow')}. ${idea ? idea.name : t('whatToEat.title')}. ${t('diary.whatToEatHint')}`}
+      accessibilityLabel={[t('diary.ideasEyebrow'), idea ? idea.name : t('whatToEat.title'), t('diary.whatToEatHint')].map(sentence).join(' ')}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'stretch', minHeight: 176, borderRadius: radius.xl, backgroundColor: c.primarySoft, overflow: 'hidden', opacity: pressed ? 0.85 : 1 })}
     >
       <View style={{ flex: 1, gap: 6, padding: spacing.lg, justifyContent: 'center' }}>

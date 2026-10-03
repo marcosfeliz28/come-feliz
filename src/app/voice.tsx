@@ -291,7 +291,7 @@ function VoiceCard({
     return (
       <Card style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-          <Ionicons name="help-circle-outline" size={24} color={c.warning} />
+          <Ionicons name="help-circle-outline" size={24} color={c.warningText} />
           <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
             {t('voice.choiceTitle', { phrase: row.phrase })}
           </Text>
@@ -327,11 +327,11 @@ function VoiceCard({
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{food.name}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('voice.said', { phrase: row.phrase })}</Text>
           </View>
-          {row.confidence === 'low' && <Badge label={t('voice.lowMatch')} color={c.warning} />}
+          {row.confidence === 'low' && <Badge label={t('voice.lowMatch')} color={c.warningText} />}
         </Pressable>
       ) : (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-          <Ionicons name="help-circle-outline" size={24} color={c.warning} />
+          <Ionicons name="help-circle-outline" size={24} color={c.warningText} />
           <Body style={{ flex: 1 }}>{t('voice.notFound', { phrase: row.phrase })}</Body>
         </View>
       )}
@@ -349,7 +349,7 @@ function VoiceCard({
 
       {food && row.selected && (
         <>
-          <Small style={row.assumed ? { color: c.warning } : undefined}>
+          <Small style={row.assumed ? { color: c.warningText } : undefined}>
             {row.assumed ? t('voice.assumed', { portion: row.portionLabel }) : row.portionLabel}
           </Small>
           <PortionControl
@@ -394,7 +394,7 @@ function VoiceCard({
               key={item.key}
               onPress={() => onChoose(item)}
               accessibilityRole="button"
-              style={({ pressed }) => ({ paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
+              style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
             >
               <Text style={{ color: c.text, fontSize: font.body }}>{item.name}</Text>
             </Pressable>
@@ -416,6 +416,7 @@ function Chip({ label, onPress, icon }: { label: string; onPress: () => void; ic
         flexDirection: 'row',
         alignItems: 'center',
         gap: 4,
+        minHeight: 44,
         paddingHorizontal: spacing.md,
         paddingVertical: 6,
         borderRadius: radius.pill,

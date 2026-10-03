@@ -1,6 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import * as WebBrowser from 'expo-web-browser';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Platform, View } from 'react-native';
@@ -11,6 +10,7 @@ import { Button, Card, ErrorNote, InfoNote, ListRow, PageHeader, Screen, Small, 
 import { BRAND, FEATURES, LEGAL_URLS } from '../config';
 import { currentLocale } from '../i18n';
 import { refreshCredits } from '../lib/credits';
+import { openPage } from '../lib/links';
 import { loadProducts, PAID_TIERS, purchase, purchasesAvailable, restore, type PaidTier, type ProductMap } from '../lib/purchases';
 import { coachTimeActive, hasFeature, tierRank } from '../lib/tiers';
 import { useApp, useTier } from '../store/app';
@@ -193,8 +193,8 @@ export default function PremiumScreen() {
 
       <Small style={{ textAlign: 'center' }}>{t('premium.legal')}</Small>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: spacing.lg }}>
-        <Button title={t('settings.terms')} variant="ghost" small onPress={() => WebBrowser.openBrowserAsync(LEGAL_URLS.terms(locale))} />
-        <Button title={t('settings.privacy')} variant="ghost" small onPress={() => WebBrowser.openBrowserAsync(LEGAL_URLS.privacy(locale))} />
+        <Button title={t('settings.terms')} variant="ghost" small onPress={() => openPage(LEGAL_URLS.terms(locale))} />
+        <Button title={t('settings.privacy')} variant="ghost" small onPress={() => openPage(LEGAL_URLS.privacy(locale))} />
       </View>
     </Screen>
   );

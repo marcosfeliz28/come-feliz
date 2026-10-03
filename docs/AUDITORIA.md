@@ -2178,3 +2178,27 @@ queda para una tanda propia.
 **Antes de publicar el servidor:** migraciones `0011` y `0012` (`npm run deploy` ya las aplica).
 
 **Comprobaciones:** servidor `tsc` limpio, 33 archivos y 673 pruebas.
+
+### Tanda 4 hecha: accesibilidad y detalles de pantallas (3 de octubre de 2026)
+
+| ID | Arreglo | Prueba |
+|---|---|---|
+| B4 | «Confianza baja» y los avisos de la foto y la voz usan `warningText` (4,65:1 o más). «Deshacer» va en el color del fondo, en negrita y subrayado (13,7:1) | Cálculo de contraste |
+| B5 | Si fallan los productos del paquete de fotos, la tarjeta lo dice y ofrece reintentar. «Versión de prueba» queda solo para cuando no hay compras en esta versión | — |
+| B6 | El corazón dice «Añadir a favoritas» o «Quitar de favoritas» con el nombre del alimento | — |
+| B7 | La etiqueta de lectura de las tarjetas de Hoy pone un solo punto al final de cada parte («¿Qué como ahora?.» ya no sale) | — |
+| B8 | Mínimo de 44 px: «Eliminar la porción», chips de medidas, filas y chips de la voz, casilla de 18+. El botón «+» de la barra amplía la zona de toque 22 px hacia arriba (`hitSlop`), donde sobresale el círculo | Versión web (botones de medidas: 48 y 52 px) |
+| B9 | En la web, `Alert.alert` usa los diálogos del navegador (`webAlert.ts`): con una sola acción, `confirm`; sin elección, `alert`; con varias, una pregunta por acción. La acción elegida corre después de cerrar el diálogo, como en el teléfono | `auditScreens.test.ts`; versión web: «Eliminar del diario» con Cancelar no borra y con Aceptar borra y vuelve a la comida |
+| B12 | Plurales de «Te queda 1 foto hoy» y «No se copia 1 producto» en español e inglés | `auditScreens.test.ts` |
+| B13 | Los enlaces legales, de soporte y de fuentes usan `openPage`: si la versión no tiene dirección del servidor o el navegador falla, avisa «No se pudo abrir la página» | `auditScreens.test.ts`; versión web: «Política de privacidad» abre la página |
+
+**Textos sin uso (B12):** no se borran. La búsqueda automática da 76 candidatos, pero muchos se usan
+con claves armadas en el código (por ejemplo, `streak.milestone${días}` o
+`coach.summary.titleToday…`). Borrarlos no cambia lo que se ve y hay riesgo de quitar uno en uso.
+
+**Pendiente de verificar en un teléfono:** que la parte alta del «+» responda en Android (en la web ya
+respondía), los tamaños de toque reales y lo que anuncian VoiceOver y TalkBack. No se probó en
+Android, iOS ni con lector de pantalla.
+
+**Comprobaciones:** `tsc` y `eslint` limpios; app 42/427 pruebas; versión web exportada y revisada
+con Playwright.
