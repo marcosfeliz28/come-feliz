@@ -34,30 +34,43 @@ Come Feliz es la forma más fácil de contar calorías y macros comiendo lo que 
 Creada por el coach Marcos Feliz, con la comida dominicana y latina incluida.
 
 REGISTRA TU COMIDA EN SEGUNDOS
-• Busca entre más de 13.000 alimentos, sin internet: casi 200 platos típicos (mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado…) y los alimentos generales de USDA FoodData Central, con porciones de casa como tazas y cucharadas.
+• Busca entre más de 13.000 alimentos, sin internet: 187 alimentos de casa, entre ellos 90 platos dominicanos y latinos (mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado…), y los alimentos generales de USDA FoodData Central, con porciones de casa como tazas y cucharadas.
 • Escanea el código de barras de los productos del supermercado.
 • Por voz: dicta «un mofongo y un vaso de jugo de chinola» con el micrófono de tu teclado y revisa antes de guardar.
 • Foto con IA: toma una foto de tu plato y obtén calorías y macros de cada alimento (planes Plus y Coach).
-• Crea tus propios alimentos y recetas, y guarda tus favoritos.
+• Copia una comida de otro día, guarda tus comidas de siempre y crea tus propios alimentos y recetas.
+
+¿QUÉ COMO AHORA?
+• Ideas de la lista de la app que caben en las calorías que te quedan hoy, con su porción habitual. Tú eliges la porción antes de anotar.
+• Marca tus favoritas con un corazón y míralas con un toque.
 
 TU META, CALCULADA PARA TI
 • Calorías, proteína, carbohidratos y grasa según tu edad, estatura, peso, actividad y objetivo.
+• Reparto alto en proteína o equilibrado: tú eliges.
 • Bajar, mantener o subir de peso, al ritmo que elijas.
 • Libras y pies, o kilos y centímetros.
 
+TU PROGRESO
+• Peso con su tendencia, que suaviza los cambios de un día a otro.
+• Tu constancia: rachas de días anotando.
+• Progreso de los últimos 7 días (30 y 90 días, y comparar periodos, con los planes de pago).
+
+MODO AVANZADO, SI LO QUIERES
+• Revisión semanal con tu gasto estimado, según lo que comes y cómo cambia tu peso.
+• Proteína por comida y un cronómetro de ayuno, si lo practicas.
+• Medidas (cintura, cadera y más) y fotos de progreso privadas, guardadas solo en tu teléfono.
+
 TODO EN UN SOLO LUGAR
-• Desayuno, almuerzo, cena y meriendas.
-• Agua y peso con su gráfica.
-• Progreso de los últimos 7 días (30 y 90 días con los planes de pago).
-• Recordatorios para registrar tus comidas y tomar agua.
-• Rachas de días anotando y una tarjeta para compartir tu día en Stories, si quieres.
-• Modo oscuro. En español e inglés.
+• Desayuno, almuerzo, cena y meriendas, con el reparto de tu plato.
+• Agua, y recordatorios para registrar tus comidas y tomar agua.
+• Una tarjeta para compartir tu día en Stories, si quieres.
+• Letra más grande si la necesitas, modo oscuro. En español e inglés.
 
 TUS DATOS SON TUYOS
 Tu diario se guarda solo en tu teléfono y no necesitas crear una cuenta. Haz un respaldo cuando quieras. Si quieres, vincula tus compras con Apple o Google para usarlas en otro teléfono.
 
 PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
-• Básico: sin anuncios, historial completo y estadísticas avanzadas.
+• Básico: sin anuncios, historial completo, estadísticas de 30 y 90 días y comparar periodos.
 • Plus: todo lo de Básico + foto con IA, con 150 fotos incluidas.
 • Coach: todo lo de Plus + WhatsApp directo con Marcos Feliz para enviarle tu resumen.
 • ¿Necesitas más fotos? Paquetes de 100 fotos con IA, de pago único.
@@ -91,30 +104,43 @@ Come Feliz is the easiest way to count calories and macros while eating the food
 Created by coach Marcos Feliz, with Dominican and Latin food built in.
 
 LOG YOUR FOOD IN SECONDS
-• Search over 13,000 foods, offline: almost 200 Latin home-cooked dishes (mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken…) plus the generic foods of USDA FoodData Central, with household portions like cups and tablespoons.
+• Search over 13,000 foods, offline: 187 home-style foods, including 90 Dominican and Latin dishes (mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken…), plus the generic foods of USDA FoodData Central, with household portions like cups and tablespoons.
 • Scan barcodes of grocery products.
 • By voice: dictate "a mofongo and a glass of passion fruit juice" with your keyboard's microphone and check it before saving.
 • AI photo: snap a picture of your plate and get calories and macros for each food (Plus and Coach plans).
-• Create your own foods and recipes, and save favorites.
+• Copy a meal from another day, save your usual meals, and create your own foods and recipes.
+
+WHAT SHOULD I EAT NOW?
+• Ideas from the app's food list that fit in the calories you have left today, with their usual serving. You choose the serving before logging.
+• Mark your favorites with a heart and see them with one tap.
 
 A GOAL BUILT FOR YOU
 • Calories, protein, carbs and fat based on your age, height, weight, activity and goal.
+• High-protein or balanced split: your choice.
 • Lose, maintain or gain weight at the pace you choose.
 • Pounds and feet, or kilograms and centimeters.
 
+YOUR PROGRESS
+• Weight with its trend, which smooths day-to-day changes.
+• Your consistency: logging streaks.
+• Last 7 days of progress (30 and 90 days, and period comparison, with the paid plans).
+
+ADVANCED MODE, IF YOU WANT IT
+• Weekly review with your estimated expenditure, from what you eat and how your weight changes.
+• Protein per meal and a fasting timer, if you fast.
+• Measurements (waist, hips and more) and private progress photos, stored only on your phone.
+
 EVERYTHING IN ONE PLACE
-• Breakfast, lunch, dinner and snacks.
-• Water and weight tracking with charts.
-• Last 7 days of progress (30 and 90 days with the paid plans).
-• Reminders to log meals and drink water.
-• Logging streaks and, if you like, a card to share your day on Stories.
-• Dark mode. Spanish and English.
+• Breakfast, lunch, dinner and snacks, with how your plate is split.
+• Water, and reminders to log meals and drink water.
+• A card to share your day on Stories, if you like.
+• Larger text if you need it, dark mode. Spanish and English.
 
 YOUR DATA STAYS YOURS
 Your diary is stored only on your phone and no account is needed. Back it up anytime. If you like, link your purchases with Apple or Google to use them on another phone.
 
 ONE-TIME PLANS, NO SUBSCRIPTIONS
-• Basic: no ads, full history and advanced stats.
+• Basic: no ads, full history, 30- and 90-day stats and period comparison.
 • Plus: everything in Basic + AI photo, with 150 photos included.
 • Coach: everything in Plus + direct WhatsApp with Marcos Feliz to send him your summary.
 • Need more photos? One-time packs of 100 AI photos.
@@ -172,6 +198,10 @@ The AI photo feature asks for explicit permission before the first photo is sent
 Account linking is optional (Settings > "Protect your purchases (optional)"): Sign in with Apple, or Google, only lets the user use their purchases and AI photo credits on another phone. The diary never leaves the device. A linked account can be deleted in the app (Settings > "Delete linked account"). To test it, use any Apple ID.
 
 Ads (free plan only): Google's consent form where required by law, then the App Tracking Transparency prompt on iOS. If tracking is not allowed, only non-personalized ads are requested.
+
+Goals: the default macro split is "High protein" and shows a notice that it is more protein than official guidelines recommend (kidney disease, pregnancy, diabetes or blood-pressure medication: talk to a doctor first). "Balanced" can be chosen in Goals. The fasting timer (Advanced mode) only counts time: before first use it shows a safety notice that must be accepted, and it never changes calorie goals.
+
+Food pictures are illustrative images bundled with the app; the app says so (food screen, under "See source", and the ideas screen), and serving and nutrition always come from the user's log, never from the picture.
 ```
 
 ## Privacidad
@@ -234,3 +264,61 @@ vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la a
 | Información financiera → Historial de compras | Recogido (RevenueCat y nuestro servidor, para contar las fotos con IA) | Sí | Funcionalidad de la app |
 | Información personal → ID de usuario | Recogido (nuestro servidor), solo si el usuario vincula sus compras con Apple o Google: identificador opaco del proveedor, sin correo ni nombre | Sí (opcional) | Funcionalidad de la app, gestión de la cuenta |
 | Información de salud y forma física | Recogido solo si el usuario envía su resumen al coach | Sí | Funcionalidad de la app |
+
+## Capturas de pantalla
+
+Requisitos consultados el 3 de octubre de 2026:
+
+- **App Store** ([especificaciones oficiales](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications/)):
+  de 1 a 10 capturas, en JPEG o PNG y sin transparencia. Para iPhone de 6,9" se acepta 1320 × 2868 px,
+  1290 × 2796 o 1260 × 2736. Si no hay capturas de 6,9", hacen falta las de 6,5" (1284 × 2778 o
+  1242 × 2688).
+- **Google Play**: de 2 a 8 capturas de teléfono, en JPEG o PNG de 24 bits de hasta 8 MB. Cada lado debe
+  medir entre 320 y 3840 px y el lado largo no puede pasar del doble del corto; se suele usar
+  1080 × 1920. **A VERIFICAR** en Play Console: la ayuda oficial de Google no se pudo abrir desde este
+  entorno, y estos datos salen de guías de terceros que coinciden entre sí.
+
+**Borradores.** Hay 6 capturas de borrador por tienda, en español (Hoy, buscar, «¿Qué como ahora?»,
+ficha de un alimento, Tu plato y Progreso), hechas con la versión web y datos de ejemplo a
+1320 × 2868 y 1080 × 1920 (JPEG sin transparencia). Se entregaron aparte y no están en el
+repositorio. Sirven para elegir qué pantallas mostrar y en qué orden. Antes de subirlas, **hay que
+repetirlas en un teléfono real**: la versión web no es la app instalada (no tiene barra de estado, y la
+tipografía y los anuncios pueden cambiar). La de Tu plato muestra la guía «Plato Come Feliz»; si la
+revisión profesional del semáforo y del plato pide cambios, hay que repetirla.
+
+## Revisión del 3 de octubre de 2026
+
+Se revisaron los textos contra el código de la rama:
+
+- **Corregido:** la descripción decía «casi 200 platos típicos». La lista propia tiene 187 alimentos,
+  y 90 de ellos son platos dominicanos y latinos; el resto son básicos, frutas, bebidas, etc. Ahora dice
+  «187 alimentos de casa, entre ellos 90 platos dominicanos y latinos». El total sigue siendo de más de
+  13.000 (187 + 13.552 de USDA).
+- **Añadido:** lo que la app ya hace y no figuraba:
+  - «¿Qué como ahora?» con favoritas;
+  - copiar comidas y comidas guardadas;
+  - reparto alto en proteína o equilibrado;
+  - peso con tendencia;
+  - el modo Avanzado (revisión semanal, proteína por comida, ayuno, medidas y fotos de progreso);
+  - el reparto del plato y la letra más grande.
+  - En el plan Básico, «comparar periodos», que es lo que la app pide para ese plan.
+- **A propósito no se anuncia:**
+  - El semáforo de alimentos: está pendiente de que lo revise un profesional (documento aparte).
+    Cuando esté revisado se puede añadir una línea.
+  - Los mensajes del coach (`FEATURES.coachMessages = false`).
+  - Las fotos de los platos: son imágenes ilustrativas.
+- **Notas para la revisión de Apple:** se añadieron la meta alta en proteína con su aviso, el
+  cronómetro de ayuno con su aviso y las imágenes ilustrativas.
+- **Límites comprobados con un script:**
+
+  | Campo | Español | Inglés | Máximo |
+  |---|---|---|---|
+  | Nombre | 29 | 29 | 30 |
+  | Subtítulo | 29 | 28 | 30 |
+  | Descripción corta (Google) | 73 | 76 | 80 |
+  | Texto promocional | 140 | 151 | 170 |
+  | Descripción | 2940 | 2779 | 4000 |
+  | Palabras clave | 94 | 94 | 100 |
+
+  Las descripciones de los productos caben en los 45 caracteres de Apple (la más larga tiene 34).
+- No se publicó ni se subió nada a las tiendas.
