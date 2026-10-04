@@ -1,0 +1,7 @@
+COME FELIZ · PAQUETE PARA CLAUDE
+
+Abre INSTRUCCIONES_CLAUDE_COME_FELIZ.txt y entrega su mensaje junto con este ZIP y el repositorio de la app.
+assets/ contiene 18 videos, 18 posters y el registro TypeScript.
+REVISION_Y_USO_ORIGINAL.txt conserva el informe entregado con los videos, anterior al mensaje de Marcos indicando que ya los revisó.
+La nueva indicación de corregir el perfil lateral de su nariz corresponde a los próximos videos; este lote conserva los archivos originales.
+Esta entrega no implementa ni publica cambios en la app.

@@ -61,8 +61,12 @@ function mealsFor(goal: GuideGoal, day: number): GuideMeal[] {
 
 /* ---------- exercises ---------- */
 
-/** `library`: the same exercise in the exercise library (src/lib/exerciseLibrary.ts), for its drawings, muscles and steps. */
-export type Exercise = { id: string; name: LocalizedText; how: LocalizedText; library: string };
+/**
+ * `library`: the same exercise in the exercise library (src/lib/exerciseLibrary.ts), for its drawings,
+ * muscles and steps. `easierLibrary`: the easier version the card can show on request (its own
+ * exercise, named explicitly).
+ */
+export type Exercise = { id: string; name: LocalizedText; how: LocalizedText; library: string; easierLibrary?: string };
 
 export const EXERCISES: Exercise[] = [
   {
@@ -95,6 +99,7 @@ export const EXERCISES: Exercise[] = [
   {
     id: 'pushup',
     library: 'push-up',
+    easierLibrary: 'knee-push-ups',
     name: { es: 'Flexiones', en: 'Push-ups' },
     how: {
       es: 'Manos un poco más abiertas que los hombros y el cuerpo recto. Baja el pecho hacia el suelo y vuelve a subir. Si cuesta, apoya las rodillas.',

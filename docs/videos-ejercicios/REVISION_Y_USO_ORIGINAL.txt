@@ -1,0 +1,83 @@
+COME FELIZ · VIDEOS DE EJERCICIOS
+Marcos Feliz · 4 de octubre de 2026
+
+18 videos: los nueve ejercicios definidos, con Marcos y con el personaje femenino basado en las fotos proporcionadas. Son propuestas de animación para revisión del coach; no se han integrado ni publicado en la app.
+
+CÓMO VERLOS
+Descomprime el ZIP y abre index.html en un navegador. Reproduce los videos desde sus controles. Puedes filtrar por personaje y ver las imágenes quietas con «Reducir movimiento». La galería funciona con archivos locales; las fuentes de técnica requieren internet.
+
+QUÉ CONTIENE
+app/: 18 MP4 de 1280 × 720, H.264 Constrained Baseline, 24 fps, aproximadamente seis segundos, sin audio. Optimización destinada a Android e iOS, pendiente de prueba en dispositivos físicos.
+posters/: una imagen fija por video, para el estado detenido y reducir movimiento.
+manifest.json: nombres en español e inglés, rutas, tamaños, duración, fuentes y comprobaciones.
+El paquete completo añade maestros/, personajes/, revision-visual/ y las fases originales de los clips editados en fases-originales/. El paquete ligero contiene los archivos de uso en la app y la galería.
+
+DISEÑO Y MOVIMIENTO
+Estética 3D realista, piel y prendas con textura, ropa violeta y grafito, calzado blanco/gris y fondo oscuro. Valores objetivo: violeta #9B6BFF, coral #FF8A63, fondo #090B18, esterilla #242B3B. La iluminación y la compresión producen variaciones; estos no son colores planos exactos en cada píxel. No hay textos, marcas ni logos añadidos a los videos.
+
+Los puentes, las zancadas y los Superman combinan una fase de movimiento generada de unos tres segundos con esa misma fase reproducida al revés para el regreso: un ciclo editado de unos seis segundos. No son dos fotografías alternadas. Los saltos de tijera femeninos se reordenaron para empezar con los pies juntos. La plancha es una postura sostenida con movimiento respiratorio sutil. La caminata es una representación del ciclo de marcha en un punto fijo; no demuestra una velocidad real de caminata rápida.
+
+REVISIÓN REALIZADA
+Se contrastaron los criterios de técnica con páginas oficiales de ACE, NASM y Mayo Clinic. Estas páginas orientan la revisión: no han evaluado ni certificado los videos generados. Se inspeccionaron hojas de 24 momentos por clip, distribuidos a lo largo del movimiento. Se corrigieron el recorrido de los puentes, las zancadas, la amplitud visible de los Superman y el encuadre de los saltos.
+Se decodificaron por completo los 36 archivos de video finales (18 para la app y 18 maestros), se comprobaron duración, fotogramas y ausencia de audio. No se pueden garantizar los cinco dedos en todos los cuadros: algunas manos están ocultas, superpuestas o tienen desenfoque de movimiento. Los reflejos coral son decorativos, no un mapa anatómico validado. Las observaciones por video señalan cualquier variación de perspectiva que aún deba afinarse; no se considera aprobado un clip por el hecho de estar incluido en el paquete.
+
+ANTES DE USARLOS EN EL RETO
+Marcos debe confirmar la técnica, el rango que enseña, rodillas, cuello, cadera, apoyos y transiciones, además del parecido de ambos personajes. Revisar cada clip a velocidad normal y lenta y la unión entre repeticiones. Las dos zancadas conservan variaciones de perspectiva de la esterilla y del personaje; necesitan ajuste antes de aprobar una cámara completamente fija. Probar la reproducción real en Android sencillo e iPhone, pausar al salir de la pantalla y evitar reproducir varios videos simultáneamente. Con reducir movimiento, mantener la imagen fija; ofrecer reproducción manual. La ilustración no sustituye las instrucciones del coach.
+
+FUENTES Y OBSERVACIONES
+
+1. Sentadilla / Squat
+Criterios: Talones apoyados; rodillas siguen los pies; descenso y subida controlados; columna sin arqueo exagerado.
+Fuente oficial: https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/
+Mujer: Una sentadilla completa; talones apoyados y descenso controlado. Revisar la profundidad elegida y el reflejo coral de muslos en la aprobación del coach.
+Marcos: Una sentadilla completa con talones apoyados y brazos al frente. Confirmar profundidad y alineación de rodillas en la vista de tres cuartos.
+
+2. Puente de glúteos / Glute bridge
+Criterios: Cabeza y hombros apoyados; pies fijos; extensión de cadera sin hiperextensión lumbar.
+Fuente oficial: https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/
+Mujer: Elevación clara hasta una línea aproximada hombros-cadera-rodillas; pies, cabeza y hombros conservan el apoyo. Regreso editado mediante inversión de la fase de elevación.
+Marcos: Puente con extensión de cadera visible y hombros apoyados, sin levantar la cabeza. Regreso editado mediante inversión de la elevación; confirmar neutralidad lumbar.
+
+3. Zancada al frente / Forward lunge
+Criterios: Paso estable; rodilla delantera alineada; rodilla trasera cerca del suelo; regreso controlado.
+Fuente oficial: https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/
+Mujer: Paso al frente seguido de descenso con rodilla trasera cerca del suelo y manos en cintura. Regreso editado por inversión. Hay una variación visible de la perspectiva de la esterilla; debe afinarse antes de integrar si se exige cámara totalmente inmóvil.
+Marcos: Paso al frente y descenso hacia la zancada, con talón delantero apoyado. Regreso editado por inversión. Revisar la estabilidad del encuadre y de la esterilla, además de la trayectoria de la rodilla delantera.
+
+4. Flexiones / Push-up
+Criterios: Cuerpo alineado; manos y pies fijos; pecho baja; codos sin apertura excesiva.
+Fuente oficial: https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/
+Mujer: Descenso y ascenso del cuerpo con manos y puntas de los pies apoyadas. Algunas partes de las manos quedan superpuestas en esta vista lateral.
+Marcos: Flexión con cuerpo aproximadamente alineado y apoyos estables. El reflejo coral es más saturado en el pecho; es decorativo y no un mapa anatómico.
+
+5. Flexiones con rodillas apoyadas / Knee push-up
+Criterios: Ambas rodillas apoyadas; línea cabeza-cadera-rodillas; movimiento desde los brazos.
+Fuente oficial: https://www.acefitness.org/resources/everyone/exercise-library/13/bent-knee-push-up/
+Mujer: La flexión mantiene el apoyo de las rodillas durante el movimiento. Los pies se superponen parcialmente; confirmar alineación del tronco y rodillas como coach.
+Marcos: Flexión con ambas rodillas apoyadas y descenso del pecho. Revisar la línea cabeza-cadera-rodillas; las manos y los pies lejanos quedan parcialmente ocultos.
+
+6. Superman / Superman
+Criterios: Elevación pequeña; pelvis apoyada; cuello alineado y mirada al suelo; sin arco lumbar exagerado.
+Fuente oficial: https://www.acefitness.org/resources/everyone/exercise-library/9/supermans/
+Mujer: Elevación moderada de brazos y piernas con pelvis apoyada y mirada hacia el suelo. Regreso editado mediante inversión; el rango requiere aprobación del coach.
+Marcos: Brazos y piernas se elevan con amplitud pequeña y pelvis apoyada; mirada hacia la esterilla. Regreso editado por inversión de la fase de elevación.
+
+7. Plancha / Forearm plank
+Criterios: Antebrazos apoyados; codos bajo hombros; cuerpo alineado; respiración sutil, sin repeticiones.
+Fuente oficial: https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/
+Mujer: Postura de plancha sobre antebrazos sostenida, sin una repetición inventada; movimiento respiratorio sutil. Confirmar altura de cadera y cuello.
+Marcos: Plancha sobre antebrazos mantenida; codos cerca de la vertical de hombros y piernas extendidas. Revisar la altura de cadera como coach.
+
+8. Saltos de tijera / Jumping jacks
+Criterios: Brazos y piernas coordinados; aterrizaje suave con rodillas flexibles; manos dentro del cuadro.
+Fuente oficial: https://www.nasm.org/resource-center/exercise-library/jumping-jacks
+Mujer: Dos ciclos completos con apertura amplia de piernas y brazos sobre la cabeza, sin cortar las manos. Se reordenó el clip para empezar con pies juntos; confirmar coordinación y aterrizaje a velocidad lenta.
+Marcos: Saltos con manos enteras dentro del encuadre y apertura visible de piernas. La cámara se mantuvo estable en los cuadros revisados; confirmar aterrizaje y coordinación a velocidad lenta.
+
+9. Caminata rápida / Walking cycle
+Criterios: Marcha, no carrera; brazos opuestos a las piernas; apoyo talón-punta; cuello y hombros relajados.
+Fuente oficial: https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/walking/art-20046261?p=1
+Mujer: Ciclo de marcha con balanceo de brazos y piernas; el personaje permanece centrado y el apoyo se desplaza hacia atrás para representar avance. No permite certificar una velocidad real.
+Marcos: Ciclo de marcha, sin fase evidente de carrera en los cuadros revisados, con brazos alternos. Representación en un punto fijo; no equivale a una medición de intensidad o velocidad.
+
+Las fuentes fueron consultadas el 4 de octubre de 2026. No se utilizaron dibujos de RepDB como entradas de generación.

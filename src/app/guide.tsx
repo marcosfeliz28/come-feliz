@@ -2,11 +2,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { randomUUID } from 'expo-crypto';
 import type { TFunction } from 'i18next';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
 import { GBody, GButton, GCard, GChip, GEyebrow, GPill, GSwitchRow, GTitle, GalaxyScreen } from '../components/Galaxy';
+import { ExerciseDemo, useDemoSlot } from '../components/ExerciseDemo';
 import { ExerciseImage } from '../components/ExerciseImage';
 import { DayRing } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
@@ -33,6 +34,7 @@ import {
   type GuideMeal,
   type RoutineItem,
 } from '../lib/guideExample';
+import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, guideVideo, isOnScreen, type ExerciseCharacter } from '../lib/exerciseVideos';
 import { productKind } from '../lib/plans';
 import type { Locale, MacroTotals } from '../lib/types';
 import { useApp } from '../store/app';
@@ -70,6 +72,12 @@ export default function GuideScreen() {
   const [picking, setPicking] = useState<{ target: string; factor: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
+  // Who shows the exercise videos: kept for this visit only, as there is no saved setting yet
+  // (src/lib/exerciseVideos.ts, DEFAULT_CHARACTER). A saved preference would be read here.
+  const [character, setCharacter] = useState<ExerciseCharacter>(DEFAULT_CHARACTER);
+  const demo = useDemoSlot();
+  /** Where each exercise card sits in the scroll, to pause a video that scrolls out of view. */
+  const cardBoxes = useRef(new Map<string, { y: number; height: number }>());
 
   const load = useCallback(async () => {
     try {
@@ -191,8 +199,24 @@ export default function GuideScreen() {
       },
     ]);
 
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    if (!demo.active) return;
+    const box = cardBoxes.current.get(demo.active.split('|')[0]);
+    const { contentOffset, layoutMeasurement } = event.nativeEvent;
+    if (box && !isOnScreen(box.y, box.height, contentOffset.y, layoutMeasurement.height)) demo.stop();
+  };
+  const goToDay = (next: number) => {
+    demo.stop();
+    setDay(next);
+  };
+  const chooseCharacter = (next: ExerciseCharacter) => {
+    demo.stop();
+    setCharacter(next);
+  };
+  const hasVideos = plan.routine.some((item) => guideVideo(item.exercise, character));
+
   return (
-    <GalaxyScreen>
+    <GalaxyScreen onScroll={onScroll}>
       <View style={{ gap: spacing.xs }}>
         <GEyebrow>{`${t('plans.guideTitle')} · ${goalLabel}`}</GEyebrow>
         <GTitle>{t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}</GTitle>
@@ -216,9 +240,9 @@ export default function GuideScreen() {
       </View>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <NavButton icon="chevron-back" label={t('plans.guide.prevDay')} disabled={shown <= 1} onPress={() => setDay(shown - 1)} />
+        <NavButton icon="chevron-back" label={t('plans.guide.prevDay')} disabled={shown <= 1} onPress={() => goToDay(shown - 1)} />
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{shown === current ? t('plans.guide.today') : t('plans.guide.dayShort', { day: shown })}</Text>
-        <NavButton icon="chevron-forward" label={t('plans.guide.nextDay')} disabled={shown >= GUIDE_DAYS} onPress={() => setDay(shown + 1)} />
+        <NavButton icon="chevron-forward" label={t('plans.guide.nextDay')} disabled={shown >= GUIDE_DAYS} onPress={() => goToDay(shown + 1)} />
       </View>
 
       <GSwitchRow title={t('plans.guide.showMacros')} subtitle={t('plans.guide.showMacrosHint')} value={showMacros} onValueChange={toggleMacros} />
@@ -285,16 +309,40 @@ export default function GuideScreen() {
 
       <GTitle size={font.title}>{t(plan.rest ? 'plans.guide.restTitle' : 'plans.guide.routineTitle')}</GTitle>
       <GPill accent="food" icon="hand-left-outline" label={t('plans.guide.painStop')} />
-      {plan.routine.map((item, index) => (
-        <ExerciseCard
-          key={`${shown}-${index}`}
-          item={item}
-          locale={locale}
-          future={future}
-          done={(set) => marks[setTarget(shown, index, set)]?.done ?? false}
-          onToggle={(set, value) => run(async () => setMark(service.id, setTarget(shown, index, set), value, await newEvent()))}
-        />
-      ))}
+      {hasVideos && (
+        <View style={{ gap: spacing.xs }}>
+          <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>
+            {t('plans.demo.characterTitle')}
+          </Text>
+          <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
+            {CHARACTERS.map((c) => (
+              <GChip key={c} grow label={t(`plans.demo.characters.${c}`)} selected={character === c} onPress={() => chooseCharacter(c)} />
+            ))}
+          </View>
+          <GBody muted size={font.small}>
+            {t('plans.demo.note')}
+          </GBody>
+        </View>
+      )}
+      {plan.routine.map((item, index) => {
+        const cardKey = `${shown}-${index}`;
+        return (
+          <View key={cardKey} onLayout={(e: LayoutChangeEvent) => cardBoxes.current.set(cardKey, { y: e.nativeEvent.layout.y, height: e.nativeEvent.layout.height })}>
+            <ExerciseCard
+              item={item}
+              locale={locale}
+              future={future}
+              character={character}
+              demoKey={cardKey}
+              demoActive={demo.active}
+              onDemoPlay={demo.play}
+              onDemoStop={demo.stop}
+              done={(set) => marks[setTarget(shown, index, set)]?.done ?? false}
+              onToggle={(set, value) => run(async () => setMark(service.id, setTarget(shown, index, set), value, await newEvent()))}
+            />
+          </View>
+        );
+      })}
       <GButton variant="ghost" small icon="library-outline" title={t('plans.library.open')} onPress={() => router.push('/exercises')} />
 
       {!future && (
@@ -406,43 +454,90 @@ function ExerciseCard({
   item,
   locale,
   future,
+  character,
+  demoKey,
+  demoActive,
+  onDemoPlay,
+  onDemoStop,
   done,
   onToggle,
 }: {
   item: RoutineItem;
   locale: Locale;
   future: boolean;
+  character: ExerciseCharacter;
+  demoKey: string;
+  demoActive: string | null;
+  onDemoPlay: (key: string) => void;
+  onDemoStop: () => void;
   done: (set: number) => boolean;
   onToggle: (set: number, value: boolean) => void;
 }) {
   const { t } = useTranslation();
+  const [easier, setEasier] = useState(false);
   const ex = exercise(item.exercise);
   if (!ex) return null;
   const sets = Array.from({ length: item.sets }, (_, i) => i + 1);
+  const name = ex.name[locale];
+  const rx = prescription(item, t);
+  const canEasier = EASIER_VIDEOS[item.exercise] !== undefined;
+  const video = guideVideo(item.exercise, character, easier && canEasier);
+  const key = `${demoKey}|${character}|${easier ? 'easier' : 'standard'}`;
+  const details = () => router.push({ pathname: '/exercise', params: { guide: item.exercise, rx, character, easier: easier ? '1' : '0' } });
+  const toggleEasier = () => {
+    if (demoActive?.startsWith(`${demoKey}|`)) onDemoStop();
+    setEasier(!easier);
+  };
+
   return (
     <GCard accent="move">
-      <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', paddingLeft: spacing.xs }}>
-        {/* The drawing: tap it and it shows the exercise moving (owner's requests, 4 October 2026). */}
-        <Pressable
-          onPress={() => router.push({ pathname: '/exercise', params: { guide: item.exercise, rx: prescription(item, t) } })}
-          accessibilityRole="button"
-          accessibilityLabel={t('plans.exercise.open', { exercise: ex.name[locale] })}
-          style={({ pressed }) => ({ width: 80, height: 80, borderRadius: 17, borderWidth: 2, borderColor: `${galaxy.move}AA`, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
-        >
-          <ExerciseImage id={ex.library} size={76} radius={15} />
-          <View style={{ position: 'absolute', right: 4, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="play" size={13} color={galaxy.onButton} style={{ marginLeft: 2 }} />
+      {video ? (
+        <>
+          {/* The video (owner's request, 4 October 2026): the still first, the demonstration when asked. */}
+          <ExerciseDemo
+            media={video}
+            label={easier ? t('plans.demo.easierName', { exercise: name }) : name}
+            active={demoActive === key}
+            onPlay={() => onDemoPlay(key)}
+            onStop={onDemoStop}
+          />
+          <View style={{ gap: 4, paddingLeft: spacing.xs }}>
+            <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }} accessibilityRole="header">
+              {name}
+            </Text>
+            <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '700' }}>{rx}</Text>
           </View>
-        </Pressable>
-        <View style={{ flex: 1, gap: 4 }}>
-          <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }} accessibilityRole="header">
-            {ex.name[locale]}
-          </Text>
-          <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '700' }}>{prescription(item, t)}</Text>
-          <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('plans.exercise.tapHint')}</Text>
+          {canEasier && (
+            <View style={{ flexDirection: 'row' }}>
+              <GChip icon={easier ? 'checkmark' : 'swap-horizontal-outline'} label={t('plans.demo.easier')} selected={easier} onPress={toggleEasier} accessibilityLabel={t('plans.demo.easierLabel', { exercise: name })} />
+            </View>
+          )}
+        </>
+      ) : (
+        <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', paddingLeft: spacing.xs }}>
+          {/* No video for this exercise: its drawing, which opens its page. */}
+          <Pressable
+            onPress={details}
+            accessibilityRole="button"
+            accessibilityLabel={t('plans.exercise.open', { exercise: name })}
+            style={({ pressed }) => ({ width: 80, height: 80, borderRadius: 17, borderWidth: 2, borderColor: `${galaxy.move}AA`, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
+          >
+            <ExerciseImage id={ex.library} size={76} radius={15} />
+            <View style={{ position: 'absolute', right: 4, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center' }}>
+              <Ionicons name="play" size={13} color={galaxy.onButton} style={{ marginLeft: 2 }} />
+            </View>
+          </Pressable>
+          <View style={{ flex: 1, gap: 4 }}>
+            <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }} accessibilityRole="header">
+              {name}
+            </Text>
+            <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '700' }}>{rx}</Text>
+            <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('plans.exercise.tapHint')}</Text>
+          </View>
         </View>
-      </View>
+      )}
       <Text style={{ color: galaxy.text, fontSize: font.small, lineHeight: Math.round(font.small * 1.45), paddingLeft: spacing.xs }}>{ex.how[locale]}</Text>
+      {video && <GButton variant="ghost" small icon="body-outline" title={t('plans.demo.details')} accessibilityLabel={t('plans.exercise.open', { exercise: name })} onPress={details} />}
       {future ? (
         <GBody muted size={font.small}>
           {t('plans.guide.notYet')}
@@ -456,7 +551,7 @@ function ExerciseCard({
                 key={set}
                 icon={on ? 'checkmark' : undefined}
                 label={t('plans.guide.set', { n: set })}
-                accessibilityLabel={t('plans.guide.setLabel', { n: set, exercise: ex.name[locale] })}
+                accessibilityLabel={t('plans.guide.setLabel', { n: set, exercise: name })}
                 selected={on}
                 onPress={() => onToggle(set, !on)}
               />

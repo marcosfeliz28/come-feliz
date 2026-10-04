@@ -1,0 +1,109 @@
+/// <reference types="jest" />
+/*
+ * The exercise videos (package of 4 October 2026): each exercise of the guide points to its own video,
+ * written out (knee push-ups never stand in for push-ups), both characters exist, the 36 files are the
+ * ones delivered (same checksums), every one is required with a literal path, and nothing is bundled
+ * that no screen uses.
+ */
+import { exerciseMedia } from '../../../assets/come-feliz/exercises';
+import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GUIDE_VIDEOS, guideVideo, isCharacter, isOnScreen } from '../exerciseVideos';
+import { libraryExercise } from '../exerciseLibrary';
+import { exercise, EXERCISES } from '../guideExample';
+
+/* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
+const fs = require('node:fs') as { readFileSync(p: string): unknown; readFileSync(p: string, enc: string): string; existsSync(p: string): boolean };
+const path = require('node:path') as { join(...parts: string[]): string };
+const crypto = require('node:crypto') as { createHash(algorithm: string): { update(data: unknown): { digest(encoding: string): string } } };
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+// Jest runs from the project root.
+const ROOT = process.cwd();
+const REGISTRY = path.join(ROOT, 'assets/come-feliz/exercises/index.ts');
+
+describe('exercise videos: which exercise shows which video', () => {
+  it('the guide maps each of its exercises to its own video, one by one', () => {
+    expect(GUIDE_VIDEOS).toEqual({
+      squat: 'sentadilla',
+      glute_bridge: 'puente-gluteos',
+      lunge: 'zancada',
+      pushup: 'flexiones',
+      superman: 'superman',
+      plank: 'plancha',
+      jumping_jack: 'saltos-tijera',
+      walk: 'caminata',
+    });
+    for (const id of Object.keys(GUIDE_VIDEOS)) expect([id, exercise(id) !== undefined]).toEqual([id, true]);
+    for (const e of EXERCISES) expect([e.id, GUIDE_VIDEOS[e.id] !== undefined]).toEqual([e.id, true]);
+  });
+
+  it('knee push-ups are only the easier version of push-ups, with their own page', () => {
+    expect(EASIER_VIDEOS).toEqual({ pushup: 'flexiones-rodillas' });
+    expect(guideVideo('pushup', 'marcos')).toBe(exerciseMedia.flexiones.marcos);
+    expect(guideVideo('pushup', 'marcos', true)).toBe(exerciseMedia['flexiones-rodillas'].marcos);
+    for (const id of Object.keys(EASIER_VIDEOS)) {
+      const easierPage = exercise(id)?.easierLibrary;
+      expect(easierPage && libraryExercise(easierPage)).toBeTruthy();
+    }
+    // An exercise without an easier version shows its normal video.
+    expect(guideVideo('squat', 'mujer', true)).toBeNull();
+  });
+
+  it('each character gets its own files, and an unknown exercise keeps its drawing', () => {
+    for (const id of Object.keys(GUIDE_VIDEOS)) {
+      const marcos = guideVideo(id, 'marcos');
+      const mujer = guideVideo(id, 'mujer');
+      expect(marcos && mujer).toBeTruthy();
+      expect(marcos).not.toBe(mujer);
+    }
+    expect(guideVideo('burpee', 'marcos')).toBeNull();
+    expect(guideVideo('Flexiones', 'marcos')).toBeNull();
+  });
+
+  it('every video of the package is used by a screen: nothing extra in the build', () => {
+    const used = new Set([...Object.values(GUIDE_VIDEOS), ...Object.values(EASIER_VIDEOS)]);
+    expect([...used].sort()).toEqual(Object.keys(exerciseMedia).sort());
+  });
+
+  it('the character is a known one; the default is Marcos', () => {
+    expect(CHARACTERS).toEqual(['marcos', 'mujer']);
+    expect(DEFAULT_CHARACTER).toBe('marcos');
+    expect(isCharacter('mujer')).toBe(true);
+    expect(isCharacter('hombre')).toBe(false);
+    expect(isCharacter(undefined)).toBe(false);
+  });
+});
+
+describe('exercise videos: the files', () => {
+  it('the registry requires each file with a literal path, and every file is there', () => {
+    const source = fs.readFileSync(REGISTRY, 'utf8');
+    const requires = [...source.matchAll(/require\(([^)]*)\)/g)].map((m) => m[1]);
+    expect(requires).toHaveLength(36);
+    for (const arg of requires) {
+      expect([arg, /^"\.\/(videos\/[a-z0-9-]+\.mp4|posters\/[a-z0-9-]+\.jpg)"$/.test(arg)]).toEqual([arg, true]);
+      expect([arg, fs.existsSync(path.join(ROOT, 'assets/come-feliz/exercises', arg.slice(3, -1)))]).toEqual([arg, true]);
+    }
+    expect(requires.filter((r) => r.endsWith('.mp4"'))).toHaveLength(18);
+    expect(requires.filter((r) => r.endsWith('.jpg"'))).toHaveLength(18);
+  });
+
+  it('the videos are the ones delivered and reviewed (same checksums as the inventory)', () => {
+    const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/videos-ejercicios/inventario-integracion.json'), 'utf8')) as {
+      files: { exercise: string; character: string; video: string; sha256: string }[];
+    };
+    expect(inventory.files).toHaveLength(18);
+    for (const f of inventory.files) {
+      const sum = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, f.video))).digest('hex');
+      expect([f.video, sum]).toEqual([f.video, f.sha256]);
+    }
+  });
+});
+
+describe('exercise videos: pausing what scrolls away', () => {
+  it('a card is on screen while any part of it shows', () => {
+    // Card from 1000 to 1400 in the scroll; screen 800 tall.
+    expect(isOnScreen(1000, 400, 300, 800)).toBe(true); // its top shows at the bottom
+    expect(isOnScreen(1000, 400, 1300, 800)).toBe(true); // its bottom shows at the top
+    expect(isOnScreen(1000, 400, 150, 800)).toBe(false); // still below the screen
+    expect(isOnScreen(1000, 400, 1450, 800)).toBe(false); // scrolled past
+  });
+});

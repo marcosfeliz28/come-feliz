@@ -16,6 +16,8 @@ import {
   useWindowDimensions,
   View,
   type ImageSourcePropType,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
   type StyleProp,
   type ViewStyle,
 } from 'react-native';
@@ -73,7 +75,18 @@ export function GalaxyBackground() {
  * A screen of the area: the galaxy behind, light status bar, its own top bar (the stack's header is
  * hidden for these screens) and the content scrolling with the page's margins.
  */
-export function GalaxyScreen({ children, header = true, contentStyle }: { children: ReactNode; header?: boolean; contentStyle?: StyleProp<ViewStyle> }) {
+export function GalaxyScreen({
+  children,
+  header = true,
+  contentStyle,
+  onScroll,
+}: {
+  children: ReactNode;
+  header?: boolean;
+  contentStyle?: StyleProp<ViewStyle>;
+  /** For a screen that must know what is on view (the guide pauses a video that scrolls away). */
+  onScroll?: (event: NativeSyntheticEvent<NativeScrollEvent>) => void;
+}) {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const pad = screenPadding(width);
@@ -83,6 +96,8 @@ export function GalaxyScreen({ children, header = true, contentStyle }: { childr
       <GalaxyBackground />
       <ScrollView
         keyboardShouldPersistTaps="handled"
+        onScroll={onScroll}
+        scrollEventThrottle={onScroll ? 100 : undefined}
         contentContainerStyle={[
           {
             paddingTop: insets.top + spacing.sm,

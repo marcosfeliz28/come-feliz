@@ -2715,3 +2715,93 @@ posturas las escribió Claude, no se copiaron de los textos de RepDB.
 - La biblioteca sigue con RepDB.
 
 Nada de esto cambia la app todavía.
+
+## Videos de ejercicios en el reto (4 de octubre de 2026)
+
+**Pedido del dueño:** integrar los 18 videos hechos con ChatGPT/Higgsfield: nueve ejercicios, con
+Marcos y con un personaje femenino. Instrucciones y notas del paquete en `docs/videos-ejercicios/`.
+Marcos dijo que ya revisó los videos.
+
+**Revisión de los archivos (Claude):**
+- **Archivos:** las 18 huellas SHA-256 coinciden con el inventario. Todos son H.264 Constrained Baseline
+  de 1280 × 720, a 24 fps, de unos 6 segundos y sin audio. Pesan 13 MB en total, más 0,8 MB de imágenes
+  fijas.
+- **Unión del bucle** (el último cuadro contra el primero): 16 de 18 casi no se notan (PSNR ≥ 38 dB).
+  Se nota un salto en los saltos de tijera de la mujer (27 dB) y en la caminata de la mujer (23 dB).
+- **Hojas de cuadros revisadas:**
+  - en los saltos de tijera de Marcos las piernas apenas se abren y los brazos no siempre van a la par;
+  - el brillo coral de las flexiones de Marcos cae en el abdomen;
+  - las dos zancadas cambian la perspectiva de la esterilla, como dice el propio paquete.
+  Son observaciones para Marcos; no se tocó ningún archivo.
+- **Parecido de personas reales:** el personaje masculino es Marcos y el femenino está «basado en las
+  fotos proporcionadas». Antes de publicar hace falta el permiso por escrito de esa persona para usar su
+  imagen en una app de pago. También sigue pendiente confirmar que el plan de Higgsfield permite uso
+  comercial.
+
+**Implementado** (todo detrás de `FEATURES.plansPreview`):
+- **`expo-video` 57.0.5**, la versión que trae el SDK 57 (`node_modules/expo/bundledNativeModules.json`).
+  No se usó `npx expo install` porque consulta el servidor de Expo. Plugin en `app.config.ts` sin
+  reproducción en segundo plano ni imagen en imagen. Se comprobó que no añade permisos.
+- **Recursos:** `assets/come-feliz/exercises/` se copió tal cual. El registro usa `require` con rutas
+  literales. Solo entran los 36 archivos de uso: ni maestros, ni revisiones, ni fases originales.
+- **Correspondencia escrita una a una** en `src/lib/exerciseVideos.ts`:
+  - sentadilla, puente, zancada, flexiones, superman, plancha, saltos de tijera y caminata;
+  - las flexiones con rodillas son su propio ejercicio. La tarjeta de flexiones las ofrece solo como
+    «Con rodillas apoyadas», y su ficha apunta a «knee-push-ups» de la biblioteca;
+  - un ejercicio que no está en la lista sigue con su dibujo de RepDB.
+- **Personaje:** no hay una preferencia guardada.
+  - La elección se pasa como propiedad y la pantalla del reto la guarda solo durante la visita, con
+    «Marcos» por defecto.
+  - Dónde conectar una preferencia guardada: `src/app/guide.tsx` (estado `character`) y
+    `DEFAULT_CHARACTER`.
+  - Nunca se deduce del sexo ni del perfil, y las dos variantes siguen disponibles.
+- **`src/components/ExerciseDemo.tsx`** (área de 16:9 con fondo #090B18 y `contain`):
+  - Primero la imagen fija. El video arranca solo al pedirlo, sin sonido y en bucle.
+  - Solo un reproductor montado por pantalla (`useDemoSlot`). Las demás tarjetas no precargan nada.
+  - Se detiene al:
+    - salir de la pantalla;
+    - activar «reducir movimiento» (y no vuelve solo al desactivarlo);
+    - salir la tarjeta del área visible;
+    - pasar la app a segundo plano (en pausa, sin reanudar solo).
+  - Controles debajo del video, para no tapar manos ni pies: Pausar/Seguir, «Desde el inicio» y el
+    estado en texto. Todos miden al menos 48 × 48 y tienen nombre accesible.
+  - Si falla, o no llega el primer cuadro en 10 s: imagen fija, mensaje, «Reintentar» e «Imagen fija».
+    No queda una rueda de carga eterna.
+  - Nunca marca series ni el día. El texto lo dice: «no cuenta repeticiones ni tiempo».
+- **Reto** (`src/app/guide.tsx`): cada tarjeta lleva su demostración, con nombre, series, instrucciones,
+  «Músculos y pasos» y las series de antes. Encima de la rutina se elige el personaje.
+- **Ficha del ejercicio:** muestra el video en lugar de los dibujos de RepDB. Los músculos, pasos y
+  consejos siguen siendo de RepDB, con su crédito.
+
+**Comprobado:**
+- `exerciseVideos.test.ts`, con 8 pruebas:
+  - correspondencia exacta y sin coincidencias por nombre;
+  - rodillas solo como versión fácil;
+  - dos personajes;
+  - rutas literales y archivos presentes;
+  - huellas iguales al inventario;
+  - ningún video sin usar;
+  - cálculo de «en pantalla».
+- App: 49 archivos y 489 pruebas; `tsc` y `eslint` limpios. La versión web incluye los 18 MP4.
+- **Versión web en Chromium.** Este Chromium de pruebas no reproduce H.264, así que:
+  - con los MP4 reales se probó el camino de error: imagen fija, mensaje y «Reintentar»;
+  - para el comportamiento, la prueba sirvió copias WebM de los mismos clips. Eso prueba la app, no el
+    códec de los teléfonos.
+- **Comportamiento probado en la web:**
+  - arranca al pulsar, silenciado y en bucle;
+  - al iniciar otro, el primero desaparece;
+  - Pausar y «Desde el inicio» funcionan;
+  - al hacer scroll fuera, el video se quita;
+  - personaje y versión con rodillas cambian la imagen;
+  - al ocultar la página se pausa y al volver no arranca;
+  - «reducir movimiento» lo quita y al desactivarlo no vuelve;
+  - con «reducir movimiento» desde el inicio no arranca nada;
+  - una serie marcada mientras se reproduce queda marcada y el video sigue;
+  - la ficha abre con el mismo personaje y no arranca sola;
+  - ningún control de video mide menos de 48 × 48 a 320 px;
+  - sin errores.
+
+**Sin probar:** Android, iPhone, TalkBack, VoiceOver, texto ampliado en el teléfono, el rendimiento real
+y la reproducción sin conexión en el teléfono. Hace falta una compilación nueva, porque `expo-video` es
+código nativo: el perfil `preview` de `eas.json` ya activa Retos y planes. No se ha compilado ni
+publicado nada.

@@ -4,12 +4,14 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, useWindowDimensions, View } from 'react-native';
 
+import { ExerciseDemo, useDemoSlot } from '../components/ExerciseDemo';
 import { exerciseDrawings, ExerciseImage, muscleImage, RepdbCredit } from '../components/ExerciseImage';
 import { GBody, GButton, GCard, GEyebrow, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
 import { Text } from '../components/typography';
 import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { libraryExercise } from '../lib/exerciseLibrary';
+import { DEFAULT_CHARACTER, guideVideo, isCharacter } from '../lib/exerciseVideos';
 import { exercise } from '../lib/guideExample';
 import { useReducedMotion } from '../lib/motion';
 import { font, screenPadding, spacing } from '../theme';
@@ -24,9 +26,15 @@ import { ACCENTS, galaxy } from '../theme/galaxy';
 export default function ExerciseScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
-  const params = useLocalSearchParams<{ id?: string; guide?: string; rx?: string }>();
+  const params = useLocalSearchParams<{ id?: string; guide?: string; rx?: string; character?: string; easier?: string }>();
   const fromGuide = typeof params.guide === 'string' ? exercise(params.guide) : undefined;
-  const item = libraryExercise(fromGuide?.library ?? (typeof params.id === 'string' ? params.id : ''));
+  // From the guide: the video of the character and version the card showed (the easier version only
+  // where the guide names one).
+  const easier = params.easier === '1' && fromGuide?.easierLibrary !== undefined;
+  const character = isCharacter(params.character) ? params.character : DEFAULT_CHARACTER;
+  const video = fromGuide ? guideVideo(fromGuide.id, character, easier) : null;
+  const item = libraryExercise((easier ? fromGuide?.easierLibrary : fromGuide?.library) ?? (typeof params.id === 'string' ? params.id : ''));
+  const demo = useDemoSlot();
   const reduced = useReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null);
   const [focused, setFocused] = useState(true);
@@ -48,9 +56,11 @@ export default function ExerciseScreen() {
     );
   }
 
-  const twoFrames = exerciseDrawings(item.id).length > 1;
+  // With a video, the video shows the movement and RepDB's drawings stay out.
+  const twoFrames = !video && exerciseDrawings(item.id).length > 1;
   const playing = twoFrames && focused && (choice ?? !reduced);
-  const name = fromGuide ? fromGuide.name[locale] : item.name[locale];
+  const guideName = fromGuide?.name[locale];
+  const name = guideName ? (easier ? t('plans.demo.easierName', { exercise: guideName }) : guideName) : item.name[locale];
   const inner = width - screenPadding(width) * 2 - spacing.lg * 2;
   const big = Math.min(inner, 360);
   const small = Math.min((inner - spacing.md) / 2 - spacing.lg, 160);
@@ -64,7 +74,7 @@ export default function ExerciseScreen() {
       <View style={{ gap: spacing.xs }}>
         <GEyebrow color={galaxy.moveText}>{t('plans.exercise.eyebrow')}</GEyebrow>
         <GTitle>{name}</GTitle>
-        {fromGuide && item.name[locale] !== name && <GBody muted size={font.small}>{item.name[locale]}</GBody>}
+        {fromGuide && item.name[locale].toLowerCase() !== name.toLowerCase() && <GBody muted size={font.small}>{item.name[locale]}</GBody>}
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
         {rx && <GPill accent="move" icon="repeat-outline" label={rx} />}
@@ -73,29 +83,38 @@ export default function ExerciseScreen() {
         {item.unilateral && <GPill accent="food" icon="swap-horizontal-outline" label={t('plans.library.unilateral')} />}
       </View>
 
-      <GCard accent="move" style={{ alignItems: 'center' }}>
-        {twoFrames ? (
-          <Pressable
-            onPress={toggle}
-            accessibilityRole="button"
-            accessibilityLabel={t(playing ? 'plans.exercise.pauseLabel' : 'plans.exercise.playLabel', { exercise: name })}
-            style={{ alignItems: 'center', justifyContent: 'center' }}
-          >
-            <ExerciseImage id={item.id} size={big} playing={playing} radius={20} />
-            {!playing && (
-              <View style={{ position: 'absolute', width: 64, height: 64, borderRadius: 32, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center', opacity: 0.92 }}>
-                <Ionicons name="play" size={30} color={galaxy.onButton} style={{ marginLeft: 4 }} />
-              </View>
-            )}
-          </Pressable>
-        ) : (
-          <ExerciseImage id={item.id} size={big} radius={20} />
-        )}
-        {twoFrames && (
-          <GButton variant="secondary" small icon={playing ? 'pause' : 'play'} title={t(playing ? 'plans.exercise.pause' : 'plans.exercise.play')} onPress={toggle} />
-        )}
-        {twoFrames && reduced && <GBody muted size={font.small}>{t('plans.exercise.reducedNote')}</GBody>}
-      </GCard>
+      {video ? (
+        <GCard accent="move">
+          <ExerciseDemo media={video} label={name} active={demo.active === 'page'} onPlay={() => demo.play('page')} onStop={demo.stop} />
+          <GBody muted size={font.small}>
+            {t('plans.demo.note')}
+          </GBody>
+        </GCard>
+      ) : (
+        <GCard accent="move" style={{ alignItems: 'center' }}>
+          {twoFrames ? (
+            <Pressable
+              onPress={toggle}
+              accessibilityRole="button"
+              accessibilityLabel={t(playing ? 'plans.exercise.pauseLabel' : 'plans.exercise.playLabel', { exercise: name })}
+              style={{ alignItems: 'center', justifyContent: 'center' }}
+            >
+              <ExerciseImage id={item.id} size={big} playing={playing} radius={20} />
+              {!playing && (
+                <View style={{ position: 'absolute', width: 64, height: 64, borderRadius: 32, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center', opacity: 0.92 }}>
+                  <Ionicons name="play" size={30} color={galaxy.onButton} style={{ marginLeft: 4 }} />
+                </View>
+              )}
+            </Pressable>
+          ) : (
+            <ExerciseImage id={item.id} size={big} radius={20} />
+          )}
+          {twoFrames && (
+            <GButton variant="secondary" small icon={playing ? 'pause' : 'play'} title={t(playing ? 'plans.exercise.pause' : 'plans.exercise.play')} onPress={toggle} />
+          )}
+          {twoFrames && reduced && <GBody muted size={font.small}>{t('plans.exercise.reducedNote')}</GBody>}
+        </GCard>
+      )}
 
       {twoFrames && (
         <View style={{ flexDirection: 'row', gap: spacing.md }}>

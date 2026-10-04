@@ -121,6 +121,9 @@ const config: ExpoConfig = {
     // rules are replaced by ours (next plugin), which leave the key out too: a restored copy could not be
     // decrypted on another device.
     ['expo-secure-store', { faceIDPermission: false, configureAndroidBackup: false }],
+    // The exercise demonstrations (src/components/ExerciseDemo.tsx): local, muted clips that play only
+    // on screen, so no background playback and no Picture in Picture.
+    ['expo-video', { supportsBackgroundPlayback: false, supportsPictureInPicture: false }],
     // The phone's own backup on Android: only the diary, encrypted; photos only phone to phone.
     './plugins/withBackupRules',
     [
