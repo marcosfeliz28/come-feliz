@@ -26,6 +26,27 @@ export const EASIER_VIDEOS: Readonly<Record<string, ExerciseMediaKey>> = {
   pushup: 'flexiones-rodillas',
 };
 
+/**
+ * The twelve videos of the glute plan's proposed list (second package, 4 October 2026). They are in the
+ * app but no screen shows them yet: the glute plan has no routine of its own, and Marcos has not
+ * reviewed these clips. When the plan exists, each of its exercises is linked here one by one, only
+ * where the exercise and its version match; never all twelve at once, never by name.
+ */
+export const GLUTE_PLAN_VIDEOS: readonly ExerciseMediaKey[] = [
+  'hip-thrust',
+  'puente-una-pierna',
+  'patada-cuadrupedia',
+  'abduccion-cuadrupedia',
+  'almeja-banda',
+  'caminata-lateral-banda',
+  'sentadilla-sumo-mancuerna',
+  'sentadilla-bulgara',
+  'zancada-atras',
+  'peso-muerto-rumano',
+  'subida-banco',
+  'frog-pump',
+];
+
 export const CHARACTERS: readonly ExerciseCharacter[] = ['marcos', 'mujer'];
 
 /**

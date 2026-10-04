@@ -2805,3 +2805,74 @@ Marcos dijo que ya revisó los videos.
 y la reproducción sin conexión en el teléfono. Hace falta una compilación nueva, porque `expo-video` es
 código nativo: el perfil `preview` de `eas.json` ya activa Retos y planes. No se ha compilado ni
 publicado nada.
+
+## Segundo paquete de videos: 42 clips y componente de ChatGPT (4 de octubre de 2026)
+
+**Qué llegó:**
+- 42 videos (21 ejercicios × 2 personajes) y 42 imágenes fijas;
+- un registro nuevo;
+- un componente de reproducción escrito por ChatGPT (`ExerciseVideo.tsx`, `playback-policy.ts`,
+  `resolve-media.ts`);
+- notas: `docs/videos-ejercicios/*_42*`, `FUENTES_Y_CRITERIOS_GLUTEOS.txt`, `ESTADO_INTEGRACION.txt` e
+  `inventario-42.json`.
+
+ChatGPT no tuvo acceso a este repositorio: trabajó con una copia del 30 de septiembre.
+
+**Revisión (Claude):**
+- **Los 18 anteriores:** los 36 archivos (videos e imágenes fijas) son idénticos byte a byte a los que ya
+  tenía la app.
+- **Los 24 nuevos** (los 12 ejercicios de glúteos propuestos):
+  - las 42 huellas coinciden con el inventario;
+  - todos son H.264 Constrained Baseline de 1280 × 720, a 24 fps, de unos 6 s y sin audio;
+  - la unión del bucle está bien en todos (34 a 44 dB).
+- **Observaciones de las hojas de cuadros, para Marcos:**
+  - el hip thrust y el frog pump de Marcos suben poco la cadera;
+  - en la caminata lateral con banda de Marcos casi no se ve el desplazamiento;
+  - la sentadilla búlgara de la mujer apenas baja;
+  - la de Marcos cambia el tono del fondo;
+  - en el puente a una pierna se sujeta la pierna libre con las manos;
+  - el propio paquete señala cambios de escala del banco y de la esterilla y regresos montados al revés.
+  Nada de esto está aprobado: el inventario dice `coach_approved: false`.
+
+**Decisiones:**
+- **Recursos:** `assets/come-feliz/exercises/` se sustituyó por el registro y los archivos nuevos, sin
+  tocar nada. La compilación lleva los 42 videos y las 42 imágenes fijas, como pide el paquete: la
+  versión web exportada los incluye todos. Los videos pesan en total unos 30 MB.
+- **Los 12 de glúteos no se enlazan a ninguna pantalla.** El paquete lo pide: solo cuando coincidan con
+  el plan real de la persona, y el plan de glúteos todavía no tiene rutina. Además, Marcos no los ha
+  revisado. Quedan listados en `GLUTE_PLAN_VIDEOS` (`src/lib/exerciseVideos.ts`), y una prueba comprueba
+  que ninguna pantalla los usa.
+- **El componente de ChatGPT no se copió.** El de la app (`src/components/ExerciseDemo.tsx`) ya cumple
+  esa política, probada en la web:
+  - solo arranca con un toque, y uno a la vez;
+  - se para al perder el foco, al pasar a segundo plano, al salir de la vista o con «reducir
+    movimiento», y no se reanuda solo;
+  - si falla o no llega el primer cuadro, imagen fija y reintento.
+
+  Las diferencias son menores:
+  - su pausa libera el reproductor y vuelve a la imagen fija; la nuestra deja el video en pausa;
+  - su espera máxima es de 15 s; la nuestra, de 10 s;
+  - su arranque espera a conocer «reducir movimiento»; el nuestro siempre empieza con la imagen fija y
+    solo arranca con un toque, que se permite también con «reducir movimiento».
+
+  Dos componentes iguales serían código muerto.
+
+**Comprobado:**
+- `exerciseVideos.test.ts`:
+  - 84 rutas literales (42 MP4 y 42 JPG), todas presentes;
+  - huellas iguales a `inventario-42.json`;
+  - el reto usa solo los 9 revisados;
+  - los 12 de glúteos no están enlazados.
+- App: 49 archivos y 489 pruebas; `tsc` y `eslint` limpios.
+- Versión web: exporta los 42 MP4 y las 42 imágenes fijas. La prueba de comportamiento del reto se
+  repitió con el mismo resultado (sin errores):
+  - uno a la vez;
+  - pausa;
+  - se quita al hacer scroll;
+  - versión con rodillas;
+  - segundo plano sin reanudar;
+  - «reducir movimiento»;
+  - ficha.
+
+**Sin probar:** Android, iPhone, lectores de pantalla y rendimiento real. Hace falta la compilación
+nueva de la sección anterior.

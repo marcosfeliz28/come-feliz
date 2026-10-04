@@ -1,12 +1,12 @@
 /// <reference types="jest" />
 /*
- * The exercise videos (package of 4 October 2026): each exercise of the guide points to its own video,
- * written out (knee push-ups never stand in for push-ups), both characters exist, the 36 files are the
- * ones delivered (same checksums), every one is required with a literal path, and nothing is bundled
- * that no screen uses.
+ * The exercise videos (packages of 4 October 2026): each exercise of the guide points to its own video,
+ * written out (knee push-ups never stand in for push-ups), both characters exist, the 84 files are the
+ * ones delivered (same checksums), every one is required with a literal path, and the twelve videos of
+ * the glute plan wait for that plan: no screen links them yet.
  */
 import { exerciseMedia } from '../../../assets/come-feliz/exercises';
-import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GUIDE_VIDEOS, guideVideo, isCharacter, isOnScreen } from '../exerciseVideos';
+import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GLUTE_PLAN_VIDEOS, GUIDE_VIDEOS, guideVideo, isCharacter, isOnScreen } from '../exerciseVideos';
 import { libraryExercise } from '../exerciseLibrary';
 import { exercise, EXERCISES } from '../guideExample';
 
@@ -59,9 +59,13 @@ describe('exercise videos: which exercise shows which video', () => {
     expect(guideVideo('Flexiones', 'marcos')).toBeNull();
   });
 
-  it('every video of the package is used by a screen: nothing extra in the build', () => {
+  it('the guide uses the nine reviewed videos; the twelve of the glute plan are not linked anywhere yet', () => {
     const used = new Set([...Object.values(GUIDE_VIDEOS), ...Object.values(EASIER_VIDEOS)]);
-    expect([...used].sort()).toEqual(Object.keys(exerciseMedia).sort());
+    expect(used.size).toBe(9);
+    expect(GLUTE_PLAN_VIDEOS).toHaveLength(12);
+    for (const key of GLUTE_PLAN_VIDEOS) expect([key, used.has(key)]).toEqual([key, false]);
+    // Between them, every video of the package is accounted for.
+    expect([...used, ...GLUTE_PLAN_VIDEOS].sort()).toEqual(Object.keys(exerciseMedia).sort());
   });
 
   it('the character is a known one; the default is Marcos', () => {
@@ -77,20 +81,20 @@ describe('exercise videos: the files', () => {
   it('the registry requires each file with a literal path, and every file is there', () => {
     const source = fs.readFileSync(REGISTRY, 'utf8');
     const requires = [...source.matchAll(/require\(([^)]*)\)/g)].map((m) => m[1]);
-    expect(requires).toHaveLength(36);
+    expect(requires).toHaveLength(84);
     for (const arg of requires) {
       expect([arg, /^"\.\/(videos\/[a-z0-9-]+\.mp4|posters\/[a-z0-9-]+\.jpg)"$/.test(arg)]).toEqual([arg, true]);
       expect([arg, fs.existsSync(path.join(ROOT, 'assets/come-feliz/exercises', arg.slice(3, -1)))]).toEqual([arg, true]);
     }
-    expect(requires.filter((r) => r.endsWith('.mp4"'))).toHaveLength(18);
-    expect(requires.filter((r) => r.endsWith('.jpg"'))).toHaveLength(18);
+    expect(requires.filter((r) => r.endsWith('.mp4"'))).toHaveLength(42);
+    expect(requires.filter((r) => r.endsWith('.jpg"'))).toHaveLength(42);
   });
 
   it('the videos are the ones delivered and reviewed (same checksums as the inventory)', () => {
-    const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/videos-ejercicios/inventario-integracion.json'), 'utf8')) as {
+    const inventory = JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/videos-ejercicios/inventario-42.json'), 'utf8')) as {
       files: { exercise: string; character: string; video: string; sha256: string }[];
     };
-    expect(inventory.files).toHaveLength(18);
+    expect(inventory.files).toHaveLength(42);
     for (const f of inventory.files) {
       const sum = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, f.video))).digest('hex');
       expect([f.video, sum]).toEqual([f.video, f.sha256]);

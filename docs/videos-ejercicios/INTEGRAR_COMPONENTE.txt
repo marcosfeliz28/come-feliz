@@ -1,0 +1,62 @@
+COME FELIZ — COMPONENTE NATIVO Y 42 VIDEOS
+4 de octubre de 2026
+
+ESTADO REAL
+Este paquete contiene un componente escrito para la reproducción nativa y los 42 videos anteriores.
+No contiene la app completa ni una compilación instalada. No se ha modificado el repositorio remoto.
+Se intentó consultar marcosfeliz28/calorias-app, pero requirió autenticación no disponible en esta sesión.
+La copia de código recuperada corresponde al commit 32089ac del 30 de septiembre; no se puede confirmar
+que sea la versión actual. No se utilizó para sobrescribir pantallas actuales.
+
+ARCHIVOS NUEVOS
+src/come-feliz-video/ExerciseVideo.tsx: componente, controles ES/EN y coordinador de reproducción.
+src/come-feliz-video/playback-policy.ts: política de foco, ciclo de vida y movimiento reducido.
+src/come-feliz-video/resolve-media.ts: resolución explícita de IDs; sin búsquedas parciales por nombre.
+checks/: verificaciones independientes. No copiar esta carpeta a src ni al paquete de producción.
+assets/come-feliz/exercises/: 42 MP4, 42 posters y registro con rutas literales.
+
+CONEXIÓN A LA APP ACTUAL
+1. Leer AGENTS.md e inspeccionar SDK, dependencias bloqueadas y pantalla de rutina actual.
+2. Copiar assets/come-feliz/exercises y src/come-feliz-video a la raíz correspondiente de la app.
+   Las rutas relativas del componente suponen src/ y assets/ como carpetas hermanas.
+3. Si no está instalado expo-video, ejecutar npx expo install expo-video con el SDK real del proyecto.
+   No actualizar todo Expo ni añadir permisos de cámara, micrófono o fotos.
+4. Envolver la lista completa con UN ExercisePlaybackProvider. Pasar screenFocused desde el
+   estado real de navegación, por ejemplo useIsFocused() si la navegación instalada lo ofrece.
+   No crear un provider por tarjeta: eso permitiría varias reproducciones independientes.
+5. Crear una correspondencia explícita entre ID real del plan y ExerciseMediaKey. Distinguir
+   flexión completa/rodillas, zancada frontal/inversa y otras variantes. No inventar IDs del plan.
+   resolveExerciseMedia devuelve null cuando el ID no está mapeado: conservar entonces el recurso actual.
+6. Insertar ExerciseVideo en el espacio visual de la tarjeta, con instanceId único por instancia,
+   mediaKey, character, exerciseName y visible. character viene de una elección de personaje,
+   no se deduce del sexo del usuario. Las etiquetas pueden provenir de las traducciones existentes.
+7. visible debe provenir de viewability de FlatList u otra medición real del área visible.
+   No asignar visible=true a todas las tarjetas. Pasar false inmediatamente al salir del área visible.
+8. Conservar nombres, instrucciones, casillas, series, repeticiones y estado del día del plan.
+   Este componente no completa entrenamientos ni cuenta repeticiones. Los 12 ejercicios nuevos
+   son demostraciones individuales, no una rutina nueva prescrita automáticamente.
+
+COMPORTAMIENTO
+Inicio solo mediante toque. Un ejercicio activo dentro del provider. Sin audio, fondo opaco #090B18,
+encuadre contain en 16:9. Poster durante carga. Error o ausencia de primer cuadro tras 15 segundos:
+poster y reintento. Pausar libera el reproductor y vuelve a la imagen fija; al reproducir otra vez
+empieza desde el inicio. «Desde el inicio» reinicia mientras está activo.
+Pausa al cambiar de tarjeta/personaje, perder visibilidad/foco o pasar a inactive/background.
+No reanuda al volver. Reducir movimiento detiene la sesión; una acción manual permite verla.
+No hay consultas de red para reproducir los assets locales. El hook nativo libera su reproductor
+al desmontarse. La coordinación del ciclo nativo y su rendimiento se deben comprobar en teléfonos.
+
+ANTES DE PUBLICAR
+Revisión de Marcos de los 24 nuevos. Consultar REVISION_Y_USO_42.txt para amplitudes de movimiento,
+apoyo cervical, perspectiva de bancos/esterillas y regresos editados por inversión.
+Las fuentes enlazadas ofrecen criterios; no certifican los clips. No se realizaron correcciones
+nuevas en los videos de este paquete, ni una aprobación profesional en nombre de Marcos.
+Ejecutar typecheck, lint y verificaciones del proyecto actual, y una compilación de desarrollo.
+Probar sin conexión, cambios rápidos de tarjeta/personaje, scroll, navegación, segundo plano,
+movimiento reducido al inicio y durante reproducción, carga/error, texto ampliado y lectores de pantalla.
+Probar en Android sencillo e iPhone físico; registrar modelo, OS y versión. No sustituir por HTML.
+
+DOCUMENTACIÓN CONSULTADA
+https://docs.expo.dev/versions/latest/sdk/video/
+https://reactnative.dev/docs/accessibilityinfo
+Consultadas el 4 de octubre de 2026. Ajustar las APIs a la versión del SDK instalada.

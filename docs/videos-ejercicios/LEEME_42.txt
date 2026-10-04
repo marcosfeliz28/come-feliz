@@ -1,0 +1,7 @@
+COME FELIZ · 42 VIDEOS
+
+Descomprime el paquete completo. Abre index.html para revisar los 42 videos sin conexión. Si el móvil no permite abrir carpetas HTML, reproduce los MP4 de assets/come-feliz/exercises/videos/ directamente.
+
+Para Claude: entrega el ZIP y copia completo INSTRUCCIONES_CLAUDE_42_VIDEOS.txt. El registro index.ts y los MP4/posters están preparados para copiar dentro de assets/ de la app. Revisión del coach del lote nuevo y pruebas físicas pendientes.
+
+El paquete conserva los 18 clips anteriores y añade 24. Las fuentes y notas están en REVISION_Y_USO_42.txt. Los archivos maestros del lote nuevo se entregan aparte.

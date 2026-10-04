@@ -1,0 +1,92 @@
+COME FELIZ · INTEGRACIÓN DE 42 VIDEOS DE EJERCICIOS
+Marcos Feliz · 4 de octubre de 2026
+
+MENSAJE PARA CLAUDE
+
+Integra los videos adjuntos en la app existente Come Feliz, desarrollada con React Native y Expo para Android e iOS. Trabaja en una rama de desarrollo y entrega una versión de prueba con los cambios revisables. Marcos ha comunicado que ya revisó los 18 videos del primer lote. Los 24 nuevos se entregan para su revisión como coach. Este paquete prepara la integración; no contiene una integración realizada ni pruebas físicas de la app.
+
+1. REVISA EL PROYECTO
+Lee AGENTS.md y las instrucciones del repositorio. Identifica la versión actual de Expo, el gestor de paquetes, la navegación, el componente de ejercicio, las traducciones y la forma en que el plan identifica los ejercicios. Reutiliza los componentes y preferencias existentes. Conserva los datos, identificadores, sincronización, casillas de series y estado del día.
+
+No actualices todo el SDK para añadir estos videos. Si hace falta una dependencia de reproducción, instala una versión compatible con el SDK del proyecto mediante npx expo install expo-video y consulta la documentación de esa versión. Si el proyecto ya resuelve correctamente la reproducción nativa, evalúa su reutilización antes de cambiarlo.
+
+2. COPIA LOS ARCHIVOS
+El ZIP incluye assets/come-feliz/exercises/index.ts, videos/ y posters/. Copia esa carpeta assets dentro de la raíz de la app. Son 42 MP4 y 42 imágenes fijas: 21 ejercicios, con Marcos y con el personaje femenino. Se reúnen los 18 anteriores y 24 nuevos. index.html permite revisar todos localmente después de descomprimir el paquete. El registro TypeScript usa require con rutas literales para que Metro incluya los archivos locales. No lo sustituyas por require con una ruta construida dinámicamente.
+
+Los identificadores del registro son claves de medios, no identificadores del plan. Crea una correspondencia explícita con los ejercicios existentes del proyecto. Usa el nombre y la variante del ejercicio para comprobarla: flexiones completas y flexiones con rodillas son ejercicios diferentes. No vincules automáticamente un ejercicio desconocido por coincidencia parcial del nombre.
+
+Ejercicios incluidos:
+sentadilla · Sentadilla
+puente-gluteos · Puente de glúteos
+zancada · Zancada al frente
+flexiones · Flexiones
+flexiones-rodillas · Flexiones con rodillas apoyadas
+superman · Superman
+plancha · Plancha
+saltos-tijera · Saltos de tijera
+caminata · Ciclo de caminata
+hip-thrust · Hip thrust en banco con mancuerna
+puente-una-pierna · Puente de glúteos a una pierna
+patada-cuadrupedia · Patada de glúteo en cuadrupedia
+abduccion-cuadrupedia · Abducción de cadera en cuadrupedia
+almeja-banda · Almeja con mini banda
+caminata-lateral-banda · Caminata lateral con mini banda
+sentadilla-sumo-mancuerna · Sentadilla sumo con mancuerna
+sentadilla-bulgara · Sentadilla búlgara
+zancada-atras · Zancada hacia atrás
+peso-muerto-rumano · Peso muerto rumano con mancuernas
+subida-banco · Subida al banco
+frog-pump · Frog pump
+
+Usa el personaje seleccionado por la app si ya existe esa preferencia. Si no existe, deja la elección de personaje preparada como una propiedad del componente y documenta dónde conectarla, sin deducirla del sexo de la persona ni cambiar su perfil. Mantén disponibles las dos variantes.
+
+El paquete cubre esos 21 ejercicios. Los 12 nuevos corresponden a la lista propuesta del plan de glúteos; son demostraciones independientes y NO una prescripción de hacer los 12 juntos ni de añadirlos a cada día. Solo vincúlalos cuando el ejercicio y su variante coincidan con el plan real de la persona. Mantén el recurso actual para los demás ejercicios. No reemplaces todo el catálogo de RepDB ni añadas planes nuevos. No incluyas en la compilación los maestros, imágenes de revisión ni fases originales del paquete completo.
+
+3. UBICACIÓN Y ENCUADRE
+Coloca cada video en el espacio de demostración de su tarjeta dentro de «Rutina del día». Conserva los nombres, instrucciones, series y repeticiones que vienen del plan. Mantén «Si sientes dolor, para.», «Serie 1», «Serie 2», «Serie 3», «Marcar el día como cumplido» y «Día cumplido · Desmarcar» según el estado actual. Conserva los días de «Descanso activo» y la barra Hoy, Progreso, Registrar, Coach y Ajustes.
+
+El área de demostración tendrá proporción 16:9 y fondo #090B18. Ajusta el video con contain para mostrar manos, pies y cuerpo completo, sin recortar ni ampliar artificialmente. Los archivos son MP4 opacos: no tienen transparencia. Los posters tienen el mismo encuadre y sirven como vista previa y estado quieto. Respeta áreas seguras y tamaños pequeños de pantalla.
+
+4. REPRODUCCIÓN Y RENDIMIENTO
+Muestra primero el poster y permite iniciar la demostración con un control claro. Usa reproducción manual por defecto, sin audio y en bucle después de iniciarla. Un solo ejercicio puede reproducirse a la vez. Al iniciar otro, pausa y libera el anterior. Las demás tarjetas muestran sus posters y no mantienen reproductores precargados.
+
+Si usas expo-video, useVideoPlayer gestiona la liberación del reproductor al desmontar el componente; VideoView presenta el video. Mantén el reproductor en un componente que solo se monte para el ejercicio activo. Refleja los eventos de reproducción y error en el estado de los controles. Adapta las propiedades a la versión instalada.
+
+Pausa al perder el foco de navegación, salir la tarjeta del área visible o pasar AppState a inactive/background. Al volver, espera otra acción de la persona; no reanudes automáticamente. Retira escuchas al desmontar. No habilites reproducción en segundo plano ni Picture in Picture para estas demostraciones. Usa una lista virtualizada si corresponde a la pantalla existente.
+
+Ofrece Reproducir/Pausar y una forma de volver al inicio. Conserva el poster mientras carga el primer cuadro. Ante un fallo, muestra la imagen fija y una opción accesible de reintento; evita un indicador de carga permanente. Los archivos locales deben poder reproducirse sin conexión. No añadas permisos de cámara, micrófono o biblioteca de fotos para verlos.
+
+Cada bucle es una demostración visual, no un contador de repeticiones realizadas por la persona. No marques series ni el día como cumplidos por reproducirlo. En plancha, el tiempo del ejercicio procede del plan, no de la duración del clip. La caminata representa un ciclo de marcha y no permite medir la velocidad real ni la intensidad.
+
+5. REDUCIR MOVIMIENTO Y ACCESIBILIDAD
+Consulta AccessibilityInfo.isReduceMotionEnabled() al iniciar y escucha reduceMotionChanged. Combina ese valor con la preferencia de la app, si existe. Mientras consultas el sistema, muestra el poster. Si se activa reducir movimiento, pausa de inmediato y muestra la imagen fija. Permite reproducir el video solo tras una acción expresa; desactivar esta preferencia no debe iniciar un video por sí solo.
+
+Los controles tendrán un área táctil de al menos 48 × 48 unidades lógicas. Usa texto legible, preferiblemente 14–16 puntos o mayor y nunca inferior a 12; comprueba contraste de texto de al menos 4,5:1. Los estados tendrán texto o forma además de color. Añade nombres accesibles y estado de reproducción para VoiceOver y TalkBack. Conserva las traducciones en español e inglés y permite ajuste del tamaño de texto sin cortar botones.
+
+6. REGLAS DE MARCA Y CONTENIDO
+La marca y el coach se escriben «Come Feliz» y «Marcos Feliz». Conserva los textos y las funciones existentes de comida, diario, calorías, macros, selección de días y progreso. No añadas precios, testimonios, cifras de resultados, títulos médicos ni promesas. No introduzcas logos ajenos ni mensajes sobre medicamentos o suplementos. Los controles de reproducción deben incorporarse a las traducciones existentes.
+
+7. DETALLES DE LOS RECURSOS Y PRÓXIMOS VIDEOS
+Los videos de uso en la app son 1280 × 720, H.264 Constrained Baseline, 24 fps, aproximadamente seis segundos y sin audio. Esto es una preparación técnica; el rendimiento real debe medirse en dispositivos.
+
+Las dos zancadas al frente del primer lote conservan una variación de perspectiva de la esterilla y del personaje. Déjalas identificadas en la revisión del desarrollo para poder reemplazarlas; no afirmes que se corrigió la cámara en este lote. Puentes, zancadas y Superman tienen un regreso editado invirtiendo la fase inicial. La iluminación coral de músculos es decorativa, no un mapa anatómico validado. REVISION_Y_USO_42.txt contiene las observaciones por clip y FUENTES_Y_CRITERIOS_GLUTEOS.txt recoge las fuentes del nuevo lote; esas fuentes no han certificado los clips. Los nuevos clips tienen distintas amplitudes de movimiento y algunos regresos se montaron invirtiendo la fase generada: revisar las notas de cada archivo antes de incorporarlo al producto.
+
+La corrección sutil del perfil lateral de la nariz se aplicó al personaje maestro de Marcos usado en los 12 ejercicios nuevos. Se mantuvo esa referencia entre generaciones. Los videos generados pueden variar ligeramente entre cuadros; no se afirma identidad geométrica exacta. No se modificaron los 18 videos anteriores. Conserva el maestro corregido para futuras producciones y revisa perfil y tres cuartos antes de otra tanda.
+
+Mantener el rostro de la mujer basado en las referencias proporcionadas, ropa y proporciones consistentes, anatomía posible y encuadre estable. Mantener violetas #9B6BFF, coral #FF8A63, fondo #090B18 y esterilla #242B3B como colores objetivo. No añadir texto, logos ni marcas de agua dentro del video.
+
+8. VALIDACIÓN Y ENTREGA
+Ejecuta los controles de tipos y las verificaciones pertinentes del proyecto. El paquete contiene recursos y un registro de medios, no una integración realizada: no hay acceso al repositorio de la app en esta entrega. Comprueba que las 42 rutas de video y 42 rutas de poster se incluyen en la compilación, que cada ejercicio usa la variante correcta y que los recursos desconocidos mantienen su alternativa existente.
+
+Prueba en un Android sencillo y un iPhone físico compatibles con la app. Registra modelo, sistema operativo y versión de la compilación. Si no tienes acceso a un dispositivo, indícalo y deja la prueba pendiente; una comprobación en navegador no sustituye a la nativa.
+
+Casos: modo sin conexión; reproducción y pausa; alternar personaje y ejercicio; navegación y scroll; enviar la app a segundo plano; reducir movimiento activo desde el inicio y al cambiarlo; texto ampliado; TalkBack/VoiceOver; error de carga con poster; cambio repetido de ejercicios sin acumular reproductores; casillas de series y estado del día sin alteraciones.
+
+Entrega el cambio en código, una versión de prueba o instrucciones para abrirla, capturas de Android/iOS y un resumen con lo implementado, lo verificado y lo pendiente. Mantén los recursos reemplazables sin cambiar los datos del plan. No declares integración, publicación o pruebas realizadas que no hayas ejecutado.
+
+DOCUMENTACIÓN OFICIAL CONSULTADA
+Expo Video: https://docs.expo.dev/versions/latest/sdk/video/
+React Native AccessibilityInfo: https://reactnative.dev/docs/accessibilityinfo
+Fecha de consulta: 4 de octubre de 2026. Usa la documentación correspondiente al SDK real del proyecto.
+
+FIN DEL MENSAJE PARA CLAUDE

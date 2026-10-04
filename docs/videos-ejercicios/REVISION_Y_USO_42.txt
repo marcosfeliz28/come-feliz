@@ -1,0 +1,276 @@
+COME FELIZ · REVISIÓN DE 42 VIDEOS
+Marcos Feliz · 4 de octubre de 2026
+
+CONTENIDO
+18 videos anteriores revisados por Marcos + 24 nuevos = 42 videos de 21 ejercicios, con ambos personajes. Los 12 nuevos son recursos de demostración independientes, no una sesión prescrita de 12 ejercicios.
+
+COMPROBACIONES
+Todos los MP4 del nuevo lote se decodificaron completos. Se comprobó formato H.264 Constrained Baseline, 1280 × 720, 24 fps, yuv420p, sin audio. Los 18 anteriores conservan los archivos y hashes de su revisión previa. Se verificaron rutas, conteos y hashes del paquete combinado. La galería HTML no se pudo probar en el navegador de esta sesión; su comprobación interactiva queda pendiente.
+
+Los clips se examinaron en secuencias de cuadros; las tomas casi inmóviles, los recortes de cabeza y los movimientos que no correspondían al ejercicio se reemplazaron. Las fuentes primarias enlazadas sirvieron para contrastar criterios. Esto NO es una certificación de técnica ni una revisión médica; requiere revisión de Marcos como coach antes de publicar el lote nuevo.
+
+PERSONAJES
+La referencia masculina del nuevo lote incorpora el ajuste sutil del perfil lateral de la nariz. Se conservó el personaje femenino. Las generaciones 3D pueden variar ligeramente en rostro, dedos, ropa, cámara o apoyo entre cuadros; revisar las notas concretas de cada clip. Los 18 anteriores no se retocaron.
+
+EDICIÓN
+Los archivos que indican regreso por inversión se montaron con una fase generada y su reverso, normalizadas a aproximadamente seis segundos. Ese regreso no fue una segunda toma independiente. El paquete completo guarda las fases originales. Un bucle no mide las repeticiones realizadas por la persona.
+
+USO EN LA APP
+React Native/Expo para Android e iOS. Registro TypeScript con 42 rutas literales de video y 42 de poster. Un reproductor activo a la vez, inicio manual, pausa al salir de pantalla y al enviar la app a segundo plano. Reducir movimiento muestra una imagen fija. No se realizó integración en el repositorio ni prueba en teléfonos físicos.
+
+DETALLES POR VIDEO
+
+01-sentadilla-mujer.mp4 · Sentadilla · mujer
+Una sentadilla completa; talones apoyados y descenso controlado. Revisar la profundidad elegida y el reflejo coral de muslos en la aprobación del coach.
+Criterios: Talones apoyados; rodillas siguen los pies; descenso y subida controlados; columna sin arqueo exagerado.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/
+Edición: generated_full_clip
+
+01-sentadilla-marcos.mp4 · Sentadilla · marcos
+Una sentadilla completa con talones apoyados y brazos al frente. Confirmar profundidad y alineación de rodillas en la vista de tres cuartos.
+Criterios: Talones apoyados; rodillas siguen los pies; descenso y subida controlados; columna sin arqueo exagerado.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/135/bodyweight-squat/
+Edición: generated_full_clip
+
+02-puente-gluteos-mujer.mp4 · Puente de glúteos · mujer
+Elevación clara hasta una línea aproximada hombros-cadera-rodillas; pies, cabeza y hombros conservan el apoyo. Regreso editado mediante inversión de la fase de elevación.
+Criterios: Cabeza y hombros apoyados; pies fijos; extensión de cadera sin hiperextensión lumbar.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/
+Edición: generated_outward_phase_plus_reversed_return
+
+02-puente-gluteos-marcos.mp4 · Puente de glúteos · marcos
+Puente con extensión de cadera visible y hombros apoyados, sin levantar la cabeza. Regreso editado mediante inversión de la elevación; confirmar neutralidad lumbar.
+Criterios: Cabeza y hombros apoyados; pies fijos; extensión de cadera sin hiperextensión lumbar.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/49/glute-bridge/
+Edición: generated_outward_phase_plus_reversed_return
+
+03-zancada-mujer.mp4 · Zancada al frente · mujer
+Paso al frente seguido de descenso con rodilla trasera cerca del suelo y manos en cintura. Regreso editado por inversión. Hay una variación visible de la perspectiva de la esterilla; debe afinarse antes de integrar si se exige cámara totalmente inmóvil.
+Criterios: Paso estable; rodilla delantera alineada; rodilla trasera cerca del suelo; regreso controlado.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/
+Edición: generated_outward_phase_plus_reversed_return
+
+03-zancada-marcos.mp4 · Zancada al frente · marcos
+Paso al frente y descenso hacia la zancada, con talón delantero apoyado. Regreso editado por inversión. Revisar la estabilidad del encuadre y de la esterilla, además de la trayectoria de la rodilla delantera.
+Criterios: Paso estable; rodilla delantera alineada; rodilla trasera cerca del suelo; regreso controlado.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/94/forward-lunge/
+Edición: generated_outward_phase_plus_reversed_return
+
+04-flexiones-mujer.mp4 · Flexiones · mujer
+Descenso y ascenso del cuerpo con manos y puntas de los pies apoyadas. Algunas partes de las manos quedan superpuestas en esta vista lateral.
+Criterios: Cuerpo alineado; manos y pies fijos; pecho baja; codos sin apertura excesiva.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/
+Edición: generated_full_clip
+
+04-flexiones-marcos.mp4 · Flexiones · marcos
+Flexión con cuerpo aproximadamente alineado y apoyos estables. El reflejo coral es más saturado en el pecho; es decorativo y no un mapa anatómico.
+Criterios: Cuerpo alineado; manos y pies fijos; pecho baja; codos sin apertura excesiva.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/41/push-up/
+Edición: generated_full_clip
+
+05-flexiones-rodillas-mujer.mp4 · Flexiones con rodillas apoyadas · mujer
+La flexión mantiene el apoyo de las rodillas durante el movimiento. Los pies se superponen parcialmente; confirmar alineación del tronco y rodillas como coach.
+Criterios: Ambas rodillas apoyadas; línea cabeza-cadera-rodillas; movimiento desde los brazos.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/13/bent-knee-push-up/
+Edición: generated_full_clip
+
+05-flexiones-rodillas-marcos.mp4 · Flexiones con rodillas apoyadas · marcos
+Flexión con ambas rodillas apoyadas y descenso del pecho. Revisar la línea cabeza-cadera-rodillas; las manos y los pies lejanos quedan parcialmente ocultos.
+Criterios: Ambas rodillas apoyadas; línea cabeza-cadera-rodillas; movimiento desde los brazos.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/13/bent-knee-push-up/
+Edición: generated_full_clip
+
+06-superman-mujer.mp4 · Superman · mujer
+Elevación moderada de brazos y piernas con pelvis apoyada y mirada hacia el suelo. Regreso editado mediante inversión; el rango requiere aprobación del coach.
+Criterios: Elevación pequeña; pelvis apoyada; cuello alineado y mirada al suelo; sin arco lumbar exagerado.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/9/supermans/
+Edición: generated_outward_phase_plus_reversed_return
+
+06-superman-marcos.mp4 · Superman · marcos
+Brazos y piernas se elevan con amplitud pequeña y pelvis apoyada; mirada hacia la esterilla. Regreso editado por inversión de la fase de elevación.
+Criterios: Elevación pequeña; pelvis apoyada; cuello alineado y mirada al suelo; sin arco lumbar exagerado.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/9/supermans/
+Edición: generated_outward_phase_plus_reversed_return
+
+07-plancha-mujer.mp4 · Plancha · mujer
+Postura de plancha sobre antebrazos sostenida, sin una repetición inventada; movimiento respiratorio sutil. Confirmar altura de cadera y cuello.
+Criterios: Antebrazos apoyados; codos bajo hombros; cuerpo alineado; respiración sutil, sin repeticiones.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/
+Edición: generated_full_clip
+
+07-plancha-marcos.mp4 · Plancha · marcos
+Plancha sobre antebrazos mantenida; codos cerca de la vertical de hombros y piernas extendidas. Revisar la altura de cadera como coach.
+Criterios: Antebrazos apoyados; codos bajo hombros; cuerpo alineado; respiración sutil, sin repeticiones.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/
+Edición: generated_full_clip
+
+08-saltos-tijera-mujer.mp4 · Saltos de tijera · mujer
+Dos ciclos completos con apertura amplia de piernas y brazos sobre la cabeza, sin cortar las manos. Se reordenó el clip para empezar con pies juntos; confirmar coordinación y aterrizaje a velocidad lenta.
+Criterios: Brazos y piernas coordinados; aterrizaje suave con rodillas flexibles; manos dentro del cuadro.
+Referencia: https://www.nasm.org/resource-center/exercise-library/jumping-jacks
+Edición: generated_full_clip_temporally_reordered
+
+08-saltos-tijera-marcos.mp4 · Saltos de tijera · marcos
+Saltos con manos enteras dentro del encuadre y apertura visible de piernas. La cámara se mantuvo estable en los cuadros revisados; confirmar aterrizaje y coordinación a velocidad lenta.
+Criterios: Brazos y piernas coordinados; aterrizaje suave con rodillas flexibles; manos dentro del cuadro.
+Referencia: https://www.nasm.org/resource-center/exercise-library/jumping-jacks
+Edición: generated_full_clip
+
+09-caminata-mujer.mp4 · Caminata rápida · mujer
+Ciclo de marcha con balanceo de brazos y piernas; el personaje permanece centrado y el apoyo se desplaza hacia atrás para representar avance. No permite certificar una velocidad real.
+Criterios: Marcha, no carrera; brazos opuestos a las piernas; apoyo talón-punta; cuello y hombros relajados.
+Referencia: https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/walking/art-20046261?p=1
+Edición: generated_full_clip
+
+09-caminata-marcos.mp4 · Caminata rápida · marcos
+Ciclo de marcha, sin fase evidente de carrera en los cuadros revisados, con brazos alternos. Representación en un punto fijo; no equivale a una medición de intensidad o velocidad.
+Criterios: Marcha, no carrera; brazos opuestos a las piernas; apoyo talón-punta; cuello y hombros relajados.
+Referencia: https://www.mayoclinic.org/healthy-lifestyle/fitness/in-depth/walking/art-20046261?p=1
+Edición: generated_full_clip
+
+10-hip-thrust-mujer.mp4 · Hip thrust en banco con mancuerna · mujer
+Elevación de cadera visible hasta posición aproximadamente horizontal; pies y banco conservan el apoyo. Regreso editado por inversión.
+Criterios: Apoyo escapular estable; pies fijos; mancuerna sujeta; extensión de cadera sin hiperextensión lumbar.
+Referencia: https://www.acefitness.org/continuing-education/certified/november-2019/7403/understanding-the-barbell-hip-thrust/
+Edición: generated_phase_plus_reversed_return
+
+10-hip-thrust-marcos.mp4 · Hip thrust en banco con mancuerna · marcos
+Elevación clara de cadera con apoyo escapular y pies fijos. Confirmar cuello y costillas en posición superior. Regreso por inversión.
+Criterios: Apoyo escapular estable; pies fijos; mancuerna sujeta; extensión de cadera sin hiperextensión lumbar.
+Referencia: https://www.acefitness.org/continuing-education/certified/november-2019/7403/understanding-the-barbell-hip-thrust/
+Edición: generated_phase_plus_reversed_return
+
+11-puente-una-pierna-mujer.mp4 · Puente de glúteos a una pierna · mujer
+Elevación con un pie de apoyo y pierna libre recogida. Cabeza termina apoyada; revisar apoyo cervical desde el primer cuadro. Regreso por inversión.
+Criterios: Un solo pie de apoyo; pelvis nivelada; cabeza y hombros apoyados; pierna libre sin bajar al suelo.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/145/glute-bridge-single-leg-progression/
+Edición: generated_phase_plus_reversed_return
+
+11-puente-una-pierna-marcos.mp4 · Puente de glúteos a una pierna · marcos
+Puente a una pierna con cabeza apoyada y pelvis elevada. Las manos dejan de sujetar la pierna libre durante la subida; la pierna se mantiene recogida. Regreso por inversión.
+Criterios: Un solo pie de apoyo; pelvis nivelada; cabeza y hombros apoyados; pierna libre sin bajar al suelo.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/145/glute-bridge-single-leg-progression/
+Edición: generated_phase_plus_reversed_return
+
+12-patada-cuadrupedia-mujer.mp4 · Patada de glúteo en cuadrupedia · mujer
+Patada con rodilla flexionada y apoyos estables. Recorrido moderado, por debajo de la horizontal; confirmar rango como coach.
+Criterios: Manos y rodilla contraria fijas; rodilla de trabajo doblada; elevación desde cadera; espalda estable.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/270/quadruped-bent-knee-hip-extensions/
+Edición: generated_full_clip
+
+12-patada-cuadrupedia-marcos.mp4 · Patada de glúteo en cuadrupedia · marcos
+Patada con rodilla flexionada y manos apoyadas; recorrido moderado, no llega al muslo horizontal. Revisar estabilidad lumbar.
+Criterios: Manos y rodilla contraria fijas; rodilla de trabajo doblada; elevación desde cadera; espalda estable.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/270/quadruped-bent-knee-hip-extensions/
+Edición: generated_full_clip
+
+13-abduccion-cuadrupedia-mujer.mp4 · Abducción de cadera en cuadrupedia · mujer
+Abducción lateral visible con rodilla flexionada, manos y rodilla contraria apoyadas. Leve cambio de perspectiva de la esterilla al inicio; confirmar pelvis nivelada. Regreso por inversión.
+Criterios: Abducción lateral real; rodilla flexionada; sin rotar pelvis; apoyos estables.
+Referencia: https://www.acefitness.org/resources/pros/expert-articles/6402/5-ab-exercises-no-crunches-no-equipment/
+Edición: generated_phase_plus_reversed_return
+
+13-abduccion-cuadrupedia-marcos.mp4 · Abducción de cadera en cuadrupedia · marcos
+Apertura lateral visible de la rodilla cercana manteniéndola flexionada. Se recortó una acción inicial distinta; confirmar estabilidad de pelvis y los tres apoyos. Regreso por inversión.
+Criterios: Abducción lateral real; rodilla flexionada; sin rotar pelvis; apoyos estables.
+Referencia: https://www.acefitness.org/resources/pros/expert-articles/6402/5-ab-exercises-no-crunches-no-equipment/
+Edición: generated_phase_plus_reversed_return
+
+14-almeja-banda-mujer.mp4 · Almeja con mini banda · mujer
+Apertura clara de la rodilla superior con ambos talones juntos, cabeza apoyada y caderas apiladas. Regreso por inversión.
+Criterios: Pies juntos; caderas apiladas; apertura de rodilla superior; banda sobre ambas rodillas.
+Referencia: https://www.nasm.org/resource-center/blog/training/the-banded-clamshell-a-simple-move-for-stronger-glutes
+Edición: generated_phase_plus_reversed_return
+
+14-almeja-banda-marcos.mp4 · Almeja con mini banda · marcos
+Aperturas y cierres de la rodilla superior conservando contacto entre talones. La fase contiene más de una apertura y luego se invierte para el bucle; no usar el clip para contar repeticiones.
+Criterios: Pies juntos; caderas apiladas; apertura de rodilla superior; banda sobre ambas rodillas.
+Referencia: https://www.nasm.org/resource-center/blog/training/the-banded-clamshell-a-simple-move-for-stronger-glutes
+Edición: generated_phase_plus_reversed_return
+
+15-caminata-lateral-banda-mujer.mp4 · Caminata lateral con mini banda · mujer
+Pasos laterales visibles con banda sobre rodillas y sin cruzar los pies. La fase contiene más de un paso; regreso editado por inversión.
+Criterios: Pasos laterales sin cruzar; pies al menos a ancho de cadera; banda en tensión; tronco sin balanceo.
+Referencia: https://www.nasm.org/resource-center/blog/active-recovery
+Edición: generated_phase_plus_reversed_return
+
+15-caminata-lateral-banda-marcos.mp4 · Caminata lateral con mini banda · marcos
+Pasos laterales cortos en ambos sentidos con banda en tensión y sin cruzar pies.
+Criterios: Pasos laterales sin cruzar; pies al menos a ancho de cadera; banda en tensión; tronco sin balanceo.
+Referencia: https://www.nasm.org/resource-center/blog/active-recovery
+Edición: generated_full_clip
+
+16-sentadilla-sumo-mancuerna-mujer.mp4 · Sentadilla sumo con mancuerna · mujer
+Sentadilla con base amplia, peso sujeto y talones apoyados. Profundidad moderada; confirmar alineación de rodillas a velocidad lenta.
+Criterios: Base amplia; rodillas siguen pies; talones apoyados; misma mancuerna y agarre durante recorrido.
+Referencia: https://www.acefitness.org/resources/pros/expert-articles/5875/5-variations-of-the-body-weight-squat/
+Edición: generated_full_clip
+
+16-sentadilla-sumo-mancuerna-marcos.mp4 · Sentadilla sumo con mancuerna · marcos
+Descenso y subida claros de sentadilla con mancuerna y base amplia; pies conservan apoyo.
+Criterios: Base amplia; rodillas siguen pies; talones apoyados; misma mancuerna y agarre durante recorrido.
+Referencia: https://www.acefitness.org/resources/pros/expert-articles/5875/5-variations-of-the-body-weight-squat/
+Edición: generated_full_clip
+
+17-sentadilla-bulgara-mujer.mp4 · Sentadilla búlgara · mujer
+Movimiento de sentadilla con pie trasero en banco y talón delantero apoyado. Dos recorridos parciales; revisar profundidad elegida.
+Criterios: Pie trasero fijo en banco; talón delantero apoyado; descenso controlado; banco inmóvil.
+Referencia: https://www.nasm.org/resource-center/exercise-library/bulgarian-split-squat
+Edición: generated_full_clip
+
+17-sentadilla-bulgara-marcos.mp4 · Sentadilla búlgara · marcos
+Subida de sentadilla con pie trasero elevado y talón delantero apoyado; encuadre ampliado evita recortar la cabeza. Regreso por inversión.
+Criterios: Pie trasero fijo en banco; talón delantero apoyado; descenso controlado; banco inmóvil.
+Referencia: https://www.nasm.org/resource-center/exercise-library/bulgarian-split-squat
+Edición: generated_phase_plus_reversed_return
+
+18-zancada-atras-mujer.mp4 · Zancada hacia atrás · mujer
+Paso hacia atrás, descenso y regreso visibles; rodilla trasera no golpea el suelo.
+Criterios: Paso realmente hacia atrás; talón delantero fijo; rodilla trasera sin golpear; regreso controlado.
+Referencia: https://www.acefitness.org/resources/everyone/blog/5171/try-this-total-body-workout-on-workout-wednesday/
+Edición: generated_full_clip
+
+18-zancada-atras-marcos.mp4 · Zancada hacia atrás · marcos
+Paso hacia atrás con descenso controlado y regreso al inicio; confirmar equilibrio y alineación de la rodilla delantera.
+Criterios: Paso realmente hacia atrás; talón delantero fijo; rodilla trasera sin golpear; regreso controlado.
+Referencia: https://www.acefitness.org/resources/everyone/blog/5171/try-this-total-body-workout-on-workout-wednesday/
+Edición: generated_full_clip
+
+19-peso-muerto-rumano-mujer.mp4 · Peso muerto rumano con mancuernas · mujer
+Bisagra de cadera visible con rodillas ligeramente dobladas y pesas cerca de piernas. Recorrido hasta zona de rodillas; no se representa descenso hasta media espinilla. Regreso por inversión.
+Criterios: Bisagra de cadera; rodillas ligeramente dobladas; espalda y cuello neutrales; pesas cerca de piernas.
+Referencia: https://www.nasm.org/resource-center/exercise-library/dumbbell-romanian-deadlift
+Edición: generated_phase_plus_reversed_return
+
+19-peso-muerto-rumano-marcos.mp4 · Peso muerto rumano con mancuernas · marcos
+Bisagra de cadera con desplazamiento hacia atrás, torso inclinado y rodillas ligeramente dobladas. Recorrido moderado hasta las rodillas; confirmar neutralidad del cuello y espalda. Regreso por inversión.
+Criterios: Bisagra de cadera; rodillas ligeramente dobladas; espalda y cuello neutrales; pesas cerca de piernas.
+Referencia: https://www.nasm.org/resource-center/exercise-library/dumbbell-romanian-deadlift
+Edición: generated_phase_plus_reversed_return
+
+20-subida-banco-mujer.mp4 · Subida al banco · mujer
+Subida visible hasta quedar de pie con ambos pies sobre la plataforma; cuerpo entero dentro del encuadre. La plataforma cambia ligeramente de escala durante la transición; revisar antes de integrar. Regreso por inversión.
+Criterios: Plataforma estable; pie completo arriba; subida sin salto; descenso controlado y sin atravesar banco.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/
+Edición: generated_phase_plus_reversed_return
+
+20-subida-banco-marcos.mp4 · Subida al banco · marcos
+Subida al banco con ambos pies arriba al final y cabeza dentro del encuadre. Hay ligera variación de perspectiva/escala de la plataforma; revisar antes de integrar. Regreso por inversión.
+Criterios: Plataforma estable; pie completo arriba; subida sin salto; descenso controlado y sin atravesar banco.
+Referencia: https://www.acefitness.org/resources/everyone/exercise-library/28/step-up/
+Edición: generated_phase_plus_reversed_return
+
+21-frog-pump-mujer.mp4 · Frog pump · mujer
+Elevación de cadera con plantas juntas y rodillas abiertas. Se recortó el ajuste inicial de piernas; confirmar apoyo de cabeza y apertura de ambas rodillas en la vista de tres cuartos. Regreso por inversión.
+Criterios: Plantas juntas; rodillas abiertas; apoyo superior estable; elevación sin hiperextensión lumbar.
+Referencia: https://bretcontreras.com/frog-pumps-a-highly-effective-bodyweight-glute-activation-drill/
+Edición: generated_phase_plus_reversed_return
+
+21-frog-pump-marcos.mp4 · Frog pump · marcos
+Elevación de cadera con rodillas abiertas y pies juntos; cabeza y hombros mantienen apoyo. Confirmar extensión lumbar en posición superior. Regreso por inversión.
+Criterios: Plantas juntas; rodillas abiertas; apoyo superior estable; elevación sin hiperextensión lumbar.
+Referencia: https://bretcontreras.com/frog-pumps-a-highly-effective-bodyweight-glute-activation-drill/
+Edición: generated_phase_plus_reversed_return
+
+PENDIENTE EN EL PRODUCTO
+Revisión del lote nuevo por Marcos; integración en el código existente; prueba física Android/iOS, accesibilidad y rendimiento. Los ejercicios unilaterales muestran un lado; las indicaciones para cambiar de lado deben venir del plan real. No introducir automáticamente series, repeticiones, pesos, rutinas ni promesas nuevas.
