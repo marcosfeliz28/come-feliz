@@ -2465,3 +2465,10 @@ Marcos la apruebe.
    momentos, como «asignado», «entregado» o «pausado». Falta decidirlo antes de la fase B.
 3. Con la regla nueva del dueño, hay que revisar las condiciones de la fase C y la lista de revisores
    (nutricionista, profesional del ejercicio, abogado y auditor). Decide Marcos.
+
+**Pedido completo a ChatGPT (4 de octubre).** A petición de Marcos, un solo mensaje con todo junto:
+- el pedido: `docs/PEDIDO_COMPLETO_CHATGPT.md`, con 7 pantallas, la guía de estilo primero y los 12
+  íconos 3D;
+- 9 imágenes en `docs/diseno-futurista/`: las 4 de la muestra y 5 capturas de la fase A2 en la versión web.
+
+Reúne los dos pedidos anteriores (que se quedan como estaban) y añade la parte de adentro del reto.
