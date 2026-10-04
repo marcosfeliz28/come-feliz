@@ -90,7 +90,8 @@ const toEntry = (r: EntryRow): LogEntry => ({
 
 export type NewEntry = Omit<LogEntry, 'id' | 'createdAt'>;
 
-async function insertEntry(db: SQLiteDatabase, entry: NewEntry): Promise<number> {
+/** Inserts one entry with the given connection (inside a caller's transaction). Returns its id. */
+export async function insertEntry(db: SQLiteDatabase, entry: NewEntry): Promise<number> {
   const res = await db.runAsync(
     `INSERT INTO entries (date, meal, food_key, name, brand, grams, serving_label, quantity, kcal, protein, carbs, fat, fiber, sugar, sodium, created_at)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,

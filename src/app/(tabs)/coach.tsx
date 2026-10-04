@@ -1,6 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, type Href } from 'expo-router';
-import { useState } from 'react';
+import type { TFunction } from 'i18next';
+import { router, useFocusEffect, type Href } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Text } from '../../components/typography';
@@ -9,8 +10,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandBar } from '../../components/AppHeader';
 import { Avatar, Button, PageHeader, Screen, SectionTitle, StatusPill, type IconName } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
+import { getExampleService, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
-import { toDateKey } from '../../lib/dates';
+import { todayKey, toDateKey } from '../../lib/dates';
+import { dayForDate, GUIDE_DAYS } from '../../lib/guideExample';
 import { formatDateLong } from '../../lib/format';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
@@ -32,6 +35,16 @@ export default function CoachScreen() {
   const unlocked = hasFeature(tier, 'coachAccess');
   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
   const coachFirst = BRAND.coachName.split(' ')[0];
+  const [example, setExample] = useState<PlanService | null>(null);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (!FEATURES.plansPreview) return;
+      getExampleService()
+        .then(setExample)
+        .catch(() => setExample(null));
+    }, []),
+  );
 
   return (
     <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
@@ -52,6 +65,7 @@ export default function CoachScreen() {
       {FEATURES.plansPreview && (
         <View style={{ gap: spacing.sm }}>
           <SectionTitle>{t('plans.sectionTitle')}</SectionTitle>
+          {example && <SoftRow icon="flag-outline" title={t('plans.guide.coachRow')} text={exampleStatus(example, t)} href="/guide" />}
           <SoftRow icon="calendar-outline" title={t('plans.guideTitle')} text={t('plans.guideCard')} href={{ pathname: '/plan-product', params: { kind: 'guide' } }} />
           <SoftRow icon="person-outline" title={t('plans.planTitle')} text={t('plans.planCard', { coach: coachFirst })} href={{ pathname: '/plan-product', params: { kind: 'plan' } }} />
           <StatusPill tone="peach" icon="flask-outline" label={t('plans.previewBadge')} />
@@ -106,6 +120,14 @@ export default function CoachScreen() {
       </View>
     </Screen>
   );
+}
+
+/** Where the example guide is: waiting for day 1, the day it is on, or finished. */
+function exampleStatus(service: PlanService, t: TFunction): string {
+  if (!service.startDate) return t('plans.guide.coachStart');
+  const day = dayForDate(service.startDate, todayKey());
+  if (day > GUIDE_DAYS) return t('plans.guide.coachDone');
+  return t('plans.guide.coachDay', { day: Math.max(day, 1), total: GUIDE_DAYS });
 }
 
 function SoftRow({ icon, title, text, href }: { icon: IconName; title: string; text: string; href: Href }) {

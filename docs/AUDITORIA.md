@@ -2413,3 +2413,55 @@ Las capturas salen de la propia muestra, abierta en Chromium en esta sesión. Al
 textos que se partían mal y se corrigieron en la muestra («30 cupos por reto» y las series del
 ejercicio). Lo que devuelva ChatGPT es una propuesta: Claude la revisa contra las reglas antes de que
 Marcos la apruebe.
+
+## Retos y planes: fase A2, la parte de adentro del reto (4 de octubre de 2026)
+
+**Decisiones del dueño (3 y 4 de octubre):**
+- Fuera el reto Post Parto.
+- Regla: en la app no va nada que dependa de otra gente. Aplicada también a dos cosas más:
+  - el protocolo de suplementos queda fuera de la app;
+  - las preguntas de salud que pedían «revisión de un profesional» (riñones, medicamentos para el azúcar y
+    corazón) ahora excluyen: con un «sí» sale «Ahora no es para ti», sin una vía que espere a un médico.
+    El mecanismo de «revisión» sigue en el código, pero ninguna pregunta lo usa.
+- Marcos espera que ChatGPT le dé al diseño un toque más fuerte. La fase A2 usa el diseño actual de la app.
+  El estilo futurista se aplica cuando Marcos lo apruebe.
+
+**Qué se hizo (vista previa con datos de ejemplo, sin compras):**
+
+| Cambio | Archivo | Prueba |
+|---|---|---|
+| Estados del servicio de la sección 5 de la propuesta, con quién puede hacer cada cambio. Solo el ejemplo deja que el teléfono haga los pasos del servidor | `src/lib/planService.ts` | `planService.test.ts`: los 16 × 16 pares, para teléfono y servidor, guía y plan |
+| Guía de ejemplo de 21 días, de secado y de aumento: 4 comidas por día con alimentos de la base de la app, y rutina con texto y un espacio reservado para la animación. Los días 7, 14 y 21 son de descanso activo | `src/lib/guideExample.ts` | `guideExample.test.ts` |
+| Migración 8: servicios, marcas y cola de eventos. Cada evento lleva id propio, cuenta y época. Se quedan en el teléfono y no van en los respaldos | `src/db/schema.ts`, `src/db/planRepo.ts` | `guide.sqlite.test.ts` (16 pruebas en SQLite real) |
+| «Lo comí»: elige la porción (½ a 1½) y anota en el diario una copia fija, todo o nada. Un doble toque no la anota dos veces. «Deshacer» borra justo lo que anotó; si un id ahora es de otro alimento (por ejemplo, tras restaurar un respaldo), lo deja | `src/db/planRepo.ts`, `src/app/guide.tsx` | `guide.sqlite.test.ts`; versión web |
+| Pantalla del reto: elegir el día 1 (hoy o mañana), «Día N de 21», moverse entre días, calorías y macros visibles u ocultos, «Lo comí», series que se marcan y desmarcan, «día cumplido» y «Quitar el ejemplo» (el diario se queda). Los días futuros no se pueden marcar | `src/app/guide.tsx`, `src/i18n` | Versión web |
+| «Ver la guía de ejemplo» al salir «Puedes seguir» en los requisitos, y «Tu reto de ejemplo · Día N de 21» en la pantalla del coach | `src/app/plan-eligibility.tsx`, `src/app/(tabs)/coach.tsx` | Versión web |
+
+**Comprobado (versión web exportada con la vista previa, Chromium, reloj fijo el 2 de octubre):**
+- requisitos → «Ver la guía de ejemplo» → elegir el día 1 → «Día 1 de 21»;
+- «Lo comí» con ¾ anota el desayuno; un doble toque en «Anotar» deja el almuerzo una sola vez en «Hoy»;
+- las series, el «día cumplido» y lo anotado siguen ahí al volver a abrir;
+- «Deshacer» quita la avena de «Hoy»;
+- con los macros apagados no se ven las cifras; el día 2 dice «Este día aún no llega»;
+- el coach muestra «Tu reto de ejemplo · Día 1 de 21»;
+- sin errores en la página, y sin desborde a 320 px con la letra al 125 %.
+
+**Comprobaciones:**
+- `tsc` y `eslint` limpios.
+- App: 47 archivos y 468 pruebas.
+
+**Sin probar:**
+- Android, iOS y los lectores de pantalla TalkBack y VoiceOver.
+- La cola con un servidor y marcar desde dos teléfonos: es la fase B, porque todavía no hay servidor.
+
+**Pendiente:**
+- El cronómetro de descanso.
+- El resumen al terminar los 21 días.
+- Las animaciones, que necesitan licencia.
+
+**Huecos encontrados en la propuesta (para su próxima versión):**
+1. La tabla de estados nombra «cancelado» pero no le da fila. En el código es un estado final.
+2. Un reembolso solo llega desde «activo» o «no viable». Apple y Google pueden devolver el dinero en otros
+   momentos, como «asignado», «entregado» o «pausado». Falta decidirlo antes de la fase B.
+3. Con la regla nueva del dueño, hay que revisar las condiciones de la fase C y la lista de revisores
+   (nutricionista, profesional del ejercicio, abogado y auditor). Decide Marcos.

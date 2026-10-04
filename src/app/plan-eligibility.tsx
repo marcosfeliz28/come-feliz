@@ -1,12 +1,15 @@
-import { useLocalSearchParams } from 'expo-router';
+import { randomUUID } from 'expo-crypto';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
 import { CheckLine } from '../components/PlanParts';
 import { Text } from '../components/typography';
-import { Button, Card, Chip, InfoNote, PageHeader, Screen, StatusPill } from '../components/ui';
+import { Button, Card, Chip, ErrorNote, InfoNote, PageHeader, Screen, Small, StatusPill } from '../components/ui';
 import { FEATURES } from '../config';
+import { createExampleService } from '../db/planRepo';
+import { EXAMPLE_TEMPLATE } from '../lib/guideExample';
 import { evaluateEligibility, isProductId, productKind, questionsFor, type Answers } from '../lib/plans';
 import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
@@ -26,11 +29,28 @@ export default function PlanEligibilityScreen() {
   const [answers, setAnswers] = useState<Answers>({});
   const [consent, setConsent] = useState(false);
   const [shown, setShown] = useState(false);
+  const [opening, setOpening] = useState(false);
+  const [openFailed, setOpenFailed] = useState(false);
   if (!FEATURES.plansPreview) return null;
 
   const questions = questionsFor(profile);
   const result = evaluateEligibility(questions, answers, consent);
   const answer = (id: string, value: boolean) => setAnswers((a) => ({ ...a, [id]: value }));
+
+  /** Phase A: no purchase, so an eligible person can try the EXAMPLE guide (one at a time). */
+  const openExample = async () => {
+    if (opening) return;
+    setOpening(true);
+    setOpenFailed(false);
+    try {
+      await createExampleService(randomUUID(), product, EXAMPLE_TEMPLATE, Date.now());
+      router.push('/guide');
+    } catch {
+      setOpenFailed(true);
+    } finally {
+      setOpening(false);
+    }
+  };
 
   return (
     <Screen>
@@ -68,6 +88,13 @@ export default function PlanEligibilityScreen() {
           <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('plans.eligibility.eligibleTitle')} />
           <Text style={{ color: c.text, fontSize: font.body }}>{t('plans.eligibility.eligibleText')}</Text>
           <Button title={t('plans.eligibility.buySoon')} icon="lock-closed-outline" disabled onPress={() => {}} />
+          {kind === 'guide' && (
+            <>
+              <Small>{t('plans.eligibility.tryExampleHint')}</Small>
+              <Button title={t('plans.eligibility.tryExample')} icon="flask-outline" variant="secondary" loading={opening} onPress={openExample} />
+              {openFailed && <ErrorNote text={t('plans.guide.error')} />}
+            </>
+          )}
         </Card>
       )}
       {shown && result === 'not_eligible' && (

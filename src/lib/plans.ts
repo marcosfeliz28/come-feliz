@@ -37,13 +37,17 @@ export type EligibilityQuestion = { id: string; effect: QuestionEffect; onlyFema
 /** Version of the questions, kept with each result (proposal v2, section 6). */
 export const ELIGIBILITY_VERSION = 'ejemplo-2026-10-03';
 
-/** Example questions, pending the nutritionist. Medications are asked one by one (audit V09). */
+/**
+ * Example questions. Medications are asked one by one (audit V09). Owner's rule (4 October 2026):
+ * nothing in the app may depend on someone else, such as a doctor's approval, so every «yes» excludes;
+ * «review» stays possible in the code but no question uses it.
+ */
 export const ELIGIBILITY_QUESTIONS: EligibilityQuestion[] = [
   { id: 'pregnancy', effect: 'exclude', onlyFemale: true },
   { id: 'eatingDisorder', effect: 'exclude' },
-  { id: 'kidney', effect: 'review' },
-  { id: 'glucoseMeds', effect: 'review' },
-  { id: 'heart', effect: 'review' },
+  { id: 'kidney', effect: 'exclude' },
+  { id: 'glucoseMeds', effect: 'exclude' },
+  { id: 'heart', effect: 'exclude' },
 ];
 
 /** The questions for this person: pregnancy is not asked to men. */

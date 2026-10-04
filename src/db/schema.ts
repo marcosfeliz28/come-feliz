@@ -166,6 +166,42 @@ export const MIGRATIONS: string[] = [
   );
   CREATE INDEX IF NOT EXISTS idx_fasts_started ON fasts(started_at);
   `,
+  // 8 (Retos y planes, phase A): purchased services (a guide round or a plan, proposal v2 section 5),
+  // what the person marked in them (meals, sets, days) and the queue of those marks as events, each
+  // with its own id, account and epoch (section 7). They stay on the phone and are not in backups: in
+  // phase B the server keeps them. A meal's mark lists the diary entries «Lo comí» wrote, for undo.
+  `
+  CREATE TABLE IF NOT EXISTS plan_services (
+    id TEXT PRIMARY KEY NOT NULL,
+    product TEXT NOT NULL,
+    state TEXT NOT NULL,
+    template TEXT,
+    start_date TEXT,
+    example INTEGER NOT NULL DEFAULT 0,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL
+  );
+  CREATE TABLE IF NOT EXISTS plan_marks (
+    service_id TEXT NOT NULL,
+    target TEXT NOT NULL,
+    done INTEGER NOT NULL,
+    event_id TEXT NOT NULL,
+    entries TEXT,
+    updated_at INTEGER NOT NULL,
+    PRIMARY KEY (service_id, target)
+  );
+  CREATE TABLE IF NOT EXISTS plan_events (
+    id TEXT PRIMARY KEY NOT NULL,
+    service_id TEXT NOT NULL,
+    target TEXT NOT NULL,
+    done INTEGER NOT NULL,
+    account TEXT,
+    epoch INTEGER NOT NULL,
+    created_at INTEGER NOT NULL,
+    confirmed_at INTEGER
+  );
+  CREATE INDEX IF NOT EXISTS idx_plan_events_queue ON plan_events(confirmed_at, created_at);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

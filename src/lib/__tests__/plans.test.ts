@@ -51,15 +51,19 @@ describe('health requirements, before paying', () => {
     expect(evaluateEligibility(female, allNo(ids), true)).toBe('eligible');
   });
 
-  it('a «yes» that excludes wins over one that asks for review', () => {
-    expect(evaluateEligibility(female, { ...allNo(ids), pregnancy: true }, true)).toBe('not_eligible');
-    expect(evaluateEligibility(female, { ...allNo(ids), eatingDisorder: true, kidney: true }, true)).toBe('not_eligible');
-    expect(evaluateEligibility(female, { ...allNo(ids), glucoseMeds: true }, true)).toBe('needs_review');
-    expect(evaluateEligibility(male, { ...allNo(ids), pregnancy: undefined, heart: true }, true)).toBe('needs_review');
+  it('owner\'s rule: any «yes» excludes, nothing waits on a doctor\'s approval', () => {
+    for (const id of ids) expect(evaluateEligibility(female, { ...allNo(ids), [id]: true }, true)).toBe('not_eligible');
+    expect(evaluateEligibility(male, { ...allNo(ids), pregnancy: undefined, heart: true }, true)).toBe('not_eligible');
+    for (const q of ELIGIBILITY_QUESTIONS) expect(q.effect).toBe('exclude');
   });
 
-  it('every question either excludes or asks for review: none is decorative', () => {
-    for (const q of ELIGIBILITY_QUESTIONS) expect(['exclude', 'review']).toContain(q.effect);
+  it('if a question ever asked for review, an excluding «yes» would still win', () => {
+    const mixed = [
+      { id: 'a', effect: 'exclude' as const },
+      { id: 'b', effect: 'review' as const },
+    ];
+    expect(evaluateEligibility(mixed, { a: true, b: true }, true)).toBe('not_eligible');
+    expect(evaluateEligibility(mixed, { a: false, b: true }, true)).toBe('needs_review');
   });
 });
 
