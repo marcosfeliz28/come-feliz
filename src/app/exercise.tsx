@@ -2,28 +2,31 @@ import { Ionicons } from '@expo/vector-icons';
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Image, Pressable, useWindowDimensions, View } from 'react-native';
 
-import { ExerciseFigure } from '../components/ExerciseFigure';
+import { exerciseDrawings, ExerciseImage, muscleImage, RepdbCredit } from '../components/ExerciseImage';
 import { GBody, GButton, GCard, GEyebrow, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
 import { Text } from '../components/typography';
 import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
+import { libraryExercise } from '../lib/exerciseLibrary';
 import { exercise } from '../lib/guideExample';
 import { useReducedMotion } from '../lib/motion';
 import { font, screenPadding, spacing } from '../theme';
-import { galaxy } from '../theme/galaxy';
+import { ACCENTS, galaxy } from '../theme/galaxy';
 
 /**
- * One exercise, as the owner asked (4 October 2026): the little figure doing it, in a loop, with the
- * start and end positions beside it and how to do it. With «reduce motion» it does not start by itself;
- * the person can still play it. It stops when the screen is left.
+ * One exercise (owner's requests of 4 October 2026): RepDB's drawing doing it, start and end taking
+ * turns in a loop, the muscles it works, the steps and tips. Opened from the guide (`guide`: the
+ * guide's exercise, with `rx`, what the routine asks) or from the library (`id`). With «reduce
+ * motion» it does not start by itself; the person can still play it. It stops when the screen is left.
  */
 export default function ExerciseScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
-  const params = useLocalSearchParams<{ id?: string; rx?: string }>();
-  const ex = typeof params.id === 'string' ? exercise(params.id) : undefined;
+  const params = useLocalSearchParams<{ id?: string; guide?: string; rx?: string }>();
+  const fromGuide = typeof params.guide === 'string' ? exercise(params.guide) : undefined;
+  const item = libraryExercise(fromGuide?.library ?? (typeof params.id === 'string' ? params.id : ''));
   const reduced = useReducedMotion();
   const [choice, setChoice] = useState<boolean | null>(null);
   const [focused, setFocused] = useState(true);
@@ -37,7 +40,7 @@ export default function ExerciseScreen() {
   );
 
   if (!FEATURES.plansPreview) return null;
-  if (!ex) {
+  if (!item) {
     return (
       <GalaxyScreen>
         <GBody muted>{t('plans.exercise.missing')}</GBody>
@@ -45,57 +48,123 @@ export default function ExerciseScreen() {
     );
   }
 
-  const playing = focused && (choice ?? !reduced);
-  const name = ex.name[locale];
-  const big = Math.min(width - screenPadding(width) * 2 - spacing.lg * 2, 320);
-  const small = Math.min((width - screenPadding(width) * 2 - spacing.md) / 2 - spacing.lg * 2, 150);
+  const twoFrames = exerciseDrawings(item.id).length > 1;
+  const playing = twoFrames && focused && (choice ?? !reduced);
+  const name = fromGuide ? fromGuide.name[locale] : item.name[locale];
+  const inner = width - screenPadding(width) * 2 - spacing.lg * 2;
+  const big = Math.min(inner, 360);
+  const small = Math.min((inner - spacing.md) / 2 - spacing.lg, 160);
   const toggle = () => setChoice(!playing);
+  const rx = typeof params.rx === 'string' && params.rx.length > 0 ? params.rx : null;
+  const label = (group: string, key: string) => t(`plans.library.${group}.${key}`, { defaultValue: key.replace(/_/g, ' ') });
+  const mapped = item.primary.filter((m) => muscleImage(m));
 
   return (
     <GalaxyScreen>
       <View style={{ gap: spacing.xs }}>
         <GEyebrow color={galaxy.moveText}>{t('plans.exercise.eyebrow')}</GEyebrow>
         <GTitle>{name}</GTitle>
+        {fromGuide && item.name[locale] !== name && <GBody muted size={font.small}>{item.name[locale]}</GBody>}
       </View>
-      {typeof params.rx === 'string' && params.rx.length > 0 && <GPill accent="move" icon="repeat-outline" label={params.rx} />}
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+        {rx && <GPill accent="move" icon="repeat-outline" label={rx} />}
+        <GPill accent="health" icon="barbell-outline" label={label('equipment', item.equipment)} />
+        <GPill accent="gold" icon="speedometer-outline" label={label('levels', item.level)} />
+        {item.unilateral && <GPill accent="food" icon="swap-horizontal-outline" label={t('plans.library.unilateral')} />}
+      </View>
 
       <GCard accent="move" style={{ alignItems: 'center' }}>
-        <Pressable
-          onPress={toggle}
-          accessibilityRole="button"
-          accessibilityLabel={t(playing ? 'plans.exercise.pauseLabel' : 'plans.exercise.playLabel', { exercise: name })}
-          style={{ alignItems: 'center', justifyContent: 'center' }}
-        >
-          <ExerciseFigure exercise={ex.id} size={big} playing={playing} />
-          {!playing && (
-            <View style={{ position: 'absolute', width: 64, height: 64, borderRadius: 32, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center', opacity: 0.92 }}>
-              <Ionicons name="play" size={30} color={galaxy.onButton} style={{ marginLeft: 4 }} />
-            </View>
-          )}
-        </Pressable>
-        <GButton variant="secondary" small icon={playing ? 'pause' : 'play'} title={t(playing ? 'plans.exercise.pause' : 'plans.exercise.play')} onPress={toggle} />
-        {reduced && <GBody muted size={font.small}>{t('plans.exercise.reducedNote')}</GBody>}
+        {twoFrames ? (
+          <Pressable
+            onPress={toggle}
+            accessibilityRole="button"
+            accessibilityLabel={t(playing ? 'plans.exercise.pauseLabel' : 'plans.exercise.playLabel', { exercise: name })}
+            style={{ alignItems: 'center', justifyContent: 'center' }}
+          >
+            <ExerciseImage id={item.id} size={big} playing={playing} radius={20} />
+            {!playing && (
+              <View style={{ position: 'absolute', width: 64, height: 64, borderRadius: 32, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center', opacity: 0.92 }}>
+                <Ionicons name="play" size={30} color={galaxy.onButton} style={{ marginLeft: 4 }} />
+              </View>
+            )}
+          </Pressable>
+        ) : (
+          <ExerciseImage id={item.id} size={big} radius={20} />
+        )}
+        {twoFrames && (
+          <GButton variant="secondary" small icon={playing ? 'pause' : 'play'} title={t(playing ? 'plans.exercise.pause' : 'plans.exercise.play')} onPress={toggle} />
+        )}
+        {twoFrames && reduced && <GBody muted size={font.small}>{t('plans.exercise.reducedNote')}</GBody>}
       </GCard>
 
-      <View style={{ flexDirection: 'row', gap: spacing.md }}>
-        {([0, 1] as const).map((still) => (
-          <GCard key={still} style={{ flex: 1, alignItems: 'center', gap: spacing.sm }}>
-            <ExerciseFigure exercise={ex.id} size={small} still={still} />
-            <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>{t(still === 0 ? 'plans.exercise.start' : 'plans.exercise.end')}</Text>
-          </GCard>
-        ))}
-      </View>
+      {twoFrames && (
+        <View style={{ flexDirection: 'row', gap: spacing.md }}>
+          {([0, 1] as const).map((frame) => (
+            <GCard key={frame} style={{ flex: 1, alignItems: 'center', gap: spacing.sm }}>
+              <ExerciseImage id={item.id} size={small} frame={frame} />
+              <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>{t(frame === 0 ? 'plans.exercise.start' : 'plans.exercise.end')}</Text>
+            </GCard>
+          ))}
+        </View>
+      )}
+
+      <GCard>
+        <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
+          {t('plans.exercise.muscles')}
+        </Text>
+        {mapped.length > 0 && (
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
+            {mapped.map((m) => (
+              <View key={m} style={{ width: 96, alignItems: 'center', gap: 4 }}>
+                <Image source={muscleImage(m)} style={{ width: 88, height: 88 }} resizeMode="contain" accessible={false} />
+                <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700', textAlign: 'center' }}>{label('muscles', m)}</Text>
+              </View>
+            ))}
+          </View>
+        )}
+        {item.primary.length > mapped.length && (
+          <GBody>{item.primary.filter((m) => !muscleImage(m)).map((m) => label('muscles', m)).join(', ')}</GBody>
+        )}
+        {item.secondary.length > 0 && (
+          <GBody muted size={font.small}>
+            {t('plans.exercise.alsoWorks', { list: item.secondary.map((m) => label('muscles', m)).join(', ') })}
+          </GBody>
+        )}
+      </GCard>
 
       <GCard>
         <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
           {t('plans.exercise.how')}
         </Text>
-        <GBody>{ex.how[locale]}</GBody>
+        {item.steps[locale].map((step, i) => (
+          <View key={i} style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
+            <View style={{ width: 26, height: 26, borderRadius: 13, backgroundColor: ACCENTS.move.soft, alignItems: 'center', justifyContent: 'center' }}>
+              <Text style={{ color: ACCENTS.move.text, fontSize: font.small, fontWeight: '700' }}>{i + 1}</Text>
+            </View>
+            <Text style={{ flex: 1, color: galaxy.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{step}</Text>
+          </View>
+        ))}
       </GCard>
+
+      {item.tips[locale].length > 0 && (
+        <GCard>
+          <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
+            {t('plans.exercise.tips')}
+          </Text>
+          {item.tips[locale].map((tip, i) => (
+            <View key={i} style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
+              <Ionicons name="bulb-outline" size={20} color={galaxy.gold} style={{ marginTop: 1 }} accessibilityElementsHidden importantForAccessibility="no" />
+              <Text style={{ flex: 1, color: galaxy.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{tip}</Text>
+            </View>
+          ))}
+        </GCard>
+      )}
+
       <GPill accent="food" icon="hand-left-outline" label={t('plans.guide.painStop')} />
       <GBody muted size={font.small}>
         {t('plans.exercise.note')}
       </GBody>
+      <RepdbCredit />
     </GalaxyScreen>
   );
 }

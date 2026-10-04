@@ -10,6 +10,7 @@ import { Text } from '../components/typography';
 import { BRAND, FEATURES } from '../config';
 import { getExampleService, type PlanService } from '../db/planRepo';
 import { todayKey } from '../lib/dates';
+import { libraryExercises } from '../lib/exerciseLibrary';
 import { dayForDate, GUIDE_DAYS } from '../lib/guideExample';
 import { font, spacing } from '../theme';
 import { galaxy, type GalaxyAccent } from '../theme/galaxy';
@@ -80,6 +81,8 @@ export default function PlansScreen() {
         pill={t('plans.hub.planPill')}
         onPress={() => router.push({ pathname: '/plan-product', params: { kind: 'plan' } })}
       />
+
+      <ProductCard accent="move" icon="library-outline" title={t('plans.library.title')} text={t('plans.library.card', { count: libraryExercises().length })} onPress={() => router.push('/exercises')} />
 
       <GPill accent="gold" icon="flask-outline" label={t('plans.previewBadge')} />
     </GalaxyScreen>

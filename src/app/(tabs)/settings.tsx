@@ -20,6 +20,7 @@ import { setCoachPush } from '../../lib/coachMessages';
 import { todayKey } from '../../lib/dates';
 import { pickJsonFile, readAutoBackup, saveAutoBackup, shareTextFile } from '../../lib/files';
 import { formatDateFull, formatNumber } from '../../lib/format';
+import { REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
 import { openPage } from '../../lib/links';
 import type { StartTab } from '../../lib/plans';
 import type { AppMode, TextSize } from '../../lib/types';
@@ -406,6 +407,10 @@ export default function SettingsScreen() {
       </Card>
 
       <Small>{t('settings.dataSources')}</Small>
+      {/* The exercise library's credit, as RepDB's licence asks: visible and linked. */}
+      <Pressable onPress={() => void openPage(REPDB_URL)} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+        <Small style={{ textDecorationLine: 'underline' }}>{`${t('settings.exerciseSource')} ${REPDB_CREDIT}`}</Small>
+      </Pressable>
 
       <Card style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="pulse-outline" title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />

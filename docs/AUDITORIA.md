@@ -2599,3 +2599,95 @@ La pantalla lo dice.
   - sin errores.
 
 **Sin probar:** Android, iOS, lectores de pantalla y la fluidez en un teléfono sencillo.
+
+## Biblioteca de ejercicios (fase A4, 4 de octubre de 2026)
+
+**Pedido del dueño:** «todos los ejercicios que existen», algo mejor diseñado que los muñequitos y saber si
+se pueden usar los que aparecen gratis en las redes.
+
+**Respuesta sobre las redes.** Los GIF y videos de Instagram, TikTok o YouTube tienen dueño. Usarlos en una
+app que se vende, sin permiso escrito, es infringir derechos de autor y Apple o Google pueden retirar la
+app por una sola denuncia. Tampoco se usó ExerciseDB: hay quejas públicas de que algunos GIF suyos se
+copiaron de otro catálogo. No hay ningún plugin de ejercicios; los de video con IA no sirven para enseñar
+técnica.
+
+**Qué se usó: RepDB, versión gratuita** (https://repdb.co, licencia v1.0 copiada en
+`docs/licencias/repdb/`):
+- 609 ejercicios con nombre, descripción, pasos y consejos en español y en inglés, músculos, equipo y nivel;
+- 1.082 dibujos planos de 512 px (inicio y final del movimiento, o uno solo en 136 ejercicios) y 27 mapas
+  de músculos con fondo transparente.
+
+**Qué permite la licencia y qué hay que cumplir siempre:**
+- Uso gratis dentro de la app, también si se vende.
+- Hay que mostrar el crédito «Exercise data by RepDB (repdb.co)», visible y con enlace. Está en la
+  biblioteca, en cada ejercicio y en Ajustes.
+- Nunca se publica como base de datos, repositorio o API. Este repositorio es privado y debe seguir así.
+- Los dibujos se pueden recortar, cambiar de tamaño o de color, pero **nunca se le dan a una herramienta
+  de IA** (ChatGPT, Higgsfield…) para cambiarles el estilo ni como referencia. Eso rompe la licencia.
+- Las animaciones de muestra de la versión de pago son solo para evaluar: no se copiaron. Una prueba
+  comprueba que no están.
+- No es consejo médico. La app ya dice «Si sientes dolor, para».
+
+**Implementado** (todo detrás de `FEATURES.plansPreview`):
+- **Importador** `scripts/import-exercises.js`. Genera:
+  - `src/data/exercises.json` (1 MB, sin alemán ni las etiquetas de RepDB tipo «seguro para la rodilla»);
+  - `src/data/exerciseImages.ts`;
+  - `assets/exercises/` (20 MB).
+  Datos e imágenes se cargan la primera vez que una pantalla los pide, no al abrir la app.
+- **Búsqueda** `src/lib/exerciseLibrary.ts`:
+  - por nombre en español o en inglés, sin importar tildes ni mayúsculas;
+  - cada palabra escrita tiene que aparecer;
+  - filtros por zona (Glúteos va por los músculos principales: 161 ejercicios) y por equipo;
+  - orden alfabético del idioma que se ve.
+- **Pantalla Biblioteca** `src/app/exercises.tsx`: búsqueda, dos filas de filtros, contador y la lista de
+  30 en 30 con «Ver más». Se entra desde «Retos y planes» y desde la rutina del reto.
+- **Pantalla del ejercicio** `src/app/exercise.tsx`, rehecha:
+  - el dibujo grande alterna inicio y final en bucle, con «Pausar»;
+  - con «reducir movimiento» no empieza solo;
+  - inicio y final uno al lado del otro, los músculos con su mapa, los pasos numerados y los consejos.
+  Si el ejercicio tiene un solo dibujo, no sale el botón de movimiento.
+- **El reto** usa el dibujo de RepDB en cada tarjeta. Los 8 ejercicios de la guía apuntan a su ficha
+  (`library` en `src/lib/guideExample.ts`) y ninguno necesita equipo.
+- **Se quitaron los muñequitos de la fase A3** (`ExerciseFigure.tsx`, `exerciseMotion.ts` y su prueba);
+  quedan en el historial de git.
+
+**Ilustrativo o pendiente de verificar:**
+- Los textos en español son de RepDB y nadie los ha revisado. Hay 27 nombres iguales que en inglés
+  («Push-Up», «Burpees», «Hip thrust con barra»…), mayúsculas a la inglesa («Abducción de Cadera») y
+  alguna frase rara («Rueda la rueda»). Marcos debe revisar como mínimo los que use en sus retos.
+- Marcos revisa la técnica de cada ejercicio antes de usarlo en un reto de verdad. La pantalla lo dice.
+- El personaje de los dibujos es solo un hombre. La versión con mujer es de pago.
+- La app pesa unos 20 MB más.
+
+**Mejora de pago, solo si el dueño decide comprarla** (no se ha comprado nada; precios vistos en
+repdb.co el 4 de octubre de 2026, pago único):
+- Starter, 199 USD: estilo clásico y sin crédito obligatorio.
+- Standard, 399 USD: imágenes de 1024 px con fondo transparente, animaciones en bucle de un mismo
+  personaje en 3D y músculos resaltados. Quedaría integrado con el fondo galáctico.
+- Personaje mujer: 99 USD más.
+
+**Comprobado:**
+- `exerciseLibrary.test.ts`, con 13 pruebas:
+  - los 609 ejercicios están completos en los dos idiomas;
+  - cada dibujo existe y mide 512 px;
+  - no se copió nada de la versión de pago;
+  - el crédito es literal;
+  - cada equipo, músculo, nivel, zona y filtro tiene nombre en los dos idiomas;
+  - los ejercicios del reto están en la biblioteca;
+  - búsqueda, filtros y orden funcionan.
+- App: 48 archivos y 481 pruebas; `tsc` y `eslint` limpios.
+- Versión web en Chromium:
+  - desde el reto, al tocar «Flexiones» se abre su ficha;
+  - la opacidad del dibujo alterna entre 0 y 1 mientras se mueve y queda fija en pausa;
+  - la biblioteca muestra 609;
+  - Glúteos y Sin equipo dejan 56;
+  - «puente» encuentra 5;
+  - una búsqueda sin resultados ofrece quitar filtros;
+  - «Ver más» llega a 60;
+  - la plancha, con un solo dibujo, no tiene botón de movimiento;
+  - Retos y planes abre la biblioteca;
+  - Ajustes muestra el crédito enlazado;
+  - sin errores.
+
+**Sin probar:** Android, iOS, lectores de pantalla, el peso real del instalador y la fluidez en un
+teléfono sencillo.

@@ -7,7 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
 
 import { GBody, GButton, GCard, GChip, GEyebrow, GPill, GSwitchRow, GTitle, GalaxyScreen } from '../components/Galaxy';
-import { ExerciseFigure } from '../components/ExerciseFigure';
+import { ExerciseImage } from '../components/ExerciseImage';
 import { DayRing } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
 import { FEATURES } from '../config';
@@ -295,6 +295,7 @@ export default function GuideScreen() {
           onToggle={(set, value) => run(async () => setMark(service.id, setTarget(shown, index, set), value, await newEvent()))}
         />
       ))}
+      <GButton variant="ghost" small icon="library-outline" title={t('plans.library.open')} onPress={() => router.push('/exercises')} />
 
       {!future && (
         <GButton
@@ -421,14 +422,14 @@ function ExerciseCard({
   return (
     <GCard accent="move">
       <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', paddingLeft: spacing.xs }}>
-        {/* The little figure: tap it and it does the exercise (owner's request, 4 October 2026). */}
+        {/* The drawing: tap it and it shows the exercise moving (owner's requests, 4 October 2026). */}
         <Pressable
-          onPress={() => router.push({ pathname: '/exercise', params: { id: item.exercise, rx: prescription(item, t) } })}
+          onPress={() => router.push({ pathname: '/exercise', params: { guide: item.exercise, rx: prescription(item, t) } })}
           accessibilityRole="button"
           accessibilityLabel={t('plans.exercise.open', { exercise: ex.name[locale] })}
-          style={({ pressed }) => ({ width: 76, height: 76, borderRadius: 16, borderWidth: 1, borderColor: `${galaxy.move}88`, backgroundColor: '#2B243D', alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
+          style={({ pressed }) => ({ width: 80, height: 80, borderRadius: 17, borderWidth: 2, borderColor: `${galaxy.move}AA`, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
         >
-          <ExerciseFigure exercise={item.exercise} size={70} />
+          <ExerciseImage id={ex.library} size={76} radius={15} />
           <View style={{ position: 'absolute', right: 4, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="play" size={13} color={galaxy.onButton} style={{ marginLeft: 2 }} />
           </View>

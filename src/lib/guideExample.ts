@@ -59,13 +59,15 @@ function mealsFor(goal: GuideGoal, day: number): GuideMeal[] {
   }));
 }
 
-/* ---------- exercises (text only in phase A) ---------- */
+/* ---------- exercises ---------- */
 
-export type Exercise = { id: string; name: LocalizedText; how: LocalizedText };
+/** `library`: the same exercise in the exercise library (src/lib/exerciseLibrary.ts), for its drawings, muscles and steps. */
+export type Exercise = { id: string; name: LocalizedText; how: LocalizedText; library: string };
 
 export const EXERCISES: Exercise[] = [
   {
     id: 'squat',
+    library: 'bodyweight-squat',
     name: { es: 'Sentadilla', en: 'Squat' },
     how: {
       es: 'Pies al ancho de los hombros. Baja como si te sentaras en una silla, con el pecho arriba y las rodillas hacia donde apuntan los pies. Sube empujando con los talones.',
@@ -74,6 +76,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'glute_bridge',
+    library: 'glute-bridge',
     name: { es: 'Puente de glúteos', en: 'Glute bridge' },
     how: {
       es: 'Boca arriba, rodillas dobladas y pies en el suelo. Sube la cadera apretando los glúteos hasta formar una línea de los hombros a las rodillas. Baja despacio.',
@@ -82,6 +85,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'lunge',
+    library: 'lunge',
     name: { es: 'Zancada', en: 'Lunge' },
     how: {
       es: 'Da un paso largo al frente y baja hasta que las dos rodillas queden cerca de un ángulo recto. Vuelve empujando con el pie de delante y cambia de pierna.',
@@ -90,6 +94,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'pushup',
+    library: 'push-up',
     name: { es: 'Flexiones', en: 'Push-ups' },
     how: {
       es: 'Manos un poco más abiertas que los hombros y el cuerpo recto. Baja el pecho hacia el suelo y vuelve a subir. Si cuesta, apoya las rodillas.',
@@ -98,6 +103,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'superman',
+    library: 'superman',
     name: { es: 'Superman', en: 'Superman' },
     how: {
       es: 'Boca abajo, con los brazos al frente. Levanta a la vez los brazos y las piernas unos centímetros, aguanta dos segundos y baja.',
@@ -106,6 +112,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'plank',
+    library: 'plank',
     name: { es: 'Plancha', en: 'Plank' },
     how: {
       es: 'Apoya los antebrazos y la punta de los pies, con el cuerpo recto de la cabeza a los talones. Aprieta el abdomen y respira con calma.',
@@ -114,6 +121,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'jumping_jack',
+    library: 'jumping-jacks',
     name: { es: 'Saltos de tijera', en: 'Jumping jacks' },
     how: {
       es: 'Salta abriendo las piernas y subiendo los brazos, y vuelve a cerrar. Sin salto: abre una pierna cada vez.',
@@ -122,6 +130,7 @@ export const EXERCISES: Exercise[] = [
   },
   {
     id: 'walk',
+    library: 'walking',
     name: { es: 'Caminata', en: 'Brisk walk' },
     how: {
       es: 'Camina a paso rápido: que puedas hablar, pero no cantar.',
