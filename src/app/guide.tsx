@@ -2,12 +2,13 @@ import { Ionicons } from '@expo/vector-icons';
 import { randomUUID } from 'expo-crypto';
 import type { TFunction } from 'i18next';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, View } from 'react-native';
+import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
 
+import { GBody, GButton, GCard, GChip, GEyebrow, GPill, GSwitchRow, GTitle, GalaxyScreen } from '../components/Galaxy';
+import { DayRing } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
-import { Button, Card, Chip, ErrorNote, IconButton, InfoNote, Loading, PageHeader, Screen, SectionTitle, Small, StatusPill, SwitchRow } from '../components/ui';
 import { FEATURES } from '../config';
 import { activateService, deleteExampleService, getExampleService, listMarks, logMeal, setMark, undoMeal, type EventMeta, type Mark, type PlanService } from '../db/planRepo';
 import { kvGet, kvSet } from '../db/repo';
@@ -34,11 +35,16 @@ import {
 import { productKind } from '../lib/plans';
 import type { Locale, MacroTotals } from '../lib/types';
 import { useApp } from '../store/app';
-import { font, radius, spacing, useColors } from '../theme';
+import { font, spacing } from '../theme';
+import { galaxy } from '../theme/galaxy';
+import type { IconName } from '../components/ui';
 
 const MACROS_KV = 'guideShowMacros';
 
 const PORTION_LABELS: Record<number, string> = { 0.5: '½', 0.75: '¾', 1: '1', 1.25: '1¼', 1.5: '1½' };
+
+/** The icon of each meal of the day. */
+const MEAL_ICONS: Record<string, IconName> = { breakfast: 'cafe-outline', lunch: 'restaurant-outline', snack: 'nutrition-outline', dinner: 'moon-outline' };
 
 /** One event for the queue: its own id, the signed-in account (if any) and epoch 0 until phase B. */
 async function newEvent(): Promise<EventMeta> {
@@ -47,13 +53,12 @@ async function newEvent(): Promise<EventMeta> {
 }
 
 /**
- * The 21-day guide, day by day (proposal v2, section 2; phase A): the EXAMPLE guide, with «Lo comí»
- * (a fixed copy in the diary, portion and undo), the day's routine as text cards and «day done». Every
- * mark is an event in a queue that sends nothing yet.
+ * The 21-day guide, day by day (proposal v2, section 2; phase A), in the area's style: the EXAMPLE
+ * guide, with the day's two rings, «Lo comí» (a fixed copy in the diary, portion and undo), the routine
+ * as text cards and «day done». Every mark is an event in a queue that sends nothing yet.
  */
 export default function GuideScreen() {
   const { t } = useTranslation();
-  const c = useColors();
   const locale = currentLocale();
   const touchData = useApp((s) => s.touchData);
   const [service, setService] = useState<PlanService | null | undefined>(undefined);
@@ -84,20 +89,26 @@ export default function GuideScreen() {
   );
 
   if (!FEATURES.plansPreview) return null;
-  if (service === undefined)
-    return error ? (
-      <Screen>
-        <ErrorNote text={t('plans.guide.error')} onRetry={load} retryLabel={t('common.retry')} />
-      </Screen>
-    ) : (
-      <Loading />
+  if (service === undefined) {
+    return (
+      <GalaxyScreen>
+        {error ? (
+          <>
+            <ErrorLine text={t('plans.guide.error')} />
+            <GButton variant="secondary" title={t('common.retry')} onPress={load} />
+          </>
+        ) : (
+          <ActivityIndicator color={galaxy.food} style={{ marginTop: spacing.xxl }} />
+        )}
+      </GalaxyScreen>
     );
+  }
   if (!service || productKind(service.product) !== 'guide') {
     return (
-      <Screen>
-        <PageHeader title={t('plans.guideTitle')} />
-        <InfoNote text={t('plans.guide.none')} />
-      </Screen>
+      <GalaxyScreen>
+        <GTitle>{t('plans.guideTitle')}</GTitle>
+        <GBody muted>{t('plans.guide.none')}</GBody>
+      </GalaxyScreen>
     );
   }
 
@@ -123,21 +134,25 @@ export default function GuideScreen() {
   if (service.state === 'assigned' || !service.startDate) {
     const today = todayKey();
     return (
-      <Screen>
-        <PageHeader eyebrow={goalLabel} title={t('plans.guideTitle')} subtitle={t('plans.guide.pickStart')} />
-        <StatusPill tone="peach" icon="flask-outline" label={t('plans.guide.exampleBadge')} />
-        <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-          <Chip tone="strong" label={t('plans.guide.startToday')} selected={!startTomorrow} onPress={() => setStartTomorrow(false)} />
-          <Chip tone="strong" label={t('plans.guide.startTomorrow')} selected={startTomorrow} onPress={() => setStartTomorrow(true)} />
+      <GalaxyScreen>
+        <View style={{ gap: spacing.sm }}>
+          <GEyebrow>{goalLabel}</GEyebrow>
+          <GTitle>{t('plans.guideTitle')}</GTitle>
+          <GBody muted>{t('plans.guide.pickStart')}</GBody>
         </View>
-        {error && <ErrorNote text={t('plans.guide.error')} />}
-        <Button
+        <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />
+        <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
+          <GChip grow label={t('plans.guide.startToday')} selected={!startTomorrow} onPress={() => setStartTomorrow(false)} />
+          <GChip grow label={t('plans.guide.startTomorrow')} selected={startTomorrow} onPress={() => setStartTomorrow(true)} />
+        </View>
+        {error && <ErrorLine text={t('plans.guide.error')} />}
+        <GButton
           title={t('plans.guide.start')}
           icon="flag-outline"
           loading={busy}
           onPress={() => run(() => activateService(service.id, startTomorrow ? addDays(today, 1) : today, Date.now()))}
         />
-      </Screen>
+      </GalaxyScreen>
     );
   }
 
@@ -149,6 +164,12 @@ export default function GuideScreen() {
   const future = shown > current;
   const plan = guideDay(goal, shown);
   const dayDone = marks[dayTarget(shown)]?.done ?? false;
+
+  const mealsDone = plan.meals.filter((m) => marks[mealTarget(shown, m.meal)]?.done).length;
+  const setsTotal = plan.routine.reduce((n, r) => n + r.sets, 0);
+  const setsDone = plan.routine.reduce((n, r, index) => n + Array.from({ length: r.sets }, (_, s) => marks[setTarget(shown, index, s + 1)]?.done).filter(Boolean).length, 0);
+  const mealsLine = t('plans.guide.ringMeals', { done: mealsDone, total: plan.meals.length });
+  const routineLine = t('plans.guide.ringRoutine', { done: setsDone, total: setsTotal });
 
   const toggleMacros = (value: boolean) => {
     setShowMacros(value);
@@ -170,54 +191,69 @@ export default function GuideScreen() {
     ]);
 
   return (
-    <Screen>
-      <PageHeader
-        eyebrow={`${t('plans.guideTitle')} · ${goalLabel}`}
-        title={t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}
-        subtitle={formatDateLong(date, locale)}
-      />
-      <StatusPill tone="peach" icon="flask-outline" label={t('plans.guide.exampleBadge')} />
-      {current < 1 && <InfoNote text={t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })} />}
-      {current > GUIDE_DAYS && <InfoNote icon="trophy-outline" text={t('plans.guide.finished')} />}
+    <GalaxyScreen>
+      <View style={{ gap: spacing.xs }}>
+        <GEyebrow>{`${t('plans.guideTitle')} · ${goalLabel}`}</GEyebrow>
+        <GTitle>{t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}</GTitle>
+        <GBody muted>{formatDateLong(date, locale)}</GBody>
+      </View>
+      <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />
+      {current < 1 && <GBody muted>{t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })}</GBody>}
+      {current > GUIDE_DAYS && <GPill accent="gold" icon="trophy-outline" label={t('plans.guide.finished')} />}
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <IconButton icon="chevron-back" label={t('plans.guide.prevDay')} disabled={shown <= 1} onPress={() => setDay(shown - 1)} />
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{shown === current ? t('plans.guide.today') : t('plans.guide.dayShort', { day: shown })}</Text>
-        <IconButton icon="chevron-forward" label={t('plans.guide.nextDay')} disabled={shown >= GUIDE_DAYS} onPress={() => setDay(shown + 1)} />
+      <DayRing
+        day={shown}
+        meals={mealsDone / plan.meals.length}
+        routine={setsTotal ? setsDone / setsTotal : 0}
+        dayWord={t('plans.guide.ringDay')}
+        ofTotal={t('plans.guide.ringOf', { total: GUIDE_DAYS })}
+        label={`${t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}. ${mealsLine}. ${routineLine}.`}
+      />
+      <View style={{ flexDirection: 'row', justifyContent: 'center', flexWrap: 'wrap', gap: spacing.lg }} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+        <Legend color={galaxy.food} icon="restaurant-outline" text={mealsLine} />
+        <Legend color={galaxy.moveText} icon="barbell-outline" text={routineLine} />
       </View>
 
-      <SwitchRow icon="pie-chart-outline" title={t('plans.guide.showMacros')} subtitle={t('plans.guide.showMacrosHint')} value={showMacros} onValueChange={toggleMacros} />
-      {showMacros && <TotalsLine totals={plan.meals.reduce(sumInto, zero())} label={t('plans.guide.dayTotal')} />}
-      {error && <ErrorNote text={t('plans.guide.error')} />}
+      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+        <NavButton icon="chevron-back" label={t('plans.guide.prevDay')} disabled={shown <= 1} onPress={() => setDay(shown - 1)} />
+        <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{shown === current ? t('plans.guide.today') : t('plans.guide.dayShort', { day: shown })}</Text>
+        <NavButton icon="chevron-forward" label={t('plans.guide.nextDay')} disabled={shown >= GUIDE_DAYS} onPress={() => setDay(shown + 1)} />
+      </View>
+
+      <GSwitchRow title={t('plans.guide.showMacros')} subtitle={t('plans.guide.showMacrosHint')} value={showMacros} onValueChange={toggleMacros} />
+      {showMacros && <TotalsLine totals={plan.meals.reduce((acc, m) => add(acc, mealTotals(m, locale)), zero())} label={t('plans.guide.dayTotal')} />}
+      {error && <ErrorLine text={t('plans.guide.error')} />}
 
       {plan.meals.map((meal) => {
         const target = mealTarget(shown, meal.meal);
         const done = marks[target]?.done ?? false;
         const open = picking?.target === target;
+        const mealName = t(`plans.guide.meals.${meal.meal}`);
         return (
-          <MealCard key={target} meal={meal} locale={locale} showMacros={showMacros}>
+          <MealCard key={target} meal={meal} locale={locale} showMacros={showMacros} done={done}>
             {future ? (
-              <Small>{t('plans.guide.notYet')}</Small>
+              <GBody muted size={font.small}>
+                {t('plans.guide.notYet')}
+              </GBody>
             ) : done ? (
               <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, flexWrap: 'wrap' }}>
-                <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('plans.guide.logged')} />
-                <Button
+                <GPill accent="health" icon="checkmark-circle-outline" label={t('plans.guide.logged')} />
+                <GButton
                   small
                   variant="secondary"
                   title={t('common.undo')}
-                  accessibilityLabel={t('plans.guide.undoMeal', { meal: t(`plans.guide.meals.${meal.meal}`) })}
+                  accessibilityLabel={t('plans.guide.undoMeal', { meal: mealName })}
                   disabled={busy}
                   onPress={() => run(async () => undoMeal(service.id, target, await newEvent()), true)}
                 />
               </View>
             ) : open ? (
               <View style={{ gap: spacing.sm }}>
-                <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{t('plans.guide.portion')}</Text>
+                <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '700' }}>{t('plans.guide.portion')}</Text>
                 <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
                   {PORTION_FACTORS.map((f) => (
-                    <Chip
+                    <GChip
                       key={f}
-                      tone="strong"
                       label={PORTION_LABELS[f]}
                       accessibilityLabel={t('plans.guide.portionLabel', { factor: formatNumber(f, locale, 2) })}
                       selected={picking.factor === f}
@@ -226,7 +262,7 @@ export default function GuideScreen() {
                   ))}
                 </View>
                 {showMacros && <TotalsLine totals={mealTotals(meal, locale, picking.factor)} />}
-                <Button
+                <GButton
                   title={t('plans.guide.logIt')}
                   icon="checkmark"
                   loading={busy}
@@ -237,36 +273,30 @@ export default function GuideScreen() {
                     }, true)
                   }
                 />
-                <Button variant="ghost" title={t('common.cancel')} onPress={() => setPicking(null)} />
+                <GButton variant="ghost" title={t('common.cancel')} onPress={() => setPicking(null)} />
               </View>
             ) : (
-              <Button
-                title={t('plans.guide.ateIt')}
-                icon="restaurant-outline"
-                accessibilityLabel={t('plans.guide.ateItLabel', { meal: t(`plans.guide.meals.${meal.meal}`) })}
-                onPress={() => setPicking({ target, factor: 1 })}
-              />
+              <GButton title={t('plans.guide.ateIt')} icon="restaurant-outline" accessibilityLabel={t('plans.guide.ateItLabel', { meal: mealName })} onPress={() => setPicking({ target, factor: 1 })} />
             )}
           </MealCard>
         );
       })}
 
-      <SectionTitle>{t(plan.rest ? 'plans.guide.restTitle' : 'plans.guide.routineTitle')}</SectionTitle>
-      <InfoNote tone="peach" icon="hand-left-outline" text={t('plans.guide.painStop')} />
+      <GTitle size={font.title}>{t(plan.rest ? 'plans.guide.restTitle' : 'plans.guide.routineTitle')}</GTitle>
+      <GPill accent="food" icon="hand-left-outline" label={t('plans.guide.painStop')} />
       {plan.routine.map((item, index) => (
         <ExerciseCard
           key={`${shown}-${index}`}
           item={item}
           locale={locale}
           future={future}
-          disabled={busy}
           done={(set) => marks[setTarget(shown, index, set)]?.done ?? false}
           onToggle={(set, value) => run(async () => setMark(service.id, setTarget(shown, index, set), value, await newEvent()))}
         />
       ))}
 
       {!future && (
-        <Button
+        <GButton
           title={t(dayDone ? 'plans.guide.dayDoneUndo' : 'plans.guide.dayDone')}
           icon={dayDone ? 'checkmark-done' : 'flag-outline'}
           variant={dayDone ? 'secondary' : 'primary'}
@@ -275,50 +305,92 @@ export default function GuideScreen() {
         />
       )}
 
-      <Small>{t('plans.guide.exampleNote')}</Small>
-      <Button variant="ghost" title={t('plans.guide.remove')} icon="trash-outline" onPress={confirmRemove} />
-    </Screen>
+      <GBody muted size={font.small}>
+        {t('plans.guide.exampleNote')}
+      </GBody>
+      <GButton variant="ghost" title={t('plans.guide.remove')} icon="trash-outline" onPress={confirmRemove} />
+    </GalaxyScreen>
   );
 }
 
 const zero = (): MacroTotals => ({ kcal: 0, protein: 0, carbs: 0, fat: 0 });
-
-function sumInto(acc: MacroTotals, meal: GuideMeal): MacroTotals {
-  const m = mealTotals(meal, currentLocale());
-  return { kcal: acc.kcal + m.kcal, protein: acc.protein + m.protein, carbs: acc.carbs + m.carbs, fat: acc.fat + m.fat };
-}
+const add = (a: MacroTotals, b: MacroTotals): MacroTotals => ({ kcal: a.kcal + b.kcal, protein: a.protein + b.protein, carbs: a.carbs + b.carbs, fat: a.fat + b.fat });
 
 function TotalsLine({ totals, label }: { totals: MacroTotals; label?: string }) {
   const { t } = useTranslation();
-  const c = useColors();
   const text = t('plans.guide.totals', {
     kcal: Math.round(totals.kcal),
     protein: Math.round(totals.protein),
     carbs: Math.round(totals.carbs),
     fat: Math.round(totals.fat),
   });
-  return <Text style={{ color: c.textMuted, fontSize: font.small }}>{label ? `${label}: ${text}` : text}</Text>;
+  return <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{label ? `${label}: ${text}` : text}</Text>;
 }
 
-function MealCard({ meal, locale, showMacros, children }: { meal: GuideMeal; locale: Locale; showMacros: boolean; children: React.ReactNode }) {
+function ErrorLine({ text }: { text: string }) {
+  return (
+    <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
+      <Ionicons name="alert-circle-outline" size={20} color={galaxy.food} />
+      <Text style={{ flex: 1, color: galaxy.text, fontSize: font.small }}>{text}</Text>
+    </View>
+  );
+}
+
+function Legend({ color, icon, text }: { color: string; icon: IconName; text: string }) {
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+      <Ionicons name={icon} size={16} color={color} />
+      <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{text}</Text>
+    </View>
+  );
+}
+
+function NavButton({ icon, label, disabled, onPress }: { icon: IconName; label: string; disabled: boolean; onPress: () => void }) {
+  return (
+    <Pressable
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
+      style={({ pressed }) => ({
+        width: 48,
+        height: 48,
+        borderRadius: 15,
+        borderWidth: 1,
+        borderColor: galaxy.border,
+        backgroundColor: galaxy.card,
+        alignItems: 'center',
+        justifyContent: 'center',
+        opacity: disabled ? 0.4 : pressed ? 0.7 : 1,
+      })}
+    >
+      <Ionicons name={icon} size={22} color={galaxy.food} />
+    </Pressable>
+  );
+}
+
+function MealCard({ meal, locale, showMacros, done, children }: { meal: GuideMeal; locale: Locale; showMacros: boolean; done: boolean; children: ReactNode }) {
   const { t } = useTranslation();
-  const c = useColors();
   const foods = mealFoods(meal, locale);
   return (
-    <Card style={{ gap: spacing.md }}>
-      <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700', letterSpacing: 1 }} accessibilityRole="header">
-        {t(`plans.guide.meals.${meal.meal}`).toUpperCase()}
-      </Text>
-      <View style={{ gap: 4 }}>
+    <GCard accent={done ? 'health' : 'food'}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
+        <Ionicons name={MEAL_ICONS[meal.meal] ?? 'restaurant-outline'} size={18} color={galaxy.food} />
+        <Text style={{ color: galaxy.food, fontSize: font.small, fontWeight: '700', letterSpacing: 1 }} accessibilityRole="header">
+          {t(`plans.guide.meals.${meal.meal}`).toUpperCase()}
+        </Text>
+      </View>
+      <View style={{ gap: 4, paddingLeft: spacing.xs }}>
         {foods.map((f) => (
-          <Text key={f.food} style={{ color: c.text, fontSize: font.body }}>
+          <Text key={f.food} style={{ color: galaxy.text, fontSize: font.body }}>
             {t('plans.guide.foodLine', { name: f.name, grams: f.grams })}
           </Text>
         ))}
       </View>
       {showMacros && <TotalsLine totals={mealTotals(meal, locale)} />}
       {children}
-    </Card>
+    </GCard>
   );
 }
 
@@ -332,63 +404,60 @@ function ExerciseCard({
   item,
   locale,
   future,
-  disabled,
   done,
   onToggle,
 }: {
   item: RoutineItem;
   locale: Locale;
   future: boolean;
-  disabled: boolean;
   done: (set: number) => boolean;
   onToggle: (set: number, value: boolean) => void;
 }) {
   const { t } = useTranslation();
-  const c = useColors();
   const ex = exercise(item.exercise);
   if (!ex) return null;
   const sets = Array.from({ length: item.sets }, (_, i) => i + 1);
   return (
-    <Card style={{ gap: spacing.md }}>
-      <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
+    <GCard accent="move">
+      <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', paddingLeft: spacing.xs }}>
         {/* Room for the animation: none until there is a written licence (proposal v2, section 3). */}
         <View
           accessibilityElementsHidden
           importantForAccessibility="no-hide-descendants"
-          style={{ width: 72, height: 72, borderRadius: radius.md, borderWidth: 1, borderStyle: 'dashed', borderColor: c.border, alignItems: 'center', justifyContent: 'center' }}
+          style={{ width: 72, height: 72, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed', borderColor: galaxy.border, backgroundColor: '#2B243D', alignItems: 'center', justifyContent: 'center' }}
         >
-          <Ionicons name="body-outline" size={28} color={c.textMuted} />
+          <Ionicons name="body-outline" size={30} color={galaxy.moveText} />
         </View>
         <View style={{ flex: 1, gap: 4 }}>
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
+          <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }} accessibilityRole="header">
             {ex.name[locale]}
           </Text>
-          <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '600' }}>{prescription(item, t)}</Text>
-          <Small>{t('plans.guide.animationPending')}</Small>
+          <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '700' }}>{prescription(item, t)}</Text>
+          <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('plans.guide.animationPending')}</Text>
         </View>
       </View>
-      <Text style={{ color: c.text, fontSize: font.small }}>{ex.how[locale]}</Text>
+      <Text style={{ color: galaxy.text, fontSize: font.small, lineHeight: Math.round(font.small * 1.45), paddingLeft: spacing.xs }}>{ex.how[locale]}</Text>
       {future ? (
-        <Small>{t('plans.guide.notYet')}</Small>
+        <GBody muted size={font.small}>
+          {t('plans.guide.notYet')}
+        </GBody>
       ) : (
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-        {sets.map((set) => {
-          const on = done(set);
-          return (
-            <Chip
-              key={set}
-              icon={on ? 'checkmark' : undefined}
-              label={t('plans.guide.set', { n: set })}
-              accessibilityLabel={t('plans.guide.setLabel', { n: set, exercise: ex.name[locale] })}
-              selected={on}
-              onPress={() => {
-                if (!disabled) onToggle(set, !on);
-              }}
-            />
-          );
-        })}
-      </View>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {sets.map((set) => {
+            const on = done(set);
+            return (
+              <GChip
+                key={set}
+                icon={on ? 'checkmark' : undefined}
+                label={t('plans.guide.set', { n: set })}
+                accessibilityLabel={t('plans.guide.setLabel', { n: set, exercise: ex.name[locale] })}
+                selected={on}
+                onPress={() => onToggle(set, !on)}
+              />
+            );
+          })}
+        </View>
       )}
-    </Card>
+    </GCard>
   );
 }

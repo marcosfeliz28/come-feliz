@@ -2506,3 +2506,50 @@ y la fuente siguen en el ZIP de Marcos hasta que se integren.
 7. No llegaron las pantallas de adentro del reto (elegir el día 1, «Lo comí» y la rutina) ni los 12
    íconos del pedido completo. Se puede aplicar la misma guía de estilo a esas pantallas.
 8. Nada probado en teléfonos: ChatGPT lo dice y aquí tampoco se probó.
+
+## Estilo nuevo en Retos y planes (4 de octubre de 2026)
+
+**Decisión.** Marcos dejó que Claude decidiera: la propuesta de ChatGPT se pasa a la app, solo dentro de
+la vista previa. La letra sigue siendo Inter (elegida por Marcos el 2 de octubre), para no añadir otra fuente
+y que toda la app se vea igual.
+
+**Lo que se hizo:**
+
+| Tanda | Cambio | Archivos |
+|---|---|---|
+| E1 | Colores del estilo, siempre oscuro, con contraste medido (todo el texto a 4,5:1 o más) | `src/theme/galaxy.ts` |
+| E1 | Piezas del estilo: fondo galáctico fijo (estrellas solo en los bordes, para que ninguna caiga sobre el texto), tarjetas, botones, opciones, etiquetas, arte que flota ± 3 cada 6 s (quieto con «reducir movimiento») y la línea de latido sin animar | `src/components/Galaxy.tsx` |
+| E1 | Bienvenida con la órbita, los dos caminos como botones de radio y sin la barra de abajo | `src/components/PlansWelcome.tsx`, `src/app/onboarding.tsx` |
+| E1 | Pantalla nueva «Retos y planes» con el coach (MF), el reto de ejemplo y los tres productos. El plan de glúteos sale como «Próximamente» y no abre, porque aún no tiene contenido ni precio | `src/app/plans.tsx` |
+| E1 | El coach muestra una sola entrada a «Retos y planes», y la app abre ahí si se eligió ese camino | `src/components/PlansBanner.tsx`, `src/app/(tabs)/coach.tsx`, `src/app/(tabs)/index.tsx` |
+| E1 | Imágenes: recortes de la órbita y de las dos medallas sin el texto generado, y el «21» con fondo transparente, en WebP (170 KB en total) | `assets/plans/` |
+| E1 | Textos: sin la vista previa, la bienvenida dice «con miles de alimentos incluidos» en vez de «comida dominicana». Con ella, «Nutrición, entrenamiento y motivación en un solo lugar.» y los caminos nuevos | `src/i18n` |
+| E2 | Ficha del reto con el «21», Secado/Aumento y listas con íconos por color | `src/app/plan-product.tsx`, `src/components/GalaxyParts.tsx` |
+| E2 | Requisitos en el mismo estilo; el resultado se anuncia al lector de pantalla | `src/app/plan-eligibility.tsx` |
+| E2 | Reto por dentro: anillo doble (comidas por fuera, series de la rutina por dentro; el número del centro es el día) y la misma lógica de la fase A2 | `src/app/guide.tsx` |
+| E2 | Se borran las piezas antiguas que ya no usa nadie | `src/components/PlanParts.tsx` |
+
+**Lo que no se tomó de la propuesta:**
+- la barra de abajo en la bienvenida;
+- la flecha de volver a la derecha;
+- «Marcar el día como cumplido» desactivado;
+- la órbita animada esfera por esfera, porque la ilustración es una sola imagen;
+- la fuente Manrope.
+
+**Comprobado:**
+- `tsc` y `eslint` limpios.
+- App: 47 archivos y 468 pruebas, incluida la de accesibilidad: imágenes decorativas marcadas y textos traducidos.
+- Versión web con la vista previa en Chromium. El recorrido completo de la fase A2 se repitió con el
+  diseño nuevo y dio los mismos resultados:
+  - requisitos → ejemplo → día 1;
+  - «Lo comí» con ¾, y doble toque sin duplicar;
+  - series, día cumplido y deshacer;
+  - macros ocultos;
+  - día 2 todavía no disponible.
+- Bienvenida: obliga a elegir un camino y la opción elegida queda marcada para el lector.
+- Sin errores en la página y sin desborde a 320 px con la letra al 125 %.
+
+**Sin probar:**
+- Android, iOS, TalkBack y VoiceOver.
+- La fluidez en un teléfono sencillo.
+- Que el plan de Higgsfield de Marcos permita usar las ilustraciones en una app que se vende.

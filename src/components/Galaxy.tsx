@@ -27,7 +27,7 @@ import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
 import { CONTENT_MAX_WIDTH, font, screenPadding, spacing } from '../theme';
 import { ACCENTS, galaxy, galaxyRadius, type GalaxyAccent } from '../theme/galaxy';
 import { Text } from './typography';
-import type { IconName } from './ui';
+import { SWITCH_THUMB, type IconName } from './ui';
 
 /*
  * The pieces of the «Retos y planes» style (src/theme/galaxy.ts): a dark, quiet galaxy behind solid
@@ -354,7 +354,7 @@ export function GSwitchRow({ title, subtitle, value, onValueChange }: { title: s
         value={value}
         onValueChange={onValueChange}
         trackColor={{ true: galaxy.button, false: galaxy.border }}
-        thumbColor="#FFFFFF"
+        {...SWITCH_THUMB}
         accessibilityLabel={title}
         accessibilityHint={subtitle}
       />

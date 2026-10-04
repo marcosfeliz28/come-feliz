@@ -1,27 +1,28 @@
+import { Ionicons } from '@expo/vector-icons';
 import { randomUUID } from 'expo-crypto';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { CheckLine } from '../components/PlanParts';
+import { GBody, GButton, GCard, GChip, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
+import { GCheckLine } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
-import { Button, Card, Chip, ErrorNote, InfoNote, PageHeader, Screen, Small, StatusPill } from '../components/ui';
 import { FEATURES } from '../config';
 import { createExampleService } from '../db/planRepo';
 import { EXAMPLE_TEMPLATE } from '../lib/guideExample';
 import { evaluateEligibility, isProductId, productKind, questionsFor, type Answers } from '../lib/plans';
 import { useApp } from '../store/app';
-import { font, spacing, useColors } from '../theme';
+import { font, spacing } from '../theme';
+import { galaxy } from '../theme/galaxy';
 
 /**
- * The health requirements, answered BEFORE the purchase button (audit E01). The answers stay in memory
- * on this phone; only an «eligible» result shows the (still disabled) purchase. A «review» never opens
- * another way to buy (audit V09).
+ * The health requirements, answered BEFORE the purchase button (audit E01), in the area's style. The
+ * answers stay in memory on this phone; only an «eligible» result shows the (still disabled) purchase.
+ * A «review» never opens another way to buy (audit V09).
  */
 export default function PlanEligibilityScreen() {
   const { t } = useTranslation();
-  const c = useColors();
   const params = useLocalSearchParams<{ product?: string }>();
   const product = isProductId(params.product) ? params.product : 'guide_cut';
   const kind = productKind(product);
@@ -53,56 +54,74 @@ export default function PlanEligibilityScreen() {
   };
 
   return (
-    <Screen>
-      <PageHeader title={t('plans.eligibility.title')} subtitle={t('plans.eligibility.intro')} />
-      <InfoNote tone="peach" icon="flask-outline" text={t('plans.eligibility.exampleNote')} />
+    <GalaxyScreen>
+      <View style={{ gap: spacing.sm }}>
+        <GTitle>{t('plans.eligibility.title')}</GTitle>
+        <GBody muted>{t('plans.eligibility.intro')}</GBody>
+      </View>
+      <GPill accent="gold" icon="flask-outline" label={t('plans.eligibility.exampleNote')} />
 
       {questions.map((q) => {
         const text = t(`plans.eligibility.questions.${q.id}`);
         return (
-          <Card key={q.id} style={{ gap: spacing.md }}>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{text}</Text>
+          <GCard key={q.id}>
+            <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600', lineHeight: Math.round(font.body * 1.4) }}>{text}</Text>
             <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <Chip
+              <GChip
+                grow
                 label={t('plans.eligibility.yes')}
                 accessibilityLabel={`${text} ${t('plans.eligibility.yes')}`}
                 selected={answers[q.id] === true}
                 onPress={() => answer(q.id, true)}
               />
-              <Chip
+              <GChip
+                grow
                 label={t('plans.eligibility.no')}
                 accessibilityLabel={`${text} ${t('plans.eligibility.no')}`}
                 selected={answers[q.id] === false}
                 onPress={() => answer(q.id, false)}
               />
             </View>
-          </Card>
+          </GCard>
         );
       })}
 
-      <CheckLine label={t(kind === 'guide' ? 'plans.eligibility.consentGuide' : 'plans.eligibility.consentPlan')} checked={consent} onChange={setConsent} />
-      <Button title={t('plans.eligibility.check')} icon="shield-checkmark-outline" disabled={result === 'incomplete'} onPress={() => setShown(true)} />
+      <GCheckLine label={t(kind === 'guide' ? 'plans.eligibility.consentGuide' : 'plans.eligibility.consentPlan')} checked={consent} onChange={setConsent} />
+      <GButton title={t('plans.eligibility.check')} icon="shield-checkmark-outline" disabled={result === 'incomplete'} onPress={() => setShown(true)} />
 
       {shown && result === 'eligible' && (
-        <Card style={{ gap: spacing.md }}>
-          <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('plans.eligibility.eligibleTitle')} />
-          <Text style={{ color: c.text, fontSize: font.body }}>{t('plans.eligibility.eligibleText')}</Text>
-          <Button title={t('plans.eligibility.buySoon')} icon="lock-closed-outline" disabled onPress={() => {}} />
+        <GCard accent="health">
+          <GPill accent="health" icon="checkmark-circle-outline" label={t('plans.eligibility.eligibleTitle')} />
+          <GBody>{t('plans.eligibility.eligibleText')}</GBody>
+          <GButton title={t('plans.eligibility.buySoon')} icon="lock-closed-outline" disabled />
           {kind === 'guide' && (
             <>
-              <Small>{t('plans.eligibility.tryExampleHint')}</Small>
-              <Button title={t('plans.eligibility.tryExample')} icon="flask-outline" variant="secondary" loading={opening} onPress={openExample} />
-              {openFailed && <ErrorNote text={t('plans.guide.error')} />}
+              <GBody muted size={font.small}>
+                {t('plans.eligibility.tryExampleHint')}
+              </GBody>
+              <GButton title={t('plans.eligibility.tryExample')} icon="flask-outline" variant="secondary" loading={opening} onPress={openExample} />
+              {openFailed && <Notice text={t('plans.guide.error')} />}
             </>
           )}
-        </Card>
+        </GCard>
       )}
-      {shown && result === 'not_eligible' && (
-        <InfoNote tone="peach" icon="alert-circle-outline" title={t('plans.eligibility.notEligibleTitle')} text={t('plans.eligibility.notEligibleText')} />
-      )}
-      {shown && result === 'needs_review' && (
-        <InfoNote tone="peach" icon="medkit-outline" title={t('plans.eligibility.reviewTitle')} text={t('plans.eligibility.reviewText')} />
-      )}
-    </Screen>
+      {shown && result === 'not_eligible' && <Notice title={t('plans.eligibility.notEligibleTitle')} text={t('plans.eligibility.notEligibleText')} />}
+      {shown && result === 'needs_review' && <Notice title={t('plans.eligibility.reviewTitle')} text={t('plans.eligibility.reviewText')} />}
+    </GalaxyScreen>
+  );
+}
+
+/** A result or an error that must be read: coral line and icon, announced when it appears. */
+function Notice({ title, text }: { title?: string; text: string }) {
+  return (
+    <GCard accent="food">
+      <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
+        <Ionicons name="alert-circle-outline" size={22} color={galaxy.food} />
+        <View style={{ flex: 1, gap: spacing.xs }}>
+          {title && <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>}
+          <GBody muted>{text}</GBody>
+        </View>
+      </View>
+    </GCard>
   );
 }

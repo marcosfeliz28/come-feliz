@@ -1560,6 +1560,10 @@ export const en: Translation = {
       coachDay: 'Day {{day}} of {{total}}',
       coachStart: 'Pick your day 1',
       coachDone: 'Finished',
+      ringDay: 'Day',
+      ringOf: 'of {{total}}',
+      ringMeals: 'Meals: {{done}} of {{total}}',
+      ringRoutine: 'Workout: {{done}} of {{total}} sets',
     },
   },
 };

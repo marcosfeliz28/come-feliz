@@ -1,15 +1,32 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
+import { View, type ImageSourcePropType } from 'react-native';
 
-import { BulletCard } from '../components/PlanParts';
-import { Button, InfoNote, PageHeader, Screen, SectionTitle, Segmented, Small, StatusPill } from '../components/ui';
+import { FloatingArt, GBody, GButton, GChip, GIconBox, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
+import { GBulletCard } from '../components/GalaxyParts';
+import { Text } from '../components/typography';
 import { BRAND, FEATURES } from '../config';
 import { guideProduct, PLAN_WEEKS, planProduct, type GuideGoal, type PlanWeeks } from '../lib/plans';
+import { font, spacing } from '../theme';
+import { galaxy, type GalaxyAccent } from '../theme/galaxy';
+import type { IconName } from '../components/ui';
+
+const ART_21 = require('../../assets/plans/reto-21.webp') as ImageSourcePropType;
+
+type Bullet = ComponentProps<typeof GBulletCard>['items'][number];
+
+/** The guide's includes, each with the color of what it is about (food, exercise, health). */
+const GUIDE_LOOK: { icon: IconName; accent: GalaxyAccent }[] = [
+  { icon: 'restaurant-outline', accent: 'food' },
+  { icon: 'barbell-outline', accent: 'move' },
+  { icon: 'checkmark-circle-outline', accent: 'food' },
+  { icon: 'refresh-outline', accent: 'health' },
+];
 
 /**
- * What a product of «Retos y planes» includes, before anything is asked (proposal v2, sections 2 and 4).
- * Phase A: example texts, no price and no purchase; the next step is the health requirements.
+ * What a product of «Retos y planes» includes, before anything is asked (proposal v2, sections 2 and 4),
+ * in the area's style. Phase A: example texts, no price and no purchase; next come the requirements.
  */
 export default function PlanProductScreen() {
   const { t } = useTranslation();
@@ -22,41 +39,58 @@ export default function PlanProductScreen() {
 
   const list = (key: string) => t(key, { returnObjects: true, coach }) as string[];
   const product = kind === 'guide' ? guideProduct(goal) : planProduct(weeks);
+  const includes: Bullet[] = list(kind === 'guide' ? 'plans.product.guideIncludes' : 'plans.product.planIncludes').map((text, i) =>
+    kind === 'guide' ? { text, ...GUIDE_LOOK[i % GUIDE_LOOK.length] } : { text, icon: 'checkmark-circle-outline', accent: 'health' },
+  );
+  const excludes: Bullet[] = list(kind === 'guide' ? 'plans.product.guideExcludes' : 'plans.product.planExcludes').map((text) => ({ text, icon: 'information-circle-outline', accent: 'gold' }));
+  const needs: Bullet[] = list('plans.product.needsList').map((text) => ({ text, icon: 'list-outline', accent: 'health' }));
 
   return (
-    <Screen>
-      <PageHeader
-        title={t(kind === 'guide' ? 'plans.guideTitle' : 'plans.planTitle')}
-        subtitle={t(kind === 'guide' ? 'plans.guideCard' : 'plans.planCard', { coach })}
-      />
-      <StatusPill tone="peach" icon="flask-outline" label={t('plans.previewBadge')} />
-      <InfoNote tone="peach" text={t('plans.product.exampleNote')} />
+    <GalaxyScreen>
+      {kind === 'guide' ? (
+        <FloatingArt source={ART_21} aspectRatio={2} maxHeight={200} amplitude={2} />
+      ) : (
+        <View style={{ alignSelf: 'center' }}>
+          <GIconBox icon="person-outline" accent="health" size={88} />
+        </View>
+      )}
+      <View style={{ gap: spacing.xs, alignItems: 'center' }}>
+        <GTitle size={font.page} center>
+          {t(kind === 'guide' ? 'plans.guideTitle' : 'plans.planTitle')}
+        </GTitle>
+        <GBody muted center>
+          {t(kind === 'guide' ? 'plans.guideCard' : 'plans.planCard', { coach })}
+        </GBody>
+      </View>
+      <View style={{ alignSelf: 'center' }}>
+        <GPill accent="gold" icon="flask-outline" label={t('plans.previewBadge')} />
+      </View>
 
       {kind === 'guide' ? (
-        <>
-          <SectionTitle>{t('plans.product.goal')}</SectionTitle>
-          <Segmented<GuideGoal>
-            value={goal}
-            onChange={setGoal}
-            options={[
-              { value: 'cut', label: t('plans.product.cut') },
-              { value: 'bulk', label: t('plans.product.bulk') },
-            ]}
-          />
-        </>
+        <View accessibilityRole="radiogroup" accessibilityLabel={t('plans.product.goal')} style={{ flexDirection: 'row', gap: spacing.sm }}>
+          <GChip grow icon="flame-outline" label={t('plans.product.cut')} selected={goal === 'cut'} onPress={() => setGoal('cut')} />
+          <GChip grow icon="barbell-outline" label={t('plans.product.bulk')} selected={goal === 'bulk'} onPress={() => setGoal('bulk')} />
+        </View>
       ) : (
-        <>
-          <SectionTitle>{t('plans.product.weeksTitle')}</SectionTitle>
-          <Segmented<PlanWeeks> value={weeks} onChange={setWeeks} options={PLAN_WEEKS.map((w) => ({ value: w, label: t('plans.product.weeks', { count: w }) }))} />
-        </>
+        <View style={{ gap: spacing.sm }}>
+          <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{t('plans.product.weeksTitle')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+            {PLAN_WEEKS.map((w) => (
+              <GChip key={w} grow label={t('plans.product.weeks', { count: w })} selected={weeks === w} onPress={() => setWeeks(w)} />
+            ))}
+          </View>
+        </View>
       )}
 
-      <BulletCard title={t('plans.product.includes')} icon="checkmark-circle-outline" items={list(kind === 'guide' ? 'plans.product.guideIncludes' : 'plans.product.planIncludes')} />
-      <BulletCard title={t('plans.product.excludes')} icon="close-circle-outline" items={list(kind === 'guide' ? 'plans.product.guideExcludes' : 'plans.product.planExcludes')} />
-      <BulletCard title={t('plans.product.needs')} icon="list-outline" items={list('plans.product.needsList')} />
+      <GBulletCard title={t('plans.product.includes')} items={includes} />
+      <GBulletCard title={t('plans.product.excludes')} items={excludes} />
+      <GBulletCard title={t('plans.product.needs')} items={needs} />
+      <GBody muted size={font.small}>
+        {t('plans.product.exampleNote')}
+      </GBody>
 
-      <Small>{t('plans.product.price')}</Small>
-      <Button title={t('plans.product.check')} icon="shield-checkmark-outline" onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />
-    </Screen>
+      <Text style={{ color: galaxy.textMuted, fontSize: font.small, textAlign: 'center' }}>{t('plans.product.price')}</Text>
+      <GButton title={t('plans.product.check')} icon="shield-checkmark-outline" onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />
+    </GalaxyScreen>
   );
 }

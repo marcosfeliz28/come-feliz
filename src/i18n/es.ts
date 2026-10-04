@@ -1558,6 +1558,10 @@ export const es = {
       coachDay: 'Día {{day}} de {{total}}',
       coachStart: 'Elige tu día 1',
       coachDone: 'Terminado',
+      ringDay: 'Día',
+      ringOf: 'de {{total}}',
+      ringMeals: 'Comidas: {{done}} de {{total}}',
+      ringRoutine: 'Rutina: {{done}} de {{total}} series',
     },
   },
 };

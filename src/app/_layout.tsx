@@ -122,9 +122,9 @@ export default function RootLayout() {
             <Stack.Screen name="premium" options={{ title: '' }} />
             <Stack.Screen name="redeem" options={{ title: '' }} />
             <Stack.Screen name="coach-send" options={{ title: '' }} />
-            <Stack.Screen name="plan-product" options={{ title: '' }} />
-            <Stack.Screen name="plan-eligibility" options={{ title: '' }} />
-            <Stack.Screen name="guide" options={{ title: '' }} />
+            <Stack.Screen name="plan-product" options={{ headerShown: false }} />
+            <Stack.Screen name="plan-eligibility" options={{ headerShown: false }} />
+            <Stack.Screen name="guide" options={{ headerShown: false }} />
             <Stack.Screen name="plans" options={{ headerShown: false }} />
           </Stack.Protected>
           <Stack.Protected guard={!hasProfile}>
