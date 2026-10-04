@@ -2916,3 +2916,77 @@ volvió a importar y solo cambió `src/data/exercises.json`):
   créditos compartidos y revisión por lotes.
 
 **Sin probar:** nada nuevo en teléfonos. El cambio de nombres se comprobó con `tsc`, `eslint` y 493 pruebas.
+
+## Tercer paquete de videos: 61 ejercicios y 122 videos, opción B (4 de octubre de 2026)
+
+**Qué llegó:**
+- tres zip normales (no partidos), con 61 ejercicios: los 21 anteriores y 40 nuevos, cada uno con Marcos
+  y con la mujer;
+- 122 videos y 122 imágenes fijas;
+- un registro con 244 `require` literales y nombres en español e inglés (`names.ts`);
+- el catálogo de los 40 nuevos, una política de bloqueo (vacía) y otra vez el componente de ChatGPT.
+
+Notas en `docs/videos-ejercicios/` (`*_122*`, `REVISION_40_NUEVOS.txt`, `catalogo-40-nuevos.*`,
+`nombres-61-es-en.json`, `inventario-122.json`).
+
+**Los 40 nuevos no son la lista de máquinas** de `docs/MAQUINAS_PARA_CHATGPT.md`. ChatGPT eligió:
+- ejercicios con mancuernas;
+- abdomen y peso corporal;
+- estiramientos y movilidad.
+
+Usó los números 22 a 61, que coinciden con los de la lista de máquinas. Las claves y los nombres de
+archivo son distintos, y la app identifica cada video por su clave.
+
+**Revisión (Claude):**
+- **Archivos:**
+  - estaban los 122 videos y las 122 imágenes fijas, y las 244 rutas del registro existen;
+  - las 122 huellas coinciden con `inventario-122.json`;
+  - los 84 archivos anteriores son idénticos byte a byte.
+- **Los 80 nuevos:**
+  - todos son H.264 Constrained Baseline de 1280 × 720, sin audio;
+  - la mayoría dura 6 s; algunos, 3,8 a 12 s;
+  - la unión del bucle es de 31 a 43 dB. Se nota algo en la plancha alta con rotación, las planchas
+    laterales y el estiramiento del flexor de cadera.
+- **Hojas de cuadros, para Marcos:**
+  - el encogimiento de hombros y el estiramiento de pecho apenas muestran movimiento;
+  - en las planchas laterales la cadera sube poco;
+  - hay cambios de ropa, que el propio paquete avisa.
+- **Aprobación:** ninguno está aprobado; el paquete dice `coachApproved: false`.
+
+**Decisión de tamaño, opción B** (propuesta por Claude; el dueño no se opuso):
+- `assets/come-feliz/exercises/` guarda el paquete completo tal cual: 68 MB en el proyecto.
+- En la app solo viajan los videos que usa una pantalla: hoy, los 9 ejercicios del reto, 18 videos y
+  unos 13 MB.
+- **Cómo:**
+  - `scripts/bundle-exercise-media.js` lee `GUIDE_VIDEOS` y `EASIER_VIDEOS` y copia del registro del
+    paquete las rutas literales de esos videos;
+  - con ellas escribe `src/data/exerciseMediaBundled.ts`;
+  - la app importa ese registro reducido, y del registro completo solo los tipos.
+- **Para mostrar otro video:** enlazarlo en `src/lib/exerciseVideos.ts` y volver a ejecutar el script.
+- **Los 52 ejercicios restantes** (12 de glúteos y 40 nuevos) quedan sin enlazar y fuera de la app hasta
+  que un plan real los use y Marcos los apruebe.
+- **Antes de enlazar uno,** hay que mirar también `review-policy.ts`.
+
+**Nombres:**
+- `VIDEO_NAMES` usa los 61 nombres del paquete (`names.ts`) con las correcciones de Claude:
+  - plural en inglés para las flexiones;
+  - «Caminata», como en el reto;
+  - los nombres ingleses anteriores;
+  - «Bird dog (brazo y pierna contrarios)» en lugar de un título con dos puntos.
+- Una prueba exige que los 61 nombres en español estén en minúscula salvo la primera palabra, sin dos
+  puntos y sin repetirse.
+- El componente de ChatGPT tampoco se copió esta vez, por las mismas razones que en el paquete anterior.
+
+**Comprobado:**
+- `exerciseVideos.test.ts`, con 10 pruebas:
+  - 244 rutas literales presentes;
+  - 122 huellas;
+  - en la app solo los 9 ejercicios enlazados, con 36 rutas literales presentes;
+  - los 12 de glúteos sin enlazar;
+  - los 61 nombres.
+- App: 49 archivos y 494 pruebas; `tsc` y `eslint` limpios.
+- Versión web: lleva 18 videos (13 MB) y 18 imágenes fijas. La prueba de comportamiento del reto repetida
+  dio el mismo resultado, sin errores.
+
+**Sin probar:** Android, iPhone, lectores de pantalla y rendimiento real. Marcos tiene que revisar los
+80 nuevos y los 24 de glúteos.

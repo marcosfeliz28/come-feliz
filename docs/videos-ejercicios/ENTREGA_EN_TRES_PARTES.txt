@@ -1,0 +1,12 @@
+COME FELIZ · ENTREGA EN TRES ZIP · ESPAÑOL E INGLÉS
+
+Descarga las tres partes y entrégalas juntas en el mismo chat o entorno de trabajo de Claude que utiliza el proyecto de la app. Son tres ZIP normales, no segmentos binarios: extrae los tres en una misma carpeta, conservando las rutas internas. No hace falta concatenarlos ni cambiar extensiones.
+
+La parte 1 contiene código, catálogos, nombres en español e inglés, informe, instrucciones y parte de los videos. Las partes 2 y 3 completan los videos y sus posters. Las tres partes juntas incluyen 61 ejercicios, 122 MP4 y 122 posters, sin recompresión ni pérdida adicional del contenido multimedia.
+
+Nombres: nombres-61-es-en.json y assets/come-feliz/exercises/names.ts. Los mismos videos silenciosos funcionan en los dos idiomas. Las notas técnicas y criterios de revisión siguen en español.
+
+PROMPT PARA CLAUDE
+Te adjunto tres ZIP que forman una sola entrega de Come Feliz. Extrae los tres en una misma carpeta preservando su estructura. Comprueba que juntos contienen 122 archivos MP4 y 122 posters; coteja los SHA-256 de los MP4 con inventario-122.json. Lee INSTRUCCIONES_CLAUDE.txt y REVISION_40_NUEVOS.txt antes de integrar. Copia los recursos y componentes a la app actual en React Native/Expo sin reemplazar el proyecto. Usa los 61 nombres de names.ts según idioma es/en; conserva las claves de los ejercicios. Todas las tomas nuevas tienen coachApproved=false: no inventes aprobación ni valides técnica solamente por decodificar los archivos. Mantén las observaciones pendientes. Comprueba el SDK real de Expo y ejecuta los checks del proyecto. Prueba el reproductor en Android sencillo y en iOS. Si tu entorno no puede aceptar ZIP o acceder al repositorio, informa esa limitación y no afirmes que has integrado los videos.
+
+Compatibilidad de adjuntos: el tamaño inferior a 25 MB no garantiza que una interfaz acepte ZIP. Si la app rechaza el tipo de archivo, descomprime estos paquetes en la carpeta del proyecto y usa un entorno de Claude con acceso a archivos, o comparte los recursos por un método compatible con tu entorno. Un enlace sandbox de ChatGPT no es un enlace público para Claude.

@@ -1,0 +1,4 @@
+Come Feliz · Marcos Feliz
+Abre index.html tras descomprimir. Lee INSTRUCCIONES_CLAUDE.txt para integración y REVISION_40_NUEVOS.txt para revisión.
+61 ejercicios / 122 videos = 21 anteriores + 40 nuevos, todos con ambas versiones. Aprobación de coach y prueba en Android/iOS pendientes.
+Nombres de los 61 ejercicios en español e inglés: nombres-61-es-en.json y assets/come-feliz/exercises/names.ts.

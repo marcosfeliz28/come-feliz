@@ -1,0 +1,20 @@
+COME FELIZ — ENTREGA PARA CLAUDE
+61 ejercicios · 122 MP4 y 122 posters
+
+Este paquete amplía el anterior: 40 ejercicios / 80 videos nuevos. No se han integrado en la app ni probado en teléfonos físicos.
+
+1. Abre index.html para revisar las 80 tomas nuevas. Lee REVISION_40_NUEVOS.txt y las observaciones en catalogo-40-nuevos.json. Todas las tomas nuevas tienen coachApproved=false. Las tomas con defecto conocido quedan bloqueadas por review-policy.ts en el reproductor; la galería permite inspeccionarlas, no publicarlas. No publiques ni incorpores al plan tomas con defectos pendientes como si estuvieran validadas. Primero registrar revisión y aprobación real del coach.
+2. Copia assets/come-feliz/exercises y src/come-feliz-video a la estructura equivalente de la app. El registro index.ts contiene las 61 claves con require literales para Expo. El componente no cambia series, nombres ni datos del plan.
+3. Leer AGENTS.md y comprobar el SDK real del proyecto. Instalar expo-video con npx expo install expo-video si falta. No actualizar todo Expo.
+4. Un ExercisePlaybackProvider alrededor de toda la lista. screenFocused viene de navegación; visible viene de viewability de la lista. Un solo reproductor activo, inicio por toque, poster quieto y controles ES/EN. Pausa al salir de pantalla, perder visibilidad o pasar a segundo plano.
+5. Mapear explícitamente ID real del plan a ExerciseMediaKey; distinguir variantes y equipamiento. Elegir mujer o marcos por preferencia de personaje. No deducirlo del sexo de la persona. Conservar todas las instrucciones y estados del plan.
+6. Revisar APIs de expo-video contra la versión instalada, ejecutar checks del repositorio y compilar. Probar en Android sencillo e iPhone físico: scroll, cambio de personaje, segundo plano, navegación, errores, movimiento reducido, lectores de pantalla y tamaño de texto.
+
+Formato de los nuevos: MP4 H.264 Baseline, yuv420p, 1280×720, 24 fps, sin audio, fondo opaco oscuro, faststart. No son videos transparentes. Los bucles incluyen una fase invertida; no duplicar otra vez el retorno.
+
+Galería HTML sirve para revisión de contenidos, no para validar rendimiento nativo. 122 videos locales aumentan tamaño del paquete; decidir en la app si se distribuyen todos localmente o por descarga controlada. Mantener posters y reproducir únicamente el clip elegido.
+
+No se inventan cargas, series, repeticiones ni promesas de resultados. Las fuentes no equivalen a certificación de los videos.
+
+NOMBRES EN ESPAÑOL E INGLÉS
+Los 61 ejercicios tienen nombre es/en en nombres-61-es-en.json y assets/come-feliz/exercises/names.ts. Usar getExerciseName(clave, idioma) para mostrar el título según el idioma de la app. Los 40 nuevos incluyen name_es/name_en también en catálogo JSON, CSV y TS. Conservar las claves y rutas de video: los nombres traducidos no son IDs. Normalizar el idioma de la app a es o en antes de llamar a la función. Los mismos 122 videos silenciosos se usan en ambos idiomas; no llevan títulos incrustados. Las instrucciones, observaciones de revisión y criterios técnicos del paquete siguen en español; esta actualización traduce los nombres, no todo el contenido del plan.

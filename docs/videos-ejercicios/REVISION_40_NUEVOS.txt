@@ -1,0 +1,258 @@
+COME FELIZ — REVISIÓN DE LOS 40 EJERCICIOS NUEVOS
+Marcos Feliz · 4 de octubre de 2026
+
+ENTREGA: 40 ejercicios nuevos, 80 videos. Con los 21 ejercicios anteriores: 61 ejercicios y 122 videos. Cada personaje es una versión del mismo ejercicio, no otro ejercicio distinto. Se distinguen variantes por nombre, apoyo o equipamiento; no se presentan como patrones de movimiento totalmente independientes.
+
+ALCANCE DEL CHEQUEO
+Se consultaron instrucciones originales de ACE Fitness, Mayo Clinic y NHS y se compararon con fotogramas de cada video nuevo. Las fuentes describen la ejecución; no avalan estos videos generados. La comparación se centra en anatomía visible, apoyos, trayectoria, estabilidad, identidad y encuadre; no permite garantizar cinco dedos o anatomía perfecta en todos los fotogramas. No se midieron fuerzas, carga, ángulos articulares precisos ni adecuación para una persona concreta. No hubo revisión de un coach humano en este lote. La prueba de decodificación con FFmpeg es técnica y no certifica la postura.
+
+CORRECCIONES
+La apertura de cadera de pie se descartó porque ambos modelos bajaban la rodilla entre posiciones; se sustituyó por marcha sentado siguiendo NHS. Se corrigieron referencias y se regeneraron movimientos cuando hubo cambios de apoyos, agarre, cuello, extremidades o encuadre. Algunos videos conservan observaciones; no se deben etiquetar como aprobados. La mujer usa camiseta completa en ciertas tomas; Marcos usa camiseta y mallas bajo short en equilibrio. Se mantiene la identidad de los personajes, pero el vestuario no es idéntico en todas las tomas. El rostro masculino parte de la referencia con perfil nasal corregido; el parecido se debe confirmar visualmente.
+
+EDICIÓN
+Los clips de una fase se convierten en demostraciones de entrada y regreso mediante inversión temporal. No son dos ejecuciones generadas independientes. Mujer bird dog conserva únicamente el tramo controlado inicial y su inverso. La velocidad y la duración del video no prescriben un entrenamiento. Los estiramientos muestran entrada o mantenimiento con respiración; el tiempo de mantenimiento debe venir del plan.
+
+ESTADO ANTERIOR
+Los 42 videos previos se conservan como antecedentes, con sus observaciones originales. Esta revisión nueva no certifica ni corrige automáticamente esas tomas.
+
+POR EJERCICIO
+
+22. Sentadilla goblet con mancuerna
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/362/goblet-squat/
+Criterios: Mancuerna sujeta al pecho; talones apoyados; rodillas siguen los pies; tronco estable.
+mujer: Descenso goblet con talones apoyados y carga al pecho; profundidad moderada.
+marcos: Descenso goblet estable; profundidad moderada.
+
+23. Sentadilla frontal con dos mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/22/front-squat/
+Criterios: Dos mancuernas delante de hombros; talones fijos; rodillas alineadas; espalda sin arqueo exagerado.
+mujer: Dos mancuernas en rack frontal; talones y tronco estables.
+marcos: Rack frontal conservado y descenso controlado.
+
+24. Zancada lateral con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/364/lateral-lunge/
+Criterios: Paso lateral; cadera atrás; talón de trabajo apoyado; pierna contraria extendida; regreso controlado.
+mujer: Zancada lateral regenerada desde postura abierta: se eliminaron pasos iniciales. Persiste pequeño desplazamiento lateral de apoyo; requiere confirmación del coach antes de publicar.
+marcos: Zancada lateral regenerada desde postura abierta: se eliminaron pasos iniciales. Persiste pequeño desplazamiento lateral de apoyo; requiere confirmación del coach antes de publicar.
+
+25. Press de pecho con mancuernas en banco plano
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/19/chest-press/
+Criterios: Cabeza, espalda y cadera apoyadas; pies fijos; muñecas neutras; descenso controlado.
+mujer: Banco y apoyos estables; descenso de mancuernas visible.
+marcos: Descenso controlado; banco y apoyos se mantienen.
+
+26. Press inclinado con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/25/incline-chest-press/
+Criterios: Banco inclinado estable; cabeza y cadera apoyadas; pies fijos; pesas sobre codos; muñecas neutras.
+mujer: Banco inclinado constante; muñecas alineadas durante descenso.
+marcos: Press inclinado: trayectoria y apoyos estables.
+
+27. Curl martillo con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/10/hammer-curl/
+Criterios: Agarre neutro; codos cerca del torso; muñecas rectas; sin balancear espalda ni elevar hombros.
+mujer: Agarre neutro durante flexión de codos; sin balanceo apreciable.
+marcos: Curl martillo con codos cerca del cuerpo; sin impulso apreciable.
+
+28. Remo unilateral con mancuerna y apoyo en banco
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/126/single-arm-row/
+Criterios: Apoyo firme de mano y rodilla; espalda neutra; codo cerca del torso; sin girar el tronco.
+mujer: Remo: apoyo de mano, rodilla y pie conservado; codo sube hacia el torso. Mirada algo frontal: confirmar cuello neutro con el coach.
+marcos: Remo: apoyo de mano, rodilla y pie conservado; codo sube hacia el torso. Mirada algo frontal: confirmar cuello neutro con el coach.
+
+29. Peso muerto rumano a una pierna con mancuerna
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/127/single-arm-single-leg-romanian-dead-lift/
+Criterios: Rodilla de apoyo ligeramente flexionada; bisagra de cadera; espalda neutra; pelvis estable.
+mujer: Bisagra unilateral corregida: tronco y pierna posterior se inclinan juntos. Mujer muestra recorrido parcial; no representa todo el rango desde pies juntos.
+marcos: Bisagra unilateral corregida: tronco y pierna posterior se inclinan juntos; apoyo estable. Confirmar alineación de cadera con el coach.
+
+30. Encogimiento de hombros con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/75/standing-shrug/
+Criterios: Brazos largos; elevación vertical de hombros; sin círculos ni impulso.
+mujer: Encogimiento: hombros se elevan con codos extendidos; movimiento pequeño, sin giro evidente de hombros.
+marcos: Encogimiento: hombros se elevan con codos extendidos; movimiento pequeño, sin giro evidente de hombros.
+
+31. Extensión de tríceps sobre la cabeza con mancuerna
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/74/triceps-extension/
+Criterios: Brazos superiores estables; muñecas alineadas; sin arquear la espalda ni tocar la cabeza.
+mujer: Tríceps sobre cabeza: flexión de codos visible, peso pasa detrás de cabeza; retorno se crea invirtiendo la fase. Confirmar posición de codos.
+marcos: Tríceps sobre cabeza: flexión de codos visible, peso pasa detrás de cabeza; retorno se crea invirtiendo la fase. Confirmar posición de codos.
+
+32. Patada de tríceps con mancuerna
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/55/triceps-kickback/
+Criterios: Tronco estable; brazo junto al torso; movimiento solo en el codo.
+mujer: Patada de tríceps: extensión de codo visible; leve cambio de inclinación del tronco. Coach debe revisar estabilidad del brazo superior y cuello.
+marcos: Patada de tríceps: extensión de codo visible; leve cambio de inclinación del tronco. Coach debe revisar estabilidad del brazo superior y cuello.
+
+33. Elevación diagonal con mancuerna
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/371/diagonal-raise/
+Criterios: Cadera de frente; elevar hasta el hombro; sin rotar o balancear el cuerpo.
+mujer: Elevación diagonal: una mancuerna, trayectoria diagonal; apoyo estable. Confirmar recorrido cruzado y agarre con el coach.
+marcos: Elevación diagonal: una mancuerna, trayectoria diagonal; apoyo estable. Confirmar recorrido cruzado y agarre con el coach.
+
+34. Elevación frontal con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/54/front-raise/
+Criterios: Codos suaves; manos al nivel de hombros; muñecas neutras; sin impulso.
+mujer: Elevación frontal: dos mancuernas suben a altura de hombros; pies fijos y sin impulso apreciable.
+marcos: Elevación frontal: dos mancuernas suben a altura de hombros; pies fijos y sin impulso apreciable.
+
+35. Apertura inversa con mancuernas en banco inclinado
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/34/incline-reverse-fly/
+Criterios: Pecho apoyado; pies firmes; codos suaves; apertura hasta la altura de hombros.
+mujer: Apertura inversa: banco y pecho apoyados, brazos abren; leve ajuste de mirada. Confirmar cuello alineado.
+marcos: Apertura inversa: banco y pecho apoyados, brazos abren; leve ajuste de mirada. Confirmar cuello alineado.
+
+36. Curl de bíceps sentado con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/44/seated-biceps-curl/
+Criterios: Espalda apoyada; palmas hacia delante; codos junto al torso; sin mover hombros.
+mujer: Curl sentado: flexión de codos con apoyo en respaldo, agarre supinado, sin balanceo evidente.
+marcos: Curl sentado: flexión de codos con apoyo en respaldo, agarre supinado, sin balanceo evidente.
+
+37. Elevación lateral con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/26/lateral-raise/
+Criterios: Tronco estable; codos suaves; altura de hombros; sin encoger los hombros.
+mujer: Elevación lateral: brazos suben aproximadamente al nivel de hombros, codos suavemente flexionados, pies fijos.
+marcos: Elevación lateral: brazos suben aproximadamente al nivel de hombros, codos suavemente flexionados, pies fijos.
+
+38. Flexión de muñecas con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/30/wrist-curl-flexion/
+Criterios: Antebrazos apoyados; palmas arriba; agarre continuo; movimiento solo de muñeca.
+mujer: Flexión de muñecas con modelo alternativo: agarres cerrados conservados; movimiento muy pequeño, con leve cambio de inclinación del antebrazo. Requiere confirmar que el arco es de muñeca, no un curl de bíceps.
+marcos: Flexión de muñeca regenerada desde palmas arriba: descenso de muñecas con agarre cerrado. Confirmar que antebrazos mantienen apoyo; arco pequeño.
+
+39. Extensión de muñecas con mancuernas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/29/wrist-curl-extension/
+Criterios: Antebrazos apoyados; palmas abajo; agarre continuo; movimiento solo de muñeca.
+mujer: Extensión de muñecas: agarre pronado y arco pequeño. Ángulo de cámara limita distinguir rotación fina de antebrazo; coach debe confirmar.
+marcos: Extensión de muñecas: agarre pronado y arco pequeño. Ángulo de cámara limita distinguir rotación fina de antebrazo; coach debe confirmar.
+
+40. Bird dog: brazo y pierna contrarios
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/
+Criterios: Manos bajo hombros; rodillas bajo caderas; pelvis nivelada; cuello y espalda neutros.
+mujer: Bird dog: brazo y pierna opuestos elevados. Mujer: se usa solo tramo 0–2,6 s de retorno a cuatro apoyos, con reproducción inversa; se elimina gesto posterior de antebrazo.
+marcos: Bird dog: brazo y pierna opuestos elevados y retorno a cuatro apoyos; confirmar alineación del cuello.
+
+41. Flexiones en pared
+Fuente: https://www.mayoclinic.org/healthy-lifestyle/fitness/multimedia/modified-pushup/vid-20084674
+Criterios: Manos a altura de hombros; cuerpo alineado; abdomen estable; flexión controlada de codos.
+mujer: Flexión en pared: cuerpo inclina como bloque y codos flexionan, manos y pies conservan apoyo. Se reemplazó una descarga incompleta del archivo mujer.
+marcos: Flexión en pared: cuerpo inclina como bloque y codos flexionan, manos y pies conservan apoyo. Se reemplazó una descarga incompleta del archivo mujer.
+
+42. Postura del niño
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/227/childs-pose/
+Criterios: Rodillas abiertas; manos quietas; cadera hacia talones; hombros lejos de orejas.
+mujer: Postura del niño: cadera se aproxima a talones, brazos al frente y frente hacia esterilla. Demostración de entrada, no tiempo de mantenimiento.
+marcos: Postura del niño: cadera se aproxima a talones, brazos al frente y frente hacia esterilla. Demostración de entrada, no tiempo de mantenimiento.
+
+43. Elevación contralateral de brazo y pierna en el suelo
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/53/contralateral-limb-raises/
+Criterios: Elevación corta; abdomen apoyado; sin girar pelvis ni levantar cabeza.
+mujer: Elevación contralateral prono: sube brazo y pierna opuestos; pelvis permanece apoyada.
+marcos: Elevación contralateral Marcos regenerada: mismo brazo y pierna opuestos bajan sin cambiar de lado. El brazo baja más tarde que la pierna; coach debe confirmar coordinación.
+
+44. Crunch abdominal
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/52/crunch/
+Criterios: Pies y zona lumbar apoyados; elevar espalda alta; cuello relajado; sin tirar de la cabeza.
+mujer: Crunch: elevación de parte alta de espalda y pelvis estable; manos detrás de cabeza. Coach debe confirmar que no hay tracción del cuello.
+marcos: Crunch: elevación de parte alta de espalda y pelvis estable; manos detrás de cabeza. Coach debe confirmar que no hay tracción del cuello.
+
+45. Crunch abdominal inverso
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/76/reverse-crunch/
+Criterios: Rodillas a 90 grados; pequeña elevación de pelvis; sin impulso ni balanceo.
+mujer: Crunch inverso regenerado: cabeza y hombros quedan apoyados; pequeña elevación pélvica. Confirmar que inicia con flexión abdominal, sin impulso.
+marcos: Crunch inverso regenerado: cabeza y hombros apoyados; hay pulsos rápidos de pelvis en la fase. Requiere confirmar control y ritmo antes de publicar.
+
+46. Plancha lateral con rodillas apoyadas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/100/side-plank-modified/
+Criterios: Codo bajo hombro; rodilla inferior fija; cabeza alineada; pelvis sin giro.
+mujer: Plancha lateral con rodillas: rodilla inferior y antebrazo apoyados; elevación de pelvis visible. Rodillas menos flexionadas que el ejemplo de 90 grados; confirmar variante.
+marcos: Plancha lateral con rodillas regenerada: pelvis baja con rodillas y codo apoyados. Cambia orientación de mano sobre la esterilla; confirmar apoyo del antebrazo y alineación.
+
+47. Plancha lateral con piernas extendidas
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/101/side-plank-with-straight-leg/
+Criterios: Codo bajo hombro; apoyo lateral de pie; cuerpo alineado; sin hundir cadera.
+mujer: Plancha lateral completa: elevación de pelvis visible, piernas extendidas y apoyo en antebrazo y pies; sin paso añadido visible.
+marcos: Plancha lateral piernas: entrada a apoyo en antebrazo y pies. Marcos muestra pelvis algo baja en algunos fotogramas: revisar alineación antes de publicar.
+
+48. Elevación de talones con apoyo en pared
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/73/standing-calf-raises-wall/
+Criterios: Manos en pared; rodillas extendidas sin bloqueo; pies de frente; subida y bajada controladas.
+mujer: Elevación de talones: subida pequeña y progresiva, manos en pared y pies hacia delante.
+marcos: Elevación de talones: subida pequeña y progresiva, manos en pared y pies hacia delante.
+
+49. Estiramiento de pantorrilla en pared
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/152/standing-dorsi-flexion-calf-stretch/
+Criterios: Talón posterior apoyado; pierna posterior recta; pies de frente; pelvis alineada.
+mujer: Pantorrilla: rodilla posterior extendida y talón posterior apoyado; entrada suave.
+marcos: Pantorrilla Marcos: se conserva solo tramo 1–3 s de mantenimiento con ambos talones apoyados; se descarta ajuste inicial del talón posterior. No demuestra la entrada.
+
+50. Estiramiento de pecho de pie
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/209/standing-chest-stretch/
+Criterios: Hombros atrás y abajo; apertura suave; sin adelantar cadera ni arquear zona lumbar.
+mujer: Pecho: rotación de brazos y apertura suave; movimiento discreto. No indica fuerza aplicada ni duración de estiramiento.
+marcos: Pecho: rotación de brazos y apertura suave; movimiento discreto. No indica fuerza aplicada ni duración de estiramiento.
+
+51. Estiramiento de flexor de cadera en zancada
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/137/standing-lunge-stretch/
+Criterios: Zancada estable; bisagra suave; glúteo posterior activo; sin forzar zona lumbar.
+mujer: Flexor de cadera: descenso corto en zancada, tronco estable y talón posterior elevado; mantenimiento no se prescribe por duración del clip.
+marcos: Flexor de cadera: descenso corto en zancada, tronco estable y talón posterior elevado; mantenimiento no se prescribe por duración del clip.
+
+52. Estiramiento de rotadores de cadera con apoyo en banco
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/148/supine-90-90-hip-rotator-stretch/
+Criterios: Espalda apoyada; tobillo sobre rodilla contraria; pie de soporte en banco; sin forzar.
+mujer: Rotadores de cadera mujer regenerada como mantenimiento: cabeza y hombros apoyados, tobillo cruzado y agarre detrás del muslo conservado; respiración sutil.
+marcos: Rotadores de cadera Marcos regenerado como mantenimiento: cabeza apoyada y agarre detrás del muslo conservado. Confirmar apoyo del talón sobre banco; la punta se eleva levemente.
+
+53. Estiramiento de tríceps sobre la cabeza
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/174/overhead-triceps-stretch/
+Criterios: Hombro lejos de oreja; mano detrás de espalda; presión suave; tronco neutro.
+mujer: Tríceps: mano detrás de parte alta de espalda y ayuda del brazo opuesto; entrada suave.
+marcos: Tríceps Marcos regenerado como mantenimiento: brazo sobre cabeza y ayuda del brazo contrario conservados, sin cambios de brazos ni preparación desde cadera.
+
+54. Estiramiento de mariposa sentado
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/216/seated-butterfly-stretch/
+Criterios: Bisagra desde cadera; espalda alineada; sin rebotes ni presión dolorosa.
+mujer: Mariposa: apertura suave de rodillas y leve bisagra de cadera. Cámara limita evaluar presión de codos; no se muestra rebote.
+marcos: Mariposa: apertura suave de rodillas y leve bisagra de cadera. Cámara limita evaluar presión de codos; no se muestra rebote.
+
+55. Perro boca abajo
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/18/downward-facing-dog/
+Criterios: Manos firmes; cadera atrás y arriba; espalda neutra; rodillas suaves si hace falta.
+mujer: Perro boca abajo: subida de cadera a V invertida con manos y pies apoyados. Rodillas suaves; no se fuerza talón a suelo.
+marcos: Perro boca abajo: subida de cadera a V invertida con manos y pies apoyados. Rodillas suaves; no se fuerza talón a suelo.
+
+56. Extensión de rodilla sentado sin peso
+Fuente: https://www.acefitness.org/getfit/studies/functionfitness.pdf#page=4
+Criterios: Torso y cadera inmóviles; extender una rodilla; pierna casi paralela al suelo; regreso controlado.
+mujer: Extensión de rodilla sentado: una pierna se extiende con cadera apoyada; otra planta y torso estables, sin carga externa.
+marcos: Extensión de rodilla sentado: una pierna se extiende con cadera apoyada; otra planta y torso estables, sin carga externa.
+
+57. Plancha alta con rotación torácica
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/330/high-plank-t-spine-rotation/
+Criterios: Mano de apoyo bajo hombro; piernas firmes; rotación controlada; sin hundir cadera.
+mujer: Plancha alta con rotación regenerada: se ve la mano completa, gira torso y pelvis hacia apoyo lateral. Confirmar control de cadera.
+marcos: Plancha alta con rotación regenerada: se descarta el primer 1,1 s por flexión adicional de rodilla; tramo restante muestra rotación con mano completa en cuadro. Requiere revisar la transición editada.
+
+58. Movilidad de tobillo con apoyo en pared y giro de cadera
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/224/standing-ankle-mobilization/
+Criterios: Talón de apoyo fijo; manos apoyadas; giro controlado; sin perder alineación.
+mujer: Movilidad de tobillo y cadera: apoyo en pared, talón de pierna de soporte se mantiene; pierna levantada rota. No es prueba de movilidad medida.
+marcos: Movilidad de tobillo y cadera: apoyo en pared, talón de pierna de soporte se mantiene; pierna levantada rota. No es prueba de movilidad medida.
+
+59. Equilibrio sobre una pierna
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/112/single-leg-stand/
+Criterios: Pie de apoyo inmóvil; pelvis nivelada; tronco estable; ojos abiertos.
+mujer: Equilibrio: una rodilla elevada con pie contrario estable. Variante de rodilla más alta contemplada por la fuente; vestuario incluye camiseta y Marcos lleva mallas bajo short.
+marcos: Equilibrio: una rodilla elevada con pie contrario estable. Variante de rodilla más alta contemplada por la fuente; vestuario incluye camiseta y Marcos lleva mallas bajo short.
+
+60. Marcha sentado con rodilla flexionada
+Fuente: https://www.nhs.uk/live-well/exercise/sitting-exercises/
+Criterios: Sentarse erguido sin reclinarse; manos en lados del asiento; elevar una rodilla flexionada y bajar con control; otro pie apoyado.
+mujer: Marcha sentado: rodilla levantada permanece flexionada durante el descenso; pie opuesto y manos conservan apoyo, tronco erguido. El bucle muestra elevación y regreso de una sola pierna, no alternancia completa.
+marcos: Marcha sentado Marcos: se conserva solo tramo 2–3 s, con elevación pequeña de rodilla flexionada y pie opuesto apoyado; se ralentiza 2,5 veces y se añade regreso invertido. Se descarta la primera elevación por ajuste del pie de apoyo. Requiere confirmar recorrido parcial y apoyo del talón con el coach.
+
+61. Estiramiento de bíceps sentado
+Fuente: https://www.acefitness.org/resources/everyone/exercise-library/208/seated-bent-knee-biceps-stretch/
+Criterios: Manos fijas; desplazamiento suave de cadera; columna alineada; sin rebotes.
+mujer: Bíceps sentado: pequeño avance de cadera con manos apoyadas detrás; movimiento sutil, sin cuantificar intensidad.
+marcos: Bíceps sentado: pequeño avance de cadera con manos apoyadas detrás; movimiento sutil, sin cuantificar intensidad.
