@@ -1563,6 +1563,21 @@ export const es = {
       ringMeals: 'Comidas: {{done}} de {{total}}',
       ringRoutine: 'Rutina: {{done}} de {{total}} series',
     },
+    exercise: {
+      eyebrow: 'Ejercicio',
+      open: 'Ver cómo se hace: {{exercise}}',
+      tapHint: 'Toca el muñequito para verlo',
+      play: 'Ver el movimiento',
+      pause: 'Pausar',
+      playLabel: 'Ver el movimiento de {{exercise}}',
+      pauseLabel: 'Pausar el movimiento de {{exercise}}',
+      start: 'Inicio',
+      end: 'Final',
+      how: 'Cómo se hace',
+      reducedNote: 'Tienes activado «reducir movimiento»: el muñequito no se mueve solo, pero puedes darle a ver.',
+      note: 'Muñequito de ejemplo, dibujado para la app. Antes de usarlo en un reto de verdad, Marcos revisa la técnica.',
+      missing: 'Este ejercicio no está en la lista.',
+    },
   },
 };
 

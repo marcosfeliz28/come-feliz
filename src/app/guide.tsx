@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Alert, Pressable, View } from 'react-native';
 
 import { GBody, GButton, GCard, GChip, GEyebrow, GPill, GSwitchRow, GTitle, GalaxyScreen } from '../components/Galaxy';
+import { ExerciseFigure } from '../components/ExerciseFigure';
 import { DayRing } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
 import { FEATURES } from '../config';
@@ -420,20 +421,24 @@ function ExerciseCard({
   return (
     <GCard accent="move">
       <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start', paddingLeft: spacing.xs }}>
-        {/* Room for the animation: none until there is a written licence (proposal v2, section 3). */}
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={{ width: 72, height: 72, borderRadius: 16, borderWidth: 1, borderStyle: 'dashed', borderColor: galaxy.border, backgroundColor: '#2B243D', alignItems: 'center', justifyContent: 'center' }}
+        {/* The little figure: tap it and it does the exercise (owner's request, 4 October 2026). */}
+        <Pressable
+          onPress={() => router.push({ pathname: '/exercise', params: { id: item.exercise, rx: prescription(item, t) } })}
+          accessibilityRole="button"
+          accessibilityLabel={t('plans.exercise.open', { exercise: ex.name[locale] })}
+          style={({ pressed }) => ({ width: 76, height: 76, borderRadius: 16, borderWidth: 1, borderColor: `${galaxy.move}88`, backgroundColor: '#2B243D', alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
         >
-          <Ionicons name="body-outline" size={30} color={galaxy.moveText} />
-        </View>
+          <ExerciseFigure exercise={item.exercise} size={70} />
+          <View style={{ position: 'absolute', right: 4, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="play" size={13} color={galaxy.onButton} style={{ marginLeft: 2 }} />
+          </View>
+        </Pressable>
         <View style={{ flex: 1, gap: 4 }}>
           <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }} accessibilityRole="header">
             {ex.name[locale]}
           </Text>
           <Text style={{ color: galaxy.moveText, fontSize: font.body, fontWeight: '700' }}>{prescription(item, t)}</Text>
-          <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('plans.guide.animationPending')}</Text>
+          <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{t('plans.exercise.tapHint')}</Text>
         </View>
       </View>
       <Text style={{ color: galaxy.text, fontSize: font.small, lineHeight: Math.round(font.small * 1.45), paddingLeft: spacing.xs }}>{ex.how[locale]}</Text>

@@ -2553,3 +2553,49 @@ y que toda la app se vea igual.
 - Android, iOS, TalkBack y VoiceOver.
 - La fluidez en un teléfono sencillo.
 - Que el plan de Higgsfield de Marcos permita usar las ilustraciones en una app que se vende.
+
+## Muñequitos que hacen el ejercicio (fase A3, 4 de octubre de 2026)
+
+**Pedido de Marcos.** Ya en la fase A, tocar el muñequito de un ejercicio y que haga el movimiento. Mandó
+como ejemplo una grabación de otra app (GymGoal Pro): una ficha con la posición de inicio y la final, y un
+video al tocar. Se tomó solo la idea de cómo se usa. No se copió nada de esa app, porque su contenido tiene
+derechos.
+
+**Qué se hizo:**
+- **Dibujos propios.** Muñequitos dibujados en código: no son un paquete con licencia, ni de IA, ni
+  copiados. Cada ejercicio son 2 posiciones clave, con posiciones intermedias donde una extremidad gira
+  mucho, y el muñequito se mueve entre ellas con suavidad, a unos 30 cuadros por segundo.
+  Archivo: `src/lib/exerciseMotion.ts`.
+- **Los 8 ejercicios de la guía de ejemplo:**
+  - sentadilla, puente de glúteos, zancada y flexiones;
+  - superman, plancha (solo respira), saltos de tijera y caminata.
+- **El dibujo:** `src/components/ExerciseFigure.tsx`. Es decorativo para el lector de pantalla y sale un
+  ícono si un ejercicio no tiene muñequito.
+- **Pantalla del ejercicio** (`src/app/exercise.tsx`):
+  - el muñequito grande haciendo el ejercicio en bucle, con «Pausar» y «Ver el movimiento»;
+  - las posiciones de inicio y final, una al lado de la otra;
+  - cómo se hace y «Si sientes dolor, para».
+  - Con «reducir movimiento» no empieza solo, aunque se puede poner. Se detiene al salir de la pantalla.
+- **En el reto,** cada tarjeta de ejercicio muestra su muñequito con un botón de play, y al tocarlo abre
+  esa pantalla (`src/app/guide.tsx`).
+
+**Cambio respecto a la propuesta.** La propuesta v2 dejaba la fase A sin animaciones hasta tener un
+paquete con licencia. Ahora hay dibujos propios, sin ese problema de licencia. Sigue pendiente lo
+importante: Marcos, como coach, revisa la técnica de cada movimiento antes de usarlo en un reto de verdad.
+La pantalla lo dice.
+
+**Comprobado:**
+- `exerciseMotion.test.ts`, con 5 pruebas:
+  - cada ejercicio de la guía tiene su muñequito;
+  - ninguna extremidad se estira ni se encoge más de un 25 % en todo el movimiento (muestreado 60 veces por
+    ciclo);
+  - nada se sale de la cuadrícula ni queda bajo el suelo;
+  - el ciclo empieza, llega al final y vuelve.
+- App: 48 archivos y 473 pruebas; `tsc` y `eslint` limpios.
+- Versión web en Chromium:
+  - al tocar el muñequito de la sentadilla se abre su pantalla;
+  - el dibujo cambia entre cuadros (4 distintos de 4) y queda quieto en pausa;
+  - se revisaron los 8 ejercicios en captura;
+  - sin errores.
+
+**Sin probar:** Android, iOS, lectores de pantalla y la fluidez en un teléfono sencillo.
