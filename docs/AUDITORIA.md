@@ -2691,3 +2691,27 @@ repdb.co el 4 de octubre de 2026, pago único):
 
 **Sin probar:** Android, iOS, lectores de pantalla, el peso real del instalador y la fluidez en un
 teléfono sencillo.
+
+## Pedido de dibujos de ejercicios a ChatGPT (4 de octubre de 2026)
+
+**Pedido del dueño:** «Quiero más calidad, usemos a ChatGPT».
+
+**Preparado:** `docs/EJERCICIOS_PARA_CHATGPT.md`, en tres pasos:
+- **Prueba:** dos personajes 3D propios, una mujer y un hombre, que hacen la sentadilla; Marcos elige.
+- **Lote 1, el reto:** los 8 ejercicios del reto más las flexiones con rodillas.
+- **Lote 2, glúteos:** una lista propuesta que Marcos confirma.
+
+Cada ejercicio va en una imagen partida en inicio y final, con la misma cámara, para que la app las
+alterne.
+
+**Regla de la licencia de RepDB:** a ChatGPT no se le da ningún dibujo de RepDB ni capturas de la app
+donde salgan, tampoco como referencia (término 5). Solo se adjuntan imágenes hechas por ChatGPT. Las
+posturas las escribió Claude, no se copiaron de los textos de RepDB.
+
+**Pendiente:**
+- Que Marcos haga la prueba y elija el personaje.
+- Que Marcos revise la técnica de cada imagen.
+- Integrar las imágenes en el reto cuando lleguen.
+- La biblioteca sigue con RepDB.
+
+Nada de esto cambia la app todavía.
