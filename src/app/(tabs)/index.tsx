@@ -159,7 +159,7 @@ export default function TodayScreen() {
   // Where the app opens (Settings → «Al abrir la app»): «Retos y planes», once per launch.
   const startTab = useApp((s) => s.startTab);
   useEffect(() => {
-    if (takeStartRedirect(startTab, FEATURES.plansPreview)) router.navigate('/coach');
+    if (takeStartRedirect(startTab, FEATURES.plansPreview)) router.navigate('/plans');
   }, [startTab]);
 
   // A copied or saved meal was added (or undone) while this screen is open: show it.

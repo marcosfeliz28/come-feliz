@@ -5,6 +5,7 @@ import { KeyboardAvoidingView, Platform, ScrollView, View } from 'react-native';
 import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { PlansWelcome } from '../components/PlansWelcome';
 import { ActivityFields, AboutYouFields, GoalFields, GoalsProblemNote, MacroStyleFields, useProfileForm } from '../components/ProfileForm';
 import { Body, Button, Card, OptionCard, Small, Title } from '../components/ui';
 import { BRAND, FEATURES } from '../config';
@@ -69,6 +70,21 @@ export default function OnboardingScreen() {
 
   const f = (n: number) => formatNumber(n, locale);
 
+  // With the plans preview, the first screen is the two paths in the area's own style.
+  if (step === 0 && FEATURES.plansPreview) {
+    return (
+      <PlansWelcome
+        path={path}
+        showError={pathError}
+        onPick={(p) => {
+          setPath(p);
+          setPathError(false);
+        }}
+        onStart={next}
+      />
+    );
+  }
+
   return (
     <KeyboardAvoidingView style={{ flex: 1, backgroundColor: c.background }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView
@@ -87,32 +103,6 @@ export default function OnboardingScreen() {
               {t('onboarding.welcomeBody')}
             </Body>
             <Small>{t('onboarding.byCoach', { coach: BRAND.coachName })}</Small>
-            {FEATURES.plansPreview && (
-              <View style={{ alignSelf: 'stretch', gap: spacing.md }}>
-                <Title style={{ fontSize: font.large }}>{t('onboarding.pathTitle')}</Title>
-                <OptionCard
-                  icon="barbell-outline"
-                  title={t('onboarding.pathPlans', { coach: BRAND.coachName.split(' ')[0] })}
-                  subtitle={t('onboarding.pathPlansHint')}
-                  selected={path === 'plans'}
-                  onPress={() => {
-                    setPath('plans');
-                    setPathError(false);
-                  }}
-                />
-                <OptionCard
-                  icon="restaurant-outline"
-                  title={t('onboarding.pathCounter')}
-                  subtitle={t('onboarding.pathCounterHint')}
-                  selected={path === 'today'}
-                  onPress={() => {
-                    setPath('today');
-                    setPathError(false);
-                  }}
-                />
-                <Small>{t(pathError ? 'onboarding.pathRequired' : 'onboarding.pathChange')}</Small>
-              </View>
-            )}
           </View>
         )}
 
