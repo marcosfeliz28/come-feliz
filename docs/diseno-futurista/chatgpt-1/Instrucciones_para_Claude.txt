@@ -1,0 +1,219 @@
+COME FELIZ — PROPUESTA VISUAL PARA ANDROID E IOS
+Fecha: 4 de octubre de 2026 — bienvenida, revisión 2
+Estado: propuesta para revisión. No está integrada en la app.
+
+OBJETIVO
+Subir la calidad de las cuatro pantallas a un estilo profesional, humano y
+realista, con sobriedad visual inspirada en aplicaciones de salud. Conservar
+el concepto galáctico, las órbitas, el latido, la profundidad, el 21 y el anillo
+doble, sin apariencia de juguete ni exceso de neón.
+Marcos Feliz sigue identificado como coach. El diseño no acredita formación
+médica ni convierte la aplicación en una consulta o producto médico.
+
+ENTREGABLES
+1-bienvenida.png
+2-retos-y-planes.png
+3-reto-21-dias.png
+4-un-dia-del-reto.png
+Las capturas se producen a 1170 x 2532 píxeles, mediante renderizado de una
+interfaz de 390 x 844 a escala 3. El texto y los controles se dibujan en código.
+Las ilustraciones se generaron por separado; no se garantiza que su detalle
+nativo sea de 1170 x 2532. Son renders ilustrativos, no fotografías.
+index.html: referencia visual navegable; abrirlo con los assets en su carpeta.
+No es una aplicación React Native, no tiene compras, ni datos reales ni backend.
+Las interacciones sin destino implementado son únicamente referencias visuales.
+
+REGLAS QUE SE CONSERVAN
+- Copiar literalmente los textos del documento original adjunto por Marcos.
+- Marca y autoría: Come Feliz y Marcos Feliz.
+- No introducir precios, productos, testimonios, reseñas ni promesas.
+- Las duraciones, los 30 cupos y los ajustes son textos aportados por Marcos;
+  no constituyen datos verificados de una oferta comercial activa.
+- No presentar a Marcos como médico, nutricionista o profesional de la salud.
+- Sin personas, cuerpos, fotos de antes y después, emojis ni marcas externas.
+- Sin embarazo, fertilidad, posparto, medicinas ni suplementos.
+- Mantener los datos del día como placeholders, sin inventar calorías o macros.
+- Mantener Hoy, Progreso, Registrar, Coach y Ajustes. La propuesta incorpora
+  la navegación en las cuatro vistas por la regla general del documento.
+  La bienvenida original no la mostraba; revisar su visibilidad en onboarding
+  antes de integrar, sin agregar funciones no autorizadas.
+
+DIRECCIÓN VISUAL
+- Fondo oscuro con matices de grafito y azul, galaxia sugerida discretamente.
+- Cristal óptico, acero cepillado y cerámica satinada en las ilustraciones.
+- Manzana, pesa y trofeo con texturas más realistas; marca sonriente discreta.
+- Tarjetas estables y alineadas. La profundidad se expresa por borde, material
+  y sombra; no inclinar el texto ni reducir su legibilidad por perspectiva.
+- Reflejos contenidos; sin partículas animadas, destellos intensos ni blur vivo.
+- Los íconos de controles siguen siendo vectoriales y reconocibles: la
+  legibilidad del control es más importante que una miniatura fotográfica.
+
+COLORES EXACTOS PARA IMPLEMENTACIÓN
+Fondo principal: #090B18
+Matiz azul superior: #1D2443
+Matiz grafito: #242130
+Tarjeta sólida: #191D2C
+Barra inferior: #111624
+Texto principal: #F7F5FF
+Texto secundario: #C4C4D9
+Borde neutro: #394052
+Comida / coral: #FF8A63
+Ejercicio / violeta: #9B6BFF
+Salud, agua y progreso / turquesa: #2DD4BF
+Motivación / dorado: #FFC857
+Botón principal sólido: #B83E24
+Texto del botón: #FFFFFF
+
+Contraste calculado con luminancia relativa sRGB y fórmula WCAG:
+contraste = (luminancia mayor + 0.05) / (luminancia menor + 0.05).
+Los resultados exactos de los pares base se incluyen en Verificacion.txt.
+Comprobar de nuevo cualquier color o transparencia que se cambie.
+Los renders decorativos no sirven para certificar contraste del texto.
+
+TIPOGRAFÍA
+Manrope, Google Fonts, licencia SIL Open Font License 1.1.
+Archivos locales 400, 500, 600, 700 y 800; licencia incluida en assets.
+Usar 500 para lectura, 700 para controles y 800 para títulos.
+Los tamaños siguientes son unidades lógicas de referencia, no píxeles físicos:
+
+Pantalla 1: título 25/31, pregunta 20/28, títulos de opciones 15/20,
+descripciones 13/18, texto introductorio 14/21, notas 12/17,
+botón 15. En la app ampliar tipografía según preferencias del sistema;
+permitir scroll y crecimiento de las tarjetas antes que recortar el texto.
+
+Pantalla 2: título 31, tarjetas 17/22, coach 17/24,
+descripciones 12.5/18, coach secundario 12/17, etiquetas 12/18.
+
+Pantalla 3: título 26/34, descripción 13/19, selector 14,
+sección Qué incluye 18/24, lista 13.5/19, avisos 12/18, botón 15.
+
+Pantalla 4: título 25/34, número del día 41/49, estados y macros 12/18,
+nombre de comida 13/18, porciones 12/17, controles 12.
+Nunca usar texto menor de 12 unidades lógicas como tamaño base.
+
+ESPACIOS, CONTROLES Y MATERIALES
+Márgenes laterales: 20; 16 en pantallas estrechas.
+Relleno de tarjeta: entre 12 y 16, según su contenido.
+Separación entre tarjetas: entre 10 y 13.
+Esquinas: 23 en tarjetas; 15-18 en controles.
+Borde: 1; iconos de línea: 1.5-1.8 de grosor.
+Sombra de tarjeta: desplazamiento vertical 8, radio 22, negro al 13 %.
+Luz superior: línea estática con blanco tenue, fuera del texto.
+Botón principal: altura mínima 48; en bienvenida, 50.
+IconButton: área 48 x 48; pestañas: área de altura mínima 52.
+Opciones: pulsable toda la tarjeta. Iconos pequeños no son botones separados.
+Agregar rol, nombre, estado seleccionado o deshabilitado para accesibilidad.
+El estado elegido tiene indicador y estado semántico; no depende solo del color.
+
+MEJORAS POR PANTALLA
+1. Bienvenida, revisión 2:
+   Arte generado con Higgsfield (GPT Image 2.5), esfera de marca coral,
+   miniaturas de comida, ejercicio y progreso con reflejos de cristal.
+   El resultado original es de 2048 x 2048 y contiene una composición completa.
+   La referencia usa solo recortes visuales decorativos mediante CSS: el hero
+   y las dos medallas. Nunca mostrar el texto generado dentro del asset.
+   Los textos, opciones y navegación se reconstruyen como controles reales.
+   Título alineado a la izquierda, autoría clara y tarjetas de cristal oscuro;
+   dos caminos con la misma importancia estructural; primera opción elegida
+   mediante borde, marca de verificación y estado de radio; latido fino y calmado;
+   botón de contraste alto y fondo sólido.
+2. Retos y planes:
+   Identidad discreta, tarjeta de coach con MF y sin retrato; tres ofertas con
+   ritmo consistente; acento coral, violeta o turquesa en borde e icono; título,
+   descripción y etiqueta separados; navegación inferior clara.
+3. Reto de 21 días:
+   21 realista en cerámica y metal; selector con estado semántico; lista vertical
+   de beneficios más legible; aviso médico y nota de precio sin esconderse;
+   botón amplio y estable. No se muestra un precio numérico.
+4. Un día del reto:
+   Dos anillos precisos: exterior para comidas e interior para rutina;
+   muestra 1/4 (25 %) de comidas y rutina pendiente. El 8 es el día, no el
+   porcentaje completado. Las etiquetas aclaran el significado de los anillos.
+   Macros separados de acciones, comida anotada distinguida de pendiente,
+   Deshacer / Lo comí / Hecho amplios. El botón final aparece deshabilitado
+   en esta muestra incompleta. La regla de habilitación debe confirmarse
+   contra los requisitos de producto antes de integrar.
+
+ANIMACIONES PROPUESTAS PARA LA APP
+En la bienvenida revisada el hero permanece estático. El hero del 21 conserva
+una flotación leve, desactivada cuando se pide reducir movimiento.
+Las capturas son estáticas. No se entrega una animación por esfera ya separada.
+
+Elemento                 Movimiento                         Duración
+Hero bienvenida          Desplazamiento vertical +/- 3      6 s, suave
+Órbita por esfera*       Recorrido elíptico calmado         24 s por vuelta
+Carita de marca          Escala entre 1.00 y 1.01           5 s
+Línea de latido          Una pasada de luz tenue            6 s entre pasadas
+21                       Desplazamiento vertical +/- 2      6 s
+Tarjetas                 Aparición con opacidad             180 ms, una vez
+Selección                Cambio de borde y estado           140 ms
+Botón al pulsar          Escala entre 1.00 y 0.985           100 ms
+Anillos de progreso      Actualizar hasta valor real        300 ms
+
+*Para órbitas independientes, necesitarás capas separadas por objeto; no
+rotar toda la ilustración haciendo que símbolos y textos queden al revés.
+Los assets entregados son composiciones planas. Hasta disponer de capas,
+usar la flotación leve del conjunto o la versión estática.
+No iniciar múltiples bucles por defecto en equipos modestos.
+
+REDUCIR MOVIMIENTO
+Respetar la preferencia del sistema en Android e iOS. Consultar el estado al
+inicio y escuchar cambios mediante AccessibilityInfo de React Native.
+Sin flotación, giro, latido animado, entrada o escala al pulsar.
+Mantener reflejos, posiciones fijas, líneas de órbita y geometría completa.
+Estados y anillos cambian directamente a su valor real.
+Los colores y la información son iguales en ambas versiones.
+Pausar animaciones cuando la vista pierde foco o la app pasa a segundo plano.
+
+ANDROID E IOS — GUÍA PARA CLAUDE
+- Implementar con React Native / Expo respetando el proyecto existente.
+- SafeAreaProvider e insets reales: no fijar notch, isla dinámica, barra de
+  estado o navegación de Android a las medidas de estas capturas.
+- Mantener el contenido y los botones fuera de barras y gestos del sistema.
+- No asumir que 1170 x 2532 es el tamaño universal de los teléfonos.
+  Ese es el lienzo de entrega; el layout nativo es flexible.
+- Usar ScrollView donde sea necesario. Mantener la barra inferior visible,
+  con padding seguro y sin superponer el botón de acción.
+- Dejar crecer altura de textos y tarjetas con Dynamic Type/font scaling.
+  No usar numberOfLines para cortar textos esenciales ni desactivar escalado.
+- Objetivos de toque de al menos 48 x 48 unidades lógicas en ambos sistemas;
+  Android recomienda 48 dp. Confirmar los límites físicos con el layout nativo.
+- VoiceOver/TalkBack: nombres de acciones, roles, estados elegidos, orden de
+  lectura; imágenes decorativas fuera del árbol de accesibilidad.
+- Los placeholders son datos faltantes, no pueden mostrarse como 0 o datos
+  calculados si el plan aún no los aporta.
+- No usar 3D en tiempo real, vídeo, partículas, blur dinámico ni sombras
+  animadas. Cargar las imágenes estáticas localmente, sin pedirlas en cada frame.
+- Medir en un Android de gama de entrada y un iPhone real; no afirmar fluidez,
+  cumplimiento de accesibilidad o compatibilidad nativa solo por la captura.
+
+PRUEBAS NATIVAS PENDIENTES
+No se ejecutó una app compilada para Android o iOS ni se usaron dispositivos
+físicos. Quedan por validar insets reales, lectura con TalkBack/VoiceOver,
+fuente ampliada, contraste compuesto, memoria y tiempos de animación.
+Los controles de compras, registro y requisitos no están implementados aquí.
+La propuesta requiere revisión de Marcos antes de integrarse en su aplicación.
+
+FUENTES TÉCNICAS CONSULTADAS
+Android, visibilidad de texto y tamaños de toque:
+https://developer.android.com/guide/topics/ui/accessibility/apps
+Expo, safe areas:
+https://docs.expo.dev/develop/user-interface/safe-areas/
+React Native, AccessibilityInfo y reducir movimiento:
+https://reactnative.dev/docs/accessibilityinfo
+WCAG, fórmula y criterios de contraste:
+https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+Manrope, fuente y licencia:
+https://fonts.google.com/specimen/Manrope
+https://github.com/google/fonts/blob/main/ofl/manrope/OFL.txt
+
+Los cambios visuales y tiempos anteriores son decisiones de diseño propuestas;
+las fuentes respaldan pautas técnicas, no avalan la calidad médica de la app.
+
+ALCANCE DE ESTA REVISIÓN
+Solo se reemplazó la bienvenida. Los PNG de Retos y planes, Reto de 21 días
+y Un día del reto son idénticos a los aprobados anteriormente.
+El original de Higgsfield se conserva en assets/bienvenida-higgsfield.png
+como fuente decorativa. Para producción nativa conviene exportar hero y
+medallas como assets separados, optimizados, y mantener todo texto nativo.
+No colocar la pantalla completa como una sola imagen pulsable.

@@ -2472,3 +2472,37 @@ Marcos la apruebe.
 - 9 imágenes en `docs/diseno-futurista/`: las 4 de la muestra y 5 capturas de la fase A2 en la versión web.
 
 Reúne los dos pedidos anteriores (que se quedan como estaban) y añade la parte de adentro del reto.
+
+## Propuesta de diseño de ChatGPT, revisión (4 de octubre de 2026)
+
+Marcos mandó `Come_Feliz_Android_iOS.zip`, la propuesta de ChatGPT, revisión 2. Se guardan en
+`docs/diseno-futurista/chatgpt-1/` las 4 pantallas y los dos textos que la acompañan. Las ilustraciones
+y la fuente siguen en el ZIP de Marcos hasta que se integren.
+
+**Lo que trae:**
+- 4 pantallas a 1170 × 2532: bienvenida, Retos y planes, ficha del reto y un día del reto;
+- una referencia HTML;
+- la fuente Manrope (licencia OFL incluida);
+- dos ilustraciones: la órbita de la bienvenida, hecha con Higgsfield (GPT Image 2.5), y el «21» realista
+  con fondo transparente.
+
+**Comprobado por Claude:**
+- Los 10 pares de contraste que declara dan exactamente lo mismo al recalcularlos (de 5,60:1 a 15,52:1).
+- Los textos de las 4 pantallas coinciden con el pedido.
+- No hay precios, personas, cuerpos, suplementos ni temas de embarazo.
+- La referencia HTML no carga nada de internet: solo sus archivos locales y un script propio.
+
+**Observaciones antes de integrarla:**
+1. La bienvenida muestra la barra de abajo, y en el primer arranque esa barra no existe. ChatGPT mismo
+   lo marca. Se quita.
+2. El arte de la bienvenida es una pantalla completa con texto generado dentro. Solo sirven los recortes
+   de la órbita y de las medallas, pasados a WebP. Nunca la imagen entera ni su texto.
+3. En «Un día del reto», «Marcar el día como cumplido» sale desactivado. La app deja marcarlo en
+   cualquier día que ya llegó; se mantiene así.
+4. Ese mismo día marca la pestaña «Hoy» y pone la flecha de volver a la derecha. En la app es «Coach» y
+   la flecha va a la izquierda.
+5. Propone Manrope. La app usa Inter, elegida por Marcos el 2 de octubre. Decide Marcos.
+6. Falta verificar que el plan de Higgsfield de Marcos permita usar las imágenes en una app comercial.
+7. No llegaron las pantallas de adentro del reto (elegir el día 1, «Lo comí» y la rutina) ni los 12
+   íconos del pedido completo. Se puede aplicar la misma guía de estilo a esas pantallas.
+8. Nada probado en teléfonos: ChatGPT lo dice y aquí tampoco se probó.

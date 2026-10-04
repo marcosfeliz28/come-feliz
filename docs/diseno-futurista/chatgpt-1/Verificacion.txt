@@ -1,0 +1,41 @@
+VERIFICACION DE LA PROPUESTA — 4 de octubre de 2026 — bienvenida, revisión 2
+
+Capturas generadas con un lienzo de 390 x 844 y escala 3:
+1-bienvenida.png: 1170 x 2532 píxeles.
+2-retos-y-planes.png: 1170 x 2532 píxeles.
+3-reto-21-dias.png: 1170 x 2532 píxeles.
+4-un-dia-del-reto.png: 1170 x 2532 píxeles.
+
+Manrope cargada y comprobada en las cuatro capturas.
+En 390 x 844, las cuatro vistas caben sin scroll vertical en la captura.
+En 320 x 640, las cuatro vistas usan scroll vertical; no se detectó
+desbordamiento horizontal, la barra inferior termina en el borde de la
+vista y ningún control visible tiene un área menor de 48 x 48.
+Se inspeccionaron visualmente las cuatro pantallas.
+
+Contraste sRGB calculado para pares base, sin efectos decorativos:
+#F7F5FF sobre #191D2C: 15.52:1
+#C4C4D9 sobre #191D2C: 9.77:1
+#FFFFFF sobre #B83E24: 5.60:1
+#FF8A63 sobre #191D2C: 7.23:1
+#C4C4D9 sobre #111624: 10.52:1
+#FFD0B9 sobre #302521: 10.60:1
+#D8C7FF sobre #2B243D: 9.51:1
+#A3EBDF sobre #1C3333: 9.87:1
+#FFFFFF sobre #713222: 9.63:1
+#C4C4D9 sobre #242B3B: 8.25:1
+
+Estas comprobaciones corresponden a la referencia HTML y sus capturas.
+No certifican una app nativa ni rendimiento de Android o iOS.
+Faltan pruebas en dispositivos, lectores de pantalla y texto ampliado.
+Las animaciones independientes por esfera no están implementadas.
+Ver Instrucciones_para_Claude.txt para las limitaciones y los siguientes pasos.
+
+Revisión 2: nueva bienvenida inspeccionada visualmente a 1170 x 2532.
+En 390 x 844, contenido: 760 unidades, sin scroll; botón termina en 746
+y navegación empieza en 760. Manrope 500 cargada.
+Los tres PNG aprobados se compararon por SHA-256 con el paquete anterior.
+En 320 x 640, la nueva bienvenida mide 749 unidades de contenido con
+556 visibles: scroll vertical, sin desbordamiento horizontal. Navegación
+termina en 640; botones de al menos 50 de alto y pestañas de al menos 52.
+Cambio de selección comprobado: aria-checked actualizado a true.
