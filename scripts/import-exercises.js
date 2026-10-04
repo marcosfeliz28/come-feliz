@@ -22,6 +22,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 
+const { englishName, spanishName } = require('./exercise-names');
+
 const ROOT = path.join(__dirname, '..');
 const OUT_JSON = path.join(ROOT, 'src/data/exercises.json');
 const OUT_TS = path.join(ROOT, 'src/data/exerciseImages.ts');
@@ -66,7 +68,7 @@ for (const e of list) {
   frames.push([e.id, names]);
   exercises.push({
     id: e.id,
-    name: { es: text(e.name_es, `${e.id}.name_es`), en: text(e.name_en, `${e.id}.name_en`) },
+    name: { es: spanishName(e.id, text(e.name_es, `${e.id}.name_es`)), en: englishName(e.id, text(e.name_en, `${e.id}.name_en`)) },
     about: { es: text(e.description_es, `${e.id}.description_es`), en: text(e.description_en, `${e.id}.description_en`) },
     steps: { es: lines(e.instructions_es, `${e.id}.instructions_es`), en: lines(e.instructions_en, `${e.id}.instructions_en`) },
     tips: { es: e.tips_es?.length ? lines(e.tips_es, `${e.id}.tips_es`) : [], en: e.tips_en?.length ? lines(e.tips_en, `${e.id}.tips_en`) : [] },

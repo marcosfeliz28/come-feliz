@@ -2876,3 +2876,43 @@ ChatGPT no tuvo acceso a este repositorio: trabajó con una copia del 30 de sept
 
 **Sin probar:** Android, iPhone, lectores de pantalla y rendimiento real. Hace falta la compilación
 nueva de la sección anterior.
+
+## Nombres de los ejercicios y lista de máquinas para ChatGPT (4 de octubre de 2026)
+
+**Pedido del dueño:** que Claude se encargue de los nombres de los ejercicios, y una lista de ejercicios
+con máquina, por músculo, para producirla en dos ventanas de ChatGPT a la vez.
+
+**Nombres de la biblioteca** (`scripts/exercise-names.js`, aplicado por `scripts/import-exercises.js`; se
+volvió a importar y solo cambió `src/data/exercises.json`):
+- **Mayúsculas como en español:** solo la primera palabra y los nombres propios (Smith, Arnold, Pallof,
+  Pilates, Scott…). Ejemplo: «Prensa de piernas», no «Prensa de Piernas».
+- **Términos en español:**
+  - «Push-Up» pasa a «Flexiones» (7 ejercicios);
+  - los levantamientos olímpicos usan su nombre en español (cargada, arrancada, envión, dos tiempos);
+  - «Skull crusher» pasa a «Press francés»;
+  - «Hack squat» pasa a «Sentadilla hack»;
+  - «Pec deck» pasa a «Contractora de pecho (pec deck)»;
+  - los nombres de core en inglés pasan al español con el término inglés entre paréntesis.
+- **Términos de gimnasio que se quedan:** curl, press, crunch, hip thrust, face pull.
+- **Sin marcas:** TRX pasa a «en suspensión» (12) y SkiErg a «Máquina de esquí» (también en inglés). La
+  búsqueda sigue encontrándolos por las palabras de antes.
+- **«Kettlebell» pasa a «pesa rusa»** en los nombres y en el filtro de equipo en español.
+- **Nombres de los 21 videos:** `VIDEO_NAMES` en `src/lib/exerciseVideos.ts`. El reto conserva los
+  nombres de su plan.
+- **Pruebas:**
+  - ninguna palabra en mayúscula salvo nombres propios;
+  - ningún «push-up», TRX, SkiErg ni «kettlebell» en los nombres en español;
+  - la búsqueda encuentra los renombrados;
+  - los 21 videos tienen nombre en los dos idiomas.
+
+**Lista de máquinas:** `docs/MAQUINAS_PARA_CHATGPT.md`.
+- **30 ejercicios:** 15 de piernas y glúteos (números 22 a 36) y 15 de tren superior y abdomen (37 a 51).
+- **Por ejercicio:** clave, nombre en español e inglés, cámara, postura de inicio y final (escritas por
+  Claude, no copiadas de RepDB) y músculos.
+- **Entrega:** lotes de 5 ejercicios, inventario con huellas y nada de código.
+- **Para Claude:** una tabla con el ejercicio de la biblioteca de cada uno, para enlazarlo solo si coincide
+  de verdad.
+- **Condiciones para usar dos ventanas:** listas y números distintos, la misma hoja de personajes, los
+  créditos compartidos y revisión por lotes.
+
+**Sin probar:** nada nuevo en teléfonos. El cambio de nombres se comprobó con `tsc`, `eslint` y 493 pruebas.

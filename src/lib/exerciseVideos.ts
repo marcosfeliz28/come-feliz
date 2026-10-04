@@ -1,4 +1,5 @@
 import { exerciseMedia, type ExerciseCharacter, type ExerciseMedia, type ExerciseMediaKey } from '../../assets/come-feliz/exercises';
+import type { LocalizedText } from './types';
 
 export type { ExerciseCharacter, ExerciseMedia, ExerciseMediaKey };
 
@@ -46,6 +47,35 @@ export const GLUTE_PLAN_VIDEOS: readonly ExerciseMediaKey[] = [
   'subida-banco',
   'frog-pump',
 ];
+
+/**
+ * The name of each video's exercise, as the app writes it (Claude names them; owner's request of
+ * 4 October 2026). A plan that links a video keeps its own name for the exercise; these are for the
+ * exercises that have no other name yet, like the glute plan's.
+ */
+export const VIDEO_NAMES: Readonly<Record<ExerciseMediaKey, LocalizedText>> = {
+  sentadilla: { es: 'Sentadilla', en: 'Squat' },
+  'puente-gluteos': { es: 'Puente de glúteos', en: 'Glute bridge' },
+  zancada: { es: 'Zancada al frente', en: 'Forward lunge' },
+  flexiones: { es: 'Flexiones', en: 'Push-ups' },
+  'flexiones-rodillas': { es: 'Flexiones con rodillas apoyadas', en: 'Knee push-ups' },
+  superman: { es: 'Superman', en: 'Superman' },
+  plancha: { es: 'Plancha', en: 'Forearm plank' },
+  'saltos-tijera': { es: 'Saltos de tijera', en: 'Jumping jacks' },
+  caminata: { es: 'Caminata', en: 'Walking' },
+  'hip-thrust': { es: 'Hip thrust en banco con mancuerna', en: 'Dumbbell bench hip thrust' },
+  'puente-una-pierna': { es: 'Puente de glúteos a una pierna', en: 'Single-leg glute bridge' },
+  'patada-cuadrupedia': { es: 'Patada de glúteo en cuadrupedia', en: 'Quadruped glute kickback' },
+  'abduccion-cuadrupedia': { es: 'Abducción de cadera en cuadrupedia', en: 'Quadruped hip abduction' },
+  'almeja-banda': { es: 'Almeja con mini banda', en: 'Banded clamshell' },
+  'caminata-lateral-banda': { es: 'Caminata lateral con mini banda', en: 'Banded lateral walk' },
+  'sentadilla-sumo-mancuerna': { es: 'Sentadilla sumo con mancuerna', en: 'Dumbbell sumo squat' },
+  'sentadilla-bulgara': { es: 'Sentadilla búlgara', en: 'Bulgarian split squat' },
+  'zancada-atras': { es: 'Zancada hacia atrás', en: 'Reverse lunge' },
+  'peso-muerto-rumano': { es: 'Peso muerto rumano con mancuernas', en: 'Dumbbell Romanian deadlift' },
+  'subida-banco': { es: 'Subida al banco', en: 'Step-up' },
+  'frog-pump': { es: 'Puente de rana (frog pump)', en: 'Frog pump' },
+};
 
 export const CHARACTERS: readonly ExerciseCharacter[] = ['marcos', 'mujer'];
 

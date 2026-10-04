@@ -79,6 +79,34 @@ describe('exercise library: data', () => {
   });
 });
 
+describe('exercise library: names (Claude names them; owner, 4 October 2026)', () => {
+  const KEEP = new Set(['Smith', 'Z', 'V', 'T', 'Y', 'I', 'II', 'III', 'Arnold', 'Pallof', 'Zottman', 'Pendlay', 'Spoto', 'Svend', 'Scott', 'Jefferson', 'Pilates']);
+
+  it('Spanish names are written as in Spanish: only the first word and proper names in capitals', () => {
+    for (const e of all) {
+      const words = e.name.es.split(' ');
+      const wrong = words.slice(1).filter((w) => /^[A-ZÁÉÍÓÚÑ]/.test(w) && !KEEP.has(w));
+      expect([e.id, wrong]).toEqual([e.id, []]);
+      expect([e.id, /^[A-ZÁÉÍÓÚÑ]/.test(e.name.es)]).toEqual([e.id, true]);
+    }
+  });
+
+  it('push-ups are «flexiones», and no name carries a brand', () => {
+    for (const e of all) {
+      expect([e.id, /push-?ups?/i.test(e.name.es)]).toEqual([e.id, false]);
+      expect([e.id, /\b(TRX|SkiErg)\b/i.test(`${e.name.es} ${e.name.en}`)]).toEqual([e.id, false]);
+      expect([e.id, /kettlebell/i.test(e.name.es)]).toEqual([e.id, false]);
+    }
+    expect(libraryExercise('push-up')?.name.es).toBe('Flexiones');
+    expect(libraryExercise('leg-press')?.name.es).toBe('Prensa de piernas');
+  });
+
+  it('searching still finds a renamed exercise by its old words', () => {
+    expect(searchLibrary('trx row', { locale: 'es' }).map((e) => e.id)).toContain('trx-row');
+    expect(searchLibrary('flexiones', { locale: 'es' }).map((e) => e.id)).toContain('push-up');
+  });
+});
+
 describe('exercise library: labels', () => {
   it('every equipment, muscle, level, zone and gear has its name in both languages', () => {
     const muscles = new Set(all.flatMap((e) => [...e.primary, ...e.secondary]));

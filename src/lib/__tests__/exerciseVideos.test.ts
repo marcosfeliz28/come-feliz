@@ -6,7 +6,7 @@
  * the glute plan wait for that plan: no screen links them yet.
  */
 import { exerciseMedia } from '../../../assets/come-feliz/exercises';
-import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GLUTE_PLAN_VIDEOS, GUIDE_VIDEOS, guideVideo, isCharacter, isOnScreen } from '../exerciseVideos';
+import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GLUTE_PLAN_VIDEOS, GUIDE_VIDEOS, guideVideo, isCharacter, isOnScreen, VIDEO_NAMES } from '../exerciseVideos';
 import { libraryExercise } from '../exerciseLibrary';
 import { exercise, EXERCISES } from '../guideExample';
 
@@ -66,6 +66,15 @@ describe('exercise videos: which exercise shows which video', () => {
     for (const key of GLUTE_PLAN_VIDEOS) expect([key, used.has(key)]).toEqual([key, false]);
     // Between them, every video of the package is accounted for.
     expect([...used, ...GLUTE_PLAN_VIDEOS].sort()).toEqual(Object.keys(exerciseMedia).sort());
+  });
+
+  it('every video has its exercise name in Spanish and English, each name once', () => {
+    expect(Object.keys(VIDEO_NAMES).sort()).toEqual(Object.keys(exerciseMedia).sort());
+    const names = Object.values(VIDEO_NAMES);
+    for (const n of names) expect(n.es.length > 0 && n.en.length > 0).toBe(true);
+    expect(new Set(names.map((n) => n.es)).size).toBe(names.length);
+    // The guide's exercises keep the names of the plan.
+    expect(VIDEO_NAMES[GUIDE_VIDEOS.pushup].es).toBe(exercise('pushup')?.name.es);
   });
 
   it('the character is a known one; the default is Marcos', () => {
