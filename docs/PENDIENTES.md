@@ -39,7 +39,7 @@ archivo y la línea que se citan.
 | # | Qué | Frena |
 |---|---|---|
 | O1 | Cuentas: Apple Developer, Google Play (con la prueba cerrada de 12 personas y 14 días), Cloudflare, Anthropic, RevenueCat y AdMob | Publicar |
-| O2 | Servidor: cuenta, llave, subdominio `marcosfeliz`, base y tablas **hechos** (`docs/SERVIDOR_PASO_A_PASO.md`, «Estado»). Falta tu «despliega» para publicar el Worker. Sin servidor no hay enlaces de privacidad, términos y soporte | Publicar |
+| O2 | ~~Servidor en internet~~ **Hecho** (5 de octubre): `https://come-feliz-server.marcosfeliz.workers.dev`, con base, tablas y secretos propios. Falta comprobar las páginas (red del entorno o tu teléfono) y poner `ANTHROPIC_API_KEY` en el panel de Cloudflare cuando se pruebe la foto con IA (`docs/SERVIDOR_PASO_A_PASO.md`, «Estado») | Publicar |
 | O3 | Productos en las tiendas: los 5 actuales y el precio de `comefeliz_coach_1m`; más adelante, los de retos y planes (30, 150 a 420 y 95 a 255 USD) | Publicar |
 | O4 | **Higgsfield, uso comercial:** las 93 fotos de comida de la app y 3 de las 21 se hicieron con Higgsfield (GPT Image 2.5), igual que el arte y los videos de los retos. Su centro de ayuda dice que no restringe el uso comercial; guías de terceros dicen que el plan gratis lo excluye y pone marca de agua. Confirmar con qué plan se hicieron (de pago y sin marca de agua) y guardar una captura del plan con la fecha. Si no se puede, la app usa los dibujos que ya salen para las 60 fotos que faltan | Publicar |
 | O5 | Revisión profesional (nutricionista): la fórmula de proteína al 50 %, los 87 platos caseros, el semáforo, el plato y la revisión semanal, y los menús de los retos (AUDITORIA.md:2117; `docs/revision-nutricional`) | Publicar |

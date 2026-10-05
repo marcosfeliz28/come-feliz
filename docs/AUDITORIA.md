@@ -3493,3 +3493,32 @@ Sigue igual:
 - La dirección todavía no responde.
 
 Esperan la palabra «despliega».
+
+## 5 de octubre de 2026: servidor publicado (pasos D, E y G)
+
+El dueño escribió «despliega».
+
+**Hecho por Claude:**
+- **Prueba en seco** (`wrangler deploy --dry-run`): 820 KB, 177 KB comprimido. El plan gratis permite 3 MB.
+- **D.** `npm run deploy`:
+  - las migraciones ya estaban al día;
+  - el Worker `come-feliz-server` quedó en `https://come-feliz-server.marcosfeliz.workers.dev`, versión `e26992d8-779a-415d-9987-ba8b451fd058`;
+  - los crons `17 8 * * *` y `*/10 * * * *` están activos.
+- **E. Secretos**, generados en la sesión sin mostrarlos en pantalla, en el chat ni en archivos:
+  - `TOKEN_SECRET`: 32 bytes aleatorios, en hexadecimal;
+  - `PLANS_SIGNING_KEY`: clave Ed25519 hecha con `server/scripts/plans-signing-key.mjs`. Su clave pública (43 caracteres) está en `PLANS_PUBLIC_KEY` (`src/config.ts`).
+  - `wrangler secret list` muestra solo esos dos.
+- **G.** La dirección está en `PUBLICAR.md` (pasos 2 y 6), con las cuatro páginas.
+
+**Sigue apagado:**
+- `PLANS_ENABLED = "false"` en el servidor y `FEATURES.plansStore = false` en la app.
+- `COACH_CODES_ENABLED` y `COACH_MESSAGES_ENABLED` en `"false"`.
+- `CONTACT_EMAIL` vacío.
+
+**Comprobado:** app con 56 archivos y 551 pruebas, `tsc` y `eslint` limpios. Servidor con 36 archivos y 701 pruebas.
+
+**No comprobado:**
+- **F.** Que las páginas abran. Desde la sesión de Claude, `workers.dev` da `403` por la red del entorno.
+- La pareja de claves de punta a punta, con una firma del servidor verificada por la app. Se crearon juntas con el mismo script, pero la prueba real necesita la fase B encendida.
+- La foto con IA: falta `ANTHROPIC_API_KEY`.
+- RevenueCat: faltan sus secretos.

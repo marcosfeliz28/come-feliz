@@ -103,9 +103,11 @@ export const FEATURES = {
 
 /**
  * Public key (Ed25519, base64url) that checks the server's signature on each service. It comes from
- * `node server/scripts/plans-signing-key.mjs`; empty, the app never stores a bought service.
+ * `node server/scripts/plans-signing-key.mjs`; empty, the app never stores a bought service. This one pairs
+ * with the PLANS_SIGNING_KEY stored on the server on 5 October 2026 (docs/SERVIDOR_PASO_A_PASO.md). A new
+ * pair needs a new app version. Phase B stays off while `plansStore` is false.
  */
-export const PLANS_PUBLIC_KEY = '';
+export const PLANS_PUBLIC_KEY = '3H3LHm-JBfTnijCkmpStdVRy2tyefWEBgYeV7YCpmuY';
 
 /** Store product of each challenge and plan (docs/FASE_B.md). Personalized plans are sold in phase C. */
 export const PLAN_STORE_PRODUCTS = {

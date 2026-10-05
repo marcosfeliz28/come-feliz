@@ -57,7 +57,14 @@ El número de WhatsApp está en `src/config.ts` (`BRAND.whatsappNumber`) y en `s
 Con Claude: [SERVIDOR_PASO_A_PASO.md](SERVIDOR_PASO_A_PASO.md) (tú creas la cuenta y la llave; Claude hace el
 resto y te pide permiso antes de publicar). Sin Claude: [server/README.md](../server/README.md) de principio a fin
 (Cloudflare + clave de Anthropic).
-Al terminar tendrás una dirección como `https://come-feliz-server.TU-SUBDOMINIO.workers.dev`.
+**Hecho el 5 de octubre de 2026.** La dirección es `https://come-feliz-server.marcosfeliz.workers.dev`:
+
+| Página | Dirección |
+|---|---|
+| Privacidad | `https://come-feliz-server.marcosfeliz.workers.dev/privacy` (en inglés, `?lang=en`) |
+| Términos | `https://come-feliz-server.marcosfeliz.workers.dev/terms` |
+| Soporte | `https://come-feliz-server.marcosfeliz.workers.dev/support` |
+| Borrar la cuenta (Google Play la pide) | `https://come-feliz-server.marcosfeliz.workers.dev/delete-account` |
 La necesitarás en los pasos 6 y 10 (política de privacidad, términos y soporte).
 
 No te saltes el secreto `TOKEN_SECRET` (una cadena larga y aleatoria: `openssl rand -hex 32`):
@@ -266,7 +273,7 @@ Crea estas variables para los entornos `development`, `preview` y `production` (
 pregunta los entornos y la visibilidad; elige *Plain text* o *Sensitive*):
 
 ```bash
-npx eas-cli@latest env:create --name EXPO_PUBLIC_API_URL --value https://come-feliz-server.TU-SUBDOMINIO.workers.dev
+npx eas-cli@latest env:create --name EXPO_PUBLIC_API_URL --value https://come-feliz-server.marcosfeliz.workers.dev
 npx eas-cli@latest env:create --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value appl_...
 npx eas-cli@latest env:create --name EXPO_PUBLIC_REVENUECAT_ANDROID_KEY --value goog_...
 npx eas-cli@latest env:create --name EXPO_PUBLIC_ADMOB_BANNER_IOS --value ca-app-pub-.../...

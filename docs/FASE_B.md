@@ -89,17 +89,19 @@ correo sin la app (Google Play pide un enlace web).
 | Comprar un reto (con cuenta vinculada) | `src/app/plan-eligibility.tsx` |
 | El reto comprado: día 1 en el servidor, marcas con su época, «conéctate» pasados 7 días, «Borrar mis datos del reto» | `src/app/guide.tsx` |
 
-Todo esto está apagado con `FEATURES.plansStore = false` y `PLANS_PUBLIC_KEY` vacía (`src/config.ts`): sin la
-clave, la app nunca guarda un servicio comprado. Los planes personalizados siguen en «Próximamente» hasta la
+Todo esto está apagado con `FEATURES.plansStore = false` (`src/config.ts`): sin ese interruptor, la app nunca
+sincroniza ni guarda un servicio comprado. `PLANS_PUBLIC_KEY` ya tiene la clave pública que hace pareja con la del
+servidor (5 de octubre de 2026). Los planes personalizados siguen en «Próximamente» hasta la
 fase C (necesitan el formulario).
 
 ## Lo que necesita el dueño antes de encenderla
 
-1. El servidor desplegado, con las migraciones hasta la 0013.
+1. ~~El servidor desplegado, con las migraciones hasta la 0013.~~ **Hecho** el 5 de octubre de 2026
+   (`docs/SERVIDOR_PASO_A_PASO.md`).
 2. Los 6 productos creados en las dos tiendas y en RevenueCat (sin entitlement).
-3. La clave de firma: `node server/scripts/plans-signing-key.mjs` imprime la privada (va como secreto
-   `PLANS_SIGNING_KEY` con `wrangler secret put`) y la pública (va en `PLANS_PUBLIC_KEY` de
-   `src/config.ts`).
+3. ~~La clave de firma~~ **Hecho**: Claude la generó sin mostrarla. La privada está en el servidor como secreto
+   `PLANS_SIGNING_KEY`; la pública, en `PLANS_PUBLIC_KEY` de `src/config.ts`. Para cambiarla:
+   `node server/scripts/plans-signing-key.mjs`, y después una versión nueva de la app.
 4. `PLANS_ENABLED = "true"` en `server/wrangler.jsonc`, y en la app `FEATURES.plansStore = true` con la clave
    pública; después, una versión nueva de la app.
 5. El correo para las devoluciones y para pedir el borrado sin la app (`CONTACT_EMAIL`).

@@ -17,8 +17,11 @@ Van en la configuración del entorno de Claude o en el panel de Cloudflare.
 | Subdominio `workers.dev` | **Hecho**: `marcosfeliz` (elegido por el dueño). El servidor quedará en `https://come-feliz-server.marcosfeliz.workers.dev` |
 | B. Base D1 `come-feliz` | **Hecho**: región ENAM (este de Norteamérica), `database_id` en `server/wrangler.jsonc` |
 | C. Migraciones 0001 a 0013 | **Hecho**: 13 aplicadas; 25 tablas, todas vacías |
-| D. Publicar el Worker | Pendiente: espera la palabra «despliega» |
-| E a G | Pendientes, después de D |
+| D. Publicar el Worker | **Hecho** con la palabra «despliega» del dueño: `https://come-feliz-server.marcosfeliz.workers.dev`, versión `e26992d8`, con los dos crons. Pesa 177 KB comprimido |
+| E. Secretos | **Hecho**: `TOKEN_SECRET` y `PLANS_SIGNING_KEY`, generados sin mostrarlos. La clave pública está en `PLANS_PUBLIC_KEY` (`src/config.ts`) |
+| F. Comprobar las páginas | **Pendiente**: la red del entorno de Claude bloquea `workers.dev`. Hace falta que el dueño añada `come-feliz-server.marcosfeliz.workers.dev` en *Network access* → *Custom*, o que abra las páginas desde su teléfono |
+| G. Dirección anotada | **Hecho** en `PUBLICAR.md` (pasos 2 y 6) |
+| Secretos del dueño en el panel | **Pendiente**: `ANTHROPIC_API_KEY` cuando se pruebe la foto con IA; RevenueCat y Apple, más adelante |
 
 
 | Plan de Cloudflare | Qué da | Cuándo |
