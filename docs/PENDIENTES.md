@@ -17,7 +17,7 @@ archivo y la línea que se citan.
 | C2 | ~~Restos de configuración: el texto de red local del cliente de desarrollo; `expo-build-properties` sin uso~~ | Publicar | **Hecho**: Expo SDK 57 ya quita ese texto en las compilaciones de tienda (falta verlo en el IPA, T1); paquete quitado |
 | C3 | ~~Descripción de las tiendas: presumía de la copia de iCloud~~ | Publicar | **Hecho** en la descripción. La política, la app y las notas para Apple siguen contando lo que hace el teléfono: cambian solo con la decisión V11 |
 | C4 | ~~`PUBLICAR.md`: productos de retos y planes~~ | Retos | **Hecho**: lista con precios y «todavía no» hasta la fase B |
-| C5 | Reto: cronómetro de descanso y resumen al terminar los 21 días (AUDITORIA.md:2457) | Retos | Pendiente |
+| C5 | ~~Reto: cronómetro de descanso y resumen al terminar los 21 días~~ | Retos | **Hecho** (vista previa). Falta la vibración en un teléfono real (T2) |
 | C6 | ~~A6: los favoritos de productos descargados o de IA se pierden al restaurar un respaldo~~ | No | **Hecho**: el respaldo lleva los datos de esos favoritos |
 | C7 | Fase B en el servidor (sin desplegar): compras de retos y planes, cola de eventos, reglas de devolución y respuesta a Apple | Retos | Pendiente: necesita las decisiones abiertas de la propuesta |
 

@@ -3238,3 +3238,41 @@ favorito se restauraba sin alimento y desaparecía de la lista.
   app.
 
 App: 51 archivos y 516 pruebas; `tsc` y `eslint` limpios. Falta probarlo entre dos teléfonos (T2).
+
+## Reto: cronómetro de descanso y resumen de los 21 días (5 de octubre de 2026)
+
+Dos pendientes de la fase A2. Como todo «Retos y planes», solo se ve en la versión de prueba.
+
+**Cronómetro de descanso** (`src/lib/guideProgress.ts`, `RestTimer` en `src/app/guide.tsx`):
+- **Cuándo arranca:** solo, al marcar una serie, si quedan más series ese día. En el día de caminata
+  no sale. Hay un solo descanso a la vez, y se va al cambiar de día.
+- **Cuenta:** 60 segundos. Se calcula con la hora del reloj, así que si el teléfono se bloquea no se
+  pierde tiempo.
+- **Botones:** «+15 s», con un tope de 5 minutos, y «Saltar».
+- **Al llegar a cero:**
+  - vibra una vez, con `expo-haptics`, que ya estaba instalado y no se usaba;
+  - el lector de pantalla dice «¡A la siguiente serie!»;
+  - el aviso se va a los 4 segundos.
+
+**Resumen de los 21 días** (`guideSummary`, `SummaryCard`):
+- **Cuándo sale:** arriba del reto cuando terminan los 21 días, o en cuanto se marca cumplido el día 21.
+- **Qué muestra:** días cumplidos, comidas anotadas, series hechas y la mejor racha de días seguidos.
+- **Cierre:** «Los resultados son individuales: dependen de seguir el plan». No hay promesas ni peso.
+
+**Comprobado:**
+- `guideProgress.test.ts`, 8 pruebas:
+  - la cuenta, también con el teléfono dormido;
+  - el tope de «+15 s» y el formato;
+  - el resumen vacío y completo;
+  - la racha cortada;
+  - las marcas ajenas;
+  - cuándo sale el resumen.
+- App: 52 archivos y 524 pruebas; `tsc` y `eslint` limpios.
+- Versión web de prueba en Chromium:
+  - **con el reloj real:** marcar una serie da «1:00» y baja a «0:59»;
+  - **con el reloj simulado:** de 0:50, «+15 s» da 1:05; al llegar a cero sale «¡A la siguiente
+    serie!» y se va a los pocos segundos; «Saltar» lo quita;
+  - **30 días después:** sale el resumen con las marcas hechas;
+  - sin errores en la página.
+
+**No probado:** la vibración y el aviso del lector de pantalla en un teléfono real (T2).

@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { randomUUID } from 'expo-crypto';
+import * as Haptics from 'expo-haptics';
 import type { TFunction } from 'i18next';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Alert, Pressable, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, Alert, Pressable, View, type LayoutChangeEvent, type NativeScrollEvent, type NativeSyntheticEvent } from 'react-native';
 
 import { GBody, GButton, GCard, GChip, GEyebrow, GPill, GSwitchRow, GTitle, GalaxyScreen } from '../components/Galaxy';
 import { ExerciseDemo, useDemoSlot } from '../components/ExerciseDemo';
@@ -35,6 +36,8 @@ import {
   type RoutineItem,
 } from '../lib/guideExample';
 import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, guideVideo, isOnScreen, type ExerciseCharacter } from '../lib/exerciseVideos';
+import { formatRest, guideSummary, REST_SECONDS, restExtended, restLeft, showSummary } from '../lib/guideProgress';
+import type { GuideGoal } from '../lib/plans';
 import { productKind } from '../lib/plans';
 import type { Locale, MacroTotals } from '../lib/types';
 import { useApp } from '../store/app';
@@ -78,6 +81,9 @@ export default function GuideScreen() {
   const demo = useDemoSlot();
   /** Where each exercise card sits in the scroll, to pause a video that scrolls out of view. */
   const cardBoxes = useRef(new Map<string, { y: number; height: number }>());
+  /** The rest between sets: the card that started it and when it ends. One at a time. */
+  const [rest, setRest] = useState<{ card: string; endsAt: number } | null>(null);
+  const clearRest = useCallback(() => setRest(null), []);
 
   const load = useCallback(async () => {
     try {
@@ -207,6 +213,7 @@ export default function GuideScreen() {
   };
   const goToDay = (next: number) => {
     demo.stop();
+    setRest(null);
     setDay(next);
   };
   const chooseCharacter = (next: ExerciseCharacter) => {
@@ -224,7 +231,7 @@ export default function GuideScreen() {
       </View>
       <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />
       {current < 1 && <GBody muted>{t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })}</GBody>}
-      {current > GUIDE_DAYS && <GPill accent="gold" icon="trophy-outline" label={t('plans.guide.finished')} />}
+      {showSummary(current, marks) && <SummaryCard goal={goal} marks={marks} finished={current > GUIDE_DAYS} />}
 
       <DayRing
         day={shown}
@@ -338,7 +345,16 @@ export default function GuideScreen() {
               onDemoPlay={demo.play}
               onDemoStop={demo.stop}
               done={(set) => marks[setTarget(shown, index, set)]?.done ?? false}
-              onToggle={(set, value) => run(async () => setMark(service.id, setTarget(shown, index, set), value, await newEvent()))}
+              onToggle={(set, value) =>
+                run(async () => {
+                  await setMark(service.id, setTarget(shown, index, set), value, await newEvent());
+                  // A set done, with more to go today: the rest starts by itself.
+                  if (value && setsDone + 1 < setsTotal) setRest({ card: cardKey, endsAt: Date.now() + REST_SECONDS * 1000 });
+                })
+              }
+              restEndsAt={rest?.card === cardKey ? rest.endsAt : null}
+              onRestExtend={() => setRest((r) => (r ? { ...r, endsAt: restExtended(r.endsAt, Date.now()) } : r))}
+              onRestEnd={clearRest}
             />
           </View>
         );
@@ -461,6 +477,9 @@ function ExerciseCard({
   onDemoStop,
   done,
   onToggle,
+  restEndsAt,
+  onRestExtend,
+  onRestEnd,
 }: {
   item: RoutineItem;
   locale: Locale;
@@ -472,6 +491,9 @@ function ExerciseCard({
   onDemoStop: () => void;
   done: (set: number) => boolean;
   onToggle: (set: number, value: boolean) => void;
+  restEndsAt: number | null;
+  onRestExtend: () => void;
+  onRestEnd: () => void;
 }) {
   const { t } = useTranslation();
   const [easier, setEasier] = useState(false);
@@ -559,6 +581,89 @@ function ExerciseCard({
           })}
         </View>
       )}
+      {restEndsAt !== null && !future && <RestTimer endsAt={restEndsAt} onExtend={onRestExtend} onEnd={onRestEnd} />}
+    </GCard>
+  );
+}
+
+/**
+ * The rest between sets: counts down from the clock (a phone that sleeps loses nothing), «+15 s» and
+ * «Saltar». At zero it vibrates once, tells the screen reader, says «on to the next set» and goes away.
+ */
+function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExtend: () => void; onEnd: () => void }) {
+  const { t } = useTranslation();
+  const [now, setNow] = useState(() => Date.now());
+  const left = restLeft(endsAt, now);
+  const ended = left === 0;
+
+  useEffect(() => {
+    if (ended) return;
+    const id = setInterval(() => setNow(Date.now()), 250);
+    return () => clearInterval(id);
+  }, [ended, endsAt]);
+
+  useEffect(() => {
+    if (!ended) return;
+    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+    AccessibilityInfo.announceForAccessibility(t('plans.guide.restDone'));
+    const id = setTimeout(onEnd, 4000);
+    return () => clearTimeout(id);
+  }, [ended, onEnd, t]);
+
+  const time = formatRest(left);
+  return (
+    <View
+      style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap', paddingLeft: spacing.xs }}
+      accessibilityLabel={ended ? t('plans.guide.restDone') : t('plans.guide.restLabel', { time })}
+    >
+      <Ionicons name={ended ? 'checkmark-circle-outline' : 'timer-outline'} size={22} color={ended ? galaxy.health : galaxy.moveText} />
+      {ended ? (
+        <Text style={{ flex: 1, color: galaxy.healthText, fontSize: font.body, fontWeight: '700' }}>{t('plans.guide.restDone')}</Text>
+      ) : (
+        <>
+          <Text style={{ color: galaxy.textMuted, fontSize: font.small, fontWeight: '700' }}>{t('plans.guide.rest')}</Text>
+          <Text style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{time}</Text>
+          <GButton small variant="secondary" title={t('plans.guide.restAdd')} accessibilityLabel={t('plans.guide.restAddLabel')} onPress={onExtend} />
+          <GButton small variant="ghost" title={t('plans.guide.restSkip')} accessibilityLabel={t('plans.guide.restSkipLabel')} onPress={onEnd} />
+        </>
+      )}
+    </View>
+  );
+}
+
+/** What the person did in the 21 days: shown once they are over, or as soon as day 21 is done. */
+function SummaryCard({ goal, marks, finished }: { goal: GuideGoal; marks: Record<string, Mark>; finished: boolean }) {
+  const { t } = useTranslation();
+  const s = guideSummary(goal, marks);
+  const lines = [
+    t('plans.guide.summaryDays', { done: s.daysDone, total: GUIDE_DAYS }),
+    t('plans.guide.summaryMeals', { done: s.mealsDone, total: s.mealsTotal }),
+    t('plans.guide.summarySets', { done: s.setsDone, total: s.setsTotal }),
+    t('plans.guide.summaryStreak', { count: s.bestStreak }),
+  ];
+  return (
+    <GCard accent="gold">
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
+        <Ionicons name="trophy-outline" size={22} color={galaxy.gold} />
+        <Text accessibilityRole="header" style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
+          {t('plans.guide.summaryTitle')}
+        </Text>
+      </View>
+      {finished && (
+        <GBody muted size={font.small}>
+          {t('plans.guide.finished')}
+        </GBody>
+      )}
+      <View style={{ gap: 4, paddingLeft: spacing.xs }}>
+        {lines.map((line) => (
+          <Text key={line} style={{ color: galaxy.text, fontSize: font.body }}>
+            {line}
+          </Text>
+        ))}
+      </View>
+      <GBody muted size={font.small}>
+        {t('plans.guide.summaryNote')}
+      </GBody>
     </GCard>
   );
 }
