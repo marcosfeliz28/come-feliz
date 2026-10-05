@@ -208,12 +208,14 @@ function termsEs(c: Ctx): string {
 <p>Las compras se procesan a través de Apple o Google. Los planes de pago único se compran una sola vez y puedes restaurarlos en otro dispositivo usando la misma cuenta de la tienda. Los paquetes de fotos con IA son productos consumibles: sus créditos se gastan al usarlos. Salvo lo que dice el párrafo siguiente, las compras no son reembolsables, sin perjuicio de las políticas de reembolso de la tienda donde compraste.</p>
 <p>Retos y planes con ${c.owner}, cuando estén disponibles:</p>
 <ul>
-  <li>Reto: si todavía no lo has empezado, te devolvemos todo si lo pides. Si ya lo empezaste, no hay devolución, pero puedes volver a empezarlo una vez.</li>
-  <li>Plan: te devolvemos todo, sin que lo pidas, si el coach ve que el plan no es adecuado para ti o si no te lo manda en 3 días hábiles desde que envías el formulario. Mientras no te haya mandado nada, te devolvemos todo si lo pides. Si ya te mandó una parte, te devolvemos las semanas que faltan por mandar.</li>
+  <li>Tienes 14 días desde la compra para cambiar de opinión: te devolvemos todo, por cualquier motivo, aunque ya hayas empezado el reto o te hayan mandado el plan.</li>
+  <li>Reto, pasados los 14 días: si todavía no lo has empezado, te devolvemos todo si lo pides. Si ya lo empezaste, no hay devolución, pero puedes volver a empezarlo una vez.</li>
+  <li>Plan: te devolvemos todo, sin que lo pidas, si el coach ve que el plan no es adecuado para ti o si no te lo manda en 3 días hábiles desde que envías el formulario. Pasados los 14 días, mientras no te haya mandado nada, te devolvemos todo si lo pides; si ya te mandó una parte, te devolvemos las semanas que faltan por mandar.</li>
   <li>Puedes pausar un plan una vez, hasta 14 días, por enfermedad, viaje o lesión.</li>
-  <li>No hay devolución por no obtener los resultados esperados: dependen de seguir el plan al pie de la letra y son individuales.</li>
-  <li>La devolución la hace la tienda donde pagaste. En iPhone la decide Apple, que solo devuelve el pago completo: si te corresponde una parte, las semanas que faltan se mantienen para cuando quieras retomar el plan.</li>
+  <li>Pasados los 14 días, no hay devolución por no obtener los resultados esperados: dependen de seguir el plan al pie de la letra y son individuales.</li>
+  <li>La devolución la hace la tienda donde pagaste. En iPhone solo tú puedes pedírsela a Apple, y Apple decide si devuelve todo o una parte; si te corresponde una devolución sin pedirla, te avisamos y te decimos cómo pedirla. Si la tienda no te devuelve lo que te corresponde según esta sección, te lo devolvemos nosotros.</li>
 </ul>
+<p>Nada de esta sección limita los derechos que te reconocen las leyes de protección al consumidor de tu país.</p>
 
 <h2>4. Foto con IA</h2>
 <p>Cada foto analizada con IA gasta un crédito, solo cuando recibes el resultado del análisis (también si la IA no encuentra comida en la foto y te lo indica). Si el análisis falla por cualquier motivo (por ejemplo, tarda demasiado, la IA no puede o no quiere analizar la foto, o el servicio da un error), el crédito se devuelve y la foto no cuenta para el límite diario. Se suman los créditos incluidos con Plus o Coach de pago único (${c.plusPhotos}), los de cada paquete (${c.packPhotos}) y los de cada mes de Coach (${c.coachPhotos}). Los créditos de paquetes y de meses de Coach no vencen: siguen disponibles cuando terminan los días del plan Coach, aunque no tengas Plus. Además, para evitar abusos, hay un límite diario de fotos por persona, de análisis fallidos por persona y de fotos analizándose a la vez. La función puede cambiar, fallar o no estar disponible temporalmente.</p>
@@ -248,12 +250,14 @@ function termsEn(c: Ctx): string {
 <p>Purchases are processed by Apple or Google. One-time plans are bought once and can be restored on another device using the same store account. AI photo packs are consumable products: their credits are used up as you use them. Except as the next paragraph says, purchases are non-refundable, without prejudice to the refund policies of the store where you bought them.</p>
 <p>Challenges and plans with ${c.owner}, when available:</p>
 <ul>
-  <li>Challenge: if you have not started it yet, you get all of it back if you ask. Once started there is no refund, but you can start it again once.</li>
-  <li>Plan: you get all of it back without asking if the coach sees the plan is not right for you or does not send it within 3 working days of your form. While nothing has been sent, you get all of it back if you ask. If part of it has been sent, you get back the weeks still to be sent.</li>
+  <li>You have 14 days from the purchase to change your mind: you get all of it back, for any reason, even if you have started the challenge or your plan has been sent.</li>
+  <li>Challenge, after the 14 days: if you have not started it yet, you get all of it back if you ask. Once started there is no refund, but you can start it again once.</li>
+  <li>Plan: you get all of it back without asking if the coach sees the plan is not right for you or does not send it within 3 working days of your form. After the 14 days, while nothing has been sent, you get all of it back if you ask; if part of it has been sent, you get back the weeks still to be sent.</li>
   <li>You can pause a plan once, for up to 14 days, because of illness, travel or injury.</li>
-  <li>There is no refund for not getting the results you hoped for: they depend on following the plan to the letter and vary from person to person.</li>
-  <li>The refund is made by the store where you paid. On iPhone Apple decides, and it only refunds the full payment: if you are owed a part, the weeks still to be sent are kept for when you want to resume the plan.</li>
+  <li>After the 14 days, there is no refund for not getting the results you hoped for: they depend on following the plan to the letter and vary from person to person.</li>
+  <li>The refund is made by the store where you paid. On iPhone only you can ask Apple for it, and Apple decides whether to refund all of it or a part; if you are owed a refund without asking, we tell you so and how to ask. If the store does not give you back what this section says you are owed, we pay it back ourselves.</li>
 </ul>
+<p>Nothing in this section limits the rights the consumer protection laws of your country give you.</p>
 
 <h2>4. AI photo</h2>
 <p>Each photo analyzed with AI uses one credit, only when you receive the analysis result (including when the AI finds no food in the photo and tells you so). If the analysis fails for any reason (for example, it takes too long, the AI cannot or will not analyze the photo, or the service returns an error), the credit is given back and the photo does not count toward the daily limit. Credits add up: those included with one-time Plus or Coach (${c.plusPhotos}), those from each pack (${c.packPhotos}) and those from each Coach month (${c.coachPhotos}). Credits from packs and Coach months don't expire: they remain available when the Coach plan's days end, even without Plus. To prevent abuse there are also per-person limits on photos per day, failed analyses per day and photos being analyzed at once. The feature may change, fail or be temporarily unavailable.</p>

@@ -1,14 +1,17 @@
 /// <reference types="jest" />
 /*
- * The refund policy approved by the owner on 5 October 2026 (docs/DEVOLUCIONES.md): back in full while
+ * The refund policy approved by the owner on 5 October 2026 and widened after the legal review
+ * (docs/DEVOLUCIONES.md): 14 days to change your mind with everything back; then back in full while
  * nothing is sent (and without asking when Marcos says no or is late), the weeks still to be sent once
  * part of the plan has gone out, nothing for a started challenge or a finished plan, and the store that
- * does it: Google at once or by hand for a part, Apple deciding and only in full.
+ * does it: Google at once or by hand for a part, Apple deciding in full or prorated.
  */
-import { canPause, deliveryDeadline, isDeliveryLate, refundChannel, refundFor, type RefundCase } from '../refunds';
+import { appleConsumption, canPause, CHANGE_OF_MIND_DAYS, changeOfMindLastDay, deliveryDeadline, isDeliveryLate, refundChannel, refundFor, type RefundCase } from '../refunds';
+import { SERVICE_STATES } from '../planService';
 
-const plan = (over: Partial<RefundCase>): RefundCase => ({ kind: 'plan', state: 'active', paidCents: 33000, totalWeeks: 12, weeksSent: 0, formSentOn: '2026-10-02', today: '2026-10-05', ...over });
-const guide = (over: Partial<RefundCase>): RefundCase => ({ kind: 'guide', state: 'assigned', paidCents: 3000, today: '2026-10-05', ...over });
+// Bought on 1 September: on 5 October the 14 days to change your mind are long gone.
+const plan = (over: Partial<RefundCase>): RefundCase => ({ kind: 'plan', state: 'active', paidCents: 33000, paidOn: '2026-09-01', totalWeeks: 12, weeksSent: 0, formSentOn: '2026-10-02', today: '2026-10-05', ...over });
+const guide = (over: Partial<RefundCase>): RefundCase => ({ kind: 'guide', state: 'assigned', paidCents: 3000, paidOn: '2026-09-01', today: '2026-10-05', ...over });
 
 describe('refunds: the delivery deadline', () => {
   it('counts three working days after the form, skipping the weekend', () => {
@@ -24,6 +27,39 @@ describe('refunds: the delivery deadline', () => {
     expect(isDeliveryLate('2026-10-02', '2026-10-07')).toBe(false);
     expect(isDeliveryLate('2026-10-02', '2026-10-08')).toBe(true);
     expect(isDeliveryLate(null, '2026-12-31')).toBe(false);
+  });
+});
+
+describe('refunds: 14 days to change your mind', () => {
+  it('ends 14 days after the day of the purchase', () => {
+    expect(CHANGE_OF_MIND_DAYS).toBe(14);
+    expect(changeOfMindLastDay('2026-10-01')).toBe('2026-10-15');
+    expect(changeOfMindLastDay('2026-12-25')).toBe('2027-01-08');
+  });
+
+  it('everything back for any reason, even with the plan sent or the challenge started', () => {
+    const bought = { paidOn: '2026-10-01', formSentOn: '2026-10-01' };
+    const full = { rule: 'change_of_mind', cents: 33000, full: true, withoutAsking: false };
+    expect(refundFor(plan({ ...bought, weeksSent: 3, today: '2026-10-15' }))).toEqual(full);
+    expect(refundFor(plan({ ...bought, state: 'paused', weeksSent: 3, today: '2026-10-09' }))).toEqual(full);
+    expect(refundFor(plan({ ...bought, state: 'delivered', weeksSent: 12, today: '2026-10-02' }))).toEqual(full);
+    expect(refundFor(guide({ paidOn: '2026-10-01', state: 'active', today: '2026-10-10' }))).toEqual({ rule: 'change_of_mind', cents: 3000, full: true, withoutAsking: false });
+    // The day after, the usual rules: 9 of 12 weeks still to be sent; a started challenge, nothing.
+    expect(refundFor(plan({ ...bought, weeksSent: 3, today: '2026-10-16' }))).toEqual({ rule: 'proportional', cents: 24750, full: false, withoutAsking: false });
+    expect(refundFor(guide({ paidOn: '2026-10-01', state: 'active', today: '2026-10-16' })).rule).toBe('used');
+  });
+
+  it('Marcos saying no or being late still comes first: no need to ask', () => {
+    expect(refundFor(plan({ paidOn: '2026-10-01', state: 'not_viable', today: '2026-10-03' })).withoutAsking).toBe(true);
+    expect(refundFor(plan({ paidOn: '2026-10-01', state: 'in_review', formSentOn: '2026-10-02', today: '2026-10-08' }))).toEqual({ rule: 'late', cents: 33000, full: true, withoutAsking: true });
+  });
+
+  it('only for a purchase that can still go back', () => {
+    const refundable = ['paid', 'form_pending', 'in_review', 'not_viable', 'assigned', 'delivered', 'active', 'paused'];
+    for (const state of SERVICE_STATES) {
+      const decision = refundFor(plan({ paidOn: '2026-10-01', state, today: '2026-10-05' }));
+      expect([state, decision.cents > 0]).toEqual([state, refundable.includes(state)]);
+    }
   });
 });
 
@@ -76,15 +112,26 @@ describe('refunds: the 21-day challenge', () => {
 });
 
 describe('refunds: who returns the money', () => {
-  it('Google at once in full, by hand for a part; Apple decides, and only in full', () => {
+  it('Google at once in full, by hand for a part; on iPhone, Apple in full or prorated', () => {
     const full = refundFor(plan({ state: 'not_viable' }));
     const part = refundFor(plan({ weeksSent: 4 }));
     const none = refundFor(plan({ weeksSent: 12 }));
     expect(refundChannel('android', full)).toBe('google_api');
     expect(refundChannel('android', part)).toBe('google_console');
-    expect(refundChannel('ios', full)).toBe('apple_request');
-    expect(refundChannel('ios', part)).toBe('apple_no_partial');
+    expect(refundChannel('android', none)).toBe('none');
+    expect(refundChannel('ios', full)).toBe('apple_full');
+    expect(refundChannel('ios', part)).toBe('apple_prorated');
     expect(refundChannel('ios', none)).toBe('none');
+  });
+
+  it('tells Apple the share already used, in thousandths of a percent, rounded in favour of the person', () => {
+    // 4 of 12 weeks sent: 33.333 % used, so Apple returns at least the 220 USD owed.
+    expect(appleConsumption(33000, refundFor(plan({ weeksSent: 4 })))).toBe(33333);
+    // 16 weeks for 420 USD, 3 sent: exactly 18.75 %.
+    expect(appleConsumption(42000, refundFor(plan({ totalWeeks: 16, paidCents: 42000, weeksSent: 3 })))).toBe(18750);
+    expect(appleConsumption(33000, refundFor(plan({ state: 'not_viable' })))).toBe(0);
+    expect(appleConsumption(33000, refundFor(plan({ weeksSent: 12 })))).toBe(100000);
+    expect(appleConsumption(0, refundFor(plan({ paidCents: 0 })))).toBe(0);
   });
 
   it('a plan can be paused once while it runs, instead of a refund; a challenge cannot', () => {

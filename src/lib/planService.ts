@@ -35,7 +35,8 @@ type Step = { to: ServiceState; by: Actor; kind?: ProductKind };
  * Allowed changes (proposal v2, section 5). «cancelled» is the end of «payment pending» when the store
  * cancels: the table names it but has no row for it, so it is added here as a final state. A refund can
  * come from any state after paying, as the refund policy says (src/lib/refunds.ts, 5 October 2026): in
- * full while nothing is sent or the challenge is not started, in part once something is.
+ * full for any reason in the first 14 days; after that, in full while nothing is sent or the challenge is
+ * not started, in part once something is.
  */
 const STEPS: Record<ServiceState, Step[]> = {
   requirements: [

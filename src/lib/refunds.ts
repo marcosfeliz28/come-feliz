@@ -3,12 +3,22 @@ import type { ProductKind } from './plans';
 import type { ServiceState } from './planService';
 
 /*
- * The refund policy of «Retos y planes», approved by the owner on 5 October 2026 (docs/DEVOLUCIONES.md):
- * back in full while Marcos has not sent anything, never because the results were not the ones hoped
- * for (they depend on following the plan), and in proportion to what is still to be sent once part of
- * the plan has gone out. Pure functions: the server applies them in phase B. The store does the refund
- * itself (`refundChannel`): Google can do it at once, Apple decides on its own and only in full.
+ * The refund policy of «Retos y planes», approved by the owner on 5 October 2026 and widened the same
+ * day after the legal review (docs/DEVOLUCIONES.md): 14 days to change your mind, with everything back
+ * for any reason; after that, back in full while Marcos has not sent anything, in proportion to what is
+ * still to be sent once part of the plan has gone out, and never because the results were not the ones
+ * hoped for (they depend on following the plan). Pure functions: the server applies them in phase B.
+ * The store does the refund itself (`refundChannel`): Google at once in full or by hand for a part;
+ * on iPhone the person asks Apple, the server tells Apple what is owed, and Apple decides.
  */
+
+/**
+ * Days after the purchase in which anyone can change their mind and get everything back, for any
+ * reason and even if the challenge or the plan has started. The longest period among the laws
+ * reviewed (European Union, 14 days); it also covers the Dominican Republic's 7 working days of trial
+ * (Ley 358-05, art. 62 g), Argentina's 10 days and the 5 working days of Mexico and Colombia.
+ */
+export const CHANGE_OF_MIND_DAYS = 14;
 
 /** Marcos sends the plan within this many working days (Monday to Friday) of receiving the form. */
 export const DELIVERY_WORKING_DAYS = 3;
@@ -22,19 +32,21 @@ export const GUIDE_RESTARTS = 1;
  * Why a refund is or is not due:
  * - `not_viable`: Marcos saw the plan is not suitable for the person (in full, without asking);
  * - `late`: the plan was not sent in time (in full, without asking);
+ * - `change_of_mind`: within `CHANGE_OF_MIND_DAYS` of buying, for any reason (in full);
  * - `nothing_sent`: nothing sent yet and the person asks (in full);
  * - `guide_not_started`: the challenge was not started and the person asks (in full);
  * - `proportional`: part of the plan was sent and the person claims (the weeks still to be sent);
  * - `used`: everything sent, or the challenge started (none; a pause or a restart instead);
  * - `none`: nothing to refund in this state (not bought, cancelled, already refunded…).
  */
-export type RefundRule = 'not_viable' | 'late' | 'nothing_sent' | 'guide_not_started' | 'proportional' | 'used' | 'none';
+export type RefundRule = 'not_viable' | 'late' | 'change_of_mind' | 'nothing_sent' | 'guide_not_started' | 'proportional' | 'used' | 'none';
 
 export type RefundCase = {
   kind: ProductKind;
   state: ServiceState;
-  /** What the store charged, in cents of its currency. */
+  /** What the store charged, in cents of its currency, and the day it did (date key). */
   paidCents: number;
+  paidOn: string;
   /** Plans: their length and how many of those weeks Marcos has already sent. */
   totalWeeks?: number;
   weeksSent?: number;
@@ -71,10 +83,25 @@ export function isDeliveryLate(formSentOn: string | null | undefined, today: str
   return !!formSentOn && today > deliveryDeadline(formSentOn);
 }
 
+/** The last day to change your mind: `CHANGE_OF_MIND_DAYS` after the day of the purchase. */
+export function changeOfMindLastDay(paidOn: string): string {
+  return addDays(paidOn, CHANGE_OF_MIND_DAYS);
+}
+
+/** The states in which the person has paid and the purchase can still go back (not finished, not already refunded). */
+const REFUNDABLE: ReadonlySet<ServiceState> = new Set(['paid', 'form_pending', 'in_review', 'not_viable', 'assigned', 'delivered', 'active', 'paused']);
+
 /** What the policy gives back in each case, and why. Never more than was paid, never a negative amount. */
 export function refundFor(c: RefundCase): RefundDecision {
   const paid = Math.max(0, Math.round(c.paidCents));
   if (paid === 0) return NONE('none');
+
+  // Marcos's own reasons come first: they need no request.
+  if (c.kind === 'plan' && c.state === 'not_viable') return FULL('not_viable', paid, true);
+  if (c.kind === 'plan' && (c.state === 'paid' || c.state === 'form_pending' || c.state === 'in_review') && isDeliveryLate(c.formSentOn, c.today)) {
+    return FULL('late', paid, true);
+  }
+  if (REFUNDABLE.has(c.state) && c.today <= changeOfMindLastDay(c.paidOn)) return FULL('change_of_mind', paid, false);
 
   if (c.kind === 'guide') {
     if (c.state === 'paid' || c.state === 'assigned') return FULL('guide_not_started', paid, false);
@@ -82,15 +109,11 @@ export function refundFor(c: RefundCase): RefundDecision {
     return NONE('none');
   }
 
-  if (c.state === 'not_viable') return FULL('not_viable', paid, true);
   const total = Math.max(0, Math.floor(c.totalWeeks ?? 0));
   const sent = Math.min(total, Math.max(0, Math.floor(c.weeksSent ?? 0)));
   const sentNothing = sent === 0;
 
-  if (c.state === 'paid' || c.state === 'form_pending' || c.state === 'in_review') {
-    if (isDeliveryLate(c.formSentOn, c.today)) return FULL('late', paid, true);
-    return FULL('nothing_sent', paid, false);
-  }
+  if (c.state === 'paid' || c.state === 'form_pending' || c.state === 'in_review') return FULL('nothing_sent', paid, false);
   if (c.state === 'delivered' || c.state === 'active' || c.state === 'paused') {
     if (total === 0) return NONE('none');
     if (sentNothing) return FULL('nothing_sent', paid, false);
@@ -108,18 +131,31 @@ export type StorePlatform = 'ios' | 'android';
  * How the store returns the money:
  * - `google_api`: Google, in full: the server does it through Google Play at once;
  * - `google_console`: Google, a part: issued by hand in Play Console with the amount `refundFor` gives;
- * - `apple_request`: Apple, in full: the person asks Apple and the server, when Apple asks, recommends
- *   granting it (Apple decides);
- * - `apple_no_partial`: Apple only refunds in full: a part cannot go back through Apple; the person
- *   keeps the weeks still to be sent (a pause) or Marcos decides;
+ * - `apple_full`: Apple, in full: only the person can ask Apple (reportaproblem.apple.com), even when
+ *   the refund is due without asking; when Apple asks, the server answers «grant» (GRANT_FULL);
+ * - `apple_prorated`: Apple, a part: the same request, and the server answers «grant prorated»
+ *   (GRANT_PRORATED) with `appleConsumption`, the share already used (Send Consumption Information V2,
+ *   WWDC 2025). Apple decides in both cases: if it refuses what the policy owes, Marcos returns it
+ *   another way (docs/DEVOLUCIONES.md);
  * - `none`: nothing to refund.
  */
-export type RefundChannel = 'google_api' | 'google_console' | 'apple_request' | 'apple_no_partial' | 'none';
+export type RefundChannel = 'google_api' | 'google_console' | 'apple_full' | 'apple_prorated' | 'none';
 
 export function refundChannel(platform: StorePlatform, decision: RefundDecision): RefundChannel {
   if (decision.cents <= 0) return 'none';
   if (platform === 'android') return decision.full ? 'google_api' : 'google_console';
-  return decision.full ? 'apple_request' : 'apple_no_partial';
+  return decision.full ? 'apple_full' : 'apple_prorated';
+}
+
+/**
+ * The share of the purchase already used, as Apple wants it: thousandths of a percent (25000 = 25 %).
+ * Rounded down, so Apple never refunds less than the policy gives.
+ */
+export function appleConsumption(paidCents: number, decision: RefundDecision): number {
+  const paid = Math.max(0, Math.round(paidCents));
+  if (paid === 0) return 0;
+  const used = Math.min(paid, Math.max(0, paid - decision.cents));
+  return Math.floor((used * 100000) / paid);
 }
 
 /** A plan can be paused once, while it is running, instead of asking for a refund. */

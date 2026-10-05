@@ -3037,3 +3037,63 @@ archivo son distintos, y la app identifica cada video por su clave.
 - en la fase B, el servidor que aplica las devoluciones.
 
 El aviso de devolución que manda la tienda ya quita el acceso.
+
+## Devoluciones: revisión con la ley dominicana e internacional (5 de octubre de 2026)
+
+**Lo que pidió el dueño:** revisar la política con las leyes de la República Dominicana e
+internacionales («estoy dispuesto a hacer devoluciones sin problema») y poner el precio de 16 semanas
+del flyer.
+
+**Hallazgos** (con búsquedas web; la red de este entorno no deja abrir los PDF oficiales de la
+Ley 358-05, así que el texto del art. 62 viene de los resultados del buscador):
+- **RD, Ley 358-05, art. 62 g):** en ventas a distancia hace falta un plazo de prueba de 7 días hábiles
+  como mínimo. La primera política no daba nada por un reto empezado: **no cumplía**.
+- **RD, art. 62 f):** plazo de reflexión de 3 días hábiles «previo a la entrega». Queda para el abogado
+  (el reto se entrega al momento).
+- **RD, art. 83:** son nulas las cláusulas que limitan los derechos del consumidor. Faltaba decir que la
+  política no los limita.
+- **Apple:** desde 2025 sí puede devolver una parte (Send Consumption Information V2, `GRANT_PRORATED`).
+  La primera versión decía que solo devolvía el pago completo y, para iPhone, cambiaba el dinero que
+  correspondía por semanas guardadas: **corregido**.
+- **UE (14 días), Argentina (10 días y botón de arrepentimiento), México y Colombia (5 días hábiles,
+  devolución en 15 días):** los 14 días los cubren todos; el botón queda pendiente.
+- **Los «30 días» de una fuente sobre la ley dominicana** eran el plazo de Colombia para devolver el
+  dinero (hoy 15 días): no aplican a la República Dominicana.
+- **Precio de 16 semanas:** los dos flyers solo tienen 4, 8 y 12 semanas. Sigue «por definir».
+
+**Implementado:**
+- `src/lib/refunds.ts`:
+  - 14 días desde la compra para cambiar de opinión, con todo de vuelta por cualquier motivo
+    (`CHANGE_OF_MIND_DAYS`, regla `change_of_mind`);
+  - «no adecuado» y «entregado tarde» siguen primero, sin que lo pida;
+  - en iPhone, `apple_full` o `apple_prorated` con `appleConsumption` (la parte usada, en milésimas
+    de por ciento, redondeada a favor de la persona).
+- Ficha del reto y del plan (español e inglés):
+  - los 14 días;
+  - cómo se pide en iPhone;
+  - «si la tienda no te devuelve lo que te corresponde, te lo devolvemos nosotros»;
+  - «esto no limita los derechos que te dan las leyes de tu país».
+- Términos del servidor, sección 3 (español e inglés): lo mismo, más la salvedad general de derechos
+  del consumidor para toda la sección de compras.
+- `docs/DEVOLUCIONES.md`: tabla de cada ley y cómo se cumple, lo que falta antes de vender y las fuentes.
+
+**Comprobado:**
+- `refunds.test.ts`: 15 pruebas, entre ellas:
+  - el último día del plazo y el siguiente;
+  - todos los estados del servicio;
+  - el orden de las reglas;
+  - los porcentajes para Apple.
+- App: 50 archivos y 509 pruebas; servidor: 33 archivos y 676 pruebas; `tsc` y `eslint` limpios.
+- Versión web: las tarjetas «Devoluciones» del reto (5 puntos) y del plan (8 puntos), sin desbordes ni
+  errores.
+
+**No probado:**
+- Android, iPhone y lectores de pantalla.
+- Ninguna devolución real ni de prueba en las tiendas: no hay productos ni servidor de la fase B.
+
+**Pendiente:**
+- abogado dominicano (art. 62 f, «no reembolsables» de Plus y paquetes, los 14 días, el pago directo);
+- precio de 16 semanas;
+- botón «Pedir devolución» cuando haya compras;
+- forma de pago directo cuando la tienda no devuelve;
+- países de venta.
