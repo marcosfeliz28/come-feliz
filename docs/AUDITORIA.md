@@ -3469,3 +3469,27 @@ Sigue igual:
   - Claude crea la base y las tablas;
   - Claude publica el Worker solo con la palabra «despliega».
 - Nada creado ni publicado todavía.
+
+## 5 de octubre de 2026: servidor, pasos A a C (sin publicar)
+
+**Lo hizo el dueño:**
+- Creó la cuenta de Cloudflare.
+- Guardó la llave como «API credential» del entorno de Claude. La llave nunca pasó por el chat ni por los archivos.
+
+**Lo hizo Claude, con el permiso del dueño:**
+- **A.** Comprobó la llave: `/user/tokens/verify` responde «valid and active». `wrangler whoami` entra en la cuenta. La cuenta estaba vacía.
+- **Subdominio `workers.dev`:** `marcosfeliz`, elegido por el dueño. Dirección futura: `https://come-feliz-server.marcosfeliz.workers.dev`.
+- **B.** Creó la base D1 `come-feliz` en la región ENAM (este de Norteamérica, la más cercana a República Dominicana). Su `database_id` está en `server/wrangler.jsonc`.
+- **C.** Aplicó las migraciones 0001 a 0013 en remoto:
+  - `d1_migrations` cuenta 13;
+  - hay 25 tablas, de `accounts` a `plan_services`;
+  - no hay datos.
+
+**Comprobado:** servidor con `tsc` limpio, 36 archivos y 701 pruebas.
+
+**No hecho:**
+- El Worker no está publicado.
+- No hay secretos guardados.
+- La dirección todavía no responde.
+
+Esperan la palabra «despliega».

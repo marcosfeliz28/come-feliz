@@ -7,7 +7,19 @@ la sesión, con un permiso explícito antes de cada paso que crea o publica algo
 **Regla fija:** la llave de Cloudflare, la de Anthropic y la de RevenueCat **nunca se escriben en el chat**.
 Van en la configuración del entorno de Claude o en el panel de Cloudflare.
 
-## Costo
+## Estado (5 de octubre de 2026)
+
+| Paso | Estado |
+|---|---|
+| Cuenta de Cloudflare | **Hecho** (dueño) |
+| Llave guardada como «API credential» del entorno | **Hecho** (dueño). Claude nunca la vio |
+| A. Comprobar la llave | **Hecho**: válida y activa; `wrangler whoami` entra en la cuenta |
+| Subdominio `workers.dev` | **Hecho**: `marcosfeliz` (elegido por el dueño). El servidor quedará en `https://come-feliz-server.marcosfeliz.workers.dev` |
+| B. Base D1 `come-feliz` | **Hecho**: región ENAM (este de Norteamérica), `database_id` en `server/wrangler.jsonc` |
+| C. Migraciones 0001 a 0013 | **Hecho**: 13 aplicadas; 25 tablas, todas vacías |
+| D. Publicar el Worker | Pendiente: espera la palabra «despliega» |
+| E a G | Pendientes, después de D |
+
 
 | Plan de Cloudflare | Qué da | Cuándo |
 |---|---|---|

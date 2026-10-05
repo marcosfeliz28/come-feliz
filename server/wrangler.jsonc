@@ -18,9 +18,10 @@
     {
       "binding": "DB",
       "database_name": "come-feliz",
-      // IMPORTANTE: reemplaza este valor por el "database_id" que te muestra
+      // Base creada el 5 de octubre de 2026 en la cuenta de Marcos, región ENAM (este de Norteamérica),
+      // con las migraciones 0001 a 0013 aplicadas. En otra cuenta, pon aquí el "database_id" que muestra
       // `npx wrangler d1 create come-feliz` (ver README.md).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "d9d9d303-c88f-4402-ba2f-ae7c7eecaf4f",
       "migrations_dir": "migrations"
     }
     // Productos de marca por código de barras (opcional, base aparte; ver server/README.md,
