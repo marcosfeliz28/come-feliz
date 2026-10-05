@@ -38,7 +38,7 @@ archivo y la línea que se citan.
 
 | # | Qué | Frena |
 |---|---|---|
-| O1 | Cuentas: Apple Developer, Google Play (con la prueba cerrada de 12 personas y 14 días), Cloudflare, Anthropic, RevenueCat y AdMob | Publicar |
+| O1 | Cuentas. **Cloudflare: hecha.** **Google Play: creada** el 5 de octubre como cuenta personal (marcos antonio feliz felix); faltan las tres verificaciones de Google: identidad (documento oficial), un teléfono Android real con la app Play Console y el número de teléfono. Después, la prueba cerrada de 12 personas y 14 días. Faltan Apple Developer, Anthropic, RevenueCat y AdMob | Publicar |
 | O2 | ~~Servidor en internet~~ **Hecho** (5 de octubre): `https://come-feliz-server.marcosfeliz.workers.dev`, con base, tablas y secretos propios. Las páginas abren (comprobado por ti). Falta poner `ANTHROPIC_API_KEY` en el panel de Cloudflare cuando se pruebe la foto con IA (`docs/SERVIDOR_PASO_A_PASO.md`, «Estado») | Publicar |
 | O3 | Productos en las tiendas: los 5 actuales y el precio de `comefeliz_coach_1m`; más adelante, los de retos y planes (30, 150 a 420 y 95 a 255 USD) | Publicar |
 | O4 | **Higgsfield, uso comercial:** las 93 fotos de comida de la app y 3 de las 21 se hicieron con Higgsfield (GPT Image 2.5), igual que el arte y los videos de los retos. Su centro de ayuda dice que no restringe el uso comercial; guías de terceros dicen que el plan gratis lo excluye y pone marca de agua. Confirmar con qué plan se hicieron (de pago y sin marca de agua) y guardar una captura del plan con la fecha. Si no se puede, la app usa los dibujos que ya salen para las 60 fotos que faltan | Publicar |
