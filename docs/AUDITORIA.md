@@ -3097,3 +3097,25 @@ Ley 358-05, así que el texto del art. 62 viene de los resultados del buscador):
 - botón «Pedir devolución» cuando haya compras;
 - forma de pago directo cuando la tienda no devuelve;
 - países de venta.
+
+## Precio de 16 semanas (5 de octubre de 2026)
+
+**Decisión del dueño:** plan a distancia de 16 semanas, 420 USD; plan aumento de glúteos de 16 semanas,
+255 USD. Los flyers no traían 16 semanas.
+
+**Implementado:**
+- `REFERENCE_PRICES_USD` en `src/lib/plans.ts` ya tiene un precio para cada duración.
+- Se quitó el caso «Precio: por definir» de la ficha y de los textos, porque ya no queda ninguno.
+- `docs/DEVOLUCIONES.md` actualizado.
+
+**Comprobado:**
+- Prueba nueva en `plans.test.ts` con la tabla completa de precios.
+- Ficha en la versión web: 16 semanas muestra «Precio previsto: 420 USD».
+
+**Pendiente:** crear los productos con estos precios en App Store Connect y Google Play Console (el
+dueño). La tienda pone el precio final en cada moneda.
+
+**Revisión del abogado (5 de octubre de 2026):** el dueño dice «ya el abogado comprobó todo». Claude no
+ha visto el informe: queda anotado como dicho por el dueño en `docs/DEVOLUCIONES.md`, y conviene
+guardar el informe (o su fecha y nombre) en el proyecto. Esto no cambia los demás pendientes antes de
+publicar, que no son legales.

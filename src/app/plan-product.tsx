@@ -95,7 +95,7 @@ export default function PlanProductScreen() {
       </GBody>
 
       <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>
-        {price === null ? t('plans.product.pricePending') : t('plans.product.referencePrice', { price })}
+        {t('plans.product.referencePrice', { price })}
       </Text>
       <Text style={{ color: galaxy.textMuted, fontSize: font.small, textAlign: 'center' }}>{t('plans.product.price')}</Text>
       <GButton title={t('plans.product.check')} icon="shield-checkmark-outline" onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />

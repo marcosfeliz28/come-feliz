@@ -11,18 +11,19 @@ export const PLAN_WEEKS = [4, 8, 12, 16] as const;
 export type PlanWeeks = (typeof PLAN_WEEKS)[number];
 
 /**
- * Reference prices in US dollars (owner, 5 October 2026), the ones to set up in the stores. The store
- * sets the real price in each currency and shows it before paying. null: still to be decided. The glute
- * plan is not a product yet (it has no routine); its prices are kept here for when it is.
+ * Reference prices in US dollars (owner, 5 October 2026: 4 to 12 weeks from the flyers, 16 weeks set
+ * the same day), the ones to set up in the stores. The store sets the real price in each currency and
+ * shows it before paying. The glute plan is not a product yet (it has no routine); its prices are kept
+ * here for when it is.
  */
 export const REFERENCE_PRICES_USD: {
   guide: number;
-  plan: Record<PlanWeeks, number | null>;
-  glutes: Record<PlanWeeks, number | null>;
+  plan: Record<PlanWeeks, number>;
+  glutes: Record<PlanWeeks, number>;
 } = {
   guide: 30,
-  plan: { 4: 150, 8: 285, 12: 330, 16: null },
-  glutes: { 4: 95, 8: 145, 12: 185, 16: null },
+  plan: { 4: 150, 8: 285, 12: 330, 16: 420 },
+  glutes: { 4: 95, 8: 145, 12: 185, 16: 255 },
 };
 
 export const PRODUCT_IDS = ['guide_cut', 'guide_bulk', 'plan_4', 'plan_8', 'plan_12', 'plan_16'] as const;

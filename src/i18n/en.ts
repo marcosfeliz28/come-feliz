@@ -1486,7 +1486,6 @@ export const en: Translation = {
       needsList: ['Being 18 or older', 'Answering the health questions before paying', 'An Apple or Google account, once buying is available'],
       refundsTitle: 'Refunds',
       referencePrice: 'Expected price: {{price}} USD',
-      pricePending: 'Price: to be decided',
       guideRefunds: [
         'You have 14 days from the purchase to change your mind: you get all of it back, for any reason, even if you have started.',
         'After that, if you have not started the challenge yet, you get all of it back if you ask. Once started there is no refund: you can start it again once.',

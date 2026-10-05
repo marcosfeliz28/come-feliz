@@ -18,11 +18,11 @@ cada moneda (probablemente 29,99 en lugar de 30) y lo muestra antes de pagar, co
 | Producto | 4 semanas | 8 semanas | 12 semanas | 16 semanas |
 |---|---|---|---|---|
 | Reto de 21 días | 30 (precio único) | — | — | — |
-| Plan personalizado (a distancia) | 150 | 285 | 330 | **por definir** |
-| Plan aumento de glúteos | 95 | 145 | 185 | **por definir** |
+| Plan personalizado (a distancia) | 150 | 285 | 330 | 420 |
+| Plan aumento de glúteos | 95 | 145 | 185 | 255 |
 
-Los dos flyers solo tienen 4, 8 y 12 semanas: ninguno trae el precio de 16. Hasta que el dueño lo
-diga, la app muestra «Precio: por definir» (`REFERENCE_PRICES_USD` en `src/lib/plans.ts`). El plan de
+Los precios de 4, 8 y 12 semanas son los de los flyers. Los flyers no traían 16 semanas: el dueño
+puso 420 y 255 USD el 5 de octubre de 2026 (`REFERENCE_PRICES_USD` en `src/lib/plans.ts`). El plan de
 glúteos todavía no es un producto: le faltan la rutina y la revisión de Marcos.
 
 ## Reglas
@@ -64,7 +64,7 @@ todo cuando quiera (tabla siguiente).
 **El cálculo de una reclamación:** precio pagado × semanas que faltan por mandar ÷ semanas del plan,
 redondeado hacia abajo al centavo. Ejemplos:
 - plan de 12 semanas por 330 USD, con 4 semanas ya mandadas: 330 × 8 ÷ 12 = **220 USD**;
-- plan de 16 semanas por 420 USD (precio de ejemplo, no decidido) con 3 mandadas: 420 × 13 ÷ 16 =
+- plan de 16 semanas por 420 USD con 3 mandadas: 420 × 13 ÷ 16 =
   **341,25 USD**.
 
 **Plazo de entrega:** cuenta desde que la persona envía el formulario, no desde el pago. Si nunca lo
@@ -117,10 +117,12 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
 
 ## Lo que falta antes de vender
 
-1. **Abogado dominicano:** el art. 62 f) leído al pie de la letra; la frase general de «no
+1. ~~**Abogado dominicano:** el art. 62 f) leído al pie de la letra; la frase general de «no
    reembolsables» para Plus, Coach y paquetes; los 14 días; el pago directo cuando la tienda no
-   devuelve.
-2. **Precio de 16 semanas** (dueño): no está en los flyers.
+   devuelve.~~ **Hecho, según el dueño (5 de octubre de 2026):** «ya el abogado comprobó todo». El
+   informe del abogado no está en el proyecto; conviene guardarlo (o su fecha y nombre) junto a este
+   documento.
+2. **Precios en las tiendas** (dueño): crear los productos con estos precios de referencia.
 3. **Botón «Pedir devolución»** (fase B, cuando haya compras): en la pantalla del plan o del reto
    comprado y en Ajustes, sin iniciar sesión y sin pedir el motivo, con número de solicitud. Argentina
    lo exige; en los demás países es buena práctica. Hoy no existe porque todavía no se puede comprar.
@@ -165,3 +167,6 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
 - 5 de octubre de 2026, tras la revisión legal: 14 días para cambiar de opinión con todo de vuelta;
   Apple sí devuelve una parte (desde 2025); si la tienda no devuelve, lo devuelve Marcos; frase de
   derechos de cada país; botón «Pedir devolución» como pendiente de la fase B.
+- 5 de octubre de 2026: precios de 16 semanas, 420 USD el plan a distancia y 255 USD el de glúteos.
+- 5 de octubre de 2026: el dueño dice que el abogado revisó todo. Las notas «Para el abogado» de la
+  tabla quedan como registro de lo que se le pidió revisar.

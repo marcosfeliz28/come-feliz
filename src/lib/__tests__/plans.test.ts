@@ -13,6 +13,7 @@ import {
   PLAN_WEEKS,
   productKind,
   questionsFor,
+  REFERENCE_PRICES_USD,
   resetStartRedirect,
   sanitizeStartTab,
   takeStartRedirect,
@@ -30,6 +31,16 @@ describe('products', () => {
     expect(isProductId('plan_16')).toBe(true);
     expect(isProductId('plan_31')).toBe(false);
     expect(isProductId(undefined)).toBe(false);
+  });
+
+  it('reference prices in USD: the flyers for 4 to 12 weeks, and the owner\'s 16 weeks', () => {
+    expect(REFERENCE_PRICES_USD).toEqual({
+      guide: 30,
+      plan: { 4: 150, 8: 285, 12: 330, 16: 420 },
+      glutes: { 4: 95, 8: 145, 12: 185, 16: 255 },
+    });
+    // Every length of a plan has its price.
+    for (const weeks of PLAN_WEEKS) expect([weeks, REFERENCE_PRICES_USD.plan[weeks] > 0, REFERENCE_PRICES_USD.glutes[weeks] > 0]).toEqual([weeks, true, true]);
   });
 });
 

@@ -1484,7 +1484,6 @@ export const es = {
       needsList: ['Tener 18 años o más', 'Responder las preguntas de salud antes de pagar', 'Una cuenta de Apple o Google, cuando la compra esté disponible'],
       refundsTitle: 'Devoluciones',
       referencePrice: 'Precio previsto: {{price}} USD',
-      pricePending: 'Precio: por definir',
       guideRefunds: [
         'Tienes 14 días desde la compra para cambiar de opinión: te devolvemos todo, por cualquier motivo, aunque ya hayas empezado.',
         'Después, si todavía no has empezado el reto, te devolvemos todo si lo pides. Si ya lo empezaste, no hay devolución: puedes volver a empezarlo una vez.',
