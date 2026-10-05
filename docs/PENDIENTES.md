@@ -1,0 +1,73 @@
+# Lo que falta (5 de octubre de 2026)
+
+Inventario hecho con `docs/AUDITORIA.md` (las secciones nuevas mandan sobre las viejas), los demás
+documentos y el código. Se va tachando a medida que se hace. El detalle de cada punto está en el
+archivo y la línea que se citan.
+
+**Dos lanzamientos distintos:**
+1. **La app de calorías.** Es lo que se publica primero.
+2. **La venta de retos y planes.** Hoy solo se ve en las versiones de prueba (`FEATURES.plansPreview`,
+   `src/config.ts`): no frena el primer lanzamiento. Lo marcado «retos» solo frena la venta.
+
+## 1. Lo que hace Claude en el código (sin publicar ni desplegar)
+
+| # | Qué | Frena | Estado |
+|---|---|---|---|
+| C1 | ~~Dejar fuera de la versión de tienda los videos de ejercicios (con el personaje femenino) y los dibujos y datos de RepDB~~ | Publicar | **Hecho**: de 1.396 a 279 archivos (de 78 a 46 MB). Falta mirarlo en la compilación de EAS (T1) |
+| C2 | Restos de configuración: el texto de red local del cliente de desarrollo sale en la versión de tienda; `expo-build-properties` instalado sin uso (AUDITORIA.md:2242) | Publicar | Pendiente |
+| C3 | Textos de las tiendas: dicen «tu diario se guarda… en su copia de iCloud», que choca con el riesgo V11 (TIENDAS.md:70, 140, 185) | Publicar | Pendiente |
+| C4 | `PUBLICAR.md`: añadir los productos de retos y planes con sus precios (hoy el paso 4 solo tiene 5) | Retos | Pendiente |
+| C5 | Reto: cronómetro de descanso y resumen al terminar los 21 días (AUDITORIA.md:2457) | Retos | Pendiente |
+| C6 | A6: los favoritos de productos descargados o de IA se pierden al restaurar un respaldo (AUDITORIA.md:2071) | No | Pendiente |
+| C7 | Fase B en el servidor (sin desplegar): compras de retos y planes, cola de eventos, reglas de devolución y respuesta a Apple | Retos | Pendiente: necesita las decisiones abiertas de la propuesta |
+
+## 2. Lo que necesito que decidas
+
+| # | Decisión | Frena | Recomendación |
+|---|---|---|---|
+| D11 | El veredicto del plato («¡Plato Come Feliz!») no dice que el criterio es experimental: ponerle un rótulo o quitarlo (AUDITORIA.md:2124) | Publicar | Un rótulo corto, «Criterio en prueba», hasta que lo revise un profesional |
+| V11 | Apple (regla 5.1.3) no deja guardar datos personales de salud en iCloud, y hoy la copia de iCloud del iPhone incluye el diario y las fotos (AUDITORIA.md:2328) | Publicar (iPhone) | Sacar el diario y las fotos de la copia de iCloud y dejar el respaldo de la app. Lo más seguro para la revisión de Apple; el costo es que, al cambiar de iPhone, el diario pasa solo con el respaldo de la app |
+| — | Países donde se vende. Argentina pide un «botón de arrepentimiento» que no vamos a poner | Retos | No vender retos ni planes en Argentina, o consultarlo con el abogado |
+| — | Cómo devuelves el dinero cuando la tienda no lo hace (transferencia u otra), en 15 días como máximo | Retos | — |
+| — | Precio final del paquete de fotos, después de medir el costo real de la IA (AUDITORIA.md:294) | No | — |
+| — | Promedio de 7 días en la tendencia de peso (PES02, AUDITORIA.md:779) | No | — |
+| — | Si compras el plan de pago de RepDB | No | — |
+
+## 3. Lo que tienes que hacer tú
+
+| # | Qué | Frena |
+|---|---|---|
+| O1 | Cuentas: Apple Developer, Google Play (con la prueba cerrada de 12 personas y 14 días), Cloudflare, Anthropic, RevenueCat y AdMob | Publicar |
+| O2 | Servidor: poner el `database_id` real de D1 (`server/wrangler.jsonc`) y desplegar con `npm run deploy`, que aplica las migraciones 0001 a 0012 antes del Worker (`PUBLICAR.md`, pasos 1 a 6). Sin servidor no hay enlaces de privacidad, términos y soporte | Publicar |
+| O3 | Productos en las tiendas: los 5 actuales y el precio de `comefeliz_coach_1m`; más adelante, los de retos y planes (30, 150 a 420 y 95 a 255 USD) | Publicar |
+| O4 | **Higgsfield, uso comercial:** las 93 fotos de comida de la app y 3 de las 21 se hicieron con Higgsfield (GPT Image 2.5), igual que el arte y los videos de los retos. Confirmar que tu plan de Higgsfield permite usarlas en una app que se vende. Hasta ahora solo estaba anotado para los retos | Publicar |
+| O5 | Revisión profesional (nutricionista): la fórmula de proteína al 50 %, los 87 platos caseros, el semáforo, el plato y la revisión semanal, y los menús de los retos (AUDITORIA.md:2117; `docs/revision-nutricional`) | Publicar |
+| O6 | Revocación del token de Apple al borrar la cuenta: crear las claves (D9, `PUBLICAR.md`) | Publicar |
+| O7 | Permiso por escrito de la mujer en la que se basa el personaje femenino de los videos (AUDITORIA.md:2736) | Retos |
+| O8 | Marcos: revisar los 24 videos de glúteos y los 80 nuevos (todos sin aprobar); escribir la rutina del plan de glúteos; revisar la técnica y los textos en español de RepDB; las preguntas de salud definitivas | Retos |
+| O9 | Abogado de Open Food Facts (licencia ODbL) antes de encender la base de productos de marca. Es aparte del abogado de las devoluciones | Solo esa base |
+| O10 | Guardar en el proyecto el informe del abogado de las devoluciones (o su fecha y nombre) | No |
+| O11 | Las 60 fotos de comida que faltan (tanda 5 y tandas 6 a 8): mientras tanto salen dibujos | No |
+| O12 | El informe de la segunda auditoría (N5 a N7) nunca llegó | No |
+
+## 4. Lo que necesita teléfonos, tiendas o servicios reales
+
+| # | Qué | Frena |
+|---|---|---|
+| T1 | Nueva versión de prueba de Android con EAS: `expo-video` es nativo y entró después de la del 3 de octubre. La de iPhone necesita la cuenta de Apple | Publicar |
+| T2 | Pruebas en teléfonos con el protocolo de `RESOLUCION_AUDITORIA.md` y `PUBLICAR.md`. Incluyen: TalkBack y VoiceOver; respaldos y restaurar desde iCloud, Google y cable; cuenta vinculada en dos teléfonos; recordatorios; «Guardar imagen» en iPhone; videos | Publicar |
+| T3 | Sandbox de compras: comprar, devolver, restaurar, códigos de oferta, webhook | Publicar |
+| T4 | Captura de red de los anuncios (consentimiento y ATT) comparada con la política de privacidad | Publicar |
+| T5 | La IA con el modelo real: medir unas 50 fotos para el costo, las 7 fotos trampa y la comparación de modelos | Publicar |
+| T6 | Declaraciones de las tiendas marcadas A VERIFICAR: ubicación de AdMob, seguimiento, manifiesto de privacidad, clasificación 18+, enlace de borrado en Play, permisos finales de Android y capturas desde un teléfono real (`TIENDAS.md`, `PRIVACIDAD.md`) | Publicar |
+| T7 | Con D1 real: que `batch` sea atómico y que funcione el cron; después del lanzamiento, mirar los `rate_limited` de la primera semana | No |
+| T8 | Firebase y la clave APNs, solo si se encienden los mensajes del coach | No |
+
+## Hecho (para que lo confirmes)
+
+- Precios de 16 semanas: 420 USD (plan) y 255 USD (glúteos).
+- Devoluciones: revisadas por el abogado (según tú), sin botón, se piden por WhatsApp.
+- Los 200 consejos del coach, revisados por Marcos (D10).
+- `npm run deploy` aplica las migraciones 0011 y 0012 por sí solo.
+- Los 18 videos originales, revisados por Marcos.
+- Fuera de la app: plan de fertilidad, Post Parto y suplementos.

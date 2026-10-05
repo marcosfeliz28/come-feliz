@@ -3140,3 +3140,44 @@ individual».
 - `tsc` y `eslint` limpios.
 - Versión web: las tarjetas muestran «escríbele a Marcos por WhatsApp», sin llaves sin sustituir, sin
   desbordes y sin errores.
+
+## Lista de pendientes y versión de tienda sin los videos de los retos (5 de octubre de 2026)
+
+**Pedido del dueño:** «dime qué más debemos hacer y sigue trabajando con todo».
+
+**Lista de pendientes:** `docs/PENDIENTES.md`. Separa lo que hace Claude, lo que decide el dueño, lo que
+hace el dueño y lo que necesita teléfonos y tiendas. Hallazgo nuevo al hacerla: las 93 fotos de comida
+que van en la app, y 3 de las 21, se hicieron con Higgsfield (GPT Image 2.5). El permiso de uso
+comercial solo estaba anotado para el arte y los videos de los retos. Queda como pendiente del dueño
+(O4).
+
+**Versión de tienda sin lo de los retos.** «Retos y planes» solo se ve en desarrollo y en la versión de
+prueba (`FEATURES.plansPreview`), pero sus archivos viajaban igual en la de tienda: los 18 videos (con
+el personaje femenino, sin permiso escrito todavía), los 1.083 dibujos de RepDB y 1 MB de datos de
+RepDB.
+- `metro.store-stubs.js`: en una compilación de producción sin `EXPO_PUBLIC_PLANS_PREVIEW=1`, Metro
+  cambia `exerciseImages.ts`, `exerciseMediaBundled.ts` y `exercises.json` por versiones vacías
+  (`src/data/store-stubs/`), con las mismas exportaciones. Lo usa `metro.config.js`.
+- En desarrollo y en la versión de prueba (perfil `preview` de `eas.json`) no cambia nada.
+- El crédito «Exercise data by RepDB (repdb.co)» sigue visible en Ajustes, como pide la licencia.
+
+**Comprobado:**
+- `storeStubs.test.ts`, 3 pruebas:
+  - las versiones vacías tienen las mismas exportaciones que las reales;
+  - el cambio se hace solo en producción sin la bandera;
+  - los demás archivos se resuelven igual.
+- `expo export --platform android`:
+
+  | | Archivos | Peso | Código (Hermes) |
+  |---|---|---|---|
+  | Tienda, antes | 1.396 (18 MP4, 18 JPG y 1.313 WebP) | 78 MB | 9,0 MB |
+  | Tienda, después | 279 (sin MP4 ni JPG, 232 WebP) | 46 MB | 7,4 MB |
+  | Versión de prueba | 1.396, igual que antes | — | — |
+- Versión web de tienda en Chromium:
+  - Hoy y Ajustes se abren;
+  - las pantallas de los retos salen vacías;
+  - sin errores ni peticiones fallidas.
+- App: 51 archivos y 513 pruebas; `tsc` y `eslint` limpios.
+
+**A VERIFICAR:** la lista de archivos del AAB y del IPA de la compilación de EAS. La compilación de
+tienda empaqueta con `NODE_ENV=production`, que es lo que activa el cambio.
