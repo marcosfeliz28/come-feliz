@@ -8,10 +8,13 @@ import { View } from 'react-native';
 import { GBody, GButton, GCard, GChip, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
 import { GCheckLine } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
-import { FEATURES } from '../config';
+import { FEATURES, PLAN_STORE_PRODUCTS } from '../config';
 import { createExampleService } from '../db/planRepo';
+import { getLinkedAccount } from '../lib/accountState';
 import { EXAMPLE_TEMPLATE } from '../lib/guideExample';
+import { syncPlans } from '../lib/planSyncRunner';
 import { evaluateEligibility, isProductId, productKind, questionsFor, type Answers } from '../lib/plans';
+import { loadPlanProduct, purchase } from '../lib/purchases';
 import { useApp } from '../store/app';
 import { font, spacing } from '../theme';
 import { galaxy } from '../theme/galaxy';
@@ -32,7 +35,11 @@ export default function PlanEligibilityScreen() {
   const [shown, setShown] = useState(false);
   const [opening, setOpening] = useState(false);
   const [openFailed, setOpenFailed] = useState(false);
+  const [buying, setBuying] = useState(false);
+  const [buyProblem, setBuyProblem] = useState<BuyProblem | null>(null);
   if (!FEATURES.plansPreview) return null;
+  /** Phase B: a challenge can be bought (personalized plans wait for phase C, with their form). */
+  const canBuy = FEATURES.plansStore && kind === 'guide';
 
   const questions = questionsFor(profile);
   const result = evaluateEligibility(questions, answers, consent);
@@ -50,6 +57,43 @@ export default function PlanEligibilityScreen() {
       setOpenFailed(true);
     } finally {
       setOpening(false);
+    }
+  };
+
+  /**
+   * Buys the challenge with a linked account (docs/FASE_B.md): the store charges, then the server reads the
+   * purchase from RevenueCat and the challenge appears. The phone never tells the server it bought.
+   */
+  const buy = async () => {
+    if (buying) return;
+    setBuyProblem(null);
+    if (!(await getLinkedAccount())) {
+      setBuyProblem('account');
+      return;
+    }
+    setBuying(true);
+    try {
+      const storeProduct = await loadPlanProduct(PLAN_STORE_PRODUCTS[product]);
+      if (!storeProduct) {
+        setBuyProblem('store');
+        return;
+      }
+      const outcome = await purchase(storeProduct);
+      if (outcome.status === 'cancelled') return;
+      if (outcome.status === 'error') {
+        setBuyProblem(outcome.reason === 'pending' ? 'pending' : outcome.reason === 'network' ? 'network' : 'store');
+        return;
+      }
+      const synced = await syncPlans();
+      if (synced.status !== 'ok') {
+        setBuyProblem('later');
+        return;
+      }
+      router.push('/guide');
+    } catch {
+      setBuyProblem('store');
+    } finally {
+      setBuying(false);
     }
   };
 
@@ -93,7 +137,13 @@ export default function PlanEligibilityScreen() {
         <GCard accent="health">
           <GPill accent="health" icon="checkmark-circle-outline" label={t('plans.eligibility.eligibleTitle')} />
           <GBody>{t('plans.eligibility.eligibleText')}</GBody>
-          <GButton title={t('plans.eligibility.buySoon')} icon="lock-closed-outline" disabled />
+          {canBuy ? (
+            <GButton title={t('plans.eligibility.buy')} icon="card-outline" loading={buying} onPress={buy} />
+          ) : (
+            <GButton title={t('plans.eligibility.buySoon')} icon="lock-closed-outline" disabled />
+          )}
+          {buyProblem && <Notice text={t(`plans.eligibility.buyProblem.${buyProblem}`)} />}
+          {buyProblem === 'account' && <GButton variant="secondary" title={t('plans.eligibility.goToSettings')} icon="settings-outline" onPress={() => router.push('/settings')} />}
           {kind === 'guide' && (
             <>
               <GBody muted size={font.small}>
@@ -110,6 +160,8 @@ export default function PlanEligibilityScreen() {
     </GalaxyScreen>
   );
 }
+
+type BuyProblem = 'account' | 'store' | 'pending' | 'network' | 'later';
 
 /** A result or an error that must be read: coral line and icon, announced when it appears. */
 function Notice({ title, text }: { title?: string; text: string }) {

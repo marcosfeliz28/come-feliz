@@ -13,10 +13,26 @@ import { ExerciseImage } from '../components/ExerciseImage';
 import { DayRing } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
 import { FEATURES } from '../config';
-import { activateService, deleteExampleService, getExampleService, listMarks, logMeal, setMark, undoMeal, type EventMeta, type Mark, type PlanService } from '../db/planRepo';
+import {
+  activateService,
+  deleteExampleService,
+  getBoughtGuide,
+  getExampleService,
+  lastServerTime,
+  listMarks,
+  logMeal,
+  setMark,
+  undoMeal,
+  type EventMeta,
+  type Mark,
+  type PlanService,
+} from '../db/planRepo';
 import { kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
+import { plansActivate, plansDelete } from '../lib/api';
+import { effectiveNow, hasAccess } from '../lib/planSync';
+import { storeServiceAnswer, syncPlans } from '../lib/planSyncRunner';
 import { addDays, todayKey } from '../lib/dates';
 import { formatDateLong, formatNumber } from '../lib/format';
 import {
@@ -52,10 +68,10 @@ const PORTION_LABELS: Record<number, string> = { 0.5: '½', 0.75: '¾', 1: '1', 
 /** The icon of each meal of the day. */
 const MEAL_ICONS: Record<string, IconName> = { breakfast: 'cafe-outline', lunch: 'restaurant-outline', snack: 'nutrition-outline', dinner: 'moon-outline' };
 
-/** One event for the queue: its own id, the signed-in account (if any) and epoch 0 until phase B. */
-async function newEvent(): Promise<EventMeta> {
+/** One event for the queue: its own id, the signed-in account (if any) and the service's epoch (phase B). */
+async function newEvent(epoch = 0): Promise<EventMeta> {
   const account = await getLinkedAccount();
-  return { id: randomUUID(), account: account?.appUserId ?? null, epoch: 0, at: Date.now() };
+  return { id: randomUUID(), account: account?.appUserId ?? null, epoch, at: Date.now() };
 }
 
 /**
@@ -68,6 +84,9 @@ export default function GuideScreen() {
   const locale = currentLocale();
   const touchData = useApp((s) => s.touchData);
   const [service, setService] = useState<PlanService | null | undefined>(undefined);
+  /** A challenge bought in the store (phase B) instead of the example, and whether it is within its signed «valid until». */
+  const [bought, setBought] = useState(false);
+  const [access, setAccess] = useState(true);
   const [marks, setMarks] = useState<Record<string, Mark>>({});
   const [showMacros, setShowMacros] = useState(true);
   const [day, setDay] = useState<number | null>(null);
@@ -87,7 +106,12 @@ export default function GuideScreen() {
 
   const load = useCallback(async () => {
     try {
-      const [s, macros] = await Promise.all([getExampleService(), kvGet<unknown>(MACROS_KV)]);
+      const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
+      const [real, macros, clock] = await Promise.all([account ? getBoughtGuide(account) : Promise.resolve(null), kvGet<unknown>(MACROS_KV), lastServerTime()]);
+      const s = real ?? (await getExampleService());
+      setBought(real !== null);
+      // The phone's clock never goes back past the server's (planSync.effectiveNow).
+      setAccess(!real || hasAccess(real, effectiveNow(Date.now(), clock)));
       setShowMacros(macros !== false);
       setService(s);
       setMarks(s ? await listMarks(s.id) : {});
@@ -100,6 +124,8 @@ export default function GuideScreen() {
   useFocusEffect(
     useCallback(() => {
       void load();
+      // Phase B: the queue goes out and what the server has comes back (another phone, a refund…).
+      if (FEATURES.plansStore) void syncPlans().then(load);
     }, [load]),
   );
 
@@ -138,6 +164,7 @@ export default function GuideScreen() {
       await task();
       if (touchesDiary) touchData();
       setError(false);
+      if (bought) void syncPlans();
     } catch {
       setError(true);
     } finally {
@@ -155,7 +182,7 @@ export default function GuideScreen() {
           <GTitle>{t('plans.guideTitle')}</GTitle>
           <GBody muted>{t('plans.guide.pickStart')}</GBody>
         </View>
-        <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />
+        {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
         <View accessibilityRole="radiogroup" style={{ flexDirection: 'row', gap: spacing.sm }}>
           <GChip grow label={t('plans.guide.startToday')} selected={!startTomorrow} onPress={() => setStartTomorrow(false)} />
           <GChip grow label={t('plans.guide.startTomorrow')} selected={startTomorrow} onPress={() => setStartTomorrow(true)} />
@@ -165,7 +192,15 @@ export default function GuideScreen() {
           title={t('plans.guide.start')}
           icon="flag-outline"
           loading={busy}
-          onPress={() => run(() => activateService(service.id, startTomorrow ? addDays(today, 1) : today, Date.now()))}
+          onPress={() =>
+            run(async () => {
+              const day1 = startTomorrow ? addDays(today, 1) : today;
+              if (!bought) return activateService(service.id, day1, Date.now());
+              // A bought challenge starts on the server; its signed answer is what is stored.
+              const answer = await plansActivate(service.id, day1);
+              if (!(await storeServiceAnswer(answer.service))) throw new Error('bad_signature');
+            })
+          }
         />
       </GalaxyScreen>
     );
@@ -176,7 +211,8 @@ export default function GuideScreen() {
   const current = dayForDate(startDate, today);
   const shown = day ?? Math.min(Math.max(current, 1), GUIDE_DAYS);
   const date = dateForDay(startDate, shown);
-  const future = shown > current;
+  // Phase B: a bought challenge is used only within its signed «valid until» (7 days without the server).
+  const future = shown > current || !access;
   const plan = guideDay(goal, shown);
   const dayDone = marks[dayTarget(shown)]?.done ?? false;
 
@@ -190,6 +226,21 @@ export default function GuideScreen() {
     setShowMacros(value);
     kvSet(MACROS_KV, value).catch(() => undefined);
   };
+
+  const confirmDeleteData = () =>
+    Alert.alert(t('plans.guide.deleteDataConfirm'), t('plans.guide.deleteDataText'), [
+      { text: t('common.cancel'), style: 'cancel' },
+      {
+        text: t('plans.guide.deleteData'),
+        style: 'destructive',
+        onPress: () =>
+          run(async () => {
+            await plansDelete(service.id);
+            await syncPlans();
+            router.back();
+          }),
+      },
+    ]);
 
   const confirmRemove = () =>
     Alert.alert(t('plans.guide.removeConfirm'), t('plans.guide.removeText'), [
@@ -229,7 +280,8 @@ export default function GuideScreen() {
         <GTitle>{t('plans.guide.dayOf', { day: shown, total: GUIDE_DAYS })}</GTitle>
         <GBody muted>{formatDateLong(date, locale)}</GBody>
       </View>
-      <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />
+      {!bought && <GPill accent="gold" icon="flask-outline" label={t('plans.guide.exampleBadge')} />}
+      {bought && !access && <ErrorLine text={t('plans.guide.offlineTooLong')} />}
       {current < 1 && <GBody muted>{t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })}</GBody>}
       {showSummary(current, marks) && <SummaryCard goal={goal} marks={marks} finished={current > GUIDE_DAYS} />}
 
@@ -276,7 +328,7 @@ export default function GuideScreen() {
                   title={t('common.undo')}
                   accessibilityLabel={t('plans.guide.undoMeal', { meal: mealName })}
                   disabled={busy}
-                  onPress={() => run(async () => undoMeal(service.id, target, await newEvent()), true)}
+                  onPress={() => run(async () => undoMeal(service.id, target, await newEvent(service.epoch)), true)}
                 />
               </View>
             ) : open ? (
@@ -300,7 +352,7 @@ export default function GuideScreen() {
                   loading={busy}
                   onPress={() =>
                     run(async () => {
-                      await logMeal(service.id, target, mealEntries(meal, date, locale, picking.factor), await newEvent());
+                      await logMeal(service.id, target, mealEntries(meal, date, locale, picking.factor), await newEvent(service.epoch));
                       setPicking(null);
                     }, true)
                   }
@@ -347,7 +399,7 @@ export default function GuideScreen() {
               done={(set) => marks[setTarget(shown, index, set)]?.done ?? false}
               onToggle={(set, value) =>
                 run(async () => {
-                  await setMark(service.id, setTarget(shown, index, set), value, await newEvent());
+                  await setMark(service.id, setTarget(shown, index, set), value, await newEvent(service.epoch));
                   // A set done, with more to go today: the rest starts by itself.
                   if (value && setsDone + 1 < setsTotal) setRest({ card: cardKey, endsAt: Date.now() + REST_SECONDS * 1000 });
                 })
@@ -367,14 +419,20 @@ export default function GuideScreen() {
           icon={dayDone ? 'checkmark-done' : 'flag-outline'}
           variant={dayDone ? 'secondary' : 'primary'}
           disabled={busy}
-          onPress={() => run(async () => setMark(service.id, dayTarget(shown), !dayDone, await newEvent()))}
+          onPress={() => run(async () => setMark(service.id, dayTarget(shown), !dayDone, await newEvent(service.epoch)))}
         />
       )}
 
-      <GBody muted size={font.small}>
-        {t('plans.guide.exampleNote')}
-      </GBody>
-      <GButton variant="ghost" title={t('plans.guide.remove')} icon="trash-outline" onPress={confirmRemove} />
+      {bought ? (
+        <GButton variant="ghost" title={t('plans.guide.deleteData')} icon="trash-outline" onPress={confirmDeleteData} />
+      ) : (
+        <>
+          <GBody muted size={font.small}>
+            {t('plans.guide.exampleNote')}
+          </GBody>
+          <GButton variant="ghost" title={t('plans.guide.remove')} icon="trash-outline" onPress={confirmRemove} />
+        </>
+      )}
     </GalaxyScreen>
   );
 }

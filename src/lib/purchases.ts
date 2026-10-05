@@ -156,6 +156,14 @@ export async function loadProducts(): Promise<ProductMap> {
   return map;
 }
 
+/** One challenge or plan product (docs/FASE_B.md), or null if the store does not have it. Throws on network/store errors. */
+export async function loadPlanProduct(storeProductId: string): Promise<PurchasesStoreProduct | null> {
+  await whenPurchasesReady();
+  if (!configured || !mod) return null;
+  const products = await mod.default.getProducts([storeProductId], mod.PRODUCT_CATEGORY.NON_SUBSCRIPTION);
+  return products.find((p) => p.identifier === storeProductId) ?? null;
+}
+
 /** Why a purchase failed, in terms the app can explain in the user's language (the SDK's own message is in English). */
 export type PurchaseFailure = 'network' | 'pending' | 'other';
 

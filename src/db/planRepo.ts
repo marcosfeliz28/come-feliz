@@ -1,6 +1,7 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { transition, isServiceState, type ServiceState } from '../lib/planService';
+import type { ServerService } from '../lib/planSync';
 import { isProductId, productKind, type ProductId } from '../lib/plans';
 import { getDb, runInTransaction } from './index';
 import { insertEntry, type NewEntry } from './repo';
@@ -20,6 +21,15 @@ export type PlanService = {
   example: boolean;
   createdAt: number;
   updatedAt: number;
+  /** Phase B (bought services, from the server; empty for the example). */
+  endDate: string | null;
+  epoch: number;
+  validUntil: number | null;
+  serverTime: number | null;
+  round: number;
+  pausedAt: number | null;
+  pausesUsed: number;
+  account: string | null;
 };
 
 /** Who and when, for one event: its own id (a repeat is ignored), account and epoch (section 7). */
@@ -41,6 +51,14 @@ type ServiceRow = {
   example: number;
   created_at: number;
   updated_at: number;
+  end_date: string | null;
+  epoch: number;
+  valid_until: number | null;
+  server_time: number | null;
+  round: number;
+  paused_at: number | null;
+  pauses_used: number;
+  account: string | null;
 };
 
 function toService(r: ServiceRow): PlanService | null {
@@ -54,6 +72,14 @@ function toService(r: ServiceRow): PlanService | null {
     example: r.example === 1,
     createdAt: r.created_at,
     updatedAt: r.updated_at,
+    endDate: r.end_date ?? null,
+    epoch: r.epoch ?? 0,
+    validUntil: r.valid_until ?? null,
+    serverTime: r.server_time ?? null,
+    round: r.round ?? 1,
+    pausedAt: r.paused_at ?? null,
+    pausesUsed: r.pauses_used ?? 0,
+    account: r.account ?? null,
   };
 }
 
@@ -253,4 +279,144 @@ export async function confirmEvents(ids: string[], at: number): Promise<void> {
   await runInTransaction(async (tx) => {
     for (const id of ids) await tx.runAsync('UPDATE plan_events SET confirmed_at = ? WHERE id = ? AND confirmed_at IS NULL', at, id);
   });
+}
+
+/* ---------- phase B: what the server says (docs/FASE_B.md) ---------- */
+
+type Tx = Pick<SQLiteDatabase, 'runAsync' | 'getFirstAsync' | 'getAllAsync'>;
+
+/**
+ * Stores one service the server signed (the caller checked the signature). If the server's epoch is newer
+ * (its data was deleted, from this phone or another) or the service is «deleted», the marks and queued
+ * events kept here go first. The diary is never touched. Then the server's marks are applied, and the
+ * events still waiting to be sent are applied again on top: they are newer than what the server has.
+ */
+async function upsertServerService(tx: Tx, account: string, s: ServerService, now: number): Promise<void> {
+  const local = await tx.getFirstAsync<{ epoch: number; account: string | null }>('SELECT epoch, account FROM plan_services WHERE id = ?', s.id);
+  if (local && (local.epoch < s.epoch || s.state === 'deleted' || local.account !== account)) {
+    await tx.runAsync('DELETE FROM plan_marks WHERE service_id = ?', s.id);
+    await tx.runAsync('DELETE FROM plan_events WHERE service_id = ?', s.id);
+  }
+  await tx.runAsync(
+    `INSERT INTO plan_services (id, product, state, template, start_date, example, created_at, updated_at, end_date, epoch, valid_until, server_time, signature, round, paused_at, pauses_used, account)
+     VALUES (?, ?, ?, ?, ?, 0, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET product = excluded.product, state = excluded.state, template = excluded.template,
+       start_date = excluded.start_date, updated_at = excluded.updated_at, end_date = excluded.end_date, epoch = excluded.epoch,
+       valid_until = excluded.valid_until, server_time = excluded.server_time, signature = excluded.signature, round = excluded.round,
+       paused_at = excluded.paused_at, pauses_used = excluded.pauses_used, account = excluded.account, example = 0`,
+    s.id,
+    s.product,
+    s.state,
+    s.template,
+    s.startDate,
+    now,
+    now,
+    s.endDate,
+    s.epoch,
+    s.validUntil,
+    s.serverTime,
+    s.signature,
+    s.round,
+    s.pausedAt,
+    s.pausesUsed,
+    account,
+  );
+  if (s.state === 'deleted') return;
+
+  const pending = await tx.getAllAsync<{ target: string; done: number; id: string; created_at: number }>(
+    'SELECT target, done, id, created_at FROM plan_events WHERE service_id = ? AND confirmed_at IS NULL AND epoch = ? ORDER BY created_at, rowid',
+    s.id,
+    s.epoch,
+  );
+  const waiting = new Set(pending.map((e) => e.target));
+  const fromServer = new Set(s.marks.map((m) => m.target));
+  // A mark the server does not have and no queued event explains came from an event it refused: it goes.
+  const locals = await tx.getAllAsync<{ target: string }>('SELECT target FROM plan_marks WHERE service_id = ?', s.id);
+  for (const { target } of locals) {
+    if (!fromServer.has(target) && !waiting.has(target)) await tx.runAsync('DELETE FROM plan_marks WHERE service_id = ? AND target = ?', s.id, target);
+  }
+  for (const m of s.marks) {
+    if (waiting.has(m.target)) continue;
+    // Keep the diary entries «Lo comí» wrote on this phone while the meal stays marked (for undo).
+    await tx.runAsync(
+      `INSERT INTO plan_marks (service_id, target, done, event_id, entries, updated_at) VALUES (?, ?, ?, 'server', NULL, ?)
+       ON CONFLICT(service_id, target) DO UPDATE SET done = excluded.done, event_id = 'server', updated_at = excluded.updated_at,
+         entries = CASE WHEN excluded.done = 1 THEN plan_marks.entries ELSE NULL END`,
+      s.id,
+      m.target,
+      m.done ? 1 : 0,
+      now,
+    );
+  }
+}
+
+/**
+ * The account's services as the server listed them (all signed and checked by the caller). Bought services
+ * no longer listed, or of another account (signed out, switched account), are removed from this phone with
+ * their marks and queue. The example of phase A stays.
+ */
+export async function saveServerServices(account: string, services: readonly ServerService[], now: number): Promise<void> {
+  await runInTransaction(async (tx) => {
+    for (const s of services) await upsertServerService(tx, account, s, now);
+    const keep = new Set(services.map((s) => s.id));
+    const stale = (await tx.getAllAsync<{ id: string }>('SELECT id FROM plan_services WHERE example = 0')).filter((r) => !keep.has(r.id));
+    for (const { id } of stale) {
+      await tx.runAsync('DELETE FROM plan_marks WHERE service_id = ?', id);
+      await tx.runAsync('DELETE FROM plan_events WHERE service_id = ?', id);
+      await tx.runAsync('DELETE FROM plan_services WHERE id = ?', id);
+    }
+  });
+}
+
+/** One service the server just answered with (after activating, pausing…), without touching the others. */
+export async function saveServerService(account: string, service: ServerService, now: number): Promise<void> {
+  await runInTransaction((tx) => upsertServerService(tx, account, service, now));
+}
+
+/**
+ * Events of bought services waiting to be sent, oldest first: only this account's, and only those of the
+ * service's current epoch (an older one would be refused). The example's events are never sent.
+ */
+export async function pendingSyncEvents(account: string): Promise<PlanEvent[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<{ id: string; service_id: string; target: string; done: number; account: string | null; epoch: number; created_at: number }>(
+    `SELECT e.* FROM plan_events e JOIN plan_services s ON s.id = e.service_id
+     WHERE e.confirmed_at IS NULL AND e.account IS ? AND s.example = 0 AND s.account IS ? AND e.epoch = s.epoch
+     ORDER BY e.created_at, e.rowid`,
+    account,
+    account,
+  );
+  return rows.map((r) => ({ id: r.id, serviceId: r.service_id, target: r.target, done: r.done === 1, account: r.account, epoch: r.epoch, createdAt: r.created_at }));
+}
+
+/** Events the server refused for good (old epoch, not this account's…): out of the queue. The next sync fixes the marks. */
+export async function dropEvents(ids: readonly string[]): Promise<void> {
+  if (ids.length === 0) return;
+  await runInTransaction(async (tx) => {
+    for (const id of ids) await tx.runAsync('DELETE FROM plan_events WHERE id = ? AND confirmed_at IS NULL', id);
+  });
+}
+
+/** The latest time the server signed, for the clock rule (planSync.effectiveNow). */
+export async function lastServerTime(): Promise<number | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<{ t: number | null }>('SELECT MAX(server_time) AS t FROM plan_services WHERE example = 0');
+  return row?.t ?? null;
+}
+
+/** The bought challenge to show: the running one first, else one to start. */
+export async function getBoughtGuide(account: string): Promise<PlanService | null> {
+  const db = await getDb();
+  const row = await db.getFirstAsync<ServiceRow>(
+    `SELECT * FROM plan_services WHERE example = 0 AND account IS ? AND product IN ('guide_cut', 'guide_bulk') AND state IN ('active', 'paused', 'assigned')
+     ORDER BY CASE state WHEN 'active' THEN 0 WHEN 'paused' THEN 1 ELSE 2 END, round DESC LIMIT 1`,
+    account,
+  );
+  return row ? toService(row) : null;
+}
+
+export async function listBoughtServices(account: string): Promise<PlanService[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<ServiceRow>('SELECT * FROM plan_services WHERE example = 0 AND account IS ? ORDER BY created_at', account);
+  return rows.map(toService).filter((s): s is PlanService => s !== null);
 }

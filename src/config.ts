@@ -93,7 +93,29 @@ export const FEATURES = {
    * development and in preview builds (EXPO_PUBLIC_PLANS_PREVIEW=1, eas.json), never in a store build.
    */
   plansPreview: __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
+  /**
+   * «Retos y planes», phase B (docs/FASE_B.md): buying a challenge with a linked account, syncing it with
+   * the server and the signed validity. Off until the products exist in the stores, the server has
+   * PLANS_ENABLED = "true" with its signing key, and PLANS_PUBLIC_KEY below is filled in.
+   */
+  plansStore: false,
 };
+
+/**
+ * Public key (Ed25519, base64url) that checks the server's signature on each service. It comes from
+ * `node server/scripts/plans-signing-key.mjs`; empty, the app never stores a bought service.
+ */
+export const PLANS_PUBLIC_KEY = '';
+
+/** Store product of each challenge and plan (docs/FASE_B.md). Personalized plans are sold in phase C. */
+export const PLAN_STORE_PRODUCTS = {
+  guide_cut: 'comefeliz_reto_secado',
+  guide_bulk: 'comefeliz_reto_aumento',
+  plan_4: 'comefeliz_plan_4',
+  plan_8: 'comefeliz_plan_8',
+  plan_12: 'comefeliz_plan_12',
+  plan_16: 'comefeliz_plan_16',
+} as const;
 
 /** Days of history available on the free tier (today included). */
 export const FREE_HISTORY_DAYS = 7;

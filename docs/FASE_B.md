@@ -78,6 +78,21 @@ Todas son `POST`, necesitan la sesión del teléfono y una cuenta vinculada (si 
 Página pública: `/delete-account`, que explica cómo borrar la cuenta en la app y cómo pedirlo por
 correo sin la app (Google Play pide un enlace web).
 
+## En la app
+
+| Pieza | Archivo |
+|---|---|
+| Comprobar lo que manda el servidor y su firma; regla del reloj; acceso | `src/lib/planSync.ts` |
+| Guardar los servicios firmados; la cola que se envía; borrar lo de otra cuenta o de una época vieja | `src/db/planRepo.ts` (migración 9) |
+| Una sincronización: envía la cola en grupos de 200, guarda solo si todas las firmas cuadran | `src/lib/planSyncRunner.ts` |
+| Llamadas al servidor | `src/lib/api.ts` |
+| Comprar un reto (con cuenta vinculada) | `src/app/plan-eligibility.tsx` |
+| El reto comprado: día 1 en el servidor, marcas con su época, «conéctate» pasados 7 días, «Borrar mis datos del reto» | `src/app/guide.tsx` |
+
+Todo esto está apagado con `FEATURES.plansStore = false` y `PLANS_PUBLIC_KEY` vacía (`src/config.ts`): sin la
+clave, la app nunca guarda un servicio comprado. Los planes personalizados siguen en «Próximamente» hasta la
+fase C (necesitan el formulario).
+
 ## Lo que necesita el dueño antes de encenderla
 
 1. El servidor desplegado, con las migraciones hasta la 0013.
@@ -85,5 +100,6 @@ correo sin la app (Google Play pide un enlace web).
 3. La clave de firma: `node server/scripts/plans-signing-key.mjs` imprime la privada (va como secreto
    `PLANS_SIGNING_KEY` con `wrangler secret put`) y la pública (va en `PLANS_PUBLIC_KEY` de
    `src/config.ts`).
-4. `PLANS_ENABLED = "true"` en `server/wrangler.jsonc` y una versión nueva de la app.
+4. `PLANS_ENABLED = "true"` en `server/wrangler.jsonc`, y en la app `FEATURES.plansStore = true` con la clave
+   pública; después, una versión nueva de la app.
 5. El correo para las devoluciones y para pedir el borrado sin la app (`CONTACT_EMAIL`).

@@ -218,3 +218,35 @@ export async function revokeDeviceRequest(deviceId: string, proof: IdentityProof
   const res = checkAppUserId(await authorized<{ appUserId?: unknown; thisDevice?: unknown }>('/v1/account/revoke', { deviceId, ...proof }, {}, 20_000));
   return { appUserId: res.appUserId, thisDevice: res.thisDevice === true };
 }
+
+/* ---------- «Retos y planes», phase B (docs/FASE_B.md; docs/API.md) ---------- */
+
+/** Services come as the server sent them: planSync.parseServerService checks each one and its signature. */
+export type PlansSyncResult = { serverTime: number; accountEpoch: number; purchasesChecked: boolean; services: unknown[] };
+export type PlansServiceResult = { serverTime: number; service: unknown };
+export type PlansEventsResult = { serverTime: number; accepted: string[]; rejected: { id: string; reason: string }[] };
+export type PlanEventPayload = { id: string; serviceId: string; target: string; done: boolean; epoch: number; at: number };
+
+export function plansSync(): Promise<PlansSyncResult> {
+  return authorized<PlansSyncResult>('/v1/plans/sync', {}, {}, 20_000);
+}
+
+export function plansActivate(serviceId: string, startDate: string): Promise<PlansServiceResult> {
+  return authorized<PlansServiceResult>('/v1/plans/activate', { serviceId, startDate }, {}, 15_000);
+}
+
+export function plansPause(serviceId: string): Promise<PlansServiceResult> {
+  return authorized<PlansServiceResult>('/v1/plans/pause', { serviceId }, {}, 15_000);
+}
+
+export function plansResume(serviceId: string): Promise<PlansServiceResult> {
+  return authorized<PlansServiceResult>('/v1/plans/resume', { serviceId }, {}, 15_000);
+}
+
+export function plansEvents(events: PlanEventPayload[]): Promise<PlansEventsResult> {
+  return authorized<PlansEventsResult>('/v1/plans/events', { events }, {}, 20_000);
+}
+
+export function plansDelete(serviceId: string): Promise<{ ok: boolean; epoch: number }> {
+  return authorized<{ ok: boolean; epoch: number }>('/v1/plans/delete', { serviceId }, {}, 15_000);
+}

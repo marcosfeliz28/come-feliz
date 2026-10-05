@@ -202,6 +202,20 @@ export const MIGRATIONS: string[] = [
   );
   CREATE INDEX IF NOT EXISTS idx_plan_events_queue ON plan_events(confirmed_at, created_at);
   `,
+  // 9 (Retos y planes, phase B, docs/FASE_B.md): what the server says about each bought service — its last
+  // day, epoch, «valid until» with the server time and signature, round and pause — and whose account it is.
+  // The example of phase A keeps these empty.
+  `
+  ALTER TABLE plan_services ADD COLUMN end_date TEXT;
+  ALTER TABLE plan_services ADD COLUMN epoch INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE plan_services ADD COLUMN valid_until INTEGER;
+  ALTER TABLE plan_services ADD COLUMN server_time INTEGER;
+  ALTER TABLE plan_services ADD COLUMN signature TEXT;
+  ALTER TABLE plan_services ADD COLUMN round INTEGER NOT NULL DEFAULT 1;
+  ALTER TABLE plan_services ADD COLUMN paused_at INTEGER;
+  ALTER TABLE plan_services ADD COLUMN pauses_used INTEGER NOT NULL DEFAULT 0;
+  ALTER TABLE plan_services ADD COLUMN account TEXT;
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

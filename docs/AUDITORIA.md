@@ -3389,3 +3389,50 @@ Servidor: 36 archivos y 701 pruebas; `tsc` limpio.
 
 **Queda para la fase C:** Marcos mueve el plan («en revisión», «entregado», «no viable»), el formulario y
 las fotos. En las pruebas, «entregado» se pone a mano en la tabla.
+
+## Fase B de «Retos y planes», 2.ª tanda: la app (5 de octubre de 2026)
+
+**Implementado (app)**, todo apagado con `FEATURES.plansStore = false` y sin `PLANS_PUBLIC_KEY`:
+- **`src/lib/planSync.ts`:**
+  - lee cada servicio del servidor con reglas estrictas;
+  - comprueba su firma Ed25519 con `@noble/curves`, sobre el mismo texto que firma el servidor;
+  - aplica la regla del reloj: si el teléfono va por detrás de la última hora del servidor, se usa esa;
+  - decide el acceso: estado con acceso y «vigente hasta» sin pasar.
+- **`src/db/planRepo.ts`, con la migración 9 de la app** (campos del servidor en `plan_services`):
+  - guarda los servicios firmados;
+  - aplica las marcas del servidor y, encima, las de la cola que aún no se enviaron;
+  - una época nueva o un «borrado» limpia las marcas y la cola de ese servicio, pero nunca el diario;
+  - quita los servicios de otra cuenta o que ya no lista el servidor;
+  - la cola que se envía es solo de esta cuenta y de la época del servicio, nunca del ejemplo.
+- **`src/lib/planSyncRunner.ts`**, una sincronización cada vez:
+  - envía la cola en grupos de 200;
+  - confirma lo aceptado y descarta lo rechazado;
+  - guarda los servicios solo si todas las firmas cuadran y la cuenta no cambió mientras tanto;
+  - sin red dice «offline» y nunca lanza un error.
+- **Compra del reto** (`plan-eligibility.tsx`):
+  - pide la cuenta vinculada, con un botón a Ajustes;
+  - compra en la tienda, sincroniza y abre el reto;
+  - mensajes para pago pendiente, sin conexión y «aparecerá cuando se conecte»;
+  - los planes personalizados siguen en «Próximamente».
+- **Pantalla del reto** (`guide.tsx`), si hay un reto comprado:
+  - lo usa en lugar del ejemplo;
+  - el día 1 va al servidor y se guarda su respuesta firmada;
+  - las marcas llevan la época del servicio y se sincronizan;
+  - pasados 7 días sin el servidor, avisa y no deja marcar;
+  - «Borrar mis datos del reto» lo borra en el servidor; no es una devolución.
+
+**Comprobado:**
+- `planSync.test.ts`, 8 pruebas, entre ellas una prueba de contrato contra `server/src/lib/plans.ts`.
+- `planSync.sqlite.test.ts`, 8 pruebas en SQLite real, incluida la migración 9 desde la versión 8.
+- `planSyncRunner.test.ts`, 7 pruebas.
+- Una firma hecha con WebCrypto (como el servidor) la acepta `@noble/curves`, y una alterada la rechaza.
+- App: 56 archivos y 551 pruebas; `tsc` y `eslint` limpios.
+- Versión web de prueba: la base migra a la versión 9, y el reto de ejemplo, sus marcas y el descanso
+  siguen igual, sin errores.
+
+**No probado:**
+- Una compra real o de prueba en las tiendas.
+- La app hablando con el servidor desplegado.
+- Dos teléfonos con la misma cuenta.
+
+Todo eso necesita el servidor en línea y los productos creados (`docs/FASE_B.md`).
