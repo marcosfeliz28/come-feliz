@@ -3181,3 +3181,28 @@ RepDB.
 
 **A VERIFICAR:** la lista de archivos del AAB y del IPA de la compilación de EAS. La compilación de
 tienda empaqueta con `NODE_ENV=production`, que es lo que activa el cambio.
+
+## Restos de configuración y textos de las tiendas (5 de octubre de 2026)
+
+**Texto de red local (D15–D18).** Se generó el proyecto de iPhone en una copia aparte (`expo prebuild`,
+sin compilar). El texto `NSLocalNetworkUsageDescription` y el servicio `_expo._tcp` vienen del lanzador
+de desarrollo (`expo-dev-launcher`). En Expo SDK 57 ese mismo complemento añade un paso
+(«[Expo Dev Launcher] Strip Local Network Keys for Release») que los borra en toda compilación que no
+sea Debug, y la de tienda no lo es. No hace falta cambio. **A VERIFICAR** en el `Info.plist` del IPA de
+EAS.
+
+**`expo-build-properties`:** estaba instalado sin uso (no está en los complementos de `app.config.ts`).
+Se quitó con `npm uninstall`; `package-lock.json` solo pierde sus 15 líneas.
+
+**Descripción de las tiendas (V11).** Decía «tu diario se guarda en tu teléfono (y en su copia de iCloud
+o Google)». La copia del teléfono no es una función de la app, y nombrarla en la descripción llama la
+atención sobre la regla 5.1.3 de Apple. Se quitó el paréntesis en español y en inglés, y se ajustó el
+conteo de caracteres (2981 y 2812 de 4000).
+- La política, los textos de la app y las notas para Apple siguen contando lo que hace el teléfono:
+  cambian solo si el dueño decide sacar el diario de la copia de iCloud (V11, `docs/PENDIENTES.md`).
+
+**`PUBLICAR.md`, paso 4:**
+- productos de retos y planes con sus precios, con el aviso de no crearlos hasta la fase B;
+- a verificar entonces: el tipo de producto y la regla 3.1.3(d) de Apple.
+
+**Comprobado:** app con 51 archivos y 513 pruebas; `tsc` y `eslint` limpios.

@@ -14,9 +14,9 @@ archivo y la línea que se citan.
 | # | Qué | Frena | Estado |
 |---|---|---|---|
 | C1 | ~~Dejar fuera de la versión de tienda los videos de ejercicios (con el personaje femenino) y los dibujos y datos de RepDB~~ | Publicar | **Hecho**: de 1.396 a 279 archivos (de 78 a 46 MB). Falta mirarlo en la compilación de EAS (T1) |
-| C2 | Restos de configuración: el texto de red local del cliente de desarrollo sale en la versión de tienda; `expo-build-properties` instalado sin uso (AUDITORIA.md:2242) | Publicar | Pendiente |
-| C3 | Textos de las tiendas: dicen «tu diario se guarda… en su copia de iCloud», que choca con el riesgo V11 (TIENDAS.md:70, 140, 185) | Publicar | Pendiente |
-| C4 | `PUBLICAR.md`: añadir los productos de retos y planes con sus precios (hoy el paso 4 solo tiene 5) | Retos | Pendiente |
+| C2 | ~~Restos de configuración: el texto de red local del cliente de desarrollo; `expo-build-properties` sin uso~~ | Publicar | **Hecho**: Expo SDK 57 ya quita ese texto en las compilaciones de tienda (falta verlo en el IPA, T1); paquete quitado |
+| C3 | ~~Descripción de las tiendas: presumía de la copia de iCloud~~ | Publicar | **Hecho** en la descripción. La política, la app y las notas para Apple siguen contando lo que hace el teléfono: cambian solo con la decisión V11 |
+| C4 | ~~`PUBLICAR.md`: productos de retos y planes~~ | Retos | **Hecho**: lista con precios y «todavía no» hasta la fase B |
 | C5 | Reto: cronómetro de descanso y resumen al terminar los 21 días (AUDITORIA.md:2457) | Retos | Pendiente |
 | C6 | A6: los favoritos de productos descargados o de IA se pierden al restaurar un respaldo (AUDITORIA.md:2071) | No | Pendiente |
 | C7 | Fase B en el servidor (sin desplegar): compras de retos y planes, cola de eventos, reglas de devolución y respuesta a Apple | Retos | Pendiente: necesita las decisiones abiertas de la propuesta |

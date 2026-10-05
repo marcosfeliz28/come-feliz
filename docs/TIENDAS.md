@@ -67,7 +67,7 @@ TODO EN UN SOLO LUGAR
 • Letra más grande si la necesitas, modo oscuro. En español e inglés.
 
 TUS DATOS SON TUYOS
-Tu diario se guarda en tu teléfono (y en su copia de iCloud o Google), no en nuestros servidores, y no necesitas crear una cuenta. Haz un respaldo cuando quieras. Si quieres, vincula tus compras con Apple o Google para usarlas en otro teléfono.
+Tu diario se guarda en tu teléfono, no en nuestros servidores, y no necesitas crear una cuenta. Haz un respaldo cuando quieras. Si quieres, vincula tus compras con Apple o Google para usarlas en otro teléfono.
 
 PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
 • Básico: sin anuncios, historial completo, estadísticas de 30 y 90 días y comparar periodos.
@@ -137,7 +137,7 @@ EVERYTHING IN ONE PLACE
 • Larger text if you need it, dark mode. Spanish and English.
 
 YOUR DATA STAYS YOURS
-Your diary is stored on your phone (and in its iCloud or Google backup), not on our servers, and no account is needed. Back it up anytime. If you like, link your purchases with Apple or Google to use them on another phone.
+Your diary is stored on your phone, not on our servers, and no account is needed. Back it up anytime. If you like, link your purchases with Apple or Google to use them on another phone.
 
 ONE-TIME PLANS, NO SUBSCRIPTIONS
 • Basic: no ads, full history, 30- and 90-day stats and period comparison.
@@ -328,7 +328,7 @@ Se revisaron los textos contra el código de la rama:
   | Subtítulo | 29 | 28 | 30 |
   | Descripción corta (Google) | 73 | 76 | 80 |
   | Texto promocional | 140 | 151 | 170 |
-  | Descripción | 3016 | 2849 | 4000 |
+  | Descripción | 2981 | 2812 | 4000 |
   | Palabras clave | 94 | 94 | 100 |
 
   Las descripciones de los productos caben en los 45 caracteres de Apple (la más larga tiene 34).

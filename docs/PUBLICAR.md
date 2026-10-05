@@ -104,6 +104,25 @@ La app usa 5 productos. Usa exactamente estos IDs:
 
 Los nombres y descripciones para las tiendas están en [TIENDAS.md](TIENDAS.md).
 
+**Retos y planes: todavía no.** No crees sus productos hasta que esté hecha la fase B (el servidor que
+reconoce esas compras, las entrega y aplica las devoluciones). Sin ella, una compra no daría nada. Cuando
+llegue, estos serán los productos, con los precios de referencia del dueño (`REFERENCE_PRICES_USD` en
+`src/lib/plans.ts`); los IDs definitivos se fijan en la fase B:
+
+| Producto (ID interno de la app) | Qué es | Precio de referencia |
+|---|---|---|
+| `guide_cut`, `guide_bulk` | Reto de 21 días, de secado o de aumento | US$30 |
+| `plan_4`, `plan_8`, `plan_12`, `plan_16` | Plan personalizado a distancia | US$150, 285, 330 y 420 |
+| (sin ID todavía) | Plan aumento de glúteos de 4, 8, 12 y 16 semanas, cuando tenga rutina | US$95, 145, 185 y 255 |
+
+- Las devoluciones de estos productos siguen [DEVOLUCIONES.md](DEVOLUCIONES.md): se piden por WhatsApp
+  y se hablan caso por caso.
+- **A VERIFICAR en la fase B:**
+  - El tipo de producto en cada tienda: un reto se puede comprar más de una vez.
+  - Si el plan con seguimiento personal debe cobrarse con la compra de la tienda. Apple hace una
+    excepción con los servicios entre dos personas en tiempo real (regla 3.1.3(d)). El seguimiento por
+    WhatsApp no es en tiempo real, así que lo más probable es que sí haya que cobrarlo en la tienda.
+
 ### 4.1 App Store Connect (iPhone)
 
 1. Registra el identificador: en [developer.apple.com](https://developer.apple.com/account) →
