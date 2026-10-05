@@ -33,7 +33,9 @@ type Step = { to: ServiceState; by: Actor; kind?: ProductKind };
 
 /**
  * Allowed changes (proposal v2, section 5). «cancelled» is the end of «payment pending» when the store
- * cancels: the table names it but has no row for it, so it is added here as a final state.
+ * cancels: the table names it but has no row for it, so it is added here as a final state. A refund can
+ * come from any state after paying, as the refund policy says (src/lib/refunds.ts, 5 October 2026): in
+ * full while nothing is sent or the challenge is not started, in part once something is.
  */
 const STEPS: Record<ServiceState, Step[]> = {
   requirements: [
@@ -50,15 +52,26 @@ const STEPS: Record<ServiceState, Step[]> = {
   paid: [
     { to: 'form_pending', by: 'server', kind: 'plan' },
     { to: 'assigned', by: 'server', kind: 'guide' },
+    { to: 'refunded', by: 'server' },
   ],
-  form_pending: [{ to: 'in_review', by: 'server' }],
+  form_pending: [
+    { to: 'in_review', by: 'server' },
+    { to: 'refunded', by: 'server' },
+  ],
   in_review: [
     { to: 'delivered', by: 'server' },
     { to: 'not_viable', by: 'server' },
+    { to: 'refunded', by: 'server' },
   ],
   not_viable: [{ to: 'refunded', by: 'server' }],
-  assigned: [{ to: 'active', by: 'server' }],
-  delivered: [{ to: 'active', by: 'server' }],
+  assigned: [
+    { to: 'active', by: 'server' },
+    { to: 'refunded', by: 'server' },
+  ],
+  delivered: [
+    { to: 'active', by: 'server' },
+    { to: 'refunded', by: 'server' },
+  ],
   active: [
     { to: 'paused', by: 'server' },
     { to: 'finished', by: 'server' },
@@ -67,6 +80,7 @@ const STEPS: Record<ServiceState, Step[]> = {
   paused: [
     { to: 'active', by: 'server' },
     { to: 'finished', by: 'server' },
+    { to: 'refunded', by: 'server' },
   ],
   finished: [],
   refunded: [],

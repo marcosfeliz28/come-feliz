@@ -27,6 +27,13 @@ const ALLOWED: [ServiceState, ServiceState, 'phone' | 'server', ProductKind?][] 
   ['active', 'refunded', 'server'],
   ['paused', 'active', 'server'],
   ['paused', 'finished', 'server'],
+  // The refund policy (5 October 2026): from any state after paying.
+  ['paid', 'refunded', 'server'],
+  ['form_pending', 'refunded', 'server'],
+  ['in_review', 'refunded', 'server'],
+  ['assigned', 'refunded', 'server'],
+  ['delivered', 'refunded', 'server'],
+  ['paused', 'refunded', 'server'],
 ];
 
 const allowed = (from: ServiceState, to: ServiceState, actor: 'phone' | 'server', kind: ProductKind) =>

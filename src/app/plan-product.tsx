@@ -7,7 +7,7 @@ import { FloatingArt, GBody, GButton, GChip, GIconBox, GPill, GTitle, GalaxyScre
 import { GBulletCard } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
 import { BRAND, FEATURES } from '../config';
-import { guideProduct, PLAN_WEEKS, planProduct, type GuideGoal, type PlanWeeks } from '../lib/plans';
+import { guideProduct, PLAN_WEEKS, planProduct, REFERENCE_PRICES_USD, type GuideGoal, type PlanWeeks } from '../lib/plans';
 import { font, spacing } from '../theme';
 import { galaxy, type GalaxyAccent } from '../theme/galaxy';
 import type { IconName } from '../components/ui';
@@ -26,7 +26,8 @@ const GUIDE_LOOK: { icon: IconName; accent: GalaxyAccent }[] = [
 
 /**
  * What a product of «Retos y planes» includes, before anything is asked (proposal v2, sections 2 and 4),
- * in the area's style. Phase A: example texts, no price and no purchase; next come the requirements.
+ * in the area's style. Phase A: example texts, the reference price and the refund policy, no purchase;
+ * next come the requirements.
  */
 export default function PlanProductScreen() {
   const { t } = useTranslation();
@@ -44,6 +45,9 @@ export default function PlanProductScreen() {
   );
   const excludes: Bullet[] = list(kind === 'guide' ? 'plans.product.guideExcludes' : 'plans.product.planExcludes').map((text) => ({ text, icon: 'information-circle-outline', accent: 'gold' }));
   const needs: Bullet[] = list('plans.product.needsList').map((text) => ({ text, icon: 'list-outline', accent: 'health' }));
+  // The refund policy (owner, 5 October 2026; src/lib/refunds.ts), before anything is asked.
+  const refunds: Bullet[] = list(kind === 'guide' ? 'plans.product.guideRefunds' : 'plans.product.planRefunds').map((text) => ({ text, icon: 'card-outline', accent: 'gold' }));
+  const price = kind === 'guide' ? REFERENCE_PRICES_USD.guide : REFERENCE_PRICES_USD.plan[weeks];
 
   return (
     <GalaxyScreen>
@@ -85,10 +89,14 @@ export default function PlanProductScreen() {
       <GBulletCard title={t('plans.product.includes')} items={includes} />
       <GBulletCard title={t('plans.product.excludes')} items={excludes} />
       <GBulletCard title={t('plans.product.needs')} items={needs} />
+      <GBulletCard title={t('plans.product.refundsTitle')} items={refunds} />
       <GBody muted size={font.small}>
         {t('plans.product.exampleNote')}
       </GBody>
 
+      <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>
+        {price === null ? t('plans.product.pricePending') : t('plans.product.referencePrice', { price })}
+      </Text>
       <Text style={{ color: galaxy.textMuted, fontSize: font.small, textAlign: 'center' }}>{t('plans.product.price')}</Text>
       <GButton title={t('plans.product.check')} icon="shield-checkmark-outline" onPress={() => router.push({ pathname: '/plan-eligibility', params: { product } })} />
     </GalaxyScreen>

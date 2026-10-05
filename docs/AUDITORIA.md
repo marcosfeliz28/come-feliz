@@ -2990,3 +2990,50 @@ archivo son distintos, y la app identifica cada video por su clave.
 
 **Sin probar:** Android, iPhone, lectores de pantalla y rendimiento real. Marcos tiene que revisar los
 80 nuevos y los 24 de glúteos.
+
+## Precios y política de devoluciones (5 de octubre de 2026)
+
+**Decisiones del dueño:**
+- **Precios:** reto 30 USD; plan a distancia 150, 285 y 330 USD (4, 8 y 12 semanas); plan de glúteos 95,
+  145 y 185 USD.
+- **16 semanas:** se mantiene en los dos planes; su precio está por definir.
+- **Devoluciones:** aprueba la política propuesta. Si no se ha mandado nada, se devuelve
+  automáticamente; si ya se mandó algo, se calcula lo que corresponde.
+- **Resultados:** nunca se garantiza la transformación, porque depende de que la persona siga el plan.
+- **Suplementos:** no aparecen en la app; Marcos los manda aparte por WhatsApp.
+
+**Implementado** (detalle en `docs/DEVOLUCIONES.md`):
+- **`src/lib/refunds.ts`:**
+  - plazo de 3 días hábiles desde el formulario;
+  - reglas para el reto y los planes;
+  - cálculo proporcional al centavo, que nunca pasa de lo pagado;
+  - por dónde devuelve cada tienda (Google al momento en completo y a mano en parte; Apple decide y
+    solo en completo);
+  - pausa única de hasta 14 días.
+- **Estados del servicio** (`src/lib/planService.ts`): el servidor puede marcar «devuelto» desde
+  cualquier estado posterior al pago, no solo desde «no viable» y «activo».
+- **Precios de referencia** en `src/lib/plans.ts`, con «por definir» para las 16 semanas.
+- **Ficha de cada producto:** precio previsto y tarjeta «Devoluciones», en español e inglés.
+- **Términos del servidor** (español e inglés): las condiciones de retos y planes «cuando estén
+  disponibles». El resto de compras sigue con la regla de la tienda.
+- **Sin «garantizada» ni suplementos:** se buscó en la app y no hay ninguna mención.
+
+**Comprobado:**
+- `refunds.test.ts`, con 10 pruebas:
+  - plazos con fin de semana;
+  - cada caso del reto y del plan, con los ejemplos de 330 y 420 USD;
+  - límites;
+  - tiendas;
+  - pausa.
+- `planService.test.ts`, con las transiciones nuevas.
+- App: 50 archivos y 504 pruebas; servidor: 33 archivos y 676 pruebas; `tsc` y `eslint` limpios.
+- Captura de la ficha en la versión web: precio previsto (330 USD, 30 USD y «por definir» en 16
+  semanas) y tarjeta «Devoluciones».
+
+**Pendiente:**
+- el precio de 16 semanas;
+- la revisión del abogado;
+- configurar los productos en las tiendas;
+- en la fase B, el servidor que aplica las devoluciones.
+
+El aviso de devolución que manda la tienda ya quita el acceso.
