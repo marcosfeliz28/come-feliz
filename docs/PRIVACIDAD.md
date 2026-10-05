@@ -7,16 +7,23 @@ primero esta tabla. Estado: 3 de octubre de 2026, rama `claude/expo-calorie-coun
 
 **Copia de seguridad del propio teléfono** (no es el respaldo de Come Feliz). Decisión del dueño del 3 de
 octubre de 2026: que cada persona pueda recuperar su diario y sus fotos, dentro de las reglas de Apple y
-Google. La hacen Apple o Google en la cuenta de la persona; nosotros no la recibimos.
+Google. La hacen Apple o Google en la cuenta de la persona; nosotros no la recibimos. **Cambio del 5 de
+octubre de 2026 (V11):** en iPhone, el diario y las fotos quedan fuera de la copia de iCloud y de la del
+ordenador, porque la regla 5.1.3 de Apple no deja guardar datos personales de salud en iCloud. Se pasan
+a otro iPhone con el respaldo de Come Feliz.
 
 | Qué | iPhone (iCloud) | Android: copia de Google | Android: de teléfono a teléfono |
 |---|---|---|---|
-| Diario (`SQLite/comefeliz.db` y su `-wal`) | Sí | Sí, solo con cifrado de extremo a extremo (bloqueo de pantalla) | Sí |
-| Fotos de progreso (`progreso/`) | Sí | No (Google guarda como mucho 25 MB por app y, si se pasa, deja de copiarla entera) | Sí |
-| Fotos «para anotar después» (`por-anotar/`) | Sí | No | No |
+| Diario (`SQLite/comefeliz.db` y su `-wal`) | **No** (carpeta `SQLite` marcada) | Sí, solo con cifrado de extremo a extremo (bloqueo de pantalla) | Sí |
+| Fotos de progreso (`progreso/`) | **No** (carpeta marcada) | No (Google guarda como mucho 25 MB por app y, si se pasa, deja de copiarla entera) | Sí |
+| Fotos «para anotar después» (`por-anotar/`) | **No** (carpeta marcada) | No | No |
+| Copia para deshacer una restauración (`respaldos/`) | **No** (carpeta marcada) | No | No |
 | Clave del dispositivo (SecureStore / Keychain) | No (`THIS_DEVICE_ONLY`) | No | No |
 | Lista de alimentos genéricos (7 MB) | No: está en la carpeta de caché | No | No |
 
+- iPhone: al abrir la base, `src/lib/backupExclusionNative.ts` marca esas carpetas con
+  `isExcludedFromBackup` (módulo propio `modules/backup-exclusion`). Una carpeta marcada cubre lo que se
+  guarde dentro después. **A VERIFICAR** en la compilación de iOS y en un iPhone.
 - Android: `plugins/withBackupRules.js` (reemplaza las reglas de `expo-secure-store`). iPhone: la lista
   genérica vive en `Library/Caches` (`genericDbDirectory` en `src/lib/genericFoods.ts`), como pide Apple
   para lo que la app puede volver a crear.

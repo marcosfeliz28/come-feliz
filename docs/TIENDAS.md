@@ -182,7 +182,7 @@ quieres que prueben el canje de códigos, crea un código de oferta de `comefeli
 un código promocional (Google) y ponlo donde dice `CODE-HERE`; si no, borra esa línea.
 
 ```
-Come Feliz is a calorie and macro tracker. No account is required: all diary data (food, weight, water, profile) is stored on the device (and in the phone's own iCloud or Google backup, if the user has it on); it is never sent to our server. The optional Sign in with Apple or Google (see below) only moves purchases and AI photo credits to another phone.
+Come Feliz is a calorie and macro tracker. No account is required: all diary data (food, weight, water, profile) is stored on the device; it is never sent to our server. On iPhone the app keeps the diary and its photos out of iCloud Backup (Guideline 5.1.3); users move them to a new phone with the app's own backup file. The optional Sign in with Apple or Google (see below) only moves purchases and AI photo credits to another phone.
 
 In-app purchases:
 - Basic, Plus and Coach are one-time, non-consumable plans. Plus and Coach include 150 AI photo credits. To control costs, AI photos are limited to 30 per person per day; credits not used that day are kept.
@@ -214,9 +214,10 @@ y [RevenueCat](https://www.revenuecat.com/docs/platform-resources/apple-platform
 porque cambian con sus versiones. La responsabilidad de declararlas es del dueño de la app.
 
 **Lo que NO se recoge:** el diario, las calorías, el peso, el agua y el perfil se quedan en el teléfono.
-También van en la copia de seguridad del propio teléfono (iCloud, o Google en Android), que hacen Apple
-o Google en la cuenta de la persona: nosotros no la recibimos. **A VERIFICAR** con las guías de cada
-tienda que esa copia del sistema no se declara como dato recogido.
+En iPhone no van en la copia de iCloud: la app los deja fuera (regla 5.1.3 de Apple, decisión del dueño
+del 5 de octubre de 2026). En Android, el diario va en la copia de Google si el teléfono tiene bloqueo de
+pantalla: la hace Google en la cuenta de la persona y nosotros no la recibimos. **A VERIFICAR** con la
+guía de Google que esa copia del sistema no se declara como dato recogido.
 
 El detalle de cada dato (quién lo recibe, vinculación, retención y borrado) está en
 [PRIVACIDAD.md](PRIVACIDAD.md). **Vinculado** significa que viaja o se guarda con un identificador que

@@ -15,6 +15,12 @@ export const BRAND = {
   /** The separate WhatsApp line of the 21-day challenges (marcosfeliz.com): never mixed with coaching. */
   whatsappChallenges: '18096717597',
   whatsappDisplay: '+1 (829) 610-1655',
+  /**
+   * Where refunds of challenges and plans are asked for (owner, 5 October 2026: by email, reviewed one
+   * by one outside the app). Empty until the owner gives the address; the server has its own copy
+   * (CONTACT_EMAIL in server/wrangler.jsonc) for the terms.
+   */
+  contactEmail: '',
 };
 
 /** Cloudflare Worker base URL, without trailing slash. */

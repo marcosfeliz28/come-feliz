@@ -46,7 +46,10 @@ export default function PlanProductScreen() {
   const excludes: Bullet[] = list(kind === 'guide' ? 'plans.product.guideExcludes' : 'plans.product.planExcludes').map((text) => ({ text, icon: 'information-circle-outline', accent: 'gold' }));
   const needs: Bullet[] = list('plans.product.needsList').map((text) => ({ text, icon: 'list-outline', accent: 'health' }));
   // The refund policy (owner, 5 October 2026; src/lib/refunds.ts), before anything is asked.
-  const refunds: Bullet[] = list(kind === 'guide' ? 'plans.product.guideRefunds' : 'plans.product.planRefunds').map((text) => ({ text, icon: 'card-outline', accent: 'gold' }));
+  const refunds: Bullet[] = [
+    ...list(kind === 'guide' ? 'plans.product.guideRefunds' : 'plans.product.planRefunds'),
+    ...(BRAND.contactEmail ? [t('plans.product.refundEmail', { email: BRAND.contactEmail })] : []),
+  ].map((text) => ({ text, icon: 'card-outline', accent: 'gold' }));
   const price = kind === 'guide' ? REFERENCE_PRICES_USD.guide : REFERENCE_PRICES_USD.plan[weeks];
 
   return (

@@ -1,6 +1,7 @@
 import { openDatabaseAsync, type SQLiteDatabase } from 'expo-sqlite';
 import { Platform } from 'react-native';
 
+import { excludePrivateDataFromICloud } from '../lib/backupExclusionNative';
 import { ORPHAN_CLEANUP_SQL } from './integrity';
 import { runMigrations } from './migrate';
 import { MIGRATIONS, SCHEMA_VERSION } from './schema';
@@ -17,6 +18,8 @@ async function open(): Promise<SQLiteDatabase> {
   // References left behind by older versions (the cascade didn't run on native; drafts and favorites of
   // deleted recipes and foods): they would make backups fail or point at nothing. See integrity.ts.
   await db.execAsync(ORPHAN_CLEANUP_SQL);
+  // iPhone: the diary and the private photos stay out of iCloud backups (Apple's rule 5.1.3).
+  excludePrivateDataFromICloud();
   return db;
 }
 

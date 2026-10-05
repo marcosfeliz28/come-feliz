@@ -71,9 +71,12 @@ redondeado hacia abajo al centavo. Ejemplos:
 envía, Marcos no llega tarde. Ejemplo: formulario el viernes 2, plazo hasta el miércoles 7, y
 devolución automática desde el jueves 8.
 
-**Cómo se pide:** escribiendo a Marcos por WhatsApp; cada caso se habla de forma individual (decisión
-del dueño, 5 de octubre de 2026). No hay botón en la app. Marcos aplica estas reglas (`refundFor`) y
-hace la devolución en la tienda; en iPhone le dice a la persona cómo pedírsela a Apple.
+**Cómo se pide:** por correo a Marcos (`BRAND.contactEmail` en la app y `CONTACT_EMAIL` en el
+servidor; **falta la dirección**). Marcos revisa cada caso fuera de la app y decide (decisión del dueño,
+5 de octubre de 2026). No hay botón ni trámite dentro de la app. El dinero lo devuelve siempre la tienda:
+en Android, Marcos en Play Console; en iPhone, la persona se lo pide a Apple y Apple decide. **No hay pago
+directo** fuera de las tiendas. Lo que la ley y los términos obligan a devolver (los 14 días, y todo
+mientras no se haya mandado nada) no queda a elección: lo que Marcos decide es el resto.
 
 **Esto no limita los derechos que dan las leyes de cada país:** la frase está en la ficha y en los
 términos.
@@ -92,9 +95,10 @@ completo: ya no es así, y se corrigió.
 **En iPhone nada es «sin que lo pida»:** cuando la devolución corresponde sin pedirla (plan no
 adecuado o entregado tarde), la app le avisa a la persona y le dice cómo pedírsela a Apple.
 
-**Si la tienda no devuelve lo que corresponde** (Apple lo niega o devuelve menos), Marcos lo devuelve
-por su cuenta. La forma (transferencia u otra) está por decidir; conviene hacerlo en 15 días como
-máximo, que es el plazo más corto de las leyes revisadas (Colombia).
+**Si la tienda no devuelve lo que corresponde** (Apple lo niega o devuelve menos): ~~Marcos lo devuelve
+por su cuenta~~. Decisión del dueño (5 de octubre de 2026): no hay pago directo, el dinero solo vuelve por
+las tiendas. **Para el abogado:** si Apple niega una devolución que la ley obliga a dar, la
+responsabilidad frente al cliente podría seguir siendo de Marcos.
 
 Cuando una tienda devuelve el dinero por su cuenta, el servidor recibe el aviso y quita el acceso. Eso ya
 existe para las compras actuales.
@@ -114,7 +118,7 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
 | RD, art. 83 | Son nulas las cláusulas que limitan o hacen renunciar a los derechos del consumidor | Frase «esto no limita los derechos…» en la ficha y en los términos. **Para el abogado:** la frase general de los términos «las compras no son reembolsables» (Plus, Coach y paquetes de fotos) queda bajo esa salvedad |
 | RD | Contratos de adhesión en español, legibles y claros | Ficha y términos en español, con frases cortas |
 | **Unión Europea**, Directiva 2011/83 | 14 días de desistimiento (art. 9); si el servicio empezó a petición de la persona, se paga lo prestado (art. 14.3); el contenido digital lo pierde con consentimiento expreso (art. 16 m). Apple ofrece en la UE su propio desistimiento de 14 días | 14 días con todo de vuelta, sin descontar lo prestado |
-| **Argentina**, Ley 24.240 art. 34 y Res. 424/2020 | 10 días corridos para revocar; «botón de arrepentimiento» visible en la web o la app, sin registrarse, con código de trámite en 24 h | Los 14 días lo cubren. Sin botón por decisión del dueño (ver «Lo que falta antes de vender», punto 3) |
+| **Argentina**, Ley 24.240 art. 34 y Res. 424/2020 | 10 días corridos para revocar; «botón de arrepentimiento» visible en la web o la app, sin registrarse, con código de trámite en 24 h | No aplica: la app no sale en Argentina (dueño, 5 de octubre de 2026) |
 | **México**, LFPC art. 56 | 5 días hábiles para revocar | Cubierto por los 14 días |
 | **Colombia**, Ley 1480 art. 47 (y Ley 2439 de 2024) | Retracto en 5 días hábiles; el dinero se devuelve en 15 días calendario como máximo | Cubierto por los 14 días; Google devuelve al momento; si paga Marcos, en 15 días |
 | **Estados Unidos**, FTC | Lo que se dice de pérdida de peso debe poder probarse; las garantías y los testimonios pueden ser engañosos | Sin garantías, sin nombres ni fotos de clientes, resultados individuales |
@@ -128,14 +132,15 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
    documento.
 2. **Precios en las tiendas** (dueño): crear los productos con estos precios de referencia.
 3. ~~Botón «Pedir devolución»~~ **No va en la app (decisión del dueño, 5 de octubre de 2026):** cada
-   devolución se habla con Marcos por WhatsApp, de forma individual. Si algún día la app se vende en
-   Argentina, allí la Res. 424/2020 pide un «botón de arrepentimiento» en la app o la web: la salida
-   sencilla es no venderla en Argentina, o consultarlo con el abogado antes.
+   devolución se pide por correo y Marcos la revisa de forma individual, fuera de la app. **La app no
+   sale en Argentina** (decisión del dueño, 5 de octubre de 2026), así que no aplica la Res. 424/2020;
+   se quita Argentina en las dos tiendas (`PUBLICAR.md`, pasos 10 y 11).
 4. **Servidor (fase B):** aplicar `refundFor` y `refundChannel`; en iPhone responder a Apple con
    Send Consumption Information V2 (`GRANT_FULL` o `GRANT_PRORATED` con `appleConsumption`); avisar a
    la persona cuando corresponde sin pedirla.
-5. **Pago directo** cuando la tienda no devuelve: cómo y en cuánto tiempo (15 días como máximo).
-6. **Países donde se vende:** lo decide el dueño en cada tienda; cambia qué leyes aplican.
+5. ~~Pago directo cuando la tienda no devuelve~~: **no hay pago directo** (dueño, 5 de octubre de 2026).
+6. ~~Países donde se vende~~: todos menos Argentina (dueño, 5 de octubre de 2026).
+7. **La dirección de correo para las devoluciones** (dueño).
 
 ## Lo que no va en la app
 
@@ -174,5 +179,7 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
   derechos de cada país; botón «Pedir devolución» como pendiente de la fase B.
 - 5 de octubre de 2026: precios de 16 semanas, 420 USD el plan a distancia y 255 USD el de glúteos.
 - 5 de octubre de 2026: sin botón «Pedir devolución»; se pide por WhatsApp y se habla caso por caso.
+- 5 de octubre de 2026: se pide por correo, Marcos decide fuera de la app, el dinero vuelve solo por las
+  tiendas (sin pago directo) y la app no sale en Argentina.
 - 5 de octubre de 2026: el dueño dice que el abogado revisó todo. Las notas «Para el abogado» de la
   tabla quedan como registro de lo que se le pidió revisar.

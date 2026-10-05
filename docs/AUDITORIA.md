@@ -3276,3 +3276,53 @@ Dos pendientes de la fase A2. Como todo «Retos y planes», solo se ve en la ver
   - sin errores en la página.
 
 **No probado:** la vibración y el aviso del lector de pantalla en un teléfono real (T2).
+
+## Decisiones del dueño: correo, Argentina e iCloud (5 de octubre de 2026)
+
+**Decisiones del dueño:**
+- **Devoluciones:** se piden por correo, Marcos las revisa fuera de la app y decide; nada se tramita
+  dentro de la app.
+- **Cobros:** se cobra solo por las tiendas, sin pago directo.
+- **Argentina:** la app no sale allí.
+- **Apple:** lo que Apple no vaya a aceptar se quita o se cambia ya; en concreto, la parte de salud
+  sale de iCloud.
+
+**Implementado:**
+- **Devoluciones por correo** (app y términos, en español e inglés):
+  - el aviso dice «mándale un correo a Marcos: cada caso se revisa de forma individual, fuera de la
+    app»;
+  - fuera la frase «si la tienda no te devuelve…, te lo devolvemos nosotros»;
+  - la dirección sale de `BRAND.contactEmail` (app) y de `CONTACT_EMAIL` (servidor, en
+    `wrangler.jsonc`). Mientras esté vacía, la app no la muestra y los términos dicen que se publicará
+    antes de que se pueda comprar. **Falta la dirección.**
+- **Argentina fuera:** `PUBLICAR.md` dice dónde quitarla en Play Console (paso 10, punto 3) y en App
+  Store Connect (paso 11, «Precio y disponibilidad»). `DEVOLUCIONES.md` deja de pedir el botón de
+  arrepentimiento.
+- **Diario y fotos fuera de iCloud (V11):**
+  - **Módulo nativo propio** `modules/backup-exclusion`, en Swift, solo para iPhone. Se enlaza solo:
+    lo comprobó `expo-modules-autolinking`. Marca carpetas con `isExcludedFromBackup`.
+  - **Cuándo se aplica:** `src/lib/backupExclusionNative.ts` lo llama cada vez que se abre la base.
+  - **Qué marca:** la carpeta `SQLite` y las carpetas `progreso`, `por-anotar` y `respaldos`. Las crea
+    si no existen, así que lo que se guarde después también queda fuera.
+  - **En Android y en la web** no hace nada.
+  - **Textos actualizados** (política, app, tiendas y `PRIVACIDAD.md`): en iPhone, el diario y las
+    fotos se pasan a otro teléfono con el respaldo de Come Feliz.
+
+**Comprobado:**
+- `backupExclusion.test.ts`, 4 pruebas:
+  - las rutas;
+  - solo en iPhone y con el módulo;
+  - un fallo no detiene el resto.
+- `refunds-terms.test.ts` en el servidor, 3 pruebas:
+  - con correo y sin correo;
+  - sin WhatsApp ni pago directo.
+- App: 53 archivos y 528 pruebas. Servidor: 34 archivos y 679 pruebas. `tsc` y `eslint` limpios.
+- `expo export --platform ios`: el código de iPhone se empaqueta con la llamada al módulo.
+- Versión web: Hoy, Ajustes y Retos se abren sin errores.
+
+**No probado:** que el módulo de Swift compile y marque las carpetas en un iPhone real; aquí no hay
+Xcode. **A VERIFICAR** en la compilación de iOS de EAS y en un iPhone: Ajustes → General → Almacenamiento
+de iCloud → Copias, Come Feliz casi sin datos.
+
+**Veredicto del plato (D11):** queda como pregunta al dueño, explicada con palabras sencillas en
+`PENDIENTES.md`. No es un problema de Apple.

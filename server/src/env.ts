@@ -45,6 +45,8 @@ export interface Env {
    */
   COACH_MESSAGES_ENABLED?: string;
   WHATSAPP_NUMBER?: string;
+  /** Email for refunds of challenges and plans, shown in the terms (owner, 5 October 2026). Empty: not shown yet. */
+  CONTACT_EMAIL?: string;
   APP_NAME?: string;
   COACH_NAME?: string;
   /** Sign in with Apple: accepted `aud` (the iOS bundle id; comma-separated for several). Unset → 503. */
@@ -100,6 +102,12 @@ export function appName(env: Env): string {
 
 export function coachName(env: Env): string {
   return env.COACH_NAME?.trim() || "Marcos Feliz";
+}
+
+/** CONTACT_EMAIL if it looks like an address, else "" (the terms then say it is not published yet). */
+export function contactEmail(env: Env): string {
+  const email = (env.CONTACT_EMAIL ?? "").trim();
+  return /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i.test(email) ? email : "";
 }
 
 export function whatsappNumber(env: Env): string {

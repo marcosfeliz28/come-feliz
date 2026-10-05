@@ -3,7 +3,7 @@
  * of the food data). Spanish by default, ?lang=en.
  */
 import type { Env } from "../env";
-import { appName, coachName, creditConfig, whatsappNumber } from "../env";
+import { appName, coachName, contactEmail, creditConfig, whatsappNumber } from "../env";
 import { escapeHtml } from "../lib/http";
 import { renderPage } from "./layout";
 
@@ -15,6 +15,7 @@ interface Ctx {
   owner: string; // escaped
   phone: string; // escaped, human readable
   wa: string; // escaped https://wa.me/<number>
+  email: string; // escaped, "" while not configured
   q: string; // "" or "?lang=en"
   plusPhotos: number; // credits included with Plus/Coach (one-time purchase)
   packPhotos: number; // credits per photo pack
@@ -56,7 +57,7 @@ function privacyEs(c: Ctx): string {
 
 <h2>1. Datos que se guardan en tu dispositivo</h2>
 <p>Tu nombre de pila (si decides escribirlo), tu diario de comidas, tus registros de peso y agua, tu perfil (los datos que usas para calcular tu meta, como estatura, peso u objetivo) y tus ajustes se guardan en tu teléfono. No se envían a nuestros servidores. Si desinstalas la app, estos datos se borran. La app te permite exportarlos o hacer una copia de seguridad; tú decides dónde guardar ese archivo. En el modo Avanzado puedes guardar medidas del cuerpo (también solo en tu teléfono y en tus copias de seguridad) y fotos de progreso: esas fotos se guardan solo en tu teléfono, sin la ubicación, no se envían a nadie y no van en las copias de seguridad de Come Feliz. Lo mismo vale para las fotos que tomas para anotar una comida después: solo se envían a analizar si tú lo pides (con el aviso de la sección 2) y se borran cuando marcas que ya la anotaste.</p>
-<p>La copia de seguridad del propio teléfono es otra cosa: la hacen Apple o Google en tu cuenta, si la tienes activada, y nosotros no la vemos. En iPhone, la copia de iCloud incluye los datos de la app: tu diario y tus fotos. En Android, la copia de Google incluye solo tu diario, y solo si el teléfono tiene bloqueo de pantalla (Google la cifra con él); tus fotos de progreso pasan a un teléfono nuevo solo si copias los datos de teléfono a teléfono, con cable o por wifi. En los dos puedes guardar cualquier foto de progreso donde quieras con su botón de compartir. La lista de alimentos de la app no va en esas copias: la app la vuelve a crear. Lo que solo vale para el teléfono anterior (la cuenta vinculada, las compras guardadas en el teléfono, tu permiso para la IA y los recordatorios programados) no pasa al nuevo: allí se comprueba o se pide otra vez.</p>
+<p>La copia de seguridad del propio teléfono es otra cosa: la hacen Apple o Google en tu cuenta, si la tienes activada, y nosotros no la vemos. En iPhone, la app deja tu diario y tus fotos fuera de la copia de iCloud y de la del ordenador: para pasarlos a otro iPhone, guarda un respaldo de Come Feliz y restáuralo en el nuevo. En Android, la copia de Google incluye solo tu diario, y solo si el teléfono tiene bloqueo de pantalla (Google la cifra con él); tus fotos de progreso pasan a un teléfono nuevo solo si copias los datos de teléfono a teléfono, con cable o por wifi. En los dos puedes guardar cualquier foto de progreso donde quieras con su botón de compartir. La lista de alimentos de la app no va en esas copias: la app la vuelve a crear. Lo que solo vale para el teléfono anterior (la cuenta vinculada, las compras guardadas en el teléfono, tu permiso para la IA y los recordatorios programados) no pasa al nuevo: allí se comprueba o se pide otra vez.</p>
 
 <h2>2. Fotos analizadas con inteligencia artificial</h2>
 <p>Antes de tu primera foto con IA, la app te pide permiso para enviar tus fotos a Anthropic. Cuando usas esta función, la foto se envía a nuestro servidor y, desde allí, a <strong>Anthropic</strong> (el modelo de IA Claude), con el único fin de estimar los alimentos del plato y sus calorías y nutrientes. A Anthropic solo le llega la foto con las instrucciones del análisis: ni tu nombre, ni tu diario, ni tus identificadores. Nosotros no guardamos las fotos: se procesan y se descartan. Si en el futuro cambiamos de proveedor de IA, la app te volverá a pedir permiso antes de enviar ninguna foto. Puedes retirar este permiso cuando quieras en Ajustes → «Fotos con IA»: tus fotos siguientes no se enviarán hasta que vuelvas a aceptar. Anthropic las trata como proveedor de servicios según su <a href="https://www.anthropic.com/legal/privacy">política de privacidad</a>.</p>
@@ -132,7 +133,7 @@ function privacyEn(c: Ctx): string {
 
 <h2>1. Data stored on your device</h2>
 <p>Your first name (if you choose to enter it), food diary, weight and water logs, profile (the details used to calculate your goal, such as height, weight or target) and settings are stored on your phone. They are not sent to our servers. If you uninstall the app, this data is deleted. The app lets you export it or make a backup; you choose where to keep that file. In Advanced mode you can save body measurements (also only on your phone and in your backups) and progress photos: those photos are saved only on your phone, without the location, are not sent to anyone and are not in Come Feliz backups. The same goes for the photos you take to log a meal later: they are only sent for analysis if you ask (with the notice in section 2) and are deleted when you mark the meal as logged.</p>
-<p>Your phone's own backup is a different thing: Apple or Google make it in your account, if it is on, and we don't see it. On iPhone, iCloud Backup includes the app's data: your diary and your photos. On Android, the Google backup includes only your diary, and only if the phone has a screen lock (Google encrypts it with it); your progress photos move to a new phone only if you copy your data phone to phone, by cable or Wi-Fi. On both, you can save any progress photo wherever you like with its share button. The app's food list is not in those backups: the app creates it again. What only applies to the old phone (the linked account, the purchases saved on the phone, your AI consent and the scheduled reminders) does not move to the new one: there it is checked or asked again.</p>
+<p>Your phone's own backup is a different thing: Apple or Google make it in your account, if it is on, and we don't see it. On iPhone, the app keeps your diary and your photos out of iCloud Backup and computer backups: to move them to another iPhone, save a Come Feliz backup and restore it on the new one. On Android, the Google backup includes only your diary, and only if the phone has a screen lock (Google encrypts it with it); your progress photos move to a new phone only if you copy your data phone to phone, by cable or Wi-Fi. On both, you can save any progress photo wherever you like with its share button. The app's food list is not in those backups: the app creates it again. What only applies to the old phone (the linked account, the purchases saved on the phone, your AI consent and the scheduled reminders) does not move to the new one: there it is checked or asked again.</p>
 
 <h2>2. Photos analyzed with artificial intelligence</h2>
 <p>Before your first AI photo, the app asks for your permission to send your photos to Anthropic. When you use this feature, the photo is sent to our server and from there to <strong>Anthropic</strong> (the Claude AI model), solely to estimate the foods on the plate and their calories and nutrients. Anthropic receives only the photo and the analysis instructions: not your name, your diary or your identifiers. We do not store the photos: they are processed and discarded. If we ever change AI provider, the app will ask for your permission again before sending any photo. You can withdraw this permission at any time in Settings → “AI photos”: your next photos won’t be sent until you agree again. Anthropic handles them as a service provider under its <a href="https://www.anthropic.com/legal/privacy">privacy policy</a>.</p>
@@ -213,8 +214,8 @@ function termsEs(c: Ctx): string {
   <li>Plan: te devolvemos todo, sin que lo pidas, si el coach ve que el plan no es adecuado para ti o si no te lo manda en 3 días hábiles desde que envías el formulario. Pasados los 14 días, mientras no te haya mandado nada, te devolvemos todo si lo pides; si ya te mandó una parte, te devolvemos las semanas que faltan por mandar.</li>
   <li>Puedes pausar un plan una vez, hasta 14 días, por enfermedad, viaje o lesión.</li>
   <li>Pasados los 14 días, no hay devolución por no obtener los resultados esperados: dependen de seguir el plan al pie de la letra y son individuales.</li>
-  <li>Para pedir una devolución, escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a>: cada caso se habla de forma individual.</li>
-  <li>El dinero lo devuelve la tienda donde pagaste. En iPhone solo tú puedes pedírselo a Apple, y Apple decide si devuelve todo o una parte; te decimos cómo pedirlo, también cuando te corresponde sin que lo pidas. Si la tienda no te devuelve lo que te corresponde según esta sección, te lo devolvemos nosotros.</li>
+  <li>Para pedir una devolución, ${c.email ? `escríbenos un correo a <a href="mailto:${c.email}">${c.email}</a>` : "escríbenos un correo (publicaremos la dirección aquí antes de que se puedan comprar)"}. Cada caso se revisa de forma individual, fuera de la app; no se tramitan devoluciones dentro de la app.</li>
+  <li>El dinero lo devuelve la tienda donde pagaste. En iPhone solo tú puedes pedírselo a Apple, y Apple decide si devuelve todo o una parte; te decimos cómo pedirlo, también cuando te corresponde sin que lo pidas.</li>
 </ul>
 <p>Nada de esta sección limita los derechos que te reconocen las leyes de protección al consumidor de tu país.</p>
 
@@ -256,8 +257,8 @@ function termsEn(c: Ctx): string {
   <li>Plan: you get all of it back without asking if the coach sees the plan is not right for you or does not send it within 3 working days of your form. After the 14 days, while nothing has been sent, you get all of it back if you ask; if part of it has been sent, you get back the weeks still to be sent.</li>
   <li>You can pause a plan once, for up to 14 days, because of illness, travel or injury.</li>
   <li>After the 14 days, there is no refund for not getting the results you hoped for: they depend on following the plan to the letter and vary from person to person.</li>
-  <li>To ask for a refund, message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a>: each case is talked through one to one.</li>
-  <li>The money is returned by the store where you paid. On iPhone only you can ask Apple for it, and Apple decides whether to refund all of it or a part; we tell you how to ask, also when you are owed it without asking. If the store does not give you back what this section says you are owed, we pay it back ourselves.</li>
+  <li>To ask for a refund, ${c.email ? `email us at <a href="mailto:${c.email}">${c.email}</a>` : "email us (we will publish the address here before they can be bought)"}. Each case is reviewed one by one, outside the app; refunds are not handled inside the app.</li>
+  <li>The money is returned by the store where you paid. On iPhone only you can ask Apple for it, and Apple decides whether to refund all of it or a part; we tell you how to ask, also when you are owed it without asking.</li>
 </ul>
 <p>Nothing in this section limits the rights the consumer protection laws of your country give you.</p>
 
@@ -430,6 +431,7 @@ export function renderLegalPage(kind: PageKind, lang: Lang, env: Env): string {
     owner: escapeHtml(coachName(env)),
     phone: escapeHtml(formatPhone(digits)),
     wa: escapeHtml(`https://wa.me/${digits}`),
+    email: escapeHtml(contactEmail(env)),
     q: lang === "en" ? "?lang=en" : "",
     plusPhotos: credits.plusIncludedPhotos,
     packPhotos: credits.packPhotos,

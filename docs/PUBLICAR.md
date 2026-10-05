@@ -342,7 +342,9 @@ progreso, coach y planes.
    (Google no deja que la primera subida se haga automáticamente.)
 2. **Crea los productos:** *Monetizar* → *Productos* → *Productos integrados en la aplicación* → crea
    los 5 de la tabla del paso 4 (mismos IDs, activa cada uno). Después añádelos en RevenueCat (paso 4.3).
-3. **Contenido de la app** (menú *Política* → *Contenido de la app*), completa todo:
+3. **Países:** en *Producción* → *Países y regiones*, añade todos **menos Argentina** (decisión del
+   dueño, 5 de octubre de 2026: la app no sale en Argentina). Haz lo mismo en cada pista de prueba.
+4. **Contenido de la app** (menú *Política* → *Contenido de la app*), completa todo:
    - **Política de privacidad**: `https://TU-SERVIDOR/privacy`.
    - **Anuncios**: sí, la app tiene anuncios.
    - **Acceso a la app**: explica que todas las funciones se desbloquean con compras dentro de la app
@@ -352,12 +354,12 @@ progreso, coach y planes.
    - **Seguridad de los datos**: usa las respuestas de TIENDAS.md.
    - **Declaración de apps de salud (obligatoria)**: declara las funciones reales, *nutrición y
      seguimiento de peso*, y que la app no ofrece diagnóstico ni tratamiento médico.
-4. **Ficha de Play Store**: textos de TIENDAS.md, ícono, gráfico destacado y capturas.
-5. **Prueba cerrada:** las cuentas **personales** nuevas deben tener una prueba cerrada con **al menos
+5. **Ficha de Play Store**: textos de TIENDAS.md, ícono, gráfico destacado y capturas.
+6. **Prueba cerrada:** las cuentas **personales** nuevas deben tener una prueba cerrada con **al menos
    12 personas durante 14 días seguidos** antes de publicar (revisa en Play Console si la regla
    cambió). Crea una lista de correos (por ejemplo, tus clientes) en *Prueba cerrada*, publica ahí la
    misma versión y pídeles que la instalen y la usen.
-6. Pasados los 14 días, *Solicitar acceso a producción* → crea la versión de producción → *Enviar a
+7. Pasados los 14 días, *Solicitar acceso a producción* → crea la versión de producción → *Enviar a
    revisión*.
 
 Para las siguientes versiones puedes subir con un comando (necesita una clave de cuenta de servicio
@@ -405,6 +407,8 @@ teléfono; anota lo que falle y compártelo antes de enviar.
    - **Información de la app**: categoría *Salud y forma física*, URL de privacidad
      (`https://TU-SERVIDOR/privacy`), URL de soporte (`https://TU-SERVIDOR/support`).
    - **Privacidad de la app**: respuestas de TIENDAS.md.
+   - **Precio y disponibilidad** → *Disponibilidad de la app*: todos los países **menos Argentina**
+     (decisión del dueño, 5 de octubre de 2026).
    - **Clasificación por edad**: responde el cuestionario con lo que la app tiene. La app es solo para
      mayores de 18 años (lo pide al empezar): si App Store Connect deja subir la clasificación, elige 18+
      (**A VERIFICAR** en App Store Connect).

@@ -79,6 +79,8 @@
     // "true" lo activa (necesita la migración 0010 y ADMIN_PASSWORD).
     "COACH_MESSAGES_ENABLED": "false",
     "WHATSAPP_NUMBER": "18296101655",
+    // Email for refunds of challenges and plans, shown in the terms. Empty: the terms say it is not published yet.
+    "CONTACT_EMAIL": "",
     "APP_NAME": "Come Feliz",
     "COACH_NAME": "Marcos Feliz",
     // Vincular compras con Apple / Google (opcional para el usuario). Vacío = ese botón responde 503.

@@ -8,9 +8,10 @@ import type { ServiceState } from './planService';
  * for any reason; after that, back in full while Marcos has not sent anything, in proportion to what is
  * still to be sent once part of the plan has gone out, and never because the results were not the ones
  * hoped for (they depend on following the plan). Pure functions: the server applies them in phase B.
- * Refunds are asked for on WhatsApp and talked through one to one (owner, 5 October 2026): there is no
- * button in the app. The store does the refund itself (`refundChannel`): Google in full or by hand for
- * a part; on iPhone the person asks Apple, the server tells Apple what is owed, and Apple decides.
+ * Refunds are asked for by email and Marcos reviews each one outside the app (owner, 5 October 2026):
+ * there is no button nor any refund step in the app, and no direct payment. The store does the refund
+ * itself (`refundChannel`): Google in full or by hand for a part; on iPhone the person asks Apple, and
+ * Apple decides.
  */
 
 /**
@@ -136,8 +137,8 @@ export type StorePlatform = 'ios' | 'android';
  *   the refund is due without asking; when Apple asks, the server answers «grant» (GRANT_FULL);
  * - `apple_prorated`: Apple, a part: the same request, and the server answers «grant prorated»
  *   (GRANT_PRORATED) with `appleConsumption`, the share already used (Send Consumption Information V2,
- *   WWDC 2025). Apple decides in both cases: if it refuses what the policy owes, Marcos returns it
- *   another way (docs/DEVOLUCIONES.md);
+ *   WWDC 2025). Apple decides in both cases; there is no direct payment outside the stores (owner,
+ *   5 October 2026, docs/DEVOLUCIONES.md);
  * - `none`: nothing to refund.
  */
 export type RefundChannel = 'google_api' | 'google_console' | 'apple_full' | 'apple_prorated' | 'none';

@@ -25,10 +25,11 @@ archivo y la línea que se citan.
 
 | # | Decisión | Frena | Recomendación |
 |---|---|---|---|
-| D11 | El veredicto del plato («¡Plato Come Feliz!») no dice que el criterio es experimental: ponerle un rótulo o quitarlo (AUDITORIA.md:2124) | Publicar | Un rótulo corto, «Criterio en prueba», hasta que lo revise un profesional |
-| V11 | Apple (regla 5.1.3) no deja guardar datos personales de salud en iCloud, y hoy la copia de iCloud del iPhone incluye el diario y las fotos (AUDITORIA.md:2328) | Publicar (iPhone) | Sacar el diario y las fotos de la copia de iCloud y dejar el respaldo de la app. Lo más seguro para la revisión de Apple; el costo es que, al cambiar de iPhone, el diario pasa solo con el respaldo de la app |
-| — | Países donde se vende. Argentina pide un «botón de arrepentimiento» que no vamos a poner | Retos | No vender retos ni planes en Argentina, o consultarlo con el abogado |
-| — | Cómo devuelves el dinero cuando la tienda no lo hace (transferencia u otra), en 15 días como máximo | Retos | — |
+| D11 | Cuando un plato tiene proteína y vegetales, la app dice «¡Plato Come Feliz!». Es un criterio nuestro, sin revisión de un nutricionista: ¿lo dejamos así, le ponemos «orientativo» o lo quitamos? Si un nutricionista ya lo revisó, se queda igual (AUDITORIA.md:2124) | No para Apple | Dejarlo si lo revisó un nutricionista; si no, la palabra «orientativo» al lado |
+| V11 | ~~Diario y fotos en la copia de iCloud (regla 5.1.3 de Apple)~~ | Publicar (iPhone) | **Hecho** (dueño, 5 de octubre): fuera de la copia de iCloud; se pasan con el respaldo de Come Feliz. Falta probarlo en un iPhone (T2) |
+| — | ~~Países donde se vende~~ | Retos | **Decidido** (dueño, 5 de octubre): la app no sale en Argentina. Quitarla en las dos tiendas (`PUBLICAR.md`, pasos 10 y 11) |
+| — | ~~Pago directo cuando la tienda no devuelve~~ | Retos | **Decidido** (dueño, 5 de octubre): no hay pago directo; el dinero vuelve solo por las tiendas. Las devoluciones se piden por correo y Marcos decide fuera de la app |
+| — | **La dirección de correo para las devoluciones** | Retos | Una dirección propia (por ejemplo, de marcosfeliz.com) |
 | — | Precio final del paquete de fotos, después de medir el costo real de la IA (AUDITORIA.md:294) | No | — |
 | — | Promedio de 7 días en la tendencia de peso (PES02, AUDITORIA.md:779) | No | — |
 | — | Si compras el plan de pago de RepDB | No | — |
