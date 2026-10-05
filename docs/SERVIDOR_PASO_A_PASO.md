@@ -52,6 +52,13 @@ Se confirman al contratar.
      `*.workers.dev` y deja marcada la lista por defecto. Este cambio llega a la sesión abierta en un minuto.
 5. Escribe a Claude: «listo».
 
+## Si Claude trabaja en la computadora del dueño
+
+Con la app de Claude para escritorio (pestaña **Code**, entorno **Local**) y el proyecto en una carpeta de la
+computadora, los puntos 3 y 4 no hacen falta: Claude ejecuta `npx wrangler login`, se abre el navegador del
+dueño, este pulsa **Allow** y `wrangler` queda conectado sin llave. Los pasos A a G siguen igual, con el mismo
+permiso antes de publicar.
+
 ## Lo que hace Claude
 
 Cada paso dice si crea algo. Ninguno toca datos de usuarios: todavía no hay.
