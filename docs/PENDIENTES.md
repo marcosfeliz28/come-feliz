@@ -25,7 +25,7 @@ archivo y la línea que se citan.
 
 | # | Decisión | Frena | Recomendación |
 |---|---|---|---|
-| D11 | Cuando un plato tiene proteína y vegetales, la app dice «¡Plato Come Feliz!». Es un criterio nuestro, sin revisión de un nutricionista: ¿lo dejamos así, le ponemos «orientativo» o lo quitamos? Si un nutricionista ya lo revisó, se queda igual (AUDITORIA.md:2124) | No para Apple | Dejarlo si lo revisó un nutricionista; si no, la palabra «orientativo» al lado |
+| D11 | ~~Cuándo dice la app «¡Plato Come Feliz!»~~ | No para Apple | **Decidido** (dueño, 5 de octubre): con proteína, vegetales y una grasa, y sin que los víveres y granos pesen más. Sin grasa dice «Añade una grasa, como aguacate, aceite o maní». La tarjeta sigue diciendo «Guía propia de Come Feliz, no una recomendación oficial». La revisión del nutricionista (O5) sigue pendiente |
 | V11 | ~~Diario y fotos en la copia de iCloud (regla 5.1.3 de Apple)~~ | Publicar (iPhone) | **Hecho** (dueño, 5 de octubre): fuera de la copia de iCloud; se pasan con el respaldo de Come Feliz. Falta probarlo en un iPhone (T2) |
 | — | ~~Países donde se vende~~ | Retos | **Decidido** (dueño, 5 de octubre): la app no sale en Argentina. Quitarla en las dos tiendas (`PUBLICAR.md`, pasos 10 y 11) |
 | — | ~~Pago directo cuando la tienda no devuelve~~ | Retos | **Decidido** (dueño, 5 de octubre): no hay pago directo; el dinero vuelve solo por las tiendas. Las devoluciones se piden por correo y Marcos decide fuera de la app |
@@ -39,9 +39,9 @@ archivo y la línea que se citan.
 | # | Qué | Frena |
 |---|---|---|
 | O1 | Cuentas: Apple Developer, Google Play (con la prueba cerrada de 12 personas y 14 días), Cloudflare, Anthropic, RevenueCat y AdMob | Publicar |
-| O2 | Servidor: poner el `database_id` real de D1 (`server/wrangler.jsonc`) y desplegar con `npm run deploy`, que aplica las migraciones 0001 a 0012 antes del Worker (`PUBLICAR.md`, pasos 1 a 6). Sin servidor no hay enlaces de privacidad, términos y soporte | Publicar |
+| O2 | Servidor: la cuenta de Cloudflare y la llave para Claude (`docs/SERVIDOR_PASO_A_PASO.md`, «Lo que hace el dueño»). Después Claude crea la base, las tablas (migraciones 0001 a 0013) y, con tu «despliega», publica el Worker. Sin servidor no hay enlaces de privacidad, términos y soporte | Publicar |
 | O3 | Productos en las tiendas: los 5 actuales y el precio de `comefeliz_coach_1m`; más adelante, los de retos y planes (30, 150 a 420 y 95 a 255 USD) | Publicar |
-| O4 | **Higgsfield, uso comercial:** las 93 fotos de comida de la app y 3 de las 21 se hicieron con Higgsfield (GPT Image 2.5), igual que el arte y los videos de los retos. Confirmar que tu plan de Higgsfield permite usarlas en una app que se vende. Hasta ahora solo estaba anotado para los retos | Publicar |
+| O4 | **Higgsfield, uso comercial:** las 93 fotos de comida de la app y 3 de las 21 se hicieron con Higgsfield (GPT Image 2.5), igual que el arte y los videos de los retos. Su centro de ayuda dice que no restringe el uso comercial; guías de terceros dicen que el plan gratis lo excluye y pone marca de agua. Confirmar con qué plan se hicieron (de pago y sin marca de agua) y guardar una captura del plan con la fecha. Si no se puede, la app usa los dibujos que ya salen para las 60 fotos que faltan | Publicar |
 | O5 | Revisión profesional (nutricionista): la fórmula de proteína al 50 %, los 87 platos caseros, el semáforo, el plato y la revisión semanal, y los menús de los retos (AUDITORIA.md:2117; `docs/revision-nutricional`) | Publicar |
 | O6 | Revocación del token de Apple al borrar la cuenta: crear las claves (D9, `PUBLICAR.md`) | Publicar |
 | O7 | Permiso por escrito de la mujer en la que se basa el personaje femenino de los videos (AUDITORIA.md:2736) | Retos |
@@ -67,7 +67,8 @@ archivo y la línea que se citan.
 ## Hecho (para que lo confirmes)
 
 - Precios de 16 semanas: 420 USD (plan) y 255 USD (glúteos).
-- Devoluciones: revisadas por el abogado (según tú), sin botón, se piden por WhatsApp.
+- Devoluciones: revisadas por el abogado (según tú), sin botón, se piden por correo y decides tú fuera de la app.
+- «¡Plato Come Feliz!» pide proteína, vegetales y una grasa (D11).
 - Los 200 consejos del coach, revisados por Marcos (D10).
 - `npm run deploy` aplica las migraciones 0011 y 0012 por sí solo.
 - Los 18 videos originales, revisados por Marcos.

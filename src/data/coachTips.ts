@@ -48,7 +48,7 @@ export const COACH_TIPS: CoachTip[] = [
   { topic: 'veg', es: 'Si te gusta el sancocho, ponle más auyama y vegetales y un poco menos de víveres.', en: 'If you love sancocho, add more squash and vegetables and a few less starchy roots.' },
   { topic: 'veg', es: 'Lleva una fruta en la cartera o en el carro. Es tu merienda de emergencia.', en: 'Keep a piece of fruit in your bag or your car. It’s your emergency snack.' },
   { topic: 'veg', es: 'Las sopas de vegetales llenan mucho con pocas calorías. Buena opción para la cena.', en: 'Vegetable soups are very filling with few calories. A good dinner option.' },
-  { topic: 'veg', es: 'El Plato Come Feliz: proteína y vegetales primero, víveres y granos en porción pequeña.', en: 'The Come Feliz plate: protein and vegetables first, roots and grains in a small portion.' },
+  { topic: 'veg', es: 'El Plato Come Feliz: proteína, vegetales y una grasa; víveres y granos en porción pequeña.', en: 'The Come Feliz plate: protein, vegetables and a fat; roots and grains in a small portion.' },
   { topic: 'veg', es: '¿No te gustan los vegetales hervidos? Pruébalos asados al horno con ajo. Cambian mucho.', en: 'Don’t like boiled vegetables? Try them roasted with garlic. It changes everything.' },
   { topic: 'water', es: 'Empieza el día con un vaso de agua antes del café.', en: 'Start the day with a glass of water before your coffee.' },
   { topic: 'water', es: 'Muchas veces la sed se siente como hambre. Toma agua y espera unos minutos.', en: 'Thirst often feels like hunger. Drink some water and wait a few minutes.' },

@@ -54,7 +54,9 @@ El número de WhatsApp está en `src/config.ts` (`BRAND.whatsappNumber`) y en `s
 
 ## 2. Monta el servidor
 
-Sigue [server/README.md](../server/README.md) de principio a fin (Cloudflare + clave de Anthropic).
+Con Claude: [SERVIDOR_PASO_A_PASO.md](SERVIDOR_PASO_A_PASO.md) (tú creas la cuenta y la llave; Claude hace el
+resto y te pide permiso antes de publicar). Sin Claude: [server/README.md](../server/README.md) de principio a fin
+(Cloudflare + clave de Anthropic).
 Al terminar tendrás una dirección como `https://come-feliz-server.TU-SUBDOMINIO.workers.dev`.
 La necesitarás en los pasos 6 y 10 (política de privacidad, términos y soporte).
 

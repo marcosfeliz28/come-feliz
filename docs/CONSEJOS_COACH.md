@@ -89,8 +89,8 @@ alguno, mándalo y se actualiza en `src/data/coachTips.ts`.
    *Keep a piece of fruit in your bag or your car. It’s your emergency snack.*
 38. Las sopas de vegetales llenan mucho con pocas calorías. Buena opción para la cena.  
    *Vegetable soups are very filling with few calories. A good dinner option.*
-39. El Plato Come Feliz: proteína y vegetales primero, víveres y granos en porción pequeña.  
-   *The Come Feliz plate: protein and vegetables first, roots and grains in a small portion.*
+39. El Plato Come Feliz: proteína, vegetales y una grasa; víveres y granos en porción pequeña.  
+   *The Come Feliz plate: protein, vegetables and a fat; roots and grains in a small portion.*
 40. ¿No te gustan los vegetales hervidos? Pruébalos asados al horno con ajo. Cambian mucho.  
    *Don’t like boiled vegetables? Try them roasted with garlic. It changes everything.*
 

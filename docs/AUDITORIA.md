@@ -3436,3 +3436,36 @@ las fotos. En las pruebas, «entregado» se pone a mano en la tabla.
 - Dos teléfonos con la misma cuenta.
 
 Todo eso necesita el servidor en línea y los productos creados (`docs/FASE_B.md`).
+
+## 5 de octubre de 2026: Plato Come Feliz con grasa y servidor paso a paso
+
+**Decisión del dueño (D11):** «si el plato tiene vegetales y proteína y grasa, se pone plato come feliz».
+
+**Antes:** la app decía «¡Plato Come Feliz!» con proteína y vegetales. La grasa no contaba.
+
+**Ahora** (`src/lib/foodQuality.ts`, `plateOf`), en este orden:
+1. Plato sobre todo mixto: «plato mixto».
+2. Sin vegetales ni frutas: «Añade vegetales o frutas».
+3. Sin proteína: «Añade proteína».
+4. Sin grasa: «Añade una grasa, como aguacate, aceite o maní» (nuevo).
+5. Víveres y granos pesan más que la proteína y que los vegetales: lo dice.
+6. Si no: «¡Plato Come Feliz! Proteína, vegetales y grasa.»
+
+Sigue igual:
+- Sin veredicto si algo de la comida no está clasificado.
+- La nota «Guía propia de Come Feliz, no una recomendación oficial».
+- El consejo 39 del coach y `docs/CONSEJOS_COACH.md` nombran ahora la grasa.
+
+**Comprobado:**
+- `plate.test.ts` con los casos nuevos.
+- App: 56 archivos y 551 pruebas; `tsc` y `eslint` limpios.
+
+**No comprobado:** la revisión de un nutricionista (O5).
+
+**Servidor:**
+- Desde la sesión de Claude, Cloudflare (`api.cloudflare.com`) da `403`: la red del entorno no lo permite.
+- `docs/SERVIDOR_PASO_A_PASO.md` reparte el trabajo:
+  - el dueño crea la cuenta y una llave, y la guarda como «API credential» del entorno, sin escribirla en el chat;
+  - Claude crea la base y las tablas;
+  - Claude publica el Worker solo con la palabra «despliega».
+- Nada creado ni publicado todavía.

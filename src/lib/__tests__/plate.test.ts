@@ -46,13 +46,14 @@ describe('the plate by grams logged', () => {
     expect(plateMessage(p!)).toEqual(['plate.partial.none']);
   });
 
-  it('490 g unclassified with 5 g of protein and 5 g of vegetables: 2 % classified, no congratulation', () => {
+  it('485 g unclassified with 5 g each of protein, vegetables and fat: 3 % classified, no congratulation', () => {
     const p = plateOf([
-      { grams: 490, group: null },
+      { grams: 485, group: null },
       { grams: 5, group: 'protein' },
       { grams: 5, group: 'veg' },
+      { grams: 5, group: 'fat' },
     ])!;
-    expect(p).toMatchObject({ total: 500, classified: 10, classifiedPct: 2, complete: false });
+    expect(p).toMatchObject({ total: 500, classified: 15, classifiedPct: 3, complete: false });
     const message = plateMessage(p);
     expect(message).not.toContain('plate.hint.good');
     expect(message).toEqual(['plate.partial.lead', 'plate.partial.good']);
@@ -66,6 +67,7 @@ describe('the plate by grams logged', () => {
       { grams: 150, group: 'protein' },
       { grams: 150, group: 'veg' },
       { grams: 100, group: 'starch' },
+      { grams: 15, group: 'fat' },
     ])!;
     expect(full).toMatchObject({ complete: true, classifiedPct: 100, hint: 'good' });
     expect(plateMessage(full)).toEqual(['plate.hint.good']);
@@ -78,6 +80,11 @@ describe('the plate by grams logged', () => {
   it('the hint for a fully classified meal', () => {
     expect(plateOf([{ grams: 150, group: 'protein' }, { grams: 100, group: 'starch' }])?.hint).toBe('addVeg');
     expect(plateOf([{ grams: 150, group: 'fruit' }, { grams: 100, group: 'starch' }])?.hint).toBe('addProtein');
+    // The owner's rule (5 October 2026): protein, vegetables and a fat. Without the fat, no verdict yet.
+    expect(plateOf([{ grams: 150, group: 'protein' }, { grams: 150, group: 'veg' }])?.hint).toBe('addFat');
+    expect(plateOf([{ grams: 150, group: 'protein' }, { grams: 150, group: 'veg' }, { grams: 10, group: 'fat' }])?.hint).toBe('good');
+    // A roots-and-grains plate is still told so once the fat is there.
+    expect(plateOf([{ grams: 60, group: 'protein' }, { grams: 50, group: 'veg' }, { grams: 10, group: 'fat' }, { grams: 200, group: 'starch' }])?.hint).toBe('lessStarch');
     expect(plateOf([{ grams: 300, group: 'mixed' }, { grams: 50, group: 'veg' }])?.hint).toBe('mixed');
   });
 

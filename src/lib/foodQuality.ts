@@ -396,7 +396,7 @@ export type Plate = {
    * Computed on the classified grams only. With unclassified grams the screen says it can't tell
    * whether the meal is balanced and words the hint as a fact about the classified part.
    */
-  hint: 'good' | 'addVeg' | 'addProtein' | 'lessStarch' | 'mixed' | 'none';
+  hint: 'good' | 'addVeg' | 'addProtein' | 'addFat' | 'lessStarch' | 'mixed' | 'none';
 };
 
 /**
@@ -428,8 +428,8 @@ export function plateMessage(plate: Plate): string[] {
  * The plate of a meal by the weight of each part: only the grams logged, not their calories nor the
  * room they take on a plate. Foods without a group go to «Sin clasificar» and stay in the total. No
  * plate when nothing is on it (nothing logged, or only drinks). The hint describes the classified part
- * without judging it: protein and vegetables first, roots and grains in a small portion (Come Feliz's
- * own guide, not an official recommendation).
+ * without judging it: protein, vegetables and a fat, roots and grains in a small portion (Come Feliz's
+ * own guide, not an official recommendation; the fat was added by the owner on 5 October 2026).
  */
 export function plateOf(items: readonly PlateItem[]): Plate | null {
   const grams = Object.fromEntries(PLATE_PARTS.map((p) => [p, 0])) as Record<PlatePart, number>;
@@ -464,6 +464,7 @@ export function plateOf(items: readonly PlateItem[]): Plate | null {
   else if (grams.mixed >= classified / 2) hint = 'mixed';
   else if (grams.vegFruit === 0) hint = 'addVeg';
   else if (grams.protein === 0) hint = 'addProtein';
+  else if (grams.fat === 0) hint = 'addFat';
   else if (grams.starch > grams.protein && grams.starch > grams.vegFruit) hint = 'lessStarch';
   const complete = grams.unclassified === 0;
   return {
