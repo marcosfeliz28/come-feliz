@@ -3206,3 +3206,35 @@ conteo de caracteres (2981 y 2812 de 4000).
 - a verificar entonces: el tipo de producto y la regla 3.1.3(d) de Apple.
 
 **Comprobado:** app con 51 archivos y 513 pruebas; `tsc` y `eslint` limpios.
+
+## A6: favoritos de productos descargados o de IA al restaurar (5 de octubre de 2026)
+
+**El fallo.** Un favorito guarda solo la clave del alimento (`off:…`, `brand:…`, `ai:…`). Los datos de
+esos alimentos están en la caché (`food_cache`), que no viajaba en los respaldos. En otro teléfono el
+favorito se restauraba sin alimento y desaparecía de la lista.
+
+**Arreglo, sin cambiar la versión de la base:**
+- **Al exportar** (`src/lib/backup.ts`): el respaldo lleva, en `food_cache`, solo las filas de la caché
+  que son favoritos. El resto se sigue sin copiar: la app lo vuelve a descargar.
+- **Al revisar el archivo** (`src/lib/validate.ts`, `favoriteFoodRows`), una fila se acepta solo si:
+  - es de un favorito del mismo archivo;
+  - no es un alimento de la app ni del propio respaldo (`local:`, `gen:`, `custom:`, `recipe:`);
+  - mide 50 000 caracteres o menos;
+  - pasa la misma revisión que hace la app al leer la caché (`sanitizeFoodItem`).
+
+  Las demás filas se cuentan como no copiadas, con el aviso de siempre.
+- **Al restaurar:** esas filas entran en la caché dentro de la misma transacción. Si el teléfono ya
+  tiene una copia del mismo producto, se queda la suya, que puede ser más nueva.
+- **Compatibilidad:** los respaldos viejos se restauran igual. Una versión anterior de la app ignora
+  esas filas, como ya hacía con la caché.
+- **Inventario de privacidad** (`docs/PRIVACIDAD.md`): fila nueva para la caché de productos.
+
+**Comprobado** (SQLite real, `backup.sqlite.test.ts`, 3 pruebas nuevas):
+- los dos favoritos de la caché viajan, y el producto que no es favorito no;
+- en el teléfono nuevo se leen con `getCachedFood`;
+- la copia que ya tenía el teléfono se queda, y «deshacer la restauración» devuelve su propio
+  favorito;
+- se descartan y se cuentan: JSON roto, nutrientes fuera de rango, un no favorito y un alimento de la
+  app.
+
+App: 51 archivos y 516 pruebas; `tsc` y `eslint` limpios. Falta probarlo entre dos teléfonos (T2).

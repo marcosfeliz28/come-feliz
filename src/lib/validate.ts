@@ -449,9 +449,40 @@ export const BACKUP_TABLES_SINCE: Partial<Record<BackupTable, number>> = {
 
 /**
  * Tables that older backups may contain but that are not restored: `food_cache` only holds product
- * data downloaded from Open Food Facts, which the app downloads again when needed.
+ * data downloaded from Open Food Facts, which the app downloads again when needed. The exception is
+ * the data of a favourite food that only the cache holds (`favoriteFoodRows`).
  */
 export const IGNORED_BACKUP_TABLES = ['food_cache'] as const;
+
+/** A cached food is a few kilobytes; a longer one in a backup is not taken. */
+const MAX_CACHED_FOOD_CHARS = 50_000;
+
+/** Foods that live in the app (local, generic) or in the backup's own tables (custom foods, recipes). */
+const OWN_FOOD_KEY = /^(local|gen|custom|recipe):/;
+
+/**
+ * The cached data of the favourite foods that only the cache holds (a product downloaded from the
+ * internet, a food read by the AI), so the favourite still shows after restoring on another phone
+ * (A6, 5 October 2026). Only a favourite in the same file whose data passes the check the app makes
+ * when it reads the cache (`sanitizeFoodItem`) is kept; the rest of the cache is not restored.
+ */
+function favoriteFoodRows(list: unknown, favoriteKeys: ReadonlySet<string>): Record<string, unknown>[] {
+  if (!Array.isArray(list)) return [];
+  const rows = new Map<string, Record<string, unknown>>();
+  for (const row of list) {
+    if (!isObj(row) || typeof row.food_key !== 'string' || typeof row.data !== 'string' || row.data.length > MAX_CACHED_FOOD_CHARS) continue;
+    const key = row.food_key;
+    if (!favoriteKeys.has(key) || OWN_FOOD_KEY.test(key) || rows.has(key)) continue;
+    let food: FoodItem | null = null;
+    try {
+      food = sanitizeFoodItem(JSON.parse(row.data), key);
+    } catch {
+      food = null;
+    }
+    if (food) rows.set(key, { food_key: key, data: JSON.stringify(food), updated_at: Number.isInteger(row.updated_at) ? row.updated_at : 0 });
+  }
+  return [...rows.values()];
+}
 
 export type BackupCheck =
   | {
@@ -460,6 +491,8 @@ export type BackupCheck =
       counts: Record<BackupTable, number>;
       /** Rows of ignored tables that were in the file (not restored). */
       ignored: Record<string, number>;
+      /** The cached data of favourite foods to put back in the food cache (`favoriteFoodRows`). */
+      favoriteFoods: Record<string, unknown>[];
     }
   | { ok: false; reason: string };
 
@@ -538,12 +571,14 @@ export function checkBackupTables(tables: unknown, schemaVersion = Number.MAX_SA
     if (kv.key === 'goals' && !sanitizeGoals(value)) return { ok: false, reason: 'kv.goals' };
   }
 
+  const favoriteFoods = favoriteFoodRows(tables.food_cache, new Set(rows.favorites.map((f) => String(f.food_key))));
   const ignored: Record<string, number> = {};
   for (const table of IGNORED_BACKUP_TABLES) {
     const list = tables[table];
-    if (Array.isArray(list) && list.length > 0) ignored[table] = list.length;
+    const skipped = Array.isArray(list) ? list.length - (table === 'food_cache' ? favoriteFoods.length : 0) : 0;
+    if (skipped > 0) ignored[table] = skipped;
   }
   if (danglingFavorites > 0) ignored.favorites = danglingFavorites;
   if (danglingPortions > 0) ignored.custom_portions = danglingPortions;
-  return { ok: true, rows, counts, ignored };
+  return { ok: true, rows, counts, ignored, favoriteFoods };
 }

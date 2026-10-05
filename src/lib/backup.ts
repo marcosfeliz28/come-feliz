@@ -45,6 +45,10 @@ async function readTables(tx: Tx): Promise<BackupFile['tables']> {
     if (table === 'kv') rows = rows.filter((r) => !notExported(r.key));
     tables[table] = rows;
   }
+  // Only the cached foods that are favourites: the rest the app downloads again (A6, 5 October 2026).
+  tables.food_cache = await tx.getAllAsync<Record<string, unknown>>(
+    'SELECT food_key, data, updated_at FROM food_cache WHERE food_key IN (SELECT food_key FROM favorites)',
+  );
   return tables;
 }
 
@@ -83,7 +87,8 @@ export function inspectBackup(data: unknown): BackupInspection {
   if (data.schemaVersion > SCHEMA_VERSION) return { ok: false, reason: 'too_new' };
   const check = checkBackupTables(data.tables, data.schemaVersion);
   if (!check.ok) return { ok: false, reason: 'invalid', detail: check.reason };
-  return { ok: true, backup: { ...data, tables: check.rows }, counts: check.counts, ignored: check.ignored };
+  const tables: BackupFile['tables'] = { ...check.rows, food_cache: check.favoriteFoods };
+  return { ok: true, backup: { ...data, tables }, counts: check.counts, ignored: check.ignored };
 }
 
 /**
@@ -125,6 +130,16 @@ async function replaceAll(tx: Tx, tables: BackupFile['tables']): Promise<void> {
     }
     const broken = await tx.getAllAsync('PRAGMA foreign_key_check');
     if (broken.length > 0) throw new Error('restore_check:foreign_keys');
+    // The favourite foods only the cache holds (already checked by inspectBackup). A copy this phone
+    // already has stays: it may be newer.
+    for (const row of tables.food_cache ?? []) {
+      await tx.runAsync(
+        'INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, ?) ON CONFLICT(food_key) DO NOTHING',
+        row.food_key as string,
+        row.data as string,
+        row.updated_at as number,
+      );
+    }
   }
 }
 

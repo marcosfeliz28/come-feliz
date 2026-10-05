@@ -55,7 +55,7 @@ jest.mock('../../db', () => {
 
 /* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { MIGRATIONS } from '../../db/schema';
-import { deleteRecipe, listLoggedDays } from '../../db/repo';
+import { deleteRecipe, getCachedFood, listLoggedDays } from '../../db/repo';
 import { createBackup, inspectBackup, restoreBackup, restoreBackupKeepingCopy } from '../backup';
 import { calculateGoals } from '../nutrition';
 import { computeStreak } from '../streak';
@@ -270,6 +270,77 @@ describe('backup and restore on real SQLite', () => {
     expect(inspection).toMatchObject({ ok: true, ignored: { food_cache: 1 } });
     await restoreBackup(file);
     expect(snapshot(db).food_cache).toEqual([{ food_key: 'off:7461234567890', data: '{"cached":true}', updated_at: 1 }]);
+  });
+});
+
+describe('favourite foods that only the cache holds (A6)', () => {
+  const food = (key: string, name: string, source: 'off' | 'ai') =>
+    JSON.stringify({ key, name, source, per100g: { kcal: 250, protein: 10, carbs: 30, fat: 9 }, servings: [{ label: '1 unidad', grams: 40 }] });
+
+  /** A phone with two favourite products from the cache, one cached product that is not a favourite and a favourite local food. */
+  function seedFavorites(db: Db) {
+    const run = (sql: string, ...p: unknown[]) => db.prepare(sql).run(...p);
+    run('INSERT INTO favorites (food_key, created_at) VALUES (?, 1), (?, 2), (?, 3)', 'off:111', 'ai:abc-0', 'local:do-mangu');
+    run('INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, 5), (?, ?, 6), (?, ?, 7)', 'off:111', food('off:111', 'Galletas', 'off'), 'ai:abc-0', food('ai:abc-0', 'Pastelito', 'ai'), 'off:999', food('off:999', 'Jugo', 'off'));
+  }
+
+  it('travel with the backup and show on the new phone; the rest of the cache does not', async () => {
+    const source = open('a.db');
+    seed(source, 'A');
+    seedFavorites(source);
+    mockState.db = source;
+    const file = (await exportJson()) as { tables: Record<string, Record<string, unknown>[]> };
+    expect(file.tables.food_cache.map((r) => r.food_key).sort()).toEqual(['ai:abc-0', 'off:111']);
+
+    const target = open('b.db');
+    mockState.db = target;
+    expect(inspectBackup(file)).toMatchObject({ ok: true, ignored: {} });
+    await restoreBackup(file);
+    expect((await getCachedFood('off:111'))?.name).toBe('Galletas');
+    expect((await getCachedFood('ai:abc-0'))?.name).toBe('Pastelito');
+    expect(await getCachedFood('off:999')).toBeNull();
+    expect(snapshot(target).favorites.map((f) => f.food_key)).toEqual(['ai:abc-0', 'local:do-mangu', 'off:111', 'recipe:3']);
+  });
+
+  it('a copy the new phone already has stays; undoing the restore keeps them too', async () => {
+    const source = open('a.db');
+    seed(source, 'A');
+    seedFavorites(source);
+    mockState.db = source;
+    const file = await exportJson();
+
+    const target = open('b.db');
+    seed(target, 'B');
+    target.prepare('INSERT INTO favorites (food_key, created_at) VALUES (?, 9)').run('off:222');
+    target.prepare('INSERT INTO food_cache (food_key, data, updated_at) VALUES (?, ?, 50), (?, ?, 51)').run('off:111', food('off:111', 'Galletas nuevas', 'off'), 'off:222', food('off:222', 'Queso', 'off'));
+    mockState.db = target;
+    let copy = '';
+    await restoreBackupKeepingCopy(file, (json) => {
+      copy = json;
+    });
+    expect((await getCachedFood('off:111'))?.name).toBe('Galletas nuevas');
+    // The copy for «undo» carries this phone's own favourite product.
+    const kept = JSON.parse(copy) as { tables: Record<string, Record<string, unknown>[]> };
+    expect(kept.tables.food_cache.map((r) => r.food_key)).toEqual(['off:222']);
+    await restoreBackup(kept);
+    expect((await getCachedFood('off:222'))?.name).toBe('Queso');
+  });
+
+  it('a favourite whose data is broken, or a cached food that is not a favourite, is left out and counted', async () => {
+    const db = open('a.db');
+    seed(db, 'A');
+    seedFavorites(db);
+    mockState.db = db;
+    const file = (await exportJson()) as { tables: Record<string, Record<string, unknown>[]> };
+    file.tables.food_cache = [
+      { food_key: 'off:111', data: 'not JSON', updated_at: 1 },
+      { food_key: 'ai:abc-0', data: JSON.stringify({ key: 'ai:abc-0', name: 'X', source: 'ai', per100g: { kcal: 5000, protein: 1, carbs: 1, fat: 1 }, servings: [{ label: 'x', grams: 1 }] }), updated_at: 1 },
+      { food_key: 'off:999', data: food('off:999', 'Jugo', 'off'), updated_at: 1 },
+      { food_key: 'local:do-mangu', data: food('local:do-mangu', 'Mangú', 'off'), updated_at: 1 },
+    ];
+    const inspection = inspectBackup(file);
+    expect(inspection).toMatchObject({ ok: true, ignored: { food_cache: 4 } });
+    expect(inspection.ok && inspection.backup.tables.food_cache).toEqual([]);
   });
 });
 
