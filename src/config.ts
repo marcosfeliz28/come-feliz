@@ -17,10 +17,10 @@ export const BRAND = {
   whatsappDisplay: '+1 (829) 610-1655',
   /**
    * Where refunds of challenges and plans are asked for (owner, 5 October 2026: by email, reviewed one
-   * by one outside the app). Empty until the owner gives the address; the server has its own copy
-   * (CONTACT_EMAIL in server/wrangler.jsonc) for the terms.
+   * by one outside the app). Given by the owner on 5 October 2026; the server has its own copy
+   * (CONTACT_EMAIL in server/wrangler.jsonc) for the terms and /delete-account.
    */
-  contactEmail: '',
+  contactEmail: 'marcos.feliz@gmail.com',
 };
 
 /** Cloudflare Worker base URL, without trailing slash. */

@@ -72,7 +72,7 @@ envía, Marcos no llega tarde. Ejemplo: formulario el viernes 2, plazo hasta el 
 devolución automática desde el jueves 8.
 
 **Cómo se pide:** por correo a Marcos (`BRAND.contactEmail` en la app y `CONTACT_EMAIL` en el
-servidor; **falta la dirección**). Marcos revisa cada caso fuera de la app y decide (decisión del dueño,
+servidor): **marcos.feliz@gmail.com** (dueño, 5 de octubre de 2026). Marcos revisa cada caso fuera de la app y decide (decisión del dueño,
 5 de octubre de 2026). No hay botón ni trámite dentro de la app. El dinero lo devuelve siempre la tienda:
 en Android, Marcos en Play Console; en iPhone, la persona se lo pide a Apple y Apple decide. **No hay pago
 directo** fuera de las tiendas. Lo que la ley y los términos obligan a devolver (los 14 días, y todo
@@ -140,7 +140,7 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
    la persona cuando corresponde sin pedirla.
 5. ~~Pago directo cuando la tienda no devuelve~~: **no hay pago directo** (dueño, 5 de octubre de 2026).
 6. ~~Países donde se vende~~: todos menos Argentina (dueño, 5 de octubre de 2026).
-7. **La dirección de correo para las devoluciones** (dueño).
+7. ~~La dirección de correo para las devoluciones~~: **marcos.feliz@gmail.com** (dueño, 5 de octubre de 2026).
 
 ## Lo que no va en la app
 

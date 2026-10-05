@@ -117,5 +117,4 @@ Panel de Cloudflare → **Workers y Pages** → `come-feliz-server` → **Settin
 
 - `PLANS_ENABLED = "false"`: las rutas de retos y planes responden `503` hasta que se encienda la fase B
   (`docs/FASE_B.md`, «Lo que necesita el dueño antes de encenderla»).
-- `CONTACT_EMAIL` vacío hasta que el dueño dé la dirección. Mientras tanto, los términos dicen que la
-  publicaremos.
+- `CONTACT_EMAIL` = `marcos.feliz@gmail.com` (dueño, 5 de octubre de 2026): sale en los términos y en `/delete-account`.

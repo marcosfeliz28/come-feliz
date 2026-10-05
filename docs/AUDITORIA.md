@@ -3522,3 +3522,21 @@ El dueño escribió «despliega».
 - La pareja de claves de punta a punta, con una firma del servidor verificada por la app. Se crearon juntas con el mismo script, pero la prueba real necesita la fase B encendida.
 - La foto con IA: falta `ANTHROPIC_API_KEY`.
 - RevenueCat: faltan sus secretos.
+
+## 5 de octubre de 2026: correo para devoluciones y borrado
+
+**Decisión del dueño:** `marcos.feliz@gmail.com`.
+
+**Dónde está:**
+- En la app, `BRAND.contactEmail` (`src/config.ts`): la ficha del reto muestra «Correo para devoluciones».
+- En el servidor, `CONTACT_EMAIL` (`server/wrangler.jsonc`): sale en los términos y en `/delete-account`.
+
+**Comprobado:**
+- Con `wrangler dev`, en local y con la configuración real:
+  - `/privacy`, `/terms`, `/support` y `/delete-account` responden 200;
+  - el correo sale en `/terms` (con enlace `mailto:`) y en `/delete-account`;
+  - `/v1/plans/sync` responde `503 not_enabled`.
+- App con 551 pruebas y servidor con 701, todas pasan.
+- Servidor publicado de nuevo: versión `1fa259c1-b150-443a-9574-fa40ea139ccc`.
+
+**No comprobado:** las páginas publicadas en internet. La red del entorno de Claude bloquea `workers.dev`.

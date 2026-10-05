@@ -104,4 +104,5 @@ fase C (necesitan el formulario).
    `node server/scripts/plans-signing-key.mjs`, y después una versión nueva de la app.
 4. `PLANS_ENABLED = "true"` en `server/wrangler.jsonc`, y en la app `FEATURES.plansStore = true` con la clave
    pública; después, una versión nueva de la app.
-5. El correo para las devoluciones y para pedir el borrado sin la app (`CONTACT_EMAIL`).
+5. ~~El correo para las devoluciones y para pedir el borrado sin la app~~ **Hecho**: `marcos.feliz@gmail.com` (`CONTACT_EMAIL` y
+   `BRAND.contactEmail`).

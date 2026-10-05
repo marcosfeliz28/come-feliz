@@ -29,7 +29,7 @@ archivo y la línea que se citan.
 | V11 | ~~Diario y fotos en la copia de iCloud (regla 5.1.3 de Apple)~~ | Publicar (iPhone) | **Hecho** (dueño, 5 de octubre): fuera de la copia de iCloud; se pasan con el respaldo de Come Feliz. Falta probarlo en un iPhone (T2) |
 | — | ~~Países donde se vende~~ | Retos | **Decidido** (dueño, 5 de octubre): la app no sale en Argentina. Quitarla en las dos tiendas (`PUBLICAR.md`, pasos 10 y 11) |
 | — | ~~Pago directo cuando la tienda no devuelve~~ | Retos | **Decidido** (dueño, 5 de octubre): no hay pago directo; el dinero vuelve solo por las tiendas. Las devoluciones se piden por correo y Marcos decide fuera de la app |
-| — | **La dirección de correo para las devoluciones** | Retos | Una dirección propia (por ejemplo, de marcosfeliz.com) |
+| — | ~~La dirección de correo para las devoluciones~~ | Retos | **Decidido** (dueño, 5 de octubre): `marcos.feliz@gmail.com`, en la app, los términos y `/delete-account` |
 | — | Precio final del paquete de fotos, después de medir el costo real de la IA (AUDITORIA.md:294) | No | — |
 | — | Promedio de 7 días en la tendencia de peso (PES02, AUDITORIA.md:779) | No | — |
 | — | Si compras el plan de pago de RepDB | No | — |
