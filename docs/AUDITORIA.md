@@ -3119,3 +3119,24 @@ dueño). La tienda pone el precio final en cada moneda.
 ha visto el informe: queda anotado como dicho por el dueño en `docs/DEVOLUCIONES.md`, y conviene
 guardar el informe (o su fecha y nombre) en el proyecto. Esto no cambia los demás pendientes antes de
 publicar, que no son legales.
+
+## Devoluciones sin botón: se piden por WhatsApp (5 de octubre de 2026)
+
+**Decisión del dueño:** «no pongas botón de pedir devolución, que lo hablen conmigo de manera
+individual».
+
+**Implementado:**
+- Ficha del reto y del plan (español e inglés): «Para pedir una devolución, escríbele a Marcos por
+  WhatsApp: cada caso se habla de forma individual». En iPhone, Marcos le dice a la persona cómo
+  pedírsela a Apple.
+- Términos del servidor (español e inglés): el mismo punto, con el enlace de WhatsApp de los términos.
+- `docs/DEVOLUCIONES.md`: el botón sale de los pendientes, con la nota de que Argentina
+  (Res. 424/2020) lo pide si algún día la app se vende allí.
+- Comentario de `src/lib/refunds.ts`.
+
+**Comprobado:**
+- App: 50 archivos y 510 pruebas.
+- Servidor: 33 archivos y 676 pruebas.
+- `tsc` y `eslint` limpios.
+- Versión web: las tarjetas muestran «escríbele a Marcos por WhatsApp», sin llaves sin sustituir, sin
+  desbordes y sin errores.

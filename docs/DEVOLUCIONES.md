@@ -71,6 +71,10 @@ redondeado hacia abajo al centavo. Ejemplos:
 envía, Marcos no llega tarde. Ejemplo: formulario el viernes 2, plazo hasta el miércoles 7, y
 devolución automática desde el jueves 8.
 
+**Cómo se pide:** escribiendo a Marcos por WhatsApp; cada caso se habla de forma individual (decisión
+del dueño, 5 de octubre de 2026). No hay botón en la app. Marcos aplica estas reglas (`refundFor`) y
+hace la devolución en la tienda; en iPhone le dice a la persona cómo pedírsela a Apple.
+
 **Esto no limita los derechos que dan las leyes de cada país:** la frase está en la ficha y en los
 términos.
 
@@ -78,7 +82,7 @@ términos.
 
 | | Devolución completa | Devolución de una parte |
 |---|---|---|
-| **Android (Google Play)** | El servidor la hace al momento por la API de Google (`google_api`) | A mano en Play Console, con la cantidad que da el cálculo (`google_console`; la API solo hace devoluciones completas) |
+| **Android (Google Play)** | Después de hablarlo con la persona, Marcos la hace en Play Console, o el servidor por la API de Google cuando exista la fase B (`google_api`) | A mano en Play Console, con la cantidad que da el cálculo (`google_console`; la API solo hace devoluciones completas) |
 | **iPhone (App Store)** | Solo la persona puede pedírsela a Apple (reportaproblem.apple.com). Cuando Apple pregunta, el servidor responde «concederla» (`GRANT_FULL`). Apple decide (`apple_full`) | La misma solicitud; el servidor responde «concederla en proporción» (`GRANT_PRORATED`) con la parte ya usada (`appleConsumption`, en milésimas de por ciento, redondeada a favor de la persona). Apple decide (`apple_prorated`) |
 
 Apple añadió la devolución en proporción en 2025 (Send Consumption Information V2, WWDC 2025, para todos
@@ -110,7 +114,7 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
 | RD, art. 83 | Son nulas las cláusulas que limitan o hacen renunciar a los derechos del consumidor | Frase «esto no limita los derechos…» en la ficha y en los términos. **Para el abogado:** la frase general de los términos «las compras no son reembolsables» (Plus, Coach y paquetes de fotos) queda bajo esa salvedad |
 | RD | Contratos de adhesión en español, legibles y claros | Ficha y términos en español, con frases cortas |
 | **Unión Europea**, Directiva 2011/83 | 14 días de desistimiento (art. 9); si el servicio empezó a petición de la persona, se paga lo prestado (art. 14.3); el contenido digital lo pierde con consentimiento expreso (art. 16 m). Apple ofrece en la UE su propio desistimiento de 14 días | 14 días con todo de vuelta, sin descontar lo prestado |
-| **Argentina**, Ley 24.240 art. 34 y Res. 424/2020 | 10 días corridos para revocar; «botón de arrepentimiento» visible en la web o la app, sin registrarse, con código de trámite en 24 h | Los 14 días lo cubren. **Falta el botón** (ver abajo), si la app se vende en Argentina |
+| **Argentina**, Ley 24.240 art. 34 y Res. 424/2020 | 10 días corridos para revocar; «botón de arrepentimiento» visible en la web o la app, sin registrarse, con código de trámite en 24 h | Los 14 días lo cubren. Sin botón por decisión del dueño (ver «Lo que falta antes de vender», punto 3) |
 | **México**, LFPC art. 56 | 5 días hábiles para revocar | Cubierto por los 14 días |
 | **Colombia**, Ley 1480 art. 47 (y Ley 2439 de 2024) | Retracto en 5 días hábiles; el dinero se devuelve en 15 días calendario como máximo | Cubierto por los 14 días; Google devuelve al momento; si paga Marcos, en 15 días |
 | **Estados Unidos**, FTC | Lo que se dice de pérdida de peso debe poder probarse; las garantías y los testimonios pueden ser engañosos | Sin garantías, sin nombres ni fotos de clientes, resultados individuales |
@@ -123,9 +127,10 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
    informe del abogado no está en el proyecto; conviene guardarlo (o su fecha y nombre) junto a este
    documento.
 2. **Precios en las tiendas** (dueño): crear los productos con estos precios de referencia.
-3. **Botón «Pedir devolución»** (fase B, cuando haya compras): en la pantalla del plan o del reto
-   comprado y en Ajustes, sin iniciar sesión y sin pedir el motivo, con número de solicitud. Argentina
-   lo exige; en los demás países es buena práctica. Hoy no existe porque todavía no se puede comprar.
+3. ~~Botón «Pedir devolución»~~ **No va en la app (decisión del dueño, 5 de octubre de 2026):** cada
+   devolución se habla con Marcos por WhatsApp, de forma individual. Si algún día la app se vende en
+   Argentina, allí la Res. 424/2020 pide un «botón de arrepentimiento» en la app o la web: la salida
+   sencilla es no venderla en Argentina, o consultarlo con el abogado antes.
 4. **Servidor (fase B):** aplicar `refundFor` y `refundChannel`; en iPhone responder a Apple con
    Send Consumption Information V2 (`GRANT_FULL` o `GRANT_PRORATED` con `appleConsumption`); avisar a
    la persona cuando corresponde sin pedirla.
@@ -168,5 +173,6 @@ citan igual en varias fuentes. El abogado debe confirmarlo con el texto oficial.
   Apple sí devuelve una parte (desde 2025); si la tienda no devuelve, lo devuelve Marcos; frase de
   derechos de cada país; botón «Pedir devolución» como pendiente de la fase B.
 - 5 de octubre de 2026: precios de 16 semanas, 420 USD el plan a distancia y 255 USD el de glúteos.
+- 5 de octubre de 2026: sin botón «Pedir devolución»; se pide por WhatsApp y se habla caso por caso.
 - 5 de octubre de 2026: el dueño dice que el abogado revisó todo. Las notas «Para el abogado» de la
   tabla quedan como registro de lo que se le pidió revisar.

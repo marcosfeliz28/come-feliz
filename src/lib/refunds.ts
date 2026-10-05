@@ -8,8 +8,9 @@ import type { ServiceState } from './planService';
  * for any reason; after that, back in full while Marcos has not sent anything, in proportion to what is
  * still to be sent once part of the plan has gone out, and never because the results were not the ones
  * hoped for (they depend on following the plan). Pure functions: the server applies them in phase B.
- * The store does the refund itself (`refundChannel`): Google at once in full or by hand for a part;
- * on iPhone the person asks Apple, the server tells Apple what is owed, and Apple decides.
+ * Refunds are asked for on WhatsApp and talked through one to one (owner, 5 October 2026): there is no
+ * button in the app. The store does the refund itself (`refundChannel`): Google in full or by hand for
+ * a part; on iPhone the person asks Apple, the server tells Apple what is owed, and Apple decides.
  */
 
 /**

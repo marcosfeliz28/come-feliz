@@ -213,7 +213,8 @@ function termsEs(c: Ctx): string {
   <li>Plan: te devolvemos todo, sin que lo pidas, si el coach ve que el plan no es adecuado para ti o si no te lo manda en 3 días hábiles desde que envías el formulario. Pasados los 14 días, mientras no te haya mandado nada, te devolvemos todo si lo pides; si ya te mandó una parte, te devolvemos las semanas que faltan por mandar.</li>
   <li>Puedes pausar un plan una vez, hasta 14 días, por enfermedad, viaje o lesión.</li>
   <li>Pasados los 14 días, no hay devolución por no obtener los resultados esperados: dependen de seguir el plan al pie de la letra y son individuales.</li>
-  <li>La devolución la hace la tienda donde pagaste. En iPhone solo tú puedes pedírsela a Apple, y Apple decide si devuelve todo o una parte; si te corresponde una devolución sin pedirla, te avisamos y te decimos cómo pedirla. Si la tienda no te devuelve lo que te corresponde según esta sección, te lo devolvemos nosotros.</li>
+  <li>Para pedir una devolución, escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a>: cada caso se habla de forma individual.</li>
+  <li>El dinero lo devuelve la tienda donde pagaste. En iPhone solo tú puedes pedírselo a Apple, y Apple decide si devuelve todo o una parte; te decimos cómo pedirlo, también cuando te corresponde sin que lo pidas. Si la tienda no te devuelve lo que te corresponde según esta sección, te lo devolvemos nosotros.</li>
 </ul>
 <p>Nada de esta sección limita los derechos que te reconocen las leyes de protección al consumidor de tu país.</p>
 
@@ -255,7 +256,8 @@ function termsEn(c: Ctx): string {
   <li>Plan: you get all of it back without asking if the coach sees the plan is not right for you or does not send it within 3 working days of your form. After the 14 days, while nothing has been sent, you get all of it back if you ask; if part of it has been sent, you get back the weeks still to be sent.</li>
   <li>You can pause a plan once, for up to 14 days, because of illness, travel or injury.</li>
   <li>After the 14 days, there is no refund for not getting the results you hoped for: they depend on following the plan to the letter and vary from person to person.</li>
-  <li>The refund is made by the store where you paid. On iPhone only you can ask Apple for it, and Apple decides whether to refund all of it or a part; if you are owed a refund without asking, we tell you so and how to ask. If the store does not give you back what this section says you are owed, we pay it back ourselves.</li>
+  <li>To ask for a refund, message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a>: each case is talked through one to one.</li>
+  <li>The money is returned by the store where you paid. On iPhone only you can ask Apple for it, and Apple decides whether to refund all of it or a part; we tell you how to ask, also when you are owed it without asking. If the store does not give you back what this section says you are owed, we pay it back ourselves.</li>
 </ul>
 <p>Nothing in this section limits the rights the consumer protection laws of your country give you.</p>
 
