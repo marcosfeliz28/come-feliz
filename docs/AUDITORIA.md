@@ -3540,3 +3540,9 @@ El dueño escribió «despliega».
 - Servidor publicado de nuevo: versión `1fa259c1-b150-443a-9574-fa40ea139ccc`.
 
 **No comprobado:** las páginas publicadas en internet. La red del entorno de Claude bloquea `workers.dev`.
+
+## 5 de octubre de 2026: páginas publicadas, comprobadas por el dueño (paso F)
+
+El dueño abrió las páginas en `https://come-feliz-server.marcosfeliz.workers.dev`: privacidad, términos, soporte y borrar la cuenta. Dice que **todas abrieron correctamente**.
+
+Claude no las vio publicadas, porque la red de su entorno bloquea `workers.dev`. Solo las vio en local, con la misma configuración.
