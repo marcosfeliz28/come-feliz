@@ -35,6 +35,7 @@ import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
 import { handleCredits } from "./routes/credits";
+import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansResume, handlePlansSync } from "./routes/plans";
 import { handleCreateMessage, handleDeleteMessage, handleListMessages } from "./routes/panel";
 import { handleProduct } from "./routes/products";
 import { handleSession } from "./routes/session";
@@ -125,12 +126,19 @@ const router = new Router<Env>()
   .post("/v1/coach/messages", (req, env) => handleCoachMessage(req, env))
   .post("/v1/push/register", (req, env) => handlePushRegister(req, env))
   .post("/v1/push/unregister", (req, env) => handlePushUnregister(req, env))
+  .post("/v1/plans/sync", (req, env) => handlePlansSync(req, env))
+  .post("/v1/plans/activate", (req, env) => handlePlansActivate(req, env))
+  .post("/v1/plans/pause", (req, env) => handlePlansPause(req, env))
+  .post("/v1/plans/resume", (req, env) => handlePlansResume(req, env))
+  .post("/v1/plans/events", (req, env) => handlePlansEvents(req, env))
+  .post("/v1/plans/delete", (req, env) => handlePlansDelete(req, env))
   .post("/v1/redeem-code", (req, env) => handleRedeemCode(req, env))
   .post("/v1/code-status", (req, env) => handleCodeStatus(req, env))
   .get("/privacy", legalPage("privacy"))
   .get("/terms", legalPage("terms"))
   .get("/support", legalPage("support"))
   .get("/data", legalPage("data"))
+  .get("/delete-account", legalPage("delete-account"))
   .get("/admin", panelPage(renderAdminPage))
   .get("/admin/api/codes", admin((req, env) => handleListCodes(req, env)))
   .post("/admin/api/codes", admin((req, env) => handleCreateCode(req, env)))

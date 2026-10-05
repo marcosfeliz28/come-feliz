@@ -3326,3 +3326,66 @@ de iCloud → Copias, Come Feliz casi sin datos.
 
 **Veredicto del plato (D11):** queda como pregunta al dueño, explicada con palabras sencillas en
 `PENDIENTES.md`. No es un problema de Apple.
+
+## Fase B de «Retos y planes», 1.ª tanda: el servidor (5 de octubre de 2026)
+
+**Pedido del dueño:** «La fase B haz todo eso. Comiénzalo todo». La especificación está en
+`docs/FASE_B.md`, sacada de la propuesta (secciones 5, 7, 9 y 10) y de las decisiones del 5 de octubre.
+**No está desplegado:** `PLANS_ENABLED` vale `"false"`.
+
+**Implementado (servidor):**
+- **Migración `0013_plans.sql`**, con estas tablas:
+  - `plan_purchases`: una fila por transacción, y se conserva al borrar;
+  - `plan_services`: una por compra;
+  - `plan_events`: cada evento una vez, en el orden del servidor;
+  - `plan_marks`;
+  - `plan_accounts`: la época de cada cuenta.
+- **`src/lib/plans.ts`:**
+  - los 6 productos de las tiendas, con sus IDs;
+  - las compras se leen de `non_subscriptions` de RevenueCat, con transacción, fecha y reembolso;
+  - fechas en hora de RD;
+  - «vigente hasta» = ahora + 7 días, sin pasar del último día;
+  - firma Ed25519 con `PLANS_SIGNING_KEY`;
+  - validación de los eventos.
+- **`src/lib/planStore.ts`:**
+  - una transacción da un servicio, y nunca se pasa a otra cuenta;
+  - la ronda del reto;
+  - el reembolso termina el servicio;
+  - el reto termina solo al pasar su último día, y la pausa al cumplir 14 días;
+  - los eventos se aplican una vez y gana el último;
+  - el borrado sube la época.
+- **`src/routes/plans.ts`:** `/v1/plans/sync`, `activate`, `pause`, `resume`, `events` y `delete`.
+  - Piden sesión y cuenta vinculada (`403 account_required`) y tienen límites por cuenta.
+  - Si RevenueCat falla, `sync` responde con lo que ya hay (`purchasesChecked: false`).
+- **Borrar la cuenta** (`deleteAccount`) borra también el avance de retos y planes y sube la época, en su
+  propio lote.
+- **Página pública `/delete-account`** (español e inglés), que Google Play pide, con enlace desde Soporte:
+  - cómo borrar la cuenta en la app;
+  - cómo pedirlo sin la app: por correo, o por WhatsApp mientras no haya correo;
+  - qué se borra y qué se conserva.
+- **Política de privacidad:** qué guarda el servidor de los retos y planes, para qué y cuándo se borra.
+- **`scripts/plans-signing-key.mjs`:** genera las claves. La privada va como secreto con
+  `wrangler secret put`; la pública, en la app.
+- **`docs/API.md`:** rutas, firma, motivos de rechazo, tablas y variables.
+
+**Comprobado** (`plans.test.ts`, 20 pruebas, y `delete-account-page.test.ts`, 2):
+- apagado y sin cuenta;
+- límite por hora;
+- lectura de compras;
+- sin duplicados al sincronizar dos veces;
+- ronda 2;
+- reembolso;
+- una compra de otra cuenta no se mueve;
+- RevenueCat caído;
+- la firma se verifica y se rompe al cambiar un campo;
+- día 1, el fin y la vigencia;
+- pausa y reanudación, y el fin de la pausa a los 14 días;
+- eventos repetidos, tardíos, ajenos, de época vieja y de día fuera;
+- el tope de 200 eventos;
+- el borrado y que nada vuelve;
+- borrar la cuenta.
+
+Servidor: 36 archivos y 701 pruebas; `tsc` limpio.
+
+**Queda para la fase C:** Marcos mueve el plan («en revisión», «entregado», «no viable»), el formulario y
+las fotos. En las pruebas, «entregado» se pone a mano en la tabla.

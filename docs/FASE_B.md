@@ -1,0 +1,89 @@
+# Fase B de «Retos y planes»: cuenta, compras y sincronización
+
+La fase B conecta los retos y planes de la app con el servidor. Sigue la propuesta «Come Feliz: Retos y
+planes — propuesta de trabajo», secciones 5, 7, 9 y 10, y las decisiones del dueño del 5 de octubre de
+2026. El código está en el repositorio; **no está desplegado ni publicado**. Mientras la variable
+`PLANS_ENABLED` del servidor no valga `"true"`, las rutas responden `503 not_enabled`.
+
+## Qué entra y qué no
+
+| Entra en la fase B | Queda para la fase C |
+|---|---|
+| Cuenta obligatoria para comprar (Apple o Google) | Formulario y fotos cifrados de extremo a extremo |
+| Registro de compras: una transacción, un servicio | Central de Marcos en su laptop |
+| Servicios con «vigente hasta» firmado y 7 días sin conexión | Versiones del plan personalizado y PDF |
+| Activar la guía (día 1), pausar una vez un plan | Marcos mueve el plan («en revisión», «entregado», «no viable») |
+| Sincronizar las marcas con épocas | Borrado de archivos con reintentos |
+| Restaurar en otro teléfono con la cuenta | |
+| Borrar los datos del plan y borrar la cuenta | |
+| Página web para pedir el borrado | |
+
+## Productos en las tiendas
+
+IDs fijados en la fase B. En Apple, «suscripción no renovable»; en Google, «producto de compra única»
+consumible (la propuesta, sección 9). Precios de referencia en `REFERENCE_PRICES_USD`.
+
+| ID en la tienda | ID en la app | Qué es | Duración |
+|---|---|---|---|
+| `comefeliz_reto_secado` | `guide_cut` | Reto de 21 días, secado | 21 días |
+| `comefeliz_reto_aumento` | `guide_bulk` | Reto de 21 días, aumento | 21 días |
+| `comefeliz_plan_4` | `plan_4` | Plan personalizado | 4 semanas |
+| `comefeliz_plan_8` | `plan_8` | Plan personalizado | 8 semanas |
+| `comefeliz_plan_12` | `plan_12` | Plan personalizado | 12 semanas |
+| `comefeliz_plan_16` | `plan_16` | Plan personalizado | 16 semanas |
+
+El plan de glúteos tendrá sus IDs cuando tenga rutina.
+
+## Reglas
+
+- **Nunca se cree al teléfono sobre una compra.** El servidor lee las compras en RevenueCat
+  (`non_subscriptions`), con su número de transacción. Una compra pendiente no aparece ahí hasta
+  confirmarse.
+- **Una transacción, un servicio.** La clave es `<tienda>:<transacción>`; las dos tablas la tienen como
+  única. Un aviso repetido o una sincronización doble no crean otro servicio.
+- **Ronda del reto:** el orden de las compras válidas del mismo reto (1.ª, 2.ª…).
+- **Estados** (`src/lib/planService.ts`, compartidos con la app): al registrar la compra, un reto pasa a
+  «asignado» y un plan a «formulario pendiente». El cliente activa el reto eligiendo el día 1 (hoy o
+  mañana). Fin = inicio + 21 días, o + semanas × 7, + los días de pausa.
+- **Reembolso:** si RevenueCat marca la compra como reembolsada, el servicio pasa a «reembolsado» al
+  sincronizar y el acceso termina. El diario nunca se borra.
+- **Vigencia sin conexión:** cada servicio vigente lleva un «vigente hasta» = ahora + 7 días, sin pasar
+  del fin. Lo firma el servidor (Ed25519, clave `PLANS_SIGNING_KEY`); la app comprueba la firma con la
+  clave pública que lleva dentro. El reloj del teléfono no manda: si va por detrás de la última hora
+  firmada del servidor, se usa esa.
+- **Pausa:** solo un plan activo, una vez, hasta 14 días (`PAUSE_MAX_DAYS`). El reto no se pausa.
+- **Marcas:** cada evento lleva id único, servicio y época. El servidor descarta los repetidos y
+  rechaza los de una época vieja. Vale el último evento en el orden del servidor.
+- **Borrado:**
+  - «Borrar mis datos del plan»: borra las marcas y los eventos, deja el servicio como «borrado» y sube
+    su época, para que un teléfono viejo no los vuelva a subir.
+  - «Borrar mi cuenta»: hace lo mismo con todos los servicios de la cuenta y sube la época de la cuenta.
+  - El registro mínimo de la compra (transacción, producto, fecha) se conserva, para que la misma compra
+    no vuelva a crear un servicio. El plazo legal está **A VERIFICAR** con el abogado.
+- **Devoluciones:** no hay trámite en la app. Se piden por correo y Marcos decide fuera de la app
+  (`docs/DEVOLUCIONES.md`).
+
+## Rutas del servidor
+
+Todas son `POST`, necesitan la sesión del teléfono y una cuenta vinculada (si no, `403 account_required`).
+
+| Ruta | Envía | Responde |
+|---|---|---|
+| `/v1/plans/sync` | `{ refresh? }` | `{ serverTime, accountEpoch, services: [...] }`: cada servicio con sus marcas, firmado |
+| `/v1/plans/activate` | `{ serviceId, startDate }` | El servicio firmado |
+| `/v1/plans/pause` | `{ serviceId }` y `/v1/plans/resume` igual | El servicio firmado |
+| `/v1/plans/events` | `{ events: [{ id, serviceId, target, done, epoch, at }] }` (hasta 200) | `{ accepted: [id], rejected: [{ id, reason }] }` |
+| `/v1/plans/delete` | `{ serviceId }` | `{ ok, epoch }` |
+
+Página pública: `/delete-account`, que explica cómo borrar la cuenta en la app y cómo pedirlo por
+correo sin la app (Google Play pide un enlace web).
+
+## Lo que necesita el dueño antes de encenderla
+
+1. El servidor desplegado, con las migraciones hasta la 0013.
+2. Los 6 productos creados en las dos tiendas y en RevenueCat (sin entitlement).
+3. La clave de firma: `node server/scripts/plans-signing-key.mjs` imprime la privada (va como secreto
+   `PLANS_SIGNING_KEY` con `wrangler secret put`) y la pública (va en `PLANS_PUBLIC_KEY` de
+   `src/config.ts`).
+4. `PLANS_ENABLED = "true"` en `server/wrangler.jsonc` y una versión nueva de la app.
+5. El correo para las devoluciones y para pedir el borrado sin la app (`CONTACT_EMAIL`).

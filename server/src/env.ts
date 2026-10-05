@@ -44,6 +44,13 @@ export interface Env {
    * Default "false" (/panel answers 404, the app gets `{ enabled: false }`).
    */
   COACH_MESSAGES_ENABLED?: string;
+  /**
+   * "true" turns on «Retos y planes» phase B (docs/FASE_B.md): /v1/plans/*. Default "false": those routes
+   * answer 503 not_enabled before touching anything.
+   */
+  PLANS_ENABLED?: string;
+  /** Ed25519 private key (PKCS#8, base64url) that signs each service's validity for the app. Secret. */
+  PLANS_SIGNING_KEY?: string;
   WHATSAPP_NUMBER?: string;
   /** Email for refunds of challenges and plans, shown in the terms (owner, 5 October 2026). Empty: not shown yet. */
   CONTACT_EMAIL?: string;
@@ -180,6 +187,11 @@ export function coachCodesEnabled(env: Env): boolean {
 }
 
 /** Coach messages: /panel, POST /v1/coach/messages and POST /v1/push/register. Off unless "true". */
+/** «Retos y planes» phase B routes (/v1/plans/*). */
+export function plansEnabled(env: Env): boolean {
+  return ["true", "1", "yes"].includes((env.PLANS_ENABLED ?? "").trim().toLowerCase());
+}
+
 export function coachMessagesEnabled(env: Env): boolean {
   return ["true", "1", "yes"].includes((env.COACH_MESSAGES_ENABLED ?? "").trim().toLowerCase());
 }

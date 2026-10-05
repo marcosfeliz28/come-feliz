@@ -866,6 +866,42 @@ intercambiable con el token de sesión (ver «Token de sesión»).
 - `ADMIN_PASSWORD` debe tener **al menos 16 caracteres**; si es más corta, el panel no abre
   (`503 weak_password`).
 
+## Retos y planes, fase B (`PLANS_ENABLED`)
+
+Diseño y reglas en [FASE_B.md](FASE_B.md). Todas las rutas son `POST` con
+`Authorization: Bearer <sesión>`, y la sesión debe ser de una **cuenta vinculada** (si no, `403
+account_required`). Con `PLANS_ENABLED` apagado responden `503 not_enabled` antes de nada. Sin
+`PLANS_SIGNING_KEY`, `503 not_configured`. Límites por cuenta y hora: `sync` 60, `events` 240 y el resto 30
+en total (`429 too_many_requests`).
+
+| Ruta | Cuerpo | Respuesta | Errores propios |
+|---|---|---|---|
+| `/v1/plans/sync` | `{ refresh? }` | `{ serverTime, accountEpoch, purchasesChecked, services: [Servicio] }` | — (si RevenueCat falla: `purchasesChecked: false`) |
+| `/v1/plans/activate` | `{ serviceId, startDate }` (`YYYY-MM-DD`, hoy o mañana en RD) | `{ serverTime, service }` | `400 bad_start_date`, `404 not_found`, `409 wrong_state` |
+| `/v1/plans/pause` | `{ serviceId }` | `{ serverTime, service }` | `404`, `409 cannot_pause` |
+| `/v1/plans/resume` | `{ serviceId }` | `{ serverTime, service }` | `404`, `409 wrong_state` |
+| `/v1/plans/events` | `{ events: [{ id, serviceId, target, done, epoch, at }] }`, hasta 200 | `{ serverTime, accepted: [id], rejected: [{ id, reason }] }` | `413 too_many_events` |
+| `/v1/plans/delete` | `{ serviceId }` | `{ ok: true, epoch }` | `404` |
+
+**Servicio:** `{ id, product, kind, state, round, template, startDate, endDate, pausesUsed, pausedAt, epoch,
+validUntil, serverTime, signature, marks: [{ target, done }] }`. `product`: `guide_cut`, `guide_bulk`,
+`plan_4`… `plan_16`. `state`: los de `src/lib/planService.ts`.
+
+**Firma:** Ed25519 sobre este texto, con `\n` entre campos y los vacíos como cadena vacía:
+`come-feliz/plan-service/v1`, appUserId, id, product, state, startDate, endDate, validUntil, epoch,
+serverTime. La app la comprueba con `PLANS_PUBLIC_KEY`. `validUntil` = ahora + 7 días sin pasar del fin del
+último día (hora de RD); en los estados sin acceso, `serverTime`.
+
+**`target`:** `meal:<día>:<breakfast|lunch|snack|dinner>`, `set:<día>:<ejercicio>:<serie>` o `day:<día>`.
+**Motivos de rechazo:** `bad_event` (mal formado), `not_found` (no es de esta cuenta), `stale_epoch` (el
+teléfono tiene datos de antes de un borrado: debe borrar su copia), `not_markable` (el servicio no está en
+curso, pausado ni terminado) y `bad_day` (día fuera del servicio).
+
+Tablas (migración `0013_plans.sql`): `plan_purchases` (una por transacción, se conserva al borrar),
+`plan_services` (una por compra; al borrar queda como «borrado» con la época subida), `plan_events` (cada
+evento una vez, con el orden del servidor), `plan_marks` (estado actual de cada marca) y `plan_accounts`
+(época de la cuenta). Al eliminar la cuenta vinculada se borran sus marcas y eventos y sube su época.
+
 ## Variables de configuración (`server/wrangler.jsonc` → `vars`)
 
 | Variable | Por defecto | Uso |
@@ -883,13 +919,16 @@ intercambiable con el token de sesión (ver «Token de sesión»).
 | `COACH_MONTH_DAYS` | `30` | Días de `coach` por compra de `comefeliz_coach_1m` |
 | `COACH_CODES_ENABLED` | `false` | Reactiva los códigos antiguos y `/admin` |
 | `COACH_MESSAGES_ENABLED` | `false` | Activa los mensajes del coach: `/panel`, `/v1/coach/messages` y `/v1/push/register` (ver «Mensajes del coach») |
+| `PLANS_ENABLED` | `false` | Activa las rutas de retos y planes (`/v1/plans/*`, fase B) |
+| `CONTACT_EMAIL` | vacío | Correo para devoluciones y para pedir el borrado sin la app (términos y `/delete-account`) |
 | `WHATSAPP_NUMBER`, `APP_NAME`, `COACH_NAME` | — | Textos de las páginas públicas; `COACH_NAME` es también el título de las notificaciones del coach |
 | `APPLE_BUNDLE_ID` | `com.marcosfeliz.comefeliz` | `aud` aceptado para «Iniciar sesión con Apple» (varios separados por comas). Vacío → `503` |
 | `GOOGLE_CLIENT_IDS` | vacío | `aud` aceptados para Google (IDs de cliente OAuth «Web» e «iOS», separados por comas). Vacío → `503` |
 
 Secretos: `ANTHROPIC_API_KEY`, `REVENUECAT_SECRET_KEY`, `TOKEN_SECRET` (firma las sesiones; obligatorio),
 `REVENUECAT_WEBHOOK_SECRET` (webhook de RevenueCat; sin él la ruta responde `503`) y `ADMIN_PASSWORD`
-(contraseña de `/panel` y de los códigos antiguos). Opcional: `EXPO_ACCESS_TOKEN` (se envía a Expo como
+(contraseña de `/panel` y de los códigos antiguos). Para la fase B de retos y planes: `PLANS_SIGNING_KEY` (clave privada Ed25519, PKCS#8 en base64url; la
+genera `node server/scripts/plans-signing-key.mjs`). Opcional: `EXPO_ACCESS_TOKEN` (se envía a Expo como
 `Authorization: Bearer`; solo hace falta si el proyecto de Expo tiene activada «Enhanced push
 security»). Opcionales, para revocar el token de Apple al
 eliminar una cuenta vinculada: `APPLE_TEAM_ID`, `APPLE_SIGNIN_KEY_ID` y `APPLE_SIGNIN_PRIVATE_KEY`
@@ -911,5 +950,7 @@ cliente Coach; 60 días sin abrir la app) (migración `0010_coach_messages.sql`,
 - `GET /privacy` (español) y `GET /privacy?lang=en`: política de privacidad.
 - `GET /terms` y `GET /terms?lang=en`: términos de uso.
 - `GET /support` y `GET /support?lang=en`: soporte, con enlace a WhatsApp.
+- `GET /delete-account` y `GET /delete-account?lang=en`: cómo borrar la cuenta en la app y cómo pedirlo sin
+  la app (Google Play pide este enlace).
 - `GET /data` y `GET /data?lang=en`: fuentes y licencias de los datos de alimentos, y cómo se hizo la
   copia de Open Food Facts (la licencia ODbL lo pide). La app la enlaza desde Ajustes.

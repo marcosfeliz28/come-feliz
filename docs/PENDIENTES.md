@@ -19,7 +19,7 @@ archivo y la línea que se citan.
 | C4 | ~~`PUBLICAR.md`: productos de retos y planes~~ | Retos | **Hecho**: lista con precios y «todavía no» hasta la fase B |
 | C5 | ~~Reto: cronómetro de descanso y resumen al terminar los 21 días~~ | Retos | **Hecho** (vista previa). Falta la vibración en un teléfono real (T2) |
 | C6 | ~~A6: los favoritos de productos descargados o de IA se pierden al restaurar un respaldo~~ | No | **Hecho**: el respaldo lleva los datos de esos favoritos |
-| C7 | Fase B en el servidor (sin desplegar): compras de retos y planes, cola de eventos, reglas de devolución y respuesta a Apple | Retos | Pendiente: necesita las decisiones abiertas de la propuesta |
+| C7 | Fase B (sin desplegar): compras de retos y planes, servicios firmados, sincronización y borrado (`docs/FASE_B.md`) | Retos | **Servidor hecho** (701 pruebas). En curso: la app |
 
 ## 2. Lo que necesito que decidas
 

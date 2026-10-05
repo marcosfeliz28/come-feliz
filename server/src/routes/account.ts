@@ -224,7 +224,7 @@ export async function handleAccountDelete(request: Request, env: Env, deps: Acco
   if (account.app_user_id !== session.appUserId) {
     throw new HttpError(403, "account_mismatch", "Esa cuenta no es la que está vinculada con este teléfono.");
   }
-  await deleteAccount(env.DB, account.id);
+  await deleteAccount(env.DB, account.id, { appUserId: account.app_user_id, now });
   // A coach-notifications token registered by a phone that now goes back to its own id stops getting them.
   await dropOrphanPushToken(env.DB, account.app_user_id);
 

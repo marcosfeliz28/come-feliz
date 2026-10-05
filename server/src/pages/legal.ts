@@ -7,7 +7,7 @@ import { appName, coachName, contactEmail, creditConfig, whatsappNumber } from "
 import { escapeHtml } from "../lib/http";
 import { renderPage } from "./layout";
 
-export type PageKind = "privacy" | "terms" | "support" | "data";
+export type PageKind = "privacy" | "terms" | "support" | "data" | "delete-account";
 type Lang = "es" | "en";
 
 interface Ctx {
@@ -36,6 +36,7 @@ const TITLES: Record<PageKind, Record<Lang, string>> = {
   terms: { es: "Términos de uso", en: "Terms of Use" },
   support: { es: "Soporte", en: "Support" },
   data: { es: "Datos de alimentos", en: "Food data" },
+  "delete-account": { es: "Borrar tu cuenta", en: "Delete your account" },
 };
 
 const EFFECTIVE: Record<Lang, string> = {
@@ -72,6 +73,8 @@ function privacyEs(c: Ctx): string {
 
 <h3>Vincular tus compras con Apple o Google (opcional)</h3>
 <p>En Ajustes puedes vincular tus compras con «Iniciar sesión con Apple» o con Google, para usar tus compras, tus créditos de fotos con IA y tus meses de Coach en otro teléfono. Es opcional: sin vincular, la app funciona igual, y tu diario nunca sale de tu teléfono. Al vincular, Apple o Google envían a la app un comprobante firmado de tu inicio de sesión, que nuestro servidor verifica. Guardamos solo el identificador opaco que Apple o Google asignan a tu cuenta para esta app (no tu correo, tu nombre ni tu foto, aunque Google los incluya en el comprobante), el identificador anónimo de compras de la cuenta vinculada y, por cada teléfono vinculado, un resumen (hash) de su clave pública con la fecha en que se vinculó y la de su último uso. No guardamos el comprobante: solo un hash suyo hasta que caduca, para que no se pueda usar dos veces. Usamos estos datos únicamente para comprobar que un teléfono pertenece a la misma persona antes de darle acceso a esas compras. En Ajustes puedes desvincular un teléfono o eliminar la cuenta vinculada (te pediremos iniciar sesión otra vez). Al eliminarla borramos el identificador de Apple o Google, los teléfonos vinculados y su relación con el identificador de compras; tus compras siguen en Apple, Google y RevenueCat. Cuando quitas un teléfono de la cuenta, o sales de ella desde ese teléfono, guardamos que ese teléfono fue quitado (el resumen de su clave, el identificador de compras de la cuenta y la fecha), para que no pueda volver a usar esas compras sin iniciar sesión otra vez; ese registro se conserva aunque elimines la cuenta. Con Apple también puedes retirar el acceso en los ajustes del iPhone (tu nombre → «Iniciar sesión con Apple»).</p>
+
+<p>Retos y planes con ${c.owner}, cuando estén disponibles: para comprarlos hace falta una cuenta vinculada con Apple o Google. Nuestro servidor guarda el registro de cada compra (número de transacción, producto, fecha y, si la hubo, la devolución), el estado de cada reto o plan (en qué día empezó, cuándo termina y si lo pausaste) y las marcas de avance que hagas en la app (qué comidas, series y días marcaste). Las usamos solo para darte acceso a tu reto o plan en tus teléfonos. Se borran con «Borrar mis datos del plan» o al eliminar la cuenta; el registro mínimo de la compra se conserva para que la misma compra no cuente dos veces.</p>
 
 <h2>5. Anuncios</h2>
 <p>La versión gratuita muestra anuncios de Google AdMob. Al abrir la app, el SDK de Google consulta primero si en tu país hace falta un formulario de consentimiento y, donde la ley lo exige, te lo muestra; solo después se inicia la publicidad. AdMob puede usar el identificador de publicidad de tu dispositivo y datos técnicos similares para mostrar y medir anuncios. En iPhone se te pide permiso mediante App Tracking Transparency (ATT): si no lo das, la app pide a AdMob solo anuncios no personalizados. En Android no existe ese permiso: donde no se exige el formulario (por ejemplo, en República Dominicana), AdMob puede usar el ID de publicidad salvo que lo borres o desactives en los ajustes del teléfono (Ajustes → Google → Anuncios, o Privacidad → Anuncios). Si retiras tu consentimiento en Ajustes → «Privacidad de anuncios» dentro de la app (cuando aplica), la app deja de pedir anuncios. Los planes de pago no muestran anuncios ni inician AdMob. Más información: <a href="https://policies.google.com/technologies/partner-sites">cómo usa Google los datos</a>.</p>
@@ -148,6 +151,8 @@ function privacyEn(c: Ctx): string {
 
 <h3>Linking your purchases with Apple or Google (optional)</h3>
 <p>In Settings you can link your purchases with Sign in with Apple or with Google, so you can use your purchases, your AI photo credits and your Coach months on another phone. It is optional: without linking, the app works the same, and your diary never leaves your phone. When you link, Apple or Google give the app a signed proof of your sign-in, which our server verifies. We keep only the opaque identifier Apple or Google assign to your account for this app (not your email, name or photo, even if Google includes them in the proof), the anonymous purchase ID of the linked account and, for each linked phone, a hash of its public key with the date it was linked and when it was last used. We do not keep the proof itself: only a hash of it until it expires, so it cannot be used twice. We use this data only to check that a phone belongs to the same person before giving it access to those purchases. In Settings you can unlink a phone or delete the linked account (we will ask you to sign in again). When you delete it, we erase the Apple or Google identifier, the linked phones and their link to the purchase ID; your purchases stay with Apple, Google and RevenueCat. When you remove a phone from the account, or leave it from that phone, we record that the phone was removed (the hash of its key, the account's purchase ID and the date), so it cannot use those purchases again without signing in again; this record is kept even if you delete the account. With Apple you can also remove access in your iPhone settings (your name → Sign in with Apple).</p>
+
+<p>Challenges and plans with ${c.owner}, when available: buying them needs an account linked with Apple or Google. Our server keeps the record of each purchase (transaction number, product, date and, if there was one, the refund), the state of each challenge or plan (the day it started, when it ends and whether you paused it) and the progress marks you make in the app (which meals, sets and days you marked). We use them only to give you access to your challenge or plan on your phones. They are deleted with "Delete my plan data" or when you delete the account; the minimal purchase record is kept so the same purchase never counts twice.</p>
 
 <h2>5. Ads</h2>
 <p>The free version shows ads from Google AdMob. When the app opens, Google's SDK first checks whether a consent form is needed in your country and, where the law requires it, shows it to you; only then do ads start. AdMob may use your device's advertising identifier and similar technical data to show and measure ads. On iPhone you are asked for permission through App Tracking Transparency (ATT): if you don't allow it, the app asks AdMob for non-personalized ads only. Android has no such permission: where the form isn't required (for example, in the Dominican Republic), AdMob may use the Advertising ID unless you delete or turn it off in the phone's settings (Settings → Google → Ads, or Privacy → Ads). If you withdraw your consent in Settings → "Ad privacy" inside the app (where it applies), the app stops requesting ads. Paid plans show no ads and don't start AdMob. Learn more about <a href="https://policies.google.com/technologies/partner-sites">how Google uses data</a>.</p>
@@ -291,6 +296,9 @@ function supportEs(c: Ctx): string {
 
 <h2>Preguntas frecuentes</h2>
 
+<h3>¿Cómo borro mi cuenta?</h3>
+<p>En la app: Ajustes → «Eliminar cuenta vinculada». Sin la app: mira <a href="/delete-account">Borrar tu cuenta</a>.</p>
+
 <h3>¿Cómo restauro mis compras?</h3>
 <p>Abre la app → Ajustes → «Ver planes» → «Restaurar compras». Usa la misma cuenta de Apple o Google con la que compraste.</p>
 
@@ -324,6 +332,9 @@ function supportEn(c: Ctx): string {
 </div>
 
 <h2>Frequently asked questions</h2>
+
+<h3>How do I delete my account?</h3>
+<p>In the app: Settings → "Delete linked account". Without the app: see <a href="/delete-account?lang=en">Delete your account</a>.</p>
 
 <h3>How do I restore my purchases?</h3>
 <p>Open the app → Settings → "See plans" → "Restore purchases". Use the same Apple or Google account you bought with.</p>
@@ -416,11 +427,62 @@ function dataEn(c: Ctx): string {
 <p>Values are a guide and may not match the product in your hand: check the label. They are not a substitute for advice from a health professional.</p>`;
 }
 
+/**
+ * /delete-account: how to delete the account in the app, and how to ask for it without the app (Google Play
+ * asks for a web page; docs/FASE_B.md). By email when CONTACT_EMAIL is set, else by WhatsApp.
+ */
+function deleteEs(c: Ctx): string {
+  const ask = c.email
+    ? `escríbenos un correo a <a href="mailto:${c.email}">${c.email}</a>`
+    : `escríbenos por <a href="${c.wa}">WhatsApp al ${c.phone}</a>`;
+  return `
+<p>Puedes borrar tu cuenta de <strong>${c.app}</strong> y sus datos de dos maneras.</p>
+<h2>En la app</h2>
+<p>Ajustes → «Eliminar cuenta vinculada». Te pedimos iniciar sesión otra vez con Apple o Google para confirmar que eres tú. Se borra al momento.</p>
+<h2>Sin la app</h2>
+<p>Si ya no tienes la app, ${ask} con el asunto «Borrar mi cuenta» y el número de pedido de una compra (está en el recibo de Apple o de Google), para comprobar que la cuenta es tuya. Te confirmamos cuando esté hecho.</p>
+<h2>Qué se borra</h2>
+<ul>
+  <li>El identificador de Apple o Google de tu cuenta y los teléfonos vinculados.</li>
+  <li>Si tenías retos o planes, su avance (las comidas, series y días que marcaste).</li>
+</ul>
+<h2>Qué se conserva</h2>
+<ul>
+  <li>Un registro mínimo de cada compra (número de transacción, producto y fecha), para que restaurar no duplique créditos ni retos. No contiene tu nombre ni tu correo.</li>
+  <li>Lo que Apple, Google y RevenueCat guardan de tus compras, según sus políticas.</li>
+</ul>
+<p>Tu diario de comidas, tu peso y tus fotos están solo en tu teléfono: se borran al desinstalar la app. Más detalles en la <a href="/privacy${c.q}">política de privacidad</a>.</p>`;
+}
+
+function deleteEn(c: Ctx): string {
+  const ask = c.email
+    ? `email us at <a href="mailto:${c.email}">${c.email}</a>`
+    : `message us on <a href="${c.wa}">WhatsApp at ${c.phone}</a>`;
+  return `
+<p>You can delete your <strong>${c.app}</strong> account and its data in two ways.</p>
+<h2>In the app</h2>
+<p>Settings → "Delete linked account". We ask you to sign in again with Apple or Google to confirm it is you. It is deleted at once.</p>
+<h2>Without the app</h2>
+<p>If you no longer have the app, ${ask} with the subject "Delete my account" and the order number of a purchase (it is on the Apple or Google receipt), so we can check the account is yours. We confirm when it is done.</p>
+<h2>What is deleted</h2>
+<ul>
+  <li>Your account's Apple or Google identifier and the linked phones.</li>
+  <li>If you had challenges or plans, their progress (the meals, sets and days you marked).</li>
+</ul>
+<h2>What is kept</h2>
+<ul>
+  <li>A minimal record of each purchase (transaction number, product and date), so that restoring does not duplicate credits or challenges. It does not contain your name or email.</li>
+  <li>What Apple, Google and RevenueCat keep about your purchases, under their own policies.</li>
+</ul>
+<p>Your food diary, weight and photos are only on your phone: they are deleted when you uninstall the app. More details in the <a href="/privacy${c.q}">privacy policy</a>.</p>`;
+}
+
 const CONTENT: Record<PageKind, Record<Lang, (c: Ctx) => string>> = {
   privacy: { es: privacyEs, en: privacyEn },
   terms: { es: termsEs, en: termsEn },
   support: { es: supportEs, en: supportEn },
   data: { es: dataEs, en: dataEn },
+  "delete-account": { es: deleteEs, en: deleteEn },
 };
 
 export function renderLegalPage(kind: PageKind, lang: Lang, env: Env): string {

@@ -9,6 +9,7 @@
 import { bytesToBase64Url } from "./base64url";
 import { randomBytes } from "./crypto";
 import { HttpError } from "./http";
+import { deleteAccountPlanStatements } from "./planStore";
 import type { Provider } from "./oidc";
 
 /** Lifetime of a nonce from POST /v1/account/nonce. */
@@ -277,12 +278,22 @@ export async function unlinkDevice(db: D1Database, keyHash: string, now: number)
 }
 
 /** Deletes an account with its identities and devices (one transaction). */
-export async function deleteAccount(db: D1Database, accountId: string): Promise<void> {
+export async function deleteAccount(db: D1Database, accountId: string, plans?: { appUserId: string; now: number }): Promise<void> {
   await db.batch([
     db.prepare("DELETE FROM account_identities WHERE account_id = ?").bind(accountId),
     db.prepare("DELETE FROM account_devices WHERE account_id = ?").bind(accountId),
     db.prepare("DELETE FROM accounts WHERE id = ?").bind(accountId),
   ]);
+  // «Retos y planes» (phase B): the account's progress goes too, and its epoch goes up (planStore.ts). In its
+  // own batch, like every statement that needs a newer migration (0013): if it fails, the account is still gone
+  // and the failure is logged, without ids.
+  if (plans) {
+    try {
+      await db.batch(deleteAccountPlanStatements(db, plans.appUserId, plans.now));
+    } catch {
+      console.error({ event: "plans_delete_failed" });
+    }
+  }
 }
 
 /**

@@ -27,6 +27,7 @@
  */
 import type { CreditConfig } from "../env";
 import { DEFAULT_RC_TIMEOUT_MS } from "../env";
+import { type PlanPurchase, parsePlanPurchases } from "./plans";
 import {
   type CreditPurchases,
   computeAccess,
@@ -90,6 +91,8 @@ export interface SubscriberInfo {
   photoAccessUntil: number | null;
   /** Photo packs and Coach months (non_subscriptions). */
   purchases: CreditPurchases;
+  /** Challenges and plans (non_subscriptions), refunded ones included: phase B, lib/plans.ts. */
+  planPurchases: PlanPurchase[];
 }
 
 /** Result of a lookup (cached or fresh). */
@@ -167,6 +170,7 @@ export function parseSubscriber(body: unknown, now: number = Date.now()): Subscr
     canonicalId: typeof original === "string" && original.trim() !== "" ? original.trim() : null,
     photoAccessUntil: until === null || until === Number.POSITIVE_INFINITY ? null : until,
     purchases: parseCreditPurchases(subscriber),
+    planPurchases: parsePlanPurchases(subscriber),
   };
 }
 
@@ -254,7 +258,7 @@ export async function fetchSubscriber(
     }
     if (res.status === 404) {
       discard(res);
-      return { tier: "free", canonicalId: null, photoAccessUntil: null, purchases: NO_PURCHASES };
+      return { tier: "free", canonicalId: null, photoAccessUntil: null, purchases: NO_PURCHASES, planPurchases: [] };
     }
     if (!res.ok) {
       discard(res);
