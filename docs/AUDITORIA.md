@@ -3546,3 +3546,9 @@ El dueño escribió «despliega».
 El dueño abrió las páginas en `https://come-feliz-server.marcosfeliz.workers.dev`: privacidad, términos, soporte y borrar la cuenta. Dice que **todas abrieron correctamente**.
 
 Claude no las vio publicadas, porque la red de su entorno bloquea `workers.dev`. Solo las vio en local, con la misma configuración.
+
+## 6 de octubre de 2026: el servidor publicado, sin errores
+
+Comprobado con la API de análisis de Cloudflare (GraphQL, `workersInvocationsAdaptive`), sin crear ni cambiar nada:
+- `come-feliz-server` tiene **106 ejecuciones desde el 5 de octubre a las 12:00 UTC**, todas con estado `success` y 0 errores;
+- esas ejecuciones incluyen las tareas automáticas (cada 10 minutos y una diaria) y las visitas del dueño a las páginas.
