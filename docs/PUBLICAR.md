@@ -269,11 +269,11 @@ publicada no muestra anuncios.
 
 ## 6. Variables de entorno en EAS
 
-Crea estas variables para los entornos `development`, `preview` y `production` (el comando te
-pregunta los entornos y la visibilidad; elige *Plain text* o *Sensitive*):
+La dirección del servidor (`EXPO_PUBLIC_API_URL = https://come-feliz-server.marcosfeliz.workers.dev`) ya va en `eas.json` para todas las
+versiones: no hace falta crearla. Crea estas otras variables para los entornos `development`, `preview` y
+`production` (el comando te pregunta los entornos y la visibilidad; elige *Plain text* o *Sensitive*):
 
 ```bash
-npx eas-cli@latest env:create --name EXPO_PUBLIC_API_URL --value https://come-feliz-server.marcosfeliz.workers.dev
 npx eas-cli@latest env:create --name EXPO_PUBLIC_REVENUECAT_IOS_KEY --value appl_...
 npx eas-cli@latest env:create --name EXPO_PUBLIC_REVENUECAT_ANDROID_KEY --value goog_...
 npx eas-cli@latest env:create --name EXPO_PUBLIC_ADMOB_BANNER_IOS --value ca-app-pub-.../...

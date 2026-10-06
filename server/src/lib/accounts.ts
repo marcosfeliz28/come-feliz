@@ -293,6 +293,12 @@ export async function deleteAccount(db: D1Database, accountId: string, plans?: {
     } catch {
       console.error({ event: "plans_delete_failed" });
     }
+    // The account's reports of AI photo results (migration 0014), in their own batch for the same reason.
+    try {
+      await db.batch([db.prepare("DELETE FROM ai_reports WHERE app_user_id = ?").bind(plans.appUserId)]);
+    } catch {
+      console.error({ event: "ai_reports_delete_failed" });
+    }
   }
 }
 

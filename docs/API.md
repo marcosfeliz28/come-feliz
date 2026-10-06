@@ -902,6 +902,29 @@ Tablas (migración `0013_plans.sql`): `plan_purchases` (una por transacción, se
 evento una vez, con el orden del servidor), `plan_marks` (estado actual de cada marca) y `plan_accounts`
 (época de la cuenta). Al eliminar la cuenta vinculada se borran sus marcas y eventos y sube su época.
 
+## Reportes de la foto con IA: `POST /v1/ai/report`
+
+«Reportar un problema con este resultado», debajo de cada resultado de la foto con IA (`src/app/photo.tsx`). Google
+Play pide que las apps con contenido generado por IA dejen reportarlo sin salir de la app, y Apple lo revisa igual.
+Necesita la sesión (`Authorization: Bearer`). **Nunca recibe la foto.**
+
+```json
+{ "reason": "wrong_food", "note": "Era moro, no arroz", "requestKey": "<Idempotency-Key del análisis>",
+  "items": [{ "name": "Arroz blanco", "grams": 180, "kcal": 234 }] }
+```
+
+| Campo | Regla |
+|---|---|
+| `reason` | `wrong_food`, `wrong_amount`, `offensive` u `other` (obligatorio) |
+| `note` | Opcional, hasta 500 caracteres; se quitan los caracteres de control |
+| `requestKey` | Opcional, la clave del análisis reportado |
+| `items` | Opcional, hasta 20: lo que respondió la IA (nombre ≤ 120 caracteres, gramos 0–5000, kcal 0–20 000) |
+
+Responde `{ "ok": true }`. Errores: `400 bad_request`, `401` sin sesión, `413 payload_too_large` (más de 8 KB),
+`429 too_many_requests` (más de 10 por hora y ID). Se guarda en `ai_reports` (migración 0014) 180 días y se borra al
+eliminar la cuenta vinculada. Para leerlos: panel de Cloudflare → D1 → `come-feliz` → *Console*:
+`SELECT created_at, reason, note, result FROM ai_reports ORDER BY created_at DESC;` (o pídeselo a Claude).
+
 ## Variables de configuración (`server/wrangler.jsonc` → `vars`)
 
 | Variable | Por defecto | Uso |

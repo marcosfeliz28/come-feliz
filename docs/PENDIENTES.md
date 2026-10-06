@@ -20,6 +20,7 @@ archivo y la línea que se citan.
 | C5 | ~~Reto: cronómetro de descanso y resumen al terminar los 21 días~~ | Retos | **Hecho** (vista previa). Falta la vibración en un teléfono real (T2) |
 | C6 | ~~A6: los favoritos de productos descargados o de IA se pierden al restaurar un respaldo~~ | No | **Hecho**: el respaldo lleva los datos de esos favoritos |
 | C7 | Fase B (sin desplegar): compras de retos, servicios firmados, sincronización y borrado (`docs/FASE_B.md`) | Retos | **Hecha** en servidor y app, apagada. Falta probarla con el servidor en línea y compras de prueba (O2, O3, T3) |
+| C8 | Los 12 motivos de rechazo de Apple (`TIENDAS.md`): dirección del servidor fija en `eas.json` y «Reportar un problema con este resultado» en la foto con IA | Publicar | **Hecho** en el código. Falta desplegar el servidor (migración 0014) antes de la versión de la app que lo trae, y verlo en un teléfono |
 
 ## 2. Lo que necesito que decidas
 
@@ -56,7 +57,7 @@ archivo y la línea que se citan.
 | # | Qué | Frena |
 |---|---|---|
 | T1 | Nueva versión de prueba de Android con EAS: `expo-video` es nativo y entró después de la del 3 de octubre. La de iPhone necesita la cuenta de Apple | Publicar |
-| T2 | Pruebas en teléfonos con el protocolo de `RESOLUCION_AUDITORIA.md` y `PUBLICAR.md`. Incluyen: TalkBack y VoiceOver; respaldos y restaurar desde iCloud, Google y cable; cuenta vinculada en dos teléfonos; recordatorios; «Guardar imagen» en iPhone; videos | Publicar |
+| T2 | Pruebas en teléfonos con el protocolo de `RESOLUCION_AUDITORIA.md` y `PUBLICAR.md`. Incluyen: la app en un iPad (modo iPhone); el botón de reportar de la foto con IA; TalkBack y VoiceOver; respaldos y restaurar desde iCloud, Google y cable; cuenta vinculada en dos teléfonos; recordatorios; «Guardar imagen» en iPhone; videos | Publicar |
 | T3 | Sandbox de compras: comprar, devolver, restaurar, códigos de oferta, webhook | Publicar |
 | T4 | Captura de red de los anuncios (consentimiento y ATT) comparada con la política de privacidad | Publicar |
 | T5 | La IA con el modelo real: medir unas 50 fotos para el costo, las 7 fotos trampa y la comparación de modelos | Publicar |

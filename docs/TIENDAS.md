@@ -1,7 +1,7 @@
 # Textos para las tiendas
 
 Copia y pega en App Store Connect y Google Play Console. Los límites de caracteres ya están
-respetados. `TU-SERVIDOR` es la dirección de tu Cloudflare Worker (ver server/README.md).
+respetados. El servidor está en `https://come-feliz-server.marcosfeliz.workers.dev` (publicado el 5 de octubre de 2026).
 
 ## Datos básicos
 
@@ -11,10 +11,11 @@ respetados. `TU-SERVIDOR` es la dirección de tu Cloudflare Worker (ver server/R
 | Nombre en el teléfono | Come Feliz |
 | Categoría | Salud y forma física (Apple) · Salud y bienestar (Google) |
 | Precio | Gratis, con compras dentro de la app |
-| Política de privacidad | `https://TU-SERVIDOR/privacy` (inglés: `?lang=en`) |
-| Términos de uso | `https://TU-SERVIDOR/terms` |
-| Soporte | `https://TU-SERVIDOR/support` |
-| Contacto | WhatsApp +1 (829) 610-1655 (las tiendas también piden un correo electrónico) |
+| Política de privacidad | `https://come-feliz-server.marcosfeliz.workers.dev/privacy` (inglés: `?lang=en`) |
+| Términos de uso | `https://come-feliz-server.marcosfeliz.workers.dev/terms` |
+| Soporte | `https://come-feliz-server.marcosfeliz.workers.dev/support` |
+| Borrar la cuenta (Google Play) | `https://come-feliz-server.marcosfeliz.workers.dev/delete-account` |
+| Contacto | marcos.feliz@gmail.com · WhatsApp +1 (829) 610-1655 |
 
 ## Español
 
@@ -192,7 +193,9 @@ In-app purchases:
 
 Offer code for review (optional): CODE-HERE
 
-The AI photo feature asks for explicit permission before the first photo is sent (it names the AI provider). It then sends the chosen photo to our server, with the anonymous purchase ID, and from there only the photo to Anthropic's Claude API, only to estimate nutrition. Photos are not stored by us.
+The AI photo feature asks for explicit permission before the first photo is sent (it names the AI provider). It then sends the chosen photo to our server, with the anonymous purchase ID, and from there only the photo to Anthropic's Claude API, only to estimate nutrition. Photos are not stored by us. Every AI result has "Report a problem with this result" (wrong food, wrong amounts, offensive or inappropriate content, other), sent from inside the app without the photo.
+
+The app is designed for iPhone only (it runs on iPad in iPhone compatibility mode). Privacy policy, terms and support: https://come-feliz-server.marcosfeliz.workers.dev/privacy, /terms and /support.
 
 "Log by voice" uses the dictation of the system keyboard: the app never accesses the microphone and requests no microphone permission. The resulting text is interpreted on the device (no AI, no network) and nothing is saved until the user confirms. The "Share your day" card is created only when the user taps Share and leaves the app only through the system share sheet; figures are off by default and it never includes name, weight or profile.
 
@@ -238,6 +241,7 @@ permite relacionarlo con una persona, un dispositivo o una compra: el ID anónim
 | Identificadores → ID de usuario | Nuestro servidor, **solo si el usuario vincula sus compras** con Apple o Google (identificador opaco del proveedor; sin correo ni nombre) | Funcionalidad de la app | **Sí** | No |
 | Identificadores → ID del dispositivo | Nuestro servidor y Expo, **solo si el usuario activa los mensajes del coach como notificación** (identificador de notificaciones del teléfono; **A VERIFICAR** al activar `FEATURES.coachMessages`) | Funcionalidad de la app | **Sí** | No |
 | Salud y forma física → Salud | El usuario lo envía por WhatsApp al coach, solo si lo decide | Funcionalidad de la app | Sí | No |
+| Contenido del usuario → Otro contenido del usuario (reporte de un resultado de la IA: motivo, comentario y lo que mostró la app; **solo si lo envía**) | Nuestro servidor, 180 días | Funcionalidad de la app | **Sí** | No |
 
 **Rastreo.** En App Store Connect la pregunta es sí o no por cada tipo de dato. Como la app pide permiso
 con ATT y, si se da, AdMob usa esos datos para anuncios personalizados, contesta **Sí** en el ID del
@@ -255,15 +259,15 @@ vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la a
 - **¿Recoge o comparte datos?** Sí.
 - **¿Cifrado en tránsito?** Sí (todo va por HTTPS).
 - **¿Se pueden eliminar los datos?** Sí: los datos locales se borran al desinstalar. Los registros del
-  servidor asociados al ID anónimo de compras (análisis, contadores y caché) se borran pidiéndolo por
-  WhatsApp. El registro de créditos por compra no contiene ese ID y se conserva para que restaurar
+  servidor asociados al ID anónimo de compras (análisis, contadores, caché y reportes de la IA) se borran
+  pidiéndolo por correo a marcos.feliz@gmail.com. El registro de créditos por compra no contiene ese ID y se conserva para que restaurar
   las compras no duplique los créditos (lo explica la política de privacidad). La cuenta vinculada
   (opcional) se elimina desde la app: Ajustes → «Eliminar cuenta vinculada».
 - **Eliminación de cuenta** (Google la pide si la app permite crear una cuenta): la vinculación con Apple
-  o Google es una cuenta opcional. Enlace web para pedir la eliminación: la política de privacidad
-  (`https://TU-SERVIDOR/privacy#borrar` en español, `https://TU-SERVIDOR/privacy?lang=en#delete` en inglés; sección «Cómo borrar tus datos»), que explica cómo borrarla en la app, también desde un
-  teléfono nuevo después de vincularlo, o pedirlo por WhatsApp. **A VERIFICAR** que Play Console acepte
-  ese enlace.
+  o Google es una cuenta opcional. Enlace web para pedir la eliminación: `https://come-feliz-server.marcosfeliz.workers.dev/delete-account` (en inglés,
+  `?lang=en`). Explica cómo borrarla en la app, también desde un teléfono nuevo después de vincularlo, o pedirlo
+  por correo. El dueño comprobó el 5 de octubre de 2026 que la página abre. **A VERIFICAR** que Play Console
+  acepte ese enlace.
 
 | Categoría → dato | Recogido / compartido | Opcional | Propósito |
 |---|---|---|---|
@@ -276,6 +280,7 @@ vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la a
 | Información financiera → Historial de compras | Recogido (RevenueCat y nuestro servidor, para contar las fotos con IA) | Sí | Funcionalidad de la app |
 | Información personal → ID de usuario | Recogido (nuestro servidor), solo si el usuario vincula sus compras con Apple o Google: identificador opaco del proveedor, sin correo ni nombre | Sí (opcional) | Funcionalidad de la app, gestión de la cuenta |
 | Salud y forma física → Información de salud | Enviado por el propio usuario a su coach por WhatsApp, solo si lo decide (no pasa por nuestro servidor; **A VERIFICAR** si Play lo cuenta como recogido) | Sí | Funcionalidad de la app |
+| Actividad en la app → Otro contenido generado por el usuario (reporte de un resultado de la IA) | Recogido (nuestro servidor, 180 días), solo si el usuario lo envía (**A VERIFICAR** la categoría en Play Console) | Sí | Funcionalidad de la app |
 
 ## Capturas de pantalla
 
@@ -334,3 +339,32 @@ Se revisaron los textos contra el código de la rama:
 
   Las descripciones de los productos caben en los 45 caracteres de Apple (la más larga tiene 34).
 - No se publicó ni se subió nada a las tiendas.
+
+## Los 12 motivos de rechazo de Apple: revisión del 6 de octubre de 2026
+
+Lista que circula en redes («12 reasons Apple rejects your vibe coded app»), revisada contra el código. «Bien» quiere
+decir comprobado en el código; nada de esto se probó todavía en un iPhone real (T2).
+
+| # | Motivo | Estado en Come Feliz |
+|---|---|---|
+| 1 | Pagos con Stripe dentro de la app | **Bien.** Todo se compra con Apple o Google (RevenueCat). No hay enlaces ni precios de pago por fuera. WhatsApp es solo para hablar con el coach |
+| 2 | Falta «Iniciar sesión con Apple» | **Bien.** La vinculación opcional ofrece Apple al lado de Google (`AccountCard.tsx`) |
+| 3 | No se puede borrar la cuenta | **Bien.** Ajustes → «Eliminar cuenta vinculada», y la página `/delete-account`. **Falta** la revocación del token de Apple al borrar: necesita las claves de Apple (O6) |
+| 4 | Una web metida en una caja | **Bien.** App nativa, sin WebView |
+| 5 | La cuenta de prueba no funciona | **Bien.** No hace falta cuenta. Las notas para la revisión explican cómo probar todo. **Antes de enviarla:** la llave de Anthropic en Cloudflare y RevenueCat configurado, para que la foto con IA y las compras funcionen al revisarlas |
+| 6 | La pantalla se rompe en iPad | **Bien en el código:** la app es solo para iPhone (`supportsTablet: false`); en iPad se abre en modo iPhone. **Falta** abrirla en un iPad o en su simulador (T2) |
+| 7 | Capturas viejas | **Proceso:** hacerlas con la versión que se envía (lista de abajo) |
+| 8 | Pantallas de «Próximamente» | **Bien.** Los «Próximamente» están solo en «Retos y planes», que no entra en la versión de tienda (`FEATURES.plansPreview`). «No disponible en esta versión» sale solo si las compras no están configuradas: hay que configurarlas antes de enviar (O3) |
+| 9 | Enlaces rotos | **Arreglado** el 6 de octubre: la dirección del servidor va fija en `eas.json` para todas las versiones (`easConfig.test.ts`). Las cuatro páginas abren (el dueño, 5 de octubre) |
+| 10 | Función de «Reportar» | **Arreglado** el 6 de octubre: «Reportar un problema con este resultado» en cada resultado de la foto con IA (`POST /v1/ai/report`). La app no tiene contenido de otras personas |
+| 11 | «Restaurar compras» no funciona | **Bien en el código:** botón en la pantalla de planes. **Falta** probarlo con compras de prueba (T3) |
+| 12 | Capturas de funciones de pago | **Proceso:** si una captura muestra la foto con IA o el plan Coach, el texto de la captura dice «Con Plus» o «Con Coach» (lista de abajo) |
+
+### Lista para las capturas (puntos 7 y 12)
+
+- Hacerlas con la **misma versión** que se envía, en un teléfono real, con datos de ejemplo y sin nombres de clientes.
+- No mostrar «Retos y planes»: no está en la versión de tienda.
+- Si una captura muestra una función de pago (foto con IA, Coach o «Sin anuncios»), decirlo en el texto de la captura: «Con Plus», «Con Coach».
+- No mostrar precios: cambian por país y los pone la tienda.
+- Repetirlas cada vez que cambie una pantalla que sale en ellas.
+

@@ -97,6 +97,8 @@ export const RETENTION = {
   pushTokenDays: 60,
   /** Coach messages, counted from when they stopped being shown (expired or deleted). */
   coachMessageDays: 30,
+  /** Reports of an AI photo result (reason, note and what the app showed; never the photo). */
+  aiReportDays: 180,
 } as const;
 
 /** Deletes stale rows. Called once a day by the cron trigger. */
@@ -125,4 +127,6 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
   ]);
   // Its own batch too (migration 0012). The cache lives at most an hour: two hours is enough.
   await db.batch([db.prepare("DELETE FROM entitlement_invalidations WHERE invalidated_at < ?").bind(now - 2 * 3600 * 1000)]);
+  // Its own batch too (migration 0014).
+  await db.batch([db.prepare("DELETE FROM ai_reports WHERE created_at < ?").bind(now - RETENTION.aiReportDays * day)]);
 }

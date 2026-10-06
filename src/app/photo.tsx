@@ -12,11 +12,12 @@ import { LockedCard } from '../components/LockedCard';
 import { PhotoPackCard } from '../components/PhotoPackCard';
 import { PortionControl } from '../components/PortionControl';
 import { ScanOverlay } from '../components/ScanOverlay';
-import { Badge, Body, Button, Card, Screen, Segmented, Small, Title } from '../components/ui';
+import { Badge, Body, Button, Card, Chip, ErrorNote, Field, InfoNote, Screen, Segmented, Small, Title } from '../components/ui';
 import { AI_PROVIDER } from '../config';
 import { addEntries, kvDelete, kvGet, kvSet } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { analyzePhoto, ApiError } from '../lib/api';
+import { analyzePhoto, ApiError, reportAiResult } from '../lib/api';
+import { AI_REPORT_NOTE_MAX, AI_REPORT_REASONS, aiReportPayload, type AiReportReason } from '../lib/aiReport';
 import { dateParam } from '../lib/dates';
 import { formatNumber } from '../lib/format';
 import { isMealType } from '../lib/meals';
@@ -43,7 +44,8 @@ type Phase =
   | { kind: 'idle' }
   /** preparing: compressing on the phone; sending: uploaded and being analyzed (one request, no progress). */
   | { kind: 'analyzing'; uri: string; step: 'preparing' | 'sending' }
-  | { kind: 'results'; uri: string; rows: Row[]; notes?: string; remaining?: number }
+  /** `key`: the analysis' Idempotency-Key, sent with a report of this result. */
+  | { kind: 'results'; uri: string; key: string; rows: Row[]; notes?: string; remaining?: number }
   | { kind: 'error'; uri?: string; message: string; retry?: Pending };
 
 
@@ -152,6 +154,7 @@ export default function PhotoScreen() {
       setPhase({
         kind: 'results',
         uri: pending.uri,
+        key: pending.key,
         notes: res.notes,
         remaining: res.remainingToday ?? undefined,
         rows: initialRows(res.items),
@@ -435,6 +438,7 @@ export default function PhotoScreen() {
               />
             </>
           )}
+          <ReportResult key={phase.key} rows={phase.rows} requestKey={phase.key} />
         </>
       )}
 
@@ -478,5 +482,56 @@ function AnalyzingStatus({ step }: { step: 'preparing' | 'sending' }) {
       </View>
       {slow && <Small style={{ textAlign: 'center' }}>{t('photo.slow')}</Small>}
     </View>
+  );
+}
+
+/**
+ * «Reportar un problema con este resultado» (src/lib/aiReport.ts): a reason, an optional note and what the
+ * AI answered go to the server, never the photo. Starts closed; one report per result.
+ */
+function ReportResult({ rows, requestKey }: { rows: readonly Row[]; requestKey: string }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState<AiReportReason | null>(null);
+  const [note, setNote] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
+
+  if (status === 'sent') return <InfoNote icon="checkmark-circle-outline" text={t('photo.report.sent')} />;
+  if (!open) return <Button title={t('photo.report.open')} icon="flag-outline" variant="ghost" small onPress={() => setOpen(true)} />;
+
+  const submit = async () => {
+    if (!reason) return;
+    setStatus('sending');
+    try {
+      await reportAiResult(aiReportPayload(reason, note, requestKey, rows));
+      setStatus('sent');
+    } catch {
+      setStatus('error');
+    }
+  };
+
+  return (
+    <Card style={{ gap: spacing.md }}>
+      <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
+        {t('photo.report.title')}
+      </Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+        {AI_REPORT_REASONS.map((r) => (
+          <Chip key={r} label={t(`photo.report.reasons.${r}`)} selected={reason === r} tone="strong" onPress={() => setReason(r)} />
+        ))}
+      </View>
+      <Field
+        label={`${t('photo.report.note')} (${t('common.optional')})`}
+        value={note}
+        onChangeText={setNote}
+        multiline
+        maxLength={AI_REPORT_NOTE_MAX}
+      />
+      <Small>{t('photo.report.privacy')}</Small>
+      {status === 'error' && <ErrorNote text={t('photo.report.error')} />}
+      <Button title={t('photo.report.send')} icon="send-outline" onPress={submit} loading={status === 'sending'} disabled={!reason} />
+      <Button title={t('common.cancel')} variant="ghost" small onPress={() => setOpen(false)} />
+    </Card>
   );
 }

@@ -414,6 +414,21 @@ export const en: Translation = {
     remaining_one: '1 photo left today',
     remaining_other: '{{count}} photos left today',
     disclaimer: 'These are estimates: check portions and cooking oil.',
+    report: {
+      open: 'Report a problem with this result',
+      title: 'What is wrong with this result?',
+      reasons: {
+        wrong_food: 'That is not the food',
+        wrong_amount: 'The amounts are way off',
+        offensive: 'Offensive or inappropriate content',
+        other: 'Another problem',
+      },
+      note: 'Tell us more',
+      privacy: 'We send the reason, your comment and what this screen shows. The photo is not sent.',
+      send: 'Send report',
+      sent: 'Thank you. We will review it to improve the AI photo.',
+      error: 'The report could not be sent. Check your connection and try again.',
+    },
     another: 'Another photo',
     gramsOf: 'Grams of {{name}}',
     consent: {

@@ -23,7 +23,10 @@ export const BRAND = {
   contactEmail: 'marcos.feliz@gmail.com',
 };
 
-/** Cloudflare Worker base URL, without trailing slash. */
+/**
+ * Cloudflare Worker base URL, without trailing slash. Every EAS build sets it in eas.json (the published server,
+ * 5 October 2026), so store builds never ship with broken legal links; local runs set it themselves.
+ */
 export const API_URL = (process.env.EXPO_PUBLIC_API_URL ?? '').replace(/\/+$/, '');
 
 export const LEGAL_URLS = {

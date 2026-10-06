@@ -31,6 +31,7 @@ import {
   handleAccountRevoke,
   handleAccountUnlink,
 } from "./routes/account";
+import { handleAiReport } from "./routes/aiReport";
 import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
@@ -114,6 +115,7 @@ const router = new Router<Env>()
   .get("/health", () => json({ ok: true }))
   .post("/v1/session", (req, env) => handleSession(req, env))
   .post("/v1/analyze-photo", (req, env) => handleAnalyzePhoto(req, env))
+  .post("/v1/ai/report", (req, env) => handleAiReport(req, env))
   .post("/v1/credits", (req, env) => handleCredits(req, env))
   .get("/v1/products/:code", (_req, env, _ctx, params) => handleProduct(env, params.code ?? ""))
   .post("/v1/webhooks/revenuecat", (req, env) => handleRevenueCatWebhook(req, env))

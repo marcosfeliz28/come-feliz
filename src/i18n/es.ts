@@ -412,6 +412,21 @@ export const es = {
     remaining_one: 'Te queda 1 foto hoy',
     remaining_other: 'Te quedan {{count}} fotos hoy',
     disclaimer: 'Son estimaciones: revisa las porciones y el aceite usado.',
+    report: {
+      open: 'Reportar un problema con este resultado',
+      title: '¿Qué está mal en este resultado?',
+      reasons: {
+        wrong_food: 'No es esa comida',
+        wrong_amount: 'Las cantidades están muy mal',
+        offensive: 'Contenido ofensivo o inapropiado',
+        other: 'Otro problema',
+      },
+      note: 'Cuéntanos más',
+      privacy: 'Se envía el motivo, tu comentario y lo que muestra esta pantalla. La foto no se envía.',
+      send: 'Enviar reporte',
+      sent: 'Gracias. Lo revisaremos para mejorar la foto con IA.',
+      error: 'No se pudo enviar el reporte. Revisa tu conexión e inténtalo de nuevo.',
+    },
     another: 'Otra foto',
     gramsOf: 'Gramos de {{name}}',
     consent: {

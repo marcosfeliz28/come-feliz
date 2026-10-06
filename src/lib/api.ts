@@ -1,6 +1,7 @@
 import Constants from 'expo-constants';
 
 import { API_URL } from '../config';
+import type { AiReportPayload } from './aiReport';
 import { dropSession, getSessionToken, type SessionResponse } from './session';
 import type { Locale } from './types';
 
@@ -249,4 +250,9 @@ export function plansEvents(events: PlanEventPayload[]): Promise<PlansEventsResu
 
 export function plansDelete(serviceId: string): Promise<{ ok: boolean; epoch: number }> {
   return authorized<{ ok: boolean; epoch: number }>('/v1/plans/delete', { serviceId }, {}, 15_000);
+}
+
+/** «Reportar un problema con este resultado» of the AI photo (src/lib/aiReport.ts). Never sends the photo. */
+export function reportAiResult(payload: AiReportPayload): Promise<{ ok: boolean }> {
+  return authorized<{ ok: boolean }>('/v1/ai/report', payload, {}, 15_000);
 }

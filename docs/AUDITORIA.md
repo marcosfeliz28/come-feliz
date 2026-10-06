@@ -3552,3 +3552,43 @@ Claude no las vio publicadas, porque la red de su entorno bloquea `workers.dev`.
 Comprobado con la API de análisis de Cloudflare (GraphQL, `workersInvocationsAdaptive`), sin crear ni cambiar nada:
 - `come-feliz-server` tiene **106 ejecuciones desde el 5 de octubre a las 12:00 UTC**, todas con estado `success` y 0 errores;
 - esas ejecuciones incluyen las tareas automáticas (cada 10 minutos y una diaria) y las visitas del dueño a las páginas.
+
+## 6 de octubre de 2026: los 12 motivos de rechazo de Apple
+
+El dueño mandó una lista que circula en redes («12 reasons Apple rejects your vibe coded app») y pidió mejorar esos puntos. La tabla completa, punto por punto, está en `docs/TIENDAS.md`, «Los 12 motivos de rechazo de Apple».
+
+**Ya estaban bien en el código:**
+- 1: sin Stripe ni pagos por fuera.
+- 2: «Iniciar sesión con Apple» junto a Google.
+- 3: borrar la cuenta en la app y en la web.
+- 4: app nativa, sin WebView.
+- 5: no hace falta cuenta.
+- 8: los «Próximamente» solo están en la vista previa.
+- 11: botón «Restaurar compras».
+- 6: solo iPhone; en iPad se abre en modo iPhone.
+
+**Arreglado:**
+- **9. Enlaces rotos.** La dirección del servidor venía solo de una variable de EAS (`EXPO_PUBLIC_API_URL`). Si se olvidaba, la versión de tienda salía con los enlaces de privacidad, términos y soporte rotos. Ahora va en `eas.json` para las tres versiones (`development`, `preview` y `production`); lo comprueba `easConfig.test.ts`. `PUBLICAR.md` (paso 6) ya no pide crearla, y `TIENDAS.md` lleva las direcciones reales.
+- **10. Reportar.** «Reportar un problema con este resultado» en cada resultado de la foto con IA (`src/app/photo.tsx`):
+  - cuatro motivos: no es esa comida, cantidades muy mal, contenido ofensivo o inapropiado, otro;
+  - comentario opcional de hasta 500 caracteres;
+  - se envía lo que respondió la IA, nunca la foto.
+
+  En el servidor:
+  - ruta `POST /v1/ai/report` (`server/src/routes/aiReport.ts`), con sesión y 10 por hora;
+  - tabla `ai_reports` (migración 0014): 180 días, y se borra al eliminar la cuenta vinculada.
+
+  En la app, `src/lib/aiReport.ts` recorta lo que se envía a los límites del servidor. La política de privacidad (es/en), `PRIVACIDAD.md`, `API.md` y las declaraciones de privacidad de `TIENDAS.md` cuentan el dato nuevo.
+- Las notas para la revisión de Apple mencionan el botón de reportar, que la app es solo para iPhone y las direcciones de las páginas.
+
+**Proceso (7 y 12):** lista para las capturas en `TIENDAS.md`.
+
+**Comprobado:**
+- App: 58 archivos y 559 pruebas, entre ellas `aiReport.test.ts` (4) y `easConfig.test.ts` (4). `tsc` y `eslint` limpios.
+- Servidor: 37 archivos y 707 pruebas, entre ellas `ai-report.test.ts` (6). `tsc` limpio.
+
+**No comprobado:**
+- El botón de reportar en pantalla: no se abrió en web ni en un teléfono.
+- La ruta nueva en el servidor publicado: **no está desplegada**. Hace falta `npm run deploy`, que aplica la migración 0014, antes de la versión de la app que trae el botón.
+- iPad.
+- «Restaurar compras» con compras de prueba.
