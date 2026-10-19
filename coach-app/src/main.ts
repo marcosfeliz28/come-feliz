@@ -1,0 +1,217 @@
+/*
+ * Central de Marcos, Electron main process (docs/CENTRAL_COACH.md, batch C4). The keys live here, encrypted on disk
+ * with the operating system's protection (Windows DPAPI through safeStorage), and never reach the window: the
+ * window asks for actions (list, open, send) through a short list of IPC channels.
+ */
+import { app, BrowserWindow, dialog, ipcMain, Notification, safeStorage, session, shell } from 'electron';
+import { randomBytes } from 'node:crypto';
+import { promises as fs } from 'node:fs';
+import path from 'node:path';
+
+import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
+import { whatsappReply } from '../../src/lib/chatPayload';
+import { CoachClient, createCoachKeys, DEFAULT_SERVER, publicKeys, ServerError, type CoachKeys } from './core';
+
+const random = (n: number) => new Uint8Array(randomBytes(n));
+const file = (name: string) => path.join(app.getPath('userData'), name);
+const WHATSAPP = '18296101655';
+const POLL_MS = 30_000;
+
+type Settings = { server: string; names: Record<string, string>; backupDone: boolean };
+
+let keys: CoachKeys | null = null;
+let settings: Settings = { server: DEFAULT_SERVER, names: {}, backupDone: false };
+let client: CoachClient | null = null;
+let win: BrowserWindow | null = null;
+let lastUnread = -1;
+
+async function readProtected<T>(name: string): Promise<T | null> {
+  try {
+    const raw = await fs.readFile(file(name));
+    return JSON.parse(safeStorage.decryptString(raw)) as T;
+  } catch {
+    return null;
+  }
+}
+
+async function writeProtected(name: string, value: unknown): Promise<void> {
+  if (!safeStorage.isEncryptionAvailable()) throw new Error('Este equipo no permite guardar la llave protegida.');
+  const tmp = file(`${name}.tmp`);
+  await fs.writeFile(tmp, safeStorage.encryptString(JSON.stringify(value)), { mode: 0o600 });
+  await fs.rename(tmp, file(name));
+}
+
+function connect(): void {
+  client = keys ? new CoachClient(settings.server, keys, random) : null;
+}
+
+function friendly(error: unknown): string {
+  if (error instanceof ServerError) {
+    if (error.code === 'not_enabled') return 'El chat todavía está apagado en el servidor.';
+    if (error.code === 'coach_unauthorized') return 'El servidor no reconoce la llave de este programa. Revisa COACH_APP_PUBLIC_KEY.';
+    if (error.code === 'coach_clock') return 'La hora de esta PC no coincide con la del servidor. Corrige la hora de Windows.';
+    return error.message;
+  }
+  return error instanceof Error ? error.message : 'Algo salió mal.';
+}
+
+/** Every answer to the window: { ok, data } or { ok: false, error } in plain Spanish. */
+function handle<A extends unknown[], R>(channel: string, fn: (...args: A) => Promise<R>): void {
+  ipcMain.handle(channel, async (event, ...args) => {
+    if (event.senderFrame?.url && !event.senderFrame.url.startsWith('file://')) return { ok: false, error: 'Origen no permitido.' };
+    try {
+      return { ok: true, data: await fn(...(args as A)) };
+    } catch (error) {
+      return { ok: false, error: friendly(error) };
+    }
+  });
+}
+
+function needClient(): CoachClient {
+  if (!client) throw new Error('Primero crea o recupera la llave del programa.');
+  return client;
+}
+
+const isText = (v: unknown, max: number): v is string => typeof v === 'string' && v.length > 0 && v.length <= max;
+
+function registerIpc(): void {
+  handle('setup:status', async () => ({ hasKeys: keys !== null, backupDone: settings.backupDone, server: settings.server, encryption: safeStorage.isEncryptionAvailable() }));
+
+  handle('setup:create', async () => {
+    if (keys) throw new Error('Este programa ya tiene llave.');
+    keys = createCoachKeys(random);
+    await writeProtected('keys.bin', keys);
+    settings.backupDone = false;
+    await writeProtected('settings.bin', settings);
+    connect();
+    return publicKeys(keys);
+  });
+
+  handle('setup:publicKeys', async () => {
+    if (!keys) throw new Error('Todavía no hay llave.');
+    return publicKeys(keys);
+  });
+
+  handle('setup:backup', async (passphrase: unknown) => {
+    if (!keys) throw new Error('Todavía no hay llave.');
+    if (!isText(passphrase, 500)) throw new Error('Escribe la frase.');
+    const backup = backupSecret(JSON.stringify(keys), passphrase, random);
+    const target = await dialog.showSaveDialog(win!, { title: 'Guardar la copia de la llave', defaultPath: 'central-de-marcos-llave.json' });
+    if (target.canceled || !target.filePath) return { saved: false };
+    await fs.writeFile(target.filePath, JSON.stringify(backup, null, 2), { mode: 0o600 });
+    settings.backupDone = true;
+    await writeProtected('settings.bin', settings);
+    return { saved: true };
+  });
+
+  handle('setup:restore', async (passphrase: unknown) => {
+    if (keys) throw new Error('Este programa ya tiene llave.');
+    if (!isText(passphrase, 500)) throw new Error('Escribe la frase.');
+    const picked = await dialog.showOpenDialog(win!, { title: 'Abrir la copia de la llave', properties: ['openFile'], filters: [{ name: 'Copia', extensions: ['json'] }] });
+    if (picked.canceled || !picked.filePaths[0]) return { restored: false };
+    const backup = JSON.parse(await fs.readFile(picked.filePaths[0], 'utf8')) as KeyBackup;
+    let restored: CoachKeys;
+    try {
+      restored = JSON.parse(restoreSecret(backup, passphrase)) as CoachKeys;
+    } catch {
+      throw new Error('La frase no es correcta o el archivo no es una copia de la llave.');
+    }
+    keys = restored;
+    await writeProtected('keys.bin', keys);
+    settings.backupDone = true;
+    await writeProtected('settings.bin', settings);
+    connect();
+    return { restored: true };
+  });
+
+  handle('settings:server', async (url: unknown) => {
+    if (!isText(url, 200) || !/^https:\/\/[a-z0-9.-]+(:\d+)?\/?$/i.test(url)) throw new Error('La dirección debe empezar por https://');
+    settings.server = url.replace(/\/+$/, '');
+    await writeProtected('settings.bin', settings);
+    connect();
+    return settings.server;
+  });
+
+  handle('clients:name', async (id: unknown, name: unknown) => {
+    if (!isText(id, 128) || typeof name !== 'string' || name.length > 80) throw new Error('Nombre no válido.');
+    if (name.trim()) settings.names[id] = name.trim();
+    else delete settings.names[id];
+    await writeProtected('settings.bin', settings);
+    return true;
+  });
+
+  handle('chat:threads', async () => {
+    const { threads } = await needClient().threads();
+    return threads.map((t) => ({ ...t, name: settings.names[t.client] ?? null }));
+  });
+
+  handle('chat:messages', async (id: unknown, after: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    const res = await needClient().messages(id, Number.isSafeInteger(after) ? (after as number) : 0);
+    const lastClient = [...res.messages].reverse().find((m) => m.sender === 'client' && m.readAt === null);
+    if (lastClient) await needClient().markRead(id, lastClient.seq);
+    return res;
+  });
+
+  handle('chat:sendText', async (id: unknown, clientKey: unknown, text: unknown) => {
+    if (!isText(id, 128) || !isText(clientKey, 64) || !isText(text, 4000)) throw new Error('Mensaje no válido.');
+    return needClient().sendText(id, clientKey, text);
+  });
+
+  handle('chat:sendAudio', async (id: unknown, clientKey: unknown, type: unknown, seconds: unknown, bytes: unknown) => {
+    if (!isText(id, 128) || !isText(clientKey, 64) || (type !== 'audio/mp4' && type !== 'audio/webm' && type !== 'audio/ogg')) throw new Error('Audio no válido.');
+    if (!(bytes instanceof Uint8Array) || typeof seconds !== 'number') throw new Error('Audio no válido.');
+    return needClient().sendAudio(id, clientKey, { type, seconds, bytes });
+  });
+
+  handle('chat:whatsappText', async () => whatsappReply(WHATSAPP));
+}
+
+async function poll(): Promise<void> {
+  if (!client) return;
+  try {
+    const { threads } = await client.threads();
+    const unread = threads.reduce((s, t) => s + (t.unread ?? 0), 0);
+    if (lastUnread >= 0 && unread > lastUnread && Notification.isSupported()) {
+      // No names or text in the system notification: anyone near the screen could read it.
+      new Notification({ title: 'Central de Marcos', body: 'Tienes un mensaje nuevo de un cliente.' }).show();
+    }
+    lastUnread = unread;
+    win?.webContents.send('chat:changed');
+  } catch {
+    // Offline or chat off: tried again on the next round.
+  }
+}
+
+async function createWindow(): Promise<void> {
+  win = new BrowserWindow({
+    width: 1200,
+    height: 800,
+    title: 'Central de Marcos',
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, webSecurity: true, spellcheck: true },
+  });
+  win.removeMenu();
+  // Only our own page; links to WhatsApp open in the browser, nothing else opens.
+  win.webContents.setWindowOpenHandler(({ url }) => {
+    if (/^https:\/\/wa\.me\/\d+$/.test(url)) void shell.openExternal(url);
+    return { action: 'deny' };
+  });
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+  await win.loadFile(path.join(__dirname, 'renderer', 'index.html'));
+}
+
+app.whenReady().then(async () => {
+  // Microphone for voice notes; every other permission (camera, location, notifications from the page…) is refused.
+  session.defaultSession.setPermissionRequestHandler((_wc, permission, done, details) => {
+    done(permission === 'media' && (details as { mediaTypes?: string[] }).mediaTypes?.every((t) => t === 'audio') === true);
+  });
+  keys = await readProtected<CoachKeys>('keys.bin');
+  settings = { ...settings, ...((await readProtected<Settings>('settings.bin')) ?? {}) };
+  connect();
+  registerIpc();
+  await createWindow();
+  setInterval(() => void poll(), POLL_MS);
+  void poll();
+});
+
+app.on('window-all-closed', () => app.quit());

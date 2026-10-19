@@ -1,6 +1,6 @@
 import { ed25519 } from '@noble/curves/ed25519';
 
-import { fromBase64 } from './identity';
+import { fromBase64Url } from './base64';
 import { isProductId, type ProductId } from './plans';
 import { isServiceState, type ServiceState } from './planService';
 
@@ -90,11 +90,7 @@ export function serviceSignedText(appUserId: string, s: Pick<ServerService, 'id'
   ].join('\n');
 }
 
-export function fromBase64Url(text: string): Uint8Array | null {
-  if (!/^[A-Za-z0-9_-]*$/.test(text)) return null;
-  const b64 = text.replace(/-/g, '+').replace(/_/g, '/');
-  return fromBase64(b64 + '='.repeat((4 - (b64.length % 4)) % 4));
-}
+export { fromBase64Url };
 
 /**
  * Whether the server signed this service for this account. A missing or wrong public key, signature or

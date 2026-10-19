@@ -45,3 +45,8 @@ yarn-error.*
 
 # Python
 __pycache__/
+
+# Programa del coach (docs/CENTRAL_COACH.md)
+coach-app/node_modules/
+coach-app/dist/
+coach-app/out/

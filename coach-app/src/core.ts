@@ -1,0 +1,140 @@
+/*
+ * Central de Marcos, core (docs/CENTRAL_COACH.md, batch C4). Pure logic, no Electron: signing each request for
+ * /v1/coach-app/* and opening and sealing the chat boxes with the code the app uses (../../src/lib/e2e.ts). It
+ * runs in Electron's main process, so the keys never reach the window.
+ */
+import { ed25519 } from '@noble/curves/ed25519';
+import { sha256 } from '@noble/hashes/sha256';
+
+import { fromBase64Url, toBase64Url } from '../../src/lib/base64';
+import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioType } from '../../src/lib/chatPayload';
+import { generateBoxKeys, open, publicKeyOf, safetyCode, seal, type BoxKeys, type Random, type SealedBox } from '../../src/lib/e2e';
+
+export const SIGNED_PREFIX = 'come-feliz/coach-app/v1';
+export const DEFAULT_SERVER = 'https://come-feliz-server.marcosfeliz.workers.dev';
+
+/** The coach's two keys: Ed25519 to sign requests, X25519 to read and write the chat. Secret. */
+export type CoachKeys = { signingSecret: string; box: BoxKeys };
+
+export function createCoachKeys(random: Random): CoachKeys {
+  return { signingSecret: toBase64Url(random(32)), box: generateBoxKeys(random) };
+}
+
+export function signingPublicKey(keys: CoachKeys): string {
+  return toBase64Url(ed25519.getPublicKey(bytes(keys.signingSecret)));
+}
+
+/** What the server needs (public, safe to share): COACH_APP_PUBLIC_KEY and COACH_BOX_KEY. */
+export function publicKeys(keys: CoachKeys) {
+  return { COACH_APP_PUBLIC_KEY: signingPublicKey(keys), COACH_BOX_KEY: publicKeyOf(keys.box.secretKey), safetyCode: safetyCode(keys.box.publicKey) };
+}
+
+function bytes(b64url: string): Uint8Array {
+  const b = fromBase64Url(b64url);
+  if (!b) throw new Error('bad_key');
+  return b;
+}
+
+const hex = (b: Uint8Array) => [...b].map((x) => x.toString(16).padStart(2, '0')).join('');
+
+/** Exactly the text the server checks (server/src/lib/chat.ts, coachSignedText). */
+export function signedText(path: string, timestamp: number, body: Uint8Array): string {
+  return `${SIGNED_PREFIX}\n${path}\n${timestamp}\n${hex(sha256(body))}`;
+}
+
+export type Thread = { client: string; clientKey: string; lastSeq: number | null; lastAt: number | null; unread: number };
+export type WireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio'; box: SealedBox; createdAt: number; readAt: number | null };
+export type OpenedMessage = Omit<WireMessage, 'box'> & {
+  text?: string;
+  audio?: { type: AudioType; seconds: number; base64: string };
+  /** False when the box did not open (another key, or changed on the way): shown as «no se pudo leer». */
+  ok: boolean;
+};
+
+export class ServerError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: string,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
+export class CoachClient {
+  private lastTs = 0;
+
+  constructor(
+    private readonly server: string,
+    private readonly keys: CoachKeys,
+    private readonly random: Random,
+    private readonly fetchImpl: typeof fetch = fetch,
+    private readonly now: () => number = Date.now,
+  ) {}
+
+  /** Timestamps only go up, even for two requests in the same millisecond: the server refuses repeats. */
+  private nextTimestamp(): number {
+    this.lastTs = Math.max(this.now(), this.lastTs + 1);
+    return this.lastTs;
+  }
+
+  async request<T>(path: string, body: unknown): Promise<T> {
+    const raw = new TextEncoder().encode(JSON.stringify(body ?? {}));
+    const ts = this.nextTimestamp();
+    const signature = ed25519.sign(new TextEncoder().encode(signedText(path, ts, raw)), bytes(this.keys.signingSecret));
+    const res = await this.fetchImpl(`${this.server.replace(/\/+$/, '')}${path}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Coach-Timestamp': String(ts), 'X-Coach-Signature': toBase64Url(signature) },
+      body: raw,
+    });
+    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+    if (!res.ok) throw new ServerError(res.status, String(data.error ?? 'server'), String(data.message ?? 'Error del servidor'));
+    return data as T;
+  }
+
+  threads(): Promise<{ threads: Thread[] }> {
+    return this.request('/v1/coach-app/threads', {});
+  }
+
+  async messages(client: string, after = 0): Promise<{ messages: OpenedMessage[]; more: boolean; clientKey: string }> {
+    const res = await this.request<{ messages: WireMessage[]; more: boolean; clientKey: string }>('/v1/coach-app/messages', { client, after });
+    return { ...res, messages: res.messages.map((m) => this.openMessage(m, res.clientKey)) };
+  }
+
+  /** Opens a message: the client's must come from the client's key; the coach's own from his key. */
+  openMessage(m: WireMessage, clientKey: string): OpenedMessage {
+    const { box, ...rest } = m;
+    try {
+      const plain = open(box, this.keys.box, m.sender === 'client' ? clientKey : this.keys.box.publicKey);
+      if (m.kind === 'text') return { ...rest, ok: true, text: decodeText(plain) };
+      const a = decodeAudio(plain);
+      return { ...rest, ok: true, audio: { type: a.type, seconds: a.seconds, base64: toBase64(a.bytes) } };
+    } catch {
+      return { ...rest, ok: false };
+    }
+  }
+
+  private newId(): string {
+    return toBase64Url(this.random(18));
+  }
+
+  sendText(client: string, clientKey: string, text: string) {
+    const box = seal(encodeText(text), this.keys.box, [clientKey, this.keys.box.publicKey], this.random);
+    return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id: this.newId(), kind: 'text', box });
+  }
+
+  sendAudio(client: string, clientKey: string, audio: { type: AudioType; seconds: number; bytes: Uint8Array }) {
+    const box = seal(encodeAudio(audio), this.keys.box, [clientKey, this.keys.box.publicKey], this.random);
+    return this.request<{ seq: number; createdAt: number; notified: boolean }>('/v1/coach-app/send', { client, id: this.newId(), kind: 'audio', box });
+  }
+
+  markRead(client: string, upTo: number) {
+    return this.request<{ ok: boolean }>('/v1/coach-app/read', { client, upTo });
+  }
+}
+
+function toBase64(b: Uint8Array): string {
+  let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s);
+}

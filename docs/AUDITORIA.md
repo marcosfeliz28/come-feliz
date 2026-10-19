@@ -3704,3 +3704,34 @@ Servidor: 39 archivos y 716 pruebas.
 **Publicado:** migración 0015 aplicada. El chat sigue **apagado**.
 
 **No comprobado:** el chat de punta a punta con la app y el programa reales. Faltan C3 y C4.
+
+## 19 de octubre de 2026: tanda C4, el programa de la PC (primera parte)
+
+**Hecho:** `coach-app/`, con Electron 38, TypeScript y esbuild.
+- **Proceso principal** (`src/main.ts`):
+  - guarda las llaves y los ajustes cifrados con `safeStorage` (DPAPI en Windows);
+  - expone 12 canales IPC con validación;
+  - permite solo el permiso de micrófono;
+  - no abre ventanas ni navega, salvo enlaces `wa.me` que van al navegador;
+  - avisa con una notificación sin datos.
+- **Ventana:** DOM simple con CSP estricta (`connect-src 'none'`). Todo lo que escribe un cliente se pone con `textContent`.
+- **Núcleo** (`src/core.ts`):
+  - firma las peticiones con timestamps que siempre suben;
+  - abre las cajas comprobando el remitente;
+  - sella para el cliente y para el propio Marcos.
+- **Formato común** de texto, audio y respuesta de WhatsApp: `src/lib/chatPayload.ts`, con 4 pruebas.
+- Los ayudantes base64 pasaron a `src/lib/base64.ts`, sin dependencias de React Native, para compartirlos.
+
+**Comprobado:**
+- `server/test/chat-e2e.test.ts`: un cliente cifra con el código de la app, el servidor guarda sin poder leer (el texto no aparece en la base), el programa lista, lee y marca como leído, y responde con texto y audio. El teléfono abre las respuestas comprobando que vienen del coach.
+- `tsc` del programa limpio.
+- Capturas de las pantallas en Chromium con datos de ejemplo: bienvenida, copia de la llave y chat.
+- Paquete de Windows fabricado con `@electron/packager`: `Central de Marcos.exe`, 136 MB comprimido.
+- App: 569 pruebas. Servidor: 40 archivos y 717 pruebas.
+
+**No comprobado:**
+- El programa abierto en Windows de verdad.
+- Grabar con el micrófono de la PC y reproducir en un iPhone (el formato `audio/mp4` depende de Chromium).
+- El chat contra el servidor publicado, que sigue apagado.
+
+**Pendiente:** el instalador no tiene firma de código, así que Windows avisará la primera vez.

@@ -78,7 +78,8 @@
     "preset": "jest-expo",
     "testPathIgnorePatterns": [
       "/node_modules/",
-      "/server/"
+      "/server/",
+      "/coach-app/"
     ],
     "globalSetup": "./jest.global-setup.js"
   }

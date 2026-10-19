@@ -4,8 +4,7 @@ import { hkdf } from '@noble/hashes/hkdf';
 import { scrypt } from '@noble/hashes/scrypt';
 import { sha256 } from '@noble/hashes/sha256';
 
-import { toBase64Url } from './identity';
-import { fromBase64Url } from './planSync';
+import { fromBase64Url, toBase64Url } from './base64';
 
 /*
  * End-to-end encryption shared by the app, the server (which only stores what it cannot read) and the coach's
@@ -127,7 +126,7 @@ export function safetyCode(publicKey: string): string {
   const digest = sha256(concat(utf8('come-feliz/safety/v1\n'), bytes(publicKey, 32)));
   const groups: string[] = [];
   for (let i = 0; i < 6; i++) {
-    const n = ((digest[i * 3] << 16) | (digest[i * 3 + 1] << 8) | digest[i * 3 + 2]) % 10000;
+    const n = (((digest[i * 3] ?? 0) << 16) | ((digest[i * 3 + 1] ?? 0) << 8) | (digest[i * 3 + 2] ?? 0)) % 10000;
     groups.push(String(n).padStart(4, '0'));
   }
   return groups.join(' ');

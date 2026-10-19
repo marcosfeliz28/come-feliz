@@ -1,0 +1,26 @@
+{
+  "name": "central-de-marcos",
+  "productName": "Central de Marcos",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Programa de la PC del coach de Come Feliz: chat cifrado con los clientes (docs/CENTRAL_COACH.md).",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "npm run build && electron .",
+    "typecheck": "tsc --noEmit",
+    "package:win": "npm run build && electron-packager . \"Central de Marcos\" --platform=win32 --arch=x64 --out=out --overwrite --asar --ignore=^/src --ignore=^/out --ignore=build.mjs --ignore=tsconfig.json --ignore=^/node_modules"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.3.0",
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0"
+  },
+  "devDependencies": {
+    "@electron/packager": "^18.3.6",
+    "@types/node": "^22.20.5",
+    "electron": "^38.0.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  }
+}

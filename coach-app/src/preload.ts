@@ -1,0 +1,27 @@
+/* Central de Marcos: the only bridge between the window and the main process. A fixed list of channels. */
+import { contextBridge, ipcRenderer } from 'electron';
+
+const CHANNELS = [
+  'setup:status',
+  'setup:create',
+  'setup:publicKeys',
+  'setup:backup',
+  'setup:restore',
+  'settings:server',
+  'clients:name',
+  'chat:threads',
+  'chat:messages',
+  'chat:sendText',
+  'chat:sendAudio',
+  'chat:whatsappText',
+] as const;
+
+contextBridge.exposeInMainWorld('central', {
+  invoke: (channel: string, ...args: unknown[]) => {
+    if (!(CHANNELS as readonly string[]).includes(channel)) return Promise.resolve({ ok: false, error: 'Canal no permitido.' });
+    return ipcRenderer.invoke(channel, ...args);
+  },
+  onChanged: (fn: () => void) => {
+    ipcRenderer.on('chat:changed', () => fn());
+  },
+});
