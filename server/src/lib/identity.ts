@@ -11,7 +11,7 @@ import type { Env } from "../env";
 import { coachCodesEnabled, creditConfig, perIpHourlyLimit, revenueCatTimeoutMs, secret, usableTokenSecret } from "../env";
 import { getCodeById, isDeviceBound } from "./codeStore";
 import { hourBucket } from "./dates";
-import { HttpError, limiterIp, rateLimited } from "./http";
+import { HttpError, limiterIp, limiterNetwork, reserveAll } from "./http";
 import { type Budget, poolBalance, spendablePools } from "./credits";
 import { allowsPhotos, isValidAppUserId, RcBudget, type RcLookup, RevenueCatError, resolveRevenueCat } from "./revenuecat";
 import { requireSession } from "./session";
@@ -29,6 +29,9 @@ export type Identity =
  * result is cached for up to an hour.
  */
 export const RC_LOOKUPS_PER_HOUR = 300;
+/** RevenueCat cache misses per IPv6 /48 per hour, and in total per hour (audit of 19 October 2026, M-1). */
+export const RC_LOOKUPS_PER_NETWORK_PER_HOUR = 1000;
+export const RC_LOOKUPS_PER_HOUR_TOTAL = 5000;
 /** Forced RevenueCat refreshes allowed per app user id per hour. */
 export const RC_REFRESHES_PER_HOUR = 10;
 
@@ -78,12 +81,13 @@ export async function lookupRevenueCat(
   const rcKey = secret(env.REVENUECAT_SECRET_KEY);
   if (!rcKey) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
 
-  const limiterKey = `rc-lookup:${limiterIp(request)}`;
-  const onCacheMiss = async () => {
-    if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), perIpHourlyLimit(env.RC_LOOKUPS_PER_IP_PER_HOUR, RC_LOOKUPS_PER_HOUR))) === null) {
-      throw rateLimited("rc_lookup_ip");
-    }
-  };
+  const network = limiterNetwork(request);
+  const onCacheMiss = () =>
+    reserveAll((key, limit) => reserveAttempt(env.DB, key, hourBucket(now), limit), [
+      { name: "rc_lookup_ip", key: `rc-lookup:${limiterIp(request)}`, limit: perIpHourlyLimit(env.RC_LOOKUPS_PER_IP_PER_HOUR, RC_LOOKUPS_PER_HOUR) },
+      { name: "rc_lookup_network", key: network && `rc-lookup-net:${network}`, limit: perIpHourlyLimit(env.RC_LOOKUPS_PER_NETWORK_PER_HOUR, RC_LOOKUPS_PER_NETWORK_PER_HOUR) },
+      { name: "rc_lookup_total", key: "rc-lookup-total", limit: perIpHourlyLimit(env.RC_LOOKUPS_PER_HOUR_TOTAL, RC_LOOKUPS_PER_HOUR_TOTAL) },
+    ]);
 
   try {
     return await resolveRevenueCat(env.DB, appUserId, rcKey, creditConfig(env), {

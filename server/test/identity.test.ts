@@ -168,7 +168,11 @@ describe("per-IP RevenueCat lookup limit", () => {
     const { d1, env } = makeEnv();
     const rc = fakeRevenueCat({ u: plusSubscriber("u") });
     for (let i = 0; i < 5; i++) await resolveIdentity(req(await auth("u")), env, NOW, { fetchImpl: rc.fetch });
-    expect(d1.query("SELECT count FROM redeem_attempts")).toEqual([{ count: 1 }]);
+    // One cache miss: counted once per IP and once in the hourly total (M-1).
+    expect(d1.query("SELECT ip, count FROM redeem_attempts ORDER BY ip")).toEqual([
+      { ip: "rc-lookup-total", count: 1 },
+      { ip: expect.stringMatching(/^rc-lookup:/), count: 1 },
+    ]);
   });
 });
 

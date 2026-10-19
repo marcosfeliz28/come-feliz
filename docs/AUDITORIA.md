@@ -3651,3 +3651,29 @@ App: 59 archivos y 565 pruebas; `tsc` y `eslint` limpios.
 **No comprobado:**
 - La velocidad en un teléfono real (scrypt solo se usa en la PC).
 - Que Hermes tenga `crypto.getRandomValues`: la app le pasará `expo-crypto`.
+
+## 19 de octubre de 2026: revisión de seguridad y cierre de M-1
+
+El informe completo está en `docs/SEGURIDAD_2026-10.md`. Es una revisión del código, porque el servidor publicado no se alcanza desde la sesión de Claude.
+
+**Resultado:**
+- Ningún hallazgo crítico ni alto: nada permite robar datos, créditos ni compras.
+- Un hallazgo medio y cinco bajos. Las bajas son ya conocidas, o están en funciones apagadas, o solo pueden congelar la app.
+
+**M-1 (medio), cerrado.**
+- **El problema:** los límites de teléfonos nuevos y de consultas a RevenueCat eran solo por IP o por IPv6 /64. Con un bloque IPv6 /48, fácil de alquilar, alguien podía crear identidades sin fin. Así podía agotar la cuota diaria de D1 del plan gratis, lo que tumba el servidor, y saturar RevenueCat.
+- **El arreglo:**
+  - límite por IPv6 /48 (1.000 por hora) y un total por hora: 3.000 teléfonos nuevos y 5.000 consultas a RevenueCat sin caché;
+  - los teléfonos ya conocidos no cuentan para esos límites;
+  - variables `SESSIONS_PER_NETWORK_PER_HOUR`, `NEW_SESSIONS_PER_HOUR`, `RC_LOOKUPS_PER_NETWORK_PER_HOUR` y `RC_LOOKUPS_PER_HOUR_TOTAL`;
+  - código en `limiterNetwork` y `reserveAll` (`server/src/lib/http.ts`), con pruebas en `limits-network.test.ts`.
+- **Comprobado:** servidor con 38 archivos y 710 pruebas. Publicado de nuevo.
+
+**Pendientes del informe:**
+- **B-1:** límite global de fotos. Ya conocido; se revisa con el costo real.
+- **B-2:** token de Google sin nonce. Google está apagado en el servidor.
+- **B-3:** un enlace `comefeliz://` malicioso podía congelar la app (`decode-uri-component`). Se corrige al actualizar las dependencias de Expo.
+- **B-4:** largo mínimo del secreto del webhook. Al configurar RevenueCat, usar un secreto largo (`openssl rand -hex 32`).
+- **B-5:** solo afecta si se reactiva `/admin`.
+
+**Recomendación:** pasar a Workers Paid (5 USD al mes) antes de publicar la app. Lo decide y lo paga el dueño.

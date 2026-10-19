@@ -65,8 +65,16 @@ export interface Env {
    * so they must be generous; see the defaults in lib/session.ts, lib/identity.ts, routes/account.ts.
    */
   SESSIONS_PER_IP_PER_HOUR?: string;
+  /** New phones per IPv6 /48 network per hour (audit of 19 October 2026, M-1). */
+  SESSIONS_PER_NETWORK_PER_HOUR?: string;
+  /** New phones per hour in total, all networks together (M-1). Known phones are not counted. */
+  NEW_SESSIONS_PER_HOUR?: string;
   SESSIONS_PER_DEVICE_PER_HOUR?: string;
   RC_LOOKUPS_PER_IP_PER_HOUR?: string;
+  /** RevenueCat cache misses per IPv6 /48 network per hour (M-1). */
+  RC_LOOKUPS_PER_NETWORK_PER_HOUR?: string;
+  /** RevenueCat cache misses per hour in total (M-1): keeps RevenueCat and D1 within their quotas. */
+  RC_LOOKUPS_PER_HOUR_TOTAL?: string;
   ACCOUNT_REQUESTS_PER_IP_PER_HOUR?: string;
 
   // Secrets (npx wrangler secret put NAME)

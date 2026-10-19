@@ -19,7 +19,7 @@ import type { Env } from "../env";
 import { perIpHourlyLimit, usableTokenSecret } from "../env";
 import { base64UrlToBytes, bytesToBase64Url } from "../lib/base64url";
 import { hourBucket } from "../lib/dates";
-import { HttpError, isRecord, json, limiterIp, rateLimited, readJsonBody } from "../lib/http";
+import { HttpError, isRecord, json, limiterIp, limiterNetwork, rateLimited, readJsonBody, reserveAll } from "../lib/http";
 import { accountOfAppUserId, deviceMayUse, derivedAppUserIds, standaloneAppUserId, touchDevice } from "../lib/accounts";
 import {
   acceptTimestamp,
@@ -35,6 +35,10 @@ import {
 } from "../lib/session";
 import { signSessionToken } from "../lib/token";
 import { reserveAttempt } from "../lib/usage";
+
+/** New phones per IPv6 /48 per hour, and in total per hour (M-1). High enough for a launch day. */
+export const SESSIONS_PER_NETWORK_PER_HOUR = 1000;
+export const NEW_SESSIONS_PER_HOUR = 3000;
 
 const MAX_BODY_BYTES = 2 * 1024;
 
@@ -74,11 +78,18 @@ export async function handleSession(request: Request, env: Env, deps: SessionDep
   const signed = await verifyEd25519(publicKey, sessionMessage(appUserId, ts), signature);
   // Known device (a session accepted in the last day): its own limit. Otherwise the IP's.
   const known = signed && (await lastAcceptedTimestamp(env.DB, ownId)) > 0;
-  const [limiterKey, limit] = known
-    ? [`session-device:${keyHash}`, perIpHourlyLimit(env.SESSIONS_PER_DEVICE_PER_HOUR, SESSIONS_PER_DEVICE_PER_HOUR)]
-    : [`session:${limiterIp(request)}`, perIpHourlyLimit(env.SESSIONS_PER_IP_PER_HOUR, SESSIONS_PER_IP_PER_HOUR)];
-  if ((await reserveAttempt(env.DB, limiterKey, hourBucket(now), limit)) === null) {
-    throw rateLimited(known ? "session_device" : "session_ip");
+  const hour = hourBucket(now);
+  if (known) {
+    const limit = perIpHourlyLimit(env.SESSIONS_PER_DEVICE_PER_HOUR, SESSIONS_PER_DEVICE_PER_HOUR);
+    if ((await reserveAttempt(env.DB, `session-device:${keyHash}`, hour, limit)) === null) throw rateLimited("session_device");
+  } else {
+    // A new phone: its IP (or IPv6 /64), its IPv6 /48 and the total of new phones this hour (M-1).
+    const network = limiterNetwork(request);
+    await reserveAll((key, limit) => reserveAttempt(env.DB, key, hour, limit), [
+      { name: "session_ip", key: `session:${limiterIp(request)}`, limit: perIpHourlyLimit(env.SESSIONS_PER_IP_PER_HOUR, SESSIONS_PER_IP_PER_HOUR) },
+      { name: "session_network", key: network && `session-net:${network}`, limit: perIpHourlyLimit(env.SESSIONS_PER_NETWORK_PER_HOUR, SESSIONS_PER_NETWORK_PER_HOUR) },
+      { name: "session_total", key: "session-total", limit: perIpHourlyLimit(env.NEW_SESSIONS_PER_HOUR, NEW_SESSIONS_PER_HOUR) },
+    ]);
   }
   if (!signed) throw invalid("signature");
   // An account's id only for its registered devices (registered with a verified identity token);

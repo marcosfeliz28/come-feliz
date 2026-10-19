@@ -177,3 +177,26 @@ export function limiterAddress(ip: string): string {
 export function limiterIp(request: Request): string {
   return limiterAddress(clientIp(request));
 }
+
+/**
+ * The IPv6 /48 a client is in, or null for IPv4 (and anything that doesn't parse). A /48 holds 65,536 /64s and
+ * is easy to rent, so the per-/64 limits alone do not stop one person (audit of 19 October 2026, M-1).
+ */
+export function limiterNetwork(request: Request): string | null {
+  const m = /^([0-9a-f]{1,4}):([0-9a-f]{1,4}):([0-9a-f]{1,4}):[0-9a-f]{1,4}::\/64$/.exec(limiterIp(request));
+  return m ? `${m[1]}:${m[2]}:${m[3]}::/48` : null;
+}
+
+/**
+ * Reserves one unit in each of the limits, in order, and stops at the first one that is full (its name goes to
+ * the 429). A limit whose key is null does not apply. Earlier reservations stay spent: they were attempts.
+ */
+export async function reserveAll(
+  reserve: (key: string, limit: number) => Promise<unknown>,
+  limits: readonly { name: string; key: string | null; limit: number }[],
+): Promise<void> {
+  for (const l of limits) {
+    if (l.key === null) continue;
+    if ((await reserve(l.key, l.limit)) === null) throw rateLimited(l.name);
+  }
+}
