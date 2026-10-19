@@ -59,6 +59,8 @@ export default function CoachScreen() {
         <SoftRow icon="options-outline" title={t('coach.chooseTitle')} text={t('coach.chooseText')} href={{ pathname: '/coach-send', params: { kind: 'today' } }} />
       </View>
 
+      {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
+
       {unlocked ? (
         <>
           <Button title={t('coach.chat', { coach: coachFirst })} icon="logo-whatsapp" onPress={() => router.push({ pathname: '/coach-send', params: { kind: 'hello' } })} />

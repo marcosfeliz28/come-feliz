@@ -102,6 +102,11 @@ export const FEATURES = {
    * PLANS_ENABLED = "true" with its signing key, and PLANS_PUBLIC_KEY below is filled in.
    */
   plansStore: false,
+  /**
+   * Encrypted chat with the coach (docs/CENTRAL_COACH.md, batch C3): needs a linked account, CHAT_ENABLED on the
+   * server and the coach's keys there. Off until Marcos's desktop program and a new app version are ready.
+   */
+  chat: false,
 };
 
 /**

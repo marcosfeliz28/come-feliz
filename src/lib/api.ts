@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 
 import { API_URL } from '../config';
 import type { AiReportPayload } from './aiReport';
+import type { SealedBox } from './e2e';
 import { dropSession, getSessionToken, type SessionResponse } from './session';
 import type { Locale } from './types';
 
@@ -256,3 +257,28 @@ export function plansDelete(serviceId: string): Promise<{ ok: boolean; epoch: nu
 export function reportAiResult(payload: AiReportPayload): Promise<{ ok: boolean }> {
   return authorized<{ ok: boolean }>('/v1/ai/report', payload, {}, 15_000);
 }
+
+/* ---------- Chat with the coach (docs/CENTRAL_COACH.md, server routes/chat.ts) ---------- */
+
+export type ChatWireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio'; box: SealedBox; createdAt: number; readAt: number | null };
+
+export function chatInfo(): Promise<{ coachBoxKey: string; myKey: string | null }> {
+  return authorized('/v1/chat/info', {}, {}, 15_000);
+}
+
+export function chatRegisterKey(publicKey: string): Promise<{ ok: boolean }> {
+  return authorized('/v1/chat/key', { publicKey }, {}, 15_000);
+}
+
+export function chatSend(id: string, kind: 'text' | 'audio', box: SealedBox): Promise<{ seq: number; createdAt: number }> {
+  return authorized('/v1/chat/send', { id, kind, box }, {}, 30_000);
+}
+
+export function chatList(after: number): Promise<{ messages: ChatWireMessage[]; more: boolean }> {
+  return authorized('/v1/chat/list', { after }, {}, 20_000);
+}
+
+export function chatRead(upTo: number): Promise<{ ok: boolean }> {
+  return authorized('/v1/chat/read', { upTo }, {}, 15_000);
+}
+

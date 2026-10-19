@@ -97,6 +97,7 @@ export default function RootLayout() {
             <Stack.Screen name="food" options={{ title: '' }} />
             <Stack.Screen name="scan" options={{ title: t('scan.title') }} />
             <Stack.Screen name="photo" options={{ title: t('photo.title') }} />
+            <Stack.Screen name="chat" options={{ title: '' }} />
             <Stack.Screen name="voice" options={{ title: t('voice.title') }} />
             <Stack.Screen name="share" options={{ title: '' }} />
             <Stack.Screen name="custom-food" />

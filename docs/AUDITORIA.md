@@ -3735,3 +3735,31 @@ Servidor: 39 archivos y 716 pruebas.
 - El chat contra el servidor publicado, que sigue apagado.
 
 **Pendiente:** el instalador no tiene firma de código, así que Windows avisará la primera vez.
+
+## 19 de octubre de 2026: tanda C3a, el chat de texto en la app (apagado)
+
+**Hecho:**
+- `src/lib/chatClient.ts`: lógica pura, con la red y el almacenamiento pasados como dependencias.
+  - Registra la llave del teléfono una sola vez, o de nuevo si cambió.
+  - Sella cada mensaje para el coach y para el propio teléfono.
+  - Abre los mensajes comprobando el remitente: uno de otra llave sale como «No se pudo leer» y no se cree.
+  - Lee por páginas y marca como leído.
+- `src/lib/chatKeys.ts`: llave X25519 del teléfono en el almacenamiento seguro, `WHEN_UNLOCKED_THIS_DEVICE_ONLY`, fuera de los respaldos.
+- `src/app/chat.tsx`:
+  - pide la cuenta vinculada y avisa del cifrado;
+  - lista los mensajes, con texto accesible para lectores de pantalla;
+  - escribir y enviar, y el botón «Prefiero escribir por WhatsApp»;
+  - se actualiza cada 15 segundos mientras está abierta.
+- Llamadas en `api.ts` (`chatInfo`, `chatRegisterKey`, `chatSend`, `chatList`, `chatRead`).
+- Textos en español e inglés.
+- Botón en la pestaña Coach, solo con `FEATURES.chat`.
+
+**Apagado:** `FEATURES.chat = false`.
+
+**Decisión de Claude:** los audios del cliente en la app (C3b) se dejan para cuando se encienda el chat. Hacen falta `expo-audio` y el permiso de micrófono (`NSMicrophoneUsageDescription` y `RECORD_AUDIO`). Añadirlos ahora pondría en la versión de tienda un permiso que no se usa, y contradiría las notas para Apple y la declaración de Google, que dicen que la app no usa el micrófono. La app ya puede **reproducir**: abre los audios de Marcos y los muestra como «Audio de N s». **Falta** el reproductor con sonido, que también usa `expo-audio`.
+
+**Comprobado:**
+- `chatClient.test.ts`, 2 pruebas: registro único, que el coach pueda leer lo enviado, lectura por páginas, rechazo de la caja de un impostor y marca de leído.
+- App: 571 pruebas; `tsc` y `eslint` limpios.
+
+**No comprobado:** la pantalla en un teléfono.
