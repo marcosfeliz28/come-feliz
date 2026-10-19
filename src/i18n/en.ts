@@ -407,6 +407,16 @@ export const en: Translation = {
     sendError: 'It could not be sent. Check your connection and try again.',
     whatsapp: 'I prefer to write on WhatsApp',
   },
+  myPlan: {
+    title: 'My plan',
+    subtitle: 'The diets and routines {{coach}} sent you.',
+    empty: '{{coach}} has not sent you a plan yet. We will let you know when it arrives.',
+    unreadable: 'This plan could not be opened.',
+    diet: 'Diet',
+    routine: 'Routine',
+    rest: 'rest {{rest}}',
+    updated: 'Updated on {{date}}',
+  },
   photo: {
     analyzeSaved: 'Analyze this photo with AI',
     analyzeSavedHint: 'It works like a new photo: it is sent for analysis only with your permission and uses one of your photo credits.',

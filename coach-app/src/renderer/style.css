@@ -29,3 +29,4 @@ input, textarea { font: inherit; width: 100%; padding: 9px 11px; border: 1px sol
 .compose { border-top: 1px solid var(--line); padding: 12px; display: grid; grid-template-columns: 1fr auto; gap: 8px; }
 .compose .row { display: flex; gap: 8px; grid-column: 1 / -1; }
 .empty { display: grid; place-items: center; color: var(--muted); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }

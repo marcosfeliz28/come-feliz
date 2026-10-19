@@ -10,6 +10,7 @@ import path from 'node:path';
 
 import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
 import { whatsappReply } from '../../src/lib/chatPayload';
+import { parsePlanContent } from '../../src/lib/planContent';
 import { CoachClient, createCoachKeys, DEFAULT_SERVER, publicKeys, ServerError, type CoachKeys } from './core';
 
 const random = (n: number) => new Uint8Array(randomBytes(n));
@@ -165,6 +166,27 @@ function registerIpc(): void {
   });
 
   handle('chat:whatsappText', async () => whatsappReply(WHATSAPP));
+
+  handle('plans:list', async (id: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    return needClient().plans(id);
+  });
+
+  handle('plans:send', async (id: unknown, clientKey: unknown, content: unknown, planId: unknown) => {
+    if (!isText(id, 128) || !isText(clientKey, 64)) throw new Error('Cliente no válido.');
+    if (planId !== undefined && planId !== null && !isText(planId, 64)) throw new Error('Plan no válido.');
+    try {
+      return await needClient().sendPlan(id, clientKey, parsePlanContent(content), (planId as string | null) ?? undefined);
+    } catch (e) {
+      if (e instanceof Error && e.message.startsWith('bad_plan')) throw new Error('Al plan le falta algo: revisa el título y que cada día tenga contenido.');
+      throw e;
+    }
+  });
+
+  handle('plans:delete', async (id: unknown, planId: unknown) => {
+    if (!isText(id, 128) || !isText(planId, 64)) throw new Error('Plan no válido.');
+    return needClient().deletePlan(id, planId);
+  });
 }
 
 async function poll(): Promise<void> {

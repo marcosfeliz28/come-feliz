@@ -2,6 +2,7 @@ import Constants from 'expo-constants';
 
 import { API_URL } from '../config';
 import type { AiReportPayload } from './aiReport';
+import type { ChatWireMessage } from './chatClient';
 import type { SealedBox } from './e2e';
 import { dropSession, getSessionToken, type SessionResponse } from './session';
 import type { Locale } from './types';
@@ -260,7 +261,7 @@ export function reportAiResult(payload: AiReportPayload): Promise<{ ok: boolean 
 
 /* ---------- Chat with the coach (docs/CENTRAL_COACH.md, server routes/chat.ts) ---------- */
 
-export type ChatWireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio'; box: SealedBox; createdAt: number; readAt: number | null };
+export type { ChatWireMessage };
 
 export function chatInfo(): Promise<{ coachBoxKey: string; myKey: string | null }> {
   return authorized('/v1/chat/info', {}, {}, 15_000);
@@ -282,3 +283,6 @@ export function chatRead(upTo: number): Promise<{ ok: boolean }> {
   return authorized('/v1/chat/read', { upTo }, {}, 15_000);
 }
 
+export function chatPlans(): Promise<{ plans: { id: string; kind: 'diet' | 'routine'; box: SealedBox; createdAt: number; updatedAt: number }[] }> {
+  return authorized('/v1/chat/plans', {}, {}, 20_000);
+}

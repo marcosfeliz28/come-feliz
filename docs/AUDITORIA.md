@@ -3763,3 +3763,29 @@ Servidor: 39 archivos y 716 pruebas.
 - App: 571 pruebas; `tsc` y `eslint` limpios.
 
 **No comprobado:** la pantalla en un teléfono.
+
+## 19 de octubre de 2026: tanda C6, dietas y rutinas por cliente (apagada)
+
+**Hecho:**
+- **Formato común** `src/lib/planContent.ts`:
+  - dieta: días, comidas y alimentos con su cantidad;
+  - rutina: días y ejercicios con series, repeticiones y descanso;
+  - límites de tamaño, solo texto y sin caracteres de control;
+  - Marcos escribe una línea por alimento («Mangú — 1 taza») o por ejercicio («Sentadilla 4x12 descanso 60 s»).
+- **Servidor:** tabla `coach_plans` (migración 0016, publicada) y rutas `plan-put`, `plan-list` y `plan-delete` para el programa y `/v1/chat/plans` para el cliente.
+  - Solo planes cifrados del coach, que el cliente pueda abrir.
+  - Hasta 50 por cliente.
+  - Al retirar uno se borra su contenido.
+  - Aviso «te envió un plan» sin contenido.
+  - Se borran con la cuenta.
+- **Programa:** botón «Planes» en cada cliente, con la lista, «Nueva dieta», «Nueva rutina», «Editar», que reemplaza con el mismo id, y «Retirar».
+- **App:** pantalla «Mi plan», con el botón en la pestaña Coach solo con `FEATURES.chat`. Muestra solo planes que vienen de la llave del coach y que pasan la comprobación.
+
+**Comprobado:**
+- `planContent.test.ts`, 4 pruebas.
+- La prueba de punta a punta ahora también envía una dieta, la reemplaza, la abre en el teléfono y la retira. El contenido no aparece en la base de datos.
+- Capturas del editor con datos de ejemplo.
+- App: 575 pruebas. Servidor: 40 archivos y 717 pruebas.
+- Paquete de Windows fabricado de nuevo.
+
+**No comprobado:** en un teléfono y en una PC con Windows reales.

@@ -10,6 +10,7 @@ Diseño del 19 de octubre de 2026. Es la «Central de Marcos en su laptop» de l
 - **C1** hecha: el cifrado.
 - **C2** hecha y publicada, pero apagada: el chat en el servidor.
 - **C4**, primera parte, hecha: el programa de la PC con el chat de texto y audio (`coach-app/`).
+- **C6** hecha, apagada: dietas y rutinas por cliente. Se escriben en el programa y el cliente las ve en «Mi plan».
 - **Falta** la parte de la app (C3) y las tandas C5 a C8.
 
 ## Qué es

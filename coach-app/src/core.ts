@@ -9,6 +9,7 @@ import { sha256 } from '@noble/hashes/sha256';
 import { fromBase64Url, toBase64Url } from '../../src/lib/base64';
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioType } from '../../src/lib/chatPayload';
 import { generateBoxKeys, open, publicKeyOf, safetyCode, seal, type BoxKeys, type Random, type SealedBox } from '../../src/lib/e2e';
+import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
 
 export const SIGNED_PREFIX = 'come-feliz/coach-app/v1';
 export const DEFAULT_SERVER = 'https://come-feliz-server.marcosfeliz.workers.dev';
@@ -130,6 +131,28 @@ export class CoachClient {
 
   markRead(client: string, upTo: number) {
     return this.request<{ ok: boolean }>('/v1/coach-app/read', { client, upTo });
+  }
+
+  /** Sends (or replaces, with the same id) a diet or routine for one client. Checked before it leaves the PC. */
+  sendPlan(client: string, clientKey: string, content: PlanContent, id?: string) {
+    const plan = parsePlanContent(content);
+    const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [clientKey, this.keys.box.publicKey], this.random);
+    return this.request<{ ok: boolean; notified: boolean }>('/v1/coach-app/plan-put', { client, id: id ?? this.newId(), kind: plan.kind, box });
+  }
+
+  async plans(client: string): Promise<{ id: string; updatedAt: number; ok: boolean; plan?: PlanContent }[]> {
+    const res = await this.request<{ plans: { id: string; box: SealedBox; updatedAt: number }[] }>('/v1/coach-app/plan-list', { client });
+    return res.plans.map((p) => {
+      try {
+        return { id: p.id, updatedAt: p.updatedAt, ok: true, plan: parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, this.keys.box, this.keys.box.publicKey)))) };
+      } catch {
+        return { id: p.id, updatedAt: p.updatedAt, ok: false };
+      }
+    });
+  }
+
+  deletePlan(client: string, id: string) {
+    return this.request<{ ok: boolean }>('/v1/coach-app/plan-delete', { client, id });
   }
 }
 

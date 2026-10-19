@@ -405,6 +405,16 @@ export const es = {
     sendError: 'No se pudo enviar. Revisa tu conexión e inténtalo otra vez.',
     whatsapp: 'Prefiero escribir por WhatsApp',
   },
+  myPlan: {
+    title: 'Mi plan',
+    subtitle: 'Las dietas y rutinas que te envió {{coach}}.',
+    empty: '{{coach}} todavía no te ha enviado ningún plan. Te avisaremos cuando llegue.',
+    unreadable: 'No se pudo abrir este plan.',
+    diet: 'Dieta',
+    routine: 'Rutina',
+    rest: 'descanso {{rest}}',
+    updated: 'Actualizado el {{date}}',
+  },
   photo: {
     analyzeSaved: 'Analizar esta foto con IA',
     analyzeSavedHint: 'Se usa como una foto nueva: se envía a analizar solo con tu permiso y gasta una foto de tus créditos.',

@@ -7,8 +7,21 @@ import { describe, expect, it } from "vitest";
 import { CoachClient, createCoachKeys, publicKeys } from "../../coach-app/src/core";
 import { decodeText, encodeAudio, encodeText } from "../../src/lib/chatPayload";
 import { generateBoxKeys, open, seal } from "../../src/lib/e2e";
+import { openCoachPlans } from "../../src/lib/chatClient";
 import { bytesToBase64Url } from "../src/lib/base64url";
-import { handleChatKey, handleChatList, handleChatSend, handleCoachMessages, handleCoachRead, handleCoachSend, handleCoachThreads } from "../src/routes/chat";
+import {
+  handleChatKey,
+  handleChatList,
+  handleChatPlans,
+  handleChatSend,
+  handleCoachMessages,
+  handleCoachPlanDelete,
+  handleCoachPlanList,
+  handleCoachPlanPut,
+  handleCoachRead,
+  handleCoachSend,
+  handleCoachThreads,
+} from "../src/routes/chat";
 import { auth, makeEnv, NOW } from "./helpers/setup";
 
 const random = (n: number) => crypto.getRandomValues(new Uint8Array(n));
@@ -37,6 +50,9 @@ describe("chat from end to end", () => {
       "/v1/coach-app/messages": handleCoachMessages,
       "/v1/coach-app/send": handleCoachSend,
       "/v1/coach-app/read": handleCoachRead,
+      "/v1/coach-app/plan-put": handleCoachPlanPut,
+      "/v1/coach-app/plan-list": handleCoachPlanList,
+      "/v1/coach-app/plan-delete": handleCoachPlanDelete,
     };
     const fetchImpl = (async (url: string, init?: RequestInit) => {
       const path = new URL(url).pathname;
@@ -61,5 +77,17 @@ describe("chat from end to end", () => {
     // And Marcos sees his own messages in his history too.
     expect((await program.messages(CLIENT)).messages.map((m) => m.ok)).toEqual([true, true, true]);
     expect(encodeAudio).toBeTypeOf("function");
+
+    // A diet for this client: Marcos sends it, replaces it, the phone opens it; then he withdraws it.
+    const diet = { v: 1 as const, kind: "diet" as const, title: "Semana 1", days: [{ label: "Lunes", meals: [{ name: "Desayuno", items: [{ food: "Mangú", amount: "1 taza" }] }] }] };
+    await program.sendPlan(CLIENT, inbox.clientKey, diet, "plan-semana-1-0001");
+    await program.sendPlan(CLIENT, inbox.clientKey, { ...diet, title: "Semana 1 (ajustada)" }, "plan-semana-1-0001");
+    expect(JSON.stringify(d1.query("SELECT box FROM coach_plans"))).not.toContain("Mangú");
+    const phonePlans = (await asPhone(handleChatPlans, {})).plans as never[];
+    const opened = openCoachPlans(phonePlans, { me: phone, coachKey: pub.COACH_BOX_KEY });
+    expect(opened).toMatchObject([{ ok: true, plan: { title: "Semana 1 (ajustada)", kind: "diet" } }]);
+    expect((await program.plans(CLIENT))[0]).toMatchObject({ ok: true, plan: { title: "Semana 1 (ajustada)" } });
+    await program.deletePlan(CLIENT, "plan-semana-1-0001");
+    expect((await asPhone(handleChatPlans, {})).plans).toEqual([]);
   });
 });

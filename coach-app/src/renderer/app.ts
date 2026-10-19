@@ -17,6 +17,7 @@ type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio'; cr
 const root = document.getElementById('app')!;
 let threads: Thread[] = [];
 let current: Thread | null = null;
+let view: 'chat' | 'plans' = 'chat';
 let error = '';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...children: (Node | string | null)[]) {
@@ -121,6 +122,7 @@ async function renderMain(): Promise<void> {
     item.onclick = item.onkeydown = (e: Event) => {
       if (e instanceof KeyboardEvent && e.key !== 'Enter') return;
       current = t;
+      view = 'chat';
       void renderMain();
     };
     list.append(item);
@@ -129,7 +131,7 @@ async function renderMain(): Promise<void> {
     el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' })),
     list,
   );
-  const right = current ? await chatPane(current) : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
+  const right = current ? await (view === 'plans' ? plansPane(current) : chatPane(current)) : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
   root.replaceChildren(el('div', { class: 'layout' }, side, right));
 }
 
@@ -160,7 +162,7 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
 
   setTimeout(() => (log.scrollTop = log.scrollHeight));
   return el('section', { class: 'chat' },
-    el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), name),
+    el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), name, plansButton()),
     log,
     el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, record, whatsapp, errorLine())),
   );
@@ -231,5 +233,136 @@ window.central.onChanged(() => {
   void renderMain();
 });
 void setup();
+
+
+/* ---------- plans per client: diets and routines (batch C6) ---------- */
+
+type Item = { food: string; amount: string };
+type Day = { label: string; meals?: { name: string; items: Item[] }[]; exercises?: { name: string; sets: string; reps: string; rest?: string }[] };
+type Plan = { v: 1; kind: 'diet' | 'routine'; title: string; notes?: string; days: Day[] };
+type StoredPlan = { id: string; updatedAt: number; ok: boolean; plan?: Plan };
+
+const MEALS = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'];
+let editing: { id: string | null; plan: Plan } | null = null;
+
+function plansButton(): HTMLElement {
+  const b = el('button', { class: 'ghost', textContent: '📋 Planes' });
+  b.onclick = () => {
+    view = 'plans';
+    editing = null;
+    void renderMain();
+  };
+  return b;
+}
+
+async function plansPane(t: Thread): Promise<HTMLElement> {
+  const back = el('button', { class: 'ghost', textContent: '← Volver al chat' });
+  back.onclick = () => {
+    view = 'chat';
+    void renderMain();
+  };
+  const header = el('header', {}, el('h2', { textContent: `Planes de ${t.name ?? shortId(t.client)}` }), back);
+  if (editing) return el('section', { class: 'chat' }, header, editor(t, editing), el('div'));
+
+  const stored = (await call<StoredPlan[]>('plans:list', t.client)) ?? [];
+  const list = el('div', { class: 'log' });
+  if (!stored.length) list.append(el('p', { class: 'muted', textContent: 'Todavía no le has enviado ningún plan.' }));
+  for (const p of stored) {
+    const row = el('div', { class: 'msg' }, el('strong', { textContent: p.ok ? `${p.plan!.kind === 'diet' ? '🍽 Dieta' : '🏋 Rutina'}: ${p.plan!.title}` : 'No se pudo leer este plan.' }), el('small', { textContent: `Actualizado ${when(p.updatedAt)}` }));
+    if (p.ok) {
+      const edit = el('button', { class: 'ghost', textContent: 'Editar' });
+      edit.onclick = () => {
+        editing = { id: p.id, plan: p.plan! };
+        void renderMain();
+      };
+      const remove = el('button', { class: 'ghost', textContent: 'Retirar' });
+      remove.onclick = async () => {
+        if (!confirm('¿Retirar este plan? El cliente dejará de verlo.')) return;
+        await call('plans:delete', t.client, p.id);
+        void renderMain();
+      };
+      row.append(el('div', { class: 'row' }, edit, remove));
+    }
+    list.append(row);
+  }
+  const newDiet = el('button', { textContent: 'Nueva dieta' });
+  newDiet.onclick = () => {
+    editing = { id: null, plan: { v: 1, kind: 'diet', title: '', days: [{ label: 'Lunes', meals: MEALS.map((name) => ({ name, items: [] })) }] } };
+    void renderMain();
+  };
+  const newRoutine = el('button', { textContent: 'Nueva rutina' });
+  newRoutine.onclick = () => {
+    editing = { id: null, plan: { v: 1, kind: 'routine', title: '', days: [{ label: 'Día 1', exercises: [] }] } };
+    void renderMain();
+  };
+  return el('section', { class: 'chat' }, header, list, el('div', { class: 'compose' }, el('div', { class: 'row' }, newDiet, newRoutine, errorLine())));
+}
+
+const foodText = (items: Item[]) => items.map((i) => (i.amount ? `${i.food} — ${i.amount}` : i.food)).join('\n');
+const exerciseText = (d: Day) => (d.exercises ?? []).map((e) => `${e.name} ${e.sets}x${e.reps}${e.rest ? ` descanso ${e.rest}` : ''}`).join('\n');
+
+function parseFoods(text: string): Item[] {
+  return text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+    const m = /^(.*?)\s*(?:—|–|-|:)\s+(.+)$/.exec(l);
+    return m ? { food: m[1]!.trim(), amount: m[2]!.trim() } : { food: l, amount: '' };
+  });
+}
+
+function parseExercises(text: string) {
+  return text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean).map((l) => {
+    const m = /^(.*?)\s+(\d{1,2})\s*[x×]\s*([\w\-–/ ]+?)(?:\s+(?:descanso|rest)\s+(.+))?$/i.exec(l);
+    return m ? { name: m[1]!.trim(), sets: m[2]!, reps: m[3]!.trim(), ...(m[4] ? { rest: m[4].trim() } : {}) } : { name: l, sets: '-', reps: '-' };
+  });
+}
+
+/** The editor: title, notes and each day with plain text, one line per food or exercise. */
+function editor(t: Thread, e: { id: string | null; plan: Plan }): HTMLElement {
+  const p = e.plan;
+  const title = el('input', { value: p.title, placeholder: 'Título, por ejemplo «Semana 1»', maxLength: 80 });
+  title.oninput = () => (p.title = title.value);
+  const notes = el('textarea', { rows: 2, value: p.notes ?? '', placeholder: 'Notas para el cliente (opcional)', maxLength: 3000 });
+  notes.oninput = () => (p.notes = notes.value || undefined);
+  const days = el('div', { class: 'log' });
+  p.days.forEach((d, i) => {
+    const label = el('input', { value: d.label, maxLength: 120 });
+    label.oninput = () => (d.label = label.value);
+    const remove = el('button', { class: 'ghost', textContent: 'Quitar día' });
+    remove.onclick = () => {
+      p.days.splice(i, 1);
+      void renderMain();
+    };
+    const box = el('div', { class: 'msg' }, el('div', { class: 'row' }, label, remove));
+    if (p.kind === 'diet') {
+      for (const meal of d.meals ?? []) {
+        const area = el('textarea', { rows: 3, value: foodText(meal.items), placeholder: 'Una línea por alimento: Mangú — 1 taza' });
+        area.oninput = () => (meal.items = parseFoods(area.value));
+        box.append(el('strong', { textContent: meal.name }), area);
+      }
+    } else {
+      const area = el('textarea', { rows: 6, value: exerciseText(d), placeholder: 'Una línea por ejercicio: Sentadilla 4x12 descanso 60 s' });
+      area.oninput = () => (d.exercises = parseExercises(area.value));
+      box.append(area);
+    }
+    days.append(box);
+  });
+  const addDay = el('button', { class: 'ghost', textContent: 'Añadir día' });
+  addDay.onclick = () => {
+    p.days.push(p.kind === 'diet' ? { label: `Día ${p.days.length + 1}`, meals: MEALS.map((name) => ({ name, items: [] })) } : { label: `Día ${p.days.length + 1}`, exercises: [] });
+    void renderMain();
+  };
+  const send = el('button', { textContent: e.id ? 'Guardar cambios y enviar' : 'Enviar al cliente' });
+  send.onclick = async () => {
+    // Empty meals are left out, so a day can have only lunch and dinner.
+    const clean: Plan = { ...p, days: p.days.map((d) => (p.kind === 'diet' ? { ...d, meals: (d.meals ?? []).filter((m) => m.items.length) } : d)) };
+    if ((await call('plans:send', t.client, t.clientKey, clean, e.id)) !== null) editing = null;
+    void renderMain();
+  };
+  const cancel = el('button', { class: 'ghost', textContent: 'Cancelar' });
+  cancel.onclick = () => {
+    editing = null;
+    void renderMain();
+  };
+  return el('div', { class: 'log' }, el('h2', { textContent: p.kind === 'diet' ? 'Dieta' : 'Rutina' }), title, notes, days, el('div', { class: 'row' }, addDay, send, cancel), errorLine());
+}
 
 export {};

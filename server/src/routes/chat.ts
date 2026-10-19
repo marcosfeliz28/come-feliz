@@ -13,6 +13,10 @@
  *   POST /v1/coach-app/messages { client, after? } → { messages, more, clientKey }
  *   POST /v1/coach-app/send { client, id, kind, box } → { seq, createdAt, notified }
  *   POST /v1/coach-app/read { client, upTo }       → { ok }
+ *   POST /v1/coach-app/plan-put { client, id, kind: diet|routine, box } → { ok, notified }
+ *   POST /v1/coach-app/plan-list { client }        → { plans }
+ *   POST /v1/coach-app/plan-delete { client, id }  → { ok }
+ * Client: POST /v1/chat/plans → { plans } (diets and routines from the coach, encrypted).
  *
  * When Marcos answers, the client's phone gets «Marcos te respondió», never the text. Nothing identifying is logged.
  */
@@ -233,11 +237,14 @@ export async function handleCoachRead(request: Request, env: Env, deps: ChatDeps
 }
 
 /** «Marcos te respondió», without the text: the notification goes through Apple, Google and Expo. */
-async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch): Promise<boolean> {
+async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch, what: "chat" | "plan" = "chat"): Promise<boolean> {
   const row = await env.DB.prepare("SELECT token, locale FROM push_tokens WHERE app_user_id = ?").bind(appUserId).first<{ token: string; locale: string }>();
   if (!row) return false;
   const name = coachName(env);
-  const body = row.locale === "en" ? `${name} replied in the chat.` : `${name} te respondió en el chat.`;
+  const body =
+    what === "plan"
+      ? row.locale === "en" ? `${name} sent you a plan.` : `${name} te envió un plan.`
+      : row.locale === "en" ? `${name} replied in the chat.` : `${name} te respondió en el chat.`;
   const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
   const access = secret(env.EXPO_ACCESS_TOKEN);
   if (access) headers.Authorization = `Bearer ${access}`;
@@ -245,7 +252,7 @@ async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch
     const res = await fetchImpl(EXPO_PUSH_URL, {
       method: "POST",
       headers,
-      body: JSON.stringify([{ to: row.token, title: name, body, sound: "default", data: { type: "chat" } }]),
+      body: JSON.stringify([{ to: row.token, title: name, body, sound: "default", data: { type: what } }]),
       signal: AbortSignal.timeout(PUSH_TIMEOUT_MS),
     });
     return res.ok;
@@ -254,3 +261,63 @@ async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch
     return false;
   }
 }
+
+/* ---------- plans per client (batch C6) ---------- */
+
+type PlanRow = { id: string; kind: "diet" | "routine"; box: string; created_at: number; updated_at: number };
+const planView = (r: PlanRow) => ({ id: r.id, kind: r.kind, box: JSON.parse(r.box) as unknown, createdAt: r.created_at, updatedAt: r.updated_at });
+
+async function plansOf(db: D1Database, appUserId: string) {
+  const { results } = await db
+    .prepare("SELECT id, kind, box, created_at, updated_at FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL ORDER BY updated_at DESC LIMIT ?")
+    .bind(appUserId, CHAT_LIMITS.plansPerClient)
+    .all<PlanRow>();
+  return results.map(planView);
+}
+
+export async function handleChatPlans(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY);
+  if ((await reserveAttempt(env.DB, `chat-plans:${c.appUserId}`, hourBucket(c.now), 120)) === null) throw rateLimited("chat_plans");
+  return json({ plans: await plansOf(env.DB, c.appUserId) });
+}
+
+export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SEND_BODY);
+  const who = await clientOf(env.DB, c.body.client);
+  const id = idOf(c.body.id);
+  const kind = c.body.kind;
+  if (kind !== "diet" && kind !== "routine") throw new HttpError(400, "bad_request", "Tipo de plan no válido.");
+  const box = parseBox(c.body.box, "plan");
+  checkParties(box, coachBoxKey(env), who.key);
+  const owner = await env.DB.prepare("SELECT app_user_id FROM coach_plans WHERE id = ?").bind(id).first<{ app_user_id: string }>();
+  if (owner && owner.app_user_id !== who.id) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  if (!owner) {
+    const count = await env.DB.prepare("SELECT COUNT(*) AS n FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL").bind(who.id).first<{ n: number }>();
+    if ((count?.n ?? 0) >= CHAT_LIMITS.plansPerClient) throw new HttpError(409, "too_many_plans", "Este cliente ya tiene demasiados planes: retira alguno.");
+  }
+  const text = JSON.stringify(box);
+  await env.DB.prepare(
+    `INSERT INTO coach_plans (id, app_user_id, kind, box, bytes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET kind = excluded.kind, box = excluded.box, bytes = excluded.bytes, updated_at = excluded.updated_at, deleted_at = NULL`,
+  )
+    .bind(id, who.id, kind, text, text.length, c.now, c.now)
+    .run();
+  const notified = await notifyClient(env, who.id, deps.fetchImpl ?? fetch, "plan");
+  return json({ ok: true, notified });
+}
+
+export async function handleCoachPlanList(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SMALL_BODY);
+  const who = await clientOf(env.DB, c.body.client);
+  return json({ plans: await plansOf(env.DB, who.id), clientKey: who.key });
+}
+
+export async function handleCoachPlanDelete(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SMALL_BODY);
+  const who = await clientOf(env.DB, c.body.client);
+  const id = idOf(c.body.id);
+  // Withdrawn plans keep no content: the box is replaced by an empty object.
+  await env.DB.prepare("UPDATE coach_plans SET deleted_at = ?, box = '{}', bytes = 2 WHERE id = ? AND app_user_id = ?").bind(c.now, id, who.id).run();
+  return json({ ok: true });
+}
+

@@ -14,6 +14,9 @@ const CHANNELS = [
   'chat:sendText',
   'chat:sendAudio',
   'chat:whatsappText',
+  'plans:list',
+  'plans:send',
+  'plans:delete',
 ] as const;
 
 contextBridge.exposeInMainWorld('central', {

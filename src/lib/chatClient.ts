@@ -1,13 +1,16 @@
 import { toBase64Url } from './base64';
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioPayload } from './chatPayload';
 import { open, seal, type BoxKeys, type Random, type SealedBox } from './e2e';
-import type { ChatWireMessage } from './api';
+import { parsePlanContent, type PlanContent } from './planContent';
 
 /*
  * The client's side of the chat with the coach (docs/CENTRAL_COACH.md, batch C3). Pure, with its network and storage
  * passed in, like planSyncRunner.ts. The phone keeps its own X25519 key (chatKeys.ts); every message is sealed for the
  * coach and for the phone itself, so the history can be read again on this phone.
  */
+
+/** A message as the server sends it (server/src/routes/chat.ts). */
+export type ChatWireMessage = { seq: number; id: string; sender: 'client' | 'coach'; kind: 'text' | 'audio'; box: SealedBox; createdAt: number; readAt: number | null };
 
 export type ChatDeps = {
   random: Random;
@@ -79,3 +82,18 @@ export async function markChatRead(deps: ChatDeps, messages: readonly ChatMessag
   const last = [...messages].reverse().find((m) => m.sender === 'coach' && m.readAt === null);
   if (last) await deps.read(last.seq);
 }
+
+export type CoachPlan = { id: string; updatedAt: number; ok: boolean; plan?: PlanContent };
+
+/** Opens the plans the coach sent: only from the coach's key, only if they pass the same checks as in his program. */
+export function openCoachPlans(plans: readonly { id: string; box: SealedBox; updatedAt: number }[], s: ChatSession): CoachPlan[] {
+  return plans.map((p) => {
+    try {
+      const plan = parsePlanContent(JSON.parse(new TextDecoder().decode(open(p.box, s.me, s.coachKey))));
+      return { id: p.id, updatedAt: p.updatedAt, ok: true, plan };
+    } catch {
+      return { id: p.id, updatedAt: p.updatedAt, ok: false };
+    }
+  });
+}
+

@@ -304,6 +304,7 @@ export async function deleteAccount(db: D1Database, accountId: string, plans?: {
       await db.batch([
         db.prepare("DELETE FROM chat_messages WHERE app_user_id = ?").bind(plans.appUserId),
         db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(plans.appUserId),
+        db.prepare("DELETE FROM coach_plans WHERE app_user_id = ?").bind(plans.appUserId),
       ]);
     } catch {
       console.error({ event: "chat_delete_failed" });

@@ -965,6 +965,16 @@ Un mismo `id` se guarda una sola vez.
 **Retención (A VERIFICAR con el abogado):** textos 365 días, audios 90; todo se borra al eliminar la cuenta vinculada.
 Tablas `chat_keys`, `chat_messages` y `coach_app_state` (migración 0015).
 
+**Planes por cliente (tanda C6, migración 0016, tabla `coach_plans`):**
+- **Rutas del programa:**
+  - `/v1/coach-app/plan-put` `{ client, id, kind: "diet" | "routine", box }`. Crea, o reemplaza si se repite el `id`. Hasta 50 planes por cliente y 200 000 caracteres cifrados por plan;
+  - `/v1/coach-app/plan-list` `{ client }`;
+  - `/v1/coach-app/plan-delete` `{ client, id }`. El plan se retira y su contenido se borra.
+- **Ruta del cliente:** `/v1/chat/plans` devuelve `{ plans }`.
+- **El contenido** va cifrado (cf-box-v1). Es el JSON de `src/lib/planContent.ts`: una dieta (días, comidas y alimentos con su cantidad) o una rutina (días y ejercicios con series, repeticiones y descanso).
+- **Comprobación:** la app y el programa comprueban el plan con `parsePlanContent`.
+- **Aviso al teléfono:** «Marcos Feliz te envió un plan.», sin el contenido.
+
 ## Variables de configuración (`server/wrangler.jsonc` → `vars`)
 
 | Variable | Por defecto | Uso |

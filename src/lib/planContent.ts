@@ -1,0 +1,107 @@
+/*
+ * A plan Marcos sends to one client from his desktop program (docs/CENTRAL_COACH.md, batch C6): a diet or a routine,
+ * written by him. It travels end-to-end encrypted (cf-box-v1) as this JSON; the app and the program both check it
+ * with parsePlanContent, so a broken or oversized plan is never shown. Plain text only: nothing is rendered as HTML.
+ */
+
+export const PLAN_KINDS = ['diet', 'routine'] as const;
+export type PlanKind = (typeof PLAN_KINDS)[number];
+
+export type DietItem = { food: string; amount: string };
+export type DietMeal = { name: string; items: DietItem[]; note?: string };
+export type RoutineExercise = { name: string; sets: string; reps: string; rest?: string; note?: string };
+export type PlanDay = { label: string; meals?: DietMeal[]; exercises?: RoutineExercise[]; note?: string };
+
+export type PlanContent = { v: 1; kind: PlanKind; title: string; notes?: string; days: PlanDay[] };
+
+export const PLAN_LIMITS = { title: 80, text: 120, note: 1000, notes: 3000, days: 31, meals: 8, items: 20, exercises: 20 } as const;
+
+const fail = (why: string): never => {
+  throw new Error(`bad_plan:${why}`);
+};
+
+function str(v: unknown, max: number, field: string, optional = false): string | undefined {
+  if (v === undefined || v === null || v === '') {
+    if (optional) return undefined;
+    fail(field);
+  }
+  if (typeof v !== 'string') return fail(field);
+  const s = v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '').trim();
+  if (s === '') return optional ? undefined : fail(field);
+  if ([...s].length > max) fail(field);
+  return s;
+}
+
+function list(v: unknown, max: number, field: string): unknown[] {
+  if (!Array.isArray(v) || v.length > max) fail(field);
+  return v as unknown[];
+}
+
+const rec = (v: unknown, field: string): Record<string, unknown> => (v && typeof v === 'object' && !Array.isArray(v) ? (v as Record<string, unknown>) : fail(field));
+
+/** The plan, cleaned and within limits, or an error saying which part is wrong. */
+export function parsePlanContent(raw: unknown): PlanContent {
+  const p = rec(raw, 'plan');
+  if (p.v !== 1) fail('version');
+  const kind = p.kind;
+  if (kind !== 'diet' && kind !== 'routine') return fail('kind');
+  const days = list(p.days, PLAN_LIMITS.days, 'days').map((d, i): PlanDay => {
+    const day = rec(d, `day${i}`);
+    const label = str(day.label, PLAN_LIMITS.text, `day${i}.label`)!;
+    const note = str(day.note, PLAN_LIMITS.note, `day${i}.note`, true);
+    if (kind === 'diet') {
+      const meals = list(day.meals, PLAN_LIMITS.meals, `day${i}.meals`).map((m, j) => {
+        const meal = rec(m, `meal${j}`);
+        return {
+          name: str(meal.name, PLAN_LIMITS.text, `meal${j}.name`)!,
+          items: list(meal.items, PLAN_LIMITS.items, `meal${j}.items`).map((it, k) => {
+            const item = rec(it, `item${k}`);
+            return { food: str(item.food, PLAN_LIMITS.text, `item${k}.food`)!, amount: str(item.amount, PLAN_LIMITS.text, `item${k}.amount`, true) ?? '' };
+          }),
+          ...(str(meal.note, PLAN_LIMITS.note, `meal${j}.note`, true) ? { note: str(meal.note, PLAN_LIMITS.note, 'note', true) } : {}),
+        };
+      });
+      return { label, meals, ...(note ? { note } : {}) };
+    }
+    const exercises = list(day.exercises, PLAN_LIMITS.exercises, `day${i}.exercises`).map((e, j) => {
+      const ex = rec(e, `exercise${j}`);
+      const rest = str(ex.rest, PLAN_LIMITS.text, `exercise${j}.rest`, true);
+      const exNote = str(ex.note, PLAN_LIMITS.note, `exercise${j}.note`, true);
+      return {
+        name: str(ex.name, PLAN_LIMITS.text, `exercise${j}.name`)!,
+        sets: str(ex.sets, 20, `exercise${j}.sets`)!,
+        reps: str(ex.reps, 40, `exercise${j}.reps`)!,
+        ...(rest ? { rest } : {}),
+        ...(exNote ? { note: exNote } : {}),
+      };
+    });
+    return { label, exercises, ...(note ? { note } : {}) };
+  });
+  if (days.length === 0) fail('days');
+  const notes = str(p.notes, PLAN_LIMITS.notes, 'notes', true);
+  return { v: 1, kind, title: str(p.title, PLAN_LIMITS.title, 'title')!, ...(notes ? { notes } : {}), days };
+}
+
+/**
+ * The simple text Marcos writes in his program, one line per food: «Mangú — 1 taza» (or «Mangú: 1 taza», or just
+ * «Mangú»). Empty lines are skipped.
+ */
+export function parseFoodLines(text: string): DietItem[] {
+  return text
+    .split(/\r?\n/)
+    .map((l) => l.trim())
+    .filter(Boolean)
+    .map((l) => {
+      const m = /^(.*?)\s*(?:—|–|-|:)\s+(.+)$/.exec(l);
+      return m ? { food: m[1]!.trim(), amount: m[2]!.trim() } : { food: l, amount: '' };
+    });
+}
+
+/** One exercise per line: «Sentadilla 4x12 descanso 60 s» → name, sets, reps and rest. */
+export function parseExerciseLine(line: string): RoutineExercise | null {
+  const l = line.trim();
+  if (!l) return null;
+  const m = /^(.*?)\s+(\d{1,2})\s*[x×]\s*([\w\-–/ ]+?)(?:\s+(?:descanso|rest)\s+(.+))?$/i.exec(l);
+  if (!m) return { name: l, sets: '-', reps: '-' };
+  return { name: m[1]!.trim(), sets: m[2]!, reps: m[3]!.trim(), ...(m[4] ? { rest: m[4].trim() } : {}) };
+}

@@ -4,9 +4,8 @@
  * phone registers its key once, its messages are readable by the coach and by itself, the coach's by the phone, and a
  * box from another key is shown as unreadable instead of being trusted.
  */
-import type { ChatWireMessage } from '../api';
 import { decodeText, encodeText } from '../chatPayload';
-import { loadChat, markChatRead, sendChatAudio, sendChatText, startChat, type ChatDeps } from '../chatClient';
+import { loadChat, markChatRead, sendChatAudio, sendChatText, startChat, type ChatDeps, type ChatWireMessage } from '../chatClient';
 import { generateBoxKeys, open, seal, type SealedBox } from '../e2e';
 
 const random = (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n));

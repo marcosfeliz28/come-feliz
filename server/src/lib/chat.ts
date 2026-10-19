@@ -19,6 +19,8 @@ export const CHAT_LIMITS = {
   audioPerHour: 20,
   listPage: 100,
   coachRequestsPerHour: 2000,
+  planChars: 200_000,
+  plansPerClient: 50,
 } as const;
 
 export const COACH_CLOCK_SKEW_MS = 5 * 60 * 1000;
@@ -44,11 +46,11 @@ const bad = (message: string) => new HttpError(400, "bad_request", message);
 export const isBoxKey = (v: unknown): v is string => typeof v === "string" && KEY.test(v);
 
 /** A cf-box-v1 the server can store: well formed, within the size of its kind. */
-export function parseBox(raw: unknown, kind: ChatKind): Box {
+export function parseBox(raw: unknown, kind: ChatKind | "plan"): Box {
   if (!isRecord(raw) || raw.v !== 1) throw bad("El mensaje no es válido.");
   const { from, eph, nonce, ct, keys } = raw;
   if (!isBoxKey(from) || !isBoxKey(eph) || typeof nonce !== "string" || !NONCE.test(nonce)) throw bad("El mensaje no es válido.");
-  const max = kind === "audio" ? CHAT_LIMITS.audioChars : CHAT_LIMITS.textChars;
+  const max = kind === "audio" ? CHAT_LIMITS.audioChars : kind === "plan" ? CHAT_LIMITS.planChars : CHAT_LIMITS.textChars;
   if (typeof ct !== "string" || ct.length < 22 || ct.length > max || !B64URL.test(ct)) throw bad("El mensaje es demasiado largo o no es válido.");
   if (!Array.isArray(keys) || keys.length < 1 || keys.length > 8) throw bad("El mensaje no es válido.");
   const parsed = keys.map((k) => {
