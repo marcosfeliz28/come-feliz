@@ -3592,3 +3592,18 @@ El dueño mandó una lista que circula en redes («12 reasons Apple rejects your
 - La ruta nueva en el servidor publicado: **no está desplegada**. Hace falta `npm run deploy`, que aplica la migración 0014, antes de la versión de la app que trae el botón.
 - iPad.
 - «Restaurar compras» con compras de prueba.
+
+## 19 de octubre de 2026: servidor con los reportes y Higgsfield comprobado
+
+El dueño dio permiso para hacer todo lo posible.
+
+**Servidor:**
+- `npm run deploy` aplicó la migración 0014 (`ai_reports`) y publicó la versión `79a33e4f-3d16-4db1-a559-8887b1c00768`.
+- `d1_migrations` cuenta 14 y `ai_reports` está vacía.
+- Desde el 12 de octubre, 1.027 ejecuciones con estado `success` y 0 errores (API de análisis de Cloudflare).
+
+**Higgsfield (O4)**, comprobado con el conector oficial y solo leyendo:
+- plan `ultra`, de pago;
+- en el historial hay imágenes `gpt_image_2_5` del 4 y 5 de octubre, las fechas de las fotos de comida.
+
+**No comprobado:** que el plan ya estuviera activo esos días. El conector muestra el plan de hoy, no el historial de pagos.

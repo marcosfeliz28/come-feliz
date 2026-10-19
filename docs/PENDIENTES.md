@@ -20,7 +20,7 @@ archivo y la línea que se citan.
 | C5 | ~~Reto: cronómetro de descanso y resumen al terminar los 21 días~~ | Retos | **Hecho** (vista previa). Falta la vibración en un teléfono real (T2) |
 | C6 | ~~A6: los favoritos de productos descargados o de IA se pierden al restaurar un respaldo~~ | No | **Hecho**: el respaldo lleva los datos de esos favoritos |
 | C7 | Fase B (sin desplegar): compras de retos, servicios firmados, sincronización y borrado (`docs/FASE_B.md`) | Retos | **Hecha** en servidor y app, apagada. Falta probarla con el servidor en línea y compras de prueba (O2, O3, T3) |
-| C8 | Los 12 motivos de rechazo de Apple (`TIENDAS.md`): dirección del servidor fija en `eas.json` y «Reportar un problema con este resultado» en la foto con IA | Publicar | **Hecho** en el código. Falta desplegar el servidor (migración 0014) antes de la versión de la app que lo trae, y verlo en un teléfono |
+| C8 | Los 12 motivos de rechazo de Apple (`TIENDAS.md`): dirección del servidor fija en `eas.json` y «Reportar un problema con este resultado» en la foto con IA | Publicar | **Hecho** en el código y **desplegado** el 19 de octubre (migración 0014, versión `79a33e4f`). Falta verlo en un teléfono |
 
 ## 2. Lo que necesito que decidas
 
@@ -42,7 +42,7 @@ archivo y la línea que se citan.
 | O1 | Cuentas. **Cloudflare: hecha.** **Google Play: creada** el 5 de octubre como cuenta personal (marcos antonio feliz felix); faltan las tres verificaciones de Google: identidad (documento oficial), un teléfono Android real con la app Play Console y el número de teléfono. Después, la prueba cerrada de 12 personas y 14 días. Faltan Apple Developer, Anthropic, RevenueCat y AdMob | Publicar |
 | O2 | ~~Servidor en internet~~ **Hecho** (5 de octubre): `https://come-feliz-server.marcosfeliz.workers.dev`, con base, tablas y secretos propios. Las páginas abren (comprobado por ti). Falta poner `ANTHROPIC_API_KEY` en el panel de Cloudflare cuando se pruebe la foto con IA (`docs/SERVIDOR_PASO_A_PASO.md`, «Estado») | Publicar |
 | O3 | Productos en las tiendas: los 5 actuales y el precio de `comefeliz_coach_1m`; más adelante, los de retos y planes (30, 150 a 420 y 95 a 255 USD) | Publicar |
-| O4 | **Higgsfield, uso comercial:** las 93 fotos de comida de la app y 3 de las 21 se hicieron con Higgsfield (GPT Image 2.5), igual que el arte y los videos de los retos. Su centro de ayuda dice que no restringe el uso comercial; guías de terceros dicen que el plan gratis lo excluye y pone marca de agua. Confirmar con qué plan se hicieron (de pago y sin marca de agua) y guardar una captura del plan con la fecha. Si no se puede, la app usa los dibujos que ya salen para las 60 fotos que faltan | Publicar |
+| O4 | ~~**Higgsfield, uso comercial**~~ **Comprobado** el 19 de octubre con el conector de Higgsfield: la cuenta tiene el plan **Ultra** (de pago) y en su historial están las imágenes de GPT Image 2.5 del 4 y 5 de octubre. El centro de ayuda de Higgsfield dice que no restringe el uso comercial. Queda solo, si quieres, guardar una factura del plan de esas fechas | — |
 | O5 | Revisión profesional (nutricionista): la fórmula de proteína al 50 %, los 87 platos caseros, el semáforo, el plato y la revisión semanal, y los menús de los retos (AUDITORIA.md:2117; `docs/revision-nutricional`) | Publicar |
 | O6 | Revocación del token de Apple al borrar la cuenta: crear las claves (D9, `PUBLICAR.md`) | Publicar |
 | O7 | Permiso por escrito de la mujer en la que se basa el personaje femenino de los videos (AUDITORIA.md:2736) | Retos |
