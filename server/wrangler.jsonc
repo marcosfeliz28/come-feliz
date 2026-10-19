@@ -85,6 +85,9 @@
     // «Retos y planes» phase B (docs/FASE_B.md): /v1/plans/*. Off until the products exist in the stores, the
     // signing key is set (secret PLANS_SIGNING_KEY) and the app with its public key is out.
     "PLANS_ENABLED": "false",
+    "CHAT_ENABLED": "false",
+    "COACH_APP_PUBLIC_KEY": "",
+    "COACH_BOX_KEY": "",
     "APP_NAME": "Come Feliz",
     "COACH_NAME": "Marcos Feliz",
     // Vincular compras con Apple / Google (opcional para el usuario). Vacío = ese botón responde 503.

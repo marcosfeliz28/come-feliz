@@ -49,6 +49,12 @@ export interface Env {
    * answer 503 not_enabled before touching anything.
    */
   PLANS_ENABLED?: string;
+  /** "true" turns on the chat with the coach (docs/CENTRAL_COACH.md): /v1/chat/* and /v1/coach-app/*. Default "false". */
+  CHAT_ENABLED?: string;
+  /** Ed25519 public key (raw, base64url) of the coach's desktop program: it signs every /v1/coach-app request. */
+  COACH_APP_PUBLIC_KEY?: string;
+  /** X25519 public key (base64url) the clients encrypt their messages to (cf-box-v1). Only Marcos has its pair. */
+  COACH_BOX_KEY?: string;
   /** Ed25519 private key (PKCS#8, base64url) that signs each service's validity for the app. Secret. */
   PLANS_SIGNING_KEY?: string;
   WHATSAPP_NUMBER?: string;
@@ -198,6 +204,10 @@ export function coachCodesEnabled(env: Env): boolean {
 /** «Retos y planes» phase B routes (/v1/plans/*). */
 export function plansEnabled(env: Env): boolean {
   return ["true", "1", "yes"].includes((env.PLANS_ENABLED ?? "").trim().toLowerCase());
+}
+
+export function chatEnabled(env: Env): boolean {
+  return ["true", "1", "yes"].includes((env.CHAT_ENABLED ?? "").trim().toLowerCase());
 }
 
 export function coachMessagesEnabled(env: Env): boolean {

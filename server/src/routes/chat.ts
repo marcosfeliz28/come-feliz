@@ -1,0 +1,256 @@
+/**
+ * Chat between Marcos and his clients (docs/CENTRAL_COACH.md, batch C2; docs/API.md «Chat con el coach»). The
+ * server stores cf-box-v1 boxes it cannot read. With CHAT_ENABLED off every route answers 503 not_enabled first.
+ *
+ * Client (phone session + linked account):
+ *   POST /v1/chat/info                         → { coachBoxKey, myKey }
+ *   POST /v1/chat/key   { publicKey }          → { ok }
+ *   POST /v1/chat/send  { id, kind, box }      → { seq, createdAt }
+ *   POST /v1/chat/list  { after? }             → { messages, more }
+ *   POST /v1/chat/read  { upTo }               → { ok }
+ * Coach's desktop program (Ed25519 signature, X-Coach-Timestamp / X-Coach-Signature):
+ *   POST /v1/coach-app/threads                     → { threads }
+ *   POST /v1/coach-app/messages { client, after? } → { messages, more, clientKey }
+ *   POST /v1/coach-app/send { client, id, kind, box } → { seq, createdAt, notified }
+ *   POST /v1/coach-app/read { client, upTo }       → { ok }
+ *
+ * When Marcos answers, the client's phone gets «Marcos te respondió», never the text. Nothing identifying is logged.
+ */
+import type { Env } from "../env";
+import { chatEnabled, coachName, secret } from "../env";
+import {
+  acceptCoachTimestamp,
+  CHAT_KINDS,
+  CHAT_LIMITS,
+  type ChatKind,
+  type ChatRow,
+  chatView,
+  checkParties,
+  isBoxKey,
+  MESSAGE_ID,
+  parseBox,
+  verifyCoachRequest,
+} from "../lib/chat";
+import { hourBucket } from "../lib/dates";
+import { HttpError, isRecord, json, rateLimited, readBodyLimited } from "../lib/http";
+import { isAccount } from "../lib/planStore";
+import { EXPO_PUSH_URL, PUSH_TIMEOUT_MS } from "../lib/push";
+import { requireSession } from "../lib/session";
+import { reserveAttempt } from "../lib/usage";
+
+const SMALL_BODY = 4 * 1024;
+const SEND_BODY = 600 * 1024;
+
+export interface ChatDeps {
+  now?: () => number;
+  fetchImpl?: typeof fetch;
+}
+
+function enabledOrFail(env: Env): void {
+  if (!chatEnabled(env)) throw new HttpError(503, "not_enabled", "El chat con el coach todavía no está disponible.");
+}
+
+function coachBoxKey(env: Env): string {
+  const key = secret(env.COACH_BOX_KEY)?.trim() ?? "";
+  if (!isBoxKey(key)) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
+  return key;
+}
+
+function parseJson(bytes: Uint8Array, allowEmpty = false): unknown {
+  const text = new TextDecoder().decode(bytes);
+  if (text.trim() === "") {
+    if (allowEmpty) return {};
+    throw new HttpError(400, "bad_request", "Falta el cuerpo de la solicitud.");
+  }
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    throw new HttpError(400, "bad_request", "El cuerpo no es JSON válido.");
+  }
+}
+
+const seqOf = (v: unknown): number => (Number.isSafeInteger(v) && (v as number) >= 0 ? (v as number) : 0);
+
+function kindOf(v: unknown): ChatKind {
+  if (typeof v !== "string" || !(CHAT_KINDS as readonly string[]).includes(v)) throw new HttpError(400, "bad_request", "Tipo de mensaje no válido.");
+  return v as ChatKind;
+}
+
+function idOf(v: unknown): string {
+  if (typeof v !== "string" || !MESSAGE_ID.test(v)) throw new HttpError(400, "bad_request", "Falta el identificador del mensaje.");
+  return v;
+}
+
+async function clientKey(db: D1Database, appUserId: string): Promise<string | null> {
+  const row = await db.prepare("SELECT box_public_key FROM chat_keys WHERE app_user_id = ?").bind(appUserId).first<{ box_public_key: string }>();
+  return row?.box_public_key ?? null;
+}
+
+async function listMessages(db: D1Database, appUserId: string, after: number) {
+  const { results } = await db
+    .prepare("SELECT seq, id, app_user_id, sender, kind, box, created_at, read_at FROM chat_messages WHERE app_user_id = ? AND seq > ? ORDER BY seq LIMIT ?")
+    .bind(appUserId, after, CHAT_LIMITS.listPage + 1)
+    .all<ChatRow>();
+  return { messages: results.slice(0, CHAT_LIMITS.listPage).map(chatView), more: results.length > CHAT_LIMITS.listPage };
+}
+
+/** Stores a message once: a retry with the same id answers the stored one. */
+async function store(db: D1Database, appUserId: string, sender: "client" | "coach", id: string, kind: ChatKind, box: unknown, now: number) {
+  const text = JSON.stringify(box);
+  await db
+    .prepare("INSERT OR IGNORE INTO chat_messages (id, app_user_id, sender, kind, box, bytes, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .bind(id, appUserId, sender, kind, text, text.length, now)
+    .run();
+  const row = await db
+    .prepare("SELECT seq, created_at, app_user_id, sender FROM chat_messages WHERE id = ?")
+    .bind(id)
+    .first<{ seq: number; created_at: number; app_user_id: string; sender: string }>();
+  if (!row || row.app_user_id !== appUserId || row.sender !== sender) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+  return { seq: row.seq, createdAt: row.created_at, fresh: row.created_at === now };
+}
+
+async function markRead(db: D1Database, appUserId: string, sender: "client" | "coach", upTo: number, now: number): Promise<void> {
+  await db
+    .prepare("UPDATE chat_messages SET read_at = ? WHERE app_user_id = ? AND sender = ? AND seq <= ? AND read_at IS NULL")
+    .bind(now, appUserId, sender, upTo)
+    .run();
+}
+
+/* ---------- client ---------- */
+
+async function client(request: Request, env: Env, deps: ChatDeps, maxBody: number) {
+  enabledOrFail(env);
+  const now = (deps.now ?? Date.now)();
+  const appUserId = await requireSession(request, env, now);
+  if (!(await isAccount(env.DB, appUserId))) {
+    throw new HttpError(403, "account_required", "Para escribirle al coach necesitas iniciar sesión con Apple o Google.");
+  }
+  const body = parseJson(await readBodyLimited(request, maxBody, "payload_too_large"), true);
+  if (!isRecord(body)) throw new HttpError(400, "bad_request", "El cuerpo no es válido.");
+  return { now, appUserId, body };
+}
+
+export async function handleChatInfo(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY);
+  return json({ coachBoxKey: coachBoxKey(env), myKey: await clientKey(env.DB, c.appUserId) });
+}
+
+export async function handleChatKey(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY);
+  if (!isBoxKey(c.body.publicKey)) throw new HttpError(400, "bad_request", "La llave no es válida.");
+  if ((await reserveAttempt(env.DB, `chat-key:${c.appUserId}`, hourBucket(c.now), 10)) === null) throw rateLimited("chat_key");
+  await env.DB.prepare(
+    "INSERT INTO chat_keys (app_user_id, box_public_key, updated_at) VALUES (?, ?, ?) ON CONFLICT(app_user_id) DO UPDATE SET box_public_key = excluded.box_public_key, updated_at = excluded.updated_at",
+  )
+    .bind(c.appUserId, c.body.publicKey, c.now)
+    .run();
+  return json({ ok: true });
+}
+
+export async function handleChatSend(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SEND_BODY);
+  const coach = coachBoxKey(env);
+  const kind = kindOf(c.body.kind);
+  const id = idOf(c.body.id);
+  const mine = await clientKey(env.DB, c.appUserId);
+  if (!mine) throw new HttpError(409, "key_required", "Primero registra la llave del teléfono.");
+  const box = parseBox(c.body.box, kind);
+  checkParties(box, mine, coach);
+  const limit = kind === "audio" ? CHAT_LIMITS.audioPerHour : CHAT_LIMITS.textPerHour;
+  if ((await reserveAttempt(env.DB, `chat-${kind}:${c.appUserId}`, hourBucket(c.now), limit)) === null) throw rateLimited(`chat_${kind}`);
+  const saved = await store(env.DB, c.appUserId, "client", id, kind, box, c.now);
+  return json({ seq: saved.seq, createdAt: saved.createdAt });
+}
+
+export async function handleChatList(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY);
+  if ((await reserveAttempt(env.DB, `chat-list:${c.appUserId}`, hourBucket(c.now), 240)) === null) throw rateLimited("chat_list");
+  return json(await listMessages(env.DB, c.appUserId, seqOf(c.body.after)));
+}
+
+export async function handleChatRead(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await client(request, env, deps, SMALL_BODY);
+  await markRead(env.DB, c.appUserId, "coach", seqOf(c.body.upTo), c.now);
+  return json({ ok: true });
+}
+
+/* ---------- coach's desktop program ---------- */
+
+async function coach(request: Request, env: Env, deps: ChatDeps, maxBody: number) {
+  enabledOrFail(env);
+  const now = (deps.now ?? Date.now)();
+  const bytes = await readBodyLimited(request, maxBody, "payload_too_large");
+  const ts = await verifyCoachRequest(request, bytes, secret(env.COACH_APP_PUBLIC_KEY)?.trim() ?? null, now);
+  if (!(await acceptCoachTimestamp(env.DB, ts))) throw new HttpError(401, "coach_replay", "Esta petición ya se usó.");
+  if ((await reserveAttempt(env.DB, "coach-app", hourBucket(now), CHAT_LIMITS.coachRequestsPerHour)) === null) throw rateLimited("coach_app");
+  const body = parseJson(bytes, true);
+  if (!isRecord(body)) throw new HttpError(400, "bad_request", "El cuerpo no es válido.");
+  return { now, body };
+}
+
+async function clientOf(db: D1Database, v: unknown): Promise<{ id: string; key: string }> {
+  if (typeof v !== "string" || v.length > 128) throw new HttpError(400, "bad_request", "Falta el cliente.");
+  const key = await clientKey(db, v);
+  if (!key) throw new HttpError(404, "not_found", "Ese cliente no tiene chat.");
+  return { id: v, key };
+}
+
+export async function handleCoachThreads(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  await coach(request, env, deps, SMALL_BODY);
+  const { results } = await env.DB.prepare(
+    `SELECT k.app_user_id AS client, k.box_public_key AS clientKey,
+            MAX(m.seq) AS lastSeq, MAX(m.created_at) AS lastAt,
+            SUM(CASE WHEN m.sender = 'client' AND m.read_at IS NULL THEN 1 ELSE 0 END) AS unread
+       FROM chat_keys k LEFT JOIN chat_messages m ON m.app_user_id = k.app_user_id
+      GROUP BY k.app_user_id ORDER BY lastAt IS NULL, lastAt DESC LIMIT 1000`,
+  ).all();
+  return json({ threads: results });
+}
+
+export async function handleCoachMessages(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SMALL_BODY);
+  const who = await clientOf(env.DB, c.body.client);
+  return json({ ...(await listMessages(env.DB, who.id, seqOf(c.body.after))), clientKey: who.key });
+}
+
+export async function handleCoachSend(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SEND_BODY);
+  const kind = kindOf(c.body.kind);
+  const id = idOf(c.body.id);
+  const who = await clientOf(env.DB, c.body.client);
+  const box = parseBox(c.body.box, kind);
+  checkParties(box, coachBoxKey(env), who.key);
+  const saved = await store(env.DB, who.id, "coach", id, kind, box, c.now);
+  const notified = saved.fresh ? await notifyClient(env, who.id, deps.fetchImpl ?? fetch) : false;
+  return json({ seq: saved.seq, createdAt: saved.createdAt, notified });
+}
+
+export async function handleCoachRead(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coach(request, env, deps, SMALL_BODY);
+  const who = await clientOf(env.DB, c.body.client);
+  await markRead(env.DB, who.id, "client", seqOf(c.body.upTo), c.now);
+  return json({ ok: true });
+}
+
+/** «Marcos te respondió», without the text: the notification goes through Apple, Google and Expo. */
+async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch): Promise<boolean> {
+  const row = await env.DB.prepare("SELECT token, locale FROM push_tokens WHERE app_user_id = ?").bind(appUserId).first<{ token: string; locale: string }>();
+  if (!row) return false;
+  const name = coachName(env);
+  const body = row.locale === "en" ? `${name} replied in the chat.` : `${name} te respondió en el chat.`;
+  const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
+  const access = secret(env.EXPO_ACCESS_TOKEN);
+  if (access) headers.Authorization = `Bearer ${access}`;
+  try {
+    const res = await fetchImpl(EXPO_PUSH_URL, {
+      method: "POST",
+      headers,
+      body: JSON.stringify([{ to: row.token, title: name, body, sound: "default", data: { type: "chat" } }]),
+      signal: AbortSignal.timeout(PUSH_TIMEOUT_MS),
+    });
+    return res.ok;
+  } catch {
+    console.warn({ event: "chat_push_failed" });
+    return false;
+  }
+}

@@ -925,6 +925,46 @@ Responde `{ "ok": true }`. Errores: `400 bad_request`, `401` sin sesión, `413 p
 eliminar la cuenta vinculada. Para leerlos: panel de Cloudflare → D1 → `come-feliz` → *Console*:
 `SELECT created_at, reason, note, result FROM ai_reports ORDER BY created_at DESC;` (o pídeselo a Claude).
 
+## Chat con el coach (`CHAT_ENABLED`): `/v1/chat/*` y `/v1/coach-app/*`
+
+Tanda C2 de `docs/CENTRAL_COACH.md`. **Apagado** (`CHAT_ENABLED = "false"`): todas las rutas responden `503 not_enabled`
+antes de nada. Los mensajes van cifrados de extremo a extremo (cf-box-v1, `src/lib/e2e.ts`): el servidor guarda cajas que
+no puede leer.
+
+| Ruta | Quién | Envía | Responde |
+|---|---|---|---|
+| `/v1/chat/info` | Cliente (sesión + cuenta vinculada) | — | `{ coachBoxKey, myKey }` |
+| `/v1/chat/key` | Cliente | `{ publicKey }` (X25519) | `{ ok }`; 10 por hora |
+| `/v1/chat/send` | Cliente | `{ id, kind: "text" \| "audio", box }` | `{ seq, createdAt }`; 60 textos y 20 audios por hora |
+| `/v1/chat/list` | Cliente | `{ after? }` | `{ messages, more }`, de 100 en 100 |
+| `/v1/chat/read` | Cliente | `{ upTo }` | `{ ok }` |
+| `/v1/coach-app/threads` | Programa del coach (firma) | — | `{ threads: [{ client, clientKey, lastSeq, lastAt, unread }] }` |
+| `/v1/coach-app/messages` | Programa | `{ client, after? }` | `{ messages, more, clientKey }` |
+| `/v1/coach-app/send` | Programa | `{ client, id, kind, box }` | `{ seq, createdAt, notified }` |
+| `/v1/coach-app/read` | Programa | `{ client, upTo }` | `{ ok }` |
+
+**Lo que el servidor comprueba sin leer:**
+- la forma de la caja;
+- el tamaño: texto ≤ 16 000 caracteres cifrados, audio ≤ 560 000, unos 2 minutos;
+- que `from` sea la llave registrada del cliente o `COACH_BOX_KEY`;
+- que el otro lado esté entre los destinatarios.
+
+Un mismo `id` se guarda una sola vez.
+
+**Firma del programa:**
+- cabeceras `X-Coach-Timestamp` (ms) y `X-Coach-Signature`: Ed25519 con la llave cuya pública es `COACH_APP_PUBLIC_KEY`;
+- texto firmado: `come-feliz/coach-app/v1\n<ruta>\n<timestamp>\n<sha256 hex del cuerpo>`;
+- la hora puede ir como mucho 5 minutos desviada y cada timestamp tiene que ser mayor que el anterior, así que una petición
+  no sirve dos veces (`coach_app_state`);
+- 2000 peticiones por hora.
+
+**Aviso:**
+- al responder Marcos, el teléfono del cliente recibe «Marcos Feliz te respondió en el chat.» (Expo), sin el texto;
+- solo si el cliente activó las notificaciones (`push_tokens`).
+
+**Retención (A VERIFICAR con el abogado):** textos 365 días, audios 90; todo se borra al eliminar la cuenta vinculada.
+Tablas `chat_keys`, `chat_messages` y `coach_app_state` (migración 0015).
+
 ## Variables de configuración (`server/wrangler.jsonc` → `vars`)
 
 | Variable | Por defecto | Uso |

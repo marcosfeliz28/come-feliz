@@ -99,6 +99,9 @@ export const RETENTION = {
   coachMessageDays: 30,
   /** Reports of an AI photo result (reason, note and what the app showed; never the photo). */
   aiReportDays: 180,
+  /** Chat with the coach (encrypted; docs/CENTRAL_COACH.md): texts and voice notes. A VERIFICAR with the lawyer. */
+  chatTextDays: 365,
+  chatAudioDays: 90,
 } as const;
 
 /** Deletes stale rows. Called once a day by the cron trigger. */
@@ -129,4 +132,9 @@ export async function cleanup(db: D1Database, now: number = Date.now()): Promise
   await db.batch([db.prepare("DELETE FROM entitlement_invalidations WHERE invalidated_at < ?").bind(now - 2 * 3600 * 1000)]);
   // Its own batch too (migration 0014).
   await db.batch([db.prepare("DELETE FROM ai_reports WHERE created_at < ?").bind(now - RETENTION.aiReportDays * day)]);
+  // Its own batch too (migration 0015).
+  await db.batch([
+    db.prepare("DELETE FROM chat_messages WHERE kind = 'text' AND created_at < ?").bind(now - RETENTION.chatTextDays * day),
+    db.prepare("DELETE FROM chat_messages WHERE kind = 'audio' AND created_at < ?").bind(now - RETENTION.chatAudioDays * day),
+  ]);
 }

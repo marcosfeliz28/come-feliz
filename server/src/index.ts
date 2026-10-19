@@ -32,6 +32,17 @@ import {
   handleAccountUnlink,
 } from "./routes/account";
 import { handleAiReport } from "./routes/aiReport";
+import {
+  handleChatInfo,
+  handleChatKey,
+  handleChatList,
+  handleChatRead,
+  handleChatSend,
+  handleCoachMessages,
+  handleCoachRead,
+  handleCoachSend,
+  handleCoachThreads,
+} from "./routes/chat";
 import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
@@ -116,6 +127,15 @@ const router = new Router<Env>()
   .post("/v1/session", (req, env) => handleSession(req, env))
   .post("/v1/analyze-photo", (req, env) => handleAnalyzePhoto(req, env))
   .post("/v1/ai/report", (req, env) => handleAiReport(req, env))
+  .post("/v1/chat/info", (req, env) => handleChatInfo(req, env))
+  .post("/v1/chat/key", (req, env) => handleChatKey(req, env))
+  .post("/v1/chat/send", (req, env) => handleChatSend(req, env))
+  .post("/v1/chat/list", (req, env) => handleChatList(req, env))
+  .post("/v1/chat/read", (req, env) => handleChatRead(req, env))
+  .post("/v1/coach-app/threads", (req, env) => handleCoachThreads(req, env))
+  .post("/v1/coach-app/messages", (req, env) => handleCoachMessages(req, env))
+  .post("/v1/coach-app/send", (req, env) => handleCoachSend(req, env))
+  .post("/v1/coach-app/read", (req, env) => handleCoachRead(req, env))
   .post("/v1/credits", (req, env) => handleCredits(req, env))
   .get("/v1/products/:code", (_req, env, _ctx, params) => handleProduct(env, params.code ?? ""))
   .post("/v1/webhooks/revenuecat", (req, env) => handleRevenueCatWebhook(req, env))

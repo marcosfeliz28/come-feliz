@@ -299,6 +299,15 @@ export async function deleteAccount(db: D1Database, accountId: string, plans?: {
     } catch {
       console.error({ event: "ai_reports_delete_failed" });
     }
+    // The chat with the coach (migration 0015): messages and the phone's encryption key.
+    try {
+      await db.batch([
+        db.prepare("DELETE FROM chat_messages WHERE app_user_id = ?").bind(plans.appUserId),
+        db.prepare("DELETE FROM chat_keys WHERE app_user_id = ?").bind(plans.appUserId),
+      ]);
+    } catch {
+      console.error({ event: "chat_delete_failed" });
+    }
   }
 }
 

@@ -3677,3 +3677,30 @@ El informe completo está en `docs/SEGURIDAD_2026-10.md`. Es una revisión del c
 - **B-5:** solo afecta si se reactiva `/admin`.
 
 **Recomendación:** pasar a Workers Paid (5 USD al mes) antes de publicar la app. Lo decide y lo paga el dueño.
+
+## 19 de octubre de 2026: tanda C2, el chat en el servidor (apagado)
+
+**Hecho:**
+- Rutas del cliente: `/v1/chat/info`, `key`, `send`, `list` y `read`. Piden la sesión y una cuenta vinculada.
+- Rutas del programa del coach: `/v1/coach-app/threads`, `messages`, `send` y `read`. Van firmadas con Ed25519 y con un timestamp que solo puede subir.
+- Código: `server/src/routes/chat.ts` y `server/src/lib/chat.ts`. Contrato en `docs/API.md`, «Chat con el coach».
+- El servidor solo guarda cajas cf-box-v1. Comprueba la forma, el tamaño, el remitente registrado y que el otro lado pueda abrirlas.
+- Al responder, el aviso al teléfono no lleva el texto.
+- Retención: textos 365 días y audios 90 (**A VERIFICAR** con el abogado). Todo se borra con la cuenta.
+- Migración 0015.
+- Variables `CHAT_ENABLED = "false"`, `COACH_APP_PUBLIC_KEY` y `COACH_BOX_KEY` vacías.
+
+**Comprobado:** `chat.test.ts`, 6 pruebas:
+- apagado, todo responde 503;
+- sin sesión o sin cuenta, se rechaza;
+- una conversación completa con el aviso sin contenido;
+- se rechazan otra llave, otro destinatario, un tamaño excesivo y otro tipo de mensaje;
+- un reintento guarda una sola vez;
+- firma: llave equivocada, cuerpo cambiado, reloj viejo y repetición, todo rechazado;
+- retención y borrado con la cuenta.
+
+Servidor: 39 archivos y 716 pruebas.
+
+**Publicado:** migración 0015 aplicada. El chat sigue **apagado**.
+
+**No comprobado:** el chat de punta a punta con la app y el programa reales. Faltan C3 y C4.
