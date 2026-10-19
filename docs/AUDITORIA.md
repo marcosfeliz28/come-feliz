@@ -3607,3 +3607,47 @@ El dueño dio permiso para hacer todo lo posible.
 - en el historial hay imágenes `gpt_image_2_5` del 4 y 5 de octubre, las fechas de las fotos de comida.
 
 **No comprobado:** que el plan ya estuviera activo esos días. El conector muestra el plan de hoy, no el historial de pagos.
+
+## 19 de octubre de 2026: Central de Marcos (diseño) y tanda C1, el cifrado
+
+El dueño pidió un programa para su PC. Con él quiere:
+- subir dietas por cliente y modificar rutinas;
+- chatear con los clientes con texto y audio, y que les llegue un aviso cuando él responde;
+- remitir a WhatsApp cuando haga falta.
+
+También pidió revisar la seguridad y que el código sea privado.
+
+**Privacidad del código:**
+- `marcosfeliz28/calorias-app`, el código de la app, es **privado** (API de GitHub).
+- `marcosfeliz28/awesome-outbid` es **público**, pero es otro proyecto, una lista de páginas de subastas con contribuciones de otras personas. **No tiene nada de Come Feliz**: la rama `claude/...` ya no existe allí, y lo que había era igual a `main`. No se cambió.
+
+**Claves filtradas:** se buscaron en todo el historial de git (Anthropic, RevenueCat, Google, GitHub y llaves privadas). Solo aparecen ejemplos (`appl_xxxx`, `goog_xxxx`) y textos de documentación. `.gitignore` excluye `.env`, `.p8`, `.pem` y `.jks`.
+
+**Base de datos:**
+- D1 no tiene acceso público; solo la usa el Worker.
+- La cuenta de Cloudflare no tiene almacenes públicos (R2).
+- Lo único público son las rutas del Worker, que piden sesión salvo las páginas legales.
+
+**Diseño:** `docs/CENTRAL_COACH.md`.
+- Cifrado de extremo a extremo y una llave en la PC sin contraseña.
+- Avisos sin contenido.
+- Tandas C1 a C8.
+
+**C1, el cifrado compartido:** `src/lib/e2e.ts`, que usarán la app, el programa de la PC y, solo para guardar, el servidor.
+- «cf-box-v1», con librerías auditadas `@noble`. Se añadió `@noble/ciphers` 1.3.0, del mismo autor que `@noble/curves` y `@noble/hashes`, que el proyecto ya usaba.
+- El contenido va con XChaCha20-Poly1305. La llave del contenido se envuelve para cada destinatario con X25519 (efímera y estática) y HKDF-SHA256.
+- Código de seguridad de 24 cifras para comparar llaves.
+- Copia de la llave del coach con frase (scrypt N = 2¹⁷).
+
+**Comprobado:** `e2e.test.ts`, 6 pruebas:
+- solo abren los destinatarios;
+- se comprueba el remitente;
+- cualquier byte cambiado o un cambio de destinatario hace fallar la apertura;
+- funciona con un audio de 200 KB;
+- la copia no se abre sin la frase, y una frase corta se rechaza.
+
+App: 59 archivos y 565 pruebas; `tsc` y `eslint` limpios.
+
+**No comprobado:**
+- La velocidad en un teléfono real (scrypt solo se usa en la PC).
+- Que Hermes tenga `crypto.getRandomValues`: la app le pasará `expo-crypto`.

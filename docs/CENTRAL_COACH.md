@@ -1,0 +1,88 @@
+# Central de Marcos: el programa para la PC del coach
+
+Diseño del 19 de octubre de 2026. Es la «Central de Marcos en su laptop» de la propuesta de «Retos y planes»
+(fase C), ampliada con lo que pidió el dueño ese día:
+- subir dietas por cliente y modificar rutinas;
+- chat con los clientes, con mensajes escritos y de audio, y aviso en el teléfono cuando Marcos responde;
+- remitir a WhatsApp cuando haga falta.
+
+**Estado:** diseño. No hay nada construido ni desplegado.
+
+## Qué es
+
+Un programa para Windows (también funciona en Mac) que Marcos instala en su PC. No es una página web: la
+llave que abre los datos de los clientes vive **solo en esa PC**.
+
+| Pantalla | Qué hace |
+|---|---|
+| Clientes | Lista de clientes con plan o reto: estado, días que lleva y último mensaje. Busca por nombre o apodo |
+| Ficha del cliente | Formulario de salud, marcas del reto, peso si lo comparte, historial de planes entregados |
+| Chat | Mensajes escritos y de audio con cada cliente. Escuchar, responder escribiendo o con audio, adjuntar el plan y botón «Sigamos por WhatsApp» |
+| Planes y dietas | Crear el plan de un cliente desde una plantilla (menús, porciones y notas), cambiarlo, entregarlo, o marcarlo «en revisión» o «no viable» |
+| Rutinas | Editar las rutinas de los retos y crear rutinas propias por cliente, con los ejercicios de la biblioteca |
+| Mensajes del coach | Los avisos generales que ya existen (`/panel`), ahora dentro del programa |
+| Reportes de la IA | Lo que los clientes reportaron de la foto con IA |
+| Ajustes y seguridad | Llave del programa, copia de seguridad cifrada de la llave, sesiones abiertas, cerrar todo |
+
+## Seguridad: las reglas
+
+1. **Cifrado de extremo a extremo** de lo sensible: formulario de salud, fotos, mensajes, audios y planes.
+   - El teléfono del cliente cifra con la llave pública de Marcos.
+   - El programa de Marcos cifra con la llave pública de cada cliente.
+   - El servidor (Cloudflare) guarda solo datos cifrados que no puede leer. Si alguien robara la base de datos,
+     solo vería datos ilegibles.
+2. **Sin contraseña que robar.**
+   - El programa crea al instalarse una llave Ed25519 y firma cada petición.
+   - El servidor solo acepta la llave pública que Marcos registra una vez (`COACH_PUBLIC_KEY`).
+   - Si se pierde la PC: «Cerrar todo» desde otra PC con la copia de la llave, o cambiar la llave en el servidor.
+3. **Copia de la llave.** Si se pierde la llave sin copia, no hay forma de leer lo cifrado. El programa obliga a
+   guardar una copia cifrada con una frase que solo sabe Marcos, en un USB o en su nube.
+4. **Notificaciones sin contenido.** El aviso al teléfono dice «Marcos te respondió», nunca el texto, porque
+   las notificaciones pasan por Apple, Google y Expo.
+5. **Audios.**
+   - Hasta 2 minutos, comprimidos (unos 200 KB) y cifrados.
+   - En el teléfono hace falta el permiso de micrófono, que hoy la app **no pide**. Hay que añadirlo con su
+     texto y actualizar las declaraciones de privacidad de las tiendas.
+6. **Retención.**
+   - Los mensajes se borran a los 12 meses, o cuando el cliente borra su cuenta o sus datos del plan.
+   - Los audios, a los 90 días.
+   - Plazos **A VERIFICAR** con el abogado.
+7. **Límites.** Por cliente y hora, mensajes y audios con tamaño máximo, como el resto del servidor.
+8. **Lo que nunca hace:**
+   - mostrar a Marcos como médico o nutricionista;
+   - prometer resultados;
+   - nombrar suplementos.
+
+   Los textos del chat los escribe Marcos; la app no genera respuestas con IA.
+
+## Cómo se conecta
+
+```
+Teléfono del cliente ──(cifrado)──▶ Servidor Cloudflare (D1: solo datos cifrados) ◀──(cifrado, firmado)── PC de Marcos
+        ▲                                     │
+        └──── aviso «Marcos te respondió» ◀───┘ (Expo push, sin contenido)
+```
+
+**Servidor:** rutas nuevas `/v1/chat/*`, `/v1/coach-app/*` y `/v1/plan-content/*`.
+- Las del cliente, con la sesión del teléfono y una cuenta vinculada.
+- Las de Marcos, con la firma de la llave del programa.
+
+**Programa:** Electron + React + TypeScript, con el mismo código de cifrado que la app (`@noble/curves`). Se
+fabrica un instalador `.exe` para Windows. **A VERIFICAR:** el instalador sin firma de código hace que Windows
+avise «aplicación desconocida». La firma cuesta dinero; se decide antes de entregarlo.
+
+## Tandas
+
+| Tanda | Qué | Depende de |
+|---|---|---|
+| C1 | Llaves y cifrado compartidos (app, servidor y programa), con pruebas | — |
+| C2 | Servidor: chat (texto y audio cifrados), llave del coach, límites, retención y borrado | C1 |
+| C3 | App: chat del cliente (texto y audio), permiso de micrófono y aviso en el teléfono | C2, versión nueva de la app |
+| C4 | Programa de la PC: instalación, llave y copia, clientes y chat | C2 |
+| C5 | Formulario de salud cifrado y su lectura en el programa | C1, preguntas definitivas de Marcos |
+| C6 | Planes y dietas por cliente: crear, entregar y verlos en la app | C4, C5 |
+| C7 | Rutinas: editar las de los retos y crear rutinas por cliente | C4 |
+| C8 | Revisión de seguridad completa, pruebas en teléfonos y en la PC | Todo |
+
+Cada tanda termina con pruebas, la tabla de archivos (CLAUDE.md) y una entrada en `AUDITORIA.md`. Nada se
+despliega ni se publica sin el permiso del dueño, que el 19 de octubre dio para todo lo que Claude pueda hacer.
