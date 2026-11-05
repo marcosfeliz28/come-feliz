@@ -14,7 +14,13 @@ export const TEMPLATE_SIGNED_PREFIX = 'come-feliz/guide-template/v1';
 const MEALS: readonly MealType[] = ['breakfast', 'lunch', 'snack', 'dinner'];
 
 export type TemplateDay = { rest: boolean; meals: GuideMeal[]; routine: RoutineItem[] };
-export type GuideTemplate = { v: 1; id: string; title: string; cut: TemplateDay[]; bulk?: TemplateDay[] };
+/**
+ * `messages`: Marcos's message for each day (coaching improvement 3, «mensajes automáticos»), 21 entries, '' for a day
+ * without one. The phone shows it on that day of the challenge, without Marcos having to be online.
+ */
+export type GuideTemplate = { v: 1; id: string; title: string; cut: TemplateDay[]; bulk?: TemplateDay[]; messages?: string[] };
+
+export const TEMPLATE_MESSAGE_CHARS = 600;
 
 export type TemplateCatalog = { foods: ReadonlySet<string>; exercises: ReadonlySet<string> };
 
@@ -76,7 +82,18 @@ export function parseGuideTemplate(raw: unknown, cat: TemplateCatalog): GuideTem
   if (typeof t.title !== 'string' || t.title.trim() === '' || t.title.length > 80) fail('title');
   const cut = parseDays(t.cut, cat, 'cut');
   const bulk = t.bulk === undefined ? undefined : parseDays(t.bulk, cat, 'bulk');
-  return { v: 1, id: t.id as string, title: (t.title as string).trim(), cut, ...(bulk ? { bulk } : {}) };
+  const messages = t.messages === undefined ? undefined : parseMessages(t.messages);
+  return { v: 1, id: t.id as string, title: (t.title as string).trim(), cut, ...(bulk ? { bulk } : {}), ...(messages ? { messages } : {}) };
+}
+
+/** 21 texts ('' = no message that day); left out when every day is empty. */
+function parseMessages(raw: unknown): string[] | undefined {
+  if (!Array.isArray(raw) || raw.length !== TEMPLATE_DAYS) return fail('messages');
+  const out = raw.map((m, i) => {
+    if (typeof m !== 'string' || m.length > TEMPLATE_MESSAGE_CHARS) return fail(`message${i + 1}`);
+    return m.trim();
+  });
+  return out.some(Boolean) ? out : undefined;
 }
 
 /** The exact text the server signs: the prefix and the template's JSON as published (byte for byte). */

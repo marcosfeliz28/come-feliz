@@ -30,4 +30,21 @@ describe('published challenge template', () => {
     expect(() => parseGuideTemplate({ ...base, cut: base.cut.slice(0, 20) }, cat)).toThrow();
     expect(() => parseGuideTemplate({ ...base, id: 'Con Espacios' }, cat)).toThrow();
   });
+
+  it('carries the coach message for each day, and checks it', () => {
+    const cat = templateCatalog();
+    const base = { ...exampleTemplate(), id: 'marcos-2' };
+    const messages = Array.from({ length: 21 }, (_, i) => (i === 0 ? '  ¡Bienvenido al reto!  ' : i === 6 ? 'Una semana: ¡bien hecho!' : ''));
+    const t = parseGuideTemplate({ ...base, messages }, cat);
+    expect(t.messages?.[0]).toBe('¡Bienvenido al reto!');
+    setPublishedTemplate(t);
+    expect(guideDay('cut', 1).message).toBe('¡Bienvenido al reto!');
+    expect(guideDay('bulk', 7).message).toBe('Una semana: ¡bien hecho!');
+    expect(guideDay('cut', 2).message).toBeUndefined();
+    // All empty: no messages at all; wrong length or too long: refused.
+    expect(parseGuideTemplate({ ...base, messages: Array(21).fill(' ') }, cat).messages).toBeUndefined();
+    expect(() => parseGuideTemplate({ ...base, messages: ['hola'] }, cat)).toThrow('bad_template:messages');
+    expect(() => parseGuideTemplate({ ...base, messages: Array(21).fill('x'.repeat(601)) }, cat)).toThrow('bad_template:message1');
+    expect(() => parseGuideTemplate({ ...base, messages: Array(21).fill(5) }, cat)).toThrow();
+  });
 });

@@ -1691,6 +1691,7 @@ export const en: Translation = {
       tryExampleHint: 'Until buying is possible, you can try how it works with example meals and a workout.',
     },
     guide: {
+      coachMessage: 'Message from {{coach}} for today',
       exampleBadge: 'Example · not a validated guide',
       none: 'You don’t have a challenge yet. Start one from “Challenges and plans”.',
       error: 'Couldn’t save. Try again: nothing was changed.',

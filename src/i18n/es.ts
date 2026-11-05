@@ -1689,6 +1689,7 @@ export const es = {
       tryExampleHint: 'Mientras no se pueda comprar, puedes probar cómo funciona con comidas y rutina de ejemplo.',
     },
     guide: {
+      coachMessage: 'Mensaje de {{coach}} para hoy',
       exampleBadge: 'Ejemplo · no es una guía validada',
       none: 'Todavía no tienes un reto. Empieza uno desde «Retos y planes».',
       error: 'No se pudo guardar. Inténtalo otra vez: no se cambió nada.',

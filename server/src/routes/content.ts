@@ -27,6 +27,9 @@ export async function handleTemplatePut(request: Request, env: Env, deps: ChatDe
   if (!Array.isArray(t.cut) || t.cut.length !== 21 || (t.bulk !== undefined && (!Array.isArray(t.bulk) || t.bulk.length !== 21))) {
     throw new HttpError(400, "bad_request", "El reto debe tener 21 días.");
   }
+  if (t.messages !== undefined && (!Array.isArray(t.messages) || t.messages.length !== 21 || t.messages.some((m) => typeof m !== "string" || m.length > 600))) {
+    throw new HttpError(400, "bad_request", "Los mensajes del reto no son válidos.");
+  }
   const body = JSON.stringify(t);
   if (body.length > MAX_TEMPLATE_CHARS) throw new HttpError(413, "payload_too_large", "El reto es demasiado grande.");
   await env.DB.prepare("INSERT INTO content_templates (kind, template_id, body, published_at) VALUES ('guide', ?, ?, ?)").bind(t.id, body, c.now).run();

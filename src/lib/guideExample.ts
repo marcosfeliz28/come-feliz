@@ -178,7 +178,7 @@ const ROUTINES: RoutineItem[][] = [
 /** Every seventh day is active rest: a walk. */
 const REST_ROUTINE: RoutineItem[] = [{ exercise: 'walk', sets: 1, minutes: 25 }];
 
-export type GuideDay = { day: number; rest: boolean; meals: GuideMeal[]; routine: RoutineItem[] };
+export type GuideDay = { day: number; rest: boolean; meals: GuideMeal[]; routine: RoutineItem[]; /** Marcos's message for this day, from the published challenge. */ message?: string };
 
 export function isGuideDay(day: number): boolean {
   return Number.isInteger(day) && day >= 1 && day <= GUIDE_DAYS;
@@ -226,7 +226,8 @@ export function guideDay(goal: GuideGoal, day: number): GuideDay {
             items: [...m.items.map((i) => ({ food: i.food, grams: round5(i.grams * BULK_FACTOR) })), ...(m.meal === 'snack' ? BULK_EXTRA : [])],
           }))
         : base.meals;
-    return { day, rest: base.rest, meals, routine: base.routine };
+    const message = published.messages?.[day - 1];
+    return { day, rest: base.rest, meals, routine: base.routine, ...(message ? { message } : {}) };
   }
   const rest = day % 7 === 0;
   return { day, rest, meals: mealsFor(goal, day), routine: rest ? REST_ROUTINE : ROUTINES[(day - 1) % ROUTINES.length]! };

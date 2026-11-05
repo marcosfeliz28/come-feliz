@@ -28,7 +28,7 @@ describe("published challenge", () => {
 
     const fetchImpl = (async (url: string, init?: RequestInit) => handleTemplatePut(new Request(url, init), env, { now: () => NOW })) as unknown as typeof fetch;
     const program = new CoachClient("https://w.test", coachKeys, random, fetchImpl, () => NOW);
-    const template = { ...exampleTemplate(), id: "marcos-nov-2026", title: "Reto Come Feliz" };
+    const template = { ...exampleTemplate(), id: "marcos-nov-2026", title: "Reto Come Feliz", messages: Array.from({ length: 21 }, (_, i) => (i === 0 ? "¡Día 1! Hoy empieza." : "")) };
     template.cut[0]!.routine = [{ exercise: "squat", sets: 4, reps: 15 }];
     await program.request("/v1/coach-app/template-put", { template });
 
@@ -36,6 +36,9 @@ describe("published challenge", () => {
     const t = verifyPublishedTemplate(served, publicKey, templateCatalog());
     expect(t).toMatchObject({ id: "marcos-nov-2026", title: "Reto Come Feliz" });
     expect(t!.cut[0]!.routine).toEqual([{ exercise: "squat", sets: 4, reps: 15 }]);
+    expect(t!.messages?.[0]).toBe("¡Día 1! Hoy empieza.");
+    // Messages of the wrong shape are refused by the server.
+    await expect(program.request("/v1/coach-app/template-put", { template: { ...template, messages: ["solo uno"] } })).rejects.toMatchObject({ status: 400 });
 
     // A changed byte, another key, or an unknown food: not used.
     expect(verifyPublishedTemplate({ ...served, body: served.body.replace("Reto Come Feliz", "Reto falso") }, publicKey, templateCatalog())).toBeNull();

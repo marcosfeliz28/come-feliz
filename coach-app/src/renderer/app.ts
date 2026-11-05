@@ -4,7 +4,7 @@
  * with textContent, never as HTML.
  */
 import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib/checkin';
-import { fillReply } from '../clientCare';
+import { brandWarnings, fillReply } from '../clientCare';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -521,7 +521,7 @@ type TItem = { food: string; grams: number };
 type TMeal = { meal: 'breakfast' | 'lunch' | 'snack' | 'dinner'; items: TItem[] };
 type TRoutine = { exercise: string; sets: number; reps?: number; seconds?: number; minutes?: number; perSide?: boolean };
 type TDay = { rest: boolean; meals: TMeal[]; routine: TRoutine[] };
-type Template = { v: 1; id: string; title: string; cut: TDay[]; bulk?: TDay[] };
+type Template = { v: 1; id: string; title: string; cut: TDay[]; bulk?: TDay[]; messages?: string[] };
 type Catalog = { template: Template; source: 'published' | 'example'; foods: { id: string; name: string }[]; exercises: { id: string; name: string }[] };
 
 const MEAL_NAMES: Record<TMeal['meal'], string> = { breakfast: 'Desayuno', lunch: 'Almuerzo', snack: 'Merienda', dinner: 'Cena' };
@@ -562,6 +562,17 @@ async function challengePane(): Promise<HTMLElement> {
     };
     picker.append(b);
   }
+  // Marcos's message for this day: the phone shows it on that day of the challenge (coaching improvement 3).
+  const messages = (t.messages ??= Array.from({ length: 21 }, () => ''));
+  const message = el('textarea', { rows: 3, value: messages[challengeDay - 1] ?? '', maxLength: 600, placeholder: 'Mensaje para este día (opcional). Ej.: «¡Día 1! Hoy empieza. Anota todo, aunque no sea perfecto.»' });
+  message.setAttribute('aria-label', `Mensaje del día ${challengeDay}`);
+  const warn = el('p', { class: 'error', role: 'status' });
+  const check = () => (warn.textContent = brandWarnings(message.value).join(' '));
+  message.oninput = () => {
+    messages[challengeDay - 1] = message.value;
+    check();
+  };
+  check();
   const rest = el('input', { type: 'checkbox', checked: day.rest });
   rest.onchange = () => (day.rest = rest.checked);
 
@@ -655,6 +666,8 @@ async function challengePane(): Promise<HTMLElement> {
 
   const publish = el('button', { textContent: 'Publicar el reto' });
   publish.onclick = async () => {
+    const issues = (t.messages ?? []).map((m, i) => (brandWarnings(m).length ? i + 1 : 0)).filter(Boolean);
+    if (issues.length && !confirm(`Los mensajes de los días ${issues.join(', ')} chocan con las reglas de la marca. ¿Publicar igualmente?`)) return;
     if (!confirm('¿Publicar el reto? Todos los teléfonos lo usarán la próxima vez que abran el reto.')) return;
     const stamp = new Date().toISOString().slice(0, 10);
     const r = await call<{ id: string }>('template:publish', { ...t, id: `marcos-${stamp}-${Date.now() % 100000}` });
@@ -669,7 +682,7 @@ async function challengePane(): Promise<HTMLElement> {
   };
   return el('section', { class: 'chat' },
     el('header', {}, el('h2', { textContent: 'Reto de 21 días' }), el('span', { class: 'muted', textContent: c.source === 'published' ? 'Versión publicada' : 'Ejemplo (todavía no has publicado)' }), back),
-    el('div', { class: 'log' }, list, el('label', {}, 'Título ', title), picker, el('h2', { textContent: `Día ${challengeDay}` }), el('label', {}, rest, ' Día de descanso activo'), meals, routine, el('p', { class: 'muted', textContent: 'Las cantidades son para Secado; Aumento come un 30 % más de lo mismo, como hasta ahora.' })),
+    el('div', { class: 'log' }, list, el('label', {}, 'Título ', title), picker, el('h2', { textContent: `Día ${challengeDay}` }), el('label', {}, rest, ' Día de descanso activo'), el('div', { class: 'msg wide' }, el('strong', { textContent: '💬 Mensaje de Marcos para este día' }), message, warn), meals, routine, el('p', { class: 'muted', textContent: 'Las cantidades son para Secado; Aumento come un 30 % más de lo mismo, como hasta ahora.' })),
     el('div', { class: 'compose' }, el('div', { class: 'row' }, publish, errorLine())),
   );
 }

@@ -12,7 +12,7 @@ import { ExerciseDemo, useDemoSlot } from '../components/ExerciseDemo';
 import { ExerciseImage } from '../components/ExerciseImage';
 import { DayRing } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
-import { FEATURES } from '../config';
+import { BRAND, FEATURES } from '../config';
 import {
   activateService,
   deleteExampleService,
@@ -287,6 +287,18 @@ export default function GuideScreen() {
       {bought && !access && <ErrorLine text={t('plans.guide.offlineTooLong')} />}
       {current < 1 && <GBody muted>{t('plans.guide.notStarted', { date: formatDateLong(startDate, locale) })}</GBody>}
       {showSummary(current, marks) && <SummaryCard goal={goal} marks={marks} finished={current > GUIDE_DAYS} />}
+      {/* Marcos's message for this day (written once in his program); not shown before the day arrives. */}
+      {plan.message && shown <= current && (
+        <GCard accent="gold">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
+            <Ionicons name="chatbubble-ellipses-outline" size={18} color={galaxy.gold} />
+            <Text style={{ color: galaxy.gold, fontSize: font.small, fontWeight: '700', letterSpacing: 1 }} accessibilityRole="header">
+              {t('plans.guide.coachMessage', { coach: BRAND.coachName })}
+            </Text>
+          </View>
+          <GBody>{plan.message}</GBody>
+        </GCard>
+      )}
 
       <DayRing
         day={shown}

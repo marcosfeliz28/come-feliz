@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, fillReply, needsAttention, QUIET_DAYS } from "../../coach-app/src/clientCare";
+import { brandWarnings, cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, fillReply, needsAttention, QUIET_DAYS } from "../../coach-app/src/clientCare";
 
 const DAY = 86_400_000;
 const NOW = Date.UTC(2026, 10, 5, 12);
@@ -84,5 +84,12 @@ describe("Central: notes, tags and saved replies", () => {
     for (const r of DEFAULT_REPLIES) {
       expect(r).not.toMatch(/garantiz|suplement|nutricionista|médico de|transformación/i);
     }
+  });
+
+  it("warns about the brand rules, without blocking", () => {
+    expect(brandWarnings("¡Resultados garantizados en 21 días!")).toEqual(["No prometas resultados garantizados."]);
+    expect(brandWarnings("Toma este suplemento y soy nutricionista")).toHaveLength(2);
+    expect(brandWarnings("Si te duele, consulta con tu médico.")).toEqual([]);
+    expect(brandWarnings("¡Día 1! Vamos con todo.")).toEqual([]);
   });
 });

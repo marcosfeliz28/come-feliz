@@ -3922,3 +3922,20 @@ Nada se calcula ni se juzga, no hay metas ni premios por perder peso. Se guarda 
 contiene el texto y el programa recupera las respuestas. La tarjeta, en Chromium con datos de ejemplo. **No
 probado:** la pantalla de la app en pantalla (el chat está apagado, así que no se puede abrir en la web) ni en
 teléfonos.
+
+## 5 de noviembre de 2026: mensajes automáticos de Marcos en el reto (mejora 3 de coaching)
+
+**Implementado:**
+- El reto de 21 días que Marcos publica desde la Central lleva ahora un **mensaje opcional por día**
+  (`messages`, 21 textos de hasta 600 caracteres). Va dentro del reto firmado, así que el teléfono lo comprueba
+  igual que las comidas y la rutina.
+- **App** (`guide.tsx`): ese día del reto muestra «Mensaje de Marcos Feliz para hoy». No se ve antes de que llegue
+  el día. Funciona sin que Marcos esté conectado.
+- **Central**: en el editor del reto, un cuadro por día. Avisa (sin bloquear) si el texto promete resultados
+  garantizados, nombra suplementos o presenta a Marcos como médico o nutricionista (`brandWarnings`), y lo vuelve
+  a preguntar antes de publicar.
+- **Servidor** (`routes/content.ts`): rechaza mensajes con otra forma (no 21 textos, o de más de 600). Publicado.
+
+**Probado:** `guideTemplate.test.ts` (mensajes), `content.test.ts` (publicar con mensajes, verificar la firma y
+rechazar los mal formados), `client-care.test.ts` (avisos de marca). **No probado:** el aviso en el teléfono (no
+hay notificación del mensaje; se ve al abrir el reto), la pantalla del editor con datos reales ni en teléfonos.

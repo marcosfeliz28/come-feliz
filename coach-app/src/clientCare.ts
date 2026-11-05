@@ -69,6 +69,20 @@ export function fillReply(text: string, name: string | null): string {
   return filled.replace(/ +([,.!?])/g, '$1').replace(/ {2,}/g, ' ').trim();
 }
 
+/**
+ * Brand rules (docs/AUDITORIA.md): Marcos is not a doctor or dietitian, no guaranteed results, no supplements.
+ * Only a warning before publishing or saving; Marcos decides.
+ */
+const BRAND_RULES: [RegExp, string][] = [
+  [/garantiz/i, 'No prometas resultados garantizados.'],
+  [/suplement/i, 'No recomiendes suplementos.'],
+  [/\bsoy (?:tu )?(?:m[eé]dico|nutricionista|doctor)/i, 'No te presentes como médico ni nutricionista.'],
+];
+
+export function brandWarnings(text: string): string[] {
+  return BRAND_RULES.filter(([re]) => re.test(text)).map(([, why]) => why);
+}
+
 /** Starting replies, written in Marcos's voice; he can change or delete them. Nothing medical, no promises. */
 export const DEFAULT_REPLIES = [
   '¡Hola {nombre}! Ya vi tu mensaje, te respondo con calma hoy mismo.',
