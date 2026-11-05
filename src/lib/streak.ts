@@ -17,7 +17,67 @@ export type Streak = {
   /** First day of the streak, or null when there is none. */
   start: string | null;
   loggedToday: boolean;
+  /** With protectors on: the single missed days a protector covered, oldest first. */
+  protectedDays?: string[];
+  /** With protectors on: protectors kept for a future missed day (0 to PROTECTOR_MAX). */
+  protectors?: number;
 };
+
+/**
+ * Streak protector (improvement 11 of docs/MEJORAS_COMPETENCIA.md): every PROTECTOR_EVERY logged days in a row earn
+ * one, up to PROTECTOR_MAX kept. A protector covers one missed day between two logged days, so a wedding or a trip
+ * doesn't erase weeks of logging. Two missed days in a row still end the streak. It is given, never sold, and it
+ * is computed from the diary like the streak itself (same answer every time, after edits or a restored backup).
+ */
+export const PROTECTOR_EVERY = 7;
+export const PROTECTOR_MAX = 2;
+/** How far back a streak with protectors is followed. */
+const PROTECTOR_WINDOW_DAYS = 800;
+
+/** The streak with protectors: walks the diary forwards, earning and spending them as the days go. */
+export function computeProtectedStreak(loggedDays: Iterable<string>, today: string): Streak {
+  const days = new Set([...loggedDays].filter((d) => d <= today));
+  const loggedToday = days.has(today);
+  let run = 0;
+  let earned = 0;
+  let bank = 0;
+  let start: string | null = null;
+  let covered: string[] = [];
+  const first = addDays(today, -PROTECTOR_WINDOW_DAYS);
+  for (let day = first; day < today; day = addDays(day, 1)) {
+    if (days.has(day)) {
+      if (run === 0) {
+        start = day;
+        earned = 0;
+        bank = 0;
+        covered = [];
+      }
+      run++;
+      earned++;
+      if (earned % PROTECTOR_EVERY === 0) bank = Math.min(PROTECTOR_MAX, bank + 1);
+      continue;
+    }
+    // A missed day (today does not count: it isn't over). Covered only between two logged days.
+    const next = addDays(day, 1);
+    const nextLogged = days.has(next);
+    if (run > 0 && bank > 0 && nextLogged) {
+      bank--;
+      covered.push(day);
+      continue;
+    }
+    run = 0;
+    start = null;
+    bank = 0;
+    covered = [];
+  }
+  if (loggedToday) {
+    if (run === 0) start = today;
+    run++;
+    earned++;
+    if (earned % PROTECTOR_EVERY === 0) bank = Math.min(PROTECTOR_MAX, bank + 1);
+  }
+  return { days: run, start: run > 0 ? start : null, loggedToday, protectedDays: covered, protectors: run > 0 ? bank : 0 };
+}
 
 export function computeStreak(loggedDays: Iterable<string>, today: string): Streak {
   const days = new Set(loggedDays);

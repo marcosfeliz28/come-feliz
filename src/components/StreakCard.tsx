@@ -23,7 +23,9 @@ export function StreakLine({ streak, align = 'center', onPress, hint }: { streak
   const body = (
     <>
       <Ionicons name={active ? 'flame' : 'flame-outline'} size={16} color={active ? c.primary : c.textMuted} />
-      <Text style={{ color: active ? c.text : c.textMuted, fontSize: font.small, fontWeight: '600', flexShrink: 1 }}>{text}</Text>
+      <Text style={{ color: active ? c.text : c.textMuted, fontSize: font.small, fontWeight: '600', flexShrink: 1 }}>
+        {active && streak.protectors ? `${text} · ${t('streak.protectors', { count: streak.protectors })}` : text}
+      </Text>
     </>
   );
   const style = {

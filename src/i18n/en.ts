@@ -228,6 +228,8 @@ export const en: Translation = {
     milestone30: 'A full month of logging! Be proud of that.',
     milestoneOther: '{{count}} days in a row! Keep going at your own pace.',
     howItWorks: 'Every day you log something counts, whatever you ate.',
+    protectors_one: '{{count}} protector',
+    protectors_other: '{{count}} protectors',
   },
   add: {
     savedMeals: 'Saved meals',
@@ -960,7 +962,7 @@ export const en: Translation = {
     define: {
       logged: { title: 'Logged day', text: 'A day you logged at least one food, any food.' },
       complete: { title: 'Complete day', text: 'A day you marked with «I finished logging». It’s about your log, not about whether you ate well or badly.' },
-      streak: { title: 'Streak', text: 'Days in a row with something logged. While today isn’t over, yesterday’s streak still counts.' },
+      streak: { title: 'Streak', text: 'Days in a row with something logged. While today isn’t over, yesterday’s streak still counts. Every 7 days in a row earn a protector (you keep up to 2): if you miss a day, the protector keeps your streak. Two missed days in a row do end it.' },
       badges: { title: 'Badges', text: 'They celebrate logging and keeping it up. They never reward eating less, reaching a weight or completing nutrients.' },
     },
     rule: {
@@ -1478,6 +1480,8 @@ export const en: Translation = {
       dinner: 'Don’t forget to log dinner 🍽️',
       water: 'Have a glass of water 💧',
       body: 'Tap to open Come Feliz.',
+      comebackTitle: 'Shall we keep going? 💪',
+      comebackBody: 'Start with just one meal, no pressure. We are here.',
     },
   },
   plans: {

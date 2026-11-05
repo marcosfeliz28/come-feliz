@@ -100,3 +100,19 @@ export function planReminders(input: {
 
   return out.sort((a, b) => a.at.getTime() - b.at.getTime());
 }
+
+/**
+ * The return message without guilt (improvement 14 of docs/MEJORAS_COMPETENCIA.md): one kind notice when
+ * COMEBACK_DAYS have gone by since the last logged day, at COMEBACK_HOUR. Only one: if that moment is already past
+ * (the person has been away longer), nothing is scheduled. Never says «you failed».
+ */
+export const COMEBACK_DAYS = 3;
+export const COMEBACK_HOUR = 19;
+
+export function comebackAt(lastLoggedDay: string | null, now: Date): Date | null {
+  if (!lastLoggedDay || !/^\d{4}-\d{2}-\d{2}$/.test(lastLoggedDay)) return null;
+  const [y, m, d] = lastLoggedDay.split('-').map(Number) as [number, number, number];
+  const at = new Date(y, m - 1, d + COMEBACK_DAYS, COMEBACK_HOUR, 0, 0, 0);
+  return at.getTime() > now.getTime() ? at : null;
+}
+

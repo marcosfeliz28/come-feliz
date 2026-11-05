@@ -13,7 +13,7 @@ import { todayKey } from '../lib/dates';
 import { formatDayMonth, formatFixed, formatWeekdayShort } from '../lib/format';
 import { currentLocale } from '../i18n';
 import { buildDays, periodStats, rollingPeriods, type DayData, type PeriodStats } from '../lib/periods';
-import { computeStreak, type Streak } from '../lib/streak';
+import { computeProtectedStreak, type Streak } from '../lib/streak';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 
@@ -61,7 +61,7 @@ export default function ConsistencyScreen() {
           const days = buildDays(from, to, totals, water, complete);
           const week = periodStats(days, goals, []);
           const badges = computeBadges({ loggedDays: logged, completeDays: complete, waterDays: waterGoalDays(water, goals.waterMl), today });
-          setData({ streak: computeStreak(logged, today), best: longestRun(logged), week, days, badges });
+          setData({ streak: computeProtectedStreak(logged, today), best: longestRun(logged), week, days, badges });
         },
       );
       return () => {

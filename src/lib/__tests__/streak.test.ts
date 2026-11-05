@@ -86,3 +86,39 @@ describe('streak celebrations', () => {
     expect(milestoneMessageKey(100)).toBe('streak.milestoneOther');
   });
 });
+
+describe('streak protector (improvement 11)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { computeProtectedStreak, PROTECTOR_EVERY, PROTECTOR_MAX } = require('../streak') as typeof import('../streak');
+  const run = (from: string, n: number) => Array.from({ length: n }, (_, i) => {
+    const d = new Date(`${from}T12:00:00`);
+    d.setDate(d.getDate() + i);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  });
+
+  it('without a protector, one missed day ends the streak as before', () => {
+    const days = [...run('2026-10-01', 5), ...run('2026-10-07', 3)];
+    expect(computeProtectedStreak(days, '2026-10-09')).toMatchObject({ days: 3, start: '2026-10-07', protectedDays: [], protectors: 0 });
+  });
+
+  it(`${PROTECTOR_EVERY} days in a row earn one; it covers a single missed day and the streak goes on`, () => {
+    const days = [...run('2026-10-01', 7), ...run('2026-10-09', 4)]; // 8 October missed
+    const s = computeProtectedStreak(days, '2026-10-12');
+    expect(s).toMatchObject({ days: 11, start: '2026-10-01', protectedDays: ['2026-10-08'], protectors: 0, loggedToday: true });
+  });
+
+  it('two missed days in a row still end it', () => {
+    const days = [...run('2026-10-01', 7), ...run('2026-10-10', 2)];
+    expect(computeProtectedStreak(days, '2026-10-11')).toMatchObject({ days: 2, start: '2026-10-10', protectedDays: [] });
+  });
+
+  it(`at most ${PROTECTOR_MAX} kept; today, not logged yet, is never a missed day`, () => {
+    const days = run('2026-09-01', 40);
+    const s = computeProtectedStreak(days, '2026-10-11');
+    expect(s).toMatchObject({ days: 40, protectors: PROTECTOR_MAX, loggedToday: false });
+  });
+
+  it('days after today are ignored', () => {
+    expect(computeProtectedStreak(['2026-10-12'], '2026-10-11')).toMatchObject({ days: 0, start: null });
+  });
+});

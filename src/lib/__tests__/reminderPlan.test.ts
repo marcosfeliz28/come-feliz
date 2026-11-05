@@ -106,3 +106,16 @@ describe('smart reminders', () => {
     expect(sanitizeReminders({ days: [6, 1, 1, 9, 2.5] }, DEFAULT_REMINDERS).days).toEqual([1, 6]);
   });
 });
+
+describe('return message without guilt (improvement 14)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
+  const { comebackAt, COMEBACK_DAYS, COMEBACK_HOUR } = require('../reminderPlan') as typeof import('../reminderPlan');
+  it(`one notice ${COMEBACK_DAYS} days after the last logged day, at ${COMEBACK_HOUR}:00`, () => {
+    const at = comebackAt('2026-11-05', new Date(2026, 10, 5, 12));
+    expect(at).toEqual(new Date(2026, 10, 8, COMEBACK_HOUR, 0, 0, 0));
+  });
+  it('nothing if that moment is past, or if nothing was ever logged', () => {
+    expect(comebackAt('2026-11-01', new Date(2026, 10, 5, 12))).toBeNull();
+    expect(comebackAt(null, new Date(2026, 10, 5, 12))).toBeNull();
+  });
+});

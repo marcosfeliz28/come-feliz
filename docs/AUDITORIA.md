@@ -3789,3 +3789,24 @@ Servidor: 39 archivos y 716 pruebas.
 - Paquete de Windows fabricado de nuevo.
 
 **No comprobado:** en un teléfono y en una PC con Windows reales.
+
+## 5 de noviembre de 2026: mejoras 11 y 14 de la lista de 50
+
+El dueño pidió avanzar con todo lo que falta. Primero, dos mejoras que no necesitan nada suyo.
+
+**11. Protector de racha** (`computeProtectedStreak`, `src/lib/streak.ts`):
+- Cada 7 días seguidos anotando se gana un protector, y se guardan como mucho 2.
+- Un protector cubre **un** día sin anotar entre dos días anotados. Dos días seguidos sin anotar terminan la racha.
+- Se calcula desde el diario, como la racha: sale igual después de editar días o de restaurar un respaldo.
+- No se vende.
+- La pantalla Hoy y «Tu constancia» usan la racha con protectores. La línea de la racha muestra cuántos quedan («· 1 protector») y la ayuda de «Tu constancia» lo explica.
+
+**14. Mensaje de regreso sin culpa** (`comebackAt`, `src/lib/reminderPlan.ts`, y `notifications.ts`):
+- Un solo aviso, «¿Seguimos? 💪 Empieza con una sola comida, sin presión.», a las 19:00 del tercer día después del último día anotado.
+- Solo si hay algún recordatorio encendido y la persona dio permiso de notificaciones.
+- Si ese momento ya pasó, no se programa nada: no hay avisos repetidos.
+- Se vuelve a planificar cada vez que se abre la app.
+
+**Comprobado:** 5 pruebas nuevas del protector (en `streak.test.ts`) y 2 del aviso (en `reminderPlan.test.ts`). App: 582 pruebas; `tsc` y `eslint` limpios.
+
+**No comprobado:** el aviso en un teléfono real.

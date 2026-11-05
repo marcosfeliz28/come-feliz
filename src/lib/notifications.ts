@@ -6,7 +6,7 @@ import { getActiveFast, getEntriesInRange, getWaterRange, kvGet, kvSet } from '.
 import { useApp, type ReminderSettings } from '../store/app';
 import { addDays, todayKey } from './dates';
 import { fastStatus } from './fasting';
-import { MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
+import { comebackAt, MEAL_DAYS, planReminders, WATER_DAYS } from './reminderPlan';
 
 export type ReminderTexts = {
   breakfast: string;
@@ -17,6 +17,9 @@ export type ReminderTexts = {
   channel: string;
   /** «Terminaste tu ayuno de 16 horas». */
   fastDone: (hours: number) => string;
+  /** One kind notice after a few days without logging (improvement 14). */
+  comebackTitle: string;
+  comebackBody: string;
 };
 
 /** The notification texts in the app's language. */
@@ -28,6 +31,8 @@ export const reminderTexts = (t: TFunction): ReminderTexts => ({
   body: t('reminders.notif.body'),
   channel: t('reminders.title'),
   fastDone: (hours) => t('fasting.notifDone', { hours }),
+  comebackTitle: t('reminders.notif.comebackTitle'),
+  comebackBody: t('reminders.notif.comebackBody'),
 });
 
 Notifications.setNotificationHandler({
@@ -144,6 +149,16 @@ async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Pro
       }),
     ),
   );
+  // The return message (improvement 14): one notice 3 days after the last logged day, if that is still ahead.
+  const recent = await getEntriesInRange(addDays(today, -30), today);
+  const lastLogged = recent.reduce<string | null>((last, e) => (last === null || e.date > last ? e.date : last), null);
+  const comeback = comebackAt(lastLogged, now);
+  if (comeback) {
+    await Notifications.scheduleNotificationAsync({
+      content: { title: texts.comebackTitle, body: texts.comebackBody },
+      trigger: { type: Notifications.SchedulableTriggerInputTypes.DATE, date: comeback, channelId: 'reminders' },
+    });
+  }
   // The time zone the plan was made in: after a trip or a time change the plan is made again the
   // next time the app comes to the front (src/lib/startup.ts), in the new zone.
   await kvSet(PLANNED_KEY, { count: plan.length, zone: deviceTimeZone(), at: new Date().toISOString() } satisfies PlannedInfo);

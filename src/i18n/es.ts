@@ -226,6 +226,8 @@ export const es = {
     milestone30: '¡Un mes entero anotando! Qué orgullo, de verdad.',
     milestoneOther: '¡{{count}} días seguidos anotando! Sigue a tu ritmo, que vas bien.',
     howItWorks: 'Cuenta cada día que anotas algo, comas lo que comas.',
+    protectors_one: '{{count}} protector',
+    protectors_other: '{{count}} protectores',
   },
   add: {
     savedMeals: 'Comidas guardadas',
@@ -958,7 +960,7 @@ export const es = {
     define: {
       logged: { title: 'Día anotado', text: 'Un día en que anotaste al menos un alimento, el que sea.' },
       complete: { title: 'Día completo', text: 'Un día que marcaste con «Terminé de anotar». Habla de tu registro, no de si comiste bien o mal.' },
-      streak: { title: 'Racha', text: 'Los días seguidos con algo anotado. Mientras hoy no termina, la racha de ayer sigue contando.' },
+      streak: { title: 'Racha', text: 'Los días seguidos con algo anotado. Mientras hoy no termina, la racha de ayer sigue contando. Cada 7 días seguidos ganas un protector (guardas hasta 2): si un día no anotas, el protector cuida tu racha. Dos días seguidos sin anotar sí la terminan.' },
       badges: { title: 'Insignias', text: 'Celebran anotar y ser constante. Nunca premian comer menos, llegar a un peso ni completar nutrientes.' },
     },
     rule: {
@@ -1476,6 +1478,8 @@ export const es = {
       dinner: 'No olvides registrar tu cena 🍽️',
       water: 'Toma un vaso de agua 💧',
       body: 'Toca para abrir Come Feliz.',
+      comebackTitle: '¿Seguimos? 💪',
+      comebackBody: 'Empieza con una sola comida, sin presión. Aquí estamos.',
     },
   },
   plans: {

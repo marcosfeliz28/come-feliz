@@ -55,7 +55,7 @@ import { foodArtFor } from '../../lib/foodArt';
 import { remainingToday, suggestFoods } from '../../lib/suggest';
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import { localFoodGroup } from '../../data/foodGroups';
-import { computeStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } from '../../lib/streak';
+import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type Streak } from '../../lib/streak';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp, useTier } from '../../store/app';
@@ -145,7 +145,7 @@ export default function TodayScreen() {
       setComplete(done === true);
       setWaterState(w);
       setWeight(lw);
-      const current = computeStreak(loggedDays, now);
+      const current = computeProtectedStreak(loggedDays, now);
       setStreak(current);
       // Each milestone of a streak is celebrated once: it is written down before being shown.
       const reached = milestoneToCelebrate(current, sanitizeCelebrated(await kvGet<unknown>('streakCelebrated')));
