@@ -3893,3 +3893,14 @@ servidor encendido (el chat sigue apagado hasta que el dueño cree la llave de l
 **Probado:** `plateDraft.test.ts` (5) y `compareFoods.test.ts` (4); app completa 593 pruebas, tipos y lint.
 En la versión web (Chromium, Playwright): armar un plato con 4 alimentos, ver la tarjeta, guardar y verlos en el
 almuerzo de Hoy; comparar mangú con arroz blanco. **No probado** en Android ni iPhone, ni con lector de pantalla.
+
+## 5 de noviembre de 2026: «Logros sin báscula» (mejora 8 de las 20)
+
+**Implementado** (`src/app/wins.tsx`, `src/lib/wins.ts`, fila en Progreso): la persona anota lo que nota y la
+báscula no ve («duermo mejor», «la ropa me queda mejor», o con sus palabras). Un toque lo anota para hoy; el mismo
+logro dos veces el mismo día cuenta una vez. Muestra lo que más se repite y la lista con fecha, que se puede borrar.
+Nada se calcula ni se juzga, no hay metas ni premios por perder peso. Se guarda en el teléfono (kv
+`nonScaleWins`), entra en la copia de seguridad como el resto del kv y no se envía a ningún sitio.
+
+**Probado:** `wins.test.ts` (4); app completa 597 pruebas, tipos y lint. En la web (Chromium): anotar, el aviso
+«ya lo anotaste hoy», anotar con palabras propias y que siga ahí al recargar. **No probado** en teléfonos.
