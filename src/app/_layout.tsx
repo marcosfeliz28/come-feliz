@@ -111,6 +111,8 @@ export default function RootLayout() {
             <Stack.Screen name="diagnostics" options={{ title: t('diagnostics.title') }} />
             <Stack.Screen name="what-to-eat" options={{ title: t('whatToEat.title') }} />
             <Stack.Screen name="meal" options={{ title: '' }} />
+            <Stack.Screen name="plate" options={{ title: '' }} />
+            <Stack.Screen name="compare" options={{ title: '' }} />
             <Stack.Screen name="pending-photos" options={{ title: '' }} />
             <Stack.Screen name="fasting" options={{ title: '' }} />
             <Stack.Screen name="protein-split" options={{ title: '' }} />

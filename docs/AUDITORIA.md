@@ -3876,3 +3876,20 @@ Pedido del dueño («Procede con todo», mejoras para la parte de coaching).
 **Probado:** `server/test/client-care.test.ts` (8 pruebas); la ventana con datos de ejemplo en Chromium
 (Playwright): lista, notas, respuesta guardada con el nombre y búsqueda. **No probado** en Windows real ni con el
 servidor encendido (el chat sigue apagado hasta que el dueño cree la llave de la Central).
+
+## 5 de noviembre de 2026: «Arma tu plato» y «Comparar dos alimentos» (mejoras 4 y 3 de las 20)
+
+**Implementado:**
+- **Arma tu plato** (`src/app/plate.tsx`, `src/lib/plateDraft.ts`, `src/store/plateDraft.ts`): desde «Añadir»,
+  el botón «Arma tu plato» junta varios alimentos (hasta 20), muestra el total y la tarjeta del Plato Come Feliz
+  y solo anota al tocar «Guardar todo en …». Se guardan todos a la vez (todo o nada, `addEntries`) y Hoy ofrece
+  deshacer exactamente esos. En el modo «sin números» no muestra calorías. El plato vive solo en memoria: si se
+  cierra la app antes de guardar, se pierde (no se anotó nada).
+- **Comparar dos alimentos** (`src/app/compare.tsx`, `src/lib/compareFoods.ts`): botón en la ficha de un alimento.
+  Por 100 g (la comparación justa) o por porción. Dice «tiene más» como un dato, nunca «mejor» ni «peor»;
+  diferencias de 5 % o menos se dan por iguales; lo que la fuente no da sale «—», nunca 0. Con el semáforo
+  encendido, muestra el de cada uno.
+
+**Probado:** `plateDraft.test.ts` (5) y `compareFoods.test.ts` (4); app completa 593 pruebas, tipos y lint.
+En la versión web (Chromium, Playwright): armar un plato con 4 alimentos, ver la tarjeta, guardar y verlos en el
+almuerzo de Hoy; comparar mangú con arroz blanco. **No probado** en Android ni iPhone, ni con lector de pantalla.

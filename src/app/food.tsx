@@ -36,6 +36,7 @@ import { MEAL_TYPES, type FoodItem, type LogEntry, type MealType } from '../lib/
 import { parseDecimal } from '../lib/units';
 import { CUSTOM_PORTION_LIMITS } from '../lib/validate';
 import { useApp } from '../store/app';
+import { usePlateDraft } from '../store/plateDraft';
 import { useRecipeDraft } from '../store/recipeDraft';
 import { font, radius, screenPadding, spacing, useColors } from '../theme';
 import { FoodLightCard } from '../components/FoodLight';
@@ -47,6 +48,8 @@ export default function FoodScreen() {
   const locale = currentLocale();
   const params = useLocalSearchParams<{ key?: string; entryId?: string; meal?: string; date?: string; mode?: string }>();
   const recipeMode = params.mode === 'recipe';
+  /** «Arma tu plato»: the food goes to the plate being put together, in the plate's meal. */
+  const plateMode = params.mode === 'plate' && !params.entryId;
   const touchData = useApp((s) => s.touchData);
   const setUndo = useApp((s) => s.setUndo);
   const showFoodLight = useApp((s) => s.showFoodLight);
@@ -56,6 +59,7 @@ export default function FoodScreen() {
   const savingRef = useRef(false);
   const [sourceOpen, setSourceOpen] = useState(false);
   const addRecipeItem = useRecipeDraft((s) => s.addItem);
+  const addPlateItem = usePlateDraft((s) => s.add);
 
   const [loading, setLoading] = useState(true);
   const [food, setFood] = useState<FoodItem | null>(null);
@@ -188,6 +192,13 @@ export default function FoodScreen() {
         router.dismissTo('/recipe');
         return;
       }
+      if (plateMode) {
+        if (!food.fromEntry && (food.source === 'brand' || food.source === 'off' || food.source === 'ai')) await cacheFood(food);
+        const quality = catalogFood?.quality;
+        addPlateItem({ ...buildEntry(), group: quality?.group ?? null, liquid: quality?.liquid });
+        router.dismissTo('/plate');
+        return;
+      }
       // Network foods are cached so they can be logged again offline. Not when editing an old entry:
       // its snapshot would overwrite the current version of the product.
       if (!entry && !food.fromEntry && (food.source === 'brand' || food.source === 'off' || food.source === 'ai')) await cacheFood(food);
@@ -304,6 +315,16 @@ export default function FoodScreen() {
         {food.imageUrl && food.source === 'off' ? <Small>{t('food.offPhotoCredit')}</Small> : null}
       </View>
 
+      {/* «Comparar con otro alimento» (improvement 3): only for a food of the catalog, not while editing an entry. */}
+      {!recipeMode && !plateMode && !entry && catalogFood && (
+        <Button
+          title={t('compareFoods.start')}
+          variant="secondary"
+          icon="git-compare-outline"
+          onPress={() => router.push({ pathname: '/add', params: { mode: 'compare', a: catalogFood.key } })}
+        />
+      )}
+
       {/* The traffic light of the food as it is in the catalog (improvement 24). */}
       {lightEvaluation && <FoodLightCard evaluation={lightEvaluation} />}
 
@@ -407,7 +428,7 @@ export default function FoodScreen() {
           <IconButton icon="add-circle" size={36} label={t('food.increase')} onPress={() => step(0.5)} />
         </View>
 
-        {!recipeMode && (
+        {!recipeMode && !plateMode && (
           <>
             <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '600' }}>{t('food.meal')}</Text>
             <Segmented<MealType> value={meal} onChange={setMeal} options={MEAL_TYPES.map((m) => ({ value: m, label: t(`meals.${m}`) }))} />
@@ -464,7 +485,7 @@ export default function FoodScreen() {
       }}
     >
       <Button
-        title={recipeMode ? t('food.addToRecipe') : entry ? t('food.update') : t('food.addToMeal', { meal: t(`meals.${meal}`) })}
+        title={recipeMode ? t('food.addToRecipe') : plateMode ? t('plateBuilder.addToPlate') : entry ? t('food.update') : t('food.addToMeal', { meal: t(`meals.${meal}`) })}
         icon={entry ? 'checkmark' : 'add'}
         onPress={save}
         loading={saving}

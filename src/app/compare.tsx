@@ -1,0 +1,139 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { StyleSheet, View } from 'react-native';
+import { Text } from '../components/typography';
+
+import { LightDot, lightWords } from '../components/FoodLight';
+import { Button, Card, EmptyState, Loading, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { currentLocale } from '../i18n';
+import { COMPARE_ROWS, compareFoods, type CompareRow } from '../lib/compareFoods';
+import { evaluateFood } from '../lib/foodQuality';
+import { resolveFood } from '../lib/foods';
+import { formatNumber } from '../lib/format';
+import type { FoodItem } from '../lib/types';
+import { useApp } from '../store/app';
+import { font, radius, spacing, useColors } from '../theme';
+
+type Basis = 'per100' | 'serving';
+
+/**
+ * «Comparar dos alimentos» (improvement 3): two foods side by side, per 100 g or per the first portion
+ * of each. Says which has more of each thing, as a fact; the traffic light of each when it is on.
+ */
+export default function CompareScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const params = useLocalSearchParams<{ a?: string; b?: string }>();
+  const showFoodLight = useApp((s) => s.showFoodLight);
+  const hideNumbers = useApp((s) => s.hideNumbers);
+  const [foods, setFoods] = useState<[FoodItem | null, FoodItem | null] | null>(null);
+  const [basis, setBasis] = useState<Basis>('per100');
+
+  useEffect(() => {
+    let alive = true;
+    const label = t('food.servingLabel');
+    const load = (key?: string) => (key ? resolveFood(key, locale, label).catch(() => null) : Promise.resolve(null));
+    Promise.all([load(params.a), load(params.b)]).then((pair) => {
+      if (alive) setFoods(pair);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [params.a, params.b, locale, t]);
+
+  if (!foods) return <Loading />;
+  const [a, b] = foods;
+  if (!a || !b) {
+    return (
+      <Screen>
+        <EmptyState icon="alert-circle-outline" text={t('food.notFound')} />
+      </Screen>
+    );
+  }
+
+  const servingA = a.servings[0];
+  const servingB = b.servings[0];
+  const rows = compareFoods(
+    { per100g: a.per100g, missing: a.missing, grams: basis === 'serving' ? servingA?.grams : 100 },
+    { per100g: b.per100g, missing: b.missing, grams: basis === 'serving' ? servingB?.grams : 100 },
+  );
+  const shownRows = COMPARE_ROWS.filter((k) => !(hideNumbers && k === 'kcal')).filter((k) => rows[k].a !== null || rows[k].b !== null);
+  const unit = (k: CompareRow) => (k === 'kcal' ? ` ${t('common.kcal')}` : k === 'sodium' ? ' mg' : ' g');
+  const value = (k: CompareRow, v: number | null) => (v === null ? '—' : `${formatNumber(v, locale, k === 'kcal' || k === 'sodium' ? 0 : 1)}${unit(k)}`);
+  const light = (f: FoodItem) => {
+    if (!showFoodLight) return null;
+    const e = evaluateFood(f);
+    return e.light ? { light: e.light, words: lightWords(t, e, 'short') } : null;
+  };
+
+  const column = (f: FoodItem, side: 'a' | 'b') => {
+    const l = light(f);
+    const serving = side === 'a' ? servingA : servingB;
+    return (
+      <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }} numberOfLines={3}>
+          {f.name}
+        </Text>
+        {basis === 'serving' && serving ? <Small>{`${serving.label} · ${formatNumber(serving.grams, locale)} g`}</Small> : null}
+        {l && (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+            <LightDot light={l.light} />
+            <Small style={{ flex: 1 }}>{l.words}</Small>
+          </View>
+        )}
+      </View>
+    );
+  };
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: '' }} />
+      <PageHeader eyebrow={t('compareFoods.eyebrow')} title={t('compareFoods.title')} />
+      <Segmented<Basis>
+        value={basis}
+        onChange={setBasis}
+        options={[
+          { value: 'per100', label: t('compareFoods.per100') },
+          { value: 'serving', label: t('compareFoods.perServing') },
+        ]}
+      />
+      <Card style={{ gap: spacing.md }}>
+        <View style={{ flexDirection: 'row', gap: spacing.md }}>
+          <View style={{ width: 96 }} />
+          {column(a, 'a')}
+          {column(b, 'b')}
+        </View>
+        {shownRows.map((k, i) => {
+          const r = rows[k];
+          const more = (side: 'a' | 'b') => r.more === side;
+          const cellText = (side: 'a' | 'b') => (
+            <View style={{ flex: 1, minWidth: 0 }}>
+              <Text style={{ color: c.text, fontSize: font.body, fontWeight: more(side) ? '700' : '400', fontVariant: ['tabular-nums'] }}>{value(k, r[side])}</Text>
+              {more(side) && <Small>{t('compareFoods.more')}</Small>}
+            </View>
+          );
+          return (
+            <View
+              key={k}
+              accessible
+              accessibilityLabel={t('compareFoods.rowA11y', { what: t(`compareFoods.row.${k}`), a: a.name, va: value(k, r.a), b: b.name, vb: value(k, r.b) })}
+              style={{ flexDirection: 'row', gap: spacing.md, paddingTop: spacing.sm, borderTopWidth: i === 0 ? 0 : StyleSheet.hairlineWidth, borderTopColor: c.border }}
+            >
+              <Text style={{ width: 96, color: c.textMuted, fontSize: font.small }}>{t(`compareFoods.row.${k}`)}</Text>
+              {cellText('a')}
+              {cellText('b')}
+            </View>
+          );
+        })}
+      </Card>
+      <Small>{t('compareFoods.note')}</Small>
+      <View style={{ gap: spacing.sm }}>
+        <Button title={t('compareFoods.change')} variant="secondary" icon="swap-horizontal" onPress={() => router.replace({ pathname: '/add', params: { mode: 'compare', a: a.key } })} style={{ borderRadius: radius.lg }} />
+        <Button title={t('compareFoods.log', { name: a.name })} variant="ghost" onPress={() => router.push({ pathname: '/food', params: { key: a.key } })} />
+        <Button title={t('compareFoods.log', { name: b.name })} variant="ghost" onPress={() => router.push({ pathname: '/food', params: { key: b.key } })} />
+      </View>
+    </Screen>
+  );
+}

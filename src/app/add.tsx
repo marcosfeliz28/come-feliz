@@ -20,6 +20,7 @@ import { pendingPhotoUri } from '../lib/pendingPhotos';
 import { searchProducts } from '../lib/openfoodfacts';
 import { searchItems, searchLocalFoods } from '../lib/search';
 import type { FoodItem } from '../lib/types';
+import { usePlateDraft } from '../store/plateDraft';
 import { font, radius, spacing, useColors } from '../theme';
 
 type Tab = 'search' | 'recent' | 'favorites' | 'mine';
@@ -42,7 +43,7 @@ export default function AddScreen() {
   const locale = currentLocale();
   // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
   // `pending`: the id of a photo saved to log later; its file is looked up on this phone (never taken from the link).
-  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; pending?: string }>();
+  const params = useLocalSearchParams<{ meal?: string; date?: string; mode?: string; q?: string; pending?: string; a?: string }>();
   const [pendingUri, setPendingUri] = useState<string | null>(null);
   useEffect(() => {
     if (!params.pending) return;
@@ -57,6 +58,11 @@ export default function AddScreen() {
   const meal = isMealType(params.meal) ? params.meal : 'snack';
   const date = dateParam(params.date);
   const recipeMode = params.mode === 'recipe';
+  /** «Arma tu plato»: foods go to the plate being put together (src/app/plate.tsx), not to the diary. */
+  const plateMode = params.mode === 'plate';
+  const foodMode = recipeMode ? 'recipe' : plateMode ? 'plate' : 'log';
+  /** «Comparar»: picking a food opens the comparison with food `a` (src/app/compare.tsx). */
+  const compareWith = params.mode === 'compare' && params.a ? params.a : null;
 
   // A search can arrive already typed (from «¿Qué como ahora?»: "search it in all foods").
   const [query, setQuery] = useState(params.q ?? '');
@@ -142,10 +148,14 @@ export default function AddScreen() {
 
   const open = useCallback(
     (item: FoodItem) => {
+      if (compareWith) {
+        router.replace({ pathname: '/compare', params: { a: compareWith, b: item.key } });
+        return;
+      }
       rememberFood(item);
-      router.push({ pathname: '/food', params: { key: item.key, meal, date, mode: recipeMode ? 'recipe' : 'log' } });
+      router.push({ pathname: '/food', params: { key: item.key, meal, date, mode: foodMode } });
     },
-    [meal, date, recipeMode],
+    [meal, date, foodMode, compareWith],
   );
 
   const onlineItems = online?.query === trimmed ? online.items : null;
@@ -192,23 +202,29 @@ export default function AddScreen() {
     [open, t, recipeMode, meal, date],
   );
 
-  const actions: { icon: IconName; label: string; onPress: () => void }[] = [
-    { icon: 'barcode-outline', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal, date, mode: recipeMode ? 'recipe' : 'log' } }) },
-    ...(recipeMode
+  const startPlate = () => {
+    usePlateDraft.getState().start(meal, date);
+    router.push('/plate');
+  };
+
+  const actions: { icon: IconName; label: string; onPress: () => void }[] = compareWith ? [] : [
+    { icon: 'barcode-outline', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal, date, mode: foodMode } }) },
+    ...(recipeMode || plateMode
       ? []
       : [
           { icon: 'mic' as IconName, label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal, date } }) },
           { icon: 'camera' as IconName, label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal, date } }) },
           { icon: 'time-outline' as IconName, label: t('pending.later'), onPress: () => router.push({ pathname: '/pending-photos', params: { meal, date } }) },
         ]),
-    ...(recipeMode
+    ...(recipeMode || plateMode
       ? []
       : [
+          { icon: 'restaurant-outline' as IconName, label: t('plateBuilder.start'), onPress: startPlate },
           { icon: 'bookmark-outline' as IconName, label: t('add.savedMeals'), onPress: () => router.push({ pathname: '/saved-meals', params: { meal, date } }) },
           { icon: 'copy-outline' as IconName, label: t('add.copyFromDay'), onPress: () => router.push({ pathname: '/copy-meal', params: { meal, date } }) },
         ]),
-    { icon: 'create-outline', label: t('add.create'), onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }) },
-    ...(recipeMode
+    ...(plateMode ? [] : [{ icon: 'create-outline' as IconName, label: t('add.create'), onPress: () => router.push({ pathname: '/custom-food', params: recipeMode ? { mode: 'recipe' } : { meal, date } }) }]),
+    ...(recipeMode || plateMode
       ? []
       : [{ icon: 'book-outline' as IconName, label: t('add.createRecipe'), onPress: () => router.push({ pathname: '/recipe', params: { meal, date } }) }]),
   ];
@@ -235,8 +251,8 @@ export default function AddScreen() {
       <Stack.Screen options={{ title: '' }} />
       <View style={{ padding: spacing.lg + 4, gap: spacing.md, paddingBottom: spacing.sm, width: '100%', maxWidth: 760, alignSelf: 'center' }}>
         <PageHeader
-          eyebrow={recipeMode ? undefined : t('diary.logFood')}
-          title={recipeMode ? t('add.titleRecipe') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
+          eyebrow={recipeMode ? undefined : compareWith ? t('compareFoods.eyebrow') : plateMode ? t('plateBuilder.eyebrow') : t('diary.logFood')}
+          title={recipeMode ? t('add.titleRecipe') : compareWith ? t('compareFoods.pickSecond') : plateMode ? t('plateBuilder.addTitle') : t('add.titleLog', { meal: t(`meals.${meal}`) })}
         />
         {pendingUri ? (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
