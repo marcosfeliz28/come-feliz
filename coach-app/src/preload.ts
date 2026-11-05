@@ -17,6 +17,8 @@ const CHANNELS = [
   'plans:list',
   'plans:send',
   'plans:delete',
+  'template:load',
+  'template:publish',
 ] as const;
 
 contextBridge.exposeInMainWorld('central', {

@@ -18,6 +18,7 @@ const root = document.getElementById('app')!;
 let threads: Thread[] = [];
 let current: Thread | null = null;
 let view: 'chat' | 'plans' = 'chat';
+let section: 'clients' | 'challenge' = 'clients';
 let error = '';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...children: (Node | string | null)[]) {
@@ -123,15 +124,16 @@ async function renderMain(): Promise<void> {
       if (e instanceof KeyboardEvent && e.key !== 'Enter') return;
       current = t;
       view = 'chat';
+      section = 'clients';
       void renderMain();
     };
     list.append(item);
   }
   const side = el('aside', { class: 'side' },
-    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' })),
+    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' }), challengeButton()),
     list,
   );
-  const right = current ? await (view === 'plans' ? plansPane(current) : chatPane(current)) : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
+  const right = section === 'challenge' ? await challengePane() : current ? await (view === 'plans' ? plansPane(current) : chatPane(current)) : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
   root.replaceChildren(el('div', { class: 'layout' }, side, right));
 }
 
@@ -363,6 +365,166 @@ function editor(t: Thread, e: { id: string | null; plan: Plan }): HTMLElement {
     void renderMain();
   };
   return el('div', { class: 'log' }, el('h2', { textContent: p.kind === 'diet' ? 'Dieta' : 'Rutina' }), title, notes, days, el('div', { class: 'row' }, addDay, send, cancel), errorLine());
+}
+
+
+/* ---------- the 21-day challenge for everyone (batch C7) ---------- */
+
+type TItem = { food: string; grams: number };
+type TMeal = { meal: 'breakfast' | 'lunch' | 'snack' | 'dinner'; items: TItem[] };
+type TRoutine = { exercise: string; sets: number; reps?: number; seconds?: number; minutes?: number; perSide?: boolean };
+type TDay = { rest: boolean; meals: TMeal[]; routine: TRoutine[] };
+type Template = { v: 1; id: string; title: string; cut: TDay[]; bulk?: TDay[] };
+type Catalog = { template: Template; source: 'published' | 'example'; foods: { id: string; name: string }[]; exercises: { id: string; name: string }[] };
+
+const MEAL_NAMES: Record<TMeal['meal'], string> = { breakfast: 'Desayuno', lunch: 'Almuerzo', snack: 'Merienda', dinner: 'Cena' };
+let challenge: Catalog | null = null;
+let challengeDay = 1;
+
+function challengeButton(): HTMLElement {
+  const b = el('button', { class: 'ghost', textContent: '🏆 Reto de 21 días' });
+  b.onclick = async () => {
+    section = 'challenge';
+    current = null;
+    challenge = challenge ?? (await call<Catalog>('template:load'));
+    void renderMain();
+  };
+  return b;
+}
+
+async function challengePane(): Promise<HTMLElement> {
+  if (!challenge) return el('section', { class: 'empty' }, el('p', { textContent: error || 'No se pudo cargar el reto.' }));
+  const c = challenge;
+  const t = c.template;
+  // One editable set of days (Secado); Aumento eats more of the same, as in the app.
+  delete t.bulk;
+  const day = t.cut[challengeDay - 1]!;
+  const foodName = new Map(c.foods.map((f) => [f.id, f.name]));
+  const foodId = new Map(c.foods.map((f) => [f.name, f.id]));
+  const list = el('datalist', { id: 'foods' });
+  for (const f of c.foods) list.append(el('option', { value: f.name }));
+
+  const title = el('input', { value: t.title, maxLength: 80 });
+  title.oninput = () => (t.title = title.value);
+  const picker = el('div', { class: 'row' });
+  for (let d = 1; d <= 21; d++) {
+    const b = el('button', { class: d === challengeDay ? '' : 'ghost', textContent: String(d) });
+    b.onclick = () => {
+      challengeDay = d;
+      void renderMain();
+    };
+    picker.append(b);
+  }
+  const rest = el('input', { type: 'checkbox', checked: day.rest });
+  rest.onchange = () => (day.rest = rest.checked);
+
+  const meals = el('div', {});
+  for (const meal of ['breakfast', 'lunch', 'snack', 'dinner'] as const) {
+    let m = day.meals.find((x) => x.meal === meal);
+    const box = el('div', { class: 'msg' }, el('strong', { textContent: MEAL_NAMES[meal] }));
+    const rows = el('div', {});
+    const render = () => {
+      rows.replaceChildren();
+      (m?.items ?? []).forEach((it, i) => {
+        const food = el('input', { value: foodName.get(it.food) ?? it.food, placeholder: 'Alimento' });
+        food.setAttribute('list', 'foods');
+        food.onchange = () => {
+          const id = foodId.get(food.value);
+          if (id) it.food = id;
+          else food.value = foodName.get(it.food) ?? '';
+        };
+        const grams = el('input', { type: 'number', value: String(it.grams), min: '1', max: '1000' });
+        grams.style.maxWidth = '90px';
+        grams.onchange = () => (it.grams = Math.max(1, Math.min(1000, Math.round(Number(grams.value) || 1))));
+        const del = el('button', { class: 'ghost', textContent: 'Quitar' });
+        del.onclick = () => {
+          m!.items.splice(i, 1);
+          if (!m!.items.length) day.meals = day.meals.filter((x) => x !== m);
+          if (!m!.items.length) m = undefined;
+          render();
+        };
+        rows.append(el('div', { class: 'row' }, food, grams, el('span', { textContent: 'g' }), del));
+      });
+    };
+    render();
+    const add = el('button', { class: 'ghost', textContent: '+ Alimento' });
+    add.onclick = () => {
+      if (!m) {
+        m = { meal, items: [] };
+        day.meals.push(m);
+      }
+      m.items.push({ food: c.foods[0]!.id, grams: 100 });
+      render();
+    };
+    box.append(rows, add);
+    meals.append(box);
+  }
+
+  const routine = el('div', { class: 'msg' }, el('strong', { textContent: 'Rutina' }));
+  const rrows = el('div', {});
+  const renderRoutine = () => {
+    rrows.replaceChildren();
+    day.routine.forEach((r, i) => {
+      const ex = el('select', {});
+      for (const e of c.exercises) ex.append(el('option', { value: e.id, textContent: e.name, selected: e.id === r.exercise }));
+      ex.onchange = () => (r.exercise = ex.value);
+      const sets = el('input', { type: 'number', value: String(r.sets), min: '1', max: '10' });
+      sets.style.maxWidth = '70px';
+      sets.onchange = () => (r.sets = Math.max(1, Math.min(10, Math.round(Number(sets.value) || 1))));
+      const unit = el('select', {});
+      for (const [v, label] of [['reps', 'repeticiones'], ['seconds', 'segundos'], ['minutes', 'minutos']] as const) {
+        unit.append(el('option', { value: v, textContent: label, selected: r[v] !== undefined }));
+      }
+      const amount = el('input', { type: 'number', value: String(r.reps ?? r.seconds ?? r.minutes ?? 10), min: '1' });
+      amount.style.maxWidth = '80px';
+      const apply = () => {
+        const n = Math.max(1, Math.round(Number(amount.value) || 1));
+        delete r.reps;
+        delete r.seconds;
+        delete r.minutes;
+        r[unit.value as 'reps' | 'seconds' | 'minutes'] = n;
+      };
+      unit.onchange = amount.onchange = apply;
+      const side = el('input', { type: 'checkbox', checked: r.perSide === true, title: 'Cada lado' });
+      side.onchange = () => {
+        if (side.checked) r.perSide = true;
+        else delete r.perSide;
+      };
+      const del = el('button', { class: 'ghost', textContent: 'Quitar' });
+      del.onclick = () => {
+        day.routine.splice(i, 1);
+        renderRoutine();
+      };
+      rrows.append(el('div', { class: 'row' }, ex, sets, el('span', { textContent: 'series de' }), amount, unit, el('label', {}, side, ' cada lado'), del));
+    });
+  };
+  renderRoutine();
+  const addEx = el('button', { class: 'ghost', textContent: '+ Ejercicio' });
+  addEx.onclick = () => {
+    day.routine.push({ exercise: c.exercises[0]!.id, sets: 3, reps: 12 });
+    renderRoutine();
+  };
+  routine.append(rrows, addEx);
+
+  const publish = el('button', { textContent: 'Publicar el reto' });
+  publish.onclick = async () => {
+    if (!confirm('¿Publicar el reto? Todos los teléfonos lo usarán la próxima vez que abran el reto.')) return;
+    const stamp = new Date().toISOString().slice(0, 10);
+    const r = await call<{ id: string }>('template:publish', { ...t, id: `marcos-${stamp}-${Date.now() % 100000}` });
+    if (r) error = '';
+    alert(r ? 'Reto publicado.' : error);
+    void renderMain();
+  };
+  const back = el('button', { class: 'ghost', textContent: '← Clientes' });
+  back.onclick = () => {
+    section = 'clients';
+    void renderMain();
+  };
+  return el('section', { class: 'chat' },
+    el('header', {}, el('h2', { textContent: 'Reto de 21 días' }), el('span', { class: 'muted', textContent: c.source === 'published' ? 'Versión publicada' : 'Ejemplo (todavía no has publicado)' }), back),
+    el('div', { class: 'log' }, list, el('label', {}, 'Título ', title), picker, el('h2', { textContent: `Día ${challengeDay}` }), el('label', {}, rest, ' Día de descanso activo'), meals, routine, el('p', { class: 'muted', textContent: 'Las cantidades son para Secado; Aumento come un 30 % más de lo mismo, como hasta ahora.' })),
+    el('div', { class: 'compose' }, el('div', { class: 'row' }, publish, errorLine())),
+  );
 }
 
 export {};

@@ -3828,3 +3828,31 @@ Los datos se siguen guardando y calculando; el resto de pantallas no cambia.
 - En la versión web, después de completar la bienvenida: el ajuste se enciende y Hoy se ve sin cifras.
 
 **No comprobado:** con comidas anotadas, en la web o en un teléfono.
+
+## 5 de noviembre de 2026: tanda C7, el reto de 21 días editable
+
+**Hecho:**
+- **Formato** `src/lib/guideTemplate.ts`: 21 días, cada uno con descanso, comidas y rutina.
+  - Los alimentos tienen que ser de la app (`LOCAL_FOODS`) y los ejercicios del reto (`EXERCISES`).
+  - Gramos entre 1 y 1000; series entre 1 y 10; una sola medida por ejercicio (repeticiones, segundos o minutos).
+  - Sin comidas repetidas.
+- **`guideExample.ts`**:
+  - `guideDay` usa el reto publicado si lo hay; Aumento come un 30 % más de lo mismo, como antes;
+  - `exampleTemplate()` es el punto de partida del editor.
+- **Servidor:** `/v1/coach-app/template-put` (firmado por el programa) y `/v1/content/guide-template` (público, firmado con `PLANS_SIGNING_KEY`). Migración 0017 publicada.
+- **App:** la pantalla del reto descarga la versión publicada, comprueba la firma y cada alimento y ejercicio, la guarda y la usa. Sin conexión, sigue la última buena o el ejemplo.
+- **Programa de la PC:** botón «🏆 Reto de 21 días», con los días 1 a 21, alimentos con buscador, gramos, ejercicios con series y medida, «cada lado», «Día de descanso activo» y «Publicar el reto».
+- **Tipado estricto:** las líneas compartidas que marcaba la comprobación del servidor (`dates.ts`, `migrate.ts`, `reminderPlan.ts`, `guideExample.ts`) se arreglaron sin cambiar su comportamiento.
+
+**Comprobado:**
+- `guideTemplate.test.ts`, 2 pruebas:
+  - el ejemplo pasa la comprobación y una copia editada reemplaza al ejemplo;
+  - se rechazan alimentos o ejercicios desconocidos, gramos en 0, comidas repetidas, dos medidas en un ejercicio, menos de 21 días y un id no válido.
+- `server/test/content.test.ts`, 2 pruebas:
+  - el programa publica y la app verifica y usa el reto;
+  - se rechazan un byte cambiado, otra llave y un alimento desconocido;
+  - nadie más puede publicar.
+- App: 584 pruebas. Servidor: 41 archivos y 719 pruebas.
+- Captura del editor con datos reales del ejemplo.
+
+**Pendiente:** el reto sigue en la vista previa (`FEATURES.plansPreview`). Para publicar hace falta la llave del programa en el servidor (`COACH_APP_PUBLIC_KEY`).

@@ -3,6 +3,7 @@ import type { NewEntry } from '../db/repo';
 import { addDays, daysBetween } from './dates';
 import { microsForGrams, nutrientsForGrams, sumTotals } from './nutrition';
 import type { GuideGoal } from './plans';
+import type { GuideTemplate, TemplateCatalog } from './guideTemplate';
 import type { Locale, LocalizedText, MacroTotals, MealType } from './types';
 
 /*
@@ -51,7 +52,7 @@ const BULK_EXTRA: GuideItem[] = [
 const round5 = (g: number) => Math.max(5, Math.round(g / 5) * 5);
 
 function mealsFor(goal: GuideGoal, day: number): GuideMeal[] {
-  const base = DAY_TYPES[(day - 1) % DAY_TYPES.length];
+  const base = DAY_TYPES[(day - 1) % DAY_TYPES.length]!;
   if (goal === 'cut') return base;
   return base.map((m) => ({
     meal: m.meal,
@@ -183,10 +184,52 @@ export function isGuideDay(day: number): boolean {
   return Number.isInteger(day) && day >= 1 && day <= GUIDE_DAYS;
 }
 
+/**
+ * The challenge Marcos published (src/lib/guideTemplate.ts), once its signature and shape were checked; null = the
+ * example below. Set by guideTemplateSync.ts.
+ */
+let published: GuideTemplate | null = null;
+
+export function setPublishedTemplate(t: GuideTemplate | null): void {
+  published = t;
+}
+
+export function activeTemplateId(): string {
+  return published?.id ?? EXAMPLE_TEMPLATE;
+}
+
+/** The example as a template, the starting point of the editor in Marcos's program. */
+export function exampleTemplate(): GuideTemplate {
+  const days = (goal: GuideGoal) =>
+    Array.from({ length: GUIDE_DAYS }, (_, i) => {
+      const day = i + 1;
+      const rest = day % 7 === 0;
+      return { rest, meals: mealsFor(goal, day), routine: rest ? REST_ROUTINE : ROUTINES[(day - 1) % ROUTINES.length]! };
+    });
+  return { v: 1, id: EXAMPLE_TEMPLATE, title: 'Reto de 21 días (ejemplo)', cut: days('cut'), bulk: days('bulk') };
+}
+
+/** The ids a template may use: the built-in foods and the challenge's exercises. */
+export function templateCatalog(): TemplateCatalog {
+  return { foods: new Set(LOCAL_FOODS.map((f) => f.id)), exercises: new Set(EXERCISES.map((e) => e.id)) };
+}
+
 export function guideDay(goal: GuideGoal, day: number): GuideDay {
   if (!isGuideDay(day)) throw new Error(`guide_day:${day}`);
+  if (published) {
+    const own = goal === 'bulk' ? published.bulk : published.cut;
+    const base = (own ?? published.cut)[day - 1]!;
+    const meals =
+      goal === 'bulk' && !published.bulk
+        ? base.meals.map((m) => ({
+            meal: m.meal,
+            items: [...m.items.map((i) => ({ food: i.food, grams: round5(i.grams * BULK_FACTOR) })), ...(m.meal === 'snack' ? BULK_EXTRA : [])],
+          }))
+        : base.meals;
+    return { day, rest: base.rest, meals, routine: base.routine };
+  }
   const rest = day % 7 === 0;
-  return { day, rest, meals: mealsFor(goal, day), routine: rest ? REST_ROUTINE : ROUTINES[(day - 1) % ROUTINES.length] };
+  return { day, rest, meals: mealsFor(goal, day), routine: rest ? REST_ROUTINE : ROUTINES[(day - 1) % ROUTINES.length]! };
 }
 
 /* ---------- days and dates ---------- */

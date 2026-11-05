@@ -30,3 +30,8 @@ input, textarea { font: inherit; width: 100%; padding: 9px 11px; border: 1px sol
 .compose .row { display: flex; gap: 8px; grid-column: 1 / -1; }
 .empty { display: grid; place-items: center; color: var(--muted); }
 .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+input[type="checkbox"] { width: auto; }
+.row > input:not([type="number"]):not([type="checkbox"]), .row > select { flex: 1 1 240px; width: auto; }
+.row > input[type="number"] { width: 90px; flex: 0 0 auto; }
+select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
+.msg .row { margin-bottom: 6px; }

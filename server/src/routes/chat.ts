@@ -180,8 +180,16 @@ export async function handleChatRead(request: Request, env: Env, deps: ChatDeps 
 
 /* ---------- coach's desktop program ---------- */
 
-async function coach(request: Request, env: Env, deps: ChatDeps, maxBody: number) {
-  enabledOrFail(env);
+/**
+ * A signed request of the coach's program for content that is not the chat (routes/content.ts): it needs the
+ * program's key, not CHAT_ENABLED.
+ */
+export async function coachRequest(request: Request, env: Env, deps: ChatDeps, maxBody: number) {
+  return coach(request, env, deps, maxBody, false);
+}
+
+async function coach(request: Request, env: Env, deps: ChatDeps, maxBody: number, chatOnly = true) {
+  if (chatOnly) enabledOrFail(env);
   const now = (deps.now ?? Date.now)();
   const bytes = await readBodyLimited(request, maxBody, "payload_too_large");
   const ts = await verifyCoachRequest(request, bytes, secret(env.COACH_APP_PUBLIC_KEY)?.trim() ?? null, now);

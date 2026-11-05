@@ -66,7 +66,7 @@ export function planReminders(input: {
   const today = toDateKey(now);
   const out: PlannedReminder[] = [];
   const at = (day: string, hour: number, minute: number) => {
-    const [y, m, d] = day.split('-').map(Number);
+    const [y = NaN, m = NaN, d = NaN] = day.split('-').map(Number);
     return new Date(y, m - 1, d, hour, minute, 0, 0);
   };
 

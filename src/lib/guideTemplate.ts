@@ -1,0 +1,83 @@
+import type { GuideMeal, RoutineItem } from './guideExample';
+import type { MealType } from './types';
+
+/*
+ * The 21-day challenge as Marcos writes it in his desktop program (docs/CENTRAL_COACH.md, batch C7): one day per
+ * entry with its meals (built-in foods and grams) and its routine (the challenge's exercises with sets and
+ * repetitions, seconds or minutes). The server publishes it signed with PLANS_SIGNING_KEY; the app checks the
+ * signature and this shape before using it instead of the example (guideExample.ts). «Aumento» is derived from
+ * these days as before (more of the same), unless the template brings its own.
+ */
+
+export const TEMPLATE_DAYS = 21;
+export const TEMPLATE_SIGNED_PREFIX = 'come-feliz/guide-template/v1';
+const MEALS: readonly MealType[] = ['breakfast', 'lunch', 'snack', 'dinner'];
+
+export type TemplateDay = { rest: boolean; meals: GuideMeal[]; routine: RoutineItem[] };
+export type GuideTemplate = { v: 1; id: string; title: string; cut: TemplateDay[]; bulk?: TemplateDay[] };
+
+export type TemplateCatalog = { foods: ReadonlySet<string>; exercises: ReadonlySet<string> };
+
+const fail = (why: string): never => {
+  throw new Error(`bad_template:${why}`);
+};
+
+const isInt = (v: unknown, min: number, max: number): v is number => Number.isInteger(v) && (v as number) >= min && (v as number) <= max;
+
+function parseDay(raw: unknown, i: number, cat: TemplateCatalog): TemplateDay {
+  if (!raw || typeof raw !== 'object') return fail(`day${i}`);
+  const d = raw as Record<string, unknown>;
+  if (typeof d.rest !== 'boolean' || !Array.isArray(d.meals) || !Array.isArray(d.routine)) return fail(`day${i}`);
+  const seen = new Set<string>();
+  const meals = d.meals.map((m, j): GuideMeal => {
+    const meal = (m ?? {}) as Record<string, unknown>;
+    if (typeof meal.meal !== 'string' || !(MEALS as readonly string[]).includes(meal.meal) || seen.has(meal.meal)) fail(`day${i}.meal${j}`);
+    seen.add(meal.meal as string);
+    if (!Array.isArray(meal.items) || meal.items.length === 0 || meal.items.length > 12) fail(`day${i}.meal${j}.items`);
+    return {
+      meal: meal.meal as MealType,
+      items: (meal.items as unknown[]).map((it, k) => {
+        const item = (it ?? {}) as Record<string, unknown>;
+        if (typeof item.food !== 'string' || !cat.foods.has(item.food)) fail(`day${i}.meal${j}.food${k}`);
+        if (!isInt(item.grams, 1, 1000)) fail(`day${i}.meal${j}.grams${k}`);
+        return { food: item.food as string, grams: item.grams as number };
+      }),
+    };
+  });
+  if (meals.length === 0 || meals.length > 4) fail(`day${i}.meals`);
+  if (d.routine.length > 12) fail(`day${i}.routine`);
+  const routine = d.routine.map((r, j): RoutineItem => {
+    const it = (r ?? {}) as Record<string, unknown>;
+    if (typeof it.exercise !== 'string' || !cat.exercises.has(it.exercise)) fail(`day${i}.exercise${j}`);
+    if (!isInt(it.sets, 1, 10)) fail(`day${i}.sets${j}`);
+    const amounts = [it.reps, it.seconds, it.minutes].filter((v) => v !== undefined);
+    if (amounts.length !== 1) fail(`day${i}.amount${j}`);
+    const out: RoutineItem = { exercise: it.exercise as string, sets: it.sets as number };
+    if (it.reps !== undefined) out.reps = isInt(it.reps, 1, 100) ? it.reps : fail(`day${i}.reps${j}`);
+    if (it.seconds !== undefined) out.seconds = isInt(it.seconds, 5, 600) ? it.seconds : fail(`day${i}.seconds${j}`);
+    if (it.minutes !== undefined) out.minutes = isInt(it.minutes, 1, 120) ? it.minutes : fail(`day${i}.minutes${j}`);
+    if (it.perSide === true) out.perSide = true;
+    return out;
+  });
+  return { rest: d.rest, meals: meals.sort((a, b) => MEALS.indexOf(a.meal) - MEALS.indexOf(b.meal)), routine };
+}
+
+function parseDays(raw: unknown, cat: TemplateCatalog, field: string): TemplateDay[] {
+  if (!Array.isArray(raw) || raw.length !== TEMPLATE_DAYS) return fail(field);
+  return raw.map((d, i) => parseDay(d, i + 1, cat));
+}
+
+/** The template, checked against the foods and exercises this app knows; throws saying which part is wrong. */
+export function parseGuideTemplate(raw: unknown, cat: TemplateCatalog): GuideTemplate {
+  if (!raw || typeof raw !== 'object') return fail('template');
+  const t = raw as Record<string, unknown>;
+  if (t.v !== 1) fail('version');
+  if (typeof t.id !== 'string' || !/^[a-z0-9-]{3,40}$/.test(t.id)) fail('id');
+  if (typeof t.title !== 'string' || t.title.trim() === '' || t.title.length > 80) fail('title');
+  const cut = parseDays(t.cut, cat, 'cut');
+  const bulk = t.bulk === undefined ? undefined : parseDays(t.bulk, cat, 'bulk');
+  return { v: 1, id: t.id as string, title: (t.title as string).trim(), cut, ...(bulk ? { bulk } : {}) };
+}
+
+/** The exact text the server signs: the prefix and the template's JSON as published (byte for byte). */
+export const templateSignedText = (body: string) => `${TEMPLATE_SIGNED_PREFIX}\n${body}`;

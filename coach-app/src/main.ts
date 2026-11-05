@@ -11,6 +11,9 @@ import path from 'node:path';
 import { backupSecret, restoreSecret, type KeyBackup } from '../../src/lib/e2e';
 import { whatsappReply } from '../../src/lib/chatPayload';
 import { parsePlanContent } from '../../src/lib/planContent';
+import { LOCAL_FOODS } from '../../src/data/foods-latam';
+import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
+import { parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { CoachClient, createCoachKeys, DEFAULT_SERVER, publicKeys, ServerError, type CoachKeys } from './core';
 
 const random = (n: number) => new Uint8Array(randomBytes(n));
@@ -166,6 +169,34 @@ function registerIpc(): void {
   });
 
   handle('chat:whatsappText', async () => whatsappReply(WHATSAPP));
+
+  handle('template:load', async () => {
+    const foods = LOCAL_FOODS.map((f) => ({ id: f.id, name: f.name.es })).sort((a, b) => a.name.localeCompare(b.name, 'es'));
+    const exercises = EXERCISES.map((e) => ({ id: e.id, name: e.name.es }));
+    let template = exampleTemplate();
+    let source: 'published' | 'example' = 'example';
+    try {
+      const res = await fetch(`${settings.server}/v1/content/guide-template`);
+      if (res.ok) {
+        const served = (await res.json()) as { body: string };
+        template = parseGuideTemplate(JSON.parse(served.body), templateCatalog());
+        source = 'published';
+      }
+    } catch {
+      // Offline or nothing published: start from the example.
+    }
+    return { template, source, foods, exercises };
+  });
+
+  handle('template:publish', async (raw: unknown) => {
+    let template;
+    try {
+      template = parseGuideTemplate(raw, templateCatalog());
+    } catch (e) {
+      throw new Error(`Al reto le falta algo (${e instanceof Error ? e.message.replace('bad_template:', '') : 'revisa los días'}).`);
+    }
+    return needClient().request<{ ok: boolean; id: string; publishedAt: number }>('/v1/coach-app/template-put', { template });
+  });
 
   handle('plans:list', async (id: unknown) => {
     if (!isText(id, 128)) throw new Error('Cliente no válido.');

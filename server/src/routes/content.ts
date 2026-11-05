@@ -1,0 +1,43 @@
+/**
+ * The 21-day challenge as Marcos publishes it (docs/CENTRAL_COACH.md, batch C7; app: src/lib/guideTemplate.ts).
+ *
+ *   POST /v1/coach-app/template-put { template } → { ok, id, publishedAt }   (coach's program, signed)
+ *   GET  /v1/content/guide-template               → { body, signature, publishedAt } or 404 none
+ *
+ * The body is served exactly as stored and signed with PLANS_SIGNING_KEY over «come-feliz/guide-template/v1\n<body>»;
+ * the app checks it with its PLANS_PUBLIC_KEY and checks every food and exercise before using it. Public: it is the
+ * same for everyone and has nothing personal.
+ */
+import type { Env } from "../env";
+import { bytesToBase64Url } from "../lib/base64url";
+import { HttpError, isRecord, json } from "../lib/http";
+import { signingKey } from "../lib/plans";
+import { type ChatDeps, coachRequest } from "./chat";
+
+const MAX_TEMPLATE_CHARS = 300_000;
+const PREFIX = "come-feliz/guide-template/v1";
+
+export async function handleTemplatePut(request: Request, env: Env, deps: ChatDeps = {}): Promise<Response> {
+  const c = await coachRequest(request, env, deps, MAX_TEMPLATE_CHARS + 4096);
+  const t = c.body.template;
+  // A light check here; the app checks every food and exercise against its own lists.
+  if (!isRecord(t) || t.v !== 1 || typeof t.id !== "string" || !/^[a-z0-9-]{3,40}$/.test(t.id) || typeof t.title !== "string") {
+    throw new HttpError(400, "bad_request", "El reto no es válido.");
+  }
+  if (!Array.isArray(t.cut) || t.cut.length !== 21 || (t.bulk !== undefined && (!Array.isArray(t.bulk) || t.bulk.length !== 21))) {
+    throw new HttpError(400, "bad_request", "El reto debe tener 21 días.");
+  }
+  const body = JSON.stringify(t);
+  if (body.length > MAX_TEMPLATE_CHARS) throw new HttpError(413, "payload_too_large", "El reto es demasiado grande.");
+  await env.DB.prepare("INSERT INTO content_templates (kind, template_id, body, published_at) VALUES ('guide', ?, ?, ?)").bind(t.id, body, c.now).run();
+  return json({ ok: true, id: t.id, publishedAt: c.now });
+}
+
+export async function handleGuideTemplate(env: Env): Promise<Response> {
+  const row = await env.DB.prepare("SELECT body, published_at FROM content_templates WHERE kind = 'guide' ORDER BY seq DESC LIMIT 1").first<{ body: string; published_at: number }>();
+  if (!row) return json({ error: "not_found", message: "Todavía no hay un reto publicado." }, 404);
+  const key = await signingKey(env.PLANS_SIGNING_KEY);
+  if (!key) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
+  const signature = await crypto.subtle.sign({ name: "Ed25519" }, key, new TextEncoder().encode(`${PREFIX}\n${row.body}`));
+  return json({ body: row.body, signature: bytesToBase64Url(new Uint8Array(signature)), publishedAt: row.published_at }, 200, { "Cache-Control": "public, max-age=300" });
+}

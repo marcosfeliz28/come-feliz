@@ -25,7 +25,7 @@ export async function userVersion(db: MigrationDb): Promise<number> {
 export async function runMigrations(db: MigrationDb, migrations: readonly string[], inTransaction: InTransaction): Promise<number> {
   let version = await userVersion(db);
   while (version < migrations.length) {
-    const sql = migrations[version];
+    const sql = migrations[version]!;
     const next = version + 1;
     await inTransaction(async (tx) => {
       await tx.execAsync(sql);

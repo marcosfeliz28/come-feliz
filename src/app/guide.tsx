@@ -60,6 +60,7 @@ import { useApp } from '../store/app';
 import { font, spacing } from '../theme';
 import { galaxy } from '../theme/galaxy';
 import type { IconName } from '../components/ui';
+import { refreshTemplate } from '../lib/guideTemplateRuntime';
 
 const MACROS_KV = 'guideShowMacros';
 
@@ -105,6 +106,8 @@ export default function GuideScreen() {
   const clearRest = useCallback(() => setRest(null), []);
 
   const load = useCallback(async () => {
+    // The challenge Marcos published, if any (guideTemplateRuntime.ts): checked and then used by guideDay.
+    await refreshTemplate();
     try {
       const account = FEATURES.plansStore ? ((await getLinkedAccount())?.appUserId ?? null) : null;
       const [real, macros, clock] = await Promise.all([account ? getBoughtGuide(account) : Promise.resolve(null), kvGet<unknown>(MACROS_KV), lastServerTime()]);

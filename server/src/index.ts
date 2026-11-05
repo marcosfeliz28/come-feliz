@@ -32,6 +32,7 @@ import {
   handleAccountUnlink,
 } from "./routes/account";
 import { handleAiReport } from "./routes/aiReport";
+import { handleGuideTemplate, handleTemplatePut } from "./routes/content";
 import {
   handleChatInfo,
   handleChatPlans,
@@ -137,6 +138,8 @@ const router = new Router<Env>()
   .post("/v1/chat/list", (req, env) => handleChatList(req, env))
   .post("/v1/chat/read", (req, env) => handleChatRead(req, env))
   .post("/v1/chat/plans", (req, env) => handleChatPlans(req, env))
+  .post("/v1/coach-app/template-put", (req, env) => handleTemplatePut(req, env))
+  .get("/v1/content/guide-template", (_req, env) => handleGuideTemplate(env))
   .post("/v1/coach-app/plan-put", (req, env) => handleCoachPlanPut(req, env))
   .post("/v1/coach-app/plan-list", (req, env) => handleCoachPlanList(req, env))
   .post("/v1/coach-app/plan-delete", (req, env) => handleCoachPlanDelete(req, env))

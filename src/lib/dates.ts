@@ -12,7 +12,7 @@ export function todayKey(now: Date = new Date()): string {
 
 /** Parses 'YYYY-MM-DD' as local midnight. */
 export function fromDateKey(key: string): Date {
-  const [y, m, d] = key.split('-').map(Number);
+  const [y = NaN, m = NaN, d = NaN] = key.split('-').map(Number);
   return new Date(y, m - 1, d);
 }
 
