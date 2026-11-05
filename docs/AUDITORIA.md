@@ -3810,3 +3810,21 @@ El dueño pidió avanzar con todo lo que falta. Primero, dos mejoras que no nece
 **Comprobado:** 5 pruebas nuevas del protector (en `streak.test.ts`) y 2 del aviso (en `reminderPlan.test.ts`). App: 582 pruebas; `tsc` y `eslint` limpios.
 
 **No comprobado:** el aviso en un teléfono real.
+
+## 5 de noviembre de 2026: mejora 6, modo «sin números»
+
+**Hecho:** en Ajustes, «Ocultar calorías y números». Está apagado por defecto y se guarda como `hideNumbers`.
+
+Encendido:
+- la tarjeta «Tu día» de Hoy muestra las comidas anotadas en palabras («2 comidas anotadas hoy») y un anillo que se llena por comidas, no por calorías;
+- dice «Proteína, vegetales y una grasa en tu plato. Sin cifras, a tu ritmo.»;
+- no muestra la meta, lo que falta ni los macros;
+- las filas de las comidas no muestran calorías (tampoco al lector de pantalla) ni la proteína por comida.
+
+Los datos se siguen guardando y calculando; el resto de pantallas no cambia.
+
+**Comprobado:**
+- App: 582 pruebas; `tsc` y `eslint` limpios.
+- En la versión web, después de completar la bienvenida: el ajuste se enciende y Hoy se ve sin cifras.
+
+**No comprobado:** con comidas anotadas, en la web o en un teléfono.

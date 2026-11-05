@@ -76,6 +76,7 @@ export default function TodayScreen() {
   const touchData = useApp((s) => s.touchData);
   const proteinSplit = useApp((s) => s.proteinSplit);
   const showCoachTip = useApp((s) => s.showCoachTip);
+  const hideNumbers = useApp((s) => s.hideNumbers);
   /** A message the coach sent from his panel (none while the server part is off). */
   const [coachMessage, setCoachMessage] = useState<LiveMessage | null>(null);
   const reducedMotion = useReducedMotion();
@@ -296,6 +297,8 @@ export default function TodayScreen() {
           view={ringView}
           onToggleView={() => setRingView((v) => (v === 'kcal' ? 'macros' : 'kcal'))}
           onEditGoal={() => router.push('/goals')}
+          hideNumbers={hideNumbers}
+          mealsLogged={MEAL_TYPES.filter((m) => entries.some((e) => e.meal === m)).length}
         />
       ) : (
         <View accessibilityLabel={t('common.loading')} style={{ height: 380, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }} />
@@ -348,7 +351,8 @@ export default function TodayScreen() {
               entries={entries.filter((e) => e.meal === meal)}
               onOpen={() => router.push({ pathname: '/meal', params: { meal, date } })}
               onAdd={() => openAdd(meal)}
-              proteinTarget={advanced && proteinSplit ? proteinSplit[meal] : undefined}
+              proteinTarget={advanced && proteinSplit && !hideNumbers ? proteinSplit[meal] : undefined}
+              hideNumbers={hideNumbers}
             />
           ))}
         </Card>

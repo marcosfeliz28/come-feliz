@@ -61,6 +61,8 @@ type AppState = {
   showFoodLight: boolean;
   /** The coach's message of the day on Today (on unless the person turns it off). */
   showCoachTip: boolean;
+  /** «Sin números» (improvement 6): Today shows meals and words, not calories or macros. Off by default. */
+  hideNumbers: boolean;
   /** Sencillo or Avanzado: which tools are shown (types.ts AppMode). */
   mode: AppMode;
   /** The app's text size (improvement 29). */
@@ -83,6 +85,7 @@ type AppState = {
   setShowBadges: (on: boolean) => Promise<void>;
   setShowFoodLight: (on: boolean) => Promise<void>;
   setShowCoachTip: (on: boolean) => Promise<void>;
+  setHideNumbers: (on: boolean) => Promise<void>;
   setMode: (mode: AppMode) => Promise<void>;
   setTextSize: (size: TextSize) => Promise<void>;
   setProteinSplit: (split: ProteinSplit | null) => Promise<void>;
@@ -108,6 +111,7 @@ export const useApp = create<AppState>((set, get) => ({
   showBadges: true,
   showFoodLight: false,
   showCoachTip: true,
+  hideNumbers: false,
   mode: 'simple',
   textSize: 'normal',
   proteinSplit: null,
@@ -118,7 +122,7 @@ export const useApp = create<AppState>((set, get) => ({
   load: async () => {
     // A diary restored from another phone's backup drops what belonged to that phone (deviceBinding.ts).
     await checkDeviceBinding().catch((error: unknown) => console.warn('Device binding check failed', error));
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab, rawHideNumbers] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -133,6 +137,7 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>('showFoodLight'),
       kvGet<unknown>('showCoachTip'),
       kvGet<unknown>('startTab'),
+      kvGet<unknown>('hideNumbers'),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -153,6 +158,7 @@ export const useApp = create<AppState>((set, get) => ({
       showBadges: rawShowBadges !== false,
       showFoodLight: rawShowFoodLight === true,
       showCoachTip: rawShowCoachTip !== false,
+      hideNumbers: rawHideNumbers === true,
       mode: sanitizeMode(rawMode),
       textSize,
       proteinSplit: sanitizeProteinSplit(rawProteinSplit),
@@ -213,6 +219,11 @@ export const useApp = create<AppState>((set, get) => ({
   setShowCoachTip: async (on) => {
     await kvSet('showCoachTip', on);
     set({ showCoachTip: on });
+  },
+
+  setHideNumbers: async (on) => {
+    await kvSet('hideNumbers', on);
+    set({ hideNumbers: on });
   },
 
   setMode: async (mode) => {

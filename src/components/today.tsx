@@ -112,6 +112,8 @@ export function DaySummaryCard({
   view,
   onToggleView,
   onEditGoal,
+  hideNumbers = false,
+  mealsLogged = 0,
 }: {
   totals: MacroTotals;
   goals: Pick<Goals, 'kcal' | 'protein' | 'carbs' | 'fat'>;
@@ -120,6 +122,10 @@ export function DaySummaryCard({
   view: 'kcal' | 'macros';
   onToggleView: () => void;
   onEditGoal: () => void;
+  /** «Sin números» (improvement 6): the meals logged in words, no calories, goal or macros. */
+  hideNumbers?: boolean;
+  /** Meals with something logged, for «Sin números». */
+  mealsLogged?: number;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -146,6 +152,24 @@ export function DaySummaryCard({
         ? `${t('diary.noEntriesYet')}. ${t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) }).split('.')[0]}`
         : `${t('diary.ringKcal', { eaten: formatNumber(totals.kcal, locale), goal: formatNumber(goals.kcal, locale) })}. ${balance}`
       : macros.map((m) => `${t(`macros.${m.key}`)} ${pct(m.value, m.goal)}%`).join(', ');
+
+  if (hideNumbers) {
+    const words = empty ? t('noNumbers.empty') : t('noNumbers.meals', { count: mealsLogged });
+    return (
+      <View
+        accessible
+        accessibilityLabel={`${words}. ${t('noNumbers.hint')}`}
+        style={{ backgroundColor: c.surface, borderRadius: radius.xl, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border, padding: spacing.xl - 4, gap: spacing.md, alignItems: 'center' }}
+      >
+        <Eyebrow>{t('diary.atAGlance')}</Eyebrow>
+        <ProgressRing progress={Math.min(1, mealsLogged / 4)} size={ring} stroke={12} color={c.brand} overColor={c.brand}>
+          <Ionicons name={empty ? 'restaurant-outline' : 'leaf-outline'} size={32} color={empty ? c.textMuted : c.primary} />
+          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', textAlign: 'center', maxWidth: ring - 40, marginTop: 4 }}>{words}</Text>
+        </ProgressRing>
+        <Text style={{ color: c.textMuted, fontSize: font.small, textAlign: 'center' }}>{t('noNumbers.hint')}</Text>
+      </View>
+    );
+  }
 
   return (
     <View
@@ -327,6 +351,7 @@ export function MealRow({
   onOpen,
   onAdd,
   proteinTarget,
+  hideNumbers = false,
 }: {
   meal: MealType;
   entries: LogEntry[];
@@ -335,6 +360,8 @@ export function MealRow({
   onAdd: () => void;
   /** Grams of protein the person wants in this meal (Avanzado, «Proteína por comida»). */
   proteinTarget?: number;
+  /** «Sin números»: no calories on the row. */
+  hideNumbers?: boolean;
 }) {
   const { t } = useTranslation();
   const c = useColors();
@@ -356,7 +383,7 @@ export function MealRow({
         onPress={empty ? onAdd : onOpen}
         accessibilityRole="button"
         accessibilityLabel={
-          (empty ? t('diary.mealEmptyA11y', { meal: name }) : t('diary.mealA11y', { meal: name, kcal: formatNumber(total, locale), count: entries.length })) +
+          (empty ? t('diary.mealEmptyA11y', { meal: name }) : hideNumbers ? `${name}: ${summary}` : t('diary.mealA11y', { meal: name, kcal: formatNumber(total, locale), count: entries.length })) +
           (proteinLine ? `. ${proteinLine}` : '')
         }
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 72, opacity: pressed ? 0.7 : 1 })}
@@ -383,7 +410,7 @@ export function MealRow({
             </Text>
           )}
         </View>
-        {empty ? (
+        {empty || hideNumbers ? (
           <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
         ) : (
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>

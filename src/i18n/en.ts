@@ -419,6 +419,14 @@ export const en: Translation = {
     rest: 'rest {{rest}}',
     updated: 'Updated on {{date}}',
   },
+  noNumbers: {
+    setting: 'Hide calories and numbers',
+    settingHint: 'Today shows your meals in words, without calories or macros. Your data is still saved.',
+    empty: 'Nothing logged today yet',
+    meals_one: '{{count}} meal logged today',
+    meals_other: '{{count}} meals logged today',
+    hint: 'Protein, vegetables and a fat on your plate. No numbers, at your pace.',
+  },
   photo: {
     analyzeSaved: 'Analyze this photo with AI',
     analyzeSavedHint: 'It works like a new photo: it is sent for analysis only with your permission and uses one of your photo credits.',

@@ -39,6 +39,8 @@ export default function SettingsScreen() {
   const celebrations = useApp((s) => s.celebrations);
   const mode = useApp((s) => s.mode);
   const setMode = useApp((s) => s.setMode);
+  const hideNumbers = useApp((s) => s.hideNumbers);
+  const setHideNumbers = useApp((s) => s.setHideNumbers);
   const startTab = useApp((s) => s.startTab);
   const setStartTab = useApp((s) => s.setStartTab);
   const textSize = useApp((s) => s.textSize);
@@ -276,6 +278,14 @@ export default function SettingsScreen() {
           subtitle={t('light.settingHint')}
           value={showFoodLight}
           onValueChange={setShowFoodLight}
+        />
+        <Divider />
+        <SwitchRow
+          icon="eye-off-outline"
+          title={t('noNumbers.setting')}
+          subtitle={t('noNumbers.settingHint')}
+          value={hideNumbers}
+          onValueChange={setHideNumbers}
         />
         <Divider />
         <SwitchRow

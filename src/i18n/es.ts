@@ -417,6 +417,14 @@ export const es = {
     rest: 'descanso {{rest}}',
     updated: 'Actualizado el {{date}}',
   },
+  noNumbers: {
+    setting: 'Ocultar calorías y números',
+    settingHint: 'Hoy muestra tus comidas en palabras, sin calorías ni macros. Tus datos se siguen guardando.',
+    empty: 'Todavía no anotas nada hoy',
+    meals_one: '{{count}} comida anotada hoy',
+    meals_other: '{{count}} comidas anotadas hoy',
+    hint: 'Proteína, vegetales y una grasa en tu plato. Sin cifras, a tu ritmo.',
+  },
   photo: {
     analyzeSaved: 'Analizar esta foto con IA',
     analyzeSavedHint: 'Se usa como una foto nueva: se envía a analizar solo con tu permiso y gasta una foto de tus créditos.',
