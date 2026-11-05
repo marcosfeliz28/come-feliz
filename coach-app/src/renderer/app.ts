@@ -3,6 +3,7 @@
  * keys: it asks the main process through window.central (preload.ts). Everything a client wrote is put on screen
  * with textContent, never as HTML.
  */
+import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib/checkin';
 import { fillReply } from '../clientCare';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
@@ -211,7 +212,11 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
 function bubble(m: Msg): HTMLElement {
   const box = el('div', { class: `msg ${m.sender}` });
   if (!m.ok) box.append(el('em', { textContent: 'No se pudo leer este mensaje.' }));
-  else if (m.text !== undefined) box.append(m.text);
+  else if (m.text !== undefined) {
+    const checkIn = m.sender === 'client' ? parseCheckIn(m.text) : null;
+    if (checkIn) box.append(checkInCard(checkIn));
+    else box.append(checkInDisplayText(m.text));
+  }
   else if (m.audio) {
     const bin = atob(m.audio.base64);
     const bytes = new Uint8Array(bin.length);
@@ -310,6 +315,21 @@ function repliesPane(): HTMLElement {
     void renderMain();
   };
   return el('section', { class: 'chat' }, el('header', {}, el('h2', { textContent: 'Respuestas guardadas' })), list, el('div', { class: 'compose' }, el('div', { class: 'row' }, add, save, errorLine())));
+}
+
+const FEELING = ['', 'Muy difícil', 'Difícil', 'Normal', 'Bien', 'Muy bien'];
+
+/** A weekly check-in from the client, as a card (src/lib/checkin.ts). Every value goes in with textContent. */
+function checkInCard(c: CheckIn): HTMLElement {
+  const rows: [string, string][] = [['Cómo se sintió', `${c.feeling} de 5 · ${FEELING[c.feeling]}`]];
+  if (c.daysLogged !== undefined) rows.push(['Días anotados', `${c.daysLogged} de los últimos 7`]);
+  if (c.weightKg !== undefined) rows.push(['Peso', `${c.weightKg} kg (${Math.round(c.weightKg * 2.20462 * 10) / 10} lb)`]);
+  if (c.hardest) rows.push(['Lo que más le costó', c.hardest]);
+  if (c.proud) rows.push(['Lo que le salió bien', c.proud]);
+  if (c.question) rows.push(['Su pregunta', c.question]);
+  const table = el('dl', { class: 'checkin' });
+  for (const [k, v] of rows) table.append(el('dt', { textContent: k }), el('dd', { textContent: v }));
+  return el('div', {}, el('strong', { textContent: `📋 Revisión semanal · semana del ${c.week}` }), table);
 }
 
 /** Voice note: up to 2 minutes, in MP4/AAC when the system allows it (iPhone plays it), else WebM. */

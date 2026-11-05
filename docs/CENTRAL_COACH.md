@@ -16,6 +16,8 @@ Diseño del 19 de octubre de 2026. Es la «Central de Marcos en su laptop» de l
   lista «Necesitan atención» (quien espera respuesta y quien lleva 7 días o más sin escribir; la etiqueta «pausa» lo
   saca de esa lista). Todo queda **solo en la PC**, cifrado por Windows; el servidor no lo ve. **Ojo:** la copia
   de la llave no incluye las notas: si se pierde la PC, se pierden las notas (los mensajes no).
+- **Revisión semanal** hecha (5 de noviembre): el cliente la envía por el chat cifrado y la Central la muestra como
+  tarjeta. Sale con el chat.
 - **Falta** la parte de la app (C3) y las tandas C5 a C8.
 
 ## Qué es

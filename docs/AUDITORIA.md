@@ -3904,3 +3904,21 @@ Nada se calcula ni se juzga, no hay metas ni premios por perder peso. Se guarda 
 
 **Probado:** `wins.test.ts` (4); app completa 597 pruebas, tipos y lint. En la web (Chromium): anotar, el aviso
 «ya lo anotaste hoy», anotar con palabras propias y que siga ahí al recargar. **No probado** en teléfonos.
+
+## 5 de noviembre de 2026: revisión semanal (mejora 1 de coaching)
+
+**Implementado:**
+- **App** (`src/app/checkin.tsx`, `src/lib/checkin.ts`): «Revisión semanal» en la pestaña del coach y en el chat
+  (solo con `FEATURES.chat`, hoy apagado). Pregunta cómo se sintió (1 a 5), lo que más le costó, lo que le salió
+  bien y una pregunta. Los días anotados de los últimos 7 salen de la app; el peso **solo se envía si la persona
+  lo activa**. Viaja como un mensaje normal del chat, cifrado de extremo a extremo: el servidor no cambia y sigue
+  sin poder leer nada. El texto es legible y su última línea lleva los datos para la Central; en el chat de la app
+  esa línea no se muestra.
+- **Central** (`renderer/app.ts`): la revisión del cliente se ve como una tarjeta (kg y lb). Solo se interpreta si
+  la envió el cliente; todo se pone en pantalla como texto, nunca como HTML.
+- `src/lib/chatDeps.ts`: las dependencias del chat, compartidas por las dos pantallas.
+
+**Probado:** `checkin.test.ts` (5); en `chat-e2e.test.ts`, el teléfono envía una revisión cifrada, la base no
+contiene el texto y el programa recupera las respuestas. La tarjeta, en Chromium con datos de ejemplo. **No
+probado:** la pantalla de la app en pantalla (el chat está apagado, así que no se puede abrir en la web) ni en
+teléfonos.

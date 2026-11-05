@@ -60,6 +60,7 @@ export default function CoachScreen() {
       </View>
 
       {FEATURES.chat && <Button title={t('chat.title', { coach: BRAND.coachName })} icon="chatbubbles-outline" onPress={() => router.push('/chat')} />}
+      {FEATURES.chat && <Button title={t('checkin.open')} icon="clipboard-outline" variant="secondary" onPress={() => router.push('/checkin')} />}
       {FEATURES.chat && <Button title={t('myPlan.title')} icon="clipboard-outline" variant="secondary" onPress={() => router.push('/my-plan')} />}
 
       {unlocked ? (

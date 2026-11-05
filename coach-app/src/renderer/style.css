@@ -45,3 +45,6 @@ select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border
 .notes label { display: grid; gap: 4px; font-size: 14px; }
 .msg.wide { max-width: 100%; }
 .compose .row select { flex: 0 1 260px; }
+.checkin { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 8px 0 0; white-space: normal; }
+.checkin dt { color: var(--muted); }
+.checkin dd { margin: 0; font-weight: 600; }

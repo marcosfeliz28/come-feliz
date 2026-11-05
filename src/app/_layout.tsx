@@ -114,6 +114,7 @@ export default function RootLayout() {
             <Stack.Screen name="plate" options={{ title: '' }} />
             <Stack.Screen name="compare" options={{ title: '' }} />
             <Stack.Screen name="wins" options={{ title: '' }} />
+            <Stack.Screen name="checkin" options={{ title: '' }} />
             <Stack.Screen name="pending-photos" options={{ title: '' }} />
             <Stack.Screen name="fasting" options={{ title: '' }} />
             <Stack.Screen name="protein-split" options={{ title: '' }} />

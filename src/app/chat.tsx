@@ -8,26 +8,17 @@ import { Button, ErrorNote, Field, InfoNote, PageHeader, Screen } from '../compo
 import { BRAND, FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { getLinkedAccount } from '../lib/accountState';
-import { ApiError, chatInfo, chatList, chatRead, chatRegisterKey, chatSend } from '../lib/api';
-import { chatKeys, chatRandom } from '../lib/chatKeys';
-import { loadChat, markChatRead, sendChatText, startChat, type ChatDeps, type ChatMessage, type ChatSession } from '../lib/chatClient';
+import { ApiError } from '../lib/api';
+import { chatDeps as deps } from '../lib/chatDeps';
+import { loadChat, markChatRead, sendChatText, startChat, type ChatMessage, type ChatSession } from '../lib/chatClient';
 import { TEXT_MAX_CHARS } from '../lib/chatPayload';
+import { checkInDisplayText } from '../lib/checkin';
 import { radius, spacing, useColors, font } from '../theme';
 
 /*
  * Chat with the coach (docs/CENTRAL_COACH.md, batch C3). End-to-end encrypted: only this phone and Marcos's program
  * can read it. Needs a linked account (the history belongs to the account) and FEATURES.chat. Voice notes: batch C3b.
  */
-
-const deps: ChatDeps = {
-  random: chatRandom,
-  keys: chatKeys,
-  info: chatInfo,
-  registerKey: chatRegisterKey,
-  send: chatSend,
-  list: chatList,
-  read: chatRead,
-};
 
 const POLL_MS = 15_000;
 
@@ -102,11 +93,13 @@ export default function ChatScreen() {
           <View style={{ gap: spacing.sm }} accessibilityRole="list">
             {messages.map((m) => {
               const mine = m.sender === 'client';
+              // A weekly check-in shows its readable lines; the data line is for Marcos's program.
+              const shown = m.text !== undefined ? checkInDisplayText(m.text) : undefined;
               return (
                 <View
                   key={m.seq}
                   accessible
-                  accessibilityLabel={`${mine ? t('chat.you') : BRAND.coachName}: ${m.ok ? (m.text ?? t('chat.audio', { seconds: Math.round(m.audio?.seconds ?? 0) })) : t('chat.unreadable')}`}
+                  accessibilityLabel={`${mine ? t('chat.you') : BRAND.coachName}: ${m.ok ? (shown ?? t('chat.audio', { seconds: Math.round(m.audio?.seconds ?? 0) })) : t('chat.unreadable')}`}
                   style={{
                     alignSelf: mine ? 'flex-end' : 'flex-start',
                     maxWidth: '85%',
@@ -119,13 +112,14 @@ export default function ChatScreen() {
                   }}
                 >
                   <Text style={{ color: c.text, fontSize: font.body }}>
-                    {!m.ok ? t('chat.unreadable') : m.text !== undefined ? m.text : t('chat.audio', { seconds: Math.round(m.audio?.seconds ?? 0) })}
+                    {!m.ok ? t('chat.unreadable') : shown !== undefined ? shown : t('chat.audio', { seconds: Math.round(m.audio?.seconds ?? 0) })}
                   </Text>
                   <Text style={{ color: c.textMuted, fontSize: font.small }}>{`${mine ? t('chat.you') : BRAND.coachName} · ${time(m.createdAt)}`}</Text>
                 </View>
               );
             })}
           </View>
+          <Button title={t('checkin.open')} icon="clipboard-outline" variant="secondary" onPress={() => router.push('/checkin')} />
           <Field label={t('chat.write')} value={text} onChangeText={setText} multiline maxLength={TEXT_MAX_CHARS} />
           {sendError && <ErrorNote text={t('chat.sendError')} />}
           <Button title={t('chat.send')} icon="send-outline" onPress={send} loading={sending} disabled={!text.trim()} />

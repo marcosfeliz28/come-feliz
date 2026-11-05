@@ -8,6 +8,7 @@ import { CoachClient, createCoachKeys, publicKeys } from "../../coach-app/src/co
 import { decodeText, encodeAudio, encodeText } from "../../src/lib/chatPayload";
 import { generateBoxKeys, open, seal } from "../../src/lib/e2e";
 import { openCoachPlans } from "../../src/lib/chatClient";
+import { checkInText, parseCheckIn } from "../../src/lib/checkin";
 import { bytesToBase64Url } from "../src/lib/base64url";
 import {
   handleChatKey,
@@ -89,5 +90,13 @@ describe("chat from end to end", () => {
     expect((await program.plans(CLIENT))[0]).toMatchObject({ ok: true, plan: { title: "Semana 1 (ajustada)" } });
     await program.deletePlan(CLIENT, "plan-semana-1-0001");
     expect((await asPhone(handleChatPlans, {})).plans).toEqual([]);
+
+    // A weekly check-in: an ordinary encrypted text; the server sees nothing, the program reads the answers.
+    const words = { title: (w: string) => `Revisión ${w}`, feeling: (n: number) => `Ánimo ${n}`, weight: (kg: number) => `Peso ${kg}`, days: (n: number) => `Días ${n}`, hardest: "Difícil", proud: "Bien", question: "Pregunta" };
+    const text = checkInText({ v: 1, week: "2026-11-02", feeling: 4, weightKg: 70.2, daysLogged: 6, hardest: "Las cenas de sábado" }, words);
+    await asPhone(handleChatSend, { id: bytesToBase64Url(random(18)), kind: "text", box: seal(encodeText(text), phone, [pub.COACH_BOX_KEY, phone.publicKey], random) });
+    expect(JSON.stringify(d1.query("SELECT box FROM chat_messages"))).not.toContain("sábado");
+    const last = (await program.messages(CLIENT)).messages.at(-1)!;
+    expect(parseCheckIn(last.text!)).toEqual({ v: 1, week: "2026-11-02", feeling: 4, weightKg: 70.2, daysLogged: 6, hardest: "Las cenas de sábado" });
   });
 });

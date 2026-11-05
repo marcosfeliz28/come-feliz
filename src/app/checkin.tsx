@@ -1,0 +1,139 @@
+import { router } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Switch, View } from 'react-native';
+import { Text } from '../components/typography';
+
+import { Button, Card, ErrorNote, Field, InfoNote, PageHeader, Screen, Segmented, Small } from '../components/ui';
+import { BRAND, FEATURES } from '../config';
+import { latestWeight, listLoggedDays } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { getLinkedAccount } from '../lib/accountState';
+import { ApiError } from '../lib/api';
+import { chatDeps } from '../lib/chatDeps';
+import { sendChatText, startChat } from '../lib/chatClient';
+import { CHECKIN_LIMITS, checkInText, weekStart, type CheckIn } from '../lib/checkin';
+import { addDays, todayKey } from '../lib/dates';
+import { formatDateLong, formatNumber } from '../lib/format';
+import { displayWeight, weightUnit } from '../lib/units';
+import { useApp } from '../store/app';
+import { font, spacing, useColors } from '../theme';
+
+type Feeling = CheckIn['feeling'];
+
+/**
+ * «Revisión semanal» (coaching improvement 1): a few questions once a week, sent to Marcos through the encrypted
+ * chat. The weight goes only if the client turns it on; the days logged come from the app. Nothing is sent until
+ * «Enviar a Marcos».
+ */
+export default function CheckInScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const units = useApp((s) => s.profile?.units ?? 'metric');
+  const [feeling, setFeeling] = useState<Feeling>(3);
+  const [weight, setWeight] = useState<{ kg: number; date: string } | null>(null);
+  const [shareWeight, setShareWeight] = useState(false);
+  const [daysLogged, setDaysLogged] = useState<number | null>(null);
+  const [hardest, setHardest] = useState('');
+  const [proud, setProud] = useState('');
+  const [question, setQuestion] = useState('');
+  const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error' | 'no_account' | 'off'>('idle');
+  const today = todayKey();
+  const week = weekStart(today);
+
+  useEffect(() => {
+    latestWeight()
+      .then((w) => setWeight(w ? { kg: w.kg, date: w.date } : null))
+      .catch(() => {});
+    // The last 7 days, today included: what the client can see in their own diary.
+    listLoggedDays(today)
+      .then((days) => setDaysLogged(days.filter((d) => d > addDays(today, -7)).length))
+      .catch(() => {});
+  }, [today]);
+
+  if (!FEATURES.chat) return null;
+
+  const shownWeight = (kg: number) => `${formatNumber(displayWeight(kg, units), locale, 1)} ${weightUnit(units)}`;
+
+  const send = async () => {
+    setState('sending');
+    try {
+      if (!(await getLinkedAccount())) return setState('no_account');
+      const checkIn: CheckIn = {
+        v: 1,
+        week,
+        feeling,
+        ...(shareWeight && weight ? { weightKg: weight.kg } : {}),
+        ...(daysLogged !== null ? { daysLogged } : {}),
+        ...(hardest.trim() ? { hardest } : {}),
+        ...(proud.trim() ? { proud } : {}),
+        ...(question.trim() ? { question } : {}),
+      };
+      const text = checkInText(checkIn, {
+        title: (w) => t('checkin.msgTitle', { date: formatDateLong(w, locale) }),
+        feeling: (n) => t('checkin.msgFeeling', { n, words: t(`checkin.feeling.${n}`) }),
+        weight: (kg) => t('checkin.msgWeight', { weight: shownWeight(kg) }),
+        days: (n) => t('checkin.msgDays', { count: n }),
+        hardest: t('checkin.hardest'),
+        proud: t('checkin.proud'),
+        question: t('checkin.question'),
+      });
+      const session = await startChat(chatDeps);
+      await sendChatText(chatDeps, session, text);
+      setState('sent');
+    } catch (e) {
+      setState(e instanceof ApiError && (e.code === 'not_enabled' || e.code === 'not_configured') ? 'off' : 'error');
+    }
+  };
+
+  if (state === 'sent') {
+    return (
+      <Screen>
+        <PageHeader title={t('checkin.sentTitle')} subtitle={t('checkin.sentText', { coach: BRAND.coachName })} />
+        <Button title={t('checkin.toChat')} icon="chatbubbles-outline" onPress={() => router.replace('/chat')} />
+      </Screen>
+    );
+  }
+
+  return (
+    <Screen>
+      <PageHeader eyebrow={t('checkin.eyebrow')} title={t('checkin.title')} subtitle={t('checkin.subtitle', { date: formatDateLong(week, locale), coach: BRAND.coachName })} />
+      <InfoNote icon="lock-closed-outline" text={t('checkin.private', { coach: BRAND.coachName })} />
+
+      <Card style={{ gap: spacing.md }}>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('checkin.feelingQ')}</Text>
+        <Segmented<Feeling>
+          value={feeling}
+          onChange={setFeeling}
+          options={([1, 2, 3, 4, 5] as const).map((n) => ({ value: n, label: String(n) }))}
+        />
+        <Small>{t(`checkin.feeling.${feeling}`)}</Small>
+      </Card>
+
+      <Card style={{ gap: spacing.sm }}>
+        {daysLogged !== null && <Small>{t('checkin.daysNote', { count: daysLogged })}</Small>}
+        {weight ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('checkin.shareWeight', { weight: shownWeight(weight.kg) })}</Text>
+              <Small>{t('checkin.weightFrom', { date: formatDateLong(weight.date, locale) })}</Small>
+            </View>
+            <Switch value={shareWeight} onValueChange={setShareWeight} accessibilityLabel={t('checkin.shareWeight', { weight: shownWeight(weight.kg) })} />
+          </View>
+        ) : (
+          <Small>{t('checkin.noWeight')}</Small>
+        )}
+      </Card>
+
+      <Field label={t('checkin.hardest')} value={hardest} onChangeText={setHardest} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.hardestHint')} />
+      <Field label={t('checkin.proud')} value={proud} onChangeText={setProud} multiline maxLength={CHECKIN_LIMITS.textChars} placeholder={t('checkin.proudHint')} />
+      <Field label={t('checkin.question')} value={question} onChangeText={setQuestion} multiline maxLength={CHECKIN_LIMITS.textChars} />
+
+      {state === 'no_account' && <InfoNote text={t('chat.needAccount')} />}
+      {state === 'off' && <InfoNote text={t('chat.off')} />}
+      {state === 'error' && <ErrorNote text={t('chat.sendError')} />}
+      <Button title={t('checkin.send', { coach: BRAND.coachName })} icon="send-outline" onPress={send} loading={state === 'sending'} />
+    </Screen>
+  );
+}
