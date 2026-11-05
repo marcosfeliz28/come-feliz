@@ -14,6 +14,7 @@ import { parsePlanContent } from '../../src/lib/planContent';
 import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
 import { parseGuideTemplate } from '../../src/lib/guideTemplate';
+import { cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, needsAttention } from './clientCare';
 import { CoachClient, createCoachKeys, DEFAULT_SERVER, publicKeys, ServerError, type CoachKeys } from './core';
 
 const random = (n: number) => new Uint8Array(randomBytes(n));
@@ -21,10 +22,18 @@ const file = (name: string) => path.join(app.getPath('userData'), name);
 const WHATSAPP = '18296101655';
 const POLL_MS = 30_000;
 
-type Settings = { server: string; names: Record<string, string>; backupDone: boolean };
+/** Everything here stays on this PC, encrypted by the operating system (settings.bin). */
+type Settings = {
+  server: string;
+  names: Record<string, string>;
+  backupDone: boolean;
+  notes: Record<string, string>;
+  tags: Record<string, string[]>;
+  replies: string[];
+};
 
 let keys: CoachKeys | null = null;
-let settings: Settings = { server: DEFAULT_SERVER, names: {}, backupDone: false };
+let settings: Settings = { server: DEFAULT_SERVER, names: {}, backupDone: false, notes: {}, tags: {}, replies: [...DEFAULT_REPLIES] };
 let client: CoachClient | null = null;
 let win: BrowserWindow | null = null;
 let lastUnread = -1;
@@ -146,7 +155,34 @@ function registerIpc(): void {
 
   handle('chat:threads', async () => {
     const { threads } = await needClient().threads();
-    return threads.map((t) => ({ ...t, name: settings.names[t.client] ?? null }));
+    const attention = new Map(needsAttention(threads, settings.tags, Date.now()).map((a, i) => [a.client, { ...a, order: i }]));
+    return threads.map((t) => ({
+      ...t,
+      name: settings.names[t.client] ?? null,
+      note: settings.notes[t.client] ?? '',
+      tags: settings.tags[t.client] ?? [],
+      attention: attention.get(t.client) ?? null,
+    }));
+  });
+
+  handle('clients:care', async (id: unknown, note: unknown, tags: unknown) => {
+    if (!isText(id, 128)) throw new Error('Cliente no válido.');
+    const n = cleanNote(note);
+    const t = cleanTags(tags);
+    if (n) settings.notes[id] = n;
+    else delete settings.notes[id];
+    if (t.length) settings.tags[id] = t;
+    else delete settings.tags[id];
+    await writeProtected('settings.bin', settings);
+    return { note: n, tags: t };
+  });
+
+  handle('replies:list', async () => settings.replies);
+
+  handle('replies:save', async (list: unknown) => {
+    settings.replies = cleanReplies(list);
+    await writeProtected('settings.bin', settings);
+    return settings.replies;
   });
 
   handle('chat:messages', async (id: unknown, after: unknown) => {

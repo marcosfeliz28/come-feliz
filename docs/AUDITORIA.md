@@ -3856,3 +3856,23 @@ Los datos se siguen guardando y calculando; el resto de pantallas no cambia.
 - Captura del editor con datos reales del ejemplo.
 
 **Pendiente:** el reto sigue en la vista previa (`FEATURES.plansPreview`). Para publicar hace falta la llave del programa en el servidor (`COACH_APP_PUBLIC_KEY`).
+
+## 5 de noviembre de 2026: tanda C9, la Central ayuda a no olvidar a nadie
+
+Pedido del dueño («Procede con todo», mejoras para la parte de coaching).
+
+**Implementado** (`coach-app/src/clientCare.ts`, `main.ts`, `preload.ts`, `renderer/app.ts`, `style.css`):
+- **Notas privadas y etiquetas** por cliente, a la derecha del chat. Se guardan en `settings.bin`, cifrado por el
+  sistema (DPAPI en Windows). No salen de la PC y la copia de la llave no las incluye.
+- **Respuestas guardadas**: cuatro de partida, en la voz de Marcos y sin nada médico ni promesas; se editan en su
+  pantalla. `{nombre}` se cambia por el nombre del cliente. Elegir una la pone en la caja **para revisarla**; nunca
+  se envía sola.
+- **«Necesitan atención»** arriba de la lista: primero quien espera respuesta (el más antiguo primero), luego quien
+  lleva 7 días o más sin mensajes. La etiqueta «pausa» lo saca de «Sin noticias».
+- **Buscar** por nombre o etiqueta.
+- Canales nuevos en la lista cerrada del puente: `clients:care`, `replies:list`, `replies:save`. Todo lo que llega
+  de la ventana se limpia y se limita en el proceso principal (`cleanNote`, `cleanTags`, `cleanReplies`).
+
+**Probado:** `server/test/client-care.test.ts` (8 pruebas); la ventana con datos de ejemplo en Chromium
+(Playwright): lista, notas, respuesta guardada con el nombre y búsqueda. **No probado** en Windows real ni con el
+servidor encendido (el chat sigue apagado hasta que el dueño cree la llave de la Central).

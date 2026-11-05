@@ -3,6 +3,8 @@
  * keys: it asks the main process through window.central (preload.ts). Everything a client wrote is put on screen
  * with textContent, never as HTML.
  */
+import { fillReply } from '../clientCare';
+
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
 declare global {
@@ -11,14 +13,17 @@ declare global {
   }
 }
 
-type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null };
+type Attention = { reason: 'waiting' | 'quiet'; days: number; order: number };
+type Thread = { client: string; clientKey: string; lastAt: number | null; unread: number; name: string | null; note: string; tags: string[]; attention: Attention | null };
 type Msg = { seq: number; sender: 'client' | 'coach'; kind: 'text' | 'audio'; createdAt: number; ok: boolean; text?: string; audio?: { type: string; seconds: number; base64: string } };
 
 const root = document.getElementById('app')!;
 let threads: Thread[] = [];
 let current: Thread | null = null;
 let view: 'chat' | 'plans' = 'chat';
-let section: 'clients' | 'challenge' = 'clients';
+let section: 'clients' | 'challenge' | 'replies' = 'clients';
+let search = '';
+let replies: string[] = [];
 let error = '';
 
 function el<K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]> & { class?: string } = {}, ...children: (Node | string | null)[]) {
@@ -116,9 +121,46 @@ async function renderBackup(): Promise<void> {
 
 async function renderMain(): Promise<void> {
   threads = (await call<Thread[]>('chat:threads')) ?? threads;
-  const list = el('ul', { role: 'list' });
-  for (const t of threads) {
-    const item = el('li', { tabIndex: 0 }, el('span', { textContent: t.name ?? shortId(t.client) }), t.unread ? el('span', { class: 'badge', textContent: String(t.unread) }) : null);
+  const q = search.trim().toLowerCase();
+  const shown = q ? threads.filter((t) => (t.name ?? shortId(t.client)).toLowerCase().includes(q) || t.tags.some((g) => g.includes(q))) : threads;
+  const urgent = shown.filter((t) => t.attention).sort((a, b) => a.attention!.order - b.attention!.order);
+
+  const find = el('input', { type: 'search', value: search, placeholder: 'Buscar por nombre o etiqueta', 'aria-label': 'Buscar cliente' } as Partial<HTMLInputElement>);
+  find.oninput = () => {
+    search = find.value;
+    void renderMain().then(() => {
+      const again = document.querySelector<HTMLInputElement>('input[type="search"]');
+      again?.focus();
+      again?.setSelectionRange(search.length, search.length);
+    });
+  };
+  const side = el('aside', { class: 'side' },
+    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' }), find, challengeButton(), repliesButton()),
+    urgent.length ? el('h2', { class: 'group', textContent: `Necesitan atención (${urgent.length})` }) : null,
+    urgent.length ? clientList(urgent, true) : null,
+    el('h2', { class: 'group', textContent: 'Todos' }),
+    clientList(shown, false),
+  );
+  const right =
+    section === 'challenge' ? await challengePane()
+    : section === 'replies' ? repliesPane()
+    : current ? await (view === 'plans' ? plansPane(current) : chatPane(current))
+    : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
+  root.replaceChildren(el('div', { class: 'layout' }, side, right));
+}
+
+function attentionText(a: Attention): string {
+  if (a.reason === 'waiting') return a.days === 0 ? 'Te escribió hoy' : `Esperando respuesta · ${a.days} d`;
+  return `Sin noticias hace ${a.days} días`;
+}
+
+function clientList(list: Thread[], withReason: boolean): HTMLElement {
+  const ul = el('ul', { role: 'list' });
+  for (const t of list) {
+    const label = el('span', { class: 'who' }, el('span', { textContent: t.name ?? shortId(t.client) }));
+    if (withReason && t.attention) label.append(el('small', { class: t.attention.reason, textContent: attentionText(t.attention) }));
+    else if (t.tags.length) label.append(el('small', { class: 'muted', textContent: t.tags.join(' · ') }));
+    const item = el('li', { tabIndex: 0 }, label, t.unread ? el('span', { class: 'badge', textContent: String(t.unread) }) : null);
     item.setAttribute('aria-current', String(current?.client === t.client));
     item.onclick = item.onkeydown = (e: Event) => {
       if (e instanceof KeyboardEvent && e.key !== 'Enter') return;
@@ -127,14 +169,9 @@ async function renderMain(): Promise<void> {
       section = 'clients';
       void renderMain();
     };
-    list.append(item);
+    ul.append(item);
   }
-  const side = el('aside', { class: 'side' },
-    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' }), challengeButton()),
-    list,
-  );
-  const right = section === 'challenge' ? await challengePane() : current ? await (view === 'plans' ? plansPane(current) : chatPane(current)) : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
-  root.replaceChildren(el('div', { class: 'layout' }, side, right));
+  return ul;
 }
 
 async function chatPane(t: Thread): Promise<HTMLElement> {
@@ -161,12 +198,13 @@ async function chatPane(t: Thread): Promise<HTMLElement> {
     text.focus();
   };
   const record = recorder(t);
+  const quick = await savedReplyPicker(t, text);
 
   setTimeout(() => (log.scrollTop = log.scrollHeight));
-  return el('section', { class: 'chat' },
+  return el('section', { class: 'chat with-notes' },
     el('header', {}, el('h2', { textContent: t.name ?? shortId(t.client) }), name, plansButton()),
-    log,
-    el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, record, whatsapp, errorLine())),
+    el('div', { class: 'split' }, log, notesPanel(t)),
+    el('div', { class: 'compose' }, text, send, el('div', { class: 'row' }, quick, record, whatsapp, errorLine())),
   );
 }
 
@@ -183,6 +221,95 @@ function bubble(m: Msg): HTMLElement {
   }
   box.append(el('small', { textContent: `${m.sender === 'coach' ? 'Tú' : 'Cliente'} · ${when(m.createdAt)}` }));
   return box;
+}
+
+/** Private notes and tags: only on this PC, never sent to the client or the server. */
+function notesPanel(t: Thread): HTMLElement {
+  const note = el('textarea', { rows: 8, value: t.note, placeholder: 'Objetivo, lesiones que te contó, lo que le funciona…', maxLength: 4000 });
+  note.setAttribute('aria-label', 'Notas privadas');
+  const tags = el('input', { value: t.tags.join(', '), placeholder: 'perder grasa, rodilla, pausa', maxLength: 250 });
+  tags.setAttribute('aria-label', 'Etiquetas');
+  const status = el('small', { class: 'muted', textContent: 'Solo en esta PC. El cliente no las ve.' });
+  const save = async () => {
+    const r = await call<{ note: string; tags: string[] }>('clients:care', t.client, note.value, tags.value);
+    if (r) {
+      t.note = r.note;
+      t.tags = r.tags;
+      tags.value = r.tags.join(', ');
+      status.textContent = 'Guardado. Solo en esta PC.';
+    } else status.textContent = error;
+  };
+  note.onchange = tags.onchange = () => void save();
+  return el('aside', { class: 'notes' },
+    el('h2', { textContent: 'Notas privadas' }), note,
+    el('label', {}, 'Etiquetas (separadas por comas)', tags),
+    el('small', { class: 'muted', textContent: 'Con la etiqueta «pausa» deja de salir en «Sin noticias».' }),
+    status,
+  );
+}
+
+/** A menu with Marcos's saved replies; picking one puts it in the box to review before sending. */
+async function savedReplyPicker(t: Thread, box: HTMLTextAreaElement): Promise<HTMLElement> {
+  replies = (await call<string[]>('replies:list')) ?? replies;
+  const pick = el('select', {});
+  pick.setAttribute('aria-label', 'Respuestas guardadas');
+  pick.append(el('option', { value: '', textContent: '💬 Respuestas guardadas…' }));
+  replies.forEach((r, i) => pick.append(el('option', { value: String(i), textContent: r.length > 60 ? `${r.slice(0, 60)}…` : r })));
+  pick.onchange = () => {
+    const r = replies[Number(pick.value)];
+    if (r !== undefined) {
+      const filled = fillReply(r, t.name);
+      box.value = box.value.trim() ? `${box.value.trim()}\n${filled}` : filled;
+      box.focus();
+    }
+    pick.value = '';
+  };
+  return pick;
+}
+
+function repliesButton(): HTMLElement {
+  const b = el('button', { class: 'ghost', textContent: '💬 Respuestas guardadas' });
+  b.onclick = async () => {
+    section = 'replies';
+    current = null;
+    replies = (await call<string[]>('replies:list')) ?? replies;
+    void renderMain();
+  };
+  return b;
+}
+
+function repliesPane(): HTMLElement {
+  const draft = [...replies];
+  const list = el('div', { class: 'log' });
+  const draw = () => {
+    list.replaceChildren(el('p', { class: 'muted', textContent: 'Escribe {nombre} donde quieras el nombre del cliente. Al elegir una respuesta en el chat, se pone en la caja para que la revises antes de enviarla.' }));
+    draft.forEach((r, i) => {
+      const area = el('textarea', { rows: 2, value: r, maxLength: 1000 });
+      area.oninput = () => (draft[i] = area.value);
+      const del = el('button', { class: 'ghost', textContent: 'Borrar' });
+      del.onclick = () => {
+        draft.splice(i, 1);
+        draw();
+      };
+      list.append(el('div', { class: 'msg wide' }, area, el('div', { class: 'row' }, del)));
+    });
+  };
+  draw();
+  const add = el('button', { class: 'ghost', textContent: '+ Respuesta' });
+  add.onclick = () => {
+    draft.push('');
+    draw();
+  };
+  const save = el('button', { textContent: 'Guardar' });
+  save.onclick = async () => {
+    const r = await call<string[]>('replies:save', draft);
+    if (r) {
+      replies = r;
+      section = 'clients';
+    }
+    void renderMain();
+  };
+  return el('section', { class: 'chat' }, el('header', {}, el('h2', { textContent: 'Respuestas guardadas' })), list, el('div', { class: 'compose' }, el('div', { class: 'row' }, add, save, errorLine())));
 }
 
 /** Voice note: up to 2 minutes, in MP4/AAC when the system allows it (iPhone plays it), else WebM. */
@@ -527,4 +654,3 @@ async function challengePane(): Promise<HTMLElement> {
   );
 }
 
-export {};

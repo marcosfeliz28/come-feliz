@@ -12,6 +12,10 @@ Diseño del 19 de octubre de 2026. Es la «Central de Marcos en su laptop» de l
 - **C4**, primera parte, hecha: el programa de la PC con el chat de texto y audio (`coach-app/`).
 - **C6** hecha, apagada: dietas y rutinas por cliente. Se escriben en el programa y el cliente las ve en «Mi plan».
 - **C7** hecha: el reto de 21 días se edita en el programa (comidas y rutina de cada día) y se publica. La app usa la versión publicada, firmada por el servidor, en lugar del ejemplo.
+- **C9** hecha (5 de noviembre): notas privadas y etiquetas por cliente, respuestas guardadas con `{nombre}` y la
+  lista «Necesitan atención» (quien espera respuesta y quien lleva 7 días o más sin escribir; la etiqueta «pausa» lo
+  saca de esa lista). Todo queda **solo en la PC**, cifrado por Windows; el servidor no lo ve. **Ojo:** la copia
+  de la llave no incluye las notas: si se pierde la PC, se pierden las notas (los mensajes no).
 - **Falta** la parte de la app (C3) y las tandas C5 a C8.
 
 ## Qué es

@@ -16,7 +16,7 @@ input, textarea { font: inherit; width: 100%; padding: 9px 11px; border: 1px sol
 .side { border-right: 1px solid var(--line); background: var(--surface); overflow: auto; display: flex; flex-direction: column; }
 .side header { padding: 14px; border-bottom: 1px solid var(--line); display: grid; gap: 6px; }
 .side ul { list-style: none; margin: 0; padding: 0; }
-.side li { padding: 12px 14px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; justify-content: space-between; gap: 8px; }
+.side li { padding: 12px 14px; border-bottom: 1px solid var(--line); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .side li[aria-current="true"] { background: var(--sage); }
 .badge { background: var(--brand); color: var(--brand-text); border-radius: 999px; padding: 0 8px; font-size: 13px; font-weight: 700; min-width: 22px; text-align: center; }
 .chat { display: grid; grid-template-rows: auto 1fr auto; height: 100vh; }
@@ -35,3 +35,13 @@ input[type="checkbox"] { width: auto; }
 .row > input[type="number"] { width: 90px; flex: 0 0 auto; }
 select { font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); }
 .msg .row { margin-bottom: 6px; }
+.side h2.group { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0; padding: 10px 14px 4px; }
+.side .who { display: grid; gap: 2px; }
+.side .who small { font-size: 12px; }
+.side .who small.waiting { color: var(--brand); font-weight: 600; }
+.side .who small.quiet { color: var(--muted); }
+.chat.with-notes .split { display: grid; grid-template-columns: 1fr 280px; min-height: 0; }
+.notes { border-left: 1px solid var(--line); padding: 14px; display: grid; gap: 8px; align-content: start; overflow: auto; background: var(--surface); }
+.notes label { display: grid; gap: 4px; font-size: 14px; }
+.msg.wide { max-width: 100%; }
+.compose .row select { flex: 0 1 260px; }
