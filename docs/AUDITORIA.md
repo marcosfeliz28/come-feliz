@@ -3939,3 +3939,16 @@ teléfonos.
 **Probado:** `guideTemplate.test.ts` (mensajes), `content.test.ts` (publicar con mensajes, verificar la firma y
 rechazar los mal formados), `client-care.test.ts` (avisos de marca). **No probado:** el aviso en el teléfono (no
 hay notificación del mensaje; se ve al abrir el reto), la pantalla del editor con datos reales ni en teléfonos.
+
+## 5 de noviembre de 2026: hábitos diarios y menú por WhatsApp (mejoras 10 y 2 de las 20)
+
+**Implementado:**
+- **Hábitos diarios** (`src/app/habits.tsx`, `src/lib/habits.ts`, fila en Progreso): hasta 8 hábitos de sí o no
+  (6 sugeridos o propios); un toque por día. Sin puntos ni castigo por un día sin marcar. Se guarda en el teléfono
+  (kv `habits`, entra en la copia de seguridad) y no se envía a nadie.
+- **Enviar el menú por WhatsApp** (`src/lib/menuShare.ts`, botón en «Tu plato»): manda los alimentos y porciones de
+  esa comida, **sin calorías ni macros**, a un chat que la persona elige (`wa.me/?text=`).
+
+**Probado:** `habits.test.ts` (4), `menuShare.test.ts` (2); app completa 609 pruebas, tipos y lint. **No probado**
+en pantalla ni en teléfonos (ni que WhatsApp abra el enlace). **Pendiente:** «pedir la reseña» necesita el módulo
+nativo `expo-store-review` (nueva versión de la app); se decide cuando se prepare la primera compilación.

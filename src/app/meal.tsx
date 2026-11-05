@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Alert, Linking, Pressable, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { MacroBar, MacroSplit } from '../components/charts';
@@ -20,6 +20,7 @@ import { foodPhotoFor } from '../lib/foodPhotoMatch';
 import { evaluateFood, plateOf, recipePlateItems, type FoodGroup, type PlateItem } from '../lib/foodQuality';
 import { resolveFood } from '../lib/foods';
 import { isMealType } from '../lib/meals';
+import { menuText, whatsappShareUrl } from '../lib/menuShare';
 import { macroEnergyShare, sumTotals } from '../lib/nutrition';
 import type { FoodItem, LogEntry } from '../lib/types';
 import { useAdvanced, useApp } from '../store/app';
@@ -123,6 +124,10 @@ export default function MealScreen() {
   const addFood = () => router.push({ pathname: '/add', params: { meal, date } });
   const copy = () => router.push({ pathname: '/copy-meal', params: { meal, date } });
   const save = () => router.push({ pathname: '/save-meal', params: { meal, date } });
+  const sendMenu = () => {
+    const text = menuText(t('meal.menuTitle', { meal: name }), entries, (q, s) => `${formatNumber(q, locale, 2)} × ${s}`);
+    Linking.openURL(whatsappShareUrl(text)).catch(() => Alert.alert(t('common.linkFailed')));
+  };
 
   return (
     <Screen>
@@ -260,6 +265,7 @@ export default function MealScreen() {
               <Button title={t('diary.saveAsMeal')} variant="secondary" icon="bookmark-outline" onPress={save} style={{ flexGrow: 1, borderRadius: radius.lg }} />
               <Button title={t('diary.copyFromDay')} variant="secondary" icon="copy-outline" onPress={copy} style={{ flexGrow: 1, borderRadius: radius.lg }} />
             </View>
+            <Button title={t('meal.sendMenu')} variant="ghost" icon="logo-whatsapp" onPress={sendMenu} />
           </View>
           <Small>{t('meal.note')}</Small>
         </>
