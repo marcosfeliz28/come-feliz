@@ -18,8 +18,8 @@ const { DatabaseSync } = require('node:sqlite') as {
 const builder = require('../../../scripts/build-generic-foods.js') as {
   normalize: (s: string) => string;
   portionLabel: (s: string) => string;
-  prepare: (foods: Record<string, string>[], portions: Record<string, string>[], popular: Record<string, string>[]) => {
-    foods: { id: string; name_es: string; search: string; popular: number }[];
+  prepare: (foods: Record<string, string | number | null>[], portions: Record<string, string>[], popular: Record<string, string>[]) => {
+    foods: { id: string; name_es: string; search: string; popular: number; preferred: number; ref: string | null; fiber: number | null }[];
     portions: { label_es: string }[];
   };
 };
@@ -109,19 +109,73 @@ describe('generic foods builder (scripts/build-generic-foods.js)', () => {
     expect(builder.portionLabel('0.5 taza, picada')).toBe('0.5 taza, picada');
   });
 
-  it("uses the short popular name only when its value is USDA's own", () => {
-    const food = (id: string) => ({ id, nombre_es: `Nombre USDA ${id}`, nombre_en: 'x', kcal: '100', proteina_g: '1', carbohidratos_g: '20', grasa_g: '1', sinonimos: '' });
+  it('names popular foods as the verified list does and cites the table its value comes from', () => {
+    const food = (id: string) => ({ id, nombre_es: `Nombre USDA ${id}`, nombre_en: 'x', kcal: 100, proteina_g: 1, carbohidratos_g: 20, grasa_g: 1, fibra_g: null, sinonimos: '', es_popular: 1, es_preferido: 1 });
     const { foods } = builder.prepare(
-      [food('US1'), food('US2')],
+      [food('US1'), food('US2'), { ...food('US3'), es_popular: 0, es_preferido: 0 }],
       [],
       [
         { alimento_id: 'US1', nombre_es: 'Corto 1', sinonimos: 'moro', valor_recomendado_origen: 'USDA' },
-        { alimento_id: 'US2', nombre_es: 'Yuca hervida', sinonimos: '', valor_recomendado_origen: 'UK_CoFID_2021 (valor central)' },
+        { alimento_id: 'US2', nombre_es: 'Yuca hervida', sinonimos: '', valor_recomendado_origen: 'UK_CoFID_2021 (valor central)', uk_id: '13-210' },
       ],
     );
-    expect(foods.map((f) => f.name_es)).toEqual(['Corto 1', 'Nombre USDA US2']);
+    expect(foods.map((f) => f.name_es)).toEqual(['Corto 1', 'Yuca hervida', 'Nombre USDA US3']);
     expect(foods[0].search).toContain('moro');
-    expect(foods.every((f) => f.popular === 1)).toBe(true);
+    expect(foods.map((f) => [f.popular, f.preferred])).toEqual([[1, 1], [1, 1], [0, 0]]);
+    expect(foods.map((f) => f.ref)).toEqual(['usda:1', 'cofid:13-210', 'usda:3']);
+    // Missing fiber from SQLite stays missing: never 0.
+    expect(foods.map((f) => f.fiber)).toEqual([null, null, null]);
+  });
+});
+
+describe('data package v2.1 rules (6 November 2026)', () => {
+  it('search shows only preferred records: one «Aceite de oliva», the popular one', async () => {
+    const items = await searchGenericFoods(db, 'aceite de oliva', 'es');
+    expect(items.filter((f) => f.name === 'Aceite de oliva').map((f) => f.key)).toEqual(['gen:US171413']);
+    const [{ n }] = sqlite.prepare('SELECT count(*) AS n FROM foods WHERE preferred = 0').all() as { n: number }[];
+    expect(n).toBeGreaterThan(0);
+    // A record left out of search still opens (saved foods and history point to it).
+    expect((await getGenericFood(db, 'US2710186', 'es'))?.name).toBe('Aceite de oliva');
+  });
+
+  it('puts popular foods first, in the FTS search and in the web one (LIKE, no FTS5 there)', async () => {
+    for (const fts of [true, false]) {
+      const items = await searchGenericFoods(db, 'habichuelas', 'es', 25, fts);
+      const keys = items.map((f) => f.key.slice(4));
+      const popular = new Set((sqlite.prepare('SELECT id FROM foods WHERE popular = 1').all() as { id: string }[]).map((r) => r.id));
+      const firstOther = keys.findIndex((id) => !popular.has(id));
+      expect(firstOther).toBeGreaterThan(0);
+      expect(keys.slice(firstOther).some((id) => popular.has(id))).toBe(false);
+      const preferred = new Set((sqlite.prepare('SELECT id FROM foods WHERE preferred = 1').all() as { id: string }[]).map((r) => r.id));
+      expect(keys.every((id) => preferred.has(id))).toBe(true);
+    }
+  });
+
+  it('keeps a missing value missing: no fiber is not 0 g', async () => {
+    const wings = await getGenericFood(db, 'US172390', 'es');
+    expect(wings?.per100g.fiber).toBeUndefined();
+  });
+
+  it('does not repeat «100 g» when the data package already added it', async () => {
+    const oats = await getGenericFood(db, 'US2346396', 'es');
+    expect(oats?.servings.filter((s) => s.label === '100 g')).toHaveLength(1);
+    expect(oats?.servings.some((s) => s.grams === 28.4)).toBe(true);
+  });
+
+  it('cites UK, AU or BR when the verified value comes from there', async () => {
+    const beans = await getGenericFood(db, 'US175194', 'es');
+    expect(parseReference(beans?.reference)?.table).toBe('CoFID 2021 (UK)');
+    const refs = sqlite.prepare("SELECT ref FROM foods WHERE ref NOT LIKE 'usda:%'").all() as { ref: string }[];
+    expect(refs.length).toBe(97);
+    expect(refs.every((r) => parseReference(r.ref) !== null)).toBe(true);
+  });
+
+  it('hides USDA sugar where the values come from UK, AU or BR, and has no 0 g portion (7 November 2026)', async () => {
+    const [{ n }] = sqlite.prepare("SELECT count(*) AS n FROM foods WHERE ref NOT LIKE 'usda:%' AND sugar IS NOT NULL").all() as { n: number }[];
+    expect(n).toBe(0);
+    expect((await getGenericFood(db, 'US173021', 'es'))?.per100g.sugar).toBeUndefined(); // figs (AFCD)
+    const [{ z }] = sqlite.prepare('SELECT count(*) AS z FROM portions WHERE grams <= 0').all() as { z: number }[];
+    expect(z).toBe(0);
   });
 });
 
@@ -130,6 +184,8 @@ describe('the bundled file and its version (audit, 3 October 2026)', () => {
   // reach them. Changing the file means bumping the version and writing its new fingerprint here.
   const FINGERPRINT: Record<number, string> = {
     3: '6064de937572d72a521a0684533c54368328a292764705ef2f81282a09bfd5b4',
+    4: 'a6df1fb05078b77f2e151a1c16611f93c84c534e763098651d4f19110ccd1635',
+    5: 'bfa453e006b3180738beddc7be1f75c2bd18926465ab883d6cdd566f6c96a5fd',
   };
 
   it('the file is the one of this version', () => {

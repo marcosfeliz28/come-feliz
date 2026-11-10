@@ -120,7 +120,7 @@ export function hasAccess(s: { state: ServiceState; validUntil: number | null },
   return ACCESS_STATES.includes(s.state) && s.validUntil !== null && now <= s.validUntil;
 }
 
-export type EventRejection = 'bad_event' | 'not_found' | 'stale_epoch' | 'not_markable' | 'bad_day';
+export type EventRejection = 'bad_event' | 'not_found' | 'stale_epoch' | 'not_markable' | 'bad_day' | 'id_in_use';
 
 /** At most this many events per request (server: MAX_EVENTS_PER_REQUEST). */
 export const EVENTS_PER_REQUEST = 200;

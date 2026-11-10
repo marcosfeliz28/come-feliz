@@ -222,7 +222,7 @@ export async function resume(db: D1Database, s: ServiceRow, now: number): Promis
 /** States in which marks are taken: while it runs, while paused, and after it ends (to fix a past day). */
 const MARKABLE = new Set(["active", "paused", "finished"]);
 
-export type EventVerdict = "accepted" | "not_found" | "not_markable" | "stale_epoch" | "bad_day";
+export type EventVerdict = "accepted" | "not_found" | "not_markable" | "stale_epoch" | "bad_day" | "id_in_use";
 
 /**
  * Applies progress events in order. Each is stored once (its id); its mark changes only if it is newer in
@@ -246,6 +246,18 @@ export async function applyEvents(
     ).results;
     for (const r of rows) services.set(r.id, r);
   }
+  // An id another account already used would be skipped by ON CONFLICT DO NOTHING: say so instead of "accepted".
+  const eventIds = [...new Set(events.map((e) => e.id))];
+  const taken = new Set<string>();
+  if (eventIds.length > 0) {
+    const rows = (
+      await db
+        .prepare(`SELECT id FROM plan_events WHERE app_user_id <> ? AND id IN (${eventIds.map(() => "?").join(",")})`)
+        .bind(appUserId, ...eventIds)
+        .all<{ id: string }>()
+    ).results;
+    for (const r of rows) taken.add(r.id);
+  }
   const accepted: string[] = [];
   const rejected: { id: string; reason: EventVerdict }[] = [];
   const statements: D1PreparedStatement[] = [];
@@ -254,7 +266,8 @@ export async function applyEvents(
     const info = s ? productInfo(s.product) : null;
     const day = targetDay(e.target);
     let verdict: EventVerdict = "accepted";
-    if (!s || !info) verdict = "not_found";
+    if (taken.has(e.id)) verdict = "id_in_use";
+    else if (!s || !info) verdict = "not_found";
     else if (e.epoch !== s.epoch) verdict = "stale_epoch";
     else if (!MARKABLE.has(s.state)) verdict = "not_markable";
     else if (day === null || day > info.days + s.pause_days) verdict = "bad_day";

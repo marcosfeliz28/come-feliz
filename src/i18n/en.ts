@@ -815,7 +815,7 @@ export const en: Translation = {
     adPrivacy: 'Ad privacy',
     version: 'Version {{version}}',
     shareError: 'The file couldn’t be shared.',
-    dataSources: 'Nutrition data: USDA FoodData Central (public domain); contains public sector information licensed under the Open Government Licence v3.0 (CoFID 2021, UK); products from Open Food Facts (ODbL licence). Values are approximate.',
+    dataSources: 'Nutrition data: USDA FoodData Central (public domain); contains public sector information licensed under the Open Government Licence v3.0 (CoFID 2021, UK); AFCD Release 3 (FSANZ, Australia); TACO 4th ed. (NEPA/UNICAMP, Brazil); products from Open Food Facts (ODbL licence). Values are approximate.',
     exerciseSource: 'Exercises:',
   },
   account: {

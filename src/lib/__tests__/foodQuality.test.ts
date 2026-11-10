@@ -246,9 +246,10 @@ describe('P1: the five inconsistencies of the review', () => {
 
   it('sweetened coconut and fruit in syrup: their group no longer protects them', () => {
     expect(generic('US168586')).toMatchObject({ status: 'complete', light: 'red', quality: { group: 'fat', addedSugar: 'unknown' } });
-    for (const id of ['US168178', 'US169112']) {
-      expect(generic(id)).toMatchObject({ status: 'incomplete', light: null, rule: 'addedSugarUnknown', lightRange: ['red', 'yellow'], quality: { group: 'fruit', sweetened: true } });
-    }
+    expect(generic('US168178')).toMatchObject({ status: 'incomplete', light: null, rule: 'addedSugarUnknown', lightRange: ['red', 'yellow'], quality: { group: 'fruit', sweetened: true } });
+    // Data package v2.1: its macros are TACO's verified value; USDA's sugar (18.64 g, above TACO's 16.88 g
+    // carbs) is hidden since 7 November 2026, so it is incomplete and gets no light.
+    expect(generic('US169112')).toMatchObject({ status: 'incomplete', light: null, rule: 'missingNutrients', quality: { group: 'fruit', sweetened: true } });
   });
 
   it('an egg fried with no added fat is not treated as fried: same as a hard-boiled egg', () => {

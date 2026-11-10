@@ -50,3 +50,8 @@ __pycache__/
 coach-app/node_modules/
 coach-app/dist/
 coach-app/out/
+
+# Nutrition data package (~117 MB each); the app ships assets/data/generic-foods.db built from it
+/data/
+/data_new/
+/data_v2_respaldo/
