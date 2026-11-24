@@ -4116,3 +4116,11 @@ tienda), VoiceOver; revisión profesional del contenido de suplementos y de la t
   pasan el validador y una revisión de muestra.
 - **Documento:** `docs/GUIA_AUDITORIA_CHATGPT.md` (estado de las 3 áreas, qué auditar, imágenes que faltan).
 - **Sin verificar:** nada de esto se probó en teléfono.
+
+## 24 de noviembre (noche): suplementos hasta 342
+
+- Implementado: tandas 03 a 08 integradas; 342 suplementos, cada uno con fuente oficial y cantidad de referencia o aviso. Productos de tienda por separado (BCAA, EAA, formas HCl, omegas 3/6/7/9, mezclas genéricas con avisos fuertes), según la lista de la tienda Norexos (solo nombres genéricos, sin marcas).
+- Revisión: un revisor independiente comprobó contra su fuente los 14 de mayor riesgo de la tanda 08; sus 9 correcciones están aplicadas.
+- Fuera por falta de fuente oficial: inositol, cetonas, mucuna, forscolina, TUDCA, ácido D-aspártico, aceite MCT, colágeno tipo II, AHCC (marca).
+- Fotos de la tienda: no se usan (empaques de marca, sin licencia). Las imágenes las hace ChatGPT (guía, parte B1).
+- Pendiente: revisión profesional de todo el contenido; `reviewed` sigue en false.
