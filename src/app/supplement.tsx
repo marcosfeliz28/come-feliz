@@ -63,7 +63,7 @@ export default function SupplementScreen() {
       {/* Decorative: the name is already the title. A generic illustration when delivered, else the category icon. */}
       <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ alignItems: 'center' }}>
         {photo ? (
-          <Image source={photo.large} resizeMode="cover" style={{ width: '100%', aspectRatio: 1, maxWidth: 360, borderRadius: 16 }} />
+          <Image accessible={false} source={photo.large} resizeMode="cover" style={{ width: '100%', aspectRatio: 1, maxWidth: 360, borderRadius: 16 }} />
         ) : (
           <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name={SUPPLEMENT_CATEGORY_ICONS[s.category]} size={48} color={c.primary} />
