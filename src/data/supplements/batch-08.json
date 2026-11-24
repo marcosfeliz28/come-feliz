@@ -27,16 +27,18 @@
     },
     "cautions": {
       "es": [
-        "Puede causar nerviosismo, insomnio, palpitaciones y presión alta.",
+        "Puede causar nerviosismo, insomnio, palpitaciones y presión alta. Si sientes dolor en el pecho o el corazón irregular, déjala y consulta con tu médico.",
         "Un poco de polvo puro puede equivaler a muchas tazas de café; mídelo con cuidado.",
         "Evítala si tienes presión alta, glaucoma o problemas del corazón; consulta con tu médico.",
-        "No la combines con bebidas energéticas ni con otros estimulantes."
+        "No la combines con bebidas energéticas ni con otros estimulantes.",
+        "Si estás embarazada o dando pecho, no pases de trescientos miligramos de cafeína en 24 horas y consulta con tu médico."
       ],
       "en": [
-        "It may cause nervousness, insomnia, palpitations and high blood pressure.",
+        "It may cause nervousness, insomnia, palpitations and high blood pressure. If you feel chest pain or an irregular heartbeat, stop and talk with your doctor.",
         "A small amount of pure powder can equal many cups of coffee; measure it carefully.",
         "Avoid it if you have high blood pressure, glaucoma or heart problems; talk with your doctor.",
-        "Do not combine it with energy drinks or other stimulants."
+        "Do not combine it with energy drinks or other stimulants.",
+        "If you are pregnant or breastfeeding, do not go over three hundred milligrams of caffeine in 24 hours and talk with your doctor."
       ]
     },
     "sources": [
@@ -491,12 +493,16 @@
       "es": [
         "No lo uses si estás embarazada o dando pecho.",
         "Consulta con tu médico antes de usarlo si tomas medicamentos colinérgicos o anticolinérgicos.",
-        "Si tienes un trastorno psicológico, consulta con tu médico."
+        "Si tienes un trastorno psicológico, consulta con tu médico.",
+        "Déjalo si tienes sueño, confusión, dolor de cabeza, cambios de ánimo, náuseas o malestar de estómago.",
+        "Consulta con tu médico antes de usarlo más de 4 semanas."
       ],
       "en": [
         "Do not use it if you are pregnant or breastfeeding.",
         "Ask your doctor before use if you take cholinergic or anticholinergic drugs.",
-        "If you have a psychological disorder, talk with your doctor."
+        "If you have a psychological disorder, talk with your doctor.",
+        "Stop it if you have drowsiness, confusion, headache, mood changes, nausea or stomach upset.",
+        "Talk with your doctor before using it for more than 4 weeks."
       ]
     },
     "sources": [
@@ -890,13 +896,15 @@
         "Puede causar latidos irregulares, presión alta, ataques al corazón y convulsiones, según NCCIH.",
         "No la uses con inhibidores de la MAO ni con antidepresivos tricíclicos; consulta con tu médico.",
         "Evítala si estás embarazada o dando pecho.",
-        "Consulta con tu médico antes de usarla, sobre todo si tienes problemas del corazón, presión alta o ansiedad."
+        "Consulta con tu médico antes de usarla, sobre todo si tienes problemas del corazón, presión alta o ansiedad.",
+        "En Estados Unidos es ilegal venderlo sin receta para la disfunción eréctil, y muchos países lo restringen o prohíben."
       ],
       "en": [
         "It may cause irregular heartbeat, high blood pressure, heart attacks and seizures, according to NCCIH.",
         "Do not use it with MAO inhibitors or tricyclic antidepressants; talk with your doctor.",
         "Avoid it if you are pregnant or breastfeeding.",
-        "Talk with your doctor before using it, especially if you have heart problems, high blood pressure or anxiety."
+        "Talk with your doctor before using it, especially if you have heart problems, high blood pressure or anxiety.",
+        "In the United States it is illegal to sell it without a prescription for erectile dysfunction, and many countries restrict or ban it."
       ]
     },
     "sources": [
@@ -942,21 +950,23 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Ninguna fuente oficial evalúa la mezcla completa. La FDA advierte que algunos productos de este tipo tienen ingredientes ocultos.",
-      "en": "No official source evaluates the complete blend. FDA warns that some products of this type contain hidden ingredients."
+      "es": "Ninguna fuente oficial evalúa la mezcla completa. La FDA advierte que algunos productos para culturistas contienen ingredientes ocultos o dañinos.",
+      "en": "No official source evaluates the complete blend. FDA warns that some bodybuilding products contain hidden or harmful ingredients."
     },
     "cautions": {
       "es": [
         "Puede causar palpitaciones, presión alta, nerviosismo e insomnio.",
-        "Algunos contienen estimulantes que no aparecen en la etiqueta, según la FDA.",
+        "La FDA advierte que algunos productos para culturistas contienen ingredientes ocultos o dañinos.",
         "No lo tomes si tienes problemas del corazón o presión alta; consulta con tu médico.",
-        "Evítalo si estás embarazada o dando pecho, y consulta con tu médico si tomas otros medicamentos."
+        "Evítalo si estás embarazada o dando pecho, y consulta con tu médico si tomas otros medicamentos.",
+        "Deja de tomarlo si sientes dolor en el pecho o el corazón irregular."
       ],
       "en": [
         "It may cause palpitations, high blood pressure, nervousness and insomnia.",
-        "Some contain stimulants that are not on the label, according to FDA.",
+        "FDA warns that some bodybuilding products contain hidden or harmful ingredients.",
         "Do not take it if you have heart problems or high blood pressure; talk with your doctor.",
-        "Avoid it if you are pregnant or breastfeeding, and talk with your doctor if you take other medicines."
+        "Avoid it if you are pregnant or breastfeeding, and talk with your doctor if you take other medicines.",
+        "Stop taking it if you feel chest pain or an irregular heartbeat."
       ]
     },
     "sources": [
@@ -987,8 +997,8 @@
     ],
     "category": "otros",
     "what": {
-      "es": "Mezcla de ingredientes que se vende para bajar de peso. Las fuentes oficiales dicen que la mayoría no funciona a largo plazo y que la etiqueta puede no coincidir con lo que tiene el frasco.",
-      "en": "A mix of ingredients sold to lose weight. Official sources say most do not work long term and the label may not match what is in the bottle."
+      "es": "Mezcla de ingredientes que se vende para bajar de peso. Las fuentes oficiales dicen que no se ha demostrado que la mayoría sea segura ni eficaz y que la etiqueta puede no coincidir con lo que tiene el frasco.",
+      "en": "A mix of ingredients sold to lose weight. Official sources say most have not been proven safe or effective and the label may not match what is in the bottle."
     },
     "usedFor": {
       "es": [
@@ -1002,8 +1012,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "NCCIH dice que la mayoría de los suplementos para bajar de peso rápido no funcionan a largo plazo y que muchos nunca se han probado para seguridad.",
-      "en": "NCCIH says most supplements marketed for rapid weight loss do not work long term, and many have never been tested for safety."
+      "es": "NCCIH dice que no se ha demostrado que la mayoría de los suplementos para bajar de peso rápido sea segura ni eficaz, y que muchos nunca se han probado para seguridad.",
+      "en": "NCCIH says most supplements marketed for rapid weight loss have not been proven safe or effective, and many have never been tested for safety."
     },
     "cautions": {
       "es": [
@@ -1290,22 +1300,22 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa más de unas semanas. No hay prueba clara de beneficios.",
-      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than a few weeks. There is no clear proof of benefit."
+      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa más de 4 semanas. No hay prueba clara de beneficios.",
+      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than 4 weeks. There is no clear proof of benefit."
     },
     "cautions": {
       "es": [
         "Actúa sobre la acetilcolina: no la tomes con medicamentos que afecten ese sistema (colinérgicos o anticolinérgicos) sin hablar con tu médico.",
         "Pregunta a tu médico si tienes problemas del corazón, presión alta o convulsiones.",
         "Puede causar mareo, calambres musculares, náuseas, vómito, diarrea o exceso de saliva; si te pasa, deja de usarla y consulta con tu médico.",
-        "No la uses más de unas semanas sin hablar con un profesional de la salud.",
+        "No la uses más de 4 semanas sin hablar con un profesional de la salud.",
         "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
       ],
       "en": [
         "It acts on acetylcholine: do not take it with medicines that affect that system (cholinergic or anticholinergic) without talking with your doctor.",
         "Ask your doctor if you have heart problems, high blood pressure or seizures.",
         "It may cause dizziness, muscle cramps, nausea, vomiting, diarrhea or excess saliva; if this happens, stop and talk with your doctor.",
-        "Do not use it for more than a few weeks without talking with a health professional.",
+        "Do not use it for more than 4 weeks without talking with a health professional.",
         "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
       ]
     },
@@ -1351,22 +1361,22 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa por más de unas semanas. No hay prueba clara de beneficios.",
-      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than a few weeks. There is no clear proof of benefit."
+      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa por más de 8 semanas. No hay prueba clara de beneficios.",
+      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than 8 weeks. There is no clear proof of benefit."
     },
     "cautions": {
       "es": [
         "Es un estimulante: puede causar nerviosismo, insomnio o latidos rápidos.",
         "No la mezcles con mucha cafeína u otros estimulantes.",
-        "Pregunta a tu médico si tienes presión alta, problemas del corazón o ansiedad.",
-        "Si usas más de unas semanas, habla antes con un profesional de la salud.",
+        "Pregunta a tu médico si tienes presión alta, glaucoma, problemas del corazón o ansiedad.",
+        "Si la usas más de 8 semanas, habla antes con un profesional de la salud.",
         "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
       ],
       "en": [
         "It is a stimulant: it may cause nervousness, insomnia or a racing heart.",
         "Do not mix it with a lot of caffeine or other stimulants.",
-        "Ask your doctor if you have high blood pressure, heart problems or anxiety.",
-        "If you use it for more than a few weeks, talk with a health professional first.",
+        "Ask your doctor if you have high blood pressure, glaucoma, heart problems or anxiety.",
+        "If you use it for more than 8 weeks, talk with a health professional first.",
         "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
       ]
     },
@@ -1766,11 +1776,11 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como fuente de grasas buenas para la piel y las mucosas",
+        "Se vende como fuente de aceite de espino amarillo",
         "Se usa como aceite de la planta, no como ácido graso puro"
       ],
       "en": [
-        "Sold as a source of healthy fats for skin and mucous membranes",
+        "Sold as a source of sea buckthorn oil",
         "Used as the plant oil, not as a pure fatty acid"
       ]
     },
@@ -1781,12 +1791,12 @@
     },
     "cautions": {
       "es": [
-        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico.",
+        "Si usas aceite de la semilla de espino amarillo y estás embarazada o amamantando, no lo tomes sin hablar con tu médico.",
         "Si tomas medicamentos, consulta con tu médico antes de usarlo.",
         "Deja de usarlo si tienes una reacción alérgica."
       ],
       "en": [
-        "If you are pregnant or breastfeeding, do not take it without talking with your doctor.",
+        "If you use sea buckthorn seed oil and are pregnant or breastfeeding, do not take it without talking with your doctor.",
         "If you take medicines, ask your doctor first.",
         "Stop using it if you have an allergic reaction."
       ]
@@ -2009,13 +2019,15 @@
         "Demasiado zinc puede dar náuseas y bajar el cobre del cuerpo; demasiada vitamina B6 por mucho tiempo puede dañar los nervios.",
         "El magnesio en suplemento puede causar diarrea.",
         "Consulta con tu médico si tomas antibióticos, medicamentos para la presión o diuréticos.",
-        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico.",
+        "Límites superiores según la fuente, en 24 horas: zinc, cuarenta miligramos; magnesio de suplementos, trescientos cincuenta; vitamina B6, cien."
       ],
       "en": [
         "Too much zinc can cause nausea and lower the body copper; too much vitamin B6 for a long time can damage nerves.",
         "Magnesium in a supplement may cause diarrhea.",
         "Ask your doctor if you take antibiotics, blood pressure medicines or diuretics.",
-        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor.",
+        "Upper limits according to the source, in 24 hours: zinc, forty milligrams; magnesium from supplements, three hundred fifty; vitamin B6, one hundred."
       ]
     },
     "sources": [
@@ -2031,8 +2043,8 @@
     "dose": {
       "kind": "reference",
       "text": {
-        "es": "Adultos: según las fuentes, por separado: zinc 11 mg (hombres) u 8 mg (mujeres) al día; magnesio 420 mg o 320 mg al día; vitamina B6 de 1.3 a 1.7 mg al día. No hay un valor para la mezcla.",
-        "en": "Adults: according to the sources, separately: zinc 11 mg (men) or 8 mg (women) per day; magnesium 420 mg or 320 mg per day; vitamin B6 1.3 to 1.7 mg per day. There is no value for the blend."
+        "es": "Adultos de 31 a 50 años: zinc 11 mg (hombres) u 8 mg (mujeres); magnesio 420 o 320 mg; vitamina B6 1.3 mg al día según la fuente. Otras edades varían.",
+        "en": "Adults aged 31 to 50: zinc 11 mg (men) or 8 mg (women); magnesium 420 or 320 mg; vitamin B6 1.3 mg per day according to the source. Other ages vary."
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
