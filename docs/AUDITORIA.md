@@ -4055,3 +4055,21 @@ Comprobado con la base de la app (`assets/data/generic-foods.db`, v5) y el códi
   dietéticos, especias; revisados); 3 con macros que suman 100,1 g por redondeo; 274 con calorías que se alejan más de
   30 % de la cuenta 4/4/9 (alcohol y alimentos con mucha fibra, ya marcados en la base).
 - **Pendiente:** la revisión del nutricionista (O5) de los platos caseros y del semáforo.
+
+## 24 de noviembre de 2026: decisiones del dueño tras la auditoría de la entrega de ChatGPT
+
+1. **Mapa muscular:** nombres técnicos de los músculos **y** la opción de zonas sencillas (las dos).
+2. **«Mis rutinas»** (crear y seguir rutinas propias), un área para guardar los **récords personales** y **comparar
+   récords** (Claude entiende «comparar» donde el dueño escribió «comprar»; a confirmar).
+3. **3D completo y que gire** (el atlas de ChatGPT). Condición de Claude: antes de la tienda, una versión del modelo
+   sin órganos internos ni reproductivos; mientras tanto, solo en versiones de prueba.
+4. **El plan personalizado es el chequeo directo del coach** (no «revisión semanal» genérica).
+5. **Suplementos: cambia la regla de la marca.** La proteína whey **nunca** se quita de la base. Se añade un **área de
+   suplementos populares (meta: los 500 más usados)** con definición y beneficios. Para cumplir con Apple y Google y no
+   dar consejo médico, Claude la construye con: qué es, para qué se usa, qué dice la evidencia (fuerte, moderada,
+   limitada o insuficiente), precauciones e interacciones, fuentes oficiales (NIH ODS, MedlinePlus, EFSA) y «consulta
+   con tu médico»; **sin dosis, sin promesas y sin marcas**. Se llena por tandas de 50 revisadas. Pendiente: revisión
+   del nutricionista o un profesional antes de publicar, y revisar las declaraciones de las tiendas.
+
+Se conservan las demás reglas: Marcos nunca médico ni nutricionista, nunca «transformación garantizada», nada de
+fertilidad ni posparto, RepDB fuera de la tienda.

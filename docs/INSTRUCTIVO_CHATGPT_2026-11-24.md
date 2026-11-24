@@ -26,7 +26,9 @@ Al final está el **bloque F**, para cuando terminemos: ChatGPT audita mi trabaj
 >
 > 1. Marcos Feliz es coach de entrenamiento. **Nunca** lo presentes como médico, nutricionista ni doctor.
 > 2. **Nunca** prometas resultados («transformación garantizada», «baja X kilos en Y días», «quema grasa»).
-> 3. **Nunca** recomiendes ni nombres suplementos, pastillas, tés detox ni productos de marca.
+> 3. Suplementos (decisión del dueño, 24 de noviembre): solo en su área propia, con información neutra y fuentes
+>    oficiales, sin dosis, sin promesas y sin marcas. Nunca pastillas para adelgazar ni tés detox, y fuera de esa
+>    área no recomiendes suplementos.
 > 4. Nada de embarazo, fertilidad, posparto ni enfermedades: si una pregunta toca salud, el texto dice «consulta
 >    con tu médico».
 > 5. Sin nombres de clientes reales, sin fotos ni caras de personas reales, sin logos ni marcas.
