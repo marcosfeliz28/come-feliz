@@ -13,7 +13,7 @@ Al final está el **bloque F**, para cuando terminemos: ChatGPT audita mi trabaj
 | B | El mapa del cuerpo (frente y espalda) para elegir ejercicios tocando el músculo | Dos archivos SVG |
 | C | Biblioteca propia de ejercicios (para reemplazar la de RepDB en la tienda) | Un archivo JSON |
 | D | Textos: formulario de salud, cuestionario del plan personalizado, 10 mini-lecciones y 3 retos de temporada | Un archivo JSON por tema |
-| E | Diseño de las 5 pantallas nuevas | Imágenes y la lista de colores y medidas |
+| E | Diseño de las 13 pantallas nuevas (todo lo visual lo hace ChatGPT) | Imágenes y la lista de colores y medidas |
 | F | (Después) Auditoría cruzada | Su informe |
 
 ---
@@ -254,9 +254,9 @@ Pide un tema por mensaje. Todo es **borrador para que Marcos lo apruebe**.
 
 ---
 
-## Paquete E: diseño de las 5 pantallas nuevas
+## Paquete E: diseño de las 13 pantallas nuevas
 
-> Diseña **5 pantallas de app móvil** (iPhone, 390 × 844), coherentes entre sí, con los colores de la marca, en
+> Diseña **13 pantallas** (12 de app móvil y 1 de computadora) (iPhone, 390 × 844), coherentes entre sí, con los colores de la marca, en
 > modo claro. Botones grandes (mínimo 44 px de alto), letra mínima de 16 px, buen contraste. Pantallas:
 > 1. **Elegir ejercicios con el cuerpo**: la silueta de frente/espalda (botón para girar), el músculo tocado en
 >    terracota y debajo la lista de ejercicios de ese músculo con nombre, equipo y nivel; buscador arriba.
@@ -267,6 +267,20 @@ Pide un tema por mensaje. Todo es **borrador para que Marcos lo apruebe**.
 >    precio de ejemplo «RD$ 0 000», botón de comprar y texto pequeño «Marcos es coach, no médico ni
 >    nutricionista».
 > 5. **Formulario de salud**: una pregunta por pantalla con barra de progreso y botones de opción grandes.
+>
+> 6. **Mis récords** con la serie de hoy y «la vez pasada» (si no la cubriste en la 2 y la 3).
+> 7. **Tu mes**: resumen del mes (días anotados, racha, agua, logros, hábitos y, opcional, promedio de calorías),
+>    sin peso ni comparaciones con otras personas.
+> 8. **Qué sale de tu teléfono**: dos listas, «Se queda en tu teléfono» y «Sale de tu teléfono», con iconos.
+> 9. **Estado de tu plan** en la pestaña del coach: tarjetas «Llena tu formulario», «Marcos está preparando tu plan»,
+>    «Tu plan está listo».
+> 10. **Mi plan**: un día del plan con comidas y ejercicios juntos, y el botón «Anotar peso y repeticiones».
+> 11. **Chat con Marcos**: mensajes de texto y de audio (botón grabar, contador de tiempo, escuchar) y el interruptor
+>     «Avisarme cuando Marcos responda».
+> 12. **Grasa corporal estimada** dentro de la pantalla de medidas, con la nota «Es una estimación; no es un
+>     diagnóstico».
+> 13. **Central de Marcos (programa de computadora, 1280 × 800)**: la sección «Planes por hacer» con la lista por
+>     estado, el formulario del cliente y el editor del plan por días (comidas y ejercicios).
 >
 > Entrega una imagen por pantalla, una por mensaje. Después, la lista de colores, tamaños de letra, márgenes y
 > radios de las esquinas que usaste.
