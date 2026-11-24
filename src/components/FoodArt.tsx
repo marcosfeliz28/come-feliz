@@ -5,7 +5,7 @@ import { SvgXml } from 'react-native-svg';
 import type { FoodArtKind } from '../lib/foodArt';
 import type { FoodPhotoMatch } from '../lib/foodPhotoMatch';
 import { radius } from '../theme';
-import { foodArtXml } from './foodArt';
+import { foodArtXml } from './foodArtXml';
 import { FOOD_PHOTOS, type FoodPhotoFiles } from './foodPhotos';
 import { FOOD_PHOTOS_BY_FOOD } from './foodPhotosByFood';
 
