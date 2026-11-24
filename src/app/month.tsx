@@ -1,0 +1,107 @@
+import { Stack, useFocusEffect } from 'expo-router';
+import { useCallback, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import { Text } from '../components/typography';
+
+import { Card, EmptyState, Loading, PageHeader, Screen, Small } from '../components/ui';
+import { getDailyTotals, getWaterRange, kvGet } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { todayKey } from '../lib/dates';
+import { formatMonthYear, formatNumber } from '../lib/format';
+import { HABITS_KV, sanitizeHabits } from '../lib/habits';
+import { monthWindow, summarizeMonth, type MonthSummary } from '../lib/monthSummary';
+import { sanitizeWins, WINS_KV } from '../lib/wins';
+import { useApp } from '../store/app';
+import { font, spacing, useColors } from '../theme';
+
+/**
+ * «Tu mes» (Progreso): one month of the person's own diary in a few counts. The month is the current one,
+ * or the previous one in its first three days. No weight and no comparisons; the calories average is left
+ * out when the numbers are hidden («Sin números»). Everything is read from this phone.
+ */
+export default function MonthScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const waterGoalMl = useApp((s) => s.goals?.waterMl ?? 0);
+  const hideNumbers = useApp((s) => s.hideNumbers);
+  const [summary, setSummary] = useState<MonthSummary | null>(null);
+  const today = todayKey();
+  const win = monthWindow(today);
+  const previous = win.month !== today.slice(0, 7);
+
+  useFocusEffect(
+    useCallback(() => {
+      let active = true;
+      const now = todayKey();
+      const win = monthWindow(now);
+      Promise.all([getDailyTotals(win.from, win.to), getWaterRange(win.from, win.to), kvGet<unknown>(WINS_KV), kvGet<unknown>(HABITS_KV)])
+        .then(([totals, water, rawWins, rawHabits]) => {
+          if (!active) return;
+          setSummary(
+            summarizeMonth({
+              window: win,
+              loggedDays: totals.map((d) => d.date),
+              dailyKcal: totals.map((d) => ({ date: d.date, kcal: d.kcal })),
+              water,
+              waterGoalMl,
+              wins: sanitizeWins(rawWins),
+              habits: sanitizeHabits(rawHabits),
+              showNumbers: !hideNumbers,
+            }),
+          );
+        })
+        .catch((error: unknown) => {
+          console.warn('Month summary not loaded', error);
+          if (active) setSummary(summarizeMonth({ window: win, loggedDays: [], dailyKcal: [], water: [], waterGoalMl, wins: [], habits: sanitizeHabits(null), showNumbers: !hideNumbers }));
+        });
+      return () => {
+        active = false;
+      };
+    }, [waterGoalMl, hideNumbers]),
+  );
+
+  if (!summary) return <Loading />;
+
+  const dayCount = (count: number) => t('month.dayCount', { count });
+  const rows: { key: string; label: string; value: string }[] = [
+    { key: 'days', label: t('month.daysLogged'), value: dayCount(summary.daysLogged) },
+    { key: 'streak', label: t('month.longestStreak'), value: dayCount(summary.longestStreak) },
+    { key: 'water', label: t('month.waterDays'), value: dayCount(summary.waterGoalDays) },
+    { key: 'wins', label: t('month.wins'), value: t('month.winCount', { count: summary.wins }) },
+    { key: 'habits', label: t('month.habits'), value: t('month.habitCount', { count: summary.habitTicks }) },
+  ];
+  if (!hideNumbers) {
+    rows.push({
+      key: 'kcal',
+      label: t('month.avgKcal'),
+      value: summary.avgKcal === null ? '–' : `${formatNumber(summary.avgKcal, locale)} ${t('common.kcal')}`,
+    });
+  }
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: '' }} />
+      <PageHeader eyebrow={formatMonthYear(win.from, locale)} title={t('month.title')} subtitle={t(previous ? 'month.previousNote' : 'month.intro')} />
+
+      {summary.daysLogged === 0 && <EmptyState icon="calendar-outline" text={t('month.empty')} />}
+
+      <Card style={{ gap: spacing.xs }}>
+        {rows.map((r, i) => (
+          <View
+            key={r.key}
+            accessible
+            accessibilityLabel={`${r.label}: ${r.value}`}
+            style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 44, paddingVertical: spacing.sm }, i > 0 && { borderTopWidth: 1, borderTopColor: c.border }]}
+          >
+            <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{r.label}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{r.value}</Text>
+          </View>
+        ))}
+      </Card>
+
+      <Small>{t('month.privacy')}</Small>
+    </Screen>
+  );
+}

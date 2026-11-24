@@ -226,6 +226,7 @@ export default function ProgressScreen() {
       {/* After the period and its charts (board 4): last week's summary and the habits. */}
       {goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
       <Card style={{ paddingVertical: spacing.xs }}>
+        <ListRow icon="calendar-outline" title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
         <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
         <ListRow icon="checkbox-outline" title={t('habits.title')} subtitle={t('habits.rowHint')} chevron onPress={() => router.push('/habits')} />
         <ListRow icon="ribbon-outline" title={t('wins.title')} subtitle={t('wins.rowHint')} chevron onPress={() => router.push('/wins')} />

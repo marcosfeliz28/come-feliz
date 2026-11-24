@@ -22,3 +22,51 @@ describe('eas.json', () => {
     expect(readFileSync(join(root, 'docs', 'PUBLICAR.md'), 'utf8')).toContain(SERVER);
   });
 });
+
+/*
+ * The microphone is in a build only with the chat on (app.config.ts, CHAT_IN_BUILD). The config is loaded fresh per
+ * case, with COME_FELIZ_CHAT set or not.
+ */
+type PluginEntry = string | [string, Record<string, unknown>?];
+type LoadedConfig = { plugins: PluginEntry[]; android: { blockedPermissions: string[] } };
+
+function loadAppConfig(chatVar: string | undefined): LoadedConfig {
+  const previous = process.env.COME_FELIZ_CHAT;
+  if (chatVar === undefined) delete process.env.COME_FELIZ_CHAT;
+  else process.env.COME_FELIZ_CHAT = chatVar;
+  try {
+    let config!: LoadedConfig;
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      config = (require(join(root, 'app.config.ts')) as { default: LoadedConfig }).default;
+    });
+    return config;
+  } finally {
+    if (previous === undefined) delete process.env.COME_FELIZ_CHAT;
+    else process.env.COME_FELIZ_CHAT = previous;
+  }
+}
+
+const pluginName = (entry: PluginEntry) => (Array.isArray(entry) ? entry[0] : entry);
+
+describe('app.config.ts: the microphone only in builds with the chat on', () => {
+  it('without COME_FELIZ_CHAT: no expo-audio plugin, and RECORD_AUDIO is blocked on Android', () => {
+    const config = loadAppConfig(undefined);
+    expect(config.plugins.map(pluginName)).not.toContain('expo-audio');
+    expect(config.android.blockedPermissions).toContain('android.permission.RECORD_AUDIO');
+  });
+
+  it('COME_FELIZ_CHAT set to anything but 1: still off', () => {
+    const config = loadAppConfig('0');
+    expect(config.plugins.map(pluginName)).not.toContain('expo-audio');
+    expect(config.android.blockedPermissions).toContain('android.permission.RECORD_AUDIO');
+  });
+
+  it('with COME_FELIZ_CHAT=1: the expo-audio plugin with its microphone text, and RECORD_AUDIO is not blocked', () => {
+    const config = loadAppConfig('1');
+    const audio = config.plugins.find((p) => pluginName(p) === 'expo-audio');
+    expect(audio).toBeDefined();
+    expect(Array.isArray(audio) && audio[1]?.recordAudioAndroid).toBe(true);
+    expect(config.android.blockedPermissions).not.toContain('android.permission.RECORD_AUDIO');
+  });
+});

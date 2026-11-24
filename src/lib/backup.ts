@@ -22,6 +22,7 @@ export const DEVICE_ONLY_KV = new Set([
   'standaloneAppUserId',
   'coachMessage',
   'coachPush',
+  'chatPush',
   'remindersPlanned',
   'deviceBinding',
 ]);

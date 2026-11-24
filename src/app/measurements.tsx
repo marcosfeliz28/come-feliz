@@ -9,6 +9,7 @@ import { LineChart } from '../components/charts';
 import { Button, Card, EmptyState, Field, IconButton, Screen, SectionTitle, Small } from '../components/ui';
 import { deleteMeasurementsOfDay, listMeasurements, type MeasurementRow, setMeasurements } from '../db/repo';
 import { currentLocale } from '../i18n';
+import { bodyFatFromRows } from '../lib/bodyFat';
 import { fromDateKey, todayKey } from '../lib/dates';
 import { formatDateLong, formatDateShort, formatNumber } from '../lib/format';
 import { MEASUREMENT_KINDS, type MeasurementKind } from '../lib/types';
@@ -22,6 +23,7 @@ export default function MeasurementsScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const profile = useApp((s) => s.profile);
   const units = useApp((s) => s.profile?.units ?? 'metric');
   const imperial = units === 'imperial';
   const unit = imperial ? 'in' : 'cm';
@@ -66,6 +68,8 @@ export default function MeasurementsScreen() {
     for (const r of rows) map.set(r.date, [...(map.get(r.date) ?? []), r]);
     return [...map.entries()].sort((a, b) => (a[0] < b[0] ? 1 : -1));
   }, [rows]);
+  // Estimate from the latest waist, neck and hip (and the profile's sex and height). An estimate only.
+  const body = useMemo(() => (profile ? bodyFatFromRows(profile.sex, profile.heightCm, rows) : { pct: null, missing: [] }), [profile, rows]);
   const first = series[0];
   const last = series[series.length - 1];
   const change = first && last && series.length > 1 ? toShown(last.cm) - toShown(first.cm) : null;
@@ -87,6 +91,18 @@ export default function MeasurementsScreen() {
   return (
     <Screen>
       <Small>{t('measurements.hint')}</Small>
+      {profile && (
+        <Card style={{ gap: spacing.sm }}>
+          <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>
+            {body.pct !== null
+              ? t('measurements.fatTitle', { value: formatNumber(body.pct, locale) })
+              : t(body.missing.length > 0 ? 'measurements.fatMissing' : 'measurements.fatNoResult', {
+                  list: body.missing.map((k) => t(`measurements.kind.${k}`).toLowerCase()).join(', '),
+                })}
+          </Text>
+          <Small>{t('measurements.fatNote')}</Small>
+        </Card>
+      )}
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('measurements.today')}</SectionTitle>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>

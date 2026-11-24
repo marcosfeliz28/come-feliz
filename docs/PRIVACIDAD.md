@@ -59,6 +59,7 @@ vinculado»; tampoco «se procesa para dar la función».
 | Comidas guardadas, porciones caseras, días marcados como completos, modo y tamaño de letra | SQLite local (viajan en los respaldos) | Idem | Idem |
 | Texto de «Registrar por voz» (dictado con el teclado o escrito) | Solo en memoria mientras la pantalla está abierta; se interpreta en el teléfono, sin red ni IA | Hasta cerrar la pantalla. Solo se guardan los alimentos que la persona confirma | Automático |
 | Imagen de la tarjeta para compartir | Archivo temporal, creado solo al tocar «Compartir» | Se libera al cerrar la hoja de compartir (y el sistema borra los temporales) | Automático. Lo que la persona publique queda en la red que elija |
+| Audio del chat con el coach (grabación al tocar «Grabar audio», o nota que se escucha; archivo temporal en la caché) | Solo mientras se graba, se envía o se escucha. Se borra al enviarlo, al terminar de escucharlo o al salir de la pantalla del chat. Solo existe con el chat encendido (`FEATURES.chat`) | Se borra en cuanto deja de hacer falta | Automático |
 
 ## 2. Nuestro servidor (Cloudflare Workers + D1)
 
@@ -73,6 +74,10 @@ vinculado»; tampoco «se procesa para dar la función».
 | Resultado de la consulta a RevenueCat (`entitlement_cache`: nivel, créditos, meses de Coach) | Evitar consultar a RevenueCat en cada foto | **Sí** | Válido ≤ 1 h; borrado ≤ 24 h | Automático; a petición |
 | Créditos por compra (`credit_pools`: número de transacción de la tienda, producto, fecha, créditos dados y usados) | Que restaurar no duplique créditos | Sí, a la compra (no guarda el ID de la persona, salvo accesos regalados desde RevenueCat) | Mientras exista la compra | No se borra: borrarlo regalaría créditos al restaurar. Un reembolso deja de contarlo |
 | Hora de la última sesión (`session_timestamps`) | Que una firma no se reutilice | **Sí** | 1–2 días | Automático |
+| Audio del chat con el coach (`chat_messages`, tipo audio): bytes cifrados de extremo a extremo con la llave de la persona y la del coach; el servidor no puede escucharlos. Solo con la función encendida y cuenta vinculada | Entregarlo a la persona y al coach en el chat | **Sí** (cuenta vinculada) | 90 días (el servidor los borra en su limpieza automática; plazo **A VERIFICAR** con el abogado) | Automático; al eliminar la cuenta vinculada |
+| Mensajes de texto del chat con el coach (`chat_messages`, tipo texto), incluida la «revisión semanal» que la persona decide enviar (cómo se sintió, días anotados, y su peso **solo si lo activa**): cifrados de extremo a extremo; el servidor no puede leerlos. Solo con el chat encendido y cuenta vinculada | Entregarlos a la persona y al coach | **Sí** (cuenta vinculada) | 12 meses (plazo **A VERIFICAR** con el abogado) | Automático; al eliminar la cuenta vinculada |
+| Formulario de salud del plan personalizado (`plan_intakes`): las respuestas (objetivo, experiencia, días para entrenar, alimentos que no come, alergias sí/no, dolores o lesiones que la persona quiera contar), cifradas de extremo a extremo para el coach y la persona; el servidor no puede leerlas. Solo al comprar un plan personalizado, con los planes y el chat encendidos | Que Marcos prepare el plan | **Sí** (cuenta vinculada) | Lo que dure el servicio; se borra con «Borrar mis datos del plan» o al eliminar la cuenta | Automático |
+| Plan entregado por Marcos (`coach_plans`): dieta y rutina, cifradas de extremo a extremo | Que la persona lo vea en «Mi plan» | **Sí** (cuenta vinculada) | Hasta que Marcos lo retire; el de una compra se borra con «Borrar mis datos del plan»; todos al eliminar la cuenta | Automático |
 | Cuenta vinculada (opcional): ID opaco de Apple/Google, ID de compras, hash de la clave de cada teléfono y fechas | Recuperar compras en otro teléfono | **Sí** | Mientras exista la cuenta | En la app: Ajustes → «Eliminar cuenta vinculada» (y revocación del token de Apple si está configurada) |
 | Nonces y hashes de comprobantes usados | Un solo uso | Sí, temporal | ≤ 1 h + limpieza ≤ 24 h | Automático |
 | Avisos de RevenueCat (`revenuecat_events`: solo el número del aviso) | No procesar dos veces | No | 30 días | Automático |
@@ -98,7 +103,7 @@ créditos ni identificadores de Apple o Google.
 | Expo (servicio de notificaciones), y Apple/Google para entregarlas | El identificador de notificaciones del teléfono y el texto del mensaje del coach, **solo si la persona activó esas notificaciones** | Entregar la notificación | **Sí** (el identificador es de ese teléfono) | No | Según Expo, Apple y Google |
 | Open Food Facts | El código de barras si nuestro servidor no tiene el producto (o no responde), el texto de «buscar en productos de supermercado», y la IP | Buscar productos | No (sin IDs) | No | Según Open Food Facts |
 | WhatsApp (Marcos Feliz) | El saludo o el resumen que la persona decide enviar, desde su propia cuenta. Antes lo lee entero y elige qué lleva (nombre, fechas, calorías y macros, días, agua; el peso va apagado si no lo activa); la app solo abre WhatsApp con el texto escrito | Seguimiento de coaching | Sí (es su WhatsApp) | No | Según el chat |
-| Apple / Google (dictado del teclado) | La voz, si la persona usa el micrófono **de su teclado**; la procesa el sistema según sus ajustes | Convertir voz en texto | — (servicio del sistema; la app no recibe audio ni pide permiso de micrófono) | No | Según Apple o Google |
+| Apple / Google (dictado del teclado) | La voz, si la persona usa el micrófono **de su teclado**; la procesa el sistema según sus ajustes | Convertir voz en texto | — (servicio del sistema; la app no recibe el audio del dictado. El micrófono de la app solo se pide para las notas de voz del chat, fila «Audio del chat») | No | Según Apple o Google |
 | Redes o apps que elija la persona (Instagram, WhatsApp…) | La tarjeta que ella decide compartir: frase, y cifras o racha solo si las activa; nunca nombre, peso ni perfil | Publicar | Según la red | No (no la enviamos nosotros) | Según la red |
 
 ## 4. Consentimientos (separados entre sí)
@@ -115,8 +120,15 @@ créditos ni identificadores de Apple o Google.
   consentimiento» en `docs/AUDITORIA.md` (V13/P5) para lo que se comunica antes, al rechazar y al
   retirar, y qué está observado en el código y qué falta capturar en un teléfono.
 - **Compras:** las gestionan Apple y Google.
-- **Voz y tarjeta para compartir:** no necesitan permisos. La voz entra por el dictado del teclado
-  (la app no usa el micrófono) y la tarjeta sale solo por la hoja de compartir del sistema, cuando
+- **Micrófono:** el dictado de «Registrar por voz» entra por el teclado del sistema, y la app no usa el micrófono para ello.
+  La app pide el micrófono **solo** para grabar audios del chat con el coach, cuando la persona toca «Grabar audio»
+  (texto del permiso en `app.config.ts`: «Come Feliz usa el micrófono solo cuando grabas un audio para tu coach en el chat.»).
+  La función está **apagada** (`FEATURES.chat = false`) hasta encender el chat. Además, el permiso de micrófono **solo entra
+  en la compilación** cuando se compila con `COME_FELIZ_CHAT=1` (`app.config.ts`): mientras el chat esté apagado, la app
+  publicada ni siquiera lleva ese permiso.
+  El audio va cifrado de extremo a extremo (solo la persona y el coach pueden escucharlo), el servidor lo borra a los 90 días
+  y la declaración en cada tienda está **A VERIFICAR** (ver `TIENDAS.md`).
+- **Tarjeta para compartir:** no necesita permisos. La tarjeta sale solo por la hoja de compartir del sistema, cuando
   la persona toca «Compartir». Si en iPhone elige «Guardar imagen», el sistema pide el permiso de añadir a
   Fotos (`NSPhotoLibraryAddUsageDescription`, texto en `locales/`).
 

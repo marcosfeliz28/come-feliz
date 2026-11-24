@@ -16,6 +16,12 @@ export function formatDayMonth(key: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short' }).format(fromDateKey(key));
 }
 
+/** e.g. "Noviembre de 2026" / "November 2026" (the month of a 'YYYY-MM-DD' key). */
+export function formatMonthYear(key: string, locale: Locale): string {
+  const s = new Intl.DateTimeFormat(intlLocale(locale), { month: 'long', year: 'numeric' }).format(fromDateKey(key));
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 /** e.g. "lun" / "Mon". */
 export function formatWeekdayShort(key: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { weekday: 'short' }).format(fromDateKey(key)).replace('.', '');

@@ -28,6 +28,12 @@ const GOOGLE_IOS_URL_SCHEME = GOOGLE_IOS_CLIENT_ID.endsWith('.apps.googleusercon
   ? `com.googleusercontent.apps.${GOOGLE_IOS_CLIENT_ID.replace(/\.apps\.googleusercontent\.com$/, '')}`
   : '';
 
+// Regla del micrófono: solo las compilaciones con el chat encendido (COME_FELIZ_CHAT=1, junto con
+// FEATURES.chat en src/config.ts) llevan el plugin de expo-audio, con su permiso de micrófono
+// (NSMicrophoneUsageDescription) y RECORD_AUDIO. Sin la variable, RECORD_AUDIO se bloquea en Android
+// para que ninguna librería lo añada, y en iOS no se declara ningún uso del micrófono.
+const CHAT_IN_BUILD = process.env.COME_FELIZ_CHAT === '1';
+
 const config: ExpoConfig = {
   name: IS_DEV ? 'Come Feliz (Dev)' : 'Come Feliz',
   slug: 'come-feliz',
@@ -70,7 +76,11 @@ const config: ExpoConfig = {
     },
     predictiveBackGestureEnabled: false,
     // "Display over other apps" comes from the native template (developer tools); the app never uses it.
-    blockedPermissions: ['android.permission.SYSTEM_ALERT_WINDOW'],
+    // The microphone only with the chat on (see CHAT_IN_BUILD above).
+    blockedPermissions: [
+      'android.permission.SYSTEM_ALERT_WINDOW',
+      ...(CHAT_IN_BUILD ? [] : ['android.permission.RECORD_AUDIO']),
+    ],
   },
   web: {
     favicon: './assets/favicon.png',
@@ -144,6 +154,21 @@ const config: ExpoConfig = {
         recordAudioAndroid: false,
       },
     ],
+    // The microphone for voice notes to the coach (src/lib/chatAudio.ts): asked only when the person taps «Grabar
+    // audio» in the chat. No background recording or playback. Only in builds with the chat on (CHAT_IN_BUILD).
+    ...(CHAT_IN_BUILD
+      ? [
+          [
+            'expo-audio',
+            {
+              microphonePermission: 'Come Feliz usa el micrófono solo cuando grabas un audio para tu coach en el chat.',
+              recordAudioAndroid: true,
+              enableBackgroundRecording: false,
+              enableBackgroundPlayback: false,
+            },
+          ] as [string, unknown],
+        ]
+      : []),
     [
       'expo-image-picker',
       {

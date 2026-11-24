@@ -11,6 +11,8 @@ import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { Body, Button } from '../components/ui';
 import { useStartup } from '../lib/startup';
 import { installWebAlert } from '../lib/webAlert';
+import { FEATURES } from '../config';
+import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
 import { FONT_FAMILY, palettes, spacing, useColors } from '../theme';
@@ -50,6 +52,14 @@ export default function RootLayout() {
   }, [ready, error]);
 
   useStartup(ready);
+
+  // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
+  useEffect(() => (FEATURES.chat ? listenChatPushTaps() : undefined), []);
+
+  // A tap that started the app from closed: once the app is ready, the same screen opens (src/lib/chatPush.ts).
+  useEffect(() => {
+    if (ready && FEATURES.chat) void openLastChatPushTap();
+  }, [ready]);
 
   if (error) {
     return (
@@ -128,6 +138,8 @@ export default function RootLayout() {
             <Stack.Screen name="saved-meals" options={{ title: t('savedMeals.title') }} />
             <Stack.Screen name="save-meal" options={{ title: t('saveMeal.title') }} />
             <Stack.Screen name="measurements" options={{ title: t('measurements.title') }} />
+            <Stack.Screen name="month" options={{ title: '' }} />
+            <Stack.Screen name="privacy-info" options={{ title: '' }} />
             <Stack.Screen name="progress-photos" options={{ title: t('progressPhotos.title') }} />
             <Stack.Screen name="premium" options={{ title: '' }} />
             <Stack.Screen name="redeem" options={{ title: '' }} />

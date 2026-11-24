@@ -25,6 +25,29 @@ export function navyBodyFat(i: BodyFatInput): number | null {
   return Math.round(pct);
 }
 
+/**
+ * The estimate from the person's latest tape measures (rows of the measurements table: one per kind and day).
+ * `pct` is null when a measure is missing or the numbers can't be right; `missing` says what to add.
+ */
+export function bodyFatFromRows(
+  sex: Sex,
+  heightCm: number,
+  rows: readonly { date: string; kind: string; cm: number }[],
+): { pct: number | null; missing: ('waist' | 'neck' | 'hip')[] } {
+  const latest: Partial<Record<'waist' | 'neck' | 'hip', { date: string; cm: number }>> = {};
+  for (const r of rows) {
+    if (r.kind !== 'waist' && r.kind !== 'neck' && r.kind !== 'hip') continue;
+    const kept = latest[r.kind];
+    if (!kept || r.date > kept.date) latest[r.kind] = { date: r.date, cm: r.cm };
+  }
+  const waistCm = latest.waist?.cm ?? null;
+  const neckCm = latest.neck?.cm ?? null;
+  const hipCm = latest.hip?.cm ?? null;
+  const missing = missingForBodyFat(sex, { waist: waistCm, neck: neckCm, hip: hipCm });
+  const pct = waistCm === null || neckCm === null ? null : navyBodyFat({ sex, heightCm, waistCm, neckCm, hipCm });
+  return { pct, missing };
+}
+
 /** Which measures are still missing for the estimate (to tell the person what to add). */
 export function missingForBodyFat(sex: Sex, have: { waist?: number | null; neck?: number | null; hip?: number | null }): ('waist' | 'neck' | 'hip')[] {
   const out: ('waist' | 'neck' | 'hip')[] = [];

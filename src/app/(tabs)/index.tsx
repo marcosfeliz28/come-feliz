@@ -49,6 +49,7 @@ import { useForeground } from '../../lib/foreground';
 import { useReducedMotion } from '../../lib/motion';
 import { sumTotals } from '../../lib/nutrition';
 import { takeStartRedirect } from '../../lib/plans';
+import { shouldShowWeightRow } from '../../lib/weighFrequency';
 import { hasFeature } from '../../lib/tiers';
 import { suggestedMeal } from '../../lib/meals';
 import { foodArtFor } from '../../lib/foodArt';
@@ -77,6 +78,7 @@ export default function TodayScreen() {
   const proteinSplit = useApp((s) => s.proteinSplit);
   const showCoachTip = useApp((s) => s.showCoachTip);
   const hideNumbers = useApp((s) => s.hideNumbers);
+  const weighFrequency = useApp((s) => s.weighFrequency);
   /** A message the coach sent from his panel (none while the server part is off). */
   const [coachMessage, setCoachMessage] = useState<LiveMessage | null>(null);
   const reducedMotion = useReducedMotion();
@@ -105,6 +107,7 @@ export default function TodayScreen() {
   const today = todayKey();
   const age = daysBetween(date, today);
   const locked = age >= FREE_HISTORY_DAYS && !hasFeature(tier, 'fullHistory');
+  const showWeightRow = shouldShowWeightRow(weighFrequency, weight?.date ?? null, today);
 
   const reload = useCallback(async () => {
     try {
@@ -389,21 +392,23 @@ export default function TodayScreen() {
               });
             }}
           />
-          <Divider />
+          {(entries.length > 0 || showWeightRow) && <Divider />}
           {entries.length > 0 && (
             <>
               {dayRow('share-social-outline', t('share.cta'), t('share.ctaHint'), () => router.push({ pathname: '/share', params: { date } }))}
-              <Divider />
+              {showWeightRow && <Divider />}
             </>
           )}
-          {dayRow(
-            'scale-outline',
-            t('diary.weightCard'),
-            weight && profile
-              ? t('diary.lastWeight', { value: `${formatNumber(displayWeight(weight.kg, profile.units), locale, 1)} ${weightUnit(profile.units)}` })
-              : t('diary.logWeight'),
-            () => router.push('/weight'),
-          )}
+          {/* Settings → «¿Cada cuánto quieres pesarte?»: never, or only when the last weigh-in is a week old. */}
+          {showWeightRow &&
+            dayRow(
+              'scale-outline',
+              t('diary.weightCard'),
+              weight && profile
+                ? t('diary.lastWeight', { value: `${formatNumber(displayWeight(weight.kg, profile.units), locale, 1)} ${weightUnit(profile.units)}` })
+                : t('diary.logWeight'),
+              () => router.push('/weight'),
+            )}
         </Card>
       </View>
 

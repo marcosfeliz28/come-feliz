@@ -24,6 +24,7 @@ import { REPDB_CREDIT, REPDB_URL } from '../../lib/exerciseLibrary';
 import { openPage } from '../../lib/links';
 import type { StartTab } from '../../lib/plans';
 import type { AppMode, TextSize } from '../../lib/types';
+import type { WeighFrequency } from '../../lib/weighFrequency';
 import { useApp, useTier } from '../../store/app';
 import { font, spacing, useColors } from '../../theme';
 
@@ -41,6 +42,8 @@ export default function SettingsScreen() {
   const setMode = useApp((s) => s.setMode);
   const hideNumbers = useApp((s) => s.hideNumbers);
   const setHideNumbers = useApp((s) => s.setHideNumbers);
+  const weighFrequency = useApp((s) => s.weighFrequency);
+  const setWeighFrequency = useApp((s) => s.setWeighFrequency);
   const startTab = useApp((s) => s.startTab);
   const setStartTab = useApp((s) => s.setStartTab);
   const textSize = useApp((s) => s.textSize);
@@ -309,6 +312,18 @@ export default function SettingsScreen() {
         )}
       </Card>
 
+      <SectionTitle>{t('settings.weighFrequencyTitle')}</SectionTitle>
+      <Segmented<WeighFrequency>
+        value={weighFrequency}
+        onChange={setWeighFrequency}
+        options={[
+          { value: 'daily', label: t('settings.weighDaily') },
+          { value: 'weekly', label: t('settings.weighWeekly') },
+          { value: 'never', label: t('settings.weighNever') },
+        ]}
+      />
+      <Small>{t('settings.weighFrequencyHint')}</Small>
+
       <SectionTitle>{t('settings.modeTitle')}</SectionTitle>
       <Segmented<AppMode>
         value={mode}
@@ -381,6 +396,8 @@ export default function SettingsScreen() {
           chevron
           onPress={() => open(LEGAL_URLS.support(locale))}
         />
+        <Divider />
+        <ListRow icon="eye-outline" title={t('settings.privacyInfo')} subtitle={t('settings.privacyInfoHint')} chevron onPress={() => router.push('/privacy-info')} />
         <Divider />
         <ListRow
           icon="shield-checkmark-outline"

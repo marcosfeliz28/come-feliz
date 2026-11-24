@@ -2,9 +2,10 @@ import Constants from 'expo-constants';
 import * as Notifications from 'expo-notifications';
 
 import { kvGet, kvSet } from '../db/repo';
-import { getCoachMessage, registerPushToken, unregisterPushToken } from './api';
+import { getCoachMessage, registerPushToken } from './api';
 import { sanitizeLiveMessage, type LiveMessage } from './coachTips';
 import { ensurePermission } from './notifications';
+import { turnOffPushPref } from './pushPrefs';
 import type { Locale } from './types';
 
 /**
@@ -55,8 +56,8 @@ export const dismissCoachMessage = (id: string) => kvSet('coachMessageDismissed'
 export async function setCoachPush(on: boolean, locale: Locale): Promise<'on' | 'off' | 'denied' | 'failed'> {
   try {
     if (!on) {
-      await unregisterPushToken();
-      await kvSet('coachPush', false);
+      // The same token also carries «Marcos te respondió»: it leaves the server only if the chat's switch is off too.
+      await turnOffPushPref('coach');
       return 'off';
     }
     if (!(await ensurePermission())) return 'denied';

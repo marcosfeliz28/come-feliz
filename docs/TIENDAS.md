@@ -197,7 +197,7 @@ The AI photo feature asks for explicit permission before the first photo is sent
 
 The app is designed for iPhone only (it runs on iPad in iPhone compatibility mode). Privacy policy, terms and support: https://come-feliz-server.marcosfeliz.workers.dev/privacy, /terms and /support.
 
-"Log by voice" uses the dictation of the system keyboard: the app never accesses the microphone and requests no microphone permission. The resulting text is interpreted on the device (no AI, no network) and nothing is saved until the user confirms. The "Share your day" card is created only when the user taps Share and leaves the app only through the system share sheet; figures are off by default and it never includes name, weight or profile.
+"Log by voice" uses the dictation of the system keyboard, and the app does not use the microphone for it. The microphone is requested only for voice notes to the coach in the encrypted chat ("Record voice note" on the chat screen, which is off in this version: `FEATURES.chat = false`). The system permission prompt appears only when the user taps that button; without permission nothing is recorded. **A VERIFICAR:** while the chat is off, this sentence is the one that applies; when it is switched on, the App Review notes must say where to find the chat (it needs a linked account) and the privacy declarations below must be updated. The resulting text is interpreted on the device (no AI, no network) and nothing is saved until the user confirms. The "Share your day" card is created only when the user taps Share and leaves the app only through the system share sheet; figures are off by default and it never includes name, weight or profile.
 
 Account linking is optional (Settings > "Protect your purchases (optional)"): Sign in with Apple, or Google, only lets the user use their purchases and AI photo credits on another phone. The diary never leaves the device. A linked account can be deleted in the app (Settings > "Delete linked account"). To test it, use any Apple ID.
 
@@ -242,6 +242,7 @@ permite relacionarlo con una persona, un dispositivo o una compra: el ID anónim
 | Identificadores → ID del dispositivo | Nuestro servidor y Expo, **solo si el usuario activa los mensajes del coach como notificación** (identificador de notificaciones del teléfono; **A VERIFICAR** al activar `FEATURES.coachMessages`) | Funcionalidad de la app | **Sí** | No |
 | Salud y forma física → Salud | El usuario lo envía por WhatsApp al coach, solo si lo decide | Funcionalidad de la app | Sí | No |
 | Contenido del usuario → Otro contenido del usuario (reporte de un resultado de la IA: motivo, comentario y lo que mostró la app; **solo si lo envía**) | Nuestro servidor, 180 días | Funcionalidad de la app | **Sí** | No |
+| Contenido del usuario → Audio (notas de voz al coach, cifradas de extremo a extremo; **solo si la persona graba un audio** con el chat encendido). **A VERIFICAR** en App Store Connect: la categoría «Audio» y si el cifrado de extremo a extremo cambia la respuesta | Nuestro servidor, 90 días (el servidor no puede escucharlo) | Funcionalidad de la app | **Sí** (solo con cuenta vinculada) | No |
 
 **Rastreo.** En App Store Connect la pregunta es sí o no por cada tipo de dato. Como la app pide permiso
 con ATT y, si se da, AdMob usa esos datos para anuncios personalizados, contesta **Sí** en el ID del
@@ -281,6 +282,7 @@ vinculada desde Ajustes (Guideline 5.1.1(v)). No declares correo ni nombre: la a
 | Información personal → ID de usuario | Recogido (nuestro servidor), solo si el usuario vincula sus compras con Apple o Google: identificador opaco del proveedor, sin correo ni nombre | Sí (opcional) | Funcionalidad de la app, gestión de la cuenta |
 | Salud y forma física → Información de salud | Enviado por el propio usuario a su coach por WhatsApp, solo si lo decide (no pasa por nuestro servidor; **A VERIFICAR** si Play lo cuenta como recogido) | Sí | Funcionalidad de la app |
 | Actividad en la app → Otro contenido generado por el usuario (reporte de un resultado de la IA) | Recogido (nuestro servidor, 180 días), solo si el usuario lo envía (**A VERIFICAR** la categoría en Play Console) | Sí | Funcionalidad de la app |
+| Audio → Sonidos o voces (notas de voz al coach) | Recogido (nuestro servidor, cifrado de extremo a extremo: el servidor no puede escucharlo; se borra a los 90 días), **solo si la persona graba un audio con el chat encendido** (**A VERIFICAR** en la sección «Seguridad de los datos» de Play Console: categoría, y si el cifrado cambia la respuesta) | Sí | Funcionalidad de la app |
 
 ## Capturas de pantalla
 

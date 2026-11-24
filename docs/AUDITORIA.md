@@ -4008,3 +4008,35 @@ corrección del cliente (ahora lo vuelve a abrir siempre); tecla Espacio en la l
 **Probado:** pruebas automáticas (app, servidor y lógica de la Central con el servidor real en pruebas: formulario
 abierto con la llave correcta, rechazado con otra). **No probado:** en teléfonos, en Windows, ni compras reales.
 **Pendiente:** preguntas aprobadas por Marcos y su versión en inglés; guardar un borrador del formulario.
+
+## 24 de noviembre de 2026: tanda «completar las tres áreas» (3): audio y avisos del chat, y lo que faltaba de macros
+
+**Implementado:**
+- **Chat en la app (C3):** grabar audios (hasta 110 s, AAC mono, máximo 400 KB, cifrados) y escucharlos; los
+  archivos temporales se borran siempre. Avisos «Marcos te respondió» solo si la persona enciende «Avisarme cuando
+  Marcos responda» (apagado por defecto); tocar el aviso abre el chat, también con la app cerrada. Las preferencias
+  de avisos del coach y del chat son independientes (el token se da de baja solo si las dos están apagadas). En la
+  web no hay audio. `expo-audio` ~57.0.5 instalado con npm.
+- **Micrófono:** el permiso solo entra en la compilación con `COME_FELIZ_CHAT=1` (`app.config.ts`); sin ella, la app
+  ni lo pide ni lo declara. Pasos para encender el chat en `PUBLICAR.md`.
+- **Macros:** grasa corporal estimada en Medidas (fórmula de la Marina, «no es un diagnóstico»); «¿Cada cuánto
+  quieres pesarte?» (cada día, semanal o nunca; por defecto cada día); «Tu mes» (días anotados, racha, agua,
+  logros, hábitos y, sin el modo «sin números», promedio de calorías); «Qué sale de tu teléfono» en Ajustes.
+- **Privacidad:** `PRIVACIDAD.md` con el chat de texto, la revisión semanal, el formulario de salud y el plan
+  entregado, cifrados; `TIENDAS.md` con el micrófono (A VERIFICAR).
+
+**Revisión (Sonnet) y arreglos:** el permiso de micrófono iba siempre en la app (ahora solo con el chat en la
+compilación); apagar los avisos del coach dejaba el token o lo quitaba también al chat (dos preferencias); los
+avisos del chat se registraban sin pedirlo (interruptor); listener duplicado y sin arranque en frío; audio: borrado
+si falla, tamaño antes de leer, pantalla desmontada; web; peso por defecto «cada día»; frase única del chat en
+«Qué sale de tu teléfono».
+
+**A VERIFICAR en la primera compilación (T1):** `expo-audio` queda enlazado en el código nativo aunque no se declare
+el micrófono; Apple puede avisar o rechazar por «falta el texto del permiso» (ITMS-90683) si el binario contiene
+código de grabación. Si pasa, opciones: declarar siempre el texto del micrófono, o excluir `expo-audio` del
+enlazado nativo cuando el chat esté apagado (y cargarlo de forma diferida en la app). También falta medir en un
+teléfono el tamaño real de un audio de 110 s y la página `/privacy` del servidor, que hoy dice que no se pide
+micrófono (correcto mientras el chat esté apagado).
+
+**Probado:** pruebas automáticas (726 de la app); en la web, «Tu mes», «Qué sale de tu teléfono», Medidas y Ajustes.
+**No probado** en teléfonos: grabación, reproducción, permisos ni avisos.

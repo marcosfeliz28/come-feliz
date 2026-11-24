@@ -9,6 +9,7 @@ import { sanitizeProteinSplit, type ProteinSplit } from '../lib/proteinSplit';
 import type { QuietHours, WaterEvery } from '../lib/reminderPlan';
 import { resolveTier } from '../lib/tiers';
 import type { AppMode, Goals, Profile, TextSize, Tier } from '../lib/types';
+import { DEFAULT_WEIGH_FREQUENCY, sanitizeWeighFrequency, WEIGH_KV, type WeighFrequency } from '../lib/weighFrequency';
 import { goalOutOfRange, goalsForProfile, sanitizeDateTime, sanitizeGoals, sanitizeLanguage, sanitizeMode, sanitizeProfile, sanitizeReminders, sanitizeTextSize, sanitizeTier } from '../lib/validate';
 import { applyTextSize } from '../theme';
 
@@ -73,6 +74,8 @@ type AppState = {
   undo: { message: string; ids: number[] } | null;
   /** Where the app opens: «Hoy» or «Retos y planes» (only with FEATURES.plansPreview). */
   startTab: StartTab;
+  /** How often Today asks for the weight: every day (the default), once a week or never (lib/weighFrequency.ts). */
+  weighFrequency: WeighFrequency;
 
   load: () => Promise<void>;
   saveProfile: (profile: Profile) => Promise<void>;
@@ -90,6 +93,7 @@ type AppState = {
   setTextSize: (size: TextSize) => Promise<void>;
   setProteinSplit: (split: ProteinSplit | null) => Promise<void>;
   setStartTab: (tab: StartTab) => Promise<void>;
+  setWeighFrequency: (frequency: WeighFrequency) => Promise<void>;
   setUndo: (undo: AppState['undo']) => void;
   touchData: () => void;
   /** Time used to decide whether Coach months are still active. */
@@ -117,12 +121,13 @@ export const useApp = create<AppState>((set, get) => ({
   proteinSplit: null,
   startTab: 'today',
   undo: null,
+  weighFrequency: DEFAULT_WEIGH_FREQUENCY,
   clock: Date.now(),
 
   load: async () => {
     // A diary restored from another phone's backup drops what belonged to that phone (deviceBinding.ts).
     await checkDeviceBinding().catch((error: unknown) => console.warn('Device binding check failed', error));
-    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab, rawHideNumbers] = await Promise.all([
+    const [rawProfile, rawGoals, rawLanguage, rawReminders, rawTier, rawCoachUntil, rawCelebrations, rawMode, rawTextSize, rawShowBadges, rawProteinSplit, rawShowFoodLight, rawShowCoachTip, rawStartTab, rawHideNumbers, rawWeighFrequency] = await Promise.all([
       kvGet<unknown>('profile'),
       kvGet<unknown>('goals'),
       kvGet<unknown>('language'),
@@ -138,6 +143,7 @@ export const useApp = create<AppState>((set, get) => ({
       kvGet<unknown>('showCoachTip'),
       kvGet<unknown>('startTab'),
       kvGet<unknown>('hideNumbers'),
+      kvGet<unknown>(WEIGH_KV),
     ]);
     // Stored values are checked at runtime: anything invalid falls back to a safe default.
     const profile = sanitizeProfile(rawProfile);
@@ -163,6 +169,7 @@ export const useApp = create<AppState>((set, get) => ({
       textSize,
       proteinSplit: sanitizeProteinSplit(rawProteinSplit),
       startTab: sanitizeStartTab(rawStartTab),
+      weighFrequency: sanitizeWeighFrequency(rawWeighFrequency),
     });
   },
 
@@ -245,6 +252,11 @@ export const useApp = create<AppState>((set, get) => ({
   setStartTab: async (startTab) => {
     await kvSet('startTab', startTab);
     set({ startTab });
+  },
+
+  setWeighFrequency: async (weighFrequency) => {
+    await kvSet(WEIGH_KV, weighFrequency);
+    set({ weighFrequency });
   },
 
   setUndo: (undo) => set({ undo }),

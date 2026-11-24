@@ -478,3 +478,15 @@ teléfono; anota lo que falle y compártelo antes de enviar.
   resultados médicos en los textos de la tienda.
 - **Anuncios y rastreo en iOS:** la app pide permiso de rastreo (ATT) antes de iniciar los anuncios y
   funciona igual si el usuario dice que no.
+
+## Encender el chat con el coach y el plan personalizado (cuando el dueño lo decida)
+
+1. Marcos crea la llave en la Central y pasa las dos claves públicas: `COACH_APP_PUBLIC_KEY` y `COACH_BOX_KEY` en
+   `server/wrangler.jsonc`; `CHAT_ENABLED = "true"` (y `PLANS_ENABLED = "true"` para vender planes). Desplegar.
+2. En la app: `FEATURES.chat = true` (y `plansStore` para vender) en `src/config.ts`.
+3. **Compilar con `COME_FELIZ_CHAT=1`** en el perfil de EAS: solo así la app lleva el permiso de micrófono para los
+   audios del chat. Sin esa variable, la app no lo pide ni lo declara.
+4. Actualizar las declaraciones de privacidad de las tiendas (audio, mensajes y formulario de salud, cifrados;
+   `PRIVACIDAD.md` y `TIENDAS.md`, filas marcadas A VERIFICAR) y la página `/privacy` del servidor
+   (`server/src/pages/legal.ts`), que hoy dice que la app no pide micrófono.
+5. Firebase (Android) y la clave APNs (iPhone) para los avisos «Marcos te respondió».
