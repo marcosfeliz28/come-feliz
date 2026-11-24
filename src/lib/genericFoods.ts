@@ -14,7 +14,9 @@ import { isFoodGroup, type AddedSugar, type FoodQuality, type Preparation, type 
 /** Bump when assets/data/generic-foods.db changes, so installed apps copy the new file. */
 /** 2: food group and nutrients for the traffic light (October 2026). */
 /** 3: preparation, added-sugar basis, plant drinks and data set (review of 3 October 2026). */
-export const GENERIC_DB_VERSION = 3;
+/** 4: data package v2.1: verified values of popular foods, preferred records, FTS5 search (6 November 2026). */
+/** 5: no USDA sugar on foods with UK/AU/BR values; no portions that round to 0 g (7 November 2026). */
+export const GENERIC_DB_VERSION = 5;
 const DB_NAME = `generic-foods-${GENERIC_DB_VERSION}.db`;
 
 /** The subset of expo-sqlite's database used here (also met by node:sqlite in tests). */
@@ -34,6 +36,8 @@ export type FoodRow = {
   sugar: number | null;
   sodium: number | null;
   popular: number;
+  preferred: number;
+  ref: string | null;
   grp: string | null;
   prep: string | null;
   added_sugar: string | null;
@@ -105,7 +109,7 @@ export async function isComplete(db: Queryable): Promise<boolean> {
   try {
     const meta = await db.getAllAsync<{ value: string }>("SELECT value FROM meta WHERE key = 'foods'");
     // Fails on an older or broken copy without this version's columns.
-    await db.getAllAsync('SELECT prep, added_sugar, data_set FROM foods LIMIT 1');
+    await db.getAllAsync('SELECT prep, added_sugar, data_set, preferred, ref FROM foods LIMIT 1');
     const rows = await db.getAllAsync<{ n: number }>('SELECT COUNT(*) AS n FROM foods');
     return meta[0]?.value === String(GENERIC_FOOD_COUNT) && rows[0]?.n === GENERIC_FOOD_COUNT;
   } catch {
@@ -116,7 +120,8 @@ export async function isComplete(db: Queryable): Promise<boolean> {
 const optional = (v: number | null) => (v === null || v === undefined ? undefined : v);
 
 const FOOD_COLUMNS =
-  'id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular, grp, prep, added_sugar, flags, data_set, sat_fat, vit_a, vit_c, calcium, iron, magnesium, potassium';
+  'id, name_es, name_en, kcal, protein, carbs, fat, fiber, sugar, sodium, popular, preferred, ref, grp, prep, added_sugar, flags, data_set, sat_fat, vit_a, vit_c, calcium, iron, magnesium, potassium';
+const FOOD_COLUMNS_F = FOOD_COLUMNS.split(', ').map((c) => `f.${c}`).join(', ');
 
 const isPreparation = (v: unknown): v is Preparation => v === 'deepFried' || v === 'fried' || v === 'noAddedFat';
 const isAddedSugar = (v: unknown): v is AddedSugar => v === 'none' || v === 'all' || v === 'unknown';
@@ -164,9 +169,11 @@ function toItem(row: FoodRow, portions: PortionRow[], locale: Locale): FoodItem 
     },
     servings: [
       ...portions.map((p) => ({ label: locale === 'en' ? p.label_en : p.label_es, grams: p.grams })),
-      { label: '100 g', grams: 100 },
+      // Foods without a USDA portion already have «100 g» (weight conversion) from the data package.
+      ...(portions.some((p) => p.label_es === '100 g') ? [] : [{ label: '100 g', grams: 100 }]),
     ],
-    reference: /^US\d+$/.test(row.id) ? `usda:${row.id.slice(2)}` : undefined,
+    // The table the value comes from: USDA, or CoFID / AFCD / TACO for some verified popular foods.
+    reference: row.ref ?? undefined,
     quality: qualityOf(row),
   };
 }
@@ -183,20 +190,39 @@ async function portionsFor(db: Queryable, ids: string[]): Promise<Map<string, Po
 }
 
 /**
- * Generic foods for a search, best first: every word must appear (in either language or a synonym);
- * foods popular in the Dominican Republic and Latin America and names that start with the query rank
- * higher.
+ * Generic foods for a search, best first: every word must start a word of the name (in either
+ * language) or a synonym. Only preferred records (one per name); foods popular in the Dominican
+ * Republic and Latin America first, then the FTS5 relevance (the data package's own rule).
  */
-export async function searchGenericFoods(db: Queryable, query: string, locale: Locale, limit = 25): Promise<FoodItem[]> {
+export async function searchGenericFoods(
+  db: Queryable,
+  query: string,
+  locale: Locale,
+  limit = 25,
+  fts = Platform.OS !== 'web',
+): Promise<FoodItem[]> {
   const words = normalizeText(query)
     .split(' ')
     .filter((w) => w.length >= 2)
     .map(singular)
     .slice(0, 6);
   if (words.length === 0) return [];
+  if (fts) {
+    // normalizeText leaves only letters, digits and spaces, so quoting each word is a safe FTS5 query.
+    const rows = await db.getAllAsync<FoodRow>(
+      `SELECT ${FOOD_COLUMNS_F} FROM buscar JOIN foods f ON f.id = buscar.id
+       WHERE buscar MATCH ? AND f.preferred = 1
+       ORDER BY f.popular DESC, rank LIMIT ?`,
+      words.map((w) => `"${w}"*`).join(' '),
+      limit,
+    );
+    const portions = await portionsFor(db, rows.map((r) => r.id));
+    return rows.map((row) => toItem(row, portions.get(row.id) ?? [], locale));
+  }
+  // shortcut: expo-sqlite's web build has no FTS5, so the web keeps the LIKE search; drop it if it ever ships FTS5.
   const rows = await db.getAllAsync<FoodRow>(
     `SELECT ${FOOD_COLUMNS} FROM foods
-     WHERE ${words.map(() => 'search LIKE ?').join(' AND ')}
+     WHERE ${words.map(() => 'search LIKE ?').join(' AND ')} AND preferred = 1
      ORDER BY popular DESC, length(name_es) LIMIT 300`,
     ...words.map((w) => `%${w}%`),
   );

@@ -304,12 +304,21 @@ export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatD
     if ((count?.n ?? 0) >= CHAT_LIMITS.plansPerClient) throw new HttpError(409, "too_many_plans", "Este cliente ya tiene demasiados planes: retira alguno.");
   }
   const text = JSON.stringify(box);
-  await env.DB.prepare(
-    `INSERT INTO coach_plans (id, app_user_id, kind, box, bytes, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)
-     ON CONFLICT(id) DO UPDATE SET kind = excluded.kind, box = excluded.box, bytes = excluded.bytes, updated_at = excluded.updated_at, deleted_at = NULL`,
+  // The checks above give clear errors; this write repeats them atomically, so two uploads at the same moment
+  // can't put a plan under another client's id or go past the limit.
+  const put = await env.DB.prepare(
+    `INSERT INTO coach_plans (id, app_user_id, kind, box, bytes, created_at, updated_at)
+     SELECT ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL AND id <> ?) < ?
+     ON CONFLICT(id) DO UPDATE SET kind = excluded.kind, box = excluded.box, bytes = excluded.bytes, updated_at = excluded.updated_at, deleted_at = NULL
+     WHERE coach_plans.app_user_id = excluded.app_user_id`,
   )
-    .bind(id, who.id, kind, text, text.length, c.now, c.now)
+    .bind(id, who.id, kind, text, text.length, c.now, c.now, who.id, id, CHAT_LIMITS.plansPerClient)
     .run();
+  if (!put.meta.changes) {
+    const latest = await env.DB.prepare("SELECT app_user_id FROM coach_plans WHERE id = ?").bind(id).first<{ app_user_id: string }>();
+    if (latest && latest.app_user_id !== who.id) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
+    throw new HttpError(409, "too_many_plans", "Este cliente ya tiene demasiados planes: retira alguno.");
+  }
   const notified = await notifyClient(env, who.id, deps.fetchImpl ?? fetch, "plan");
   return json({ ok: true, notified });
 }
