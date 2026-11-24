@@ -1,0 +1,2704 @@
+[
+  {
+    "id": "citrulline",
+    "name": {
+      "es": "Citrulina (L-citrulina)",
+      "en": "Citrulline (L-citrulline)"
+    },
+    "aka": [
+      "L-citrulina",
+      "citrulina",
+      "citrulina malato"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido presente en la sandía y que el cuerpo convierte en arginina. Se vende sola o como citrulina malato.",
+      "en": "An amino acid found in watermelon that the body converts into arginine. It is sold alone or as citrulline malate."
+    },
+    "usedFor": {
+      "es": [
+        "Rendimiento en ejercicio de resistencia",
+        "Ingrediente de productos para deportistas"
+      ],
+      "en": [
+        "Performance in endurance exercise",
+        "Ingredient in sports products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad del corazón o tomas anticoagulantes o medicamentos para la presión, pregunta antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you have heart disease or take blood thinners or blood pressure medicines, ask before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 150 mg y 6 g de L-citrulina al día según la fuente.",
+        "en": "Adults: between 150 mg and 6 g of L-citrulline per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-ornithine",
+    "name": {
+      "es": "Ornitina (L-ornitina)",
+      "en": "Ornithine (L-ornithine)"
+    },
+    "aka": [
+      "L-ornitina",
+      "ornitina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo produce al procesar la arginina. Se vende como suplemento, a veces junto con la citrulina.",
+      "en": "An amino acid the body produces while processing arginine. It is sold as a supplement, sometimes with citrulline."
+    },
+    "usedFor": {
+      "es": [
+        "Ingrediente de mezclas para deportistas",
+        "Apoyar el metabolismo de la proteína"
+      ],
+      "en": [
+        "Ingredient in sports blends",
+        "Supporting protein metabolism"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes problemas del hígado o del riñón, pregunta a tu médico antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you have liver or kidney problems, ask your doctor before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: hasta 1,5 g de ornitina al día según la fuente.",
+        "en": "Adults: up to 1.5 g of ornithine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-lysine",
+    "name": {
+      "es": "Lisina (L-lisina)",
+      "en": "Lysine (L-lysine)"
+    },
+    "aka": [
+      "L-lisina",
+      "lisina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial que el cuerpo no fabrica. Está sobre todo en carnes, pescados, huevos, lácteos y legumbres.",
+      "en": "An essential amino acid the body cannot make. It is found mainly in meat, fish, eggs, dairy and legumes."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que la comida no aporta, sobre todo en dietas bajas en proteína",
+        "Ingrediente de mezclas de aminoácidos"
+      ],
+      "en": [
+        "Covering what food does not provide, especially on low-protein diets",
+        "Ingredient in amino acid blends"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 133 mg y 3 g de L-lisina al día según la fuente.",
+        "en": "Adults: between 133 mg and 3 g of L-lysine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-methionine",
+    "name": {
+      "es": "Metionina (L-metionina)",
+      "en": "Methionine (L-methionine)"
+    },
+    "aka": [
+      "L-metionina",
+      "metionina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial que el cuerpo no fabrica. Está en la carne, el pescado, los huevos y algunas semillas.",
+      "en": "An essential amino acid the body cannot make. It is found in meat, fish, eggs and some seeds."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que la comida no aporta",
+        "Apoyar la formación de proteínas"
+      ],
+      "en": [
+        "Covering what food does not provide",
+        "Supporting protein formation"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes problemas del hígado, pregunta a tu médico antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you have liver problems, ask your doctor before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 66,5 mg y 1 g de L-metionina al día según la fuente.",
+        "en": "Adults: between 66,5 mg and 1 g of L-methionine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-tyrosine",
+    "name": {
+      "es": "Tirosina (L-tirosina)",
+      "en": "Tyrosine (L-tyrosine)"
+    },
+    "aka": [
+      "L-tirosina",
+      "tirosina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo produce a partir de la fenilalanina. Está en la carne, el pescado, los lácteos y las semillas.",
+      "en": "An amino acid the body makes from phenylalanine. It is found in meat, fish, dairy and seeds."
+    },
+    "usedFor": {
+      "es": [
+        "Ingrediente de productos para la concentración",
+        "Cubrir lo que la comida no aporta"
+      ],
+      "en": [
+        "Ingredient in concentration products",
+        "Covering what food does not provide"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos para el ánimo, la tiroides o la presión, pregunta antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines for mood, thyroid or blood pressure, ask before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 139 mg y 3,6 g de L-tirosina al día según la fuente.",
+        "en": "Adults: between 139 mg and 3,6 g of L-tyrosine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-phenylalanine",
+    "name": {
+      "es": "Fenilalanina (L-fenilalanina)",
+      "en": "Phenylalanine (L-phenylalanine)"
+    },
+    "aka": [
+      "L-fenilalanina",
+      "fenilalanina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial que el cuerpo no fabrica. Está en la carne, los huevos, los lácteos y las legumbres.",
+      "en": "An essential amino acid the body cannot make. It is found in meat, eggs, dairy and legumes."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que la comida no aporta",
+        "Ingrediente de algunos productos para el ánimo"
+      ],
+      "en": [
+        "Covering what food does not provide",
+        "Ingredient in some mood products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Las personas con fenilcetonuria no deben usarla sin indicación médica.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "People with phenylketonuria should not use it without medical advice.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 115,5 mg y 339 mg de L-fenilalanina al día según la fuente.",
+        "en": "Adults: between 115,5 mg and 339 mg of L-phenylalanine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-histidine",
+    "name": {
+      "es": "Histidina (L-histidina)",
+      "en": "Histidine (L-histidine)"
+    },
+    "aka": [
+      "L-histidina",
+      "histidina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial que el cuerpo no fabrica. Está en la carne, el pescado, las aves y los lácteos.",
+      "en": "An essential amino acid the body cannot make. It is found in meat, fish, poultry and dairy."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que la comida no aporta",
+        "Ingrediente de mezclas de aminoácidos"
+      ],
+      "en": [
+        "Covering what food does not provide",
+        "Ingredient in amino acid blends"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 49 mg y 220 mg de L-histidina al día según la fuente.",
+        "en": "Adults: between 49 mg and 220 mg of L-histidine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-proline",
+    "name": {
+      "es": "Prolina (L-prolina)",
+      "en": "Proline (L-proline)"
+    },
+    "aka": [
+      "L-prolina",
+      "prolina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo produce y que es clave en el colágeno. Está en la carne, los huevos y los lácteos.",
+      "en": "An amino acid the body makes that is key in collagen. It is found in meat, eggs and dairy."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la formación de colágeno",
+        "Ingrediente de mezclas de aminoácidos"
+      ],
+      "en": [
+        "Supporting collagen formation",
+        "Ingredient in amino acid blends"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 259,5 mg y 519 mg de L-prolina al día según la fuente.",
+        "en": "Adults: between 259,5 mg and 519 mg of L-proline per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-serine",
+    "name": {
+      "es": "Serina (L-serina)",
+      "en": "Serine (L-serine)"
+    },
+    "aka": [
+      "L-serina",
+      "serina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo produce y que forma parte de muchas proteínas. Está en la soya, los huevos y la carne.",
+      "en": "An amino acid the body makes that is part of many proteins. It is found in soy, eggs and meat."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la formación de proteínas",
+        "Ingrediente de mezclas de aminoácidos"
+      ],
+      "en": [
+        "Supporting protein formation",
+        "Ingredient in amino acid blends"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 175,5 mg y 351 mg de L-serina al día según la fuente.",
+        "en": "Adults: between 175,5 mg and 351 mg of L-serine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-cysteine",
+    "name": {
+      "es": "Cisteína (L-cisteína)",
+      "en": "Cysteine (L-cysteine)"
+    },
+    "aka": [
+      "L-cisteína",
+      "cisteína"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo puede fabricar a partir de la metionina. Está en la carne, los huevos, los lácteos y la avena.",
+      "en": "An amino acid the body can make from methionine. It is found in meat, eggs, dairy and oats."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que la comida no aporta",
+        "Apoyar la formación de proteínas"
+      ],
+      "en": [
+        "Covering what food does not provide",
+        "Supporting protein formation"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "No confundas la L-cisteína con la N-acetilcisteína (NAC), que es otro producto con otro uso.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Do not confuse L-cysteine with N-acetylcysteine (NAC), which is a different product with other uses.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 50 mg y 1 g de L-cisteína al día según la fuente.",
+        "en": "Adults: between 50 mg and 1 g of L-cysteine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-carnitine",
+    "name": {
+      "es": "Carnitina (L-carnitina)",
+      "en": "Carnitine (L-carnitine)"
+    },
+    "aka": [
+      "L-carnitina",
+      "carnitina",
+      "levocarnitina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Compuesto que el cuerpo produce y que ayuda a llevar las grasas a las células para convertirlas en energía. Está en la carne roja y los lácteos.",
+      "en": "A compound the body makes that helps move fats into cells to turn them into energy. It is found in red meat and dairy."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el uso de grasa como energía en el ejercicio",
+        "Ingrediente de productos para deportistas"
+      ],
+      "en": [
+        "Supporting the use of fat for energy during exercise",
+        "Ingredient in sports products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes epilepsia u otras convulsiones, pregunta a tu médico antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you have epilepsy or seizures, ask your doctor before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 1 g y 4 g de L-carnitina al día según la fuente, según el objetivo.",
+        "en": "Adults: between 1 g and 4 g of L-carnitine per day according to the source, depending on the goal."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "beta-alanine",
+    "name": {
+      "es": "Beta-alanina",
+      "en": "Beta-alanine"
+    },
+    "aka": [
+      "beta alanina",
+      "β-alanina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo usa para formar la carnosina, que ayuda a amortiguar el ácido en los músculos. Se vende en polvo o en cápsulas.",
+      "en": "An amino acid the body uses to form carnosine, which helps buffer acid in muscles. It is sold as a powder or in capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Rendimiento en ejercicios de alta intensidad",
+        "Ingrediente de productos para deportistas"
+      ],
+      "en": [
+        "Performance in high-intensity exercise",
+        "Ingredient in sports products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar hormigueo o sensación de piquete en la piel; si pasa, baja la cantidad y consulta a tu médico.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause tingling or prickling skin; if it happens, lower the amount and ask your doctor.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 240 mg y 6,4 g de beta-alanina al día según la fuente.",
+        "en": "Adults: between 240 mg and 6,4 g of beta-alanine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-alanine",
+    "name": {
+      "es": "Alanina (L-alanina)",
+      "en": "Alanine (L-alanine)"
+    },
+    "aka": [
+      "L-alanina",
+      "alanina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo puede fabricar y que está en casi todas las proteínas. Se encuentra en carnes, lácteos y legumbres.",
+      "en": "An amino acid the body can make that is in almost all proteins. It is found in meat, dairy and legumes."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que la comida no aporta",
+        "Ingrediente de mezclas de aminoácidos"
+      ],
+      "en": [
+        "Covering what food does not provide",
+        "Ingredient in amino acid blends"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 181,5 mg y 363 mg de L-alanina al día según la fuente.",
+        "en": "Adults: between 181,5 mg and 363 mg of L-alanine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-threonine",
+    "name": {
+      "es": "Treonina (L-treonina)",
+      "en": "Threonine (L-threonine)"
+    },
+    "aka": [
+      "L-treonina",
+      "treonina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial que el cuerpo no fabrica. Está en la carne, los huevos, los lácteos y algunas legumbres.",
+      "en": "An essential amino acid the body cannot make. It is found in meat, eggs, dairy and some legumes."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que la comida no aporta",
+        "Apoyar la formación de proteínas"
+      ],
+      "en": [
+        "Covering what food does not provide",
+        "Supporting protein formation"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 70 mg y 301 mg de L-treonina al día según la fuente.",
+        "en": "Adults: between 70 mg and 301 mg of L-threonine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-asparagine",
+    "name": {
+      "es": "Asparagina (L-asparagina)",
+      "en": "Asparagine (L-asparagine)"
+    },
+    "aka": [
+      "L-asparagina",
+      "asparagina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo puede fabricar y que está en los espárragos, las papas y las legumbres.",
+      "en": "An amino acid the body can make that is found in asparagus, potatoes and legumes."
+    },
+    "usedFor": {
+      "es": [
+        "Ingrediente de mezclas de aminoácidos",
+        "Apoyar la formación de proteínas"
+      ],
+      "en": [
+        "Ingredient in amino acid blends",
+        "Supporting protein formation"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 4,6 mg y 93,5 mg de L-asparagina al día según la fuente.",
+        "en": "Adults: between 4,6 mg and 93,5 mg of L-asparagine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-aspartic-acid",
+    "name": {
+      "es": "Ácido aspártico (L-aspártico)",
+      "en": "Aspartic acid (L-aspartic acid)"
+    },
+    "aka": [
+      "L-aspártico",
+      "ácido L-aspártico"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo puede fabricar y que está en la carne, las aves, los lácteos y las legumbres.",
+      "en": "An amino acid the body can make that is found in meat, poultry, dairy and legumes."
+    },
+    "usedFor": {
+      "es": [
+        "Ingrediente de mezclas de aminoácidos",
+        "Cubrir lo que la comida no aporta"
+      ],
+      "en": [
+        "Ingredient in amino acid blends",
+        "Covering what food does not provide"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 325 mg y 1 g de ácido L-aspártico al día según la fuente.",
+        "en": "Adults: between 325 mg and 1 g of L-aspartic acid per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-glutamic-acid",
+    "name": {
+      "es": "Ácido glutámico (L-glutámico)",
+      "en": "Glutamic acid (L-glutamic acid)"
+    },
+    "aka": [
+      "L-glutámico",
+      "ácido L-glutámico",
+      "glutamato"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo produce en grandes cantidades y que da sabor umami a los alimentos como el queso y el tomate.",
+      "en": "An amino acid the body makes in large amounts that gives umami flavor to foods such as cheese and tomatoes."
+    },
+    "usedFor": {
+      "es": [
+        "Ingrediente de mezclas de aminoácidos",
+        "Cubrir lo que la comida no aporta"
+      ],
+      "en": [
+        "Ingredient in amino acid blends",
+        "Covering what food does not provide"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 750 mg y 1,5 g de ácido L-glutámico al día según la fuente.",
+        "en": "Adults: between 750 mg and 1,5 g of L-glutamic acid per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "agmatine",
+    "name": {
+      "es": "Agmatina",
+      "en": "Agmatine"
+    },
+    "aka": [
+      "agmatina",
+      "sulfato de agmatina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Compuesto que el cuerpo produce a partir de la arginina. Se vende como suplemento y se ha investigado en el sistema nervioso.",
+      "en": "A compound the body makes from arginine. It is sold as a supplement and has been studied in the nervous system."
+    },
+    "usedFor": {
+      "es": [
+        "Ingrediente de productos para deportistas",
+        "Investigación sobre el sistema nervioso"
+      ],
+      "en": [
+        "Ingredient in sports products",
+        "Research on the nervous system"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes un problema del ánimo, psiquiátrico, diabetes o de la presión, o tomas antidepresivos, pregunta antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you have a mood, psychiatric, diabetes or heart condition, or take antidepressants, ask before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: hasta 2 g de agmatina al día según la fuente.",
+        "en": "Adults: up to 2 g of agmatine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "hmb",
+    "name": {
+      "es": "HMB (beta-hidroxi-beta-metilbutirato)",
+      "en": "HMB (beta-hydroxy beta-methylbutyrate)"
+    },
+    "aka": [
+      "beta-hidroxi-beta-metilbutirato",
+      "CaHMB",
+      "HMB calcio"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Sustancia que el cuerpo produce al procesar la leucina. Se vende como sal de calcio en polvo o en cápsulas.",
+      "en": "A substance the body produces when it breaks down leucine. It is sold as a calcium salt in powder or capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la masa muscular junto con ejercicio de fuerza",
+        "Ingrediente de productos para deportistas"
+      ],
+      "en": [
+        "Supporting muscle mass together with resistance exercise",
+        "Ingredient in sports products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos para el colesterol, pregunta a tu médico antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take cholesterol medicines, ask your doctor before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 3 g y 6 g de HMB de calcio al día según la fuente.",
+        "en": "Adults: between 3 g and 6 g of calcium HMB per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dmaa",
+    "name": {
+      "es": "DMAA (1,3-dimetilamilamina)",
+      "en": "DMAA (1,3-dimethylamylamine)"
+    },
+    "aka": [
+      "metilhexanamina",
+      "methylhexanamine",
+      "geranium extract"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Estimulante sintético que apareció en algunos suplementos para el ejercicio. La FDA dice que no es un ingrediente dietético y que los suplementos que lo contienen son ilegales.",
+      "en": "A synthetic stimulant that appeared in some workout supplements. The FDA says it is not a dietary ingredient and that supplements containing it are illegal."
+    },
+    "usedFor": {
+      "es": [
+        "Se vendía para dar energía antes de entrenar"
+      ],
+      "en": [
+        "Sold to give energy before training"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La FDA advierte que se ha relacionado con presión alta, problemas del corazón e infarto. No hay evidencia de que sea seguro ni de que ayude al rendimiento.",
+      "en": "The FDA warns it has been linked to high blood pressure, heart problems and heart attack. There is no evidence that it is safe or that it helps performance."
+    },
+    "cautions": {
+      "es": [
+        "La FDA advierte no comprarlo ni usarlo, aunque aparezca con otros nombres, como 'geranium extract'.",
+        "Como otros estimulantes, puede afectar la presión y el ritmo del corazón.",
+        "Si ya lo tomaste y tienes dolor de pecho, falta de aire o latidos irregulares, busca atención médica de inmediato.",
+        "Si tomas medicamentos o tienes problemas del corazón, consulta con tu médico antes de usar cualquier estimulante."
+      ],
+      "en": [
+        "The FDA advises not to buy or use it, even when it is listed under other names such as 'geranium extract'.",
+        "Like other stimulants, it can affect blood pressure and heart rhythm.",
+        "If you already took it and have chest pain, shortness of breath or irregular heartbeat, seek medical care right away and talk to your doctor.",
+        "If you take medicines or have heart problems, talk to your doctor before using any stimulant."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: DMAA in Products Marketed as Dietary Supplements",
+        "url": "https://www.fda.gov/food/information-select-dietary-supplement-ingredients-and-other-substances/dmaa-products-marketed-dietary-supplements"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura. No se recomienda usarlo.",
+        "en": "Adults: the source does not establish a safe amount. It is not recommended."
+      },
+      "source": "https://www.fda.gov/food/information-select-dietary-supplement-ingredients-and-other-substances/dmaa-products-marketed-dietary-supplements"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dmha",
+    "name": {
+      "es": "DMHA (1,5-dimetilhexilamina)",
+      "en": "DMHA (1,5-dimethylhexylamine)"
+    },
+    "aka": [
+      "1,5-DMHA",
+      "octodrine"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Estimulante sintético parecido al DMAA. Ha aparecido en suplementos para el ejercicio. La FDA lo incluye en su lista de ingredientes con advertencias.",
+      "en": "A synthetic stimulant similar to DMAA. It has appeared in workout supplements. The FDA lists it among its ingredient warnings."
+    },
+    "usedFor": {
+      "es": [
+        "Se vendía para dar energía antes de entrenar"
+      ],
+      "en": [
+        "Sold to give energy before training"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La FDA ha publicado advertencias sobre productos que lo contienen. No hay evidencia suficiente de que sea seguro ni de que ayude al rendimiento.",
+      "en": "The FDA has published warnings about products that contain it. There is not enough evidence that it is safe or that it helps performance."
+    },
+    "cautions": {
+      "es": [
+        "Como otros estimulantes, puede afectar la presión y el ritmo del corazón.",
+        "Las advertencias de la FDA recomiendan evitar los productos que lo contienen.",
+        "Si tienes presión alta o problemas del corazón, consulta con tu médico antes de usar cualquier suplemento de este tipo."
+      ],
+      "en": [
+        "Like other stimulants, it can affect blood pressure and heart rhythm.",
+        "FDA warnings advise avoiding products that contain it.",
+        "If you have high blood pressure or heart problems, ask your doctor before using any supplement of this kind."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: Information on Select Dietary Supplement Ingredients and Other Substances",
+        "url": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura. No se recomienda usarlo.",
+        "en": "Adults: the source does not establish a safe amount. It is not recommended."
+      },
+      "source": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ephedra",
+    "name": {
+      "es": "Efedra (ma huang)",
+      "en": "Ephedra (ma huang)"
+    },
+    "aka": [
+      "ma huang",
+      "efedrina",
+      "ephedrine"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta que contiene efedrina, un estimulante. Durante años se vendió en suplementos para dar energía y para el control de peso.",
+      "en": "A plant that contains ephedrine, a stimulant. For years it was sold in supplements for energy and for weight control."
+    },
+    "usedFor": {
+      "es": [
+        "Antes se vendía para dar energía",
+        "Antes se vendía para el control de peso"
+      ],
+      "en": [
+        "Formerly sold for energy",
+        "Formerly sold for weight control"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La FDA prohibió los suplementos con alcaloides de efedra en 2004, porque su riesgo de infarto, derrame y muerte supera cualquier beneficio.",
+      "en": "In 2004 the FDA banned supplements with ephedra alkaloids because their risk of heart attack, stroke and death outweighs any benefit."
+    },
+    "cautions": {
+      "es": [
+        "Está prohibida en suplementos en Estados Unidos desde 2004. No la uses.",
+        "Puede causar infarto, derrame y muerte, sobre todo si se combina con cafeína u otros estimulantes.",
+        "Si tomaste un producto con efedra y tienes síntomas del corazón, busca atención médica y habla con tu médico."
+      ],
+      "en": [
+        "It has been banned in supplements in the United States since 2004. Do not use it.",
+        "It can cause heart attack, stroke and death, especially when combined with caffeine or other stimulants.",
+        "If you took a product with ephedra and have heart symptoms, seek medical care and talk to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: Small Entity Compliance Guide, Final Rule on Dietary Supplements Containing Ephedrine Alkaloids",
+        "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-final-rule-declaring-dietary-supplements-containing-ephedrine"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura. Está prohibida en suplementos.",
+        "en": "Adults: the source does not establish a safe amount. It is banned in supplements."
+      },
+      "source": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-final-rule-declaring-dietary-supplements-containing-ephedrine"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "higenamine",
+    "name": {
+      "es": "Higenamina",
+      "en": "Higenamine"
+    },
+    "aka": [
+      "norcoclaurina",
+      "norcoclaurine"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Compuesto de origen vegetal que algunos suplementos para el ejercicio usan como estimulante. La FDA lo ha encontrado en productos y ha enviado advertencias.",
+      "en": "A plant-derived compound that some workout supplements use as a stimulant. The FDA has found it in products and has sent warnings."
+    },
+    "usedFor": {
+      "es": [
+        "Se vendía para dar energía antes de entrenar"
+      ],
+      "en": [
+        "Sold to give energy before training"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La FDA ha publicado advertencias sobre productos con higenamina. No hay evidencia clara de que sea seguro ni de que ayude al rendimiento.",
+      "en": "The FDA has published warnings about products with higenamine. There is no clear evidence that it is safe or that it helps performance."
+    },
+    "cautions": {
+      "es": [
+        "Es un estimulante: puede afectar la presión y el ritmo del corazón.",
+        "La cantidad real en un producto puede no coincidir con la etiqueta.",
+        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos del corazón."
+      ],
+      "en": [
+        "It is a stimulant and can affect blood pressure and heart rhythm.",
+        "The actual amount in a product may not match the label.",
+        "Ask your doctor before using it, especially if you take heart medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: Information on Select Dietary Supplement Ingredients and Other Substances",
+        "url": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura. No se recomienda usarlo.",
+        "en": "Adults: the source does not establish a safe amount. It is not recommended."
+      },
+      "source": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "hordenine",
+    "name": {
+      "es": "Hordenina",
+      "en": "Hordenine"
+    },
+    "aka": [
+      "N,N-dimetiltiramina",
+      "N,N-dimethyltyramine"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Compuesto vegetal que algunos suplementos para el ejercicio usan como estimulante. La FDA lo incluye en su lista de ingredientes con advertencias.",
+      "en": "A plant compound that some workout supplements use as a stimulant. The FDA lists it among its ingredient warnings."
+    },
+    "usedFor": {
+      "es": [
+        "Se vendía para dar energía antes de entrenar"
+      ],
+      "en": [
+        "Sold to give energy before training"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La FDA incluye la hordenina en su lista de ingredientes, con advertencias sobre productos que la contienen. No hay evidencia suficiente de que ayude al rendimiento.",
+      "en": "The FDA includes hordenine in its ingredient list, with warnings about products that contain it. There is not enough evidence that it helps performance."
+    },
+    "cautions": {
+      "es": [
+        "Como otros estimulantes, puede afectar la presión y el ritmo del corazón.",
+        "Consulta con tu médico antes de usarlo, sobre todo si tienes presión alta o problemas del corazón.",
+        "No lo combines con otros estimulantes sin hablar antes con tu médico."
+      ],
+      "en": [
+        "Like other stimulants, it can affect blood pressure and heart rhythm.",
+        "Ask your doctor before using it, especially if you have high blood pressure or heart problems.",
+        "Do not combine it with other stimulants without talking to your doctor first."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: Information on Select Dietary Supplement Ingredients and Other Substances",
+        "url": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura. No se recomienda usarlo.",
+        "en": "Adults: the source does not establish a safe amount. It is not recommended."
+      },
+      "source": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sarms",
+    "name": {
+      "es": "SARMs (moduladores selectivos de receptores de andrógenos)",
+      "en": "SARMs (selective androgen receptor modulators)"
+    },
+    "aka": [
+      "SARM",
+      "moduladores selectivos de andrógenos",
+      "ostarine",
+      "LGD-4033"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Grupo de compuestos que actúan como las hormonas masculinas en el músculo y el hueso. Se venden en internet como si fueran suplementos. La FDA dice que no están aprobados para ningún uso.",
+      "en": "A group of compounds that act like male hormones in muscle and bone. They are sold online as if they were supplements. The FDA says they are not approved for any use."
+    },
+    "usedFor": {
+      "es": [
+        "Se venden para ganar masa muscular y fuerza",
+        "No hay ningún uso aprobado por la FDA"
+      ],
+      "en": [
+        "Sold as a way to build muscle and strength",
+        "There is no use approved by the FDA"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La FDA dice que estos productos han causado reacciones que ponen la vida en riesgo, como daño al hígado. No hay evidencia suficiente de que sean seguros.",
+      "en": "The FDA says these products have caused life-threatening reactions, including liver damage. There is not enough evidence that they are safe."
+    },
+    "cautions": {
+      "es": [
+        "La FDA ha enviado cartas de advertencia a empresas que vendían SARMs como suplementos; los productos son ilegales.",
+        "Pueden dañar el hígado, el corazón y las hormonas.",
+        "Si ya tomaste uno y tienes orina oscura, cansancio o color amarillo en la piel, consulta con tu médico de inmediato."
+      ],
+      "en": [
+        "The FDA has sent warning letters to companies selling SARMs as supplements; these products are illegal.",
+        "They can damage the liver, heart and hormones.",
+        "If you already took one and have dark urine, tiredness or yellow skin, see your doctor right away."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: Warning letter to Titan SARMS LLC (December 2025)",
+        "url": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/titan-sarms-llc-719645-12122025"
+      },
+      {
+        "name": "FDA: Information on Select Dietary Supplement Ingredients and Other Substances",
+        "url": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura. No se recomienda usarlo.",
+        "en": "Adults: the source does not establish a safe amount. It is not recommended."
+      },
+      "source": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/titan-sarms-llc-719645-12122025"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "garcinia-cambogia",
+    "name": {
+      "es": "Garcinia cambogia",
+      "en": "Garcinia cambogia"
+    },
+    "aka": [
+      "garcinia",
+      "ácido hidroxicítrico",
+      "hydroxycitric acid"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruto de un árbol de Asia. Su cáscara contiene un compuesto llamado ácido hidroxicítrico. Se vende en cápsulas, a menudo para el control de peso.",
+      "en": "The fruit of a tree from Asia. Its rind contains a compound called hydroxycitric acid. It is sold in capsules, often for weight control."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende para el control de peso",
+        "Aparece en productos con otros ingredientes para el control de peso"
+      ],
+      "en": [
+        "Sold for weight control",
+        "Found in products with other ingredients for weight control"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que su uso puede no ser seguro y que hay casos de daño grave al hígado. La evidencia de que ayude con el peso es limitada.",
+      "en": "NCCIH says its use may not be safe and that there have been cases of serious liver damage. The evidence that it helps with weight is limited."
+    },
+    "cautions": {
+      "es": [
+        "Se han reportado casos de daño al hígado, algunos graves.",
+        "Puede causar dolor de cabeza, náuseas y molestias digestivas.",
+        "Puede interactuar con medicamentos que afectan el hígado o la serotonina. Consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Cases of liver damage have been reported, some of them serious.",
+        "It can cause headache, nausea and stomach upset.",
+        "It can interact with medicines that affect the liver or serotonin. Ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Garcinia Cambogia: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/garcinia-cambogia"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura. No se recomienda usarlo.",
+        "en": "Adults: the source does not establish a safe amount. It is not recommended."
+      },
+      "source": "https://www.nccih.nih.gov/health/garcinia-cambogia"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "chitosan",
+    "name": {
+      "es": "Quitosano",
+      "en": "Chitosan"
+    },
+    "aka": [
+      "quitosán",
+      "chitosan"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fibra que se obtiene de la cáscara de mariscos. Se vende en cápsulas, a menudo para el control de peso.",
+      "en": "A fiber obtained from shellfish shells. It is sold in capsules, often for weight control."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende para el control de peso"
+      ],
+      "en": [
+        "Sold for weight control"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que ninguno de los estudios ha mostrado que sea eficaz para el control de peso.",
+      "en": "NCCIH says no studies have shown it to be effective for weight control."
+    },
+    "cautions": {
+      "es": [
+        "Evítalo si eres alérgico a los mariscos.",
+        "Puede causar molestias digestivas.",
+        "Consulta con tu médico antes de usarlo, sobre todo si tomas otros medicamentos."
+      ],
+      "en": [
+        "Avoid it if you are allergic to shellfish.",
+        "It can cause stomach upset.",
+        "Ask your doctor before using it, especially if you take other medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Weight Control",
+        "url": "https://www.nccih.nih.gov/health/weight-control"
+      },
+      {
+        "name": "MedlinePlus Medical Encyclopedia: Herbal remedies and supplements for weight loss",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000347.htm"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura. No se recomienda usarlo.",
+        "en": "Adults: the source does not establish a safe amount. It is not recommended."
+      },
+      "source": "https://www.nccih.nih.gov/health/weight-control"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "hops",
+    "name": {
+      "es": "Lúpulo",
+      "en": "Hops"
+    },
+    "aka": [
+      "lúpulo",
+      "Humulus lupulus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Flor de una planta trepadora que se usa para dar sabor a la cerveza. También se vende como extracto o en cápsulas.",
+      "en": "The flower of a climbing plant used to flavor beer. It is also sold as extract or capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Lo usan algunas personas para dormir mejor y para la ansiedad",
+        "Se usa como ingrediente en tés y cápsulas de hierbas"
+      ],
+      "en": [
+        "Some people use it to help with sleep and anxiety",
+        "Used as an ingredient in herbal teas and capsules"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que es posiblemente segura por poco tiempo, pero no hay buena evidencia de que funcione para el sueño ni la ansiedad.",
+      "en": "MedlinePlus says it is possibly safe for short-term use, but there is no good scientific evidence that it works for sleep or anxiety."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar somnolencia y sumarse al efecto de los medicamentos para dormir o calmar la ansiedad.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause drowsiness and add to the effect of sleep medicines or sedatives.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Hops",
+        "url": "https://medlineplus.gov/druginfo/natural/856.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, extractos de lúpulo se han usado con seguridad hasta 300 mg al día durante hasta 3 meses.",
+        "en": "Adults: according to the source, hops extracts have been used safely up to 300 mg daily for up to 3 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/856.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "horsetail",
+    "name": {
+      "es": "Cola de caballo",
+      "en": "Horsetail"
+    },
+    "aka": [
+      "Equisetum arvense"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta sin flores de tallos verdes y huecos. Se usa en té, extracto o cremas.",
+      "en": "A plant without flowers, with green hollow stems. It is used in tea, extract or creams."
+    },
+    "usedFor": {
+      "es": [
+        "Lo usan algunas personas para la retención de líquidos o las infecciones urinarias",
+        "Lo usan algunas personas para la salud de los huesos"
+      ],
+      "en": [
+        "Some people use it for fluid retention or urinary tract infections",
+        "Some people use it for bone health"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay buena evidencia científica para sus usos.",
+      "en": "MedlinePlus says there is no good scientific evidence for its uses."
+    },
+    "cautions": {
+      "es": [
+        "Puede ser insegura si contiene tiaminasa, una sustancia que destruye la vitamina B1.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It is possibly unsafe if it contains thiaminase, a substance that destroys vitamin B1.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Horsetail",
+        "url": "https://medlineplus.gov/druginfo/natural/843.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no se establece una cantidad segura. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established. Ask your doctor."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/843.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "passionflower",
+    "name": {
+      "es": "Pasiflora",
+      "en": "Passionflower"
+    },
+    "aka": [
+      "flor de la pasión",
+      "Passiflora incarnata"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta trepadora de flores vistosas. Se usa como té, extracto o en cápsulas.",
+      "en": "A climbing plant with showy flowers. It is used as tea, extract or capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Lo estudian algunas personas para la ansiedad antes de una cirugía o un procedimiento",
+        "Lo usan algunas personas para dormir mejor"
+      ],
+      "en": [
+        "Studied by some people for anxiety before surgery or a procedure",
+        "Some people use it to sleep better"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que hay pocas investigaciones que sugieren efectos en la ansiedad y el sueño, pero no son concluyentes.",
+      "en": "NCCIH says a small amount of research suggests effects on anxiety and sleep, but the conclusions are not definite."
+    },
+    "cautions": {
+      "es": [
+        "Puede interactuar con medicamentos para la anestesia; evítala antes de una cirugía salvo que tu médico lo indique.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It may interact with anesthesia drugs; avoid it before surgery unless your doctor recommends it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Passionflower",
+        "url": "https://www.nccih.nih.gov/health/passionflower"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no se establece una cantidad segura. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established. Ask your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/passionflower"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "red-clover",
+    "name": {
+      "es": "Trébol rojo",
+      "en": "Red clover"
+    },
+    "aka": [
+      "Trifolium pratense"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de flores rosadas que contiene isoflavonas, compuestos parecidos a las hormonas de las plantas. Se vende en cápsulas, extractos y tés.",
+      "en": "A plant with pink flowers that contains isoflavones, plant compounds similar to hormones. It is sold as capsules, extracts and teas."
+    },
+    "usedFor": {
+      "es": [
+        "Lo usan algunas personas para los sofocos de la menopausia",
+        "Lo usan algunas personas para la salud de los huesos"
+      ],
+      "en": [
+        "Some people use it for menopause hot flashes",
+        "Some people use it for bone health"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que los resultados para los sofocos y los huesos son inconsistentes y que no hay evidencia concluyente.",
+      "en": "NCCIH says the results for hot flashes and bones are inconsistent and there is no conclusive evidence."
+    },
+    "cautions": {
+      "es": [
+        "Podría no ser segura durante el embarazo o la lactancia.",
+        "Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It may be unsafe during pregnancy or breastfeeding.",
+        "If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Red Clover",
+        "url": "https://www.nccih.nih.gov/health/red-clover"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no se establece una cantidad segura. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established. Ask your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/red-clover"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sage",
+    "name": {
+      "es": "Salvia",
+      "en": "Sage"
+    },
+    "aka": [
+      "salvia común",
+      "Salvia officinalis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba de hojas grises y aroma fuerte, muy usada para cocinar. También se vende en té y extracto.",
+      "en": "An herb with gray-green leaves and a strong aroma, widely used in cooking. It is also sold as tea and extract."
+    },
+    "usedFor": {
+      "es": [
+        "Se usa como condimento en la comida",
+        "Lo estudian algunas personas para los sofocos de la menopausia y la memoria"
+      ],
+      "en": [
+        "Used as a seasoning in food",
+        "Studied by some people for menopause hot flashes and memory"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que hay pocos estudios pequeños. Algunos sugieren efectos en los sofocos y la memoria, pero no son concluyentes.",
+      "en": "NCCIH says there are few small studies. Some suggest effects on hot flashes and memory, but they are not conclusive."
+    },
+    "cautions": {
+      "es": [
+        "Las cantidades de la comida son probablemente seguras; las cantidades mayores como suplemento necesitan consejo médico.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Amounts found in food are likely safe; larger amounts as a supplement need medical advice.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Sage",
+        "url": "https://www.nccih.nih.gov/health/sage"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no se establece una cantidad segura. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established. Ask your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/sage"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "butterbur",
+    "name": {
+      "es": "Petasites (butterbur)",
+      "en": "Butterbur"
+    },
+    "aka": [
+      "Petasites hybridus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de hojas grandes de Europa y Asia. Se vende como suplemento, pero sus extractos pueden contener sustancias que dañan el hígado.",
+      "en": "A plant with large leaves from Europe and Asia. It is sold as a supplement, but its extracts can contain substances that damage the liver."
+    },
+    "usedFor": {
+      "es": [
+        "Lo usan algunas personas para la migraña y la rinitis alérgica"
+      ],
+      "en": [
+        "Some people use it for migraine and allergic rhinitis (hay fever)"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que hay algunos estudios para la migraña y la rinitis, pero un grupo de expertos dejó de recomendarla en 2015 por preocupaciones serias de seguridad.",
+      "en": "NCCIH says there are some studies for migraine and allergic rhinitis, but an expert group stopped recommending it in 2015 because of serious safety concerns."
+    },
+    "cautions": {
+      "es": [
+        "Puede dañar el hígado y los pulmones por sustancias llamadas alcaloides pirrolizidínicos.",
+        "Consulta con tu médico antes de considerarla; muchos expertos no la recomiendan."
+      ],
+      "en": [
+        "It can damage the liver and lungs because of substances called pyrrolizidine alkaloids.",
+        "Ask your doctor before considering it; many experts do not recommend it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Butterbur",
+        "url": "https://www.nccih.nih.gov/health/butterbur"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no hay una cantidad segura establecida, por el riesgo para el hígado. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established because of the liver risk. Ask your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/butterbur"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "chasteberry",
+    "name": {
+      "es": "Sauzgatillo",
+      "en": "Chasteberry"
+    },
+    "aka": [
+      "agnocasto",
+      "Vitex agnus-castus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruto de un arbusto del Mediterráneo, que se usa en cápsulas y extractos.",
+      "en": "A fruit from a Mediterranean shrub, used in capsules and extracts."
+    },
+    "usedFor": {
+      "es": [
+        "Lo usan algunas personas para los síntomas del síndrome premenstrual",
+        "Lo estudian algunas personas para el dolor de los senos ligado al ciclo"
+      ],
+      "en": [
+        "Some people use it for premenstrual syndrome (PMS) symptoms",
+        "Studied by some people for breast pain linked to the menstrual cycle"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que varios estudios de calidad baja o moderada sugieren beneficios para el síndrome premenstrual, pero se necesita mejor evidencia.",
+      "en": "NCCIH says several low- or moderate-quality studies suggest benefits for PMS, but better evidence is needed."
+    },
+    "cautions": {
+      "es": [
+        "Puede no ser segura para mujeres con condiciones sensibles a las hormonas, como ciertos cánceres de mama, útero u ovario.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "It may not be safe for women with hormone-sensitive conditions, such as certain breast, uterine or ovarian cancers.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Chasteberry",
+        "url": "https://www.nccih.nih.gov/health/chasteberry"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no se establece una cantidad segura. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established. Ask your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/chasteberry"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dandelion",
+    "name": {
+      "es": "Diente de león",
+      "en": "Dandelion"
+    },
+    "aka": [
+      "Taraxacum officinale"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta común de flores amarillas. Sus hojas y su raíz se comen o se usan en té y cápsulas.",
+      "en": "A common plant with yellow flowers. Its leaves and root are eaten or used in tea and capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Se come en ensaladas y se toma en té",
+        "En laboratorio se estudian sus efectos antiinflamatorios"
+      ],
+      "en": [
+        "Eaten in salads and taken as tea",
+        "Lab studies look at its anti-inflammatory effects"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no hay evidencia convincente para ninguna condición de salud; los estudios son sobre todo de laboratorio.",
+      "en": "NCCIH says there is no compelling evidence for any health condition; the studies are mostly laboratory studies."
+    },
+    "cautions": {
+      "es": [
+        "En las cantidades de la comida es probablemente segura; las cantidades mayores tienen menos información.",
+        "Aplicada en la piel, puede causar una reacción alérgica si tienes eccema.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Amounts found in food are likely safe; larger amounts have less information.",
+        "Applied to the skin, it may cause an allergic reaction if you have eczema.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Dandelion",
+        "url": "https://www.nccih.nih.gov/health/dandelion"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no se establece una cantidad segura. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established. Ask your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/dandelion"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "feverfew",
+    "name": {
+      "es": "Matricaria menor (fiebrecilla)",
+      "en": "Feverfew"
+    },
+    "aka": [
+      "Tanacetum parthenium"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de flores parecidas a margaritas, que se usa en té y cápsulas.",
+      "en": "A plant with daisy-like flowers, used in tea and capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Lo estudian algunas personas para la migraña"
+      ],
+      "en": [
+        "Studied by some people for migraine headaches"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que los estudios para la migraña son pequeños y dan resultados inconsistentes; para otros usos hay poca o ninguna evidencia.",
+      "en": "NCCIH says the migraine studies are small and give inconsistent results; for other uses there is little or no evidence."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgico a plantas de la familia de las margaritas.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you are allergic to plants in the daisy family.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Feverfew",
+        "url": "https://www.nccih.nih.gov/health/feverfew"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no se establece una cantidad segura. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established. Ask your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/feverfew"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "licorice-root",
+    "name": {
+      "es": "Regaliz (raíz de orozuz)",
+      "en": "Licorice root"
+    },
+    "aka": [
+      "regaliz",
+      "orozuz",
+      "Glycyrrhiza glabra"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz de una planta de Asia y del Mediterráneo, que se usa en té, cápsulas o caramelos.",
+      "en": "A root from a plant in Asia and the Mediterranean, used in tea, capsules or candy."
+    },
+    "usedFor": {
+      "es": [
+        "Lo estudian algunas personas en cremas para el eccema y las quemaduras leves",
+        "Se usa como saborizante y en tés"
+      ],
+      "en": [
+        "Studied by some people as creams for eczema and minor burns",
+        "Used as a flavoring and in teas"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no hay suficiente evidencia de alta calidad para usarla en ninguna condición de salud.",
+      "en": "NCCIH says there is not enough high-quality evidence to use it for any health condition."
+    },
+    "cautions": {
+      "es": [
+        "La glicirricina puede causar presión alta, niveles bajos de potasio y problemas del corazón, sobre todo en cantidades grandes.",
+        "Si tienes presión alta o enfermedad del corazón o del riñón, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Glycyrrhizin can cause high blood pressure, low potassium and heart problems, especially in large amounts.",
+        "If you have high blood pressure or heart or kidney disease, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Licorice Root",
+        "url": "https://www.nccih.nih.gov/health/licorice-root"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: según la fuente, no se establece una cantidad segura. Consulta con tu médico.",
+        "en": "Adults: according to the source, no safe amount is established. Ask your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/licorice-root"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "krill-oil",
+    "name": {
+      "es": "Aceite de krill",
+      "en": "Krill oil"
+    },
+    "aka": [
+      "aceite de krill",
+      "krill oil",
+      "omega-3 de krill"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite extraído de un crustáceo pequeño parecido al camarón, el krill. Trae omega-3 (EPA y DHA) unido a fosfolípidos.",
+      "en": "Oil taken from krill, small shrimp-like sea animals. It provides omega-3 fats (EPA and DHA) bound to phospholipids."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar omega-3 a la alimentación",
+        "Apoyar la salud del corazón y los triglicéridos"
+      ],
+      "en": [
+        "Adding omega-3 fats to your diet",
+        "Supporting heart health and triglyceride levels"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada indica que ciertas cantidades de EPA y DHA pueden apoyar la salud del corazón y los triglicéridos; no cita evidencia para otros usos.",
+      "en": "Health Canada says certain amounts of EPA and DHA may support heart health and triglyceride levels; it cites no evidence for other uses."
+    },
+    "cautions": {
+      "es": [
+        "Deja de usarlo si tienes una reacción alérgica.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "Stop using it if you have an allergic reaction.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Krill Oil monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=krill.oil.huile&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no exceder 4.1 g de aceite de krill al día según la fuente (Health Canada).",
+        "en": "Adults: not to exceed 4.1 g of krill oil per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=krill.oil.huile&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "phosphatidylserine",
+    "name": {
+      "es": "Fosfatidilserina",
+      "en": "Phosphatidylserine"
+    },
+    "aka": [
+      "PS",
+      "fosfatidilserina",
+      "fosfolípido de serina"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Grasa de la familia de los fosfolípidos que forma parte de las membranas de las células, sobre todo del cerebro. Se obtiene de soya, girasol o de forma sintética.",
+      "en": "A phospholipid fat that is part of cell membranes, especially in the brain. It is obtained from soy, sunflower or made synthetically."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la memoria y la función cognitiva",
+        "Cubrir lo que la alimentación no aporta"
+      ],
+      "en": [
+        "Supporting memory and cognitive function",
+        "Covering what the diet does not provide"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada indica que puede apoyar la salud cognitiva; la evidencia para memoria y ánimo es limitada y no concluyente.",
+      "en": "Health Canada says it may support cognitive health; evidence for memory and mood is limited and not conclusive."
+    },
+    "cautions": {
+      "es": [
+        "Hay poca información sobre su seguridad a largo plazo.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "There is little information on its long-term safety.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Phosphatidylserine monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=phosphatidylserine2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 300 mg al día según la fuente (Health Canada).",
+        "en": "Adults: 300 mg per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=phosphatidylserine2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lecithin",
+    "name": {
+      "es": "Lecitina",
+      "en": "Lecithin"
+    },
+    "aka": [
+      "lecitina de soya",
+      "lecitina de girasol",
+      "fosfatidilcolina"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Mezcla de fosfolípidos extraída de semillas como la soya, la canola o el girasol. Se usa como emulsionante en alimentos y también se vende como suplemento.",
+      "en": "A mix of phospholipids extracted from seeds such as soy, canola or sunflower. It is used as an emulsifier in foods and also sold as a supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la función del hígado",
+        "Aportar colina y fosfolípidos a la alimentación"
+      ],
+      "en": [
+        "Supporting liver function",
+        "Adding choline and phospholipids to the diet"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada indica que puede apoyar la función del hígado; no hay evidencia sólida de otros beneficios en la monografía.",
+      "en": "Health Canada says it may support liver function; the monograph gives no strong evidence for other benefits."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes alergia a la soya, canola o girasol, revisa la etiqueta antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "If you are allergic to soy, canola or sunflower, check the label before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Lecithin monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lecithin2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1 a 6 g al día según la fuente (Health Canada).",
+        "en": "Adults: 1 to 6 g per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lecithin2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "conjugated-linoleic-acid",
+    "name": {
+      "es": "Ácido linoleico conjugado (CLA)",
+      "en": "Conjugated linoleic acid (CLA)"
+    },
+    "aka": [
+      "CLA",
+      "ácido linoleico conjugado"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Forma de ácido graso omega-6 que se encuentra en la carne y los lácteos de rumiantes. Los suplementos suelen ser sintéticos o un aceite rico en CLA.",
+      "en": "A form of omega-6 fatty acid found in meat and dairy from ruminant animals. Supplements are usually synthetic or a CLA-rich oil."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar una reducción leve de la masa grasa junto con dieta y ejercicio",
+        "Mejorar un poco la composición corporal"
+      ],
+      "en": [
+        "Supporting a modest reduction in fat mass together with diet and exercise",
+        "Slightly improving body composition"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada indica un efecto modesto en la masa grasa, solo junto con menos calorías y más actividad física; no lo recomienda para bajar peso por sí solo.",
+      "en": "Health Canada describes a modest effect on fat mass, only together with fewer calories and more physical activity; it does not recommend it for weight loss on its own."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o tienes enfermedad cardiovascular, diabetes, síndrome metabólico o resistencia a la insulina.",
+        "Pregunta a tu médico si lo usas por más de 6 meses o si estás amamantando.",
+        "Puede causar molestias digestivas."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or have heart disease, diabetes, metabolic syndrome or insulin resistance.",
+        "Ask your doctor if you use it for more than 6 months or if you are breastfeeding.",
+        "It can cause digestive discomfort."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Conjugated Linoleic Acid monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=conj.linoleic.acid&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 3 a 5 g al día según la fuente (Health Canada).",
+        "en": "Adults: 3 to 5 g per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=conj.linoleic.acid&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "plant-sterols",
+    "name": {
+      "es": "Esteroles vegetales",
+      "en": "Plant sterols"
+    },
+    "aka": [
+      "fitosteroles",
+      "fitoesteroles",
+      "beta-sitosterol"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Sustancias parecidas al colesterol que se encuentran en aceites, nueces, semillas y granos. Se añaden a algunos alimentos y también se venden como suplemento.",
+      "en": "Cholesterol-like substances found in plant oils, nuts, seeds and grains. They are added to some foods and also sold as a supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a bajar el colesterol LDL (malo)",
+        "Mantener niveles de colesterol sanos"
+      ],
+      "en": [
+        "Helping lower LDL (bad) cholesterol",
+        "Maintaining healthy cholesterol levels"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada indica que pueden ayudar a bajar el colesterol total y el LDL; no describe efectos en otras áreas de la salud.",
+      "en": "Health Canada says they can help lower total and LDL cholesterol; it describes no effects in other areas of health."
+    },
+    "cautions": {
+      "es": [
+        "Tómalos con alimentos.",
+        "Si tomas medicamentos para el colesterol, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "Take them with food.",
+        "If you take cholesterol medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Free Plant Sterols monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=free.plant.sterols.vegetaux&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.74 a 3 g al día según la fuente (Health Canada).",
+        "en": "Adults: 0.74 to 3 g per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=free.plant.sterols.vegetaux&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "borage-oil",
+    "name": {
+      "es": "Aceite de borraja",
+      "en": "Borage oil"
+    },
+    "aka": [
+      "aceite de borago",
+      "borage oil",
+      "GLA"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite de las semillas de la planta borraja (Borago officinalis). Es una fuente de ácido gamma-linolénico (GLA), un omega-6.",
+      "en": "Oil from the seeds of the borage plant (Borago officinalis). It is a source of gamma-linolenic acid (GLA), an omega-6 fat."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar ácidos grasos esenciales a la alimentación",
+        "Aportar omega-6 y ácido linoleico"
+      ],
+      "en": [
+        "Adding essential fatty acids to the diet",
+        "Providing omega-6 and linoleic acid"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo describe como fuente de ácidos grasos esenciales; no lista beneficios para la salud comprobados.",
+      "en": "Health Canada describes it as a source of essential fatty acids; it lists no proven health benefits."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar molestias digestivas en algunas personas.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "It may cause digestive upset in some people.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Borage Oil monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=borage.bourrache2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 3.7 a 5 g de aceite al día según la fuente (Health Canada).",
+        "en": "Adults: 3.7 to 5 g of oil per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=borage.bourrache2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "haematococcus-pluvialis",
+    "name": {
+      "es": "Astaxantina (microalga Haematococcus)",
+      "en": "Astaxanthin (Haematococcus microalgae)"
+    },
+    "aka": [
+      "astaxantina",
+      "astaxanthin",
+      "Haematococcus pluvialis"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Pigmento rojo que produce la microalga Haematococcus pluvialis. Es un antioxidante que da color rojo a algunos salmones y mariscos.",
+      "en": "A red pigment produced by the microalga Haematococcus pluvialis. It is an antioxidant and gives color to some salmon and shellfish."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar antioxidantes",
+        "Apoyar la piel y la salud de los ojos"
+      ],
+      "en": [
+        "Providing antioxidants",
+        "Supporting skin and eye health"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lista usos para la piel y los ojos, incluida la fatiga visual; la evidencia de estos usos es limitada.",
+      "en": "Health Canada lists uses for skin and eyes, including eye strain; the evidence for these uses is limited."
+    },
+    "cautions": {
+      "es": [
+        "Si notas fatiga visual que no mejora o empeora, consulta con tu médico.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "If eye strain persists or worsens, talk with your doctor.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Haematococcus pluvialis extract monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=haematococcus.pluvialis&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 4 a 40 mg de astaxantina al día según la fuente (Health Canada), según el uso.",
+        "en": "Adults: 4 to 40 mg of astaxanthin per day according to the source (Health Canada), depending on use."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=haematococcus.pluvialis&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-glutamine",
+    "name": {
+      "es": "L-glutamina",
+      "en": "L-glutamine"
+    },
+    "aka": [
+      "glutamina",
+      "glutamine"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que el cuerpo produce y que se encuentra en la carne, los huevos, los lácteos y las legumbres. Ayuda a mantener el músculo y el sistema digestivo.",
+      "en": "An amino acid the body makes and that is found in meat, eggs, dairy and legumes. It helps maintain muscle and the digestive system."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la recuperación después de un esfuerzo físico fuerte",
+        "Apoyar el sistema inmune y digestivo después de mucho estrés físico"
+      ],
+      "en": [
+        "Supporting recovery after hard physical exertion",
+        "Supporting immune and digestive health after heavy physical stress"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lista usos de recuperación y apoyo tras estrés físico; no hay evidencia sólida que lo respalde en la monografía.",
+      "en": "Health Canada lists uses for recovery and support after physical stress; the monograph gives no strong supporting evidence."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes problemas de riñón o hígado, consulta con tu médico antes de usarla.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "If you have kidney or liver problems, talk with your doctor before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: L-Glutamine monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.glutamine2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 5 a 9 g al día según la fuente (Health Canada).",
+        "en": "Adults: 5 to 9 g per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.glutamine2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "bovine-colostrum",
+    "name": {
+      "es": "Calostro bovino",
+      "en": "Bovine colostrum"
+    },
+    "aka": [
+      "calostro",
+      "colostro de vaca",
+      "colostrum"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Primera leche que produce la vaca después de parir. Es rica en proteínas e inmunoglobulinas y se vende en polvo.",
+      "en": "The first milk a cow produces after calving. It is rich in proteins and immunoglobulins and is sold as a powder."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar las defensas del sistema inmune",
+        "Apoyar las vías respiratorias superiores"
+      ],
+      "en": [
+        "Supporting the immune system",
+        "Supporting the upper respiratory tract"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lista usos para apoyar el sistema inmune y las vías respiratorias superiores; no cita evidencia clínica sólida.",
+      "en": "Health Canada lists uses to support the immune system and upper airways; it cites no strong clinical evidence."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si eres alérgico a la leche de vaca.",
+        "Si tienes diabetes, cáncer previo o un trastorno del sistema inmune, o tomas medicamentos que lo suprimen, consulta con tu médico.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are allergic to cow's milk.",
+        "If you have diabetes, a history of cancer or an immune disorder, or take immune-suppressing medicines, talk with your doctor.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Bovine Colostrum monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=bovine.colostrum.bovin2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.4 a 10 g de calostro seco al día según la fuente (Health Canada).",
+        "en": "Adults: 0.4 to 10 g of dried colostrum per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=bovine.colostrum.bovin2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "citrus-bioflavonoids",
+    "name": {
+      "es": "Bioflavonoides cítricos",
+      "en": "Citrus bioflavonoids"
+    },
+    "aka": [
+      "flavonoides cítricos",
+      "hesperidina",
+      "citrus bioflavonoids"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Grupo de compuestos vegetales que se encuentran en la cáscara y la pulpa de los cítricos, como el limón, la lima y la naranja.",
+      "en": "A group of plant compounds found in the peel and pulp of citrus fruits such as lemon, lime and orange."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar antioxidantes",
+        "Sumar flavonoides a la alimentación"
+      ],
+      "en": [
+        "Providing antioxidants",
+        "Adding flavonoids to the diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo describe como fuente de antioxidantes; no lista beneficios de salud comprobados.",
+      "en": "Health Canada describes it as a source of antioxidants; it lists no proven health benefits."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas anticoagulantes u otros medicamentos, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "If you take blood thinners or other medicines, talk with your doctor before using it.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Citrus Bioflavonoids monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=citrus.bioflav.agrumes2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no exceder 600 mg al día según la fuente (Health Canada).",
+        "en": "Adults: not to exceed 600 mg per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=citrus.bioflav.agrumes2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "red-wine-extract",
+    "name": {
+      "es": "Extracto de vino tinto",
+      "en": "Red wine extract"
+    },
+    "aka": [
+      "extracto de uva roja",
+      "polifenoles de uva",
+      "red wine polyphenols"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Extracto de la uva Vitis vinifera, con polifenoles que actúan como antioxidantes. No es lo mismo que tomar vino.",
+      "en": "An extract of Vitis vinifera grapes, containing polyphenols that act as antioxidants. It is not the same as drinking wine."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar antioxidantes",
+        "Sumar polifenoles a la alimentación"
+      ],
+      "en": [
+        "Providing antioxidants",
+        "Adding polyphenols to the diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo lista como fuente de antioxidantes; no incluye beneficios de salud comprobados.",
+      "en": "Health Canada lists it as a source of antioxidants; it includes no proven health benefits."
+    },
+    "cautions": {
+      "es": [
+        "No es una bebida alcohólica ni reemplaza el consumo responsable de alcohol.",
+        "Si estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "It is not an alcoholic drink and does not replace responsible drinking.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Red Wine Extract monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=red.wine.ext.vin.rouge2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no exceder 1 g al día según la fuente (Health Canada).",
+        "en": "Adults: not to exceed 1 g per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=red.wine.ext.vin.rouge2&lang=eng"
+    },
+    "reviewed": false
+  }
+]

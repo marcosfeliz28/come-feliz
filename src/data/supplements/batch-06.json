@@ -1,0 +1,2628 @@
+[
+  {
+    "id": "hyssop",
+    "name": {
+      "es": "Hisopo",
+      "en": "Hyssop"
+    },
+    "aka": [
+      "hisopo",
+      "Hyssopus officinalis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba del hisopo (Hyssopus officinalis), usada en infusiones tradicionales.",
+      "en": "Herb of hyssop (Hyssopus officinalis), used in traditional teas."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como expectorante",
+        "Uso tradicional para la digestión y los gases"
+      ],
+      "en": [
+        "Traditional use as an expectorant",
+        "Traditional use for digestion and gas"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional para la mucosidad, los gases y la digestión. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use for mucus, gas and digestion. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada.",
+        "Si estás dando pecho, consulta con tu médico.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "If you are breastfeeding, ask your doctor.",
+        "If symptoms persist or worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Hisopo (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=hyssop.hysope2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 3 a 16 g de hierba seca al día según la fuente, sin pasar de 4 g por toma.",
+        "en": "Adults: 3 to 16 g of dried herb a day per the source, no more than 4 g per intake."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=hyssop.hysope2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "catnip",
+    "name": {
+      "es": "Hierba gatera (catnip)",
+      "en": "Catnip"
+    },
+    "aka": [
+      "hierba gatera",
+      "Nepeta cataria"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba de la planta Nepeta cataria, usada en infusiones tradicionales.",
+      "en": "Herb of the plant Nepeta cataria, used in traditional teas."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para la inquietud o los nervios",
+        "Uso tradicional para molestias del estómago y la diarrea"
+      ],
+      "en": [
+        "Traditional use for restlessness or nerves",
+        "Traditional use for stomach upset and diarrhea"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional para calmar la inquietud y para el estómago. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use to calm restlessness and for the stomach. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada.",
+        "Si estás dando pecho, consulta con tu médico.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "If you are breastfeeding, ask your doctor.",
+        "If symptoms persist or worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Hierba gatera (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=catnip2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1.2 a 12 g de hierba seca al día según la fuente.",
+        "en": "Adults: 1.2 to 12 g of dried herb a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=catnip2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "juniper",
+    "name": {
+      "es": "Enebro",
+      "en": "Juniper"
+    },
+    "aka": [
+      "enebro común",
+      "Juniperus communis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Frutos secos del enebro común (Juniperus communis), usados en infusiones tradicionales.",
+      "en": "Dried fruit of common juniper (Juniperus communis), used in traditional teas."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como diurético de uso ocasional",
+        "Uso tradicional para molestias digestivas leves"
+      ],
+      "en": [
+        "Traditional occasional diuretic",
+        "Traditional use for mild digestive discomfort"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional como diurético y para la digestión. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use as a diuretic and for digestion. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o tienes problemas del riñón.",
+        "Si estás dando pecho, consulta con tu médico.",
+        "Úsalo solo de forma ocasional, y consulta con tu médico si lo usas más tiempo."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or have kidney problems.",
+        "If you are breastfeeding, ask your doctor.",
+        "Use it only occasionally, and ask your doctor if you use it longer."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Enebro (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=juniper&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.3 a 12 g de fruto seco al día según la fuente.",
+        "en": "Adults: 0.3 to 12 g of dried fruit a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=juniper&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "birch",
+    "name": {
+      "es": "Abedul (hoja)",
+      "en": "Birch leaf"
+    },
+    "aka": [
+      "abedul",
+      "Betula"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hojas del abedul (Betula), un árbol de Europa y América del Norte, usadas en infusiones tradicionales.",
+      "en": "Leaves of the birch tree (Betula), a tree from Europe and North America, used in traditional teas."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como diurético de uso ocasional"
+      ],
+      "en": [
+        "Traditional occasional diuretic"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional y de uso ocasional. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as an occasional traditional herbal use. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada.",
+        "Si tienes problemas de los riñones o del corazón, consulta con tu médico antes de usarlo.",
+        "Si estás dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "If you have kidney or heart problems, ask your doctor before using it.",
+        "If you are breastfeeding, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Abedul (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=birch.bouleau&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.6 a 9 g de hoja seca al día según la fuente.",
+        "en": "Adults: 0.6 to 9 g of dried leaf a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=birch.bouleau&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lungwort",
+    "name": {
+      "es": "Pulmonaria (hierba pulmonaria)",
+      "en": "Lungwort (Pulmonaria)"
+    },
+    "aka": [
+      "pulmonaria",
+      "Pulmonaria officinalis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hoja seca de la planta Pulmonaria officinalis, usada en infusiones tradicionales.",
+      "en": "Dried leaf of the plant Pulmonaria officinalis, used in traditional teas."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para la mucosidad del bronquio y la tos",
+        "Uso tradicional para aliviar la garganta irritada"
+      ],
+      "en": [
+        "Traditional use for bronchial mucus and cough",
+        "Traditional use for a sore throat"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional para la tos y la garganta. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use for cough and throat. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico antes de usarla si estás embarazada o dando pecho.",
+        "Puede tener efecto diurético.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Ask your doctor before using it if you are pregnant or breastfeeding.",
+        "It may have a diuretic effect.",
+        "If symptoms persist or worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Pulmonaria (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lungwort.oral2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 2 a 4 g de hoja seca, 3 veces al día, según la fuente.",
+        "en": "Adults: 2 to 4 g of dried leaf, 3 times a day, per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lungwort.oral2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lactobacillus-acidophilus",
+    "name": {
+      "es": "Lactobacillus acidophilus",
+      "en": "Lactobacillus acidophilus"
+    },
+    "aka": [
+      "L. acidophilus",
+      "probiótico acidophilus"
+    ],
+    "category": "probioticos",
+    "what": {
+      "es": "Bacteria «buena» que vive en el intestino, la boca y la vagina. También está en algunos alimentos fermentados y en suplementos probióticos.",
+      "en": "A «good» bacterium that lives in the gut, mouth and vagina. It is also found in some fermented foods and in probiotic supplements."
+    },
+    "usedFor": {
+      "es": [
+        "Acompañar la diarrea que aparece con antibióticos",
+        "Apoyar el equilibrio de la flora intestinal"
+      ],
+      "en": [
+        "Alongside diarrhea caused by antibiotics",
+        "Supporting a healthy balance of gut bacteria"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para la diarrea. Para acné, eczema y otros usos no hay buena evidencia científica.",
+      "en": "MedlinePlus rates it as possibly effective for diarrhea. For acne, eczema and many other uses there is no good scientific evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases o hinchazón al principio.",
+        "Si tienes el sistema inmune debilitado o una enfermedad grave, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "It can cause gas or bloating at first.",
+        "If your immune system is weakened or you have a serious illness, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, do not take it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Lactobacillus acidophilus",
+        "url": "https://medlineplus.gov/druginfo/natural/790.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura.",
+        "en": "The source does not establish a safe amount."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/790.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "bifidobacterium-lactis",
+    "name": {
+      "es": "Bifidobacterium lactis",
+      "en": "Bifidobacterium lactis"
+    },
+    "aka": [
+      "B. lactis",
+      "Bifidobacterium animalis subsp. lactis"
+    ],
+    "category": "probioticos",
+    "what": {
+      "es": "Bacteria probiótica que vive en el intestino. Se usa en suplementos y también aparece en algunos productos lácteos.",
+      "en": "A probiotic bacterium that lives in the intestines. It is used in supplements and also appears in some dairy products."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el equilibrio de la flora intestinal",
+        "Acompañar el estreñimiento o el síndrome de intestino irritable"
+      ],
+      "en": [
+        "Supporting a healthy balance of gut bacteria",
+        "Alongside constipation or irritable bowel syndrome"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo considera posiblemente eficaz para algunos usos. Para la mayoría de los otros usos no hay buena evidencia científica.",
+      "en": "MedlinePlus considers it possibly effective for some uses. For most other uses there is no good scientific evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases o hinchazón, y en algunos niños diarrea.",
+        "Si tienes el sistema inmune debilitado, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "It can cause gas, bloating, and in some children diarrhea.",
+        "If your immune system is weakened, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, do not take it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Bifidobacterium animalis subsp. lactis",
+        "url": "https://medlineplus.gov/druginfo/natural/891.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura.",
+        "en": "The source does not establish a safe amount."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/891.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "shark-cartilage",
+    "name": {
+      "es": "Cartílago de tiburón",
+      "en": "Shark cartilage"
+    },
+    "aka": [
+      "cartílago de tiburón",
+      "shark cartilage"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Tejido de soporte de las aletas del tiburón. Se vende en cápsulas y polvo, y fue popular desde los años setenta.",
+      "en": "The supportive tissue in shark fins. It is sold in capsules and powder and became popular in the 1970s."
+    },
+    "usedFor": {
+      "es": [
+        "Se usa para molestias de las articulaciones (osteoartritis)",
+        "Se usa para la psoriasis, aunque sin buena evidencia"
+      ],
+      "en": [
+        "Used for joint discomfort (osteoarthritis)",
+        "Used for psoriasis, although without good evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay buena evidencia de que ayude contra el cáncer. Para la mayoría de los otros usos tampoco hay evidencia suficiente.",
+      "en": "MedlinePlus says there is no good evidence that it helps against cancer. For most other uses there is also not enough evidence."
+    },
+    "cautions": {
+      "es": [
+        "No sustituye tratamientos contra el cáncer ni para otras enfermedades.",
+        "Puede causar molestias digestivas en algunas personas.",
+        "Consulta con tu médico antes de usarlo, sobre todo si tienes cáncer o tomas medicamentos."
+      ],
+      "en": [
+        "It does not replace cancer treatment or treatment for other conditions.",
+        "It can cause digestive discomfort in some people.",
+        "Ask your doctor before using it, especially if you have cancer or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Shark Cartilage",
+        "url": "https://medlineplus.gov/druginfo/natural/909.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura.",
+        "en": "The source does not establish a safe amount."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/909.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "deer-antler-velvet",
+    "name": {
+      "es": "Terciopelo de asta de venado",
+      "en": "Deer antler velvet"
+    },
+    "aka": [
+      "deer velvet",
+      "terciopelo de venado"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Piel suave que cubre el asta del venado mientras crece. Se vende en cápsulas y polvo y contiene varias sustancias, incluidas hormonas femeninas.",
+      "en": "The soft skin covering a deer's antler while it grows. It is sold in capsules and powder and contains several substances, including female hormones."
+    },
+    "usedFor": {
+      "es": [
+        "Se usa para el rendimiento deportivo, sin buena evidencia",
+        "Se usa como tónico"
+      ],
+      "en": [
+        "Used for athletic performance, without good evidence",
+        "Used as a tonic"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Puede actuar como estrógeno.",
+      "en": "MedlinePlus says there is not enough reliable information to know if it helps. It may act like estrogen."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si tienes una condición que empeora con estrógenos, como cáncer de mama o endometriosis.",
+        "No se recomienda si estás embarazada o amamantando; consulta con tu médico.",
+        "Si tienes presión alta o tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Do not use it if you have a condition that worsens with estrogen, such as breast cancer or endometriosis.",
+        "It is not recommended if you are pregnant or breastfeeding; ask your doctor.",
+        "If you have high blood pressure or take medicines, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Deer Velvet",
+        "url": "https://medlineplus.gov/druginfo/natural/808.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura.",
+        "en": "The source does not establish a safe amount."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/808.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "royal-jelly",
+    "name": {
+      "es": "Jalea real",
+      "en": "Royal jelly"
+    },
+    "aka": [
+      "jalea real",
+      "royal jelly"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Secreción de las abejas obreras que alimentan a la reina. Es un producto fresco, espeso y ácido que se vende en cápsulas y en frascos.",
+      "en": "A secretion from worker bees that feed the queen. It is a fresh, thick, acidic product sold in capsules and jars."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de antioxidantes",
+        "Uso tradicional en herbolaria como tónico nutritivo"
+      ],
+      "en": [
+        "A source of antioxidants",
+        "Traditional herbal use as a nutritive tonic"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la reconoce como fuente de antioxidantes y como tónico nutritivo de uso tradicional. No hay buena evidencia de otros beneficios.",
+      "en": "Health Canada recognizes it as a source of antioxidants and a traditional nutritive tonic. There is no good evidence for other benefits."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si tienes antecedentes de asma o alergias.",
+        "Si tienes una reacción alérgica, deja de usarla de inmediato.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Do not use it if you have a history of asthma or allergies.",
+        "If you have an allergic reaction, stop using it right away.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Royal jelly monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/1086"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: como antioxidante, no más de 6 gramos de jalea real fresca al día; como tónico, entre 0,8 y 6 gramos al día según la fuente.",
+        "en": "Adults: as an antioxidant, no more than 6 grams of fresh royal jelly a day; as a tonic, between 0.8 and 6 grams a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/1086"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "chlorella",
+    "name": {
+      "es": "Chlorella",
+      "en": "Chlorella"
+    },
+    "aka": [
+      "alga chlorella",
+      "chlorella vulgaris"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Alga verde de agua dulce, muy pequeña, que se vende en polvo y en tabletas. Tiene proteína, vitaminas y minerales.",
+      "en": "A tiny green freshwater alga sold as powder and tablets. It contains protein, vitamins and minerals."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de proteína y vitaminas",
+        "Fuente de antioxidantes"
+      ],
+      "en": [
+        "A source of protein and vitamins",
+        "A source of antioxidants"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la reconoce como fuente de nutrientes y antioxidantes. No hay buena evidencia de que trate enfermedades.",
+      "en": "Health Canada recognizes it as a source of nutrients and antioxidants. There is no good evidence that it treats diseases."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar molestias digestivas o cambiar el color de la orina.",
+        "Puede interferir con algunos medicamentos; sepáralo de ellos varias horas.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It can cause digestive discomfort or change the color of urine.",
+        "It may interact with some medicines; take it hours apart from them.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Chlorella monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_chlorella--cholrella-vulgaris_english.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 6 gramos de chlorella al día según la fuente.",
+        "en": "Adults: no more than 6 grams of chlorella a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_chlorella--cholrella-vulgaris_english.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "cordyceps",
+    "name": {
+      "es": "Cordyceps",
+      "en": "Cordyceps"
+    },
+    "aka": [
+      "cordyceps militaris",
+      "hongo cordyceps"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hongo que se cultiva en laboratorio o en granos para vender en cápsulas y polvo. Contiene polisacáridos y antioxidantes.",
+      "en": "A fungus grown in labs or on grains and sold in capsules and powder. It contains polysaccharides and antioxidants."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de polisacáridos de hongos",
+        "Uso tradicional en la medicina herbal de China"
+      ],
+      "en": [
+        "A source of fungal polysaccharides",
+        "Traditional use in Chinese herbal medicine"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. No hay suficiente evidencia en personas para otros usos.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. There is not enough evidence in people for other uses."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Si tienes diabetes o tomas anticoagulantes, consulta con tu médico antes de usarlo.",
+        "Si tienes una enfermedad grave, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you have diabetes or take blood thinners, ask your doctor before using it.",
+        "If you have a serious illness, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mushrooms monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 3 gramos de hongo seco al día según la fuente.",
+        "en": "Adults: no more than 3 grams of dried mushroom a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lions-mane",
+    "name": {
+      "es": "Melena de león (Hericium)",
+      "en": "Lion's mane (Hericium)"
+    },
+    "aka": [
+      "lion's mane",
+      "hericium",
+      "melena de león",
+      "hongo melena de león"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hongo blanco y peludo, parecido a una melena. Se cultiva y se vende en cápsulas, polvo y té.",
+      "en": "A white, shaggy mushroom that looks like a mane. It is grown and sold in capsules, powder and tea."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de polisacáridos y antioxidantes de hongos",
+        "Se vende en cápsulas, polvo y té"
+      ],
+      "en": [
+        "A source of fungal polysaccharides and antioxidants",
+        "Sold in capsules, powder and tea"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo incluye como fuente de polisacáridos y antioxidantes. La evidencia en personas sobre memoria es muy limitada.",
+      "en": "Health Canada includes it as a source of polysaccharides and antioxidants. Evidence in people on memory is very limited."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Si tienes diabetes, consulta con tu médico antes de usarlo.",
+        "Si tienes una reacción alérgica, deja de usarlo y busca atención médica."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you have diabetes, ask your doctor before using it.",
+        "If you have an allergic reaction, stop using it and seek medical care."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mushrooms monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 2,8 gramos de hongo seco al día según la fuente.",
+        "en": "Adults: no more than 2.8 grams of dried mushroom a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "maitake",
+    "name": {
+      "es": "Maitake",
+      "en": "Maitake"
+    },
+    "aka": [
+      "hongo maitake",
+      "grifola frondosa",
+      "hen of the woods"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hongo grande que crece en la base de los árboles. Se come en la cocina y también se vende en cápsulas y polvo.",
+      "en": "A large mushroom that grows at the base of trees. It is eaten as food and also sold in capsules and powder."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de polisacáridos y antioxidantes de hongos",
+        "Se vende en cápsulas, polvo y como hongo para cocinar"
+      ],
+      "en": [
+        "A source of fungal polysaccharides and antioxidants",
+        "Sold in capsules, powder and as a mushroom for cooking"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. No hay suficiente evidencia en personas para otros usos.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. There is not enough evidence in people for other uses."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Si tienes diabetes o tomas anticoagulantes, consulta con tu médico antes de usarlo.",
+        "Si tienes una enfermedad grave o infección, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you have diabetes or take blood thinners, ask your doctor before using it.",
+        "If you have a serious illness or an infection, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mushrooms monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 7 gramos de hongo seco al día según la fuente.",
+        "en": "Adults: no more than 7 grams of dried mushroom a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "chaga",
+    "name": {
+      "es": "Chaga",
+      "en": "Chaga"
+    },
+    "aka": [
+      "inonotus obliquus",
+      "hongo chaga"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hongo que crece sobre todo en abedules de climas fríos. Se vende en polvo, extracto y té.",
+      "en": "A fungus that grows mainly on birch trees in cold climates. It is sold as powder, extract and tea."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de polisacáridos y antioxidantes de hongos",
+        "Se vende en polvo, extracto y té"
+      ],
+      "en": [
+        "A source of fungal polysaccharides and antioxidants",
+        "Sold as powder, extract and tea"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. La evidencia en personas es muy escasa.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. Evidence in people is very scarce."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Si tienes diabetes o tomas anticoagulantes, consulta con tu médico antes de usarlo.",
+        "Puede interferir con medicamentos para el sistema inmune; pregunta a tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you have diabetes or take blood thinners, ask your doctor before using it.",
+        "It may interfere with immune-system medicines; ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mushrooms monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 3,6 gramos de hongo seco al día según la fuente.",
+        "en": "Adults: no more than 3.6 grams of dried mushroom a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "shiitake",
+    "name": {
+      "es": "Shiitake",
+      "en": "Shiitake"
+    },
+    "aka": [
+      "hongo shiitake",
+      "lentinula edodes"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hongo muy común en la cocina asiática. Fresco o seco, también se vende en cápsulas y polvo.",
+      "en": "A very common mushroom in Asian cooking. Fresh or dried, it is also sold in capsules and powder."
+    },
+    "usedFor": {
+      "es": [
+        "Alimento rico en fibra y nutrientes de hongos",
+        "Fuente de polisacáridos y antioxidantes"
+      ],
+      "en": [
+        "A food with fiber and mushroom nutrients",
+        "A source of polysaccharides and antioxidants"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Como alimento es seguro en cantidades normales. Como suplemento, la evidencia en personas es limitada.",
+      "en": "As food it is safe in normal amounts. As a supplement, the evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar reacciones en la piel o molestias digestivas en algunas personas.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo como suplemento.",
+        "Si tienes alergias a los hongos, no lo uses y consulta con tu médico."
+      ],
+      "en": [
+        "It can cause skin reactions or digestive discomfort in some people.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it as a supplement.",
+        "If you are allergic to mushrooms, do not use it and ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mushrooms monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 6 gramos de hongo seco al día según la fuente.",
+        "en": "Adults: no more than 6 grams of dried mushroom a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "turkey-tail",
+    "name": {
+      "es": "Cola de pavo (Trametes)",
+      "en": "Turkey tail (Trametes)"
+    },
+    "aka": [
+      "trametes versicolor",
+      "hongo cola de pavo",
+      "kawaratake"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hongo de colores que crece en troncos caídos. Se vende en cápsulas, polvo y extracto, y se usa mucho en la medicina tradicional de Asia.",
+      "en": "A colorful mushroom that grows on fallen logs. It is sold in capsules, powder and extract and is widely used in traditional Asian medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de polisacáridos y antioxidantes de hongos",
+        "Uso tradicional en la medicina de Asia"
+      ],
+      "en": [
+        "A source of fungal polysaccharides and antioxidants",
+        "Traditional use in Asian medicine"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. No hay suficiente evidencia en personas para otros usos.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. There is not enough evidence in people for other uses."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Si tienes una enfermedad grave o una infección, consulta con tu médico antes de usarlo.",
+        "Si tienes una reacción alérgica, deja de usarlo y busca atención médica."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you have a serious illness or an infection, ask your doctor before using it.",
+        "If you have an allergic reaction, stop using it and seek medical care."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mushrooms monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 5 gramos de hongo seco al día según la fuente.",
+        "en": "Adults: no more than 5 grams of dried mushroom a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tremella",
+    "name": {
+      "es": "Tremella (hongo de plata)",
+      "en": "Tremella (silver ear fungus)"
+    },
+    "aka": [
+      "tremella fuciformis",
+      "hongo de plata",
+      "silver ear"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hongo gelatinoso, blanco y transparente, que se usa en sopas y postres en Asia. También se vende en polvo y cápsulas.",
+      "en": "A gelatinous, white, translucent fungus used in soups and desserts in Asia. It is also sold as powder and capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Alimento con polisacáridos de hongos",
+        "Se vende en polvo y cápsulas"
+      ],
+      "en": [
+        "A food with fungal polysaccharides",
+        "Sold as powder and capsules"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. La evidencia en personas es muy limitada.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. Evidence in people is very limited."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Si tienes alergias a los hongos o reacciones en la piel, consulta con tu médico.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you are allergic to mushrooms or have skin reactions, ask your doctor.",
+        "If you take medicines, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mushrooms monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 3,6 gramos de hongo seco al día según la fuente.",
+        "en": "Adults: no more than 3.6 grams of dried mushroom a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "agaricus-blazei",
+    "name": {
+      "es": "Agaricus blazei (himematsutake)",
+      "en": "Agaricus blazei (himematsutake)"
+    },
+    "aka": [
+      "agaricus blazei",
+      "himematsutake",
+      "hongo del sol"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hongo originario de Brasil, cultivado sobre todo en Asia. Se vende en cápsulas, polvo y té.",
+      "en": "A mushroom native to Brazil and grown mainly in Asia. It is sold in capsules, powder and tea."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de polisacáridos y antioxidantes de hongos",
+        "Se vende en cápsulas, polvo y té"
+      ],
+      "en": [
+        "A source of fungal polysaccharides and antioxidants",
+        "Sold in capsules, powder and tea"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como fuente de polisacáridos y antioxidantes. No hay buena evidencia en personas de otros beneficios.",
+      "en": "Health Canada recognizes it as a source of polysaccharides and antioxidants. There is no good evidence in people for other benefits."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Si tienes diabetes, consulta con tu médico antes de usarlo.",
+        "Si tienes una reacción alérgica, deja de usarlo y busca atención médica."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you have diabetes, ask your doctor before using it.",
+        "If you have an allergic reaction, stop using it and seek medical care."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mushrooms monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 9 gramos de hongo seco al día según la fuente.",
+        "en": "Adults: no more than 9 grams of dried mushroom a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "gelatin",
+    "name": {
+      "es": "Gelatina",
+      "en": "Gelatin"
+    },
+    "aka": [
+      "gelatina",
+      "colágeno de gelatina"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína que se obtiene del colágeno animal, sobre todo de vacas y cerdos. Se usa en alimentos y en cápsulas.",
+      "en": "A protein obtained from animal collagen, mostly from cows and pigs. It is used in foods and capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar proteína en la comida",
+        "Se usa para la piel y las uñas, sin buena evidencia"
+      ],
+      "en": [
+        "Adding protein to food",
+        "Used for skin and nails, without good evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que para la mayoría de los usos no hay buena evidencia. Para la diarrea la gelatina tanino se considera posiblemente ineficaz.",
+      "en": "MedlinePlus says there is no good evidence for most uses. For diarrhea, gelatin tannate is considered possibly ineffective."
+    },
+    "cautions": {
+      "es": [
+        "Las cantidades altas pueden causar molestias en la boca y la garganta.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarla como suplemento.",
+        "Si tienes alergias a productos animales, consulta con tu médico."
+      ],
+      "en": [
+        "High amounts can cause discomfort in the mouth and throat.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it as a supplement.",
+        "If you have allergies to animal products, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Gelatin",
+        "url": "https://medlineplus.gov/druginfo/natural/1051.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1051.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "black-tea",
+    "name": {
+      "es": "Té negro",
+      "en": "Black tea"
+    },
+    "aka": [
+      "té negro",
+      "camellia sinensis negro"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Té hecho de hojas de Camellia sinensis que se fermentan. Tiene cafeína, que afecta el estado de alerta, y antioxidantes.",
+      "en": "A tea made from fermented Camellia sinensis leaves. It contains caffeine, which affects alertness, and antioxidants."
+    },
+    "usedFor": {
+      "es": [
+        "Bebida para estar más alerta por la cafeína",
+        "Bebida común con antioxidantes"
+      ],
+      "en": [
+        "A drink for alertness because of its caffeine",
+        "A common drink with antioxidants"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como probablemente eficaz para la alerta mental, por su cafeína. Para otros usos la evidencia es menor.",
+      "en": "MedlinePlus rates it as likely effective for mental alertness, because of its caffeine. For other uses the evidence is weaker."
+    },
+    "cautions": {
+      "es": [
+        "La cafeína puede causar dolor de cabeza, nerviosismo o latidos irregulares.",
+        "Si estás embarazada o amamantando, consulta con tu médico sobre la cafeína.",
+        "Si tomas medicamentos o tienes problemas del corazón, consulta con tu médico."
+      ],
+      "en": [
+        "Caffeine can cause headache, nervousness or irregular heartbeat.",
+        "If you are pregnant or breastfeeding, ask your doctor about caffeine.",
+        "If you take medicines or have heart problems, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Black Tea",
+        "url": "https://medlineplus.gov/druginfo/natural/997.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: unas 4 tazas de té negro al día se consideran probablemente seguras según la fuente.",
+        "en": "Adults: about 4 cups of black tea a day are considered likely safe, according to the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/997.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "alfalfa",
+    "name": {
+      "es": "Alfalfa",
+      "en": "Alfalfa"
+    },
+    "aka": [
+      "alfalfa en brotes",
+      "medicago sativa"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta que se usa sobre todo como forraje. Las personas la comen en brotes o como hierba, y tiene calcio, potasio y vitaminas.",
+      "en": "A plant mainly grown as livestock feed. People eat it as sprouts or herb, and it contains calcium, potassium and vitamins."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar minerales y vitaminas en la comida",
+        "Uso popular para el colesterol, sin buena evidencia"
+      ],
+      "en": [
+        "Adding minerals and vitamins to food",
+        "Popular use for cholesterol, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Con cantidades altas o uso prolongado puede ser inseguro.",
+      "en": "MedlinePlus says there is not enough reliable information to know if it helps. In high amounts or long-term use it may be unsafe."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar síntomas parecidos al lupus en algunas personas, sobre todo con uso prolongado.",
+        "Si tienes una enfermedad autoinmune, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o amamantando, evítalo y consulta con tu médico."
+      ],
+      "en": [
+        "Long-term use can cause lupus-like reactions in some people.",
+        "If you have an autoimmune disease, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, avoid it and ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Alfalfa",
+        "url": "https://medlineplus.gov/druginfo/natural/19.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/19.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "oregano-oil",
+    "name": {
+      "es": "Aceite de orégano",
+      "en": "Oregano oil"
+    },
+    "aka": [
+      "orégano",
+      "origanum vulgare",
+      "aceite de oregano"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba de sabor fuerte que se usa en la cocina. Su aceite, muy concentrado, se vende en cápsulas y para la piel.",
+      "en": "A strongly flavored herb used in cooking. Its very concentrated oil is sold in capsules and for the skin."
+    },
+    "usedFor": {
+      "es": [
+        "Condimento en la comida",
+        "Uso popular para la tos y la digestión, sin buena evidencia"
+      ],
+      "en": [
+        "A seasoning in food",
+        "Popular use for cough and digestion, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable. En alimentos es probablemente seguro, pero el aceite concentrado puede irritar la piel.",
+      "en": "MedlinePlus says there is not enough reliable information. In foods it is likely safe, but concentrated oil can irritate the skin."
+    },
+    "cautions": {
+      "es": [
+        "El aceite concentrado puede irritar la piel y el estómago.",
+        "Si estás embarazada o amamantando, no lo tomes en cantidades de medicina sin hablar con tu médico.",
+        "Si tienes problemas de estómago o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "Concentrated oil can irritate the skin and stomach.",
+        "If you are pregnant or breastfeeding, do not take it in medicinal amounts without talking to your doctor.",
+        "If you have stomach problems or take medicines, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Oregano",
+        "url": "https://medlineplus.gov/druginfo/natural/644.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/644.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "clove",
+    "name": {
+      "es": "Clavo de olor",
+      "en": "Clove"
+    },
+    "aka": [
+      "clavo",
+      "clavo de olor",
+      "syzygium aromaticum"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Botón seco de la flor de un árbol de Indonesia. Es una especia común, y su aceite contiene eugenol.",
+      "en": "The dried flower bud of a tree native to Indonesia. It is a common spice, and its oil contains eugenol."
+    },
+    "usedFor": {
+      "es": [
+        "Especia para la comida",
+        "Uso popular para el dolor de muelas, sin buena evidencia"
+      ],
+      "en": [
+        "A spice for food",
+        "Popular use for toothache, without good evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la considera posiblemente eficaz en algunos usos. Para la mayoría de los otros usos no hay buena evidencia.",
+      "en": "MedlinePlus considers it possibly effective for some uses. For most other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "El aceite aplicado en la boca o en las encías puede irritar y dañar el tejido.",
+        "Los cigarros de clavo son muy dañinos; no los uses.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Oil applied in the mouth or on the gums can irritate and damage tissue.",
+        "Clove cigarettes are very harmful; do not use them.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Clove",
+        "url": "https://medlineplus.gov/druginfo/natural/251.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/251.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "calendula",
+    "name": {
+      "es": "Caléndula",
+      "en": "Calendula"
+    },
+    "aka": [
+      "flor de muerto",
+      "pot marigold",
+      "calendula officinalis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Flor anaranjada que se usa en infusiones y cremas. No es la misma planta que las caléndulas de jardín de la familia Tagetes.",
+      "en": "An orange flower used in teas and creams. It is not the same plant as the garden marigolds of the Tagetes genus."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular en cremas para la piel",
+        "Uso popular para molestias de la boca y la garganta, sin buena evidencia"
+      ],
+      "en": [
+        "Popular use in skin creams",
+        "Popular use for mouth and throat discomfort, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. La flor se considera probablemente segura.",
+      "en": "MedlinePlus says there is not enough reliable information to know if it helps. The flower is considered likely safe."
+    },
+    "cautions": {
+      "es": [
+        "No la tomes por boca si estás embarazada: podría causar aborto espontáneo.",
+        "Si amamantas, consulta con tu médico antes de usarla.",
+        "Si eres alérgico a las plantas de la familia de las margaritas, consulta con tu médico."
+      ],
+      "en": [
+        "Do not take it by mouth if you are pregnant; it might cause a miscarriage.",
+        "If you are breastfeeding, ask your doctor before using it.",
+        "If you are allergic to plants in the daisy family, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Calendula",
+        "url": "https://medlineplus.gov/druginfo/natural/235.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/235.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dong-quai",
+    "name": {
+      "es": "Dong quai",
+      "en": "Dong quai"
+    },
+    "aka": [
+      "angelica sinensis",
+      "dang gui"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz de una planta de la familia del perejil, la zanahoria y el apio. Es muy usada en la medicina china y puede afectar a las hormonas.",
+      "en": "The root of a plant in the parsley, carrot and celery family. It is widely used in Chinese medicine and may affect hormones."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para molestias de la menopausia, sin buena evidencia",
+        "Uso popular para los cólicos menstruales, sin buena evidencia"
+      ],
+      "en": [
+        "Popular use for menopausal symptoms, without good evidence",
+        "Popular use for menstrual cramps, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Uso prolongado en cantidades altas puede ser inseguro.",
+      "en": "MedlinePlus says there is not enough reliable information to know if it helps. Long-term use in high amounts may be unsafe."
+    },
+    "cautions": {
+      "es": [
+        "Puede hacer la piel más sensible al sol.",
+        "No lo uses si tienes cáncer sensible a hormonas, como cáncer de mama o de útero.",
+        "Si estás embarazada o amamantando, evítalo y consulta con tu médico."
+      ],
+      "en": [
+        "It can make skin more sensitive to sunlight.",
+        "Do not use it if you have hormone-sensitive cancer, such as breast or uterine cancer.",
+        "If you are pregnant or breastfeeding, avoid it and ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Dong Quai",
+        "url": "https://medlineplus.gov/druginfo/natural/936.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: en los estudios se usó hasta 150 mg al día, combinado con otros ingredientes, según la fuente.",
+        "en": "Adults: studies used up to 150 mg a day, combined with other ingredients, according to the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/936.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "eleuthero",
+    "name": {
+      "es": "Eleuterococo (ginseng siberiano)",
+      "en": "Eleuthero (Siberian ginseng)"
+    },
+    "aka": [
+      "eleuterococo",
+      "ginseng siberiano",
+      "eleutherococcus senticosus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Arbusto leñoso de Asia del Este y Siberia. No es un verdadero ginseng. Se usa como «adaptógeno», un término que se refiere a ayudar al cuerpo a manejar el estrés.",
+      "en": "A woody shrub from East Asia and Siberia. It is not a true ginseng. It is used as an «adaptogen», a term for helping the body cope with stress."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para el estrés y el cansancio, sin buena evidencia",
+        "Uso popular para el rendimiento deportivo, sin buena evidencia"
+      ],
+      "en": [
+        "Popular use for stress and tiredness, without good evidence",
+        "Popular use for athletic performance, without good evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para el herpes genital. Para la mayoría de los otros usos no hay buena evidencia.",
+      "en": "MedlinePlus rates it as possibly effective for genital herpes. For most other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar diarrea, malestar de estómago o dolor de cabeza.",
+        "Si estás embarazada o amamantando, evítalo y consulta con tu médico.",
+        "Si tienes diabetes, presión alta o tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause diarrhea, stomach upset or headache.",
+        "If you are pregnant or breastfeeding, avoid it and ask your doctor.",
+        "If you have diabetes, high blood pressure or take medicines, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Eleuthero",
+        "url": "https://medlineplus.gov/druginfo/natural/985.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/985.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "capsicum",
+    "name": {
+      "es": "Chile (capsicum)",
+      "en": "Capsicum (chili pepper)"
+    },
+    "aka": [
+      "chile",
+      "capsaicina",
+      "capsaicin",
+      "chili pepper"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruto del chile, que contiene capsaicina, la sustancia que le da el picor. Se come en la comida y su extracto se usa en cremas.",
+      "en": "The fruit of chili peppers, which contains capsaicin, the compound that gives heat. It is eaten as food and its extract is used in creams."
+    },
+    "usedFor": {
+      "es": [
+        "Uso en cremas para el dolor de los nervios y de las articulaciones",
+        "Condimento en la comida"
+      ],
+      "en": [
+        "Used in creams for nerve and joint pain",
+        "A seasoning in food"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como probablemente eficaz para el dolor de nervios en personas con diabetes, sobre todo en la piel.",
+      "en": "MedlinePlus rates it as likely effective for nerve pain in people with diabetes, mainly when applied to the skin."
+    },
+    "cautions": {
+      "es": [
+        "Puede irritar la boca, el estómago y los ojos; lávate bien las manos después de usarlo.",
+        "Si tienes problemas de estómago o úlceras, consulta con tu médico antes de tomarlo.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo como remedio."
+      ],
+      "en": [
+        "It can irritate the mouth, stomach and eyes; wash your hands well after using it.",
+        "If you have stomach problems or ulcers, ask your doctor before taking it.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it as medicine."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Capsicum",
+        "url": "https://medlineplus.gov/druginfo/natural/945.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/945.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "grapefruit",
+    "name": {
+      "es": "Toronja (pomelo)",
+      "en": "Grapefruit"
+    },
+    "aka": [
+      "toronja",
+      "pomelo",
+      "citrus paradisi"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Cítrico grande y amargo-dulce, fuente de vitamina C y fibra. Sus jugos afectan la forma en que el cuerpo procesa muchos medicamentos.",
+      "en": "A large citrus fruit, sweet and slightly bitter, rich in vitamin C and fiber. Its juice affects how the body processes many medicines."
+    },
+    "usedFor": {
+      "es": [
+        "Alimento con vitamina C y fibra",
+        "Uso popular para bajar de peso, sin buena evidencia"
+      ],
+      "en": [
+        "A food with vitamin C and fiber",
+        "Popular use for weight loss, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Las interacciones con medicamentos están bien documentadas.",
+      "en": "MedlinePlus says there is not enough reliable information to know if it helps. Interactions with medicines are well documented."
+    },
+    "cautions": {
+      "es": [
+        "Puede cambiar la forma en que tu cuerpo procesa muchos medicamentos; revisa con tu médico antes de usarlo.",
+        "Si tomas medicamentos para el corazón, la presión o el colesterol, consulta con tu médico.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo como remedio."
+      ],
+      "en": [
+        "It can change how your body processes many medicines; check with your doctor before using it.",
+        "If you take heart, blood pressure or cholesterol medicines, ask your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it as medicine."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Grapefruit",
+        "url": "https://medlineplus.gov/druginfo/natural/946.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/946.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "slippery-elm",
+    "name": {
+      "es": "Olmo rojo (corteza interna)",
+      "en": "Slippery elm"
+    },
+    "aka": [
+      "olmo americano",
+      "ulmus rubra",
+      "slippery elm bark"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Árbol de América del Norte. Solo se usa la parte interna de la corteza, que al masticarla se siente resbalosa.",
+      "en": "A tree native to North America. Only the inner bark is used; it feels slippery when chewed."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para la garganta irritada",
+        "Uso popular para molestias del estómago, sin buena evidencia"
+      ],
+      "en": [
+        "Popular use for a sore throat",
+        "Popular use for stomach discomfort, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Por vía oral es posiblemente segura para la mayoría.",
+      "en": "MedlinePlus says there is not enough reliable information to know if it helps. By mouth it is possibly safe for most people."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar reacciones alérgicas o irritación de la piel si se aplica.",
+        "Si estás embarazada, no lo uses: la tradición dice que puede causar aborto espontáneo; consulta con tu médico.",
+        "Si tomas medicamentos, sepáralos de esta planta y consulta con tu médico."
+      ],
+      "en": [
+        "It can cause allergic reactions or skin irritation when applied.",
+        "If you are pregnant, do not use it: folklore says it can cause a miscarriage; ask your doctor.",
+        "If you take medicines, separate them from this plant and ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Slippery Elm",
+        "url": "https://medlineplus.gov/druginfo/natural/978.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/978.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "wild-yam",
+    "name": {
+      "es": "Ñame silvestre",
+      "en": "Wild yam"
+    },
+    "aka": [
+      "ñame silvestre",
+      "dioscorea villosa",
+      "wild yam root"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta trepadora cuya raíz contiene diosgenina. En el laboratorio esa sustancia se convierte en hormonas, pero el cuerpo no las hace a partir de la planta.",
+      "en": "A climbing plant whose root contains diosgenin. In the lab that compound is converted into hormones, but the body does not make them from the plant."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para molestias de la menopausia, sin buena evidencia",
+        "Uso en cremas para la piel"
+      ],
+      "en": [
+        "Popular use for menopausal symptoms, without good evidence",
+        "Used in skin creams"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que, para los síntomas de la menopausia, la crema de ñame probablemente no ayuda. Puede actuar como estrógeno.",
+      "en": "MedlinePlus indicates that wild yam cream probably does not help menopausal symptoms. It may act like estrogen."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar vómito, malestar de estómago o dolor de cabeza en cantidades grandes.",
+        "No lo uses si tienes cáncer sensible a hormonas, como cáncer de mama.",
+        "Si estás embarazada o amamantando, evítalo y consulta con tu médico."
+      ],
+      "en": [
+        "Large amounts can cause vomiting, stomach upset or headache.",
+        "Do not use it if you have hormone-sensitive cancer, such as breast cancer.",
+        "If you are pregnant or breastfeeding, avoid it and ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Wild Yam",
+        "url": "https://medlineplus.gov/druginfo/natural/970.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/970.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "blessed-thistle",
+    "name": {
+      "es": "Cardo santo",
+      "en": "Blessed thistle"
+    },
+    "aka": [
+      "cardo bendito",
+      "cnicus benedictus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta con espinas de la región mediterránea. Contiene taninos, que son sustancias astringentes. No es lo mismo que el cardo mariano.",
+      "en": "A spiny plant from the Mediterranean region. It contains tannins, which are astringent compounds. It is not the same as milk thistle."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para la indigestión, sin buena evidencia",
+        "Uso popular para heridas, sin buena evidencia"
+      ],
+      "en": [
+        "Popular use for indigestion, without good evidence",
+        "Popular use for wounds, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si es segura o si ayuda como remedio.",
+      "en": "MedlinePlus says there is not enough reliable information to know if it is safe or helps as medicine."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar malestar de estómago y vómito en cantidades grandes de té.",
+        "Puede causar reacciones alérgicas en algunas personas.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Large amounts of tea can cause stomach upset and vomiting.",
+        "It can cause allergic reactions in some people.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Blessed Thistle",
+        "url": "https://medlineplus.gov/druginfo/natural/94.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/94.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pau-darco",
+    "name": {
+      "es": "Pau d'arco",
+      "en": "Pau d'arco"
+    },
+    "aka": [
+      "lapacho",
+      "taheebo",
+      "tabebuia impetiginosa"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Árbol de la Amazonía cuya corteza y madera se usan en remedios populares. La palabra significa «árbol del arco» en portugués.",
+      "en": "An Amazon tree whose bark and wood are used in folk remedies. The name means «bow tree» in Portuguese."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para el cáncer y la diabetes, sin buena evidencia",
+        "Uso popular para infecciones, sin buena evidencia"
+      ],
+      "en": [
+        "Popular use for cancer and diabetes, without good evidence",
+        "Popular use for infections, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus indica que no hay suficiente información confiable para saber si ayuda. Con cantidades altas puede ser peligroso.",
+      "en": "MedlinePlus says there is not enough reliable information to know if it helps. In high amounts it can be dangerous."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar náuseas, vómito, diarrea y mareo, y con cantidades altas sangrado interno.",
+        "No se conoce bien su seguridad durante el embarazo ni la lactancia; no lo uses sin hablar con tu médico.",
+        "Si tienes problemas de sangrado o tomas anticoagulantes, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause nausea, vomiting, diarrhea and dizziness, and in high amounts internal bleeding.",
+        "Its safety in pregnancy and breastfeeding is not known; do not use it without talking to your doctor.",
+        "If you have bleeding problems or take blood thinners, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Pau D'Arco",
+        "url": "https://medlineplus.gov/druginfo/natural/647.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como remedio.",
+        "en": "The source does not establish a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/647.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lavender",
+    "name": {
+      "es": "Lavanda",
+      "en": "Lavender"
+    },
+    "aka": [
+      "lavanda",
+      "lavandula"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta aromática de flores moradas. Su aroma se usa en perfumes, baños y aromaterapia, y también en infusiones.",
+      "en": "A fragrant plant with purple flowers. Its scent is used in perfumes, baths and aromatherapy, and it is also used in teas."
+    },
+    "usedFor": {
+      "es": [
+        "Aroma para relajarse en baños y aromaterapia",
+        "Se estudia para la ansiedad, con evidencia todavía limitada"
+      ],
+      "en": [
+        "Scent for relaxation in baths and aromatherapy",
+        "Studied for anxiety, with evidence still limited"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH indica que un producto de aceite de lavanda por vía oral podría ayudar a la ansiedad, pero los estudios son pequeños y tienen limitaciones.",
+      "en": "NCCIH says an oral lavender oil product might help anxiety, but the studies are small and have limitations."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar molestias de estómago, estreñimiento o cansancio.",
+        "Si tomas sedantes o medicamentos para la ansiedad, consulta con tu médico.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause stomach upset, constipation or tiredness.",
+        "If you take sedatives or anxiety medicines, ask your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Lavender",
+        "url": "https://www.nccih.nih.gov/health/lavender"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como suplemento.",
+        "en": "The source does not establish a safe amount as a supplement."
+      },
+      "source": "https://www.nccih.nih.gov/health/lavender"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "acai",
+    "name": {
+      "es": "Açaí",
+      "en": "Açaí"
+    },
+    "aka": [
+      "acai",
+      "palma de açaí",
+      "euterpe oleracea"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruto morado de una palmera de la Amazonía. Se vende como pulpa, polvo y cápsulas, y tiene antioxidantes.",
+      "en": "A purple fruit from an Amazon palm. It is sold as pulp, powder and capsules, and it contains antioxidants."
+    },
+    "usedFor": {
+      "es": [
+        "Alimento con antioxidantes",
+        "Uso popular para la energía, sin buena evidencia"
+      ],
+      "en": [
+        "A food with antioxidants",
+        "Popular use for energy, without good evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH indica que no hay suficiente información confiable para saber si ayuda. Algunos estudios pequeños muestran mejor defensa antioxidante.",
+      "en": "NCCIH says there is not enough reliable information to know if it helps. Some small studies show improved antioxidant defenses."
+    },
+    "cautions": {
+      "es": [
+        "Puede afectar los resultados de una resonancia magnética del tubo digestivo.",
+        "Puede interferir con medicamentos para la diabetes; si los tomas, consulta con tu médico.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It may affect magnetic resonance imaging results of the digestive tract.",
+        "It may interfere with diabetes medicines; if you take them, ask your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Acai",
+        "url": "https://www.nccih.nih.gov/health/acai"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como suplemento.",
+        "en": "The source does not establish a safe amount as a supplement."
+      },
+      "source": "https://www.nccih.nih.gov/health/acai"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "blueberry",
+    "name": {
+      "es": "Arándano azul en polvo",
+      "en": "Blueberry powder"
+    },
+    "aka": [
+      "arándano",
+      "arándano azul"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruta azul pequeña, que se vende en polvo liofilizado (fruta secada en frío) o como extracto. Contiene antioxidantes llamados antocianinas.",
+      "en": "Small blue fruit, sold as freeze-dried powder (fruit dried in the cold) or as an extract. It contains antioxidants called anthocyanins."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar fruta y antioxidantes a tu alimentación",
+        "Estudios sobre presión arterial, memoria y azúcar en sangre, con evidencia limitada"
+      ],
+      "en": [
+        "Adding fruit and antioxidants to your diet",
+        "Studies on blood pressure, memory and blood sugar, with limited evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay suficiente información confiable para la mayoría de los usos. En personas con presión alta, el polvo no la bajó.",
+      "en": "MedlinePlus says there is not enough reliable information for most uses. In people with high blood pressure, the powder did not lower it."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar estreñimiento, diarrea, náuseas o vómito en algunas personas.",
+        "Puede bajar el azúcar en sangre; si tomas medicamentos para la diabetes, consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usar cantidades de medicina."
+      ],
+      "en": [
+        "It may cause constipation, diarrhea, nausea or vomiting in some people.",
+        "It may lower blood sugar; if you take diabetes medicines, talk with your doctor.",
+        "If you are pregnant or breastfeeding, talk with your doctor before using medicinal amounts."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Blueberry",
+        "url": "https://medlineplus.gov/druginfo/natural/1013.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: 22 a 50 gramos al día de fruta liofilizada por hasta 16 semanas, según la fuente.",
+        "en": "Adults: 22 to 50 grams a day of freeze-dried fruit for up to 16 weeks, per the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1013.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "mangosteen",
+    "name": {
+      "es": "Mangostán",
+      "en": "Mangosteen"
+    },
+    "aka": [
+      "mangostán",
+      "mangosteen"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruta tropical de Asia. Su cáscara y su pulpa contienen compuestos antioxidantes llamados xantonas. Se vende como jugo, polvo o extracto.",
+      "en": "Tropical fruit from Asia. Its rind and pulp contain antioxidant compounds called xanthones. It is sold as juice, powder or extract."
+    },
+    "usedFor": {
+      "es": [
+        "Comerla como fruta o beberla como jugo en tu alimentación",
+        "Estudios sobre la salud de las encías, con evidencia limitada"
+      ],
+      "en": [
+        "Eating the fruit or drinking the juice as part of your diet",
+        "Studies on gum health, with limited evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz solo para la inflamación grave de las encías (periodontitis). Para la mayoría de los otros usos no hay evidencia suficiente.",
+      "en": "MedlinePlus rates it as possibly effective only for serious gum infection (periodontitis). For most other uses there is not enough evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede aumentar el riesgo de sangrado, sobre todo si tomas anticoagulantes o antiplaquetarios.",
+        "Suspéndela al menos 2 semanas antes de una cirugía, según la fuente.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It may increase bleeding risk, especially if you take anticoagulant or antiplatelet drugs.",
+        "Stop it at least 2 weeks before surgery, according to the source.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Mangosteen",
+        "url": "https://medlineplus.gov/druginfo/natural/1081.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: hasta 560 miligramos al día por hasta 12 semanas, según la fuente.",
+        "en": "Adults: up to 560 milligrams a day for up to 12 weeks, per the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1081.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "honey",
+    "name": {
+      "es": "Miel de abeja",
+      "en": "Honey"
+    },
+    "aka": [
+      "miel",
+      "miel de abeja"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Producto que hacen las abejas a partir del néctar de las flores. Es una mezcla de azúcares naturales con pequeñas cantidades de otros compuestos.",
+      "en": "A product made by bees from flower nectar. It is a mix of natural sugars with small amounts of other compounds."
+    },
+    "usedFor": {
+      "es": [
+        "Endulzar alimentos y bebidas de forma natural",
+        "Calmar la tos y cuidar heridas leves, según algunos estudios"
+      ],
+      "en": [
+        "Sweetening foods and drinks in a natural way",
+        "Easing cough and caring for minor wounds, according to some studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para heridas, quemaduras, tos y molestias en la boca. Para otros usos la evidencia es limitada.",
+      "en": "MedlinePlus rates it as possibly effective for wounds, burns, cough and mouth sores. For other uses the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "No des miel a bebés menores de 12 meses, por el riesgo de botulismo.",
+        "Puede aumentar el riesgo de sangrado si tomas anticoagulantes; consulta con tu médico.",
+        "Si tienes alergia al polen o diabetes, consulta con tu médico antes de tomarla en cantidades altas."
+      ],
+      "en": [
+        "Do not give honey to babies under 12 months old, because of the risk of botulism.",
+        "It may increase bleeding risk if you take anticoagulants; talk with your doctor.",
+        "If you have a pollen allergy or diabetes, talk with your doctor before taking large amounts."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Honey",
+        "url": "https://medlineplus.gov/druginfo/natural/738.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: 35 a 75 gramos al día por vía oral durante 1 a 4 semanas, según la fuente.",
+        "en": "Adults: 35 to 75 grams a day by mouth for 1 to 4 weeks, per the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/738.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pine-bark-extract",
+    "name": {
+      "es": "Extracto de corteza de pino marítimo",
+      "en": "Maritime pine bark extract"
+    },
+    "aka": [
+      "corteza de pino",
+      "pine bark"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Extracto de la corteza del pino marítimo francés. Contiene antioxidantes llamados proantocianidinas.",
+      "en": "Extract of the bark of the French maritime pine. It contains antioxidants called proanthocyanidins."
+    },
+    "usedFor": {
+      "es": [
+        "Estudiado para el asma y la circulación de las piernas",
+        "Estudiado para el dolor de rodilla por artrosis"
+      ],
+      "en": [
+        "Studied for asthma and leg circulation",
+        "Studied for knee pain from osteoarthritis"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para asma, circulación de las piernas y artrosis de rodilla. Para el colesterol no parece bajar el LDL, y para otros usos no hay evidencia suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for asthma, leg circulation and knee osteoarthritis. It does not appear to lower LDL cholesterol, and for other uses there is not enough evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar mareo y molestias del estómago.",
+        "Puede empeorar los síntomas si tienes enfermedades autoinmunes, como lupus o esclerosis múltiple.",
+        "Suspéndelo al menos 2 semanas antes de una cirugía, y consulta con tu médico si tomas medicamentos para la diabetes o anticoagulantes."
+      ],
+      "en": [
+        "It may cause dizziness and stomach upset.",
+        "It may worsen symptoms if you have autoimmune diseases, such as lupus or multiple sclerosis.",
+        "Stop it at least 2 weeks before surgery, and talk with your doctor if you take diabetes medicines or anticoagulants."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Maritime Pine",
+        "url": "https://medlineplus.gov/druginfo/natural/1019.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: 50 a 450 miligramos al día por hasta un año, según la fuente.",
+        "en": "Adults: 50 to 450 milligrams a day for up to one year, per the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1019.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "grape",
+    "name": {
+      "es": "Uva",
+      "en": "Grape"
+    },
+    "aka": [
+      "uva",
+      "uvas"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruta de la vid. Su piel, sus semillas y sus hojas contienen polifenoles llamados proantocianidinas. Se come como fruta o se bebe como jugo.",
+      "en": "Fruit of the grapevine. Its skin, seeds and leaves contain polyphenols called proanthocyanidins. It is eaten as fruit or drunk as juice."
+    },
+    "usedFor": {
+      "es": [
+        "Comerla como fruta o beberla como jugo en tu alimentación",
+        "Estudiada para la circulación de las piernas con extractos de semilla"
+      ],
+      "en": [
+        "Eating it as fruit or drinking it as juice in your diet",
+        "Studied for leg circulation with seed extracts"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para la mala circulación de las piernas con hinchazón (insuficiencia venosa crónica). Para otros usos no hay buena evidencia.",
+      "en": "MedlinePlus rates it as possibly effective for poor leg circulation with swelling (chronic venous insufficiency). For other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "El extracto puede aumentar el riesgo de sangrado, sobre todo si tomas anticoagulantes; consulta con tu médico.",
+        "Suspéndelo al menos 2 semanas antes de una cirugía programada.",
+        "Si estás embarazada o dando pecho, consulta con tu médico y come la fruta en cantidades de alimento."
+      ],
+      "en": [
+        "The extract may increase bleeding risk, especially if you take anticoagulants; talk with your doctor.",
+        "Stop it at least 2 weeks before a scheduled surgery.",
+        "If you are pregnant or breastfeeding, talk with your doctor and stick to amounts you would eat as food."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Grape",
+        "url": "https://medlineplus.gov/druginfo/natural/472.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura para el extracto.",
+        "en": "Adults: the source does not set a safe amount for the extract."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/472.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spearmint",
+    "name": {
+      "es": "Menta verde (hierbabuena)",
+      "en": "Spearmint"
+    },
+    "aka": [
+      "menta verde",
+      "hierbabuena"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba aromática de la familia de la menta. Sus hojas se usan para hacer té y como condimento.",
+      "en": "Aromatic herb from the mint family. Its leaves are used to make tea and as a seasoning."
+    },
+    "usedFor": {
+      "es": [
+        "Tomar té de menta verde como bebida aromática",
+        "Usos tradicionales para la memoria y la digestión, con poca evidencia"
+      ],
+      "en": [
+        "Drinking spearmint tea as an aromatic beverage",
+        "Traditional uses for memory and digestion, with little evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay buena evidencia para la memoria, la digestión, la artrosis ni las náuseas después de una cirugía. Se considera posiblemente segura por poco tiempo.",
+      "en": "MedlinePlus says there is no good evidence for memory, digestion, osteoarthritis or nausea after surgery. It is considered possibly safe for short-term use."
+    },
+    "cautions": {
+      "es": [
+        "Evita cantidades grandes durante el embarazo.",
+        "Si tienes problemas de hígado o de riñón, consulta con tu médico antes de tomar té o extractos.",
+        "Puede interactuar con medicamentos sedantes y con los que afectan el hígado; consulta con tu médico."
+      ],
+      "en": [
+        "Avoid large amounts during pregnancy.",
+        "If you have liver or kidney problems, talk with your doctor before drinking tea or taking extracts.",
+        "It may interact with sedative medicines and with those that affect the liver; talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Spearmint",
+        "url": "https://medlineplus.gov/druginfo/natural/845.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: 900 miligramos al día de extracto por hasta 90 días, o dos tazas de té al día por hasta 16 semanas, según la fuente.",
+        "en": "Adults: 900 milligrams a day of extract for up to 90 days, or two cups of tea a day for up to 16 weeks, per the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/845.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "bilberry",
+    "name": {
+      "es": "Arándano europeo (mirtilo)",
+      "en": "Bilberry"
+    },
+    "aka": [
+      "mirtilo",
+      "arándano europeo"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Pequeño fruto azul de Europa, parecido al arándano. Su fruto y sus hojas tienen antocianinas, y se vende como extracto.",
+      "en": "Small blue berry from Europe, similar to blueberry. Its fruit and leaves contain anthocyanins, and it is sold as an extract."
+    },
+    "usedFor": {
+      "es": [
+        "Usos tradicionales para la vista y la circulación",
+        "Estudiado para el azúcar en sangre, con evidencia limitada"
+      ],
+      "en": [
+        "Traditional uses for vision and circulation",
+        "Studied for blood sugar, with limited evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "El NCCIH dice que no se ha demostrado claramente que ayude a ninguna condición de salud. Los estudios en personas son pocos y pequeños.",
+      "en": "NCCIH says it has not been clearly shown to help any health condition. Studies in people are few and small."
+    },
+    "cautions": {
+      "es": [
+        "La fruta se considera segura en cantidades de alimento.",
+        "Las hojas pueden ser inseguras en cantidades altas o con uso prolongado.",
+        "Consulta con tu médico antes de usarla si tomas algún medicamento, estás embarazada o dando pecho."
+      ],
+      "en": [
+        "The fruit is considered safe in food amounts.",
+        "Leaves may be unsafe in high amounts or with long-term use.",
+        "Check with your doctor before use if you take any medicine, are pregnant or are breastfeeding."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Bilberry",
+        "url": "https://www.nccih.nih.gov/health/bilberry"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: hasta 160 miligramos al día por hasta 6 meses, en extractos de fruta usados en investigación, según la fuente.",
+        "en": "Adults: up to 160 milligrams a day for up to 6 months, in fruit extracts used in research, per the source."
+      },
+      "source": "https://www.nccih.nih.gov/health/bilberry"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "monk-fruit",
+    "name": {
+      "es": "Fruta del monje (luo han guo)",
+      "en": "Monk fruit"
+    },
+    "aka": [
+      "fruta del monje",
+      "luo han guo",
+      "monk fruit"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fruta de una planta del sur de China, que se usa como endulzante natural. Sus extractos se venden en polvo o en líquido.",
+      "en": "Fruit of a plant from southern China, used as a natural sweetener. Its extracts are sold as powder or liquid."
+    },
+    "usedFor": {
+      "es": [
+        "Endulzar bebidas y alimentos sin azúcar",
+        "Reemplazar el azúcar en algunas recetas"
+      ],
+      "en": [
+        "Sweetening drinks and foods without sugar",
+        "Replacing sugar in some recipes"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La FDA dice que no ha cuestionado su uso como endulzante y que no se ha definido una ingesta diaria aceptable.",
+      "en": "The FDA says it has not questioned its use as a sweetener, and no acceptable daily intake has been set."
+    },
+    "cautions": {
+      "es": [
+        "Algunos productos mezclan la fruta del monje con otros endulzantes; revisa la etiqueta.",
+        "Si tienes diabetes o tomas medicamentos, consulta con tu médico antes de usarlo como endulzante con frecuencia.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Some products mix monk fruit with other sweeteners; check the label.",
+        "If you have diabetes or take medicines, talk with your doctor before using it often as a sweetener.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: High-Intensity Sweeteners",
+        "url": "https://www.fda.gov/food/food-additives-petitions/high-intensity-sweeteners"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura; no se ha definido una ingesta diaria aceptable.",
+        "en": "Adults: the source does not set a safe amount; no acceptable daily intake has been defined."
+      },
+      "source": "https://www.fda.gov/food/food-additives-petitions/high-intensity-sweeteners"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pomegranate",
+    "name": {
+      "es": "Granada",
+      "en": "Pomegranate"
+    },
+    "aka": [
+      "granada",
+      "pomegranate"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruta roja con muchas semillas. Su jugo y su extracto contienen polifenoles, como las punicalaginas.",
+      "en": "Red fruit with many seeds. Its juice and extract contain polyphenols, such as punicalagins."
+    },
+    "usedFor": {
+      "es": [
+        "Tomar el jugo o comer la fruta como parte de tu alimentación",
+        "Estudiada para la presión arterial y el azúcar en sangre, con evidencia limitada"
+      ],
+      "en": [
+        "Drinking the juice or eating the fruit as part of your diet",
+        "Studied for blood pressure and blood sugar, with limited evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "El NCCIH dice que el jugo o el extracto podrían bajar un poco la presión arterial, y que se necesita más investigación. Para otros usos no hay evidencia suficiente.",
+      "en": "NCCIH says juice or extract may lower blood pressure modestly, and more research is needed. For other uses there is not enough evidence."
+    },
+    "cautions": {
+      "es": [
+        "El jugo se considera seguro; las raíces, los tallos y la cáscara pueden ser inseguros en cantidades grandes.",
+        "Pueden aparecer molestias digestivas o reacciones alérgicas en algunas personas.",
+        "Si tomas medicamentos, estás embarazada o das pecho, consulta con tu médico antes de usar extractos."
+      ],
+      "en": [
+        "Juice is considered safe; root, stem and peel may be unsafe in large amounts.",
+        "Some people may have digestive symptoms or allergic reactions.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor before using extracts."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Pomegranate",
+        "url": "https://www.nccih.nih.gov/health/pomegranate"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad recomendada.",
+        "en": "Adults: the source does not set a recommended amount."
+      },
+      "source": "https://www.nccih.nih.gov/health/pomegranate"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "noni",
+    "name": {
+      "es": "Noni",
+      "en": "Noni"
+    },
+    "aka": [
+      "morinda",
+      "fruta del noni"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruta tropical de un árbol del Pacífico, de olor fuerte. Se vende como jugo, polvo o extracto.",
+      "en": "Tropical fruit from a tree of the Pacific, with a strong smell. It is sold as juice, powder or extract."
+    },
+    "usedFor": {
+      "es": [
+        "Usos tradicionales para el resfriado y los problemas digestivos",
+        "Promovido para la salud del sistema inmune, aunque no hay estudios en personas que lo demuestren"
+      ],
+      "en": [
+        "Traditional uses for colds and digestive problems",
+        "Promoted for immune health, although studies in people have not shown benefit"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "El NCCIH dice que no se ha demostrado ningún beneficio en estudios con personas, y que los estudios en humanos son muy pocos.",
+      "en": "NCCIH says no benefit has been shown in studies of people, and very few studies in humans exist."
+    },
+    "cautions": {
+      "es": [
+        "Se han reportado casos de daño al hígado con jugo o té de noni, aunque no está claro si fue por el noni; consulta con tu médico antes de tomarlo.",
+        "Es alto en potasio: si tienes problemas de riñón, consulta con tu médico primero.",
+        "Puede no ser seguro con medicamentos que suben el potasio, bajan la presión o dañan el hígado."
+      ],
+      "en": [
+        "Liver toxicity has been reported in people drinking noni juice or tea, though it is unclear whether noni caused it; talk with your doctor before taking it.",
+        "It is high in potassium: if you have kidney disease, talk with your doctor first.",
+        "It may be unsafe with medicines that raise potassium, lower blood pressure or harm the liver."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Noni",
+        "url": "https://www.nccih.nih.gov/health/noni"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Adultos: la fuente no establece una cantidad segura.",
+        "en": "Adults: the source does not set a safe amount."
+      },
+      "source": "https://www.nccih.nih.gov/health/noni"
+    },
+    "reviewed": false
+  }
+]

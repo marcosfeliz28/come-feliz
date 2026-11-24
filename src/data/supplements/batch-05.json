@@ -1,0 +1,2788 @@
+[
+  {
+    "id": "serrapeptase",
+    "name": {
+      "es": "Serrapeptasa",
+      "en": "Serrapeptase"
+    },
+    "aka": [
+      "serratiopeptidasa",
+      "serratiopeptidase"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Enzima digestiva que produce una bacteria y que ayuda a descomponer proteínas, como las del moco. Se vende como suplemento en cápsulas de liberación retardada.",
+      "en": "A digestive enzyme made by a bacterium that helps break down proteins, such as those in mucus. It is sold as a supplement in delayed-release capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a aflojar el moco en la garganta y los oídos",
+        "Ayudar con la hinchazón y el dolor después de una cirugía dental"
+      ],
+      "en": [
+        "Helping loosen mucus in the throat and ears",
+        "Helping with swelling and pain after dental surgery"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lista estos usos como enzima proteolítica; la monografía no aporta evidencia clínica de calidad para ellos.",
+      "en": "Health Canada lists these uses for this proteolytic enzyme; the monograph gives no good-quality clinical evidence for them."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico si tienes úlceras, problemas de riñón o hígado, vas a operarte o tomas anticoagulantes o antiinflamatorios.",
+        "Deja de usarla si aparece sarpullido o dificultad para respirar.",
+        "Si estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "Talk with your doctor if you have ulcers, kidney or liver disorders, are having surgery, or take blood thinners or anti-inflammatory drugs.",
+        "Stop using it if a rash or trouble breathing occurs.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Serrapeptase monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=serrapeptase2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 30,000 a 120,000 unidades SU al día según la fuente (Health Canada), según el uso.",
+        "en": "Adults: 30,000 to 120,000 SU units per day according to the source (Health Canada), depending on use."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=serrapeptase2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "indole-3-carbinol",
+    "name": {
+      "es": "Indol-3-carbinol (I3C)",
+      "en": "Indole-3-carbinol (I3C)"
+    },
+    "aka": [
+      "I3C",
+      "indol-3-carbinol"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Compuesto vegetal que se forma cuando el cuerpo digiere las verduras crucíferas, como el brócoli, la col y la coliflor.",
+      "en": "A plant compound formed when the body digests cruciferous vegetables such as broccoli, cabbage and cauliflower."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar antioxidantes",
+        "Apoyar el equilibrio del metabolismo de los estrógenos"
+      ],
+      "en": [
+        "Providing antioxidants",
+        "Supporting the balance of estrogen metabolism"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lista usos de antioxidante y de equilibrio de estrógenos; no aporta evidencia clínica sólida para los efectos hormonales.",
+      "en": "Health Canada lists antioxidant and estrogen-balance uses; it gives no strong clinical evidence for hormonal effects."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos u otros productos naturales, consulta con tu médico antes de usarlo.",
+        "Si notas síntomas de hígado, como ojos o piel amarillos, deja de usarlo y consulta con tu médico.",
+        "No lo uses si estás embarazada o amamantando."
+      ],
+      "en": [
+        "If you take medicines or other natural products, talk with your doctor before using it.",
+        "If you notice liver symptoms such as yellow eyes or skin, stop using it and talk with your doctor.",
+        "Do not use it if you are pregnant or breastfeeding."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Indole-3-carbinol monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=indole3carbinol&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 200 a 400 mg al día según la fuente (Health Canada).",
+        "en": "Adults: 200 to 400 mg per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=indole3carbinol&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dim",
+    "name": {
+      "es": "DIM (diindolilmetano)",
+      "en": "DIM (diindolylmethane)"
+    },
+    "aka": [
+      "diindolilmetano",
+      "3,3'-diindolilmetano",
+      "diindolylmethane"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Compuesto que se forma al digerir verduras crucíferas como el brócoli y la col. Se vende como suplemento y es un antioxidante.",
+      "en": "A compound formed when cruciferous vegetables such as broccoli and cabbage are digested. It is sold as a supplement and is an antioxidant."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el dolor de mamas recurrente (mastalgia cíclica)",
+        "Apoyar el equilibrio del metabolismo de los estrógenos"
+      ],
+      "en": [
+        "Easing recurring breast pain (cyclical mastalgia)",
+        "Supporting the balance of estrogen metabolism"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lista el dolor de mamas recurrente y el equilibrio de estrógenos; la evidencia para estos usos es limitada.",
+      "en": "Health Canada lists recurring breast pain and estrogen balance; the evidence for these uses is limited."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Si tomas medicamentos u otros productos naturales, consulta con tu médico antes de usarlo.",
+        "Si notas síntomas de hígado, como ojos o piel amarillos u orina oscura, deja de usarlo y consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you take medicines or other natural products, talk with your doctor before using it.",
+        "If you notice liver symptoms such as yellow eyes or skin or dark urine, stop using it and talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Diindolylmethane (DIM) monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=diindolylmethane&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 60 a 200 mg al día según la fuente (Health Canada).",
+        "en": "Adults: 60 to 200 mg per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=diindolylmethane&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "carrot",
+    "name": {
+      "es": "Zanahoria (extracto de raíz)",
+      "en": "Carrot (root extract)"
+    },
+    "aka": [
+      "zanahoria",
+      "betacaroteno de zanahoria",
+      "carrot"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Raíz de la zanahoria en polvo o extracto. Es rica en betacaroteno, que el cuerpo convierte en vitamina A.",
+      "en": "Carrot root as a powder or extract. It is rich in beta-carotene, which the body converts into vitamin A."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitamina A a través del betacaroteno",
+        "Apoyar la vista y la piel"
+      ],
+      "en": [
+        "Providing vitamin A through beta-carotene",
+        "Supporting eyesight and skin"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lista el betacaroteno como fuente de vitamina A para la vista y la piel; no hay evidencia clínica de alta calidad para otros usos.",
+      "en": "Health Canada lists beta-carotene as a source of vitamin A for eyesight and skin; no high-quality clinical evidence is given for other uses."
+    },
+    "cautions": {
+      "es": [
+        "Si eres fumador, consulta con tu médico antes de tomarla en forma concentrada.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "If you smoke, talk with your doctor before taking it in concentrated form.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Carrot monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=carrot2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 390 a 18,000 µg de betacaroteno al día según la fuente (Health Canada).",
+        "en": "Adults: 390 to 18,000 µg of beta-carotene per day according to the source (Health Canada)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=carrot2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "papaya",
+    "name": {
+      "es": "Papaya",
+      "en": "Papaya"
+    },
+    "aka": [
+      "Carica papaya",
+      "fruta de papaya"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fruta tropical muy común en la alimentación. La fruta madura es alimento; la fruta verde y el látex contienen papaína, una enzima que descompone proteínas.",
+      "en": "A tropical fruit that is very common in food. Ripe fruit is food; unripe fruit and its latex contain papain, an enzyme that breaks down proteins."
+    },
+    "usedFor": {
+      "es": [
+        "Disfrutar la fruta madura como parte de una dieta variada",
+        "Aportar fibra y vitaminas a la alimentación"
+      ],
+      "en": [
+        "Enjoying ripe fruit as part of a varied diet",
+        "Adding fiber and vitamins to the diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay buena evidencia para usos como medicina como el cáncer o la diabetes; como alimento maduro es generalmente segura.",
+      "en": "MedlinePlus says there is no good evidence for medicinal uses such as cancer or diabetes; as ripe food it is generally safe."
+    },
+    "cautions": {
+      "es": [
+        "La fruta verde puede ser peligrosa para el esófago y en el embarazo.",
+        "Puede subir o bajar el efecto de medicamentos para el azúcar, la tiroides o la coagulación; consulta con tu médico.",
+        "Si tienes alergia al látex o a la papaína, evítala."
+      ],
+      "en": [
+        "Unripe fruit may harm the esophagus and is possibly unsafe in pregnancy.",
+        "It may change the effect of medicines for blood sugar, thyroid or blood clotting; talk with your doctor.",
+        "If you are allergic to latex or papain, avoid it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Papaya",
+        "url": "https://medlineplus.gov/druginfo/natural/488.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura como suplemento; la fruta madura se consume como alimento.",
+        "en": "The source does not set a safe amount as a supplement; ripe fruit is eaten as food."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/488.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "rose-hip",
+    "name": {
+      "es": "Escaramujo (rose hip)",
+      "en": "Rose hip"
+    },
+    "aka": [
+      "escaramujo",
+      "rosa mosqueta",
+      "rosa canina"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fruto de la rosa, que está justo debajo de los pétalos y tiene semillas. Se asocia con la vitamina C, aunque el secado y el procesado la reducen.",
+      "en": "The fruit of the rose plant, found just below the petals and containing seeds. It is often linked to vitamin C, though drying and processing reduce it."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el dolor y la rigidez de la osteoartritis",
+        "Aliviar el dolor después de una cirugía"
+      ],
+      "en": [
+        "Easing pain and stiffness from osteoarthritis",
+        "Easing pain after surgery"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus, según Natural Medicines, lo califica como posiblemente eficaz para la osteoartritis y el dolor después de una cesárea; para otros usos la evidencia no basta.",
+      "en": "MedlinePlus, citing Natural Medicines, rates it as possibly effective for osteoarthritis and for pain after a C-section; for other uses the evidence is not enough."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar diarrea; las cantidades altas aumentan el riesgo de piedras en el riñón.",
+        "Puede interactuar con anticoagulantes, litio, estrógenos y antiácidos con aluminio; consulta con tu médico.",
+        "Si estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "It may cause diarrhea; high amounts can raise the risk of kidney stones.",
+        "It may interact with blood thinners, lithium, estrogens and aluminum antacids; talk with your doctor.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Rose Hip",
+        "url": "https://medlineplus.gov/druginfo/natural/839.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: hasta 5 g al día por hasta 12 semanas, según la fuente (cantidad usada en estudios y en la práctica).",
+        "en": "Adults: up to 5 g per day for up to 12 weeks, according to the source (amount used in studies and practice)."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/839.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "peanut-oil",
+    "name": {
+      "es": "Aceite de cacahuate (maní)",
+      "en": "Peanut oil"
+    },
+    "aka": [
+      "aceite de maní",
+      "aceite de cacahuate",
+      "peanut oil"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite prensado de cacahuates. Es alto en grasas monoinsaturadas y bajo en grasas saturadas; se usa para cocinar.",
+      "en": "Oil pressed from peanuts. It is high in monounsaturated fat and low in saturated fat; it is used for cooking."
+    },
+    "usedFor": {
+      "es": [
+        "Cocinar con una grasa de origen vegetal",
+        "Sustituir grasas saturadas en la alimentación"
+      ],
+      "en": [
+        "Cooking with a plant-based fat",
+        "Replacing saturated fats in the diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay buena evidencia para el colesterol, el corazón o las articulaciones; como alimento es común.",
+      "en": "MedlinePlus says there is no good evidence for cholesterol, heart disease or joint pain; as food it is common."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar reacciones graves si eres alérgico al cacahuate, la soya o plantas de la familia de las leguminosas.",
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause serious reactions if you are allergic to peanuts, soy or related legumes.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Peanut Oil",
+        "url": "https://medlineplus.gov/druginfo/natural/483.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad médica segura; como alimento, su uso es común.",
+        "en": "The source does not set a safe medicinal amount; as food, its use is common."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/483.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "palm-oil",
+    "name": {
+      "es": "Aceite de palma",
+      "en": "Palm oil"
+    },
+    "aka": [
+      "aceite de palma roja",
+      "palm oil",
+      "aceite de palma"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite comestible que se obtiene del fruto de la palma. El aceite de palma rojo sin refinar es rico en betacaroteno, que el cuerpo convierte en vitamina A.",
+      "en": "An edible oil made from the fruit of the oil palm. Unrefined red palm oil is rich in beta-carotene, which the body converts into vitamin A."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar betacaroteno y vitamina A",
+        "Ayudar a tratar la falta de vitamina A en algunos casos"
+      ],
+      "en": [
+        "Providing beta-carotene and vitamin A",
+        "Helping with low vitamin A in some cases"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que el aceite de palma rojo probablemente ayuda a bajar la falta de vitamina A en niños y embarazadas en países en desarrollo; para otros usos no hay evidencia suficiente.",
+      "en": "MedlinePlus says red palm oil likely lowers the chance of low vitamin A in children and pregnant women in developing countries; for other uses there is not enough evidence."
+    },
+    "cautions": {
+      "es": [
+        "Contiene grasa que puede subir el colesterol LDL (malo); usarlo en exceso no se recomienda.",
+        "Puede aumentar el riesgo de sangrado con anticoagulantes; consulta con tu médico.",
+        "Si tomas suplementos de betacaroteno o vitamina A, consulta con tu médico porque la suma puede ser excesiva."
+      ],
+      "en": [
+        "It contains fat that can raise LDL (bad) cholesterol; excess use is discouraged.",
+        "It may increase bleeding risk with blood thinners; talk with your doctor.",
+        "If you take beta-carotene or vitamin A supplements, talk with your doctor because the total may be excessive."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Palm Oil",
+        "url": "https://medlineplus.gov/druginfo/natural/1139.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: de 7 a 12 g al día por hasta 6 meses, según la fuente (uso como medicina).",
+        "en": "Adults: 7 to 12 g per day for up to 6 months, according to the source (use as medicine)."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1139.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lipase",
+    "name": {
+      "es": "Lipasa (enzima digestiva)",
+      "en": "Lipase (digestive enzyme)"
+    },
+    "aka": [
+      "enzima lipasa",
+      "lipasa digestiva",
+      "lipase"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Enzima digestiva que descompone las grasas. Se encuentra en plantas, animales y hongos, y algunas personas la toman como suplemento.",
+      "en": "A digestive enzyme that breaks down fats. It occurs in plants, animals and molds, and some people take it as a supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar la indigestión y la acidez, según la idea de ayudar a digerir grasas",
+        "Facilitar la digestión de las grasas"
+      ],
+      "en": [
+        "Easing indigestion and heartburn, based on the idea of helping fat digestion",
+        "Making fat digestion easier"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay suficiente investigación confiable para saber si ayuda con algún uso.",
+      "en": "MedlinePlus says there is not enough reliable research to know whether it helps any use."
+    },
+    "cautions": {
+      "es": [
+        "No se sabe si es seguro tomarla por boca; evítala durante el embarazo y la lactancia.",
+        "Consulta con tu médico si tomas medicamentos, porque sus efectos con ellos son desconocidos.",
+        "Los medicamentos de enzimas pancreáticas son distintos; no los confundas con este producto."
+      ],
+      "en": [
+        "Its safety by mouth is not well known; avoid it during pregnancy and breastfeeding.",
+        "Talk with your doctor if you take medicines, because its effects with them are unknown.",
+        "Pancreatic enzyme medicines are different; do not confuse them with this product."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Lipase",
+        "url": "https://medlineplus.gov/druginfo/natural/203.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura ni confiable; siga la etiqueta y consulte a su médico.",
+        "en": "The source does not set a safe or reliable amount; follow the label and talk with your doctor."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/203.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "antioxidants",
+    "name": {
+      "es": "Suplementos antioxidantes",
+      "en": "Antioxidant supplements"
+    },
+    "aka": [
+      "antioxidantes",
+      "vitamina C y E",
+      "antioxidants"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Suplementos con vitaminas como la C y la E, o el betacaroteno, que se venden para contrarrestar el estrés oxidativo en las células.",
+      "en": "Supplements with vitamins such as C and E, or beta-carotene, sold to counter oxidative stress in cells."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar antioxidantes a la alimentación",
+        "Apoyar la salud de los ojos en casos de degeneración macular intermedia o avanzada"
+      ],
+      "en": [
+        "Providing antioxidants to the diet",
+        "Supporting eye health in intermediate or advanced macular degeneration"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que los suplementos no han demostrado prevenir el cáncer ni las enfermedades del corazón; el betacaroteno en cantidades altas aumentó el riesgo en fumadores.",
+      "en": "NCCIH says supplements have not been shown to prevent cancer or heart disease; high-amount beta-carotene raised lung cancer risk in smokers."
+    },
+    "cautions": {
+      "es": [
+        "Las cantidades altas pueden ser dañinas, sobre todo en personas de alto riesgo.",
+        "La vitamina E en cantidades altas puede aumentar el riesgo de sangrado; consulta con tu médico si tomas anticoagulantes.",
+        "Si tienes cáncer o recibes quimioterapia o radioterapia, consulta con tu médico antes de usarlos."
+      ],
+      "en": [
+        "High amounts can be harmful, especially in high-risk people.",
+        "High-amount vitamin E may increase bleeding risk; talk with your doctor if you take blood thinners.",
+        "If you have cancer or are receiving chemotherapy or radiation, talk with your doctor before using them."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Antioxidant Supplements: What You Need To Know",
+        "url": "https://www.nccih.nih.gov/health/antioxidant-supplements-what-you-need-to-know"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura; las cantidades altas pueden ser dañinas.",
+        "en": "The source does not set a safe amount; high amounts can be harmful."
+      },
+      "source": "https://www.nccih.nih.gov/health/antioxidant-supplements-what-you-need-to-know"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "glucomannan",
+    "name": {
+      "es": "Glucomanano (de konjac)",
+      "en": "Glucomannan (from konjac)"
+    },
+    "aka": [
+      "konjac",
+      "glucomanano"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fibra soluble que sale de la raíz del konjac, una planta de Asia. Absorbe mucho líquido y forma una masa gelatinosa en el estómago.",
+      "en": "A soluble fiber from the root of konjac, a plant from Asia. It absorbs a lot of water and forms a gel in the stomach."
+    },
+    "usedFor": {
+      "es": [
+        "Aumentar la fibra que comes",
+        "Apoyar el tránsito intestinal en estreñimiento ocasional"
+      ],
+      "en": [
+        "Adding fiber to your diet",
+        "Supporting bowel movements in occasional constipation"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada permite decir que ayuda a bajar el colesterol y como laxante de volumen, con límites de tiempo. Para otros usos la fuente no da información suficiente.",
+      "en": "Health Canada allows claims for lowering cholesterol and as a bulk laxative, with time limits. For other uses the source does not give enough information."
+    },
+    "cautions": {
+      "es": [
+        "Toma mucho líquido con cada toma y no la uses si tienes dificultad para tragar.",
+        "Al principio puede causar gases e hinchazón.",
+        "Si tienes diabetes, un intestino lento o estás embarazada o dando pecho, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Drink plenty of liquid with each intake and do not use it if you have trouble swallowing.",
+        "At first it may cause gas and bloating.",
+        "If you have diabetes, a slow bowel, or are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Glucomanano (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=glucomannan&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1 a 1,5 g, 3 veces al día según la fuente, para el colesterol.",
+        "en": "Adults: 1 to 1.5 g, 3 times a day per the source, for cholesterol."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=glucomannan&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "inulin",
+    "name": {
+      "es": "Inulina",
+      "en": "Inulin"
+    },
+    "aka": [
+      "inulina de achicoria",
+      "fibra de inulina"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fibra soluble de origen vegetal que está en la achicoria, la alcachofa de Jerusalén y el agave. Sirve de alimento a las bacterias buenas del intestino.",
+      "en": "A soluble plant fiber found in chicory, Jerusalem artichoke and agave. It feeds the helpful bacteria in the gut."
+    },
+    "usedFor": {
+      "es": [
+        "Aumentar la fibra de tu dieta",
+        "Alimentar las bacterias buenas del intestino",
+        "Apoyar el estreñimiento ocasional"
+      ],
+      "en": [
+        "Adding fiber to your diet",
+        "Feeding the helpful bacteria in the gut",
+        "Supporting occasional constipation"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la incluye como prebiótico y fuente de fibra, y como ayuda suave para el estreñimiento. Las pruebas en personas son limitadas.",
+      "en": "Health Canada includes it as a prebiotic and fiber source, and as a gentle aid for constipation. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases e hinchazón, sobre todo al empezar.",
+        "No la uses si tienes fiebre o problemas intestinales sin diagnosticar.",
+        "Si tienes una enfermedad intestinal o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It may cause gas and bloating, especially at the start.",
+        "Do not use it if you have fever or undiagnosed gut problems.",
+        "If you have a bowel disease or take medicines, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Prebióticos (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 5 a 15 g según la fuente, como prebiótico.",
+        "en": "Adults: 5 to 15 g per the source, as a prebiotic."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "fos",
+    "name": {
+      "es": "Fructooligosacáridos (FOS)",
+      "en": "Fructooligosaccharides (FOS)"
+    },
+    "aka": [
+      "FOS",
+      "oligofructosa"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Cadena corta de azúcares de origen vegetal, parecida a la inulina. El cuerpo no la digiere y llega al colon, donde la usan las bacterias buenas.",
+      "en": "A short chain of plant sugars, similar to inulin. The body does not digest it; it reaches the colon, where helpful bacteria use it."
+    },
+    "usedFor": {
+      "es": [
+        "Alimentar las bacterias buenas del intestino",
+        "Aumentar la fibra de tu dieta"
+      ],
+      "en": [
+        "Feeding the helpful bacteria in the gut",
+        "Adding fiber to your diet"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la incluye como prebiótico y fuente de fibra. No hay suficiente evidencia para otros usos.",
+      "en": "Health Canada includes it as a prebiotic and fiber source. There is not enough evidence for other uses."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases e hinchazón si consumes cantidades altas.",
+        "No la uses si tienes fiebre o problemas intestinales sin diagnosticar.",
+        "Si tienes el intestino irritable o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It may cause gas and bloating if you eat large amounts.",
+        "Do not use it if you have fever or undiagnosed gut problems.",
+        "If you have irritable bowel or take medicines, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Prebióticos (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 2.5 a 15 g según la fuente (FOS o scFOS).",
+        "en": "Adults: 2.5 to 15 g per the source (FOS or scFOS)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "gos",
+    "name": {
+      "es": "Galactooligosacáridos (GOS)",
+      "en": "Galactooligosaccharides (GOS)"
+    },
+    "aka": [
+      "GOS",
+      "transgalactooligosacáridos"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Azúcares de cadena corta obtenidos de la lactosa de la leche. El cuerpo no los digiere y llegan al colon, donde los usan las bacterias buenas.",
+      "en": "Short-chain sugars made from milk lactose. The body does not digest them; they reach the colon, where helpful bacteria use them."
+    },
+    "usedFor": {
+      "es": [
+        "Alimentar las bacterias buenas del intestino",
+        "Aumentar la fibra de tu dieta"
+      ],
+      "en": [
+        "Feeding the helpful bacteria in the gut",
+        "Adding fiber to your diet"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo incluye en su monografía de prebióticos como fuente de prebiótico y de fibra. La evidencia en personas es limitada.",
+      "en": "Health Canada includes it in its prebiotic monograph as a prebiotic and fiber source. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases e hinchazón.",
+        "Contiene algo de lactosa; si tienes intolerancia a la lactosa, consulta con tu médico antes de usarlo.",
+        "No lo uses si tienes fiebre o problemas intestinales sin diagnosticar."
+      ],
+      "en": [
+        "It may cause gas and bloating.",
+        "It may contain some lactose; if you have lactose intolerance, ask your doctor before using it.",
+        "Do not use it if you have fever or undiagnosed gut problems."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Prebióticos (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 2 a 15 g según la fuente.",
+        "en": "Adults: 2 to 15 g per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "acacia-fiber",
+    "name": {
+      "es": "Fibra de acacia (goma arábiga)",
+      "en": "Acacia fiber (gum arabic)"
+    },
+    "aka": [
+      "goma arábiga",
+      "acacia"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fibra soluble de la savia de los árboles de acacia. Se usa como espesante en alimentos y como fibra en suplementos.",
+      "en": "A soluble fiber from the sap of acacia trees. It is used as a thickener in foods and as a fiber in supplements."
+    },
+    "usedFor": {
+      "es": [
+        "Aumentar la fibra de tu dieta",
+        "Alimentar las bacterias buenas del intestino"
+      ],
+      "en": [
+        "Adding fiber to your diet",
+        "Feeding the helpful bacteria in the gut"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la reconoce como fibra y prebiótico. Para otros usos la fuente no da información suficiente.",
+      "en": "Health Canada recognizes it as a fiber and prebiotic. For other uses the source does not give enough information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases e hinchazón.",
+        "Si la usas por más de unas semanas, consulta con tu médico.",
+        "No la uses si tienes fiebre o problemas intestinales sin diagnosticar."
+      ],
+      "en": [
+        "It may cause gas and bloating.",
+        "If you use it for more than a few weeks, ask your doctor.",
+        "Do not use it if you have fever or undiagnosed gut problems."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Prebióticos (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 10 a 20 g según la fuente, como prebiótico.",
+        "en": "Adults: 10 to 20 g per the source, as a prebiotic."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "oat-beta-glucan",
+    "name": {
+      "es": "Beta-glucano de avena",
+      "en": "Oat beta-glucan"
+    },
+    "aka": [
+      "beta-glucano",
+      "fibra de avena soluble"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fibra soluble que está en el salvado de avena y de cebada. Al disolverse forma una sustancia espesa en el intestino.",
+      "en": "A soluble fiber found in the bran of oats and barley. When it dissolves it forms a thick gel in the gut."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el colesterol LDL junto con una dieta sana",
+        "Aumentar la fibra soluble de tu dieta"
+      ],
+      "en": [
+        "Supporting LDL cholesterol together with a healthy diet",
+        "Adding soluble fiber to your diet"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada reconoce que el beta-glucano de avena y de cebada ayuda a bajar el colesterol LDL. La fuente no da información suficiente para otros usos.",
+      "en": "Health Canada recognizes that oat and barley beta-glucan helps lower LDL cholesterol. The source does not give enough information for other uses."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases o hinchazón al principio.",
+        "Si tienes una enfermedad del sistema digestivo o tomas medicamentos, consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It may cause gas or bloating at first.",
+        "If you have a digestive disease or take medicines, ask your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Beta-glucano (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=beta.glucane&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 2 a 10 g de beta-glucano según la fuente (de avena o cebada).",
+        "en": "Adults: 2 to 10 g of beta-glucan per the source (oat or barley)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=beta.glucane&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "yeast-beta-glucan",
+    "name": {
+      "es": "Beta-glucano de levadura",
+      "en": "Yeast beta-glucan"
+    },
+    "aka": [
+      "glucano de levadura",
+      "beta-glucano"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Fibra de la pared celular de la levadura Saccharomyces cerevisiae. Se usa en suplementos para apoyar las defensas.",
+      "en": "A fiber from the cell wall of baker's yeast (Saccharomyces cerevisiae). It is used in supplements to support the immune system."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el sistema inmune",
+        "Ayudar a reducir la intensidad de los síntomas de resfriado en adultos que se resfrían a menudo"
+      ],
+      "en": [
+        "Supporting the immune system",
+        "Helping reduce the severity of cold symptoms in adults who catch colds often"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo autoriza para ayudar a reducir la gravedad de los síntomas de resfriado en adultos que se resfrían a menudo, tomado en invierno. Las pruebas son limitadas.",
+      "en": "Health Canada allows it to help reduce the severity of cold symptoms in adults who catch colds often, taken during winter. Evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "Si los síntomas de resfriado duran o empeoran, consulta con tu médico.",
+        "Si tienes una enfermedad que afecta las defensas o tomas medicamentos que las modifican, consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta antes con tu médico."
+      ],
+      "en": [
+        "If cold symptoms last or get worse, see your doctor.",
+        "If you have a condition that affects your immune system or take medicines that change it, ask your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor first."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Beta-glucano (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=beta.glucane&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: hasta 900 mg de beta-glucano de levadura según la fuente, para el sistema inmune.",
+        "en": "Adults: up to 900 mg of yeast beta-glucan per the source, for immune support."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=beta.glucane&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "digestive-enzymes",
+    "name": {
+      "es": "Enzimas digestivas",
+      "en": "Digestive enzymes"
+    },
+    "aka": [
+      "enzimas digestivas multienzima",
+      "enzimas para la digestión"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Proteínas que ayudan a romper los alimentos en partes más pequeñas, como grasas, almidones y proteínas. Pueden venir de plantas, animales, hongos o bacterias.",
+      "en": "Proteins that help break food into smaller pieces, such as fats, starches and proteins. They can come from plants, animals, fungi or bacteria."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a digerir ciertos alimentos",
+        "Ayudar a reducir la hinchazón después de comidas altas en grasa"
+      ],
+      "en": [
+        "Helping digest certain foods",
+        "Helping reduce bloating after high-fat meals"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada describe usos digestivos para cada enzima, pero no da una cantidad única. Las pruebas varían según la enzima.",
+      "en": "Health Canada describes digestive uses for each enzyme, but gives no single amount. Evidence varies by enzyme."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes diabetes, úlceras, una enfermedad del páncreas o fibrosis quística, consulta con tu médico antes de usarlas.",
+        "Si tomas anticoagulantes o antiinflamatorios, consulta con tu médico.",
+        "Si tienes alergia a la piña, a la papaya o al látex, no las uses."
+      ],
+      "en": [
+        "If you have diabetes, ulcers, a pancreas disease or cystic fibrosis, ask your doctor before using them.",
+        "If you take blood thinners or anti-inflammatories, ask your doctor.",
+        "If you are allergic to pineapple, papaya or latex, do not use them."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Enzimas digestivas (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura única; el máximo depende de cada enzima y de cada producto.",
+        "en": "The source does not set a single safe amount; the maximum depends on each enzyme and product."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lactase",
+    "name": {
+      "es": "Lactasa",
+      "en": "Lactase"
+    },
+    "aka": [
+      "enzima lactasa"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Enzima que rompe la lactosa, el azúcar de la leche. Sin suficiente lactasa, la lactosa puede causar gases y malestar.",
+      "en": "An enzyme that breaks down lactose, the sugar in milk. Without enough lactase, lactose can cause gas and discomfort."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a digerir la lactosa de la leche",
+        "Ayudar a reducir los síntomas de intolerancia a la lactosa"
+      ],
+      "en": [
+        "Helping digest lactose in milk",
+        "Helping reduce lactose intolerance symptoms"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada la autoriza para ayudar a digerir la lactosa y reducir los síntomas de intolerancia. La fuente describe el uso, pero no da una cantidad única.",
+      "en": "Health Canada allows it to help digest lactose and reduce intolerance symptoms. The source describes the use but gives no single amount."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes diabetes, consulta con tu médico antes de usarla.",
+        "Si estás embarazada o dando pecho, consulta con tu médico.",
+        "Si tienes alergia a la leche o síntomas graves después de comer lácteos, consulta con tu médico."
+      ],
+      "en": [
+        "If you have diabetes, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, ask your doctor.",
+        "If you are allergic to milk or have severe symptoms after dairy, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Enzimas digestivas (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 54,000 FCC ALU al día según la fuente, con una toma única de 18,000 FCC ALU.",
+        "en": "Adults: no more than 54,000 FCC ALU a day per the source, with 18,000 FCC ALU per single dose."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "alpha-galactosidase",
+    "name": {
+      "es": "Alfa-galactosidasa",
+      "en": "Alpha-galactosidase"
+    },
+    "aka": [
+      "alfa-galactosidasa",
+      "enzima para las legumbres"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Enzima que rompe los azúcares complejos de las legumbres y de algunas verduras, llamados oligosacáridos, para que no fermenten en el colon.",
+      "en": "An enzyme that breaks down complex sugars in beans and some vegetables, called oligosaccharides, so they do not ferment in the colon."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a digerir los oligosacáridos de las legumbres",
+        "Ayudar a reducir los gases después de comer legumbres"
+      ],
+      "en": [
+        "Helping digest oligosaccharides in beans",
+        "Helping reduce gas after eating beans"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la autoriza para ayudar a reducir el gas y la intolerancia a los oligosacáridos. Las pruebas son limitadas.",
+      "en": "Health Canada allows it to help reduce gas and oligosaccharide intolerance. Evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes diabetes, consulta con tu médico antes de usarla.",
+        "Si estás embarazada o dando pecho, consulta con tu médico.",
+        "Si el gas o la hinchazón no mejoran, consulta con tu médico."
+      ],
+      "en": [
+        "If you have diabetes, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, ask your doctor.",
+        "If gas or bloating does not improve, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Enzimas digestivas (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 3,000 FCC GalU al día según la fuente.",
+        "en": "Adults: no more than 3,000 FCC GalU a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "bromelain",
+    "name": {
+      "es": "Bromelina",
+      "en": "Bromelain"
+    },
+    "aka": [
+      "enzima de la piña"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Enzima que se obtiene del tallo y la fruta de la piña (Ananas comosus). Rompe proteínas durante la digestión.",
+      "en": "An enzyme obtained from pineapple stem and fruit (Ananas comosus). It breaks down proteins during digestion."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a digerir las proteínas",
+        "Uso tradicional para molestias leves e hinchazón"
+      ],
+      "en": [
+        "Helping digest proteins",
+        "Traditional use for mild pain and swelling"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la clasifica como enzima digestiva y menciona un uso tradicional para molestias leves e hinchazón. La evidencia es limitada.",
+      "en": "Health Canada lists it as a digestive enzyme and mentions a traditional use for minor pain and swelling. Evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes úlceras, lesiones del estómago o vas a operarte, consulta con tu médico antes de usarla.",
+        "Si tomas anticoagulantes o antiinflamatorios, consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you have ulcers, stomach lesions or are going to have surgery, ask your doctor before using it.",
+        "If you take blood thinners or anti-inflammatories, ask your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Enzimas digestivas (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 130,000,000 FCC PU al día según la fuente, con una toma única de 45,000,000 FCC PU.",
+        "en": "Adults: no more than 130,000,000 FCC PU a day per the source, with 45,000,000 FCC PU per single dose."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "papain",
+    "name": {
+      "es": "Papaína",
+      "en": "Papain"
+    },
+    "aka": [
+      "enzima de la papaya"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Enzima que se obtiene del látex de la papaya verde. Rompe proteínas durante la digestión.",
+      "en": "An enzyme obtained from the latex of green papaya. It breaks down proteins during digestion."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a digerir las proteínas",
+        "Apoyar la digestión después de comidas pesadas"
+      ],
+      "en": [
+        "Helping digest proteins",
+        "Supporting digestion after heavy meals"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la incluye entre las enzimas digestivas. La fuente no establece suficientes pruebas de beneficio.",
+      "en": "Health Canada includes it among digestive enzymes. The source does not establish enough evidence of benefit."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes alergia al látex o a la fruta, no la uses.",
+        "Si tienes úlceras o problemas de estómago, consulta con tu médico.",
+        "Si tienes diabetes o estás embarazada o dando pecho, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "If you are allergic to latex or fruit, do not use it.",
+        "If you have ulcers or stomach problems, ask your doctor.",
+        "If you have diabetes or are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Enzimas digestivas (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura para esta enzima.",
+        "en": "The source does not establish a safe amount for this enzyme."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "betaine-hcl",
+    "name": {
+      "es": "Clorhidrato de betaína",
+      "en": "Betaine hydrochloride"
+    },
+    "aka": [
+      "betaína",
+      "betaína HCl"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Forma de la betaína, un compuesto natural que está en la remolacha y en el trigo. El clorhidrato aporta ácido al estómago.",
+      "en": "A form of betaine, a natural compound found in beets and wheat. The hydrochloride form adds acid to the stomach."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la digestión como ayuda digestiva"
+      ],
+      "en": [
+        "Supporting digestion as a digestive aid"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la autoriza como ayuda digestiva. Para otros usos la fuente no da evidencia suficiente.",
+      "en": "Health Canada allows it as a digestive aid. For other uses the source does not give enough evidence."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes úlcera péptica o mucho ácido en el estómago, no la uses sin consultar con tu médico.",
+        "Si tienes colesterol alto, consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you have a peptic ulcer or too much stomach acid, do not use it without asking your doctor.",
+        "If you have high cholesterol, ask your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Betaína (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 180 a 3,500 mg de clorhidrato de betaína al día según la fuente, con una comida.",
+        "en": "Adults: 180 to 3,500 mg of betaine hydrochloride a day per the source, taken with a meal."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "peppermint-oil",
+    "name": {
+      "es": "Aceite de menta piperita",
+      "en": "Peppermint oil"
+    },
+    "aka": [
+      "menta piperita",
+      "peppermint"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Aceite de las hojas de la menta piperita. Contiene mentol, que le da su aroma y la sensación fresca.",
+      "en": "Oil from the leaves of peppermint. It contains menthol, which gives its scent and cool feeling."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el gas y las molestias digestivas leves",
+        "Calmar molestias del estómago"
+      ],
+      "en": [
+        "Easing gas and mild digestive discomfort",
+        "Calming mild stomach upset"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo autoriza como ayuda para el estómago y contra el gas. Con el aceite, la fuente también menciona el alivio de náuseas.",
+      "en": "Health Canada allows it as a stomach aid and for gas. For the oil, the source also mentions relief of nausea."
+    },
+    "cautions": {
+      "es": [
+        "Puede empeorar el reflujo o la acidez, sobre todo el aceite.",
+        "Si tienes cálculos biliares, anemia o una hernia de hiato, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It may worsen reflux or heartburn, especially the oil.",
+        "If you have gallstones, anemia or a hiatus hernia, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Menta piperita (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=peppermint.menthepoivree&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1.2 a 12 g de hoja seca, o de 60 a 800 µl de aceite, al día según la fuente.",
+        "en": "Adults: 1.2 to 12 g of dried leaf, or 60 to 800 µl of oil, a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=peppermint.menthepoivree&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "marshmallow-root",
+    "name": {
+      "es": "Raíz de malvavisco",
+      "en": "Marshmallow root"
+    },
+    "aka": [
+      "malvavisco",
+      "Althaea officinalis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz de la planta Althaea officinalis. Al mezclarse con agua forma una sustancia espesa y suave que se usa en remedios tradicionales.",
+      "en": "The root of Althaea officinalis. When mixed with water it forms a thick, soft gel used in traditional remedies."
+    },
+    "usedFor": {
+      "es": [
+        "Calmar la irritación de la boca y la garganta",
+        "Calmar la tos seca",
+        "Calmar el estómago irritado"
+      ],
+      "en": [
+        "Soothing irritated mouth and throat",
+        "Calming a dry cough",
+        "Soothing an irritated stomach"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la registra como uso tradicional a base de hierbas para la irritación de la garganta y del estómago. La evidencia en personas es limitada.",
+      "en": "Health Canada lists it as a traditional herbal use for throat and stomach irritation. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "Tómala varias horas antes o después de otros medicamentos.",
+        "Si estás embarazada o dando pecho, consulta con tu médico.",
+        "Si tus síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Take it a few hours before or after other medicines.",
+        "If you are pregnant or breastfeeding, ask your doctor.",
+        "If your symptoms persist or get worse, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Malvavisco, raíz (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=althaea.officinalis.root.racine2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1 a 15 g de raíz seca al día según la fuente para la garganta; de 6 a 15 g para el estómago.",
+        "en": "Adults: 1 to 15 g of dried root a day per the source for the throat; 6 to 15 g for the stomach."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=althaea.officinalis.root.racine2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "aloe-vera",
+    "name": {
+      "es": "Sábila (látex de aloe)",
+      "en": "Aloe vera (leaf latex)"
+    },
+    "aka": [
+      "aloe",
+      "sábila"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Jugo amarillo (látex) que sale de las hojas de la sábila, usado como laxante por boca. No es el gel transparente de la planta.",
+      "en": "Yellow latex from aloe leaves, used as a laxative by mouth. It is not the clear gel of the plant."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el estreñimiento ocasional",
+        "Uso tradicional como laxante estimulante de corta duración"
+      ],
+      "en": [
+        "Easing occasional constipation",
+        "Traditional use as a short-term stimulant laxative"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo autoriza como laxante estimulante de corta duración para el estreñimiento ocasional. La fuente no respalda otros usos.",
+      "en": "Health Canada allows it as a short-term stimulant laxative for occasional constipation. The source does not support other uses."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o dando pecho, ni si tienes fiebre o problemas intestinales sin diagnosticar.",
+        "Si tienes problemas de los riñones o tomas medicamentos del corazón, consulta con tu médico.",
+        "Si tienes diarrea, deja de usarlo y consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding, or if you have fever or undiagnosed gut problems.",
+        "If you have kidney problems or take heart medicines, ask your doctor.",
+        "If you have diarrhea, stop using it and ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Aloe oral (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=aloe.oral.orale2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 50 a 300 mg de látex seco al día según la fuente, como laxante estimulante por poco tiempo.",
+        "en": "Adults: 50 to 300 mg of dried latex a day per the source, as a short-term stimulant laxative."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=aloe.oral.orale2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dgl",
+    "name": {
+      "es": "Regaliz desglicirrizinado (DGL)",
+      "en": "Deglycyrrhizinated licorice (DGL)"
+    },
+    "aka": [
+      "DGL",
+      "regaliz sin glicirrizina"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz de regaliz a la que se le quitó la glicirrizina, el compuesto que puede subir la presión arterial. Se mastica antes de las comidas.",
+      "en": "Licorice root with the glycyrrhizin removed, the compound that can raise blood pressure. It is chewed before meals."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar molestias leves del tubo digestivo",
+        "Aliviar el dolor y la sensación de ardor en el estómago"
+      ],
+      "en": [
+        "Easing minor digestive tract discomfort",
+        "Easing stomach pain and burning"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la autoriza como uso tradicional para molestias leves del estómago. La evidencia en personas es limitada.",
+      "en": "Health Canada allows it as a traditional herbal use for minor stomach discomfort. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico si tienes presión alta o problemas del corazón o de los riñones.",
+        "Si estás embarazada o dando pecho, consulta con tu médico.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Ask your doctor if you have high blood pressure or heart or kidney problems.",
+        "If you are pregnant or breastfeeding, ask your doctor.",
+        "If symptoms persist or get worse, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Regaliz desglicirrizinado (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=deg.lic.reg.oral.orale2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 380 a 1,520 mg por toma, 3 veces al día según la fuente, masticado entre comidas.",
+        "en": "Adults: 380 to 1,520 mg per intake, 3 times a day per the source, chewed between meals."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=deg.lic.reg.oral.orale2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "artichoke-leaf",
+    "name": {
+      "es": "Hoja de alcachofa",
+      "en": "Artichoke leaf"
+    },
+    "aka": [
+      "alcachofa",
+      "Cynara scolymus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hojas de la planta de alcachofa (Cynara scolymus). Se usan en infusiones y extractos.",
+      "en": "The leaves of the globe artichoke plant (Cynara scolymus), used in teas and extracts."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar molestias digestivas como la indigestión",
+        "Apoyar el flujo de bilis"
+      ],
+      "en": [
+        "Easing digestive upset such as indigestion",
+        "Supporting bile flow"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la autoriza como uso tradicional para molestias digestivas y para el flujo de bilis. Las pruebas en personas son limitadas.",
+      "en": "Health Canada allows it as a traditional herbal use for digestive complaints and bile flow. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si tienes una obstrucción de los conductos biliares.",
+        "Si tienes cálculos biliares o estás embarazada o dando pecho, consulta con tu médico.",
+        "Si la indigestión persiste o empeora, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you have a bile duct blockage.",
+        "If you have gallstones or are pregnant or breastfeeding, ask your doctor.",
+        "If indigestion persists or gets worse, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Alcachofa (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=globe.artichoke.artichaut2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.6 a 10 g de hoja seca al día según la fuente, para la digestión.",
+        "en": "Adults: 0.6 to 10 g of dried leaf a day per the source, for digestion."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=globe.artichoke.artichaut2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "fennel",
+    "name": {
+      "es": "Hinojo",
+      "en": "Fennel"
+    },
+    "aka": [
+      "hinojo dulce",
+      "Foeniculum vulgare"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Semilla pequeña de la planta de hinojo. Tiene aroma parecido al anís y se usa en infusiones.",
+      "en": "The small seed of the fennel plant. It has an anise-like scent and is used in teas."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el gas y la hinchazón",
+        "Aliviar molestias digestivas leves"
+      ],
+      "en": [
+        "Easing gas and bloating",
+        "Easing mild digestive discomfort"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo autoriza como uso tradicional para la hinchazón, el gas y los cólicos. Las pruebas en personas son limitadas.",
+      "en": "Health Canada allows it as a traditional herbal use for bloating, gas and cramps. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada.",
+        "Si estás dando pecho, tienes dolor abdominal fuerte o los síntomas persisten, consulta con tu médico.",
+        "Si tienes una reacción alérgica, deja de usarlo."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "If you are breastfeeding, have severe abdominal pain or symptoms persist, ask your doctor.",
+        "If you have an allergic reaction, stop using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Hinojo dulce (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fennel.fenouil.sweet.doux2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 1.2 g de fruto seco al día con extractos alcohólicos, o de 4.5 a 7.5 g con infusiones, según la fuente.",
+        "en": "Adults: 1.2 g of dried fruit a day with alcohol extracts, or 4.5 to 7.5 g with infusions, per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fennel.fenouil.sweet.doux2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "senna",
+    "name": {
+      "es": "Sen (sena)",
+      "en": "Senna"
+    },
+    "aka": [
+      "sena",
+      "Senna alexandrina"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hojas y frutos secos de la planta de sena. Contienen sennósidos, que estimulan los movimientos del intestino grueso.",
+      "en": "Dried leaves and pods of the senna plant. They contain sennosides, which stimulate movement of the large intestine."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el estreñimiento ocasional",
+        "Uso tradicional como laxante estimulante"
+      ],
+      "en": [
+        "Easing occasional constipation",
+        "Traditional use as a stimulant laxative"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo autoriza como laxante estimulante de corta duración. Usarlo por más tiempo requiere la opinión de un profesional de salud.",
+      "en": "Health Canada allows it as a short-term stimulant laxative. Longer use needs advice from a health professional."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o dando pecho, ni si tienes colitis o una enfermedad intestinal.",
+        "Si tienes problemas de los riñones, intestino perezoso o tomas medicamentos del corazón, diuréticos o corticoides, consulta con tu médico.",
+        "Si tienes diarrea o una reacción alérgica, deja de usarlo."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding, or if you have colitis or another bowel disease.",
+        "If you have kidney problems, a lazy bowel, or take heart medicines, diuretics or corticosteroids, ask your doctor.",
+        "If you have diarrhea or an allergic reaction, stop using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Sen (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=senna.sene&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.5 a 3 g de hoja o fruto seco al día, o de 15 a 30 mg de sennósido B, según la fuente.",
+        "en": "Adults: 0.5 to 3 g of dried leaf or fruit a day, or 15 to 30 mg of sennoside B, per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=senna.sene&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "cascara",
+    "name": {
+      "es": "Cáscara sagrada",
+      "en": "Cascara sagrada"
+    },
+    "aka": [
+      "cascara",
+      "Rhamnus purshiana"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Corteza seca de un árbol de América del Norte, Rhamnus purshiana. Contiene compuestos que estimulan el intestino.",
+      "en": "Dried bark of a North American tree, Rhamnus purshiana. It contains compounds that stimulate the bowel."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el estreñimiento ocasional",
+        "Uso tradicional como laxante estimulante"
+      ],
+      "en": [
+        "Easing occasional constipation",
+        "Traditional use as a stimulant laxative"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la autoriza como laxante estimulante de corta duración para el estreñimiento ocasional.",
+      "en": "Health Canada allows it as a short-term stimulant laxative for occasional constipation."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada o dando pecho, ni si tienes fiebre o problemas intestinales.",
+        "Si tienes problemas de los riñones o intestino perezoso, consulta con tu médico antes de usarla.",
+        "Si tomas medicamentos del corazón, diuréticos o corticoides, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding, or if you have fever or bowel problems.",
+        "If you have kidney problems or a lazy bowel, ask your doctor before using it.",
+        "If you take heart medicines, diuretics or corticosteroids, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Cáscara sagrada (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cascara.sagrada2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.25 a 3 g de corteza seca al día, o de 10 a 30 mg de hidroxiantracenos (cascarósido A), según la fuente.",
+        "en": "Adults: 0.25 to 3 g of dried bark a day, or 10 to 30 mg of hydroxyanthracenes (cascaroside A), per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cascara.sagrada2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "triphala",
+    "name": {
+      "es": "Triphala",
+      "en": "Triphala"
+    },
+    "aka": [
+      "triphala ayurvédica"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Mezcla tradicional ayurvédica de tres frutos secos: amalaki, haritaki y bibhitaki.",
+      "en": "A traditional Ayurvedic blend of three dried fruits: amalaki, haritaki and bibhitaki."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el estreñimiento ocasional",
+        "Uso tradicional como ayuda digestiva"
+      ],
+      "en": [
+        "Easing occasional constipation",
+        "Traditional use as a digestive aid"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la reconoce como uso tradicional ayurvédico. La fuente no aporta suficientes pruebas en personas.",
+      "en": "Health Canada recognizes it as a traditional Ayurvedic use. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada, ni si tienes fiebre o problemas intestinales sin diagnosticar.",
+        "Si tomas medicamentos, pregunta a tu médico antes de usarla.",
+        "Si no notas efecto en pocos días, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant, or if you have fever or undiagnosed gut problems.",
+        "If you take medicines, ask your doctor before using it.",
+        "If there is no effect after a few days, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Triphala (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=triphala2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 2 a 6 g de fruto seco al día según la fuente, para usos laxantes.",
+        "en": "Adults: 2 to 6 g of dried fruit a day per the source, for laxative uses."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=triphala2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "olive-leaf",
+    "name": {
+      "es": "Hoja de olivo",
+      "en": "Olive leaf"
+    },
+    "aka": [
+      "olivo",
+      "Olea europaea"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hojas de la planta del olivo (Olea europaea). Contienen oleuropeína y se usan en infusiones y extractos.",
+      "en": "Leaves of the olive tree (Olea europaea). They contain oleuropein and are used in teas and extracts."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar antioxidantes",
+        "Uso tradicional como diurético suave"
+      ],
+      "en": [
+        "Providing antioxidants",
+        "Traditional use as a mild diuretic"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la autoriza como fuente de antioxidantes y como diurético de uso ocasional. Las pruebas en personas son limitadas.",
+      "en": "Health Canada allows it as an antioxidant source and as an occasional diuretic. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "Si tienes problemas de los riñones o tomas otros diuréticos, consulta con tu médico.",
+        "Si los síntomas persisten, consulta con tu médico."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "If you have kidney problems or take other diuretics, ask your doctor.",
+        "If symptoms persist, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Hoja de olivo (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=feuille.olea.europaea.leaf2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: hasta 3.5 g de hoja seca al día para antioxidantes, o de 0.6 a 3.5 g como diurético, según la fuente.",
+        "en": "Adults: up to 3.5 g of dried leaf a day for antioxidants, or 0.6 to 3.5 g as a diuretic, per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=feuille.olea.europaea.leaf2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "astragalus",
+    "name": {
+      "es": "Astrágalo",
+      "en": "Astragalus"
+    },
+    "aka": [
+      "astrágalo",
+      "Astragalus membranaceus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz seca de la planta Astragalus membranaceus, usada en la medicina tradicional china y en suplementos.",
+      "en": "Dried root of the plant Astragalus membranaceus, used in traditional Chinese medicine and in supplements."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el sistema inmune",
+        "Uso tradicional como adaptógeno para la energía"
+      ],
+      "en": [
+        "Supporting the immune system",
+        "Traditional use as an adaptogen for energy"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional en la medicina china y como apoyo del sistema inmune. Las pruebas en personas son limitadas.",
+      "en": "Health Canada recognizes it as a traditional Chinese medicine use and as immune system support. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes una enfermedad autoinmune, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o dando pecho, consulta con tu médico.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "If you have an autoimmune disease, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, ask your doctor.",
+        "If symptoms persist or worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Astrágalo (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=astragalus.astragale2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 2 a 4.8 g de raíz seca al día según la fuente, para el sistema inmune.",
+        "en": "Adults: 2 to 4.8 g of dried root a day per the source, for immune support."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=astragalus.astragale2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "goldenseal",
+    "name": {
+      "es": "Hidrastis (sello de oro)",
+      "en": "Goldenseal"
+    },
+    "aka": [
+      "sello de oro",
+      "Hydrastis canadensis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz y rizoma de una planta nativa de América del Norte, Hydrastis canadensis. Contiene alcaloides como la berberina.",
+      "en": "Root and rhizome of a plant native to North America, Hydrastis canadensis. It contains alkaloids such as berberine."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para molestias digestivas",
+        "Uso tradicional como laxante suave"
+      ],
+      "en": [
+        "Traditional use for digestive complaints",
+        "Traditional use as a mild laxative"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce solo como uso tradicional a base de hierbas. Las pruebas en personas son limitadas.",
+      "en": "Health Canada recognizes it only as a traditional herbal use. Evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o dando pecho.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico.",
+        "Si tomas otros medicamentos, pregunta a tu médico antes de usarlo."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If symptoms persist or worsen, see your doctor.",
+        "If you take other medicines, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Hidrastis (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=goldenseal.oral2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.6 a 3 g de raíz y rizoma seco al día según la fuente.",
+        "en": "Adults: 0.6 to 3 g of dried root and rhizome a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=goldenseal.oral2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "hawthorn",
+    "name": {
+      "es": "Espino (hawthorn)",
+      "en": "Hawthorn"
+    },
+    "aka": [
+      "espino blanco",
+      "Crataegus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruto del arbusto de espino, del género Crataegus. Se usa en infusiones y extractos tradicionales.",
+      "en": "The fruit of the hawthorn shrub (Crataegus). It is used in teas and traditional extracts."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la salud del corazón y la circulación",
+        "Uso tradicional para la salud cardiovascular"
+      ],
+      "en": [
+        "Supporting heart and circulation health",
+        "Traditional cardiovascular use"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo autoriza como uso tradicional para apoyar la salud cardiovascular en adultos. La fuente indica usarlo al menos 8 semanas para ver efectos.",
+      "en": "Health Canada allows it as a traditional herbal use to support cardiovascular health in adults. The source says to use it for at least 8 weeks to see effects."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas digoxina o medicamentos para la presión o el corazón, consulta con tu médico antes de usarlo.",
+        "Si tienes dolor en el pecho, latidos irregulares o falta de aire, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take digoxin or blood pressure or heart medicines, ask your doctor before using it.",
+        "If you have chest pain, an irregular heartbeat or shortness of breath, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Espino, Crataegus (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=crataegus.monogyna&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.6 a 3.5 g de fruto seco al día según la fuente, para apoyar el corazón.",
+        "en": "Adults: 0.6 to 3.5 g of dried fruit a day per the source, to support heart health."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=crataegus.monogyna&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "horse-chestnut",
+    "name": {
+      "es": "Castaño de Indias",
+      "en": "Horse chestnut"
+    },
+    "aka": [
+      "castaño de indias",
+      "Aesculus hippocastanum"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Semilla del castaño de Indias (Aesculus hippocastanum). Contiene escina, un compuesto que se usa en extractos.",
+      "en": "Seed of the horse chestnut tree (Aesculus hippocastanum). It contains aescin, a compound used in extracts."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para las venas de las piernas",
+        "Uso tradicional para las hemorroides"
+      ],
+      "en": [
+        "Traditional use for leg veins",
+        "Traditional use for hemorrhoids"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional para hemorroides, insuficiencia venosa crónica y venas varicosas. La fuente no da datos suficientes en personas.",
+      "en": "Health Canada recognizes it as a traditional use for hemorrhoids, chronic venous insufficiency and varicose veins. The source does not give enough data in people."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico antes de usarlo si estás embarazada o dando pecho.",
+        "Puede causar dolor de cabeza, mareo, irritación del estómago o comezón.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Ask your doctor before using it if you are pregnant or breastfeeding.",
+        "It may cause headache, dizziness, stomach irritation or itching.",
+        "If symptoms persist or worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Castaño de Indias (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=horse.chestnut2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.3 a 5 g de semilla seca al día, o de 50 a 150 mg de escina, según la fuente.",
+        "en": "Adults: 0.3 to 5 g of dried seed a day, or 50 to 150 mg of aescin, per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=horse.chestnut2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "uva-ursi",
+    "name": {
+      "es": "Gayuba (uva ursi)",
+      "en": "Bearberry (uva ursi)"
+    },
+    "aka": [
+      "gayuba",
+      "Arctostaphylos uva-ursi"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hojas de un arbusto rastrero, Arctostaphylos uva-ursi. Contiene arbutina, que se usa en la medicina tradicional como diurético.",
+      "en": "Leaves of a low shrub, Arctostaphylos uva-ursi. It contains arbutin and is used in traditional medicine as a diuretic."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como diurético suave",
+        "Aliviar molestias leves de las vías urinarias"
+      ],
+      "en": [
+        "Traditional mild diuretic",
+        "Easing mild urinary tract discomfort"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo autoriza como uso tradicional y de uso ocasional. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada allows it as an occasional traditional herbal use. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada o dando pecho.",
+        "Si tienes problemas del hígado, fiebre o dolor al orinar, consulta con tu médico.",
+        "Es para uso ocasional; si la usas por más de una semana, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If you have a liver problem, fever or painful urination, ask your doctor.",
+        "It is for occasional use; if you use it for more than a week, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Gayuba (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=arctostaphylos.uva.ursi2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.3 a 1.33 g de hoja seca, 2 o 3 veces al día, según la fuente.",
+        "en": "Adults: 0.3 to 1.33 g of dried leaves, 2 or 3 times a day, per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=arctostaphylos.uva.ursi2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pygeum",
+    "name": {
+      "es": "Pygeum (corteza de Prunus africana)",
+      "en": "Pygeum (Prunus africana bark)"
+    },
+    "aka": [
+      "Prunus africana",
+      "pygeum"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Extracto de la corteza del árbol africano Prunus africana. Los extractos estandarizados se usan para los síntomas de la próstata.",
+      "en": "An extract of the bark of the African tree Prunus africana. Standardized extracts are used for prostate symptoms."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar síntomas urinarios por agrandamiento benigno de la próstata",
+        "Aliviar la frecuencia urinaria en hombres adultos"
+      ],
+      "en": [
+        "Easing urinary symptoms from benign prostate enlargement",
+        "Easing frequent urination in adult men"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada autoriza los extractos estandarizados para los síntomas urinarios del agrandamiento benigno de la próstata en hombres adultos. Otros usos no tienen un reclamo oficial.",
+      "en": "Health Canada allows standardized extracts for urinary symptoms of benign prostate enlargement in adult men. Other uses have no official claim."
+    },
+    "cautions": {
+      "es": [
+        "Si eres hombre y tus síntomas persisten, consulta con tu médico para descartar cáncer de próstata.",
+        "Si estás embarazada o dando pecho, consulta con tu médico.",
+        "Si los síntomas empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "If you are a man and symptoms persist, see your doctor to rule out prostate cancer.",
+        "If you are pregnant or breastfeeding, ask your doctor.",
+        "If symptoms worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Pygeum (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=pygeum&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 75 a 200 mg de extracto estandarizado al 12 a 14 % de fitoesteroles, según la fuente.",
+        "en": "Adults: 75 to 200 mg of extract standardized to 12 to 14% phytosterols, per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=pygeum&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "activated-charcoal",
+    "name": {
+      "es": "Carbón activado",
+      "en": "Activated charcoal"
+    },
+    "aka": [
+      "carbón vegetal activado"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Carbón tratado para tener muchos poros internos que atrapan sustancias. Se toma por boca sobre todo en algunos envenenamientos, bajo supervisión médica.",
+      "en": "Charcoal treated to have many internal pores that trap substances. It is mainly taken by mouth for some poisonings, under medical supervision."
+    },
+    "usedFor": {
+      "es": [
+        "Uso en emergencias por algunos envenenamientos, bajo supervisión médica",
+        "Uso por personas para molestias del estómago, aunque hay poca evidencia"
+      ],
+      "en": [
+        "Used in emergencies for some poisonings, under medical supervision",
+        "Used for upset stomach, although there is little evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para algunos envenenamientos, con atención médica. Para otros usos hay poca evidencia confiable.",
+      "en": "MedlinePlus rates it as possibly effective for some poisonings, with medical care. There is little reliable evidence for other uses."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si tienes algún tipo de obstrucción intestinal.",
+        "Si tienes un problema que hace lento el tránsito intestinal, consulta con tu médico antes de usarlo.",
+        "Puede reducir la absorción de medicamentos y de pastillas anticonceptivas; sepáralos y consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you have any kind of bowel blockage.",
+        "If you have a condition that slows digestion, ask your doctor before using it.",
+        "It can reduce absorption of medicines and birth control pills; space them apart and ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Activated charcoal",
+        "url": "https://medlineplus.gov/druginfo/natural/269.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura para uso casero; en emergencias la decide el personal médico.",
+        "en": "The source does not set a safe amount for home use; emergency amounts are decided by medical staff."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/269.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "cats-claw",
+    "name": {
+      "es": "Uña de gato",
+      "en": "Cat's claw"
+    },
+    "aka": [
+      "Uncaria tomentosa",
+      "uña de gato amazónica"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Bejuco leñoso de la selva amazónica (Uncaria tomentosa). Se vende en cápsulas y como té.",
+      "en": "A woody vine from the Amazon rainforest (Uncaria tomentosa). It is sold in capsules and teas."
+    },
+    "usedFor": {
+      "es": [
+        "Usada por personas con artrosis o artritis",
+        "Usada como apoyo del sistema inmune"
+      ],
+      "en": [
+        "Used by people with osteoarthritis or arthritis",
+        "Used to support the immune system"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La fuente indica que no hay evidencia científica concluyente en personas para ningún uso de salud.",
+      "en": "The source says there is no conclusive scientific evidence from human studies for any health use."
+    },
+    "cautions": {
+      "es": [
+        "Por boca parece seguro por periodos cortos, de hasta unos 6 meses; consulta con tu médico si lo usas más tiempo.",
+        "Puede estimular el sistema inmune y empeorar una enfermedad autoinmune; consulta con tu médico.",
+        "Puede aumentar el riesgo de sangrado, sobre todo antes de una cirugía, y interactuar con anticoagulantes o medicamentos para la presión; consulta con tu médico.",
+        "Si estás embarazada o dando pecho, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "By mouth it appears safe for short periods, up to about 6 months; ask your doctor if you use it longer.",
+        "It may stimulate the immune system and worsen an autoimmune disease; ask your doctor.",
+        "It may raise bleeding risk, especially before surgery, and interact with blood thinners or blood pressure medicines; ask your doctor.",
+        "If you are pregnant or breastfeeding, do not take it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Cat's claw",
+        "url": "https://www.nccih.nih.gov/health/cats-claw"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da cantidades y no hay evidencia suficiente para establecer una dosis segura.",
+        "en": "The source gives no amounts and there is not enough evidence to set a safe amount."
+      },
+      "source": "https://www.nccih.nih.gov/health/cats-claw"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "gentian",
+    "name": {
+      "es": "Genciana",
+      "en": "Gentian"
+    },
+    "aka": [
+      "genciana amarilla",
+      "Gentiana lutea"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz de la genciana amarilla (Gentiana lutea), una planta de montaña. Tiene un sabor muy amargo.",
+      "en": "The root of yellow gentian (Gentiana lutea), a mountain plant with a very bitter taste."
+    },
+    "usedFor": {
+      "es": [
+        "Estimular el apetito",
+        "Aliviar molestias digestivas leves"
+      ],
+      "en": [
+        "Stimulating appetite",
+        "Easing mild digestive discomfort"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la reconoce como uso tradicional para la digestión y el apetito. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use for digestion and appetite. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada.",
+        "No la uses si tienes inflamación aguda o úlceras del estómago o del duodeno.",
+        "Si estás dando pecho o los síntomas persisten, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "Do not use it if you have acute inflammation or ulcers of the stomach or duodenum.",
+        "If you are breastfeeding or symptoms persist, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Genciana (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=gentian2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.1 a 6 g de raíz seca al día según la fuente.",
+        "en": "Adults: 0.1 to 6 g of dried root a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=gentian2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "boldo",
+    "name": {
+      "es": "Boldo",
+      "en": "Boldo"
+    },
+    "aka": [
+      "boldo chileno",
+      "Peumus boldus"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hojas de un árbol chileno, Peumus boldus. Se usa en infusiones tradicionales.",
+      "en": "Leaves of a Chilean tree, Peumus boldus, used in traditional teas."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar la indigestión o la digestión lenta",
+        "Aumentar el flujo de bilis"
+      ],
+      "en": [
+        "Easing indigestion or slow digestion",
+        "Increasing bile flow"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo autoriza como uso tradicional para la digestión. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada allows it as a traditional herbal use for digestion. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o dando pecho.",
+        "No lo uses si tienes inflamación aguda o úlceras del estómago o del duodeno.",
+        "Si tienes problemas de los riñones o del hígado, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "Do not use it if you have acute inflammation or ulcers of the stomach or duodenum.",
+        "If you have kidney or liver problems, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Boldo (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=boldo2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.15 a 3 g de hoja seca al día según la fuente, para extractos en polvo o no estandarizados.",
+        "en": "Adults: 0.15 to 3 g of dried leaf a day per the source, for powdered or non-standardized extracts."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=boldo2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "caraway",
+    "name": {
+      "es": "Alcaravea (comino de prado)",
+      "en": "Caraway"
+    },
+    "aka": [
+      "alcaravea",
+      "Carum carvi"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Semilla de la planta alcaravea (Carum carvi), con sabor parecido al anís. Se usa en infusiones.",
+      "en": "The seed of the caraway plant (Carum carvi), with an anise-like taste, used in teas."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar el gas y la hinchazón",
+        "Aliviar los cólicos y la indigestión por gas"
+      ],
+      "en": [
+        "Easing gas and bloating",
+        "Easing colic and gas-related indigestion"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la reconoce como uso tradicional para la digestión y los espasmos digestivos. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use for digestion and digestive spasms. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico antes de usarla si estás embarazada, dando pecho o tienes dolor abdominal fuerte.",
+        "Si tienes una reacción alérgica, deja de usarla.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Ask your doctor before using it if you are pregnant, breastfeeding or have severe abdominal pain.",
+        "If you have an allergic reaction, stop using it.",
+        "If symptoms persist or worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Alcaravea (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=caraway.carvi2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.3 a 15 g de semilla seca al día según la fuente.",
+        "en": "Adults: 0.3 to 15 g of dried seed a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=caraway.carvi2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "avens",
+    "name": {
+      "es": "Hierba de San Benito (avens)",
+      "en": "Avens (herb bennet)"
+    },
+    "aka": [
+      "avens",
+      "Geum urbanum"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba y raíz de la planta Geum urbanum, usada en la medicina tradicional europea.",
+      "en": "Herb and root of Geum urbanum, used in traditional European herbal medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para la diarrea leve",
+        "Uso tradicional para la garganta irritada"
+      ],
+      "en": [
+        "Traditional use for mild diarrhea",
+        "Traditional use for a sore throat"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional para la diarrea, la garganta y la digestión. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use for diarrhea, sore throat and digestion. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada.",
+        "Si estás dando pecho, consulta con tu médico.",
+        "Si tienes fiebre o los síntomas persisten, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "If you are breastfeeding, ask your doctor.",
+        "If you have fever or symptoms persist, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Avens (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=avens2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1 a 12 g de hierba y raíz seca al día según la fuente.",
+        "en": "Adults: 1 to 12 g of dried herb and root a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=avens2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "thyme",
+    "name": {
+      "es": "Tomillo",
+      "en": "Thyme"
+    },
+    "aka": [
+      "tomillo común",
+      "Thymus vulgaris"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba del tomillo (Thymus vulgaris), usada en infusiones y como condimento.",
+      "en": "Herb of thyme (Thymus vulgaris), used in teas and as a seasoning."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como expectorante para la tos y la mucosidad",
+        "Uso tradicional para los gases"
+      ],
+      "en": [
+        "Traditional use as an expectorant for cough and mucus",
+        "Traditional use for gas"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional para la tos con mucosidad y para problemas digestivos. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use for cough with mucus and digestive problems. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada.",
+        "Si estás dando pecho, consulta con tu médico.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "If you are breastfeeding, ask your doctor.",
+        "If symptoms persist or worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Tomillo (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=thyme.oral.orale&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1 a 8.4 g de hierba seca al día según la fuente.",
+        "en": "Adults: 1 to 8.4 g of dried herb a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=thyme.oral.orale&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "horseradish",
+    "name": {
+      "es": "Rábano picante",
+      "en": "Horseradish"
+    },
+    "aka": [
+      "rábano picante",
+      "Armoracia rusticana"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz picante del rábano picante (Armoracia rusticana). Se usa en preparaciones secas y frescas.",
+      "en": "The pungent root of horseradish (Armoracia rusticana), used in dried and fresh preparations."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para ayudar a la digestión",
+        "Uso tradicional como diurético de uso ocasional"
+      ],
+      "en": [
+        "Traditional use to aid digestion",
+        "Traditional use as an occasional diuretic"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional para la digestión y como diurético ocasional. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use for digestion and as an occasional diuretic. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o tienes problemas del riñón, del estómago o úlceras.",
+        "Si estás dando pecho, tienes hipotiroidismo, reflujo o tomas medicinas para la tiroides o antiácidos, consulta con tu médico.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or have kidney or stomach disorders or ulcers.",
+        "If you are breastfeeding, have an underactive thyroid, reflux, or take thyroid medicines or antacids, ask your doctor.",
+        "If symptoms persist or worsen, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Rábano picante (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=horseradish.raifort2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 2 a 20 g de raíz seca o fresca al día según la fuente.",
+        "en": "Adults: 2 to 20 g of dried or fresh root a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=horseradish.raifort2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "linden",
+    "name": {
+      "es": "Tila (flor de tilo)",
+      "en": "Linden flower"
+    },
+    "aka": [
+      "tila",
+      "Tilia"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Flor del tilo europeo (Tilia), usada en infusiones tradicionales.",
+      "en": "Flower of European linden (Tilia), used in traditional teas."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para la inquietud o el nerviosismo",
+        "Uso tradicional para la tos y la garganta irritada por resfriado"
+      ],
+      "en": [
+        "Traditional use for restlessness or nervousness",
+        "Traditional use for cough and throat irritation from colds"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como uso tradicional para la calma y la tos. La fuente no da evidencia suficiente en personas.",
+      "en": "Health Canada recognizes it as a traditional herbal use for calm and cough. The source does not give enough evidence in people."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico si los síntomas persisten o empeoran.",
+        "Si tienes una reacción alérgica, deja de usarla.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If symptoms persist or worsen, ask your doctor.",
+        "If you have an allergic reaction, stop using it.",
+        "If you are pregnant or breastfeeding, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Tilo europeo (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=linden.tilleul.euro2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1.5 a 12 g de flor seca al día según la fuente.",
+        "en": "Adults: 1.5 to 12 g of dried flower a day per the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=linden.tilleul.euro2&lang=eng"
+    },
+    "reviewed": false
+  }
+]

@@ -42,6 +42,7 @@ describe('batch-01 with the new rules', () => {
 });
 
 describe('dose field (owner decision, 24 Nov 2026)', () => {
+  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const { parseSupplements } = require('../supplements');
   const base = require('../../data/supplements/batch-01.json')[0];
   const withDose = (dose: unknown) => [{ ...base, dose }];

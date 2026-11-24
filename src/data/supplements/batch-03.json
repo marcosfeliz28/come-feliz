@@ -1,0 +1,2725 @@
+[
+  {
+    "id": "thiamine",
+    "name": {
+      "es": "Tiamina (vitamina B1)",
+      "en": "Thiamine (vitamin B1)"
+    },
+    "aka": [
+      "vitamina B1",
+      "tiamina"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina del grupo B que el cuerpo usa para convertir los carbohidratos en energía y para el buen funcionamiento de los nervios. Está en cereales integrales, legumbres, cerdo y semillas.",
+      "en": "B vitamin the body uses to turn carbohydrates into energy and for healthy nerve function. It is found in whole grains, legumes, pork and seeds."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de vitamina B1 con la alimentación",
+        "Apoyar el metabolismo de la energía"
+      ],
+      "en": [
+        "Meeting daily thiamine needs through food",
+        "Supporting energy metabolism"
+      ]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "Es un nutriente esencial; su falta causa deficiencia. La fuente oficial da cantidades de referencia para adultos. Para otros usos no hay buena evidencia.",
+      "en": "It is an essential nutrient; too little causes deficiency. The official source gives reference amounts for adults. For other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o amamantando, no la tomes como suplemento sin hablar con tu médico.",
+        "Si tomas medicamentos o tienes una condición de salud, consulta con tu médico antes de usar suplementos."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, do not take it as a supplement without talking with your doctor.",
+        "If you take medicines or have a health condition, talk with your doctor before using supplements."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 1.2 mg al día para hombres y 1.1 mg al día para mujeres, según la fuente.",
+        "en": "Adults: 1.2 mg per day for men and 1.1 mg per day for women, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "riboflavin",
+    "name": {
+      "es": "Riboflavina (vitamina B2)",
+      "en": "Riboflavin (vitamin B2)"
+    },
+    "aka": [
+      "vitamina B2",
+      "riboflavina"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina del grupo B que ayuda al cuerpo a obtener energía de los alimentos y participa en el mantenimiento de la piel y los ojos. Está en lácteos, huevos, carnes y verduras de hoja verde.",
+      "en": "B vitamin that helps the body get energy from food and takes part in keeping skin and eyes healthy. It is found in dairy, eggs, meat and leafy greens."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de vitamina B2 con la alimentación",
+        "Apoyar el metabolismo de la energía"
+      ],
+      "en": [
+        "Meeting daily riboflavin needs through food",
+        "Supporting energy metabolism"
+      ]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos. Para otros usos como suplemento no hay buena evidencia.",
+      "en": "It is an essential nutrient; the official source gives reference amounts for adults. For other uses as a supplement there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede dar orina de color amarillo intenso; es normal y no es dañino.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de tomar suplementos."
+      ],
+      "en": [
+        "It can make urine bright yellow; this is normal and not harmful.",
+        "If you are pregnant or breastfeeding, talk with your doctor before taking supplements."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 1.3 mg al día para hombres y 1.1 mg al día para mujeres, según la fuente.",
+        "en": "Adults: 1.3 mg per day for men and 1.1 mg per day for women, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "niacin",
+    "name": {
+      "es": "Niacina (vitamina B3)",
+      "en": "Niacin (vitamin B3)"
+    },
+    "aka": [
+      "vitamina B3",
+      "ácido nicotínico"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina del grupo B que el cuerpo usa para producir energía a partir de los alimentos y para mantener la piel y el sistema nervioso. Está en carnes, pescado, cacahuates y cereales fortificados.",
+      "en": "B vitamin the body uses to make energy from food and to keep skin and the nervous system healthy. It is found in meat, fish, peanuts and fortified cereals."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de niacina con la alimentación",
+        "Apoyar el metabolismo de la energía"
+      ],
+      "en": [
+        "Meeting daily niacin needs through food",
+        "Supporting energy metabolism"
+      ]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos y un límite superior. Para otros usos no hay buena evidencia.",
+      "en": "It is an essential nutrient; the official source gives reference amounts for adults and an upper limit. For other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "La niacina en cantidades altas puede causar enrojecimiento de la piel, picazón y daño al hígado.",
+        "Consulta con tu médico antes de tomarla, sobre todo si tienes problemas de hígado o tomas medicamentos."
+      ],
+      "en": [
+        "High amounts of niacin can cause skin flushing, itching and liver damage.",
+        "Talk with your doctor before taking it, especially if you have liver problems or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 16 mg de equivalentes de niacina al día para hombres y 14 mg para mujeres, según la fuente.",
+        "en": "Adults: 16 mg niacin equivalents per day for men and 14 mg for women, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-b6",
+    "name": {
+      "es": "Vitamina B6 (piridoxina)",
+      "en": "Vitamin B6 (pyridoxine)"
+    },
+    "aka": [
+      "piridoxina",
+      "vitamina B6"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina del grupo B que participa en cientos de reacciones del cuerpo, sobre todo en el metabolismo de las proteínas. Está en pollo, pescado, papas, plátanos y cereales.",
+      "en": "B vitamin that takes part in hundreds of body reactions, mainly protein metabolism. It is found in chicken, fish, potatoes, bananas and cereals."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de vitamina B6 con la alimentación",
+        "Apoyar el metabolismo de las proteínas"
+      ],
+      "en": [
+        "Meeting daily vitamin B6 needs through food",
+        "Supporting protein metabolism"
+      ]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos y un límite superior. Para otros usos no hay buena evidencia.",
+      "en": "It is an essential nutrient; the official source gives reference amounts for adults and an upper limit. For other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar daño a los nervios.",
+        "Consulta con tu médico antes de tomarla si tomas medicamentos o si estás embarazada o amamantando."
+      ],
+      "en": [
+        "In high amounts it can damage the nerves.",
+        "Talk with your doctor before taking it if you take medicines or if you are pregnant or breastfeeding."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 1.3 y 1.7 mg al día según edad y sexo, según la fuente. Límite superior: 100 mg al día.",
+        "en": "Adults: between 1.3 and 1.7 mg per day depending on age and sex, per the source. Upper limit: 100 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pyridoxal-5-phosphate",
+    "name": {
+      "es": "Piridoxal-5-fosfato (B6 activa)",
+      "en": "Pyridoxal-5-phosphate (active B6)"
+    },
+    "aka": [
+      "P5P",
+      "vitamina B6 activa"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma activa de la vitamina B6 que el cuerpo puede usar sin convertirla antes. Se vende como suplemento y también se forma a partir de la B6 de la comida.",
+      "en": "The active form of vitamin B6 that the body can use without converting it first. It is sold as a supplement and is also formed from the B6 in food."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de vitamina B6",
+        "Apoyar el metabolismo de las proteínas"
+      ],
+      "en": [
+        "Meeting vitamin B6 needs",
+        "Supporting protein metabolism"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente oficial habla de la vitamina B6 en general, no de esta forma. Para la forma activa en suplementos la evidencia es limitada.",
+      "en": "The official source covers vitamin B6 in general, not this form. For the active form in supplements the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar daño a los nervios en cantidades altas, igual que la B6 en general.",
+        "Consulta con tu médico antes de tomarla, sobre todo si tomas medicamentos o estás embarazada o amamantando."
+      ],
+      "en": [
+        "In high amounts it can damage the nerves, like vitamin B6 in general.",
+        "Talk with your doctor before taking it, especially if you take medicines or are pregnant or breastfeeding."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 a 50 años: 1.3 mg al día de vitamina B6, según la fuente. La fuente no da una cifra propia para esta forma.",
+        "en": "Adults aged 19 to 50: 1.3 mg per day of vitamin B6, per the source. The source gives no separate figure for this form."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-d2",
+    "name": {
+      "es": "Vitamina D2 (ergocalciferol)",
+      "en": "Vitamin D2 (ergocalciferol)"
+    },
+    "aka": [
+      "ergocalciferol",
+      "vitamina D2"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma de la vitamina D que viene de hongos y de algunos alimentos fortificados. Ayuda al cuerpo a absorber calcio y fósforo para los huesos.",
+      "en": "A form of vitamin D that comes from fungi and some fortified foods. It helps the body absorb calcium and phosphorus for bones."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de vitamina D",
+        "Apoyar la absorción de calcio para los huesos"
+      ],
+      "en": [
+        "Meeting vitamin D needs",
+        "Supporting calcium absorption for bones"
+      ]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "Es un nutriente esencial; la fuente oficial da cantidades de referencia para adultos y un límite superior. La cantidad que se necesita depende de cuánto sol se recibe.",
+      "en": "It is an essential nutrient; the official source gives reference amounts for adults and an upper limit. The amount needed depends on how much sun exposure a person gets."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar calcio alto en la sangre, náuseas y daño a los riñones.",
+        "Consulta con tu médico antes de tomarla, sobre todo si tienes problemas de riñón o tomas medicamentos."
+      ],
+      "en": [
+        "In high amounts it can raise blood calcium, cause nausea and harm the kidneys.",
+        "Talk with your doctor before taking it, especially if you have kidney problems or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 a 70 años: 15 µg (600 UI) al día, y 20 µg (800 UI) al día después de los 70 años, según la fuente. Límite superior: 100 µg (4000 UI) al día.",
+        "en": "Adults aged 19 to 70: 15 µg (600 IU) per day, and 20 µg (800 IU) per day over age 70, per the source. Upper limit: 100 µg (4000 IU) per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "methylfolate",
+    "name": {
+      "es": "Metilfolato (5-MTHF)",
+      "en": "Methylfolate (5-MTHF)"
+    },
+    "aka": [
+      "L-metilfolato",
+      "folato activo"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma activa del folato, la vitamina B9. El cuerpo la puede usar directamente, sin convertirla antes. Está en verduras de hoja verde, legumbres y alimentos fortificados.",
+      "en": "The active form of folate, vitamin B9. The body can use it directly without converting it first. It is found in leafy greens, legumes and fortified foods."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de folato con la alimentación",
+        "Apoyar la formación de células nuevas"
+      ],
+      "en": [
+        "Meeting daily folate needs through food",
+        "Supporting the making of new cells"
+      ]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "El folato es un nutriente esencial y la fuente oficial da cantidades para adultos. La fuente no compara las formas, así que la diferencia con el ácido fólico no está probada.",
+      "en": "Folate is an essential nutrient and the official source gives amounts for adults. The source does not compare the forms, so any difference from folic acid is not proven."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes anemia o problemas de vitamina B12, consulta con tu médico antes de tomar folato.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "If you have anemia or vitamin B12 problems, talk with your doctor before taking folate.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 400 µg de folato (equivalentes de folato dietético) al día, según la fuente. Límite superior: 1000 µg al día.",
+        "en": "Adults: 400 µg of dietary folate equivalents per day, per the source. Upper limit: 1000 µg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "methylcobalamin",
+    "name": {
+      "es": "Metilcobalamina (B12 activa)",
+      "en": "Methylcobalamin (active B12)"
+    },
+    "aka": [
+      "vitamina B12 metilada",
+      "cobalamina"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma de la vitamina B12 que el cuerpo puede usar directamente. La B12 ayuda a formar glóbulos rojos y mantiene sanos los nervios. Está en carnes, pescado, huevos y lácteos.",
+      "en": "A form of vitamin B12 that the body can use directly. B12 helps form red blood cells and keeps nerves healthy. It is found in meat, fish, eggs and dairy."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de vitamina B12 con la alimentación",
+        "Apoyar la formación de glóbulos rojos"
+      ],
+      "en": [
+        "Meeting daily vitamin B12 needs through food",
+        "Supporting red blood cell formation"
+      ]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "La vitamina B12 es esencial; la fuente oficial da cantidades para adultos. No compara las formas, así que la ventaja de la metilcobalamina no está probada.",
+      "en": "Vitamin B12 is essential; the official source gives amounts for adults. It does not compare the forms, so any advantage of methylcobalamin is not proven."
+    },
+    "cautions": {
+      "es": [
+        "Puede enmascarar la anemia causada por falta de folato, así que consulta con tu médico antes de tomarla.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "It can mask anemia caused by folate deficiency, so talk with your doctor before taking it.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 2.4 µg de vitamina B12 al día, según la fuente. La fuente no da una cifra propia para esta forma.",
+        "en": "Adults: 2.4 µg of vitamin B12 per day, per the source. The source gives no separate figure for this form."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "choline",
+    "name": {
+      "es": "Colina",
+      "en": "Choline"
+    },
+    "aka": [
+      "colina",
+      "choline"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Nutriente parecido a las vitaminas del grupo B. El cuerpo lo usa para formar membranas de las células y algunos mensajeros del cerebro. Está en huevos, hígado, pescado y soya.",
+      "en": "A nutrient similar to the B vitamins. The body uses it to build cell membranes and some brain messengers. It is found in eggs, liver, fish and soy."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de colina con la alimentación",
+        "Apoyar la función normal del hígado y de los músculos"
+      ],
+      "en": [
+        "Meeting daily choline needs through food",
+        "Supporting normal liver and muscle function"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "La fuente oficial da una ingesta adecuada para adultos y un límite superior; también dice que hay pocos datos sobre cuánta colina se necesita en cada etapa de la vida.",
+      "en": "The official source gives an adequate intake for adults and an upper limit; it also notes there is little data on how much choline is needed at each life stage."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar sudor con olor a pescado, presión baja y diarrea.",
+        "Consulta con tu médico antes de tomarla si tienes una enfermedad del hígado o tomas medicamentos."
+      ],
+      "en": [
+        "In high amounts it can cause fishy body odor, low blood pressure and diarrhea.",
+        "Talk with your doctor before taking it if you have liver disease or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: ingesta adecuada de 550 mg al día para hombres y 425 mg al día para mujeres. Límite superior: 3500 mg al día, según la fuente.",
+        "en": "Adults: adequate intake of 550 mg per day for men and 425 mg per day for women. Upper limit: 3500 mg per day, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pantothenic-acid",
+    "name": {
+      "es": "Ácido pantoténico (vitamina B5)",
+      "en": "Pantothenic acid (vitamin B5)"
+    },
+    "aka": [
+      "vitamina B5",
+      "pantotenato"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina del grupo B que forma parte de una sustancia que el cuerpo usa para obtener energía de los alimentos. Está en huevos, hongos, aguacate, carnes y granos integrales.",
+      "en": "B vitamin that is part of a substance the body uses to get energy from food. It is found in eggs, mushrooms, avocado, meat and whole grains."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de vitamina B5 con la alimentación",
+        "Apoyar el metabolismo de la energía"
+      ],
+      "en": [
+        "Meeting daily vitamin B5 needs through food",
+        "Supporting energy metabolism"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "La fuente oficial da una ingesta adecuada para adultos y no establece un límite superior. Para otros usos no hay buena evidencia.",
+      "en": "The official source gives an adequate intake for adults and sets no upper limit. For other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar diarrea en cantidades altas.",
+        "Consulta con tu médico antes de tomarla si tomas medicamentos o tienes una condición de salud."
+      ],
+      "en": [
+        "It can cause diarrhea in high amounts.",
+        "Talk with your doctor before taking it if you take medicines or have a health condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, vitamins",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: ingesta adecuada de 5 mg al día, según la fuente.",
+        "en": "Adults: adequate intake of 5 mg per day, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "chromium",
+    "name": {
+      "es": "Cromo",
+      "en": "Chromium"
+    },
+    "aka": [
+      "chromium",
+      "cromo trivalente"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral en cantidades muy pequeñas que el cuerpo usa en el metabolismo de la glucosa. Está en cereales integrales, carnes y algunas verduras.",
+      "en": "A mineral needed in very small amounts that the body uses in glucose metabolism. It is found in whole grains, meats and some vegetables."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de cromo con la alimentación",
+        "Estudiado para el control del azúcar en la sangre"
+      ],
+      "en": [
+        "Meeting daily chromium needs through food",
+        "Studied for blood sugar control"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente oficial da una ingesta adecuada para adultos y no puede establecer un límite superior. Para el azúcar en la sangre los estudios dan resultados mezclados.",
+      "en": "The official source gives an adequate intake for adults and could not set an upper limit. For blood sugar the studies give mixed results."
+    },
+    "cautions": {
+      "es": [
+        "Puede interactuar con medicamentos para la diabetes; si los tomas, consulta con tu médico.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "It may interact with diabetes medicines; if you take them, talk with your doctor.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 a 50 años: ingesta adecuada de 35 µg al día para hombres y 25 µg al día para mujeres, según la fuente.",
+        "en": "Adults aged 19 to 50: adequate intake of 35 µg per day for men and 25 µg per day for women, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "copper",
+    "name": {
+      "es": "Cobre",
+      "en": "Copper"
+    },
+    "aka": [
+      "copper",
+      "cobre"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral en cantidades muy pequeñas que el cuerpo necesita para formar glóbulos rojos y tejido conectivo. Está en mariscos, nueces, granos integrales y vísceras.",
+      "en": "A mineral needed in very small amounts for forming red blood cells and connective tissue. It is found in shellfish, nuts, whole grains and organ meats."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de cobre con la alimentación",
+        "Apoyar la formación de glóbulos rojos"
+      ],
+      "en": [
+        "Meeting daily copper needs through food",
+        "Supporting red blood cell formation"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Es un mineral esencial, pero su falta es rara con una alimentación normal. Para usarlo como suplemento fuera de la deficiencia no hay buena evidencia.",
+      "en": "It is an essential mineral, but deficiency is rare with a normal diet. For use as a supplement outside of deficiency there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede dañar el hígado y causar náuseas.",
+        "Si tomas medicamentos o tienes una enfermedad del hígado, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "In high amounts it can harm the liver and cause nausea.",
+        "If you take medicines or have liver disease, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 900 µg al día de cobre (ingesta recomendada), según la fuente. Límite superior: 10 000 µg al día.",
+        "en": "Adults: 900 µg of copper per day (recommended intake), per the source. Upper limit: 10 000 µg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "manganese",
+    "name": {
+      "es": "Manganeso",
+      "en": "Manganese"
+    },
+    "aka": [
+      "manganese",
+      "manganeso"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral en cantidades pequeñas que participa en la formación de huesos y en el metabolismo de carbohidratos y grasas. Está en granos integrales, nueces, legumbres y té.",
+      "en": "A mineral needed in small amounts that takes part in bone formation and in carbohydrate and fat metabolism. It is found in whole grains, nuts, legumes and tea."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de manganeso con la alimentación",
+        "Apoyar el desarrollo normal de los huesos"
+      ],
+      "en": [
+        "Meeting daily manganese needs through food",
+        "Supporting normal bone development"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente oficial da una ingesta adecuada y un límite superior para adultos. Para otros usos como suplemento la evidencia es limitada.",
+      "en": "The official source gives an adequate intake and an upper limit for adults. For other uses as a supplement the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede afectar el sistema nervioso.",
+        "Consulta con tu médico antes de tomarlo si tienes problemas de hígado o tomas medicamentos."
+      ],
+      "en": [
+        "In high amounts it can affect the nervous system.",
+        "Talk with your doctor before taking it if you have liver problems or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: ingesta adecuada de 2.3 mg al día para hombres y 1.8 mg al día para mujeres. Límite superior: 11 mg al día, según la fuente.",
+        "en": "Adults: adequate intake of 2.3 mg per day for men and 1.8 mg per day for women. Upper limit: 11 mg per day, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "molybdenum",
+    "name": {
+      "es": "Molibdeno",
+      "en": "Molybdenum"
+    },
+    "aka": [
+      "molybdenum",
+      "molibdeno"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral en cantidades muy pequeñas que forma parte de enzimas que ayudan a procesar algunas sustancias en el cuerpo. Está en legumbres, cereales y lácteos.",
+      "en": "A mineral needed in very small amounts that is part of enzymes helping the body process some substances. It is found in legumes, cereals and dairy."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de molibdeno con la alimentación"
+      ],
+      "en": [
+        "Meeting daily molybdenum needs through food"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Es un mineral esencial y su falta es rara. La fuente oficial no da evidencia para usos adicionales como suplemento.",
+      "en": "It is an essential mineral and deficiency is rare. The official source gives no evidence for additional uses as a supplement."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede alterar los niveles de cobre en el cuerpo.",
+        "Consulta con tu médico antes de tomarlo si tomas medicamentos o tienes problemas de riñón."
+      ],
+      "en": [
+        "In high amounts it can disturb copper levels in the body.",
+        "Talk with your doctor before taking it if you take medicines or have kidney problems."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 45 µg al día de molibdeno (ingesta recomendada), según la fuente. Límite superior: 2000 µg al día.",
+        "en": "Adults: 45 µg per day of molybdenum (recommended intake), per the source. Upper limit: 2000 µg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "phosphorus",
+    "name": {
+      "es": "Fósforo",
+      "en": "Phosphorus"
+    },
+    "aka": [
+      "fósforo",
+      "phosphate",
+      "fosfato"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral que forma parte de los huesos y dientes y que el cuerpo usa para producir energía. Está en lácteos, carnes, huevos, nueces y granos.",
+      "en": "A mineral that is part of bones and teeth and that the body uses to produce energy. It is found in dairy, meat, eggs, nuts and grains."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de fósforo con la alimentación",
+        "Uso médico de sales de fosfato para niveles bajos de fosfato en la sangre"
+      ],
+      "en": [
+        "Meeting daily phosphorus needs through food",
+        "Medical use of phosphate salts for low blood phosphate"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus califica las sales de fosfato como eficaces para preparar el colon antes de una colonoscopía y para el fosfato bajo en la sangre. Para la mayoría de los otros usos la evidencia es insuficiente.",
+      "en": "MedlinePlus rates phosphate salts as effective for bowel cleansing before colonoscopy and for low blood phosphate. For most other uses the evidence is insufficient."
+    },
+    "cautions": {
+      "es": [
+        "Las sales de fosfato pueden irritar el intestino y causar diarrea; no las uses sin supervisión.",
+        "Si tienes enfermedad renal, del corazón o del hígado, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Phosphate salts can irritate the intestine and cause diarrhea; do not use them without supervision.",
+        "If you have kidney, heart or liver disease, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Phosphate Salts",
+        "url": "https://medlineplus.gov/druginfo/natural/735.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 700 mg al día de fósforo (ingesta recomendada), según la fuente. Límite superior: 4000 mg al día.",
+        "en": "Adults: 700 mg per day of phosphorus (recommended intake), per the source. Upper limit: 4000 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "silicon",
+    "name": {
+      "es": "Silicio",
+      "en": "Silicon"
+    },
+    "aka": [
+      "silicon",
+      "silicio"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Elemento que está en plantas, granos integrales y agua. No se sabe con claridad cuánto necesita el cuerpo ni qué hace exactamente en las personas.",
+      "en": "An element found in plants, whole grains and water. It is not clear how much the body needs or exactly what it does in people."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que aporta la alimentación de granos y verduras",
+        "Estudiado para la salud de huesos y piel"
+      ],
+      "en": [
+        "Covering what food from grains and vegetables provides",
+        "Studied for bone and skin health"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La fuente oficial no establece una ingesta adecuada ni un límite superior para adultos. La evidencia sobre suplementos es insuficiente.",
+      "en": "The official source sets no adequate intake and no upper limit for adults. The evidence for supplements is insufficient."
+    },
+    "cautions": {
+      "es": [
+        "No hay una cantidad segura establecida en la fuente oficial para suplementos.",
+        "Consulta con tu médico antes de tomar suplementos de silicio, sobre todo si tomas medicamentos."
+      ],
+      "en": [
+        "The official source does not set a safe amount for supplements.",
+        "Talk with your doctor before taking silicon supplements, especially if you take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad diaria recomendada para adultos.",
+        "en": "The source does not set a recommended daily amount for adults."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "vanadium",
+    "name": {
+      "es": "Vanadio",
+      "en": "Vanadium"
+    },
+    "aka": [
+      "vanadium",
+      "vanadio"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Elemento en cantidades muy pequeñas que aparece en alimentos como hongos, mariscos y cereales. Su papel exacto en el cuerpo humano no está claro.",
+      "en": "An element in very small amounts found in foods such as mushrooms, shellfish and cereals. Its exact role in the human body is not clear."
+    },
+    "usedFor": {
+      "es": [
+        "Estudiado para el control del azúcar en la sangre",
+        "Cubrir lo que aporta la alimentación"
+      ],
+      "en": [
+        "Studied for blood sugar control",
+        "Covering what food provides"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La evidencia en personas es escasa. La fuente oficial no da una cantidad recomendada, solo un límite superior.",
+      "en": "Evidence in people is scarce. The official source gives no recommended amount, only an upper limit."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar molestias digestivas.",
+        "Consulta con tu médico antes de tomarlo, sobre todo si tienes diabetes o tomas medicamentos."
+      ],
+      "en": [
+        "In high amounts it can cause digestive upset.",
+        "Talk with your doctor before taking it, especially if you have diabetes or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: límite superior de 1.8 mg al día, según la fuente. La fuente no establece una cantidad recomendada.",
+        "en": "Adults: upper limit of 1.8 mg per day, per the source. The source sets no recommended amount."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-citrate",
+    "name": {
+      "es": "Citrato de magnesio",
+      "en": "Magnesium citrate"
+    },
+    "aka": [
+      "magnesium citrate",
+      "magnesio citrato"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Magnesio unido al ácido cítrico, una forma que se vende como suplemento. El magnesio participa en muchos procesos del cuerpo, como la función de los músculos y los nervios.",
+      "en": "Magnesium bound to citric acid, a form sold as a supplement. Magnesium takes part in many body processes, including muscle and nerve function."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de magnesio con la alimentación",
+        "Apoyar la función de músculos y nervios"
+      ],
+      "en": [
+        "Meeting daily magnesium needs through food",
+        "Supporting muscle and nerve function"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas. Para usos específicos del suplemento la evidencia es limitada.",
+      "en": "The official source gives magnesium amounts for adults but does not compare forms. For specific supplement uses the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar diarrea y molestias del estómago.",
+        "Puede interactuar con algunos medicamentos; consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "In high amounts it can cause diarrhea and stomach upset.",
+        "It can interact with some medicines; talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 420 mg al día de magnesio para hombres y 320 mg al día para mujeres, según la fuente. Límite superior de suplementos: 350 mg al día.",
+        "en": "Adults: 420 mg per day of magnesium for men and 320 mg per day for women, per the source. Upper limit for supplements: 350 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-glycinate",
+    "name": {
+      "es": "Glicinato de magnesio",
+      "en": "Magnesium glycinate"
+    },
+    "aka": [
+      "magnesium glycinate",
+      "magnesio glicinato"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Magnesio unido a la glicina, un aminoácido. Es una forma que se vende como suplemento. El magnesio participa en muchos procesos del cuerpo.",
+      "en": "Magnesium bound to glycine, an amino acid. It is a form sold as a supplement. Magnesium takes part in many body processes."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de magnesio con la alimentación",
+        "Apoyar la función de músculos y nervios"
+      ],
+      "en": [
+        "Meeting daily magnesium needs through food",
+        "Supporting muscle and nerve function"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas. Para usos específicos del suplemento la evidencia es limitada.",
+      "en": "The official source gives magnesium amounts for adults but does not compare forms. For specific supplement uses the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar diarrea y molestias del estómago.",
+        "Puede interactuar con algunos medicamentos; consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "In high amounts it can cause diarrhea and stomach upset.",
+        "It can interact with some medicines; talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 420 mg al día de magnesio para hombres y 320 mg al día para mujeres, según la fuente. Límite superior de suplementos: 350 mg al día.",
+        "en": "Adults: 420 mg per day of magnesium for men and 320 mg per day for women, per the source. Upper limit for supplements: 350 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-oxide",
+    "name": {
+      "es": "Óxido de magnesio",
+      "en": "Magnesium oxide"
+    },
+    "aka": [
+      "magnesium oxide",
+      "magnesio óxido"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Magnesio unido al oxígeno, una forma común en suplementos y productos para el estómago. El magnesio participa en muchos procesos del cuerpo.",
+      "en": "Magnesium bound to oxygen, a common form in supplements and stomach products. Magnesium takes part in many body processes."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de magnesio con la alimentación",
+        "Apoyar la función de músculos y nervios"
+      ],
+      "en": [
+        "Meeting daily magnesium needs through food",
+        "Supporting muscle and nerve function"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no compara las formas. Para usos específicos del suplemento la evidencia es limitada.",
+      "en": "The official source gives magnesium amounts for adults but does not compare forms. For specific supplement uses the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar diarrea y molestias del estómago.",
+        "Puede interactuar con algunos medicamentos; consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "In high amounts it can cause diarrhea and stomach upset.",
+        "It can interact with some medicines; talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 420 mg al día de magnesio para hombres y 320 mg al día para mujeres, según la fuente. Límite superior de suplementos: 350 mg al día.",
+        "en": "Adults: 420 mg per day of magnesium for men and 320 mg per day for women, per the source. Upper limit for supplements: 350 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-l-threonate",
+    "name": {
+      "es": "L-treonato de magnesio",
+      "en": "Magnesium L-threonate"
+    },
+    "aka": [
+      "magnesium threonate",
+      "treonato de magnesio"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Magnesio unido al ácido treónico, una forma que se vende como suplemento. La evidencia sobre esta forma en personas es limitada.",
+      "en": "Magnesium bound to threonic acid, a form sold as a supplement. Evidence for this form in people is limited."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de magnesio con la alimentación",
+        "Estudiado para la función del cerebro"
+      ],
+      "en": [
+        "Meeting daily magnesium needs through food",
+        "Studied for brain function"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La fuente oficial da cantidades de magnesio para adultos, pero no habla de esta forma. La evidencia en personas sobre el cerebro es insuficiente.",
+      "en": "The official source gives magnesium amounts for adults but does not cover this form. The evidence in people for brain effects is insufficient."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar diarrea y molestias del estómago.",
+        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes problemas de riñón."
+      ],
+      "en": [
+        "In high amounts it can cause diarrhea and stomach upset.",
+        "Talk with your doctor before using it, especially if you take medicines or have kidney problems."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 420 mg al día de magnesio para hombres y 320 mg al día para mujeres, según la fuente. Límite superior de suplementos: 350 mg al día.",
+        "en": "Adults: 420 mg per day of magnesium for men and 320 mg per day for women, per the source. Upper limit for supplements: 350 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "calcium-carbonate",
+    "name": {
+      "es": "Carbonato de calcio",
+      "en": "Calcium carbonate"
+    },
+    "aka": [
+      "calcium carbonate",
+      "carbonato de calcio"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Forma de calcio muy común en suplementos y en algunos antiácidos. El calcio ayuda a formar y mantener los huesos y los dientes.",
+      "en": "A very common form of calcium in supplements and some antacids. Calcium helps form and maintain bones and teeth."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de calcio con la alimentación",
+        "Apoyar la salud de los huesos"
+      ],
+      "en": [
+        "Meeting daily calcium needs through food",
+        "Supporting bone health"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "La fuente oficial da cantidades diarias de calcio para adultos y un límite superior. El beneficio de los suplementos depende de cuánto calcio aporta la alimentación.",
+      "en": "The official source gives daily calcium amounts for adults and an upper limit. The benefit of supplements depends on how much calcium the diet already provides."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar estreñimiento y gases.",
+        "Puede interactuar con algunos antibióticos y medicamentos para la tiroides; separa las tomas. Consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause constipation and gas.",
+        "It can interact with some antibiotics and thyroid medicines; spread the intake apart and talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 a 50 años: 1000 mg de calcio al día. Mujeres mayores de 50 y hombres mayores de 70: 1200 mg al día, según la fuente. Límite superior: 2000 a 2500 mg al día.",
+        "en": "Adults aged 19 to 50: 1000 mg of calcium per day. Women over 50 and men over 70: 1200 mg per day, per the source. Upper limit: 2000 to 2500 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "calcium-citrate",
+    "name": {
+      "es": "Citrato de calcio",
+      "en": "Calcium citrate"
+    },
+    "aka": [
+      "calcium citrate",
+      "citrato de calcio"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Forma de calcio unida al ácido cítrico, que se vende como suplemento. El calcio ayuda a formar y mantener los huesos y los dientes.",
+      "en": "A form of calcium bound to citric acid, sold as a supplement. Calcium helps form and maintain bones and teeth."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de calcio con la alimentación",
+        "Apoyar la salud de los huesos"
+      ],
+      "en": [
+        "Meeting daily calcium needs through food",
+        "Supporting bone health"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "La fuente oficial da cantidades diarias de calcio para adultos y un límite superior. El beneficio de los suplementos depende de cuánto calcio aporta la alimentación.",
+      "en": "The official source gives daily calcium amounts for adults and an upper limit. The benefit of supplements depends on how much calcium the diet already provides."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar estreñimiento y gases.",
+        "Puede interactuar con algunos antibióticos y medicamentos para la tiroides; separa las tomas. Consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause constipation and gas.",
+        "It can interact with some antibiotics and thyroid medicines; spread the intake apart and talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 a 50 años: 1000 mg de calcio al día. Mujeres mayores de 50 y hombres mayores de 70: 1200 mg al día, según la fuente. Límite superior: 2000 a 2500 mg al día.",
+        "en": "Adults aged 19 to 50: 1000 mg of calcium per day. Women over 50 and men over 70: 1200 mg per day, per the source. Upper limit: 2000 to 2500 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ferrous-sulfate",
+    "name": {
+      "es": "Sulfato ferroso (hierro)",
+      "en": "Ferrous sulfate (iron)"
+    },
+    "aka": [
+      "ferrous sulfate",
+      "sulfato de hierro"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Forma de hierro muy común en suplementos. El hierro forma parte de la hemoglobina, la proteína que lleva oxígeno en la sangre.",
+      "en": "A very common iron form in supplements. Iron is part of hemoglobin, the protein that carries oxygen in the blood."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de hierro cuando la alimentación no alcanza, con indicación médica",
+        "Apoyar la formación de glóbulos rojos"
+      ],
+      "en": [
+        "Covering iron needs when food is not enough, under medical advice",
+        "Supporting red blood cell formation"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "El hierro es necesario y su falta causa anemia. Las personas sin falta de hierro no necesitan suplementos, y el exceso puede ser dañino.",
+      "en": "Iron is needed and too little causes anemia. People without iron deficiency do not need supplements, and excess can be harmful."
+    },
+    "cautions": {
+      "es": [
+        "El exceso de hierro puede ser tóxico; guárdalo lejos de los niños.",
+        "Puede causar estreñimiento, náuseas o heces oscuras.",
+        "Consulta con tu médico antes de tomarlo, sobre todo si tienes exceso de hierro o tomas medicamentos."
+      ],
+      "en": [
+        "Too much iron can be toxic; keep it away from children.",
+        "It can cause constipation, nausea or dark stools.",
+        "Talk with your doctor before taking it, especially if you have iron overload or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 8 mg al día para hombres y para mujeres mayores de 50, y 18 mg al día para mujeres de 19 a 50 años, según la fuente. Límite superior: 45 mg al día.",
+        "en": "Adults: 8 mg per day for men and women over 50, and 18 mg per day for women aged 19 to 50, per the source. Upper limit: 45 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "iron-bisglycinate",
+    "name": {
+      "es": "Bisglicinato de hierro",
+      "en": "Iron bisglycinate"
+    },
+    "aka": [
+      "iron bisglycinate",
+      "hierro bisglicinato"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Forma de hierro unida a la glicina, un aminoácido, que se vende como suplemento. El hierro forma parte de la hemoglobina de la sangre.",
+      "en": "Iron bound to glycine, an amino acid, sold as a supplement. Iron is part of blood hemoglobin."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de hierro cuando la alimentación no alcanza, con indicación médica",
+        "Apoyar la formación de glóbulos rojos"
+      ],
+      "en": [
+        "Covering iron needs when food is not enough, under medical advice",
+        "Supporting red blood cell formation"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "El hierro es necesario y su falta causa anemia. La fuente oficial no compara las formas. Las personas sin falta de hierro no necesitan suplementos.",
+      "en": "Iron is needed and too little causes anemia. The official source does not compare forms. People without iron deficiency do not need supplements."
+    },
+    "cautions": {
+      "es": [
+        "El exceso de hierro puede ser tóxico; guárdalo lejos de los niños.",
+        "Puede causar estreñimiento, náuseas o heces oscuras.",
+        "Consulta con tu médico antes de tomarlo, sobre todo si tienes exceso de hierro o tomas medicamentos."
+      ],
+      "en": [
+        "Too much iron can be toxic; keep it away from children.",
+        "It can cause constipation, nausea or dark stools.",
+        "Talk with your doctor before taking it, especially if you have iron overload or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 8 mg al día para hombres y para mujeres mayores de 50, y 18 mg al día para mujeres de 19 a 50 años, según la fuente. Límite superior: 45 mg al día.",
+        "en": "Adults: 8 mg per day for men and women over 50, and 18 mg per day for women aged 19 to 50, per the source. Upper limit: 45 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "zinc-gluconate",
+    "name": {
+      "es": "Gluconato de zinc",
+      "en": "Zinc gluconate"
+    },
+    "aka": [
+      "zinc gluconate",
+      "gluconato de zinc"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Forma de zinc unida al ácido glucónico, usada en suplementos. El zinc interviene en el sistema inmune, la piel y la división de las células.",
+      "en": "Zinc bound to gluconic acid, used in supplements. Zinc takes part in immune function, skin and cell division."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de zinc con la alimentación",
+        "Apoyar el sistema inmune como parte de una alimentación equilibrada"
+      ],
+      "en": [
+        "Meeting daily zinc needs through food",
+        "Supporting the immune system as part of a balanced diet"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "El zinc es esencial. Para otros usos como suplemento la evidencia es limitada, y la fuente oficial da cantidades para adultos y un límite superior.",
+      "en": "Zinc is essential. For other uses as a supplement the evidence is limited, and the official source gives amounts for adults and an upper limit."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar náuseas, vómito y bajar el cobre del cuerpo.",
+        "Si tomas antibióticos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "In high amounts it can cause nausea, vomiting and lower the body's copper.",
+        "If you take antibiotics, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 11 mg al día para hombres y 8 mg al día para mujeres, según la fuente. Límite superior: 40 mg al día.",
+        "en": "Adults: 11 mg per day for men and 8 mg per day for women, per the source. Upper limit: 40 mg per day."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "potassium-citrate",
+    "name": {
+      "es": "Citrato de potasio",
+      "en": "Potassium citrate"
+    },
+    "aka": [
+      "potassium citrate",
+      "citrato de potasio"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Forma de potasio unida al ácido cítrico. El potasio ayuda a equilibrar los líquidos del cuerpo y a la función de músculos y nervios.",
+      "en": "A form of potassium bound to citric acid. Potassium helps balance body fluids and supports muscle and nerve function."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir las necesidades de potasio con la alimentación",
+        "Uso médico bajo indicación de un profesional de salud"
+      ],
+      "en": [
+        "Meeting daily potassium needs through food",
+        "Medical use under the advice of a health professional"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente oficial da cantidades de potasio para adultos, pero no habla de esta forma en particular. Para usos médicos específicos la evidencia es limitada.",
+      "en": "The official source gives potassium amounts for adults but does not cover this specific form. For specific medical uses the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "El exceso de potasio puede ser peligroso para el corazón; no lo tomes sin supervisión.",
+        "Si tienes problemas de riñón o tomas medicamentos para la presión, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much potassium can be dangerous for the heart; do not take it without supervision.",
+        "If you have kidney problems or take blood pressure medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: ingesta adecuada de 3400 mg al día de potasio para hombres y 2600 mg al día para mujeres, según la fuente.",
+        "en": "Adults: adequate intake of 3400 mg per day of potassium for men and 2600 mg per day for women, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "fluoride",
+    "name": {
+      "es": "Fluoruro",
+      "en": "Fluoride"
+    },
+    "aka": [
+      "fluoride",
+      "flúor"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral que se encuentra en el agua, el té y algunos alimentos. Se usa en pastas dentales y en agua fluorada para la salud de los dientes.",
+      "en": "A mineral found in water, tea and some foods. It is used in toothpaste and fluoridated water for dental health."
+    },
+    "usedFor": {
+      "es": [
+        "Cubrir lo que aporta el agua y la alimentación",
+        "Apoyar la salud de los dientes"
+      ],
+      "en": [
+        "Covering what water and food provide",
+        "Supporting dental health"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente oficial da cantidades diarias para adultos y un límite superior. Para otros usos como suplemento no hay buena evidencia.",
+      "en": "The official source gives daily amounts for adults and an upper limit. For other uses as a supplement there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar fluorosis dental, con manchas en los dientes.",
+        "Consulta con tu médico antes de tomar suplementos de fluoruro, sobre todo si tienes problemas de riñón."
+      ],
+      "en": [
+        "In high amounts it can cause dental fluorosis, with stains on the teeth.",
+        "Talk with your doctor before taking fluoride supplements, especially if you have kidney problems."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Dietary reference intakes, elements",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: ingesta adecuada de 4 mg al día para hombres y 3 mg al día para mujeres. Límite superior: 10 mg al día, según la fuente.",
+        "en": "Adults: adequate intake of 4 mg per day for men and 3 mg per day for women. Upper limit: 10 mg per day, per the source."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "colloidal-silver",
+    "name": {
+      "es": "Plata coloidal",
+      "en": "Colloidal silver"
+    },
+    "aka": [
+      "colloidal silver",
+      "plata coloidal"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Líquido con partículas muy pequeñas de plata en suspensión. Se vende en internet como suplemento, aunque no está comprobado que sea útil.",
+      "en": "A liquid with tiny silver particles suspended in it. It is sold online as a supplement, although it has not been shown to be useful."
+    },
+    "usedFor": {
+      "es": [
+        "Se promociona en internet para infecciones, pero no hay evidencia que lo respalde",
+        "Sin usos comprobados; la FDA advierte que no es seguro ni eficaz"
+      ],
+      "en": [
+        "Promoted online for infections, but there is no evidence to support this",
+        "No proven uses; the FDA warns it is not safe or effective"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La fuente dice que no hay evidencia clínica que respalde sus usos, y que la FDA advierte que no es seguro ni eficaz para ninguna enfermedad.",
+      "en": "The source says there is no clinical evidence supporting its uses, and that the FDA warns it is not safe or effective for any disease."
+    },
+    "cautions": {
+      "es": [
+        "Su efecto secundario más conocido es la argiria: la piel se pone azul grisácea, y puede ser permanente.",
+        "Puede reducir la absorción de algunos medicamentos, como ciertos antibióticos y la tiroxina.",
+        "Consulta con tu médico antes de usarla; no retrases una consulta médica por usarla."
+      ],
+      "en": [
+        "Its best-known side effect is argyria: bluish-gray skin that can be permanent.",
+        "It can reduce the absorption of some medicines, such as certain antibiotics and thyroxine.",
+        "Talk with your doctor before using it; do not delay seeing a doctor because of it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Colloidal Silver: What You Need to Know",
+        "url": "https://www.nccih.nih.gov/health/colloidal-silver-what-you-need-to-know"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece ninguna cantidad segura ni eficaz.",
+        "en": "The source does not establish any safe or effective amount."
+      },
+      "source": "https://www.nccih.nih.gov/health/colloidal-silver-what-you-need-to-know"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "oats",
+    "name": {
+      "es": "Avena",
+      "en": "Oats"
+    },
+    "aka": [
+      "avena",
+      "salvado de avena",
+      "oat bran"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Cereal integral. Se come entero, como salvado de avena o avena en hojuelas. Su fibra soluble es la parte más estudiada.",
+      "en": "A whole grain. It is eaten whole, as oat bran or as rolled oats. Its soluble fiber is the most studied part."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a bajar el colesterol como parte de una dieta baja en grasa saturada",
+        "Estudiada para la diabetes y el cáncer de estómago"
+      ],
+      "en": [
+        "Helping lower cholesterol as part of a diet low in saturated fat",
+        "Studied for diabetes and stomach cancer"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como probablemente eficaz para el colesterol alto y las enfermedades del corazón, y posiblemente eficaz para la diabetes. Para otros usos no hay buena evidencia.",
+      "en": "MedlinePlus rates it as likely effective for high cholesterol and heart disease, and possibly effective for diabetes. For other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases e hinchazón; aumenta la fibra poco a poco.",
+        "Si tienes enfermedad celíaca, consulta con tu médico antes de comerla, porque la avena puede tener gluten.",
+        "Puede bajar el azúcar en la sangre; si tomas medicamentos para la diabetes, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause gas and bloating; increase fiber slowly.",
+        "If you have celiac disease, talk with your doctor before eating it, because oats may contain gluten.",
+        "It can lower blood sugar; if you take diabetes medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Oats",
+        "url": "https://medlineplus.gov/druginfo/natural/814.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: al menos 3.6 g de fibra soluble al día, a partir de avena integral, según la fuente.",
+        "en": "Adults: at least 3.6 g of soluble fiber per day, from whole oats, per the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/814.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "coconut-water",
+    "name": {
+      "es": "Agua de coco",
+      "en": "Coconut water"
+    },
+    "aka": [
+      "agua de coco",
+      "coconut water"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Líquido claro del interior de los cocos verdes. Tiene azúcares naturales y electrolitos como potasio, sodio y magnesio. No es lo mismo que el aceite o la leche de coco.",
+      "en": "The clear liquid inside young green coconuts. It contains natural sugars and electrolytes such as potassium, sodium and magnesium. It is not the same as coconut oil or coconut milk."
+    },
+    "usedFor": {
+      "es": [
+        "Bebida para hidratarse",
+        "Usada popularmente para reponer líquidos después del ejercicio o de la diarrea"
+      ],
+      "en": [
+        "A drink for staying hydrated",
+        "Popularly used to replace fluids after exercise or diarrhea"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La fuente dice que no hay información confiable suficiente para saber si ayuda en sus usos. Beberla se considera probablemente segura.",
+      "en": "The source says there is not enough reliable information to know whether it helps for its uses. Drinking it is considered likely safe."
+    },
+    "cautions": {
+      "es": [
+        "Tiene potasio: si tienes niveles altos de potasio en la sangre o problemas de riñón, consulta con tu médico antes de tomarla.",
+        "Puede bajar la presión y el azúcar; si tomas medicamentos para la presión o la diabetes, consulta con tu médico."
+      ],
+      "en": [
+        "It contains potassium: if you have high blood potassium or kidney problems, talk with your doctor before drinking it.",
+        "It can lower blood pressure and blood sugar; if you take medicines for blood pressure or diabetes, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Coconut Water",
+        "url": "https://medlineplus.gov/druginfo/natural/1261.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad específica y no establece una cantidad segura como medicina.",
+        "en": "The source gives no specific amount and does not set a safe amount as medicine."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1261.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "fucus",
+    "name": {
+      "es": "Fucus (alga parda, bladderwrack)",
+      "en": "Bladderwrack (Fucus vesiculosus)"
+    },
+    "aka": [
+      "fucus vesiculosus",
+      "bladderwrack",
+      "alga vesiculosa"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Alga parda del mar que se vende como suplemento. Tiene yodo en cantidades variables y se usa en hierbas y cápsulas.",
+      "en": "A brown seaweed from the sea sold as a supplement. It contains iodine in variable amounts and is used in herbs and capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Usos populares para la tiroides, sin evidencia suficiente",
+        "Usos populares para el estreñimiento, sin evidencia suficiente"
+      ],
+      "en": [
+        "Popular uses for the thyroid, without enough evidence",
+        "Popular uses for constipation, without enough evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información confiable suficiente para saber si ayuda. Su yodo puede ser peligroso para personas con problemas de tiroides.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps. Its iodine can be dangerous for people with thyroid problems."
+    },
+    "cautions": {
+      "es": [
+        "Por vía oral se considera posiblemente inseguro: puede tener niveles altos de yodo y metales pesados.",
+        "Puede afectar la tiroides y los medicamentos para el corazón, la tiroides o la coagulación.",
+        "Consulta con tu médico antes de usarlo, sobre todo si tienes problemas de tiroides o tomas medicamentos."
+      ],
+      "en": [
+        "By mouth it is considered possibly unsafe: it can contain high iodine levels and heavy metals.",
+        "It can affect the thyroid and medicines for the heart, thyroid or blood clotting.",
+        "Talk with your doctor before using it, especially if you have thyroid problems or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Fucus vesiculosus",
+        "url": "https://medlineplus.gov/druginfo/natural/726.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura: no hay información confiable para saber cuál es adecuada.",
+        "en": "The source sets no safe amount: there is no reliable information on what would be appropriate."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/726.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "casein",
+    "name": {
+      "es": "Caseína",
+      "en": "Casein"
+    },
+    "aka": [
+      "caseinato",
+      "proteína de caseína",
+      "casein"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína de la leche que el cuerpo digiere despacio. Es la proteína principal de la leche de vaca y se vende en polvo.",
+      "en": "A slow-digesting protein from milk. It is the main protein in cow's milk and is sold as a powder."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a lo que comes",
+        "Tomar proteína entre comidas o antes de dormir"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Taking protein between meals or before sleep"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Contiene proteína de leche: evítala si eres alérgico a la leche de vaca.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Contains milk protein: avoid it if you are allergic to cow's milk.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "soy-protein",
+    "name": {
+      "es": "Proteína de soya (aislado o concentrado)",
+      "en": "Soy protein (isolate or concentrate)"
+    },
+    "aka": [
+      "proteína de soja",
+      "proteína de soya",
+      "soy isolate"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína extraída de la soya, en forma de concentrado o de aislado en polvo. Es una opción de origen vegetal.",
+      "en": "A protein extracted from soybeans, sold as a concentrate or an isolate powder. It is a plant-based option."
+    },
+    "usedFor": {
+      "es": [
+        "Opción de proteína vegetal",
+        "Sumar proteína a lo que comes"
+      ],
+      "en": [
+        "Plant-based protein option",
+        "Adding protein to your diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Contiene isoflavonas, que actúan como estrógenos suaves; si tienes cáncer de mama u otra condición hormonal, consulta a tu médico.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It contains isoflavones, which act like weak estrogens; if you have breast cancer or another hormone-related condition, ask your doctor.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 35 g de proteína de soya al día según la fuente, con un límite de isoflavonas.",
+        "en": "Adults: between 2.6 g and 35 g of soy protein per day according to the source, with a limit on isoflavones."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pea-protein",
+    "name": {
+      "es": "Proteína de chícharo (guisante)",
+      "en": "Pea protein"
+    },
+    "aka": [
+      "proteína de guisante",
+      "proteína de arveja",
+      "pea protein isolate"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína extraída del chícharo amarillo, una legumbre. Se vende en polvo y es una opción de origen vegetal.",
+      "en": "A protein extracted from yellow peas, a legume. It is sold as a powder and is a plant-based option."
+    },
+    "usedFor": {
+      "es": [
+        "Opción de proteína vegetal",
+        "Sumar proteína a lo que comes"
+      ],
+      "en": [
+        "Plant-based protein option",
+        "Adding protein to your diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases o hinchazón si no estás acostumbrado a las legumbres.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause gas or bloating if you are not used to legumes.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "rice-protein",
+    "name": {
+      "es": "Proteína de arroz",
+      "en": "Rice protein"
+    },
+    "aka": [
+      "proteína de arroz integral",
+      "rice protein isolate"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína extraída del arroz, que se vende en polvo. Es una opción de origen vegetal sin lácteos.",
+      "en": "A protein extracted from rice, sold as a powder. It is a dairy-free, plant-based option."
+    },
+    "usedFor": {
+      "es": [
+        "Opción de proteína vegetal sin lácteos",
+        "Sumar proteína a lo que comes"
+      ],
+      "en": [
+        "Plant-based, dairy-free protein option",
+        "Adding protein to your diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Algunos productos pueden tener metales pesados; compra marcas que informen sus análisis y pregunta a tu médico si tienes dudas.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Some products may contain heavy metals; choose products that publish their testing and ask your doctor if unsure.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "hemp-protein",
+    "name": {
+      "es": "Proteína de cáñamo",
+      "en": "Hemp protein"
+    },
+    "aka": [
+      "proteína de semilla de cáñamo",
+      "hemp seed protein"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína hecha de la semilla del cáñamo, que se vende en polvo. Viene de la misma planta que el cáñamo sin THC de la semilla.",
+      "en": "A protein made from hemp seed, sold as a powder. It comes from the hemp plant's seed, not its flowers."
+    },
+    "usedFor": {
+      "es": [
+        "Opción de proteína vegetal",
+        "Sumar proteína a lo que comes"
+      ],
+      "en": [
+        "Plant-based protein option",
+        "Adding protein to your diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases o molestias digestivas si la tomas en cantidades grandes.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause gas or stomach discomfort if taken in large amounts.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "beef-protein",
+    "name": {
+      "es": "Proteína de res (carne de vaca)",
+      "en": "Beef protein"
+    },
+    "aka": [
+      "proteína de carne de res",
+      "beef protein isolate"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína obtenida de la carne de res y que se vende en polvo. Es una proteína de origen animal.",
+      "en": "A protein obtained from beef and sold as a powder. It is an animal-based protein."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a lo que comes",
+        "Proteína de origen animal en polvo"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Animal-based protein in powder form"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgico a la carne de res o tienes restricciones de dieta por religión o salud.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you are allergic to beef or have dietary restrictions for religious or health reasons.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "whey-isolate",
+    "name": {
+      "es": "Aislado de proteína de suero (whey isolate)",
+      "en": "Whey protein isolate"
+    },
+    "aka": [
+      "aislado de suero",
+      "whey isolate"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Forma de la proteína de suero con más proteína y menos grasa y lactosa que el concentrado. Se vende en polvo.",
+      "en": "A form of whey protein with more protein and less fat and lactose than concentrate. It is sold as a powder."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a lo que comes",
+        "Apoyar la masa muscular junto con ejercicio de fuerza"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Supporting muscle mass together with resistance exercise"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada exige que los aislados tengan 90 % o más de proteína en base seca; no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada requires isolates to contain 90 percent or more protein on a dry basis; it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgico a la leche de vaca; el suero viene de la leche.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Puede causar gases, hinchazón o acné en cantidades altas.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you are allergic to cow's milk; whey comes from milk.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "It can cause gas, bloating or acne in large amounts.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "potato-protein",
+    "name": {
+      "es": "Proteína de papa (patata)",
+      "en": "Potato protein"
+    },
+    "aka": [
+      "proteína de patata",
+      "potato protein isolate"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína extraída de la papa, que se vende en polvo. Es una opción de origen vegetal sin lácteos.",
+      "en": "A protein extracted from potatoes, sold as a powder. It is a plant-based, dairy-free option."
+    },
+    "usedFor": {
+      "es": [
+        "Opción de proteína vegetal sin lácteos",
+        "Sumar proteína a lo que comes"
+      ],
+      "en": [
+        "Plant-based, dairy-free protein option",
+        "Adding protein to your diet"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases o molestias digestivas en algunas personas.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause gas or stomach discomfort in some people.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "cricket-protein",
+    "name": {
+      "es": "Proteína de grillo",
+      "en": "Cricket protein"
+    },
+    "aka": [
+      "proteína de grillos",
+      "cricket powder"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína obtenida de grillos secos y molidos, que se vende en polvo. Es una opción de origen animal de insectos.",
+      "en": "A protein made from dried, ground crickets, sold as a powder. It is an insect-based, animal-origin option."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a lo que comes",
+        "Opción de proteína de insectos"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Insect-based protein option"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgico a los insectos, a los crustáceos o al polvo de ácaros.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you are allergic to insects, crustaceans or dust mites.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "wheat-protein",
+    "name": {
+      "es": "Proteína de trigo (gluten)",
+      "en": "Wheat protein (gluten)"
+    },
+    "aka": [
+      "gluten de trigo",
+      "proteína de trigo",
+      "wheat gluten"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína que se encuentra en el trigo, sobre todo como gluten. Se vende en polvo y se usa en algunos productos para deportistas.",
+      "en": "A protein found in wheat, mainly as gluten. It is sold as a powder and used in some sports products."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a lo que comes",
+        "Ingrediente en productos para deportistas"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Ingredient in sports products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si tienes enfermedad celíaca o sensibilidad al gluten.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you have celiac disease or gluten sensitivity.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "fish-protein",
+    "name": {
+      "es": "Proteína de pescado (hidrolizado)",
+      "en": "Fish protein (hydrolysate)"
+    },
+    "aka": [
+      "hidrolizado de pescado",
+      "proteína de pescado",
+      "fish hydrolysate"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína obtenida de pescado que se descompone en fragmentos más pequeños. Se vende en polvo.",
+      "en": "A protein obtained from fish that is broken down into smaller fragments. It is sold as a powder."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a lo que comes",
+        "Opción de proteína de origen marino"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Protein option from marine sources"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija un rango de proteína total para productos de proteína, pero no evalúa si funcionan para los usos mencionados.",
+      "en": "Health Canada sets a total protein range for protein products, but it does not assess whether they work for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgico al pescado o a los mariscos.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar productos con mucha proteína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you are allergic to fish or shellfish.",
+        "If you have liver or kidney disease, ask your doctor before taking products with a lot of protein.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 2,6 g y 90 g de proteína al día según la fuente (proteína total del producto).",
+        "en": "Adults: between 2.6 g and 90 g of protein per day according to the source (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "leucine",
+    "name": {
+      "es": "Leucina (L-leucina)",
+      "en": "Leucine (L-leucine)"
+    },
+    "aka": [
+      "L-leucina",
+      "leucina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial, lo que quiere decir que el cuerpo no lo fabrica y debe venir de la comida. Está en carnes, huevos, lácteos y legumbres.",
+      "en": "An essential amino acid, meaning the body cannot make it and it must come from food. It is found in meat, eggs, dairy and legumes."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la masa muscular junto con ejercicio de fuerza",
+        "Recuperarse después de entrenar"
+      ],
+      "en": [
+        "Supporting muscle mass together with resistance exercise",
+        "Recovery after training"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 147 mg y 7 g de L-leucina al día según la fuente.",
+        "en": "Adults: between 147 mg and 7 g of L-leucine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "isoleucine",
+    "name": {
+      "es": "Isoleucina (L-isoleucina)",
+      "en": "Isoleucine (L-isoleucine)"
+    },
+    "aka": [
+      "L-isoleucina",
+      "isoleucina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial que el cuerpo no fabrica. Forma parte de la proteína de la carne, los huevos y los lácteos.",
+      "en": "An essential amino acid that the body cannot make. It is part of the protein in meat, eggs and dairy."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la recuperación muscular después de entrenar",
+        "Ingrediente de mezclas de aminoácidos"
+      ],
+      "en": [
+        "Supporting muscle recovery after training",
+        "Ingredient in amino acid blends"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 66,5 mg y 3,5 g de L-isoleucina al día según la fuente.",
+        "en": "Adults: between 66,5 mg and 3,5 g of L-isoleucine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "valine",
+    "name": {
+      "es": "Valina (L-valina)",
+      "en": "Valine (L-valine)"
+    },
+    "aka": [
+      "L-valina",
+      "valina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial, de cadena ramificada, que el cuerpo no fabrica. Está en la proteína de la carne, los huevos y los lácteos.",
+      "en": "An essential, branched-chain amino acid that the body cannot make. It is found in the protein of meat, eggs and dairy."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la recuperación muscular después de entrenar",
+        "Ingrediente de mezclas de aminoácidos"
+      ],
+      "en": [
+        "Supporting muscle recovery after training",
+        "Ingredient in amino acid blends"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 84 mg y 3,5 g de L-valina al día según la fuente.",
+        "en": "Adults: between 84 mg and 3,5 g of L-valine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "glycine",
+    "name": {
+      "es": "Glicina",
+      "en": "Glycine"
+    },
+    "aka": [
+      "glicina",
+      "L-glicina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido sencillo que forma parte del colágeno y de muchas proteínas. El cuerpo lo puede fabricar.",
+      "en": "A simple amino acid that is part of collagen and many proteins. The body can make it."
+    },
+    "usedFor": {
+      "es": [
+        "Ingrediente de productos para dormir",
+        "Ingrediente de productos para la piel"
+      ],
+      "en": [
+        "Ingredient in sleep products",
+        "Ingredient in skin products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: entre 160 mg y 1,8 g de glicina al día según la fuente.",
+        "en": "Adults: between 160 mg and 1,8 g of glycine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "taurine",
+    "name": {
+      "es": "Taurina",
+      "en": "Taurine"
+    },
+    "aka": [
+      "taurina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido presente en el cuerpo, sobre todo en el corazón, los músculos y el cerebro. Está en mariscos y carnes, y se añade a bebidas energéticas.",
+      "en": "An amino acid present in the body, mainly in the heart, muscles and brain. It is found in shellfish and meat and added to energy drinks."
+    },
+    "usedFor": {
+      "es": [
+        "Ingrediente de bebidas energéticas",
+        "Apoyar la función muscular"
+      ],
+      "en": [
+        "Ingredient in energy drinks",
+        "Supporting muscle function"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada fija rangos de uso para productos con este ingrediente; no evalúa si funciona para los usos mencionados.",
+      "en": "Health Canada sets usage ranges for products with this ingredient; it does not assess whether it works for the uses listed."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos o tienes una enfermedad crónica, pregunta antes de usar productos con taurina.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "If you take medicines or have a chronic illness, ask before using products with taurine.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: hasta 3 g de taurina al día según la fuente.",
+        "en": "Adults: up to 3 g of taurine per day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  }
+]
