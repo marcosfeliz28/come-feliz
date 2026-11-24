@@ -254,6 +254,15 @@ export function plansDelete(serviceId: string): Promise<{ ok: boolean; epoch: nu
   return authorized<{ ok: boolean; epoch: number }>('/v1/plans/delete', { serviceId }, {}, 15_000);
 }
 
+/**
+ * The client's health form for a purchased plan (docs/FASE_C_PLAN_PERSONALIZADO.md): `box` is the answers, sealed
+ * for Marcos and for this phone (src/lib/intakeSend.ts). The server stores it without reading it and moves the
+ * service to `in_review`. Errors: `key_required` (the chat key is not on the server yet), `wrong_state`, 404, 429.
+ */
+export function plansIntake(serviceId: string, box: SealedBox): Promise<{ ok: boolean; state: string; serverTime: number }> {
+  return authorized<{ ok: boolean; state: string; serverTime: number }>('/v1/plans/intake', { serviceId, box }, {}, 30_000);
+}
+
 /** «Reportar un problema con este resultado» of the AI photo (src/lib/aiReport.ts). Never sends the photo. */
 export function reportAiResult(payload: AiReportPayload): Promise<{ ok: boolean }> {
   return authorized<{ ok: boolean }>('/v1/ai/report', payload, {}, 15_000);

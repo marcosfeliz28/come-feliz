@@ -989,6 +989,23 @@ Tanda C7 de `docs/CENTRAL_COACH.md`. Migración 0017, tabla `content_templates`.
   - comprueban la firma con `PLANS_PUBLIC_KEY` y cada alimento y ejercicio (`parseGuideTemplate`);
   - guardan la última versión buena y la usan en lugar del ejemplo.
 
+## Plan personalizado, fase C (`PLANS_ENABLED` y `CHAT_ENABLED`)
+
+Diseño en `docs/FASE_C_PLAN_PERSONALIZADO.md`. El formulario va cifrado de extremo a extremo (cf-box-v1) para la
+llave del coach y la del cliente; el servidor guarda la caja y no puede leerla. Necesita la llave del chat del
+cliente (`/v1/chat/key`), así que hay que encender los dos interruptores.
+
+| Ruta | Quién | Cuerpo → respuesta |
+|---|---|---|
+| `POST /v1/plans/intake` | Cliente (sesión y cuenta) | `{ serviceId, box }` → `{ ok, state, serverTime }`. Solo planes en `form_pending` o `in_review`; pasa a `in_review`. 10 por hora. Errores: 404, 409 `not_a_plan`, `wrong_state`, `key_required`; 400 caja inválida; 413; 429 |
+| `POST /v1/coach-app/services` | Central (firmada) | `{}` → `{ services: [{ id, client, product, state, weeks, createdAt, startDate, hasIntake }] }`. Solo planes, sin borrados ni contenido |
+| `POST /v1/coach-app/intake` | Central | `{ serviceId }` → `{ box, updatedAt }` o 404 |
+| `POST /v1/coach-app/service-status` | Central | `{ serviceId, to: "delivered" \| "not_viable" }` → `{ ok, state, notified }`. Solo desde `in_review`; `delivered` exige un plan enviado y no retirado (409 `plan_missing`). Aviso sin contenido: «te envió un plan» o «Hay novedades sobre tu plan» |
+| `POST /v1/coach-app/plan-put` | Central | Además de lo de C6: `kind` también `full` (plan v:2) y `serviceId` opcional, solo para un plan del mismo cliente en `in_review`, `delivered`, `active` o `paused` (409 `wrong_state`). Reenviar sin `serviceId` conserva el vínculo |
+
+**Borrado:** «Borrar mis datos del plan» borra el formulario y el plan entregado para esa compra; «Borrar mi
+cuenta» borra todos los formularios.
+
 ## Variables de configuración (`server/wrangler.jsonc` → `vars`)
 
 | Variable | Por defecto | Uso |

@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { router, type Href } from 'expo-router';
-import { useState } from 'react';
+import { router, useFocusEffect, type Href } from 'expo-router';
+import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Text } from '../../components/typography';
@@ -8,11 +8,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BrandBar } from '../../components/AppHeader';
 import { PlansBanner } from '../../components/PlansBanner';
-import { Avatar, Button, PageHeader, Screen, StatusPill, type IconName } from '../../components/ui';
+import { Avatar, Button, Card, PageHeader, Screen, SectionTitle, StatusPill, type IconName } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
+import { listBoughtServices, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
+import { getLinkedAccount } from '../../lib/accountState';
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong } from '../../lib/format';
+import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
 import { font, radius, spacing, useColors } from '../../theme';
@@ -51,6 +54,8 @@ export default function CoachScreen() {
       </View>
 
       {FEATURES.plansPreview && <PlansBanner />}
+
+      <PersonalPlans />
 
       {unlocked && codeActive && <StatusPill tone="sage" icon="checkmark-circle-outline" label={t('coach.codeActive', { date: formatDateLong(toDateKey(new Date(coachUntil!)), locale) })} />}
 
@@ -103,6 +108,72 @@ export default function CoachScreen() {
         )}
       </View>
     </Screen>
+  );
+}
+
+/*
+ * The personal plans bought (docs/FASE_C_PLAN_PERSONALIZADO.md): one card per plan, by where it is. The states come
+ * from the server (planSync); this only shows them and opens the next step.
+ */
+function PersonalPlans() {
+  const { t } = useTranslation();
+  const [plans, setPlans] = useState<PlanService[]>([]);
+
+  useFocusEffect(
+    useCallback(() => {
+      let live = true;
+      getLinkedAccount()
+        .then((account) => (account ? listBoughtServices(account.appUserId) : []))
+        .then((list) => {
+          if (live) setPlans(list.filter((s) => productKind(s.product) === 'plan'));
+        })
+        .catch(() => {
+          if (live) setPlans([]);
+        });
+      return () => {
+        live = false;
+      };
+    }, []),
+  );
+
+  if (!(FEATURES.plansStore || FEATURES.plansPreview) || plans.length === 0) return null;
+  return (
+    <View style={{ gap: spacing.sm }}>
+      <SectionTitle>{t('planStatus.sectionTitle')}</SectionTitle>
+      {plans.map((p) => (
+        <PersonalPlanCard key={p.id} service={p} />
+      ))}
+    </View>
+  );
+}
+
+/** What each state of a plan says, and the one button it may have. No button for «not_viable» or «refunded». */
+const PLAN_VIEW: Record<string, 'formPending' | 'inReview' | 'delivered' | 'notViable' | 'refunded'> = {
+  form_pending: 'formPending',
+  in_review: 'inReview',
+  delivered: 'delivered',
+  active: 'delivered',
+  paused: 'delivered',
+  not_viable: 'notViable',
+  refunded: 'refunded',
+};
+
+function PersonalPlanCard({ service }: { service: PlanService }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const view = PLAN_VIEW[service.state];
+  if (!view) return null;
+  const form = { pathname: '/intake' as const, params: { serviceId: service.id } };
+  return (
+    <Card style={{ gap: spacing.sm }}>
+      <Text accessibilityRole="header" style={{ fontSize: font.large, fontWeight: '700', color: c.text }}>
+        {t(`planStatus.${view}.title`)}
+      </Text>
+      <Text style={{ fontSize: font.small, color: c.textMuted }}>{t(`planStatus.${view}.text`)}</Text>
+      {view === 'formPending' && <Button title={t('planStatus.formPending.action')} icon="document-text-outline" onPress={() => router.push(form)} />}
+      {view === 'inReview' && <Button title={t('planStatus.inReview.action')} icon="create-outline" variant="secondary" onPress={() => router.push(form)} />}
+      {view === 'delivered' && FEATURES.chat && <Button title={t('planStatus.delivered.action')} icon="clipboard-outline" onPress={() => router.push('/my-plan')} />}
+    </Card>
   );
 }
 

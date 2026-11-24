@@ -31,10 +31,11 @@ const GUIDE_LOOK: { icon: IconName; accent: GalaxyAccent }[] = [
  */
 export default function PlanProductScreen() {
   const { t } = useTranslation();
-  const params = useLocalSearchParams<{ kind?: string }>();
+  const params = useLocalSearchParams<{ kind?: string; weeks?: string }>();
   const kind = params.kind === 'plan' ? 'plan' : 'guide';
   const [goal, setGoal] = useState<GuideGoal>('cut');
-  const [weeks, setWeeks] = useState<PlanWeeks>(8);
+  // A plan opened from its own option (4, 8, 12 or 16 weeks) starts on that length; otherwise on 8.
+  const [weeks, setWeeks] = useState<PlanWeeks>(() => PLAN_WEEKS.find((w) => String(w) === params.weeks) ?? 8);
   const coach = BRAND.coachName.split(' ')[0];
   if (!FEATURES.plansPreview) return null;
 

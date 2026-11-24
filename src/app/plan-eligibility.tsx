@@ -9,7 +9,7 @@ import { GBody, GButton, GCard, GChip, GPill, GTitle, GalaxyScreen } from '../co
 import { GCheckLine } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
 import { FEATURES, PLAN_STORE_PRODUCTS } from '../config';
-import { createExampleService } from '../db/planRepo';
+import { createExampleService, listBoughtServices } from '../db/planRepo';
 import { getLinkedAccount } from '../lib/accountState';
 import { EXAMPLE_TEMPLATE } from '../lib/guideExample';
 import { syncPlans } from '../lib/planSyncRunner';
@@ -38,8 +38,9 @@ export default function PlanEligibilityScreen() {
   const [buying, setBuying] = useState(false);
   const [buyProblem, setBuyProblem] = useState<BuyProblem | null>(null);
   if (!FEATURES.plansPreview) return null;
-  /** Phase B: a challenge can be bought (personalized plans wait for phase C, with their form). */
-  const canBuy = FEATURES.plansStore && kind === 'guide';
+  /** Phase B: a challenge can be bought. Phase C: a personalized plan too, and then its form opens (docs/FASE_C_PLAN_PERSONALIZADO.md). */
+  // A plan's form travels through the encrypted chat (the client's key is registered there): no chat, no plan to buy.
+  const canBuy = FEATURES.plansStore && (kind !== 'plan' || FEATURES.chat);
 
   const questions = questionsFor(profile);
   const result = evaluateEligibility(questions, answers, consent);
@@ -87,6 +88,14 @@ export default function PlanEligibilityScreen() {
       const synced = await syncPlans();
       if (synced.status !== 'ok') {
         setBuyProblem('later');
+        return;
+      }
+      if (kind === 'plan') {
+        // The server moves a bought plan to «form_pending»: its form opens now (the newest one of this product).
+        const account = await getLinkedAccount();
+        const bought = account ? (await listBoughtServices(account.appUserId)).filter((s) => s.product === product && s.state === 'form_pending') : [];
+        const service = bought[bought.length - 1];
+        router.push(service ? { pathname: '/intake', params: { serviceId: service.id } } : '/coach');
         return;
       }
       router.push('/guide');

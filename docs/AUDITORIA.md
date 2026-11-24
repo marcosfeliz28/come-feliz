@@ -3986,3 +3986,25 @@ pasada la medianoche.
 anotar dos series y ver «¡Récord personal!». **No probado** en teléfonos ni en Windows. **Pendiente de esta parte:**
 la app de la fase C (formulario, compra, «Mi plan» del servicio), la Central «Planes por hacer», los SVG y la
 biblioteca de ChatGPT, y la grasa corporal en pantalla.
+
+## 24 de noviembre de 2026: tanda «completar las tres áreas» (2): plan personalizado en la app y en la Central
+
+**Implementado (apagado; sin desplegar):**
+- **App** (`src/app/intake.tsx`, `src/lib/intakeForm.ts`, `src/lib/intakeSend.ts`): al comprar un plan se abre el
+  formulario (una pregunta por pantalla, resumen, confirmación «Marcos no es médico ni nutricionista»). Va cifrado
+  para Marcos y para el cliente; el servidor no lo lee. Preguntas **provisionales** hasta las que apruebe Marcos.
+  En la pestaña Coach, una tarjeta por plan según su estado (formulario, en revisión, listo, no viable,
+  reembolsado). En «Planes», las opciones de 4, 8, 12 y 16 semanas. Comprar un plan exige `plansStore` **y**
+  `chat` (el formulario usa la llave del chat).
+- **Central** («Planes por hacer», `coach-app/src/todoPlans.ts`): lista por estado, el formulario de cada compra,
+  editor de plan v:2 (días con comidas y ejercicios), «Enviar plan» (siempre el mismo id por compra: reenviar
+  reemplaza), «Entregar» y «No viable».
+- `docs/API.md`: rutas de la fase C.
+
+**Revisión (Sonnet) y arreglos:** con `plansStore` encendido y el chat apagado, se podía pagar un plan sin poder
+enviar el formulario (ahora no se vende sin chat); la Central guardaba el formulario abierto y no veía una
+corrección del cliente (ahora lo vuelve a abrir siempre); tecla Espacio en la lista; id de plan sin recortes.
+
+**Probado:** pruebas automáticas (app, servidor y lógica de la Central con el servidor real en pruebas: formulario
+abierto con la llave correcta, rechazado con otra). **No probado:** en teléfonos, en Windows, ni compras reales.
+**Pendiente:** preguntas aprobadas por Marcos y su versión en inglés; guardar un borrador del formulario.

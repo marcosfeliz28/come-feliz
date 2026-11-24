@@ -18,7 +18,10 @@ Diseño del 19 de octubre de 2026. Es la «Central de Marcos en su laptop» de l
   de la llave no incluye las notas: si se pierde la PC, se pierden las notas (los mensajes no).
 - **Revisión semanal** hecha (5 de noviembre): el cliente la envía por el chat cifrado y la Central la muestra como
   tarjeta. Sale con el chat.
-- **Falta** la parte de la app (C3) y las tandas C5 a C8.
+- **Fase C** hecha (24 de noviembre), apagada: formulario cifrado en la app, «Planes por hacer» en la Central,
+  plan v:2, entregar y no viable (`FASE_C_PLAN_PERSONALIZADO.md`). Cubre C5 (formulario) salvo las preguntas
+  definitivas de Marcos.
+- **Falta** de C3 los audios y avisos en la app, y C8.
 
 ## Qué es
 

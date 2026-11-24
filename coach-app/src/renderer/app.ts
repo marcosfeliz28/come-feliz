@@ -5,6 +5,10 @@
  */
 import { checkInDisplayText, parseCheckIn, type CheckIn } from '../../../src/lib/checkin';
 import { brandWarnings, fillReply } from '../clientCare';
+import { answerText, type Answer } from '../../../src/lib/intakeForm';
+import { challengeExercises } from '../../../src/lib/ownExercises';
+import { type PlanContent } from '../../../src/lib/planContent';
+import { draftToPlan, emptyDay, emptyDraft, groupServices, MEAL_NAMES as PLAN_MEALS, planProblem, productLabel, SERVICE_STATE_NAMES, type DayDraft, type LibraryExercise, type PlanDraft } from '../todoPlans';
 
 type Result<T> = { ok: true; data: T } | { ok: false; error: string };
 type Central = { invoke<T>(channel: string, ...args: unknown[]): Promise<Result<T>>; onChanged(fn: () => void): void };
@@ -22,7 +26,7 @@ const root = document.getElementById('app')!;
 let threads: Thread[] = [];
 let current: Thread | null = null;
 let view: 'chat' | 'plans' = 'chat';
-let section: 'clients' | 'challenge' | 'replies' = 'clients';
+let section: 'clients' | 'challenge' | 'replies' | 'todo' = 'clients';
 let search = '';
 let replies: string[] = [];
 let error = '';
@@ -136,14 +140,15 @@ async function renderMain(): Promise<void> {
     });
   };
   const side = el('aside', { class: 'side' },
-    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' }), find, challengeButton(), repliesButton()),
+    el('header', {}, el('h1', { textContent: 'Clientes' }), el('span', { class: 'muted', textContent: threads.length ? `${threads.length} con chat` : 'Todavía nadie te ha escrito.' }), find, todoButton(), challengeButton(), repliesButton()),
     urgent.length ? el('h2', { class: 'group', textContent: `Necesitan atención (${urgent.length})` }) : null,
     urgent.length ? clientList(urgent, true) : null,
     el('h2', { class: 'group', textContent: 'Todos' }),
     clientList(shown, false),
   );
   const right =
-    section === 'challenge' ? await challengePane()
+    section === 'todo' ? await todoPane()
+    : section === 'challenge' ? await challengePane()
     : section === 'replies' ? repliesPane()
     : current ? await (view === 'plans' ? plansPane(current) : chatPane(current))
     : el('section', { class: 'empty' }, el('p', { textContent: error || 'Elige un cliente para ver su chat.' }));
@@ -692,3 +697,223 @@ async function challengePane(): Promise<HTMLElement> {
   );
 }
 
+
+/* ---------- planes por hacer: personalized plans to prepare (phase C, docs/FASE_C_PLAN_PERSONALIZADO.md) ---------- */
+
+type TodoService = { id: string; client: string; product: string; state: string; weeks: number | null; createdAt: number; startDate: string | null; hasIntake: boolean; name: string | null };
+type TodoForm = { form: { items: { pregunta: string; respuesta: Answer | null }[]; confirmedAt: number }; updatedAt: number };
+
+const LIBRARY: LibraryExercise[] = challengeExercises().map((e) => ({ id: e.id, name: e.name.es }));
+let todoServices: TodoService[] = [];
+let todoOpen: string | null = null;
+/** What the last action of this section said (a plan that does not check, a send that failed…). */
+let todoProblem = '';
+let todoNotice = '';
+/** Kept across redraws (the chat poll redraws every 30 s): the decrypted form, and the drafts Marcos is typing. */
+const todoForms = new Map<string, TodoForm | 'pending' | 'failed'>();
+const todoDrafts = new Map<string, PlanDraft>();
+
+function todoButton(): HTMLElement {
+  const b = el('button', { class: 'ghost', textContent: '🗂 Planes por hacer' });
+  b.onclick = () => {
+    section = 'todo';
+    current = null;
+    todoOpen = null;
+    todoNotice = '';
+    todoProblem = '';
+    void renderMain();
+  };
+  return b;
+}
+
+/** Runs one action of this section; on failure its message stays on screen until the next action. */
+async function todoAction<T>(channel: string, ...args: unknown[]): Promise<T | null> {
+  const r = await call<T>(channel, ...args);
+  todoProblem = r === null ? error : '';
+  return r;
+}
+
+async function todoPane(): Promise<HTMLElement> {
+  const res = await call<{ services: TodoService[] }>('services:list');
+  if (res) todoServices = res.services;
+  else todoProblem = error || 'No se pudieron cargar los planes.';
+  const open = todoOpen ? todoServices.find((s) => s.id === todoOpen) : undefined;
+  if (open) return servicePane(open);
+  todoOpen = null;
+
+  const back = el('button', { class: 'ghost', textContent: '← Clientes' });
+  back.onclick = () => {
+    section = 'clients';
+    void renderMain();
+  };
+  const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }));
+  if (!todoServices.length && res) body.append(el('p', { class: 'muted', textContent: 'Todavía no hay planes personalizados comprados.' }));
+  for (const g of groupServices(todoServices)) {
+    body.append(el('h2', { textContent: `${g.title} (${g.items.length})` }));
+    if (!g.items.length) body.append(el('p', { class: 'muted', textContent: 'Nada por aquí.' }));
+    for (const s of g.items) body.append(todoRow(s));
+  }
+  return el('section', { class: 'chat' },
+    el('header', {}, el('h2', { textContent: 'Planes por hacer' }), el('span', { class: 'muted', textContent: 'Planes que los clientes han comprado.' }), back),
+    body,
+    el('div', { class: 'compose' }, el('div', { class: 'row' }, todoError())),
+  );
+}
+
+function todoError(): HTMLElement {
+  return el('p', { class: 'error', role: 'alert', textContent: todoProblem });
+}
+
+function todoRow(s: TodoService): HTMLElement {
+  const date = s.startDate ? `empieza ${s.startDate}` : `comprado ${when(s.createdAt)}`;
+  const row = el('div', { class: 'msg wide todo-row', tabIndex: 0, role: 'button' },
+    el('strong', { textContent: s.name ?? shortId(s.client) }),
+    el('small', { class: 'muted', textContent: `${productLabel(s.product, s.weeks)} · ${date}${s.hasIntake ? '' : ' · sin formulario'}` }),
+  );
+  const open = () => {
+    // Always opened again: the client may have corrected the form while it was «en revisión».
+    todoForms.delete(s.id);
+    todoOpen = s.id;
+    todoNotice = '';
+    todoProblem = '';
+    void renderMain();
+  };
+  row.onclick = row.onkeydown = (e: Event) => {
+    if (e instanceof KeyboardEvent && e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault();
+    open();
+  };
+  return row;
+}
+
+/** One purchase: its form (read only), the plan editor while Marcos prepares it, and the two steps out. */
+function servicePane(s: TodoService): HTMLElement {
+  const back = el('button', { class: 'ghost', textContent: '← Planes por hacer' });
+  back.onclick = () => {
+    todoOpen = null;
+    todoNotice = '';
+    todoProblem = '';
+    void renderMain();
+  };
+  const header = el('header', {}, el('h2', { textContent: `${productLabel(s.product, s.weeks)} · ${s.name ?? shortId(s.client)}` }), el('span', { class: 'muted', textContent: SERVICE_STATE_NAMES[s.state] ?? s.state }), back);
+  const body = el('div', { class: 'log' }, el('p', { class: 'muted', role: 'status', textContent: todoNotice }), formCard(s));
+  const buttons: HTMLElement[] = [];
+  if (s.state === 'in_review') {
+    body.append(planEditor(s));
+    const send = el('button', { textContent: 'Enviar plan al cliente' });
+    send.onclick = async () => {
+      let plan: PlanContent;
+      try {
+        plan = draftToPlan(todoDrafts.get(s.id) ?? emptyDraft(s.weeks), LIBRARY);
+      } catch (e) {
+        todoProblem = planProblem(e);
+        return void renderMain();
+      }
+      send.disabled = true;
+      const r = await todoAction<{ ok: boolean; notified: boolean }>('services:sendPlan', s.id, plan);
+      todoNotice = r ? `Plan enviado al cliente.${r.notified ? '' : ' No se pudo avisar a su teléfono; lo verá al abrir la app.'}` : '';
+      void renderMain();
+    };
+    const deliver = el('button', { textContent: 'Entregar' });
+    deliver.onclick = async () => {
+      if (!confirm('¿Entregar el plan? El cliente recibe un aviso sin contenido y puede activar el día 1 desde «Mi plan».')) return;
+      if (await todoAction('services:status', s.id, 'delivered')) {
+        todoOpen = null;
+        todoNotice = 'Plan entregado.';
+      }
+      void renderMain();
+    };
+    const notViable = el('button', { class: 'ghost', textContent: 'No viable' });
+    notViable.onclick = async () => {
+      if (!confirm('¿Marcar como no viable? El reembolso lo hace la tienda, no este programa. Conviene escribirle antes al cliente por el chat para explicarle el motivo. ¿Continuar?')) return;
+      if (await todoAction('services:status', s.id, 'not_viable')) {
+        todoOpen = null;
+        todoNotice = 'Marcado como no viable.';
+      }
+      void renderMain();
+    };
+    buttons.push(send, deliver, notViable);
+  } else if (s.state === 'form_pending') {
+    body.append(el('p', { class: 'muted', textContent: 'Todavía no ha enviado el formulario. Cuando lo envíe, aparecerá en «Por preparar».' }));
+  } else {
+    body.append(el('p', { class: 'muted', textContent: 'Este plan ya no se prepara desde aquí. Para cambios, escríbele por el chat.' }));
+  }
+  return el('section', { class: 'chat' }, header, body, el('div', { class: 'compose' }, el('div', { class: 'row' }, ...buttons, todoError())));
+}
+
+/** The health form and questionnaire as the client answered them. Decrypted here, once; never sent back. */
+function formCard(s: TodoService): HTMLElement {
+  if (!s.hasIntake) return el('div', { class: 'msg wide' }, el('p', { class: 'muted', textContent: 'Todavía no hay formulario.' }));
+  const cached = todoForms.get(s.id);
+  if (cached === undefined) {
+    todoForms.set(s.id, 'pending');
+    void call<TodoForm>('services:intake', s.id).then((r) => {
+      todoForms.set(s.id, r ?? 'failed');
+      void renderMain();
+    });
+  }
+  if (cached === undefined || cached === 'pending') return el('div', { class: 'msg wide' }, el('p', { class: 'muted', textContent: 'Abriendo el formulario…' }));
+  if (cached === 'failed') return el('div', { class: 'msg wide' }, el('p', { class: 'error', textContent: 'No se pudo abrir el formulario de este cliente.' }));
+  const table = el('dl', { class: 'checkin' });
+  for (const it of cached.form.items) table.append(el('dt', { textContent: it.pregunta }), el('dd', { textContent: answerText(it.respuesta) }));
+  return el('div', { class: 'msg wide' },
+    el('strong', { textContent: '📝 Formulario y cuestionario' }),
+    el('small', { class: 'muted', textContent: `Aceptó el aviso de salud el ${when(cached.form.confirmedAt)} · enviado ${when(cached.updatedAt)}` }),
+    table,
+  );
+}
+
+/** The plan as plain text: title, weeks, notes, and each day with its meals and its routine. */
+function planEditor(s: TodoService): HTMLElement {
+  let d = todoDrafts.get(s.id);
+  if (!d) {
+    d = emptyDraft(s.weeks);
+    todoDrafts.set(s.id, d);
+  }
+  const draft = d;
+  const title = el('input', { value: draft.title, placeholder: 'Título, por ejemplo «Plan de 4 semanas»', maxLength: 80 });
+  title.oninput = () => (draft.title = title.value);
+  const weeks = el('input', { type: 'number', value: draft.weeks, min: '1', max: '16' } as Partial<HTMLInputElement>);
+  weeks.setAttribute('aria-label', 'Semanas');
+  weeks.oninput = () => (draft.weeks = weeks.value);
+  const notes = el('textarea', { rows: 2, value: draft.notes, placeholder: 'Notas para el cliente (opcional)', maxLength: 3000 });
+  notes.oninput = () => (draft.notes = notes.value);
+  const days = el('div', { class: 'log' });
+  draft.days.forEach((day, i) => days.append(dayEditor(draft, day, i)));
+  const addDay = el('button', { class: 'ghost', textContent: 'Añadir día' });
+  addDay.onclick = () => {
+    draft.days.push(emptyDay(draft.days.length + 1));
+    void renderMain();
+  };
+  return el('div', { class: 'log' },
+    el('h2', { textContent: 'Plan' }),
+    el('label', {}, 'Título ', title),
+    el('label', {}, 'Semanas ', weeks),
+    el('label', {}, 'Notas ', notes),
+    days,
+    el('div', { class: 'row' }, addDay),
+  );
+}
+
+function dayEditor(draft: PlanDraft, day: DayDraft, i: number): HTMLElement {
+  const label = el('input', { value: day.label, maxLength: 120 });
+  label.setAttribute('aria-label', `Nombre del día ${i + 1}`);
+  label.oninput = () => (day.label = label.value);
+  const remove = el('button', { class: 'ghost', textContent: 'Quitar día' });
+  remove.onclick = () => {
+    draft.days.splice(i, 1);
+    void renderMain();
+  };
+  const box = el('div', { class: 'msg wide' }, el('div', { class: 'row' }, label, remove));
+  for (const meal of PLAN_MEALS) {
+    const area = el('textarea', { rows: 2, value: day.meals[meal], placeholder: 'Una línea por alimento: Mangú — 1 taza', maxLength: 3000 });
+    area.setAttribute('aria-label', `${meal} del día ${i + 1}`);
+    area.oninput = () => (day.meals[meal] = area.value);
+    box.append(el('strong', { textContent: meal }), area);
+  }
+  const routine = el('textarea', { rows: 4, value: day.exercises, placeholder: 'Una línea por ejercicio: Sentadilla 4x12 descanso 60 s', maxLength: 3000 });
+  routine.setAttribute('aria-label', `Rutina del día ${i + 1}`);
+  routine.oninput = () => (day.exercises = routine.value);
+  box.append(el('strong', { textContent: 'Rutina' }), routine);
+  return box;
+}

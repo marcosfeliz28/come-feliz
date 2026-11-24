@@ -15,7 +15,8 @@ import { LOCAL_FOODS } from '../../src/data/foods-latam';
 import { EXERCISES, exampleTemplate, templateCatalog } from '../../src/lib/guideExample';
 import { parseGuideTemplate } from '../../src/lib/guideTemplate';
 import { cleanNote, cleanReplies, cleanTags, DEFAULT_REPLIES, needsAttention } from './clientCare';
-import { CoachClient, createCoachKeys, DEFAULT_SERVER, publicKeys, ServerError, type CoachKeys } from './core';
+import { CoachClient, createCoachKeys, DEFAULT_SERVER, publicKeys, ServerError, type CoachKeys, type CoachService } from './core';
+import { planProblem } from './todoPlans';
 
 const random = (n: number) => new Uint8Array(randomBytes(n));
 const file = (name: string) => path.join(app.getPath('userData'), name);
@@ -63,6 +64,8 @@ function friendly(error: unknown): string {
     if (error.code === 'not_enabled') return 'El chat todavía está apagado en el servidor.';
     if (error.code === 'coach_unauthorized') return 'El servidor no reconoce la llave de este programa. Revisa COACH_APP_PUBLIC_KEY.';
     if (error.code === 'coach_clock') return 'La hora de esta PC no coincide con la del servidor. Corrige la hora de Windows.';
+    if (error.code === 'plan_missing') return 'Primero envía el plan de este cliente.';
+    if (error.code === 'wrong_state') return 'Este plan ya no admite ese cambio.';
     return error.message;
   }
   return error instanceof Error ? error.message : 'Algo salió mal.';
@@ -86,6 +89,29 @@ function needClient(): CoachClient {
 }
 
 const isText = (v: unknown, max: number): v is string => typeof v === 'string' && v.length > 0 && v.length <= max;
+/** The same pattern as the server's SERVICE_ID (server/src/lib/chat.ts). */
+const isServiceId = (v: unknown): v is string => typeof v === 'string' && /^[A-Za-z0-9_-]{8,64}$/.test(v);
+
+/** The plans routes answer 503 not_enabled until the owner turns them on: said in their own words. */
+async function plansOnly<T>(fn: () => Promise<T>): Promise<T> {
+  try {
+    return await fn();
+  } catch (e) {
+    if (e instanceof ServerError && e.code === 'not_enabled') throw new Error('Los planes personalizados todavía están apagados en el servidor.');
+    throw e;
+  }
+}
+
+/** A purchase, and the chat key of its client (the key its plan and form are sealed for). */
+async function serviceWithKey(serviceId: string): Promise<{ service: CoachService; clientKey: string }> {
+  const { services } = await needClient().services();
+  const service = services.find((s) => s.id === serviceId);
+  if (!service) throw new Error('No encontramos ese plan.');
+  const { threads } = await needClient().threads();
+  const thread = threads.find((t) => t.client === service.client);
+  if (!thread) throw new Error('No encontramos la llave de chat de este cliente. Pídele que abra el chat de la app una vez.');
+  return { service, clientKey: thread.clientKey };
+}
 
 function registerIpc(): void {
   handle('setup:status', async () => ({ hasKeys: keys !== null, backupDone: settings.backupDone, server: settings.server, encryption: safeStorage.isEncryptionAvailable() }));
@@ -254,6 +280,50 @@ function registerIpc(): void {
     if (!isText(id, 128) || !isText(planId, 64)) throw new Error('Plan no válido.');
     return needClient().deletePlan(id, planId);
   });
+
+  /* Planes por hacer (phase C): the purchases, their form, the plan and the two steps out of «in_review». */
+
+  handle('services:list', () =>
+    plansOnly(async () => {
+      const { services } = await needClient().services();
+      return { services: services.map((s) => ({ ...s, name: settings.names[s.client] ?? null })) };
+    }),
+  );
+
+  handle('services:intake', (serviceId: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId)) throw new Error('Plan no válido.');
+      const { clientKey } = await serviceWithKey(serviceId);
+      const res = await needClient().intake(serviceId, clientKey);
+      if (!res.ok) throw new Error('No se pudo abrir el formulario de este cliente.');
+      return { form: res.form, updatedAt: res.updatedAt };
+    }),
+  );
+
+  handle('services:sendPlan', (serviceId: unknown, content: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId)) throw new Error('Plan no válido.');
+      let plan;
+      try {
+        plan = parsePlanContent(content);
+      } catch (e) {
+        throw new Error(planProblem(e));
+      }
+      if (plan.v !== 2) throw new Error('Este plan se prepara en «Planes por hacer» con el formato nuevo (v:2).');
+      const { service, clientKey } = await serviceWithKey(serviceId);
+      // One plan per purchase: the same id every time, so «Enviar plan» again replaces it instead of adding another.
+      if (serviceId.length > 56) throw new Error('Plan no válido.');
+      const planId = `svcplan_${serviceId}`;
+      return needClient().sendPlan(service.client, clientKey, plan, planId, serviceId);
+    }),
+  );
+
+  handle('services:status', (serviceId: unknown, to: unknown) =>
+    plansOnly(async () => {
+      if (!isServiceId(serviceId) || (to !== 'delivered' && to !== 'not_viable')) throw new Error('Plan no válido.');
+      return needClient().setServiceStatus(serviceId, to);
+    }),
+  );
 }
 
 async function poll(): Promise<void> {

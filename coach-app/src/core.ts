@@ -8,6 +8,7 @@ import { sha256 } from '@noble/hashes/sha256';
 
 import { fromBase64Url, toBase64Url } from '../../src/lib/base64';
 import { decodeAudio, decodeText, encodeAudio, encodeText, type AudioType } from '../../src/lib/chatPayload';
+import { parseIntake, type IntakePayload } from '../../src/lib/intakeForm';
 import { generateBoxKeys, open, publicKeyOf, safetyCode, seal, type BoxKeys, type Random, type SealedBox } from '../../src/lib/e2e';
 import { parsePlanContent, type PlanContent } from '../../src/lib/planContent';
 
@@ -50,6 +51,18 @@ export type OpenedMessage = Omit<WireMessage, 'box'> & {
   audio?: { type: AudioType; seconds: number; base64: string };
   /** False when the box did not open (another key, or changed on the way): shown as «no se pudo leer». */
   ok: boolean;
+};
+
+/** A personalized plan purchase («Retos y planes», phase C): its state and whether the client sent the form. */
+export type CoachService = {
+  id: string;
+  client: string;
+  product: string;
+  state: string;
+  weeks: number | null;
+  createdAt: number;
+  startDate: string | null;
+  hasIntake: boolean;
 };
 
 export class ServerError extends Error {
@@ -133,11 +146,44 @@ export class CoachClient {
     return this.request<{ ok: boolean }>('/v1/coach-app/read', { client, upTo });
   }
 
-  /** Sends (or replaces, with the same id) a diet or routine for one client. Checked before it leaves the PC. */
-  sendPlan(client: string, clientKey: string, content: PlanContent, id?: string) {
+  /**
+   * Sends (or replaces, with the same id) a diet, a routine or a full plan (v:2, kind 'full') for one client. Checked
+   * before it leaves the PC. With `serviceId`, the plan is linked to that purchase (the server then allows «Entregar»).
+   */
+  sendPlan(client: string, clientKey: string, content: PlanContent, id?: string, serviceId?: string) {
     const plan = parsePlanContent(content);
     const box = seal(new TextEncoder().encode(JSON.stringify(plan)), this.keys.box, [clientKey, this.keys.box.publicKey], this.random);
-    return this.request<{ ok: boolean; notified: boolean }>('/v1/coach-app/plan-put', { client, id: id ?? this.newId(), kind: plan.kind, box });
+    return this.request<{ ok: boolean; notified: boolean }>('/v1/coach-app/plan-put', {
+      client,
+      id: id ?? this.newId(),
+      kind: plan.kind,
+      box,
+      ...(serviceId ? { serviceId } : {}),
+    });
+  }
+
+  /** The plan purchases to work on (never their content). */
+  services(): Promise<{ services: CoachService[] }> {
+    return this.request('/v1/coach-app/services', {});
+  }
+
+  /**
+   * The health form of a purchase, opened with the client's key (the sender). `ok: false` when it does not open, or
+   * when it belongs to another purchase: the server cannot read it, and neither should the window.
+   */
+  async intake(serviceId: string, clientKey: string): Promise<{ ok: true; form: IntakePayload; updatedAt: number } | { ok: false }> {
+    const res = await this.request<{ box: SealedBox; updatedAt: number }>('/v1/coach-app/intake', { serviceId });
+    try {
+      const form = parseIntake(JSON.parse(new TextDecoder().decode(open(res.box, this.keys.box, clientKey))));
+      return form.serviceId === serviceId ? { ok: true, form, updatedAt: res.updatedAt } : { ok: false };
+    } catch {
+      return { ok: false };
+    }
+  }
+
+  /** «Entregar» (delivered) or «No viable» (not_viable). The server checks the step and that the plan was sent. */
+  setServiceStatus(serviceId: string, to: 'delivered' | 'not_viable') {
+    return this.request<{ ok: boolean; state: string; notified: boolean }>('/v1/coach-app/service-status', { serviceId, to });
   }
 
   async plans(client: string): Promise<{ id: string; updatedAt: number; ok: boolean; plan?: PlanContent }[]> {

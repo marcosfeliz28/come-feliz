@@ -5,13 +5,14 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { GBody, GCard, GEyebrow, GIconBox, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
+import { GBody, GCard, GChip, GEyebrow, GIconBox, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
 import { Text } from '../components/typography';
 import { BRAND, FEATURES } from '../config';
 import { getExampleService, type PlanService } from '../db/planRepo';
 import { todayKey } from '../lib/dates';
 import { libraryExercises } from '../lib/exerciseLibrary';
 import { dayForDate, GUIDE_DAYS } from '../lib/guideExample';
+import { PLAN_WEEKS } from '../lib/plans';
 import { font, spacing } from '../theme';
 import { galaxy, type GalaxyAccent } from '../theme/galaxy';
 import type { IconName } from '../components/ui';
@@ -73,14 +74,35 @@ export default function PlansScreen() {
         onPress={() => router.push({ pathname: '/plan-product', params: { kind: 'guide' } })}
       />
       <ProductCard accent="move" icon="barbell-outline" title={t('plans.hub.glutesTitle')} text={t('plans.hub.glutesCard')} pill={t('plans.hub.soon')} />
-      <ProductCard
-        accent="health"
-        icon="person-outline"
-        title={t('plans.planTitle')}
-        text={t('plans.planCard', { coach })}
-        pill={t('plans.hub.planPill')}
-        onPress={() => router.push({ pathname: '/plan-product', params: { kind: 'plan' } })}
-      />
+      {/* Personalized plans (Fase C): 4 to 16 weeks, each one on the same path as the challenges. Until then, «Próximamente». */}
+      {(FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview ? (
+        <GCard accent="health">
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
+            <GIconBox icon="person-outline" accent="health" />
+            <View style={{ flex: 1, gap: 6 }}>
+              <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>{t('plans.planTitle')}</Text>
+              <Text style={{ color: galaxy.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{t('plans.planCard', { coach })}</Text>
+            </View>
+          </View>
+          <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{t('intake.weeksTitle')}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+            {PLAN_WEEKS.map((w) => (
+              <GChip
+                key={w}
+                grow
+                label={t('plans.product.weeks', { count: w })}
+                selected={false}
+                onPress={() => router.push({ pathname: '/plan-product', params: { kind: 'plan', weeks: String(w) } })}
+              />
+            ))}
+          </View>
+          <GBody muted size={font.small}>
+            {t('intake.notMedical')}
+          </GBody>
+        </GCard>
+      ) : (
+        <ProductCard accent="health" icon="person-outline" title={t('plans.planTitle')} text={t('plans.planCard', { coach })} pill={t('plans.hub.soon')} />
+      )}
 
       <ProductCard accent="move" icon="library-outline" title={t('plans.library.title')} text={t('plans.library.card', { count: libraryExercises().length })} onPress={() => router.push('/exercises')} />
 

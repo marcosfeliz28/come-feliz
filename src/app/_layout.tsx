@@ -134,6 +134,7 @@ export default function RootLayout() {
             <Stack.Screen name="coach-send" options={{ title: '' }} />
             <Stack.Screen name="plan-product" options={{ headerShown: false }} />
             <Stack.Screen name="plan-eligibility" options={{ headerShown: false }} />
+            <Stack.Screen name="intake" options={{ headerShown: false }} />
             <Stack.Screen name="guide" options={{ headerShown: false }} />
             <Stack.Screen name="plans" options={{ headerShown: false }} />
             <Stack.Screen name="exercise" options={{ headerShown: false }} />
