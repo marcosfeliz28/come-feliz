@@ -1,0 +1,61 @@
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+node_modules/
+
+# Expo
+.expo/
+dist/
+web-build/
+expo-env.d.ts
+
+# Native
+.kotlin/
+*.orig.*
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# Metro
+.metro-health-check*
+
+# debug
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+
+# macOS
+.DS_Store
+*.pem
+
+# local env files
+.env*.local
+
+# typescript
+*.tsbuildinfo
+
+# generated native folders
+/ios
+/android
+
+# local env
+.env
+
+# Python
+__pycache__/
+
+# Programa del coach (docs/CENTRAL_COACH.md)
+coach-app/node_modules/
+coach-app/dist/
+coach-app/out/
+
+# Nutrition data package (~117 MB each); the app ships assets/data/generic-foods.db built from it
+/data/
+/data_new/
+/data_v2_respaldo/
+
+# EAS: si existe este archivo, EAS ya no lee .gitignore, por eso repite su contenido.
+# La base nutricional completa (unos 115 MB) no viaja en las compilaciones: la app usa assets/data/generic-foods.db.
+base-nutricional/
