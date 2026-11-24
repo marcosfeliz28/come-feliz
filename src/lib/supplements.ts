@@ -77,6 +77,8 @@ export const ALLOWED_SOURCE_HOSTS: readonly string[] = [
   'hc-sc.gc.ca',
   'canada.ca',
   'ema.europa.eu',
+  // The US regulator's warnings on banned or tainted products (risky entries).
+  'fda.gov',
 ];
 
 /** Text that must never appear in an entry: doses, promises and brand names. */
