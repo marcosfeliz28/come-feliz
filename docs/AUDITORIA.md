@@ -3952,3 +3952,37 @@ hay notificación del mensaje; se ve al abrir el reto), la pantalla del editor c
 **Probado:** `habits.test.ts` (4), `menuShare.test.ts` (2); app completa 609 pruebas, tipos y lint. **No probado**
 en pantalla ni en teléfonos (ni que WhatsApp abra el enlace). **Pendiente:** «pedir la reseña» necesita el módulo
 nativo `expo-store-review` (nueva versión de la app); se decide cuando se prepare la primera compilación.
+
+## 24 de noviembre de 2026: tanda «completar las tres áreas» (1): ejercicio y servidor de la fase C
+
+Pedido del dueño: terminar lo que falta en ejercicio, macros y dietas con planes antes de pensar en publicar, con
+agentes baratos para el trabajo, Sonnet para evaluar y Opus para el diseño; la parte visual y de textos la propone
+ChatGPT (`docs/INSTRUCTIVO_CHATGPT_2026-11-24.md`) y Marcos la aprueba.
+
+**Implementado (sin desplegar ni publicar):**
+- **Ejercicio gratis**: pantalla «Entrenar» (`src/app/workout.tsx`) con el **selector del cuerpo** (`BodyMap`, frente
+  y espalda; formas **provisionales** hasta los SVG del paquete B de ChatGPT), búsqueda por nombre y equipo;
+  ficha del ejercicio con **peso y repeticiones por serie** (o tiempo), «la vez pasada» y aviso de **récord
+  personal**; «Mis récords» con 1RM estimado (Epley, dicho como estimado). Datos en la tabla nueva `workout_sets`
+  (migración 10), dentro del respaldo. Enlace desde cada ejercicio del reto y desde «Mi plan».
+- **Biblioteca propia de ejercicios** (`src/lib/ownExercises.ts`): la que puede ir a la tienda (la de RepDB no).
+  Empieza con los 8 ejercicios del reto; acepta y valida la biblioteca del paquete C de ChatGPT.
+- **Grasa corporal estimada** (`src/lib/bodyFat.ts`, fórmula de la Marina de EE. UU.): lógica y pruebas; falta
+  ponerla en la pantalla de medidas.
+- **Plan `v:2`** (`src/lib/planContent.ts`): comidas y rutina en el mismo día, con id de ejercicio opcional; la app
+  lee v:1 y v:2; la Central muestra v:2 como «Plan» y no deja editarlo en el editor viejo.
+- **Servidor de la fase C** (`docs/FASE_C_PLAN_PERSONALIZADO.md`): migración 0018 (`plan_intakes` y reconstrucción
+  de `coach_plans` para aceptar `full` y `service_id`), `POST /v1/plans/intake` y las rutas de la Central
+  `services`, `intake`, `service-status`; `plan-put` liga el plan a la compra. Detrás de `PLANS_ENABLED`.
+
+**Revisión (Sonnet) y arreglos:** «entregar» exigía un plan, pero contaba uno retirado (arreglado); reenviar un plan
+sin servicio lo desligaba (ahora se conserva); se podía subir un plan a una compra borrada (ahora solo en revisión,
+entregada, activa o en pausa); el aviso de «no viable» decía «te envió un plan» (ahora «Hay novedades sobre tu
+plan»); borrar los datos del plan ahora también borra el plan entregado (es contenido de salud); más de 50 series
+en un día rompían el respaldo (límite subido); ejercicios por tiempo; etiquetas de accesibilidad; la fecha de hoy
+pasada la medianoche.
+
+**Probado:** pruebas automáticas de la app y del servidor; en la web (Chromium): «Entrenar», elegir glúteos,
+anotar dos series y ver «¡Récord personal!». **No probado** en teléfonos ni en Windows. **Pendiente de esta parte:**
+la app de la fase C (formulario, compra, «Mi plan» del servicio), la Central «Planes por hacer», los SVG y la
+biblioteca de ChatGPT, y la grasa corporal en pantalla.

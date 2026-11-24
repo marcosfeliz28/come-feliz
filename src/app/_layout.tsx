@@ -115,6 +115,9 @@ export default function RootLayout() {
             <Stack.Screen name="compare" options={{ title: '' }} />
             <Stack.Screen name="wins" options={{ title: '' }} />
             <Stack.Screen name="habits" options={{ title: '' }} />
+            <Stack.Screen name="workout" options={{ title: '' }} />
+            <Stack.Screen name="workout-exercise" options={{ title: '' }} />
+            <Stack.Screen name="records" options={{ title: '' }} />
             <Stack.Screen name="checkin" options={{ title: '' }} />
             <Stack.Screen name="pending-photos" options={{ title: '' }} />
             <Stack.Screen name="fasting" options={{ title: '' }} />

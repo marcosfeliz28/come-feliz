@@ -61,6 +61,7 @@ import { font, spacing } from '../theme';
 import { galaxy } from '../theme/galaxy';
 import type { IconName } from '../components/ui';
 import { refreshTemplate } from '../lib/guideTemplateRuntime';
+import { timedUnit } from '../lib/workoutDisplay';
 
 const MACROS_KV = 'guideShowMacros';
 
@@ -653,6 +654,18 @@ function ExerciseCard({
             );
           })}
         </View>
+      )}
+      {!future && (
+        <GButton
+          variant="ghost"
+          small
+          icon="create-outline"
+          title={timedUnit(item.exercise) ? t('workout.guideLinkTimed') : t('workout.guideLink')}
+          accessibilityLabel={
+            timedUnit(item.exercise) ? t('workout.guideLinkTimedA11y', { exercise: name }) : t('workout.guideLinkA11y', { exercise: name })
+          }
+          onPress={() => router.push({ pathname: '/workout-exercise', params: { id: item.exercise, source: 'guide' } })}
+        />
       )}
       {restEndsAt !== null && !future && <RestTimer endsAt={restEndsAt} onExtend={onRestExtend} onEnd={onRestEnd} />}
     </GCard>

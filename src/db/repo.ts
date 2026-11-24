@@ -934,3 +934,118 @@ export function deleteFast(id: number): Promise<void> {
   });
 }
 
+/* ---------- exercise sets (registro de series, table workout_sets) ---------- */
+
+/** Where a set was logged: free training, a guide round or a plan. */
+export type WorkoutSource = 'free' | 'guide' | 'plan';
+
+export type WorkoutSet = {
+  id: number;
+  /** 'YYYY-MM-DD', local. */
+  date: string;
+  /** Id of the exercise, e.g. 'squat'. */
+  exercise: string;
+  setNo: number;
+  /** null = no weight (bodyweight). */
+  kg: number | null;
+  /** null when the set is timed. */
+  reps: number | null;
+  /** null when the set counts repetitions. */
+  seconds: number | null;
+  source: WorkoutSource;
+  createdAt: number;
+};
+
+export type NewWorkoutSet = Omit<WorkoutSet, 'id' | 'createdAt'>;
+
+type WorkoutSetRow = {
+  id: number;
+  date: string;
+  exercise: string;
+  set_no: number;
+  kg: number | null;
+  reps: number | null;
+  seconds: number | null;
+  source: WorkoutSource;
+  created_at: number;
+};
+
+const toWorkoutSet = (r: WorkoutSetRow): WorkoutSet => ({
+  id: r.id,
+  date: r.date,
+  exercise: r.exercise,
+  setNo: r.set_no,
+  kg: r.kg,
+  reps: r.reps,
+  seconds: r.seconds,
+  source: r.source,
+  createdAt: r.created_at,
+});
+
+const WORKOUT_SET_COLUMNS = 'id, date, exercise, set_no, kg, reps, seconds, source, created_at';
+
+export function addWorkoutSet(s: NewWorkoutSet): Promise<number> {
+  return write(async (db) => {
+    const res = await db.runAsync(
+      'INSERT INTO workout_sets (date, exercise, set_no, kg, reps, seconds, source, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+      s.date,
+      s.exercise,
+      s.setNo,
+      s.kg,
+      s.reps,
+      s.seconds,
+      s.source,
+      Date.now(),
+    );
+    return res.lastInsertRowId;
+  });
+}
+
+/** Changes the given fields of a set; the others, and its creation time, stay as they are. */
+export function updateWorkoutSet(id: number, patch: Partial<NewWorkoutSet>): Promise<void> {
+  const columns: Record<keyof NewWorkoutSet, string> = {
+    date: 'date',
+    exercise: 'exercise',
+    setNo: 'set_no',
+    kg: 'kg',
+    reps: 'reps',
+    seconds: 'seconds',
+    source: 'source',
+  };
+  const keys = (Object.keys(columns) as (keyof NewWorkoutSet)[]).filter((k) => patch[k] !== undefined);
+  if (keys.length === 0) return Promise.resolve();
+  return write(async (db) => {
+    await db.runAsync(
+      `UPDATE workout_sets SET ${keys.map((k) => `${columns[k]} = ?`).join(', ')} WHERE id = ?`,
+      ...keys.map((k) => patch[k] as string | number | null),
+      id,
+    );
+  });
+}
+
+export function deleteWorkoutSet(id: number): Promise<void> {
+  return write(async (db) => {
+    await db.runAsync('DELETE FROM workout_sets WHERE id = ?', id);
+  });
+}
+
+/** Every set of an exercise, oldest first (by date, then set number). */
+export async function listWorkoutSets(exercise: string): Promise<WorkoutSet[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<WorkoutSetRow>(
+    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE exercise = ? ORDER BY date, set_no, id`,
+    exercise,
+  );
+  return rows.map(toWorkoutSet);
+}
+
+/** The sets logged on one day, grouped by exercise and in set order. */
+export async function listWorkoutSetsForDate(date: string): Promise<WorkoutSet[]> {
+  const db = await getDb();
+  const rows = await db.getAllAsync<WorkoutSetRow>(
+    `SELECT ${WORKOUT_SET_COLUMNS} FROM workout_sets WHERE date = ? ORDER BY exercise, set_no, id`,
+    date,
+  );
+  return rows.map(toWorkoutSet);
+}
+

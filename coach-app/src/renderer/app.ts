@@ -389,7 +389,9 @@ void setup();
 type Item = { food: string; amount: string };
 type Day = { label: string; meals?: { name: string; items: Item[] }[]; exercises?: { name: string; sets: string; reps: string; rest?: string }[] };
 type Plan = { v: 1; kind: 'diet' | 'routine'; title: string; notes?: string; days: Day[] };
-type StoredPlan = { id: string; updatedAt: number; ok: boolean; plan?: Plan };
+/** A stored plan may also be v:2 (meals and exercises together, phase C): shown, not edited here yet. */
+type AnyPlan = Plan | { v: 2; kind: 'full'; title: string; notes?: string; weeks?: number; days: Day[] };
+type StoredPlan = { id: string; updatedAt: number; ok: boolean; plan?: AnyPlan };
 
 const MEALS = ['Desayuno', 'Almuerzo', 'Merienda', 'Cena'];
 let editing: { id: string | null; plan: Plan } | null = null;
@@ -417,11 +419,14 @@ async function plansPane(t: Thread): Promise<HTMLElement> {
   const list = el('div', { class: 'log' });
   if (!stored.length) list.append(el('p', { class: 'muted', textContent: 'Todavía no le has enviado ningún plan.' }));
   for (const p of stored) {
-    const row = el('div', { class: 'msg' }, el('strong', { textContent: p.ok ? `${p.plan!.kind === 'diet' ? '🍽 Dieta' : '🏋 Rutina'}: ${p.plan!.title}` : 'No se pudo leer este plan.' }), el('small', { textContent: `Actualizado ${when(p.updatedAt)}` }));
+    const row = el('div', { class: 'msg' }, el('strong', { textContent: p.ok ? `${p.plan!.kind === 'diet' ? '🍽 Dieta' : p.plan!.kind === 'routine' ? '🏋 Rutina' : '📋 Plan'}: ${p.plan!.title}` : 'No se pudo leer este plan.' }), el('small', { textContent: `Actualizado ${when(p.updatedAt)}` }));
     if (p.ok) {
-      const edit = el('button', { class: 'ghost', textContent: 'Editar' });
+      const plan = p.plan!;
+      // v:2 plans (phase C) are edited in «Planes por hacer»; editing them here would lose their meals or exercises.
+      const edit = el('button', { class: 'ghost', textContent: 'Editar', disabled: plan.v !== 1, title: plan.v !== 1 ? 'Este plan se edita en «Planes por hacer».' : '' });
       edit.onclick = () => {
-        editing = { id: p.id, plan: p.plan! };
+        if (plan.v !== 1) return;
+        editing = { id: p.id, plan };
         void renderMain();
       };
       const remove = el('button', { class: 'ghost', textContent: 'Retirar' });

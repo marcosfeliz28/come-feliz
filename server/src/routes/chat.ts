@@ -13,10 +13,12 @@
  *   POST /v1/coach-app/messages { client, after? } → { messages, more, clientKey }
  *   POST /v1/coach-app/send { client, id, kind, box } → { seq, createdAt, notified }
  *   POST /v1/coach-app/read { client, upTo }       → { ok }
- *   POST /v1/coach-app/plan-put { client, id, kind: diet|routine, box } → { ok, notified }
+ *   POST /v1/coach-app/plan-put { client, id, kind: diet|routine|full, box, serviceId? } → { ok, notified }
  *   POST /v1/coach-app/plan-list { client }        → { plans }
  *   POST /v1/coach-app/plan-delete { client, id }  → { ok }
+ *   plan-put takes an optional serviceId (routes/intake.ts): the plan is then linked to that client's purchase.
  * Client: POST /v1/chat/plans → { plans } (diets and routines from the coach, encrypted).
+ * The coach's plan services and health forms: routes/intake.ts.
  *
  * When Marcos answers, the client's phone gets «Marcos te respondió», never the text. Nothing identifying is logged.
  */
@@ -33,6 +35,7 @@ import {
   isBoxKey,
   MESSAGE_ID,
   parseBox,
+  SERVICE_ID,
   verifyCoachRequest,
 } from "../lib/chat";
 import { hourBucket } from "../lib/dates";
@@ -54,7 +57,7 @@ function enabledOrFail(env: Env): void {
   if (!chatEnabled(env)) throw new HttpError(503, "not_enabled", "El chat con el coach todavía no está disponible.");
 }
 
-function coachBoxKey(env: Env): string {
+export function coachBoxKey(env: Env): string {
   const key = secret(env.COACH_BOX_KEY)?.trim() ?? "";
   if (!isBoxKey(key)) throw new HttpError(503, "not_configured", "El servidor no está configurado.");
   return key;
@@ -245,14 +248,16 @@ export async function handleCoachRead(request: Request, env: Env, deps: ChatDeps
 }
 
 /** «Marcos te respondió», without the text: the notification goes through Apple, Google and Expo. */
-async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch, what: "chat" | "plan" = "chat"): Promise<boolean> {
+export async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch, what: "chat" | "plan" | "status" = "chat"): Promise<boolean> {
   const row = await env.DB.prepare("SELECT token, locale FROM push_tokens WHERE app_user_id = ?").bind(appUserId).first<{ token: string; locale: string }>();
   if (!row) return false;
   const name = coachName(env);
   const body =
     what === "plan"
       ? row.locale === "en" ? `${name} sent you a plan.` : `${name} te envió un plan.`
-      : row.locale === "en" ? `${name} replied in the chat.` : `${name} te respondió en el chat.`;
+      : what === "status"
+        ? row.locale === "en" ? `There is news about your plan.` : `Hay novedades sobre tu plan.`
+        : row.locale === "en" ? `${name} replied in the chat.` : `${name} te respondió en el chat.`;
   const headers: Record<string, string> = { "Content-Type": "application/json", Accept: "application/json" };
   const access = secret(env.EXPO_ACCESS_TOKEN);
   if (access) headers.Authorization = `Bearer ${access}`;
@@ -272,7 +277,7 @@ async function notifyClient(env: Env, appUserId: string, fetchImpl: typeof fetch
 
 /* ---------- plans per client (batch C6) ---------- */
 
-type PlanRow = { id: string; kind: "diet" | "routine"; box: string; created_at: number; updated_at: number };
+type PlanRow = { id: string; kind: "diet" | "routine" | "full"; box: string; created_at: number; updated_at: number };
 const planView = (r: PlanRow) => ({ id: r.id, kind: r.kind, box: JSON.parse(r.box) as unknown, createdAt: r.created_at, updatedAt: r.updated_at });
 
 async function plansOf(db: D1Database, appUserId: string) {
@@ -294,9 +299,20 @@ export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatD
   const who = await clientOf(env.DB, c.body.client);
   const id = idOf(c.body.id);
   const kind = c.body.kind;
-  if (kind !== "diet" && kind !== "routine") throw new HttpError(400, "bad_request", "Tipo de plan no válido.");
+  if (kind !== "diet" && kind !== "routine" && kind !== "full") throw new HttpError(400, "bad_request", "Tipo de plan no válido.");
   const box = parseBox(c.body.box, "plan");
   checkParties(box, coachBoxKey(env), who.key);
+  // An optional purchase («Retos y planes», phase C): it must be one of this client's services.
+  const serviceId = c.body.serviceId === undefined || c.body.serviceId === null ? null : c.body.serviceId;
+  if (serviceId !== null) {
+    if (typeof serviceId !== "string" || !SERVICE_ID.test(serviceId)) throw new HttpError(400, "bad_request", "El servicio no es válido.");
+    const own = await env.DB.prepare("SELECT kind, state FROM plan_services WHERE id = ? AND app_user_id = ?").bind(serviceId, who.id).first<{ kind: string; state: string }>();
+    if (!own) throw new HttpError(404, "not_found", "Ese servicio no es de este cliente.");
+    // Only a personalized plan Marcos is preparing or has delivered: never one the client deleted or got refunded.
+    if (own.kind !== "plan" || (own.state !== "in_review" && own.state !== "delivered" && own.state !== "active" && own.state !== "paused")) {
+      throw new HttpError(409, "wrong_state", "Ese plan ya no admite cambios.", { state: own.state });
+    }
+  }
   const owner = await env.DB.prepare("SELECT app_user_id FROM coach_plans WHERE id = ?").bind(id).first<{ app_user_id: string }>();
   if (owner && owner.app_user_id !== who.id) throw new HttpError(409, "id_in_use", "Ese identificador ya se usó.");
   if (!owner) {
@@ -307,12 +323,13 @@ export async function handleCoachPlanPut(request: Request, env: Env, deps: ChatD
   // The checks above give clear errors; this write repeats them atomically, so two uploads at the same moment
   // can't put a plan under another client's id or go past the limit.
   const put = await env.DB.prepare(
-    `INSERT INTO coach_plans (id, app_user_id, kind, box, bytes, created_at, updated_at)
-     SELECT ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL AND id <> ?) < ?
-     ON CONFLICT(id) DO UPDATE SET kind = excluded.kind, box = excluded.box, bytes = excluded.bytes, updated_at = excluded.updated_at, deleted_at = NULL
+    `INSERT INTO coach_plans (id, app_user_id, kind, box, bytes, created_at, updated_at, service_id)
+     SELECT ?, ?, ?, ?, ?, ?, ?, ? WHERE (SELECT COUNT(*) FROM coach_plans WHERE app_user_id = ? AND deleted_at IS NULL AND id <> ?) < ?
+     ON CONFLICT(id) DO UPDATE SET kind = excluded.kind, box = excluded.box, bytes = excluded.bytes, updated_at = excluded.updated_at, deleted_at = NULL,
+       service_id = COALESCE(excluded.service_id, coach_plans.service_id)
      WHERE coach_plans.app_user_id = excluded.app_user_id`,
   )
-    .bind(id, who.id, kind, text, text.length, c.now, c.now, who.id, id, CHAT_LIMITS.plansPerClient)
+    .bind(id, who.id, kind, text, text.length, c.now, c.now, serviceId, who.id, id, CHAT_LIMITS.plansPerClient)
     .run();
   if (!put.meta.changes) {
     const latest = await env.DB.prepare("SELECT app_user_id FROM coach_plans WHERE id = ?").bind(id).first<{ app_user_id: string }>();

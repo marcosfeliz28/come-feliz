@@ -52,6 +52,7 @@ import { handleAnalyzePhoto } from "./routes/analyze";
 import { handleCodeStatus, handleRedeemCode } from "./routes/coach";
 import { handleCoachMessage, handlePushRegister, handlePushUnregister } from "./routes/coachMessages";
 import { handleCredits } from "./routes/credits";
+import { handleCoachIntake, handleCoachServices, handleCoachServiceStatus, handlePlansIntake } from "./routes/intake";
 import { handlePlansActivate, handlePlansDelete, handlePlansEvents, handlePlansPause, handlePlansResume, handlePlansSync } from "./routes/plans";
 import { handleCreateMessage, handleDeleteMessage, handleListMessages } from "./routes/panel";
 import { handleProduct } from "./routes/products";
@@ -147,6 +148,9 @@ const router = new Router<Env>()
   .post("/v1/coach-app/messages", (req, env) => handleCoachMessages(req, env))
   .post("/v1/coach-app/send", (req, env) => handleCoachSend(req, env))
   .post("/v1/coach-app/read", (req, env) => handleCoachRead(req, env))
+  .post("/v1/coach-app/services", (req, env) => handleCoachServices(req, env))
+  .post("/v1/coach-app/intake", (req, env) => handleCoachIntake(req, env))
+  .post("/v1/coach-app/service-status", (req, env) => handleCoachServiceStatus(req, env))
   .post("/v1/credits", (req, env) => handleCredits(req, env))
   .get("/v1/products/:code", (_req, env, _ctx, params) => handleProduct(env, params.code ?? ""))
   .post("/v1/webhooks/revenuecat", (req, env) => handleRevenueCatWebhook(req, env))
@@ -165,6 +169,7 @@ const router = new Router<Env>()
   .post("/v1/plans/resume", (req, env) => handlePlansResume(req, env))
   .post("/v1/plans/events", (req, env) => handlePlansEvents(req, env))
   .post("/v1/plans/delete", (req, env) => handlePlansDelete(req, env))
+  .post("/v1/plans/intake", (req, env) => handlePlansIntake(req, env))
   .post("/v1/redeem-code", (req, env) => handleRedeemCode(req, env))
   .post("/v1/code-status", (req, env) => handleCodeStatus(req, env))
   .get("/privacy", legalPage("privacy"))

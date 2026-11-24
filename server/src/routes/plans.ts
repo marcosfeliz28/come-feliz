@@ -25,6 +25,7 @@ import {
   applyRefunds,
   applyTime,
   deleteServiceData,
+  deleteServiceIntake,
   ensureServices,
   getService,
   isAccount,
@@ -45,7 +46,7 @@ const SMALL_BODY_BYTES = 2 * 1024;
 const EVENTS_BODY_BYTES = 96 * 1024;
 
 /** Requests per app user id per clock hour. */
-export const PLANS_LIMITS = { sync: 60, events: 240, change: 30 } as const;
+export const PLANS_LIMITS = { sync: 60, events: 240, change: 30, intake: 10 } as const;
 
 export interface PlansDeps {
   now?: () => number;
@@ -116,7 +117,7 @@ async function oneService(env: Env, caller: Caller, id: string, key: CryptoKey) 
   return { serverTime: caller.now, service: await view(s, marks, key, caller.now) };
 }
 
-function serviceIdOf(body: unknown): string {
+export function serviceIdOf(body: unknown): string {
   const id = isRecord(body) ? body.serviceId : undefined;
   if (typeof id !== "string" || !/^[A-Za-z0-9_-]{8,64}$/.test(id)) throw new HttpError(400, "bad_request", "Falta el reto o plan.");
   return id;
@@ -223,5 +224,13 @@ export async function handlePlansDelete(request: Request, env: Env, deps: PlansD
   const s = await getService(env.DB, caller.appUserId, id);
   if (!s) throw new HttpError(404, "not_found", "No encontramos ese reto o plan.");
   const epoch = s.state === "deleted" ? s.epoch : await deleteServiceData(env.DB, s, caller.now);
+  // The health form goes too (migration 0018), in its own statement; it runs even when the service was already
+  // deleted, so a retry after a failure finishes the job. A failure is said, so the phone asks again.
+  try {
+    await deleteServiceIntake(env.DB, s.id);
+  } catch {
+    console.error({ event: "plan_intake_delete_failed" });
+    throw new HttpError(503, "delete_failed", "No pudimos borrar todo. Inténtalo de nuevo.");
+  }
   return json({ ok: true, epoch });
 }

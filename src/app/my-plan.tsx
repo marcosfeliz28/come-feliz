@@ -1,7 +1,7 @@
-import { useFocusEffect } from 'expo-router';
+import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { Card, ErrorNote, InfoNote, PageHeader, Screen } from '../components/ui';
@@ -61,7 +61,7 @@ export default function MyPlanScreen() {
           ) : (
             <Card key={p.id} style={{ gap: spacing.md }}>
               <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
-                {`${p.plan.kind === 'diet' ? t('myPlan.diet') : t('myPlan.routine')}: ${p.plan.title}`}
+                {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
               </Text>
               {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
               {p.plan.days.map((d, i) => (
@@ -77,7 +77,20 @@ export default function MyPlanScreen() {
                     </View>
                   ))}
                   {d.exercises?.map((e, j) => (
-                    <Text key={j} style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
+                    <View key={j} style={{ gap: 2 }}>
+                      <Text style={body}>{`• ${e.name}: ${e.sets} × ${e.reps}${e.rest ? ` · ${t('myPlan.rest', { rest: e.rest })}` : ''}`}</Text>
+                      {/* An exercise of the app's library: its sets go to the workout log, marked as from the plan. */}
+                      {e.exercise ? (
+                        <Pressable
+                          onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.exercise!, source: 'plan' } })}
+                          accessibilityRole="button"
+                          accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
+                          style={{ minHeight: 44, justifyContent: 'center' }}
+                        >
+                          <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700' }}>{t('myPlan.logSets')}</Text>
+                        </Pressable>
+                      ) : null}
+                    </View>
                   ))}
                   {d.note ? <Text style={muted}>{d.note}</Text> : null}
                 </View>

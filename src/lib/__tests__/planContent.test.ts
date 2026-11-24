@@ -43,3 +43,38 @@ describe('plan content', () => {
     expect(parseExerciseLine('  ')).toBeNull();
   });
 });
+
+describe('plan v:2 (meals and exercises in the same day)', () => {
+  const v2 = {
+    v: 2,
+    kind: 'full',
+    title: 'Plan de Ana, semana 1',
+    weeks: 4,
+    days: [
+      { label: 'Lunes', meals: [{ name: 'Desayuno', items: [{ food: 'Mangú', amount: '1 taza' }] }], exercises: [{ exercise: 'squat', name: 'Sentadilla', sets: '3', reps: '12' }] },
+      { label: 'Martes', meals: [{ name: 'Almuerzo', items: [{ food: 'Pollo guisado' }] }] },
+      { label: 'Domingo', note: 'Descanso: camina 20 minutos.' },
+    ],
+  };
+
+  it('reads days with meals, exercises, both, or only a note', () => {
+    const p = parsePlanContent(v2);
+    expect(p).toMatchObject({ v: 2, kind: 'full', weeks: 4 });
+    expect(p.days[0]!.exercises![0]).toEqual({ exercise: 'squat', name: 'Sentadilla', sets: '3', reps: '12' });
+    expect(p.days[1]!.exercises).toBeUndefined();
+    expect(p.days[2]).toEqual({ label: 'Domingo', note: 'Descanso: camina 20 minutos.' });
+  });
+
+  it('refuses an empty day, a bad exercise id, wrong weeks or a mixed-up kind', () => {
+    expect(() => parsePlanContent({ ...v2, days: [{ label: 'Vacío' }] })).toThrow('bad_plan:day0.empty');
+    expect(() => parsePlanContent({ ...v2, days: [{ label: 'X', exercises: [{ exercise: 'No Vale', name: 'a', sets: '1', reps: '1' }] }] })).toThrow('bad_plan:exercise0.id');
+    expect(() => parsePlanContent({ ...v2, weeks: 20 })).toThrow('bad_plan:weeks');
+    expect(() => parsePlanContent({ ...v2, kind: 'diet' })).toThrow('bad_plan:kind');
+    expect(() => parsePlanContent({ ...v2, v: 1 })).toThrow('bad_plan:kind');
+  });
+
+  it('keeps v:1 exactly as before, ignoring exercise ids there', () => {
+    const p = parsePlanContent({ v: 1, kind: 'routine', title: 'R', days: [{ label: 'D', exercises: [{ exercise: 'squat', name: 'Sentadilla', sets: '3', reps: '12' }] }] });
+    expect(p.days[0]!.exercises![0]).toEqual({ name: 'Sentadilla', sets: '3', reps: '12' });
+  });
+});

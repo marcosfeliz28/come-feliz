@@ -9,7 +9,7 @@
 import { bytesToBase64Url } from "./base64url";
 import { randomBytes } from "./crypto";
 import { HttpError } from "./http";
-import { deleteAccountPlanStatements } from "./planStore";
+import { deleteAccountIntakeStatement, deleteAccountPlanStatements } from "./planStore";
 import type { Provider } from "./oidc";
 
 /** Lifetime of a nonce from POST /v1/account/nonce. */
@@ -298,6 +298,12 @@ export async function deleteAccount(db: D1Database, accountId: string, plans?: {
       await db.batch([db.prepare("DELETE FROM ai_reports WHERE app_user_id = ?").bind(plans.appUserId)]);
     } catch {
       console.error({ event: "ai_reports_delete_failed" });
+    }
+    // The health forms of the plans (migration 0018), in their own batch: the services are kept as tombstones.
+    try {
+      await db.batch([deleteAccountIntakeStatement(db, plans.appUserId)]);
+    } catch {
+      console.error({ event: "plan_intake_delete_failed" });
     }
     // The chat with the coach (migration 0015): messages and the phone's encryption key.
     try {

@@ -216,6 +216,23 @@ export const MIGRATIONS: string[] = [
   ALTER TABLE plan_services ADD COLUMN pauses_used INTEGER NOT NULL DEFAULT 0;
   ALTER TABLE plan_services ADD COLUMN account TEXT;
   `,
+  // 10 (registro de series de ejercicio): one row per set of an exercise, with the weight (kg, null for
+  // bodyweight) and the reps or the seconds. «La vez pasada» and the records are read from here. Travels
+  // in backups from this version on (BACKUP_TABLES_SINCE).
+  `
+  CREATE TABLE IF NOT EXISTS workout_sets (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    date TEXT NOT NULL,            -- 'YYYY-MM-DD' local
+    exercise TEXT NOT NULL,        -- id del ejercicio (p. ej. 'squat')
+    set_no INTEGER NOT NULL,       -- 1, 2, 3…
+    kg REAL,                       -- null = sin peso (peso corporal)
+    reps INTEGER,                  -- null si es por tiempo
+    seconds INTEGER,               -- null si es por repeticiones
+    source TEXT NOT NULL,          -- 'free' | 'guide' | 'plan'
+    created_at INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_workout_sets_ex ON workout_sets(exercise, date);
+  `,
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

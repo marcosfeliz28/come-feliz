@@ -229,6 +229,7 @@ export default function ProgressScreen() {
         <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />
         <ListRow icon="checkbox-outline" title={t('habits.title')} subtitle={t('habits.rowHint')} chevron onPress={() => router.push('/habits')} />
         <ListRow icon="ribbon-outline" title={t('wins.title')} subtitle={t('wins.rowHint')} chevron onPress={() => router.push('/wins')} />
+        <ListRow icon="barbell-outline" title={t('workout.title')} subtitle={t('workout.rowHint')} chevron onPress={() => router.push('/workout')} />
       </Card>
 
       {advanced && (

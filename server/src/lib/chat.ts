@@ -21,6 +21,8 @@ export const CHAT_LIMITS = {
   coachRequestsPerHour: 2000,
   planChars: 200_000,
   plansPerClient: 50,
+  /** The health form of a plan (routes/intake.ts): at most 60 000 characters of ciphertext. */
+  intakeChars: 60_000,
 } as const;
 
 export const COACH_CLOCK_SKEW_MS = 5 * 60 * 1000;
@@ -40,17 +42,20 @@ const NONCE = /^[A-Za-z0-9_-]{32}$/; // 24 bytes
 const WRAPPED = /^[A-Za-z0-9_-]{64}$/; // 32-byte key + 16-byte tag
 const B64URL = /^[A-Za-z0-9_-]+$/;
 export const MESSAGE_ID = /^[A-Za-z0-9_-]{16,64}$/;
+/** A service id («Retos y planes»): random base64url, as planStore.ts makes it. */
+export const SERVICE_ID = /^[A-Za-z0-9_-]{8,64}$/;
 
 const bad = (message: string) => new HttpError(400, "bad_request", message);
 
 export const isBoxKey = (v: unknown): v is string => typeof v === "string" && KEY.test(v);
 
 /** A cf-box-v1 the server can store: well formed, within the size of its kind. */
-export function parseBox(raw: unknown, kind: ChatKind | "plan"): Box {
+export function parseBox(raw: unknown, kind: ChatKind | "plan" | "intake"): Box {
   if (!isRecord(raw) || raw.v !== 1) throw bad("El mensaje no es válido.");
   const { from, eph, nonce, ct, keys } = raw;
   if (!isBoxKey(from) || !isBoxKey(eph) || typeof nonce !== "string" || !NONCE.test(nonce)) throw bad("El mensaje no es válido.");
-  const max = kind === "audio" ? CHAT_LIMITS.audioChars : kind === "plan" ? CHAT_LIMITS.planChars : CHAT_LIMITS.textChars;
+  const max =
+    kind === "audio" ? CHAT_LIMITS.audioChars : kind === "plan" ? CHAT_LIMITS.planChars : kind === "intake" ? CHAT_LIMITS.intakeChars : CHAT_LIMITS.textChars;
   if (typeof ct !== "string" || ct.length < 22 || ct.length > max || !B64URL.test(ct)) throw bad("El mensaje es demasiado largo o no es válido.");
   if (!Array.isArray(keys) || keys.length < 1 || keys.length > 8) throw bad("El mensaje no es válido.");
   const parsed = keys.map((k) => {

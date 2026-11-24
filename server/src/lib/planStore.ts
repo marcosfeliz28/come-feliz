@@ -336,3 +336,16 @@ export function deleteAccountPlanStatements(db: D1Database, appUserId: string, n
       .bind(appUserId, now),
   ];
 }
+
+/** «Borrar mis datos del plan»: its health form and the plan Marcos delivered for it (both health content). */
+export async function deleteServiceIntake(db: D1Database, serviceId: string): Promise<void> {
+  await db.batch([
+    db.prepare("DELETE FROM plan_intakes WHERE service_id = ?").bind(serviceId),
+    db.prepare("DELETE FROM coach_plans WHERE service_id = ?").bind(serviceId),
+  ]);
+}
+
+/** Account deletion (phase C): the health forms of every service of the account. */
+export function deleteAccountIntakeStatement(db: D1Database, appUserId: string): D1PreparedStatement {
+  return db.prepare("DELETE FROM plan_intakes WHERE service_id IN (SELECT id FROM plan_services WHERE app_user_id = ?)").bind(appUserId);
+}

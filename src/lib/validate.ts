@@ -267,6 +267,12 @@ export function sanitizeRecipeDraft(v: unknown): SavedRecipeDraft | null {
 const MAX_NUMBER = 1e7;
 
 /**
+ * Most sets of one exercise in one day. set_no counts them from 1, so it is also the largest set number a
+ * backup may hold; the set log refuses a set past this limit.
+ */
+export const MAX_SETS_PER_DAY = 1000;
+
+/**
  * Limits of the custom-food form: well inside what backups accept (MAX_NUMBER, 1000-character brand and
  * barcode), so a food saved by hand can always be restored. A barcode typed in the calories field is
  * caught here instead of breaking every later backup.
@@ -404,6 +410,18 @@ export const BACKUP_TABLE_SCHEMAS = {
     target_hours: z.number().int().min(FASTING_HOURS.min).max(FASTING_HOURS.max),
     created_at: zInt,
   }),
+  // Schema version 10 (registro de series): the sets of each exercise, with their weight and reps or time.
+  workout_sets: z.object({
+    id: zInt,
+    date: zDate,
+    exercise: z.string().min(1).max(80),
+    set_no: z.number().int().min(1).max(MAX_SETS_PER_DAY),
+    kg: z.number().finite().min(0).max(1000).nullish().transform((v) => v ?? null),
+    reps: z.number().int().min(0).max(1000).nullish().transform((v) => v ?? null),
+    seconds: z.number().int().min(0).max(36000).nullish().transform((v) => v ?? null),
+    source: z.enum(['free', 'guide', 'plan']),
+    created_at: zInt,
+  }),
 } as const;
 
 export type BackupTable = keyof typeof BACKUP_TABLE_SCHEMAS;
@@ -432,6 +450,7 @@ export const BACKUP_PRIMARY_KEYS: Record<BackupTable, string> = {
   measurements: 'id',
   custom_portions: 'id',
   fasts: 'id',
+  workout_sets: 'id',
 };
 
 /**
@@ -445,6 +464,7 @@ export const BACKUP_TABLES_SINCE: Partial<Record<BackupTable, number>> = {
   measurements: 4,
   custom_portions: 5,
   fasts: 7,
+  workout_sets: 10,
 };
 
 /**
