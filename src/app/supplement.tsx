@@ -29,7 +29,7 @@ function Bullets({ items }: { items: string[] }) {
 
 /**
  * One supplement: what it is, what people use it for, what the evidence says, precautions and the
- * official sources. No doses, ever (the catalog validation keeps them out).
+ * official sources. The reference amount, when the entry has one, always says its source and that it is not personal advice.
  */
 export default function SupplementScreen() {
   const { t } = useTranslation();
@@ -76,6 +76,17 @@ export default function SupplementScreen() {
         </Text>
         <Body>{s.evidenceNote[locale]}</Body>
       </Card>
+
+      {s.dose ? (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('supplements.doseTitle')}</SectionTitle>
+          <Text accessibilityRole="text" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+            {t(`supplements.doseKind.${s.dose.kind}`)}
+          </Text>
+          <Body>{s.dose.text[locale]}</Body>
+          <Body>{t('supplements.doseNote', { source: s.sources.find((x) => x.url === s.dose?.source)?.name ?? '' })}</Body>
+        </Card>
+      ) : null}
 
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('supplements.cautionsTitle')}</SectionTitle>

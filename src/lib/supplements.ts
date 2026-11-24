@@ -1,7 +1,8 @@
 /**
  * Popular supplements: a neutral, sourced reference (what it is, what people use it for, what the
  * official sources say). Health content for a public app, so it is validated strictly:
- *   - no doses, no promises, no brands (FORBIDDEN below);
+ *   - no promises, no brands (FORBIDDEN below); amounts only in the `dose` field (owner's decision, 24 Nov 2026),
+ *     always with its source and never as personal advice;
  *   - every entry cites 1-3 official sources (NIH, MedlinePlus, NCCIH, EFSA, Cochrane);
  *   - every entry tells the reader to ask their doctor;
  *   - `reviewed` is always false until a health professional signs the entry off.
@@ -33,8 +34,17 @@ export type Supplement = {
   evidenceNote: { es: string; en: string };
   cautions: { es: string[]; en: string[] };
   sources: { name: string; url: string }[];
+  /**
+   * Reference amount (owner's decision, 24 November 2026), always from the cited source and never personal advice:
+   * 'reference' = an official recommended intake or a monograph's range for adults; 'studied' = the amounts used in
+   * the studies the source describes; 'none' = no safe amount is established (risky supplements).
+   */
+  dose?: { kind: SupplementDoseKind; text: { es: string; en: string }; source: string };
   reviewed: false;
 };
+
+export type SupplementDoseKind = 'reference' | 'studied' | 'none';
+export const SUPPLEMENT_DOSE_KINDS: readonly SupplementDoseKind[] = ['reference', 'studied', 'none'];
 
 export const SUPPLEMENT_CATEGORIES: readonly SupplementCategory[] = [
   'proteinas',
@@ -63,6 +73,10 @@ export const ALLOWED_SOURCE_HOSTS: readonly string[] = [
   'efsa.europa.eu',
   'cochranelibrary.com',
   'nih.gov',
+  // Health Canada's natural health product monographs and the EU's herbal monographs (official; added 24 Nov 2026).
+  'hc-sc.gc.ca',
+  'canada.ca',
+  'ema.europa.eu',
 ];
 
 /** Text that must never appear in an entry: doses, promises and brand names. */
@@ -115,6 +129,7 @@ const ENTRY_KEYS = [
   'evidenceNote',
   'cautions',
   'sources',
+  'dose',
   'reviewed',
 ];
 
@@ -140,6 +155,19 @@ function text(v: unknown, path: string, min: number, max: number): string {
   if (s.length < min || s.length > max) fail(path, `length must be ${min}-${max} (is ${s.length})`);
   if (/[\u0000-\u001f]/.test(s)) fail(path, 'has control characters');
   for (const f of FORBIDDEN) {
+    const m = f.re.exec(s);
+    if (m) fail(path, `forbidden text (${f.label}): "${m[0]}"`);
+  }
+  return s;
+}
+
+/** The dose text: amounts allowed (it is the dose), promises and brands still forbidden. */
+function doseText(v: unknown, path: string): string {
+  if (typeof v !== 'string') return fail(path, 'must be a string');
+  const s = v.trim();
+  if (s !== v || s.length < 10 || s.length > 320 || /[\u0000-\u001f]/.test(s)) fail(path, 'length must be 10-320, no extra spaces');
+  for (const f of FORBIDDEN) {
+    if (f.label === 'dose with a unit' || f.label === 'dose wording') continue;
     const m = f.re.exec(s);
     if (m) fail(path, `forbidden text (${f.label}): "${m[0]}"`);
   }
@@ -244,6 +272,24 @@ function parseOne(raw: unknown, index: number): Supplement {
     return { name: sname, url: url as string };
   });
 
+  let dose: Supplement['dose'];
+  if (raw.dose !== undefined) {
+    const d = raw.dose;
+    if (!isRecord(d) || Object.keys(d).sort().join(',') !== 'kind,source,text') fail(`${at}.dose`, 'must be {kind, text, source}');
+    if (typeof d.kind !== 'string' || !SUPPLEMENT_DOSE_KINDS.includes(d.kind as SupplementDoseKind)) fail(`${at}.dose.kind`, `must be one of ${SUPPLEMENT_DOSE_KINDS.join(', ')}`);
+    if (!isRecord(d.text) || Object.keys(d.text).sort().join(',') !== 'en,es') fail(`${at}.dose.text`, 'must be {es, en}');
+    const t = d.text as Record<string, unknown>;
+    const es = doseText(t.es, `${at}.dose.text.es`);
+    const en = doseText(t.en, `${at}.dose.text.en`);
+    // The amount must come from one of the entry's own sources.
+    if (typeof d.source !== 'string' || !sources.some((s) => s.url === d.source)) fail(`${at}.dose.source`, 'must be the url of one of the entry sources');
+    // A risky supplement (no safe amount) can't carry a number; any other kind must.
+    const hasNumber = /\d/.test(es) && /\d/.test(en);
+    if (d.kind === 'none' && hasNumber) fail(`${at}.dose`, "'none' must not give an amount");
+    if (d.kind !== 'none' && !hasNumber) fail(`${at}.dose`, 'must give the amount in both languages');
+    dose = { kind: d.kind as SupplementDoseKind, text: { es, en }, source: d.source as string };
+  }
+
   if (raw.reviewed !== false) fail(`${at}.reviewed`, 'must be false until a professional reviews it');
 
   const out: Supplement = {
@@ -259,6 +305,7 @@ function parseOne(raw: unknown, index: number): Supplement {
     reviewed: false,
   };
   if (aka) out.aka = aka;
+  if (dose) out.dose = dose;
   return out;
 }
 
