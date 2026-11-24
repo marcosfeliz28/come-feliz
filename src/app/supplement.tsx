@@ -10,6 +10,7 @@ import { Body, Button, Card, EmptyState, PageHeader, Screen, SectionTitle } from
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
 import { supplementById } from '../lib/supplementCatalog';
+import { isManufacturerOnly } from '../lib/supplements';
 import { font, spacing, useColors } from '../theme';
 
 /** A plain list. Each bullet is one line of text; the dot is decorative. */
@@ -71,6 +72,11 @@ export default function SupplementScreen() {
         )}
       </View>
       <SupplementNotice />
+      {isManufacturerOnly(s) ? (
+        <Card style={{ borderColor: c.primary, borderWidth: 1 }}>
+          <Text accessibilityRole="text" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('supplements.manufacturerBadge')}</Text>
+        </Card>
+      ) : null}
 
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('supplements.whatTitle')}</SectionTitle>
@@ -98,6 +104,41 @@ export default function SupplementScreen() {
           </Text>
           <Body>{s.dose.text[locale]}</Body>
           <Body>{t('supplements.doseNote', { source: s.sources.find((x) => x.url === s.dose?.source)?.name ?? '' })}</Body>
+        </Card>
+      ) : null}
+
+      {s.howToTake ? (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('supplements.howToTakeTitle')}</SectionTitle>
+          <Body>{s.howToTake[locale]}</Body>
+        </Card>
+      ) : null}
+
+      {s.sideEffects ? (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('supplements.sideEffectsTitle')}</SectionTitle>
+          <Bullets items={s.sideEffects[locale]} />
+        </Card>
+      ) : null}
+
+      {s.interactions ? (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('supplements.interactionsTitle')}</SectionTitle>
+          <Bullets items={s.interactions[locale]} />
+        </Card>
+      ) : null}
+
+      {s.foods ? (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('supplements.foodsTitle')}</SectionTitle>
+          <Body>{s.foods[locale]}</Body>
+        </Card>
+      ) : null}
+
+      {s.forms ? (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('supplements.formsTitle')}</SectionTitle>
+          <Body>{s.forms[locale]}</Body>
         </Card>
       ) : null}
 

@@ -61,3 +61,60 @@ describe('dose field (owner decision, 24 Nov 2026)', () => {
     expect(() => parseSupplements([{ ...base, what: { es: 'Polvo de proteína que se toma en 30 g.', en: 'A protein powder taken as 30 g.' } }])).toThrow();
   });
 });
+
+describe('wide information and manufacturer-label sources (owner decision, 24 Nov 2026)', () => {
+  const base = parseSupplements(batch01)[0]!;
+  const official = base.sources[0]!.url;
+  const mf = { name: 'Etiqueta del fabricante', url: 'https://example-brand.com/producto', kind: 'fabricante' };
+  const wide = {
+    howToTake: { es: 'Suele tomarse en cápsulas, con comida.', en: 'Usually taken as capsules, with food.' },
+    sideEffects: { es: ['Molestias de estómago'], en: ['Stomach upset'] },
+    interactions: { es: ['Medicinas para la presión'], en: ['Blood pressure medicines'] },
+    foods: { es: 'Se encuentra en carnes y pescados.', en: 'Found in meat and fish.' },
+    forms: { es: 'Cápsulas, polvo o líquido.', en: 'Capsules, powder or liquid.' },
+  };
+  const labelDose = { kind: 'label', text: { es: 'Según la etiqueta del fabricante: 2 cápsulas.', en: "Per the manufacturer's label: 2 capsules." }, source: mf.url };
+  const only = {
+    ...base,
+    sources: [mf],
+    evidence: 'insuficiente',
+    evidenceNote: { es: 'No hay una revisión oficial; esta información viene de la etiqueta del fabricante.', en: 'There is no official review; this information comes from the manufacturer label (no official review).' },
+    dose: labelDose,
+  };
+  const ok = (e: unknown) => parseSupplements([e]);
+
+  it('accepts a full entry with the new fields and an official source', () => {
+    const [s] = ok({ ...base, ...wide });
+    expect(s!.howToTake!.es).toMatch(/cápsulas/);
+    expect(s!.sideEffects!.en).toHaveLength(1);
+  });
+  it('accepts a manufacturer-only entry with a label dose', () => {
+    const [s] = ok({ ...only, ...wide });
+    expect(s!.dose!.kind).toBe('label');
+    expect(s!.sources[0]!.kind).toBe('fabricante');
+  });
+  it('accepts a mixed entry (official + manufacturer) with its own evidence', () => {
+    expect(() => ok({ ...base, sources: [...base.sources.slice(0, 1), mf] })).not.toThrow();
+  });
+  it('refuses a brand-like name on a manufacturer source', () => {
+    expect(() => ok({ ...only, sources: [{ ...mf, name: 'Marca X' }] })).toThrow(/Etiqueta del fabricante/);
+  });
+  it('refuses a label dose that points to an official source', () => {
+    expect(() => ok({ ...base, dose: { ...labelDose, source: official } })).toThrow(/manufacturer source/);
+  });
+  it('refuses a manufacturer-only entry with evidence other than insuficiente', () => {
+    expect(() => ok({ ...only, evidence: 'limitada' })).toThrow(/insuficiente/);
+  });
+  it('refuses a manufacturer-only entry that does not say there is no official review', () => {
+    expect(() => ok({ ...only, evidenceNote: { es: 'Información que viene de la etiqueta.', en: 'Information that comes from the label.' } })).toThrow(/official review/);
+  });
+  it('refuses digits in the new fields', () => {
+    expect(() => ok({ ...base, howToTake: { es: 'Tomar 2 cápsulas con comida.', en: 'Take 2 capsules with food.' } })).toThrow(/digits/);
+    expect(() => ok({ ...base, sideEffects: { es: ['Náuseas en 5 casos'], en: ['Nausea in 5 cases'] } })).toThrow(/digits/);
+    expect(() => ok({ ...base, forms: { es: 'Cápsulas de 500 miligramos.', en: 'Capsules of 500 milligrams.' } })).toThrow();
+  });
+  it('still forbids promises in the new fields and unknown source kinds', () => {
+    expect(() => ok({ ...base, howToTake: { es: 'Es un producto que quema grasa rápido.', en: 'It is a fat burner for everyone.' } })).toThrow();
+    expect(() => ok({ ...base, sources: [{ ...mf, kind: 'otro' }] })).toThrow(/kind/);
+  });
+});

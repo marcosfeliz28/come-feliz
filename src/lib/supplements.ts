@@ -33,7 +33,17 @@ export type Supplement = {
   evidence: SupplementEvidence;
   evidenceNote: { es: string; en: string };
   cautions: { es: string[]; en: string[] };
-  sources: { name: string; url: string }[];
+  sources: SupplementSource[];
+  /** How it is usually taken (form, with food or not, time of day), from the cited sources. No amounts. */
+  howToTake?: { es: string; en: string };
+  /** Common side effects (1-5), from the cited sources. */
+  sideEffects?: { es: string[]; en: string[] };
+  /** Medicines or conditions it interacts with (1-5), from the cited sources. */
+  interactions?: { es: string[]; en: string[] };
+  /** Foods where it is found naturally. */
+  foods?: { es: string; en: string };
+  /** How it is sold (capsules, powder, liquid, tea...). */
+  forms?: { es: string; en: string };
   /**
    * Reference amount (owner's decision, 24 November 2026), always from the cited source and never personal advice:
    * 'reference' = an official recommended intake or a monograph's range for adults; 'studied' = the amounts used in
@@ -43,8 +53,18 @@ export type Supplement = {
   reviewed: false;
 };
 
-export type SupplementDoseKind = 'reference' | 'studied' | 'none';
-export const SUPPLEMENT_DOSE_KINDS: readonly SupplementDoseKind[] = ['reference', 'studied', 'none'];
+/** 'oficial' (default when missing) = an allowed official host; 'fabricante' = the manufacturer's label, any https host. */
+export type SupplementSourceKind = 'oficial' | 'fabricante';
+export type SupplementSource = { name: string; url: string; kind?: SupplementSourceKind };
+export const MANUFACTURER_SOURCE_NAME = 'Etiqueta del fabricante';
+/** 'label' = what the manufacturer's label says; its source must be a 'fabricante' source. */
+export type SupplementDoseKind = 'reference' | 'studied' | 'none' | 'label';
+export const SUPPLEMENT_DOSE_KINDS: readonly SupplementDoseKind[] = ['reference', 'studied', 'none', 'label'];
+
+/** True when every source of the entry is a manufacturer label (no official review exists). */
+export function isManufacturerOnly(s: Pick<Supplement, 'sources'>): boolean {
+  return s.sources.length > 0 && s.sources.every((x) => x.kind === 'fabricante');
+}
 
 export const SUPPLEMENT_CATEGORIES: readonly SupplementCategory[] = [
   'proteinas',
@@ -131,6 +151,11 @@ const ENTRY_KEYS = [
   'evidenceNote',
   'cautions',
   'sources',
+  'howToTake',
+  'sideEffects',
+  'interactions',
+  'foods',
+  'forms',
   'dose',
   'reviewed',
 ];
@@ -198,6 +223,24 @@ function pairList(v: unknown, path: string, min: number, max: number, itemMin: n
   return { es, en };
 }
 
+/** Text for the new wide-information fields: the usual rules, and no digits at all (amounts live only in `dose`). */
+function plain(v: unknown, path: string, min: number, max: number): string {
+  const s = text(v, path, min, max);
+  if (/\d/.test(s)) fail(path, 'must not contain digits (amounts only in dose)');
+  return s;
+}
+
+function plainPair(v: unknown, path: string, min: number, max: number): { es: string; en: string } {
+  if (!isRecord(v) || Object.keys(v).sort().join(',') !== 'en,es') return fail(path, 'must have exactly es and en');
+  return { es: plain(v.es, `${path}.es`, min, max), en: plain(v.en, `${path}.en`, min, max) };
+}
+
+function plainPairList(v: unknown, path: string, min: number, max: number, itemMin: number, itemMax: number) {
+  const r = pairList(v, path, min, max, itemMin, itemMax);
+  for (const lang of ['es', 'en'] as const) r[lang].forEach((x, i) => plain(x, `${path}.${lang}[${i}]`, itemMin, itemMax));
+  return r;
+}
+
 /** True when the URL is https and its host is (a subdomain of) an allowed official host. */
 export function isAllowedSourceUrl(url: string): boolean {
   let u: URL;
@@ -209,6 +252,16 @@ export function isAllowedSourceUrl(url: string): boolean {
   if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
   const host = u.hostname.toLowerCase();
   return ALLOWED_SOURCE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
+/** Any https URL (manufacturer label pages): no credentials, no port, no spaces. */
+function isHttpsUrl(url: string): boolean {
+  try {
+    const u = new URL(url);
+    return u.protocol === 'https:' && !u.username && !u.password && !u.port && u.hostname.includes('.');
+  } catch {
+    return false;
+  }
 }
 
 function parseOne(raw: unknown, index: number): Supplement {
@@ -263,16 +316,36 @@ function parseOne(raw: unknown, index: number): Supplement {
   const sources = (srcRaw as unknown[]).map((s, i) => {
     const sp = `${at}.sources[${i}]`;
     if (!isRecord(s)) return fail(sp, 'must be {name, url}');
-    if (Object.keys(s).sort().join(',') !== 'name,url') fail(sp, 'must have exactly name and url');
+    const keys = Object.keys(s).sort().join(',');
+    if (keys !== 'name,url' && keys !== 'kind,name,url') fail(sp, 'must have exactly name and url (and optionally kind)');
+    if (s.kind !== undefined && s.kind !== 'oficial' && s.kind !== 'fabricante') fail(`${sp}.kind`, "must be 'oficial' or 'fabricante'");
+    const kind: SupplementSourceKind = s.kind === 'fabricante' ? 'fabricante' : 'oficial';
     const sname = text(s.name, `${sp}.name`, 2, 120);
-    const url = s.url;
-    if (typeof url !== 'string' || url.length > 300 || /\s/.test(url) || !isAllowedSourceUrl(url)) {
-      fail(`${sp}.url`, 'must be an https URL on an official health domain');
+    if (kind === 'fabricante' && sname !== MANUFACTURER_SOURCE_NAME) {
+      fail(`${sp}.name`, `a manufacturer source must be named exactly "${MANUFACTURER_SOURCE_NAME}" (no brand names)`);
     }
+    const url = s.url;
+    const urlOk = typeof url === 'string' && url.length <= 300 && !/\s/.test(url) && (kind === 'fabricante' ? isHttpsUrl(url) : isAllowedSourceUrl(url));
+    if (!urlOk) fail(`${sp}.url`, kind === 'fabricante' ? 'must be an https URL' : 'must be an https URL on an official health domain');
     if (seenUrls.has(url as string)) fail(`${sp}.url`, 'duplicate source');
     seenUrls.add(url as string);
-    return { name: sname, url: url as string };
+    const src: SupplementSource = { name: sname, url: url as string };
+    if (s.kind !== undefined) src.kind = kind;
+    return src;
   });
+  const onlyManufacturer = sources.every((x) => x.kind === 'fabricante');
+  if (onlyManufacturer) {
+    if (evidence !== 'insuficiente') fail(`${at}.evidence`, "an entry with only manufacturer sources must have evidence 'insuficiente'");
+    if (!/no hay una revisi[oó]n oficial/i.test(evidenceNote.es) || !/no official review/i.test(evidenceNote.en)) {
+      fail(`${at}.evidenceNote`, 'must say there is no official review (es: "No hay una revisión oficial…", en: "…no official review…")');
+    }
+  }
+
+  const howToTake = raw.howToTake === undefined ? undefined : plainPair(raw.howToTake, `${at}.howToTake`, 20, 400);
+  const sideEffects = raw.sideEffects === undefined ? undefined : plainPairList(raw.sideEffects, `${at}.sideEffects`, 1, 5, 5, 200);
+  const interactions = raw.interactions === undefined ? undefined : plainPairList(raw.interactions, `${at}.interactions`, 1, 5, 5, 200);
+  const foods = raw.foods === undefined ? undefined : plainPair(raw.foods, `${at}.foods`, 10, 300);
+  const forms = raw.forms === undefined ? undefined : plainPair(raw.forms, `${at}.forms`, 10, 200);
 
   let dose: Supplement['dose'];
   if (raw.dose !== undefined) {
@@ -286,6 +359,12 @@ function parseOne(raw: unknown, index: number): Supplement {
     // The amount must come from one of the entry's own sources.
     if (typeof d.source !== 'string' || !sources.some((s) => s.url === d.source)) fail(`${at}.dose.source`, 'must be the url of one of the entry sources');
     // A risky supplement (no safe amount) can't carry a number; any other kind must.
+    const doseSrc = sources.find((x) => x.url === d.source)!;
+    if (d.kind === 'label' && doseSrc.kind !== 'fabricante') fail(`${at}.dose.source`, "a 'label' dose must point to a manufacturer source");
+    if (d.kind !== 'label' && doseSrc.kind === 'fabricante') fail(`${at}.dose.source`, "only a 'label' dose may point to a manufacturer source");
+    if (d.kind === 'label' && !(/seg[uú]n la etiqueta del fabricante/i.test(es) && /per the manufacturer'?s label/i.test(en))) {
+      fail(`${at}.dose.text`, "a 'label' dose must say «según la etiqueta del fabricante» / «per the manufacturer's label»");
+    }
     const hasNumber = /\d/.test(es) && /\d/.test(en);
     if (d.kind === 'none' && hasNumber) fail(`${at}.dose`, "'none' must not give an amount");
     if (d.kind !== 'none' && !hasNumber) fail(`${at}.dose`, 'must give the amount in both languages');
@@ -307,6 +386,11 @@ function parseOne(raw: unknown, index: number): Supplement {
     reviewed: false,
   };
   if (aka) out.aka = aka;
+  if (howToTake) out.howToTake = howToTake;
+  if (sideEffects) out.sideEffects = sideEffects;
+  if (interactions) out.interactions = interactions;
+  if (foods) out.foods = foods;
+  if (forms) out.forms = forms;
   if (dose) out.dose = dose;
   return out;
 }
