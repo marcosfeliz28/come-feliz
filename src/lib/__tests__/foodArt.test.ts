@@ -1,5 +1,5 @@
 /// <reference types="jest" />
-import { foodArtXml } from '../../components/foodArt';
+import { foodArtXml } from '../../components/foodArtXml';
 import { localFoodGroup } from '../../data/foodGroups';
 import { LOCAL_FOODS } from '../../data/foods-latam';
 import { FOOD_ART_KINDS, foodArtFor, mealArtFor } from '../foodArt';
