@@ -1,0 +1,2663 @@
+[
+  {
+    "id": "l-arginine",
+    "name": {
+      "es": "L-arginina",
+      "en": "L-arginine"
+    },
+    "aka": [
+      "arginina",
+      "arginine"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido que está en la carne roja, el pollo, el pescado y los lácteos. El cuerpo lo usa para producir óxido nítrico, que ayuda a que los vasos sanguíneos se ensanchen.",
+      "en": "An amino acid found in red meat, poultry, fish and dairy. The body uses it to make nitric oxide, which helps blood vessels widen."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la circulación y la presión arterial",
+        "Problemas de erección"
+      ],
+      "en": [
+        "Supporting circulation and blood pressure",
+        "Erectile problems"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para la angina, la disfunción eréctil, la presión alta y otros usos médicos. Para varios usos más es posiblemente ineficaz.",
+      "en": "MedlinePlus rates it as possibly effective for angina, erectile dysfunction, high blood pressure and some other medical uses. For several other uses it is possibly ineffective."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar dolor de estómago, hinchazón, diarrea y presión baja.",
+        "Evítala si tuviste un infarto reciente. Si tienes enfermedad del riñón, puede subir el potasio y afectar el ritmo del corazón.",
+        "Puede interactuar con medicinas para la presión, la diabetes y la coagulación, y con el sildenafil.",
+        "Déjala al menos 2 semanas antes de una cirugía.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause stomach pain, bloating, diarrhea and low blood pressure.",
+        "Avoid it after a recent heart attack. With kidney disease it can raise potassium and affect heart rhythm.",
+        "It may interact with medicines for blood pressure, diabetes and clotting, and with sildenafil.",
+        "Stop it at least 2 weeks before surgery.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: L-Arginine",
+        "url": "https://medlineplus.gov/druginfo/natural/875.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "l-tryptophan",
+    "name": {
+      "es": "L-triptófano",
+      "en": "L-tryptophan"
+    },
+    "aka": [
+      "triptófano",
+      "tryptophan"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido esencial: el cuerpo no lo produce y lo obtienes de la carne, el pollo, los huevos y los lácteos. El cuerpo lo convierte en serotonina, un mensajero químico que influye en el ánimo.",
+      "en": "An essential amino acid: the body cannot make it, so you get it from meat, poultry, eggs and dairy. The body turns it into serotonin, a chemical messenger that affects mood."
+    },
+    "usedFor": {
+      "es": [
+        "Ánimo y depresión",
+        "Dormir mejor",
+        "Síntomas del síndrome premenstrual"
+      ],
+      "en": [
+        "Mood and depression",
+        "Sleeping better",
+        "Premenstrual symptoms"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente ineficaz contra la depresión. Para el insomnio, el síndrome premenstrual y otros usos no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as possibly ineffective for depression. For insomnia, premenstrual syndrome and other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar sueño, dolor de estómago, vómitos, diarrea, dolor de cabeza y visión borrosa.",
+        "No la combines con sedantes ni con medicinas o suplementos que suben la serotonina, como antidepresivos, 5-HTP, SAMe o hierba de San Juan.",
+        "En el embarazo, las cantidades mayores que las de la comida son posiblemente inseguras.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause drowsiness, stomach pain, vomiting, diarrhea, headache and blurry vision.",
+        "Do not combine it with sedatives or with medicines or supplements that raise serotonin, such as antidepressants, 5-HTP, SAMe or St. John's wort.",
+        "In pregnancy, amounts larger than those in food are possibly unsafe.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: L-Tryptophan",
+        "url": "https://medlineplus.gov/druginfo/natural/326.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "5-htp",
+    "name": {
+      "es": "5-HTP (5-hidroxitriptófano)",
+      "en": "5-HTP (5-hydroxytryptophan)"
+    },
+    "aka": [
+      "5-HTP",
+      "hidroxitriptófano",
+      "griffonia"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Sustancia que se saca de las semillas de una planta africana llamada Griffonia simplicifolia. El cuerpo la usa para producir serotonina, que influye en el ánimo y el sueño.",
+      "en": "A substance made from the seeds of an African plant called Griffonia simplicifolia. The body uses it to make serotonin, which affects mood and sleep."
+    },
+    "usedFor": {
+      "es": [
+        "Ánimo y depresión",
+        "Insomnio y ansiedad"
+      ],
+      "en": [
+        "Mood and depression",
+        "Insomnia and anxiety"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz contra la depresión. Para otros usos, como el insomnio y la ansiedad, no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for depression. For other uses, such as insomnia and anxiety, there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar ardor de estómago, náuseas, diarrea, sueño y problemas sexuales.",
+        "Las cantidades altas son posiblemente inseguras: se han visto problemas serios del estómago y espasmos musculares.",
+        "Algunas personas desarrollaron el síndrome de eosinofilia-mialgia, y no se sabe si la causa es el 5-HTP o un contaminante.",
+        "No la mezcles con carbidopa, sedantes ni medicinas o suplementos que suben la serotonina. Evítala en embarazo y lactancia.",
+        "Déjala al menos 2 semanas antes de una cirugía. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause heartburn, nausea, diarrhea, drowsiness and sexual problems.",
+        "Large amounts are possibly unsafe: serious stomach problems and muscle spasms have been seen.",
+        "Some people developed eosinophilia-myalgia syndrome, and it is not clear whether 5-HTP or a contaminant is the cause.",
+        "Do not mix it with carbidopa, sedatives or medicines or supplements that raise serotonin. Avoid it in pregnancy and breastfeeding.",
+        "Stop it at least 2 weeks before surgery. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: 5-HTP",
+        "url": "https://medlineplus.gov/druginfo/natural/794.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "same",
+    "name": {
+      "es": "SAMe (S-adenosil-L-metionina)",
+      "en": "SAMe (S-adenosyl-L-methionine)"
+    },
+    "aka": [
+      "SAMe",
+      "S-adenosilmetionina"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Compuesto que el cuerpo produce a partir del aminoácido metionina. En Estados Unidos se vende como suplemento.",
+      "en": "A compound the body makes from the amino acid methionine. In the United States it is sold as a supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Ánimo y depresión",
+        "Dolor de las articulaciones por osteoartritis"
+      ],
+      "en": [
+        "Mood and depression",
+        "Joint pain from osteoarthritis"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que la evidencia del uso por la boca en la depresión no es concluyente y que los resultados en la osteoartritis son mixtos. Para otros usos la evidencia es insuficiente.",
+      "en": "NCCIH says the evidence for oral use in depression is not conclusive and that results for osteoarthritis are mixed. For other uses the evidence is insufficient."
+    },
+    "cautions": {
+      "es": [
+        "Puede empeorar la manía si tienes trastorno bipolar.",
+        "Puede interactuar con antidepresivos, L-triptófano, hierba de San Juan y levodopa.",
+        "No se ha establecido que sea segura en el embarazo, y los datos a largo plazo son limitados.",
+        "No la uses para evitar ir al médico. Consulta con tu médico antes de tomarla."
+      ],
+      "en": [
+        "It may worsen mania if you have bipolar disorder.",
+        "It may interact with antidepressants, L-tryptophan, St. John's wort and levodopa.",
+        "Its safety in pregnancy has not been established, and long-term data are limited.",
+        "Do not use it to avoid seeing a doctor. Talk with your doctor before taking it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: SAMe in Depth",
+        "url": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "dhea",
+    "name": {
+      "es": "DHEA (deshidroepiandrosterona)",
+      "en": "DHEA (dehydroepiandrosterone)"
+    },
+    "aka": [
+      "DHEA",
+      "deshidroepiandrosterona"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Hormona que producen las glándulas suprarrenales y el hígado. El cuerpo la convierte en hormonas sexuales masculinas y femeninas, y sus niveles bajan con la edad.",
+      "en": "A hormone made by the adrenal glands and the liver. The body turns it into male and female sex hormones, and its levels fall with age."
+    },
+    "usedFor": {
+      "es": [
+        "Tejido vaginal delgado y seco (uso con receta)",
+        "Piel que envejece",
+        "Ánimo y depresión"
+      ],
+      "en": [
+        "Thin, dry vaginal tissue (prescription use)",
+        "Aging skin",
+        "Mood and depression"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como probablemente eficaz para el tejido vaginal delgado (con receta) y posiblemente eficaz para la piel que envejece y la depresión. Es posiblemente ineficaz para el envejecimiento y la fuerza muscular.",
+      "en": "MedlinePlus rates it as likely effective for thin vaginal tissue (prescription use) and possibly effective for aging skin and depression. It is possibly ineffective for aging and muscle strength."
+    },
+    "cautions": {
+      "es": [
+        "Es una hormona: en cantidades altas o por mucho tiempo es posiblemente insegura y podría subir el riesgo de cáncer.",
+        "Evítala en embarazo y lactancia, y si tienes problemas del hígado, ovario poliquístico o condiciones sensibles a hormonas, como cáncer de seno, útero u ovario.",
+        "Puede causar acné y malestar de estómago, y puede interactuar con antidepresivos, anticoagulantes, estrógenos y testosterona.",
+        "Está prohibida en el deporte por el Comité Olímpico Internacional, la NCAA y la agencia mundial antidopaje.",
+        "No la tomes sin supervisión: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It is a hormone: in large amounts or for a long time it is possibly unsafe and may raise cancer risk.",
+        "Avoid it in pregnancy and breastfeeding, and with liver problems, polycystic ovary syndrome or hormone-sensitive conditions such as breast, uterine or ovarian cancer.",
+        "It can cause acne and stomach upset, and may interact with antidepressants, blood thinners, estrogens and testosterone.",
+        "It is banned in sports by the International Olympic Committee, the NCAA and the world anti-doping agency.",
+        "Do not take it without supervision: talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: DHEA",
+        "url": "https://medlineplus.gov/druginfo/natural/331.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "quercetin",
+    "name": {
+      "es": "Quercetina",
+      "en": "Quercetin"
+    },
+    "aka": [
+      "quercetina"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Pigmento de las plantas (un flavonoide) que está en la cebolla, la manzana, las bayas, el té verde y el vino tinto. También se vende como suplemento.",
+      "en": "A plant pigment (a flavonoid) found in onions, apples, berries, green tea and red wine. It is also sold as a supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Dolor de las articulaciones",
+        "Infecciones de la vejiga",
+        "Rendimiento en el ejercicio"
+      ],
+      "en": [
+        "Joint pain",
+        "Bladder infections",
+        "Exercise performance"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente ineficaz para el rendimiento deportivo. Para sus otros usos, incluido el COVID-19, no hay buena evidencia científica.",
+      "en": "MedlinePlus rates it as possibly ineffective for athletic performance. For its other uses, including COVID-19, there is no good scientific evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede empeorar los problemas de los riñones: evítala si los tienes.",
+        "Con warfarina puede aumentar los moretones y el sangrado.",
+        "Puede interactuar con varios medicamentos, como los de la diabetes y la presión, y con ciertos antibióticos.",
+        "No hay información fiable en embarazo ni lactancia, y se aconseja evitarla. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It may worsen kidney problems: avoid it if you have them.",
+        "With warfarin it may increase bruising and bleeding.",
+        "It may interact with several medicines, such as those for diabetes and blood pressure, and with certain antibiotics.",
+        "There is no reliable information for pregnancy or breastfeeding, and avoiding it is advised. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Quercetin",
+        "url": "https://medlineplus.gov/druginfo/natural/294.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "resveratrol",
+    "name": {
+      "es": "Resveratrol",
+      "en": "Resveratrol"
+    },
+    "aka": [
+      "resveratrol"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Sustancia que está sobre todo en las uvas rojas y en productos hechos con ellas, como el vino y el jugo. También se vende como suplemento y como aerosol nasal.",
+      "en": "A substance found mostly in red grapes and in products made from them, such as wine and juice. It is also sold as a supplement and as a nasal spray."
+    },
+    "usedFor": {
+      "es": [
+        "Alergias estacionales (fiebre del heno)",
+        "Controlar el peso",
+        "Salud del corazón"
+      ],
+      "en": [
+        "Seasonal allergies (hay fever)",
+        "Weight control",
+        "Heart health"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para la fiebre del heno (en aerosol nasal) y posiblemente ineficaz para enfermedad del corazón y colesterol alto. Para otros usos no hay evidencia suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for hay fever (as a nasal spray) and possibly ineffective for heart disease and high cholesterol. For other uses the evidence is not enough."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar malestar de estómago, sobre todo en cantidades altas.",
+        "Puede actuar como estrógeno: evítalo si tienes una condición sensible a hormonas, como cáncer de seno, útero u ovario, endometriosis o fibromas.",
+        "Puede aumentar el sangrado, sobre todo con anticoagulantes. Déjalo al menos 2 semanas antes de una cirugía.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause stomach upset, especially in large amounts.",
+        "It may act like estrogen: avoid it with a hormone-sensitive condition such as breast, uterine or ovarian cancer, endometriosis or fibroids.",
+        "It may increase bleeding, especially with blood thinners. Stop it at least 2 weeks before surgery.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Resveratrol",
+        "url": "https://medlineplus.gov/druginfo/natural/307.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "lycopene",
+    "name": {
+      "es": "Licopeno",
+      "en": "Lycopene"
+    },
+    "aka": [
+      "licopeno"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Pigmento rojo (un carotenoide) que está en el tomate y en otras frutas y verduras. También se vende como suplemento antioxidante.",
+      "en": "A red pigment (a carotenoid) found in tomatoes and other fruits and vegetables. It is also sold as an antioxidant supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Salud de la próstata",
+        "Apoyo antioxidante"
+      ],
+      "en": [
+        "Prostate health",
+        "Antioxidant support"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para bajar un poco el riesgo de cáncer de próstata y posiblemente ineficaz para el cáncer de vejiga y la diabetes. Para otros usos no hay evidencia suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for slightly lowering prostate cancer risk and possibly ineffective for bladder cancer and diabetes. For other uses the evidence is not enough."
+    },
+    "cautions": {
+      "es": [
+        "Podría hacer que la sangre coagule más lento y aumentar el sangrado, sobre todo con anticoagulantes.",
+        "Déjalo al menos 2 semanas antes de una cirugía.",
+        "En el embarazo y la lactancia, quédate con las cantidades de la comida.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It might slow blood clotting and increase bleeding, especially with blood thinners.",
+        "Stop it at least 2 weeks before surgery.",
+        "In pregnancy and breastfeeding, stick to the amounts found in food.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Lycopene",
+        "url": "https://medlineplus.gov/druginfo/natural/554.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "lutein",
+    "name": {
+      "es": "Luteína",
+      "en": "Lutein"
+    },
+    "aka": [
+      "luteína"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Pigmento amarillo (un carotenoide) que está en la yema del huevo, la espinaca y la col rizada. Es uno de los dos carotenoides principales del ojo.",
+      "en": "A yellow pigment (a carotenoid) found in egg yolks, spinach and kale. It is one of the two main carotenoids in the eye."
+    },
+    "usedFor": {
+      "es": [
+        "Salud de los ojos",
+        "Degeneración macular y cataratas"
+      ],
+      "en": [
+        "Eye health",
+        "Macular degeneration and cataracts"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para la degeneración macular y las cataratas, y posiblemente ineficaz para varios problemas de bebés prematuros. Para otros usos no hay evidencia suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for macular degeneration and cataracts, and possibly ineffective for several problems of premature babies. For other uses the evidence is not enough."
+    },
+    "cautions": {
+      "es": [
+        "MedlinePlus la considera probablemente segura por la boca y no describe efectos secundarios específicos.",
+        "El betacaroteno en suplemento puede reducir su absorción, y la luteína puede reducir la absorción de la vitamina E.",
+        "No se conocen interacciones con medicinas, pero si tomas alguna, consulta con tu médico."
+      ],
+      "en": [
+        "MedlinePlus considers it likely safe by mouth and does not describe specific side effects.",
+        "Beta-carotene supplements may reduce its absorption, and lutein may reduce the absorption of vitamin E.",
+        "No medicine interactions are known, but if you take any, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Lutein",
+        "url": "https://medlineplus.gov/druginfo/natural/754.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "boron",
+    "name": {
+      "es": "Boro",
+      "en": "Boron"
+    },
+    "aka": [
+      "boro",
+      "ácido bórico"
+    ],
+    "category": "minerales",
+    "what": {
+      "es": "Elemento químico. El ácido bórico, una de sus formas, se ha usado contra las infecciones vaginales por hongos, aunque la evidencia es limitada.",
+      "en": "A chemical element. Boric acid, one of its forms, has been used for vaginal yeast infections, although the evidence is limited."
+    },
+    "usedFor": {
+      "es": [
+        "Corregir una falta de boro",
+        "Infecciones vaginales por hongos (ácido bórico vaginal)",
+        "Rendimiento deportivo"
+      ],
+      "en": [
+        "Correcting a boron deficiency",
+        "Vaginal yeast infections (vaginal boric acid)",
+        "Athletic performance"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como probablemente eficaz para la deficiencia de boro y posiblemente ineficaz para el rendimiento deportivo. El ácido bórico vaginal es posiblemente eficaz contra los hongos.",
+      "en": "MedlinePlus rates it as likely effective for boron deficiency and possibly ineffective for athletic performance. Vaginal boric acid is possibly effective for yeast infections."
+    },
+    "cautions": {
+      "es": [
+        "Las cantidades altas son posiblemente inseguras: causan irritabilidad, temblores, debilidad, dolor de cabeza, diarrea y vómitos, y pueden afectar la fertilidad masculina.",
+        "Evítalo si tienes enfermedad del riñón o una condición sensible a hormonas, porque podría actuar como estrógeno.",
+        "En el embarazo, las cantidades altas se han ligado a bajo peso al nacer y defectos de nacimiento. El ácido bórico vaginal también se ha ligado a defectos al inicio del embarazo.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Large amounts are possibly unsafe: they cause irritability, tremors, weakness, headache, diarrhea and vomiting, and may affect male fertility.",
+        "Avoid it with kidney disease or a hormone-sensitive condition, because it might act like estrogen.",
+        "In pregnancy, large amounts have been linked to low birth weight and birth defects. Vaginal boric acid has also been linked to birth defects early in pregnancy.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Boron",
+        "url": "https://medlineplus.gov/druginfo/natural/894.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "niacinamide",
+    "name": {
+      "es": "Niacinamida (vitamina B3)",
+      "en": "Niacinamide (vitamin B3)"
+    },
+    "aka": [
+      "nicotinamida",
+      "vitamina B3",
+      "niacinamide"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Una forma de la vitamina B3 que está en la carne, el pescado, la leche, los huevos y los cereales. A diferencia de la niacina, no baja el colesterol.",
+      "en": "A form of vitamin B3 found in meat, fish, milk, eggs and cereals. Unlike niacin, it does not lower cholesterol."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para corregir la falta de vitamina B3",
+        "Acné",
+        "Dolor de las articulaciones por osteoartritis"
+      ],
+      "en": [
+        "Studied for correcting vitamin B3 deficiency",
+        "Acne",
+        "Joint pain from osteoarthritis"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como probablemente eficaz contra la pelagra (falta de vitamina B3) y posiblemente eficaz para el acné, la diabetes tipo 1 y la osteoartritis. Para otros usos no hay evidencia suficiente.",
+      "en": "MedlinePlus rates it as likely effective for pellagra (vitamin B3 deficiency) and possibly effective for acne, type 1 diabetes and osteoarthritis. For other uses the evidence is not enough."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar malestar de estómago, gases, mareo, dolor de cabeza y sarpullido.",
+        "No la uses si tienes úlcera del estómago o del intestino. Puede empeorar la enfermedad de la vesícula.",
+        "Puede subir el azúcar en la sangre si tienes diabetes, y aumentar el sangrado con anticoagulantes.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It can cause stomach upset, gas, dizziness, headache and rash.",
+        "Do not use it with a stomach or intestinal ulcer. It may worsen gallbladder disease.",
+        "It may raise blood sugar if you have diabetes, and increase bleeding with blood thinners.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Niacinamide",
+        "url": "https://medlineplus.gov/druginfo/natural/1534.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "evening-primrose-oil",
+    "name": {
+      "es": "Aceite de onagra",
+      "en": "Evening primrose oil"
+    },
+    "aka": [
+      "onagra",
+      "prímula nocturna"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite que se saca de las semillas de la planta Oenothera biennis. Contiene ácidos grasos omega-6, entre ellos el ácido gamma-linolénico (GLA).",
+      "en": "An oil taken from the seeds of the Oenothera biennis plant. It contains omega-6 fatty acids, including gamma-linolenic acid (GLA)."
+    },
+    "usedFor": {
+      "es": [
+        "Eczema y piel seca",
+        "Dolor de los senos y síntomas premenstruales",
+        "Síntomas de la menopausia"
+      ],
+      "en": [
+        "Eczema and dry skin",
+        "Breast pain and premenstrual symptoms",
+        "Menopause symptoms"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que por la boca no parece aliviar el eczema, que probablemente no supera al placebo en el dolor de los senos y que no hay evidencia suficiente para apoyar su uso en ninguna condición.",
+      "en": "NCCIH says that by mouth it does not appear to relieve eczema, that it is probably no better than placebo for breast pain, and that there is not enough evidence to support its use for any condition."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar dolor de estómago, náuseas y diarrea.",
+        "En embarazo y lactancia la evidencia no es concluyente, y no se ha establecido que sea seguro usarlo para provocar el parto.",
+        "Algunas hierbas y medicinas interactúan mal. Consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause stomach pain, nausea and diarrhea.",
+        "In pregnancy and breastfeeding the evidence is not conclusive, and its use to start labor has not been shown to be safe.",
+        "Some herbs and medicines interact badly. Talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Evening Primrose Oil",
+        "url": "https://www.nccih.nih.gov/health/evening-primrose-oil"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "flaxseed",
+    "name": {
+      "es": "Linaza y aceite de linaza",
+      "en": "Flaxseed and flaxseed oil"
+    },
+    "aka": [
+      "linaza",
+      "aceite de linaza",
+      "lino"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Semilla de la planta del lino y el aceite que se saca de ella. Contiene ácido alfa-linolénico (ALA), un tipo de omega-3.",
+      "en": "The seed of the flax plant and the oil taken from it. It contains alpha-linolenic acid (ALA), a type of omega-3."
+    },
+    "usedFor": {
+      "es": [
+        "Salud del corazón y del cerebro",
+        "Controlar el peso",
+        "Azúcar en la sangre"
+      ],
+      "en": [
+        "Heart and brain health",
+        "Weight control",
+        "Blood sugar"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que la investigación es limitada y de calidad variable. Un estudio sugiere que el polvo de la semilla mezclado con agua podría ayudar con el peso en adultos con sobrepeso, pero el aceite no pareció ayudar.",
+      "en": "NCCIH says research is limited and of varying quality. One trial suggests the seed powder mixed with water may help with weight in adults with overweight, but the oil did not appear to help."
+    },
+    "cautions": {
+      "es": [
+        "No comas semillas crudas o inmaduras: pueden tener compuestos tóxicos.",
+        "En cantidades altas puede causar hinchazón, sensación de llenura y diarrea.",
+        "Algunos estudios sugieren que podría ser inseguro en el embarazo, aunque no es concluyente. Teóricamente puede interactuar con anticoagulantes.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Do not eat raw or unripe seeds: they may contain toxic compounds.",
+        "In large amounts it can cause bloating, fullness and diarrhea.",
+        "Some studies suggest it may be unsafe in pregnancy, although this is not conclusive. It may theoretically interact with blood thinners.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Flaxseed and Flaxseed Oil",
+        "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "red-yeast-rice",
+    "name": {
+      "es": "Levadura roja de arroz",
+      "en": "Red yeast rice"
+    },
+    "aka": [
+      "arroz de levadura roja",
+      "red yeast rice"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Producto que se hace al fermentar un hongo (Monascus purpureus) sobre arroz. Algunos productos contienen monacolina K, que es idéntica a la lovastatina, un medicamento para el colesterol.",
+      "en": "A product made by fermenting a fungus (Monascus purpureus) on rice. Some products contain monacolin K, which is identical to lovastatin, a cholesterol medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Colesterol alto"
+      ],
+      "en": [
+        "High cholesterol"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que los productos con mucha monacolina K podrían bajar el colesterol, pero la cantidad varía mucho y no sale en la etiqueta. En Estados Unidos la FDA los considera medicamentos nuevos no aprobados.",
+      "en": "NCCIH says products with a lot of monacolin K may lower cholesterol, but the amount varies widely and is not on the label. In the United States the FDA considers them unapproved new drugs."
+    },
+    "cautions": {
+      "es": [
+        "Riesgo serio: los productos con mucha monacolina K pueden causar los mismos daños que una estatina, como daño de los músculos, los riñones y el hígado.",
+        "Algunos productos tienen citrinina, un contaminante tóxico que daña los riñones, incluso productos que dicen no tenerla.",
+        "No se recomienda en el embarazo ni en la lactancia.",
+        "Puede interactuar con las mismas medicinas que las estatinas.",
+        "Si tienes colesterol alto o tomas medicamentos, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Serious risk: products with a lot of monacolin K can cause the same harm as a statin, such as muscle, kidney and liver damage.",
+        "Some products contain citrinin, a toxic contaminant that damages the kidneys, even products labeled as citrinin-free.",
+        "It is not recommended in pregnancy or breastfeeding.",
+        "It may interact with the same medicines as statins.",
+        "If you have high cholesterol or take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Red Yeast Rice",
+        "url": "https://www.nccih.nih.gov/health/red-yeast-rice"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "saw-palmetto",
+    "name": {
+      "es": "Palma enana (saw palmetto)",
+      "en": "Saw palmetto"
+    },
+    "aka": [
+      "saw palmetto",
+      "serenoa"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Palma pequeña de las Antillas y del sureste de Norteamérica. Sus bayas se usan en suplementos.",
+      "en": "A small palm native to the West Indies and southeastern North America. Its berries are used in supplements."
+    },
+    "usedFor": {
+      "es": [
+        "Síntomas urinarios por próstata agrandada",
+        "Caída del cabello masculina",
+        "Dolor pélvico crónico (prostatitis)"
+      ],
+      "en": [
+        "Urinary symptoms from an enlarged prostate",
+        "Male pattern hair loss",
+        "Chronic pelvic pain (prostatitis)"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que probablemente no ayuda con los síntomas urinarios de la próstata agrandada: una revisión de 2023 de 27 estudios halló poco o ningún beneficio. Para la caída del pelo hay muy poca evidencia.",
+      "en": "NCCIH says it is probably not helpful for urinary symptoms of an enlarged prostate: a 2023 review of 27 studies found little or no benefit. For hair loss there is very little evidence."
+    },
+    "cautions": {
+      "es": [
+        "Los efectos secundarios son leves y poco frecuentes: problemas digestivos, mareo y dolor de cabeza.",
+        "Podría ser inseguro en el embarazo o la lactancia.",
+        "Si tienes síntomas urinarios, ve al médico en vez de tratarlos solo con suplementos.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Side effects are mild and infrequent: digestive problems, dizziness and headache.",
+        "It may be unsafe in pregnancy or breastfeeding.",
+        "If you have urinary symptoms, see a doctor rather than treating them with supplements alone.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Saw Palmetto",
+        "url": "https://www.nccih.nih.gov/health/saw-palmetto"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "cranberry",
+    "name": {
+      "es": "Arándano rojo (cranberry)",
+      "en": "Cranberry"
+    },
+    "aka": [
+      "cranberry",
+      "arándano agrio"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Arbusto de zonas húmedas de Norteamérica cuyas bayas se usan en jugo y en suplementos. Hoy se promueve sobre todo para las infecciones urinarias.",
+      "en": "An evergreen shrub from wet areas of North America whose berries are used in juice and supplements. Today it is promoted mostly for urinary tract infections."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para las infecciones urinarias que se repiten"
+      ],
+      "en": [
+        "Studied for recurrent urinary tract infections"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "NCCIH dice que los productos de arándano podrían bajar cerca de 25 por ciento el riesgo de infecciones urinarias que se repiten en mujeres, aunque los resultados no son consistentes. No se recomienda para tratar una infección ya presente.",
+      "en": "NCCIH says cranberry products may lower the risk of recurrent urinary infections in women by about 25 percent, although findings are inconsistent. It is not recommended to treat an existing infection."
+    },
+    "cautions": {
+      "es": [
+        "Por la boca se considera seguro en general. Cantidades muy grandes pueden causar malestar de estómago y diarrea.",
+        "La evidencia sobre su interacción con la warfarina es contradictoria: si la tomas, habla con tu médico.",
+        "Si crees que tienes una infección urinaria, ve al médico y no uses arándano en lugar de un tratamiento probado.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "By mouth it is generally thought to be safe. Very large amounts can cause stomach upset and diarrhea.",
+        "Evidence on its interaction with warfarin is conflicting: if you take it, talk with your doctor.",
+        "If you think you have a urinary infection, see a doctor and do not use cranberry in place of a proven treatment.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Cranberry",
+        "url": "https://www.nccih.nih.gov/health/cranberry"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "fenugreek",
+    "name": {
+      "es": "Fenogreco",
+      "en": "Fenugreek"
+    },
+    "aka": [
+      "alholva",
+      "fenugreek"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba parecida al trébol del Mediterráneo y de Asia. Sus semillas huelen a sirope de arce y se usan como especia y como suplemento.",
+      "en": "A clover-like herb from the Mediterranean and Asia. Its seeds smell like maple syrup and are used as a spice and as a supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Azúcar en la sangre (diabetes)",
+        "Cólicos menstruales",
+        "Producción de leche materna"
+      ],
+      "en": [
+        "Blood sugar (diabetes)",
+        "Menstrual cramps",
+        "Breast milk production"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no hay evidencia de buena calidad para saber si ayuda con la diabetes o los cólicos menstruales, y que los estudios sobre la leche materna tienen resultados mixtos.",
+      "en": "NCCIH says there is not enough high-quality evidence to know whether it helps with diabetes or menstrual cramps, and that studies on breast milk supply have mixed results."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar diarrea, náuseas y otros síntomas digestivos, y reacciones alérgicas, a veces serias.",
+        "Las cantidades altas pueden bajar demasiado el azúcar en la sangre.",
+        "No es seguro en el embarazo en cantidades mayores que las de la comida: se ha ligado a defectos de nacimiento.",
+        "Si tomas medicamentos o estás dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause diarrhea, nausea and other digestive symptoms, and allergic reactions, sometimes serious.",
+        "Large amounts may drop blood sugar too low.",
+        "It is not safe in pregnancy in amounts larger than those in food: it has been linked to birth defects.",
+        "If you take medicines or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Fenugreek",
+        "url": "https://www.nccih.nih.gov/health/fenugreek"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "omega-6",
+    "name": {
+      "es": "Ácidos grasos omega-6",
+      "en": "Omega-6 fatty acids"
+    },
+    "aka": [
+      "omega-6",
+      "ácido gamma-linolénico",
+      "GLA"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Familia de grasas que está en algunos aceites vegetales y semillas. Ayudan a que las células funcionen, pero demasiado podría dañar las células del corazón y de los vasos sanguíneos.",
+      "en": "A family of fats found in some plant oils and seeds. They help cells work, but too much may harm cells of the heart and blood vessels."
+    },
+    "usedFor": {
+      "es": [
+        "Salud del corazón",
+        "Colesterol alto",
+        "Desarrollo de los bebés (agregado a fórmulas infantiles)"
+      ],
+      "en": [
+        "Heart health",
+        "High cholesterol",
+        "Infant development (added to infant formula)"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus los califica como posiblemente ineficaces para la enfermedad del corazón, las grasas altas en la sangre y la esclerosis múltiple. Para otros usos no hay información fiable.",
+      "en": "MedlinePlus rates them as possibly ineffective for heart disease, high blood fats and multiple sclerosis. For other uses there is no reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Pueden dificultar la respiración si tienes EPOC y pueden subir los triglicéridos.",
+        "Si tienes diabetes, comer mucho de estos ácidos podría subir el riesgo de presión alta.",
+        "En embarazo y lactancia se aconseja evitar los suplementos.",
+        "No se sabe si interactúan con medicinas. Consulta con tu médico antes de usarlos."
+      ],
+      "en": [
+        "They can make breathing harder if you have COPD and can raise triglycerides.",
+        "If you have diabetes, a high intake may raise the risk of high blood pressure.",
+        "In pregnancy and breastfeeding, avoiding the supplements is advised.",
+        "It is not known whether they interact with medicines. Talk with your doctor before using them."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Omega-6 Fatty Acids",
+        "url": "https://medlineplus.gov/druginfo/natural/496.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "msm",
+    "name": {
+      "es": "Metilsulfonilmetano (MSM)",
+      "en": "Methylsulfonylmethane (MSM)"
+    },
+    "aka": [
+      "MSM",
+      "metilsulfonilmetano"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Compuesto que existe de forma natural en el cuerpo, en algunas plantas y en animales, y que también se hace en laboratorio. Podría aportar azufre para fabricar otras sustancias del cuerpo. No lo confundas con el DMSO.",
+      "en": "A compound found naturally in humans, some plants and animals, which can also be made in a lab. It may supply sulfur to build other substances in the body. Do not confuse it with DMSO."
+    },
+    "usedFor": {
+      "es": [
+        "Dolor de las articulaciones por osteoartritis"
+      ],
+      "en": [
+        "Joint pain from osteoarthritis"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para reducir un poco el dolor y la hinchazón en la osteoartritis, y posiblemente ineficaz para la insuficiencia venosa crónica.",
+      "en": "MedlinePlus rates it as possibly effective for slightly reducing pain and swelling in osteoarthritis, and possibly ineffective for chronic venous insufficiency."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar náuseas, diarrea, hinchazón y malestar de estómago.",
+        "Si tienes várices o problemas de circulación, ten cuidado: la loción en las piernas puede aumentar la hinchazón y el dolor.",
+        "En embarazo y lactancia no hay información fiable y se aconseja evitarlo.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause nausea, diarrhea, bloating and stomach discomfort.",
+        "If you have varicose veins or circulation problems, be careful: lotion on the legs may increase swelling and pain.",
+        "In pregnancy and breastfeeding there is no reliable information and avoiding it is advised.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Methylsulfonylmethane (MSM)",
+        "url": "https://medlineplus.gov/druginfo/natural/522.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "beta-carotene",
+    "name": {
+      "es": "Betacaroteno",
+      "en": "Beta-carotene"
+    },
+    "aka": [
+      "beta caroteno",
+      "beta-carotene"
+    ],
+    "category": "vitaminas",
+    "what": {
+      "es": "Pigmento que está en muchas frutas y verduras y que el cuerpo convierte en vitamina A. También se vende como suplemento antioxidante.",
+      "en": "A pigment found in many fruits and vegetables that the body converts to vitamin A. It is also sold as an antioxidant supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyo antioxidante",
+        "Una enfermedad hereditaria de sensibilidad a la luz",
+        "Cuidado de la piel con el sol"
+      ],
+      "en": [
+        "Antioxidant support",
+        "An inherited light-sensitivity disorder",
+        "Skin care in the sun"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como eficaz solo para la protoporfiria eritropoyética (una enfermedad hereditaria) y como probablemente ineficaz para la mayoría de los cánceres y la enfermedad del corazón. No recomienda suplementos para uso general.",
+      "en": "MedlinePlus rates it as effective only for erythropoietic protoporphyria (an inherited disease) and likely ineffective for most cancers and heart disease. It does not recommend supplements for general use."
+    },
+    "cautions": {
+      "es": [
+        "Los fumadores y las personas expuestas al asbesto no deben tomar suplementos de betacaroteno, por un posible riesgo de cáncer.",
+        "Las cantidades altas por mucho tiempo son posiblemente inseguras: pueden poner la piel amarilla o naranja y podrían subir el riesgo de ciertos cánceres y de muerte.",
+        "En embarazo y lactancia se aconseja evitar las cantidades altas.",
+        "Prefiere los alimentos. Si piensas tomar suplementos, consulta con tu médico."
+      ],
+      "en": [
+        "Smokers and people exposed to asbestos should not take beta-carotene supplements, because of a possible cancer risk.",
+        "Large amounts for a long time are possibly unsafe: they can turn the skin yellow or orange and may raise the risk of certain cancers and of death.",
+        "In pregnancy and breastfeeding, avoiding large amounts is advised.",
+        "Prefer food. If you plan to take supplements, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Beta-Carotene",
+        "url": "https://medlineplus.gov/druginfo/natural/999.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "cod-liver-oil",
+    "name": {
+      "es": "Aceite de hígado de bacalao",
+      "en": "Cod liver oil"
+    },
+    "aka": [
+      "aceite de bacalao",
+      "cod liver oil"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite que sale del hígado fresco del bacalao. Aporta vitaminas A y D y grasas omega-3.",
+      "en": "An oil taken from fresh cod liver. It provides vitamins A and D and omega-3 fats."
+    },
+    "usedFor": {
+      "es": [
+        "Salud del corazón",
+        "Dolor de las articulaciones",
+        "Ánimo"
+      ],
+      "en": [
+        "Heart health",
+        "Joint pain",
+        "Mood"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente ineficaz para prevenir el COVID-19. Para sus otros usos no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as possibly ineffective for preventing COVID-19. For its other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar ardor de estómago, malestar de estómago y náuseas.",
+        "Las cantidades altas son posiblemente inseguras: pueden afectar la coagulación, aumentar el sangrado y subir demasiado la vitamina A y la D.",
+        "Puede subir o bajar el azúcar en la sangre: vigílala si tienes diabetes.",
+        "Puede interactuar con medicinas para la diabetes, la presión y anticoagulantes. Consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause heartburn, stomach upset and nausea.",
+        "Large amounts are possibly unsafe: they may impair clotting, raise bleeding risk and push vitamin A and D too high.",
+        "It may raise or lower blood sugar: monitor it if you have diabetes.",
+        "It may interact with medicines for diabetes, blood pressure and blood thinners. Talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Cod Liver Oil",
+        "url": "https://medlineplus.gov/druginfo/natural/1040.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "coconut-oil",
+    "name": {
+      "es": "Aceite de coco",
+      "en": "Coconut oil"
+    },
+    "aka": [
+      "coco",
+      "coconut oil"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite que sale de la nuez del coco y contiene ácidos grasos de cadena media. Es una grasa saturada y también se usa para hidratar la piel.",
+      "en": "An oil from the coconut palm nut that contains medium-chain fatty acids. It is a saturated fat and is also used to moisturize the skin."
+    },
+    "usedFor": {
+      "es": [
+        "Eczema en niños (aplicado en la piel)",
+        "Hidratar la piel"
+      ],
+      "en": [
+        "Eczema in children (applied to the skin)",
+        "Moisturizing the skin"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para el eczema en niños cuando se aplica en la piel. Para obesidad, enfermedad del corazón y otros usos populares no hay buena evidencia científica.",
+      "en": "MedlinePlus rates it as possibly effective for eczema in children when applied to the skin. For obesity, heart disease and other popular uses there is no good scientific evidence."
+    },
+    "cautions": {
+      "es": [
+        "Contiene grasa saturada y comerlo con frecuencia puede subir el colesterol LDL (el «malo»). Consúmelo con moderación.",
+        "En embarazo y lactancia, quédate con las cantidades de comida.",
+        "Si tienes colesterol alto o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It contains saturated fat, and eating it often can raise LDL (\"bad\") cholesterol. Use it in moderation.",
+        "In pregnancy and breastfeeding, stick to food amounts.",
+        "If you have high cholesterol or take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Coconut Oil",
+        "url": "https://medlineplus.gov/druginfo/natural/1092.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "cbd",
+    "name": {
+      "es": "Cannabidiol (CBD)",
+      "en": "Cannabidiol (CBD)"
+    },
+    "aka": [
+      "CBD",
+      "cannabidiol"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Sustancia de la planta Cannabis sativa (cannabis o cáñamo). Un producto con receta está aprobado en Estados Unidos para ciertas convulsiones. También se venden productos como suplementos, cuyo contenido puede no coincidir con la etiqueta.",
+      "en": "A substance from the Cannabis sativa plant (cannabis or hemp). One prescription product is approved in the U.S. for certain seizures. Products are also sold as supplements, and their content may not match the label."
+    },
+    "usedFor": {
+      "es": [
+        "Convulsiones (solo el producto con receta)",
+        "Ansiedad",
+        "Dolor"
+      ],
+      "en": [
+        "Seizures (prescription product only)",
+        "Anxiety",
+        "Pain"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como probablemente eficaz solo para las convulsiones (epilepsia), con el producto con receta. Para la ansiedad, el dolor y otros usos no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as likely effective only for seizures (epilepsy), with the prescription product. For anxiety, pain and other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar boca seca, presión baja, mareo y sueño. Con el producto con receta se ha reportado daño del hígado.",
+        "Puede ser inseguro en el embarazo, y los productos pueden estar contaminados con otras sustancias. Se aconseja evitarlo.",
+        "Puede interactuar con medicinas que procesa el hígado (como valproato, warfarina y clobazam), sedantes y litio.",
+        "Ten cuidado si tienes glaucoma, enfermedad del hígado o Parkinson.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause dry mouth, low blood pressure, light-headedness and drowsiness. Liver injury has been reported with the prescription product.",
+        "It may be unsafe in pregnancy, and products can be contaminated with other substances. Avoiding it is advised.",
+        "It may interact with medicines the liver processes (such as valproate, warfarin and clobazam), sedatives and lithium.",
+        "Be careful if you have glaucoma, liver disease or Parkinson disease.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Cannabidiol (CBD)",
+        "url": "https://medlineplus.gov/druginfo/natural/1439.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "black-seed",
+    "name": {
+      "es": "Comino negro (semilla negra)",
+      "en": "Black seed"
+    },
+    "aka": [
+      "nigella",
+      "Nigella sativa",
+      "semilla negra"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta con flores de Asia y el Mediterráneo (Nigella sativa). Su semilla se usa desde hace miles de años en la medicina tradicional.",
+      "en": "A flowering plant from Asia and the Mediterranean (Nigella sativa). Its seed has been used in traditional medicine for thousands of years."
+    },
+    "usedFor": {
+      "es": [
+        "Alergias y asma",
+        "Azúcar en la sangre",
+        "Presión arterial y colesterol",
+        "Acné"
+      ],
+      "en": [
+        "Allergies and asthma",
+        "Blood sugar",
+        "Blood pressure and cholesterol",
+        "Acne"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para varias condiciones, como acné, fiebre del heno, diabetes, presión alta y colesterol alto. Para la mayoría de sus usos populares, incluido el COVID-19, no hay buena evidencia.",
+      "en": "MedlinePlus rates it as possibly effective for several conditions, such as acne, hay fever, diabetes, high blood pressure and high cholesterol. For most of its popular uses, including COVID-19, there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar sarpullido alérgico, malestar de estómago, vómitos o estreñimiento.",
+        "En el embarazo, las cantidades mayores que las de la comida son probablemente inseguras porque pueden frenar las contracciones del útero. Evítala también al dar pecho.",
+        "Ten cuidado si tienes problemas de sangrado, y déjala 2 semanas antes de una cirugía.",
+        "Puede interactuar con medicinas para la presión y la diabetes, anticoagulantes y sedantes.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It can cause allergic rash, stomach upset, vomiting or constipation.",
+        "In pregnancy, amounts larger than those in food are likely unsafe because they may slow uterine contractions. Also avoid it while breastfeeding.",
+        "Be careful if you have bleeding problems, and stop it 2 weeks before surgery.",
+        "It may interact with medicines for blood pressure and diabetes, blood thinners and sedatives.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Black Seed",
+        "url": "https://medlineplus.gov/druginfo/natural/901.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "bitter-melon",
+    "name": {
+      "es": "Melón amargo",
+      "en": "Bitter melon"
+    },
+    "aka": [
+      "cundeamor",
+      "Momordica charantia",
+      "bitter gourd"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Enredadera de India y otros países de Asia que se usa desde hace mucho para la diabetes. Contiene una sustancia que actúa parecido a la insulina.",
+      "en": "A vine from India and other Asian countries traditionally used for diabetes. It contains a chemical that acts like insulin."
+    },
+    "usedFor": {
+      "es": [
+        "Azúcar en la sangre (diabetes)",
+        "Dolor de las articulaciones",
+        "Rendimiento deportivo"
+      ],
+      "en": [
+        "Blood sugar (diabetes)",
+        "Joint pain",
+        "Athletic performance"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda en alguno de sus usos, y que no hay buena evidencia científica para osteoartritis ni rendimiento deportivo.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps for any of its uses, and no good scientific evidence for osteoarthritis or athletic performance."
+    },
+    "cautions": {
+      "es": [
+        "Puede dar malestar de estómago. Su seguridad a largo plazo se desconoce.",
+        "Puede bajar demasiado el azúcar si lo combinas con medicinas para la diabetes u otros productos que bajan el azúcar.",
+        "Es posiblemente inseguro en el embarazo, y se aconseja evitarlo al dar pecho. Evita las semillas si tienes deficiencia de G6PD.",
+        "Déjalo 2 semanas antes de una cirugía. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause stomach upset. Its long-term safety is unknown.",
+        "It may drop blood sugar too low if combined with diabetes medicines or other products that lower blood sugar.",
+        "It is possibly unsafe in pregnancy, and avoiding it is advised while breastfeeding. Avoid the seeds if you have G6PD deficiency.",
+        "Stop it 2 weeks before surgery. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Bitter Melon",
+        "url": "https://medlineplus.gov/druginfo/natural/795.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "boswellia",
+    "name": {
+      "es": "Boswellia (incienso indio)",
+      "en": "Boswellia (Indian frankincense)"
+    },
+    "aka": [
+      "Boswellia serrata",
+      "incienso",
+      "frankincense"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Árbol de India, África y la Península Arábiga que se usa en la medicina ayurvédica. Se toman extractos de su resina, corteza y otras partes.",
+      "en": "A tree native to India, Africa and the Arabian Peninsula, used in Ayurveda. Extracts of its resin, bark and other parts are taken by mouth."
+    },
+    "usedFor": {
+      "es": [
+        "Dolor de las articulaciones por osteoartritis"
+      ],
+      "en": [
+        "Joint pain from osteoarthritis"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para reducir un poco el dolor y mejorar el movimiento en la osteoartritis, con ciertos extractos. Para otros usos no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for somewhat reducing pain and improving movement in osteoarthritis, with certain extracts. For other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar dolor de estómago, náuseas, diarrea, dolor de cabeza, ardor de estómago y picazón.",
+        "Puede cambiar cómo el hígado procesa varios medicamentos y alterar el efecto de los inmunosupresores, como los que se usan tras un trasplante.",
+        "En embarazo y lactancia es mejor evitarla, porque no hay información sobre cantidades medicinales.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It can cause stomach pain, nausea, diarrhea, headache, heartburn and itching.",
+        "It may change how the liver processes several medicines and alter the effect of immunosuppressants, such as those used after a transplant.",
+        "In pregnancy and breastfeeding it is best to avoid it, because there is no information on medicinal amounts.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Boswellia Serrata",
+        "url": "https://medlineplus.gov/druginfo/natural/63.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "reishi",
+    "name": {
+      "es": "Hongo reishi",
+      "en": "Reishi mushroom"
+    },
+    "aka": [
+      "reishi",
+      "Ganoderma lucidum",
+      "lingzhi"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hongo de sabor amargo (Ganoderma lucidum) que se usa en la medicina tradicional asiática. Podría afectar el sistema inmunitario.",
+      "en": "A bitter-tasting fungus (Ganoderma lucidum) used in traditional Asian medicine. It may affect the immune system."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar las defensas",
+        "Azúcar en la sangre y presión arterial"
+      ],
+      "en": [
+        "Supporting the immune system",
+        "Blood sugar and blood pressure"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda en alguno de los usos que se le dan, y que no tiene beneficios comprobados.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps for any of its uses, and that it has no proven health benefits."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar mareo, boca seca, picazón, náuseas, malestar de estómago y sarpullido.",
+        "Puede aumentar el sangrado, sobre todo si tienes trastornos de coagulación. Déjalo 2 semanas antes de una cirugía.",
+        "Puede sumar efecto a medicinas y suplementos que bajan el azúcar, la presión o la coagulación.",
+        "En embarazo y lactancia se aconseja evitarlo. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause dizziness, dry mouth, itching, nausea, stomach upset and rash.",
+        "It may increase bleeding, especially with clotting disorders. Stop it 2 weeks before surgery.",
+        "It may add to the effects of medicines and supplements that lower blood sugar, blood pressure or clotting.",
+        "In pregnancy and breastfeeding, avoiding it is advised. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Reishi Mushroom",
+        "url": "https://medlineplus.gov/druginfo/natural/905.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "propolis",
+    "name": {
+      "es": "Propóleo",
+      "en": "Propolis"
+    },
+    "aka": [
+      "propóleos",
+      "propolis"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Material parecido a una resina que las abejas hacen con los brotes de ciertos árboles, sobre todo para construir la colmena. Se cree que ayuda contra bacterias, virus y hongos.",
+      "en": "A resin-like material bees make from the buds of certain trees, mainly to build the hive. It is thought to help fight bacteria, viruses and fungi."
+    },
+    "usedFor": {
+      "es": [
+        "Azúcar en la sangre",
+        "Herpes labial (fuegos), aplicado en la piel",
+        "Llagas de la boca"
+      ],
+      "en": [
+        "Blood sugar",
+        "Cold sores, applied to the skin",
+        "Mouth sores"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para el azúcar en la diabetes, el herpes labial y las llagas de la boca causadas por medicinas contra el cáncer. Para quemaduras y COVID-19 no hay buena evidencia.",
+      "en": "MedlinePlus rates it as possibly effective for blood sugar in diabetes, cold sores and mouth sores caused by cancer drugs. For burns and COVID-19 there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar reacciones alérgicas, sobre todo si eres alérgico a otros productos de las abejas.",
+        "Las pastillas para chupar pueden irritar la boca y causar úlceras.",
+        "En el embarazo no hay información fiable y se aconseja evitarlo. En niños es posiblemente inseguro.",
+        "Puede aumentar el sangrado y afectar la warfarina. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause allergic reactions, especially if you are allergic to other bee products.",
+        "Lozenges may irritate the mouth and cause ulcers.",
+        "In pregnancy there is no reliable information and avoiding it is advised. For children it is possibly unsafe.",
+        "It may increase bleeding and affect warfarin. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Propolis",
+        "url": "https://medlineplus.gov/druginfo/natural/390.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "raspberry-ketone",
+    "name": {
+      "es": "Cetona de frambuesa",
+      "en": "Raspberry ketone"
+    },
+    "aka": [
+      "cetonas de frambuesa",
+      "raspberry ketone"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Sustancia que está en las frambuesas rojas y en otras frutas, como el kiwi, el durazno y la uva. Se vende como suplemento.",
+      "en": "A chemical found in red raspberries and other fruits, including kiwifruit, peaches and grapes. It is sold as a supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Controlar el peso",
+        "Caída del cabello"
+      ],
+      "en": [
+        "Weight control",
+        "Hair loss"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda con la obesidad ni con la caída del pelo, y que su seguridad como suplemento se desconoce.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps with obesity or hair loss, and that its safety as a supplement is unknown."
+    },
+    "cautions": {
+      "es": [
+        "Como se parece químicamente a la sinefrina, podría causar nerviosismo y subir la presión y el pulso.",
+        "Podría afectar el azúcar en la sangre y hacer más difícil controlar la diabetes.",
+        "Puede interactuar con estimulantes y con la warfarina. No se recomienda en embarazo ni lactancia.",
+        "Consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Because it is chemically related to synephrine, it may cause jitteriness and raise blood pressure and heart rate.",
+        "It might affect blood sugar and make diabetes harder to control.",
+        "It may interact with stimulants and with warfarin. It is not recommended in pregnancy or breastfeeding.",
+        "Talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Raspberry Ketone",
+        "url": "https://medlineplus.gov/druginfo/natural/1262.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "green-coffee",
+    "name": {
+      "es": "Café verde",
+      "en": "Green coffee"
+    },
+    "aka": [
+      "extracto de café verde",
+      "green coffee bean"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Granos de café sin tostar. Tienen más ácido clorogénico y menos cafeína que el café normal, y se venden como suplemento.",
+      "en": "Unroasted coffee beans. They have more chlorogenic acid and less caffeine than regular coffee, and are sold as a supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Controlar el peso",
+        "Azúcar en la sangre",
+        "Presión arterial y colesterol"
+      ],
+      "en": [
+        "Weight control",
+        "Blood sugar",
+        "Blood pressure and cholesterol"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para sus usos más comunes.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for its most common uses."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas puede causar efectos de la cafeína: dolor de cabeza, ansiedad, agitación y latidos irregulares.",
+        "No lo combines con efedrina. Ten cuidado con otros estimulantes, el litio, los anticoagulantes y la teofilina.",
+        "Si tienes ansiedad, presión alta, diabetes, glaucoma, epilepsia u osteoporosis, limita la cafeína.",
+        "En embarazo y lactancia se aconseja evitarlo. Consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "In large amounts it can cause caffeine effects: headache, anxiety, agitation and irregular heartbeat.",
+        "Do not combine it with ephedrine. Be careful with other stimulants, lithium, blood thinners and theophylline.",
+        "If you have anxiety, high blood pressure, diabetes, glaucoma, epilepsy or osteoporosis, limit caffeine.",
+        "In pregnancy and breastfeeding, avoiding it is advised. Talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Green Coffee",
+        "url": "https://medlineplus.gov/druginfo/natural/1264.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "guarana",
+    "name": {
+      "es": "Guaraná",
+      "en": "Guarana"
+    },
+    "aka": [
+      "guarana",
+      "Paullinia cupana"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta del Amazonas que se usa en bebidas energéticas. Contiene cafeína y sustancias parecidas, como la teofilina y la teobromina.",
+      "en": "An Amazon plant used in energy drinks. It contains caffeine and related compounds, theophylline and theobromine."
+    },
+    "usedFor": {
+      "es": [
+        "Energía",
+        "Rendimiento físico y mental",
+        "Controlar el peso"
+      ],
+      "en": [
+        "Energy",
+        "Physical and mental performance",
+        "Weight control"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para sus usos más comunes.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for its most common uses."
+    },
+    "cautions": {
+      "es": [
+        "La cafeína puede causar insomnio, nerviosismo, irritación del estómago y vómitos. Las cantidades altas por mucho tiempo son posiblemente inseguras.",
+        "No la combines con efedrina. Ten cuidado con estimulantes, antidepresivos IMAO, anticoagulantes, litio y medicinas para las convulsiones.",
+        "Ten cuidado si tienes ansiedad, presión alta, enfermedad del corazón o convulsiones.",
+        "Si estás embarazada, dando pecho o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "The caffeine can cause insomnia, nervousness, stomach irritation and vomiting. Large amounts for a long time are possibly unsafe.",
+        "Do not combine it with ephedrine. Be careful with stimulants, MAOI antidepressants, blood thinners, lithium and seizure medicines.",
+        "Be careful if you have anxiety, high blood pressure, heart disease or seizures.",
+        "If you are pregnant, breastfeeding or take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Guarana",
+        "url": "https://medlineplus.gov/druginfo/natural/935.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "yerba-mate",
+    "name": {
+      "es": "Yerba mate",
+      "en": "Yerba mate"
+    },
+    "aka": [
+      "mate",
+      "Ilex paraguariensis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Bebida que se hace con las hojas de Ilex paraguariensis. Se parece al café o al té y contiene cafeína.",
+      "en": "A drink made from the leaves of Ilex paraguariensis. It is similar to coffee or tea and contains caffeine."
+    },
+    "usedFor": {
+      "es": [
+        "Energía y cansancio",
+        "Rendimiento deportivo",
+        "Memoria y dolor de cabeza"
+      ],
+      "en": [
+        "Energy and fatigue",
+        "Athletic performance",
+        "Memory and headache"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay buena evidencia científica para esos usos y que no hay información fiable suficiente para saber si ayuda.",
+      "en": "MedlinePlus says there is no good scientific evidence for those uses and not enough reliable information to know whether it helps."
+    },
+    "cautions": {
+      "es": [
+        "Por su cafeína puede causar insomnio, malestar de estómago y pulso acelerado.",
+        "Las cantidades altas o el uso por mucho tiempo son posiblemente inseguros y se han ligado a cáncer de estómago, riñón, pulmón y boca, sobre todo en quien fuma o toma alcohol.",
+        "Es posiblemente insegura en el embarazo, en la lactancia y en niños.",
+        "No la combines con efedrina ni benzodiacepinas. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "Because of its caffeine it can cause insomnia, stomach upset and a fast heart rate.",
+        "Large amounts or long-term use are possibly unsafe and have been linked to stomach, kidney, lung and mouth cancers, especially in people who smoke or drink alcohol.",
+        "It is possibly unsafe in pregnancy, breastfeeding and children.",
+        "Do not combine it with ephedrine or benzodiazepines. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Yerba Mate",
+        "url": "https://medlineplus.gov/druginfo/natural/828.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "gymnema",
+    "name": {
+      "es": "Gimnema",
+      "en": "Gymnema"
+    },
+    "aka": [
+      "Gymnema sylvestre",
+      "gurmar"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de India y África que se usa en la medicina ayurvédica. Podría reducir la absorción de azúcar en el estómago.",
+      "en": "A plant from India and Africa used in Ayurvedic medicine. It may reduce sugar absorption from the stomach."
+    },
+    "usedFor": {
+      "es": [
+        "Azúcar en la sangre (diabetes)",
+        "Controlar el peso"
+      ],
+      "en": [
+        "Blood sugar (diabetes)",
+        "Weight control"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para la diabetes ni la obesidad.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for diabetes or obesity."
+    },
+    "cautions": {
+      "es": [
+        "Puede bajar el azúcar en la sangre: si tomas medicinas para la diabetes, vigila tu azúcar de cerca.",
+        "Hay reportes de casos de daño del hígado.",
+        "Puede cambiar cómo el hígado procesa ciertos medicamentos.",
+        "Déjala 2 semanas antes de una cirugía y evítala en embarazo y lactancia. Consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It can lower blood sugar: if you take diabetes medicines, monitor your blood sugar closely.",
+        "There are case reports of liver injury.",
+        "It may change how the liver processes certain medicines.",
+        "Stop it 2 weeks before surgery and avoid it in pregnancy and breastfeeding. Talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Gymnema",
+        "url": "https://medlineplus.gov/druginfo/natural/841.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "stevia",
+    "name": {
+      "es": "Stevia",
+      "en": "Stevia"
+    },
+    "aka": [
+      "estevia",
+      "Stevia rebaudiana"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Arbusto de Paraguay, Brasil y Argentina, conocido como endulzante natural. Sus compuestos son mucho más dulces que el azúcar.",
+      "en": "A shrub from Paraguay, Brazil and Argentina, best known as a natural sweetener. Its compounds are much sweeter than sugar."
+    },
+    "usedFor": {
+      "es": [
+        "Endulzar sin azúcar",
+        "Presión arterial y azúcar en la sangre"
+      ],
+      "en": [
+        "Sweetening without sugar",
+        "Blood pressure and blood sugar"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que el esteviósido y el rebaudiósido A son probablemente seguros como endulzantes de alimentos. Para usos medicinales no hay buena evidencia científica.",
+      "en": "MedlinePlus says stevioside and rebaudioside A are likely safe as food sweeteners. For medicinal uses there is no good scientific evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar hinchazón, náuseas, mareo y adormecimiento.",
+        "Si eres sensible a la ambrosía (ragweed), podrías reaccionar a la stevia porque es de la misma familia.",
+        "Puede reducir cómo el cuerpo elimina el litio, y bajar el azúcar y la presión.",
+        "En embarazo y lactancia no hay información sobre la planta entera. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause bloating, nausea, dizziness and numbness.",
+        "If you are sensitive to ragweed, you could react to stevia because it is in the same plant family.",
+        "It may reduce how the body clears lithium, and lower blood sugar and blood pressure.",
+        "In pregnancy and breastfeeding there is no information on the whole plant. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Stevia",
+        "url": "https://medlineplus.gov/druginfo/natural/682.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "saccharomyces-boulardii",
+    "name": {
+      "es": "Saccharomyces boulardii",
+      "en": "Saccharomyces boulardii"
+    },
+    "aka": [
+      "S. boulardii",
+      "levadura probiótica"
+    ],
+    "category": "probioticos",
+    "what": {
+      "es": "Levadura probiótica, una cepa de Saccharomyces cerevisiae. No es lo mismo que la levadura de cerveza o de pan, ni que alimentos fermentados como el yogur.",
+      "en": "A probiotic yeast, a strain of Saccharomyces cerevisiae. It is different from brewer's and baker's yeast and from fermented foods such as yogurt."
+    },
+    "usedFor": {
+      "es": [
+        "Diarrea, sobre todo en niños",
+        "Diarrea por antibióticos",
+        "Diarrea del viajero"
+      ],
+      "en": [
+        "Diarrhea, especially in children",
+        "Antibiotic-associated diarrhea",
+        "Travelers' diarrhea"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como probablemente eficaz para la diarrea en niños y posiblemente eficaz para la diarrea por antibióticos, la infección por C. difficile y la diarrea del viajero.",
+      "en": "MedlinePlus rates it as likely effective for diarrhea in children and possibly effective for antibiotic-associated diarrhea, C. difficile infection and travelers' diarrhea."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar gases en algunas personas.",
+        "Si tu sistema inmunitario está débil o tienes un catéter o vía central, se han reportado infecciones por hongos. Consulta antes con tu médico.",
+        "Evítala si eres alérgico a la levadura. En adultos mayores y en embarazo o lactancia se aconseja evitarla.",
+        "Si un niño tiene diarrea, que lo vea primero un profesional de la salud."
+      ],
+      "en": [
+        "It can cause gas in some people.",
+        "If your immune system is weak or you have a catheter or central line, fungal infections have been reported. Talk with your doctor first.",
+        "Avoid it if you are allergic to yeast. In older adults and in pregnancy or breastfeeding, avoiding it is advised.",
+        "If a child has diarrhea, a health care professional should see them first."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Saccharomyces boulardii",
+        "url": "https://medlineplus.gov/druginfo/natural/332.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "bacillus-coagulans",
+    "name": {
+      "es": "Bacillus coagulans",
+      "en": "Bacillus coagulans"
+    },
+    "aka": [
+      "Heyndrickxia coagulans",
+      "Lactobacillus sporogenes"
+    ],
+    "category": "probioticos",
+    "what": {
+      "es": "Probiótico (bacteria «buena») que produce ácido láctico en el intestino y forma esporas. No es lo mismo que el yogur o el kéfir.",
+      "en": "A probiotic (\"good\" bacteria) that makes lactic acid in the gut and forms spores. It is not the same as fermented foods such as yogurt or kefir."
+    },
+    "usedFor": {
+      "es": [
+        "Estreñimiento",
+        "Síndrome del intestino irritable"
+      ],
+      "en": [
+        "Constipation",
+        "Irritable bowel syndrome"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para el estreñimiento y el síndrome del intestino irritable. Para otros usos no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for constipation and irritable bowel syndrome. For other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "MedlinePlus lo considera posiblemente seguro por la boca y no describe efectos secundarios específicos.",
+        "Los antibióticos pueden reducir su efecto: tómalo al menos 2 horas antes o después de ellos.",
+        "En embarazo, lactancia y bebés prematuros muy pequeños no hay información suficiente. Consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "MedlinePlus considers it possibly safe by mouth and does not describe specific side effects.",
+        "Antibiotics can reduce its effect: take it at least 2 hours before or after them.",
+        "In pregnancy, breastfeeding and very small premature infants there is not enough information. Talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Bacillus Coagulans",
+        "url": "https://medlineplus.gov/druginfo/natural/1185.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "horny-goat-weed",
+    "name": {
+      "es": "Epimedio (horny goat weed)",
+      "en": "Horny goat weed"
+    },
+    "aka": [
+      "epimedium",
+      "yin yang huo",
+      "horny goat weed"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba del género Epimedium, llamada también «yin yang huo». Contiene sustancias que podrían aumentar el flujo de sangre y fitoestrógenos, que actúan algo parecido al estrógeno.",
+      "en": "An Epimedium herb, also called \"yin yang huo\". It contains chemicals that may increase blood flow and phytoestrogens, which act somewhat like estrogen."
+    },
+    "usedFor": {
+      "es": [
+        "Problemas de erección",
+        "Función sexual",
+        "Huesos débiles y síntomas de la menopausia"
+      ],
+      "en": [
+        "Erectile problems",
+        "Sexual function",
+        "Weak bones and menopause symptoms"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para ninguno de sus usos.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for any of its uses."
+    },
+    "cautions": {
+      "es": [
+        "Se han reportado efectos serios, incluidos problemas graves para respirar. Algunos tipos podrían ser inseguros en cantidades altas o por mucho tiempo.",
+        "Es posiblemente insegura en el embarazo, y se aconseja evitarla en la lactancia.",
+        "Evítala si tienes trastornos de sangrado o condiciones sensibles a hormonas, como cáncer de seno o de útero.",
+        "Puede interactuar con estrógenos, medicinas de la presión y anticoagulantes. Consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Serious effects have been reported, including severe breathing problems. Some types may be unsafe in large amounts or for a long time.",
+        "It is possibly unsafe in pregnancy, and avoiding it is advised while breastfeeding.",
+        "Avoid it if you have bleeding disorders or hormone-sensitive conditions, such as breast or uterine cancer.",
+        "It may interact with estrogens, blood pressure medicines and blood thinners. Talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Horny Goat Weed",
+        "url": "https://medlineplus.gov/druginfo/natural/699.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "hibiscus",
+    "name": {
+      "es": "Hibisco (flor de Jamaica)",
+      "en": "Hibiscus (roselle)"
+    },
+    "aka": [
+      "flor de Jamaica",
+      "Hibiscus sabdariffa",
+      "rosa de Jamaica"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta cuyas flores se usan para hacer té y bebidas. Se considera segura en las cantidades que se usan en la comida.",
+      "en": "A plant whose flowers are used to make tea and drinks. It is considered safe in the amounts used in food."
+    },
+    "usedFor": {
+      "es": [
+        "Presión arterial alta",
+        "Colesterol alto"
+      ],
+      "en": [
+        "High blood pressure",
+        "High cholesterol"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para la presión alta: el té o el extracto la bajan un poco. Para los otros usos no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for high blood pressure: the tea or extract lowers it slightly. For the other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar malestar de estómago, gases y estreñimiento, aunque es poco común.",
+        "Es posiblemente insegura en embarazo y lactancia: puede estimular la menstruación o terminar un embarazo. Se aconseja evitarla.",
+        "No la combines con cloroquina. Ten cuidado con medicinas para la presión y la diabetes, porque podrían bajar demasiado.",
+        "Puede afectar el azúcar: déjala antes de una cirugía. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause stomach upset, gas and constipation, although this is uncommon.",
+        "It is possibly unsafe in pregnancy and breastfeeding: it may stimulate menstruation or end a pregnancy. Avoiding it is advised.",
+        "Do not combine it with chloroquine. Be careful with medicines for blood pressure and diabetes, which might drop too low.",
+        "It may affect blood sugar: stop it before surgery. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Hibiscus sabdariffa",
+        "url": "https://medlineplus.gov/druginfo/natural/211.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "goji",
+    "name": {
+      "es": "Bayas de goji",
+      "en": "Goji berries"
+    },
+    "aka": [
+      "goji",
+      "Lycium barbarum",
+      "wolfberry"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Arbusto cuyas bayas, jugo y corteza de la raíz se usan desde hace mucho en la medicina tradicional asiática. Podrían bajar la presión y el azúcar.",
+      "en": "A shrub whose berries, berry juice and root bark have long been used in traditional Asian medicine. They might lower blood pressure and blood sugar."
+    },
+    "usedFor": {
+      "es": [
+        "Tónico general",
+        "Azúcar en la sangre",
+        "Controlar el peso"
+      ],
+      "en": [
+        "General tonic",
+        "Blood sugar",
+        "Weight control"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información fiable suficiente para saber si ayuda y que no hay buena evidencia científica para ninguno de sus usos.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and that there is no good scientific evidence for any of its uses."
+    },
+    "cautions": {
+      "es": [
+        "No la tomes si usas warfarina: puede aumentar sus niveles y el riesgo de sangrado.",
+        "Puede cambiar cómo el hígado procesa ciertos medicamentos y subir los niveles de flecainida.",
+        "Puede bajar demasiado la presión o el azúcar si la combinas con medicinas para eso.",
+        "Si eres alérgico al tabaco, el durazno, el tomate o las nueces, podrías reaccionar. Evítala en embarazo y lactancia. Consulta con tu médico."
+      ],
+      "en": [
+        "Do not take it if you use warfarin: it may raise its levels and the risk of bleeding.",
+        "It may change how the liver processes certain medicines and raise flecainide levels.",
+        "It may drop blood pressure or blood sugar too low if combined with medicines for those.",
+        "If you are allergic to tobacco, peaches, tomatoes or nuts, you could react. Avoid it in pregnancy and breastfeeding. Talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Goji",
+        "url": "https://medlineplus.gov/druginfo/natural/1025.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "american-ginseng",
+    "name": {
+      "es": "Ginseng americano",
+      "en": "American ginseng"
+    },
+    "aka": [
+      "Panax quinquefolius",
+      "ginseng norteamericano"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba que crece sobre todo en Norteamérica. Se considera un adaptógeno y contiene ginsenósidos. No es lo mismo que el ginseng asiático.",
+      "en": "An herb that grows mainly in North America. It is considered an adaptogen and contains ginsenosides. It is not the same as Asian ginseng."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para catarros y gripe",
+        "Energía y cansancio"
+      ],
+      "en": [
+        "Studied for colds and flu",
+        "Energy and fatigue"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para las infecciones de las vías respiratorias altas, con un extracto específico. Para otros usos no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for upper airway infections, with a specific extract. For other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar dolor de cabeza, aunque en general se tolera bien.",
+        "No lo tomes si estás embarazada: es posiblemente inseguro. En la lactancia se aconseja evitarlo.",
+        "Evítalo si tienes un cáncer o una condición sensible a hormonas. No lo combines con warfarina.",
+        "Ten cuidado con antidepresivos IMAO, medicinas para la diabetes e inmunosupresores. Consulta con tu médico."
+      ],
+      "en": [
+        "It can cause headache, although it is usually well tolerated.",
+        "Do not take it if you are pregnant: it is possibly unsafe. During breastfeeding, avoiding it is advised.",
+        "Avoid it with a hormone-sensitive cancer or condition. Do not combine it with warfarin.",
+        "Be careful with MAOI antidepressants, diabetes medicines and immunosuppressants. Talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: American Ginseng",
+        "url": "https://medlineplus.gov/druginfo/natural/967.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "yohimbe",
+    "name": {
+      "es": "Yohimbe",
+      "en": "Yohimbe"
+    },
+    "aka": [
+      "yohimbina",
+      "Pausinystalia johimbe"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Árbol siempreverde de África central y occidental. Su corteza contiene yohimbina y se ha usado tradicionalmente como afrodisíaco.",
+      "en": "An evergreen tree from central and western Africa. Its bark contains yohimbine and has traditionally been used as an aphrodisiac."
+    },
+    "usedFor": {
+      "es": [
+        "Problemas de erección",
+        "Rendimiento deportivo",
+        "Controlar el peso"
+      ],
+      "en": [
+        "Erectile problems",
+        "Athletic performance",
+        "Weight control"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no hay evidencia suficiente de que ayude en ninguna condición y que los estudios han documentado sus riesgos. Algunos países han restringido o prohibido estos productos.",
+      "en": "NCCIH says there is not enough evidence that it helps any condition and that studies have documented its risks. Some countries have restricted or banned these products."
+    },
+    "cautions": {
+      "es": [
+        "Riesgo serio: la yohimbina se ha ligado a latidos irregulares, problemas de presión, infartos y convulsiones.",
+        "Un estudio de un centro de envenenamientos de California halló problemas de estómago, pulso rápido, ansiedad y presión alta.",
+        "Las etiquetas muchas veces no dicen cuánta yohimbina trae el producto, y varía mucho.",
+        "No la uses si tomas antidepresivos IMAO o tricíclicos. Puede ser insegura en embarazo y lactancia.",
+        "Si piensas usarla, consulta antes con tu médico."
+      ],
+      "en": [
+        "Serious risk: yohimbine has been linked to irregular heartbeat, blood pressure problems, heart attacks and seizures.",
+        "A California poison-control study found stomach problems, fast heartbeat, anxiety and high blood pressure.",
+        "Labels often do not say how much yohimbine a product has, and it varies widely.",
+        "Do not use it if you take MAOI or tricyclic antidepressants. It may be unsafe in pregnancy and breastfeeding.",
+        "If you plan to use it, talk with your doctor first."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Yohimbe",
+        "url": "https://www.nccih.nih.gov/health/yohimbe"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "bitter-orange",
+    "name": {
+      "es": "Naranja amarga",
+      "en": "Bitter orange"
+    },
+    "aka": [
+      "naranja agria",
+      "Citrus aurantium",
+      "zhi shi"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruta cítrica (Citrus aurantium) que se usa en la cocina, en bebidas y en perfumes. Sus suplementos contienen sinefrina, un compuesto parecido a la efedrina.",
+      "en": "A citrus fruit (Citrus aurantium) used in cooking, drinks and perfumes. Its supplements contain synephrine, a compound related to ephedrine."
+    },
+    "usedFor": {
+      "es": [
+        "Controlar el peso",
+        "Rendimiento deportivo",
+        "Hongos de la piel (aceite)"
+      ],
+      "en": [
+        "Weight control",
+        "Athletic performance",
+        "Skin fungal infections (oil)"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no se ha demostrado que ayude en ninguna condición: los estudios para peso y rendimiento fueron pequeños y casi todos no hallaron beneficio.",
+      "en": "NCCIH says it has not been shown to help any condition: studies on weight and performance were small and mostly found no benefit."
+    },
+    "cautions": {
+      "es": [
+        "Los suplementos preocupan por reportes de ritmos anormales del corazón, infartos y derrames, aunque casi todos los productos tenían varios ingredientes.",
+        "Un análisis de la FDA halló muchos productos con cantidades de sinefrina incorrectas, y seis con aminas sintéticas no permitidas.",
+        "En embarazo y lactancia podría no ser segura.",
+        "Consulta con tu médico antes de usarla, sobre todo si tomas medicamentos."
+      ],
+      "en": [
+        "The supplements are a concern because of reports of abnormal heart rhythms, heart attacks and strokes, although most products had several ingredients.",
+        "An FDA analysis found many products with incorrect synephrine amounts, and six with synthetic amines that are not allowed.",
+        "In pregnancy and breastfeeding it may not be safe.",
+        "Talk with your doctor before using it, especially if you take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Bitter Orange",
+        "url": "https://www.nccih.nih.gov/health/bitter-orange"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "kava",
+    "name": {
+      "es": "Kava",
+      "en": "Kava"
+    },
+    "aka": [
+      "Piper methysticum",
+      "kava kava"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta del Pacífico Sur de la familia de la pimienta. En Estados Unidos se vende como suplemento y se sirve en bares de kava.",
+      "en": "A South Pacific plant in the pepper family. In the United States it is sold as a supplement and served at kava bars."
+    },
+    "usedFor": {
+      "es": [
+        "Ansiedad",
+        "Relajación"
+      ],
+      "en": [
+        "Anxiety",
+        "Relaxation"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que podría ayudar con la ansiedad, aunque tarda varias semanas en hacer efecto y no parece ayudar en el trastorno de ansiedad generalizada. Para otros usos la evidencia es insuficiente.",
+      "en": "NCCIH says it may help with anxiety, although it can take several weeks to work and does not appear helpful for generalized anxiety disorder. For other uses the evidence is insufficient."
+    },
+    "cautions": {
+      "es": [
+        "Riesgo serio: se han ligado productos de kava a casos raros, pero a veces graves, de daño del hígado, algunos mortales.",
+        "Puede causar malestar de estómago, dolor de cabeza y mareo. Con uso largo y en cantidades altas, puede causar piel seca y escamosa.",
+        "No la combines con sedantes, benzodiacepinas ni alcohol.",
+        "Puede tener riesgos especiales en embarazo y lactancia. Consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Serious risk: kava products have been linked to rare but sometimes severe cases of liver injury, some fatal.",
+        "It can cause stomach upset, headache and dizziness. With long use in large amounts, it may cause dry, scaly skin.",
+        "Do not combine it with sedatives, benzodiazepines or alcohol.",
+        "It may pose special risks in pregnancy and breastfeeding. Talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Kava",
+        "url": "https://www.nccih.nih.gov/health/kava"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "chamomile",
+    "name": {
+      "es": "Manzanilla",
+      "en": "Chamomile"
+    },
+    "aka": [
+      "camomila",
+      "manzanilla alemana"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba (manzanilla alemana) que se toma en té y también como suplemento. Se usa para calmar el estómago y relajarse.",
+      "en": "An herb (German chamomile) taken as a tea and also as a supplement. It is used to settle the stomach and to relax."
+    },
+    "usedFor": {
+      "es": [
+        "Indigestión",
+        "Ansiedad y dormir mejor",
+        "Cólico del bebé"
+      ],
+      "en": [
+        "Indigestion",
+        "Anxiety and sleeping better",
+        "Infant colic"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que los estudios no han dado evidencia fiable suficiente para la mayoría de las condiciones. Estudios preliminares sugieren que un suplemento podría ayudar en la ansiedad generalizada con depresión.",
+      "en": "NCCIH says studies have not produced enough reliable evidence for most conditions. Preliminary studies suggest a supplement may help generalized anxiety disorder with depression."
+    },
+    "cautions": {
+      "es": [
+        "Es probablemente segura en cantidades de comida. Puede causar náuseas, mareo y reacciones alérgicas, raramente graves.",
+        "Si eres alérgico a la ambrosía, las margaritas, las caléndulas o los crisantemos, tienes más riesgo de reaccionar.",
+        "Podría actuar como estrógeno y bajar la eficacia de las pastillas anticonceptivas. Puede interactuar con warfarina y sedantes.",
+        "En embarazo y lactancia se sabe poco. Si tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "It is likely safe in food amounts. It can cause nausea, dizziness and allergic reactions, rarely severe.",
+        "If you are allergic to ragweed, daisies, marigolds or chrysanthemums, you are more likely to react.",
+        "It may act like estrogen and reduce the effect of birth control pills. It may interact with warfarin and sedatives.",
+        "In pregnancy and breastfeeding little is known. If you take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Chamomile",
+        "url": "https://www.nccih.nih.gov/health/chamomile"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "grape-seed-extract",
+    "name": {
+      "es": "Extracto de semilla de uva",
+      "en": "Grape seed extract"
+    },
+    "aka": [
+      "semilla de uva",
+      "grape seed"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Extracto que se hace con las semillas de uvas de vino. Contiene proantocianidinas y se vende como suplemento y en productos para la piel.",
+      "en": "An extract made from the seeds of wine grapes. It contains proanthocyanidins and is sold as a supplement and in skin products."
+    },
+    "usedFor": {
+      "es": [
+        "Colesterol",
+        "Presión arterial",
+        "Cicatrización de heridas"
+      ],
+      "en": [
+        "Cholesterol",
+        "Blood pressure",
+        "Wound healing"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que hay estudios pequeños sobre colesterol y presión: revisiones de 2020 y 2022 sugieren posibles beneficios en el LDL, los triglicéridos y la presión diastólica. Para heridas no hay evidencia suficiente.",
+      "en": "NCCIH says there are small studies on cholesterol and blood pressure: 2020 and 2022 reviews suggest possible benefits for LDL, triglycerides and diastolic pressure. For wounds the evidence is not enough."
+    },
+    "cautions": {
+      "es": [
+        "NCCIH dice que se tolera bien en general, por la boca o en la piel.",
+        "En embarazo y lactancia se sabe poco sobre su seguridad.",
+        "Algunas hierbas y medicinas interactúan mal. Si tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "NCCIH says it is generally well tolerated, by mouth or on the skin.",
+        "In pregnancy and breastfeeding little is known about its safety.",
+        "Some herbs and medicines interact badly. If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Grape Seed Extract",
+        "url": "https://www.nccih.nih.gov/health/grape-seed-extract"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "black-cohosh",
+    "name": {
+      "es": "Cohosh negro",
+      "en": "Black cohosh"
+    },
+    "aka": [
+      "black cohosh",
+      "Actaea racemosa",
+      "cimicífuga"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba de Norteamérica cuya raíz se usa sobre todo como suplemento para los síntomas de la menopausia.",
+      "en": "An herb from North America whose root is used mainly as a supplement for menopause symptoms."
+    },
+    "usedFor": {
+      "es": [
+        "Síntomas de la menopausia",
+        "Cólicos menstruales",
+        "Síndrome premenstrual"
+      ],
+      "en": [
+        "Menopause symptoms",
+        "Menstrual cramps",
+        "Premenstrual syndrome"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que una revisión de 2023 de 22 estudios halló posible beneficio para los síntomas generales de la menopausia y los calores, pero no para la ansiedad ni la depresión. Para otros usos no hay datos suficientes.",
+      "en": "NCCIH says a 2023 review of 22 studies found possible benefit for overall menopause symptoms and hot flashes, but not for anxiety or depression. For other uses there are not enough data."
+    },
+    "cautions": {
+      "es": [
+        "Se han reportado casos raros, a veces graves, de daño del hígado, aunque no se sabe si la hierba fue la causa. Busca atención médica si tienes orina oscura y cansancio.",
+        "Algunos productos tenían otra hierba o ingredientes no declarados.",
+        "Podría no ser segura en embarazo y lactancia, y su seguridad es incierta si tienes cáncer de seno o de útero u otra condición sensible a hormonas.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Rare, sometimes serious cases of liver damage have been reported, although it is uncertain whether the herb was the cause. Seek medical care if you have dark urine and fatigue.",
+        "Some products contained the wrong herb or undeclared ingredients.",
+        "It may not be safe in pregnancy and breastfeeding, and its safety is uncertain if you have breast or uterine cancer or another hormone-sensitive condition.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Black Cohosh",
+        "url": "https://www.nccih.nih.gov/health/black-cohosh"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "hoodia",
+    "name": {
+      "es": "Hoodia",
+      "en": "Hoodia"
+    },
+    "aka": [
+      "Hoodia gordonii"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta suculenta sin hojas del desierto de Kalahari, en África. Sus suplementos se promueven para quitar el apetito.",
+      "en": "A leafless succulent from Africa's Kalahari Desert. Its supplements are promoted to suppress appetite."
+    },
+    "usedFor": {
+      "es": [
+        "Controlar el apetito",
+        "Controlar el peso"
+      ],
+      "en": [
+        "Controlling appetite",
+        "Weight control"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que se sabe muy poco: un solo estudio pequeño con 49 mujeres con sobrepeso no halló más pérdida de peso que con placebo después de 15 días.",
+      "en": "NCCIH says very little is known: a single small study of 49 women with overweight found no more weight loss than with placebo after 15 days."
+    },
+    "cautions": {
+      "es": [
+        "Se sabe poco sobre su seguridad: en ese estudio hubo más efectos adversos que con placebo, como náuseas, vómitos, mareo y sensaciones raras en la piel.",
+        "Los investigadores notaron preocupaciones sobre la presión arterial y medidas del corazón.",
+        "No se sabe si es segura en embarazo y lactancia.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Little is known about its safety: in that study there were more adverse effects than with placebo, such as nausea, vomiting, dizziness and unusual skin sensations.",
+        "The researchers noted concerns about blood pressure and heart measures.",
+        "It is not known whether it is safe in pregnancy and breastfeeding.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Hoodia",
+        "url": "https://www.nccih.nih.gov/health/hoodia"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "bee-pollen",
+    "name": {
+      "es": "Polen de abeja",
+      "en": "Bee pollen"
+    },
+    "aka": [
+      "polen",
+      "bee pollen"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Polen de flores que recogen las abejas obreras y mezclan con néctar y saliva de abeja. Podría estimular el sistema inmunitario, pero no está claro cómo.",
+      "en": "Flower pollen collected by worker bees and mixed with nectar and bee saliva. It may stimulate the immune system, but how is unclear."
+    },
+    "usedFor": {
+      "es": [
+        "Energía y rendimiento deportivo",
+        "Apoyar las defensas"
+      ],
+      "en": [
+        "Energy and athletic performance",
+        "Supporting the immune system"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente ineficaz para el rendimiento deportivo. Para sus otros usos, incluido el COVID-19, no hay buena evidencia científica.",
+      "en": "MedlinePlus rates it as possibly ineffective for athletic performance. For its other uses, including COVID-19, there is no good scientific evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar reacciones alérgicas, a veces serias, como picazón, hinchazón, falta de aire y anafilaxia, sobre todo si eres alérgico a ciertos polenes.",
+        "Es posiblemente inseguro en el embarazo porque podría estimular el útero. En la lactancia se aconseja evitarlo.",
+        "Podría aumentar el efecto de la warfarina y el riesgo de moretones y sangrado.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It can cause allergic reactions, sometimes serious, such as itching, swelling, shortness of breath and anaphylaxis, especially if you are allergic to certain pollens.",
+        "It is possibly unsafe in pregnancy because it might stimulate the uterus. During breastfeeding, avoiding it is advised.",
+        "It might increase the effect of warfarin and the risk of bruising and bleeding.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Bee Pollen",
+        "url": "https://medlineplus.gov/druginfo/natural/78.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "devils-claw",
+    "name": {
+      "es": "Garra del diablo",
+      "en": "Devil's claw"
+    },
+    "aka": [
+      "devil's claw",
+      "Harpagophytum"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba del sur de África que se usa para el dolor y la inflamación, sobre todo del dolor de espalda y la osteoartritis.",
+      "en": "An herb native to South Africa used for pain and inflammation, mainly back pain and osteoarthritis."
+    },
+    "usedFor": {
+      "es": [
+        "Dolor de espalda",
+        "Dolor de las articulaciones por osteoartritis"
+      ],
+      "en": [
+        "Back pain",
+        "Joint pain from osteoarthritis"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para el dolor de espalda y la osteoartritis. Para otros usos no hay información fiable suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for back pain and osteoarthritis. For other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar diarrea, indigestión y reacciones alérgicas en la piel.",
+        "Evítala si tienes cálculos en la vesícula o úlcera. Consulta antes si tienes problemas del corazón o la circulación.",
+        "Puede empeorar el sodio bajo y aumentar el sangrado con warfarina. Es posiblemente insegura en el embarazo.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It can cause diarrhea, indigestion and allergic skin reactions.",
+        "Avoid it if you have gallstones or peptic ulcer disease. Check first if you have heart or circulation problems.",
+        "It may worsen low sodium and increase bleeding with warfarin. It is possibly unsafe in pregnancy.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Devil's Claw",
+        "url": "https://medlineplus.gov/druginfo/natural/984.html"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "willow-bark",
+    "name": {
+      "es": "Corteza de sauce",
+      "en": "Willow bark"
+    },
+    "aka": [
+      "sauce blanco",
+      "willow bark",
+      "salicina"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Corteza de varias clases de sauce. Contiene salicina, una sustancia parecida a la aspirina.",
+      "en": "Bark from several varieties of willow tree. It contains salicin, a substance similar to aspirin."
+    },
+    "usedFor": {
+      "es": [
+        "Dolor de espalda baja"
+      ],
+      "en": [
+        "Low back pain"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para el dolor de espalda baja. Para la mayoría de sus otros usos no hay buena evidencia científica.",
+      "en": "MedlinePlus rates it as possibly effective for low back pain. For most of its other uses there is no good scientific evidence."
+    },
+    "cautions": {
+      "es": [
+        "Es parecida a la aspirina: evítala si eres alérgico a la aspirina o tienes asma, úlceras, diabetes, gota o enfermedad del riñón o del hígado.",
+        "Puede causar diarrea, ardor de estómago, vómitos, picazón y sarpullido.",
+        "No se la des a niños, sobre todo con infecciones virales, por el riesgo del síndrome de Reye. Evítala en embarazo y lactancia.",
+        "Interactúa con aspirina y anticoagulantes. Déjala 2 semanas antes de una cirugía y consulta con tu médico."
+      ],
+      "en": [
+        "It is similar to aspirin: avoid it if you are allergic to aspirin or have asthma, ulcers, diabetes, gout or kidney or liver disease.",
+        "It can cause diarrhea, heartburn, vomiting, itching and rash.",
+        "Do not give it to children, especially with viral infections, because of the risk of Reye syndrome. Avoid it in pregnancy and breastfeeding.",
+        "It interacts with aspirin and blood thinners. Stop it 2 weeks before surgery and talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Willow Bark",
+        "url": "https://medlineplus.gov/druginfo/natural/955.html"
+      }
+    ],
+    "reviewed": false
+  }
+]

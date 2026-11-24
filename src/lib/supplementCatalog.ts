@@ -1,0 +1,66 @@
+import batch01 from '../data/supplements/batch-01.json';
+import batch02 from '../data/supplements/batch-02.json';
+import { parseSupplements, type Supplement } from './supplements';
+
+/**
+ * The supplement catalog the app shows. Each batch is a JSON file of entries (see `supplements.ts`
+ * for the rules). To add a batch, import its file and add it to BATCHES; nothing else changes.
+ *
+ * A batch is all or nothing: if one fails validation it is left out whole and the rest still load,
+ * so a half-valid batch never shows up. A batch that repeats an id already loaded is left out too.
+ */
+
+export type SupplementBatch = { name: string; data: unknown };
+
+export const BATCHES: readonly SupplementBatch[] = [
+  { name: 'batch-01', data: batch01 },
+  { name: 'batch-02', data: batch02 },
+];
+
+export type LoadedCatalog = {
+  list: readonly Supplement[];
+  byId: ReadonlyMap<string, Supplement>;
+  /** Names of the batches that were left out, so a test or a log can say why. */
+  skipped: readonly string[];
+};
+
+/** Validates each batch on its own and keeps the valid ones, in order. Pure: no logging here. */
+export function loadCatalog(batches: readonly SupplementBatch[]): LoadedCatalog {
+  const list: Supplement[] = [];
+  const byId = new Map<string, Supplement>();
+  const skipped: string[] = [];
+  for (const batch of batches) {
+    let parsed: Supplement[];
+    try {
+      parsed = parseSupplements(batch.data);
+    } catch {
+      skipped.push(batch.name);
+      continue;
+    }
+    if (parsed.some((s) => byId.has(s.id))) {
+      skipped.push(batch.name);
+      continue;
+    }
+    for (const s of parsed) {
+      list.push(s);
+      byId.set(s.id, s);
+    }
+  }
+  return { list, byId, skipped };
+}
+
+const CATALOG = loadCatalog(BATCHES);
+
+if (CATALOG.skipped.length > 0) {
+  console.warn(`Supplement batches left out (invalid): ${CATALOG.skipped.join(', ')}`);
+}
+
+/** Every valid supplement, in batch order. */
+export function allSupplements(): readonly Supplement[] {
+  return CATALOG.list;
+}
+
+/** One supplement by its id, or undefined when there is none. */
+export function supplementById(id: string): Supplement | undefined {
+  return CATALOG.byId.get(id);
+}

@@ -4073,3 +4073,33 @@ Comprobado con la base de la app (`assets/data/generic-foods.db`, v5) y el códi
 
 Se conservan las demás reglas: Marcos nunca médico ni nutricionista, nunca «transformación garantizada», nada de
 fertilidad ni posparto, RepDB fuera de la tienda.
+
+## 24 de noviembre de 2026: tanda «decisiones del dueño»: músculos, rutinas, 3D, chequeo directo y suplementos
+
+**Implementado (lógica y pantallas funcionales; la parte visual la implementa ChatGPT, paquete G):**
+- **Nombres técnicos y zonas sencillas** (`src/lib/muscles.ts`, `workoutSelection.ts`, `workout.tsx`): 13 músculos con
+  su nombre técnico (Deltoides, Pectorales, Bíceps…) agrupados en las 8 zonas; selector «Zonas sencillas / Músculos».
+  Un músculo sin ejercicios lo dice (lumbares, por ahora), nunca inventa.
+- **Biblioteca de 68 ejercicios**: los 60 de ChatGPT (validados) más los 8 del reto, sin duplicados (4 equivalencias
+  fusionadas en el id del reto). Marcos aún revisa la técnica; pasos solo en español.
+- **Mis rutinas** (crear, editar, duplicar, seguir serie por serie; ejercicios retirados se avisan, no se borran),
+  **Comparar récords** (sesión de hoy o la última frente a la anterior, sin inventar ceros) y el acceso desde Récords y
+  Progreso. Las rutinas van en el respaldo.
+- **Atlas 3D**: `Atlas3D.tsx` aloja la página de ChatGPT en un WebView (`react-native-webview` 13.16.1) sin red, sin
+  navegar fuera y con cada mensaje validado (`atlasBridge.ts`); si no responde en 8 s, falla o el teléfono no tiene
+  WebGL, se muestra el mapa 2D. Solo en versiones de prueba (`FEATURES.atlas3d`). Hoy la página es provisional: falta
+  la versión G1 de ChatGPT (el atlas ajustado ya no tiene órganos: 37 grupos musculares, revisado).
+- **Plan = chequeo directo del coach** en los textos del plan.
+- **Suplementos** (`src/lib/supplements.ts`, `supplementCatalog.ts`, `supplements.tsx`, `supplement.tsx`): 100 suplementos
+  en dos lotes, cada uno con su fuente oficial consultada (MedlinePlus, NCCIH), nivel de evidencia en palabras,
+  precauciones y aviso médico arriba; sin dosis ni promesas (validador con palabras prohibidas). Todo `reviewed: false`.
+  La proteína whey sigue en la base. Faltan caseína, BCAA, glutamina, beta-alanina, carnitina, citrulina, CLA, HMB y
+  ZMA (sin ficha en esas fuentes; NIH ODS bloquea este entorno). El lote 2 incluye suplementos de riesgo (levadura roja
+  de arroz, yohimbe, kava, DHEA, naranja amarga) con avisos fuertes: **el dueño decide si se muestran**.
+
+**Revisión (Sonnet) y arreglos:** rutinas que perdían ejercicios en silencio; palabras de músculos; duplicados con el
+reto; temporizador y fallos del 3D; aviso médico arriba; berberina bajada a «limitada»; frases de «prevenir» en los
+usos reescritas como «se ha estudiado para»; resumen de la rutina en curso; etiquetas accesibles.
+
+**Probado:** pruebas automáticas (857 de la app). **No probado:** teléfonos (el WebView y el .html en compilación de
+tienda), VoiceOver; revisión profesional del contenido de suplementos y de la técnica de los ejercicios.

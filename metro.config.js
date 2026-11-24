@@ -10,6 +10,9 @@ config.resolver.assetExts.push('wasm');
 // The generic food list ships as a read-only SQLite file (src/lib/genericFoods.ts).
 config.resolver.assetExts.push('db');
 
+// The 3D muscle atlas is one self-contained HTML page shown in a WebView (src/components/Atlas3D.tsx).
+config.resolver.assetExts.push('html');
+
 // The Cloudflare Worker has its own package; keep it out of the app bundle.
 config.resolver.blockList = [/\/server\/.*/];
 

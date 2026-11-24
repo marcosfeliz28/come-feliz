@@ -1,46 +1,61 @@
-import { challengeExercises, ownExercise, ownExercises, parseOwnExercises, searchOwn, setOwnLibrary } from '../ownExercises';
+import library from '../../data/own-exercises.json';
+import { CHALLENGE_EQUIVALENTS, canonicalOwnId, challengeExercises, mergeInto, ownExercise, ownExercises, parseOwnExercises } from '../ownExercises';
+import { EXERCISES } from '../guideExample';
 
-const good = {
-  id: 'sentadilla-goblet',
-  nombre: 'Sentadilla goblet',
-  nombre_en: 'Goblet squat',
-  zona: 'legs',
-  musculos: ['cuádriceps', 'glúteos'],
-  equipo: 'mancuerna',
-  nivel: 'principiante',
-  pasos: ['Sostén la mancuerna al pecho.', 'Baja como si te sentaras.', 'Sube empujando con los talones.'],
-  errores: ['Doblar la espalda.'],
-  facil: 'Sin peso.',
-  series_sugeridas: '3 x 10-12',
-};
+describe('own exercises: challenge and library without duplicates', () => {
+  const all = ownExercises();
+  const ids = all.map((e) => e.id);
+  const { exercises: parsed } = parseOwnExercises(library);
 
-describe('own exercise library', () => {
-  afterEach(() => setOwnLibrary([]));
-
-  it('starts with the 8 challenge exercises', () => {
-    expect(challengeExercises()).toHaveLength(8);
-    expect(ownExercise('glute_bridge')?.zone).toBe('glutes');
+  it('lists each movement once: 8 challenge + 60 library - 4 merged', () => {
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(all).toHaveLength(8 + parsed.length - Object.keys(CHALLENGE_EQUIVALENTS).length);
   });
 
-  it('accepts valid entries and reports the rest', () => {
-    const { exercises, rejected } = parseOwnExercises([good, { ...good }, { ...good, id: 'x y', }, { ...good, id: 'mala-zona', zona: 'cabeza' }, { ...good, id: 'sin-pasos', pasos: [] }, null]);
-    expect(exercises.map((e) => e.id)).toEqual(['sentadilla-goblet']);
-    expect(rejected).toEqual(['sentadilla-goblet', 'x y', 'mala-zona', 'sin-pasos', '#6']);
-    expect(exercises[0]).toMatchObject({ name: { es: 'Sentadilla goblet', en: 'Goblet squat' }, gear: 'mancuerna', easier: 'Sin peso.', suggested: '3 x 10-12' });
-    expect(parseOwnExercises('no').rejected).toEqual(['not_a_list']);
+  it('keeps the library id out of the list for every merged pair', () => {
+    for (const libraryId of Object.values(CHALLENGE_EQUIVALENTS)) {
+      expect(ids).not.toContain(libraryId);
+    }
   });
 
-  it('searches by name without accents and filters by zone and gear', () => {
-    setOwnLibrary(parseOwnExercises([good]).exercises);
-    expect(ownExercises()).toHaveLength(9);
-    expect(searchOwn('goblet', { locale: 'es' }).map((e) => e.id)).toEqual(['sentadilla-goblet']);
-    expect(searchOwn('cuadriceps', { locale: 'es' }).map((e) => e.id)).toEqual(['sentadilla-goblet']);
-    expect(searchOwn('', { zone: 'legs', gear: 'ninguno', locale: 'es' }).map((e) => e.id)).toEqual(['squat', 'lunge']);
+  it('keeps the challenge name and zone, and copies the library details into the challenge exercise', () => {
+    const bridge = ownExercise('glute_bridge')!;
+    const source = parsed.find((e) => e.id === 'puente-de-gluteos')!;
+    expect(bridge.name).toEqual({ es: 'Puente de glúteos', en: 'Glute bridge' });
+    expect(bridge.zone).toBe('glutes');
+    expect(bridge.muscles).toEqual(source.muscles);
+    expect(bridge.steps).toEqual(source.steps);
+    expect(bridge.mistakes).toEqual(source.mistakes);
+    expect(bridge.easier).toBe(source.easier);
+    expect(bridge.harder).toBe(source.harder);
+    expect(bridge.gear).toBe(source.gear);
+    expect(bridge.level).toBe(source.level);
   });
 
-  it('never lets the new library replace a challenge exercise', () => {
-    setOwnLibrary(parseOwnExercises([{ ...good, id: 'squat' }]).exercises);
-    expect(ownExercises().filter((e) => e.id === 'squat')).toHaveLength(1);
-    expect(ownExercise('squat')?.name.es).toBe('Sentadilla');
+  it('keeps the challenge how as first step when the library entry has no steps', () => {
+    const challenge = EXERCISES.find((e) => e.id === 'pushup')!;
+    const base = challengeExercises().find((e) => e.id === 'pushup')!;
+    const withoutSteps = { ...parsed.find((e) => e.id === 'flexion-en-el-piso')!, steps: [] };
+    expect(mergeInto(base, withoutSteps).steps).toEqual(base.steps);
+    expect(base.steps).toEqual([challenge.how.es]);
+  });
+
+  it('resolves the library ids to the challenge exercise (routines saved with them keep working)', () => {
+    expect(canonicalOwnId('plancha-en-antebrazos')).toBe('plank');
+    expect(ownExercise('plancha-en-antebrazos')?.id).toBe('plank');
+    expect(ownExercise('sentadilla-al-aire')?.id).toBe('squat');
+    expect(ownExercise('flexion-en-el-piso')?.id).toBe('pushup');
+    expect(canonicalOwnId('curl-con-mancuernas')).toBe('curl-con-mancuernas');
+  });
+
+  it('keeps lunge and walk apart: they are not the same movement as the library entries', () => {
+    expect(ids).toContain('lunge');
+    expect(ids).toContain('zancada-hacia-atras');
+    expect(ids).toContain('walk');
+    expect(ids).toContain('caminata-con-mancuernas');
+  });
+
+  it('returns no exercise for an unknown id', () => {
+    expect(ownExercise('no-existe')).toBeUndefined();
   });
 });

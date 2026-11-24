@@ -107,6 +107,12 @@ export const FEATURES = {
    * server and the coach's keys there. Off until Marcos's desktop program and a new app version are ready.
    */
   chat: false,
+  /**
+   * The rotating 3D muscle atlas (owner's decision, 24 November 2026; built by ChatGPT, docs/INSTRUCTIVO_CHATGPT_PAQUETE_G.md).
+   * Only in development and preview builds until the model ships without internal or reproductive organs and Marcos
+   * approves it; elsewhere the 2D map is shown.
+   */
+  atlas3d: __DEV__ || process.env.EXPO_PUBLIC_PLANS_PREVIEW === '1',
 };
 
 /**

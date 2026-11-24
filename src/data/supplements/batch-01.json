@@ -1,0 +1,1745 @@
+[
+  {
+    "id": "whey-protein",
+    "name": { "es": "Proteína de suero de leche (whey)", "en": "Whey protein" },
+    "aka": ["whey", "proteína de suero", "suero de leche"],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína que sale del suero, el líquido que queda cuando la leche se separa al hacer queso. Se vende sobre todo en polvo.",
+      "en": "Protein taken from whey, the liquid left when milk separates during cheese making. It is sold mostly as a powder."
+    },
+    "usedFor": {
+      "es": ["Sumar proteína a lo que comes", "Apoyar la masa muscular junto con ejercicio de fuerza"],
+      "en": ["Adding protein to your diet", "Supporting muscle mass together with resistance exercise"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz contra la pérdida de músculo y fuerza por la edad, junto con ejercicio de fuerza. Para otros usos no hay evidencia suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for age-related loss of muscle and strength, together with resistance exercise. For other uses the evidence is not enough."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgico a la leche de vaca.",
+        "En cantidades altas puede causar gases, hinchazón, náuseas, acné o dolor de cabeza.",
+        "Puede reducir la absorción de algunos medicamentos, como ciertos antibióticos, la levodopa y los bisfosfonatos.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you are allergic to cow's milk.",
+        "In large amounts it can cause gas, bloating, nausea, acne or headache.",
+        "It may reduce the absorption of some medicines, such as certain antibiotics, levodopa and bisphosphonates.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Whey Protein", "url": "https://medlineplus.gov/druginfo/natural/833.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "creatine",
+    "name": { "es": "Creatina monohidrato", "en": "Creatine monohydrate" },
+    "aka": ["creatina", "creatine"],
+    "category": "rendimiento",
+    "what": {
+      "es": "Sustancia que el cuerpo produce y que también está en la carne roja y los mariscos. Casi toda se guarda en los músculos, donde ayuda a producir energía.",
+      "en": "A substance the body makes and that is also found in red meat and seafood. Most of it is stored in muscle, where it helps produce energy."
+    },
+    "usedFor": {
+      "es": ["Mejorar el rendimiento en el ejercicio", "Apoyar la fuerza y la masa muscular"],
+      "en": ["Improving exercise performance", "Supporting strength and muscle mass"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para el rendimiento deportivo y la fuerza muscular. Para la mayoría de los otros usos no hay buena evidencia.",
+      "en": "MedlinePlus rates it as possibly effective for athletic performance and muscle strength. For most other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar deshidratación, malestar de estómago o calambres.",
+        "Puede empeorar la manía en el trastorno bipolar y la enfermedad del riñón.",
+        "La cafeína podría reducir su efecto en el rendimiento.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause dehydration, stomach upset or cramps.",
+        "It might worsen mania in bipolar disorder and kidney disease.",
+        "Caffeine might reduce its effect on performance.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Creatine", "url": "https://medlineplus.gov/druginfo/natural/873.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "collagen-peptides",
+    "name": { "es": "Colágeno (péptidos de colágeno)", "en": "Collagen peptides" },
+    "aka": ["colágeno hidrolizado", "colágeno"],
+    "category": "proteinas",
+    "what": {
+      "es": "Fragmentos pequeños de proteína que se obtienen al descomponer el colágeno animal, presente en el cartílago, los huesos y la piel.",
+      "en": "Small protein fragments made by breaking down animal collagen, which is found in cartilage, bone and skin."
+    },
+    "usedFor": {
+      "es": ["Cuidar la piel seca o envejecida", "Apoyar las articulaciones", "Uñas quebradizas"],
+      "en": ["Dry or aging skin", "Supporting joints", "Brittle nails"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como posiblemente eficaz para la hidratación y elasticidad de la piel, y posiblemente ineficaz para la fuerza muscular. Para otros usos no hay buena evidencia.",
+      "en": "MedlinePlus rates it as possibly effective for skin hydration and elasticity and possibly ineffective for muscle strength. For other uses there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Por vía oral se considera posiblemente seguro y los efectos secundarios son raros.",
+        "No se sabe si interactúa con medicamentos.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Taken by mouth it is considered possibly safe and side effects are rare.",
+        "It is not known whether it interacts with medicines.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Collagen Peptides", "url": "https://medlineplus.gov/druginfo/natural/1606.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-d",
+    "name": { "es": "Vitamina D", "en": "Vitamin D" },
+    "aka": ["colecalciferol", "vitamina del sol"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina liposoluble que ayuda al cuerpo a absorber el calcio para formar huesos normales. El cuerpo la fabrica con el sol y hay pocos alimentos que la tengan.",
+      "en": "A fat-soluble vitamin that helps the body absorb calcium to build normal bone. The body makes it with sunlight and few foods contain it."
+    },
+    "usedFor": {
+      "es": ["Cubrir lo que el sol y la comida no aportan", "Cuidar la salud de los huesos"],
+      "en": ["Covering what sun and food do not provide", "Supporting bone health"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica su papel en los huesos y que su falta los debilita; no evalúa estudios de suplementos para otros usos.",
+      "en": "MedlinePlus explains its role in bone and that a lack of it weakens bones; it does not review supplement studies for other uses."
+    },
+    "cautions": {
+      "es": [
+        "Es liposoluble: el exceso casi siempre viene de suplementos y puede subir el calcio en la sangre.",
+        "El exceso puede causar náuseas, estreñimiento, debilidad y daño al riñón.",
+        "Las necesidades varían de una persona a otra.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It is fat-soluble: excess almost always comes from supplements and can raise blood calcium.",
+        "Excess can cause nausea, constipation, weakness and kidney damage.",
+        "Needs vary from person to person.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Vitamin D", "url": "https://medlineplus.gov/ency/article/002405.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-c",
+    "name": { "es": "Vitamina C", "en": "Vitamin C" },
+    "aka": ["ácido ascórbico"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina soluble en agua que ayuda a formar colágeno, a cicatrizar y a absorber el hierro. El cuerpo no la fabrica ni la almacena; viene de frutas y vegetales.",
+      "en": "A water-soluble vitamin that helps form collagen, heal wounds and absorb iron. The body does not make or store it; it comes from fruits and vegetables."
+    },
+    "usedFor": {
+      "es": ["Defensas y resfriados", "Cubrir lo que la comida no aporta", "Apoyar la piel y la cicatrización"],
+      "en": ["Immune support and colds", "Covering what food does not provide", "Supporting skin and wound healing"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Según MedlinePlus, tomarla de forma regular no reduce el riesgo de resfriarse en la mayoría de las personas; quien la toma regularmente podría tener resfriados algo más cortos o suaves.",
+      "en": "According to MedlinePlus, taking it regularly does not lower the chance of catching a cold for most people; regular users may have slightly shorter or milder colds."
+    },
+    "cautions": {
+      "es": [
+        "Cantidades muy altas pueden causar malestar de estómago y diarrea, y rara vez piedras en el riñón.",
+        "Los fumadores y quienes respiran humo de otros necesitan más, según la fuente.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Very large amounts can cause stomach upset and diarrhea, and rarely kidney stones.",
+        "Smokers and people exposed to secondhand smoke need more, according to the source.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Vitamin C", "url": "https://medlineplus.gov/ency/article/002404.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-b12",
+    "name": { "es": "Vitamina B12", "en": "Vitamin B12" },
+    "aka": ["cobalamina", "cianocobalamina"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina soluble en agua que ayuda a formar glóbulos rojos y a mantener el sistema nervioso. Está sobre todo en alimentos de origen animal.",
+      "en": "A water-soluble vitamin that helps form red blood cells and keeps the nervous system working. It is found mainly in animal foods."
+    },
+    "usedFor": {
+      "es": ["Cubrir su falta en dietas vegetarianas o veganas", "Corregir niveles bajos en personas mayores o con problemas de absorción"],
+      "en": ["Covering a lack of it on vegetarian or vegan diets", "Correcting low levels in older adults or people with absorption problems"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica quién tiene más riesgo de tener poca B12 y qué problemas causa; no califica la eficacia de los suplementos.",
+      "en": "MedlinePlus explains who is more likely to run low on B12 and what problems it causes; it does not rate how well supplements work."
+    },
+    "cautions": {
+      "es": [
+        "La falta de B12 puede causar anemia, hormigueo, pérdida del equilibrio y debilidad; se confirma con análisis.",
+        "Tener poca B12 por problemas de absorción necesita seguimiento médico.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "A lack of B12 can cause anemia, tingling, loss of balance and weakness; it is confirmed with tests.",
+        "Low B12 caused by absorption problems needs medical follow-up.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Vitamin B12", "url": "https://medlineplus.gov/ency/article/002403.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "b-complex",
+    "name": { "es": "Complejo B", "en": "B-complex" },
+    "aka": ["vitaminas del complejo B", "vitaminas B"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Combinación de varias vitaminas B (como B1, B2, B3, B6, B12 y ácido fólico) que ayudan al cuerpo a usar los alimentos como energía y a formar glóbulos rojos.",
+      "en": "A combination of several B vitamins (such as B1, B2, B3, B6, B12 and folic acid) that help the body use food as energy and form red blood cells."
+    },
+    "usedFor": {
+      "es": ["Cubrir lo que la comida no aporta", "Buscar más energía"],
+      "en": ["Covering what food does not provide", "Looking for more energy"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus describe qué hace cada vitamina B y dice que los suplementos ayudan si la comida no aporta lo suficiente; no apoya el uso para tener más energía.",
+      "en": "MedlinePlus describes what each B vitamin does and says supplements can help if food does not provide enough; it does not back their use for more energy."
+    },
+    "cautions": {
+      "es": [
+        "Mejor busca vitaminas en una dieta variada; los suplementos no la reemplazan.",
+        "Algunas vitaminas B en cantidades altas pueden ser tóxicas.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Get vitamins mainly from a varied diet; supplements do not replace it.",
+        "Some B vitamins can be toxic in large amounts.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Vitamins", "url": "https://medlineplus.gov/ency/article/002399.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "folic-acid",
+    "name": { "es": "Ácido fólico (folato)", "en": "Folic acid (folate)" },
+    "aka": ["folato", "vitamina B9"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma sintética del folato, una vitamina B (B9) que el cuerpo necesita para formar glóbulos rojos y ADN. Se añade a muchos granos y también se vende como suplemento.",
+      "en": "The synthetic form of folate, a B vitamin (B9) the body needs to form red blood cells and DNA. It is added to many grain foods and also sold as a supplement."
+    },
+    "usedFor": {
+      "es": ["Se ha estudiado para la prevención de defectos del tubo neural en el embarazo", "Corregir niveles bajos de folato"],
+      "en": ["Studied for the prevention of neural tube birth defects in pregnancy", "Correcting low folate levels"]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como eficaz para la falta de folato y probablemente eficaz para reducir el riesgo de defectos del tubo neural.",
+      "en": "MedlinePlus rates it as effective for folate deficiency and likely effective for lowering the risk of neural tube defects."
+    },
+    "cautions": {
+      "es": [
+        "Puede ocultar la falta de vitamina B12 en los análisis y retrasar su diagnóstico.",
+        "Puede reducir el efecto de algunos medicamentos para las convulsiones.",
+        "Cantidades altas pueden causar malestar de estómago, irritabilidad o insomnio.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can hide a vitamin B12 deficiency in blood tests and delay its diagnosis.",
+        "It can reduce the effect of some seizure medicines.",
+        "Large amounts can cause stomach upset, irritability or trouble sleeping.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      { "name": "MedlinePlus: Folic Acid", "url": "https://medlineplus.gov/druginfo/natural/1017.html" },
+      { "name": "MedlinePlus: Folic acid in diet", "url": "https://medlineplus.gov/ency/article/002408.htm" }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "iron",
+    "name": { "es": "Hierro", "en": "Iron" },
+    "aka": ["suplemento de hierro", "sulfato ferroso"],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral que el cuerpo necesita para fabricar hemoglobina, la proteína de los glóbulos rojos que lleva el oxígeno. El cuerpo no lo produce, así que viene de la comida.",
+      "en": "A mineral the body needs to make hemoglobin, the red blood cell protein that carries oxygen. The body cannot make it, so it comes from food."
+    },
+    "usedFor": {
+      "es": ["Corregir la falta de hierro (anemia por falta de hierro)", "Cubrir mayores necesidades en el embarazo o con menstruaciones fuertes"],
+      "en": ["Correcting low iron (iron deficiency anemia)", "Covering higher needs in pregnancy or with heavy periods"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica que la falta prolongada de hierro causa anemia y qué grupos tienen más riesgo; no califica la eficacia de los suplementos.",
+      "en": "MedlinePlus explains that long-term low iron causes anemia and which groups are at higher risk; it does not rate how well supplements work."
+    },
+    "cautions": {
+      "es": [
+        "Tomar hierro sin necesidad puede ser dañino; la falta se confirma con análisis.",
+        "Las personas con hemocromatosis (exceso de hierro) deben evitarlo.",
+        "Las pastillas de hierro son peligrosas para los niños si las tragan; guárdalas fuera de su alcance.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Taking iron you do not need can be harmful; a lack of it is confirmed with tests.",
+        "People with hemochromatosis (too much iron) should avoid it.",
+        "Iron pills are dangerous for children if swallowed; keep them out of reach.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Iron in diet", "url": "https://medlineplus.gov/ency/article/002422.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "calcium",
+    "name": { "es": "Calcio", "en": "Calcium" },
+    "aka": ["carbonato de calcio", "citrato de calcio"],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral más abundante del cuerpo, guardado sobre todo en huesos y dientes. También ayuda a los músculos, los nervios y la coagulación de la sangre.",
+      "en": "The most abundant mineral in the body, stored mainly in bones and teeth. It also helps muscles, nerves and blood clotting."
+    },
+    "usedFor": {
+      "es": ["Cuidar los huesos", "Cubrir lo que la comida no aporta, por ejemplo con intolerancia a la lactosa o dieta vegana"],
+      "en": ["Supporting bone health", "Covering what food does not provide, for example with lactose intolerance or a vegan diet"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que una ingesta adecuada durante la vida ayuda a prevenir la osteoporosis y que los suplementos son una opción si no alcanzas con la comida.",
+      "en": "MedlinePlus says adequate intake over a lifetime helps prevent osteoporosis and that supplements are an option if food is not enough."
+    },
+    "cautions": {
+      "es": [
+        "Mucho calcio durante mucho tiempo puede aumentar el riesgo de piedras en el riñón en algunas personas.",
+        "Puede interactuar con otros suplementos y medicamentos o cambiar cómo se absorben.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "A lot of calcium for a long time may raise the risk of kidney stones in some people.",
+        "It can interact with other supplements and medicines or change how they are absorbed.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Calcium in diet", "url": "https://medlineplus.gov/ency/article/002412.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "magnesium",
+    "name": { "es": "Magnesio", "en": "Magnesium" },
+    "aka": ["citrato de magnesio", "glicinato de magnesio"],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral que interviene en más de 300 reacciones del cuerpo y ayuda a los nervios, los músculos, el corazón y los huesos.",
+      "en": "A mineral involved in more than 300 reactions in the body that supports nerves, muscles, the heart and bones."
+    },
+    "usedFor": {
+      "es": ["Cubrir lo que la comida no aporta", "Calambres musculares", "Apoyar el descanso"],
+      "en": ["Covering what food does not provide", "Muscle cramps", "Supporting rest"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que la verdadera falta es rara y que por ahora no aconseja suplementos para la presión, el corazón ni la diabetes; no evalúa calambres ni sueño.",
+      "en": "MedlinePlus says true deficiency is rare and that it does not currently advise supplements for blood pressure, heart disease or diabetes; it does not review cramps or sleep."
+    },
+    "cautions": {
+      "es": [
+        "El exceso es más probable con suplementos fuertes o laxantes de magnesio, sobre todo si el riñón no funciona bien.",
+        "Si tienes enfermedad del riñón, pregunta antes de usarlo.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Excess is more likely from high-strength supplements or magnesium laxatives, especially if the kidneys do not work well.",
+        "If you have kidney disease, ask before using it.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Magnesium in diet", "url": "https://medlineplus.gov/ency/article/002423.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "zinc",
+    "name": { "es": "Zinc", "en": "Zinc" },
+    "aka": ["suplemento de zinc"],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral presente en todas las células del cuerpo que apoya las defensas, el crecimiento, la cicatrización y los sentidos del gusto y el olfato.",
+      "en": "A mineral found in cells throughout the body that supports immune function, growth, wound healing and the senses of taste and smell."
+    },
+    "usedFor": {
+      "es": ["Cubrir lo que la comida no aporta, sobre todo en dietas bajas en proteína o vegetarianas", "Resfriados"],
+      "en": ["Covering what food does not provide, especially on low-protein or vegetarian diets", "Colds"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que tomarlo por meses podría bajar el riesgo de resfriarse y que empezarlo en las primeras 24 horas podría acortar los síntomas; no aconseja más de lo recomendado para esto.",
+      "en": "MedlinePlus says taking it for months may lower the risk of colds and starting within 24 hours may shorten symptoms; it does not advise more than recommended for this."
+    },
+    "cautions": {
+      "es": [
+        "Mucho zinc puede causar diarrea, cólicos y vómitos.",
+        "Usado mucho tiempo en exceso puede causar falta de cobre, hierro o magnesio.",
+        "Los aerosoles y geles nasales con zinc pueden causar pérdida del olfato.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Too much zinc can cause diarrhea, cramps and vomiting.",
+        "Long-term excess can lead to a lack of copper, iron or magnesium.",
+        "Zinc nasal sprays and gels can cause loss of smell.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Zinc in diet", "url": "https://medlineplus.gov/ency/article/002416.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "potassium",
+    "name": { "es": "Potasio", "en": "Potassium" },
+    "aka": ["suplemento de potasio"],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral que funciona como electrolito. Ayuda al corazón, los músculos y los huesos y al equilibrio de líquidos y ácidos del cuerpo.",
+      "en": "A mineral that works as an electrolyte. It supports the heart, muscles and bones and the body's fluid and acid balance."
+    },
+    "usedFor": {
+      "es": ["Corregir niveles bajos indicados por un médico", "Calambres y debilidad muscular"],
+      "en": ["Correcting low levels as directed by a doctor", "Muscle cramps and weakness"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica que el potasio bajo causa debilidad muscular y ritmos anormales del corazón, y que quienes lo necesitan reciben suplemento con plan de un proveedor de salud.",
+      "en": "MedlinePlus explains that low potassium causes muscle weakness and abnormal heart rhythms and that people who need it get supplements under a health care provider's plan."
+    },
+    "cautions": {
+      "es": [
+        "El exceso puede causar ritmos del corazón peligrosos.",
+        "Si tienes problemas del riñón o tomas ciertos medicamentos para la presión, no uses suplementos sin preguntar.",
+        "Los suplementos de potasio deben usarse con indicación médica.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Excess can cause dangerous heart rhythms.",
+        "If you have kidney problems or take certain blood pressure medicines, do not use supplements without asking.",
+        "Potassium supplements should be used on a doctor's advice.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Potassium in diet", "url": "https://medlineplus.gov/ency/article/002413.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "omega-3",
+    "name": { "es": "Omega-3 (aceite de pescado)", "en": "Omega-3 (fish oil)" },
+    "aka": ["aceite de pescado", "EPA y DHA", "fish oil", "aceite de krill"],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Grasas presentes en el pescado azul y otros alimentos. Los suplementos suelen traer EPA y DHA (aceite de pescado, de hígado de pescado, de krill o de algas).",
+      "en": "Fats found in oily fish and other foods. Supplements usually provide EPA and DHA (fish oil, fish liver oil, krill oil or algal oil)."
+    },
+    "usedFor": {
+      "es": ["Cuidar el corazón", "Bajar los triglicéridos", "Salud del cerebro y los ojos"],
+      "en": ["Heart health", "Lowering triglycerides", "Brain and eye health"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "NCCIH reporta que EPA y DHA bajan los triglicéridos alrededor de 15 % y podrían reducir un poco los eventos del corazón; para depresión, TDAH o los ojos la evidencia es incierta.",
+      "en": "NCCIH reports EPA and DHA lower triglycerides by about 15 percent and may slightly reduce heart events; for depression, ADHD or eye conditions the evidence is uncertain."
+    },
+    "cautions": {
+      "es": [
+        "Los efectos secundarios suelen ser leves: mal sabor, mal aliento, acidez o diarrea.",
+        "El aceite de hígado de pescado trae vitaminas A y D, que en exceso pueden dañar.",
+        "No cambies medicamentos recetados sin hablar con tu médico.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Side effects are usually mild: bad taste, bad breath, heartburn or diarrhea.",
+        "Fish liver oil contains vitamins A and D, which can be harmful in excess.",
+        "Do not change prescribed medicines without talking with your doctor.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Omega-3 Supplements: What You Need To Know",
+        "url": "https://www.nccih.nih.gov/health/omega3-supplements-what-you-need-to-know"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "melatonin",
+    "name": { "es": "Melatonina", "en": "Melatonin" },
+    "aka": ["hormona del sueño"],
+    "category": "otros",
+    "what": {
+      "es": "Hormona que el cerebro produce al oscurecer y que ayuda a regular el reloj interno y el sueño. Los suplementos suelen ser sintéticos.",
+      "en": "A hormone the brain makes in response to darkness that helps regulate the body clock and sleep. Supplements are mostly synthetic."
+    },
+    "usedFor": {
+      "es": ["Cambio de horario por viajes (jet lag)", "Ayudar a dormir"],
+      "en": ["Jet lag", "Helping with sleep"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que podría ayudar con el jet lag según estudios pequeños, y que no hay evidencia fuerte para recomendarla en el insomnio crónico.",
+      "en": "NCCIH says it may help with jet lag based on small studies and that there is not enough strong evidence to recommend it for chronic insomnia."
+    },
+    "cautions": {
+      "es": [
+        "Se desconoce su seguridad a largo plazo.",
+        "Las personas con epilepsia o que toman anticoagulantes necesitan supervisión médica.",
+        "Algunos productos no contienen lo que dice la etiqueta; guárdala fuera del alcance de los niños.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Its long-term safety is unknown.",
+        "People with epilepsy or taking blood thinners need medical supervision.",
+        "Some products do not contain what the label says; keep it out of children's reach.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Melatonin: What You Need To Know",
+        "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "ashwagandha",
+    "name": { "es": "Ashwagandha", "en": "Ashwagandha" },
+    "aka": ["Withania somnifera", "ginseng indio"],
+    "category": "plantas",
+    "what": {
+      "es": "Arbusto de la India, África y Oriente Medio cuya raíz y hojas se usan en suplementos. Tiene una larga historia en la medicina ayurvédica.",
+      "en": "A shrub from India, Africa and the Middle East whose root and leaf extracts are used in supplements. It has a long history in Ayurvedic medicine."
+    },
+    "usedFor": {
+      "es": ["Estrés y ansiedad", "Sueño", "Rendimiento deportivo"],
+      "en": ["Stress and anxiety", "Sleep", "Athletic performance"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que algunos preparados podrían ayudar con el insomnio y el estrés, pero para ansiedad la evidencia no es clara y para rendimiento deportivo no hay suficiente.",
+      "en": "NCCIH says some preparations may help with insomnia and stress, but for anxiety the evidence is unclear and for athletic performance there is not enough."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar somnolencia, malestar de estómago y diarrea; se han reportado casos raros de daño al hígado.",
+        "Puede interactuar con medicamentos para la diabetes, la presión, la tiroides, sedantes e inmunosupresores.",
+        "No se recomienda antes de una cirugía ni con enfermedades autoinmunes o de la tiroides.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause drowsiness, stomach upset and diarrhea; rare cases of liver injury have been reported.",
+        "It may interact with medicines for diabetes, blood pressure and thyroid, sedatives and immunosuppressants.",
+        "It is not recommended before surgery or with autoimmune or thyroid disorders.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Ashwagandha: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/ashwagandha" }],
+    "reviewed": false
+  },
+  {
+    "id": "turmeric",
+    "name": { "es": "Cúrcuma (curcumina)", "en": "Turmeric (curcumin)" },
+    "aka": ["curcumina", "Curcuma longa"],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de la familia del jengibre cuyo rizoma se usa en la cocina. Su color amarillo viene sobre todo de la curcumina.",
+      "en": "A plant in the ginger family whose rhizome is used in cooking. Its yellow color comes mainly from curcumin."
+    },
+    "usedFor": {
+      "es": ["Dolor de las articulaciones (osteoartritis)", "Colesterol alto", "Depresión y alergias"],
+      "en": ["Joint pain (osteoarthritis)", "High cholesterol", "Depression and allergies"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que no se sabe lo suficiente para concluir que sirva para algún propósito de salud; la evidencia inicial para la osteoartritis es positiva, pero hacen falta estudios mejores.",
+      "en": "NCCIH says we do not know enough to conclude it helps for any health purpose; initial evidence for osteoarthritis is positive, but better studies are needed."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar náuseas, acidez, malestar de estómago, diarrea o estreñimiento.",
+        "Los productos de curcumina muy absorbibles se han vinculado a daño del hígado; si notas cansancio, orina oscura o piel amarilla, suspéndelo y consulta.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause nausea, acid reflux, stomach upset, diarrhea or constipation.",
+        "Highly absorbable curcumin products have been linked to liver harm; if you notice fatigue, dark urine or yellow skin, stop and seek care.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Turmeric: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/turmeric" }],
+    "reviewed": false
+  },
+  {
+    "id": "ginger",
+    "name": { "es": "Jengibre", "en": "Ginger" },
+    "aka": ["Zingiber officinale", "ginger"],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de climas cálidos cuyo tallo subterráneo (rizoma) se usa como alimento y en suplementos.",
+      "en": "A plant from warm climates whose underground stem (rhizome) is used as food and in supplements."
+    },
+    "usedFor": {
+      "es": ["Náuseas del embarazo", "Cólicos menstruales", "Dolor de rodilla por osteoartritis"],
+      "en": ["Pregnancy-related nausea", "Menstrual cramps", "Knee pain from osteoarthritis"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "NCCIH dice que podría ayudar con las náuseas del embarazo y los cólicos menstruales; para el mareo por movimiento casi no se ha visto beneficio y la calidad de varios estudios es baja.",
+      "en": "NCCIH says it may help with pregnancy nausea and menstrual cramps; for motion sickness little benefit has been seen and the quality of several studies is low."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar molestias abdominales, acidez, diarrea e irritación de la boca y la garganta.",
+        "Algunas hierbas y medicamentos interactúan de forma dañina.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause abdominal discomfort, heartburn, diarrhea and mouth and throat irritation.",
+        "Some herbs and medicines interact in harmful ways.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Ginger: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/ginger" }],
+    "reviewed": false
+  },
+  {
+    "id": "green-tea-extract",
+    "name": { "es": "Té verde (extracto)", "en": "Green tea (extract)" },
+    "aka": ["extracto de té verde", "catequinas", "EGCG"],
+    "category": "plantas",
+    "what": {
+      "es": "Extracto de las hojas de Camellia sinensis, que se secan sin fermentar. El té verde en bebida contiene cafeína y catequinas.",
+      "en": "An extract of Camellia sinensis leaves, which are dried without fermenting. Green tea as a drink contains caffeine and catechins."
+    },
+    "usedFor": {
+      "es": ["Control del peso", "Bajar un poco el colesterol", "Se ha estudiado para la prevención de enfermedades crónicas"],
+      "en": ["Weight management", "Slightly lowering cholesterol", "Studied for the prevention of chronic disease"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que todavía no se pueden sacar conclusiones definitivas; el efecto en el peso es modesto y en el colesterol pequeño.",
+      "en": "NCCIH says definite conclusions cannot yet be reached; the effect on weight is modest and on cholesterol small."
+    },
+    "cautions": {
+      "es": [
+        "Los extractos en cápsulas o tabletas pueden causar daño al hígado, aunque no es común.",
+        "Puede causar náuseas, estreñimiento, molestias abdominales y subir la presión.",
+        "Puede reducir el efecto de algunos medicamentos; contiene cafeína.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Extracts in capsules or tablets can harm the liver, although this is uncommon.",
+        "It can cause nausea, constipation, abdominal discomfort and raise blood pressure.",
+        "It can reduce the effect of some medicines; it contains caffeine.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Green Tea: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/green-tea" }],
+    "reviewed": false
+  },
+  {
+    "id": "probiotics",
+    "name": { "es": "Probióticos", "en": "Probiotics" },
+    "aka": ["Lactobacillus", "Bifidobacterium", "flora intestinal"],
+    "category": "probioticos",
+    "what": {
+      "es": "Microorganismos vivos, como bacterias o levaduras, que se toman con la intención de beneficiar la salud. Están en el yogur, los fermentados y los suplementos.",
+      "en": "Live microorganisms, such as bacteria or yeasts, taken with the aim of benefiting health. They are found in yogurt, fermented foods and supplements."
+    },
+    "usedFor": {
+      "es": ["Diarrea por antibióticos", "Síntomas del colon irritable", "Salud digestiva en general"],
+      "en": ["Antibiotic-associated diarrhea", "Irritable bowel symptoms", "General digestive health"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "NCCIH dice que es moderadamente seguro que reducen el riesgo de diarrea por Clostridioides difficile con antibióticos; para otros usos los resultados varían según la cepa y la condición.",
+      "en": "NCCIH says it is moderately certain they reduce the risk of C. difficile diarrhea with antibiotics; for other uses results vary by strain and condition."
+    },
+    "cautions": {
+      "es": [
+        "En bebés prematuros pueden causar infecciones graves.",
+        "El riesgo es mayor con enfermedades graves o defensas bajas.",
+        "Algunos productos contienen microorganismos que no están en la etiqueta.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "In premature infants they can cause serious infections.",
+        "The risk is higher with serious illness or a weak immune system.",
+        "Some products contain microorganisms not listed on the label.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Probiotics: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "psyllium-fiber",
+    "name": { "es": "Fibra (psyllium)", "en": "Fiber (psyllium)" },
+    "aka": ["psyllium", "cáscara de psyllium", "fibra soluble"],
+    "category": "otros",
+    "what": {
+      "es": "Cáscara de la semilla de la planta Plantago ovata. Absorbe agua y forma una masa que ayuda a ablandar o a dar más forma a las heces.",
+      "en": "The seed husk of the Plantago ovata plant. It absorbs water and forms a bulky mass that helps soften or firm stools."
+    },
+    "usedFor": {
+      "es": ["Estreñimiento", "Bajar el colesterol", "Colon irritable"],
+      "en": ["Constipation", "Lowering cholesterol", "Irritable bowel"]
+    },
+    "evidence": "fuerte",
+    "evidenceNote": {
+      "es": "MedlinePlus lo califica como eficaz contra el estreñimiento y probablemente eficaz para el colesterol alto; en otros usos como el colon irritable es posiblemente eficaz.",
+      "en": "MedlinePlus rates it as effective for constipation and likely effective for high cholesterol; for other uses such as irritable bowel it is possibly effective."
+    },
+    "cautions": {
+      "es": [
+        "Debe tomarse con mucho líquido; sin él puede causar atragantamiento u obstrucción.",
+        "Puede causar gases, dolor de estómago, diarrea o estreñimiento, y rara vez alergia grave.",
+        "Puede reducir la absorción de algunos medicamentos y del hierro; sepáralos en el tiempo.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It must be taken with plenty of fluid; without it, it can cause choking or blockage.",
+        "It can cause gas, stomach pain, diarrhea or constipation, and rarely a severe allergy.",
+        "It can reduce the absorption of some medicines and iron; space them apart.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Blond Psyllium", "url": "https://medlineplus.gov/druginfo/natural/866.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "glucosamine",
+    "name": { "es": "Glucosamina", "en": "Glucosamine" },
+    "aka": ["sulfato de glucosamina"],
+    "category": "otros",
+    "what": {
+      "es": "Componente natural del cartílago de las articulaciones. En EE. UU. se vende como suplemento, sola o junto con condroitina.",
+      "en": "A natural component of joint cartilage. In the U.S. it is sold as a supplement, alone or together with chondroitin."
+    },
+    "usedFor": {
+      "es": ["Dolor de rodilla por osteoartritis", "Cuidar las articulaciones"],
+      "en": ["Knee pain from osteoarthritis", "Supporting joints"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que todavía es incierto si ayuda con los síntomas de la osteoartritis de rodilla; los estudios son inconsistentes y las guías médicas no coinciden.",
+      "en": "NCCIH says it is still uncertain whether it helps knee osteoarthritis symptoms; studies are inconsistent and medical guidelines disagree."
+    },
+    "cautions": {
+      "es": [
+        "Podría subir el azúcar en la sangre en algunas personas.",
+        "Se ha asociado con más riesgo de sangrado en personas que toman warfarina.",
+        "Hay poca información sobre su seguridad en el embarazo y la lactancia.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It may raise blood sugar in some people.",
+        "It has been linked to a higher bleeding risk in people taking warfarin.",
+        "Little is known about its safety in pregnancy and breastfeeding.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Glucosamine and Chondroitin for Osteoarthritis",
+        "url": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "chondroitin",
+    "name": { "es": "Condroitina", "en": "Chondroitin" },
+    "aka": ["sulfato de condroitina"],
+    "category": "otros",
+    "what": {
+      "es": "Componente natural del cartílago que ayuda a que resista la compresión. Se vende como suplemento, sola o junto con glucosamina.",
+      "en": "A natural component of cartilage that helps it resist compression. It is sold as a supplement, alone or together with glucosamine."
+    },
+    "usedFor": {
+      "es": ["Dolor de rodilla por osteoartritis", "Osteoartritis de las manos"],
+      "en": ["Knee pain from osteoarthritis", "Hand osteoarthritis"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH reporta un beneficio con mucha inconsistencia entre estudios; algunas guías la recomiendan para la mano y otras desaconsejan su uso en la rodilla.",
+      "en": "NCCIH reports a benefit with much inconsistency across studies; some guidelines recommend it for the hand and others advise against it for the knee."
+    },
+    "cautions": {
+      "es": [
+        "Se ha asociado con más riesgo de sangrado en personas que toman warfarina.",
+        "En grandes estudios no se han visto problemas de seguridad importantes en la osteoartritis.",
+        "Hay poca información sobre su seguridad en el embarazo y la lactancia.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It has been linked to a higher bleeding risk in people taking warfarin.",
+        "Large studies have found no major safety problems for osteoarthritis use.",
+        "Little is known about its safety in pregnancy and breastfeeding.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Glucosamine and Chondroitin for Osteoarthritis",
+        "url": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
+      }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "coenzyme-q10",
+    "name": { "es": "Coenzima Q10", "en": "Coenzyme Q10" },
+    "aka": ["CoQ10", "ubiquinona", "ubiquinol"],
+    "category": "otros",
+    "what": {
+      "es": "Sustancia que el cuerpo produce de forma natural. En EE. UU. se vende como suplemento dietético.",
+      "en": "A substance naturally present in the human body. In the U.S. it is sold as a dietary supplement."
+    },
+    "usedFor": {
+      "es": ["Salud del corazón", "Dolor muscular por estatinas", "Energía"],
+      "en": ["Heart health", "Muscle pain from statins", "Energy"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que los resultados para la prevención de enfermedades del corazón y la insuficiencia cardíaca no son concluyentes y que la evidencia no apoya que alivie el dolor muscular por estatinas.",
+      "en": "NCCIH says results for preventing heart disease and for heart failure are inconclusive and that the evidence does not support relief of statin muscle pain."
+    },
+    "cautions": {
+      "es": [
+        "No se han reportado efectos secundarios graves; puede causar insomnio o molestias digestivas leves.",
+        "Puede interactuar con la warfarina y la insulina.",
+        "Podría no ser compatible con algunos tratamientos contra el cáncer.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "No serious side effects have been reported; it may cause mild insomnia or digestive upset.",
+        "It may interact with warfarin and insulin.",
+        "It may not be compatible with some cancer treatments.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Coenzyme Q10", "url": "https://www.nccih.nih.gov/health/coenzyme-q10" }],
+    "reviewed": false
+  },
+  {
+    "id": "biotin",
+    "name": { "es": "Biotina", "en": "Biotin" },
+    "aka": ["vitamina B7", "vitamina H"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina B (B7) presente en alimentos como el huevo, la leche y el banano. Ayuda al cuerpo a descomponer grasas y carbohidratos.",
+      "en": "A B vitamin (B7) found in foods such as eggs, milk and bananas. It helps the body break down fats and carbohydrates."
+    },
+    "usedFor": {
+      "es": ["Cabello y uñas", "Corregir su falta"],
+      "en": ["Hair and nails", "Correcting a deficiency"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como probablemente eficaz para tratar su falta, pero dice que no hay buena evidencia para la caída del cabello ni las uñas quebradizas.",
+      "en": "MedlinePlus rates it as likely effective for treating its deficiency, but says there is no good evidence for hair loss or brittle nails."
+    },
+    "cautions": {
+      "es": [
+        "Puede alterar muchos análisis de sangre y dar resultados falsos; avisa a tu médico si la tomas.",
+        "Las claras de huevo crudas pueden causar su falta al impedir que se absorba.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can distort many blood tests and give false results; tell your doctor if you take it.",
+        "Raw egg whites can cause a deficiency by blocking its absorption.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      { "name": "MedlinePlus: Biotin", "url": "https://medlineplus.gov/druginfo/natural/313.html" },
+      { "name": "MedlinePlus: Pantothenic acid and biotin", "url": "https://medlineplus.gov/ency/article/002410.htm" }
+    ],
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-a",
+    "name": { "es": "Vitamina A", "en": "Vitamin A" },
+    "aka": ["retinol", "betacaroteno"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina liposoluble que se guarda en el hígado. Ayuda a la vista, sobre todo con poca luz, a la piel, los huesos y los dientes.",
+      "en": "A fat-soluble vitamin stored in the liver. It supports vision, especially in low light, and skin, bones and teeth."
+    },
+    "usedFor": {
+      "es": ["Cuidar la vista", "Cubrir su falta"],
+      "en": ["Eye health", "Covering a deficiency"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica que su falta causa ceguera nocturna y daño de la córnea y que es rara en EE. UU.; no califica la eficacia de los suplementos.",
+      "en": "MedlinePlus explains that a lack of it causes night blindness and corneal damage and that it is rare in the U.S.; it does not rate how well supplements work."
+    },
+    "cautions": {
+      "es": [
+        "El exceso de vitamina A ya formada se acumula y puede causar envenenamiento; los niños son más sensibles.",
+        "Los suplementos de betacaroteno no reducen el riesgo de cáncer y pueden aumentarlo en fumadores.",
+        "Los productos con vitamina A para la piel no deben tragarse.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Excess preformed vitamin A builds up and can cause poisoning; children are more sensitive.",
+        "Beta-carotene supplements do not lower cancer risk and may raise it in smokers.",
+        "Skin products containing vitamin A should not be swallowed.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Vitamin A", "url": "https://medlineplus.gov/ency/article/002400.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-e",
+    "name": { "es": "Vitamina E", "en": "Vitamin E" },
+    "aka": ["tocoferol", "alfa-tocoferol"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina liposoluble con efecto antioxidante que ayuda a proteger las células y apoya las defensas. Está en aceites vegetales, nueces y semillas.",
+      "en": "A fat-soluble vitamin with antioxidant action that helps protect cells and supports immune defenses. It is found in vegetable oils, nuts and seeds."
+    },
+    "usedFor": {
+      "es": ["Antioxidante", "Cuidar la piel", "Se ha estudiado para la prevención de enfermedades"],
+      "en": ["Antioxidant", "Skin care", "Studied for the prevention of disease"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que falta investigar si puede prevenir el cáncer, las enfermedades del corazón, la demencia o el derrame; recomienda obtenerla sobre todo de los alimentos.",
+      "en": "MedlinePlus says more research is needed on whether it can prevent cancer, heart disease, dementia or stroke; it recommends getting it mainly from food."
+    },
+    "cautions": {
+      "es": [
+        "En suplementos altos puede aumentar el riesgo de sangrado en el cerebro.",
+        "Niveles altos podrían aumentar el riesgo de defectos de nacimiento.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "High-strength supplements may increase the risk of bleeding in the brain.",
+        "High levels may increase the risk of birth defects.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Vitamin E", "url": "https://medlineplus.gov/ency/article/002406.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-k",
+    "name": { "es": "Vitamina K (incluye K2)", "en": "Vitamin K (including K2)" },
+    "aka": ["vitamina K2", "K2", "menaquinona", "vitamina de la coagulación"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina liposoluble que el hígado necesita para fabricar los factores que coagulan la sangre. La fuente consultada habla de la vitamina K en general, sin separar la K2.",
+      "en": "A fat-soluble vitamin the liver needs to make blood clotting factors. The source consulted covers vitamin K in general, without separating K2."
+    },
+    "usedFor": {
+      "es": ["Coagulación de la sangre", "Cuidar los huesos"],
+      "en": ["Blood clotting", "Supporting bones"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica su papel en la coagulación y dice que algunos estudios sugieren que ayuda a mantener los huesos fuertes en personas mayores; no evalúa la K2 por separado.",
+      "en": "MedlinePlus explains its role in clotting and says some studies suggest it helps keep bones strong in older adults; it does not assess K2 separately."
+    },
+    "cautions": {
+      "es": [
+        "Afecta el efecto de la warfarina; si la tomas, no cambies tu consumo sin hablar con tu médico.",
+        "La falta es muy rara y suele ser por problemas de absorción o uso prolongado de antibióticos.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It affects how warfarin works; if you take it, do not change your intake without talking with your doctor.",
+        "Deficiency is very rare and is usually due to absorption problems or long antibiotic use.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Vitamin K", "url": "https://medlineplus.gov/ency/article/002407.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "selenium",
+    "name": { "es": "Selenio", "en": "Selenium" },
+    "aka": ["suplemento de selenio"],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral traza esencial que ayuda al cuerpo a fabricar enzimas antioxidantes que previenen el daño a las células. Viene de la comida.",
+      "en": "An essential trace mineral that helps the body make antioxidant enzymes that help prevent cell damage. It comes from food."
+    },
+    "usedFor": {
+      "es": ["Antioxidante", "Se ha estudiado para ciertos tipos de cáncer", "Salud de la tiroides"],
+      "en": ["Antioxidant", "Studied for certain types of cancer", "Thyroid health"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que algunas investigaciones sugieren beneficios, pero hacen falta más estudios y por ahora no se recomiendan suplementos adicionales a la comida para eso.",
+      "en": "MedlinePlus says some research suggests benefits but more studies are needed and supplements beyond food are not currently recommended for this."
+    },
+    "cautions": {
+      "es": [
+        "El exceso causa selenosis: caída del cabello, problemas en las uñas, náuseas, cansancio y daño leve a los nervios.",
+        "La falta es rara en EE. UU.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Excess causes selenosis: hair loss, nail problems, nausea, fatigue and mild nerve damage.",
+        "Deficiency is rare in the U.S.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Selenium in diet", "url": "https://medlineplus.gov/ency/article/002414.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "iodine",
+    "name": { "es": "Yodo", "en": "Iodine" },
+    "aka": ["suplemento de yodo", "yoduro de potasio"],
+    "category": "minerales",
+    "what": {
+      "es": "Mineral traza que el cuerpo necesita para que la tiroides funcione y fabrique sus hormonas.",
+      "en": "A trace mineral the body needs for the thyroid to work and make its hormones."
+    },
+    "usedFor": {
+      "es": ["Apoyar la tiroides", "Se ha estudiado para la prevención del bocio por falta de yodo"],
+      "en": ["Supporting the thyroid", "Studied for the prevention of goiter from iodine deficiency"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica que su falta prolongada puede causar bocio e hipotiroidismo; no califica la eficacia de los suplementos.",
+      "en": "MedlinePlus explains that a prolonged lack can cause goiter and hypothyroidism; it does not rate how well supplements work."
+    },
+    "cautions": {
+      "es": [
+        "Cantidades muy altas pueden reducir el funcionamiento de la tiroides.",
+        "Combinado con medicamentos antitiroideos puede causar hipotiroidismo.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Very high intake can reduce thyroid function.",
+        "Combined with antithyroid medicines it can cause hypothyroidism.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Iodine in diet", "url": "https://medlineplus.gov/ency/article/002421.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "spirulina",
+    "name": { "es": "Espirulina (alga azul-verde)", "en": "Spirulina (blue-green algae)" },
+    "aka": ["alga espirulina", "Spirulina platensis", "algas verdeazules"],
+    "category": "otros",
+    "what": {
+      "es": "Grupo de bacterias (cianobacterias) conocidas como algas azul-verdes. La espirulina es una de ellas y se vende en polvo o tabletas.",
+      "en": "A group of bacteria (cyanobacteria) known as blue-green algae. Spirulina is one of them and is sold as powder or tablets."
+    },
+    "usedFor": {
+      "es": ["Complemento de proteína", "Presión alta", "Colesterol y diabetes"],
+      "en": ["Protein supplementation", "High blood pressure", "Cholesterol and diabetes"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para bajar la presión en algunas personas con presión alta; para los demás usos no hay información confiable suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for lowering blood pressure in some people with high blood pressure; for other uses there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Los productos contaminados son posiblemente inseguros y se han vinculado a daño del hígado.",
+        "Evítala si tienes una enfermedad autoinmune; podría empeorarla.",
+        "Puede interactuar con medicamentos para la diabetes, inmunosupresores y anticoagulantes.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Contaminated products are possibly unsafe and have been linked to liver damage.",
+        "Avoid it if you have an autoimmune disease; it may worsen it.",
+        "It may interact with diabetes medicines, immunosuppressants and blood thinners.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Blue-Green Algae", "url": "https://medlineplus.gov/druginfo/natural/923.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "maca",
+    "name": { "es": "Maca", "en": "Maca" },
+    "aka": ["ginseng peruano", "Lepidium meyenii"],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz de los Andes emparentada con el rábano que se cultiva desde hace mucho como alimento. También se vende en polvo y cápsulas.",
+      "en": "An Andean root related to radish that has long been grown as a food. It is also sold as powder and capsules."
+    },
+    "usedFor": {
+      "es": ["Deseo sexual", "Fertilidad masculina", "Molestias después de la menopausia"],
+      "en": ["Sexual desire", "Male fertility", "Problems after menopause"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información confiable suficiente para saber si ayuda y que no hay buena evidencia científica para estos usos.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and no good scientific evidence for these uses."
+    },
+    "cautions": {
+      "es": [
+        "En comida se considera segura para la mayoría; en cantidades de suplemento el uso corto es posiblemente seguro.",
+        "Los extractos podrían actuar como el estrógeno; evítalos si tienes una condición sensible a las hormonas.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "As food it is considered safe for most people; in supplement amounts short-term use is possibly safe.",
+        "Extracts might act like estrogen; avoid them if you have a hormone-sensitive condition.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Maca", "url": "https://medlineplus.gov/druginfo/natural/555.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "asian-ginseng",
+    "name": { "es": "Ginseng (asiático)", "en": "Ginseng (Asian)" },
+    "aka": ["Panax ginseng", "ginseng coreano", "ginseng rojo"],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz originaria del Lejano Oriente usada en la medicina china tradicional. Sus compuestos principales se llaman ginsenósidos.",
+      "en": "A root native to the Far East used in traditional Chinese medicine. Its main compounds are called ginsenosides."
+    },
+    "usedFor": {
+      "es": ["Cansancio y estrés", "Función mental", "Rendimiento deportivo"],
+      "en": ["Fatigue and stress", "Mental function", "Athletic performance"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que podría tener un efecto pequeño en el cansancio y quizá en la función mental, pero la mayoría de la investigación indica que no mejora el rendimiento deportivo.",
+      "en": "NCCIH says it may have a small effect on fatigue and possibly on mental function, but most research shows it does not improve athletic performance."
+    },
+    "cautions": {
+      "es": [
+        "El efecto secundario más común es el insomnio; raramente causa erupción, daño al hígado o alergia grave.",
+        "Puede bajar el azúcar en la sangre y afectar la coagulación.",
+        "Se desconoce su seguridad a largo plazo.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "The most common side effect is insomnia; rarely it causes rash, liver damage or severe allergy.",
+        "It may lower blood sugar and interfere with blood clotting.",
+        "Its long-term safety is questioned.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Asian Ginseng: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/asian-ginseng" }],
+    "reviewed": false
+  },
+  {
+    "id": "valerian",
+    "name": { "es": "Valeriana", "en": "Valerian" },
+    "aka": ["raíz de valeriana", "Valeriana officinalis"],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de Europa y Asia cuya raíz y rizomas se usan en suplementos y tés para el sueño y los nervios.",
+      "en": "A plant from Europe and Asia whose roots and rhizomes are used in supplements and teas for sleep and nerves."
+    },
+    "usedFor": {
+      "es": ["Insomnio", "Ansiedad y estrés"],
+      "en": ["Insomnia", "Anxiety and stress"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no hay suficiente evidencia para saber si sirve para alguna condición; para el insomnio los resultados son inconsistentes.",
+      "en": "NCCIH says there is not enough evidence to know whether it helps for any condition; for insomnia results are inconsistent."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar dolor de cabeza, malestar de estómago, sueños vívidos o agitación.",
+        "No lo combines con alcohol ni sedantes.",
+        "Rara vez se ha reportado daño al hígado, sobre todo al mezclarla con otras hierbas.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause headache, stomach upset, vivid dreams or restlessness.",
+        "Do not combine it with alcohol or sedatives.",
+        "Liver injury has rarely been reported, mostly when mixed with other herbs.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Valerian: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/valerian" }],
+    "reviewed": false
+  },
+  {
+    "id": "echinacea",
+    "name": { "es": "Equinácea", "en": "Echinacea" },
+    "aka": ["Echinacea purpurea", "flor de cono púrpura"],
+    "category": "plantas",
+    "what": {
+      "es": "Grupo de plantas emparentadas con el girasol, originarias de Norteamérica, que se usan en suplementos con la idea de estimular las defensas.",
+      "en": "A group of plants related to sunflowers, native to North America, used in supplements on the idea that they may stimulate the immune system."
+    },
+    "usedFor": {
+      "es": ["Resfriado común", "Infecciones respiratorias"],
+      "en": ["Common cold", "Respiratory infections"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que podría reducir un poco la probabilidad de resfriarse; todavía no está claro si acorta el resfriado.",
+      "en": "NCCIH says it may slightly reduce your chances of catching a cold; it is still unclear whether it shortens a cold."
+    },
+    "cautions": {
+      "es": [
+        "Algunas personas tienen reacciones alérgicas, que pueden ser graves.",
+        "Lo más común son síntomas digestivos como dolor de abdomen y náuseas.",
+        "Podría interactuar con inmunosupresores.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Some people have allergic reactions, which can be severe.",
+        "The most common effects are digestive, such as abdominal pain and nausea.",
+        "It may interact with immunosuppressants.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Echinacea: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/echinacea" }],
+    "reviewed": false
+  },
+  {
+    "id": "garlic",
+    "name": { "es": "Ajo (suplemento)", "en": "Garlic (supplement)" },
+    "aka": ["extracto de ajo", "Allium sativum", "ajo envejecido"],
+    "category": "plantas",
+    "what": {
+      "es": "Planta usada desde hace siglos en la comida y en la salud. Se vende como suplemento en cápsulas, tabletas o extractos.",
+      "en": "A plant used for centuries in food and for health. It is sold as a supplement in capsules, tablets or extracts."
+    },
+    "usedFor": {
+      "es": ["Colesterol alto", "Presión alta", "Azúcar en la sangre"],
+      "en": ["High cholesterol", "High blood pressure", "Blood sugar"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que los suplementos podrían bajar un poco el colesterol total y el LDL; para la presión hay evidencia limitada y para la inmunidad muy poca investigación.",
+      "en": "NCCIH says supplements may lower total and LDL cholesterol a little; for blood pressure the evidence is limited and for immune function there is very little research."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar mal aliento y olor corporal, dolor de estómago, gases y náuseas.",
+        "Puede aumentar el riesgo de sangrado; avisa antes de una cirugía.",
+        "Puede interactuar con anticoagulantes y aspirina.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause bad breath and body odor, stomach pain, gas and nausea.",
+        "It may increase bleeding risk; tell your providers before surgery.",
+        "It may interact with blood thinners and aspirin.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Garlic: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/garlic" }],
+    "reviewed": false
+  },
+  {
+    "id": "apple-cider-vinegar",
+    "name": { "es": "Vinagre de manzana (cápsulas)", "en": "Apple cider vinegar (capsules)" },
+    "aka": ["vinagre de sidra", "apple cider vinegar", "gomitas de vinagre de manzana"],
+    "category": "otros",
+    "what": {
+      "es": "Jugo fermentado de manzanas que contiene ácido acético. Se usa en la cocina y también se vende en cápsulas, líquido y gomitas.",
+      "en": "Fermented apple juice that contains acetic acid. It is used in cooking and also sold as capsules, liquid and gummies."
+    },
+    "usedFor": {
+      "es": ["Control del peso", "Azúcar en la sangre", "Rendimiento deportivo"],
+      "en": ["Weight management", "Blood sugar", "Athletic performance"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay información confiable suficiente para saber si ayuda y que no hay buena evidencia científica para estos usos.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and no good scientific evidence for these uses."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades grandes durante mucho tiempo es posiblemente inseguro y puede bajar el potasio.",
+        "Puede causar quemaduras químicas en la piel o en la garganta si se usa sin diluir.",
+        "Puede interactuar con insulina, medicamentos para la diabetes, digoxina y diuréticos.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "In large amounts over a long time it is possibly unsafe and can lower potassium.",
+        "It can cause chemical burns on the skin or throat if used undiluted.",
+        "It may interact with insulin, diabetes medicines, digoxin and diuretics.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Apple Cider Vinegar", "url": "https://medlineplus.gov/druginfo/natural/816.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "caffeine",
+    "name": { "es": "Cafeína", "en": "Caffeine" },
+    "aka": ["café", "cafeína anhidra", "bebidas energéticas"],
+    "category": "rendimiento",
+    "what": {
+      "es": "Sustancia amarga presente de forma natural en más de 60 plantas, como el café, el té y el cacao. También se añade a medicamentos, bebidas y suplementos.",
+      "en": "A bitter substance found naturally in more than 60 plants, such as coffee, tea and cacao. It is also added to medicines, drinks and supplements."
+    },
+    "usedFor": {
+      "es": ["Sentirse más despierto", "Energía y rendimiento"],
+      "en": ["Feeling more awake", "Energy and performance"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que estimula el sistema nervioso y da sensación de alerta; para las bebidas energéticas la evidencia de mejorar la resistencia es limitada y no alcanza para fuerza o potencia.",
+      "en": "MedlinePlus says it stimulates the nervous system and makes you feel more awake; for energy drinks the evidence of improved endurance is limited and not enough for strength or power."
+    },
+    "cautions": {
+      "es": [
+        "Mucha cafeína puede causar nerviosismo, temblor, insomnio, dolor de cabeza, ansiedad y corazón acelerado.",
+        "Puede subir la presión; ten cuidado si tienes problemas del corazón o la presión.",
+        "Puede crear dependencia y causar dolor de cabeza al dejarla.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Too much caffeine can cause jitters, shakiness, insomnia, headache, anxiety and a fast heart rate.",
+        "It can raise blood pressure; be careful if you have heart or blood pressure problems.",
+        "It can lead to dependence and cause headaches when you stop.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Caffeine", "url": "https://medlineplus.gov/caffeine.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "electrolytes",
+    "name": { "es": "Electrolitos", "en": "Electrolytes" },
+    "aka": ["sales de rehidratación", "sodio, potasio y magnesio", "bebidas isotónicas"],
+    "category": "minerales",
+    "what": {
+      "es": "Minerales en la sangre y otros líquidos del cuerpo con carga eléctrica: calcio, cloruro, magnesio, fósforo, potasio y sodio. Se pierden al sudar.",
+      "en": "Minerals in the blood and other body fluids that carry an electric charge: calcium, chloride, magnesium, phosphorus, potassium and sodium. They are lost through sweat."
+    },
+    "usedFor": {
+      "es": ["Reponer lo que se pierde al sudar", "Hidratación durante el ejercicio"],
+      "en": ["Replacing what is lost through sweat", "Hydration during exercise"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica qué son y que se reponen tomando líquidos que los contengan; no evalúa suplementos ni bebidas para deportistas.",
+      "en": "MedlinePlus explains what they are and that they are replaced by drinking fluids that contain them; it does not review supplements or sports drinks."
+    },
+    "cautions": {
+      "es": [
+        "Un desequilibrio de electrolitos puede ser serio; se mide con análisis de sangre u orina.",
+        "Si tienes problemas del riñón, del corazón o presión alta, pregunta antes de usar productos con sodio o potasio.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "An electrolyte imbalance can be serious; it is measured with blood or urine tests.",
+        "If you have kidney, heart or high blood pressure problems, ask before using products with sodium or potassium.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Electrolytes", "url": "https://medlineplus.gov/ency/article/002350.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "multivitamin",
+    "name": { "es": "Multivitamínico", "en": "Multivitamin" },
+    "aka": ["multivitaminas", "vitaminas y minerales", "complejo multivitamínico"],
+    "category": "vitaminas",
+    "what": {
+      "es": "Suplemento que combina varias vitaminas y minerales en una sola pastilla, gomita, polvo o líquido.",
+      "en": "A supplement that combines several vitamins and minerals in a single pill, gummy, powder or liquid."
+    },
+    "usedFor": {
+      "es": ["Cubrir lo que la comida no aporta", "Apoyar la salud en general"],
+      "en": ["Covering what food does not provide", "General health support"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que la mejor forma de obtener vitaminas es una dieta variada y que los suplementos pueden ayudar si la comida no aporta lo suficiente.",
+      "en": "MedlinePlus says the best way to get vitamins is a varied diet and that supplements can help if food does not provide enough."
+    },
+    "cautions": {
+      "es": [
+        "No pases del 100 % de lo recomendado sin supervisión médica; las vitaminas A, D, E y K se acumulan en el cuerpo.",
+        "Revisa la etiqueta por azúcares añadidos u otros aditivos.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Do not go above 100 percent of the recommended amounts without medical supervision; vitamins A, D, E and K build up in the body.",
+        "Check the label for added sugars or other additives.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Vitamins", "url": "https://medlineplus.gov/ency/article/002399.htm" }],
+    "reviewed": false
+  },
+  {
+    "id": "cinnamon",
+    "name": { "es": "Canela (suplemento)", "en": "Cinnamon (supplement)" },
+    "aka": ["canela de Ceilán", "canela cassia", "Cinnamomum"],
+    "category": "plantas",
+    "what": {
+      "es": "Especia que se hace de la corteza seca de árboles Cinnamomum. La canela cassia es la que más se vende en Norteamérica y la de Ceilán se considera la «verdadera».",
+      "en": "A spice made from the dried bark of Cinnamomum trees. Cassia cinnamon is the type most sold in North America and Ceylon cinnamon is considered 'true' cinnamon."
+    },
+    "usedFor": {
+      "es": ["Azúcar en la sangre y diabetes", "Control del peso"],
+      "en": ["Blood sugar and diabetes", "Weight management"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que la investigación no respalda con claridad su uso para ninguna condición de salud y que no está claro si ayuda para la diabetes o el peso.",
+      "en": "NCCIH says research does not clearly support using it for any health condition and it is unclear whether it helps for diabetes or weight."
+    },
+    "cautions": {
+      "es": [
+        "La canela cassia contiene cumarina, que se ha relacionado con efectos en el hígado; algunos productos tienen mucha.",
+        "Nunca comas canela en polvo como reto de internet: puede causar daño serio.",
+        "Los productos pueden no indicar qué especie contienen.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Cassia cinnamon contains coumarin, which has been linked to liver effects; some products contain a lot.",
+        "Never eat cinnamon powder as an internet challenge: it can cause serious harm.",
+        "Products may not state which species they contain.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Cinnamon: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/cinnamon" }],
+    "reviewed": false
+  },
+  {
+    "id": "ginkgo",
+    "name": { "es": "Ginkgo biloba", "en": "Ginkgo biloba" },
+    "aka": ["ginkgo", "extracto de hoja de ginkgo"],
+    "category": "plantas",
+    "what": {
+      "es": "Árbol muy antiguo cuyo extracto de hojas es la forma más común del suplemento.",
+      "en": "A very old tree species whose leaf extract is the most common form of the supplement."
+    },
+    "usedFor": {
+      "es": ["Memoria y concentración", "Demencia", "Zumbido en los oídos (tinnitus)"],
+      "en": ["Memory and focus", "Dementia", "Ringing in the ears (tinnitus)"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no hay evidencia concluyente de que sirva para ninguna condición; no se ha demostrado que prevenga la demencia y no parece ayudar con el tinnitus.",
+      "en": "NCCIH says there is no conclusive evidence it helps for any condition; it has not been shown to prevent dementia and does not appear to help tinnitus."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar mareo, molestias digestivas y dolor de cabeza.",
+        "Puede aumentar el riesgo de sangrado en quienes toman anticoagulantes como la warfarina.",
+        "Las semillas frescas son tóxicas.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause dizziness, digestive symptoms and headache.",
+        "It may raise bleeding risk in people taking blood thinners such as warfarin.",
+        "Fresh seeds are toxic.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Ginkgo: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/ginkgo" }],
+    "reviewed": false
+  },
+  {
+    "id": "milk-thistle",
+    "name": { "es": "Cardo mariano (silimarina)", "en": "Milk thistle (silymarin)" },
+    "aka": ["silimarina", "Silybum marianum"],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de Europa de flores moradas. Su componente principal en los extractos es la silimarina, una mezcla de compuestos.",
+      "en": "A tall European plant with purple flowers. The main component of its extracts is silymarin, a mixture of compounds."
+    },
+    "usedFor": {
+      "es": ["Cuidar el hígado", "Azúcar en la sangre", "Producción de leche materna"],
+      "en": ["Liver support", "Blood sugar", "Breast milk production"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no hay evidencia de alta calidad suficiente; para enfermedades del hígado los resultados son contradictorios y dos estudios no mostraron beneficio.",
+      "en": "NCCIH says there is not enough high-quality evidence; for liver disease results are conflicting and two studies showed no benefit."
+    },
+    "cautions": {
+      "es": [
+        "Suele tolerarse bien; puede causar hinchazón, náuseas y gases.",
+        "Puede causar alergia, sobre todo si eres alérgico a plantas como la ambrosía o la margarita.",
+        "Algunos productos no contienen lo que dice la etiqueta o están contaminados.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It is usually well tolerated; it can cause bloating, nausea and gas.",
+        "It can cause allergic reactions, especially if you are allergic to plants such as ragweed or daisy.",
+        "Some products do not contain what the label says or are contaminated.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Milk Thistle: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/milk-thistle" }],
+    "reviewed": false
+  },
+  {
+    "id": "st-johns-wort",
+    "name": { "es": "Hierba de San Juan", "en": "St. John's wort" },
+    "aka": ["hipérico", "Hypericum perforatum"],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de flores amarillas con una larga historia en la medicina tradicional, que se vende en suplementos para el ánimo.",
+      "en": "A yellow-flowered plant with a long history in traditional medicine, sold in supplements for mood."
+    },
+    "usedFor": {
+      "es": ["Depresión leve o moderada", "Síntomas de la menopausia"],
+      "en": ["Mild or moderate depression", "Menopause symptoms"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "NCCIH dice que podría ayudar con la depresión leve o moderada; para la depresión grave no hay certeza y para otros usos la evidencia no es clara.",
+      "en": "NCCIH says it may be helpful for mild or moderate depression; for severe depression it is uncertain and for other uses the evidence is not clear."
+    },
+    "cautions": {
+      "es": [
+        "Puede debilitar el efecto de muchos medicamentos, incluidos antidepresivos, anticonceptivos, anticoagulantes y medicinas contra el VIH o el cáncer.",
+        "Combinada con antidepresivos puede causar efectos serotoninérgicos graves.",
+        "Puede causar reacciones graves de la piel con el sol.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can weaken the effect of many medicines, including antidepressants, birth control, blood thinners and HIV or cancer medicines.",
+        "Combined with antidepressants it can cause serious serotonin-related effects.",
+        "It can cause severe skin reactions in sunlight.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: St. John's Wort: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/st-johns-wort" }],
+    "reviewed": false
+  },
+  {
+    "id": "elderberry",
+    "name": { "es": "Saúco (elderberry)", "en": "Elderberry" },
+    "aka": ["sauco", "Sambucus nigra", "jarabe de saúco"],
+    "category": "plantas",
+    "what": {
+      "es": "Baya morada oscura del saúco negro o europeo. Se usa en la medicina popular y se vende como suplemento.",
+      "en": "The dark purple berry of the European or black elder tree. It is used in folk medicine and sold as a supplement."
+    },
+    "usedFor": {
+      "es": ["Resfriados y gripe", "Defensas"],
+      "en": ["Colds and flu", "Immune support"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que hay pocos estudios y que la investigación preliminar sugiere que podría aliviar síntomas de gripe y resfriado; no hay evidencia suficiente para COVID-19.",
+      "en": "NCCIH says few studies exist and preliminary research suggests it may relieve flu and cold symptoms; there is not enough evidence for COVID-19."
+    },
+    "cautions": {
+      "es": [
+        "Las bayas crudas o sin madurar y otras partes del árbol tienen sustancias tóxicas; cocinar las elimina.",
+        "Puede causar náuseas, vómitos y diarrea intensa si se come crudo.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Raw or unripe berries and other parts of the tree contain toxic substances; cooking removes them.",
+        "It can cause nausea, vomiting and severe diarrhea if eaten raw.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Elderberry: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/elderberry" }],
+    "reviewed": false
+  },
+  {
+    "id": "rhodiola",
+    "name": { "es": "Rhodiola", "en": "Rhodiola" },
+    "aka": ["Rhodiola rosea", "raíz dorada", "raíz ártica"],
+    "category": "plantas",
+    "what": {
+      "es": "Planta de regiones frías y de altura de Europa, Asia y Norteamérica que se usa en la medicina tradicional y en suplementos.",
+      "en": "A plant from cold, high-altitude regions of Europe, Asia and North America used in traditional medicine and in supplements."
+    },
+    "usedFor": {
+      "es": ["Estrés y cansancio", "Rendimiento deportivo", "Ánimo y concentración"],
+      "en": ["Stress and fatigue", "Athletic performance", "Mood and focus"]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que no hay evidencia confiable suficiente para saber si sirve para algún fin de salud y que casi toda la investigación en personas es de calidad baja a moderada.",
+      "en": "NCCIH says there is not enough reliable evidence to know whether it helps for any health purpose and most research in people is of low-to-moderate quality."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar mareo, dolor de cabeza, insomnio y sequedad o exceso de saliva.",
+        "Se han reportado interacciones con medicamentos para la presión como el losartán.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause dizziness, headache, insomnia and dry mouth or too much saliva.",
+        "Interactions with blood pressure medicines such as losartan have been reported.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "NCCIH: Rhodiola: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/rhodiola" }],
+    "reviewed": false
+  },
+  {
+    "id": "l-theanine",
+    "name": { "es": "L-teanina", "en": "L-theanine" },
+    "aka": ["teanina", "theanine"],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido presente en el té y en algunos hongos. Se parece al glutamato y podría influir en sustancias del cerebro como el GABA y la dopamina.",
+      "en": "An amino acid found in tea and some mushrooms. It is similar to glutamate and may affect brain chemicals such as GABA and dopamine."
+    },
+    "usedFor": {
+      "es": ["Concentración", "Estrés y ansiedad"],
+      "en": ["Focus", "Stress and anxiety"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para mantener la concentración en personas sanas; para ansiedad y estrés no hay información confiable suficiente.",
+      "en": "MedlinePlus rates it as possibly effective for helping healthy people stay focused; for anxiety and stress there is not enough reliable information."
+    },
+    "cautions": {
+      "es": [
+        "Es posiblemente segura en uso corto; puede causar dolor de cabeza y sueño.",
+        "Podría bajar la presión; úsala con cuidado si tomas medicamentos para la presión.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It is possibly safe for short-term use; it can cause headache and sleepiness.",
+        "It may lower blood pressure; use caution if you take blood pressure medicines.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Theanine", "url": "https://medlineplus.gov/druginfo/natural/1053.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "nac",
+    "name": { "es": "N-acetilcisteína (NAC)", "en": "N-acetyl cysteine (NAC)" },
+    "aka": ["NAC", "acetilcisteína"],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Compuesto derivado del aminoácido cisteína y antioxidante. Como medicamento se usa para tratar el envenenamiento por acetaminofén; también aparece en suplementos.",
+      "en": "A compound derived from the amino acid cysteine and an antioxidant. As a medicine it is used to treat acetaminophen poisoning; it also appears in supplements."
+    },
+    "usedFor": {
+      "es": ["Tos y problemas de los pulmones", "Gripe", "Sequedad de los ojos"],
+      "en": ["Cough and lung conditions", "Flu", "Dry eye"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para reducir los brotes de EPOC y la bronquitis; la mayoría de sus usos eficaces son como medicamento recetado, no como suplemento.",
+      "en": "MedlinePlus rates it as possibly effective for reducing COPD flare-ups and bronchitis; most of its effective uses are as a prescription medicine, not as a supplement."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar boca seca, náuseas, vómitos, diarrea y mal olor.",
+        "En personas con asma puede causar broncoespasmo.",
+        "Puede aumentar el riesgo de sangrado y debe suspenderse antes de una cirugía; no se combina con nitroglicerina.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause dry mouth, nausea, vomiting, diarrhea and a bad smell.",
+        "In people with asthma it can cause bronchospasm.",
+        "It may raise bleeding risk and should be stopped before surgery; it should not be combined with nitroglycerin.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: N-Acetyl Cysteine (NAC)", "url": "https://medlineplus.gov/druginfo/natural/1018.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "berberine",
+    "name": { "es": "Berberina", "en": "Berberine" },
+    "aka": ["berberina"],
+    "category": "plantas",
+    "what": {
+      "es": "Compuesto amarillo de sabor amargo presente en plantas como el sello de oro y la uva de Oregón. Se estudia por sus efectos en el azúcar en la sangre y la inflamación.",
+      "en": "A yellow, bitter compound found in plants such as goldenseal and Oregon grape. It is studied for its effects on blood sugar and inflammation."
+    },
+    "usedFor": {
+      "es": ["Azúcar en la sangre y diabetes", "Colesterol alto", "Presión alta"],
+      "en": ["Blood sugar and diabetes", "High cholesterol", "High blood pressure"]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para bajar un poco el azúcar en personas con diabetes y para ayudar con el colesterol total. Hay pocos estudios de buena calidad y sus resultados no son uniformes, así que la evidencia es limitada; para otros usos es insuficiente.",
+      "en": "MedlinePlus rates it as possibly effective for slightly lowering blood sugar in people with diabetes and for helping with total cholesterol. There are few good-quality studies and their results are not uniform, so the evidence is limited; for other uses it is insufficient."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar diarrea, estreñimiento, gases y malestar de estómago.",
+        "Es probablemente insegura en el embarazo, la lactancia y en recién nacidos.",
+        "Puede interactuar con muchos medicamentos, entre ellos ciclosporina, antidiabéticos y de la presión.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It can cause diarrhea, constipation, gas and stomach upset.",
+        "It is likely unsafe in pregnancy, breastfeeding and in newborns.",
+        "It may interact with many medicines, including cyclosporine, diabetes and blood pressure drugs.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Berberine", "url": "https://medlineplus.gov/druginfo/natural/1126.html" }],
+    "reviewed": false
+  },
+  {
+    "id": "alpha-lipoic-acid",
+    "name": { "es": "Ácido alfa lipoico", "en": "Alpha-lipoic acid" },
+    "aka": ["ALA", "ácido tióctico"],
+    "category": "otros",
+    "what": {
+      "es": "Antioxidante que el cuerpo produce y que usa para descomponer carbohidratos y sacar energía. También está en algunos alimentos y se vende como suplemento.",
+      "en": "An antioxidant the body makes and uses to break down carbohydrates and produce energy. It is also found in some foods and sold as a supplement."
+    },
+    "usedFor": {
+      "es": ["Dolor de los nervios por diabetes", "Colesterol alto", "Control del peso"],
+      "en": ["Diabetic nerve pain", "High cholesterol", "Weight management"]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la califica como posiblemente eficaz para el dolor nervioso por diabetes y para el colesterol, y posiblemente ineficaz para el azúcar en la sangre en la diabetes tipo 2.",
+      "en": "MedlinePlus rates it as possibly effective for diabetic nerve pain and cholesterol, and possibly ineffective for blood sugar in type 2 diabetes."
+    },
+    "cautions": {
+      "es": [
+        "Suele tolerarse bien; puede causar dolor de cabeza, acidez, náuseas y vómitos.",
+        "Puede bajar el azúcar en la sangre; avisa antes de una cirugía.",
+        "Puede interactuar con anticoagulantes, medicamentos para la tiroides, la diabetes y algunos contra el cáncer.",
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It is usually well tolerated; it can cause headache, heartburn, nausea and vomiting.",
+        "It can lower blood sugar; tell your providers before surgery.",
+        "It may interact with blood thinners, thyroid and diabetes medicines and some cancer drugs.",
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [{ "name": "MedlinePlus: Alpha-Lipoic Acid", "url": "https://medlineplus.gov/druginfo/natural/767.html" }],
+    "reviewed": false
+  }
+]

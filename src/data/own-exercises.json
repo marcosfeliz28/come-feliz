@@ -1,0 +1,1502 @@
+[
+  {
+    "id": "puente-de-gluteos",
+    "nombre": "Puente de glúteos",
+    "nombre_en": "Glute bridge",
+    "zona": "glutes",
+    "musculos": [
+      "glúteos",
+      "isquiotibiales"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate y apoya los dos pies con las rodillas dobladas.",
+      "Empuja el piso con los talones y levanta la cadera.",
+      "Baja despacio sin soltar la tensión de golpe."
+    ],
+    "errores": [
+      "Arquear la espalda.",
+      "Empujar solo con las puntas."
+    ],
+    "facil": "Levanta la cadera hasta donde la controles.",
+    "dificil": "Pausa arriba durante dos segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "patada-de-gluteo-en-cuatro",
+    "nombre": "Patada de glúteo en cuatro apoyos",
+    "nombre_en": "Quadruped hip extension",
+    "zona": "glutes",
+    "musculos": [
+      "glúteos",
+      "abdomen"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Apoya manos y rodillas.",
+      "Sube un muslo con la rodilla doblada.",
+      "Devuelve la rodilla despacio y cambia de lado al terminar."
+    ],
+    "errores": [
+      "Girar la pelvis.",
+      "Levantar la pierna arqueando la espalda."
+    ],
+    "facil": "Mueve la pierna en un recorrido corto.",
+    "dificil": "Mantén el muslo arriba un segundo.",
+    "series_sugeridas": "2 x 6-10 por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "paso-lateral-en-semisentadilla",
+    "nombre": "Paso lateral en semisentadilla",
+    "nombre_en": "Lateral squat walk",
+    "zona": "glutes",
+    "musculos": [
+      "glúteos",
+      "cuádriceps"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Dobla un poco rodillas y cadera.",
+      "Da un paso corto al lado y acerca el otro pie.",
+      "Completa los pasos y vuelve por el mismo camino."
+    ],
+    "errores": [
+      "Juntar y cruzar los pies.",
+      "Dejar caer las rodillas hacia dentro."
+    ],
+    "facil": "Empieza más erguido.",
+    "dificil": "Baja un poco más sin perder el control.",
+    "series_sugeridas": "2 x 5-8 pasos por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "puente-con-mancuerna",
+    "nombre": "Puente con mancuerna",
+    "nombre_en": "Dumbbell glute bridge",
+    "zona": "glutes",
+    "musculos": [
+      "glúteos",
+      "isquiotibiales"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Acuéstate con los pies apoyados y sujeta la mancuerna sobre la cadera.",
+      "Levanta la cadera empujando el piso.",
+      "Baja despacio con la mancuerna estable."
+    ],
+    "errores": [
+      "Soltar la mancuerna durante el movimiento.",
+      "Empujar la cadera más allá de donde controlas la espalda."
+    ],
+    "facil": "Usa una mancuerna liviana o hazlo sin peso.",
+    "dificil": "Haz una pausa arriba antes de bajar.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "empuje-de-cadera-con-barra",
+    "nombre": "Empuje de cadera con barra",
+    "nombre_en": "Barbell hip thrust",
+    "zona": "glutes",
+    "musculos": [
+      "glúteos",
+      "isquiotibiales"
+    ],
+    "equipo": "barra",
+    "nivel": "intermedio",
+    "pasos": [
+      "Apoya la parte alta de la espalda en un banco firme y centra la barra acolchada.",
+      "Empuja con los pies para levantar la cadera.",
+      "Termina con los hombros, la cadera y las rodillas alineados.",
+      "Baja sin dejar caer la barra."
+    ],
+    "errores": [
+      "Estirar la espalda para subir más.",
+      "Apoyar el banco sin fijarlo."
+    ],
+    "facil": "Practica primero con la barra vacía o sin carga.",
+    "dificil": "Aumenta un poco la carga cuando domines el recorrido.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "abduccion-en-maquina",
+    "nombre": "Abducción de cadera en máquina",
+    "nombre_en": "Machine hip abduction",
+    "zona": "glutes",
+    "musculos": [
+      "glúteo medio",
+      "glúteo menor"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento y apoya las piernas en las almohadillas.",
+      "Abre las rodillas con calma.",
+      "Cierra despacio sin golpear las placas."
+    ],
+    "errores": [
+      "Inclinarte para mover más peso.",
+      "Cerrar de golpe."
+    ],
+    "facil": "Reduce el peso y abre menos las rodillas.",
+    "dificil": "Haz una pausa breve con las rodillas abiertas.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "extension-de-cadera-en-maquina",
+    "nombre": "Extensión de cadera en máquina",
+    "nombre_en": "Machine hip extension",
+    "zona": "glutes",
+    "musculos": [
+      "glúteos",
+      "isquiotibiales"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ajusta la máquina y sujétate de los apoyos.",
+      "Lleva una pierna hacia atrás sin girar la pelvis.",
+      "Regresa con control y cambia de pierna al acabar."
+    ],
+    "errores": [
+      "Empujar con un tirón.",
+      "Arquear la espalda para ganar recorrido."
+    ],
+    "facil": "Usa menos peso y acorta el recorrido.",
+    "dificil": "Baja la pierna contando hasta tres.",
+    "series_sugeridas": "2 x 6-10 por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "peso-muerto-rumano-en-smith",
+    "nombre": "Peso muerto rumano en máquina guiada",
+    "nombre_en": "Smith machine Romanian deadlift",
+    "zona": "glutes",
+    "musculos": [
+      "glúteos",
+      "isquiotibiales"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Sujeta la barra guiada con las rodillas un poco dobladas.",
+      "Lleva la cadera atrás y baja la barra cerca de los muslos.",
+      "Detente al notar tensión detrás de las piernas sin redondear la espalda.",
+      "Sube llevando la cadera hacia delante."
+    ],
+    "errores": [
+      "Doblar demasiado las rodillas.",
+      "Redondear la espalda al bajar."
+    ],
+    "facil": "Reduce el peso y baja menos.",
+    "dificil": "Haz una bajada más lenta sin buscar profundidad extra.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "sentadilla-al-aire",
+    "nombre": "Sentadilla al aire",
+    "nombre_en": "Bodyweight squat",
+    "zona": "legs",
+    "musculos": [
+      "cuádriceps",
+      "glúteos"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Párate con los pies un poco separados.",
+      "Dobla rodillas y cadera como si fueras a sentarte.",
+      "Empuja el piso para ponerte de pie."
+    ],
+    "errores": [
+      "Despegar los talones.",
+      "Juntar las rodillas al subir."
+    ],
+    "facil": "Haz una sentadilla corta con un apoyo firme cerca.",
+    "dificil": "Pausa abajo un segundo.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "zancada-hacia-atras",
+    "nombre": "Zancada hacia atrás",
+    "nombre_en": "Reverse lunge",
+    "zona": "legs",
+    "musculos": [
+      "cuádriceps",
+      "glúteos"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Da un paso firme hacia atrás.",
+      "Dobla ambas rodillas manteniendo el torso estable.",
+      "Empuja con el pie de delante para volver."
+    ],
+    "errores": [
+      "Dar un paso demasiado corto.",
+      "Dejar que la rodilla de delante caiga hacia dentro."
+    ],
+    "facil": "Sujétate de una pared y baja menos.",
+    "dificil": "Sostén dos mancuernas livianas.",
+    "series_sugeridas": "2 x 6-10 por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "sentadilla-goblet",
+    "nombre": "Sentadilla goblet",
+    "nombre_en": "Goblet squat",
+    "zona": "legs",
+    "musculos": [
+      "cuádriceps",
+      "glúteos"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Sujeta una mancuerna frente al pecho.",
+      "Baja doblando cadera y rodillas con los pies firmes.",
+      "Empuja el piso para subir sin despegar la carga del pecho."
+    ],
+    "errores": [
+      "Dejar que la mancuerna se aleje.",
+      "Subir primero la cadera dejando el pecho atrás."
+    ],
+    "facil": "Usa una mancuerna más liviana.",
+    "dificil": "Baja en tres segundos y sube con control.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "peso-muerto-rumano-con-mancuernas",
+    "nombre": "Peso muerto rumano con mancuernas",
+    "nombre_en": "Dumbbell Romanian deadlift",
+    "zona": "legs",
+    "musculos": [
+      "isquiotibiales",
+      "glúteos"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Sujeta las mancuernas frente a los muslos.",
+      "Lleva la cadera atrás con las rodillas un poco dobladas.",
+      "Baja las mancuernas cerca de las piernas.",
+      "Vuelve a ponerte de pie apretando los glúteos."
+    ],
+    "errores": [
+      "Alejar las mancuernas del cuerpo.",
+      "Bajar más de lo que puedes sin doblar la espalda."
+    ],
+    "facil": "Practica el gesto sin peso.",
+    "dificil": "Añade carga poco a poco cuando controles la bajada.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "prensa-de-piernas",
+    "nombre": "Prensa de piernas",
+    "nombre_en": "Leg press",
+    "zona": "legs",
+    "musculos": [
+      "cuádriceps",
+      "glúteos"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento y apoya toda la planta de los pies en la plataforma.",
+      "Suelta el seguro según la máquina y baja sin despegar la cadera.",
+      "Empuja sin trabar las rodillas y coloca el seguro al terminar."
+    ],
+    "errores": [
+      "Despegar la cadera del respaldo.",
+      "Rebotar al fondo."
+    ],
+    "facil": "Reduce la carga y el recorrido.",
+    "dificil": "Haz la bajada más lenta.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "extension-de-rodilla",
+    "nombre": "Extensión de rodilla en máquina",
+    "nombre_en": "Leg extension",
+    "zona": "legs",
+    "musculos": [
+      "cuádriceps"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el rodillo por encima del tobillo y alinea la rodilla con el eje.",
+      "Estira las piernas de forma suave.",
+      "Vuelve a doblarlas sin dejar caer el peso."
+    ],
+    "errores": [
+      "Dar patadas bruscas.",
+      "Mover la cadera del asiento."
+    ],
+    "facil": "Reduce la carga.",
+    "dificil": "Mantén un segundo la posición alta sin forzar la rodilla.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "curl-femoral-sentado",
+    "nombre": "Curl femoral sentado",
+    "nombre_en": "Seated leg curl",
+    "zona": "legs",
+    "musculos": [
+      "isquiotibiales"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el respaldo y alinea las rodillas con el eje.",
+      "Dobla las rodillas llevando el rodillo hacia abajo.",
+      "Regresa con calma sin levantar la cadera."
+    ],
+    "errores": [
+      "Deslizarte hacia delante en el asiento.",
+      "Soltar el peso al regresar."
+    ],
+    "facil": "Usa una carga liviana.",
+    "dificil": "Controla el regreso durante tres segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "sentadilla-con-barra",
+    "nombre": "Sentadilla con barra",
+    "nombre_en": "Barbell back squat",
+    "zona": "legs",
+    "musculos": [
+      "cuádriceps",
+      "glúteos"
+    ],
+    "equipo": "barra",
+    "nivel": "avanzado",
+    "pasos": [
+      "Coloca la barra sobre la parte alta de la espalda y ajusta los seguros del soporte.",
+      "Sal del soporte con pasos cortos y afirma los pies.",
+      "Dobla cadera y rodillas sin perder el apoyo de los pies.",
+      "Sube estable y devuelve la barra al soporte."
+    ],
+    "errores": [
+      "Apoyar la barra en el cuello.",
+      "Bajar más de lo que controlas."
+    ],
+    "facil": "Ensaya con una barra liviana y supervisión.",
+    "dificil": "Suma carga en incrementos pequeños sin perder la técnica.",
+    "series_sugeridas": "3 x 5-8",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "elevacion-de-talones-de-pie",
+    "nombre": "Elevación de talones de pie",
+    "nombre_en": "Standing calf raise",
+    "zona": "calves",
+    "musculos": [
+      "pantorrillas"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Párate con una mano en una pared estable.",
+      "Sube los talones con el peso repartido entre los pies.",
+      "Baja despacio hasta apoyar los talones."
+    ],
+    "errores": [
+      "Rebotar en el piso.",
+      "Cargar todo el peso en el borde externo del pie."
+    ],
+    "facil": "Usa las dos manos en la pared.",
+    "dificil": "Hazlo con una pierna y un apoyo firme.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "pantorrilla-en-maquina-sentado",
+    "nombre": "Pantorrilla en máquina sentado",
+    "nombre_en": "Seated machine calf raise",
+    "zona": "calves",
+    "musculos": [
+      "sóleo",
+      "gastrocnemios"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Sienta las rodillas bajo la almohadilla ajustada.",
+      "Apoya la parte delantera de los pies en la base.",
+      "Sube los talones y luego baja despacio."
+    ],
+    "errores": [
+      "Dejar caer los talones.",
+      "Mover las rodillas hacia los lados."
+    ],
+    "facil": "Usa menos peso.",
+    "dificil": "Pausa arriba antes de bajar.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "pantorrilla-en-maquina-de-pie",
+    "nombre": "Pantorrilla en máquina de pie",
+    "nombre_en": "Standing machine calf raise",
+    "zona": "calves",
+    "musculos": [
+      "gastrocnemios",
+      "sóleo"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ajusta las almohadillas a tus hombros.",
+      "Coloca los pies firmes en la base.",
+      "Eleva los talones y vuelve despacio sin rebotar."
+    ],
+    "errores": [
+      "Doblar y estirar las rodillas para impulsarte.",
+      "Balancearte hacia los lados."
+    ],
+    "facil": "Reduce la carga y usa un recorrido corto.",
+    "dificil": "Baja los talones en tres segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "remo-a-una-mano",
+    "nombre": "Remo a una mano con mancuerna",
+    "nombre_en": "One-arm dumbbell row",
+    "zona": "back",
+    "musculos": [
+      "dorsales",
+      "espalda alta"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Apoya la mano libre en una superficie firme.",
+      "Inclina el torso con la espalda estable.",
+      "Lleva el codo hacia la cadera y baja la mancuerna con calma."
+    ],
+    "errores": [
+      "Girar el pecho al subir.",
+      "Encoger el hombro al tirar."
+    ],
+    "facil": "Usa una mancuerna liviana.",
+    "dificil": "Haz una pausa arriba sin girar el torso.",
+    "series_sugeridas": "2 x 6-10 por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "remo-inclinado-con-mancuernas",
+    "nombre": "Remo inclinado con mancuernas",
+    "nombre_en": "Bent-over dumbbell row",
+    "zona": "back",
+    "musculos": [
+      "dorsales",
+      "espalda alta"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Flexiona un poco las rodillas e inclina el torso desde la cadera.",
+      "Deja las mancuernas bajo los hombros.",
+      "Tira llevando los codos atrás y baja despacio."
+    ],
+    "errores": [
+      "Mover el torso para iniciar cada repetición.",
+      "Elevar los hombros hacia las orejas."
+    ],
+    "facil": "Reduce la carga o apoya el pecho en un banco firme.",
+    "dificil": "Controla la bajada durante tres segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "levantamiento-en-w",
+    "nombre": "Levantamiento de brazos en W",
+    "nombre_en": "Prone W raise",
+    "zona": "back",
+    "musculos": [
+      "espalda alta",
+      "deltoides posteriores"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate boca abajo con la frente sobre una toalla.",
+      "Abre los brazos y dobla los codos como una W.",
+      "Levanta un poco las manos y los codos, y vuelve a bajar."
+    ],
+    "errores": [
+      "Levantar la cabeza al mismo tiempo.",
+      "Subir los brazos a costa de arquear la espalda."
+    ],
+    "facil": "Despega solo las manos unos centímetros.",
+    "dificil": "Sostén la posición alta dos segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "jalon-al-pecho-en-maquina",
+    "nombre": "Jalón al pecho en máquina",
+    "nombre_en": "Machine lat pulldown",
+    "zona": "back",
+    "musculos": [
+      "dorsales",
+      "bíceps"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el apoyo de los muslos y sujeta la barra.",
+      "Baja los codos llevando la barra hacia la parte alta del pecho.",
+      "Deja subir la barra de forma controlada."
+    ],
+    "errores": [
+      "Tirar de la barra detrás de la nuca.",
+      "Balancear el torso hacia atrás."
+    ],
+    "facil": "Usa menos carga.",
+    "dificil": "Mantén un segundo la barra abajo sin inclinarte.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "remo-en-maquina-con-apoyo",
+    "nombre": "Remo en máquina con apoyo",
+    "nombre_en": "Chest-supported machine row",
+    "zona": "back",
+    "musculos": [
+      "espalda alta",
+      "dorsales"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento para apoyar el pecho sin encorvarte.",
+      "Tira de los agarres llevando los codos atrás.",
+      "Extiende los brazos de nuevo sin soltar el peso."
+    ],
+    "errores": [
+      "Despegar el pecho del apoyo.",
+      "Encoger los hombros."
+    ],
+    "facil": "Baja el peso.",
+    "dificil": "Pausa al acercar los agarres.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "remo-con-barra",
+    "nombre": "Remo con barra",
+    "nombre_en": "Barbell bent-over row",
+    "zona": "back",
+    "musculos": [
+      "dorsales",
+      "espalda alta"
+    ],
+    "equipo": "barra",
+    "nivel": "intermedio",
+    "pasos": [
+      "Sujeta la barra e inclina el torso desde la cadera.",
+      "Tira de la barra hacia la parte baja del abdomen.",
+      "Bájala con calma sin mover la postura."
+    ],
+    "errores": [
+      "Levantar el torso para tirar.",
+      "Alejar la barra demasiado del cuerpo."
+    ],
+    "facil": "Usa la barra vacía.",
+    "dificil": "Añade una pausa breve cerca del abdomen.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "dominada-asistida",
+    "nombre": "Dominada asistida en máquina",
+    "nombre_en": "Machine-assisted pull-up",
+    "zona": "back",
+    "musculos": [
+      "dorsales",
+      "bíceps"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Selecciona una asistencia suficiente y sube al apoyo con cuidado.",
+      "Sujeta los agarres y tira llevando los codos hacia abajo.",
+      "Baja con control y sal de la máquina despacio."
+    ],
+    "errores": [
+      "Balancear las piernas.",
+      "Soltar el apoyo o bajar de golpe."
+    ],
+    "facil": "Aumenta la asistencia según el funcionamiento de la máquina.",
+    "dificil": "Reduce un poco la asistencia.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "flexion-inclinada",
+    "nombre": "Flexión inclinada",
+    "nombre_en": "Incline push-up",
+    "zona": "chest",
+    "musculos": [
+      "pecho",
+      "tríceps"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Apoya las manos en una superficie firme que no se mueva.",
+      "Coloca el cuerpo en línea desde los hombros a los pies.",
+      "Baja el pecho hacia el apoyo y empuja para volver."
+    ],
+    "errores": [
+      "Dejar caer la cadera.",
+      "Abrir los codos en exceso."
+    ],
+    "facil": "Usa una pared o un apoyo más alto.",
+    "dificil": "Elige un apoyo un poco más bajo.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "flexion-en-el-piso",
+    "nombre": "Flexión en el piso",
+    "nombre_en": "Push-up",
+    "zona": "chest",
+    "musculos": [
+      "pecho",
+      "tríceps"
+    ],
+    "equipo": "ninguno",
+    "nivel": "intermedio",
+    "pasos": [
+      "Apoya manos y pies con el cuerpo alineado.",
+      "Dobla los codos y acerca el pecho al piso.",
+      "Empuja sin perder la posición de la cadera."
+    ],
+    "errores": [
+      "Hundirte en la cintura.",
+      "Acortar el recorrido por fatiga."
+    ],
+    "facil": "Hazla sobre un apoyo inclinado.",
+    "dificil": "Baja contando hasta tres.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "press-de-pecho-en-el-piso",
+    "nombre": "Press de pecho en el piso",
+    "nombre_en": "Dumbbell floor press",
+    "zona": "chest",
+    "musculos": [
+      "pecho",
+      "tríceps"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate con las rodillas dobladas y sujeta las mancuernas.",
+      "Empújalas hacia arriba sin chocarlas.",
+      "Baja hasta tocar el piso suavemente con los brazos."
+    ],
+    "errores": [
+      "Golpear los codos contra el piso.",
+      "Doblar las muñecas hacia atrás."
+    ],
+    "facil": "Usa menos peso.",
+    "dificil": "Pausa con los brazos apoyados antes de empujar.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "press-de-pecho-en-maquina",
+    "nombre": "Press de pecho en máquina",
+    "nombre_en": "Machine chest press",
+    "zona": "chest",
+    "musculos": [
+      "pecho",
+      "tríceps"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento para que los agarres queden cerca del centro del pecho.",
+      "Empuja los agarres hacia delante.",
+      "Regresa despacio sin despegar la espalda del respaldo."
+    ],
+    "errores": [
+      "Encoger los hombros.",
+      "Dejar caer el peso al volver."
+    ],
+    "facil": "Reduce la carga.",
+    "dificil": "Haz el regreso en tres segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "press-plano-con-barra",
+    "nombre": "Press plano con barra",
+    "nombre_en": "Barbell bench press",
+    "zona": "chest",
+    "musculos": [
+      "pecho",
+      "tríceps"
+    ],
+    "equipo": "barra",
+    "nivel": "avanzado",
+    "pasos": [
+      "Acuéstate en el banco con los pies firmes y prepara los soportes de seguridad.",
+      "Sujeta y baja la barra hacia el pecho con control.",
+      "Empuja hacia arriba sin despegar la cadera.",
+      "Devuelve la barra al soporte con ayuda si hace falta."
+    ],
+    "errores": [
+      "Rebotar la barra contra el pecho.",
+      "Levantar la cadera del banco."
+    ],
+    "facil": "Usa una barra liviana y pide a alguien que te supervise.",
+    "dificil": "Aumenta poco a poco solo con control y asistencia disponible.",
+    "series_sugeridas": "3 x 5-8",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "apertura-en-maquina",
+    "nombre": "Apertura de pecho en máquina",
+    "nombre_en": "Machine chest fly",
+    "zona": "chest",
+    "musculos": [
+      "pecho",
+      "deltoides anteriores"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento y coloca los brazos en los apoyos.",
+      "Acerca los agarres delante del pecho en un arco.",
+      "Abre despacio sin dejar que los brazos se vayan demasiado atrás."
+    ],
+    "errores": [
+      "Cerrar con un golpe.",
+      "Forzar los hombros muy atrás."
+    ],
+    "facil": "Usa un arco más corto.",
+    "dificil": "Sostén un segundo al acercar los agarres.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "elevacion-lateral-con-mancuernas",
+    "nombre": "Elevación lateral con mancuernas",
+    "nombre_en": "Dumbbell lateral raise",
+    "zona": "shoulders",
+    "musculos": [
+      "deltoides laterales"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Deja los brazos junto al cuerpo con los codos suaves.",
+      "Abre los brazos al lado hasta cerca de la altura de los hombros.",
+      "Baja las mancuernas despacio."
+    ],
+    "errores": [
+      "Balancear el torso.",
+      "Subir los hombros hacia las orejas."
+    ],
+    "facil": "Usa menos peso y sube menos.",
+    "dificil": "Baja en tres segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "press-de-hombros-con-mancuernas",
+    "nombre": "Press de hombros con mancuernas",
+    "nombre_en": "Dumbbell shoulder press",
+    "zona": "shoulders",
+    "musculos": [
+      "deltoides",
+      "tríceps"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Sostén las mancuernas a la altura de los hombros.",
+      "Empuja por encima de la cabeza sin arquear la espalda.",
+      "Baja con control hasta la posición inicial."
+    ],
+    "errores": [
+      "Abrir las costillas para empujar.",
+      "Chocar las mancuernas arriba."
+    ],
+    "facil": "Hazlo sentado con respaldo y carga liviana.",
+    "dificil": "Prueba una repetición alternada por lado.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "apertura-posterior-con-mancuernas",
+    "nombre": "Apertura posterior con mancuernas",
+    "nombre_en": "Dumbbell reverse fly",
+    "zona": "shoulders",
+    "musculos": [
+      "deltoides posteriores",
+      "espalda alta"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Inclínate desde la cadera con las rodillas suaves.",
+      "Separa los brazos con una ligera flexión de codos.",
+      "Baja sin cambiar el ángulo del torso."
+    ],
+    "errores": [
+      "Impulsarte con la espalda.",
+      "Convertir el movimiento en un remo."
+    ],
+    "facil": "Prueba con mancuernas más livianas.",
+    "dificil": "Haz una pausa en la apertura.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "press-de-hombros-en-maquina",
+    "nombre": "Press de hombros en máquina",
+    "nombre_en": "Machine shoulder press",
+    "zona": "shoulders",
+    "musculos": [
+      "deltoides",
+      "tríceps"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento para empezar con los agarres cerca de los hombros.",
+      "Empuja mientras mantienes la espalda apoyada.",
+      "Baja con calma sin forzar el recorrido."
+    ],
+    "errores": [
+      "Arquear la cintura.",
+      "Bloquear los codos con un golpe."
+    ],
+    "facil": "Reduce el peso y el recorrido.",
+    "dificil": "Baja despacio contando hasta tres.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "apertura-posterior-en-maquina",
+    "nombre": "Apertura posterior en máquina",
+    "nombre_en": "Reverse pec deck",
+    "zona": "shoulders",
+    "musculos": [
+      "deltoides posteriores",
+      "espalda alta"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Siéntate de frente al respaldo y sujeta los agarres.",
+      "Abre los brazos sin despegar el pecho del apoyo.",
+      "Vuelve con calma y sin chocar las placas."
+    ],
+    "errores": [
+      "Encoger los hombros.",
+      "Empujar el pecho fuera del apoyo."
+    ],
+    "facil": "Usa menos peso.",
+    "dificil": "Pausa al final de la apertura.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "press-vertical-con-barra",
+    "nombre": "Press vertical con barra",
+    "nombre_en": "Barbell overhead press",
+    "zona": "shoulders",
+    "musculos": [
+      "deltoides",
+      "tríceps"
+    ],
+    "equipo": "barra",
+    "nivel": "avanzado",
+    "pasos": [
+      "Coloca la barra a la altura de los hombros con los pies firmes.",
+      "Tensa el abdomen y empuja la barra hacia arriba.",
+      "Baja al frente de los hombros con control."
+    ],
+    "errores": [
+      "Arquear la espalda para pasar la barra.",
+      "Rebotar con las rodillas."
+    ],
+    "facil": "Practica con una barra liviana y un recorrido cómodo.",
+    "dificil": "Sube la carga en incrementos pequeños.",
+    "series_sugeridas": "3 x 5-8",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "curl-con-mancuernas",
+    "nombre": "Curl de bíceps con mancuernas",
+    "nombre_en": "Dumbbell biceps curl",
+    "zona": "arms",
+    "musculos": [
+      "bíceps"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Deja los codos cerca del cuerpo.",
+      "Dobla los codos llevando el peso hacia los hombros.",
+      "Baja sin balancear el torso."
+    ],
+    "errores": [
+      "Impulsarte con la cadera.",
+      "Adelantar mucho los codos."
+    ],
+    "facil": "Hazlo sentado con carga liviana.",
+    "dificil": "Baja ambas mancuernas en tres segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "curl-martillo",
+    "nombre": "Curl martillo",
+    "nombre_en": "Dumbbell hammer curl",
+    "zona": "arms",
+    "musculos": [
+      "braquial",
+      "bíceps",
+      "antebrazos"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Sujeta las mancuernas con las palmas hacia dentro.",
+      "Dobla un codo sin girar la muñeca.",
+      "Baja con calma y alterna los brazos."
+    ],
+    "errores": [
+      "Girar la muñeca hacia fuera.",
+      "Acercar el hombro a la oreja."
+    ],
+    "facil": "Usa menos carga.",
+    "dificil": "Pausa arriba sin mover el codo.",
+    "series_sugeridas": "2 x 6-10 por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "extension-de-triceps-con-mancuerna",
+    "nombre": "Extensión de tríceps con mancuerna",
+    "nombre_en": "Dumbbell overhead triceps extension",
+    "zona": "arms",
+    "musculos": [
+      "tríceps"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "intermedio",
+    "pasos": [
+      "Sujeta una mancuerna con las dos manos por encima de la cabeza.",
+      "Dobla los codos y baja la mancuerna detrás de la cabeza en un recorrido cómodo.",
+      "Estira los codos sin mover la cintura."
+    ],
+    "errores": [
+      "Abrir demasiado los codos.",
+      "Arquear la cintura."
+    ],
+    "facil": "Usa menos peso y un recorrido corto.",
+    "dificil": "Controla la bajada durante tres segundos.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "curl-con-barra",
+    "nombre": "Curl de bíceps con barra",
+    "nombre_en": "Barbell biceps curl",
+    "zona": "arms",
+    "musculos": [
+      "bíceps",
+      "antebrazos"
+    ],
+    "equipo": "barra",
+    "nivel": "intermedio",
+    "pasos": [
+      "Sujeta la barra con las palmas hacia arriba.",
+      "Sube la barra doblando los codos.",
+      "Baja con calma sin despegar los codos del costado."
+    ],
+    "errores": [
+      "Echar el torso hacia atrás.",
+      "Doblar las muñecas hacia dentro."
+    ],
+    "facil": "Usa una barra liviana.",
+    "dificil": "Pausa arriba sin detenerte contra el hombro.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "curl-en-maquina",
+    "nombre": "Curl de bíceps en máquina",
+    "nombre_en": "Machine biceps curl",
+    "zona": "arms",
+    "musculos": [
+      "bíceps"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento para que los codos queden alineados con el eje.",
+      "Dobla los codos para acercar los agarres.",
+      "Regresa con control sin soltar el peso."
+    ],
+    "errores": [
+      "Levantar los brazos del apoyo.",
+      "Forzar la extensión de los codos."
+    ],
+    "facil": "Reduce la carga.",
+    "dificil": "Baja el peso más despacio.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "extension-de-triceps-en-maquina",
+    "nombre": "Extensión de tríceps en máquina",
+    "nombre_en": "Machine triceps extension",
+    "zona": "arms",
+    "musculos": [
+      "tríceps"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento y apoya los brazos donde indica la máquina.",
+      "Empuja los agarres estirando los codos.",
+      "Regresa sin mover los hombros."
+    ],
+    "errores": [
+      "Empujar con el torso.",
+      "Soltar los agarres antes de que el peso repose."
+    ],
+    "facil": "Usa menos peso.",
+    "dificil": "Haz una pausa corta al extender.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "press-cerrado-con-barra",
+    "nombre": "Press cerrado con barra",
+    "nombre_en": "Close-grip barbell bench press",
+    "zona": "arms",
+    "musculos": [
+      "tríceps",
+      "pecho"
+    ],
+    "equipo": "barra",
+    "nivel": "avanzado",
+    "pasos": [
+      "Acuéstate con los pies firmes y coloca los seguros del soporte.",
+      "Sujeta la barra un poco más estrecha que en tu press habitual.",
+      "Baja la barra hacia el pecho con los codos cerca del cuerpo.",
+      "Empuja y vuelve a colocarla en el soporte con control."
+    ],
+    "errores": [
+      "Juntar demasiado las manos.",
+      "Doblar las muñecas hacia atrás."
+    ],
+    "facil": "Ensaya con barra liviana y supervisión.",
+    "dificil": "Añade poco peso si mantienes las muñecas estables.",
+    "series_sugeridas": "3 x 5-8",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "plancha-en-antebrazos",
+    "nombre": "Plancha en antebrazos",
+    "nombre_en": "Forearm plank",
+    "zona": "core",
+    "musculos": [
+      "abdomen",
+      "oblicuos"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Apoya los antebrazos con los codos bajo los hombros.",
+      "Alarga el cuerpo y aprieta suavemente el abdomen.",
+      "Respira sin dejar caer la cadera."
+    ],
+    "errores": [
+      "Aguantar la respiración.",
+      "Arquear la cintura."
+    ],
+    "facil": "Apoya las rodillas.",
+    "dificil": "Sostén la postura unos segundos más sin perder el control.",
+    "series_sugeridas": "2 x 15-25 segundos",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "bicho-muerto",
+    "nombre": "Bicho muerto",
+    "nombre_en": "Dead bug",
+    "zona": "core",
+    "musculos": [
+      "abdomen"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate con las rodillas elevadas y los brazos hacia el techo.",
+      "Aleja un brazo y la pierna contraria sin despegar la cintura del piso.",
+      "Vuelve y cambia de lado."
+    ],
+    "errores": [
+      "Bajar la pierna hasta arquear la espalda.",
+      "Acelerar el cambio de lado."
+    ],
+    "facil": "Mueve solo las piernas y toca el suelo con el talón cerca del cuerpo.",
+    "dificil": "Alarga un poco más la pierna en cada repetición.",
+    "series_sugeridas": "2 x 6-10 por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "plancha-lateral-corta",
+    "nombre": "Plancha lateral con rodillas apoyadas",
+    "nombre_en": "Bent-knee side plank",
+    "zona": "core",
+    "musculos": [
+      "oblicuos",
+      "abdomen"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate de lado con las rodillas dobladas.",
+      "Apoya el antebrazo y levanta la cadera.",
+      "Respira, baja con calma y cambia de lado."
+    ],
+    "errores": [
+      "Girar el pecho hacia el piso.",
+      "Encoger el hombro de apoyo."
+    ],
+    "facil": "Mantén la cadera elevada menos tiempo.",
+    "dificil": "Estira las piernas y apóyate sobre los pies.",
+    "series_sugeridas": "2 x 15-25 segundos por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "toques-de-talon",
+    "nombre": "Toques de talón",
+    "nombre_en": "Alternating heel taps",
+    "zona": "core",
+    "musculos": [
+      "abdomen",
+      "oblicuos"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Acuéstate con los pies en el piso y las rodillas dobladas.",
+      "Eleva apenas los hombros si te resulta cómodo.",
+      "Acerca una mano al talón del mismo lado y alterna con calma."
+    ],
+    "errores": [
+      "Jalar la cabeza hacia delante.",
+      "Hacer el movimiento con un tirón."
+    ],
+    "facil": "Acerca los talones para reducir el recorrido.",
+    "dificil": "Aleja un poco los talones sin perder el control del cuello.",
+    "series_sugeridas": "2 x 6-10 por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "abdominal-en-maquina",
+    "nombre": "Abdominal en máquina",
+    "nombre_en": "Machine crunch",
+    "zona": "core",
+    "musculos": [
+      "abdomen"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta el asiento y los apoyos.",
+      "Acerca el pecho a la pelvis con un movimiento corto.",
+      "Vuelve despacio sin llevar la espalda hacia atrás de golpe."
+    ],
+    "errores": [
+      "Tirar de los agarres solo con los brazos.",
+      "Rebotar para iniciar cada repetición."
+    ],
+    "facil": "Reduce el peso y el recorrido.",
+    "dificil": "Exhala al cerrar y sostén un segundo.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "rotacion-de-torso-en-maquina",
+    "nombre": "Rotación de torso en máquina",
+    "nombre_en": "Machine torso rotation",
+    "zona": "core",
+    "musculos": [
+      "oblicuos"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Ajusta el asiento y fija los apoyos de la máquina.",
+      "Gira despacio en un recorrido cómodo.",
+      "Regresa al centro y cambia al otro lado según indique la máquina."
+    ],
+    "errores": [
+      "Dar tirones al girar.",
+      "Forzar el final del giro."
+    ],
+    "facil": "Usa carga liviana y gira menos.",
+    "dificil": "Haz una pausa breve antes de regresar al centro.",
+    "series_sugeridas": "2 x 6-10 por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "elevacion-de-rodillas-en-estacion",
+    "nombre": "Elevación de rodillas en estación",
+    "nombre_en": "Captain's chair knee raise",
+    "zona": "core",
+    "musculos": [
+      "abdomen",
+      "flexores de cadera"
+    ],
+    "equipo": "maquina",
+    "nivel": "intermedio",
+    "pasos": [
+      "Apoya antebrazos y espalda en la estación fija.",
+      "Sube las rodillas sin balancearte.",
+      "Baja las piernas despacio antes de repetir."
+    ],
+    "errores": [
+      "Balancear los pies para ganar altura.",
+      "Encoger los hombros hasta las orejas."
+    ],
+    "facil": "Sube una rodilla a la vez.",
+    "dificil": "Mantén ambas arriba un segundo.",
+    "series_sugeridas": "3 x 8-12",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "rodar-barra-desde-rodillas",
+    "nombre": "Rodar barra desde las rodillas",
+    "nombre_en": "Kneeling barbell rollout",
+    "zona": "core",
+    "musculos": [
+      "abdomen",
+      "dorsales"
+    ],
+    "equipo": "barra",
+    "nivel": "avanzado",
+    "pasos": [
+      "Arrodíllate sobre una colchoneta y sujeta una barra con discos redondos bien fijados.",
+      "Rueda la barra poco a poco hacia delante con el abdomen firme.",
+      "Vuelve antes de que la cintura empiece a hundirse."
+    ],
+    "errores": [
+      "Buscar demasiado recorrido.",
+      "Volver tirando bruscamente de la cadera."
+    ],
+    "facil": "Rueda solo unos centímetros con un tope estable.",
+    "dificil": "Amplía un poco el recorrido si mantienes la espalda estable.",
+    "series_sugeridas": "2 x 4-8",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "levantarse-del-piso-sin-salto",
+    "nombre": "Levantarse del piso sin salto",
+    "nombre_en": "Walk-out to stand",
+    "zona": "full_body",
+    "musculos": [
+      "piernas",
+      "hombros",
+      "abdomen"
+    ],
+    "equipo": "ninguno",
+    "nivel": "intermedio",
+    "pasos": [
+      "Inclínate y apoya las manos con las rodillas suaves.",
+      "Camina con las manos hasta una plancha corta.",
+      "Vuelve con las manos hacia los pies y ponte de pie."
+    ],
+    "errores": [
+      "Dejar caer la cadera en la plancha.",
+      "Pararte de un tirón."
+    ],
+    "facil": "Usa una superficie firme elevada para las manos.",
+    "dificil": "Pausa un segundo en la plancha.",
+    "series_sugeridas": "2 x 4-8",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "caminata-con-mancuernas",
+    "nombre": "Caminata con mancuernas",
+    "nombre_en": "Dumbbell farmer carry",
+    "zona": "full_body",
+    "musculos": [
+      "antebrazos",
+      "abdomen",
+      "piernas"
+    ],
+    "equipo": "mancuerna",
+    "nivel": "principiante",
+    "pasos": [
+      "Sujeta una mancuerna a cada lado.",
+      "Camina con pasos cortos y el pecho erguido.",
+      "Detente antes de bajar las mancuernas al piso con control."
+    ],
+    "errores": [
+      "Inclinarte hacia un lado.",
+      "Caminar rápido perdiendo el control del peso."
+    ],
+    "facil": "Haz un trayecto más corto con poco peso.",
+    "dificil": "Alarga el trayecto unos pasos.",
+    "series_sugeridas": "2 x 20-30 segundos",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "peso-muerto-con-barra",
+    "nombre": "Peso muerto con barra",
+    "nombre_en": "Barbell deadlift",
+    "zona": "full_body",
+    "musculos": [
+      "glúteos",
+      "isquiotibiales",
+      "espalda",
+      "abdomen"
+    ],
+    "equipo": "barra",
+    "nivel": "avanzado",
+    "pasos": [
+      "Acerca los pies a la barra y agárrala doblando cadera y rodillas.",
+      "Afirma el abdomen y empuja el piso para levantarte.",
+      "Mantén la barra cerca del cuerpo.",
+      "Baja doblando primero la cadera y luego las rodillas."
+    ],
+    "errores": [
+      "Separar la barra de las piernas.",
+      "Dar un tirón al despegarla."
+    ],
+    "facil": "Practica con carga liviana sobre soportes estables y con supervisión.",
+    "dificil": "Suma peso solo si controlas la salida y la vuelta al piso.",
+    "series_sugeridas": "3 x 5-8",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "remo-en-maquina-de-aire",
+    "nombre": "Remo en máquina de aire",
+    "nombre_en": "Indoor rowing machine",
+    "zona": "full_body",
+    "musculos": [
+      "piernas",
+      "espalda",
+      "abdomen"
+    ],
+    "equipo": "maquina",
+    "nivel": "principiante",
+    "pasos": [
+      "Ajusta las correas de los pies.",
+      "Empuja primero con las piernas y luego lleva el agarre hacia las costillas.",
+      "Estira los brazos antes de doblar las rodillas para volver."
+    ],
+    "errores": [
+      "Tirar con los brazos antes de empujar con las piernas.",
+      "Jalar el agarre hacia el cuello."
+    ],
+    "facil": "Empieza despacio y con resistencia baja.",
+    "dificil": "Alarga un poco cada serie sin subir el ritmo de golpe.",
+    "series_sugeridas": "2 x 45-60 segundos",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "estiramiento-de-pantorrilla-en-pared",
+    "nombre": "Estiramiento de pantorrilla en pared",
+    "nombre_en": "Wall calf stretch",
+    "zona": "stretch",
+    "musculos": [
+      "pantorrillas"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Apoya las manos en una pared.",
+      "Lleva un pie atrás con el talón en el piso.",
+      "Inclínate despacio hasta notar una tensión suave y cambia de lado."
+    ],
+    "errores": [
+      "Levantar el talón de atrás.",
+      "Dar rebotes."
+    ],
+    "facil": "Acorta el paso.",
+    "dificil": "Aleja un poco el pie de atrás sin forzar.",
+    "series_sugeridas": "2 x 15-20 segundos por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "estiramiento-de-cadera-arrodillado",
+    "nombre": "Estiramiento de cadera arrodillado",
+    "nombre_en": "Half-kneeling hip flexor stretch",
+    "zona": "stretch",
+    "musculos": [
+      "flexores de cadera"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Apoya una rodilla sobre una colchoneta y coloca el otro pie delante.",
+      "Mantén el torso erguido y lleva la cadera un poco hacia delante.",
+      "Sostén una tensión suave y cambia de lado."
+    ],
+    "errores": [
+      "Arquear la espalda en vez de mover la cadera.",
+      "Avanzar hasta sentir dolor."
+    ],
+    "facil": "Haz el gesto de pie con un paso corto y apoyo firme.",
+    "dificil": "Sostén unos segundos más sin aumentar la tensión.",
+    "series_sugeridas": "2 x 15-20 segundos por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  },
+  {
+    "id": "estiramiento-de-pecho-en-marco",
+    "nombre": "Estiramiento de pecho en un marco",
+    "nombre_en": "Doorway chest stretch",
+    "zona": "stretch",
+    "musculos": [
+      "pecho",
+      "deltoides anteriores"
+    ],
+    "equipo": "ninguno",
+    "nivel": "principiante",
+    "pasos": [
+      "Apoya un antebrazo en un marco firme.",
+      "Da un pequeño paso al frente hasta notar una tensión suave.",
+      "Respira, vuelve con calma y cambia de lado."
+    ],
+    "errores": [
+      "Subir el hombro hacia la oreja.",
+      "Forzar el brazo hacia atrás."
+    ],
+    "facil": "Reduce el paso y baja el apoyo del brazo.",
+    "dificil": "Sostén unos segundos más sin forzar.",
+    "series_sugeridas": "2 x 15-20 segundos por lado",
+    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+  }
+]

@@ -95,27 +95,70 @@ export function challengeExercises(): OwnExercise[] {
   }));
 }
 
-let extra: OwnExercise[] = [];
+/*
+ * The same movement under two ids: the challenge's exercise (its own id, reviewed text) and the library's entry. One
+ * entry in the list, never two. The challenge keeps its name and zone; the library's details (muscles, steps,
+ * mistakes, easier, harder, gear, level, suggested) are copied into it. The library id still resolves to the challenge
+ * one (ownExercise), so routines saved with it keep working. Lunge («zancada hacia atrás») and walk («caminata con
+ * mancuernas») are NOT the same movement as the challenge's, so they stay as separate entries.
+ */
+export const CHALLENGE_EQUIVALENTS: Readonly<Record<string, string>> = {
+  squat: 'sentadilla-al-aire',
+  glute_bridge: 'puente-de-gluteos',
+  pushup: 'flexion-en-el-piso',
+  plank: 'plancha-en-antebrazos',
+};
 
-/** Adds the reviewed library (src/data/own-exercises.json once it exists). */
+const LIBRARY_TO_CHALLENGE = new Map(Object.entries(CHALLENGE_EQUIVALENTS).map(([challenge, library]) => [library, challenge]));
+
+/** The id an exercise is known by now: a library id that was merged into a challenge one gives the challenge id. */
+export const canonicalOwnId = (id: string): string => LIBRARY_TO_CHALLENGE.get(id) ?? id;
+
+/** The challenge exercise with the library's details copied in (see CHALLENGE_EQUIVALENTS). */
+export function mergeInto(challenge: OwnExercise, library: OwnExercise): OwnExercise {
+  return {
+    ...challenge,
+    muscles: library.muscles,
+    steps: library.steps.length > 0 ? library.steps : challenge.steps,
+    mistakes: library.mistakes,
+    ...(library.easier ? { easier: library.easier } : {}),
+    ...(library.harder ? { harder: library.harder } : {}),
+    gear: library.gear,
+    level: library.level,
+    ...(library.suggested ? { suggested: library.suggested } : {}),
+  };
+}
+
+let catalog: OwnExercise[] = challengeExercises();
+
+/** Adds the reviewed library (src/data/own-exercises.json): merged with the challenge where CHALLENGE_EQUIVALENTS says so. */
 export function setOwnLibrary(list: OwnExercise[]): void {
-  const base = new Set(challengeExercises().map((e) => e.id));
-  extra = list.filter((e) => !base.has(e.id));
+  const byId = new Map(list.map((e) => [e.id, e]));
+  const challengeIds = new Set(challengeExercises().map((e) => e.id));
+  const merged = challengeExercises().map((c) => {
+    const libraryId = CHALLENGE_EQUIVALENTS[c.id];
+    const library = libraryId ? byId.get(libraryId) : undefined;
+    return library ? mergeInto(c, library) : c;
+  });
+  const absorbed = new Set(Object.values(CHALLENGE_EQUIVALENTS));
+  const extra = list.filter((e) => !challengeIds.has(e.id) && !absorbed.has(e.id));
+  catalog = [...merged, ...extra];
 }
 
 export function ownExercises(): OwnExercise[] {
-  return [...challengeExercises(), ...extra];
+  return [...catalog];
 }
 
 export function ownExercise(id: string): OwnExercise | undefined {
-  return ownExercises().find((e) => e.id === id);
+  const wanted = canonicalOwnId(id);
+  return catalog.find((e) => e.id === wanted);
 }
 
-/** Search by name (Spanish or English, without accents) and filter by zone and gear. */
-export function searchOwn(query: string, { zone, gear, locale }: { zone?: OwnZone | null; gear?: OwnGear | null; locale: Locale }): OwnExercise[] {
+/** Filters a list by gear and by words (name in both languages, muscles; accents ignored), sorted by name. */
+export function filterOwnList(list: readonly OwnExercise[], { query, gear, locale }: { query: string; gear?: OwnGear | null; locale: Locale }): OwnExercise[] {
   const words = normalizeText(query).split(' ').filter(Boolean);
-  return ownExercises()
-    .filter((e) => (!zone || e.zone === zone) && (!gear || e.gear === gear))
+  return list
+    .filter((e) => !gear || e.gear === gear)
     .filter((e) => {
       if (!words.length) return true;
       const key = normalizeText(`${e.name.es} ${e.name.en} ${e.muscles.join(' ')}`);
@@ -123,3 +166,17 @@ export function searchOwn(query: string, { zone, gear, locale }: { zone?: OwnZon
     })
     .sort((a, b) => a.name[locale].localeCompare(b.name[locale], locale));
 }
+
+/** Search by name (Spanish or English, without accents) and filter by zone and gear. */
+export function searchOwn(query: string, { zone, gear, locale }: { zone?: OwnZone | null; gear?: OwnGear | null; locale: Locale }): OwnExercise[] {
+  return filterOwnList(
+    ownExercises().filter((e) => !zone || e.zone === zone),
+    { query, gear, locale },
+  );
+}
+
+/*
+ * The original library of 60 exercises (package C of docs/INSTRUCTIVO_CHATGPT_2026-11-24.md), checked by
+ * parseOwnExercises before use: an invalid entry is left out, never half-shown. Marcos still reviews the technique.
+ */
+setOwnLibrary(parseOwnExercises(require('../data/own-exercises.json')).exercises);

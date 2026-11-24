@@ -1,0 +1,330 @@
+/**
+ * Popular supplements: a neutral, sourced reference (what it is, what people use it for, what the
+ * official sources say). Health content for a public app, so it is validated strictly:
+ *   - no doses, no promises, no brands (FORBIDDEN below);
+ *   - every entry cites 1-3 official sources (NIH, MedlinePlus, NCCIH, EFSA, Cochrane);
+ *   - every entry tells the reader to ask their doctor;
+ *   - `reviewed` is always false until a health professional signs the entry off.
+ * The coach is not a doctor or a dietitian: nothing here is personal advice.
+ * Pure module: no React, no storage, no network.
+ */
+
+export type SupplementCategory =
+  | 'proteinas'
+  | 'aminoacidos'
+  | 'vitaminas'
+  | 'minerales'
+  | 'acidos_grasos'
+  | 'rendimiento'
+  | 'plantas'
+  | 'probioticos'
+  | 'otros';
+
+export type SupplementEvidence = 'fuerte' | 'moderada' | 'limitada' | 'insuficiente';
+
+export type Supplement = {
+  id: string;
+  name: { es: string; en: string };
+  aka?: string[];
+  category: SupplementCategory;
+  what: { es: string; en: string };
+  usedFor: { es: string[]; en: string[] };
+  evidence: SupplementEvidence;
+  evidenceNote: { es: string; en: string };
+  cautions: { es: string[]; en: string[] };
+  sources: { name: string; url: string }[];
+  reviewed: false;
+};
+
+export const SUPPLEMENT_CATEGORIES: readonly SupplementCategory[] = [
+  'proteinas',
+  'aminoacidos',
+  'vitaminas',
+  'minerales',
+  'acidos_grasos',
+  'rendimiento',
+  'plantas',
+  'probioticos',
+  'otros',
+];
+
+export const SUPPLEMENT_EVIDENCE: readonly SupplementEvidence[] = [
+  'fuerte',
+  'moderada',
+  'limitada',
+  'insuficiente',
+];
+
+/** Hosts a source may live on (the host itself or any of its subdomains). */
+export const ALLOWED_SOURCE_HOSTS: readonly string[] = [
+  'ods.od.nih.gov',
+  'medlineplus.gov',
+  'nccih.nih.gov',
+  'efsa.europa.eu',
+  'cochranelibrary.com',
+  'nih.gov',
+];
+
+/** Text that must never appear in an entry: doses, promises and brand names. */
+export const FORBIDDEN: { label: string; re: RegExp }[] = [
+  {
+    label: 'dose with a unit',
+    re: /\b\d+(?:[.,]\d+)?\s?(?:mg|mcg|µg|ug|iu|ui|g|gr|ml|l|gramos?|miligramos?|microgramos?|grams?|milligrams?|micrograms?|unidades internacionales|international units)\b/i,
+  },
+  {
+    label: 'dose wording',
+    re: /\b(?:dosis|dosificaci[oó]n|dose|doses|dosage|al d[ií]a|por d[ií]a|cada d[ií]a|diarios?\s+de|diariamente|per day|a day|each day|every day|daily intake of|daily doses?)\b/i,
+  },
+  {
+    label: 'promise',
+    re: /\b(?:cura|curan|curar|curar[aá]n?|curativ[oa]s?|cure|cures|cured|garantiza|garantizan|garantizado|guarantee|guarantees|guaranteed|milagro|milagros|milagroso|milagrosa|miracle|miraculous|sin efectos secundarios|no side effects|100\s?%\s?(?:seguro|natural|safe|natural)|totalmente seguro|completely safe)\b/i,
+  },
+  {
+    label: 'weight-loss promise',
+    re: /\b(?:quema(?:r|n)?\s+grasa|quemagrasas?|quemador(?:es)? de grasa|adelgaz(?:a|an|ar|ante|antes)|burns? fat|fat[- ]burn(?:er|ers|ing)?|slimming|slims?)\b/i,
+  },
+  {
+    label: 'brand name',
+    re: /\b(?:optimum nutrition|gold standard|myprotein|muscletech|cellucor|dymatize|bsn|herbalife|nature made|centrum|gnc|isagenix|amway|nutrilite|kirkland|garden of life|now foods|gatorade|pedialyte|powerade|red bull|redcon1|jarrow|solgar|nordic naturals|onnit|optimum|universal nutrition|bang energy|prozis|bpi sports|evlution|kaged|transparent labs|athletic greens|ag1|goli|olly|emergen-c)\b/i,
+  },
+];
+
+/*
+ * Words a «usedFor» line must never have: what people use it for is what the evidence has studied, never a promise
+ * of prevention («Se ha estudiado para…» / «Studied for…»). Kept to the uses, so the notes can quote the sources.
+ */
+export const USE_FORBIDDEN: { label: string; re: RegExp }[] = [
+  {
+    label: 'prevention promise',
+    re: /\b(?:previene|previenen|prevenir|prevents?|prevent|preventing)\b/i,
+  },
+];
+
+const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ASK_DOCTOR_ES = /m[eé]dic[oa]|doctor|profesional de (?:la )?salud/i;
+const ASK_DOCTOR_EN = /doctor|physician|health ?care (?:provider|professional)|pharmacist/i;
+
+const ENTRY_KEYS = [
+  'id',
+  'name',
+  'aka',
+  'category',
+  'what',
+  'usedFor',
+  'evidence',
+  'evidenceNote',
+  'cautions',
+  'sources',
+  'reviewed',
+];
+
+export class SupplementValidationError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = 'SupplementValidationError';
+  }
+}
+
+function fail(path: string, why: string): never {
+  throw new SupplementValidationError(`${path}: ${why}`);
+}
+
+function isRecord(v: unknown): v is Record<string, unknown> {
+  return typeof v === 'object' && v !== null && !Array.isArray(v);
+}
+
+function text(v: unknown, path: string, min: number, max: number): string {
+  if (typeof v !== 'string') return fail(path, 'must be a string');
+  const s = v.trim();
+  if (s !== v) fail(path, 'has leading or trailing spaces');
+  if (s.length < min || s.length > max) fail(path, `length must be ${min}-${max} (is ${s.length})`);
+  if (/[\u0000-\u001f]/.test(s)) fail(path, 'has control characters');
+  for (const f of FORBIDDEN) {
+    const m = f.re.exec(s);
+    if (m) fail(path, `forbidden text (${f.label}): "${m[0]}"`);
+  }
+  return s;
+}
+
+function pair(v: unknown, path: string, min: number, max: number): { es: string; en: string } {
+  if (!isRecord(v)) return fail(path, 'must be {es, en}');
+  const keys = Object.keys(v).sort().join(',');
+  if (keys !== 'en,es') fail(path, 'must have exactly es and en');
+  return { es: text(v.es, `${path}.es`, min, max), en: text(v.en, `${path}.en`, min, max) };
+}
+
+function list(v: unknown, path: string, min: number, max: number, itemMin: number, itemMax: number): string[] {
+  if (!Array.isArray(v)) return fail(path, 'must be an array');
+  if (v.length < min || v.length > max) fail(path, `must have ${min}-${max} items (has ${v.length})`);
+  return v.map((x, i) => text(x, `${path}[${i}]`, itemMin, itemMax));
+}
+
+function pairList(v: unknown, path: string, min: number, max: number, itemMin: number, itemMax: number) {
+  if (!isRecord(v)) return fail(path, 'must be {es, en}');
+  if (Object.keys(v).sort().join(',') !== 'en,es') fail(path, 'must have exactly es and en');
+  const es = list(v.es, `${path}.es`, min, max, itemMin, itemMax);
+  const en = list(v.en, `${path}.en`, min, max, itemMin, itemMax);
+  if (es.length !== en.length) fail(path, 'es and en must have the same number of items');
+  return { es, en };
+}
+
+/** True when the URL is https and its host is (a subdomain of) an allowed official host. */
+export function isAllowedSourceUrl(url: string): boolean {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return false;
+  }
+  if (u.protocol !== 'https:' || u.username || u.password || u.port) return false;
+  const host = u.hostname.toLowerCase();
+  return ALLOWED_SOURCE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+}
+
+function parseOne(raw: unknown, index: number): Supplement {
+  const p = `supplements[${index}]`;
+  if (!isRecord(raw)) return fail(p, 'must be an object');
+  for (const k of Object.keys(raw)) if (!ENTRY_KEYS.includes(k)) fail(`${p}.${k}`, 'unknown field');
+
+  const id = raw.id;
+  if (typeof id !== 'string' || id.length < 2 || id.length > 60 || !ID_RE.test(id)) {
+    fail(`${p}.id`, 'must be lowercase letters, digits and hyphens (2-60)');
+  }
+  const at = `${p}(${id})`;
+
+  const name = pair(raw.name, `${at}.name`, 2, 80);
+
+  let aka: string[] | undefined;
+  if (raw.aka !== undefined) aka = list(raw.aka, `${at}.aka`, 1, 8, 2, 60);
+
+  const category = raw.category;
+  if (typeof category !== 'string' || !SUPPLEMENT_CATEGORIES.includes(category as SupplementCategory)) {
+    fail(`${at}.category`, `must be one of ${SUPPLEMENT_CATEGORIES.join(', ')}`);
+  }
+
+  const what = pair(raw.what, `${at}.what`, 20, 360);
+  const usedFor = pairList(raw.usedFor, `${at}.usedFor`, 1, 4, 3, 120);
+  for (const line of [...usedFor.es, ...usedFor.en]) {
+    for (const f of USE_FORBIDDEN) {
+      const m = f.re.exec(line);
+      if (m) fail(`${at}.usedFor`, `forbidden text (${f.label}): "${m[0]}"`);
+    }
+  }
+
+  const evidence = raw.evidence;
+  if (typeof evidence !== 'string' || !SUPPLEMENT_EVIDENCE.includes(evidence as SupplementEvidence)) {
+    fail(`${at}.evidence`, `must be one of ${SUPPLEMENT_EVIDENCE.join(', ')}`);
+  }
+
+  const evidenceNote = pair(raw.evidenceNote, `${at}.evidenceNote`, 20, 320);
+  const cautions = pairList(raw.cautions, `${at}.cautions`, 1, 5, 5, 220);
+  if (!cautions.es.some((c) => ASK_DOCTOR_ES.test(c))) {
+    fail(`${at}.cautions.es`, 'must tell the reader to consult their doctor');
+  }
+  if (!cautions.en.some((c) => ASK_DOCTOR_EN.test(c))) {
+    fail(`${at}.cautions.en`, 'must tell the reader to consult their doctor');
+  }
+
+  const srcRaw = raw.sources;
+  if (!Array.isArray(srcRaw) || srcRaw.length < 1 || srcRaw.length > 3) {
+    fail(`${at}.sources`, 'must have 1-3 sources');
+  }
+  const seenUrls = new Set<string>();
+  const sources = (srcRaw as unknown[]).map((s, i) => {
+    const sp = `${at}.sources[${i}]`;
+    if (!isRecord(s)) return fail(sp, 'must be {name, url}');
+    if (Object.keys(s).sort().join(',') !== 'name,url') fail(sp, 'must have exactly name and url');
+    const sname = text(s.name, `${sp}.name`, 2, 120);
+    const url = s.url;
+    if (typeof url !== 'string' || url.length > 300 || /\s/.test(url) || !isAllowedSourceUrl(url)) {
+      fail(`${sp}.url`, 'must be an https URL on an official health domain');
+    }
+    if (seenUrls.has(url as string)) fail(`${sp}.url`, 'duplicate source');
+    seenUrls.add(url as string);
+    return { name: sname, url: url as string };
+  });
+
+  if (raw.reviewed !== false) fail(`${at}.reviewed`, 'must be false until a professional reviews it');
+
+  const out: Supplement = {
+    id,
+    name,
+    category: category as SupplementCategory,
+    what,
+    usedFor,
+    evidence: evidence as SupplementEvidence,
+    evidenceNote,
+    cautions,
+    sources,
+    reviewed: false,
+  };
+  if (aka) out.aka = aka;
+  return out;
+}
+
+/**
+ * Validates a whole supplement list (strictly) and returns it typed. Throws
+ * SupplementValidationError at the first problem: wrong shape or length, an unknown enum value,
+ * a source that is not https on an official domain, a repeated id, `reviewed` not false, or text
+ * with a dose, a promise or a brand name.
+ */
+export function parseSupplements(raw: unknown): Supplement[] {
+  if (!Array.isArray(raw)) return fail('supplements', 'must be an array');
+  const seen = new Set<string>();
+  return raw.map((r, i) => {
+    const s = parseOne(r, i);
+    if (seen.has(s.id)) fail(`supplements[${i}].id`, `duplicate id "${s.id}"`);
+    seen.add(s.id);
+    return s;
+  });
+}
+
+/** Lowercase, no accents, single spaces — so "Vitamina Ñ" and "vitamina n" both find "vitamina". */
+function norm(s: string): string {
+  return s
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Finds supplements by name, other names, or what they are used for, with no accents or case.
+ * Every word of the query must appear. `category` null/undefined = all. Name matches come first.
+ */
+export function searchSupplements(
+  list: readonly Supplement[],
+  query: string,
+  category: SupplementCategory | null | undefined,
+  locale: 'es' | 'en',
+): Supplement[] {
+  const words = norm(query).split(' ').filter(Boolean);
+  const pool = category ? list.filter((s) => s.category === category) : list.slice();
+  const sortKey = (s: Supplement) => norm(s.name[locale]);
+  if (words.length === 0) {
+    return pool.sort((a, b) => sortKey(a).localeCompare(sortKey(b), locale));
+  }
+  const scored: { s: Supplement; score: number }[] = [];
+  for (const s of pool) {
+    const names = norm([s.name[locale], ...(s.aka ?? [])].join(' '));
+    const other = norm(
+      [s.name[locale === 'es' ? 'en' : 'es'], s.what[locale], ...s.usedFor[locale]].join(' '),
+    );
+    let score = 0;
+    let ok = true;
+    for (const w of words) {
+      if (names.split(' ').some((n) => n.startsWith(w))) score += 10;
+      else if (names.includes(w)) score += 6;
+      else if (other.includes(w)) score += 1;
+      else {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) scored.push({ s, score });
+  }
+  scored.sort((a, b) => b.score - a.score || sortKey(a.s).localeCompare(sortKey(b.s), locale));
+  return scored.map((x) => x.s);
+}

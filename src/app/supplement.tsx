@@ -1,0 +1,101 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { SupplementNotice } from '../components/SupplementNotice';
+import { Text } from '../components/typography';
+import { Body, Button, Card, EmptyState, PageHeader, Screen, SectionTitle } from '../components/ui';
+import { currentLocale } from '../i18n';
+import { openPage } from '../lib/links';
+import { supplementById } from '../lib/supplementCatalog';
+import { font, spacing, useColors } from '../theme';
+
+/** A plain list. Each bullet is one line of text; the dot is decorative. */
+function Bullets({ items }: { items: string[] }) {
+  const c = useColors();
+  return (
+    <View style={{ gap: spacing.sm }}>
+      {items.map((item, i) => (
+        <View key={i} style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' }}>
+          <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.primary, fontSize: font.body, lineHeight: Math.round(font.body * 1.5) }}>
+            •
+          </Text>
+          <Text style={{ flex: 1, color: c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.5) }}>{item}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
+/**
+ * One supplement: what it is, what people use it for, what the evidence says, precautions and the
+ * official sources. No doses, ever (the catalog validation keeps them out).
+ */
+export default function SupplementScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const { id } = useLocalSearchParams<{ id?: string }>();
+  const s = typeof id === 'string' ? supplementById(id) : undefined;
+
+  if (!s) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: '' }} />
+        <EmptyState
+          icon="help-circle-outline"
+          text={t('supplements.notFound')}
+          action={{ title: t('supplements.backToList'), onPress: () => router.replace('/supplements'), icon: 'arrow-back-outline' }}
+        />
+      </Screen>
+    );
+  }
+
+  const otherNames = s.aka?.join(', ');
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: '' }} />
+      <PageHeader eyebrow={t(`supplements.category.${s.category}`)} title={s.name[locale]} subtitle={otherNames ? t('supplements.otherNames', { names: otherNames }) : undefined} />
+      <SupplementNotice />
+
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('supplements.whatTitle')}</SectionTitle>
+        <Body>{s.what[locale]}</Body>
+      </Card>
+
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('supplements.usedForTitle')}</SectionTitle>
+        <Bullets items={s.usedFor[locale]} />
+      </Card>
+
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('supplements.evidenceTitle')}</SectionTitle>
+        <Text accessibilityRole="text" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
+          {t(`supplements.evidence.${s.evidence}`)}
+        </Text>
+        <Body>{s.evidenceNote[locale]}</Body>
+      </Card>
+
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('supplements.cautionsTitle')}</SectionTitle>
+        <Bullets items={s.cautions[locale]} />
+      </Card>
+
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('supplements.sourcesTitle')}</SectionTitle>
+        {s.sources.map((src, i) => (
+          <Button
+            key={i}
+            title={src.name}
+            variant="secondary"
+            icon="open-outline"
+            accessibilityLabel={t('supplements.sourceA11y', { name: src.name })}
+            onPress={() => void openPage(src.url)}
+          />
+        ))}
+      </Card>
+
+    </Screen>
+  );
+}

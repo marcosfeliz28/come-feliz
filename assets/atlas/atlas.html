@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Atlas</title></head>
+<body style="margin:0;background:#F7F5F1">
+<!-- PROVISIONAL: the real atlas comes from ChatGPT (docs/INSTRUCTIVO_CHATGPT_PAQUETE_G.md, G1). This page only says
+     that there is no 3D yet, so the app shows the 2D map. -->
+<script>
+  if (window.ReactNativeWebView) window.ReactNativeWebView.postMessage(JSON.stringify({ type: 'no3d' }));
+</script>
+</body></html>

@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 
 import { Text } from '../components/typography';
-import { Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, Small } from '../components/ui';
+import { Button, Card, EmptyState, ErrorNote, Loading, PageHeader, Screen, Small } from '../components/ui';
 import { listWorkoutSets, type WorkoutSet } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { formatDateLong, formatNumber } from '../lib/format';
@@ -75,6 +75,8 @@ export default function RecordsScreen() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader title={t('workout.records.title')} subtitle={t('workout.records.intro')} />
+      <Button title={t('compareRecords.open')} variant="secondary" icon="swap-horizontal-outline" onPress={() => router.push('/records-compare')} />
+      <Button title={t('routines.title')} variant="secondary" icon="list-outline" onPress={() => router.push('/routines')} />
 
       {rows.length === 0 ? (
         <EmptyState icon="trophy-outline" text={t('workout.records.empty')} />

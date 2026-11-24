@@ -1,0 +1,171 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+
+import { SetLog } from '../components/SetLog';
+import { Text } from '../components/typography';
+import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { listWorkoutSetsForDate, type WorkoutSet } from '../db/repo';
+import { currentLocale } from '../i18n';
+import { todayKey } from '../lib/dates';
+import { ownExercise } from '../lib/ownExercises';
+import { availableItems, setsDoneInRun, type Routine, type RoutineItem, unavailableItems } from '../lib/routines';
+import { readRoutines } from '../lib/routineStore';
+import { font, spacing, useColors } from '../theme';
+
+/** What the person records in one routine: the records beaten, with the exercise they belong to. */
+type RunRecord = { name: string; text: string };
+
+/** The target of an item in words: «3 series de 10 reps», «2 series de 30 s», «3 series». */
+function TargetLine({ item }: { item: RoutineItem }) {
+  const { t } = useTranslation();
+  const count = item.sets;
+  if (item.seconds !== undefined) return <>{t('routines.run.targetWith', { count, value: t('workout.timeSeconds', { n: item.seconds }) })}</>;
+  if (item.reps !== undefined) return <>{t('routines.run.targetWith', { count, value: t('workout.reps', { count: item.reps }) })}</>;
+  return <>{t('routines.run.targetSets', { count })}</>;
+}
+
+/**
+ * «Empezar» a routine: its exercises in order. On each one, the last session and the set log (SetLog, the same as
+ * «Entrenar», with source `free`). An exercise that is no longer in the library is skipped, with a notice. At the end,
+ * the sets logged in this run (since it started) and the records beaten in it.
+ */
+export default function RoutineRunScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const params = useLocalSearchParams<{ id?: string }>();
+  const id = typeof params.id === 'string' ? params.id : '';
+
+  const [routine, setRoutine] = useState<Routine | null | undefined>(undefined);
+  const [index, setIndex] = useState(0);
+  const [records, setRecords] = useState<RunRecord[]>([]);
+  const [finished, setFinished] = useState(false);
+  const [daySets, setDaySets] = useState<WorkoutSet[] | null>(null);
+  const [startedAt] = useState(() => Date.now());
+
+  useEffect(() => {
+    readRoutines()
+      .then((list) => setRoutine(list.find((r) => r.id === id) ?? null))
+      .catch((error) => {
+        console.warn('Routine not loaded', error);
+        setRoutine(null);
+      });
+  }, [id]);
+
+  // The day's sets for the summary, read when the run ends.
+  useEffect(() => {
+    if (!finished) return;
+    listWorkoutSetsForDate(todayKey())
+      .then(setDaySets)
+      .catch(() => setDaySets([]));
+  }, [finished]);
+
+  if (routine === undefined) return <Loading />;
+  if (routine === null) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: '' }} />
+        <EmptyState icon="list-outline" text={t('routines.notFound')} />
+      </Screen>
+    );
+  }
+
+  // The exercises that can be done now, in order; the others are skipped with a notice.
+  const steps = availableItems(routine.items);
+  const skipped = unavailableItems(routine.items).length;
+  const skippedNotice = skipped > 0 ? <Small>{t('routines.run.skipped', { count: skipped })}</Small> : null;
+
+  if (finished) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: '' }} />
+        <PageHeader eyebrow={t('routines.run.eyebrow')} title={t('routines.run.doneTitle')} subtitle={t('routines.run.doneIntro', { name: routine.name })} />
+
+        <Card style={{ gap: spacing.sm }}>
+          <SectionTitle>{t('routines.run.setsToday')}</SectionTitle>
+          {steps.map((item, i) => {
+            const name = ownExercise(item.exercise)?.name[locale] ?? item.exercise;
+            const done = setsDoneInRun(daySets ?? [], item.exercise, startedAt);
+            return (
+              <Text key={i} style={{ color: c.text, fontSize: font.body }}>
+                {`${name}: ${t('routines.run.doneOf', { done, total: item.sets })}`}
+              </Text>
+            );
+          })}
+          {skippedNotice}
+        </Card>
+
+        <Card style={{ gap: spacing.sm }}>
+          <SectionTitle>{t('workout.recordTitle')}</SectionTitle>
+          {records.length === 0 ? (
+            <Small>{t('routines.run.noRecords')}</Small>
+          ) : (
+            records.map((r, i) => (
+              <Text key={i} style={{ color: c.text, fontSize: font.body }}>{`• ${r.name}: ${r.text}`}</Text>
+            ))
+          )}
+        </Card>
+
+        <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
+      </Screen>
+    );
+  }
+
+  const item = steps[index];
+  const exercise = item ? ownExercise(item.exercise) : undefined;
+  if (!item || !exercise) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: '' }} />
+        <PageHeader eyebrow={t('routines.run.eyebrow')} title={routine.name} />
+        <EmptyState icon="list-outline" text={t('routines.run.allUnavailable')} />
+        {skippedNotice}
+        <Button title={t('routines.run.back')} variant="secondary" icon="list-outline" onPress={() => router.replace('/routines')} />
+      </Screen>
+    );
+  }
+
+  const last = index === steps.length - 1;
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: '' }} />
+      <PageHeader
+        eyebrow={t('routines.run.step', { n: index + 1, total: steps.length })}
+        title={exercise.name[locale]}
+        subtitle={routine.name}
+      />
+      {skippedNotice}
+
+      <Card>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+          <TargetLine item={item} />
+        </Text>
+      </Card>
+
+      <SetLog
+        key={`${index}-${item.exercise}`}
+        exercise={exercise}
+        source="free"
+        onSaved={({ records: won }) => {
+          if (won.length) setRecords((list) => [...list, ...won.map((text) => ({ name: exercise.name[locale], text }))]);
+        }}
+      />
+
+      <View style={{ flexDirection: 'row', gap: spacing.md }}>
+        <View style={{ flex: 1 }}>
+          <Button title={t('routines.run.prev')} variant="secondary" icon="arrow-back-outline" disabled={index === 0} onPress={() => setIndex((i) => i - 1)} />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Button
+            title={last ? t('routines.run.finish') : t('routines.run.next')}
+            icon={last ? 'checkmark-outline' : 'arrow-forward-outline'}
+            onPress={() => (last ? setFinished(true) : setIndex((i) => i + 1))}
+          />
+        </View>
+      </View>
+    </Screen>
+  );
+}

@@ -1,0 +1,256 @@
+import { router, Stack, useLocalSearchParams } from 'expo-router';
+import { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { Alert, View } from 'react-native';
+
+import { Text } from '../components/typography';
+import { Button, Card, EmptyState, Field, IconButton, ListRow, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
+import { currentLocale } from '../i18n';
+import { ownExercise, searchOwn } from '../lib/ownExercises';
+import { draftProblem, addRoutine, moveItem, ROUTINE_LIMITS, type Routine, type RoutineDraft, type RoutineItem, updateRoutine } from '../lib/routines';
+import { newRoutineId, readRoutines, writeRoutines } from '../lib/routineStore';
+import { timedUnit } from '../lib/workoutDisplay';
+import { useApp } from '../store/app';
+import { font, spacing, useColors } from '../theme';
+
+/**
+ * One item as typed: the numbers stay text until the routine is saved, so a half-typed value is shown, not lost.
+ * `key` is the item's own id (stable while the list is reordered). `timed` is kept from the stored item: an exercise
+ * that left the library can't be looked up, so its kind (seconds or reps) must not change when the routine is saved.
+ */
+type Draft = { key: string; exercise: string; setsText: string; valueText: string; timed: boolean };
+
+const isTimed = (exercise: string) => timedUnit(exercise) !== null;
+
+const toDraft = (item: RoutineItem): Draft => ({
+  key: newRoutineId(),
+  exercise: item.exercise,
+  setsText: String(item.sets),
+  valueText: String(item.seconds ?? item.reps ?? ''),
+  timed: item.seconds !== undefined,
+});
+
+/** A new item: 3 sets of 10 reps, or 30 seconds for a timed exercise. The person changes them. */
+const newDraft = (exercise: string): Draft => ({
+  key: newRoutineId(),
+  exercise,
+  setsText: '3',
+  valueText: isTimed(exercise) ? '30' : '10',
+  timed: isTimed(exercise),
+});
+
+/** Empty text is «not set» (undefined); anything else that is not a whole number is NaN, which the check refuses. */
+const whole = (text: string): number | undefined => {
+  const raw = text.trim();
+  if (raw === '') return undefined;
+  return /^\d+$/.test(raw) ? Number(raw) : Number.NaN;
+};
+
+const toItem = (d: Draft): RoutineItem => {
+  const sets = whole(d.setsText) ?? Number.NaN;
+  const value = whole(d.valueText);
+  const base: RoutineItem = { exercise: d.exercise, sets };
+  if (value === undefined) return base;
+  return d.timed ? { ...base, seconds: value } : { ...base, reps: value };
+};
+
+/**
+ * Editor of one routine («Nueva rutina» or «Editar»): the name, the exercises in order (with sets and reps or seconds,
+ * moved up and down, or removed) and the library to add more. `add` puts an exercise in it when the screen opens.
+ * An exercise that is no longer in the library is shown as «no disponible», with its notice and a button to remove
+ * it: it stays in the routine until the person removes it.
+ */
+export default function RoutineEditScreen() {
+  const { t } = useTranslation();
+  const c = useColors();
+  const locale = currentLocale();
+  const touchData = useApp((s) => s.touchData);
+  const params = useLocalSearchParams<{ id?: string; add?: string }>();
+  const id = typeof params.id === 'string' ? params.id : null;
+  const addId = typeof params.add === 'string' ? params.add : null;
+
+  const [routines, setRoutines] = useState<Routine[] | null>(null);
+  const [notFound, setNotFound] = useState(false);
+  const [name, setName] = useState('');
+  const [drafts, setDrafts] = useState<Draft[]>([]);
+  const [query, setQuery] = useState('');
+  const [errorKey, setErrorKey] = useState<string | null>(null);
+
+  useEffect(() => {
+    readRoutines()
+      .then((list) => {
+        const current = id ? list.find((r) => r.id === id) : undefined;
+        if (id && !current) {
+          setNotFound(true);
+          return;
+        }
+        setRoutines(list);
+        setName(current?.name ?? '');
+        const existing = (current?.items ?? []).map(toDraft);
+        const added = addId && ownExercise(addId) ? [newDraft(addId)] : [];
+        setDrafts([...existing, ...added]);
+      })
+      .catch((error) => {
+        console.warn('Routine not loaded', error);
+        setNotFound(true);
+      });
+  }, [id, addId]);
+
+  if (notFound) {
+    return (
+      <Screen>
+        <Stack.Screen options={{ title: '' }} />
+        <EmptyState icon="list-outline" text={t('routines.notFound')} />
+      </Screen>
+    );
+  }
+  if (!routines) return <Loading />;
+
+  const items = drafts.length;
+  const full = items >= ROUTINE_LIMITS.items;
+  const update = (key: string, patch: Partial<Draft>) => setDrafts((list) => list.map((d) => (d.key === key ? { ...d, ...patch } : d)));
+  const removeItem = (key: string) => setDrafts((list) => list.filter((d) => d.key !== key));
+  const addExercise = (exercise: string) => {
+    if (full) {
+      setErrorKey('routines.itemsFull');
+      return;
+    }
+    setErrorKey(null);
+    setDrafts((list) => [...list, newDraft(exercise)]);
+  };
+
+  const save = async () => {
+    const draft: RoutineDraft = { name, items: drafts.map(toItem) };
+    const problem = draftProblem(draft);
+    if (problem) {
+      setErrorKey(`routines.problem.${problem}`);
+      return;
+    }
+    // A new routine past the limit is refused with the same message as the list shows.
+    if (!id && routines.length >= ROUTINE_LIMITS.routines) {
+      setErrorKey('routines.problem.full');
+      return;
+    }
+    const now = Date.now();
+    const next = id ? updateRoutine(routines, id, draft, now) : addRoutine(routines, draft, { id: newRoutineId(), now });
+    try {
+      await writeRoutines(next);
+      touchData();
+      router.back();
+    } catch (error) {
+      console.warn('Routine not saved', error);
+      Alert.alert(t('routines.saveError'));
+    }
+  };
+
+  const results = searchOwn(query, { locale });
+
+  return (
+    <Screen>
+      <Stack.Screen options={{ title: '' }} />
+      <PageHeader eyebrow={t('routines.eyebrow')} title={id ? t('routines.editTitle') : t('routines.newTitle')} />
+
+      <Card style={{ gap: spacing.md }}>
+        <Field
+          label={t('routines.nameLabel')}
+          value={name}
+          onChangeText={setName}
+          placeholder={t('routines.namePlaceholder')}
+          maxLength={ROUTINE_LIMITS.nameChars}
+        />
+      </Card>
+
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('routines.items')}</SectionTitle>
+        {drafts.length === 0 && <Small>{t('routines.noItems')}</Small>}
+        {drafts.map((d, i) => {
+          const exercise = ownExercise(d.exercise);
+          const available = exercise !== undefined;
+          const label = exercise ? exercise.name[locale] : t('routines.unavailableName');
+          const timed = d.timed;
+          return (
+            <View key={d.key} style={{ gap: spacing.sm, paddingBottom: spacing.sm }}>
+              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{`${i + 1}. ${label}`}</Text>
+              {available ? (
+                <View style={{ flexDirection: 'row', gap: spacing.md }}>
+                  <Field
+                    containerStyle={{ flex: 1 }}
+                    label={t('routines.setsLabel')}
+                    accessibilityLabel={t('routines.setsA11y', { name: label })}
+                    value={d.setsText}
+                    onChangeText={(v) => update(d.key, { setsText: v })}
+                    keyboardType="number-pad"
+                    inputMode="numeric"
+                  />
+                  <Field
+                    containerStyle={{ flex: 1 }}
+                    label={timed ? t('routines.secondsLabel') : t('routines.repsLabel')}
+                    accessibilityLabel={t(timed ? 'routines.secondsA11y' : 'routines.repsA11y', { name: label })}
+                    value={d.valueText}
+                    onChangeText={(v) => update(d.key, { valueText: v })}
+                    keyboardType="number-pad"
+                    inputMode="numeric"
+                  />
+                </View>
+              ) : (
+                <View style={{ gap: spacing.sm }}>
+                  <Text accessibilityRole="text" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+                    {t('routines.unavailable')}
+                  </Text>
+                  <Button
+                    small
+                    variant="secondary"
+                    title={t('routines.removeUnavailable')}
+                    icon="trash-outline"
+                    accessibilityLabel={t('routines.removeUnavailableA11y', { name: label })}
+                    onPress={() => removeItem(d.key)}
+                  />
+                </View>
+              )}
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+                <IconButton icon="arrow-up-outline" label={t('routines.up', { name: label })} disabled={i === 0} onPress={() => setDrafts((list) => moveItem(list, i, i - 1))} />
+                <IconButton
+                  icon="arrow-down-outline"
+                  label={t('routines.down', { name: label })}
+                  disabled={i === drafts.length - 1}
+                  onPress={() => setDrafts((list) => moveItem(list, i, i + 1))}
+                />
+                {available && <IconButton icon="trash-outline" label={t('routines.remove', { name: label })} onPress={() => removeItem(d.key)} />}
+              </View>
+            </View>
+          );
+        })}
+      </Card>
+
+      <Card style={{ gap: spacing.md }}>
+        <SectionTitle>{t('routines.addTitle')}</SectionTitle>
+        <Field
+          value={query}
+          onChangeText={setQuery}
+          placeholder={t('routines.searchPlaceholder')}
+          accessibilityLabel={t('routines.searchLabel')}
+          icon="search-outline"
+          autoCapitalize="none"
+          autoCorrect={false}
+        />
+        {results.length === 0 ? (
+          <Small>{t('routines.noResults')}</Small>
+        ) : (
+          <View style={{ paddingVertical: spacing.xs }}>
+            {results.map((e) => (
+              <ListRow key={e.id} icon="add-circle-outline" title={e.name[locale]} subtitle={t(`workout.zone.${e.zone}`)} onPress={() => addExercise(e.id)} />
+            ))}
+          </View>
+        )}
+      </Card>
+
+      {errorKey !== null && (
+        <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small, fontWeight: '600' }}>
+          {t(errorKey)}
+        </Text>
+      )}
+      <Button title={t('routines.save')} icon="checkmark-outline" onPress={() => void save()} />
+      <Small>{t('routines.privacy')}</Small>
+    </Screen>
+  );
+}
