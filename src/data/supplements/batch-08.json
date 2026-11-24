@@ -1,0 +1,2168 @@
+[
+  {
+    "id": "caffeine-anhydrous",
+    "name": {
+      "es": "Cafeína anhidra (polvo puro)",
+      "en": "Anhydrous caffeine (pure powder)"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Cafeína pura en polvo o cápsulas. Es el mismo estimulante que está en el café, el té y el cacao, pero sin los demás componentes de esos alimentos.",
+      "en": "Pure caffeine as a powder or capsules. It is the same stimulant found in coffee, tea and cocoa, without the other components of those foods."
+    },
+    "usedFor": {
+      "es": [
+        "Sentirte más alerta, según estudios",
+        "Rendimiento en ejercicio, según estudios"
+      ],
+      "en": [
+        "Feeling more alert, according to studies",
+        "Exercise performance, according to studies"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada fija límites de cantidad para la cafeína en suplementos. La forma en polvo puro es difícil de medir y es fácil pasarse del límite.",
+      "en": "Health Canada sets amount limits for caffeine in supplements. Pure powder is hard to measure and it is easy to go over the limit."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar nerviosismo, insomnio, palpitaciones y presión alta.",
+        "Un poco de polvo puro puede equivaler a muchas tazas de café; mídelo con cuidado.",
+        "Evítala si tienes presión alta, glaucoma o problemas del corazón; consulta con tu médico.",
+        "No la combines con bebidas energéticas ni con otros estimulantes."
+      ],
+      "en": [
+        "It may cause nervousness, insomnia, palpitations and high blood pressure.",
+        "A small amount of pure powder can equal many cups of coffee; measure it carefully.",
+        "Avoid it if you have high blood pressure, glaucoma or heart problems; talk with your doctor.",
+        "Do not combine it with energy drinks or other stimulants."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Health Canada: Caffeine monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=caffeine.cafeine&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 100 a 200 mg por toma y hasta 400 mg de cafeína en total al día.",
+        "en": "Adults: according to the source, 100 to 200 mg per single dose and up to 400 mg of total caffeine a day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-carnitine-l-tartrate",
+    "name": {
+      "es": "L-carnitina L-tartrato",
+      "en": "L-carnitine L-tartrate"
+    },
+    "category": "aminoacidos",
+    "what": {
+      "es": "Carnitina unida al tartrato, una sal que se usa para hacer el polvo más estable. La carnitina es un compuesto que el cuerpo produce y que ayuda a transportar grasas hacia donde se usan para energía.",
+      "en": "Carnitine bonded to tartrate, a salt used to make the powder more stable. Carnitine is a compound the body makes that helps move fats to where they are used for energy."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la carnitina en la dieta",
+        "Uso en deportistas, según estudios"
+      ],
+      "en": [
+        "Supporting carnitine intake in the diet",
+        "Use by athletes, according to studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la incluye en suplementos para entrenar con límites de cantidad. La evidencia sobre rendimiento es mixta.",
+      "en": "Health Canada includes it in workout supplements with amount limits. Evidence on performance is mixed."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar náuseas, diarrea o un olor corporal parecido al pescado.",
+        "Si tienes un trastorno de convulsiones, pide ayuda a tu médico antes de usarla.",
+        "Consulta con tu médico antes de tomarla, sobre todo si tomas medicamentos o estás embarazada o dando pecho."
+      ],
+      "en": [
+        "It may cause nausea, diarrhea or a fishy body odor.",
+        "If you have a seizure disorder, ask your doctor before use.",
+        "Talk with your doctor before taking it, especially if you take medicines or are pregnant or breastfeeding."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: L-Carnitine monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.carnitine2&lang=eng"
+      },
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 1 a 4 gramos al día, sin pasar de 2 gramos por toma.",
+        "en": "Adults: according to the source, 1 to 4 grams a day, with no more than 2 grams per single dose."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.carnitine2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "acetyl-l-carnitine",
+    "name": {
+      "es": "Acetil-L-carnitina",
+      "en": "Acetyl-L-carnitine"
+    },
+    "aka": [
+      "acetilcarnitina",
+      "acetylcarnitine"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Carnitina unida a un grupo acetilo. Se vende en polvo o cápsulas y el cuerpo la usa de forma parecida a la carnitina común.",
+      "en": "Carnitine bonded to an acetyl group. It is sold as powder or capsules and the body uses it in a similar way to regular carnitine."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la carnitina en la dieta",
+        "Interés en la función del cerebro, según estudios"
+      ],
+      "en": [
+        "Supporting carnitine intake in the diet",
+        "Interest in brain function, according to studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la trata junto con la L-carnitina y pone un límite conjunto para ambas. Los datos en personas sanas son limitados.",
+      "en": "Health Canada covers it together with L-carnitine and sets one combined limit for both. Data in healthy people are limited."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar molestias de estómago, náuseas o inquietud.",
+        "Si tienes un trastorno de convulsiones, pide ayuda a tu médico antes de usarla.",
+        "Consulta con tu médico antes de tomarla, sobre todo si estás embarazada o dando pecho."
+      ],
+      "en": [
+        "It may cause stomach upset, nausea or restlessness.",
+        "If you have a seizure disorder, ask your doctor before use.",
+        "Talk with your doctor before taking it, especially if you are pregnant or breastfeeding."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: L-Carnitine monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.carnitine2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, la carnitina total (L-carnitina más acetilcarnitina) no debe pasar de 4 gramos al día ni de 2 gramos por toma.",
+        "en": "Adults: according to the source, total carnitine (L-carnitine plus acetylcarnitine) must not exceed 4 grams a day or 2 grams per single dose."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.carnitine2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "collagen-type-i-iii",
+    "name": {
+      "es": "Colágeno tipo I y III",
+      "en": "Collagen type I and III"
+    },
+    "aka": [
+      "colágeno hidrolizado",
+      "hydrolyzed collagen"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Colágeno en polvo hecho al cortar el colágeno animal en pequeños péptidos. Contiene sobre todo los tipos I y III, que forman parte de la piel y del tejido que une los músculos y los huesos.",
+      "en": "Collagen powder made by breaking animal collagen into small peptides. It is mainly types I and III, which are part of the skin and of the connective tissue that joins muscles and bones."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína de colágeno a tu dieta",
+        "Apoyar la piel y el tejido conectivo, según estudios"
+      ],
+      "en": [
+        "Adding collagen protein to your diet",
+        "Supporting skin and connective tissue, according to studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo describe como colágeno hidrolizado con límites de cantidad. La evidencia sobre piel y articulaciones es limitada y mixta.",
+      "en": "Health Canada describes it as hydrolyzed collagen with amount limits. Evidence on skin and joints is limited and mixed."
+    },
+    "cautions": {
+      "es": [
+        "Evítalo si eres alérgico al animal del que viene, como la res, el pescado o el pollo.",
+        "No aporta todos los aminoácidos esenciales; no reemplaza una proteína completa.",
+        "Consulta con tu médico si tienes enfermedad de los riñones o tomas medicamentos."
+      ],
+      "en": [
+        "Avoid it if you are allergic to the animal it comes from, such as beef, fish or chicken.",
+        "It does not provide all essential amino acids and does not replace a complete protein.",
+        "Talk with your doctor if you have kidney disease or take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Hydrolyzed collagen monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=hydrolized.collagen&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 2.6 a 10 gramos de colágeno hidrolizado al día.",
+        "en": "Adults: according to the source, 2.6 to 10 grams of hydrolyzed collagen a day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=hydrolized.collagen&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "creatine-hcl",
+    "name": {
+      "es": "Creatina HCl (clorhidrato)",
+      "en": "Creatine HCl (hydrochloride)"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Creatina unida al clorhidrato, una forma en polvo que se disuelve mejor en agua. El cuerpo la usa para producir energía en los músculos y el cerebro.",
+      "en": "Creatine bonded to hydrochloride, a powder form that dissolves more easily in water. The body uses it to make energy in muscles and the brain."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el rendimiento en ejercicio de fuerza, según estudios",
+        "Sumar creatina a tu rutina de entrenamiento"
+      ],
+      "en": [
+        "Supporting performance in strength exercise, according to studies",
+        "Adding creatine to your training routine"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus y Health Canada hablan de creatina en general; ninguna fuente oficial compara esta forma con la monohidratada.",
+      "en": "MedlinePlus and Health Canada discuss creatine in general; no official source compares this form with monohydrate."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad de los riñones, la creatina puede empeorarla; consulta con tu médico antes de usarla.",
+        "Puede causar aumento de peso por retención de agua.",
+        "Toma suficiente agua mientras la usas."
+      ],
+      "en": [
+        "If you have kidney disease, creatine may make it worse; talk with your doctor before using it.",
+        "It may cause weight gain from water retention.",
+        "Drink enough water while you use it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Creatine",
+        "url": "https://medlineplus.gov/druginfo/natural/873.html"
+      },
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, fase de carga de 15 a 20 gramos al día y mantenimiento de 2 a 5 gramos al día; o de 3 a 5 gramos al día sin carga. La cantidad es la de la creatina monohidrato; la fuente no da una cifra propia para la forma HCl.",
+        "en": "Adults: according to the source, a loading phase of 15 to 20 grams a day and maintenance of 2 to 5 grams a day; or 3 to 5 grams a day without loading. The amount is that of creatine monohydrate; the source gives no separate figure for the HCl form."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "glucosamine-hcl",
+    "name": {
+      "es": "Glucosamina HCl (clorhidrato)",
+      "en": "Glucosamine HCl (hydrochloride)"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Glucosamina unida al clorhidrato, una forma en polvo o cápsulas. La glucosamina es un azúcar que el cuerpo produce y que forma parte del cartílago.",
+      "en": "Glucosamine bonded to hydrochloride, sold as powder or capsules. Glucosamine is a sugar the body makes and that is part of cartilage."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyo de las articulaciones con desgaste (osteoartritis), según estudios",
+        "Apoyo de las articulaciones en general, según la fuente"
+      ],
+      "en": [
+        "Support for worn joints (osteoarthritis), according to studies",
+        "General joint support, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus la ubica entre los usos con evidencia posible; los resultados varían entre estudios.",
+      "en": "MedlinePlus rates it as possibly effective for osteoarthritis; results vary between studies."
+    },
+    "cautions": {
+      "es": [
+        "No la tomes si tomas warfarina (anticoagulante) sin hablar antes con tu médico.",
+        "Si estás embarazada o dando pecho, evítala o consulta con tu médico.",
+        "Consulta con tu médico antes de usarla si tienes alguna enfermedad crónica."
+      ],
+      "en": [
+        "Do not take it with warfarin (a blood thinner) unless your doctor says it is safe.",
+        "If you are pregnant or breastfeeding, avoid it or ask your doctor.",
+        "Talk with your doctor before using it if you have any chronic condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Glucosamine",
+        "url": "https://medlineplus.gov/druginfo/natural/807.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se ha usado en general 1500 mg al día, hasta por 3 años.",
+        "en": "Adults: according to the source, it has most often been used at 1500 mg a day, for up to 3 years."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/807.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "citrulline-malate",
+    "name": {
+      "es": "Citrulina malato",
+      "en": "Citrulline malate"
+    },
+    "category": "aminoacidos",
+    "what": {
+      "es": "Citrulina unida al ácido málico (malato), una forma en polvo. La citrulina es un aminoácido que el cuerpo convierte en arginina.",
+      "en": "Citrulline bonded to malic acid (malate), sold as a powder. Citrulline is an amino acid the body converts into arginine."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyo del rendimiento en ejercicio, según estudios",
+        "Sumar aminoácidos a tu rutina de entrenamiento"
+      ],
+      "en": [
+        "Supporting exercise performance, according to studies",
+        "Adding amino acids to your training routine"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la incluye en suplementos para entrenar con límites de cantidad. Los estudios son pequeños y dan resultados mixtos.",
+      "en": "Health Canada includes it in workout supplements with amount limits. Studies are small and give mixed results."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar malestar de estómago o diarrea.",
+        "Si tienes enfermedad del corazón o tomas medicamentos para la presión, consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It may cause stomach upset or diarrhea.",
+        "If you have heart disease or take blood pressure medicines, talk with your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 150 mg a 6 gramos de L-citrulina al día, sin pasar de 3 gramos por toma. La cantidad se cuenta en L-citrulina, el compuesto base, no en el peso del malato.",
+        "en": "Adults: according to the source, 150 mg to 6 grams of L-citrulline per day, not more than 3 grams in a single intake. The amount is counted as L-citrulline, the base compound, not the weight of the malate."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "arginine-akg",
+    "name": {
+      "es": "Arginina AKG (alfa-cetoglutarato)",
+      "en": "Arginine AKG (alpha-ketoglutarate)"
+    },
+    "category": "aminoacidos",
+    "what": {
+      "es": "Arginina unida al alfa-cetoglutarato (AKG), una sal que se vende en polvo. La arginina es un aminoácido que el cuerpo usa para producir óxido nítrico.",
+      "en": "Arginine bonded to alpha-ketoglutarate (AKG), sold as a powder. Arginine is an amino acid the body uses to make nitric oxide."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar aminoácidos a tu rutina de entrenamiento",
+        "Estudios sobre la salud del corazón y de la circulación"
+      ],
+      "en": [
+        "Adding amino acids to your training routine",
+        "Studies on heart and circulation health"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus describe usos estudiados de la L-arginina, pero no habla de la forma con AKG. Health Canada la incluye con límites de cantidad.",
+      "en": "MedlinePlus describes studied uses of L-arginine but does not cover the AKG form. Health Canada includes it with amount limits."
+    },
+    "cautions": {
+      "es": [
+        "No la tomes si tuviste un infarto recientemente.",
+        "Puede subir el potasio en personas con enfermedad de los riñones.",
+        "Deja de tomarla al menos 2 semanas antes de una cirugía; consulta con tu médico."
+      ],
+      "en": [
+        "Do not take it after a recent heart attack.",
+        "It may raise potassium levels in people with kidney disease.",
+        "Stop taking it at least 2 weeks before surgery; talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: L-Arginine",
+        "url": "https://medlineplus.gov/druginfo/natural/875.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 208.5 mg a 21 gramos de L-arginina al día, con un máximo de 8 gramos por toma. La cantidad se cuenta en L-arginina, el compuesto base, no en el peso del alfa-cetoglutarato.",
+        "en": "Adults: according to the source, 208.5 mg to 21 grams of L-arginine per day, with a maximum of 8 grams per single intake. The amount is counted as L-arginine, the base compound, not the weight of the alpha-ketoglutarate."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dmae",
+    "name": {
+      "es": "DMAE (dimetilaminoetanol)",
+      "en": "DMAE (dimethylaminoethanol)"
+    },
+    "aka": [
+      "deanol",
+      "dimetilaminoetanol"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Compuesto parecido a la colina que el cuerpo puede usar para hacer acetilcolina, un mensajero del cerebro. Se vende en cápsulas.",
+      "en": "A choline-like compound the body can use to make acetylcholine, a brain messenger. Sold in capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar un compuesto parecido a la colina a la dieta",
+        "Interés en la función del cerebro, según estudios"
+      ],
+      "en": [
+        "Adding a choline-like compound to the diet",
+        "Interest in brain function, according to studies"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Las fuentes oficiales lo mencionan con límites de cantidad, pero hay pocos estudios en personas sanas.",
+      "en": "Official sources mention it with amount limits, but there are few studies in healthy people."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o dando pecho.",
+        "Consulta con tu médico antes de usarlo si tomas medicamentos colinérgicos o anticolinérgicos.",
+        "Si tienes un trastorno psicológico, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "Ask your doctor before use if you take cholinergic or anticholinergic drugs.",
+        "If you have a psychological disorder, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, hasta 750 mg de deanol al día.",
+        "en": "Adults: according to the source, up to 750 mg of deanol a day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "egg-protein",
+    "name": {
+      "es": "Proteína de huevo",
+      "en": "Egg protein"
+    },
+    "aka": [
+      "proteína de clara de huevo",
+      "egg white protein"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína que se obtiene de la clara de huevo y se vende en polvo. Tiene todos los aminoácidos esenciales.",
+      "en": "Protein obtained from egg white and sold as a powder. It contains all essential amino acids."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a lo que comes",
+        "Apoyar el consumo de proteína junto con ejercicio de fuerza"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Supporting protein intake together with resistance exercise"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada incluye las proteínas en suplementos para entrenar con límites de cantidad. Para otros usos no hay evidencia clara.",
+      "en": "Health Canada includes protein ingredients in workout supplements with amount limits. For other uses the evidence is not clear."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgico al huevo.",
+        "En cantidades altas puede causar hinchazón o molestias de estómago.",
+        "Si tienes enfermedad del hígado o de los riñones, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Avoid it if you are allergic to egg.",
+        "In high amounts it may cause bloating or stomach upset.",
+        "If you have liver or kidney disease, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, la proteína total del producto debe estar entre 2.6 y 90 gramos al día; la proteína de huevo entra en ese grupo.",
+        "en": "Adults: according to the source, total protein in the product must be between 2.6 and 90 grams a day; egg protein falls in this group."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "maltodextrin",
+    "name": {
+      "es": "Maltodextrina",
+      "en": "Maltodextrin"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Carbohidrato hecho de almidón de maíz u otros cereales que se disuelve bien en agua. Se usa como fuente de energía en bebidas y geles para deportistas.",
+      "en": "A carbohydrate made from corn or other grain starch that dissolves easily in water. Used as an energy source in sports drinks and gels."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar energía durante ejercicio largo",
+        "Sumar carbohidratos a la dieta"
+      ],
+      "en": [
+        "Providing energy during long exercise",
+        "Adding carbohydrates to the diet"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada incluye los carbohidratos en suplementos para entrenar con límites de cantidad.",
+      "en": "Health Canada includes carbohydrates in workout supplements with amount limits."
+    },
+    "cautions": {
+      "es": [
+        "Puede subir el azúcar en la sangre; si tienes diabetes, consulta con tu médico.",
+        "Si tomas mucho, puede causar hinchazón o diarrea.",
+        "Consulta con tu médico si tienes alguna enfermedad crónica."
+      ],
+      "en": [
+        "It may raise blood sugar; if you have diabetes, talk with your doctor.",
+        "Taking a lot may cause bloating or diarrhea.",
+        "Talk with your doctor if you have any chronic condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, los carbohidratos totales del producto (la suma de todos los carbohidratos que tenga) deben estar entre 6.5 y 180 gramos al día, con hasta 45 gramos por toma.",
+        "en": "Adults: according to the source, the total carbohydrates in the product (the sum of all the carbohydrates it has) must be between 6.5 and 180 grams per day, with up to 45 grams per single intake."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dextrose",
+    "name": {
+      "es": "Dextrosa",
+      "en": "Dextrose"
+    },
+    "aka": [
+      "glucosa",
+      "glucose"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Azúcar simple, también llamada glucosa, que se disuelve fácilmente en agua. Se usa en bebidas y geles para dar energía rápida.",
+      "en": "A simple sugar, also called glucose, that dissolves easily in water. Used in drinks and gels for quick energy."
+    },
+    "usedFor": {
+      "es": [
+        "Energía rápida durante ejercicio",
+        "Reponer energía después de entrenar"
+      ],
+      "en": [
+        "Quick energy during exercise",
+        "Replacing energy after training"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada incluye los carbohidratos en suplementos para entrenar con límites de cantidad; la fuente no nombra la dextrosa.",
+      "en": "Health Canada includes carbohydrates in workout supplements with amount limits; the source does not name dextrose."
+    },
+    "cautions": {
+      "es": [
+        "Puede subir el azúcar en la sangre; si tienes diabetes, consulta con tu médico.",
+        "Puede causar caries si se toma seguido en forma líquida.",
+        "Consulta con tu médico si tienes alguna enfermedad crónica."
+      ],
+      "en": [
+        "It may raise blood sugar; if you have diabetes, talk with your doctor.",
+        "Frequent liquid intake may contribute to tooth decay.",
+        "Talk with your doctor if you have any chronic condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, los carbohidratos totales del producto (la suma de todos los carbohidratos que tenga) deben estar entre 6.5 y 180 gramos al día, con hasta 45 gramos por toma.",
+        "en": "Adults: according to the source, the total carbohydrates in the product (the sum of all the carbohydrates it has) must be between 6.5 and 180 grams per day, with up to 45 grams per single intake."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "cyclic-dextrin",
+    "name": {
+      "es": "Ciclodextrina cíclica",
+      "en": "Cyclic dextrin"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Carbohidrato en forma de anillo, hecho a partir del almidón. Se usa como fuente de carbohidratos en algunas bebidas para deportistas.",
+      "en": "A ring-shaped carbohydrate made from starch. Used as a carbohydrate source in some sports drinks."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar carbohidratos en bebidas deportivas",
+        "Energía durante ejercicio"
+      ],
+      "en": [
+        "Providing carbohydrates in sports drinks",
+        "Energy during exercise"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La fuente oficial habla de carbohidratos en general y no nombra esta forma; hay pocos estudios sobre ella.",
+      "en": "The official source discusses carbohydrates in general and does not name this form; there are few studies on it."
+    },
+    "cautions": {
+      "es": [
+        "Puede subir el azúcar en la sangre; si tienes diabetes, consulta con tu médico.",
+        "Si tomas mucho, puede causar hinchazón o diarrea.",
+        "Consulta con tu médico si tienes alguna enfermedad crónica."
+      ],
+      "en": [
+        "It may raise blood sugar; if you have diabetes, talk with your doctor.",
+        "Taking a lot may cause bloating or diarrhea.",
+        "Talk with your doctor if you have any chronic condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, los carbohidratos totales del producto (la suma de todos los carbohidratos que tenga) deben estar entre 6.5 y 180 gramos al día, con hasta 45 gramos por toma.",
+        "en": "Adults: according to the source, the total carbohydrates in the product (the sum of all the carbohydrates it has) must be between 6.5 and 180 grams per day, with up to 45 grams per single intake."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "bcaa",
+    "name": {
+      "es": "BCAA (leucina, isoleucina y valina)",
+      "en": "BCAA (leucine, isoleucine and valine)"
+    },
+    "aka": [
+      "aminoácidos de cadena ramificada",
+      "branched-chain amino acids"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Tres aminoácidos esenciales de cadena ramificada: leucina, isoleucina y valina. Se venden juntos en polvo o en cápsulas.",
+      "en": "Three essential branched-chain amino acids: leucine, isoleucine and valine. They are sold together as a powder or in capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar aminoácidos a la dieta",
+        "Apoyo durante el ejercicio, según estudios"
+      ],
+      "en": [
+        "Adding amino acids to the diet",
+        "Support during exercise, according to studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada incluye la leucina, la isoleucina y la valina en suplementos para entrenar, cada una con límites de cantidad. Los resultados de los estudios varían.",
+      "en": "Health Canada includes leucine, isoleucine and valine in workout supplements, each with amount limits. Study results vary."
+    },
+    "cautions": {
+      "es": [
+        "Pueden causar náuseas o malestar de estómago.",
+        "Si tienes enfermedad del hígado o de los riñones, o problemas de azúcar en la sangre, consulta con tu médico.",
+        "Consulta con tu médico antes de usarlos si estás embarazada o dando pecho."
+      ],
+      "en": [
+        "They may cause nausea or stomach upset.",
+        "If you have liver or kidney disease, or blood sugar problems, talk with your doctor.",
+        "Ask your doctor before using them if you are pregnant or breastfeeding."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, leucina de 147 mg a 7 gramos al día, isoleucina de 66.5 mg a 3.5 gramos y valina de 84 mg a 3.5 gramos al día.",
+        "en": "Adults: according to the source, leucine 147 mg to 7 grams a day, isoleucine 66.5 mg to 3.5 grams and valine 84 mg to 3.5 grams a day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "eaa",
+    "name": {
+      "es": "EAA (aminoácidos esenciales)",
+      "en": "EAA (essential amino acids)"
+    },
+    "aka": [
+      "aminoácidos esenciales",
+      "essential amino acids"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Mezcla de los nueve aminoácidos que el cuerpo no puede producir y debe obtener de la comida. Se vende en polvo o en cápsulas.",
+      "en": "A blend of the nine amino acids the body cannot make and must get from food. Sold as a powder or in capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar aminoácidos esenciales a la dieta",
+        "Apoyo durante el ejercicio, según estudios"
+      ],
+      "en": [
+        "Adding essential amino acids to the diet",
+        "Support during exercise, according to studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada incluye estos aminoácidos en suplementos para entrenar, cada uno con límites de cantidad. Los estudios son variados.",
+      "en": "Health Canada includes these amino acids in workout supplements, each with amount limits. Studies vary."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar náuseas o malestar de estómago.",
+        "Si tomas antidepresivos, consulta con tu médico: el triptófano puede interactuar con ellos.",
+        "Consulta con tu médico si estás embarazada o dando pecho, o si tienes enfermedad del hígado o de los riñones."
+      ],
+      "en": [
+        "It may cause nausea or stomach upset.",
+        "If you take antidepressants, talk with your doctor: tryptophan may interact with them.",
+        "Talk with your doctor if you are pregnant or breastfeeding, or if you have liver or kidney disease."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Workout Supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, cada aminoácido tiene su rango; por ejemplo, leucina de 147 mg a 7 gramos al día y lisina de 133 mg a 3 gramos al día.",
+        "en": "Adults: according to the source, each amino acid has its own range; for example, leucine 147 mg to 7 grams a day and lysine 133 mg to 3 grams a day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "yohimbine-hcl",
+    "name": {
+      "es": "Yohimbina HCl (aislada)",
+      "en": "Yohimbine HCl (isolated)"
+    },
+    "aka": [
+      "yohimbina",
+      "yohimbine"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Yohimbina aislada, el compuesto activo que se extrae de la corteza del árbol de yohimbe. Se vende como ingrediente separado en cápsulas. No es lo mismo que la corteza entera del yohimbe.",
+      "en": "Isolated yohimbine, the active compound extracted from yohimbe tree bark. Sold on its own in capsules. It is not the same as whole yohimbe bark."
+    },
+    "usedFor": {
+      "es": [
+        "Usos que se le atribuyen en productos comerciales; la fuente no los confirma",
+        "La fuente advierte más de sus riesgos que de sus usos"
+      ],
+      "en": [
+        "Uses claimed for it in commercial products; the source does not confirm them",
+        "The source warns more about its risks than its uses"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH advierte de arritmias, problemas de presión y convulsiones, e interacciones con medicamentos; muchos productos no dicen cuánta yohimbina tienen.",
+      "en": "NCCIH warns of irregular heartbeat, blood pressure problems, seizures and drug interactions; many products do not state how much yohimbine they contain."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar latidos irregulares, presión alta, ataques al corazón y convulsiones, según NCCIH.",
+        "No la uses con inhibidores de la MAO ni con antidepresivos tricíclicos; consulta con tu médico.",
+        "Evítala si estás embarazada o dando pecho.",
+        "Consulta con tu médico antes de usarla, sobre todo si tienes problemas del corazón, presión alta o ansiedad."
+      ],
+      "en": [
+        "It may cause irregular heartbeat, high blood pressure, heart attacks and seizures, according to NCCIH.",
+        "Do not use it with MAO inhibitors or tricyclic antidepressants; talk with your doctor.",
+        "Avoid it if you are pregnant or breastfeeding.",
+        "Talk with your doctor before using it, especially if you have heart problems, high blood pressure or anxiety."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Yohimbe",
+        "url": "https://www.nccih.nih.gov/health/yohimbe"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura para la yohimbina. Es un ingrediente de riesgo: no hay un uso seguro comprobado.",
+        "en": "The source does not set a safe amount for yohimbine. It is a high-risk ingredient with no proven safe use."
+      },
+      "source": "https://www.nccih.nih.gov/health/yohimbe"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pre-workout-blend",
+    "name": {
+      "es": "Pre-entrenos (mezcla)",
+      "en": "Pre-workout blend"
+    },
+    "aka": [
+      "pre-entreno",
+      "pre-workout"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Mezcla de varios ingredientes, a menudo con cafeína y aminoácidos, que se toma antes de entrenar. La lista de ingredientes cambia mucho entre productos.",
+      "en": "A mix of several ingredients, often caffeine and amino acids, taken before training. The ingredient list changes a lot between products."
+    },
+    "usedFor": {
+      "es": [
+        "Sentir más energía antes de entrenar, según quien lo vende",
+        "Entrenar con más intensidad, según quien lo vende"
+      ],
+      "en": [
+        "Feeling more energy before training, according to the seller",
+        "Training harder, according to the seller"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Ninguna fuente oficial evalúa la mezcla completa. La FDA advierte que algunos productos de este tipo tienen ingredientes ocultos.",
+      "en": "No official source evaluates the complete blend. FDA warns that some products of this type contain hidden ingredients."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar palpitaciones, presión alta, nerviosismo e insomnio.",
+        "Algunos contienen estimulantes que no aparecen en la etiqueta, según la FDA.",
+        "No lo tomes si tienes problemas del corazón o presión alta; consulta con tu médico.",
+        "Evítalo si estás embarazada o dando pecho, y consulta con tu médico si tomas otros medicamentos."
+      ],
+      "en": [
+        "It may cause palpitations, high blood pressure, nervousness and insomnia.",
+        "Some contain stimulants that are not on the label, according to FDA.",
+        "Do not take it if you have heart problems or high blood pressure; talk with your doctor.",
+        "Avoid it if you are pregnant or breastfeeding, and talk with your doctor if you take other medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: Caution, bodybuilding products can be risky",
+        "url": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura para estas mezclas. Algunas tienen ingredientes ocultos.",
+        "en": "The source does not set a safe amount for these blends. Some have hidden ingredients."
+      },
+      "source": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "fat-burner-blend",
+    "name": {
+      "es": "Mezcla para bajar de peso",
+      "en": "Weight-loss blend"
+    },
+    "aka": [
+      "suplemento para bajar de peso",
+      "weight loss supplement"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Mezcla de ingredientes que se vende para bajar de peso. Las fuentes oficiales dicen que la mayoría no funciona a largo plazo y que la etiqueta puede no coincidir con lo que tiene el frasco.",
+      "en": "A mix of ingredients sold to lose weight. Official sources say most do not work long term and the label may not match what is in the bottle."
+    },
+    "usedFor": {
+      "es": [
+        "Venta como ayuda para bajar de peso, no comprobada por fuentes oficiales",
+        "Uso que anuncian quienes lo venden"
+      ],
+      "en": [
+        "Sold as a weight-loss aid, not confirmed by official sources",
+        "Use promoted by the seller"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH dice que la mayoría de los suplementos para bajar de peso rápido no funcionan a largo plazo y que muchos nunca se han probado para seguridad.",
+      "en": "NCCIH says most supplements marketed for rapid weight loss do not work long term, and many have never been tested for safety."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar palpitaciones, presión alta, nerviosismo o problemas de estómago.",
+        "Puede contener ingredientes no declarados; la FDA advierte de productos adulterados.",
+        "No lo tomes si tienes problemas del corazón o presión alta; consulta con tu médico.",
+        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o estás embarazada o dando pecho."
+      ],
+      "en": [
+        "It may cause palpitations, high blood pressure, nervousness or stomach problems.",
+        "It may contain undeclared ingredients; FDA warns about tainted products.",
+        "Do not take it if you have heart problems or high blood pressure; talk with your doctor.",
+        "Talk with your doctor before using it, especially if you take medicines or are pregnant or breastfeeding."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Supplements marketed for weight loss",
+        "url": "https://www.nccih.nih.gov/health/tips/tips-know-the-facts-about-supplements-marketed-for-weight-loss"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente advierte que los productos adulterados pueden causar daños graves; no establece una cantidad segura.",
+        "en": "The source warns that tainted products can cause serious harm; it does not set a safe amount."
+      },
+      "source": "https://www.nccih.nih.gov/health/tips/tips-know-the-facts-about-supplements-marketed-for-weight-loss"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "testosterone-booster-blend",
+    "name": {
+      "es": "Potenciadores de testosterona (mezcla)",
+      "en": "Testosterone booster blend"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Mezcla de ingredientes que se vende para subir la testosterona o la fuerza. La FDA advierte que algunos productos de este tipo pueden tener sustancias ocultas.",
+      "en": "A mix of ingredients sold to raise testosterone or strength. FDA warns that some products of this type may contain hidden substances."
+    },
+    "usedFor": {
+      "es": [
+        "Venta como ayuda para subir la testosterona, no comprobada por fuentes oficiales",
+        "Uso para ganar fuerza en el gimnasio, según quien lo vende"
+      ],
+      "en": [
+        "Sold as a testosterone aid, not confirmed by official sources",
+        "Use for gaining strength in the gym, according to the seller"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La FDA advierte que algunos productos de musculación pueden contener esteroides ocultos. Ninguna fuente oficial confirma que estas mezclas funcionen.",
+      "en": "FDA warns that some bodybuilding products may secretly contain steroids. No official source confirms these blends work."
+    },
+    "cautions": {
+      "es": [
+        "Puede tener esteroides u otros medicamentos no declarados, con riesgos graves.",
+        "Puede afectar el hígado, el corazón y las hormonas.",
+        "No lo tomes sin hablar con tu médico, sobre todo si tienes problemas del hígado o del corazón."
+      ],
+      "en": [
+        "It may contain undeclared steroids or other medicines, with serious risks.",
+        "It may affect the liver, heart and hormones.",
+        "Do not take it without talking with your doctor, especially if you have liver or heart problems."
+      ]
+    },
+    "sources": [
+      {
+        "name": "FDA: Caution, bodybuilding products can be risky",
+        "url": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Estos productos pueden contener esteroides u otras sustancias no declaradas.",
+        "en": "The source does not set a safe amount. These products may contain steroids or other undeclared substances."
+      },
+      "source": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "alpha-gpc",
+    "name": {
+      "es": "Alfa-GPC (colina alfoscerato)",
+      "en": "Alpha-GPC (choline alfoscerate)"
+    },
+    "aka": [
+      "Alpha-GPC",
+      "Glicerofosfocolina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Compuesto que contiene colina, un nutriente que el cuerpo usa en el cerebro y los nervios. Se vende en cápsulas y polvo.",
+      "en": "A compound that contains choline, a nutrient the body uses in the brain and nerves. Sold as capsules and powder."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la salud del cerebro, según productos que cumplen la monografía de Health Canada",
+        "Se ha estudiado en personas mayores con problemas de memoria"
+      ],
+      "en": [
+        "Supporting brain health, in products that follow the Health Canada monograph",
+        "Studied in older adults with memory problems"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo acepta en productos para la función cognitiva con una cantidad máxima. La fuente es una guía para fabricantes, no una prueba de que funcione para todos.",
+      "en": "Health Canada accepts it in cognitive-function products with a maximum amount. The source is a guide for manufacturers, not proof that it works for everyone."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, sobre todo para el cerebro o los nervios, consulta con tu médico antes de usarlo.",
+        "Si tienes alguna enfermedad crónica, pregunta a tu médico antes de usarlo.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "If you take medicines, especially for the brain or nerves, ask your doctor first.",
+        "If you have a chronic condition, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de productos para la función cognitiva",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, 1.2 gramos de alfa-GPC al día.",
+        "en": "Adults: according to the source, 1.2 grams of alpha-GPC per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "citicoline",
+    "name": {
+      "es": "Citicolina (CDP-colina)",
+      "en": "Citicoline (CDP-choline)"
+    },
+    "aka": [
+      "CDP-colina",
+      "Citicolina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Compuesto que el cuerpo descompone en colina y citidina, dos piezas que usa en las células del cerebro. Se vende en cápsulas.",
+      "en": "A compound the body breaks down into choline and cytidine, two parts it uses in brain cells. Sold as capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la atención sostenida, según la monografía de Health Canada",
+        "Apoyar la salud del cerebro en personas mayores"
+      ],
+      "en": [
+        "Supporting sustained attention, per the Health Canada monograph",
+        "Supporting brain health in older adults"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la acepta en productos para la función cognitiva, con una cantidad máxima por toma. La fuente es una guía para fabricantes.",
+      "en": "Health Canada accepts it in cognitive-function products, with a maximum per single intake. The source is a guide for manufacturers."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos, sobre todo para el cerebro o los nervios, consulta con tu médico antes de usarla.",
+        "Si tienes alguna enfermedad crónica o un trastorno de atención, pregunta a tu médico antes de usarla.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "If you take medicines, especially for the brain or nerves, ask your doctor first.",
+        "If you have a chronic condition or an attention disorder, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de productos para la función cognitiva",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 250 a 1000 mg de citicolina al día, sin pasar de 500 mg por toma.",
+        "en": "Adults: according to the source, 250 to 1000 mg of citicoline per day, not more than 500 mg in a single intake."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "gaba",
+    "name": {
+      "es": "GABA (ácido gamma-aminobutírico)",
+      "en": "GABA (gamma-aminobutyric acid)"
+    },
+    "aka": [
+      "Ácido gamma-aminobutírico"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Sustancia que el cerebro usa para calmar la actividad de los nervios. También se vende como suplemento en cápsulas y polvo.",
+      "en": "A substance the brain uses to calm nerve activity. It is also sold as a supplement in capsules and powder."
+    },
+    "usedFor": {
+      "es": [
+        "Favorecer la relajación temporal, según la monografía de Health Canada",
+        "Se ha estudiado para el estrés y el sueño, con resultados mixtos"
+      ],
+      "en": [
+        "Supporting temporary relaxation, per the Health Canada monograph",
+        "Studied for stress and sleep, with mixed results"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo acepta para la relajación en productos de venta libre. No está claro cuánto del GABA tomado llega al cerebro.",
+      "en": "Health Canada accepts it for relaxation in over-the-counter products. It is not clear how much of the GABA you swallow reaches the brain."
+    },
+    "cautions": {
+      "es": [
+        "Puede dar sueño: ten cuidado si vas a conducir o usar máquinas.",
+        "Con cantidades altas, no lo mezcles con alcohol y pregunta a tu médico si lo usas por más de unas semanas.",
+        "Si tomas medicamentos para dormir o para la presión, consulta con tu médico.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "It may cause drowsiness: take care if you drive or use machines.",
+        "At higher amounts do not mix it with alcohol, and ask your doctor if you use it for more than a few weeks.",
+        "If you take sleep or blood pressure medicines, ask your doctor.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de productos para la función cognitiva",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 50 a 3000 mg de GABA al día, sin pasar de 750 mg por toma.",
+        "en": "Adults: according to the source, 50 to 3000 mg of GABA per day, not more than 750 mg in a single intake."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "huperzine-a",
+    "name": {
+      "es": "Huperzina A",
+      "en": "Huperzine A"
+    },
+    "aka": [
+      "Huperzia serrata"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Sustancia que se extrae de una planta llamada Huperzia serrata (licopodio). Se vende en cápsulas, casi siempre en cantidades muy pequeñas.",
+      "en": "A substance extracted from a plant called Huperzia serrata (toothed club-moss). Sold in capsules, almost always in very small amounts."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para la memoria en personas mayores",
+        "Se vende en mezclas para el enfoque mental"
+      ],
+      "en": [
+        "Studied for memory in older adults",
+        "Sold in blends for mental focus"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa más de unas semanas. No hay prueba clara de beneficios.",
+      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than a few weeks. There is no clear proof of benefit."
+    },
+    "cautions": {
+      "es": [
+        "Actúa sobre la acetilcolina: no la tomes con medicamentos que afecten ese sistema (colinérgicos o anticolinérgicos) sin hablar con tu médico.",
+        "Pregunta a tu médico si tienes problemas del corazón, presión alta o convulsiones.",
+        "Puede causar mareo, calambres musculares, náuseas, vómito, diarrea o exceso de saliva; si te pasa, deja de usarla y consulta con tu médico.",
+        "No la uses más de unas semanas sin hablar con un profesional de la salud.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "It acts on acetylcholine: do not take it with medicines that affect that system (cholinergic or anticholinergic) without talking with your doctor.",
+        "Ask your doctor if you have heart problems, high blood pressure or seizures.",
+        "It may cause dizziness, muscle cramps, nausea, vomiting, diarrhea or excess saliva; if this happens, stop and talk with your doctor.",
+        "Do not use it for more than a few weeks without talking with a health professional.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de productos para la función cognitiva",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, hasta 200 microgramos de huperzina A al día como máximo.",
+        "en": "Adults: according to the source, up to 200 micrograms of huperzine A per day as a maximum."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "theacrine",
+    "name": {
+      "es": "Teacrina",
+      "en": "Theacrine"
+    },
+    "aka": [
+      "Theacrine"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Sustancia parecida a la cafeína que se encuentra en algunas plantas, como el té kucha. Se vende en cápsulas y en mezclas para entrenar.",
+      "en": "A caffeine-like substance found in some plants, such as kucha tea. Sold in capsules and in workout blends."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende para dar energía y enfoque",
+        "Se usa en mezclas con cafeína"
+      ],
+      "en": [
+        "Sold for energy and focus",
+        "Used in blends with caffeine"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la acepta solo como ingrediente complementario con un máximo y pide hablar con un profesional si se usa por más de unas semanas. No hay prueba clara de beneficios.",
+      "en": "Health Canada accepts it only as a complementary ingredient with a maximum and asks to talk with a professional if used for more than a few weeks. There is no clear proof of benefit."
+    },
+    "cautions": {
+      "es": [
+        "Es un estimulante: puede causar nerviosismo, insomnio o latidos rápidos.",
+        "No la mezcles con mucha cafeína u otros estimulantes.",
+        "Pregunta a tu médico si tienes presión alta, problemas del corazón o ansiedad.",
+        "Si usas más de unas semanas, habla antes con un profesional de la salud.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "It is a stimulant: it may cause nervousness, insomnia or a racing heart.",
+        "Do not mix it with a lot of caffeine or other stimulants.",
+        "Ask your doctor if you have high blood pressure, heart problems or anxiety.",
+        "If you use it for more than a few weeks, talk with a health professional first.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de productos para la función cognitiva",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, hasta 300 mg de teacrina al día como máximo.",
+        "en": "Adults: according to the source, up to 300 mg of theacrine per day as a maximum."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "n-acetyl-l-tyrosine",
+    "name": {
+      "es": "N-acetil-L-tirosina",
+      "en": "N-acetyl-L-tyrosine"
+    },
+    "aka": [
+      "NALT"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Forma de la tirosina, un aminoácido, con un grupo acetilo añadido. Se vende en cápsulas y en mezclas de enfoque.",
+      "en": "A form of tyrosine, an amino acid, with an acetyl group added. Sold as capsules and in focus blends."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende como fuente de tirosina para el enfoque mental",
+        "Se usa en mezclas para entrenar"
+      ],
+      "en": [
+        "Sold as a source of tyrosine for mental focus",
+        "Used in workout blends"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la lista como una fuente permitida de L-tirosina. La cantidad se mide en tirosina, no en el compuesto completo.",
+      "en": "Health Canada lists it as an allowed source of L-tyrosine. The amount is measured as tyrosine, not as the whole compound."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas medicamentos para el ánimo, la tiroides o la presión, o tienes problemas de tiroides, pregunta a tu médico antes de usarla.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico.",
+        "Consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "If you take medicines for mood, thyroid or blood pressure, or have thyroid problems, ask your doctor first.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor.",
+        "Ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Health Canada: monografía de L-tirosina",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.tyrosine2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 139 mg a 3.6 gramos de L-tirosina al día. La cantidad cuenta la tirosina que aporta, no el peso de la forma acetilada.",
+        "en": "Adults: according to the source, 139 mg to 3.6 grams of L-tyrosine per day. The amount counts the tyrosine it provides, not the weight of the acetylated form."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dl-phenylalanine",
+    "name": {
+      "es": "DL-fenilalanina",
+      "en": "DL-phenylalanine"
+    },
+    "aka": [
+      "DLPA"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Mezcla de las dos formas (L y D) de la fenilalanina, un aminoácido. Se vende en cápsulas.",
+      "en": "A mix of the two forms (L and D) of phenylalanine, an amino acid. Sold as capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende como fuente de fenilalanina",
+        "Se usa en mezclas de aminoácidos para entrenar"
+      ],
+      "en": [
+        "Sold as a source of phenylalanine",
+        "Used in amino acid blends for workouts"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la lista como una fuente permitida de L-fenilalanina. La cantidad que da la fuente es solo de la forma L.",
+      "en": "Health Canada lists it as an allowed source of L-phenylalanine. The amount the source gives is for the L form only."
+    },
+    "cautions": {
+      "es": [
+        "Las personas con fenilcetonuria no deben usarla sin indicación médica.",
+        "Consulta con tu médico si tomas medicamentos para el ánimo o la presión, o si tienes presión alta.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "People with phenylketonuria should not use it without medical advice.",
+        "Ask your doctor if you take medicines for mood or blood pressure, or if you have high blood pressure.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 115.5 a 339 mg de L-fenilalanina al día. La cantidad cuenta solo la forma L que aporta, no el peso de la mezcla DL.",
+        "en": "Adults: according to the source, 115.5 to 339 mg of L-phenylalanine per day. The amount counts only the L form it provides, not the weight of the DL mix."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "whey-hydrolysate",
+    "name": {
+      "es": "Proteína de suero hidrolizada",
+      "en": "Hydrolyzed whey protein"
+    },
+    "aka": [
+      "Whey hydrolysate"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína del suero de la leche que se ha partido en trozos más pequeños. Se vende en polvo.",
+      "en": "Milk whey protein that has been broken into smaller pieces. Sold as a powder."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a la alimentación",
+        "Se usa después de entrenar"
+      ],
+      "en": [
+        "Adding protein to the diet",
+        "Used after workouts"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada la acepta como fuente de proteína y de aminoácidos esenciales en una monografía de productos de suero de leche.",
+      "en": "Health Canada accepts it as a source of protein and essential amino acids in a monograph on whey products."
+    },
+    "cautions": {
+      "es": [
+        "Contiene leche: evítala si eres alérgico a la proteína de la leche.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar mucha proteína.",
+        "Con cantidades altas puede causar molestias de estómago.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It contains milk: avoid it if you are allergic to milk protein.",
+        "If you have liver or kidney disease, ask your doctor before taking a lot of protein.",
+        "At higher amounts it may cause stomach discomfort.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de productos de suero de leche (Whey products)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=whey.prod.lactoserum2&lang=eng"
+      },
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 2.6 a 90 gramos de proteína al día (proteína total del producto).",
+        "en": "Adults: according to the source, 2.6 to 90 grams of protein per day (total protein in the product)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=whey.prod.lactoserum2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "mass-gainer",
+    "name": {
+      "es": "Ganador de masa (mezcla de proteína y carbohidratos)",
+      "en": "Mass gainer (protein and carbohydrate blend)"
+    },
+    "aka": [
+      "Gainer"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Polvo que mezcla proteína y muchos carbohidratos, a veces con vitaminas y minerales. Se vende para sumar calorías.",
+      "en": "A powder that mixes protein with a lot of carbohydrates, sometimes with vitamins and minerals. Sold to add calories."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar calorías y proteína a la alimentación",
+        "Se usa antes o después de entrenar"
+      ],
+      "en": [
+        "Adding calories and protein to the diet",
+        "Used before or after workouts"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada pone límites a la proteína y a los carbohidratos de los suplementos para entrenar. No dice que estas mezclas funcionen mejor que la comida.",
+      "en": "Health Canada sets limits for the protein and carbohydrates in workout supplements. It does not say these blends work better than food."
+    },
+    "cautions": {
+      "es": [
+        "Aporta muchas calorías y azúcares: si tienes diabetes, consulta con tu médico.",
+        "Suele llevar leche: evítalo si eres alérgico a la leche.",
+        "Si tienes enfermedad del hígado o del riñón, pregunta a tu médico antes de tomar mucha proteína.",
+        "Con cantidades altas puede causar molestias de estómago.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It provides many calories and sugars: if you have diabetes, talk with your doctor.",
+        "It often contains milk: avoid it if you are allergic to milk.",
+        "If you have liver or kidney disease, ask your doctor before taking a lot of protein.",
+        "At higher amounts it may cause stomach discomfort.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Health Canada: monografía de productos de suero de leche (Whey products)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=whey.prod.lactoserum2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, la proteína total del producto debe estar entre 2.6 y 90 gramos al día, y los carbohidratos totales (la suma de todos los del producto) entre 6.5 y 180 gramos al día, con hasta 45 gramos por toma.",
+        "en": "Adults: according to the source, total protein in the product must be 2.6 to 90 grams per day, and total carbohydrates (the sum of all those in the product) 6.5 to 180 grams per day, with up to 45 grams per single intake."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "betaine-anhydrous",
+    "name": {
+      "es": "Betaína anhidra (trimetilglicina)",
+      "en": "Betaine anhydrous (trimethylglycine)"
+    },
+    "aka": [
+      "Trimetilglicina",
+      "TMG"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Sustancia que se encuentra en la remolacha y otros alimentos. El cuerpo la usa para procesar algunos compuestos. Se vende en polvo y cápsulas, sin ácido.",
+      "en": "A substance found in beets and other foods. The body uses it to process some compounds. Sold as powder and capsules, without acid."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la función del hígado, según la monografía de Health Canada",
+        "Se usa en suplementos para entrenar"
+      ],
+      "en": [
+        "Supporting liver function, per the Health Canada monograph",
+        "Used in workout supplements"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada acepta la betaína para apoyar el hígado. La forma anhidra es distinta de la betaína con ácido clorhídrico, que se usa para la digestión.",
+      "en": "Health Canada accepts betaine to support the liver. The anhydrous form is different from betaine hydrochloride, which is used for digestion."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes el colesterol alto, consulta con tu médico antes de usarla: en cantidades altas puede subirlo.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico.",
+        "Consulta con tu médico si tomas medicamentos."
+      ],
+      "en": [
+        "If you have high cholesterol, ask your doctor first: at higher amounts it may raise it.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor.",
+        "Ask your doctor if you take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de betaína",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 500 a 4000 mg de betaína al día.",
+        "en": "Adults: according to the source, 500 to 4000 mg of betaine per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "garlic-oil",
+    "name": {
+      "es": "Aceite de ajo",
+      "en": "Garlic oil"
+    },
+    "aka": [
+      "Aceite esencial de ajo"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Aceite que se saca del ajo por destilación con vapor o se macera en aceite. Se vende en cápsulas blandas.",
+      "en": "Oil obtained from garlic by steam distillation or steeped in oil. Sold as soft capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Se usa en la medicina de hierbas para aliviar síntomas de las vías respiratorias altas",
+        "Se usa para apoyar la salud del corazón"
+      ],
+      "en": [
+        "Used in herbal medicine to ease upper airway symptoms",
+        "Used to support heart health"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada tiene una monografía de ajo que incluye el aceite esencial, con una cantidad máxima y cuidados con medicamentos.",
+      "en": "Health Canada has a garlic monograph that includes the essential oil, with a maximum amount and cautions with medicines."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas anticoagulantes o medicamentos para el VIH (inhibidores de proteasa), consulta con tu médico antes de usarlo.",
+        "Si tienes diabetes, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada, no lo tomes sin hablar con tu médico.",
+        "Deja de usarlo si tienes una reacción alérgica."
+      ],
+      "en": [
+        "If you take blood thinners or HIV medicines (protease inhibitors), ask your doctor first.",
+        "If you have diabetes, ask your doctor before using it.",
+        "If you are pregnant, do not take it without talking with your doctor.",
+        "Stop using it if you have an allergic reaction."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de ajo",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=garlic_ail&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 2 a 5 mg de aceite esencial de ajo al día.",
+        "en": "Adults: according to the source, 2 to 5 mg of garlic essential oil per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=garlic_ail&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "omega-7",
+    "name": {
+      "es": "Omega-7 (aceite de espino amarillo)",
+      "en": "Omega-7 (sea buckthorn oil)"
+    },
+    "aka": [
+      "Ácido palmitoleico",
+      "Sea buckthorn"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Grasa llamada ácido palmitoleico, que se vende sobre todo en el aceite del espino amarillo (sea buckthorn), una planta de bayas naranjas. Viene en cápsulas.",
+      "en": "A fat called palmitoleic acid, sold mostly in sea buckthorn oil, from a plant with orange berries. Comes in capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende como fuente de grasas buenas para la piel y las mucosas",
+        "Se usa como aceite de la planta, no como ácido graso puro"
+      ],
+      "en": [
+        "Sold as a source of healthy fats for skin and mucous membranes",
+        "Used as the plant oil, not as a pure fatty acid"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta el aceite de espino amarillo con un máximo de aceite. La fuente no da una cantidad para el ácido palmitoleico en sí.",
+      "en": "Health Canada accepts sea buckthorn oil with a maximum amount of oil. The source gives no amount for palmitoleic acid itself."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico.",
+        "Si tomas medicamentos, consulta con tu médico antes de usarlo.",
+        "Deja de usarlo si tienes una reacción alérgica."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor.",
+        "If you take medicines, ask your doctor first.",
+        "Stop using it if you have an allergic reaction."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de aceites fijos de uso oral",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, hasta 5 gramos de aceite de espino amarillo al día. La fuente no da una cantidad para el ácido palmitoleico.",
+        "en": "Adults: according to the source, up to 5 grams of sea buckthorn oil per day. The source gives no amount for palmitoleic acid."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "omega-9",
+    "name": {
+      "es": "Omega-9 (ácido oleico)",
+      "en": "Omega-9 (oleic acid)"
+    },
+    "aka": [
+      "Ácido oleico"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Grasa llamada ácido oleico, la principal del aceite de oliva. El cuerpo la fabrica solo, por eso no es esencial. Se vende en cápsulas de aceite.",
+      "en": "A fat called oleic acid, the main one in olive oil. The body makes it on its own, so it is not essential. Sold as oil capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende como fuente de grasa del aceite de oliva",
+        "Se usa en mezclas de omegas"
+      ],
+      "en": [
+        "Sold as a source of fat from olive oil",
+        "Used in omega blends"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada acepta el ácido oleico como componente de aceites como el de oliva, con una cantidad mínima para llamarlo fuente y un máximo de aceite.",
+      "en": "Health Canada accepts oleic acid as a component of oils such as olive oil, with a minimum amount to call it a source and a maximum of oil."
+    },
+    "cautions": {
+      "es": [
+        "Es una grasa con muchas calorías: si cuidas tu peso, ten en cuenta lo que aporta.",
+        "Si tomas medicamentos o tienes enfermedad de la vesícula, consulta con tu médico.",
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It is a fat with many calories: if you watch your weight, keep in mind what it adds.",
+        "If you take medicines or have gallbladder disease, ask your doctor.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de aceites fijos de uso oral",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, un producto de aceite de oliva aporta hasta 15 gramos de aceite al día y cuenta como fuente de ácido oleico desde 100 mg de ácido oleico al día.",
+        "en": "Adults: according to the source, an olive oil product provides up to 15 grams of oil per day and counts as a source of oleic acid from 100 mg of oleic acid per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "omega-3-6-9-blend",
+    "name": {
+      "es": "Omega 3-6-9 (mezcla)",
+      "en": "Omega 3-6-9 blend"
+    },
+    "aka": [
+      "Omega 369"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Cápsulas que mezclan aceites con grasas omega-3, omega-6 y omega-9, por ejemplo de pescado, lino y oliva.",
+      "en": "Capsules that mix oils with omega-3, omega-6 and omega-9 fats, for example from fish, flax and olive."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende como fuente de grasas esenciales",
+        "Se usa como alternativa a un solo aceite"
+      ],
+      "en": [
+        "Sold as a source of essential fats",
+        "Used as an alternative to a single oil"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada acepta mezclas de aceites y pone una cantidad mínima de cada grasa para llamarla fuente y un máximo total de aceites.",
+      "en": "Health Canada accepts oil blends and sets a minimum amount of each fat to call it a source and a combined maximum of oils."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas anticoagulantes o tienes problemas de sangrado, consulta con tu médico antes de usarlo.",
+        "Si eres alérgico al pescado o a los mariscos, revisa de qué aceites está hecho.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "If you take blood thinners or have bleeding problems, ask your doctor first.",
+        "If you are allergic to fish or shellfish, check which oils it is made from.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de aceites fijos de uso oral",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, para contar como fuente se piden al menos 850 mg de omega-6 (ácido linoleico), 80 mg de omega-3 (ácido alfa-linolenico) y 100 mg de omega-9 (ácido oleico) al día; el total de aceites no pasa de 15 gramos al día.",
+        "en": "Adults: according to the source, to count as a source at least 850 mg of omega-6 (linoleic acid), 80 mg of omega-3 (alpha-linolenic acid) and 100 mg of omega-9 (oleic acid) per day are required; total oils do not exceed 15 grams per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "dha",
+    "name": {
+      "es": "DHA (ácido docosahexaenoico)",
+      "en": "DHA (docosahexaenoic acid)"
+    },
+    "aka": [
+      "Docosahexaenoico"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Grasa omega-3 que se encuentra en el pescado graso y en algunas algas. Se vende sola, en cápsulas de aceite de pescado o de alga.",
+      "en": "An omega-3 fat found in oily fish and some algae. Sold on its own, in fish oil or algae oil capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la salud del cerebro y de los ojos, según la monografía de Health Canada",
+        "Se vende en versión de alga para quienes no comen pescado"
+      ],
+      "en": [
+        "Supporting brain and eye health, per the Health Canada monograph",
+        "Sold as an algae version for people who do not eat fish"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada acepta el DHA para apoyar el cerebro y la vista con cantidades mínimas, y limita el total de EPA y DHA.",
+      "en": "Health Canada accepts DHA to support the brain and eyes with minimum amounts, and caps the total of EPA and DHA."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas anticoagulantes o tienes problemas de sangrado, consulta con tu médico antes de usarlo.",
+        "Si eres alérgico al pescado, elige solo una versión que tu médico apruebe.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "If you take blood thinners or have bleeding problems, ask your doctor first.",
+        "If you are allergic to fish, choose only a version your doctor approves.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de aceites fijos de uso oral",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 200 a 2000 mg de DHA al día en productos de aceite de alga (Schizochytrium) para apoyar el cerebro; el total de EPA y DHA juntos no pasa de 5000 mg al día.",
+        "en": "Adults: according to the source, 200 to 2000 mg of DHA per day in algae oil products (Schizochytrium) to support the brain; EPA and DHA together do not exceed 5000 mg per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "zma",
+    "name": {
+      "es": "ZMA (zinc, magnesio y vitamina B6)",
+      "en": "ZMA (zinc, magnesium and vitamin B6)"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Mezcla de zinc, magnesio y vitamina B6 que se vende para deportistas, normalmente en cápsulas que se toman de noche.",
+      "en": "A blend of zinc, magnesium and vitamin B6 sold to athletes, usually as capsules taken at night."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende para completar minerales en personas que entrenan",
+        "Se usa por la noche, según quien lo vende"
+      ],
+      "en": [
+        "Sold to top up minerals in people who train",
+        "Used at night, according to the seller"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada da valores de referencia para cada uno de los tres nutrientes. No hay una fuente oficial que confirme beneficios de la mezcla.",
+      "en": "Health Canada gives reference values for each of the three nutrients. No official source confirms benefits of the blend."
+    },
+    "cautions": {
+      "es": [
+        "Demasiado zinc puede dar náuseas y bajar el cobre del cuerpo; demasiada vitamina B6 por mucho tiempo puede dañar los nervios.",
+        "El magnesio en suplemento puede causar diarrea.",
+        "Consulta con tu médico si tomas antibióticos, medicamentos para la presión o diuréticos.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "Too much zinc can cause nausea and lower the body copper; too much vitamin B6 for a long time can damage nerves.",
+        "Magnesium in a supplement may cause diarrhea.",
+        "Ask your doctor if you take antibiotics, blood pressure medicines or diuretics.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: valores de referencia de minerales",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "Health Canada: valores de referencia de vitaminas",
+        "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según las fuentes, por separado: zinc 11 mg (hombres) u 8 mg (mujeres) al día; magnesio 420 mg o 320 mg al día; vitamina B6 de 1.3 a 1.7 mg al día. No hay un valor para la mezcla.",
+        "en": "Adults: according to the sources, separately: zinc 11 mg (men) or 8 mg (women) per day; magnesium 420 mg or 320 mg per day; vitamin B6 1.3 to 1.7 mg per day. There is no value for the blend."
+      },
+      "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "synephrine-hcl",
+    "name": {
+      "es": "Sinefrina (clorhidrato)",
+      "en": "Synephrine HCl"
+    },
+    "aka": [
+      "p-sinefrina",
+      "Synephrine"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Sustancia estimulante que se encuentra en la naranja amarga. Se vende en cápsulas, sola o en mezclas para entrenar.",
+      "en": "A stimulant substance found in bitter orange. Sold as capsules, alone or in workout blends."
+    },
+    "usedFor": {
+      "es": [
+        "Se vende como estimulante en mezclas para entrenar",
+        "No hay un uso comprobado por fuentes oficiales"
+      ],
+      "en": [
+        "Sold as a stimulant in workout blends",
+        "No use is confirmed by official sources"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "NCCIH informa que se han dado casos graves en personas que tomaron productos con naranja amarga, casi siempre mezclados con otros ingredientes. Algunos estudios indican que sube la presión y el pulso.",
+      "en": "NCCIH reports that serious cases have been described in people who took bitter orange products, mostly mixed with other ingredients. Some studies indicate it raises blood pressure and heart rate."
+    },
+    "cautions": {
+      "es": [
+        "Es un estimulante parecido a la efedrina: puede subir la presión y acelerar el corazón.",
+        "Se han descrito latidos irregulares, infartos y derrames en personas que tomaron productos con naranja amarga, casi siempre mezclados con otros ingredientes.",
+        "No lo uses si tienes problemas del corazón, presión alta, ansiedad o si tomas medicamentos, sin hablar antes con tu médico.",
+        "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico.",
+        "Está en la lista de sustancias prohibidas en algunos deportes: revisa las reglas si compites."
+      ],
+      "en": [
+        "It is a stimulant similar to ephedrine: it may raise blood pressure and speed up the heart.",
+        "Irregular heartbeats, heart attacks and strokes have been described in people who took bitter orange products, mostly mixed with other ingredients.",
+        "Do not use it if you have heart problems, high blood pressure, anxiety or take medicines, without talking with your doctor first.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor.",
+        "It is on the banned list of some sports: check the rules if you compete."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Naranja amarga (bitter orange)",
+        "url": "https://www.nccih.nih.gov/health/bitter-orange"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura de sinefrina. Es un ingrediente de riesgo: no hay un uso seguro comprobado.",
+        "en": "The source does not set a safe amount of synephrine. It is a risky ingredient: no safe use is proven."
+      },
+      "source": "https://www.nccih.nih.gov/health/bitter-orange"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "colon-cleanse-blend",
+    "name": {
+      "es": "Limpieza de colon (mezclas)",
+      "en": "Colon cleanse blends"
+    },
+    "aka": [
+      "Detox de colon"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Mezclas que combinan fibra, laxantes de plantas como el sen y otros ingredientes. Se venden para \"limpiar\" el intestino.",
+      "en": "Blends that combine fiber, plant laxatives such as senna and other ingredients. Sold to \"cleanse\" the bowel."
+    },
+    "usedFor": {
+      "es": [
+        "Se venden para vaciar el intestino",
+        "No hay un uso comprobado por fuentes oficiales para \"limpiar\" el cuerpo"
+      ],
+      "en": [
+        "Sold to empty the bowel",
+        "No use to \"cleanse\" the body is confirmed by official sources"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta el sen y el psilio solo para el estreñimiento ocasional, con límites de tiempo. No hay fuente oficial que respalde las limpiezas de colon.",
+      "en": "Health Canada accepts senna and psyllium only for occasional constipation, with time limits. No official source supports colon cleanses."
+    },
+    "cautions": {
+      "es": [
+        "Los laxantes de plantas pueden causar diarrea, calambres y pérdida de líquidos y sales, que afecta al corazón y a los riñones.",
+        "No los uses si tienes enfermedad inflamatoria del intestino, fiebre o dolor de barriga sin causa conocida.",
+        "Habla con un profesional de la salud si los usas más de una semana o si tienes problemas de riñón.",
+        "Consulta con tu médico si tomas medicamentos para el corazón, diuréticos o corticoides.",
+        "Si estás embarazada o amamantando, no los tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "Plant laxatives may cause diarrhea, cramps and loss of fluids and salts, which affects the heart and kidneys.",
+        "Do not use them if you have inflammatory bowel disease, fever or belly pain with no known cause.",
+        "Talk with a health professional if you use them for more than a week or if you have kidney problems.",
+        "Ask your doctor if you take heart medicines, diuretics or corticosteroids.",
+        "If you are pregnant or breastfeeding, do not take them without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de sen",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=senna.sene&lang=eng"
+      },
+      {
+        "name": "Health Canada: monografía de psilio",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=psyillium&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura para estas mezclas. Para el sen solo, la fuente pide consultar con un profesional si se usa más de siete días.",
+        "en": "The source does not set a safe amount for these blends. For senna alone, the source asks to consult a professional if used for more than seven days."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=senna.sene&lang=eng"
+    },
+    "reviewed": false
+  }
+]
