@@ -1485,7 +1485,7 @@ export const en: Translation = {
     evidenceTitle: 'What the evidence says',
     cautionsTitle: 'Precautions',
     doseTitle: 'Reference amount',
-    doseKind: { reference: 'Official reference for adults', studied: 'Amounts used in studies', none: 'No safe amount is established' },
+    doseKind: { reference: 'Official reference for adults', studied: 'Amounts used in studies', none: 'The source gives no amount' },
     doseNote: 'Per {{source}}. This is general information, not a recommendation for you: ask your doctor before taking it.',
     sourcesTitle: 'Sources',
     sourceA11y: 'Open source: {{name}}',

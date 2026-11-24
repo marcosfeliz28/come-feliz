@@ -5,10 +5,7 @@
       "es": "L-arginina",
       "en": "L-arginine"
     },
-    "aka": [
-      "arginina",
-      "arginine"
-    ],
+    "aka": ["arginina", "arginine"],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido que está en la carne roja, el pollo, el pescado y los lácteos. El cuerpo lo usa para producir óxido nítrico, que ayuda a que los vasos sanguíneos se ensanchen.",
@@ -19,10 +16,7 @@
         "Apoyar la circulación y la presión arterial",
         "Problemas de erección"
       ],
-      "en": [
-        "Supporting circulation and blood pressure",
-        "Erectile problems"
-      ]
+      "en": ["Supporting circulation and blood pressure", "Erectile problems"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -51,6 +45,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/875.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 1.5 a 24 gramos al día por hasta 18 meses.",
+        "en": "Adults: according to the source, studies have used 1.5 to 24 grams a day for up to 18 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/875.html"
+    },
     "reviewed": false
   },
   {
@@ -59,10 +61,7 @@
       "es": "L-triptófano",
       "en": "L-tryptophan"
     },
-    "aka": [
-      "triptófano",
-      "tryptophan"
-    ],
+    "aka": ["triptófano", "tryptophan"],
     "category": "aminoacidos",
     "what": {
       "es": "Aminoácido esencial: el cuerpo no lo produce y lo obtienes de la carne, el pollo, los huevos y los lácteos. El cuerpo lo convierte en serotonina, un mensajero químico que influye en el ánimo.",
@@ -74,11 +73,7 @@
         "Dormir mejor",
         "Síntomas del síndrome premenstrual"
       ],
-      "en": [
-        "Mood and depression",
-        "Sleeping better",
-        "Premenstrual symptoms"
-      ]
+      "en": ["Mood and depression", "Sleeping better", "Premenstrual symptoms"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -105,6 +100,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/326.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado 60 mg al día por 16 semanas.",
+        "en": "Adults: according to the source, studies have used 60 mg a day for 16 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/326.html"
+    },
     "reviewed": false
   },
   {
@@ -113,25 +116,15 @@
       "es": "5-HTP (5-hidroxitriptófano)",
       "en": "5-HTP (5-hydroxytryptophan)"
     },
-    "aka": [
-      "5-HTP",
-      "hidroxitriptófano",
-      "griffonia"
-    ],
+    "aka": ["5-HTP", "hidroxitriptófano", "griffonia"],
     "category": "aminoacidos",
     "what": {
       "es": "Sustancia que se saca de las semillas de una planta africana llamada Griffonia simplicifolia. El cuerpo la usa para producir serotonina, que influye en el ánimo y el sueño.",
       "en": "A substance made from the seeds of an African plant called Griffonia simplicifolia. The body uses it to make serotonin, which affects mood and sleep."
     },
     "usedFor": {
-      "es": [
-        "Ánimo y depresión",
-        "Insomnio y ansiedad"
-      ],
-      "en": [
-        "Mood and depression",
-        "Insomnia and anxiety"
-      ]
+      "es": ["Ánimo y depresión", "Insomnio y ansiedad"],
+      "en": ["Mood and depression", "Insomnia and anxiety"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -160,6 +153,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/794.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 150 a 800 mg al día.",
+        "en": "Adults: according to the source, studies have used 150 to 800 mg a day."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/794.html"
+    },
     "reviewed": false
   },
   {
@@ -168,10 +169,7 @@
       "es": "SAMe (S-adenosil-L-metionina)",
       "en": "SAMe (S-adenosyl-L-methionine)"
     },
-    "aka": [
-      "SAMe",
-      "S-adenosilmetionina"
-    ],
+    "aka": ["SAMe", "S-adenosilmetionina"],
     "category": "otros",
     "what": {
       "es": "Compuesto que el cuerpo produce a partir del aminoácido metionina. En Estados Unidos se vende como suplemento.",
@@ -182,10 +180,7 @@
         "Ánimo y depresión",
         "Dolor de las articulaciones por osteoartritis"
       ],
-      "en": [
-        "Mood and depression",
-        "Joint pain from osteoarthritis"
-      ]
+      "en": ["Mood and depression", "Joint pain from osteoarthritis"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -212,6 +207,14 @@
         "url": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth"
+    },
     "reviewed": false
   },
   {
@@ -220,10 +223,7 @@
       "es": "DHEA (deshidroepiandrosterona)",
       "en": "DHEA (dehydroepiandrosterone)"
     },
-    "aka": [
-      "DHEA",
-      "deshidroepiandrosterona"
-    ],
+    "aka": ["DHEA", "deshidroepiandrosterona"],
     "category": "otros",
     "what": {
       "es": "Hormona que producen las glándulas suprarrenales y el hígado. El cuerpo la convierte en hormonas sexuales masculinas y femeninas, y sus niveles bajan con la edad.",
@@ -268,6 +268,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/331.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Es un producto de riesgo: no lo tomes sin hablar con tu médico.",
+        "en": "The source does not establish a safe amount. It is a risky product: do not take it without talking to your doctor."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/331.html"
+    },
     "reviewed": false
   },
   {
@@ -276,9 +284,7 @@
       "es": "Quercetina",
       "en": "Quercetin"
     },
-    "aka": [
-      "quercetina"
-    ],
+    "aka": ["quercetina"],
     "category": "otros",
     "what": {
       "es": "Pigmento de las plantas (un flavonoide) que está en la cebolla, la manzana, las bayas, el té verde y el vino tinto. También se vende como suplemento.",
@@ -290,11 +296,7 @@
         "Infecciones de la vejiga",
         "Rendimiento en el ejercicio"
       ],
-      "en": [
-        "Joint pain",
-        "Bladder infections",
-        "Exercise performance"
-      ]
+      "en": ["Joint pain", "Bladder infections", "Exercise performance"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -321,6 +323,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/294.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 250 a 1000 mg al día por hasta 12 semanas.",
+        "en": "Adults: according to the source, studies have used 250 to 1000 mg a day for up to 12 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/294.html"
+    },
     "reviewed": false
   },
   {
@@ -329,9 +339,7 @@
       "es": "Resveratrol",
       "en": "Resveratrol"
     },
-    "aka": [
-      "resveratrol"
-    ],
+    "aka": ["resveratrol"],
     "category": "otros",
     "what": {
       "es": "Sustancia que está sobre todo en las uvas rojas y en productos hechos con ellas, como el vino y el jugo. También se vende como suplemento y como aerosol nasal.",
@@ -343,11 +351,7 @@
         "Controlar el peso",
         "Salud del corazón"
       ],
-      "en": [
-        "Seasonal allergies (hay fever)",
-        "Weight control",
-        "Heart health"
-      ]
+      "en": ["Seasonal allergies (hay fever)", "Weight control", "Heart health"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -374,6 +378,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/307.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 250 a 1000 mg al día por hasta 3 meses.",
+        "en": "Adults: according to the source, studies have used 250 to 1000 mg a day for up to 3 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/307.html"
+    },
     "reviewed": false
   },
   {
@@ -382,23 +394,15 @@
       "es": "Licopeno",
       "en": "Lycopene"
     },
-    "aka": [
-      "licopeno"
-    ],
+    "aka": ["licopeno"],
     "category": "otros",
     "what": {
       "es": "Pigmento rojo (un carotenoide) que está en el tomate y en otras frutas y verduras. También se vende como suplemento antioxidante.",
       "en": "A red pigment (a carotenoid) found in tomatoes and other fruits and vegetables. It is also sold as an antioxidant supplement."
     },
     "usedFor": {
-      "es": [
-        "Salud de la próstata",
-        "Apoyo antioxidante"
-      ],
-      "en": [
-        "Prostate health",
-        "Antioxidant support"
-      ]
+      "es": ["Salud de la próstata", "Apoyo antioxidante"],
+      "en": ["Prostate health", "Antioxidant support"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -425,6 +429,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/554.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 15 a 45 mg al día por hasta 6 meses.",
+        "en": "Adults: according to the source, studies have used 15 to 45 mg a day for up to 6 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/554.html"
+    },
     "reviewed": false
   },
   {
@@ -433,23 +445,15 @@
       "es": "Luteína",
       "en": "Lutein"
     },
-    "aka": [
-      "luteína"
-    ],
+    "aka": ["luteína"],
     "category": "otros",
     "what": {
       "es": "Pigmento amarillo (un carotenoide) que está en la yema del huevo, la espinaca y la col rizada. Es uno de los dos carotenoides principales del ojo.",
       "en": "A yellow pigment (a carotenoid) found in egg yolks, spinach and kale. It is one of the two main carotenoids in the eye."
     },
     "usedFor": {
-      "es": [
-        "Salud de los ojos",
-        "Degeneración macular y cataratas"
-      ],
-      "en": [
-        "Eye health",
-        "Macular degeneration and cataracts"
-      ]
+      "es": ["Salud de los ojos", "Degeneración macular y cataratas"],
+      "en": ["Eye health", "Macular degeneration and cataracts"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -474,6 +478,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/754.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 10 a 20 mg al día por hasta 3 años.",
+        "en": "Adults: according to the source, studies have used 10 to 20 mg a day for up to 3 years."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/754.html"
+    },
     "reviewed": false
   },
   {
@@ -482,10 +494,7 @@
       "es": "Boro",
       "en": "Boron"
     },
-    "aka": [
-      "boro",
-      "ácido bórico"
-    ],
+    "aka": ["boro", "ácido bórico"],
     "category": "minerales",
     "what": {
       "es": "Elemento químico. El ácido bórico, una de sus formas, se ha usado contra las infecciones vaginales por hongos, aunque la evidencia es limitada.",
@@ -528,6 +537,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/894.html"
       }
     ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: no más de 20 mg al día en suplementos según la fuente.",
+        "en": "Adults: no more than 20 mg a day in supplements according to the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/894.html"
+    },
     "reviewed": false
   },
   {
@@ -536,11 +553,7 @@
       "es": "Niacinamida (vitamina B3)",
       "en": "Niacinamide (vitamin B3)"
     },
-    "aka": [
-      "nicotinamida",
-      "vitamina B3",
-      "niacinamide"
-    ],
+    "aka": ["nicotinamida", "vitamina B3", "niacinamide"],
     "category": "vitaminas",
     "what": {
       "es": "Una forma de la vitamina B3 que está en la carne, el pescado, la leche, los huevos y los cereales. A diferencia de la niacina, no baja el colesterol.",
@@ -583,6 +596,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1534.html"
       }
     ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 16 mg NE al día (hombres) y 14 mg NE al día (mujeres) según la fuente.",
+        "en": "Adults: 16 mg NE a day (men) and 14 mg NE a day (women) according to the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1534.html"
+    },
     "reviewed": false
   },
   {
@@ -591,10 +612,7 @@
       "es": "Aceite de onagra",
       "en": "Evening primrose oil"
     },
-    "aka": [
-      "onagra",
-      "prímula nocturna"
-    ],
+    "aka": ["onagra", "prímula nocturna"],
     "category": "acidos_grasos",
     "what": {
       "es": "Aceite que se saca de las semillas de la planta Oenothera biennis. Contiene ácidos grasos omega-6, entre ellos el ácido gamma-linolénico (GLA).",
@@ -635,6 +653,14 @@
         "url": "https://www.nccih.nih.gov/health/evening-primrose-oil"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/evening-primrose-oil"
+    },
     "reviewed": false
   },
   {
@@ -643,11 +669,7 @@
       "es": "Linaza y aceite de linaza",
       "en": "Flaxseed and flaxseed oil"
     },
-    "aka": [
-      "linaza",
-      "aceite de linaza",
-      "lino"
-    ],
+    "aka": ["linaza", "aceite de linaza", "lino"],
     "category": "acidos_grasos",
     "what": {
       "es": "Semilla de la planta del lino y el aceite que se saca de ella. Contiene ácido alfa-linolénico (ALA), un tipo de omega-3.",
@@ -659,11 +681,7 @@
         "Controlar el peso",
         "Azúcar en la sangre"
       ],
-      "en": [
-        "Heart and brain health",
-        "Weight control",
-        "Blood sugar"
-      ]
+      "en": ["Heart and brain health", "Weight control", "Blood sugar"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -690,6 +708,14 @@
         "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil"
+    },
     "reviewed": false
   },
   {
@@ -698,22 +724,15 @@
       "es": "Levadura roja de arroz",
       "en": "Red yeast rice"
     },
-    "aka": [
-      "arroz de levadura roja",
-      "red yeast rice"
-    ],
+    "aka": ["arroz de levadura roja", "red yeast rice"],
     "category": "otros",
     "what": {
       "es": "Producto que se hace al fermentar un hongo (Monascus purpureus) sobre arroz. Algunos productos contienen monacolina K, que es idéntica a la lovastatina, un medicamento para el colesterol.",
       "en": "A product made by fermenting a fungus (Monascus purpureus) on rice. Some products contain monacolin K, which is identical to lovastatin, a cholesterol medicine."
     },
     "usedFor": {
-      "es": [
-        "Colesterol alto"
-      ],
-      "en": [
-        "High cholesterol"
-      ]
+      "es": ["Colesterol alto"],
+      "en": ["High cholesterol"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -742,6 +761,14 @@
         "url": "https://www.nccih.nih.gov/health/red-yeast-rice"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Es un producto de riesgo: no lo tomes sin hablar con tu médico.",
+        "en": "The source does not establish a safe amount. It is a risky product: do not take it without talking to your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/red-yeast-rice"
+    },
     "reviewed": false
   },
   {
@@ -750,10 +777,7 @@
       "es": "Palma enana (saw palmetto)",
       "en": "Saw palmetto"
     },
-    "aka": [
-      "saw palmetto",
-      "serenoa"
-    ],
+    "aka": ["saw palmetto", "serenoa"],
     "category": "plantas",
     "what": {
       "es": "Palma pequeña de las Antillas y del sureste de Norteamérica. Sus bayas se usan en suplementos.",
@@ -796,6 +820,14 @@
         "url": "https://www.nccih.nih.gov/health/saw-palmetto"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/saw-palmetto"
+    },
     "reviewed": false
   },
   {
@@ -804,22 +836,15 @@
       "es": "Arándano rojo (cranberry)",
       "en": "Cranberry"
     },
-    "aka": [
-      "cranberry",
-      "arándano agrio"
-    ],
+    "aka": ["cranberry", "arándano agrio"],
     "category": "plantas",
     "what": {
       "es": "Arbusto de zonas húmedas de Norteamérica cuyas bayas se usan en jugo y en suplementos. Hoy se promueve sobre todo para las infecciones urinarias.",
       "en": "An evergreen shrub from wet areas of North America whose berries are used in juice and supplements. Today it is promoted mostly for urinary tract infections."
     },
     "usedFor": {
-      "es": [
-        "Se ha estudiado para las infecciones urinarias que se repiten"
-      ],
-      "en": [
-        "Studied for recurrent urinary tract infections"
-      ]
+      "es": ["Se ha estudiado para las infecciones urinarias que se repiten"],
+      "en": ["Studied for recurrent urinary tract infections"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -846,6 +871,14 @@
         "url": "https://www.nccih.nih.gov/health/cranberry"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/cranberry"
+    },
     "reviewed": false
   },
   {
@@ -854,10 +887,7 @@
       "es": "Fenogreco",
       "en": "Fenugreek"
     },
-    "aka": [
-      "alholva",
-      "fenugreek"
-    ],
+    "aka": ["alholva", "fenugreek"],
     "category": "plantas",
     "what": {
       "es": "Hierba parecida al trébol del Mediterráneo y de Asia. Sus semillas huelen a sirope de arce y se usan como especia y como suplemento.",
@@ -900,6 +930,14 @@
         "url": "https://www.nccih.nih.gov/health/fenugreek"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/fenugreek"
+    },
     "reviewed": false
   },
   {
@@ -908,11 +946,7 @@
       "es": "Ácidos grasos omega-6",
       "en": "Omega-6 fatty acids"
     },
-    "aka": [
-      "omega-6",
-      "ácido gamma-linolénico",
-      "GLA"
-    ],
+    "aka": ["omega-6", "ácido gamma-linolénico", "GLA"],
     "category": "acidos_grasos",
     "what": {
       "es": "Familia de grasas que está en algunos aceites vegetales y semillas. Ayudan a que las células funcionen, pero demasiado podría dañar las células del corazón y de los vasos sanguíneos.",
@@ -955,6 +989,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/496.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/496.html"
+    },
     "reviewed": false
   },
   {
@@ -963,22 +1005,15 @@
       "es": "Metilsulfonilmetano (MSM)",
       "en": "Methylsulfonylmethane (MSM)"
     },
-    "aka": [
-      "MSM",
-      "metilsulfonilmetano"
-    ],
+    "aka": ["MSM", "metilsulfonilmetano"],
     "category": "otros",
     "what": {
       "es": "Compuesto que existe de forma natural en el cuerpo, en algunas plantas y en animales, y que también se hace en laboratorio. Podría aportar azufre para fabricar otras sustancias del cuerpo. No lo confundas con el DMSO.",
       "en": "A compound found naturally in humans, some plants and animals, which can also be made in a lab. It may supply sulfur to build other substances in the body. Do not confuse it with DMSO."
     },
     "usedFor": {
-      "es": [
-        "Dolor de las articulaciones por osteoartritis"
-      ],
-      "en": [
-        "Joint pain from osteoarthritis"
-      ]
+      "es": ["Dolor de las articulaciones por osteoartritis"],
+      "en": ["Joint pain from osteoarthritis"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -1005,6 +1040,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/522.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 1 a 6 gramos al día por hasta 16 semanas.",
+        "en": "Adults: according to the source, studies have used 1 to 6 grams a day for up to 16 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/522.html"
+    },
     "reviewed": false
   },
   {
@@ -1013,10 +1056,7 @@
       "es": "Betacaroteno",
       "en": "Beta-carotene"
     },
-    "aka": [
-      "beta caroteno",
-      "beta-carotene"
-    ],
+    "aka": ["beta caroteno", "beta-carotene"],
     "category": "vitaminas",
     "what": {
       "es": "Pigmento que está en muchas frutas y verduras y que el cuerpo convierte en vitamina A. También se vende como suplemento antioxidante.",
@@ -1059,6 +1099,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/999.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/999.html"
+    },
     "reviewed": false
   },
   {
@@ -1067,26 +1115,15 @@
       "es": "Aceite de hígado de bacalao",
       "en": "Cod liver oil"
     },
-    "aka": [
-      "aceite de bacalao",
-      "cod liver oil"
-    ],
+    "aka": ["aceite de bacalao", "cod liver oil"],
     "category": "acidos_grasos",
     "what": {
       "es": "Aceite que sale del hígado fresco del bacalao. Aporta vitaminas A y D y grasas omega-3.",
       "en": "An oil taken from fresh cod liver. It provides vitamins A and D and omega-3 fats."
     },
     "usedFor": {
-      "es": [
-        "Salud del corazón",
-        "Dolor de las articulaciones",
-        "Ánimo"
-      ],
-      "en": [
-        "Heart health",
-        "Joint pain",
-        "Mood"
-      ]
+      "es": ["Salud del corazón", "Dolor de las articulaciones", "Ánimo"],
+      "en": ["Heart health", "Joint pain", "Mood"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1113,6 +1150,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1040.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 15 a 20 mL al día por hasta 4 meses.",
+        "en": "Adults: according to the source, studies have used 15 to 20 mL a day for up to 4 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1040.html"
+    },
     "reviewed": false
   },
   {
@@ -1121,20 +1166,14 @@
       "es": "Aceite de coco",
       "en": "Coconut oil"
     },
-    "aka": [
-      "coco",
-      "coconut oil"
-    ],
+    "aka": ["coco", "coconut oil"],
     "category": "acidos_grasos",
     "what": {
       "es": "Aceite que sale de la nuez del coco y contiene ácidos grasos de cadena media. Es una grasa saturada y también se usa para hidratar la piel.",
       "en": "An oil from the coconut palm nut that contains medium-chain fatty acids. It is a saturated fat and is also used to moisturize the skin."
     },
     "usedFor": {
-      "es": [
-        "Eczema en niños (aplicado en la piel)",
-        "Hidratar la piel"
-      ],
+      "es": ["Eczema en niños (aplicado en la piel)", "Hidratar la piel"],
       "en": [
         "Eczema in children (applied to the skin)",
         "Moisturizing the skin"
@@ -1163,6 +1202,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1092.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 20 a 60 mL al día por hasta 4 meses.",
+        "en": "Adults: according to the source, studies have used 20 to 60 mL a day for up to 4 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1092.html"
+    },
     "reviewed": false
   },
   {
@@ -1171,26 +1218,15 @@
       "es": "Cannabidiol (CBD)",
       "en": "Cannabidiol (CBD)"
     },
-    "aka": [
-      "CBD",
-      "cannabidiol"
-    ],
+    "aka": ["CBD", "cannabidiol"],
     "category": "plantas",
     "what": {
       "es": "Sustancia de la planta Cannabis sativa (cannabis o cáñamo). Un producto con receta está aprobado en Estados Unidos para ciertas convulsiones. También se venden productos como suplementos, cuyo contenido puede no coincidir con la etiqueta.",
       "en": "A substance from the Cannabis sativa plant (cannabis or hemp). One prescription product is approved in the U.S. for certain seizures. Products are also sold as supplements, and their content may not match the label."
     },
     "usedFor": {
-      "es": [
-        "Convulsiones (solo el producto con receta)",
-        "Ansiedad",
-        "Dolor"
-      ],
-      "en": [
-        "Seizures (prescription product only)",
-        "Anxiety",
-        "Pain"
-      ]
+      "es": ["Convulsiones (solo el producto con receta)", "Ansiedad", "Dolor"],
+      "en": ["Seizures (prescription product only)", "Anxiety", "Pain"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -1219,6 +1255,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1439.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado hasta 200 mg al día por hasta 13 semanas.",
+        "en": "Adults: according to the source, studies have used up to 200 mg a day for up to 13 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1439.html"
+    },
     "reviewed": false
   },
   {
@@ -1227,11 +1271,7 @@
       "es": "Comino negro (semilla negra)",
       "en": "Black seed"
     },
-    "aka": [
-      "nigella",
-      "Nigella sativa",
-      "semilla negra"
-    ],
+    "aka": ["nigella", "Nigella sativa", "semilla negra"],
     "category": "plantas",
     "what": {
       "es": "Planta con flores de Asia y el Mediterráneo (Nigella sativa). Su semilla se usa desde hace miles de años en la medicina tradicional.",
@@ -1278,6 +1318,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/901.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 1 a 2.5 gramos al día por 4 a 12 semanas.",
+        "en": "Adults: according to the source, studies have used 1 to 2.5 grams a day for 4 to 12 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/901.html"
+    },
     "reviewed": false
   },
   {
@@ -1286,11 +1334,7 @@
       "es": "Melón amargo",
       "en": "Bitter melon"
     },
-    "aka": [
-      "cundeamor",
-      "Momordica charantia",
-      "bitter gourd"
-    ],
+    "aka": ["cundeamor", "Momordica charantia", "bitter gourd"],
     "category": "plantas",
     "what": {
       "es": "Enredadera de India y otros países de Asia que se usa desde hace mucho para la diabetes. Contiene una sustancia que actúa parecido a la insulina.",
@@ -1302,11 +1346,7 @@
         "Dolor de las articulaciones",
         "Rendimiento deportivo"
       ],
-      "en": [
-        "Blood sugar (diabetes)",
-        "Joint pain",
-        "Athletic performance"
-      ]
+      "en": ["Blood sugar (diabetes)", "Joint pain", "Athletic performance"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1333,6 +1373,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/795.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 0.5 a 12 gramos al día por hasta 16 semanas.",
+        "en": "Adults: according to the source, studies have used 0.5 to 12 grams a day for up to 16 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/795.html"
+    },
     "reviewed": false
   },
   {
@@ -1341,23 +1389,15 @@
       "es": "Boswellia (incienso indio)",
       "en": "Boswellia (Indian frankincense)"
     },
-    "aka": [
-      "Boswellia serrata",
-      "incienso",
-      "frankincense"
-    ],
+    "aka": ["Boswellia serrata", "incienso", "frankincense"],
     "category": "plantas",
     "what": {
       "es": "Árbol de India, África y la Península Arábiga que se usa en la medicina ayurvédica. Se toman extractos de su resina, corteza y otras partes.",
       "en": "A tree native to India, Africa and the Arabian Peninsula, used in Ayurveda. Extracts of its resin, bark and other parts are taken by mouth."
     },
     "usedFor": {
-      "es": [
-        "Dolor de las articulaciones por osteoartritis"
-      ],
-      "en": [
-        "Joint pain from osteoarthritis"
-      ]
+      "es": ["Dolor de las articulaciones por osteoartritis"],
+      "en": ["Joint pain from osteoarthritis"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -1384,6 +1424,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/63.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 100 a 250 mg al día por hasta 6 meses.",
+        "en": "Adults: according to the source, studies have used 100 to 250 mg a day for up to 6 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/63.html"
+    },
     "reviewed": false
   },
   {
@@ -1392,25 +1440,15 @@
       "es": "Hongo reishi",
       "en": "Reishi mushroom"
     },
-    "aka": [
-      "reishi",
-      "Ganoderma lucidum",
-      "lingzhi"
-    ],
+    "aka": ["reishi", "Ganoderma lucidum", "lingzhi"],
     "category": "plantas",
     "what": {
       "es": "Hongo de sabor amargo (Ganoderma lucidum) que se usa en la medicina tradicional asiática. Podría afectar el sistema inmunitario.",
       "en": "A bitter-tasting fungus (Ganoderma lucidum) used in traditional Asian medicine. It may affect the immune system."
     },
     "usedFor": {
-      "es": [
-        "Apoyar las defensas",
-        "Azúcar en la sangre y presión arterial"
-      ],
-      "en": [
-        "Supporting the immune system",
-        "Blood sugar and blood pressure"
-      ]
+      "es": ["Apoyar las defensas", "Azúcar en la sangre y presión arterial"],
+      "en": ["Supporting the immune system", "Blood sugar and blood pressure"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1437,6 +1475,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/905.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 1400 a 5400 mg al día, en dosis divididas.",
+        "en": "Adults: according to the source, studies have used 1400 to 5400 mg a day, in divided doses."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/905.html"
+    },
     "reviewed": false
   },
   {
@@ -1445,10 +1491,7 @@
       "es": "Propóleo",
       "en": "Propolis"
     },
-    "aka": [
-      "propóleos",
-      "propolis"
-    ],
+    "aka": ["propóleos", "propolis"],
     "category": "otros",
     "what": {
       "es": "Material parecido a una resina que las abejas hacen con los brotes de ciertos árboles, sobre todo para construir la colmena. Se cree que ayuda contra bacterias, virus y hongos.",
@@ -1460,11 +1503,7 @@
         "Herpes labial (fuegos), aplicado en la piel",
         "Llagas de la boca"
       ],
-      "en": [
-        "Blood sugar",
-        "Cold sores, applied to the skin",
-        "Mouth sores"
-      ]
+      "en": ["Blood sugar", "Cold sores, applied to the skin", "Mouth sores"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -1491,6 +1530,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/390.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 400 a 500 mg al día por hasta 13 meses.",
+        "en": "Adults: according to the source, studies have used 400 to 500 mg a day for up to 13 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/390.html"
+    },
     "reviewed": false
   },
   {
@@ -1499,24 +1546,15 @@
       "es": "Cetona de frambuesa",
       "en": "Raspberry ketone"
     },
-    "aka": [
-      "cetonas de frambuesa",
-      "raspberry ketone"
-    ],
+    "aka": ["cetonas de frambuesa", "raspberry ketone"],
     "category": "otros",
     "what": {
       "es": "Sustancia que está en las frambuesas rojas y en otras frutas, como el kiwi, el durazno y la uva. Se vende como suplemento.",
       "en": "A chemical found in red raspberries and other fruits, including kiwifruit, peaches and grapes. It is sold as a supplement."
     },
     "usedFor": {
-      "es": [
-        "Controlar el peso",
-        "Caída del cabello"
-      ],
-      "en": [
-        "Weight control",
-        "Hair loss"
-      ]
+      "es": ["Controlar el peso", "Caída del cabello"],
+      "en": ["Weight control", "Hair loss"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1543,6 +1581,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1262.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Es un producto de riesgo: no lo tomes sin hablar con tu médico.",
+        "en": "The source does not establish a safe amount. It is a risky product: do not take it without talking to your doctor."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1262.html"
+    },
     "reviewed": false
   },
   {
@@ -1551,10 +1597,7 @@
       "es": "Café verde",
       "en": "Green coffee"
     },
-    "aka": [
-      "extracto de café verde",
-      "green coffee bean"
-    ],
+    "aka": ["extracto de café verde", "green coffee bean"],
     "category": "plantas",
     "what": {
       "es": "Granos de café sin tostar. Tienen más ácido clorogénico y menos cafeína que el café normal, y se venden como suplemento.",
@@ -1566,11 +1609,7 @@
         "Azúcar en la sangre",
         "Presión arterial y colesterol"
       ],
-      "en": [
-        "Weight control",
-        "Blood sugar",
-        "Blood pressure and cholesterol"
-      ]
+      "en": ["Weight control", "Blood sugar", "Blood pressure and cholesterol"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1597,6 +1636,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1264.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 90 a 1000 mg al día por 8 a 12 semanas.",
+        "en": "Adults: according to the source, studies have used 90 to 1000 mg a day for 8 to 12 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1264.html"
+    },
     "reviewed": false
   },
   {
@@ -1605,26 +1652,15 @@
       "es": "Guaraná",
       "en": "Guarana"
     },
-    "aka": [
-      "guarana",
-      "Paullinia cupana"
-    ],
+    "aka": ["guarana", "Paullinia cupana"],
     "category": "plantas",
     "what": {
       "es": "Planta del Amazonas que se usa en bebidas energéticas. Contiene cafeína y sustancias parecidas, como la teofilina y la teobromina.",
       "en": "An Amazon plant used in energy drinks. It contains caffeine and related compounds, theophylline and theobromine."
     },
     "usedFor": {
-      "es": [
-        "Energía",
-        "Rendimiento físico y mental",
-        "Controlar el peso"
-      ],
-      "en": [
-        "Energy",
-        "Physical and mental performance",
-        "Weight control"
-      ]
+      "es": ["Energía", "Rendimiento físico y mental", "Controlar el peso"],
+      "en": ["Energy", "Physical and mental performance", "Weight control"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1651,6 +1687,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/935.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 75 a 100 mg al día por hasta 4 semanas.",
+        "en": "Adults: according to the source, studies have used 75 to 100 mg a day for up to 4 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/935.html"
+    },
     "reviewed": false
   },
   {
@@ -1659,10 +1703,7 @@
       "es": "Yerba mate",
       "en": "Yerba mate"
     },
-    "aka": [
-      "mate",
-      "Ilex paraguariensis"
-    ],
+    "aka": ["mate", "Ilex paraguariensis"],
     "category": "plantas",
     "what": {
       "es": "Bebida que se hace con las hojas de Ilex paraguariensis. Se parece al café o al té y contiene cafeína.",
@@ -1705,6 +1746,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/828.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/828.html"
+    },
     "reviewed": false
   },
   {
@@ -1713,24 +1762,15 @@
       "es": "Gimnema",
       "en": "Gymnema"
     },
-    "aka": [
-      "Gymnema sylvestre",
-      "gurmar"
-    ],
+    "aka": ["Gymnema sylvestre", "gurmar"],
     "category": "plantas",
     "what": {
       "es": "Planta de India y África que se usa en la medicina ayurvédica. Podría reducir la absorción de azúcar en el estómago.",
       "en": "A plant from India and Africa used in Ayurvedic medicine. It may reduce sugar absorption from the stomach."
     },
     "usedFor": {
-      "es": [
-        "Azúcar en la sangre (diabetes)",
-        "Controlar el peso"
-      ],
-      "en": [
-        "Blood sugar (diabetes)",
-        "Weight control"
-      ]
+      "es": ["Azúcar en la sangre (diabetes)", "Controlar el peso"],
+      "en": ["Blood sugar (diabetes)", "Weight control"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1757,6 +1797,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/841.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/841.html"
+    },
     "reviewed": false
   },
   {
@@ -1765,24 +1813,15 @@
       "es": "Stevia",
       "en": "Stevia"
     },
-    "aka": [
-      "estevia",
-      "Stevia rebaudiana"
-    ],
+    "aka": ["estevia", "Stevia rebaudiana"],
     "category": "plantas",
     "what": {
       "es": "Arbusto de Paraguay, Brasil y Argentina, conocido como endulzante natural. Sus compuestos son mucho más dulces que el azúcar.",
       "en": "A shrub from Paraguay, Brazil and Argentina, best known as a natural sweetener. Its compounds are much sweeter than sugar."
     },
     "usedFor": {
-      "es": [
-        "Endulzar sin azúcar",
-        "Presión arterial y azúcar en la sangre"
-      ],
-      "en": [
-        "Sweetening without sugar",
-        "Blood pressure and blood sugar"
-      ]
+      "es": ["Endulzar sin azúcar", "Presión arterial y azúcar en la sangre"],
+      "en": ["Sweetening without sugar", "Blood pressure and blood sugar"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1809,6 +1848,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/682.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/682.html"
+    },
     "reviewed": false
   },
   {
@@ -1817,10 +1864,7 @@
       "es": "Saccharomyces boulardii",
       "en": "Saccharomyces boulardii"
     },
-    "aka": [
-      "S. boulardii",
-      "levadura probiótica"
-    ],
+    "aka": ["S. boulardii", "levadura probiótica"],
     "category": "probioticos",
     "what": {
       "es": "Levadura probiótica, una cepa de Saccharomyces cerevisiae. No es lo mismo que la levadura de cerveza o de pan, ni que alimentos fermentados como el yogur.",
@@ -1863,6 +1907,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/332.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 500 a 1000 mg al día.",
+        "en": "Adults: according to the source, studies have used 500 to 1000 mg a day."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/332.html"
+    },
     "reviewed": false
   },
   {
@@ -1871,24 +1923,15 @@
       "es": "Bacillus coagulans",
       "en": "Bacillus coagulans"
     },
-    "aka": [
-      "Heyndrickxia coagulans",
-      "Lactobacillus sporogenes"
-    ],
+    "aka": ["Heyndrickxia coagulans", "Lactobacillus sporogenes"],
     "category": "probioticos",
     "what": {
       "es": "Probiótico (bacteria «buena») que produce ácido láctico en el intestino y forma esporas. No es lo mismo que el yogur o el kéfir.",
       "en": "A probiotic (\"good\" bacteria) that makes lactic acid in the gut and forms spores. It is not the same as fermented foods such as yogurt or kefir."
     },
     "usedFor": {
-      "es": [
-        "Estreñimiento",
-        "Síndrome del intestino irritable"
-      ],
-      "en": [
-        "Constipation",
-        "Irritable bowel syndrome"
-      ]
+      "es": ["Estreñimiento", "Síndrome del intestino irritable"],
+      "en": ["Constipation", "Irritable bowel syndrome"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -1913,6 +1956,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1185.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1185.html"
+    },
     "reviewed": false
   },
   {
@@ -1921,11 +1972,7 @@
       "es": "Epimedio (horny goat weed)",
       "en": "Horny goat weed"
     },
-    "aka": [
-      "epimedium",
-      "yin yang huo",
-      "horny goat weed"
-    ],
+    "aka": ["epimedium", "yin yang huo", "horny goat weed"],
     "category": "plantas",
     "what": {
       "es": "Hierba del género Epimedium, llamada también «yin yang huo». Contiene sustancias que podrían aumentar el flujo de sangre y fitoestrógenos, que actúan algo parecido al estrógeno.",
@@ -1968,6 +2015,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/699.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/699.html"
+    },
     "reviewed": false
   },
   {
@@ -1976,25 +2031,15 @@
       "es": "Hibisco (flor de Jamaica)",
       "en": "Hibiscus (roselle)"
     },
-    "aka": [
-      "flor de Jamaica",
-      "Hibiscus sabdariffa",
-      "rosa de Jamaica"
-    ],
+    "aka": ["flor de Jamaica", "Hibiscus sabdariffa", "rosa de Jamaica"],
     "category": "plantas",
     "what": {
       "es": "Planta cuyas flores se usan para hacer té y bebidas. Se considera segura en las cantidades que se usan en la comida.",
       "en": "A plant whose flowers are used to make tea and drinks. It is considered safe in the amounts used in food."
     },
     "usedFor": {
-      "es": [
-        "Presión arterial alta",
-        "Colesterol alto"
-      ],
-      "en": [
-        "High blood pressure",
-        "High cholesterol"
-      ]
+      "es": ["Presión arterial alta", "Colesterol alto"],
+      "en": ["High blood pressure", "High cholesterol"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -2021,6 +2066,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/211.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado hasta 720 mL de té al día por hasta 6 semanas.",
+        "en": "Adults: according to the source, studies have used up to 720 mL of tea a day for up to 6 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/211.html"
+    },
     "reviewed": false
   },
   {
@@ -2029,27 +2082,15 @@
       "es": "Bayas de goji",
       "en": "Goji berries"
     },
-    "aka": [
-      "goji",
-      "Lycium barbarum",
-      "wolfberry"
-    ],
+    "aka": ["goji", "Lycium barbarum", "wolfberry"],
     "category": "plantas",
     "what": {
       "es": "Arbusto cuyas bayas, jugo y corteza de la raíz se usan desde hace mucho en la medicina tradicional asiática. Podrían bajar la presión y el azúcar.",
       "en": "A shrub whose berries, berry juice and root bark have long been used in traditional Asian medicine. They might lower blood pressure and blood sugar."
     },
     "usedFor": {
-      "es": [
-        "Tónico general",
-        "Azúcar en la sangre",
-        "Controlar el peso"
-      ],
-      "en": [
-        "General tonic",
-        "Blood sugar",
-        "Weight control"
-      ]
+      "es": ["Tónico general", "Azúcar en la sangre", "Controlar el peso"],
+      "en": ["General tonic", "Blood sugar", "Weight control"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -2076,6 +2117,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1025.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado hasta 15 gramos al día.",
+        "en": "Adults: according to the source, studies have used up to 15 grams a day."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1025.html"
+    },
     "reviewed": false
   },
   {
@@ -2084,24 +2133,15 @@
       "es": "Ginseng americano",
       "en": "American ginseng"
     },
-    "aka": [
-      "Panax quinquefolius",
-      "ginseng norteamericano"
-    ],
+    "aka": ["Panax quinquefolius", "ginseng norteamericano"],
     "category": "plantas",
     "what": {
       "es": "Hierba que crece sobre todo en Norteamérica. Se considera un adaptógeno y contiene ginsenósidos. No es lo mismo que el ginseng asiático.",
       "en": "An herb that grows mainly in North America. It is considered an adaptogen and contains ginsenosides. It is not the same as Asian ginseng."
     },
     "usedFor": {
-      "es": [
-        "Se ha estudiado para catarros y gripe",
-        "Energía y cansancio"
-      ],
-      "en": [
-        "Studied for colds and flu",
-        "Energy and fatigue"
-      ]
+      "es": ["Se ha estudiado para catarros y gripe", "Energía y cansancio"],
+      "en": ["Studied for colds and flu", "Energy and fatigue"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -2128,6 +2168,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/967.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 200 a 400 mg dos veces al día por 3 a 6 meses.",
+        "en": "Adults: according to the source, studies have used 200 to 400 mg twice a day for 3 to 6 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/967.html"
+    },
     "reviewed": false
   },
   {
@@ -2136,10 +2184,7 @@
       "es": "Yohimbe",
       "en": "Yohimbe"
     },
-    "aka": [
-      "yohimbina",
-      "Pausinystalia johimbe"
-    ],
+    "aka": ["yohimbina", "Pausinystalia johimbe"],
     "category": "plantas",
     "what": {
       "es": "Árbol siempreverde de África central y occidental. Su corteza contiene yohimbina y se ha usado tradicionalmente como afrodisíaco.",
@@ -2151,11 +2196,7 @@
         "Rendimiento deportivo",
         "Controlar el peso"
       ],
-      "en": [
-        "Erectile problems",
-        "Athletic performance",
-        "Weight control"
-      ]
+      "en": ["Erectile problems", "Athletic performance", "Weight control"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -2184,6 +2225,14 @@
         "url": "https://www.nccih.nih.gov/health/yohimbe"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Es un producto de riesgo: no lo tomes sin hablar con tu médico.",
+        "en": "The source does not establish a safe amount. It is a risky product: do not take it without talking to your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/yohimbe"
+    },
     "reviewed": false
   },
   {
@@ -2192,11 +2241,7 @@
       "es": "Naranja amarga",
       "en": "Bitter orange"
     },
-    "aka": [
-      "naranja agria",
-      "Citrus aurantium",
-      "zhi shi"
-    ],
+    "aka": ["naranja agria", "Citrus aurantium", "zhi shi"],
     "category": "plantas",
     "what": {
       "es": "Fruta cítrica (Citrus aurantium) que se usa en la cocina, en bebidas y en perfumes. Sus suplementos contienen sinefrina, un compuesto parecido a la efedrina.",
@@ -2239,6 +2284,14 @@
         "url": "https://www.nccih.nih.gov/health/bitter-orange"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Es un producto de riesgo: no lo tomes sin hablar con tu médico.",
+        "en": "The source does not establish a safe amount. It is a risky product: do not take it without talking to your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/bitter-orange"
+    },
     "reviewed": false
   },
   {
@@ -2247,24 +2300,15 @@
       "es": "Kava",
       "en": "Kava"
     },
-    "aka": [
-      "Piper methysticum",
-      "kava kava"
-    ],
+    "aka": ["Piper methysticum", "kava kava"],
     "category": "plantas",
     "what": {
       "es": "Planta del Pacífico Sur de la familia de la pimienta. En Estados Unidos se vende como suplemento y se sirve en bares de kava.",
       "en": "A South Pacific plant in the pepper family. In the United States it is sold as a supplement and served at kava bars."
     },
     "usedFor": {
-      "es": [
-        "Ansiedad",
-        "Relajación"
-      ],
-      "en": [
-        "Anxiety",
-        "Relaxation"
-      ]
+      "es": ["Ansiedad", "Relajación"],
+      "en": ["Anxiety", "Relaxation"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -2291,6 +2335,14 @@
         "url": "https://www.nccih.nih.gov/health/kava"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Es un producto de riesgo: no lo tomes sin hablar con tu médico.",
+        "en": "The source does not establish a safe amount. It is a risky product: do not take it without talking to your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/kava"
+    },
     "reviewed": false
   },
   {
@@ -2299,26 +2351,15 @@
       "es": "Manzanilla",
       "en": "Chamomile"
     },
-    "aka": [
-      "camomila",
-      "manzanilla alemana"
-    ],
+    "aka": ["camomila", "manzanilla alemana"],
     "category": "plantas",
     "what": {
       "es": "Hierba (manzanilla alemana) que se toma en té y también como suplemento. Se usa para calmar el estómago y relajarse.",
       "en": "An herb (German chamomile) taken as a tea and also as a supplement. It is used to settle the stomach and to relax."
     },
     "usedFor": {
-      "es": [
-        "Indigestión",
-        "Ansiedad y dormir mejor",
-        "Cólico del bebé"
-      ],
-      "en": [
-        "Indigestion",
-        "Anxiety and sleeping better",
-        "Infant colic"
-      ]
+      "es": ["Indigestión", "Ansiedad y dormir mejor", "Cólico del bebé"],
+      "en": ["Indigestion", "Anxiety and sleeping better", "Infant colic"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -2345,6 +2386,14 @@
         "url": "https://www.nccih.nih.gov/health/chamomile"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/chamomile"
+    },
     "reviewed": false
   },
   {
@@ -2353,26 +2402,15 @@
       "es": "Extracto de semilla de uva",
       "en": "Grape seed extract"
     },
-    "aka": [
-      "semilla de uva",
-      "grape seed"
-    ],
+    "aka": ["semilla de uva", "grape seed"],
     "category": "plantas",
     "what": {
       "es": "Extracto que se hace con las semillas de uvas de vino. Contiene proantocianidinas y se vende como suplemento y en productos para la piel.",
       "en": "An extract made from the seeds of wine grapes. It contains proanthocyanidins and is sold as a supplement and in skin products."
     },
     "usedFor": {
-      "es": [
-        "Colesterol",
-        "Presión arterial",
-        "Cicatrización de heridas"
-      ],
-      "en": [
-        "Cholesterol",
-        "Blood pressure",
-        "Wound healing"
-      ]
+      "es": ["Colesterol", "Presión arterial", "Cicatrización de heridas"],
+      "en": ["Cholesterol", "Blood pressure", "Wound healing"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -2397,6 +2435,14 @@
         "url": "https://www.nccih.nih.gov/health/grape-seed-extract"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/grape-seed-extract"
+    },
     "reviewed": false
   },
   {
@@ -2405,11 +2451,7 @@
       "es": "Cohosh negro",
       "en": "Black cohosh"
     },
-    "aka": [
-      "black cohosh",
-      "Actaea racemosa",
-      "cimicífuga"
-    ],
+    "aka": ["black cohosh", "Actaea racemosa", "cimicífuga"],
     "category": "plantas",
     "what": {
       "es": "Hierba de Norteamérica cuya raíz se usa sobre todo como suplemento para los síntomas de la menopausia.",
@@ -2421,11 +2463,7 @@
         "Cólicos menstruales",
         "Síndrome premenstrual"
       ],
-      "en": [
-        "Menopause symptoms",
-        "Menstrual cramps",
-        "Premenstrual syndrome"
-      ]
+      "en": ["Menopause symptoms", "Menstrual cramps", "Premenstrual syndrome"]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -2452,6 +2490,14 @@
         "url": "https://www.nccih.nih.gov/health/black-cohosh"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/black-cohosh"
+    },
     "reviewed": false
   },
   {
@@ -2460,23 +2506,15 @@
       "es": "Hoodia",
       "en": "Hoodia"
     },
-    "aka": [
-      "Hoodia gordonii"
-    ],
+    "aka": ["Hoodia gordonii"],
     "category": "plantas",
     "what": {
       "es": "Planta suculenta sin hojas del desierto de Kalahari, en África. Sus suplementos se promueven para quitar el apetito.",
       "en": "A leafless succulent from Africa's Kalahari Desert. Its supplements are promoted to suppress appetite."
     },
     "usedFor": {
-      "es": [
-        "Controlar el apetito",
-        "Controlar el peso"
-      ],
-      "en": [
-        "Controlling appetite",
-        "Weight control"
-      ]
+      "es": ["Controlar el apetito", "Controlar el peso"],
+      "en": ["Controlling appetite", "Weight control"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -2503,6 +2541,14 @@
         "url": "https://www.nccih.nih.gov/health/hoodia"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Es un producto de riesgo: no lo tomes sin hablar con tu médico.",
+        "en": "The source does not establish a safe amount. It is a risky product: do not take it without talking to your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/hoodia"
+    },
     "reviewed": false
   },
   {
@@ -2511,24 +2557,15 @@
       "es": "Polen de abeja",
       "en": "Bee pollen"
     },
-    "aka": [
-      "polen",
-      "bee pollen"
-    ],
+    "aka": ["polen", "bee pollen"],
     "category": "otros",
     "what": {
       "es": "Polen de flores que recogen las abejas obreras y mezclan con néctar y saliva de abeja. Podría estimular el sistema inmunitario, pero no está claro cómo.",
       "en": "Flower pollen collected by worker bees and mixed with nectar and bee saliva. It may stimulate the immune system, but how is unclear."
     },
     "usedFor": {
-      "es": [
-        "Energía y rendimiento deportivo",
-        "Apoyar las defensas"
-      ],
-      "en": [
-        "Energy and athletic performance",
-        "Supporting the immune system"
-      ]
+      "es": ["Energía y rendimiento deportivo", "Apoyar las defensas"],
+      "en": ["Energy and athletic performance", "Supporting the immune system"]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -2555,6 +2592,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/78.html"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/78.html"
+    },
     "reviewed": false
   },
   {
@@ -2563,10 +2608,7 @@
       "es": "Garra del diablo",
       "en": "Devil's claw"
     },
-    "aka": [
-      "devil's claw",
-      "Harpagophytum"
-    ],
+    "aka": ["devil's claw", "Harpagophytum"],
     "category": "plantas",
     "what": {
       "es": "Hierba del sur de África que se usa para el dolor y la inflamación, sobre todo del dolor de espalda y la osteoartritis.",
@@ -2577,10 +2619,7 @@
         "Dolor de espalda",
         "Dolor de las articulaciones por osteoartritis"
       ],
-      "en": [
-        "Back pain",
-        "Joint pain from osteoarthritis"
-      ]
+      "en": ["Back pain", "Joint pain from osteoarthritis"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -2607,6 +2646,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/984.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 108 a 2400 mg al día por 8 a 12 semanas.",
+        "en": "Adults: according to the source, studies have used 108 to 2400 mg a day for 8 to 12 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/984.html"
+    },
     "reviewed": false
   },
   {
@@ -2615,23 +2662,15 @@
       "es": "Corteza de sauce",
       "en": "Willow bark"
     },
-    "aka": [
-      "sauce blanco",
-      "willow bark",
-      "salicina"
-    ],
+    "aka": ["sauce blanco", "willow bark", "salicina"],
     "category": "plantas",
     "what": {
       "es": "Corteza de varias clases de sauce. Contiene salicina, una sustancia parecida a la aspirina.",
       "en": "Bark from several varieties of willow tree. It contains salicin, a substance similar to aspirin."
     },
     "usedFor": {
-      "es": [
-        "Dolor de espalda baja"
-      ],
-      "en": [
-        "Low back pain"
-      ]
+      "es": ["Dolor de espalda baja"],
+      "en": ["Low back pain"]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -2658,6 +2697,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/955.html"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado dosis que aportan de 120 a 240 mg de salicina al día por hasta 6 semanas.",
+        "en": "Adults: according to the source, studies have used doses that provide 120 to 240 mg of salicin a day for up to 6 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/955.html"
+    },
     "reviewed": false
   }
 ]

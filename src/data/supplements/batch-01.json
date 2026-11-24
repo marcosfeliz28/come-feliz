@@ -1,7 +1,10 @@
 [
   {
     "id": "whey-protein",
-    "name": { "es": "Proteína de suero de leche (whey)", "en": "Whey protein" },
+    "name": {
+      "es": "Proteína de suero de leche (whey)",
+      "en": "Whey protein"
+    },
     "aka": ["whey", "proteína de suero", "suero de leche"],
     "category": "proteinas",
     "what": {
@@ -9,8 +12,14 @@
       "en": "Protein taken from whey, the liquid left when milk separates during cheese making. It is sold mostly as a powder."
     },
     "usedFor": {
-      "es": ["Sumar proteína a lo que comes", "Apoyar la masa muscular junto con ejercicio de fuerza"],
-      "en": ["Adding protein to your diet", "Supporting muscle mass together with resistance exercise"]
+      "es": [
+        "Sumar proteína a lo que comes",
+        "Apoyar la masa muscular junto con ejercicio de fuerza"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Supporting muscle mass together with resistance exercise"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -31,12 +40,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Whey Protein", "url": "https://medlineplus.gov/druginfo/natural/833.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Whey Protein",
+        "url": "https://medlineplus.gov/druginfo/natural/833.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado hasta 30 gramos al día por hasta 6 meses.",
+        "en": "Adults: according to the source, studies have used up to 30 grams a day for up to 6 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/833.html"
+    },
     "reviewed": false
   },
   {
     "id": "creatine",
-    "name": { "es": "Creatina monohidrato", "en": "Creatine monohydrate" },
+    "name": {
+      "es": "Creatina monohidrato",
+      "en": "Creatine monohydrate"
+    },
     "aka": ["creatina", "creatine"],
     "category": "rendimiento",
     "what": {
@@ -44,8 +69,14 @@
       "en": "A substance the body makes and that is also found in red meat and seafood. Most of it is stored in muscle, where it helps produce energy."
     },
     "usedFor": {
-      "es": ["Mejorar el rendimiento en el ejercicio", "Apoyar la fuerza y la masa muscular"],
-      "en": ["Improving exercise performance", "Supporting strength and muscle mass"]
+      "es": [
+        "Mejorar el rendimiento en el ejercicio",
+        "Apoyar la fuerza y la masa muscular"
+      ],
+      "en": [
+        "Improving exercise performance",
+        "Supporting strength and muscle mass"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -66,12 +97,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Creatine", "url": "https://medlineplus.gov/druginfo/natural/873.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Creatine",
+        "url": "https://medlineplus.gov/druginfo/natural/873.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado una dosis de carga de hasta 20 gramos al día por hasta 7 días.",
+        "en": "Adults: according to the source, studies have used a loading dose of up to 20 grams a day for up to 7 days."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/873.html"
+    },
     "reviewed": false
   },
   {
     "id": "collagen-peptides",
-    "name": { "es": "Colágeno (péptidos de colágeno)", "en": "Collagen peptides" },
+    "name": {
+      "es": "Colágeno (péptidos de colágeno)",
+      "en": "Collagen peptides"
+    },
     "aka": ["colágeno hidrolizado", "colágeno"],
     "category": "proteinas",
     "what": {
@@ -79,7 +126,11 @@
       "en": "Small protein fragments made by breaking down animal collagen, which is found in cartilage, bone and skin."
     },
     "usedFor": {
-      "es": ["Cuidar la piel seca o envejecida", "Apoyar las articulaciones", "Uñas quebradizas"],
+      "es": [
+        "Cuidar la piel seca o envejecida",
+        "Apoyar las articulaciones",
+        "Uñas quebradizas"
+      ],
       "en": ["Dry or aging skin", "Supporting joints", "Brittle nails"]
     },
     "evidence": "moderada",
@@ -99,12 +150,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Collagen Peptides", "url": "https://medlineplus.gov/druginfo/natural/1606.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Collagen Peptides",
+        "url": "https://medlineplus.gov/druginfo/natural/1606.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 2.5 a 10 gramos al día por hasta 6 meses.",
+        "en": "Adults: according to the source, studies have used 2.5 to 10 grams a day for up to 6 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1606.html"
+    },
     "reviewed": false
   },
   {
     "id": "vitamin-d",
-    "name": { "es": "Vitamina D", "en": "Vitamin D" },
+    "name": {
+      "es": "Vitamina D",
+      "en": "Vitamin D"
+    },
     "aka": ["colecalciferol", "vitamina del sol"],
     "category": "vitaminas",
     "what": {
@@ -112,8 +179,14 @@
       "en": "A fat-soluble vitamin that helps the body absorb calcium to build normal bone. The body makes it with sunlight and few foods contain it."
     },
     "usedFor": {
-      "es": ["Cubrir lo que el sol y la comida no aportan", "Cuidar la salud de los huesos"],
-      "en": ["Covering what sun and food do not provide", "Supporting bone health"]
+      "es": [
+        "Cubrir lo que el sol y la comida no aportan",
+        "Cuidar la salud de los huesos"
+      ],
+      "en": [
+        "Covering what sun and food do not provide",
+        "Supporting bone health"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -134,12 +207,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Vitamin D", "url": "https://medlineplus.gov/ency/article/002405.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Vitamin D",
+        "url": "https://medlineplus.gov/ency/article/002405.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 600 UI (15 mcg) al día de 19 a 70 años; 800 UI (20 mcg) después de 70 según la fuente.",
+        "en": "Adults: 600 IU (15 mcg) a day ages 19 to 70; 800 IU (20 mcg) over 70 according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002405.htm"
+    },
     "reviewed": false
   },
   {
     "id": "vitamin-c",
-    "name": { "es": "Vitamina C", "en": "Vitamin C" },
+    "name": {
+      "es": "Vitamina C",
+      "en": "Vitamin C"
+    },
     "aka": ["ácido ascórbico"],
     "category": "vitaminas",
     "what": {
@@ -147,8 +236,16 @@
       "en": "A water-soluble vitamin that helps form collagen, heal wounds and absorb iron. The body does not make or store it; it comes from fruits and vegetables."
     },
     "usedFor": {
-      "es": ["Defensas y resfriados", "Cubrir lo que la comida no aporta", "Apoyar la piel y la cicatrización"],
-      "en": ["Immune support and colds", "Covering what food does not provide", "Supporting skin and wound healing"]
+      "es": [
+        "Defensas y resfriados",
+        "Cubrir lo que la comida no aporta",
+        "Apoyar la piel y la cicatrización"
+      ],
+      "en": [
+        "Immune support and colds",
+        "Covering what food does not provide",
+        "Supporting skin and wound healing"
+      ]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -167,12 +264,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Vitamin C", "url": "https://medlineplus.gov/ency/article/002404.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Vitamin C",
+        "url": "https://medlineplus.gov/ency/article/002404.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 90 mg al día (hombres) y 75 mg al día (mujeres) según la fuente.",
+        "en": "Adults: 90 mg a day (men) and 75 mg a day (women) according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002404.htm"
+    },
     "reviewed": false
   },
   {
     "id": "vitamin-b12",
-    "name": { "es": "Vitamina B12", "en": "Vitamin B12" },
+    "name": {
+      "es": "Vitamina B12",
+      "en": "Vitamin B12"
+    },
     "aka": ["cobalamina", "cianocobalamina"],
     "category": "vitaminas",
     "what": {
@@ -180,8 +293,14 @@
       "en": "A water-soluble vitamin that helps form red blood cells and keeps the nervous system working. It is found mainly in animal foods."
     },
     "usedFor": {
-      "es": ["Cubrir su falta en dietas vegetarianas o veganas", "Corregir niveles bajos en personas mayores o con problemas de absorción"],
-      "en": ["Covering a lack of it on vegetarian or vegan diets", "Correcting low levels in older adults or people with absorption problems"]
+      "es": [
+        "Cubrir su falta en dietas vegetarianas o veganas",
+        "Corregir niveles bajos en personas mayores o con problemas de absorción"
+      ],
+      "en": [
+        "Covering a lack of it on vegetarian or vegan diets",
+        "Correcting low levels in older adults or people with absorption problems"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -200,12 +319,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Vitamin B12", "url": "https://medlineplus.gov/ency/article/002403.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Vitamin B12",
+        "url": "https://medlineplus.gov/ency/article/002403.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 2.4 mcg al día según la fuente.",
+        "en": "Adults: 2.4 mcg a day according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002403.htm"
+    },
     "reviewed": false
   },
   {
     "id": "b-complex",
-    "name": { "es": "Complejo B", "en": "B-complex" },
+    "name": {
+      "es": "Complejo B",
+      "en": "B-complex"
+    },
     "aka": ["vitaminas del complejo B", "vitaminas B"],
     "category": "vitaminas",
     "what": {
@@ -233,12 +368,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Vitamins", "url": "https://medlineplus.gov/ency/article/002399.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Vitamins",
+        "url": "https://medlineplus.gov/ency/article/002399.htm"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/ency/article/002399.htm"
+    },
     "reviewed": false
   },
   {
     "id": "folic-acid",
-    "name": { "es": "Ácido fólico (folato)", "en": "Folic acid (folate)" },
+    "name": {
+      "es": "Ácido fólico (folato)",
+      "en": "Folic acid (folate)"
+    },
     "aka": ["folato", "vitamina B9"],
     "category": "vitaminas",
     "what": {
@@ -246,8 +397,14 @@
       "en": "The synthetic form of folate, a B vitamin (B9) the body needs to form red blood cells and DNA. It is added to many grain foods and also sold as a supplement."
     },
     "usedFor": {
-      "es": ["Se ha estudiado para la prevención de defectos del tubo neural en el embarazo", "Corregir niveles bajos de folato"],
-      "en": ["Studied for the prevention of neural tube birth defects in pregnancy", "Correcting low folate levels"]
+      "es": [
+        "Se ha estudiado para la prevención de defectos del tubo neural en el embarazo",
+        "Corregir niveles bajos de folato"
+      ],
+      "en": [
+        "Studied for the prevention of neural tube birth defects in pregnancy",
+        "Correcting low folate levels"
+      ]
     },
     "evidence": "fuerte",
     "evidenceNote": {
@@ -269,14 +426,31 @@
       ]
     },
     "sources": [
-      { "name": "MedlinePlus: Folic Acid", "url": "https://medlineplus.gov/druginfo/natural/1017.html" },
-      { "name": "MedlinePlus: Folic acid in diet", "url": "https://medlineplus.gov/ency/article/002408.htm" }
+      {
+        "name": "MedlinePlus: Folic Acid",
+        "url": "https://medlineplus.gov/druginfo/natural/1017.html"
+      },
+      {
+        "name": "MedlinePlus: Folic acid in diet",
+        "url": "https://medlineplus.gov/ency/article/002408.htm"
+      }
     ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 400 mcg al día según la fuente.",
+        "en": "Adults: 400 mcg a day according to the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1017.html"
+    },
     "reviewed": false
   },
   {
     "id": "iron",
-    "name": { "es": "Hierro", "en": "Iron" },
+    "name": {
+      "es": "Hierro",
+      "en": "Iron"
+    },
     "aka": ["suplemento de hierro", "sulfato ferroso"],
     "category": "minerales",
     "what": {
@@ -284,8 +458,14 @@
       "en": "A mineral the body needs to make hemoglobin, the red blood cell protein that carries oxygen. The body cannot make it, so it comes from food."
     },
     "usedFor": {
-      "es": ["Corregir la falta de hierro (anemia por falta de hierro)", "Cubrir mayores necesidades en el embarazo o con menstruaciones fuertes"],
-      "en": ["Correcting low iron (iron deficiency anemia)", "Covering higher needs in pregnancy or with heavy periods"]
+      "es": [
+        "Corregir la falta de hierro (anemia por falta de hierro)",
+        "Cubrir mayores necesidades en el embarazo o con menstruaciones fuertes"
+      ],
+      "en": [
+        "Correcting low iron (iron deficiency anemia)",
+        "Covering higher needs in pregnancy or with heavy periods"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -306,12 +486,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Iron in diet", "url": "https://medlineplus.gov/ency/article/002422.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Iron in diet",
+        "url": "https://medlineplus.gov/ency/article/002422.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 8 mg al día (hombres) y 18 mg al día (mujeres de 19 a 50 años) según la fuente.",
+        "en": "Adults: 8 mg a day (men) and 18 mg a day (women aged 19 to 50) according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002422.htm"
+    },
     "reviewed": false
   },
   {
     "id": "calcium",
-    "name": { "es": "Calcio", "en": "Calcium" },
+    "name": {
+      "es": "Calcio",
+      "en": "Calcium"
+    },
     "aka": ["carbonato de calcio", "citrato de calcio"],
     "category": "minerales",
     "what": {
@@ -319,8 +515,14 @@
       "en": "The most abundant mineral in the body, stored mainly in bones and teeth. It also helps muscles, nerves and blood clotting."
     },
     "usedFor": {
-      "es": ["Cuidar los huesos", "Cubrir lo que la comida no aporta, por ejemplo con intolerancia a la lactosa o dieta vegana"],
-      "en": ["Supporting bone health", "Covering what food does not provide, for example with lactose intolerance or a vegan diet"]
+      "es": [
+        "Cuidar los huesos",
+        "Cubrir lo que la comida no aporta, por ejemplo con intolerancia a la lactosa o dieta vegana"
+      ],
+      "en": [
+        "Supporting bone health",
+        "Covering what food does not provide, for example with lactose intolerance or a vegan diet"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -339,12 +541,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Calcium in diet", "url": "https://medlineplus.gov/ency/article/002412.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Calcium in diet",
+        "url": "https://medlineplus.gov/ency/article/002412.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 1000 mg al día de 19 a 50 años según la fuente.",
+        "en": "Adults: 1000 mg a day ages 19 to 50 according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002412.htm"
+    },
     "reviewed": false
   },
   {
     "id": "magnesium",
-    "name": { "es": "Magnesio", "en": "Magnesium" },
+    "name": {
+      "es": "Magnesio",
+      "en": "Magnesium"
+    },
     "aka": ["citrato de magnesio", "glicinato de magnesio"],
     "category": "minerales",
     "what": {
@@ -352,8 +570,16 @@
       "en": "A mineral involved in more than 300 reactions in the body that supports nerves, muscles, the heart and bones."
     },
     "usedFor": {
-      "es": ["Cubrir lo que la comida no aporta", "Calambres musculares", "Apoyar el descanso"],
-      "en": ["Covering what food does not provide", "Muscle cramps", "Supporting rest"]
+      "es": [
+        "Cubrir lo que la comida no aporta",
+        "Calambres musculares",
+        "Apoyar el descanso"
+      ],
+      "en": [
+        "Covering what food does not provide",
+        "Muscle cramps",
+        "Supporting rest"
+      ]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -372,12 +598,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Magnesium in diet", "url": "https://medlineplus.gov/ency/article/002423.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 400 a 420 mg al día (hombres) y de 310 a 320 mg al día (mujeres) según la fuente.",
+        "en": "Adults: 400 to 420 mg a day (men) and 310 to 320 mg a day (women) according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002423.htm"
+    },
     "reviewed": false
   },
   {
     "id": "zinc",
-    "name": { "es": "Zinc", "en": "Zinc" },
+    "name": {
+      "es": "Zinc",
+      "en": "Zinc"
+    },
     "aka": ["suplemento de zinc"],
     "category": "minerales",
     "what": {
@@ -385,8 +627,14 @@
       "en": "A mineral found in cells throughout the body that supports immune function, growth, wound healing and the senses of taste and smell."
     },
     "usedFor": {
-      "es": ["Cubrir lo que la comida no aporta, sobre todo en dietas bajas en proteína o vegetarianas", "Resfriados"],
-      "en": ["Covering what food does not provide, especially on low-protein or vegetarian diets", "Colds"]
+      "es": [
+        "Cubrir lo que la comida no aporta, sobre todo en dietas bajas en proteína o vegetarianas",
+        "Resfriados"
+      ],
+      "en": [
+        "Covering what food does not provide, especially on low-protein or vegetarian diets",
+        "Colds"
+      ]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -407,12 +655,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Zinc in diet", "url": "https://medlineplus.gov/ency/article/002416.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Zinc in diet",
+        "url": "https://medlineplus.gov/ency/article/002416.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 11 mg al día (hombres) y 8 mg al día (mujeres) según la fuente.",
+        "en": "Adults: 11 mg a day (men) and 8 mg a day (women) according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002416.htm"
+    },
     "reviewed": false
   },
   {
     "id": "potassium",
-    "name": { "es": "Potasio", "en": "Potassium" },
+    "name": {
+      "es": "Potasio",
+      "en": "Potassium"
+    },
     "aka": ["suplemento de potasio"],
     "category": "minerales",
     "what": {
@@ -420,8 +684,14 @@
       "en": "A mineral that works as an electrolyte. It supports the heart, muscles and bones and the body's fluid and acid balance."
     },
     "usedFor": {
-      "es": ["Corregir niveles bajos indicados por un médico", "Calambres y debilidad muscular"],
-      "en": ["Correcting low levels as directed by a doctor", "Muscle cramps and weakness"]
+      "es": [
+        "Corregir niveles bajos indicados por un médico",
+        "Calambres y debilidad muscular"
+      ],
+      "en": [
+        "Correcting low levels as directed by a doctor",
+        "Muscle cramps and weakness"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -442,12 +712,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Potassium in diet", "url": "https://medlineplus.gov/ency/article/002413.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Potassium in diet",
+        "url": "https://medlineplus.gov/ency/article/002413.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 3400 mg al día (hombres) y 2600 mg al día (mujeres) según la fuente.",
+        "en": "Adults: 3400 mg a day (men) and 2600 mg a day (women) according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002413.htm"
+    },
     "reviewed": false
   },
   {
     "id": "omega-3",
-    "name": { "es": "Omega-3 (aceite de pescado)", "en": "Omega-3 (fish oil)" },
+    "name": {
+      "es": "Omega-3 (aceite de pescado)",
+      "en": "Omega-3 (fish oil)"
+    },
     "aka": ["aceite de pescado", "EPA y DHA", "fish oil", "aceite de krill"],
     "category": "acidos_grasos",
     "what": {
@@ -455,7 +741,11 @@
       "en": "Fats found in oily fish and other foods. Supplements usually provide EPA and DHA (fish oil, fish liver oil, krill oil or algal oil)."
     },
     "usedFor": {
-      "es": ["Cuidar el corazón", "Bajar los triglicéridos", "Salud del cerebro y los ojos"],
+      "es": [
+        "Cuidar el corazón",
+        "Bajar los triglicéridos",
+        "Salud del cerebro y los ojos"
+      ],
       "en": ["Heart health", "Lowering triglycerides", "Brain and eye health"]
     },
     "evidence": "moderada",
@@ -483,11 +773,22 @@
         "url": "https://www.nccih.nih.gov/health/omega3-supplements-what-you-need-to-know"
       }
     ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado 1 gramo al día.",
+        "en": "Adults: according to the source, studies have used 1 gram a day."
+      },
+      "source": "https://www.nccih.nih.gov/health/omega3-supplements-what-you-need-to-know"
+    },
     "reviewed": false
   },
   {
     "id": "melatonin",
-    "name": { "es": "Melatonina", "en": "Melatonin" },
+    "name": {
+      "es": "Melatonina",
+      "en": "Melatonin"
+    },
     "aka": ["hormona del sueño"],
     "category": "otros",
     "what": {
@@ -523,11 +824,22 @@
         "url": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
+    },
     "reviewed": false
   },
   {
     "id": "ashwagandha",
-    "name": { "es": "Ashwagandha", "en": "Ashwagandha" },
+    "name": {
+      "es": "Ashwagandha",
+      "en": "Ashwagandha"
+    },
     "aka": ["Withania somnifera", "ginseng indio"],
     "category": "plantas",
     "what": {
@@ -557,12 +869,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Ashwagandha: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/ashwagandha" }],
+    "sources": [
+      {
+        "name": "NCCIH: Ashwagandha: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/ashwagandha"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/ashwagandha"
+    },
     "reviewed": false
   },
   {
     "id": "turmeric",
-    "name": { "es": "Cúrcuma (curcumina)", "en": "Turmeric (curcumin)" },
+    "name": {
+      "es": "Cúrcuma (curcumina)",
+      "en": "Turmeric (curcumin)"
+    },
     "aka": ["curcumina", "Curcuma longa"],
     "category": "plantas",
     "what": {
@@ -570,8 +898,16 @@
       "en": "A plant in the ginger family whose rhizome is used in cooking. Its yellow color comes mainly from curcumin."
     },
     "usedFor": {
-      "es": ["Dolor de las articulaciones (osteoartritis)", "Colesterol alto", "Depresión y alergias"],
-      "en": ["Joint pain (osteoarthritis)", "High cholesterol", "Depression and allergies"]
+      "es": [
+        "Dolor de las articulaciones (osteoartritis)",
+        "Colesterol alto",
+        "Depresión y alergias"
+      ],
+      "en": [
+        "Joint pain (osteoarthritis)",
+        "High cholesterol",
+        "Depression and allergies"
+      ]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -590,12 +926,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Turmeric: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/turmeric" }],
+    "sources": [
+      {
+        "name": "NCCIH: Turmeric: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/turmeric"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/turmeric"
+    },
     "reviewed": false
   },
   {
     "id": "ginger",
-    "name": { "es": "Jengibre", "en": "Ginger" },
+    "name": {
+      "es": "Jengibre",
+      "en": "Ginger"
+    },
     "aka": ["Zingiber officinale", "ginger"],
     "category": "plantas",
     "what": {
@@ -603,8 +955,16 @@
       "en": "A plant from warm climates whose underground stem (rhizome) is used as food and in supplements."
     },
     "usedFor": {
-      "es": ["Náuseas del embarazo", "Cólicos menstruales", "Dolor de rodilla por osteoartritis"],
-      "en": ["Pregnancy-related nausea", "Menstrual cramps", "Knee pain from osteoarthritis"]
+      "es": [
+        "Náuseas del embarazo",
+        "Cólicos menstruales",
+        "Dolor de rodilla por osteoartritis"
+      ],
+      "en": [
+        "Pregnancy-related nausea",
+        "Menstrual cramps",
+        "Knee pain from osteoarthritis"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -623,12 +983,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Ginger: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/ginger" }],
+    "sources": [
+      {
+        "name": "NCCIH: Ginger: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/ginger"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/ginger"
+    },
     "reviewed": false
   },
   {
     "id": "green-tea-extract",
-    "name": { "es": "Té verde (extracto)", "en": "Green tea (extract)" },
+    "name": {
+      "es": "Té verde (extracto)",
+      "en": "Green tea (extract)"
+    },
     "aka": ["extracto de té verde", "catequinas", "EGCG"],
     "category": "plantas",
     "what": {
@@ -636,8 +1012,16 @@
       "en": "An extract of Camellia sinensis leaves, which are dried without fermenting. Green tea as a drink contains caffeine and catechins."
     },
     "usedFor": {
-      "es": ["Control del peso", "Bajar un poco el colesterol", "Se ha estudiado para la prevención de enfermedades crónicas"],
-      "en": ["Weight management", "Slightly lowering cholesterol", "Studied for the prevention of chronic disease"]
+      "es": [
+        "Control del peso",
+        "Bajar un poco el colesterol",
+        "Se ha estudiado para la prevención de enfermedades crónicas"
+      ],
+      "en": [
+        "Weight management",
+        "Slightly lowering cholesterol",
+        "Studied for the prevention of chronic disease"
+      ]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -658,12 +1042,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Green Tea: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/green-tea" }],
+    "sources": [
+      {
+        "name": "NCCIH: Green Tea: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/green-tea"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/green-tea"
+    },
     "reviewed": false
   },
   {
     "id": "probiotics",
-    "name": { "es": "Probióticos", "en": "Probiotics" },
+    "name": {
+      "es": "Probióticos",
+      "en": "Probiotics"
+    },
     "aka": ["Lactobacillus", "Bifidobacterium", "flora intestinal"],
     "category": "probioticos",
     "what": {
@@ -671,8 +1071,16 @@
       "en": "Live microorganisms, such as bacteria or yeasts, taken with the aim of benefiting health. They are found in yogurt, fermented foods and supplements."
     },
     "usedFor": {
-      "es": ["Diarrea por antibióticos", "Síntomas del colon irritable", "Salud digestiva en general"],
-      "en": ["Antibiotic-associated diarrhea", "Irritable bowel symptoms", "General digestive health"]
+      "es": [
+        "Diarrea por antibióticos",
+        "Síntomas del colon irritable",
+        "Salud digestiva en general"
+      ],
+      "en": [
+        "Antibiotic-associated diarrhea",
+        "Irritable bowel symptoms",
+        "General digestive health"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -699,11 +1107,22 @@
         "url": "https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety"
+    },
     "reviewed": false
   },
   {
     "id": "psyllium-fiber",
-    "name": { "es": "Fibra (psyllium)", "en": "Fiber (psyllium)" },
+    "name": {
+      "es": "Fibra (psyllium)",
+      "en": "Fiber (psyllium)"
+    },
     "aka": ["psyllium", "cáscara de psyllium", "fibra soluble"],
     "category": "otros",
     "what": {
@@ -733,12 +1152,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Blond Psyllium", "url": "https://medlineplus.gov/druginfo/natural/866.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Blond Psyllium",
+        "url": "https://medlineplus.gov/druginfo/natural/866.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 3 a 24 gramos al día por hasta 20 semanas.",
+        "en": "Adults: according to the source, studies have used 3 to 24 grams a day for up to 20 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/866.html"
+    },
     "reviewed": false
   },
   {
     "id": "glucosamine",
-    "name": { "es": "Glucosamina", "en": "Glucosamine" },
+    "name": {
+      "es": "Glucosamina",
+      "en": "Glucosamine"
+    },
     "aka": ["sulfato de glucosamina"],
     "category": "otros",
     "what": {
@@ -774,11 +1209,22 @@
         "url": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
+    },
     "reviewed": false
   },
   {
     "id": "chondroitin",
-    "name": { "es": "Condroitina", "en": "Chondroitin" },
+    "name": {
+      "es": "Condroitina",
+      "en": "Chondroitin"
+    },
     "aka": ["sulfato de condroitina"],
     "category": "otros",
     "what": {
@@ -786,7 +1232,10 @@
       "en": "A natural component of cartilage that helps it resist compression. It is sold as a supplement, alone or together with glucosamine."
     },
     "usedFor": {
-      "es": ["Dolor de rodilla por osteoartritis", "Osteoartritis de las manos"],
+      "es": [
+        "Dolor de rodilla por osteoartritis",
+        "Osteoartritis de las manos"
+      ],
       "en": ["Knee pain from osteoarthritis", "Hand osteoarthritis"]
     },
     "evidence": "limitada",
@@ -814,11 +1263,22 @@
         "url": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
       }
     ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
+    },
     "reviewed": false
   },
   {
     "id": "coenzyme-q10",
-    "name": { "es": "Coenzima Q10", "en": "Coenzyme Q10" },
+    "name": {
+      "es": "Coenzima Q10",
+      "en": "Coenzyme Q10"
+    },
     "aka": ["CoQ10", "ubiquinona", "ubiquinol"],
     "category": "otros",
     "what": {
@@ -848,12 +1308,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Coenzyme Q10", "url": "https://www.nccih.nih.gov/health/coenzyme-q10" }],
+    "sources": [
+      {
+        "name": "NCCIH: Coenzyme Q10",
+        "url": "https://www.nccih.nih.gov/health/coenzyme-q10"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/coenzyme-q10"
+    },
     "reviewed": false
   },
   {
     "id": "biotin",
-    "name": { "es": "Biotina", "en": "Biotin" },
+    "name": {
+      "es": "Biotina",
+      "en": "Biotin"
+    },
     "aka": ["vitamina B7", "vitamina H"],
     "category": "vitaminas",
     "what": {
@@ -882,14 +1358,31 @@
       ]
     },
     "sources": [
-      { "name": "MedlinePlus: Biotin", "url": "https://medlineplus.gov/druginfo/natural/313.html" },
-      { "name": "MedlinePlus: Pantothenic acid and biotin", "url": "https://medlineplus.gov/ency/article/002410.htm" }
+      {
+        "name": "MedlinePlus: Biotin",
+        "url": "https://medlineplus.gov/druginfo/natural/313.html"
+      },
+      {
+        "name": "MedlinePlus: Pantothenic acid and biotin",
+        "url": "https://medlineplus.gov/ency/article/002410.htm"
+      }
     ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 30 mcg al día según la fuente.",
+        "en": "Adults: 30 mcg a day according to the source."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/313.html"
+    },
     "reviewed": false
   },
   {
     "id": "vitamin-a",
-    "name": { "es": "Vitamina A", "en": "Vitamin A" },
+    "name": {
+      "es": "Vitamina A",
+      "en": "Vitamin A"
+    },
     "aka": ["retinol", "betacaroteno"],
     "category": "vitaminas",
     "what": {
@@ -919,12 +1412,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Vitamin A", "url": "https://medlineplus.gov/ency/article/002400.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Vitamin A",
+        "url": "https://medlineplus.gov/ency/article/002400.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 900 mcg al día (hombres) y 700 mcg al día (mujeres) según la fuente.",
+        "en": "Adults: 900 mcg a day (men) and 700 mcg a day (women) according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002400.htm"
+    },
     "reviewed": false
   },
   {
     "id": "vitamin-e",
-    "name": { "es": "Vitamina E", "en": "Vitamin E" },
+    "name": {
+      "es": "Vitamina E",
+      "en": "Vitamin E"
+    },
     "aka": ["tocoferol", "alfa-tocoferol"],
     "category": "vitaminas",
     "what": {
@@ -932,8 +1441,16 @@
       "en": "A fat-soluble vitamin with antioxidant action that helps protect cells and supports immune defenses. It is found in vegetable oils, nuts and seeds."
     },
     "usedFor": {
-      "es": ["Antioxidante", "Cuidar la piel", "Se ha estudiado para la prevención de enfermedades"],
-      "en": ["Antioxidant", "Skin care", "Studied for the prevention of disease"]
+      "es": [
+        "Antioxidante",
+        "Cuidar la piel",
+        "Se ha estudiado para la prevención de enfermedades"
+      ],
+      "en": [
+        "Antioxidant",
+        "Skin care",
+        "Studied for the prevention of disease"
+      ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -952,12 +1469,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Vitamin E", "url": "https://medlineplus.gov/ency/article/002406.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Vitamin E",
+        "url": "https://medlineplus.gov/ency/article/002406.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 15 mg al día según la fuente.",
+        "en": "Adults: 15 mg a day according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002406.htm"
+    },
     "reviewed": false
   },
   {
     "id": "vitamin-k",
-    "name": { "es": "Vitamina K (incluye K2)", "en": "Vitamin K (including K2)" },
+    "name": {
+      "es": "Vitamina K (incluye K2)",
+      "en": "Vitamin K (including K2)"
+    },
     "aka": ["vitamina K2", "K2", "menaquinona", "vitamina de la coagulación"],
     "category": "vitaminas",
     "what": {
@@ -985,12 +1518,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Vitamin K", "url": "https://medlineplus.gov/ency/article/002407.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Vitamin K",
+        "url": "https://medlineplus.gov/ency/article/002407.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 120 mcg al día (hombres adultos) según la fuente.",
+        "en": "Adults: 120 mcg a day (adult men) according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002407.htm"
+    },
     "reviewed": false
   },
   {
     "id": "selenium",
-    "name": { "es": "Selenio", "en": "Selenium" },
+    "name": {
+      "es": "Selenio",
+      "en": "Selenium"
+    },
     "aka": ["suplemento de selenio"],
     "category": "minerales",
     "what": {
@@ -998,8 +1547,16 @@
       "en": "An essential trace mineral that helps the body make antioxidant enzymes that help prevent cell damage. It comes from food."
     },
     "usedFor": {
-      "es": ["Antioxidante", "Se ha estudiado para ciertos tipos de cáncer", "Salud de la tiroides"],
-      "en": ["Antioxidant", "Studied for certain types of cancer", "Thyroid health"]
+      "es": [
+        "Antioxidante",
+        "Se ha estudiado para ciertos tipos de cáncer",
+        "Salud de la tiroides"
+      ],
+      "en": [
+        "Antioxidant",
+        "Studied for certain types of cancer",
+        "Thyroid health"
+      ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
@@ -1018,12 +1575,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Selenium in diet", "url": "https://medlineplus.gov/ency/article/002414.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Selenium in diet",
+        "url": "https://medlineplus.gov/ency/article/002414.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 55 mcg al día según la fuente.",
+        "en": "Adults: 55 mcg a day according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002414.htm"
+    },
     "reviewed": false
   },
   {
     "id": "iodine",
-    "name": { "es": "Yodo", "en": "Iodine" },
+    "name": {
+      "es": "Yodo",
+      "en": "Iodine"
+    },
     "aka": ["suplemento de yodo", "yoduro de potasio"],
     "category": "minerales",
     "what": {
@@ -1031,8 +1604,14 @@
       "en": "A trace mineral the body needs for the thyroid to work and make its hormones."
     },
     "usedFor": {
-      "es": ["Apoyar la tiroides", "Se ha estudiado para la prevención del bocio por falta de yodo"],
-      "en": ["Supporting the thyroid", "Studied for the prevention of goiter from iodine deficiency"]
+      "es": [
+        "Apoyar la tiroides",
+        "Se ha estudiado para la prevención del bocio por falta de yodo"
+      ],
+      "en": [
+        "Supporting the thyroid",
+        "Studied for the prevention of goiter from iodine deficiency"
+      ]
     },
     "evidence": "moderada",
     "evidenceNote": {
@@ -1051,12 +1630,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Iodine in diet", "url": "https://medlineplus.gov/ency/article/002421.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Iodine in diet",
+        "url": "https://medlineplus.gov/ency/article/002421.htm"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 150 mcg al día según la fuente.",
+        "en": "Adults: 150 mcg a day according to the source."
+      },
+      "source": "https://medlineplus.gov/ency/article/002421.htm"
+    },
     "reviewed": false
   },
   {
     "id": "spirulina",
-    "name": { "es": "Espirulina (alga azul-verde)", "en": "Spirulina (blue-green algae)" },
+    "name": {
+      "es": "Espirulina (alga azul-verde)",
+      "en": "Spirulina (blue-green algae)"
+    },
     "aka": ["alga espirulina", "Spirulina platensis", "algas verdeazules"],
     "category": "otros",
     "what": {
@@ -1064,8 +1659,16 @@
       "en": "A group of bacteria (cyanobacteria) known as blue-green algae. Spirulina is one of them and is sold as powder or tablets."
     },
     "usedFor": {
-      "es": ["Complemento de proteína", "Presión alta", "Colesterol y diabetes"],
-      "en": ["Protein supplementation", "High blood pressure", "Cholesterol and diabetes"]
+      "es": [
+        "Complemento de proteína",
+        "Presión alta",
+        "Colesterol y diabetes"
+      ],
+      "en": [
+        "Protein supplementation",
+        "High blood pressure",
+        "Cholesterol and diabetes"
+      ]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -1086,12 +1689,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Blue-Green Algae", "url": "https://medlineplus.gov/druginfo/natural/923.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Blue-Green Algae",
+        "url": "https://medlineplus.gov/druginfo/natural/923.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "en": "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/923.html"
+    },
     "reviewed": false
   },
   {
     "id": "maca",
-    "name": { "es": "Maca", "en": "Maca" },
+    "name": {
+      "es": "Maca",
+      "en": "Maca"
+    },
     "aka": ["ginseng peruano", "Lepidium meyenii"],
     "category": "plantas",
     "what": {
@@ -1099,7 +1718,11 @@
       "en": "An Andean root related to radish that has long been grown as a food. It is also sold as powder and capsules."
     },
     "usedFor": {
-      "es": ["Deseo sexual", "Fertilidad masculina", "Molestias después de la menopausia"],
+      "es": [
+        "Deseo sexual",
+        "Fertilidad masculina",
+        "Molestias después de la menopausia"
+      ],
       "en": ["Sexual desire", "Male fertility", "Problems after menopause"]
     },
     "evidence": "insuficiente",
@@ -1119,12 +1742,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Maca", "url": "https://medlineplus.gov/druginfo/natural/555.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Maca",
+        "url": "https://medlineplus.gov/druginfo/natural/555.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 1.5 a 3.5 gramos al día por 6 a 16 semanas.",
+        "en": "Adults: according to the source, studies have used 1.5 to 3.5 grams a day for 6 to 16 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/555.html"
+    },
     "reviewed": false
   },
   {
     "id": "asian-ginseng",
-    "name": { "es": "Ginseng (asiático)", "en": "Ginseng (Asian)" },
+    "name": {
+      "es": "Ginseng (asiático)",
+      "en": "Ginseng (Asian)"
+    },
     "aka": ["Panax ginseng", "ginseng coreano", "ginseng rojo"],
     "category": "plantas",
     "what": {
@@ -1154,12 +1793,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Asian Ginseng: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/asian-ginseng" }],
+    "sources": [
+      {
+        "name": "NCCIH: Asian Ginseng: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/asian-ginseng"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/asian-ginseng"
+    },
     "reviewed": false
   },
   {
     "id": "valerian",
-    "name": { "es": "Valeriana", "en": "Valerian" },
+    "name": {
+      "es": "Valeriana",
+      "en": "Valerian"
+    },
     "aka": ["raíz de valeriana", "Valeriana officinalis"],
     "category": "plantas",
     "what": {
@@ -1189,12 +1844,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Valerian: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/valerian" }],
+    "sources": [
+      {
+        "name": "NCCIH: Valerian: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/valerian"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "en": "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks."
+      },
+      "source": "https://www.nccih.nih.gov/health/valerian"
+    },
     "reviewed": false
   },
   {
     "id": "echinacea",
-    "name": { "es": "Equinácea", "en": "Echinacea" },
+    "name": {
+      "es": "Equinácea",
+      "en": "Echinacea"
+    },
     "aka": ["Echinacea purpurea", "flor de cono púrpura"],
     "category": "plantas",
     "what": {
@@ -1224,12 +1895,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Echinacea: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/echinacea" }],
+    "sources": [
+      {
+        "name": "NCCIH: Echinacea: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/echinacea"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/echinacea"
+    },
     "reviewed": false
   },
   {
     "id": "garlic",
-    "name": { "es": "Ajo (suplemento)", "en": "Garlic (supplement)" },
+    "name": {
+      "es": "Ajo (suplemento)",
+      "en": "Garlic (supplement)"
+    },
     "aka": ["extracto de ajo", "Allium sativum", "ajo envejecido"],
     "category": "plantas",
     "what": {
@@ -1259,20 +1946,44 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Garlic: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/garlic" }],
+    "sources": [
+      {
+        "name": "NCCIH: Garlic: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/garlic"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/garlic"
+    },
     "reviewed": false
   },
   {
     "id": "apple-cider-vinegar",
-    "name": { "es": "Vinagre de manzana (cápsulas)", "en": "Apple cider vinegar (capsules)" },
-    "aka": ["vinagre de sidra", "apple cider vinegar", "gomitas de vinagre de manzana"],
+    "name": {
+      "es": "Vinagre de manzana (cápsulas)",
+      "en": "Apple cider vinegar (capsules)"
+    },
+    "aka": [
+      "vinagre de sidra",
+      "apple cider vinegar",
+      "gomitas de vinagre de manzana"
+    ],
     "category": "otros",
     "what": {
       "es": "Jugo fermentado de manzanas que contiene ácido acético. Se usa en la cocina y también se vende en cápsulas, líquido y gomitas.",
       "en": "Fermented apple juice that contains acetic acid. It is used in cooking and also sold as capsules, liquid and gummies."
     },
     "usedFor": {
-      "es": ["Control del peso", "Azúcar en la sangre", "Rendimiento deportivo"],
+      "es": [
+        "Control del peso",
+        "Azúcar en la sangre",
+        "Rendimiento deportivo"
+      ],
       "en": ["Weight management", "Blood sugar", "Athletic performance"]
     },
     "evidence": "insuficiente",
@@ -1294,12 +2005,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Apple Cider Vinegar", "url": "https://medlineplus.gov/druginfo/natural/816.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Apple Cider Vinegar",
+        "url": "https://medlineplus.gov/druginfo/natural/816.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/816.html"
+    },
     "reviewed": false
   },
   {
     "id": "caffeine",
-    "name": { "es": "Cafeína", "en": "Caffeine" },
+    "name": {
+      "es": "Cafeína",
+      "en": "Caffeine"
+    },
     "aka": ["café", "cafeína anhidra", "bebidas energéticas"],
     "category": "rendimiento",
     "what": {
@@ -1329,21 +2056,47 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Caffeine", "url": "https://medlineplus.gov/caffeine.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Caffeine",
+        "url": "https://medlineplus.gov/caffeine.html"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: hasta 400 mg de cafeína al día para la mayoría de las personas sanas según la fuente.",
+        "en": "Adults: up to 400 mg of caffeine a day for most healthy people according to the source."
+      },
+      "source": "https://medlineplus.gov/caffeine.html"
+    },
     "reviewed": false
   },
   {
     "id": "electrolytes",
-    "name": { "es": "Electrolitos", "en": "Electrolytes" },
-    "aka": ["sales de rehidratación", "sodio, potasio y magnesio", "bebidas isotónicas"],
+    "name": {
+      "es": "Electrolitos",
+      "en": "Electrolytes"
+    },
+    "aka": [
+      "sales de rehidratación",
+      "sodio, potasio y magnesio",
+      "bebidas isotónicas"
+    ],
     "category": "minerales",
     "what": {
       "es": "Minerales en la sangre y otros líquidos del cuerpo con carga eléctrica: calcio, cloruro, magnesio, fósforo, potasio y sodio. Se pierden al sudar.",
       "en": "Minerals in the blood and other body fluids that carry an electric charge: calcium, chloride, magnesium, phosphorus, potassium and sodium. They are lost through sweat."
     },
     "usedFor": {
-      "es": ["Reponer lo que se pierde al sudar", "Hidratación durante el ejercicio"],
-      "en": ["Replacing what is lost through sweat", "Hydration during exercise"]
+      "es": [
+        "Reponer lo que se pierde al sudar",
+        "Hidratación durante el ejercicio"
+      ],
+      "en": [
+        "Replacing what is lost through sweat",
+        "Hydration during exercise"
+      ]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -1362,13 +2115,33 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Electrolytes", "url": "https://medlineplus.gov/ency/article/002350.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Electrolytes",
+        "url": "https://medlineplus.gov/ency/article/002350.htm"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/ency/article/002350.htm"
+    },
     "reviewed": false
   },
   {
     "id": "multivitamin",
-    "name": { "es": "Multivitamínico", "en": "Multivitamin" },
-    "aka": ["multivitaminas", "vitaminas y minerales", "complejo multivitamínico"],
+    "name": {
+      "es": "Multivitamínico",
+      "en": "Multivitamin"
+    },
+    "aka": [
+      "multivitaminas",
+      "vitaminas y minerales",
+      "complejo multivitamínico"
+    ],
     "category": "vitaminas",
     "what": {
       "es": "Suplemento que combina varias vitaminas y minerales en una sola pastilla, gomita, polvo o líquido.",
@@ -1395,12 +2168,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Vitamins", "url": "https://medlineplus.gov/ency/article/002399.htm" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Vitamins",
+        "url": "https://medlineplus.gov/ency/article/002399.htm"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://medlineplus.gov/ency/article/002399.htm"
+    },
     "reviewed": false
   },
   {
     "id": "cinnamon",
-    "name": { "es": "Canela (suplemento)", "en": "Cinnamon (supplement)" },
+    "name": {
+      "es": "Canela (suplemento)",
+      "en": "Cinnamon (supplement)"
+    },
     "aka": ["canela de Ceilán", "canela cassia", "Cinnamomum"],
     "category": "plantas",
     "what": {
@@ -1430,12 +2219,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Cinnamon: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/cinnamon" }],
+    "sources": [
+      {
+        "name": "NCCIH: Cinnamon: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/cinnamon"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/cinnamon"
+    },
     "reviewed": false
   },
   {
     "id": "ginkgo",
-    "name": { "es": "Ginkgo biloba", "en": "Ginkgo biloba" },
+    "name": {
+      "es": "Ginkgo biloba",
+      "en": "Ginkgo biloba"
+    },
     "aka": ["ginkgo", "extracto de hoja de ginkgo"],
     "category": "plantas",
     "what": {
@@ -1443,7 +2248,11 @@
       "en": "A very old tree species whose leaf extract is the most common form of the supplement."
     },
     "usedFor": {
-      "es": ["Memoria y concentración", "Demencia", "Zumbido en los oídos (tinnitus)"],
+      "es": [
+        "Memoria y concentración",
+        "Demencia",
+        "Zumbido en los oídos (tinnitus)"
+      ],
       "en": ["Memory and focus", "Dementia", "Ringing in the ears (tinnitus)"]
     },
     "evidence": "insuficiente",
@@ -1465,12 +2274,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Ginkgo: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/ginkgo" }],
+    "sources": [
+      {
+        "name": "NCCIH: Ginkgo: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/ginkgo"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/ginkgo"
+    },
     "reviewed": false
   },
   {
     "id": "milk-thistle",
-    "name": { "es": "Cardo mariano (silimarina)", "en": "Milk thistle (silymarin)" },
+    "name": {
+      "es": "Cardo mariano (silimarina)",
+      "en": "Milk thistle (silymarin)"
+    },
     "aka": ["silimarina", "Silybum marianum"],
     "category": "plantas",
     "what": {
@@ -1478,7 +2303,11 @@
       "en": "A tall European plant with purple flowers. The main component of its extracts is silymarin, a mixture of compounds."
     },
     "usedFor": {
-      "es": ["Cuidar el hígado", "Azúcar en la sangre", "Producción de leche materna"],
+      "es": [
+        "Cuidar el hígado",
+        "Azúcar en la sangre",
+        "Producción de leche materna"
+      ],
       "en": ["Liver support", "Blood sugar", "Breast milk production"]
     },
     "evidence": "insuficiente",
@@ -1500,12 +2329,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Milk Thistle: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/milk-thistle" }],
+    "sources": [
+      {
+        "name": "NCCIH: Milk Thistle: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/milk-thistle"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/milk-thistle"
+    },
     "reviewed": false
   },
   {
     "id": "st-johns-wort",
-    "name": { "es": "Hierba de San Juan", "en": "St. John's wort" },
+    "name": {
+      "es": "Hierba de San Juan",
+      "en": "St. John's wort"
+    },
     "aka": ["hipérico", "Hypericum perforatum"],
     "category": "plantas",
     "what": {
@@ -1535,12 +2380,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: St. John's Wort: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/st-johns-wort" }],
+    "sources": [
+      {
+        "name": "NCCIH: St. John's Wort: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/st-johns-wort"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Es un producto de riesgo: no lo tomes sin hablar con tu médico.",
+        "en": "The source does not establish a safe amount. It is a risky product: do not take it without talking to your doctor."
+      },
+      "source": "https://www.nccih.nih.gov/health/st-johns-wort"
+    },
     "reviewed": false
   },
   {
     "id": "elderberry",
-    "name": { "es": "Saúco (elderberry)", "en": "Elderberry" },
+    "name": {
+      "es": "Saúco (elderberry)",
+      "en": "Elderberry"
+    },
     "aka": ["sauco", "Sambucus nigra", "jarabe de saúco"],
     "category": "plantas",
     "what": {
@@ -1568,12 +2429,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Elderberry: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/elderberry" }],
+    "sources": [
+      {
+        "name": "NCCIH: Elderberry: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/elderberry"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/elderberry"
+    },
     "reviewed": false
   },
   {
     "id": "rhodiola",
-    "name": { "es": "Rhodiola", "en": "Rhodiola" },
+    "name": {
+      "es": "Rhodiola",
+      "en": "Rhodiola"
+    },
     "aka": ["Rhodiola rosea", "raíz dorada", "raíz ártica"],
     "category": "plantas",
     "what": {
@@ -1581,7 +2458,11 @@
       "en": "A plant from cold, high-altitude regions of Europe, Asia and North America used in traditional medicine and in supplements."
     },
     "usedFor": {
-      "es": ["Estrés y cansancio", "Rendimiento deportivo", "Ánimo y concentración"],
+      "es": [
+        "Estrés y cansancio",
+        "Rendimiento deportivo",
+        "Ánimo y concentración"
+      ],
       "en": ["Stress and fatigue", "Athletic performance", "Mood and focus"]
     },
     "evidence": "insuficiente",
@@ -1601,12 +2482,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "NCCIH: Rhodiola: Usefulness and Safety", "url": "https://www.nccih.nih.gov/health/rhodiola" }],
+    "sources": [
+      {
+        "name": "NCCIH: Rhodiola: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/rhodiola"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente citada no indica una cantidad para adultos.",
+        "en": "The cited source does not give an amount for adults."
+      },
+      "source": "https://www.nccih.nih.gov/health/rhodiola"
+    },
     "reviewed": false
   },
   {
     "id": "l-theanine",
-    "name": { "es": "L-teanina", "en": "L-theanine" },
+    "name": {
+      "es": "L-teanina",
+      "en": "L-theanine"
+    },
     "aka": ["teanina", "theanine"],
     "category": "aminoacidos",
     "what": {
@@ -1634,12 +2531,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Theanine", "url": "https://medlineplus.gov/druginfo/natural/1053.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Theanine",
+        "url": "https://medlineplus.gov/druginfo/natural/1053.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 200 a 400 mg al día por 4 a 8 semanas.",
+        "en": "Adults: according to the source, studies have used 200 to 400 mg a day for 4 to 8 weeks."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1053.html"
+    },
     "reviewed": false
   },
   {
     "id": "nac",
-    "name": { "es": "N-acetilcisteína (NAC)", "en": "N-acetyl cysteine (NAC)" },
+    "name": {
+      "es": "N-acetilcisteína (NAC)",
+      "en": "N-acetyl cysteine (NAC)"
+    },
     "aka": ["NAC", "acetilcisteína"],
     "category": "aminoacidos",
     "what": {
@@ -1647,7 +2560,11 @@
       "en": "A compound derived from the amino acid cysteine and an antioxidant. As a medicine it is used to treat acetaminophen poisoning; it also appears in supplements."
     },
     "usedFor": {
-      "es": ["Tos y problemas de los pulmones", "Gripe", "Sequedad de los ojos"],
+      "es": [
+        "Tos y problemas de los pulmones",
+        "Gripe",
+        "Sequedad de los ojos"
+      ],
       "en": ["Cough and lung conditions", "Flu", "Dry eye"]
     },
     "evidence": "moderada",
@@ -1669,12 +2586,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: N-Acetyl Cysteine (NAC)", "url": "https://medlineplus.gov/druginfo/natural/1018.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: N-Acetyl Cysteine (NAC)",
+        "url": "https://medlineplus.gov/druginfo/natural/1018.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 600 a 1200 mg al día.",
+        "en": "Adults: according to the source, studies have used 600 to 1200 mg a day."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1018.html"
+    },
     "reviewed": false
   },
   {
     "id": "berberine",
-    "name": { "es": "Berberina", "en": "Berberine" },
+    "name": {
+      "es": "Berberina",
+      "en": "Berberine"
+    },
     "aka": ["berberina"],
     "category": "plantas",
     "what": {
@@ -1682,8 +2615,16 @@
       "en": "A yellow, bitter compound found in plants such as goldenseal and Oregon grape. It is studied for its effects on blood sugar and inflammation."
     },
     "usedFor": {
-      "es": ["Azúcar en la sangre y diabetes", "Colesterol alto", "Presión alta"],
-      "en": ["Blood sugar and diabetes", "High cholesterol", "High blood pressure"]
+      "es": [
+        "Azúcar en la sangre y diabetes",
+        "Colesterol alto",
+        "Presión alta"
+      ],
+      "en": [
+        "Blood sugar and diabetes",
+        "High cholesterol",
+        "High blood pressure"
+      ]
     },
     "evidence": "limitada",
     "evidenceNote": {
@@ -1704,12 +2645,28 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Berberine", "url": "https://medlineplus.gov/druginfo/natural/1126.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Berberine",
+        "url": "https://medlineplus.gov/druginfo/natural/1126.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 0.4 a 1.5 gramos al día por hasta 2 años.",
+        "en": "Adults: according to the source, studies have used 0.4 to 1.5 grams a day for up to 2 years."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1126.html"
+    },
     "reviewed": false
   },
   {
     "id": "alpha-lipoic-acid",
-    "name": { "es": "Ácido alfa lipoico", "en": "Alpha-lipoic acid" },
+    "name": {
+      "es": "Ácido alfa lipoico",
+      "en": "Alpha-lipoic acid"
+    },
     "aka": ["ALA", "ácido tióctico"],
     "category": "otros",
     "what": {
@@ -1717,7 +2674,11 @@
       "en": "An antioxidant the body makes and uses to break down carbohydrates and produce energy. It is also found in some foods and sold as a supplement."
     },
     "usedFor": {
-      "es": ["Dolor de los nervios por diabetes", "Colesterol alto", "Control del peso"],
+      "es": [
+        "Dolor de los nervios por diabetes",
+        "Colesterol alto",
+        "Control del peso"
+      ],
       "en": ["Diabetic nerve pain", "High cholesterol", "Weight management"]
     },
     "evidence": "moderada",
@@ -1739,7 +2700,20 @@
         "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
       ]
     },
-    "sources": [{ "name": "MedlinePlus: Alpha-Lipoic Acid", "url": "https://medlineplus.gov/druginfo/natural/767.html" }],
+    "sources": [
+      {
+        "name": "MedlinePlus: Alpha-Lipoic Acid",
+        "url": "https://medlineplus.gov/druginfo/natural/767.html"
+      }
+    ],
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se han usado de 600 a 1800 mg al día por hasta 6 meses.",
+        "en": "Adults: according to the source, studies have used 600 to 1800 mg a day for up to 6 months."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/767.html"
+    },
     "reviewed": false
   }
 ]

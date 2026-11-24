@@ -37,7 +37,7 @@ export type Supplement = {
   /**
    * Reference amount (owner's decision, 24 November 2026), always from the cited source and never personal advice:
    * 'reference' = an official recommended intake or a monograph's range for adults; 'studied' = the amounts used in
-   * the studies the source describes; 'none' = no safe amount is established (risky supplements).
+   * the studies the source describes; 'none' = the source gives no amount (risky ones say so in the text).
    */
   dose?: { kind: SupplementDoseKind; text: { es: string; en: string }; source: string };
   reviewed: false;

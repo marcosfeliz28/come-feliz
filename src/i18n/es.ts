@@ -1483,7 +1483,7 @@ export const es = {
     evidenceTitle: 'Qué dice la evidencia',
     cautionsTitle: 'Precauciones',
     doseTitle: 'Cantidad de referencia',
-    doseKind: { reference: 'Referencia oficial para adultos', studied: 'Cantidades usadas en estudios', none: 'No hay una cantidad segura establecida' },
+    doseKind: { reference: 'Referencia oficial para adultos', studied: 'Cantidades usadas en estudios', none: 'La fuente no da una cantidad' },
     doseNote: 'Según {{source}}. Es información general, no una recomendación para ti: pregunta a tu médico antes de tomarlo.',
     sourcesTitle: 'Fuentes',
     sourceA11y: 'Abrir fuente: {{name}}',
