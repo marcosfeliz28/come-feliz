@@ -1,0 +1,944 @@
+[
+  {
+    "id": "amla",
+    "name": {
+      "es": "Amla (grosella india)",
+      "en": "Amla (Indian gooseberry)"
+    },
+    "aka": [
+      "Phyllanthus emblica",
+      "grosella india"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruto seco de un árbol de la India, conocido como grosella india. En la medicina tradicional ayurvédica se usa como tónico y para la digestión.",
+      "en": "Dried fruit of an Indian tree, known as Indian gooseberry. In traditional Ayurvedic medicine it is used as a tonic and for digestion."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar antioxidantes a la dieta",
+        "Uso tradicional para la digestión y la acidez de estómago"
+      ],
+      "en": [
+        "Providing antioxidants in the diet",
+        "Traditional use for digestion and heartburn"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como antioxidante y describe usos tradicionales. Hay pocos estudios en personas, así que la evidencia es limitada.",
+      "en": "Health Canada recognizes it as an antioxidant and lists traditional uses. There are few human studies, so the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada, amamantando o tomas medicamentos, consulta con tu médico antes de usarla.",
+        "Puede tener efecto laxante; si el estreñimiento no mejora en siete días, consulta a tu médico.",
+        "No la uses si tienes fiebre o problemas digestivos sin diagnosticar; si los síntomas empeoran, consulta a tu médico."
+      ],
+      "en": [
+        "If you are pregnant, breastfeeding or take medicines, ask your doctor before using it.",
+        "It can have a laxative effect; if constipation does not improve within 7 days, talk to your doctor.",
+        "Do not use it if you have a fever or undiagnosed digestive problems; if symptoms get worse, see your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Amla (monografía de producto natural)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=amla2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: hasta 6 gramos de fruto seco al día según la fuente.",
+        "en": "Adults: up to 6 grams of dried fruit a day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=amla2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "black-pepper",
+    "name": {
+      "es": "Pimienta negra",
+      "en": "Black pepper"
+    },
+    "aka": [
+      "Piper nigrum",
+      "pimienta"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruto seco de la planta Piper nigrum, molido en polvo. Es la especia de la cocina; en la medicina tradicional ayurvédica el polvo se toma para la digestión.",
+      "en": "Dried fruit of the Piper nigrum plant, powdered. It is the spice used in cooking; in traditional Ayurvedic medicine the powder is taken for digestion."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para la digestión",
+        "Uso tradicional como vermífugo, para expulsar lombrices, solo de forma ocasional"
+      ],
+      "en": [
+        "Traditional use for digestion",
+        "Traditional use as an occasional vermifuge, to expel worms"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada solo lo reconoce con usos tradicionales. No hay evidencia suficiente en personas para estos usos.",
+      "en": "Health Canada recognizes it only with traditional uses. There is not enough human evidence for these uses."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o amamantando, consulta con tu médico antes de usarla.",
+        "Puede cambiar el efecto de algunos medicamentos; si tomas alguno, pregúntale a tu médico o farmacéutico.",
+        "Si los problemas digestivos persisten o empeoran, consulta a tu médico; para uso como vermífugo, consulta si los síntomas duran más de dos semanas."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "It may change how some medicines work; if you take any, ask your doctor or pharmacist.",
+        "If digestive problems persist or get worse, see your doctor; for use as a vermifuge, ask a doctor if symptoms last more than two weeks."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Black/white pepper (monografía de producto natural)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=blackpepper.poivrenoir&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 250 a 420 miligramos de fruto seco en polvo al día según la fuente.",
+        "en": "Adults: 250 to 420 milligrams of powdered dried fruit a day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=blackpepper.poivrenoir&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "burdock",
+    "name": {
+      "es": "Bardana",
+      "en": "Burdock"
+    },
+    "aka": [
+      "Arctium lappa",
+      "raíz de bardana"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz seca de la planta bardana (Arctium lappa). Se usa en tés y productos herbales dentro de la medicina tradicional.",
+      "en": "Dried root of the burdock plant (Arctium lappa). It is used in herbal teas and products within traditional herbal medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como diurético, para orinar más",
+        "Uso tradicional para ayudar a aliviar el dolor asociado al reumatismo"
+      ],
+      "en": [
+        "Traditional use as a diuretic, to increase urine output",
+        "Traditional use to help ease rheumatism-related pain"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada solo la reconoce con usos tradicionales. No hay pruebas suficientes en personas para confirmar estos usos.",
+      "en": "Health Canada recognizes it only with traditional uses. There is not enough human evidence to confirm these uses."
+    },
+    "cautions": {
+      "es": [
+        "No la tomes si estás embarazada.",
+        "Si estás amamantando o tienes diabetes, consulta con tu médico antes de usarla.",
+        "Si notas una reacción alérgica, deja de tomarla y consulta a tu médico.",
+        "Como diurético solo debe usarse de forma ocasional; si los síntomas persisten, consulta a tu médico."
+      ],
+      "en": [
+        "Do not take it if you are pregnant.",
+        "If you are breastfeeding or have diabetes, talk to your doctor before using it.",
+        "If you notice an allergic reaction, stop taking it and see a doctor.",
+        "As a diuretic it should be used only occasionally; if symptoms persist, talk to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Burdock (monografía de producto natural)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=burdock.bardane.oral2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1.2 a 18 gramos de raíz seca al día según la fuente.",
+        "en": "Adults: 1.2 to 18 grams of dried root a day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=burdock.bardane.oral2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lemon-balm",
+    "name": {
+      "es": "Melisa (toronjil)",
+      "en": "Lemon balm"
+    },
+    "aka": [
+      "melisa",
+      "toronjil",
+      "Melissa officinalis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hierba de la familia de la menta, con hojas de olor a limón. Se usa en té o en extractos.",
+      "en": "Herb from the mint family, with leaves that smell like lemon. It is used as a tea or as an extract."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para la inquietud o los nervios",
+        "Uso tradicional para molestias digestivas leves, como hinchazón y gases"
+      ],
+      "en": [
+        "Traditional use for restlessness or nervousness",
+        "Traditional use for mild digestive discomfort, such as bloating and gas"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la incluye con uso tradicional herbal para esos fines. Eso no prueba que funcione; la evidencia científica es limitada.",
+      "en": "Health Canada lists it for those uses as traditional herbal medicine. That does not prove it works; the scientific evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes una enfermedad o tomas medicamentos, consulta con tu médico antes de usarla.",
+        "Si estás embarazada o amamantando, no la tomes sin hablar con tu médico."
+      ],
+      "en": [
+        "If you have an illness or take medicines, talk with your doctor before using it.",
+        "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Melissa officinalis (lemon balm) monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lemon.balm&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.4 a 13.5 gramos de hierba seca al día según la fuente.",
+        "en": "Adults: 0.4 to 13.5 grams of dried herb a day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lemon.balm&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "mugwort",
+    "name": {
+      "es": "Artemisa (Artemisia vulgaris)",
+      "en": "Mugwort"
+    },
+    "aka": [
+      "artemisa",
+      "artemisa común",
+      "mugwort"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Parte aérea seca de la planta Artemisia vulgaris, usada en la herbolaria tradicional para la digestión.",
+      "en": "Dried above-ground part of the plant Artemisia vulgaris, used in traditional herbal medicine for digestion."
+    },
+    "usedFor": {
+      "es": [
+        "Estimular el apetito (uso tradicional)",
+        "Ayudar a la digestión (uso tradicional)",
+        "Favorecer el flujo de la bilis (uso tradicional)"
+      ],
+      "en": [
+        "Stimulating appetite (traditional use)",
+        "Supporting digestion (traditional use)",
+        "Supporting bile flow (traditional use)"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada la reconoce solo por su uso tradicional. Sus referencias son libros de herbolaria, no ensayos clínicos.",
+      "en": "Health Canada recognizes it only for traditional use. Its references are herbal reference books, not clinical trials."
+    },
+    "cautions": {
+      "es": [
+        "No la tomes si estás embarazada o amamantando.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico.",
+        "Deja de usarla si tienes una reacción alérgica."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If symptoms persist or get worse, ask your doctor.",
+        "Stop using it if you have an allergic reaction."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada monograph: Mugwort",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=mugwort&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.2 a 2.4 g de hierba seca, 3 veces al día según la fuente.",
+        "en": "Adults: 0.2 to 2.4 g of dried herb, 3 times a day according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=mugwort&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "holy-basil",
+    "name": {
+      "es": "Albahaca sagrada (Ocimum tenuiflorum)",
+      "en": "Holy basil (Ocimum tenuiflorum)"
+    },
+    "aka": [
+      "tulsi",
+      "albahaca india",
+      "holy basil"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hoja seca de la albahaca sagrada, una planta usada en la medicina tradicional ayurvédica de la India.",
+      "en": "Dried leaf of holy basil, a plant used in traditional Ayurvedic medicine from India."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la tos y los resfriados (uso tradicional)",
+        "Ayudar a la digestión y al apetito (uso tradicional)",
+        "Usada como adaptógeno para la energía y el estrés (uso herbolario)"
+      ],
+      "en": [
+        "Supporting cough and colds (traditional use)",
+        "Supporting digestion and appetite (traditional use)",
+        "Used as an adaptogen for energy and stress (herbal use)"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la reconoce sobre todo por su uso tradicional y herbolario. La evidencia en personas es limitada.",
+      "en": "Health Canada recognizes it mainly for traditional and herbal use. The evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "No la tomes si estás embarazada.",
+        "Si estás amamantando, tienes problemas del corazón o diabetes, o tomas medicamentos para la presión, consulta con tu médico antes de usarla.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "If you are breastfeeding, have heart problems or diabetes, or take blood pressure medicine, ask your doctor before using it.",
+        "If symptoms persist or get worse, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada monograph: Holy basil",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=ocimum.tenuliflorum.leaf.feuille2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 2 a 3 g de hoja seca al día según la fuente (extractos secos).",
+        "en": "Adults: 2 to 3 g of dried leaf per day according to the source (dry extracts)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=ocimum.tenuliflorum.leaf.feuille2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "white-kidney-bean",
+    "name": {
+      "es": "Frijol blanco (extracto de Phaseolus vulgaris)",
+      "en": "White kidney bean extract"
+    },
+    "aka": [
+      "frijol blanco",
+      "alubia blanca",
+      "Phaseolus vulgaris"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Extracto de la semilla seca del frijol blanco, que contiene inhibidores de la alfa-amilasa, una enzima que digiere el almidón.",
+      "en": "Extract of dried white kidney bean seed, which contains alpha-amylase inhibitors, an enzyme that digests starch."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el manejo del azúcar en la sangre después de comer",
+        "Apoyar la digestión de carbohidratos",
+        "Como apoyo para el control de peso junto con menos calorías y más actividad física"
+      ],
+      "en": [
+        "Supporting blood sugar handling after meals",
+        "Supporting carbohydrate digestion",
+        "Supporting weight management together with fewer calories and more physical activity"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como apoyo para el azúcar en la sangre y la digestión de carbohidratos. Es un apoyo, no sustituye el tratamiento médico.",
+      "en": "Health Canada recognizes it as support for blood sugar after meals and carbohydrate digestion. It is a support, not a replacement for medical treatment."
+    },
+    "cautions": {
+      "es": [
+        "No lo tomes si estás embarazada.",
+        "Si estás amamantando o tienes diabetes, consulta con tu médico antes de usarlo.",
+        "Según la fuente, se toma antes de las comidas."
+      ],
+      "en": [
+        "Do not use it if you are pregnant.",
+        "If you are breastfeeding or have diabetes, ask your doctor before using it.",
+        "According to the source, it is taken before meals."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada monograph: White kidney bean extract",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=phaseolus.vulgaris2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 1.5 a 3 g de extracto al día según la fuente, para la digestión de carbohidratos.",
+        "en": "Adults: 1.5 to 3 g of extract per day according to the source, for carbohydrate digestion."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=phaseolus.vulgaris2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "rosemary",
+    "name": {
+      "es": "Romero (Rosmarinus officinalis)",
+      "en": "Rosemary (Rosmarinus officinalis)"
+    },
+    "aka": [
+      "romero",
+      "Rosmarinus officinalis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Hoja seca del romero, la hierba de cocina que también se usa en la herbolaria.",
+      "en": "Dried leaf of rosemary, the kitchen herb that is also used in herbal medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de antioxidantes",
+        "Aliviar gases y digestión pesada (uso tradicional)",
+        "Aliviar dolores de cabeza de origen gástrico (uso tradicional)"
+      ],
+      "en": [
+        "Source of antioxidants",
+        "Easing gas and heavy digestion (traditional use)",
+        "Easing stomach-related headaches (traditional use)"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo reconoce como fuente de antioxidantes y por su uso tradicional. La evidencia en personas es limitada.",
+      "en": "Health Canada recognizes it as a source of antioxidants and for traditional use. The evidence in people is limited."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada o amamantando.",
+        "Si los síntomas persisten o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "If symptoms persist or get worse, ask your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada monograph: Rosemary",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=rosemary.romarin.oral2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: de 0.6 a 12 g de hoja seca al día según la fuente; para antioxidantes, hasta 12 g.",
+        "en": "Adults: 0.6 to 12 g of dried leaf per day according to the source; for antioxidant use, up to 12 g."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=rosemary.romarin.oral2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "rutin",
+    "name": {
+      "es": "Rutina",
+      "en": "Rutin"
+    },
+    "aka": [
+      "rutina",
+      "rutósido",
+      "rutoside"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Bioflavonoide de origen cítrico, un tipo de antioxidante de origen vegetal.",
+      "en": "A bioflavonoid from citrus fruits, a plant-based antioxidant."
+    },
+    "usedFor": {
+      "es": [
+        "Como antioxidante, para ayudar a proteger las células del daño de los radicales libres",
+        "Como protector de capilares y vasos sanguíneos, según la medicina herbal"
+      ],
+      "en": [
+        "As an antioxidant, to help protect cells from free radicals",
+        "As a protector of capillaries and blood vessels, according to herbal medicine"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Salud Canadá lo autoriza para estos usos, pero el monógrafo no resume estudios en personas. La evidencia es limitada.",
+      "en": "Health Canada allows it for these uses, but the monograph does not summarize studies in people. The evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "Consulta a tu médico antes de usarla si estás embarazada o dando pecho.",
+        "Con productos concentrados, consulta a tu médico si la usas por más de 6 semanas."
+      ],
+      "en": [
+        "Talk with your doctor before use if you are pregnant or breastfeeding.",
+        "With concentrated products, talk with your doctor if you use it for more than 6 weeks."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Rutin (monografía de producto de salud natural)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=rutin2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 400 a 1000 mg al día según la fuente, para los vasos sanguíneos. No pasar de 1000 mg al día ni de 500 mg por toma.",
+        "en": "Adults: 400 to 1000 mg a day according to the source, for blood vessels. Do not exceed 1000 mg a day or 500 mg per dose."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=rutin2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "stinging-nettle",
+    "name": {
+      "es": "Ortiga (Urtica dioica)",
+      "en": "Stinging nettle (Urtica dioica)"
+    },
+    "aka": [
+      "ortiga",
+      "urtica",
+      "nettle"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta cuyas hojas secas (la parte de arriba) y raíces secas se usan en productos naturales para tomar por vía oral.",
+      "en": "A plant whose dried leaves (the upper part) and dried roots are used in natural products taken by mouth."
+    },
+    "usedFor": {
+      "es": [
+        "Como diurético suave, para orinar más (uso tradicional)",
+        "Para ayudar a aliviar molestias de alergias de temporada, según la medicina herbal",
+        "Para ayudar a reducir la dificultad para orinar en las primeras etapas del agrandamiento benigno de la próstata (raíz)"
+      ],
+      "en": [
+        "As a mild diuretic, to urinate more (traditional use)",
+        "To help relieve seasonal allergy symptoms, according to herbal medicine",
+        "To help reduce difficulty urinating in the early stages of benign prostate enlargement (root)"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente la describe sobre todo como uso tradicional. El monógrafo no resume estudios en personas, así que la evidencia es limitada.",
+      "en": "The source describes it mostly as traditional use. The monograph does not summarize studies in people, so the evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada o dando pecho.",
+        "Si los síntomas duran o empeoran, consulta a tu médico.",
+        "Como diurético puede aumentar la cantidad de orina; úsala solo de forma ocasional."
+      ],
+      "en": [
+        "Do not use it while pregnant or breastfeeding.",
+        "If symptoms last or get worse, talk with your doctor.",
+        "As a diuretic it can increase urine output; use it only occasionally."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Stinging nettle (monografía de producto de salud natural)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=stinging.nettle2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: hoja seca de 1,2 a 18 g al día, o raíz seca de 0,3 a 24 g al día, según la fuente.",
+        "en": "Adults: dried leaf 1.2 to 18 g a day, or dried root 0.3 to 24 g a day, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=stinging.nettle2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "skullcap",
+    "name": {
+      "es": "Escutelaria (Scutellaria lateriflora)",
+      "en": "Skullcap (Scutellaria lateriflora)"
+    },
+    "aka": [
+      "escutelaria",
+      "skullcap",
+      "scutellaria"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta cuya hierba seca (la parte de arriba) se usa en productos naturales para tomar por vía oral.",
+      "en": "A plant whose dried herb (the upper part) is used in natural products taken by mouth."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional en medicina herbal para la inquietud o el nerviosismo, lo que ayuda a dormir",
+        "Uso tradicional para aliviar el dolor asociado a la menstruación"
+      ],
+      "en": [
+        "Traditional herbal use for restlessness or nervousness, which helps promote sleep",
+        "Traditional use to relieve pain linked to menstruation"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Salud Canadá la lista como uso tradicional, pero el monógrafo no resume estudios en personas. La evidencia no es suficiente.",
+      "en": "Health Canada lists it as traditional use, but the monograph does not summarize studies in people. The evidence is not enough."
+    },
+    "cautions": {
+      "es": [
+        "Puede dar somnolencia; ten cuidado al manejar o usar maquinaria.",
+        "No la uses durante el embarazo ni la lactancia.",
+        "Si los síntomas persisten o empeoran, consulta a tu médico."
+      ],
+      "en": [
+        "It may cause drowsiness; be careful when driving or using machinery.",
+        "Do not use it during pregnancy or breastfeeding.",
+        "If symptoms last or get worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Skullcap (monografía de producto de salud natural)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=skullcap.scutellaire2&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 0,25 a 12 g de hierba seca al día en extractos alcohólicos, o 3 a 12 g en extractos acuosos (decocción o infusión), según la fuente.",
+        "en": "Adults: 0.25 to 12 g of dried herb a day in alcohol extracts, or 3 to 12 g in aqueous extracts (decoction or infusion), according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=skullcap.scutellaire2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tongkat-ali",
+    "name": {
+      "es": "Tongkat ali (Eurycoma longifolia)",
+      "en": "Tongkat ali (Eurycoma longifolia)"
+    },
+    "aka": [
+      "tongkat ali",
+      "eurycoma"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta cuya raíz seca se prepara como extracto acuoso estandarizado a eurycomanona, para tomar por vía oral.",
+      "en": "A plant whose dried root is made into a water extract standardized to eurycomanone, taken by mouth."
+    },
+    "usedFor": {
+      "es": [
+        "Uso en hombres adultos para apoyar el interés sexual",
+        "Uso en hombres adultos para apoyar la producción de testosterona"
+      ],
+      "en": [
+        "Used by adult men to support sexual interest",
+        "Used by adult men to support testosterone production"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Salud Canadá lo autoriza para estos usos en hombres adultos, pero el monógrafo no resume estudios en personas. La evidencia es limitada.",
+      "en": "Health Canada allows it for these uses in adult men, but the monograph does not summarize studies in people. The evidence is limited."
+    },
+    "cautions": {
+      "es": [
+        "Consulta a tu médico antes de usarlo si tomas propranolol.",
+        "Deja de usarlo y busca atención médica si notas ojos o piel amarillos, orina oscura, náuseas, vómitos o dolor de estómago.",
+        "No lo uses si tienes una enfermedad del hígado, agrandamiento de la próstata o cáncer de próstata.",
+        "Consulta a tu médico si tienes poco deseo sexual, disfunción eréctil, ansiedad o depresión."
+      ],
+      "en": [
+        "Talk with your doctor before use if you take propranolol.",
+        "Stop and seek medical advice if your eyes or skin turn yellow, your urine turns dark, or you have nausea, vomiting or stomach pain.",
+        "Do not use it if you have a liver disorder, an enlarged prostate or prostate cancer.",
+        "Talk with your doctor if you have low sexual desire, erectile dysfunction, anxiety or depression."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Tongkat ali (monografía de producto de salud natural)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=tongkat.ali&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos (hombres): 200 a 400 mg de extracto al día, estandarizado a 0,8 a 1,5 % de eurycomanona, según la fuente.",
+        "en": "Adults (men): 200 to 400 mg of extract a day, standardized to 0.8 to 1.5% eurycomanone, according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=tongkat.ali&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tribulus",
+    "name": {
+      "es": "Tribulus (Tribulus terrestris)",
+      "en": "Tribulus (Tribulus terrestris)"
+    },
+    "aka": [
+      "tribulus",
+      "abrojo",
+      "gokshura"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta cuyo fruto o raíz secos se usan en productos naturales para tomar por vía oral.",
+      "en": "A plant whose dried fruit or root is used in natural products taken by mouth."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional en la medicina ayurvédica como diurético",
+        "Uso tradicional en la medicina china para dolor de cabeza y mareo",
+        "Uso tradicional en la medicina ayurvédica para hemorroides y dolor al orinar"
+      ],
+      "en": [
+        "Traditional use in Ayurvedic medicine as a diuretic",
+        "Traditional use in Chinese medicine for headache and dizziness",
+        "Traditional use in Ayurvedic medicine for hemorrhoids and painful urination"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Salud Canadá lo describe con usos tradicionales de las medicinas ayurvédica y china. El monógrafo no resume estudios en personas.",
+      "en": "Health Canada describes it with traditional uses from Ayurvedic and Chinese medicine. The monograph does not summarize studies in people."
+    },
+    "cautions": {
+      "es": [
+        "Consulta a tu médico antes de usarlo si estás embarazada.",
+        "Consulta a tu médico si tienes presión baja o problemas de hígado.",
+        "Algunos productos pueden causar más orina (efecto diurético).",
+        "Deja de usarlo si aparece una reacción alérgica."
+      ],
+      "en": [
+        "Talk with your doctor before use if you are pregnant.",
+        "Talk with your doctor if you have low blood pressure or liver problems.",
+        "Some products can cause a diuretic effect (more urine).",
+        "Stop use if an allergic reaction occurs."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Tribulus terrestris (monografía de producto de salud natural)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=tribulus.terrestris&lang=eng"
+      }
+    ],
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: 3 a 6 g de fruto seco al día en polvo o extracto (uso ayurvédico), según la fuente.",
+        "en": "Adults: 3 to 6 g of dried fruit a day as powder or extract (Ayurvedic use), according to the source."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=tribulus.terrestris&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "arnica",
+    "name": {
+      "es": "Árnica",
+      "en": "Arnica"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Planta cuyo gel se aplica sobre la piel. También se usa en preparados homeopáticos.",
+      "en": "A plant whose gel is applied to the skin. It is also used in homeopathic preparations."
+    },
+    "usedFor": {
+      "es": [
+        "Dolor por artrosis de manos o rodillas (uso en la piel)",
+        "Moretones leves (uso popular)"
+      ],
+      "en": [
+        "Osteoarthritis pain in the hand or knee (skin use)",
+        "Mild bruising (popular use)"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus califica el gel de árnica como posiblemente eficaz para la artrosis de manos o rodillas. Para sangrado, moretones e hinchazón tras cirugía no hay buena evidencia.",
+      "en": "MedlinePlus rates arnica gel as possibly effective for osteoarthritis of the hand or knee. For bleeding, bruising and swelling after surgery there is no good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Tomada por vía oral en cantidades altas es peligrosa: puede causar vómitos, daño al corazón y envenenamiento grave.",
+        "No la apliques sobre piel rota y evítala durante el embarazo y la lactancia.",
+        "Puede aumentar el riesgo de sangrado con anticoagulantes y antiagregantes, y con suplementos como el ginkgo o el ajo.",
+        "Si vas a operarte, suspéndela al menos 2 semanas antes. Consulta con tu médico."
+      ],
+      "en": [
+        "Taken by mouth in high amounts it is dangerous: it can cause vomiting, heart damage and serious poisoning.",
+        "Do not apply it to broken skin, and avoid it during pregnancy and breastfeeding.",
+        "It may increase bleeding risk with blood thinners and antiplatelet drugs, and with supplements such as ginkgo or garlic.",
+        "If you are having surgery, stop it at least 2 weeks before. Talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Arnica",
+        "url": "https://medlineplus.gov/druginfo/natural/721.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad oral segura para adultos. Pide consultar con un profesional de la salud.",
+        "en": "The source gives no safe oral amount for adults. It says to speak with a healthcare provider."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/721.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "eucalyptus",
+    "name": {
+      "es": "Eucalipto",
+      "en": "Eucalyptus"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Árbol cuyas hojas y aceite se usan en comidas, productos para la piel e inhalaciones.",
+      "en": "A tree whose leaves and oil are used in food, skin products and inhalations."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para la tos y los problemas respiratorios (sin evidencia suficiente)",
+        "Aroma en pequeñas cantidades en la comida"
+      ],
+      "en": [
+        "Popular use for cough and breathing problems (not enough evidence)",
+        "Small amounts as a food flavoring"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay buena evidencia de que el eucalipto ayude con el asma, la bronquitis o la gripe.",
+      "en": "MedlinePlus says there is no good evidence that eucalyptus helps with asthma, bronchitis or flu."
+    },
+    "cautions": {
+      "es": [
+        "El aceite puro no se debe tragar: una cucharadita puede ser mortal.",
+        "En niños, el uso por vía oral, en la piel o inhalado es probablemente inseguro, y puede causar convulsiones.",
+        "Puede interactuar con medicamentos para la diabetes. Si tomas alguno, consulta con tu médico.",
+        "Suspéndelo al menos 2 semanas antes de una cirugía. Si estás embarazada o amamantando, consulta con tu médico."
+      ],
+      "en": [
+        "Pure eucalyptus oil must not be swallowed: one teaspoon can be fatal.",
+        "In children, oral, skin or inhaled use is likely unsafe and can cause seizures.",
+        "It may interact with diabetes medicines. If you take one, talk with your doctor.",
+        "Stop it at least 2 weeks before surgery. If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Eucalyptus",
+        "url": "https://medlineplus.gov/druginfo/natural/700.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente dice que no hay suficiente información para saber cuál sería una dosis adecuada.",
+        "en": "The source says there is not enough information to know what an appropriate amount would be."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/700.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pennyroyal",
+    "name": {
+      "es": "Poleo",
+      "en": "Pennyroyal"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Planta de la familia de la menta cuyas hojas y aceite se usan en la medicina tradicional.",
+      "en": "A mint-family plant whose leaves and oil are used in traditional medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para el resfriado y la neumonía (sin evidencia suficiente)",
+        "Uso popular como repelente de insectos"
+      ],
+      "en": [
+        "Popular use for colds and pneumonia (not enough evidence)",
+        "Popular use as an insect repellent"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay buena evidencia para sus usos y que el aceite es probablemente inseguro por vía oral.",
+      "en": "MedlinePlus says there is no good evidence for its uses and that the oil is likely unsafe by mouth."
+    },
+    "cautions": {
+      "es": [
+        "El aceite por vía oral es probablemente inseguro y puede dañar seriamente el hígado, los riñones y el sistema nervioso.",
+        "Puede aumentar el daño al hígado si se toma con acetaminofén (paracetamol).",
+        "No se debe usar en el embarazo ni durante la lactancia, ni en niños por vía oral.",
+        "Si tienes problemas de hígado o riñón, o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "The oil by mouth is likely unsafe and can seriously damage the liver, kidneys and nervous system.",
+        "It may increase liver damage when taken with acetaminophen (paracetamol).",
+        "Avoid it during pregnancy and breastfeeding, and do not give it by mouth to children.",
+        "If you have liver or kidney problems, or take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Pennyroyal",
+        "url": "https://medlineplus.gov/druginfo/natural/480.html"
+      }
+    ],
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no establece una cantidad segura. Dice que no hay suficiente información para saber una dosis adecuada.",
+        "en": "The source does not establish a safe amount. It says there is not enough information to know an appropriate dose."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/480.html"
+    },
+    "reviewed": false
+  }
+]
