@@ -148,7 +148,8 @@ function prepare(foods, portions, popular) {
       fiber: round(num(f.fibra_g)),
       // Macros from UK/AU/BR with USDA's sugar can give more sugar than carbs (owner's call, 7 Nov 2026):
       // that sugar is hidden, so it shows as "not available".
-      sugar: ref?.startsWith('usda:') ? round(num(f.azucares_g)) : null,
+      // And sugar above the carbs (+0.5 g of rounding) is impossible: also hidden (24 November 2026).
+      sugar: ref?.startsWith('usda:') && !(num(f.azucares_g) > carbs + 0.5) ? round(num(f.azucares_g)) : null,
       sodium: round(num(f.sodio_mg), 0),
       popular: Number(f.es_popular) === 1 ? 1 : 0,
       // 0 = another record with the same name is preferred: kept for saved foods, left out of search.

@@ -153,7 +153,19 @@ export function qualityOf(row: FoodRow): FoodQuality | undefined {
   };
 }
 
+/**
+ * Sugar is part of the carbohydrates: a food listing more sugar than carbs (sources mixed, or a data error, as in
+ * 83 USDA records of v5) shows its sugar as «not available» instead of an impossible number. 0.5 g of tolerance for
+ * rounding.
+ */
+export function plausibleSugar(sugar: number | null, carbs: number): number | undefined {
+  const s = optional(sugar);
+  if (s === undefined) return undefined;
+  return s > carbs + 0.5 ? undefined : s;
+}
+
 function toItem(row: FoodRow, portions: PortionRow[], locale: Locale): FoodItem {
+  const sugar = plausibleSugar(row.sugar, row.carbs);
   return {
     key: `gen:${row.id}`,
     source: 'generic',
@@ -164,7 +176,7 @@ function toItem(row: FoodRow, portions: PortionRow[], locale: Locale): FoodItem 
       carbs: row.carbs,
       fat: row.fat,
       ...(optional(row.fiber) !== undefined ? { fiber: row.fiber! } : {}),
-      ...(optional(row.sugar) !== undefined ? { sugar: row.sugar! } : {}),
+      ...(sugar !== undefined ? { sugar } : {}),
       ...(optional(row.sodium) !== undefined ? { sodium: row.sodium! } : {}),
     },
     servings: [
@@ -231,10 +243,11 @@ export async function searchGenericFoods(
     .map((row) => {
       const name = locale === 'en' ? row.name_en : row.name_es;
       const otherName = other === 'en' ? row.name_en : row.name_es;
-      const score = Math.max(matchScore(query, name) * 1.2, matchScore(query, otherName), 1) + (row.popular ? 25 : 0);
+      const score = Math.max(matchScore(query, name) * 1.2, matchScore(query, otherName), 1);
       return { row, score };
     })
-    .sort((a, b) => b.score - a.score)
+    // Popular foods first, as the phone's full-text search does (ORDER BY popular DESC, rank); then by match.
+    .sort((a, b) => (b.row.popular ? 1 : 0) - (a.row.popular ? 1 : 0) || b.score - a.score)
     .slice(0, limit)
     .map((r) => r.row);
   const portions = await portionsFor(db, ranked.map((r) => r.id));

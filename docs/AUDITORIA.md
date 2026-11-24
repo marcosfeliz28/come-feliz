@@ -4040,3 +4040,18 @@ micrófono (correcto mientras el chat esté apagado).
 
 **Probado:** pruebas automáticas (726 de la app); en la web, «Tu mes», «Qué sale de tu teléfono», Medidas y Ajustes.
 **No probado** en teléfonos: grabación, reproducción, permisos ni avisos.
+
+## 24 de noviembre de 2026: verificación de la base nutricional v2.1 dentro de la app
+
+Comprobado con la base de la app (`assets/data/generic-foods.db`, v5) y el código (`src/lib/__tests__/genericFoodsV21.test.ts`):
+- **Bien:** búsqueda del teléfono solo con preferidos y populares primero; vacíos como «sin dato» y nunca 0; sumas de
+  micronutrientes solo con los alimentos que tienen el dato; la copia vieja de la base se borra solo cuando la nueva
+  está completa; el diario guarda sus propios valores; ningún id se pierde (los 13.552 siguen).
+- **Arreglado:** 83 alimentos del USDA tenían más azúcar que carbohidratos (imposible): la app oculta ese azúcar y el
+  script de la base lo descarta en la próxima versión. En la web, los populares no salían primero en la búsqueda.
+- **Decidido sin cambio:** «100 g» y «1 oz (28,35 g)» son porciones por peso y lo dicen en la etiqueta; los favoritos
+  muestran la versión actual del alimento a propósito (99 cambian ligeramente de macros con la v5).
+- **Recuentos:** 13.552 alimentos, 13.366 preferidos, 649 populares; 65 con 0 kcal (agua, té, café, refrescos
+  dietéticos, especias; revisados); 3 con macros que suman 100,1 g por redondeo; 274 con calorías que se alejan más de
+  30 % de la cuenta 4/4/9 (alcohol y alimentos con mucha fibra, ya marcados en la base).
+- **Pendiente:** la revisión del nutricionista (O5) de los platos caseros y del semáforo.
