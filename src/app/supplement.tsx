@@ -1,7 +1,9 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { Image, View } from 'react-native';
 
+import { SUPPLEMENT_CATEGORY_ICONS, supplementPhoto } from '../components/supplementImages';
 import { SupplementNotice } from '../components/SupplementNotice';
 import { Text } from '../components/typography';
 import { Body, Button, Card, EmptyState, PageHeader, Screen, SectionTitle } from '../components/ui';
@@ -52,11 +54,22 @@ export default function SupplementScreen() {
   }
 
   const otherNames = s.aka?.join(', ');
+  const photo = supplementPhoto(s.id, s.category);
 
   return (
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t(`supplements.category.${s.category}`)} title={s.name[locale]} subtitle={otherNames ? t('supplements.otherNames', { names: otherNames }) : undefined} />
+      {/* Decorative: the name is already the title. A generic illustration when delivered, else the category icon. */}
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ alignItems: 'center' }}>
+        {photo ? (
+          <Image source={photo.large} resizeMode="cover" style={{ width: '100%', aspectRatio: 1, maxWidth: 360, borderRadius: 16 }} />
+        ) : (
+          <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name={SUPPLEMENT_CATEGORY_ICONS[s.category]} size={48} color={c.primary} />
+          </View>
+        )}
+      </View>
       <SupplementNotice />
 
       <Card style={{ gap: spacing.md }}>

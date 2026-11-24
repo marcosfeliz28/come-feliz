@@ -4103,3 +4103,16 @@ usos reescritas como «se ha estudiado para»; resumen de la rutina en curso; et
 
 **Probado:** pruebas automáticas (857 de la app). **No probado:** teléfonos (el WebView y el .html en compilación de
 tienda), VoiceOver; revisión profesional del contenido de suplementos y de la técnica de los ejercicios.
+
+## 24 de noviembre de 2026 (tarde) · Suplementos con cantidad de referencia, imágenes y guía para ChatGPT
+
+- **Implementado:** campo opcional `dose` en suplementos (`reference` / `studied` / `none`), validado: la cantidad debe venir
+  de una de las fuentes de la entrada, `none` no puede llevar número, y siguen prohibidas las promesas y las marcas; fuera
+  de `dose` siguen prohibidas las cantidades. La ficha lo muestra como «Cantidad de referencia» con «Según <fuente>… no es una
+  recomendación para ti». Fuentes oficiales añadidas: Health Canada, EMA, FDA.
+- **Implementado:** icono por categoría en la lista y en la ficha; registro vacío de ilustraciones
+  (`src/components/supplementImages.ts`) para cuando ChatGPT las entregue.
+- **En construcción:** tandas 03–10 (400 suplementos) y cantidades para las 100 actuales, por agentes; se integran solo si
+  pasan el validador y una revisión de muestra.
+- **Documento:** `docs/GUIA_AUDITORIA_CHATGPT.md` (estado de las 3 áreas, qué auditar, imágenes que faltan).
+- **Sin verificar:** nada de esto se probó en teléfono.
