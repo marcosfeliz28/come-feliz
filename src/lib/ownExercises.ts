@@ -27,7 +27,17 @@ export type OwnExercise = {
   easier?: string;
   harder?: string;
   suggested?: string;
+  /** The same texts in English (same number of steps and mistakes; muscles in the same order). */
+  en: OwnExerciseEn;
 };
+
+export type OwnExerciseEn = { steps: string[]; mistakes: string[]; muscles: string[]; easier?: string; harder?: string; suggested?: string };
+
+/** The exercise's texts in the app's language: Spanish are the fields themselves, English are in `en`. */
+export function ownTexts(e: OwnExercise, locale: Locale): OwnExerciseEn {
+  if (locale === 'en') return e.en;
+  return { steps: e.steps, mistakes: e.mistakes, muscles: e.muscles, easier: e.easier, harder: e.harder, suggested: e.suggested };
+}
 
 const ID = /^[a-z0-9][a-z0-9_-]{1,59}$/;
 const text = (v: unknown, max: number) => (typeof v === 'string' && v.trim() && v.length <= max ? v.trim() : null);
@@ -57,7 +67,11 @@ export function parseOwnExercises(raw: unknown): { exercises: OwnExercise[]; rej
     const muscles = list(o.musculos, 1, 6, 40);
     const steps = list(o.pasos, 2, 6, 300);
     const mistakes = list(o.errores, 1, 4, 300);
-    if (!id || seen.has(id) || !es || !en || !zone || !gear || !level || !muscles || !steps || !mistakes) {
+    const stepsEn = list(o.pasos_en, 2, 6, 300);
+    const mistakesEn = list(o.errores_en, 1, 4, 300);
+    const musclesEn = list(o.musculos_en, 1, 6, 40);
+    const sameShape = !!(steps && mistakes && muscles && stepsEn && mistakesEn && musclesEn) && stepsEn.length === steps.length && mistakesEn.length === mistakes.length && musclesEn.length === muscles.length;
+    if (!sameShape || !stepsEn || !mistakesEn || !musclesEn || !id || seen.has(id) || !es || !en || !zone || !gear || !level || !muscles || !steps || !mistakes) {
       rejected.push(typeof o.id === 'string' ? o.id : `#${i + 1}`);
       return;
     }
@@ -65,7 +79,28 @@ export function parseOwnExercises(raw: unknown): { exercises: OwnExercise[]; rej
     const easier = text(o.facil, 300);
     const harder = text(o.dificil, 300);
     const suggested = text(o.series_sugeridas, 40);
-    exercises.push({ id, name: { es, en }, zone, muscles, gear, level, steps, mistakes, ...(easier ? { easier } : {}), ...(harder ? { harder } : {}), ...(suggested ? { suggested } : {}) });
+    const easierEn = text(o.facil_en, 300);
+    const harderEn = text(o.dificil_en, 300);
+    const suggestedEn = text(o.series_sugeridas_en, 40);
+    if ((easier && !easierEn) || (harder && !harderEn) || (suggested && !suggestedEn)) {
+      seen.delete(id);
+      rejected.push(id);
+      return;
+    }
+    exercises.push({
+      id,
+      name: { es, en },
+      zone,
+      muscles,
+      gear,
+      level,
+      steps,
+      mistakes,
+      ...(easier ? { easier } : {}),
+      ...(harder ? { harder } : {}),
+      ...(suggested ? { suggested } : {}),
+      en: { steps: stepsEn, mistakes: mistakesEn, muscles: musclesEn, ...(easierEn ? { easier: easierEn } : {}), ...(harderEn ? { harder: harderEn } : {}), ...(suggestedEn ? { suggested: suggestedEn } : {}) },
+    });
   });
   return { exercises, rejected };
 }
@@ -92,6 +127,7 @@ export function challengeExercises(): OwnExercise[] {
     level: 'principiante',
     steps: [e.how.es],
     mistakes: [],
+    en: { steps: [e.how.en], mistakes: [], muscles: [] },
   }));
 }
 
@@ -126,6 +162,7 @@ export function mergeInto(challenge: OwnExercise, library: OwnExercise): OwnExer
     gear: library.gear,
     level: library.level,
     ...(library.suggested ? { suggested: library.suggested } : {}),
+    en: library.steps.length > 0 ? library.en : { ...library.en, steps: challenge.en.steps },
   };
 }
 

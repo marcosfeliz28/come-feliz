@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { Button, Card, EmptyState, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { type WorkoutSource } from '../db/repo';
 import { currentLocale } from '../i18n';
-import { ownExercise } from '../lib/ownExercises';
+import { ownExercise, ownTexts } from '../lib/ownExercises';
 import { font, spacing, useColors } from '../theme';
 
 const SOURCES: WorkoutSource[] = ['free', 'guide', 'plan'];
@@ -25,7 +25,9 @@ export default function WorkoutExerciseScreen() {
   const source: WorkoutSource = SOURCES.find((s) => s === params.source) ?? 'free';
   const exercise = ownExercise(id);
 
-  if (!exercise) {
+  const texts = exercise ? ownTexts(exercise, locale) : null;
+
+  if (!exercise || !texts) {
     return (
       <Screen>
         <Stack.Screen options={{ title: '' }} />
@@ -41,7 +43,7 @@ export default function WorkoutExerciseScreen() {
 
       <Card style={{ gap: spacing.sm }}>
         <SectionTitle>{t('workout.steps')}</SectionTitle>
-        {exercise.steps.map((step, i) => (
+        {texts.steps.map((step, i) => (
           <View key={i} style={{ flexDirection: 'row', gap: spacing.sm }}>
             <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.body, minWidth: 22 }}>{`${i + 1}.`}</Text>
             <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{step}</Text>
@@ -49,27 +51,27 @@ export default function WorkoutExerciseScreen() {
         ))}
       </Card>
 
-      {exercise.mistakes.length > 0 && (
+      {texts.mistakes.length > 0 && (
         <Card style={{ gap: spacing.sm }}>
           <SectionTitle>{t('workout.mistakes')}</SectionTitle>
-          {exercise.mistakes.map((m, i) => (
+          {texts.mistakes.map((m, i) => (
             <Text key={i} style={{ color: c.text, fontSize: font.body }}>{`• ${m}`}</Text>
           ))}
         </Card>
       )}
 
-      {(exercise.easier || exercise.harder) && (
+      {(texts.easier || texts.harder) && (
         <Card style={{ gap: spacing.md }}>
-          {exercise.easier && (
+          {texts.easier && (
             <View style={{ gap: spacing.xs }}>
               <Text style={{ color: c.text, fontWeight: '700', fontSize: font.small }}>{t('workout.easierTitle')}</Text>
-              <Text style={{ color: c.text, fontSize: font.body }}>{exercise.easier}</Text>
+              <Text style={{ color: c.text, fontSize: font.body }}>{texts.easier}</Text>
             </View>
           )}
-          {exercise.harder && (
+          {texts.harder && (
             <View style={{ gap: spacing.xs }}>
               <Text style={{ color: c.text, fontWeight: '700', fontSize: font.small }}>{t('workout.harderTitle')}</Text>
-              <Text style={{ color: c.text, fontSize: font.body }}>{exercise.harder}</Text>
+              <Text style={{ color: c.text, fontSize: font.body }}>{texts.harder}</Text>
             </View>
           )}
         </Card>

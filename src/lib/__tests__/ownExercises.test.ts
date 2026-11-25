@@ -1,5 +1,5 @@
 import library from '../../data/own-exercises.json';
-import { CHALLENGE_EQUIVALENTS, canonicalOwnId, challengeExercises, mergeInto, ownExercise, ownExercises, parseOwnExercises } from '../ownExercises';
+import { CHALLENGE_EQUIVALENTS, canonicalOwnId, challengeExercises, mergeInto, ownExercise, ownExercises, ownTexts, parseOwnExercises } from '../ownExercises';
 import { EXERCISES } from '../guideExample';
 
 describe('own exercises: challenge and library without duplicates', () => {
@@ -57,5 +57,52 @@ describe('own exercises: challenge and library without duplicates', () => {
 
   it('returns no exercise for an unknown id', () => {
     expect(ownExercise('no-existe')).toBeUndefined();
+  });
+});
+
+describe('own exercises: Spanish and English texts', () => {
+  const { exercises: parsed, rejected } = parseOwnExercises(library);
+  const all = ownExercises();
+
+  it('accepts all 60 library entries (each has its English texts)', () => {
+    expect(rejected).toEqual([]);
+    expect(parsed).toHaveLength(60);
+  });
+
+  it('every exercise has non-empty names and steps in Spanish and English, with the same number of steps', () => {
+    expect(all).toHaveLength(64);
+    for (const e of all) {
+      const es = ownTexts(e, 'es');
+      const en = ownTexts(e, 'en');
+      expect(e.name.es.trim()).not.toBe('');
+      expect(e.name.en.trim()).not.toBe('');
+      expect(es.steps.length).toBeGreaterThan(0);
+      expect(en.steps).toHaveLength(es.steps.length);
+      expect(en.mistakes).toHaveLength(es.mistakes.length);
+      expect(en.muscles).toHaveLength(es.muscles.length);
+      for (const t of [...es.steps, ...en.steps, ...es.mistakes, ...en.mistakes, ...es.muscles, ...en.muscles]) expect(t.trim()).not.toBe('');
+      expect(Boolean(en.easier)).toBe(Boolean(es.easier));
+      expect(Boolean(en.harder)).toBe(Boolean(es.harder));
+      expect(Boolean(en.suggested)).toBe(Boolean(es.suggested));
+    }
+  });
+
+  it('English texts differ from the Spanish ones (nothing was left untranslated)', () => {
+    for (const e of parsed) {
+      expect(e.en.steps).not.toEqual(e.steps);
+      expect(e.en.mistakes).not.toEqual(e.mistakes);
+    }
+  });
+
+  it('leaves out a library entry whose English steps do not match the Spanish ones', () => {
+    const broken: Record<string, unknown> = { ...(library as unknown as Record<string, unknown>[])[0]!, pasos_en: ['only one'] };
+    expect(parseOwnExercises([broken]).rejected).toEqual([broken.id]);
+  });
+
+  it('picks the language: Spanish fields for es, the en block for en', () => {
+    const plank = ownExercise('plank')!;
+    expect(ownTexts(plank, 'es').steps).toBe(plank.steps);
+    expect(ownTexts(plank, 'en').steps).toBe(plank.en.steps);
+    expect(ownTexts(plank, 'en').steps[0]).toMatch(/forearms/i);
   });
 });

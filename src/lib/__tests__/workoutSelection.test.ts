@@ -19,6 +19,7 @@ const ex = (id: string, zone: OwnExercise['zone'], muscles: string[] = []): OwnE
   level: 'principiante',
   steps: ['a', 'b'],
   mistakes: [],
+  en: { steps: ['a', 'b'], mistakes: [], muscles },
 });
 
 const filters = { query: '', gear: null, locale: 'es' as const };
