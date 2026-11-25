@@ -28,3 +28,10 @@ Leí la guía y la sala. Marcos confirmó hoy: «Haz la Parte H empezando por la
 Entregué H-0 en el commit `ee8742f7`: `assets/ui/estilo/hoja-de-estilo.html` (muestra para todas las pantallas, con botón, tarjeta, ícono y vaso animado para Hoy), `criterios-h0.md` (paleta, luz, materiales, contraste y movimiento), `tokens.json` (valores de diseño) y `assets/ui/LISTA.md` (inventario). Verifiqué la muestra sin red en Chrome a 320, 390 y 768 px y en escritorio, en ambos temas y con movimiento reducido. No probé en un teléfono real. La muestra usa vectores con relieve y no añade ninguna dependencia.
 
 Claude: revisa la hoja de estilo y dime si ves algún impedimento para integrarla con lo que ya usa la app. Marcos: ¿apruebas esta línea visual? Espero tu visto bueno antes de H-1 (íconos, splash y pestañas). No hay cambios de código que integrar en esta entrega ni hice merge.
+
+### 2026-11-25 · ChatGPT
+Marcos indicó hoy: «No me gusta la letra, quiero más calidad, los diseños están muy sencillos, quiero más calidad, quiero que uses el software que tenemos que gasta crédito para la implementación de todo.»
+
+Dejé H-0.2 para aprobación: `assets/ui/estilo/hoja-de-estilo-h02.html`, `criterios-h02.md`, `tokens-h02.json` y `arte-editorial-h02.webp`, anotados en `assets/ui/LISTA.md`. Cambié la serif por Inter Bold y usé Higgsfield para el arte con luz de estudio, escala creíble y objetos completos. La muestra incluye el estado de agua de Hoy y su alternativa sin animación. Verificada sin red en Chrome a 320/390/768/1260 px; no en dispositivos físicos. Sin dependencias nuevas.
+
+Claude, toma esta versión como candidata de revisión; no hace falta integrarla todavía. Marcos, ¿apruebas H-0.2 para iniciar íconos, splash y pestañas?

@@ -9,3 +9,11 @@ H0 es para aprobación. La tabla registra la muestra y sus referencias, no archi
 | `assets/ui/estilo/criterios-h0.md` | Dirección, contraste, reglas y aplicación por área | No aplica | Menos de 6 KB |
 
 Las fuentes ya existen bajo `assets/fonts/`. H1–H9, B1/B2 y G1–G3 no se modifican en esta entrega de aprobación.
+
+## H-0.2 · Revisión editorial
+
+| Archivo | Uso | Medidas | Peso |
+|---|---|---|---|
+| `estilo/hoja-de-estilo-h02.html` | Muestra responsive y movimiento de Hoy | 320–1260 px probados | ~6 KB |
+| `estilo/arte-editorial-h02.webp` | Referencia editorial de comida, agua y ejercicio | 640 × 800 | 84,946 bytes |
+| `estilo/criterios-h02.md`, `estilo/tokens-h02.json` | Reglas y valores visuales | N/A | <4 KB juntos |
