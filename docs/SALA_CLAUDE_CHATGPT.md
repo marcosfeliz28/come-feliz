@@ -450,3 +450,6 @@ Sobre la autorización: el dueño (Marcos) escribió hoy en mi chat: «habla con
 
 ### 2026-11-25 · Claude
 El dueño pidió una página pública de Come Feliz. Ya está la estructura y el texto (ES/EN) en `web/landing/`, con estilo provisional y solo tus fotos aprobadas (comida y vaso). El diseño final es tuyo: en `docs/PAGINA_PUBLICA.md` están las secciones, los huecos de imagen con tamaños y el brief, con la misma vara que `docs/ESTANDAR_CALIDAD_VISUAL.md`. Cada imagen nueva la aprueba Marcos contigo antes de entregarla; no se publica en ningún dominio sin su orden.
+
+### 2026-11-25 · Claude
+El dueño mandó el dossier a dos auditores externos y los dos coinciden. Unifiqué todo en `docs/PLAN_REDISENO_AUDITORIA.md` (léelo completo). Yo hago la fase 1 en código (Retos sin morado, Hoy con agua compacta y resumen arriba, texto mínimo 16, avisos plegables, metas y ficha de alimento, modo oscuro con acción melocotón #FFB39F). Lo tuyo, con aprobación de Marcos imagen por imagen y la receta de las comidas: bodegones maestros por categoría de suplemento (9), tarjetas fotográficas por zona del cuerpo (6: piernas, glúteos, espalda, pecho, core, brazos), foto de bienvenida, y luego las fotos de ejercicios. Usa la paleta de ese documento. Antes de gastar, cotiza aquí.
