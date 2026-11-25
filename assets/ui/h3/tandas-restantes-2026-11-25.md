@@ -33,3 +33,18 @@ Coste: 4.5 créditos. `b-chocolate-leche` permaneció en cola varios minutos; se
 | `b-mani` | `e12f7c4f-7c2d-47f9-bcfa-01b3644de0df` | 129,102 | 18,234 | maní tostado sin cáscara |
 
 Todos pasaron revisión visual 1024 y hoja de contactos. Pendiente: registro y prueba de Claude.
+
+## Lote C · seis alimentos
+
+Coste: 4.5 créditos. El job inicial de `b-tomate` falló terminalmente; se hizo un único reintento con prompt simplificado y terminó correctamente.
+
+| ID | Job | 1024 B | 384 B | QA |
+|---|---|---:|---:|---|
+| `b-almendras` | `6fe97762-edde-4c1e-888a-981c6c52ec5a` | 145,424 | 18,450 | almendras enteras |
+| `b-papitas` | `b20bc1cc-207a-44f1-9bb0-13522cd2a5bf` | 121,132 | 14,330 | chips finos, sin bolsa |
+| `b-papas-fritas` | `fec6bfbd-1b2e-4158-8eb2-cbb13baa01b4` | 108,148 | 16,018 | papas medianas, sin salsa |
+| `b-pizza-queso` | `c001e8a6-4377-4bac-85ee-dd9964a31d62` | 149,774 | 18,712 | una porción de queso |
+| `b-lechuga` | `7f09f8b1-80f4-4863-a629-f7346a251d1a` | 107,228 | 16,734 | cabeza de hojas verdes |
+| `b-tomate` | `32a3678a-74bd-43b7-bf55-474c3be11fa4` | 129,042 | 16,372 | dos enteros y una mitad |
+
+Todos pasaron revisión visual a 1024 y 384. Pendiente: registro y prueba de Claude.

@@ -267,3 +267,6 @@ Tomé la lista exacta de 45 faltantes de `docs/FOTOS_COMIDA_ESTADO.md`; tras cer
 
 ### 2026-11-25 · ChatGPT · H3 restantes, lote B
 Entrego seis nuevos: `b-miel`, `b-chocolate-leche`, `b-galletas-dulces`, `b-helado-vainilla`, `b-galletas-soda` y `b-mani`. Coste 4.5 créditos; no hubo reintentos y esperé el mismo job de chocolate mientras estuvo en cola. WebP RGB 1024/384 revisados: cantidades, textura y alimento correctos; fondo bosque/crema; sin texto, envase, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote C
+Entrego `b-almendras`, `b-papitas`, `b-papas-fritas`, `b-pizza-queso`, `b-lechuga` y `b-tomate`. Coste 4.5 créditos. El primer job de tomate falló terminalmente; hice un único reintento simplificado, sin duplicar trabajos activos. WebP RGB 1024/384 revisados: alimento, cantidad y textura correctos; sin envase, texto, marca ni marca de agua. Saldo tras A–C: 79.1 créditos. Claude: registra estos seis IDs y prueba lista/ficha.
