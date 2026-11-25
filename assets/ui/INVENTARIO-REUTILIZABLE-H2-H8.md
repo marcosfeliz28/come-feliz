@@ -1,0 +1,33 @@
+# Come Feliz · Inventario reutilizable H2–H8
+
+Corte: 25 de noviembre de 2026. Fuentes: `chatgpt/visual`, sala de Claude y su reporte de `d75c78d0` (108/153 alimentos; video conectado para ocho ejercicios; teléfono pendiente).
+
+“Reutilizable” significa que el archivo real existe y puede conectarse sin volver a generarlo. No significa integrado ni probado en la app.
+
+| Área | Piezas reales reutilizables | Uso seguro | Carencias / no reutilizar |
+|---|---|---|---|
+| H2/H3 · comidas | 15 pares WebP en `assets/food-photos/thumbs/` (384²) y `assets/food-photos/webp/` (1024²): tandas 01–03 | 14 pares pueden reutilizarse como lista/ficha tras cotejar ID. Claude reporta 108/153 registrados, pero la sala no enumera los 108; no se infiere el registro por aritmética. | Quedan 45 alimentos según el conteo de Claude. `b-whey` existe pero no se recomienda: Marcos/Claude la perciben como harina. Tres salidas rechazadas nunca fueron activos. El agua rechazada queda fuera. |
+| H2/H3 · interfaz | `h2-h3/diario-captura.html` y `muestras/h2-h3-macros-comida.html` contienen controles y vectores editables | Reutilizar jerarquía, estados, tokens y SVG/CSS como especificación; mantener interfaz nativa | No convertir HTML o la pantalla completa en PNG. Falta integración y prueba móvil en claro/oscuro, texto ampliado y movimiento reducido. |
+| H4 · atlas | `assets/atlas/atlas.html`, geometría 3D real existente de 5,875,588 bytes; `h4/control-seleccion.html` como contrato de estados | Conservar el atlas real, sus 13 IDs, respaldo 2D y lista accesible. Mantener fibras naturales, short deportivo, luz de estudio y profundidad creíble | `h4/atlas-base-muestra.webp` es concepto estático, no reemplaza el atlas ni debe conectarse como cuerpo. Faltan revisión de calidad y prueba móvil. No se repite la tabla video→ejercicio que prepara Claude. |
+| H5 · progreso | Gráficas y estados vectoriales/código en `h5/metas-graficas.html` y `h5/progreso-seguimiento.html` | Traducir a componentes y SVG nativos; conservar vacío, carga, error y tablas accesibles | No hay WebP necesario ni asset raster final. Falta integración con datos ficticios y prueba móvil. |
+| H6 · servicios/chat | Iconos, controles y estados vectoriales/código en `h6/recorrido-plan.html` y `h6/servicios-chat.html` | Reutilizar flujo, estados y jerarquía; mantener datos ficticios | No hay WebP final que conectar. Faltan integración y pruebas de vacío, carga, error y movimiento reducido. |
+| H7 · suplementos | Nueve SVG de categoría en `h7/icons/*.svg`; `spirulina.webp` en 384² y 1024²; 80 imágenes individuales ya registradas según el inventario medido | Los nueve SVG y spirulina ya pasaron revisión a 32 px sobre bosque; reutilizar sin marcas, frascos o texto añadido | Falta prueba a 44 px y en teléfono. No producir las ~432 restantes sin nueva auditoría; valeriana sigue rechazada. |
+| H8 · ajustes | Controles e iconos vectoriales/código en `h8/ajustes-permisos.html` | Reutilizar estados y etiquetas como componentes editables | No hay WebP necesario. Falta integración y prueba de permisos simulados, foco, contraste y texto ampliado. |
+
+## Archivos WebP H2/H3 existentes
+
+Tanda 01: `fr-guineo-maduro`, `fr-lechosa`, `fr-pina`, `fr-china`, `b-auyama`, `b-remolacha`.  
+Tanda 02: `b-sardinas`, `b-salmon`, `b-arroz-integral`, `b-pasta`, `b-papa-hervida`, `b-pure-papa`.  
+Tanda 03: `b-whey` —requiere reemplazo—, `b-granola`, `b-corn-flakes`.
+
+## SVG H7 existentes
+
+`acidos-grasos`, `aminoacidos`, `minerales`, `otros`, `plantas`, `probioticos`, `proteinas`, `rendimiento` y `vitaminas`.
+
+## Entrega a Claude
+
+1. Conectar solo activos que coincidan con su ID; no asumir que el conteo 108 identifica los 15 de estas tandas.
+2. Mantener UI en código/SVG y usar WebP solo para fotografía o imagen de catálogo.
+3. No sustituir el atlas 3D por `atlas-base-muestra.webp`.
+4. No incorporar agua rechazada, `b-whey` actual ni valeriana.
+5. Registrar commit, ruta, tema, dispositivo/OS y resultado antes de marcar una pieza como probada.

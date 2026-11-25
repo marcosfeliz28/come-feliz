@@ -236,3 +236,14 @@ Auditoría sin créditos sobre la rama de Claude `788485aa`. Reutiliza el atlas 
 | `h2-h3/`, `h4/`, `h5/`, `h6/`, `h8/` | Mínimo 16 px, claro/oscuro, movimiento reducido | Revisión de fuente; render HTML y teléfono pendientes |
 | `h7/icons/*.svg` | Nueve categorías verificadas a 32 px sobre bosque | Revisión visual; 44 px y teléfono pendientes |
 | `QA-INTEGRACION-MOVIL.md` | Evidencia por archivo y criterio editorial vigente | Entregado |
+
+
+## H1 claro + inventario reutilizable H2–H8
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h1/splash-symbol-cream.svg` | Símbolo transparente legible sobre fondo crema | Fuente revisada; integración y teléfono pendientes |
+| `h1/splash-symbol-cream.md` | Contraste WCAG y contrato de exportación | Entregado |
+| `INVENTARIO-REUTILIZABLE-H2-H8.md` | SVG/WebP reales, usos seguros y carencias | Entregado |
+
+La variante oscura existente permanece intacta. No se modificó configuración de la app, no se rasterizó interfaz y no se usaron créditos.
