@@ -7,7 +7,7 @@
 import library from '../../data/own-exercises.json';
 import { OWN_EXERCISE_STILLS } from '../../data/ownExerciseStills';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
-import { GUIDE_VIDEOS, guideVideo, DEFAULT_CHARACTER } from '../exerciseVideos';
+import { GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, ownExerciseVideo, DEFAULT_CHARACTER, EASIER_VIDEOS } from '../exerciseVideos';
 import { canonicalOwnId, ownExercise, ownExercises } from '../ownExercises';
 import { initialSelection, selectionResults, selectMuscle } from '../workoutSelection';
 
@@ -16,6 +16,7 @@ const fs = require('node:fs') as { readFileSync(p: string, enc: string): string;
 const path = require('node:path') as { join(...parts: string[]): string };
 /* eslint-enable @typescript-eslint/no-require-imports */
 const ROOT = process.cwd();
+const library_ids = (library as { id: string }[]).map((e) => e.id);
 
 describe('own exercise media', () => {
   it('every video maps to an own exercise id, through its canonical id', () => {
@@ -26,7 +27,8 @@ describe('own exercise media', () => {
     // A library id merged into a challenge exercise gets that exercise's video.
     expect(guideVideo(canonicalOwnId('sentadilla-al-aire'), 'marcos')).toEqual(guideVideo('squat', 'marcos'));
     // An exercise without a delivered video keeps none: nothing is matched by name.
-    expect(guideVideo(canonicalOwnId('curl-martillo'), 'marcos')).toBeNull();
+    expect(ownExerciseVideo(canonicalOwnId('curl-con-barra'), 'marcos')).toBeNull();
+    expect(ownExerciseVideo(canonicalOwnId('curl-martillo'), 'marcos')).not.toBeNull();
     expect(Object.keys(bundledExerciseMedia).length).toBeGreaterThan(0);
   });
 
@@ -36,6 +38,45 @@ describe('own exercise media', () => {
     expect(files.length).toBe(Object.keys(bundledExerciseMedia).length * 2 * 2);
     for (const f of files) expect([f, fs.existsSync(path.join(ROOT, f))]).toEqual([f, true]);
     expect(files.some((f) => f.includes('repdb') || f.startsWith('assets/exercises/'))).toBe(false);
+  });
+
+  it('every audited library video is an explicit id → video link to an own exercise, with both characters and both files on disk', () => {
+    const library = new Set((library_ids as string[]));
+    const keys = Object.entries(OWN_EXERCISE_VIDEOS);
+    expect(keys).toHaveLength(17);
+    // A key is a library id that is not a challenge-merged one (those are reached through GUIDE_VIDEOS), and exists.
+    for (const [id, key] of keys) {
+      expect([id, library.has(id)]).toEqual([id, true]);
+      expect([id, canonicalOwnId(id)]).toEqual([id, id]);
+      expect([id, ownExercise(id)]).not.toEqual([id, undefined]);
+      expect([id, key in bundledExerciseMedia]).toEqual([id, true]);
+      for (const character of ['marcos', 'mujer'] as const) {
+        const media = ownExerciseVideo(id, character);
+        expect([id, character, media]).not.toEqual([id, character, null]);
+      }
+    }
+    // Never a name match: a challenge video is not reused for another exercise, and no video twice.
+    const used = [...Object.values(OWN_EXERCISE_VIDEOS), ...Object.values(GUIDE_VIDEOS), ...Object.values(EASIER_VIDEOS)];
+    expect(new Set(used).size).toBe(used.length);
+    // The bundled registry holds exactly the linked videos (run scripts/bundle-exercise-media.js after a change).
+    expect(Object.keys(bundledExerciseMedia).sort()).toEqual([...new Set(used)].sort());
+    // The lower-back lock: the audited rows that were rejected stay without a video.
+    for (const id of ['puente-con-mancuerna', 'extension-de-rodilla', 'estiramiento-de-pecho-en-marco', 'estiramiento-de-cadera-arrodillado']) {
+      expect([id, ownExerciseVideo(id, 'marcos')]).toEqual([id, null]);
+    }
+  });
+
+  it('every file behind an own-exercise video exists on disk, for both characters', () => {
+    const src = fs.readFileSync(path.join(ROOT, 'src/data/exerciseMediaBundled.ts'), 'utf8');
+    for (const key of Object.values(OWN_EXERCISE_VIDEOS)) {
+      for (const character of ['marcos', 'mujer']) {
+        for (const kind of ['videos/\\d+-' + key + '-' + character + '\\.mp4', 'posters/\\d+-' + key + '-' + character + '\\.jpg']) {
+          const m = src.match(new RegExp("require\\('\\.\\./\\.\\./(assets/come-feliz/exercises/" + kind + ")'\\)"));
+          expect([key, character, kind, m !== null]).toEqual([key, character, kind, true]);
+          expect([m![1], fs.existsSync(path.join(ROOT, m![1]))]).toEqual([m![1], true]);
+        }
+      }
+    }
   });
 
   it('the stills cover the whole own library, each id and file exists, and none is a RepDB drawing', () => {

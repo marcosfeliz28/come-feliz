@@ -3,25 +3,85 @@ import type { ExerciseCharacter, ExerciseMedia, ExerciseMediaKey } from '../../a
 
 /** The exercise videos inside the app: only those a screen uses (the rest of the package is not bundled). */
 export const bundledExerciseMedia: Partial<Record<ExerciseMediaKey, Record<ExerciseCharacter, ExerciseMedia>>> = {
+  'apertura-inversa-banco': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/35-apertura-inversa-banco-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/35-apertura-inversa-banco-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/35-apertura-inversa-banco-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/35-apertura-inversa-banco-mujer.jpg') },
+  },
   'caminata': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/09-caminata-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/09-caminata-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/09-caminata-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/09-caminata-mujer.jpg') },
+  },
+  'caminata-lateral-banda': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/15-caminata-lateral-banda-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/15-caminata-lateral-banda-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/15-caminata-lateral-banda-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/15-caminata-lateral-banda-mujer.jpg') },
+  },
+  'curl-biceps-sentado': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/36-curl-biceps-sentado-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/36-curl-biceps-sentado-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/36-curl-biceps-sentado-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/36-curl-biceps-sentado-mujer.jpg') },
+  },
+  'curl-martillo': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/27-curl-martillo-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/27-curl-martillo-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/27-curl-martillo-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/27-curl-martillo-mujer.jpg') },
+  },
+  'elevacion-lateral': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/37-elevacion-lateral-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/37-elevacion-lateral-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/37-elevacion-lateral-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/37-elevacion-lateral-mujer.jpg') },
+  },
+  'elevacion-talones-pared': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/48-elevacion-talones-pared-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/48-elevacion-talones-pared-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/48-elevacion-talones-pared-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/48-elevacion-talones-pared-mujer.jpg') },
+  },
+  'estiramiento-pantorrilla': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/49-estiramiento-pantorrilla-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/49-estiramiento-pantorrilla-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/49-estiramiento-pantorrilla-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/49-estiramiento-pantorrilla-mujer.jpg') },
+  },
+  'extension-triceps-sobre-cabeza': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/31-extension-triceps-sobre-cabeza-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/31-extension-triceps-sobre-cabeza-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/31-extension-triceps-sobre-cabeza-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/31-extension-triceps-sobre-cabeza-mujer.jpg') },
   },
   'flexiones': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/04-flexiones-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/04-flexiones-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/04-flexiones-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/04-flexiones-mujer.jpg') },
   },
+  'flexiones-pared': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/41-flexiones-pared-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/41-flexiones-pared-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/41-flexiones-pared-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/41-flexiones-pared-mujer.jpg') },
+  },
   'flexiones-rodillas': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/05-flexiones-rodillas-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/05-flexiones-rodillas-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/05-flexiones-rodillas-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/05-flexiones-rodillas-mujer.jpg') },
+  },
+  'hip-thrust': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/10-hip-thrust-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/10-hip-thrust-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/10-hip-thrust-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/10-hip-thrust-mujer.jpg') },
+  },
+  'patada-cuadrupedia': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/12-patada-cuadrupedia-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/12-patada-cuadrupedia-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/12-patada-cuadrupedia-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/12-patada-cuadrupedia-mujer.jpg') },
+  },
+  'peso-muerto-rumano': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/19-peso-muerto-rumano-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/19-peso-muerto-rumano-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/19-peso-muerto-rumano-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/19-peso-muerto-rumano-mujer.jpg') },
   },
   'plancha': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/07-plancha-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/07-plancha-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/07-plancha-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/07-plancha-mujer.jpg') },
   },
+  'plancha-lateral-rodillas': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/46-plancha-lateral-rodillas-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/46-plancha-lateral-rodillas-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/46-plancha-lateral-rodillas-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/46-plancha-lateral-rodillas-mujer.jpg') },
+  },
+  'press-pecho-mancuernas': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/25-press-pecho-mancuernas-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/25-press-pecho-mancuernas-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/25-press-pecho-mancuernas-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/25-press-pecho-mancuernas-mujer.jpg') },
+  },
   'puente-gluteos': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/02-puente-gluteos-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/02-puente-gluteos-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/02-puente-gluteos-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/02-puente-gluteos-mujer.jpg') },
+  },
+  'remo-unilateral-banco': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/28-remo-unilateral-banco-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/28-remo-unilateral-banco-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/28-remo-unilateral-banco-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/28-remo-unilateral-banco-mujer.jpg') },
   },
   'saltos-tijera': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/08-saltos-tijera-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/08-saltos-tijera-marcos.jpg') },
@@ -31,6 +91,10 @@ export const bundledExerciseMedia: Partial<Record<ExerciseMediaKey, Record<Exerc
     marcos: { video: require('../../assets/come-feliz/exercises/videos/01-sentadilla-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/01-sentadilla-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/01-sentadilla-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/01-sentadilla-mujer.jpg') },
   },
+  'sentadilla-goblet': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/22-sentadilla-goblet-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/22-sentadilla-goblet-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/22-sentadilla-goblet-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/22-sentadilla-goblet-mujer.jpg') },
+  },
   'superman': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/06-superman-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/06-superman-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/06-superman-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/06-superman-mujer.jpg') },
@@ -38,5 +102,9 @@ export const bundledExerciseMedia: Partial<Record<ExerciseMediaKey, Record<Exerc
   'zancada': {
     marcos: { video: require('../../assets/come-feliz/exercises/videos/03-zancada-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/03-zancada-marcos.jpg') },
     mujer: { video: require('../../assets/come-feliz/exercises/videos/03-zancada-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/03-zancada-mujer.jpg') },
+  },
+  'zancada-atras': {
+    marcos: { video: require('../../assets/come-feliz/exercises/videos/18-zancada-atras-marcos.mp4'), poster: require('../../assets/come-feliz/exercises/posters/18-zancada-atras-marcos.jpg') },
+    mujer: { video: require('../../assets/come-feliz/exercises/videos/18-zancada-atras-mujer.mp4'), poster: require('../../assets/come-feliz/exercises/posters/18-zancada-atras-mujer.jpg') },
   },
 };

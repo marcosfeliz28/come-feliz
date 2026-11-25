@@ -2,7 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Image, View } from 'react-native';
 
 import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
-import { DEFAULT_CHARACTER, guideVideo } from '../lib/exerciseVideos';
+import { DEFAULT_CHARACTER, ownExerciseVideo } from '../lib/exerciseVideos';
 import { useReducedMotion } from '../lib/motion';
 import { canonicalOwnId } from '../lib/ownExercises';
 import { spacing, useColors } from '../theme';
@@ -25,7 +25,7 @@ export function OwnExerciseMedia({ id, label }: { id: string; label: string }) {
   const c = useColors();
   const reduced = useReducedMotion();
   const demo = useDemoSlot();
-  const media = guideVideo(canonicalOwnId(id), DEFAULT_CHARACTER);
+  const media = ownExerciseVideo(canonicalOwnId(id), DEFAULT_CHARACTER);
   const stills = ownStills(id);
 
   if (media && !reduced) {

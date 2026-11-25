@@ -26,6 +26,34 @@ export const GUIDE_VIDEOS: Readonly<Record<string, ExerciseMediaKey>> = {
 };
 
 /**
+ * The videos of the app's own exercise library (src/data/own-exercises.json), one by one: the id of the
+ * own exercise on the left, the video of the package on the right. Audited by movement (frames of the
+ * video against the exercise's steps and stills; docs/MAPA_VIDEOS_EJERCICIOS.md, 25 November 2026, the
+ * owner delegated the mapping to Claude), never matched by name at runtime. An exercise not listed here
+ * (and not in GUIDE_VIDEOS) keeps its two own stills. The coach's technique review (coach_approved in
+ * the inventory) is still pending. After changing it, run `node scripts/bundle-exercise-media.js`.
+ */
+export const OWN_EXERCISE_VIDEOS: Readonly<Record<string, ExerciseMediaKey>> = {
+  'empuje-de-cadera-con-barra': 'hip-thrust',
+  'patada-de-gluteo-en-cuatro': 'patada-cuadrupedia',
+  'paso-lateral-en-semisentadilla': 'caminata-lateral-banda',
+  'zancada-hacia-atras': 'zancada-atras',
+  'peso-muerto-rumano-con-mancuernas': 'peso-muerto-rumano',
+  'sentadilla-goblet': 'sentadilla-goblet',
+  'press-de-pecho-en-el-piso': 'press-pecho-mancuernas',
+  'curl-martillo': 'curl-martillo',
+  'remo-a-una-mano': 'remo-unilateral-banco',
+  'extension-de-triceps-con-mancuerna': 'extension-triceps-sobre-cabeza',
+  'apertura-posterior-con-mancuernas': 'apertura-inversa-banco',
+  'curl-con-mancuernas': 'curl-biceps-sentado',
+  'elevacion-lateral-con-mancuernas': 'elevacion-lateral',
+  'flexion-inclinada': 'flexiones-pared',
+  'plancha-lateral-corta': 'plancha-lateral-rodillas',
+  'elevacion-de-talones-de-pie': 'elevacion-talones-pared',
+  'estiramiento-de-pantorrilla-en-pared': 'estiramiento-pantorrilla',
+};
+
+/**
  * An easier version a card can offer on request. Knee push-ups are their own exercise with their own
  * video: the guide's «if it is hard, rest on your knees» points to them; they never replace push-ups.
  */
@@ -34,11 +62,11 @@ export const EASIER_VIDEOS: Readonly<Record<string, ExerciseMediaKey>> = {
 };
 
 /**
- * The twelve videos of the glute plan's proposed list (second package, 4 October 2026). They are in the
- * project but no screen shows them yet, so they are not in the app: the glute plan has no routine of
- * its own, and Marcos has not reviewed these clips. When the plan exists, each of its exercises is
- * linked one by one, only where the exercise and its version match; never all twelve at once, never by
- * name. The same goes for the 40 of the third package (catalog.ts), also unreviewed.
+ * The twelve videos of the glute plan's proposed list (second package, 4 October 2026). The glute plan
+ * has no routine of its own yet. Those whose movement matches an own exercise (audit of 25 November
+ * 2026) are linked in OWN_EXERCISE_VIDEOS; the others (single-leg bridge, fire hydrant, clamshell, sumo
+ * squat, Bulgarian split squat, step-up, frog pump) stay unlinked. Never all twelve at once, never by
+ * name. The 40 of the third package (catalog.ts) follow the same table.
  */
 export const GLUTE_PLAN_VIDEOS: readonly ExerciseMediaKey[] = [
   'hip-thrust',
@@ -93,6 +121,16 @@ export function isCharacter(value: unknown): value is ExerciseCharacter {
 /** The video and still for an exercise of the guide, or null if it has none (it keeps its drawing). */
 export function guideVideo(exerciseId: string, character: ExerciseCharacter, easier = false): ExerciseMedia | null {
   const key = easier ? EASIER_VIDEOS[exerciseId] : GUIDE_VIDEOS[exerciseId];
+  return (key && bundledExerciseMedia[key]?.[character]) ?? null;
+}
+
+/**
+ * The video and still of an own exercise (canonical id: a challenge exercise or a library one), or null.
+ * Explicit tables only (GUIDE_VIDEOS for the challenge, OWN_EXERCISE_VIDEOS for the library): no name
+ * matching. Nothing is loaded here; a video file is only read when a person plays it.
+ */
+export function ownExerciseVideo(exerciseId: string, character: ExerciseCharacter): ExerciseMedia | null {
+  const key = GUIDE_VIDEOS[exerciseId] ?? OWN_EXERCISE_VIDEOS[exerciseId];
   return (key && bundledExerciseMedia[key]?.[character]) ?? null;
 }
 

@@ -8,7 +8,7 @@
  */
 import { exerciseMedia } from '../../../assets/come-feliz/exercises';
 import { bundledExerciseMedia } from '../../data/exerciseMediaBundled';
-import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GLUTE_PLAN_VIDEOS, GUIDE_VIDEOS, guideVideo, isCharacter, isOnScreen, VIDEO_NAMES } from '../exerciseVideos';
+import { CHARACTERS, DEFAULT_CHARACTER, EASIER_VIDEOS, GLUTE_PLAN_VIDEOS, GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS, guideVideo, isCharacter, isOnScreen, VIDEO_NAMES } from '../exerciseVideos';
 import { libraryExercise } from '../exerciseLibrary';
 import { exercise, EXERCISES } from '../guideExample';
 
@@ -61,16 +61,17 @@ describe('exercise videos: which exercise shows which video', () => {
     expect(guideVideo('Flexiones', 'marcos')).toBeNull();
   });
 
-  it('only the nine linked exercises travel in the app; the rest of the package stays out', () => {
-    const used = new Set([...Object.values(GUIDE_VIDEOS), ...Object.values(EASIER_VIDEOS)]);
-    expect(used.size).toBe(9);
+  it('only the 26 linked exercises travel in the app; the rest of the package stays out', () => {
+    const used = new Set([...Object.values(GUIDE_VIDEOS), ...Object.values(OWN_EXERCISE_VIDEOS), ...Object.values(EASIER_VIDEOS)]);
+    expect(used.size).toBe(26);
     expect(Object.keys(bundledExerciseMedia).sort()).toEqual([...used].sort());
     for (const key of used) expect(bundledExerciseMedia[key]).toEqual(exerciseMedia[key]);
     expect(Object.keys(exerciseMedia)).toHaveLength(61);
     expect(GLUTE_PLAN_VIDEOS).toHaveLength(12);
     for (const key of GLUTE_PLAN_VIDEOS) {
       expect([key, key in exerciseMedia]).toEqual([key, true]);
-      expect([key, used.has(key)]).toEqual([key, false]);
+      // Linked only through the audited own-exercise table (never by name): 5 of the 12 are.
+      expect([key, used.has(key)]).toEqual([key, (Object.values(OWN_EXERCISE_VIDEOS) as string[]).includes(key)]);
     }
   });
 
@@ -114,7 +115,7 @@ describe('exercise videos: the files', () => {
   it('the registry inside the app requires only the linked files, each with a literal path that exists', () => {
     const source = fs.readFileSync(path.join(ROOT, 'src/data/exerciseMediaBundled.ts'), 'utf8');
     const requires = [...source.matchAll(/require\(([^)]*)\)/g)].map((m) => m[1]);
-    expect(requires).toHaveLength(36);
+    expect(requires).toHaveLength(104);
     for (const arg of requires) {
       expect([arg, /^'\.\.\/\.\.\/assets\/come-feliz\/exercises\/(videos\/[a-z0-9-]+\.mp4|posters\/[a-z0-9-]+\.jpg)'$/.test(arg)]).toEqual([arg, true]);
       expect([arg, fs.existsSync(path.join(ROOT, arg.slice(7, -1)))]).toEqual([arg, true]);

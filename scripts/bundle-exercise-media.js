@@ -6,7 +6,7 @@
  *
  * The whole package (assets/come-feliz/exercises: 61 exercises, 122 videos and stills) stays in the
  * project, but only the videos a screen uses go into the app (owner's choice B, 4 October 2026: the
- * 122 would add about 70 MB). Those are the ones GUIDE_VIDEOS and EASIER_VIDEOS name in
+ * 122 would add about 70 MB). Those are the ones GUIDE_VIDEOS, OWN_EXERCISE_VIDEOS and EASIER_VIDEOS name in
  * src/lib/exerciseVideos.ts. To show another video, link it there and run this again. The requires stay
  * literal, copied from the package's registry, so Metro bundles exactly those files.
  */
@@ -27,7 +27,7 @@ function keysOf(source, name) {
 }
 
 const links = fs.readFileSync(LINKS, 'utf8');
-const keys = [...new Set([...keysOf(links, 'GUIDE_VIDEOS'), ...keysOf(links, 'EASIER_VIDEOS')])].sort();
+const keys = [...new Set([...keysOf(links, 'GUIDE_VIDEOS'), ...keysOf(links, 'OWN_EXERCISE_VIDEOS'), ...keysOf(links, 'EASIER_VIDEOS')])].sort();
 
 const registry = fs.readFileSync(REGISTRY, 'utf8');
 const lines = [
