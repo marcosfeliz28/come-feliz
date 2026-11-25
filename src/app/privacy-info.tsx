@@ -33,11 +33,13 @@ export default function PrivacyInfoScreen() {
       {SECTIONS.map((section) => (
         <View key={section.title} style={{ gap: spacing.sm }}>
           <SectionTitle>{t(section.title)}</SectionTitle>
-          <Card style={{ gap: spacing.md }}>
+          <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.md }}>
             {section.items.map((item) => (
               <View key={item} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
-                <Ionicons name={section.icon} size={20} color={c.primary} style={{ marginTop: 2 }} />
-                <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{t(`privacyInfo.${item}`)}</Text>
+                <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 36, height: 36, borderRadius: 10, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
+                  <Ionicons name={section.icon} size={20} color={c.brand} />
+                </View>
+                <Text style={{ flex: 1, color: c.text, fontSize: font.body, lineHeight: font.body * 1.5 }}>{t(`privacyInfo.${item}`)}</Text>
               </View>
             ))}
           </Card>

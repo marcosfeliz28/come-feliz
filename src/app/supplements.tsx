@@ -9,7 +9,7 @@ import { Card, Chip, Divider, EmptyState, Field, ListRow, PageHeader, Screen, Se
 import { currentLocale } from '../i18n';
 import { allSupplements } from '../lib/supplementCatalog';
 import { searchSupplements, SUPPLEMENT_CATEGORIES, type SupplementCategory } from '../lib/supplements';
-import { spacing } from '../theme';
+import { spacing, useColors } from '../theme';
 
 /**
  * «Suplementos»: a neutral, sourced list of popular supplements. Search (no accents or case),
@@ -18,6 +18,7 @@ import { spacing } from '../theme';
 export default function SupplementsScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
+  const c = useColors();
   const all = allSupplements();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<SupplementCategory | null>(null);
@@ -41,12 +42,12 @@ export default function SupplementsScreen() {
         returnKeyType="search"
       />
 
-      <Card style={{ gap: spacing.md }}>
+      <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
         <SectionTitle>{t('supplements.count', { count: list.length })}</SectionTitle>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          <Chip label={t('supplements.allCategories')} selected={category === null} onPress={() => setCategory(null)} />
+          <Chip label={t('supplements.allCategories')} accessibilityLabel={t('supplements.allCategories')} selected={category === null} icon={category === null ? 'checkmark' : undefined} onPress={() => setCategory(null)} />
           {SUPPLEMENT_CATEGORIES.map((k) => (
-            <Chip key={k} label={t(`supplements.category.${k}`)} selected={category === k} onPress={() => setCategory(k)} />
+            <Chip key={k} label={t(`supplements.category.${k}`)} accessibilityLabel={t(`supplements.category.${k}`)} selected={category === k} icon={category === k ? 'checkmark' : undefined} onPress={() => setCategory(k)} />
           ))}
         </View>
       </Card>

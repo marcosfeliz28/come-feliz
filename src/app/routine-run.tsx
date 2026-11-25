@@ -139,8 +139,8 @@ export default function RoutineRunScreen() {
       />
       {skippedNotice}
 
-      <Card>
-        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+      <Card style={{ backgroundColor: c.surfaceAlt, borderLeftWidth: 4, borderLeftColor: c.brand }}>
+        <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>
           <TargetLine item={item} />
         </Text>
       </Card>

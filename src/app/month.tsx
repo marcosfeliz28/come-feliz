@@ -87,16 +87,16 @@ export default function MonthScreen() {
 
       {summary.daysLogged === 0 && <EmptyState icon="calendar-outline" text={t('month.empty')} />}
 
-      <Card style={{ gap: spacing.xs }}>
+      <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.xs }}>
         {rows.map((r, i) => (
           <View
             key={r.key}
             accessible
             accessibilityLabel={`${r.label}: ${r.value}`}
-            style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 44, paddingVertical: spacing.sm }, i > 0 && { borderTopWidth: 1, borderTopColor: c.border }]}
+            style={[{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md, minHeight: 48, paddingVertical: spacing.md }, i > 0 && { borderTopWidth: 1, borderTopColor: c.border }]}
           >
             <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{r.label}</Text>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{r.value}</Text>
+            <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{r.value}</Text>
           </View>
         ))}
       </Card>

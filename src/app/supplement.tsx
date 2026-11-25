@@ -62,7 +62,7 @@ export default function SupplementScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t(`supplements.category.${s.category}`)} title={s.name[locale]} subtitle={otherNames ? t('supplements.otherNames', { names: otherNames }) : undefined} />
       {/* Decorative: the name is already the title. A generic illustration when delivered, else the category icon. */}
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ alignItems: 'center' }}>
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ padding: spacing.md, borderRadius: 20, backgroundColor: c.surfaceAlt, alignItems: 'center' }}>
         {photo ? (
           <Image accessible={false} source={photo.large} resizeMode="cover" style={{ width: '100%', aspectRatio: 1, maxWidth: 360, borderRadius: 16 }} />
         ) : (
@@ -97,7 +97,7 @@ export default function SupplementScreen() {
       </Card>
 
       {s.dose ? (
-        <Card style={{ gap: spacing.md }}>
+        <Card style={{ backgroundColor: c.surfaceAlt, gap: spacing.md }}>
           <SectionTitle>{t('supplements.doseTitle')}</SectionTitle>
           <Text accessibilityRole="text" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
             {t(`supplements.doseKind.${s.dose.kind}`)}
@@ -142,7 +142,7 @@ export default function SupplementScreen() {
         </Card>
       ) : null}
 
-      <Card style={{ gap: spacing.md }}>
+      <Card style={{ backgroundColor: c.primarySoft, borderColor: c.primary, gap: spacing.md }}>
         <SectionTitle>{t('supplements.cautionsTitle')}</SectionTitle>
         <Bullets items={s.cautions[locale]} />
       </Card>

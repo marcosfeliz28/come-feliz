@@ -150,14 +150,14 @@ export default function IntakeScreen() {
         <>
           <Progress now={step + 1} total={total} label={t('intake.progress', { current: step + 1, total })} a11y={t('intake.progressLabel')} />
 
-          <GCard>
+          <GCard accent="health" style={{ gap: spacing.lg, paddingVertical: spacing.xl }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
               <GPill accent={current.obligatoria ? 'food' : 'health'} label={t(current.obligatoria ? 'intake.required' : 'intake.optional')} />
             </View>
             <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.title, fontWeight: '700', lineHeight: Math.round(font.title * 1.3) }}>
               {current.pregunta}
             </Text>
-            {current.ayuda ? <GBody muted size={font.small}>{current.ayuda}</GBody> : null}
+            {current.ayuda ? <GBody muted size={font.body}>{current.ayuda}</GBody> : null}
 
             <QuestionInput
               q={current}
@@ -361,12 +361,12 @@ function Option({ label, selected, multi, onPress }: { label: string; selected: 
 function Progress({ now, total, label, a11y }: { now: number; total: number; label: string; a11y: string }) {
   return (
     <View style={{ gap: spacing.xs }}>
-      <Text style={{ color: galaxy.textMuted, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: galaxy.textMuted, fontSize: font.body, fontWeight: '700' }}>{label}</Text>
       <View
         accessibilityRole="progressbar"
         accessibilityLabel={a11y}
         accessibilityValue={{ min: 0, max: total, now }}
-        style={{ height: 8, borderRadius: 4, backgroundColor: galaxy.raised, overflow: 'hidden' }}
+        style={{ height: 12, borderRadius: 6, backgroundColor: galaxy.raised, borderWidth: 1, borderColor: galaxy.border, overflow: 'hidden' }}
       >
         <View style={{ width: `${Math.round((now / total) * 100)}%`, height: '100%', backgroundColor: galaxy.food }} />
       </View>
