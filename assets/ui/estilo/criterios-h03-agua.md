@@ -26,3 +26,9 @@ Referencia obligatoria: `9C8CFC1E-0904-4217-AF47-C249D3835152.jpeg` de la Biblio
 ## Alcance de verificación
 
 Revisar visualmente a 390, 768 y 1260 px en tema claro y oscuro; comprobar el avance de 750 a 2,000 ml y el modo sin movimiento. No equivale a prueba en teléfono físico, VoiceOver ni TalkBack.
+
+## Decisión final de Marcos — vaso normal
+
+Las exportaciones `arte-editorial-h03-agua-a.png` y `arte-editorial-h03-agua-b.png` están truncadas desde aproximadamente el primer tercio y no son integrables. La parte visible de A se acerca más a un vaso cilíndrico normal que la B facetada, pero ninguna se usa como final.
+
+Se entregó `arte-editorial-h03-agua-final.webp`: 896 x 1120, RGB, 69,758 B. Es un único vaso cilíndrico transparente, agua limpia, menisco legible, reflejos contenidos, fondo bosque y mesa crema. Pasó revisión visual de archivo completo; no tiene texto, marca ni marca de agua. Job Higgsfield `3078b8f0-21df-4bb4-bce7-f4670c15fc88`, coste 0.75 créditos. El medidor continúa como SVG/código editable; este WebP no rasteriza la interfaz.
