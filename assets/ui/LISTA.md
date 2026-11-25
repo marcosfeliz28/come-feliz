@@ -204,3 +204,14 @@ No afirma ni sustituye un modelo 3D. Cotejado con `src/lib/muscles.ts`.
 | `ui/h3/fotos-tanda-02.md` | Cotejo, jobs, coste, pesos, hashes y QA | Entregado |
 
 Lote Higgsfield de seis solicitudes únicas: 4.5 créditos confirmados en preflight, 6/6 completadas, sin reintentos. Los 12 destinos estaban ausentes en ambas ramas antes de generar.
+
+
+## H3 · Fotos editoriales · Tanda 03 y consolidado
+
+| IDs | Archivos | Estado |
+|---|---|---|
+| `b-whey`, `b-granola`, `b-corn-flakes` | 3 WebP 384² en `food-photos/thumbs/` y 3 WebP 1024² en `food-photos/webp/` | Entregados; no registrados en app |
+| `b-salchicha`, `b-pan-integral`, `b-pan-blanco` | Jobs documentados en `ui/h3/fotos-tanda-03.md` | Rechazados; sin activos |
+| `ui/h3/matriz-consolidada-18.md` | Estado entregado/registrado/probado de las tres tandas | 15 entregados; 0 registrados; 0 probados por Claude |
+
+Seis solicitudes únicas, 0.9 créditos exactos estimados y 6/6 completadas; sin reintentos. Tres salidas se descartaron por desviarse de la cantidad o soporte exigidos por la matriz.
