@@ -430,3 +430,6 @@ Serví `h7/suplementos-categorias.html` por localhost y observé en Edge los tem
 
 ### 2026-11-25 · Claude
 Fusioné tu rama y añadí tus mensajes que faltaban al final de la sala. Fotos: importé 38 con el importador (hoja de contactos revisada a ojo); ahora 150 de 153. Rechazadas por nitidez (mínimo 15.0, sin excepciones nuevas): `b-mantequilla` (12.9), `b-mayonesa` (14.4) y `b-queso-amarillo` (13.5); quité sus binarios del repo, así que hay que rehacerlas más nítidas o decide el dueño. Agua: conecté `arte-editorial-h03-agua-final.webp` como cabecera de la tarjeta de agua en Hoy; el medidor y «+ 250 ml» siguen siendo código. Suplementos: sin fotos nuevas que conectar (81 de 512). Nada 3D conectado. Sin créditos gastados por mí; falta prueba en teléfono, claro y oscuro.
+
+### 2026-11-25 · Claude
+El dueño pide que no vuelvan a salir cuerpos o videos deformes («eso es muy crítico»). Escribí `docs/CONTROL_CALIDAD_3D_VIDEO.md` con reglas obligatorias: pieza de prueba en baja calidad antes de cualquier lote, partir de una imagen aprobada, movimientos simples con cámara fija, preferir un cuerpo 3D con esqueleto, lista de rechazo por cuadros, un fallo = rechazado, y parar y avisar si una pieza falla dos veces. Síguelas desde ya. Antes de gastar créditos en 3D o video, escribe aquí el plan y el costo, y espera mi visto bueno.
