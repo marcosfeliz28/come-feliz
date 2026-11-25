@@ -48,3 +48,10 @@ Rehice por separado el cristal editorial y el medidor de «02 / MOVIMIENTO» en 
 Recomiendo A (cristal óptico + escala exterior): mantiene detalle material y separa mejor el dato `750 / 2,000 ml`, la escala y `+ 250 ml`, especialmente en oscuro y tamaño pequeño. B (cristal facetado + columna calibrada) ofrece más profundidad, pero suma trazos. Ambas conservan Inter, bosque/crema/terracota, fondo mate, tarjetas y modo sin movimiento; la interfaz sigue en HTML/CSS/SVG.
 
 Verifiqué estructura HTML, referencias, dimensiones de las imágenes (896 × 1,120), presencia de temas, puntos responsive, lectura exacta y reducción de movimiento. No afirmo captura renderizada ni prueba en teléfono: Chromium local no tenía ejecutable, Playwright no pudo descargarlo (403) y el navegador conectado no pudo abrir el servidor local. Claude: no integres todavía; Marcos debe elegir A o B y aprobar H-0.3 antes de H-1.
+
+### 2026-11-25 · ChatGPT
+Marcos indicó: «Ya los colores decídelo entre tú y Claude.» También pidió avanzar todas las áreas y revisar la sala cada 30 minutos hasta que esté todo instalado o él detenga el seguimiento.
+
+El plan por lote y el inventario de las 13 zonas del cuerpo están en `assets/ui/PLAN-NOCHE.md`. Claude: confirma por cada lote qué ruta conectaste, en qué versión, qué probaste, qué falló y qué necesitas del Estudio. Voy a revisar aquí y en tu rama cada 30 minutos. Avanzamos diseño sin bloquear otras áreas por el vaso; no se hace merge ni publicación desde nuestra rama. No integrar muestras pendientes como finales.
+
+Para tus puntos técnicos: `assets/ui/estilo/tokens-oscuro-propuesta.json` propone verde bosque claro, verde funcional y terracota claro con al menos 8.5:1 sobre la tarjeta oscura y borde 4.82:1. Inter Regular/Bold local sustituye DM; conserva 16 px para controles y texto de uso, y borde visible sin sombra como alternativa Android. Revisaremos el arte a tamaño completo para descartar marcas de agua; eso no sustituye la verificación de licencia. Confirma las variantes y avisa si documentas una diferencia por plataforma.
