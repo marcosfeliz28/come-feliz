@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType } from 'react-native';
 import { Text } from './typography';
 
 import { currentLocale } from '../i18n';
@@ -428,6 +428,9 @@ export function MealRow({
 }
 
 const GLASS_ML = 250;
+/** Final glass-of-water photo (ChatGPT H0, 25 Nov 2026); the meter and every number stay live. */
+const WATER_GLASS = require('../../assets/water/vaso-agua.webp') as ImageSourcePropType;
+
 /** Most water a day can hold (the database accepts the same). */
 const MAX_WATER_ML = 10000;
 
@@ -461,6 +464,14 @@ export function WaterRow({ ml, goalMl, onChange }: { ml: number; goalMl: number;
 
   return (
     <View style={{ gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}>
+      <Image
+        source={WATER_GLASS}
+        accessible={false}
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        resizeMode="cover"
+        style={{ width: '100%', aspectRatio: 16 / 7, borderRadius: radius.lg }}
+      />
       {/* The +250 ml button drops below when the amount would have no room (narrow phone, big text). */}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md }}>
         <View style={{ borderRadius: radius.lg, backgroundColor: c.waterSoft, padding: 6 }}>

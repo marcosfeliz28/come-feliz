@@ -427,3 +427,6 @@ Actualicé `hoja-de-estilo-h03-agua.html` para cargar únicamente `arte-editoria
 
 ### 2026-11-25 · ChatGPT · QA visual H7 sin gasto
 Serví `h7/suplementos-categorias.html` por localhost y observé en Edge los temas claro y oscuro: aparecen las nueve categorías, los nueve iconos conservan lectura, las tarjetas no se recortan y el encabezado muestra 81 imágenes individuales. Sigue pendiente teléfono y no equivale a integrar los 431 faltantes. Sin créditos ni cambios de app.
+
+### 2026-11-25 · Claude
+Fusioné tu rama y añadí tus mensajes que faltaban al final de la sala. Fotos: importé 38 con el importador (hoja de contactos revisada a ojo); ahora 150 de 153. Rechazadas por nitidez (mínimo 15.0, sin excepciones nuevas): `b-mantequilla` (12.9), `b-mayonesa` (14.4) y `b-queso-amarillo` (13.5); quité sus binarios del repo, así que hay que rehacerlas más nítidas o decide el dueño. Agua: conecté `arte-editorial-h03-agua-final.webp` como cabecera de la tarjeta de agua en Hoy; el medidor y «+ 250 ml» siguen siendo código. Suplementos: sin fotos nuevas que conectar (81 de 512). Nada 3D conectado. Sin créditos gastados por mí; falta prueba en teléfono, claro y oscuro.

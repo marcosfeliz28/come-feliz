@@ -3,6 +3,14 @@ import type { FoodPhotoFiles } from './foodPhotos';
 
 /** Each built-in food's own photo (same ids as src/lib/foodPhotoIds.ts): 384 px and 1024 px WebP. */
 export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
+  'b-aji': {
+    small: require('../../assets/food-photos/thumbs/b-aji.webp'),
+    large: require('../../assets/food-photos/webp/b-aji.webp'),
+  },
+  'b-almendras': {
+    small: require('../../assets/food-photos/thumbs/b-almendras.webp'),
+    large: require('../../assets/food-photos/webp/b-almendras.webp'),
+  },
   'b-arroz-integral': {
     small: require('../../assets/food-photos/thumbs/b-arroz-integral.webp'),
     large: require('../../assets/food-photos/webp/b-arroz-integral.webp'),
@@ -19,9 +27,25 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-auyama.webp'),
     large: require('../../assets/food-photos/webp/b-auyama.webp'),
   },
+  'b-azucar': {
+    small: require('../../assets/food-photos/thumbs/b-azucar.webp'),
+    large: require('../../assets/food-photos/webp/b-azucar.webp'),
+  },
+  'b-brocoli': {
+    small: require('../../assets/food-photos/thumbs/b-brocoli.webp'),
+    large: require('../../assets/food-photos/webp/b-brocoli.webp'),
+  },
   'b-carne-molida-80-20': {
     small: require('../../assets/food-photos/thumbs/b-carne-molida-80-20.webp'),
     large: require('../../assets/food-photos/webp/b-carne-molida-80-20.webp'),
+  },
+  'b-cebolla': {
+    small: require('../../assets/food-photos/thumbs/b-cebolla.webp'),
+    large: require('../../assets/food-photos/webp/b-cebolla.webp'),
+  },
+  'b-chocolate-leche': {
+    small: require('../../assets/food-photos/thumbs/b-chocolate-leche.webp'),
+    large: require('../../assets/food-photos/webp/b-chocolate-leche.webp'),
   },
   'b-clara-huevo': {
     small: require('../../assets/food-photos/thumbs/b-clara-huevo.webp'),
@@ -31,17 +55,53 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-corn-flakes.webp'),
     large: require('../../assets/food-photos/webp/b-corn-flakes.webp'),
   },
+  'b-galletas-dulces': {
+    small: require('../../assets/food-photos/thumbs/b-galletas-dulces.webp'),
+    large: require('../../assets/food-photos/webp/b-galletas-dulces.webp'),
+  },
+  'b-galletas-soda': {
+    small: require('../../assets/food-photos/thumbs/b-galletas-soda.webp'),
+    large: require('../../assets/food-photos/webp/b-galletas-soda.webp'),
+  },
   'b-granola': {
     small: require('../../assets/food-photos/thumbs/b-granola.webp'),
     large: require('../../assets/food-photos/webp/b-granola.webp'),
+  },
+  'b-helado-vainilla': {
+    small: require('../../assets/food-photos/thumbs/b-helado-vainilla.webp'),
+    large: require('../../assets/food-photos/webp/b-helado-vainilla.webp'),
   },
   'b-jamon-pavo': {
     small: require('../../assets/food-photos/thumbs/b-jamon-pavo.webp'),
     large: require('../../assets/food-photos/webp/b-jamon-pavo.webp'),
   },
+  'b-ketchup': {
+    small: require('../../assets/food-photos/thumbs/b-ketchup.webp'),
+    large: require('../../assets/food-photos/webp/b-ketchup.webp'),
+  },
+  'b-lechuga': {
+    small: require('../../assets/food-photos/thumbs/b-lechuga.webp'),
+    large: require('../../assets/food-photos/webp/b-lechuga.webp'),
+  },
   'b-lomo-cerdo': {
     small: require('../../assets/food-photos/thumbs/b-lomo-cerdo.webp'),
     large: require('../../assets/food-photos/webp/b-lomo-cerdo.webp'),
+  },
+  'b-maiz': {
+    small: require('../../assets/food-photos/thumbs/b-maiz.webp'),
+    large: require('../../assets/food-photos/webp/b-maiz.webp'),
+  },
+  'b-mani': {
+    small: require('../../assets/food-photos/thumbs/b-mani.webp'),
+    large: require('../../assets/food-photos/webp/b-mani.webp'),
+  },
+  'b-mantequilla-mani': {
+    small: require('../../assets/food-photos/thumbs/b-mantequilla-mani.webp'),
+    large: require('../../assets/food-photos/webp/b-mantequilla-mani.webp'),
+  },
+  'b-miel': {
+    small: require('../../assets/food-photos/thumbs/b-miel.webp'),
+    large: require('../../assets/food-photos/webp/b-miel.webp'),
   },
   'b-muslo-sin-piel': {
     small: require('../../assets/food-photos/thumbs/b-muslo-sin-piel.webp'),
@@ -59,6 +119,14 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-papa-hervida.webp'),
     large: require('../../assets/food-photos/webp/b-papa-hervida.webp'),
   },
+  'b-papas-fritas': {
+    small: require('../../assets/food-photos/thumbs/b-papas-fritas.webp'),
+    large: require('../../assets/food-photos/webp/b-papas-fritas.webp'),
+  },
+  'b-papitas': {
+    small: require('../../assets/food-photos/thumbs/b-papitas.webp'),
+    large: require('../../assets/food-photos/webp/b-papitas.webp'),
+  },
   'b-pasta': {
     small: require('../../assets/food-photos/thumbs/b-pasta.webp'),
     large: require('../../assets/food-photos/webp/b-pasta.webp'),
@@ -70,6 +138,14 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'b-pechuga-plancha': {
     small: require('../../assets/food-photos/thumbs/b-pechuga-plancha.webp'),
     large: require('../../assets/food-photos/webp/b-pechuga-plancha.webp'),
+  },
+  'b-pepino': {
+    small: require('../../assets/food-photos/thumbs/b-pepino.webp'),
+    large: require('../../assets/food-photos/webp/b-pepino.webp'),
+  },
+  'b-pizza-queso': {
+    small: require('../../assets/food-photos/thumbs/b-pizza-queso.webp'),
+    large: require('../../assets/food-photos/webp/b-pizza-queso.webp'),
   },
   'b-pure-papa': {
     small: require('../../assets/food-photos/thumbs/b-pure-papa.webp'),
@@ -83,6 +159,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-remolacha.webp'),
     large: require('../../assets/food-photos/webp/b-remolacha.webp'),
   },
+  'b-repollo': {
+    small: require('../../assets/food-photos/thumbs/b-repollo.webp'),
+    large: require('../../assets/food-photos/webp/b-repollo.webp'),
+  },
   'b-res-magra': {
     small: require('../../assets/food-photos/thumbs/b-res-magra.webp'),
     large: require('../../assets/food-photos/webp/b-res-magra.webp'),
@@ -90,6 +170,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'b-salami': {
     small: require('../../assets/food-photos/thumbs/b-salami.webp'),
     large: require('../../assets/food-photos/webp/b-salami.webp'),
+  },
+  'b-salchicha': {
+    small: require('../../assets/food-photos/thumbs/b-salchicha.webp'),
+    large: require('../../assets/food-photos/webp/b-salchicha.webp'),
   },
   'b-salmon': {
     small: require('../../assets/food-photos/thumbs/b-salmon.webp'),
@@ -99,13 +183,29 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-sardinas.webp'),
     large: require('../../assets/food-photos/webp/b-sardinas.webp'),
   },
+  'b-tomate': {
+    small: require('../../assets/food-photos/thumbs/b-tomate.webp'),
+    large: require('../../assets/food-photos/webp/b-tomate.webp'),
+  },
+  'b-vainitas': {
+    small: require('../../assets/food-photos/thumbs/b-vainitas.webp'),
+    large: require('../../assets/food-photos/webp/b-vainitas.webp'),
+  },
   'b-whey': {
     small: require('../../assets/food-photos/thumbs/b-whey.webp'),
     large: require('../../assets/food-photos/webp/b-whey.webp'),
   },
+  'b-yogur-griego': {
+    small: require('../../assets/food-photos/thumbs/b-yogur-griego.webp'),
+    large: require('../../assets/food-photos/webp/b-yogur-griego.webp'),
+  },
   'b-yogur-natural': {
     small: require('../../assets/food-photos/thumbs/b-yogur-natural.webp'),
     large: require('../../assets/food-photos/webp/b-yogur-natural.webp'),
+  },
+  'b-zanahoria': {
+    small: require('../../assets/food-photos/thumbs/b-zanahoria.webp'),
+    large: require('../../assets/food-photos/webp/b-zanahoria.webp'),
   },
   'do-arenque-guisado': {
     small: require('../../assets/food-photos/thumbs/do-arenque-guisado.webp'),
@@ -355,9 +455,33 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/dr-ron.webp'),
     large: require('../../assets/food-photos/webp/dr-ron.webp'),
   },
+  'fr-aguacate': {
+    small: require('../../assets/food-photos/thumbs/fr-aguacate.webp'),
+    large: require('../../assets/food-photos/webp/fr-aguacate.webp'),
+  },
   'fr-china': {
     small: require('../../assets/food-photos/thumbs/fr-china.webp'),
     large: require('../../assets/food-photos/webp/fr-china.webp'),
+  },
+  'fr-chinola': {
+    small: require('../../assets/food-photos/thumbs/fr-chinola.webp'),
+    large: require('../../assets/food-photos/webp/fr-chinola.webp'),
+  },
+  'fr-coco': {
+    small: require('../../assets/food-photos/thumbs/fr-coco.webp'),
+    large: require('../../assets/food-photos/webp/fr-coco.webp'),
+  },
+  'fr-fresas': {
+    small: require('../../assets/food-photos/thumbs/fr-fresas.webp'),
+    large: require('../../assets/food-photos/webp/fr-fresas.webp'),
+  },
+  'fr-guanabana': {
+    small: require('../../assets/food-photos/thumbs/fr-guanabana.webp'),
+    large: require('../../assets/food-photos/webp/fr-guanabana.webp'),
+  },
+  'fr-guayaba': {
+    small: require('../../assets/food-photos/thumbs/fr-guayaba.webp'),
+    large: require('../../assets/food-photos/webp/fr-guayaba.webp'),
   },
   'fr-guineo-maduro': {
     small: require('../../assets/food-photos/thumbs/fr-guineo-maduro.webp'),
@@ -367,9 +491,37 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/fr-lechosa.webp'),
     large: require('../../assets/food-photos/webp/fr-lechosa.webp'),
   },
+  'fr-limon': {
+    small: require('../../assets/food-photos/thumbs/fr-limon.webp'),
+    large: require('../../assets/food-photos/webp/fr-limon.webp'),
+  },
+  'fr-manzana': {
+    small: require('../../assets/food-photos/thumbs/fr-manzana.webp'),
+    large: require('../../assets/food-photos/webp/fr-manzana.webp'),
+  },
+  'fr-melon': {
+    small: require('../../assets/food-photos/thumbs/fr-melon.webp'),
+    large: require('../../assets/food-photos/webp/fr-melon.webp'),
+  },
+  'fr-nispero': {
+    small: require('../../assets/food-photos/thumbs/fr-nispero.webp'),
+    large: require('../../assets/food-photos/webp/fr-nispero.webp'),
+  },
   'fr-pina': {
     small: require('../../assets/food-photos/thumbs/fr-pina.webp'),
     large: require('../../assets/food-photos/webp/fr-pina.webp'),
+  },
+  'fr-sandia': {
+    small: require('../../assets/food-photos/thumbs/fr-sandia.webp'),
+    large: require('../../assets/food-photos/webp/fr-sandia.webp'),
+  },
+  'fr-uvas': {
+    small: require('../../assets/food-photos/thumbs/fr-uvas.webp'),
+    large: require('../../assets/food-photos/webp/fr-uvas.webp'),
+  },
+  'fr-zapote': {
+    small: require('../../assets/food-photos/thumbs/fr-zapote.webp'),
+    large: require('../../assets/food-photos/webp/fr-zapote.webp'),
   },
   'la-arepa': {
     small: require('../../assets/food-photos/thumbs/la-arepa.webp'),

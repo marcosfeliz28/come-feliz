@@ -1,6 +1,64 @@
 {
  "photos": [
   {
+   "food": "b-aji",
+   "file": "b-aji.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "3d94d451f599c112825add49fc2f7d91e45dcb09b73712ba9ed771eb7da679ab",
+    "detail": 26.8,
+    "fineRatio": 0.967
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-aji.webp",
+     "bytes": 124306,
+     "sha256": "3d94d451f599c112825add49fc2f7d91e45dcb09b73712ba9ed771eb7da679ab",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-aji.webp",
+     "bytes": 14820,
+     "sha256": "95b705abb0127d6f02a755948b5a66053b59c633fa24f243c7614acf6d007273",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-almendras",
+   "file": "b-almendras.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "396d7be1fe688ad248a1c7502f55f9237c0e42bd16e8e10520b22031031a30a9",
+    "detail": 31.7,
+    "fineRatio": 0.901
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-almendras.webp",
+     "bytes": 145424,
+     "sha256": "396d7be1fe688ad248a1c7502f55f9237c0e42bd16e8e10520b22031031a30a9",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-almendras.webp",
+     "bytes": 18450,
+     "sha256": "0a9869ea1f5a2771d50e504449d618da75a21c92efb98c587be66bbbe8aaf4f2",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "b-arroz-integral",
    "file": "b-arroz-integral.webp",
    "origin": "ChatGPT",
@@ -117,6 +175,64 @@
    }
   },
   {
+   "food": "b-azucar",
+   "file": "b-azucar.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "17faecb8c5ba0f53630e910d98bd41619c9e439ecfefa6b53dc184f54113434b",
+    "detail": 17.5,
+    "fineRatio": 0.784
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-azucar.webp",
+     "bytes": 89192,
+     "sha256": "17faecb8c5ba0f53630e910d98bd41619c9e439ecfefa6b53dc184f54113434b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-azucar.webp",
+     "bytes": 11182,
+     "sha256": "b8122c0f55cf4efba429999df8595c72a08cd770ed91c1fcb586acc7470eb713",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-brocoli",
+   "file": "b-brocoli.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "4c2c8ca6890628c9c5aa1e8184695f3519d4dd6801780cc55f70490f5ed594c5",
+    "detail": 28.5,
+    "fineRatio": 0.775
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-brocoli.webp",
+     "bytes": 133092,
+     "sha256": "4c2c8ca6890628c9c5aa1e8184695f3519d4dd6801780cc55f70490f5ed594c5",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-brocoli.webp",
+     "bytes": 20092,
+     "sha256": "1aa7d11778aaff4daec918a33d7e9be91afbb647f9faeac8a4ec9188f45a39de",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "b-carne-molida-80-20",
    "file": "b-carne-molida-80-20.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -141,6 +257,64 @@
      "path": "assets/food-photos/thumbs/b-carne-molida-80-20.webp",
      "bytes": 46602,
      "sha256": "79c784985d39f0b81d1808480a7d9b4fe56b8651c3b43f7a43ab6bc69439a3e7",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-cebolla",
+   "file": "b-cebolla.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "8af9c9a36f2102f835a39c44e28c6ec007047008fc034ef732b0f32bf20bb62b",
+    "detail": 21.2,
+    "fineRatio": 0.875
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-cebolla.webp",
+     "bytes": 90042,
+     "sha256": "8af9c9a36f2102f835a39c44e28c6ec007047008fc034ef732b0f32bf20bb62b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-cebolla.webp",
+     "bytes": 11212,
+     "sha256": "62f704d692fe7c51b4a5cb1b7f8278af4003b6b275db48033b9ae42e8bdde4d4",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-chocolate-leche",
+   "file": "b-chocolate-leche.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "8ea9346b672c1f36f9711779ae5455d7aa03b9f8081853234ca648d761ff3e43",
+    "detail": 21.2,
+    "fineRatio": 0.86
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-chocolate-leche.webp",
+     "bytes": 106334,
+     "sha256": "8ea9346b672c1f36f9711779ae5455d7aa03b9f8081853234ca648d761ff3e43",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-chocolate-leche.webp",
+     "bytes": 12102,
+     "sha256": "2c88054ab0c198652def84d4ddb914b935f6f2ab8e2fc5613b7f587835ed4c74",
      "copiedFromBatch": true
     }
    }
@@ -204,6 +378,64 @@
    }
   },
   {
+   "food": "b-galletas-dulces",
+   "file": "b-galletas-dulces.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2b13ce1f2c2c2e27d12c7bec726ae18a53775972690efc8ea55fb46c229ceec5",
+    "detail": 21.4,
+    "fineRatio": 0.88
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-galletas-dulces.webp",
+     "bytes": 139346,
+     "sha256": "2b13ce1f2c2c2e27d12c7bec726ae18a53775972690efc8ea55fb46c229ceec5",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-galletas-dulces.webp",
+     "bytes": 15102,
+     "sha256": "1c1e102d6b40b38b57640fafd2fdef6df8011e7b65a40c234397c04e188932aa",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-galletas-soda",
+   "file": "b-galletas-soda.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2df0c77a6a4ec0a76f710cbc81d46c25b549a9467f50e05f3b29feb95717b8c8",
+    "detail": 21.2,
+    "fineRatio": 0.805
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-galletas-soda.webp",
+     "bytes": 114060,
+     "sha256": "2df0c77a6a4ec0a76f710cbc81d46c25b549a9467f50e05f3b29feb95717b8c8",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-galletas-soda.webp",
+     "bytes": 16626,
+     "sha256": "048d792236f9b5a922e423b47296fdc28ee06c51fe83b888c8cfd05674860ccb",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "b-granola",
    "file": "b-granola.webp",
    "origin": "ChatGPT",
@@ -228,6 +460,35 @@
      "path": "assets/food-photos/thumbs/b-granola.webp",
      "bytes": 12108,
      "sha256": "7a55fde85e5df95b4677849d0c9c28e7e06c6c1ba618c1c2dd54464f68919302",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-helado-vainilla",
+   "file": "b-helado-vainilla.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "e974e366485d6653064de2f2da1736af203506040d85964af05b7228d8c7f04b",
+    "detail": 15.6,
+    "fineRatio": 0.716
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-helado-vainilla.webp",
+     "bytes": 81980,
+     "sha256": "e974e366485d6653064de2f2da1736af203506040d85964af05b7228d8c7f04b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-helado-vainilla.webp",
+     "bytes": 12060,
+     "sha256": "05ccf55b1fa9aa829612ad58be7663e894fe2f026f1e288b8f3a81018d9f9376",
      "copiedFromBatch": true
     }
    }
@@ -262,6 +523,64 @@
    }
   },
   {
+   "food": "b-ketchup",
+   "file": "b-ketchup.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "4dc218cdf3888bb9741054d81f9d4390efdabc35cec6e761f144208cb7e8bc04",
+    "detail": 24.3,
+    "fineRatio": 0.854
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-ketchup.webp",
+     "bytes": 101714,
+     "sha256": "4dc218cdf3888bb9741054d81f9d4390efdabc35cec6e761f144208cb7e8bc04",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-ketchup.webp",
+     "bytes": 13960,
+     "sha256": "e33992ba5e9a72e0139514c42b7f3da2394f02c15472029150aa7f570215932b",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-lechuga",
+   "file": "b-lechuga.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "44383e1ac0d76d7902b3cb8367f6381482f4bfc72a091fe9501263bcdb858a94",
+    "detail": 24.4,
+    "fineRatio": 0.778
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-lechuga.webp",
+     "bytes": 107228,
+     "sha256": "44383e1ac0d76d7902b3cb8367f6381482f4bfc72a091fe9501263bcdb858a94",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-lechuga.webp",
+     "bytes": 16734,
+     "sha256": "f6e4e655581e5f151d35b88347cc80c135392b0b2053e286df56eab2065ec83a",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "b-lomo-cerdo",
    "file": "b-lomo-cerdo.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -286,6 +605,122 @@
      "path": "assets/food-photos/thumbs/b-lomo-cerdo.webp",
      "bytes": 36766,
      "sha256": "1236d811847c78c1708e26fdf948362fdcc73cdf79e7436ef6b514bd61b10614",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-maiz",
+   "file": "b-maiz.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "e30da3aed9d2c291f223a78ff78ac3b292468eb647cbd6d609d435b9bc2599d6",
+    "detail": 17.9,
+    "fineRatio": 0.782
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-maiz.webp",
+     "bytes": 94168,
+     "sha256": "e30da3aed9d2c291f223a78ff78ac3b292468eb647cbd6d609d435b9bc2599d6",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-maiz.webp",
+     "bytes": 13166,
+     "sha256": "1b03bb301652c2df5731a67981bede98d1e3a6cf8e9a79fb031a0da05c16a9a1",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-mani",
+   "file": "b-mani.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "22835e7576b7239217c08175e6b6026030826ff36c3c4316170b0fe976d5e026",
+    "detail": 24.4,
+    "fineRatio": 0.808
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-mani.webp",
+     "bytes": 129102,
+     "sha256": "22835e7576b7239217c08175e6b6026030826ff36c3c4316170b0fe976d5e026",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-mani.webp",
+     "bytes": 18234,
+     "sha256": "c553ffe97a5956b7744d95c34875a031ba2a6e37c78055af41568da87a4270be",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-mantequilla-mani",
+   "file": "b-mantequilla-mani.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "fafdc01031142f6e38104171fb3f17a2489230218ed9e949795d670ea648bfc9",
+    "detail": 20.8,
+    "fineRatio": 0.833
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-mantequilla-mani.webp",
+     "bytes": 109476,
+     "sha256": "fafdc01031142f6e38104171fb3f17a2489230218ed9e949795d670ea648bfc9",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-mantequilla-mani.webp",
+     "bytes": 14310,
+     "sha256": "043efdd979b4b0c2a20132e1b8e4155f32e5fd69d9dea0a05945f8b8a7950d0c",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-miel",
+   "file": "b-miel.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "f72b6bf8f711592588f5248fe3cf55a19fba61d6199a67ebb946feecbbab3364",
+    "detail": 16.5,
+    "fineRatio": 0.776
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-miel.webp",
+     "bytes": 81878,
+     "sha256": "f72b6bf8f711592588f5248fe3cf55a19fba61d6199a67ebb946feecbbab3364",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-miel.webp",
+     "bytes": 11110,
+     "sha256": "8e5bf497fdfd6da8f9af53beab181058d57d5bc2f7ea38e1e4ca7aad8ad71119",
      "copiedFromBatch": true
     }
    }
@@ -403,6 +838,64 @@
    }
   },
   {
+   "food": "b-papas-fritas",
+   "file": "b-papas-fritas.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "841cd2e5fce6607744ccfeca4a752ec71d8b18d8504d43c852a88b720f8b5533",
+    "detail": 20.4,
+    "fineRatio": 0.79
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-papas-fritas.webp",
+     "bytes": 108148,
+     "sha256": "841cd2e5fce6607744ccfeca4a752ec71d8b18d8504d43c852a88b720f8b5533",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-papas-fritas.webp",
+     "bytes": 16018,
+     "sha256": "8d2cd7d124ccea6894bc33cf4d43550c495efb659d73bf4436b6945bcf9d2314",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-papitas",
+   "file": "b-papitas.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "fd38dfc7f8fa0b98099a0d7ecfe34d4a4e73d619d343c9dcf54b170d87a3071b",
+    "detail": 22.2,
+    "fineRatio": 0.88
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-papitas.webp",
+     "bytes": 121132,
+     "sha256": "fd38dfc7f8fa0b98099a0d7ecfe34d4a4e73d619d343c9dcf54b170d87a3071b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-papitas.webp",
+     "bytes": 14330,
+     "sha256": "c1ff5cf67d89d0c48e2e4f3ed49b314eba4495a9450ffe8bab581c731116c949",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "b-pasta",
    "file": "b-pasta.webp",
    "origin": "ChatGPT",
@@ -485,6 +978,64 @@
      "path": "assets/food-photos/thumbs/b-pechuga-plancha.webp",
      "bytes": 33650,
      "sha256": "9773712b9df8bfce54b5f86984164961b214116403bc5fed528ffe81de05aa50",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-pepino",
+   "file": "b-pepino.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "c149cfadfa5884f31f22df7ca2ccd9076396177eca90099f86838b71b58964ce",
+    "detail": 23.0,
+    "fineRatio": 0.913
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-pepino.webp",
+     "bytes": 106660,
+     "sha256": "c149cfadfa5884f31f22df7ca2ccd9076396177eca90099f86838b71b58964ce",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-pepino.webp",
+     "bytes": 12506,
+     "sha256": "6ec6ee991748d01711043eaaf516fe97c6962c9b8d70fc129482f8979d99a2b5",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-pizza-queso",
+   "file": "b-pizza-queso.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "bff41364d3faadd0ee60c4fb76c50c8cfb741940e68c2b2f03ae0e8e7f660d59",
+    "detail": 26.5,
+    "fineRatio": 0.853
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-pizza-queso.webp",
+     "bytes": 149774,
+     "sha256": "bff41364d3faadd0ee60c4fb76c50c8cfb741940e68c2b2f03ae0e8e7f660d59",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-pizza-queso.webp",
+     "bytes": 18712,
+     "sha256": "d35484b296ca252e7e7ab43b95da84cc0295b88d2e82a0cc6cb068bab71ed393",
      "copiedFromBatch": true
     }
    }
@@ -575,6 +1126,35 @@
    }
   },
   {
+   "food": "b-repollo",
+   "file": "b-repollo.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "aa0f969669e009a89d9610b9ea198b016262b274f7f77d668b750f59549f812e",
+    "detail": 26.2,
+    "fineRatio": 0.759
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-repollo.webp",
+     "bytes": 121504,
+     "sha256": "aa0f969669e009a89d9610b9ea198b016262b274f7f77d668b750f59549f812e",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-repollo.webp",
+     "bytes": 20242,
+     "sha256": "bdf654979b27da459a4a176c072d0d0553ef33d01f3ae94222d9ebc4e328b262",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "b-res-magra",
    "file": "b-res-magra.webp",
    "origin": "Higgsfield (GPT Image 2.5, calidad máxima, 1K)",
@@ -628,6 +1208,35 @@
      "path": "assets/food-photos/thumbs/b-salami.webp",
      "bytes": 38082,
      "sha256": "6e6c30ada8c3936a416d0d6dbb99ff7ac28e24f9951f68868412ebf491b7af56",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-salchicha",
+   "file": "b-salchicha.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "ca1de044bcafe51d3d8f498715afb9af0fbe4771e6d4c01557543db3792c9588",
+    "detail": 31.9,
+    "fineRatio": 0.915
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-salchicha.webp",
+     "bytes": 144520,
+     "sha256": "ca1de044bcafe51d3d8f498715afb9af0fbe4771e6d4c01557543db3792c9588",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-salchicha.webp",
+     "bytes": 15854,
+     "sha256": "29b1dfa0a785bae5539bb932617890f84d0c16021a59a4e325d20f38ca90c141",
      "copiedFromBatch": true
     }
    }
@@ -691,6 +1300,64 @@
    }
   },
   {
+   "food": "b-tomate",
+   "file": "b-tomate.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "64f67c791777524fcc9e5a2bded406b5f63e92b050b1a0ffebb638870c953dcf",
+    "detail": 24.9,
+    "fineRatio": 0.917
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-tomate.webp",
+     "bytes": 129042,
+     "sha256": "64f67c791777524fcc9e5a2bded406b5f63e92b050b1a0ffebb638870c953dcf",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-tomate.webp",
+     "bytes": 16372,
+     "sha256": "0450c45ab52454bec650ab3b06e4fb79e36611b7cf1dc02bbc27eef64adf328f",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-vainitas",
+   "file": "b-vainitas.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "0978e9f22760b8dd1d6c74c2a846a896a3915dc0f8dc73e0d64d52fa3168aa43",
+    "detail": 21.1,
+    "fineRatio": 0.766
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-vainitas.webp",
+     "bytes": 101536,
+     "sha256": "0978e9f22760b8dd1d6c74c2a846a896a3915dc0f8dc73e0d64d52fa3168aa43",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-vainitas.webp",
+     "bytes": 14430,
+     "sha256": "a6a5e3f2496acd8967c78eef29bb01a8f0f41869fc7f42a2f6ae449966a744f9",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "b-whey",
    "file": "b-whey.webp",
    "origin": "ChatGPT",
@@ -720,6 +1387,35 @@
    }
   },
   {
+   "food": "b-yogur-griego",
+   "file": "b-yogur-griego.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "1256dfb0ac200fcfb020fb48eaf667bf289d820fc03a47aa4a27c98cf33c84d1",
+    "detail": 15.7,
+    "fineRatio": 0.792
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-yogur-griego.webp",
+     "bytes": 76914,
+     "sha256": "1256dfb0ac200fcfb020fb48eaf667bf289d820fc03a47aa4a27c98cf33c84d1",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-yogur-griego.webp",
+     "bytes": 10718,
+     "sha256": "7f1d17e5a4a81b6ec7f4762cf7ff871a8d52dd0dbf4030da86ed8e123aab0b87",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "b-yogur-natural",
    "file": "b-yogur-natural.png",
    "origin": "ChatGPT",
@@ -743,6 +1439,35 @@
      "path": "assets/food-photos/thumbs/b-yogur-natural.webp",
      "bytes": 7200,
      "sha256": "1eb407e702c6726cc31524ceef4e63393ae4fb4d7adc7f87c12720a4e430e870"
+    }
+   }
+  },
+  {
+   "food": "b-zanahoria",
+   "file": "b-zanahoria.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "5fe352663e1e927d6c5ef8d0e275a9152a42d43b6ca143201b0923a8916eaeb5",
+    "detail": 24.1,
+    "fineRatio": 0.911
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-zanahoria.webp",
+     "bytes": 129882,
+     "sha256": "5fe352663e1e927d6c5ef8d0e275a9152a42d43b6ca143201b0923a8916eaeb5",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-zanahoria.webp",
+     "bytes": 14598,
+     "sha256": "af31d67a4cb7b90aa9725b369979e9926cc6e908844c0a97c03c4c065b2e3de3",
+     "copiedFromBatch": true
     }
    }
   },
@@ -2545,6 +3270,35 @@
    }
   },
   {
+   "food": "fr-aguacate",
+   "file": "fr-aguacate.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "9b9eecb809bd494714228cbb3ce80f2bd8e1250e77e4a16dab19dc51f16d9225",
+    "detail": 25.0,
+    "fineRatio": 0.848
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-aguacate.webp",
+     "bytes": 109864,
+     "sha256": "9b9eecb809bd494714228cbb3ce80f2bd8e1250e77e4a16dab19dc51f16d9225",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-aguacate.webp",
+     "bytes": 13848,
+     "sha256": "b581b30b41463b285c3362f8dc9ca3ecafca2caa3aefe6773a082c6fade1383f",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "fr-china",
    "file": "fr-china.webp",
    "origin": "ChatGPT",
@@ -2569,6 +3323,151 @@
      "path": "assets/food-photos/thumbs/fr-china.webp",
      "bytes": 15530,
      "sha256": "a27f03b6389af2d33f36024492108d632e3e2b5ee3aa761bc022ab578cc70c8e",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-chinola",
+   "file": "fr-chinola.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "637dea493d1b532298025efcf9e8de26d969e9c99c89f906e886b4aad8606941",
+    "detail": 20.2,
+    "fineRatio": 0.81
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-chinola.webp",
+     "bytes": 109636,
+     "sha256": "637dea493d1b532298025efcf9e8de26d969e9c99c89f906e886b4aad8606941",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-chinola.webp",
+     "bytes": 15146,
+     "sha256": "f44fe962b1efbf112186a146a46e4c0d505b09fbbe26a339beaec80405fb602e",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-coco",
+   "file": "fr-coco.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "98b51fd11d7366b37400a49dc90983583715145ab0459ed7b748c5b1547ffba5",
+    "detail": 20.1,
+    "fineRatio": 0.836
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-coco.webp",
+     "bytes": 72244,
+     "sha256": "98b51fd11d7366b37400a49dc90983583715145ab0459ed7b748c5b1547ffba5",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-coco.webp",
+     "bytes": 10634,
+     "sha256": "8b9a8545597101f22885bf942f5cd512347f422aa0073e06b431897dd5958f8c",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-fresas",
+   "file": "fr-fresas.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "9c16c88c5c7742d03c23377102e1d53a7e7e9a225d58224efc6b7716d9bf0a6b",
+    "detail": 28.3,
+    "fineRatio": 0.793
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-fresas.webp",
+     "bytes": 147168,
+     "sha256": "9c16c88c5c7742d03c23377102e1d53a7e7e9a225d58224efc6b7716d9bf0a6b",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-fresas.webp",
+     "bytes": 21788,
+     "sha256": "512179b3fcee6879bc170a4ecba94ce73e8279cbf09473c668c468171b9b949e",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-guanabana",
+   "file": "fr-guanabana.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "bc2d5a61432957d4fefa652e4503845acb8b3ef6993b5d091b56377602491b74",
+    "detail": 31.0,
+    "fineRatio": 0.961
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-guanabana.webp",
+     "bytes": 153940,
+     "sha256": "bc2d5a61432957d4fefa652e4503845acb8b3ef6993b5d091b56377602491b74",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-guanabana.webp",
+     "bytes": 19672,
+     "sha256": "18fdf361d5fcaa94ddaff3b1aa29c07a09f4614a2bb6dffa5dc61c92e7a62d5d",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-guayaba",
+   "file": "fr-guayaba.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "25ee9225ae94f541a7ab4a7b57ac3a90fb6adf05c1ac4347145be26fcb4fd702",
+    "detail": 21.0,
+    "fineRatio": 0.872
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-guayaba.webp",
+     "bytes": 117938,
+     "sha256": "25ee9225ae94f541a7ab4a7b57ac3a90fb6adf05c1ac4347145be26fcb4fd702",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-guayaba.webp",
+     "bytes": 13236,
+     "sha256": "13b3380b873f42338e087dd9b898248c54c8ed5796c8f21d69f33fb384bda78a",
      "copiedFromBatch": true
     }
    }
@@ -2632,6 +3531,122 @@
    }
   },
   {
+   "food": "fr-limon",
+   "file": "fr-limon.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "a3b7e2b1620a1a2519b3cbcacc40867c4c76b599570a0f96d4e4edb902033e4c",
+    "detail": 23.7,
+    "fineRatio": 0.847
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-limon.webp",
+     "bytes": 78020,
+     "sha256": "a3b7e2b1620a1a2519b3cbcacc40867c4c76b599570a0f96d4e4edb902033e4c",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-limon.webp",
+     "bytes": 11316,
+     "sha256": "90201b81ae3a9fd0df6925dd7d7f23ed45718b65e8a2da10727757407741da3c",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-manzana",
+   "file": "fr-manzana.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "49c790a5815c29be8d50afbaba673b10c6c78bf7e06744afd3d1d647d10ec1b3",
+    "detail": 18.7,
+    "fineRatio": 0.814
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-manzana.webp",
+     "bytes": 101268,
+     "sha256": "49c790a5815c29be8d50afbaba673b10c6c78bf7e06744afd3d1d647d10ec1b3",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-manzana.webp",
+     "bytes": 12094,
+     "sha256": "900c5ab165612217cae382ae57d364b0119d712d120ed6754f8535a0c44da598",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-melon",
+   "file": "fr-melon.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2a5d99b1ed0872ddfbff75bac6c1dceba6282e435b3a418d600b26e4bc16a12f",
+    "detail": 18.4,
+    "fineRatio": 0.779
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-melon.webp",
+     "bytes": 85380,
+     "sha256": "2a5d99b1ed0872ddfbff75bac6c1dceba6282e435b3a418d600b26e4bc16a12f",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-melon.webp",
+     "bytes": 11162,
+     "sha256": "bd1cd77a74f65677cf5afd1f065c4285e34ac222ef98acb90cdb03c41a70d327",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-nispero",
+   "file": "fr-nispero.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "ad74683b9beec8d59c85605d946aac739bf7714e98253073724f7fa245e8ce6f",
+    "detail": 20.8,
+    "fineRatio": 0.857
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-nispero.webp",
+     "bytes": 125844,
+     "sha256": "ad74683b9beec8d59c85605d946aac739bf7714e98253073724f7fa245e8ce6f",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-nispero.webp",
+     "bytes": 13976,
+     "sha256": "a3a066c045f1e48f4712c0a109e3627989588723b7a2c31cf31185b85beb4dff",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
    "food": "fr-pina",
    "file": "fr-pina.webp",
    "origin": "ChatGPT",
@@ -2656,6 +3671,93 @@
      "path": "assets/food-photos/thumbs/fr-pina.webp",
      "bytes": 21560,
      "sha256": "46bc1b3313ee7cbb08b408f22e6db521eba69f9c3cd9cad8a5ea911230442d95",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-sandia",
+   "file": "fr-sandia.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "cdfb35c6b4aa20f7bf10a5808ba0062ef3e2649ffd0c3c36da1ceb0b2aa5e67a",
+    "detail": 23.0,
+    "fineRatio": 0.878
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-sandia.webp",
+     "bytes": 107404,
+     "sha256": "cdfb35c6b4aa20f7bf10a5808ba0062ef3e2649ffd0c3c36da1ceb0b2aa5e67a",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-sandia.webp",
+     "bytes": 12968,
+     "sha256": "a4f3494124f308ecad8f460573be87d69a2fd9b1049776779c4f86c2d08d1b00",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-uvas",
+   "file": "fr-uvas.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "0be1d5fb872e552fce032bfda94d078682672f3498f196495e07ccff4481d516",
+    "detail": 26.6,
+    "fineRatio": 0.868
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-uvas.webp",
+     "bytes": 123796,
+     "sha256": "0be1d5fb872e552fce032bfda94d078682672f3498f196495e07ccff4481d516",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-uvas.webp",
+     "bytes": 16618,
+     "sha256": "22957698b81e87dd24e9c7f40d41edaa0ba53eed517924c41e302fdffffd3b02",
+     "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "fr-zapote",
+   "file": "fr-zapote.webp",
+   "origin": "ChatGPT",
+   "batch": "Tanda 25 nov restantes",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "WEBP",
+    "sha256": "2b4960dcbb8cfd5b94cb1bb7f2c72d6a1aaf97e8729a4aed39bd37f43c9394d4",
+    "detail": 33.4,
+    "fineRatio": 0.949
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/fr-zapote.webp",
+     "bytes": 169214,
+     "sha256": "2b4960dcbb8cfd5b94cb1bb7f2c72d6a1aaf97e8729a4aed39bd37f43c9394d4",
+     "copiedFromBatch": true
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/fr-zapote.webp",
+     "bytes": 19566,
+     "sha256": "043e73094e45bd289d0db2bb822d1bf6a3a17b53cd3b774ce2b6947a274ee69d",
      "copiedFromBatch": true
     }
    }

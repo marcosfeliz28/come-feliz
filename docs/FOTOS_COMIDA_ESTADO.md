@@ -2,57 +2,19 @@
 
 Generado por `python3 scripts/food-photos-status.py` a partir de `src/lib/foodPhotoIds.ts` (registro de la app) y la tabla de `docs/FOTOS_PARA_CHATGPT_153.md`. No se edita a mano.
 
-**Pedidas: 153 · registradas: 112 · faltan: 41**
+**Pedidas: 153 · registradas: 150 · faltan: 3**
 
 Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop marfil, sin parecer harina). `b-queso-cheddar` (detalle 14.5) y `b-yogur-natural` (14.1) se importaron por excepción documentada en `scripts/import-food-photos.py` (mínimo 14.0 solo para esos dos ids; el umbral global sigue en 15.0): aprobadas a ojo por Claude, 25 nov 2026.
 
-## Faltan (41)
+## Faltan (3)
 
 | # | Id | Alimento | Tanda |
 |---|---|---|---|
-| 92 | `b-salchicha` | Salchicha (hot dog) | Tanda 5 |
-| 105 | `b-yogur-griego` | Yogur griego natural (descremado) | Tanda 6 |
 | 107 | `b-queso-amarillo` | Queso amarillo (americano, en lonjas) | Tanda 6 |
 | 108 | `b-mantequilla` | Mantequilla | Tanda 6 |
 | 109 | `b-mayonesa` | Mayonesa | Tanda 6 |
-| 110 | `b-mantequilla-mani` | Mantequilla de maní | Tanda 6 |
-| 111 | `b-ketchup` | Kétchup | Tanda 6 |
-| 112 | `b-azucar` | Azúcar blanca | Tanda 6 |
-| 113 | `b-miel` | Miel de abeja | Tanda 6 |
-| 114 | `b-chocolate-leche` | Chocolate con leche (barra) | Tanda 6 |
-| 115 | `b-galletas-dulces` | Galletas dulces | Tanda 6 |
-| 116 | `b-helado-vainilla` | Helado de vainilla | Tanda 6 |
-| 117 | `b-galletas-soda` | Galletas de soda | Tanda 6 |
-| 118 | `b-mani` | Maní tostado | Tanda 6 |
-| 119 | `b-almendras` | Almendras | Tanda 6 |
-| 120 | `b-papitas` | Papitas de bolsa | Tanda 6 |
-| 121 | `b-papas-fritas` | Papas fritas | Tanda 7 |
-| 122 | `b-pizza-queso` | Pizza de queso | Tanda 7 |
-| 125 | `b-lechuga` | Lechuga | Tanda 7 |
-| 126 | `b-tomate` | Tomate | Tanda 7 |
-| 127 | `b-pepino` | Pepino | Tanda 7 |
-| 128 | `b-zanahoria` | Zanahoria | Tanda 7 |
-| 129 | `b-brocoli` | Brócoli al vapor | Tanda 7 |
-| 130 | `b-repollo` | Repollo | Tanda 7 |
-| 131 | `b-cebolla` | Cebolla | Tanda 7 |
-| 132 | `b-aji` | Ají morrón / pimiento | Tanda 7 |
-| 134 | `b-vainitas` | Vainitas hervidas | Tanda 7 |
-| 135 | `b-maiz` | Maíz hervido (mazorca) | Tanda 7 |
-| 141 | `fr-sandia` | Sandía | Tanda 8 |
-| 142 | `fr-melon` | Melón | Tanda 8 |
-| 143 | `fr-manzana` | Manzana | Tanda 8 |
-| 144 | `fr-uvas` | Uvas | Tanda 8 |
-| 145 | `fr-fresas` | Fresas | Tanda 8 |
-| 146 | `fr-chinola` | Chinola (pulpa) | Tanda 8 |
-| 147 | `fr-guanabana` | Guanábana | Tanda 8 |
-| 148 | `fr-zapote` | Zapote (mamey) | Tanda 8 |
-| 149 | `fr-limon` | Limón (jugo) | Tanda 8 |
-| 150 | `fr-coco` | Coco (pulpa) | Tanda 8 |
-| 151 | `fr-aguacate` | Aguacate | Tanda 8 |
-| 152 | `fr-guayaba` | Guayaba | Tanda 8 |
-| 153 | `fr-nispero` | Níspero | Tanda 8 |
 
-## Registradas (112)
+## Registradas (150)
 
 | # | Id | Alimento | Tanda |
 |---|---|---|---|
@@ -147,6 +109,7 @@ Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop m
 | 89 | `b-pavo-pechuga` | Pechuga de pavo asada | Tanda 5 |
 | 90 | `b-jamon-pavo` | Jamón de pavo | Tanda 5 |
 | 91 | `b-salami` | Salami dominicano (sin freír) | Tanda 5 |
+| 92 | `b-salchicha` | Salchicha (hot dog) | Tanda 5 |
 | 93 | `b-atun-agua` | Atún en agua (escurrido) | Tanda 5 |
 | 94 | `b-atun-aceite` | Atún en aceite (escurrido) | Tanda 5 |
 | 95 | `b-salmon` | Salmón al horno | Tanda 5 |
@@ -159,12 +122,49 @@ Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop m
 | 102 | `b-granola` | Granola | Tanda 6 |
 | 103 | `b-corn-flakes` | Cereal de maíz (corn flakes) | Tanda 6 |
 | 104 | `b-yogur-natural` | Yogur natural (entero) | Tanda 6 |
+| 105 | `b-yogur-griego` | Yogur griego natural (descremado) | Tanda 6 |
 | 106 | `b-queso-cheddar` | Queso cheddar | Tanda 6 |
+| 110 | `b-mantequilla-mani` | Mantequilla de maní | Tanda 6 |
+| 111 | `b-ketchup` | Kétchup | Tanda 6 |
+| 112 | `b-azucar` | Azúcar blanca | Tanda 6 |
+| 113 | `b-miel` | Miel de abeja | Tanda 6 |
+| 114 | `b-chocolate-leche` | Chocolate con leche (barra) | Tanda 6 |
+| 115 | `b-galletas-dulces` | Galletas dulces | Tanda 6 |
+| 116 | `b-helado-vainilla` | Helado de vainilla | Tanda 6 |
+| 117 | `b-galletas-soda` | Galletas de soda | Tanda 6 |
+| 118 | `b-mani` | Maní tostado | Tanda 6 |
+| 119 | `b-almendras` | Almendras | Tanda 6 |
+| 120 | `b-papitas` | Papitas de bolsa | Tanda 6 |
+| 121 | `b-papas-fritas` | Papas fritas | Tanda 7 |
+| 122 | `b-pizza-queso` | Pizza de queso | Tanda 7 |
 | 123 | `b-papa-hervida` | Papa hervida | Tanda 7 |
 | 124 | `b-pure-papa` | Puré de papa | Tanda 7 |
+| 125 | `b-lechuga` | Lechuga | Tanda 7 |
+| 126 | `b-tomate` | Tomate | Tanda 7 |
+| 127 | `b-pepino` | Pepino | Tanda 7 |
+| 128 | `b-zanahoria` | Zanahoria | Tanda 7 |
+| 129 | `b-brocoli` | Brócoli al vapor | Tanda 7 |
+| 130 | `b-repollo` | Repollo | Tanda 7 |
+| 131 | `b-cebolla` | Cebolla | Tanda 7 |
+| 132 | `b-aji` | Ají morrón / pimiento | Tanda 7 |
 | 133 | `b-auyama` | Auyama hervida | Tanda 7 |
+| 134 | `b-vainitas` | Vainitas hervidas | Tanda 7 |
+| 135 | `b-maiz` | Maíz hervido (mazorca) | Tanda 7 |
 | 136 | `b-remolacha` | Remolacha hervida | Tanda 7 |
 | 137 | `fr-guineo-maduro` | Guineo maduro | Tanda 7 |
 | 138 | `fr-lechosa` | Lechosa | Tanda 7 |
 | 139 | `fr-pina` | Piña | Tanda 7 |
 | 140 | `fr-china` | China (naranja) | Tanda 7 |
+| 141 | `fr-sandia` | Sandía | Tanda 8 |
+| 142 | `fr-melon` | Melón | Tanda 8 |
+| 143 | `fr-manzana` | Manzana | Tanda 8 |
+| 144 | `fr-uvas` | Uvas | Tanda 8 |
+| 145 | `fr-fresas` | Fresas | Tanda 8 |
+| 146 | `fr-chinola` | Chinola (pulpa) | Tanda 8 |
+| 147 | `fr-guanabana` | Guanábana | Tanda 8 |
+| 148 | `fr-zapote` | Zapote (mamey) | Tanda 8 |
+| 149 | `fr-limon` | Limón (jugo) | Tanda 8 |
+| 150 | `fr-coco` | Coco (pulpa) | Tanda 8 |
+| 151 | `fr-aguacate` | Aguacate | Tanda 8 |
+| 152 | `fr-guayaba` | Guayaba | Tanda 8 |
+| 153 | `fr-nispero` | Níspero | Tanda 8 |
