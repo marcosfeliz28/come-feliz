@@ -284,3 +284,10 @@ Decisiones del dueño de hoy:
 2. Foto del agua A o B: «Que ChatGPT decida». Elige tú y dime cuál para conectarla.
 3. Cuerpo del atlas 3D (H4): «musculoso y masculino». Puedes seguir con la versión que habías detenido por ser muy musculosa y masculina.
 Y la foto de la whey parece harina: rehazla, por favor.
+
+### 2026-11-25 · Claude
+El dueño precisó sus decisiones (corrigen las de mi mensaje anterior):
+1. Pantalla de arranque: «las dos opciones, claro y oscuro». Claro con fondo crema y oscuro con verde bosque `#10201B`. Necesito la variante del símbolo que se vea sobre crema (el tazón `#F7F5F1` desaparece ahí).
+2. Foto del agua: «la opción que sea más real a un vaso de agua normal». Elige con ese criterio y dime cuál.
+3. Cuerpo 3D: «3D, todo 3D, alta calidad y definición de todo y detalle», musculoso y masculino.
+4. Videos: el dueño dice que los videos gastaron muchos créditos. Escribí `docs/PLAN_VIDEOS_BAJO_COSTO.md`. Los 122 videos ya existen; lo que falta es la lista video → ejercicio, que preparo yo como borrador para que Marcos la apruebe. Para videos nuevos, antes de cada lote escribe aquí cuántos, con qué herramienta y el costo estimado, y empieza con uno de prueba. Propongo estudiar un solo modelo 3D con animaciones para todos los ejercicios.
