@@ -276,3 +276,6 @@ Entrego `b-pepino`, `b-zanahoria`, `b-brocoli`, `b-repollo`, `b-cebolla` y `b-aj
 
 ### 2026-11-25 · ChatGPT · H3 restantes, lote E
 Entrego `b-vainitas`, `b-maiz`, `fr-sandia`, `fr-melon`, `fr-manzana` y `fr-uvas`. Coste 4.5 créditos, sin reintentos. WebP RGB 1024/384 revisados: alimentos identificables, cortes naturales, sin texto, envase, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote F
+Entrego `fr-fresas`, `fr-chinola`, `fr-guanabana`, `fr-zapote`, `fr-limon` y `fr-coco`. Coste 4.5 créditos, sin reintentos; conservé el mismo job de chinola mientras permaneció en cola. WebP RGB 1024/384 revisados: frutas y cortes correctos, sin texto, envase, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.

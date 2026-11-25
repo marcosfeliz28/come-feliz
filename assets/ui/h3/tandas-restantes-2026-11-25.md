@@ -49,6 +49,21 @@ Coste: 4.5 créditos. El job inicial de `b-tomate` falló terminalmente; se hizo
 
 Todos pasaron revisión visual a 1024 y 384. Pendiente: registro y prueba de Claude.
 
+## Lote F · seis frutas
+
+Coste: 4.5 créditos, sin reintentos. `fr-chinola` permaneció en cola; se conservó el mismo job hasta terminar.
+
+| ID | Job | 1024 B | 384 B | QA |
+|---|---|---:|---:|---|
+| `fr-fresas` | `153d886e-e59d-4549-b19b-6bcad4979127` | 147,168 | 21,788 | siete fresas y mitad |
+| `fr-chinola` | `7906fd6f-6e00-4eec-8b3d-8dc0832c5473` | 109,636 | 15,146 | pulpa y media fruta |
+| `fr-guanabana` | `f0841878-e533-4ea0-a33e-fe9879950323` | 153,940 | 19,672 | entera y corte |
+| `fr-zapote` | `f4fb1d13-c4ea-4197-bf0c-96346d09df62` | 169,214 | 19,566 | entero y mitad |
+| `fr-limon` | `87c75e6b-f03e-478c-b786-0e1d52cb9f87` | 78,020 | 11,316 | jugo y media lima |
+| `fr-coco` | `94a702fc-253a-4756-b157-a95a101f5d7e` | 72,244 | 10,634 | pulpa blanca y cáscara |
+
+Todos pasaron revisión visual a 1024 y 384. Pendiente: registro y prueba de Claude.
+
 ## Lote E · vegetales y frutas
 
 Coste: 4.5 créditos, sin reintentos.
