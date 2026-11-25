@@ -119,3 +119,40 @@ Lote `c57be58b`; sin mensajes ni datos reales.
 | `h7/inventario-h7.md` | Medición de 512 entradas y cobertura fotográfica | Inventario medido |
 
 Lote `a2e2ff97`: 13 archivos de catálogo, 9 categorías y 80 fotos individuales registradas. No se generó el catálogo completo; quedan hasta 432 imágenes por cotejar antes de producir.
+
+
+## H2/H3 · Diario y captura sin fotografía pendiente
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h2-h3/diario-captura.html` | Diario, porción, escáner y voz | Muestra editable |
+| `h2-h3/criterios-diario-captura.md` | Estados listo, vacío, carga, error y permiso | Entregado |
+| `h2-h3/matriz-fotos-h3.md` | Cotejo exacto de fotos | 153 solicitadas; 93 registradas; 60 faltantes |
+
+No usa la foto editorial pendiente ni el arte de agua rechazado. El lote pequeño de H3 propone ocho IDs, pero no se generaron imágenes.
+
+## H7 · Iconos y lote individual
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h7/icons/*.svg` | Nueve categorías, viewBox 64, sin texto | Entregados |
+| `h7/lote-individuales.md` | Cotejo 512/80 y ocho candidatos ausentes | Especificado; no generado |
+
+Los candidatos iniciales duplicados se descartaron antes de generar. La lista final contiene solo IDs ausentes de `SUPPLEMENT_PHOTOS`.
+
+## H8 · Ajustes, perfil y permisos
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h8/ajustes-permisos.html` | Ajustes, perfil, privacidad, diagnóstico y permisos | Muestra editable |
+| `h8/criterios-h8.md` | Contrato de estados e integración | Entregado |
+
+Cotejado con las rutas reales de Claude. No existe `permissions.tsx`; los permisos se presentan como estados de las funciones y de Ajustes.
+
+## H9 · Tienda
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h9/checklist-tienda.md` | Requisitos previos a capturas y publicación | Checklist solamente |
+
+No se crearon capturas ni materiales de tienda.
