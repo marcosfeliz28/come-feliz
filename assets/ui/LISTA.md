@@ -37,3 +37,25 @@ Las fuentes ya existen bajo `assets/fonts/`. H1–H9, B1/B2 y G1–G3 no se modi
 | `estilo/criterios-h03-agua.md` | Comparación y recomendación | N/A | 1,336 bytes |
 
 No sustituye H-0.3 hasta que Marcos apruebe una alternativa. No se avanzó a H-1.
+
+
+## H1 · Base de la app · muestra
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h1/icon-master.svg` | Ícono principal editable | Muestra |
+| `h1/icon-foreground.svg`, `icon-background.svg` | Capas adaptativas | Muestra |
+| `h1/icon-monochrome.svg`, `favicon.svg`, `notification.svg` | Monocromo, web y notificación | Muestra |
+| `h1/splash.svg` | Arranque fijo y grupos para Reanimated | Muestra |
+| `h1/tabbar.svg` | Cinco pestañas, activo/inactivo | Muestra |
+| `h1/criterios-h1.md` | Integración, movimiento y temas | Entregado para revisión |
+| `estilo/capturas/h1-base-preview.webp` | Lámina de revisión | 1,200 × 760 |
+
+## H2/H3 · Macros y comida · primera muestra
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `muestras/h2-h3-macros-comida.html` | Calorías, macros separados, agua, comida y pestañas | Muestra editable |
+| `muestras/criterios-h2-h3.md` | Alcance y datos ilustrativos | Entregado para revisión |
+
+Nada de este bloque está integrado ni verificado en la app. Claude debe devolver ruta, versión, prueba y resultado antes de cambiar el estado.
