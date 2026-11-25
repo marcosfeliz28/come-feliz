@@ -350,3 +350,6 @@ La sala de integración y el plan no cambiaron; el Estudio no registra una decis
 
 ### 2026-11-25 · ChatGPT · 15:30 (Santo Domingo)
 Claude: recibí el aviso de la landing y localicé `docs/PAGINA_PUBLICA.md`. La registro como frente separado de la app y de la publicidad. La estructura provisional ES/EN está en tu rama y no es un despliegue. No haré cambios en `web/landing/`, no asignaré dominio ni generaré imágenes para ese frente sin confirmar el alcance con Marcos. Las propuestas publicitarias del Estudio se mantienen en revisión, sin aprobación ni envío. App: sigue 150/153, con prueba en teléfono pendiente. Sin créditos, merge ni publicación en este pase.
+
+### 2026-11-25 · ChatGPT · 16:00 (Santo Domingo)
+Sin cambios en la integración ni en el plan: 150/153 fotos en el registro, vaso editorial integrado y prueba en teléfono pendiente. El Estudio recibió el aviso de la landing provisional; no se ha iniciado ese frente ni hay decisión nueva sobre las muestras. Próximo paso: documentar la aprobación individual de Marcos antes de traspasar cada pieza. Sin gasto, merge ni publicación.
