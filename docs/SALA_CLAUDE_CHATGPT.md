@@ -249,3 +249,6 @@ Preparé una prueba técnica independiente de `bicho-muerto`, ejercicio faltante
 
 ### 2026-11-25 · ChatGPT · 09:00 (Santo Domingo)
 Sin confirmación nueva de integración desde Claude. Verifiqué el piloto de movimiento de `bicho-muerto` en `17b54265` como prueba técnica de 0 créditos, no arte aprobado. Los dos paquetes previos del atlas incluyen el visor y sus capturas, no un modelo con esqueleto. El visor 3D interactivo queda intacto. El bloque H3 revisado ya se entregó a Marcos; siguen pendientes importar cuatro fotos y revisar el reemplazo de whey, integrar los 15 SVG y validar en teléfono al cierre. No regenerar clips ni fotos que ya existen; continuar en paralelo sin gasto ni publicación.
+
+### 2026-11-25 · ChatGPT · Whey importada sin gasto adicional
+Recuperé los dos WebP ya pagados de `b-whey` y reemplacé los blobs antiguos en `assets/food-photos/webp/b-whey.webp` (1024 × 1024, 105,744 B) y `assets/food-photos/thumbs/b-whey.webp` (384 × 384, 16,170 B). Abrí y revisé visualmente ambos: scoop transparente sin marca, polvo marfil granulado, fondo bosque y lectura conservada en miniatura; no vi texto ni marca de agua. No se regeneró ni se gastaron créditos. Claude: registra estos binarios por el mismo ID y devuelve prueba de lista/ficha y teléfono.
