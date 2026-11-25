@@ -384,19 +384,19 @@ La página `realfood.gov` dice: «Protein target: 1.2–1.6 grams of protein per
 
 ## 2.1 Cifras  **[HECHO DEL CÓDIGO]**
 
-Carpeta: `src/data/supplements/` (archivos `batch-01.json` a `batch-12.json`).
+Carpeta: `src/data/supplements/` (archivos `batch-01.json` a `batch-13.json`).
 
 | Dato | Cifra |
 |---|---|
-| Entradas en total | **506** |
-| Por lote | lote 01: 50 · lote 02: 50 · lote 03: 48 · lote 04: 48 · lote 05: 48 · lote 06: 45 · lote 07: 16 · lote 08: 37 · lote 09: 50 · lote 10: 50 · lote 11: 50 · lote 12: 14 |
-| Entradas con `reviewed: false` | **506 de 506** (ninguna ha sido revisada por un profesional; el código exige que sea `false`: `src/lib/supplements.ts:8` y `:53`) |
-| Entradas cuyas fuentes son **solo** del fabricante | **58** (lista en 2.3) |
+| Entradas en total | **512** |
+| Por lote | lote 01: 50 · lote 02: 50 · lote 03: 48 · lote 04: 48 · lote 05: 48 · lote 06: 45 · lote 07: 16 · lote 08: 37 · lote 09: 43 · lote 10: 48 · lote 11: 49 · lote 12: 14 · lote 13: 16 |
+| Entradas con `reviewed: false` | **512 de 512** (ninguna ha sido revisada por un profesional; el código exige que sea `false`: `src/lib/supplements.ts:8` y `:53`) |
+| Entradas cuyas fuentes son **solo** del fabricante | **46** (lista en 2.3) |
 | Entradas con cantidad de tipo «ninguna» (`dose.kind` = `none`) | **131** (lista en 2.4) |
-| Entradas sin campo de cantidad | **16** (lista en 2.5) |
-| Tipos de cantidad | referencia 233 · estudiado 67 · etiqueta 59 · sin cantidad 131 · sin campo de cantidad 16 |
+| Entradas sin campo de cantidad | **15** (lista en 2.5) |
+| Tipos de cantidad | referencia 248 · estudiado 66 · etiqueta 52 · sin cantidad 131 · sin campo de cantidad 15 |
 
-Nota: `docs/AUDITORIA.md` dice «342 suplementos» en una entrada de la noche del 24 de noviembre; los lotes 09 a 12 se añadieron después y hoy son **506**. Esta cifra sale de contar los archivos hoy.
+Nota: `docs/AUDITORIA.md` dice «342 suplementos» en una entrada de la noche del 24 de noviembre; los lotes 09 a 13 se añadieron después y hoy son **512**. Esta cifra sale de contar los archivos hoy.
 
 **Cómo está construida cada ficha** (`supplements.ts`): qué es, para qué se usa («se ha estudiado para…»), nivel de evidencia en palabras (fuerte, moderada, limitada o insuficiente) con nota, precauciones, interacciones, efectos secundarios, fuentes oficiales y aviso «consulta con tu médico» arriba. **Sin promesas y sin marcas.** Las cantidades solo van en el campo `dose` («Cantidad de referencia… no es una recomendación para ti») y deben venir de una de las fuentes de la entrada; si el tipo es «ninguna», no puede llevar número. El validador rechaza dosis fuera de ese campo, promesas y marcas.
 
@@ -432,7 +432,7 @@ Aviso actual de cada una (resumen de lo que dice la ficha): levadura roja de arr
 
 ☐ efedra  ☐ dmaa  ☐ dmha  ☐ higenamina  ☐ sarms  ☐ yohimbina HCl  ☐ sinefrina  ☐ plata coloidal  ☐ mezclas para bajar de peso  ☐ potenciadores de testosterona  ☐ limpieza de colon  ☐ poleo  ☐ otra: __________
 
-## 2.3 Las 58 entradas cuyas fuentes son solo del fabricante  **[HECHO DEL CÓDIGO]**
+## 2.3 Las 46 entradas cuyas fuentes son solo del fabricante  **[HECHO DEL CÓDIGO]**
 
 En estas, **todas** las fuentes tienen `kind: "fabricante"` (etiqueta del fabricante, sin MedlinePlus, NCCIH ni otra fuente oficial). Son las de menor respaldo: la información viene de la etiqueta de un producto. Ninguna de ellas tiene cantidad de tipo «ninguna» (todas traen alguna cantidad de la etiqueta).
 
@@ -440,15 +440,10 @@ En estas, **todas** las fuentes tienen `kind: "fabricante"` (etiqueta del fabric
 |---|---|---|---|
 | `shatavari` | Shatavari (raíz) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `moringa-leaf` | Moringa (hoja) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `neem-leaf` | Neem (hoja) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `banaba-leaf` | Banaba (hoja) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `nopal-cactus` | Nopal (cactus) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `chanca-piedra` | Chanca piedra (Phyllanthus niruri) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `graviola` | Graviola (guanábana, hoja) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `muira-puama` | Muira puama (raíz) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `catuaba` | Catuaba (corteza) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `maca-negra` | Maca negra | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `maca-roja` | Maca roja | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `guduchi` | Guduchi (giloy) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `mushroom-blend` | Mezcla de hongos medicinales | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `barley-grass` | Pasto de cebada | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
@@ -456,13 +451,9 @@ En estas, **todas** las fuentes tienen `kind: "fabricante"` (etiqueta del fabric
 | `green-superfood-blend` | Mezcla de verdes (superalimento) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `beet-root-powder` | Betabel en polvo (remolacha) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `saffron-extract` | Azafrán (extracto) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `lemon-verbena` | Hierba luisa (extracto líquido) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `black-ginger` | Jengibre negro (Kaempferia parviflora) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `fadogia-agrestis` | Fadogia agrestis | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `shilajit` | Shilajit | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `mucuna-pruriens` | Mucuna pruriens (kapikacchu) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `bacopa` | Bacopa (brahmi) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `schisandra` | Schisandra (baya) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `turmeric-black-pepper` | Cúrcuma con pimienta negra | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `ginger-turmeric-blend` | Jengibre con cúrcuma | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `elderberry-syrup` | Jarabe de saúco negro | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
@@ -476,17 +467,15 @@ En estas, **todas** las fuentes tienen `kind: "fabricante"` (etiqueta del fabric
 | `pine-pollen` | Polen de pino | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `kudzu` | Kudzu (raíz) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `sarsaparilla` | Zarzaparrilla (raíz) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `yacon-root` | Yacón (raíz) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `punarnava` | Punarnava (raíz) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `haritaki` | Haritaki (fruto) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `bibhitaki` | Bibhitaki (fruto en polvo) | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
-| `kale-powder` | Col rizada (kale) en polvo | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `tocotrienols` | Tocotrienoles | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
 | `nicotinamide-riboside` | Nicotinamida ribósido | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `pterostilbene` | Pterostilbeno | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `fisetin` | Fisetina | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `spermidine` | Espermidina | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
-| `quercetin-phytosome` | Quercetina fitosoma | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
+| `quercetin-lecithin` | Quercetina con lecitina | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `pqq` | PQQ (pirroloquinolina quinona) | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `liposomal-glutathione` | Glutatión liposomal | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `urolithin-a` | Urolitina A | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
@@ -494,7 +483,6 @@ En estas, **todas** las fuentes tienen `kind: "fabricante"` (etiqueta del fabric
 | `sea-moss` | Musgo marino (sea moss) | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `liquid-trace-minerals` | Minerales traza líquidos | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `l-norvaline` | L-norvalina | lote 12 | ☐ OK ☐ Corregir ☐ Quitar |
-| `ecdysterone` | Ecdisterona (beta-ecdisterona) | lote 12 | ☐ OK ☐ Corregir ☐ Quitar |
 | `mct-oil` | Aceite MCT en polvo | lote 12 | ☐ OK ☐ Corregir ☐ Quitar |
 
 **[PIDE SU CRITERIO]**
@@ -618,8 +606,8 @@ Son entradas que **no muestran ninguna cantidad** de referencia (la fuente no da
 | `colon-cleanse-blend` | Limpieza de colon (mezclas) | lote 08 | ☐ OK ☐ Corregir ☐ Quitar |
 | `bentonite-clay` | Arcilla bentonita | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
 | `ox-bile` | Bilis de buey | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
-| `prenatal-vitamin` | Vitamina prenatal | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
 | `keto-electrolyte-salts` | Sales de electrolitos para keto | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
+| `d-aspartic-acid` | Ácido D-aspártico | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `turkesterone` | Turkesterona | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `creatine-nitrate` | Nitrato de creatina | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
 | `creatine-ethyl-ester` | Éster etílico de creatina | lote 11 | ☐ OK ☐ Corregir ☐ Quitar |
@@ -648,7 +636,7 @@ Son entradas que **no muestran ninguna cantidad** de referencia (la fuente no da
 - ☐ En estas entradas conviene mostrar una cantidad de referencia: cuáles ____________________
 - Comentario: ______________________________________________
 
-## 2.5 Las 16 entradas sin campo de cantidad  **[HECHO DEL CÓDIGO]**
+## 2.5 Las 15 entradas sin campo de cantidad  **[HECHO DEL CÓDIGO]**
 
 Son entradas del campo `dose` ausente (es opcional, `supplements.ts:52`). La ficha no muestra «Cantidad de referencia».
 
@@ -659,7 +647,6 @@ Son entradas del campo `dose` ausente (es opcional, `supplements.ts:52`). La fic
 | `hair-skin-nails-blend` | Mezcla para pelo, piel y uñas | lote 09 | ☐ OK ☐ Corregir ☐ Quitar |
 | `bone-broth-protein` | Proteína de caldo de huesos | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
 | `hemp-seed-oil` | Aceite de semilla de cáñamo | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
-| `apple-cider-vinegar-gummies` | Vinagre de manzana en gomitas | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
 | `betaine-hcl-pepsin` | Betaína con pepsina | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
 | `womens-multivitamin` | Multivitamínico para mujeres | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
 | `mens-multivitamin` | Multivitamínico para hombres | lote 10 | ☐ OK ☐ Corregir ☐ Quitar |
@@ -677,7 +664,7 @@ Son entradas del campo `dose` ausente (es opcional, `supplements.ts:52`). La fic
 
 ## 3.1 Qué hay y qué debe comprobar Marcos  **[HECHO DEL CÓDIGO]**
 
-La biblioteca propia de la app junta los 8 ejercicios del reto y los 60 de la biblioteca original escrita para la app (`docs/AUDITORIA.md` dice «68»; si 4 se fusionan, las entradas distintas serían 64, cifra que no se comprobó en la app) (`src/data/own-exercises.json`; fusión en `src/lib/ownExercises.ts:99-150`). 4 del reto equivalen a 4 de la biblioteca y se fusionaron en una sola entrada (sentadilla, puente de glúteos, flexiones y plancha: `ownExercises.ts:99-106`). Según la auditoría, **Marcos aún revisa la técnica** y los pasos están solo en español. Cada ejercicio trae: músculos, equipo, nivel, pasos (2 a 6), errores comunes, versión más fácil, versión más difícil, series sugeridas y un aviso de seguridad («si sientes dolor, para y consulta con tu médico»).
+La biblioteca propia de la app junta los 8 ejercicios del reto y los 60 de la biblioteca original escrita para la app: se muestran **64** (60 + 8, menos 4 fusionados) (`src/data/own-exercises.json`; fusión en `src/lib/ownExercises.ts:99-150`). 4 del reto equivalen a 4 de la biblioteca y se fusionaron en una sola entrada (sentadilla, puente de glúteos, flexiones y plancha: `ownExercises.ts:99-106`). Según la auditoría, **Marcos aún revisa la técnica** y los pasos están solo en español. Cada ejercicio trae: músculos, equipo, nivel, pasos (2 a 6), errores comunes, versión más fácil, versión más difícil, series sugeridas y un aviso de seguridad («si sientes dolor, para y consulta con tu médico»).
 
 Aparte hay 609 ejercicios de la biblioteca externa RepDB (`src/data/exercises.json`) que **no** pueden ir en las versiones de tienda por su licencia (`ownExercises.ts:5-7`; `docs/licencias/repdb`). No se piden aquí.
 

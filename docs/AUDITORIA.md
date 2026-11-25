@@ -4124,3 +4124,12 @@ tienda), VoiceOver; revisión profesional del contenido de suplementos y de la t
 - Fuera por falta de fuente oficial: inositol, cetonas, mucuna, forscolina, TUDCA, ácido D-aspártico, aceite MCT, colágeno tipo II, AHCC (marca).
 - Fotos de la tienda: no se usan (empaques de marca, sin licencia). Las imágenes las hace ChatGPT (guía, parte B1).
 - Pendiente: revisión profesional de todo el contenido; `reviewed` sigue en false.
+
+## 25 de noviembre de 2026: suplementos hasta 512, ejercicios en inglés, documentos para el dueño y los profesionales
+
+- Suplementos: 512 (había 342). Secciones amplias (cómo se toma, efectos secundarios, interacciones, alimentos, cómo se vende) donde la fuente las respalda; 46 entradas solo con etiqueta del fabricante, con aviso visible y evidencia insuficiente. Revisor independiente: arreglos aplicados (prenatal quitado por la regla de marca; 2 duplicados; 7 hierbas sin uso con fuente quitadas; «fitosoma» quitado por ser marca; avisos más fuertes en ecdisterona, fadogia, ácido D-aspártico, laxogenina; howToTake quitado en estimulantes prohibidos). Nueva regla del parser: no se permiten cantidades escritas en palabras fuera de la dosis. Todos siguen reviewed:false: pendiente revisión profesional.
+- Ejercicio: los 60 ejercicios de la biblioteca propia tienen textos en inglés (pasos, errores, variantes, músculos, series). Pendiente: Marcos revisa la técnica también en inglés.
+- Nuevos documentos: docs/PASOS_DEL_DUENO.md (productos de tienda, RevenueCat, claves por nombre, pruebas sandbox; falta el ID del plan de glúteos) y docs/REVISION_PROFESIONAL.md (cita de las guías de EE. UU. sobre proteína verificada en realfood.gov; el semáforo difiere de las guías en grasa saturada y azúcar añadido: decide la nutricionista).
+- Higgsfield: según sus términos (sección 4.4) el uso comercial está permitido en cualquier plan; los planes de pago quitan la marca de agua. Pendiente: confirmar el plan de Marcos, leer la página directamente, y permiso de imagen del personaje basado en fotos de terceros.
+- Prueba web (solo web, Chromium, tamaño iPhone 13): 28 pantallas sin errores de consola. NO es prueba en Android, iOS ni de accesibilidad.
+- Sigue pendiente: imágenes (ChatGPT B1/B2/G1–G3), cuentas de tienda y claves (dueño), informe del abogado, aprobación de Marcos del formulario, revisión profesional, pruebas en teléfono real, decisión del dueño sobre los 5 suplementos de riesgo.

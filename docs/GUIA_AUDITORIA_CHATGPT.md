@@ -61,7 +61,7 @@ Esta guía tiene dos partes: **A. auditar** (solo revisar) y **B. imágenes y pa
 | Atlas 3D que gira (`src/components/Atlas3D.tsx` + `assets/atlas/atlas.html`) | El **contenedor** está implementado (WebView, mensajes, salida al mapa 2D). El **modelo 3D** es **provisional**: espera la entrega G1 de ChatGPT |
 | Mapa 2D (`src/components/BodyMap.tsx`) | Formas **provisionales**: espera G2 de ChatGPT |
 | Imágenes de los 60 ejercicios nuevos | **Faltan** (ver B2). En tienda no se pueden usar los dibujos de RepDB |
-| Suplementos (`src/lib/supplements.ts`, `src/data/supplements/`) | 506 suplementos implementados, con definición, usos, evidencia, precauciones, fuentes oficiales y cantidad de referencia. Marcados `reviewed:false` hasta revisión profesional |
+| Suplementos (`src/lib/supplements.ts`, `src/data/supplements/`) | 512 suplementos implementados, con definición, usos, evidencia, precauciones, fuentes oficiales y cantidad de referencia. Marcados `reviewed:false` hasta revisión profesional |
 | Imágenes de suplementos | Icono por categoría **implementado**; ilustraciones **faltan** (ver B1) |
 
 ### Área 3 · Servicios de Marcos
