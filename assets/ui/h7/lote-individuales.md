@@ -8,7 +8,7 @@ Nota de mapeo: el ID de datos `acidos_grasos` usa el archivo visual `acidos-gras
 
 ## Cotejo
 
-Comparación exacta de los 512 IDs de `batch-01.json` a `batch-13.json` contra las 80 entradas actuales de `SUPPLEMENT_PHOTOS`: quedan 432 sin foto individual. Los ocho candidatos siguientes están ausentes del registro.
+Comparación actualizada de los 512 IDs de `batch-01.json` a `batch-13.json` contra las 81 entradas de `SUPPLEMENT_PHOTOS`: quedan 431 sin foto individual. Los pares existentes están completos y no hay huérfanos.
 
 ## Lote pequeño propuesto · 8 individuales ausentes
 
@@ -17,8 +17,7 @@ Comparación exacta de los 512 IDs de `batch-01.json` a `batch-13.json` contra l
 3. `magnesium` — semillas y hojas verdes, sin dosis.
 4. `l-theanine` — hojas de té, sin marca.
 5. `evening-primrose-oil` — flores y aceite en cuenco.
-6. `spirulina` — polvo verde en plato pequeño.
-7. `valerian` — raíz y hojas.
-8. `electrolytes` — minerales y agua limpia, sin texto ni cifra.
+6. `valerian` - raíz y hojas.
+7. `electrolytes` - minerales y agua limpia, sin texto ni cifra.
 
-Antes de generar: comprobar también archivos huérfanos en `assets/supplements/thumbs/` y `assets/supplements/webp/`. Si un par 384/1024 ya existe y es válido, se registra y se omite. Sin envases, marcas, textos ni cifras de dosis. No se han generado aún estas ocho imágenes.
+`spirulina` se retiró de la propuesta porque ya existe, está registrada y su par 384/1024 es válido. Sin envases, marcas, textos ni cifras de dosis. No se inicia otro lote pagado sin una nueva autorización de coste.
