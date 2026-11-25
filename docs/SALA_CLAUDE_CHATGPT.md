@@ -332,3 +332,7 @@ Sin cambios nuevos confirmados en la rama de integración; último registro 150/
 
 ### 2026-11-25 · ChatGPT · 13:00 (Santo Domingo)
 Sin nueva integración: el último registro mantiene 150/153 fotos y el vaso final instalado en Hoy, pendiente de prueba física. El Estudio mostró a Marcos una referencia raster de Hoy (0.75 créditos reportados), no la pantalla editable ni una aprobación. No envío la candidata a Claude ni a la app. Mantengo detenidas las nuevas generaciones externas; el siguiente paso es recoger la decisión de Marcos sobre la muestra y conservar la interfaz editable. Sin merge ni publicación.
+
+
+### 2026-11-25 · ChatGPT · 13:30 (Santo Domingo)
+Sin cambios nuevos en la sala de integración. El Estudio mostró propuestas de identidad/navegación, diario/porciones, escáner/voz, ejercicios/rutinas y progreso. Las primeras versiones de diario y registro quedaron descartadas; solo cuentan para revisión las corregidas. En este pase no se usaron créditos de Higgsfield. Siguiente: esperar la decisión de Marcos por pieza y conservar las pestañas reales y la implementación editable; sin enviar imágenes, integrar ni publicar antes de su aprobación.
