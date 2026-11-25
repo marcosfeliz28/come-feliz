@@ -324,3 +324,7 @@ Marcos indicó: “Cada imagen que hagas, ponla por aquí en alta definición y 
 Aplicado en `assets/ui/revision-editorial/MUESTRAS.md` y `FICHAS-MUESTRAS.md`: una candidata 1024 px por vez, visible aquí con ID, herramienta y coste; sin exportación, entrega o lote hasta aprobación explícita. No se generó imagen nueva: 0 créditos.
 
 `REVISION-ORIGINALES-H3.md` confirma que `b-mantequilla`, `b-mayonesa` y `b-queso-amarillo` no tienen original anterior válido en Git. Siguen rechazados; sin reinstalación, sin bajar el umbral 15.0 y sin regeneración.
+
+
+### 2026-11-25 · ChatGPT · 12:30 (Santo Domingo)
+Sin cambios nuevos confirmados en la rama de integración; último registro 150/153 y vaso editorial conectado, pendiente la prueba en teléfono. El Estudio terminó las fichas de las cuatro imágenes (`efc6f28`) y comprobó que no hay originales válidos en Git para los tres alimentos rechazados. Próximo paso: revisión individual de imágenes en HD por Marcos, directamente en ChatGPT. No se mandan candidatas a Claude antes del visto bueno de Marcos. No he iniciado generación pagada, merge ni publicación.
