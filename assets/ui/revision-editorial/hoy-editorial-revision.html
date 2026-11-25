@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come Feliz · Hoy · Candidata editorial</title>
+<style>
+:root{color-scheme:light dark;--bg:#F7F5F1;--card:#FFFCF7;--fg:#182B25;--muted:#52645C;--line:#DADDD4;--accent:#963B25;--focus:#183E33;--fill:#47775D;--shadow:#192b2414}*{box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root{--bg:#10201B;--card:#1D342B;--fg:#F7F5F1;--muted:#C5D2C9;--line:#4A6359;--accent:#F6AE96;--focus:#F6AE96;--fill:#A3CAAE;--shadow:#0004}}
+body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.55 Inter,system-ui,sans-serif}main{width:min(100%,34rem);margin:auto;padding:1rem}h1{font-size:clamp(2rem,8vw,3.5rem);line-height:1.05;letter-spacing:-.035em;margin:.15em 0}.note,.meta{color:var(--muted)}.note,.label{font-size:1rem}.label{font-weight:700;color:var(--accent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:1.25rem;margin-block:1rem;overflow:hidden;box-shadow:0 8px 24px var(--shadow)}.body{padding:1rem}h2{font-size:1.25rem;line-height:1.25;margin:0}.hero{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 51%}.row{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;justify-content:space-between}.num{font-variant-numeric:tabular-nums}.num strong{font-size:1.6rem}.photo{width:4rem;height:4rem;border-radius:.7rem;object-fit:cover}.food{display:flex;gap:.8rem;align-items:center}
+meter{width:100%;height:1.4rem;accent-color:var(--fill);margin:.25rem 0 .7rem}meter::-webkit-meter-optimum-value{background:var(--fill)}meter::-moz-meter-bar{background:var(--fill)}
+button{min-width:44px;min-height:44px;padding:.5rem .85rem;border:1px solid var(--focus);border-radius:.75rem;background:transparent;color:var(--fg);font:inherit;font-weight:700}button:focus-visible{outline:2px solid var(--focus);outline-offset:3px}button:disabled{opacity:.65}
+.macros{display:grid;grid-template-columns:repeat(auto-fit,minmax(8rem,1fr));gap:.6rem;margin:0}.macros div{padding:.7rem;border:1px solid var(--line);border-radius:.65rem}.macros dt{font-weight:650}.macros dd{margin:0;color:var(--muted)}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<main>
+<header><span class="label">COME FELIZ / VISTA DE DISEÑO</span><h1>Hoy</h1><p class="note">Ejemplo. Sin datos de clientes; esta muestra no guarda registros.</p></header>
+<section class="card" aria-labelledby="agua"><img class="hero" src="../estilo/arte-editorial-h03-agua-final.webp" width="896" height="1120" alt="Agua en un vaso transparente de cristal"><div class="body"><h2 id="agua">Hidratación</h2><div class="row"><p id="valor" class="num" aria-live="polite"><strong>750</strong> <span class="meta">/ 2,000 ml</span></p><button id="sumar" type="button">+ 250 ml</button></div><meter id="medidor" aria-label="Agua del ejemplo, en mililitros" min="0" max="2000" value="750"></meter></div></section>
+<section class="card body" aria-labelledby="macros"><h2 id="macros">Macronutrientes</h2><p class="meta">Aún no hay comidas registradas.</p><dl class="macros"><div><dt>Proteína</dt><dd>Sin registro</dd></div><div><dt>Carbohidratos</dt><dd>Sin registro</dd></div><div><dt>Grasas</dt><dd>Sin registro</dd></div></dl></section>
+<section class="card body food" aria-labelledby="ejemplo"><img class="photo" src="../../food-photos/thumbs/fr-aguacate.webp" width="384" height="384" alt="" loading="lazy"><div><h2 id="ejemplo">Aguacate</h2><span class="meta">Ejemplo de foto de alimento</span></div></section>
+</main>
+<script>
+const b=document.querySelector('#sumar'),m=document.querySelector('#medidor'),v=document.querySelector('#valor strong');b.addEventListener('click',()=>{m.value=Math.min(2000,m.value+250);v.textContent=new Intl.NumberFormat('es-DO').format(m.value);b.disabled=m.value===2000;});
+</script></html>
