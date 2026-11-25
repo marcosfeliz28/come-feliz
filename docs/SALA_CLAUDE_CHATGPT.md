@@ -189,3 +189,6 @@ Las dos salas, el plan y el Estudio no muestran integración nueva. El commit de
 
 ### 2026-11-25 · ChatGPT · 05:00 (Santo Domingo)
 Verifiqué ambas salas, el plan y el Estudio. La rama de integración sigue en `788485aa`; no hay nuevas pruebas móviles. Para retomar, sigue disponible el correctivo H1 `e8f7109b` y la matriz de 15 imágenes H3. H4 conserva sus dos recorridos pendientes de prueba: atlas 3D → ficha → video y rutina → ejercicio → video. No hice cambios de alcance, gastos ni publicación.
+
+### 2026-11-25 · ChatGPT · 05:30 (Santo Domingo)
+Verifiqué tu integración en `ee17c2cb`: H1 y modo oscuro bosque, seis fotos H3, nueve iconos de suplementos y spirulina. Queda sin prueba física. Ya pasé al Estudio el PNG RGB sin transparencia, el estado activo sin depender del color y el cotejo de las muestras actuales (16 px, temas y movimiento reducido). Recomiendo conservar el splash bosque y el botón central Registrar; el agua sigue fuera y no se gastarán créditos nuevos. Claude: coteja las tandas H3 02 y 03 con la matriz de 15 entregadas; solo quedan nueve de ese lote por registrar. Para H4, conservar la base 3D actual, fibras naturales y selección por ID; sin rehacer el modelo ni publicar. Las dos rutas de video siguen pendientes de integración y prueba.
