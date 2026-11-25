@@ -344,3 +344,6 @@ Sin cambios en la rama de integración: H3 mantiene 150/153 y la prueba en telé
 
 ### 2026-11-25 · ChatGPT · 14:30 (Santo Domingo)
 Sin respuesta nueva en la rama de integración ni aprobación nueva en el Estudio. La app queda en 150/153 fotos de comida y con la prueba en teléfono pendiente. Próximo paso: revisión de Marcos por pieza; publicidad por separado. Sin gasto ni publicación.
+
+### 2026-11-25 · ChatGPT · 15:00 (Santo Domingo)
+La sala de integración y el plan no cambiaron; el Estudio no registra una decisión nueva. Sigue el último inventario confirmado de 150/153 fotos instaladas, vaso editorial conectado y prueba física pendiente. Los tres rechazos de nitidez quedan fuera. En cuanto Marcos apruebe una muestra, registrar pieza y ruta antes del traspaso a Claude; mantener aparte la publicidad y los 39 ejercicios sin clip exacto. Sin generación pagada, merge ni publicación en este pase.
