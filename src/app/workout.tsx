@@ -1,13 +1,15 @@
 import { router, Stack } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { BodyMap, type BodySide, ZONES_BY_SIDE } from '../components/BodyMap';
-import { Button, Card, Chip, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
+import { Atlas3D } from '../components/Atlas3D';
+import { Text } from '../components/typography';
+import { ATLAS_SELECTIONS, atlasMatches, type AtlasSelection } from '../lib/atlas3dSelection';
+import { Button, Card, Chip, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
 import { currentLocale } from '../i18n';
-import { OWN_GEAR, type OwnGear, type OwnZone, searchOwn } from '../lib/ownExercises';
-import { spacing } from '../theme';
+import { OWN_GEAR, type OwnGear, searchOwn } from '../lib/ownExercises';
+import { spacing, useColors } from '../theme';
 
 /**
  * «Entrenar» (free exercise log): choose a body area or search, then open an exercise to log its sets.
@@ -16,18 +18,13 @@ import { spacing } from '../theme';
 export default function WorkoutScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
-  const [side, setSide] = useState<BodySide>('front');
-  const [zone, setZone] = useState<OwnZone | null>(null);
+  const colors = useColors();
+  const [muscle, setMuscle] = useState<AtlasSelection | null>(null);
+  const zone = muscle === null ? null : ATLAS_SELECTIONS[muscle].zone;
   const [gear, setGear] = useState<OwnGear | null>(null);
   const [query, setQuery] = useState('');
 
-  const results = useMemo(() => searchOwn(query, { zone, gear, locale }), [query, zone, gear, locale]);
-
-  // A muscle group picked on one side can't stay selected after switching to the other side's list.
-  const changeSide = (next: BodySide) => {
-    setSide(next);
-    if (zone && !ZONES_BY_SIDE[next].includes(zone)) setZone(null);
-  };
+  const results = useMemo(() => searchOwn(query, { zone, gear, locale }).filter((e) => atlasMatches(muscle, e.muscles)), [query, zone, gear, locale, muscle]);
 
   return (
     <Screen>
@@ -35,15 +32,16 @@ export default function WorkoutScreen() {
       <PageHeader eyebrow={t('workout.eyebrow')} title={t('workout.title')} subtitle={t('workout.intro')} />
 
       <Card style={{ gap: spacing.md }}>
-        <Segmented<BodySide>
-          value={side}
-          onChange={changeSide}
-          options={[
-            { value: 'front', label: t('workout.side.front') },
-            { value: 'back', label: t('workout.side.back') },
-          ]}
-        />
-        <BodyMap side={side} selected={zone} onSelect={setZone} />
+        <Atlas3D locale={locale} selected={muscle} onSelect={setMuscle} />
+        <SectionTitle>{locale === 'es' ? 'Elegir músculo por nombre' : 'Choose a muscle by name'}</SectionTitle>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+          {([null, ...Object.keys(ATLAS_SELECTIONS)] as (AtlasSelection | null)[]).map((id) =>
+            <Pressable key={id ?? 'all'} accessibilityRole="button" accessibilityState={{ selected: muscle === id }}
+              onPress={() => setMuscle(id)} style={{ minHeight: 48, minWidth: 48, paddingHorizontal: 10,
+                borderRadius: 10, justifyContent: 'center', borderWidth: 1, borderColor: muscle === id ? colors.primary : colors.controlBorder }}>
+              <Text>{muscle === id ? '✓ ' : ''}{id === null ? (locale === 'es' ? 'Todos' : 'All') : ATLAS_SELECTIONS[id][locale]}</Text>
+            </Pressable>)}
+        </View>
       </Card>
 
       <Field
@@ -66,6 +64,7 @@ export default function WorkoutScreen() {
         </View>
       </Card>
 
+      {muscle !== null && <SectionTitle>{ATLAS_SELECTIONS[muscle][locale]}</SectionTitle>}
       {results.length === 0 ? (
         <EmptyState icon="search-outline" text={t('workout.noResults')} />
       ) : (
