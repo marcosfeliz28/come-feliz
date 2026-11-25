@@ -1,15 +1,19 @@
 import { Tabs } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
+import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { LogTabButton } from '../../components/LogTabButton';
 import { TabIcon } from '../../components/TabIcon';
+import { tabBarSidePadding } from '../../lib/webLayout';
 import { FONT_FAMILY, useColors } from '../../theme';
 
 export default function TabsLayout() {
   const { t } = useTranslation();
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const side = tabBarSidePadding(width);
   return (
     <Tabs
       screenOptions={{
@@ -17,7 +21,7 @@ export default function TabsLayout() {
         tabBarInactiveTintColor: c.textMuted,
         // 56 points above the safe area (49 by default): the brand font is taller than the system one
         // and its descenders were cut. The bar adds the safe area as padding, so it is part of the height.
-        tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border, height: 56 + insets.bottom },
+        tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border, height: 56 + insets.bottom, paddingHorizontal: side },
         tabBarLabelStyle: { fontFamily: FONT_FAMILY, fontWeight: '600', fontSize: 11 },
         headerStyle: { backgroundColor: c.background },
         headerTitleStyle: { color: c.text, fontFamily: FONT_FAMILY, fontWeight: '700' },

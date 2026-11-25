@@ -83,6 +83,16 @@ const config: ExpoConfig = {
     ],
   },
   web: {
+    // The same app in a browser (docs/VERSION_WEB.md). `npx expo export --platform web` builds a static folder; the
+    // data stays in the browser's own storage. The dark theme colour is switched at runtime (src/lib/webLayout.ts).
+    bundler: 'metro',
+    output: 'single',
+    name: IS_DEV ? 'Come Feliz (Dev)' : 'Come Feliz',
+    shortName: 'Come Feliz',
+    lang: 'es',
+    description: 'Cuenta tus calorías y macros, anota tus comidas y entrena. Tus datos se quedan en tu navegador.',
+    themeColor: '#183E33',
+    backgroundColor: '#F7F5F1',
     favicon: './assets/favicon.png',
   },
   // Localized app name and permission texts (iOS).

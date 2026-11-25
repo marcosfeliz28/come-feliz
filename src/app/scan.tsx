@@ -2,7 +2,7 @@ import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'ex
 import { router, useLocalSearchParams } from 'expo-router';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Linking, Platform, StyleSheet, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { Body, Button, Card, Title } from '../components/ui';
@@ -55,6 +55,19 @@ export default function ScanScreen() {
     busy.current = false;
     setState({ kind: 'scanning' });
   };
+
+  // A browser can't scan barcodes reliably (no CameraView barcode support outside Chrome): say so and point to the search.
+  if (Platform.OS === 'web') {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.lg, backgroundColor: c.background, width: '100%', maxWidth: 560, alignSelf: 'center' }}>
+        <Title style={{ textAlign: 'center' }}>{t('scan.webTitle')}</Title>
+        <Body center muted>
+          {t('scan.webBody')}
+        </Body>
+        <Button title={t('scan.webSearch')} icon="search" onPress={() => router.replace({ pathname: '/add', params: { meal: params.meal, date: params.date, mode: params.mode } })} />
+      </View>
+    );
+  }
 
   if (!permission) return <View style={{ flex: 1, backgroundColor: c.background }} />;
 

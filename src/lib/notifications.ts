@@ -35,14 +35,17 @@ export const reminderTexts = (t: TFunction): ReminderTexts => ({
   comebackBody: t('reminders.notif.comebackBody'),
 });
 
-Notifications.setNotificationHandler({
-  handleNotification: async () => ({
-    shouldPlaySound: false,
-    shouldSetBadge: false,
-    shouldShowBanner: true,
-    shouldShowList: true,
-  }),
-});
+// The web version has no scheduled notifications (the browser can't wake the page up): nothing is set up there.
+if (Platform.OS !== 'web') {
+  Notifications.setNotificationHandler({
+    handleNotification: async () => ({
+      shouldPlaySound: false,
+      shouldSetBadge: false,
+      shouldShowBanner: true,
+      shouldShowList: true,
+    }),
+  });
+}
 
 /**
  * Whether reminders can actually go off (redesign of 2 October 2026, REC01): a switch that is on is
@@ -78,6 +81,7 @@ export const deviceTimeZone = () => {
 };
 
 export async function ensurePermission(): Promise<boolean> {
+  if (Platform.OS === 'web') return false;
   const current = await Notifications.getPermissionsAsync();
   if (current.granted) return true;
   if (!current.canAskAgain) return false;
@@ -108,6 +112,8 @@ export function applyReminders(settings: ReminderSettings, texts: ReminderTexts)
 }
 
 async function reschedule(settings: ReminderSettings, texts: ReminderTexts): Promise<void> {
+  // Nothing to plan on the web: the screen says reminders are only on the phone (notificationAccess).
+  if (Platform.OS === 'web') return;
   await Notifications.cancelAllScheduledNotificationsAsync();
   // The end of a running fast (improvement 11), if it is still ahead and the person allowed notifications.
   const fast = await getActiveFast();

@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Platform, Pressable, View } from 'react-native';
 import { Text } from '../components/typography';
 
 import { PortionControl } from '../components/PortionControl';
@@ -182,7 +182,7 @@ export default function VoiceScreen() {
           </View>
           <Body style={{ flex: 1 }}>{t('voice.intro')}</Body>
         </View>
-        <Small>{t('voice.dictationHint')}</Small>
+        <Small>{t(Platform.OS === 'web' ? 'voice.dictationHintWeb' : 'voice.dictationHint')}</Small>
       </Card>
 
       <Field

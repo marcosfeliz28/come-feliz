@@ -5,12 +5,13 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useColorScheme, View } from 'react-native';
+import { Platform, useColorScheme, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Body, Button } from '../components/ui';
 import { useStartup } from '../lib/startup';
 import { installWebAlert } from '../lib/webAlert';
+import { isStorageBusyError, webThemeColor } from '../lib/webLayout';
 import { FEATURES } from '../config';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
@@ -32,10 +33,12 @@ export default function RootLayout() {
   const textSize = useApp((s) => s.textSize);
   const load = useApp((s) => s.load);
   const [error, setError] = useState(false);
+  const [otherTab, setOtherTab] = useState(false);
 
   const start = useCallback(() => {
     load().catch((e) => {
       console.error('Startup failed', e);
+      setOtherTab(isStorageBusyError(e));
       setError(true);
     });
   }, [load]);
@@ -44,6 +47,7 @@ export default function RootLayout() {
 
   const retry = () => {
     setError(false);
+    setOtherTab(false);
     start();
   };
 
@@ -52,6 +56,18 @@ export default function RootLayout() {
   }, [ready, error]);
 
   useStartup(ready);
+
+  // Browser only: the address bar colour follows the light/dark scheme (the manifest has one fixed colour).
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    let meta = document.querySelector('meta[name="theme-color"]');
+    if (!meta) {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'theme-color');
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute('content', webThemeColor(scheme));
+  }, [scheme]);
 
   // The only listener of taps on «Marcos te respondió»: a tap while the app runs opens the chat (or the coach tab for a plan).
   useEffect(() => (FEATURES.chat ? listenChatPushTaps() : undefined), []);
@@ -64,7 +80,7 @@ export default function RootLayout() {
   if (error) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: spacing.lg, padding: spacing.xl, backgroundColor: c.background }}>
-        <Body center>{t('common.error')}</Body>
+        <Body center>{t(otherTab ? 'common.webOtherTab' : 'common.error')}</Body>
         <Button title={t('common.retry')} onPress={retry} />
       </View>
     );

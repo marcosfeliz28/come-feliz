@@ -4133,3 +4133,9 @@ tienda), VoiceOver; revisión profesional del contenido de suplementos y de la t
 - Higgsfield: según sus términos (sección 4.4) el uso comercial está permitido en cualquier plan; los planes de pago quitan la marca de agua. Pendiente: confirmar el plan de Marcos, leer la página directamente, y permiso de imagen del personaje basado en fotos de terceros.
 - Prueba web (solo web, Chromium, tamaño iPhone 13): 28 pantallas sin errores de consola. NO es prueba en Android, iOS ni de accesibilidad.
 - Sigue pendiente: imágenes (ChatGPT B1/B2/G1–G3), cuentas de tienda y claves (dueño), informe del abogado, aprobación de Marcos del formulario, revisión profesional, pruebas en teléfono real, decisión del dueño sobre los 5 suplementos de riesgo.
+
+## 25 de noviembre de 2026: versión web (la misma app en el navegador)
+
+- Hecho: la app abre en navegador (`npx expo export --platform web`). Ajustes de web: sin avisos ni errores de notificaciones, mensaje claro en el escáner (solo en el teléfono) y en voz, mensaje propio si se abre una segunda pestaña, barra de pestañas dentro de la columna central en pantallas anchas, nombre, descripción y color de la web (#183E33 claro / #10201B oscuro) en `app.config.ts`. Compras y datos privados sin cambios en Android e iOS; en la web nunca se simula una compra.
+- Prueba: solo en navegador (Chromium, teléfono y computadora, claro y oscuro). NO es prueba en Android, iOS ni de accesibilidad.
+- No hecho: publicarla en un dominio (decisión del dueño). Detalle en `docs/VERSION_WEB.md`.
