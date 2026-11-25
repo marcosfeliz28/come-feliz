@@ -14,3 +14,11 @@ Estado: propuestas para revisión, no producción. 0 créditos consumidos.
 - H3: mantener 15.0 como umbral general. Los tres pendientes son mantequilla, mayonesa y queso amarillo; no reusar los binarios rechazados ni presentar un filtro de nitidez como recuperación demostrada.
 - H4: conservar el atlas real; para un clip nuevo revisar inicio, cuartos, mitad y fin. Sin modelo Meshy rechazado, sin repetir jobs y sin aprobar técnica por adelantado.
 - Solo si se aprueba generar: cotizar cada arte necesario. Cinco imágenes externas a 0.75 serían 3.75 créditos, pero Hoy se compone sin generación y se debe descontar cualquier activo reutilizado. Cotización no es autorización.
+
+## Aprobación individual obligatoria
+1. Preparar una sola candidata a 1024 px por vez.
+2. Mostrarla aquí en alta definición con ID, herramienta y coste real.
+3. Esperar la decisión explícita de Marcos: aprobar o rechazar.
+4. Una candidata rechazada no se guarda como final, no se exporta y no se entrega a Claude.
+5. Solo una candidata aprobada recibe derivados 1024/384 y validación.
+6. Aprobar una muestra no autoriza producir la familia completa.
