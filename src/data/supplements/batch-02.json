@@ -45,6 +45,29 @@
         "url": "https://medlineplus.gov/druginfo/natural/875.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Dolor de estómago, hinchazón y diarrea.",
+        "Presión arterial baja."
+      ],
+      "en": ["Stomach pain, bloating and diarrhea.", "Low blood pressure."]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la presión, la diabetes o la coagulación.",
+        "Sildenafil: puede bajar demasiado la presión arterial.",
+        "Diuréticos ahorradores de potasio: puede subir el potasio."
+      ],
+      "en": [
+        "Medicines for blood pressure, diabetes or clotting.",
+        "Sildenafil: may lower blood pressure too much.",
+        "Potassium-sparing diuretics: may raise potassium."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en la carne roja, el pollo, el pescado y los lácteos.",
+      "en": "It is found naturally in red meat, poultry, fish and dairy."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -53,7 +76,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/875.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "l-tryptophan",
@@ -100,6 +131,32 @@
         "url": "https://medlineplus.gov/druginfo/natural/326.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Somnolencia, dolor de estómago, vómito, diarrea y dolor de cabeza.",
+        "Visión borrosa."
+      ],
+      "en": [
+        "Drowsiness, stomach pain, vomiting, diarrhea and headache.",
+        "Blurry vision."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas sedantes, por el riesgo de mucho sueño y respiración lenta.",
+        "Medicinas que suben la serotonina, como algunos antidepresivos, por el riesgo de efectos graves.",
+        "Hierbas y suplementos con efecto sedante."
+      ],
+      "en": [
+        "Sedative medicines, due to the risk of too much sleepiness and slowed breathing.",
+        "Medicines that raise serotonin, such as some antidepressants, due to the risk of serious effects.",
+        "Herbs and supplements with a sedative effect."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en la carne roja, las aves, los huevos y los lácteos.",
+      "en": "It is found naturally in red meat, poultry, eggs and dairy."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -108,7 +165,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/326.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as powder and as capsules."
+    }
   },
   {
     "id": "5-htp",
@@ -153,6 +218,28 @@
         "url": "https://medlineplus.gov/druginfo/natural/794.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Acidez, dolor de estómago, náusea, vómito y diarrea.",
+        "Somnolencia, problemas sexuales y molestias musculares."
+      ],
+      "en": [
+        "Heartburn, stomach pain, nausea, vomiting and diarrhea.",
+        "Drowsiness, sexual problems and muscle problems."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Carbidopa: puede aumentar el riesgo de efectos graves en el cerebro.",
+        "Sedantes: pueden causar mucho sueño y respiración lenta.",
+        "Medicinas que suben la serotonina: riesgo de efectos graves, como problemas del corazón y convulsiones."
+      ],
+      "en": [
+        "Carbidopa: can raise the risk of serious brain effects.",
+        "Sedatives: can cause too much sleepiness and slowed breathing.",
+        "Medicines that raise serotonin: risk of serious effects, such as heart problems and seizures."
+      ]
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -161,7 +248,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/794.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "same",
@@ -207,6 +302,24 @@
         "url": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Son poco frecuentes; cuando aparecen suelen ser leves, como náusea o molestias digestivas."
+      ],
+      "en": [
+        "Uncommon; when they occur they are usually mild, such as nausea or digestive upset."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antidepresivos, L-triptófano o hierba de San Juan, por el riesgo de demasiada serotonina.",
+        "Trastorno bipolar: puede empeorar la manía; solo bajo supervisión médica."
+      ],
+      "en": [
+        "Antidepressants, L-tryptophan or St. John's wort, due to the risk of too much serotonin.",
+        "Bipolar disorder: may worsen mania; use only under medical supervision."
+      ]
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -215,7 +328,15 @@
       },
       "source": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo en una sola toma, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it in a single serving, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "dhea",
@@ -268,6 +389,28 @@
         "url": "https://medlineplus.gov/druginfo/natural/331.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Acné y molestias de estómago, que suelen ser leves.",
+        "Con cantidades altas o uso prolongado aumenta el riesgo de efectos graves, como cáncer."
+      ],
+      "en": [
+        "Acne and upset stomach, usually mild.",
+        "Higher amounts or long-term use increase the risk of serious effects, such as cancer."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Fulvestrant: no debe tomarse junto con esta sustancia.",
+        "Antidepresivos: riesgo de efectos graves.",
+        "Medicinas que hacen más lenta la coagulación: riesgo de sangrado."
+      ],
+      "en": [
+        "Fulvestrant: should not be taken together with this substance.",
+        "Antidepressants: risk of serious effects.",
+        "Medicines that slow blood clotting: risk of bleeding."
+      ]
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -323,6 +466,32 @@
         "url": "https://medlineplus.gov/druginfo/natural/294.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Puede empeorar los problemas de los riñones.",
+        "Con warfarina puede aumentar los moretones y el sangrado."
+      ],
+      "en": [
+        "It may worsen kidney problems.",
+        "With warfarin it may increase bruising and bleeding."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina: puede aumentar el sangrado.",
+        "Medicinas para la diabetes y la presión, y algunos antibióticos (quinolonas).",
+        "Ciclosporina, diclofenaco y losartán: pueden cambiar su efecto."
+      ],
+      "en": [
+        "Warfarin: may increase bleeding.",
+        "Medicines for diabetes and blood pressure, and some antibiotics (quinolones).",
+        "Cyclosporine, diclofenac and losartan: may change their effect."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en muchas plantas y alimentos, como el vino tinto, las cebollas, el té verde, las manzanas y las bayas.",
+      "en": "It is found in many plants and foods, such as red wine, onions, green tea, apples and berries."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -331,7 +500,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/294.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "resveratrol",
@@ -378,6 +555,36 @@
         "url": "https://medlineplus.gov/druginfo/natural/307.html"
       }
     ],
+    "howToTake": {
+      "es": "Puede tomarse con o sin comida; con comidas grasas se absorbe menos. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "It can be taken with or without food; with fatty meals less is absorbed. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, sobre todo en cantidades altas.",
+        "Puede aumentar el sangrado, sobre todo con anticoagulantes."
+      ],
+      "en": [
+        "Stomach upset, especially in high amounts.",
+        "May increase bleeding, especially with anticoagulants."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiplaquetarios: riesgo de sangrado.",
+        "Medicinas que el hígado descompone: pueden cambiar su efecto.",
+        "Otras hierbas y suplementos que también hacen más lenta la coagulación."
+      ],
+      "en": [
+        "Anticoagulant and antiplatelet drugs: risk of bleeding.",
+        "Medicines the liver breaks down: their effect may change.",
+        "Other herbs and supplements that also slow blood clotting."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra sobre todo en las uvas rojas y en productos hechos con ellas, como el vino y el jugo.",
+      "en": "Found mostly in red grapes and in products made from them, such as wine and juice."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -386,7 +593,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/307.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "lycopene",
@@ -429,6 +640,28 @@
         "url": "https://medlineplus.gov/druginfo/natural/554.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Puede hacer que la sangre coagule más lento y aumentar el sangrado, sobre todo con anticoagulantes."
+      ],
+      "en": [
+        "It may slow blood clotting and increase bleeding, especially with anticoagulants."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiplaquetarios: riesgo de moretones y sangrado.",
+        "Betacaroteno y calcio: pueden reducir cuánto licopeno absorbe el cuerpo."
+      ],
+      "en": [
+        "Anticoagulant and antiplatelet drugs: risk of bruising and bleeding.",
+        "Beta-carotene and calcium: may reduce how much lycopene the body absorbs."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en el tomate, la sandía, la naranja roja, la toronja rosada, el albaricoque, el escaramujo y la guayaba.",
+      "en": "Found in tomato, watermelon, red orange, pink grapefruit, apricot, rose hip and guava."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -437,7 +670,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/554.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas y en polvo.",
+      "en": "Sold as softgels and as powder."
+    }
   },
   {
     "id": "lutein",
@@ -478,6 +719,24 @@
         "url": "https://medlineplus.gov/druginfo/natural/754.html"
       }
     ],
+    "howToTake": {
+      "es": "Se absorbe mejor cuando se toma con una comida con mucha grasa. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "It is absorbed better when taken with a meal high in fat. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "interactions": {
+      "es": [
+        "El betacaroteno en suplemento puede reducir cuánto se absorbe la luteína.",
+        "La luteína puede reducir cuánta vitamina E absorbe el cuerpo."
+      ],
+      "en": [
+        "Beta-carotene supplements may reduce how much lutein is absorbed.",
+        "Lutein may reduce how much vitamin E the body absorbs."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en la yema de huevo, la espinaca, la col rizada, el maíz, el pimiento naranja, el kiwi, las uvas, el calabacín y la calabaza.",
+      "en": "Found in egg yolk, spinach, kale, corn, orange pepper, kiwi, grapes, zucchini and squash."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -486,7 +745,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/754.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Se vende en cápsulas blandas.",
+      "en": "Sold as softgels."
+    }
   },
   {
     "id": "boron",
@@ -537,6 +800,30 @@
         "url": "https://medlineplus.gov/druginfo/natural/894.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Cantidades altas: irritabilidad, temblores, debilidad, dolor de cabeza, diarrea y vómitos.",
+        "Puede afectar la fertilidad masculina."
+      ],
+      "en": [
+        "High amounts: irritability, tremors, weakness, headache, diarrhea and vomiting.",
+        "May affect male fertility."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Magnesio: puede aumentar cuánto magnesio queda en el cuerpo.",
+        "Enfermedad del riñón: no debe tomarse si hay problemas de riñón."
+      ],
+      "en": [
+        "Magnesium: may increase how much magnesium stays in the body.",
+        "Kidney disease: should not be taken if there are kidney problems."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en el agua y en alimentos como las nueces y las verduras.",
+      "en": "Found naturally in water and in foods such as nuts and vegetables."
+    },
     "dose": {
       "kind": "reference",
       "text": {
@@ -545,7 +832,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/894.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "niacinamide",
@@ -596,6 +891,28 @@
         "url": "https://medlineplus.gov/druginfo/natural/1534.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, gases, mareo, dolor de cabeza y sarpullido."
+      ],
+      "en": ["Stomach upset, gas, dizziness, headache and rash."]
+    },
+    "interactions": {
+      "es": [
+        "Carbamazepina: puede cambiar la velocidad con que el cuerpo la descompone.",
+        "Anticoagulantes y antiplaquetarios: riesgo de sangrado.",
+        "Diabetes: puede subir el azúcar en la sangre."
+      ],
+      "en": [
+        "Carbamazepine: may change how fast the body breaks it down.",
+        "Anticoagulant and antiplatelet drugs: risk of bleeding.",
+        "Diabetes: may raise blood sugar."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en muchos alimentos, como la carne, el pescado, la leche, los huevos, las verduras verdes y los cereales.",
+      "en": "Found in many foods, including meat, fish, milk, eggs, green vegetables and cereals."
+    },
     "dose": {
       "kind": "reference",
       "text": {
@@ -604,7 +921,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1534.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo en una sola toma, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it in a single serving, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "evening-primrose-oil",
@@ -653,6 +978,20 @@
         "url": "https://www.nccih.nih.gov/health/evening-primrose-oil"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Dolor de estómago, náusea y diarrea, que son los efectos más comunes."
+      ],
+      "en": ["Stomach pain, nausea and diarrhea, the most common side effects."]
+    },
+    "interactions": {
+      "es": [
+        "Algunas hierbas y medicinas interactúan de forma dañina; consulta a tu médico antes de usarla."
+      ],
+      "en": [
+        "Some herbs and medicines interact in harmful ways; talk with your doctor before using it."
+      ]
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -708,6 +1047,38 @@
         "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil"
       }
     ],
+    "howToTake": {
+      "es": "El polvo de mucílago se mezcla con agua; el aceite se toma como suplemento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "The mucilage powder is mixed with water; the oil is taken as a supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Hinchazón, sensación de llenura y diarrea en cantidades altas.",
+        "Las semillas crudas o inmaduras pueden tener compuestos tóxicos."
+      ],
+      "en": [
+        "Bloating, fullness and diarrhea in high amounts.",
+        "Raw or unripe seeds may contain toxic compounds."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiplaquetarios: podría interactuar, aunque es una posibilidad teórica.",
+        "Cualquier medicina: algunas hierbas y medicinas interactúan de forma dañina."
+      ],
+      "en": [
+        "Anticoagulant and antiplatelet drugs: could interact, though this is a theoretical possibility.",
+        "Any medicine: some herbs and medicines interact in harmful ways."
+      ]
+    },
+    "foods": {
+      "es": "Es la semilla de la planta del lino; el aceite se extrae de ella.",
+      "en": "It is the seed of the flax plant; the oil is extracted from it."
+    },
+    "forms": {
+      "es": "Semilla, polvo de mucílago, aceite y extracto de lignano.",
+      "en": "Seed, mucilage powder, oil and lignan extract."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -761,6 +1132,24 @@
         "url": "https://www.nccih.nih.gov/health/red-yeast-rice"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Como las estatinas, puede causar daño de los músculos, los riñones y el hígado si tiene mucha monacolina K.",
+        "Diarrea, náusea y dolor de estómago."
+      ],
+      "en": [
+        "Like statins, it can cause muscle, kidney and liver damage if it has a lot of monacolin K.",
+        "Diarrhea, nausea and stomach pain."
+      ]
+    },
+    "interactions": {
+      "es": ["Puede interactuar con las mismas medicinas que las estatinas."],
+      "en": ["It can interact with the same medicines as statins."]
+    },
+    "forms": {
+      "es": "Como alimento, en medicina tradicional china, como suplemento y en otros productos.",
+      "en": "As a food, in traditional Chinese medicine, as a supplement and in other products."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -769,7 +1158,11 @@
       },
       "source": "https://www.nccih.nih.gov/health/red-yeast-rice"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "saw-palmetto",
@@ -820,6 +1213,26 @@
         "url": "https://www.nccih.nih.gov/health/saw-palmetto"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Síntomas digestivos, mareo y dolor de cabeza, que son leves y poco frecuentes."
+      ],
+      "en": [
+        "Digestive symptoms, dizziness and headache, which are mild and infrequent."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas: algunas hierbas y medicinas interactúan de forma dañina; consulta a tu médico antes de usarla."
+      ],
+      "en": [
+        "Medicines: some herbs and medicines interact in harmful ways; talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Extractos de las bayas, preparados de distintas formas, incluidos extractos hechos con hexano.",
+      "en": "Berry extracts prepared in different ways, including extracts made with hexane."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -828,7 +1241,11 @@
       },
       "source": "https://www.nccih.nih.gov/health/saw-palmetto"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "cranberry",
@@ -871,6 +1288,30 @@
         "url": "https://www.nccih.nih.gov/health/cranberry"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago y diarrea en cantidades muy grandes, sobre todo en niños pequeños."
+      ],
+      "en": [
+        "Stomach upset and diarrhea in very large amounts, especially in young children."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina: la evidencia sobre la interacción es contradictoria; consulta si la tomas."
+      ],
+      "en": [
+        "Warfarin: the evidence on the interaction is conflicting; ask your doctor if you take it."
+      ]
+    },
+    "foods": {
+      "es": "Es una fruta que se usa como alimento y en forma de jugo.",
+      "en": "It is a fruit used as food and as juice."
+    },
+    "forms": {
+      "es": "Cápsulas o tabletas, bebidas de jugo y otros productos.",
+      "en": "Capsules or tablets, juice drinks and other products."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -879,7 +1320,11 @@
       },
       "source": "https://www.nccih.nih.gov/health/cranberry"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, como jugo o como suplemento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, as juice or as a supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "fenugreek",
@@ -930,6 +1375,30 @@
         "url": "https://www.nccih.nih.gov/health/fenugreek"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Diarrea, náusea y otros síntomas digestivos.",
+        "Reacciones alérgicas, a veces graves."
+      ],
+      "en": [
+        "Diarrhea, nausea and other digestive symptoms.",
+        "Allergic reactions, sometimes serious."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para bajar el azúcar: las cantidades altas pueden bajarlo demasiado.",
+        "Si tomas medicamentos o das pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Medicines that lower blood sugar: high amounts can lower it too much.",
+        "If you take medicines or are breastfeeding, talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Sus semillas tienen sabor a jarabe de arce y se han usado como especia y alimento.",
+      "en": "Its seeds taste like maple syrup and have been used as a spice and food."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -938,7 +1407,15 @@
       },
       "source": "https://www.nccih.nih.gov/health/fenugreek"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral; las semillas también se usan como especia. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth; the seeds are also used as a spice. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as powder."
+    }
   },
   {
     "id": "omega-6",
@@ -989,6 +1466,30 @@
         "url": "https://medlineplus.gov/druginfo/natural/496.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Pueden subir los triglicéridos.",
+        "Si tienes EPOC, pueden dificultar la respiración."
+      ],
+      "en": [
+        "They may raise triglycerides.",
+        "If you have COPD, they may make breathing harder."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Diabetes: comer muchos de estos ácidos podría subir el riesgo de presión alta.",
+        "No se conocen interacciones con medicinas, pero consulta a tu médico si tomas alguna."
+      ],
+      "en": [
+        "Diabetes: eating a lot of these fatty acids might raise the risk of high blood pressure.",
+        "No known interactions with medicines, but ask your doctor if you take any."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentran en algunos aceites y semillas vegetales.",
+      "en": "Found in some plant oils and seeds."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -997,7 +1498,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/496.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo en una sola toma, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it in a single serving, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas.",
+      "en": "Sold as softgels."
+    }
   },
   {
     "id": "msm",
@@ -1040,6 +1549,22 @@
         "url": "https://medlineplus.gov/druginfo/natural/522.html"
       }
     ],
+    "sideEffects": {
+      "es": ["Náuseas, diarrea, hinchazón y malestar de estómago."],
+      "en": ["Nausea, diarrhea, bloating and stomach discomfort."]
+    },
+    "interactions": {
+      "es": [
+        "Várices o problemas de circulación: la loción puede aumentar la hinchazón y el dolor."
+      ],
+      "en": [
+        "Varicose veins or circulation problems: the lotion may increase swelling and pain."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en el cuerpo humano y en algunas plantas verdes.",
+      "en": "It occurs naturally in the human body and in some green plants."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1048,7 +1573,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/522.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral; también hay lociones para la piel. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth; there are also lotions for the skin. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "beta-carotene",
@@ -1099,6 +1632,28 @@
         "url": "https://medlineplus.gov/druginfo/natural/999.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Piel amarilla o naranja por cantidades altas y por mucho tiempo."
+      ],
+      "en": ["Yellow or orange skin from high amounts over a long time."]
+    },
+    "interactions": {
+      "es": [
+        "Niacina: junto con vitaminas E, C y selenio puede reducir su efecto sobre el colesterol bueno.",
+        "Luteína: puede bajar el nivel de luteína en el cuerpo.",
+        "Fumadores y personas expuestas al asbesto: no deben tomar suplementos, por riesgo de cáncer."
+      ],
+      "en": [
+        "Niacin: together with vitamins E, C and selenium it may reduce niacin's effect on good cholesterol.",
+        "Lutein: may lower lutein levels in the body.",
+        "Smokers and people exposed to asbestos should not take supplements, due to cancer risk."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en muchas frutas y verduras de color naranja, rojo y amarillo.",
+      "en": "Found in many orange, red and yellow fruits and vegetables."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -1107,7 +1662,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/999.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas y en polvo.",
+      "en": "Sold as softgels and as powder."
+    }
   },
   {
     "id": "cod-liver-oil",
@@ -1150,6 +1713,24 @@
         "url": "https://medlineplus.gov/druginfo/natural/1040.html"
       }
     ],
+    "sideEffects": {
+      "es": ["Ardor de estómago, malestar de estómago y náuseas."],
+      "en": ["Heartburn, stomach upset and nausea."]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la diabetes: puede bajar demasiado el azúcar en la sangre.",
+        "Medicinas para la presión y anticoagulantes: puede bajar la presión o aumentar el sangrado."
+      ],
+      "en": [
+        "Diabetes medicines: may lower blood sugar too much.",
+        "Blood pressure medicines and anticoagulants: may lower blood pressure or increase bleeding."
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene al comer hígado de bacalao fresco o al tomar suplementos.",
+      "en": "It can come from eating fresh cod liver or from supplements."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1158,7 +1739,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1040.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas.",
+      "en": "Sold as softgels."
+    }
   },
   {
     "id": "coconut-oil",
@@ -1202,6 +1791,28 @@
         "url": "https://medlineplus.gov/druginfo/natural/1092.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Puede subir el colesterol LDL (el «malo»), porque tiene grasa saturada."
+      ],
+      "en": [
+        "It can raise LDL (\"bad\") cholesterol, because it contains saturated fat."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Psyllium (fibra): puede reducir cuánta grasa absorbe el cuerpo del aceite de coco.",
+        "Ácido clorogénico: el aceite de coco puede aumentar cuánto se absorbe de algunos suplementos."
+      ],
+      "en": [
+        "Psyllium: may reduce how much fat the body absorbs from coconut oil.",
+        "Chlorogenic acid: coconut oil may increase how much of it is absorbed from some supplements."
+      ]
+    },
+    "foods": {
+      "es": "Se come en alimentos y se obtiene de la nuez (fruto) de la palma de coco.",
+      "en": "It is commonly eaten in foods and comes from the nut (fruit) of the coconut palm."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1210,7 +1821,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1092.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se come en alimentos y se toma por vía oral como suplemento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Eaten in foods and taken by mouth as a supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas.",
+      "en": "Sold as softgels."
+    }
   },
   {
     "id": "cbd",
@@ -1255,6 +1874,36 @@
         "url": "https://medlineplus.gov/druginfo/natural/1439.html"
       }
     ],
+    "howToTake": {
+      "es": "Puede tomarse con o sin comida; con comida el cuerpo absorbe más.",
+      "en": "It can be taken with or without food; with food the body absorbs more."
+    },
+    "sideEffects": {
+      "es": [
+        "Boca seca, presión baja, mareo y somnolencia.",
+        "Con el producto con receta se ha reportado daño del hígado."
+      ],
+      "en": [
+        "Dry mouth, low blood pressure, dizziness and sleepiness.",
+        "With the prescription product, liver damage has been reported."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas que el hígado descompone, como valproato, warfarina y clobazam.",
+        "Sedantes y litio.",
+        "Glaucoma, enfermedad del hígado o Parkinson: ten cuidado."
+      ],
+      "en": [
+        "Medicines the liver breaks down, such as valproate, warfarin and clobazam.",
+        "Sedatives and lithium.",
+        "Glaucoma, liver disease or Parkinson's: use with caution."
+      ]
+    },
+    "forms": {
+      "es": "Extractos, sprays y bebidas, entre otros.",
+      "en": "Extracts, sprays and drinks, among others."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1316,8 +1965,38 @@
       {
         "name": "MedlinePlus: Black Seed",
         "url": "https://medlineplus.gov/druginfo/natural/901.html"
+      },
+      {
+        "name": "Health Canada: monografía de aceite de nigela",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=nigella.sativa&lang=eng"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Sarpullido alérgico, malestar de estómago, vómitos o estreñimiento."
+      ],
+      "en": ["Allergic rash, stomach upset, vomiting or constipation."]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la presión, como amlodipino, por el riesgo de bajarla demasiado.",
+        "Anticoagulantes y antiplaquetarios, como clopidogrel: riesgo de sangrado.",
+        "Medicinas para la diabetes y sedantes."
+      ],
+      "en": [
+        "Blood pressure medicines such as amlodipine, due to the risk of too low blood pressure.",
+        "Anticoagulant and antiplatelet drugs such as clopidogrel: bleeding risk.",
+        "Diabetes medicines and sedatives."
+      ]
+    },
+    "foods": {
+      "es": "Se consume con frecuencia en alimentos.",
+      "en": "It is commonly consumed in foods."
+    },
+    "forms": {
+      "es": "Aceite, polvo y pastillas hechos con la semilla.",
+      "en": "Oil, powder and pills made from the seed."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1326,7 +2005,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/901.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. Health Canada indica que puede tomarse con o después de una comida. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. Health Canada says it can be taken with or after a meal. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "bitter-melon",
@@ -1373,6 +2056,20 @@
         "url": "https://medlineplus.gov/druginfo/natural/795.html"
       }
     ],
+    "sideEffects": {
+      "es": ["Puede causar malestar de estómago en algunas personas."],
+      "en": ["It may cause upset stomach in some people."]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la diabetes u otros productos que bajan el azúcar: puede bajarlo demasiado.",
+        "Favismo (deficiencia de una enzima de la sangre): evita las semillas."
+      ],
+      "en": [
+        "Diabetes medicines or other products that lower blood sugar: may lower it too much.",
+        "Favism (a blood enzyme deficiency): avoid the seeds."
+      ]
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1381,7 +2078,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/795.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as powder."
+    }
   },
   {
     "id": "boswellia",
@@ -1424,6 +2129,22 @@
         "url": "https://medlineplus.gov/druginfo/natural/63.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Dolor de estómago, náuseas, diarrea, dolor de cabeza, ardor de estómago y picazón."
+      ],
+      "en": ["Stomach pain, nausea, diarrhea, headache, heartburn and itching."]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas que el hígado descompone: puede cambiar su efecto.",
+        "Inmunosupresores: puede alterar su efecto."
+      ],
+      "en": [
+        "Medicines the liver breaks down: may change their effect.",
+        "Immunosuppressant drugs: may change their effect."
+      ]
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1432,7 +2153,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/63.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "reishi",
@@ -1475,6 +2204,26 @@
         "url": "https://medlineplus.gov/druginfo/natural/905.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Mareo, boca seca, picazón, náuseas, malestar de estómago y sarpullido."
+      ],
+      "en": ["Dizziness, dry mouth, itching, nausea, stomach upset and rash."]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la diabetes, la presión o la coagulación: pueden sumar su efecto y bajar demasiado el azúcar o la presión.",
+        "Anticoagulantes: aumenta el sangrado, sobre todo si hay trastornos de coagulación."
+      ],
+      "en": [
+        "Medicines for diabetes, blood pressure or clotting: may add to their effect and lower sugar or pressure too much.",
+        "Anticoagulants: increases bleeding, especially with clotting disorders."
+      ]
+    },
+    "forms": {
+      "es": "Extracto y hongo entero en polvo.",
+      "en": "Extract and powdered whole mushroom."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1530,6 +2279,30 @@
         "url": "https://medlineplus.gov/druginfo/natural/390.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas, sobre todo si eres alérgico a otros productos de las abejas.",
+        "Las pastillas para chupar pueden irritar la boca y causar úlceras."
+      ],
+      "en": [
+        "Allergic reactions, especially if you are allergic to other bee products.",
+        "Lozenges can irritate the mouth and cause ulcers."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas que el hígado descompone: puede cambiar su efecto.",
+        "Anticoagulantes y otras hierbas que hacen más lenta la coagulación: riesgo de sangrado."
+      ],
+      "en": [
+        "Medicines the liver breaks down: may change their effect.",
+        "Anticoagulants and other herbs that slow clotting: risk of bleeding."
+      ]
+    },
+    "forms": {
+      "es": "Pastillas para chupar, cremas y otros productos.",
+      "en": "Lozenges, creams and other products."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1538,7 +2311,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/390.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "raspberry-ketone",
@@ -1581,6 +2358,30 @@
         "url": "https://medlineplus.gov/druginfo/natural/1262.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Nerviosismo, y puede subir la presión y el pulso, por su parecido con la sinefrina."
+      ],
+      "en": [
+        "Nervousness, and it may raise blood pressure and pulse, due to its similarity to synephrine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Estimulantes: puede aumentar la presión y el pulso.",
+        "Warfarina: puede haber interacción.",
+        "Diabetes: puede afectar el azúcar en la sangre y dificultar su control."
+      ],
+      "en": [
+        "Stimulants: may raise blood pressure and pulse.",
+        "Warfarin: an interaction is possible.",
+        "Diabetes: may affect blood sugar and make it harder to control."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en las frambuesas rojas y en otras frutas.",
+      "en": "Found in red raspberries and other fruits."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -1589,7 +2390,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1262.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "green-coffee",
@@ -1636,6 +2445,32 @@
         "url": "https://medlineplus.gov/druginfo/natural/1264.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Efectos de la cafeína en cantidades altas: dolor de cabeza, ansiedad, agitación y latidos irregulares."
+      ],
+      "en": [
+        "Caffeine effects in high amounts: headache, anxiety, restlessness and irregular heartbeat."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Efedrina: no se combinan, por el riesgo de efectos graves en el corazón.",
+        "Litio, anticoagulantes, teofilina y otros estimulantes: ten cuidado."
+      ],
+      "en": [
+        "Ephedrine: do not combine, due to the risk of serious heart effects.",
+        "Lithium, anticoagulants, theophylline and other stimulants: use caution."
+      ]
+    },
+    "foods": {
+      "es": "Son granos de café sin tostar, de los frutos del cafeto.",
+      "en": "They are unroasted coffee beans from coffee fruits."
+    },
+    "forms": {
+      "es": "Extractos, pastillas y té.",
+      "en": "Extracts, pills and tea."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1644,7 +2479,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1264.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "guarana",
@@ -1687,6 +2526,34 @@
         "url": "https://medlineplus.gov/druginfo/natural/935.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Insomnio, nerviosismo, malestar de estómago y vómitos, por su cafeína.",
+        "En cantidades grandes puede ser inseguro."
+      ],
+      "en": [
+        "Insomnia, nervousness, stomach upset and vomiting, due to its caffeine.",
+        "In large amounts it can be unsafe."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Efedrina: no se combinan, por riesgo de efectos graves en el corazón.",
+        "Adenosina, anticoagulantes, litio y otros estimulantes: ten cuidado."
+      ],
+      "en": [
+        "Ephedrine: do not combine, due to the risk of serious heart effects.",
+        "Adenosine, anticoagulants, lithium and other stimulants: use caution."
+      ]
+    },
+    "foods": {
+      "es": "Es un ingrediente común de las bebidas energéticas.",
+      "en": "It is a common ingredient of energy drinks."
+    },
+    "forms": {
+      "es": "Pastillas, té y extractos.",
+      "en": "Pills, tea and extracts."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1695,7 +2562,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/935.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "yerba-mate",
@@ -1746,6 +2617,30 @@
         "url": "https://medlineplus.gov/druginfo/natural/828.html"
       }
     ],
+    "howToTake": {
+      "es": "Se toma como té: las hojas se dejan en agua hirviendo.",
+      "en": "It is taken as a tea: the leaves are steeped in boiling water."
+    },
+    "sideEffects": {
+      "es": [
+        "Insomnio, malestar de estómago y pulso acelerado, por su cafeína."
+      ],
+      "en": ["Insomnia, stomach upset and fast pulse, due to its caffeine."]
+    },
+    "interactions": {
+      "es": [
+        "Efedrina: no se combinan, por el riesgo de efectos graves en el corazón.",
+        "Otros estimulantes: pueden causar demasiada estimulación."
+      ],
+      "en": [
+        "Ephedrine: do not combine, due to the risk of serious heart effects.",
+        "Other stimulants: may cause too much stimulation."
+      ]
+    },
+    "foods": {
+      "es": "Es una bebida parecida al café o al té, hecha con las hojas de la planta Ilex paraguariensis.",
+      "en": "A drink similar to coffee or tea, made from the leaves of the Ilex paraguariensis plant."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -1797,6 +2692,20 @@
         "url": "https://medlineplus.gov/druginfo/natural/841.html"
       }
     ],
+    "sideEffects": {
+      "es": ["Hay reportes de casos de daño del hígado."],
+      "en": ["Cases of liver damage have been reported."]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la diabetes: puede bajar demasiado el azúcar en la sangre.",
+        "Medicinas que el hígado descompone: puede cambiar su efecto."
+      ],
+      "en": [
+        "Diabetes medicines: may lower blood sugar too much.",
+        "Medicines the liver breaks down: may change their effect."
+      ]
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -1805,7 +2714,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/841.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo en una o dos tomas, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it in one or two servings, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as powder."
+    }
   },
   {
     "id": "stevia",
@@ -1848,6 +2765,34 @@
         "url": "https://medlineplus.gov/druginfo/natural/682.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Hinchazón, náuseas, mareo y adormecimiento.",
+        "Si eres sensible a la ambrosía, podrías reaccionar."
+      ],
+      "en": [
+        "Bloating, nausea, dizziness and numbness.",
+        "If you are sensitive to ragweed, you may react."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Litio: puede aumentar cuánto litio queda en el cuerpo, con efectos graves.",
+        "Medicinas para la presión o el azúcar: pueden bajarlas demasiado."
+      ],
+      "en": [
+        "Lithium: may increase how much lithium stays in the body, with serious effects.",
+        "Blood pressure or blood sugar medicines: may lower them too much."
+      ]
+    },
+    "foods": {
+      "es": "Ciertas sustancias de la planta se usan como endulzantes naturales en alimentos.",
+      "en": "Certain chemicals from the plant are used as natural food sweeteners."
+    },
+    "forms": {
+      "es": "Como endulzante natural y como extractos.",
+      "en": "As a natural sweetener and as extracts."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -1856,7 +2801,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/682.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa como endulzante, al gusto.",
+      "en": "Used as a sweetener, to taste."
+    }
   },
   {
     "id": "saccharomyces-boulardii",
@@ -1907,6 +2856,26 @@
         "url": "https://medlineplus.gov/druginfo/natural/332.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Puede causar gases en algunas personas.",
+        "Si el sistema inmunitario está débil o hay un catéter central, se han reportado infecciones por hongos."
+      ],
+      "en": [
+        "It may cause gas in some people.",
+        "With a weak immune system or a central line, fungal infections have been reported."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antifúngicos: pueden reducir su efecto.",
+        "Alergia a la levadura: evítala."
+      ],
+      "en": [
+        "Antifungal medicines: may reduce its effect.",
+        "Yeast allergy: avoid it."
+      ]
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -1956,6 +2925,14 @@
         "url": "https://medlineplus.gov/druginfo/natural/1185.html"
       }
     ],
+    "interactions": {
+      "es": [
+        "Antibióticos: pueden reducir su efecto; tómalo al menos dos horas antes o después de ellos."
+      ],
+      "en": [
+        "Antibiotics: may reduce its effect; take it at least two hours before or after them."
+      ]
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2015,6 +2992,30 @@
         "url": "https://medlineplus.gov/druginfo/natural/699.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Se han reportado efectos serios, incluidos problemas graves para respirar."
+      ],
+      "en": [
+        "Serious effects have been reported, including serious breathing problems."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Estrógenos: puede aumentar sus efectos y los del estrógeno.",
+        "Medicinas que el hígado descompone: puede cambiar su efecto.",
+        "Trastornos de sangrado o condiciones sensibles a hormonas, como cáncer de seno o de útero: evítala."
+      ],
+      "en": [
+        "Estrogens: may increase their effects and those of estrogen.",
+        "Medicines the liver breaks down: may change their effect.",
+        "Bleeding disorders or hormone-sensitive conditions, such as breast or uterine cancer: avoid it."
+      ]
+    },
+    "forms": {
+      "es": "Extractos y té.",
+      "en": "Extracts and tea."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2023,7 +3024,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/699.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "hibiscus",
@@ -2066,6 +3071,30 @@
         "url": "https://medlineplus.gov/druginfo/natural/211.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, gases y estreñimiento, aunque es poco común."
+      ],
+      "en": ["Upset stomach, gas and constipation, though uncommon."]
+    },
+    "interactions": {
+      "es": [
+        "Cloroquina: no se combinan, porque puede reducir su efecto.",
+        "Medicinas para la presión y la diabetes: pueden bajar demasiado."
+      ],
+      "en": [
+        "Chloroquine: do not combine, because it may reduce its effect.",
+        "Blood pressure and diabetes medicines: may lower them too much."
+      ]
+    },
+    "foods": {
+      "es": "Se considera segura en cantidades de comida; también se toma como té.",
+      "en": "Considered safe in common food amounts; it is also taken as tea."
+    },
+    "forms": {
+      "es": "Como polvo, extracto o té.",
+      "en": "As a powder, extract or tea."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -2074,7 +3103,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/211.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, como té o como suplemento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, as tea or as a supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "goji",
@@ -2117,6 +3150,30 @@
         "url": "https://medlineplus.gov/druginfo/natural/1025.html"
       }
     ],
+    "sideEffects": {
+      "es": ["Puede causar reacciones alérgicas, aunque es raro."],
+      "en": ["It may cause allergic reactions, though this is rare."]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina: puede aumentar sus niveles y el riesgo de sangrado; no la tomes si usas warfarina.",
+        "Medicinas que el hígado descompone, como flecainida: puede subir sus niveles.",
+        "Medicinas para la presión o el azúcar: pueden bajarlas demasiado."
+      ],
+      "en": [
+        "Warfarin: may raise its levels and the risk of bleeding; do not take it with warfarin.",
+        "Medicines the liver breaks down, such as flecainide: may raise their levels.",
+        "Blood pressure or blood sugar medicines: may lower them too much."
+      ]
+    },
+    "foods": {
+      "es": "Sus bayas y su jugo se usan como alimento; también se ha usado la corteza de la raíz.",
+      "en": "Its berries and berry juice are used as food; the root bark has also been used."
+    },
+    "forms": {
+      "es": "Como bayas, jugo y corteza de la raíz.",
+      "en": "As berries, juice and root bark."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -2125,7 +3182,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1025.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Las bayas se comen o se toman como jugo; también hay suplementos. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "The berries are eaten or taken as juice; supplements are also available. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "american-ginseng",
@@ -2168,6 +3229,24 @@
         "url": "https://medlineplus.gov/druginfo/natural/967.html"
       }
     ],
+    "sideEffects": {
+      "es": ["Dolor de cabeza, aunque en general se tolera bien."],
+      "en": ["Headache, although it is generally well tolerated."]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina: puede reducir su efecto y aumentar el riesgo de coágulos; no lo tomes si usas warfarina.",
+        "Cáncer o condiciones sensibles a hormonas: evítalo."
+      ],
+      "en": [
+        "Warfarin: may reduce its effect and raise the risk of clots; do not take it with warfarin.",
+        "Cancer or hormone-sensitive conditions: avoid it."
+      ]
+    },
+    "forms": {
+      "es": "Extractos, vendidos en cápsulas y en polvo.",
+      "en": "Extracts, sold as capsules and powder."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -2176,7 +3255,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/967.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "yohimbe",
@@ -2225,6 +3308,24 @@
         "url": "https://www.nccih.nih.gov/health/yohimbe"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Se ha ligado la yohimbina a latidos irregulares, problemas de presión, infartos y convulsiones.",
+        "Problemas de estómago, pulso rápido, ansiedad y presión alta."
+      ],
+      "en": [
+        "Yohimbine has been linked to irregular heartbeat, blood pressure problems, heart attacks and seizures.",
+        "Stomach problems, fast heartbeat, anxiety and high blood pressure."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas que pueden interactuar con la yohimbina; consulta a tu médico antes de usarla."
+      ],
+      "en": [
+        "Medicines that may interact with yohimbine; ask your doctor before using it."
+      ]
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2284,6 +3385,34 @@
         "url": "https://www.nccih.nih.gov/health/bitter-orange"
       }
     ],
+    "howToTake": {
+      "es": "El aceite se usa sobre la piel o en aromaterapia.",
+      "en": "The oil is used on the skin or in aromatherapy."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede subir la presión y el pulso, según algunos estudios.",
+        "Con suplementos se han reportado ritmos cardíacos anormales, infartos y derrames."
+      ],
+      "en": [
+        "It may raise blood pressure and pulse, according to some studies.",
+        "With supplements, abnormal heart rhythms, heart attacks and strokes have been reported."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Cafeína y otros estimulantes: pueden aumentar la presión y el pulso.",
+        "Efedrina: no se combinan; en EE. UU. está prohibida en suplementos."
+      ],
+      "en": [
+        "Caffeine and other stimulants: may increase blood pressure and pulse.",
+        "Ephedrine: do not combine; in the U.S. it is banned from supplements."
+      ]
+    },
+    "forms": {
+      "es": "Aceite para la piel y para aromaterapia, y extractos.",
+      "en": "Oil for the skin and for aromatherapy, and extracts."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2335,6 +3464,32 @@
         "url": "https://www.nccih.nih.gov/health/kava"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, dolor de cabeza y mareo.",
+        "Casos raros, pero a veces graves, de daño del hígado.",
+        "Con uso largo y cantidades altas: piel seca y escamosa, ojos rojos y color amarillo temporal en piel, pelo y uñas."
+      ],
+      "en": [
+        "Digestive upset, headache and dizziness.",
+        "Rare but sometimes serious cases of liver damage.",
+        "Long-term use of large amounts: dry, scaly skin, red eyes and temporary yellow color of skin, hair and nails."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Sedantes, benzodiacepinas y alcohol: no se combinan.",
+        "Otras hierbas y medicinas pueden interactuar de forma dañina; consulta a tu médico si tomas alguna."
+      ],
+      "en": [
+        "Sedatives, benzodiazepines and alcohol: do not combine.",
+        "Other herbs and medicines may interact in harmful ways; ask your doctor if you take any."
+      ]
+    },
+    "forms": {
+      "es": "Como suplemento dietético y como bebida de kava.",
+      "en": "As a dietary supplement and as a kava drink."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2386,6 +3541,34 @@
         "url": "https://www.nccih.nih.gov/health/chamomile"
       }
     ],
+    "howToTake": {
+      "es": "Se toma como té; también se usa en la piel o como enjuague bucal. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "It is taken as tea; it is also used on the skin or as a mouth rinse. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": ["Náuseas, mareo y reacciones alérgicas, raramente graves."],
+      "en": ["Nausea, dizziness and allergic reactions, rarely serious."]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina y algunas medicinas que procesa el hígado: se han reportado interacciones.",
+        "Pastillas anticonceptivas: puede actuar como estrógeno y bajar su eficacia.",
+        "Cáncer de seno o de útero, u otras condiciones sensibles a los estrógenos: evítala."
+      ],
+      "en": [
+        "Warfarin and some medicines the liver breaks down: interactions have been reported.",
+        "Birth control pills: may act like estrogen and lower their effectiveness.",
+        "Breast or uterine cancer, or other estrogen-sensitive conditions: avoid it."
+      ]
+    },
+    "foods": {
+      "es": "Se usa mucho en té y en otros alimentos.",
+      "en": "It is widely used in tea and other foods."
+    },
+    "forms": {
+      "es": "Como té, y en productos para la piel o enjuagues bucales.",
+      "en": "As tea, and in skin products or mouth rinses."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2435,6 +3618,32 @@
         "url": "https://www.nccih.nih.gov/health/grape-seed-extract"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "NCCIH dice que se tolera bien en general, por la boca o en la piel."
+      ],
+      "en": [
+        "NCCIH says it is generally well tolerated, by mouth or on the skin."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunas hierbas y medicinas interactúan de forma dañina; consulta a tu médico si tomas medicamentos.",
+        "Embarazo y lactancia: se sabe poco sobre su seguridad."
+      ],
+      "en": [
+        "Some herbs and medicines interact in harmful ways; ask your doctor if you take medicines.",
+        "Pregnancy and breastfeeding: little is known about its safety."
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene de las semillas de las uvas para vino.",
+      "en": "It is made from the seeds of wine grapes."
+    },
+    "forms": {
+      "es": "Como suplemento dietético y en productos para la piel.",
+      "en": "As a dietary supplement and in skin products."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2443,7 +3652,11 @@
       },
       "source": "https://www.nccih.nih.gov/health/grape-seed-extract"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "black-cohosh",
@@ -2490,6 +3703,28 @@
         "url": "https://www.nccih.nih.gov/health/black-cohosh"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Casos raros, a veces graves, de daño del hígado, aunque no se sabe si la hierba fue la causa."
+      ],
+      "en": [
+        "Rare, sometimes serious cases of liver damage, though it is not known whether the herb was the cause."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos productos contienen otra hierba o mezclas que no aparecen en la etiqueta.",
+        "Si tomas medicinas, consulta a tu médico; las hierbas y medicinas pueden interactuar de forma dañina."
+      ],
+      "en": [
+        "Some products contain another herb or mixtures not listed on the label.",
+        "If you take medicines, ask your doctor; herbs and medicines can interact in harmful ways."
+      ]
+    },
+    "forms": {
+      "es": "Como extractos, solos o combinados con otras hierbas.",
+      "en": "As extracts, alone or combined with other herbs."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2498,7 +3733,11 @@
       },
       "source": "https://www.nccih.nih.gov/health/black-cohosh"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "hoodia",
@@ -2541,6 +3780,24 @@
         "url": "https://www.nccih.nih.gov/health/hoodia"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "En ese estudio hubo más efectos adversos que con placebo, como náuseas, vómitos y mareo."
+      ],
+      "en": [
+        "In that study there were more adverse effects than with placebo, such as nausea, vomiting and dizziness."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Presión arterial o problemas del corazón: los investigadores notaron preocupaciones de seguridad.",
+        "Si tomas medicinas, consulta a tu médico; algunas hierbas y medicinas interactúan de forma dañina."
+      ],
+      "en": [
+        "Blood pressure or heart problems: researchers noted safety concerns.",
+        "If you take medicines, ask your doctor; some herbs and medicines interact in harmful ways."
+      ]
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2549,7 +3806,11 @@
       },
       "source": "https://www.nccih.nih.gov/health/hoodia"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "bee-pollen",
@@ -2592,6 +3853,28 @@
         "url": "https://medlineplus.gov/druginfo/natural/78.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas, a veces serias, como picazón, hinchazón, falta de aire y anafilaxia."
+      ],
+      "en": [
+        "Allergic reactions, sometimes serious, such as itching, swelling, shortness of breath and anaphylaxis."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina: puede aumentar su efecto y el riesgo de moretones y sangrado.",
+        "Embarazo: posiblemente inseguro, porque podría estimular el útero."
+      ],
+      "en": [
+        "Warfarin: may increase its effect and the risk of bruising and bleeding.",
+        "Pregnancy: possibly unsafe, because it could stimulate the uterus."
+      ]
+    },
+    "foods": {
+      "es": "Es polen de flores que las abejas recogen y guardan en las celdas de la colmena.",
+      "en": "It is flower pollen collected by worker bees and stored in honeycomb cells."
+    },
     "dose": {
       "kind": "none",
       "text": {
@@ -2600,7 +3883,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/78.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "devils-claw",
@@ -2646,6 +3937,22 @@
         "url": "https://medlineplus.gov/druginfo/natural/984.html"
       }
     ],
+    "sideEffects": {
+      "es": ["Diarrea, indigestión y reacciones alérgicas en la piel."],
+      "en": ["Diarrhea, indigestion and skin allergic reactions."]
+    },
+    "interactions": {
+      "es": [
+        "Sodio bajo en la sangre: puede empeorarlo.",
+        "Warfarina: puede aumentar el sangrado.",
+        "Cálculos en la vesícula o úlcera: evítala."
+      ],
+      "en": [
+        "Low sodium in the blood: may make it worse.",
+        "Warfarin: may increase bleeding.",
+        "Gallstones or ulcers: avoid it."
+      ]
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -2654,7 +3961,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/984.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo en una sola toma, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it in a single serving, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "willow-bark",
@@ -2697,6 +4012,32 @@
         "url": "https://medlineplus.gov/druginfo/natural/955.html"
       }
     ],
+    "sideEffects": {
+      "es": [
+        "Diarrea, ardor de estómago, vómitos, picazón y sarpullido.",
+        "En niños, sobre todo con infecciones virales, puede causar síndrome de Reye."
+      ],
+      "en": [
+        "Diarrhea, heartburn, vomiting, itching and rash.",
+        "In children, especially with viral infections, it can cause Reye's syndrome."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Aspirina y medicinas parecidas: puede aumentar sus efectos y riesgos.",
+        "Acetazolamida: puede aumentar sus efectos secundarios.",
+        "Alergia a la aspirina, asma, úlceras, diabetes o gota: evítala."
+      ],
+      "en": [
+        "Aspirin and similar medicines: may increase their effects and risks.",
+        "Acetazolamide: may increase its side effects.",
+        "Aspirin allergy, asthma, ulcers, diabetes or gout: avoid it."
+      ]
+    },
+    "forms": {
+      "es": "Corteza y extractos que contienen salicina.",
+      "en": "Bark and extracts that contain salicin."
+    },
     "dose": {
       "kind": "studied",
       "text": {
@@ -2705,6 +4046,10 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/955.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   }
 ]

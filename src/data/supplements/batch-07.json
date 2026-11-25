@@ -55,7 +55,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=amla2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como fruto seco en polvo o como extracto seco, tintura o extracto fluido. La fuente indica tomarlo a unas horas de otros medicamentos o productos de salud.",
+      "en": "Orally, as dried powdered fruit or as dry extract, tincture or fluid extract. The source says to take it a few hours apart from other medicines or health products."
+    },
+    "sideEffects": {
+      "es": [
+        "La fuente señala un efecto laxante."
+      ],
+      "en": [
+        "The source notes a laxative effect."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Sepáralo unas horas de otros medicamentos o productos de salud.",
+        "Consulta a tu médico si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Take it a few hours apart from other medicines or health products.",
+        "Ask your doctor if you are pregnant or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Polvo de fruto seco, extracto seco, tintura o extracto fluido.",
+      "en": "Dried powdered fruit, dry extract, tincture or fluid extract."
+    },
+    "foods": {
+      "es": "El amla, o grosella india, es un fruto que se come fresco, en encurtidos y en conservas.",
+      "en": "Amla, or Indian gooseberry, is a fruit eaten fresh, pickled and preserved."
+    }
   },
   {
     "id": "black-pepper",
@@ -113,7 +143,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=blackpepper.poivrenoir&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como polvo del fruto seco o como piperina aislada.",
+      "en": "Orally, as powdered dried fruit or as isolated piperine."
+    },
+    "interactions": {
+      "es": [
+        "Puede cambiar la eficacia de otros medicamentos; consulta a un profesional de salud si tomas alguno.",
+        "Consulta a tu médico si estás embarazada o amamantando."
+      ],
+      "en": [
+        "It may change how well other medicines work; ask a health professional if you take any.",
+        "Ask your doctor if you are pregnant or breastfeeding."
+      ]
+    },
+    "foods": {
+      "es": "Es el fruto de la planta Piper nigrum, de la que sale la pimienta negra de cocina.",
+      "en": "It comes from the fruit of Piper nigrum, the plant that gives table black pepper."
+    },
+    "forms": {
+      "es": "Polvo del fruto seco, o piperina aislada del fruto.",
+      "en": "Powder of the dried fruit, or piperine isolated from the fruit."
+    }
   },
   {
     "id": "burdock",
@@ -173,7 +225,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=burdock.bardane.oral2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como raíz seca, polvo o extracto. La fuente indica que no debe usarse en el embarazo.",
+      "en": "Orally, as dried root, powder or extract. The source says not to use it during pregnancy."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede tener efecto diurético.",
+        "Deja de usarlo si aparece una reacción alérgica."
+      ],
+      "en": [
+        "It may have a diuretic effect.",
+        "Stop using it if an allergic reaction occurs."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a tu médico si tienes diabetes o estás amamantando.",
+        "No lo uses si estás embarazada."
+      ],
+      "en": [
+        "Ask your doctor if you have diabetes or are breastfeeding.",
+        "Do not use it if you are pregnant."
+      ]
+    },
+    "forms": {
+      "es": "Raíz seca en polvo, extracto seco, tintura, extracto fluido, decocción o infusión.",
+      "en": "Dried powdered root, dry extract, tincture, fluid extract, decoction or infusion."
+    },
+    "foods": {
+      "es": "La raíz de la bardana se cocina como verdura en la cocina japonesa, donde se llama gobo.",
+      "en": "Burdock root is cooked as a vegetable in Japanese cooking, where it is called gobo."
+    }
   },
   {
     "id": "lemon-balm",
@@ -230,7 +314,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lemon.balm&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como hierba seca en polvo o extractos no estandarizados.",
+      "en": "Orally, as dried herb powder or non-standardized extracts."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar somnolencia; ten cuidado al conducir o usar máquinas."
+      ],
+      "en": [
+        "It may cause drowsiness; be careful when driving or using machinery."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Ask a health professional if you are pregnant or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Hierba seca en polvo, extracto seco, tintura, extracto fluido, decocción o infusión.",
+      "en": "Dried herb powder, dry extract, tincture, fluid extract, decoction or infusion."
+    },
+    "foods": {
+      "es": "Las hojas de toronjil se usan en tés y como hierba aromática.",
+      "en": "Lemon balm leaves are used in teas and as an aromatic herb."
+    }
   },
   {
     "id": "mugwort",
@@ -291,7 +403,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=mugwort&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como hierba seca en polvo o extractos no estandarizados. La monografía indica una frecuencia de tres veces; no dice si se toma con comida.",
+      "en": "Orally, as dried herb powder or non-standardized extracts. The monograph gives a frequency of three times."
+    },
+    "sideEffects": {
+      "es": [
+        "Deja de usarla si aparece una reacción alérgica o de hipersensibilidad."
+      ],
+      "en": [
+        "Stop use if a hypersensitivity or allergic reaction occurs."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "No la uses si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Hierba seca en polvo, extracto seco, tintura, extracto fluido, decocción o infusión.",
+      "en": "Dried herb powder, dry extract, tincture, fluid extract, decoction or infusion."
+    },
+    "foods": {
+      "es": "Las hojas de artemisa se usan como hierba para sazonar en algunas cocinas.",
+      "en": "Mugwort leaves are used as a seasoning herb in some cuisines."
+    }
   },
   {
     "id": "holy-basil",
@@ -352,7 +492,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=ocimum.tenuliflorum.leaf.feuille2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como hoja seca en polvo, extracto seco, tintura, extracto fluido, decocción o infusión.",
+      "en": "Orally, as dried powdered leaf, dry extract, tincture, fluid extract, decoction or infusion."
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tomas medicamentos para el corazón o la presión.",
+        "No lo uses si estás embarazada; consulta si estás amamantando."
+      ],
+      "en": [
+        "Ask a health professional if you take heart or blood pressure medicines.",
+        "Do not use it if you are pregnant; ask if you are breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Hoja seca en polvo, extractos secos, tinturas, extractos fluidos, decocciones e infusiones.",
+      "en": "Dried powdered leaf, dry extracts, tinctures, fluid extracts, decoctions and infusions."
+    },
+    "foods": {
+      "es": "Las hojas de albahaca sagrada se toman en infusión, como té.",
+      "en": "Holy basil leaves are taken in infusion, as tea."
+    }
   },
   {
     "id": "white-kidney-bean",
@@ -413,7 +575,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=phaseolus.vulgaris2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como extracto acuoso estandarizado. La monografía indica tomarlo antes de las comidas.",
+      "en": "Orally, as a standardized water extract. The monograph says to take it before meals."
+    },
+    "interactions": {
+      "es": [
+        "Consulta a tu médico si tienes diabetes, porque puede combinarse con insulina o antidiabéticos orales.",
+        "No lo uses si estás embarazada; consulta si estás amamantando."
+      ],
+      "en": [
+        "Ask your doctor if you have diabetes, since it may combine with insulin or oral diabetes medicines.",
+        "Do not use it if you are pregnant; ask if you are breastfeeding."
+      ]
+    },
+    "foods": {
+      "es": "Es la semilla seca del frijol blanco (Phaseolus vulgaris).",
+      "en": "It is the dried seed of the white kidney bean (Phaseolus vulgaris)."
+    },
+    "forms": {
+      "es": "Extracto acuoso seco.",
+      "en": "Dry aqueous extract."
+    }
   },
   {
     "id": "rosemary",
@@ -471,7 +655,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=rosemary.romarin.oral2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como hoja seca en polvo o extractos.",
+      "en": "Orally, as dried powdered leaf or extracts."
+    },
+    "interactions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Consulta a un profesional de salud si los síntomas persisten o empeoran."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "Ask a health professional if symptoms persist or worsen."
+      ]
+    },
+    "foods": {
+      "es": "Es la hoja del romero (Rosmarinus officinalis), que se usa como condimento en la cocina.",
+      "en": "It is the leaf of rosemary (Rosmarinus officinalis), used as a seasoning in cooking."
+    },
+    "forms": {
+      "es": "Hoja seca en polvo, extractos secos, tinturas, extractos fluidos, decocciones e infusiones.",
+      "en": "Dried powdered leaf, dry extracts, tinctures, fluid extracts, decoctions and infusions."
+    }
   },
   {
     "id": "rutin",
@@ -528,7 +734,25 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=rutin2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si estás embarazada o amamantando.",
+        "Si se combina con otros bioflavonoides, como hesperidina o quercetina, hay un límite de uso conjunto."
+      ],
+      "en": [
+        "Ask a health professional if you are pregnant or breastfeeding.",
+        "Combined use with other bioflavonoids such as hesperidin or quercetin has a combined limit."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en los bioflavonoides de los cítricos, según la monografía.",
+      "en": "Found in citrus bioflavonoids, according to the monograph."
+    },
+    "forms": {
+      "es": "Se vende como rutina, rutósido o rutósido trihidratado.",
+      "en": "Sold as rutin, rutoside or rutoside trihydrate."
+    }
   },
   {
     "id": "stinging-nettle",
@@ -589,7 +813,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=stinging.nettle2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como hierba y raíz secas en polvo o extractos no estandarizados.",
+      "en": "Orally, as dried powdered herb and root or non-standardized extracts."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede tener efecto diurético, es decir, más orina.",
+        "Deja de usarla si aparece una reacción alérgica."
+      ],
+      "en": [
+        "It may have a diuretic effect, meaning more urination.",
+        "Stop use if an allergic reaction occurs."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "No la uses si estás embarazada o amamantando.",
+        "Consulta a un profesional de salud si los síntomas persisten o empeoran."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "Ask a health professional if symptoms persist or worsen."
+      ]
+    },
+    "forms": {
+      "es": "Hierba y raíz secas en polvo, extracto seco, tintura, extracto fluido, decocción o infusión.",
+      "en": "Dried powdered herb and root, dry extract, tincture, fluid extract, decoction or infusion."
+    },
+    "foods": {
+      "es": "Las hojas jóvenes de ortiga se cocinan en sopas y guisos y se toman en té.",
+      "en": "Young nettle leaves are cooked in soups and stews and taken as tea."
+    }
   },
   {
     "id": "skullcap",
@@ -648,7 +904,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=skullcap.scutellaire2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como hierba seca en polvo o extractos.",
+      "en": "Orally, as dried herb powder or extracts."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar somnolencia; ten cuidado al conducir o usar máquinas."
+      ],
+      "en": [
+        "It may cause drowsiness; be careful when driving or using machinery."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "No lo uses si estás embarazada o amamantando.",
+        "Consulta a un profesional de salud si los síntomas persisten o empeoran."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding.",
+        "Ask a health professional if symptoms persist or worsen."
+      ]
+    },
+    "forms": {
+      "es": "Hierba seca, extractos secos, tinturas y extractos fluidos.",
+      "en": "Dried herb, dry extracts, tinctures and fluid extracts."
+    }
   },
   {
     "id": "tongkat-ali",
@@ -708,7 +990,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=tongkat.ali&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como raíz seca en polvo o extracto.",
+      "en": "Orally, as dried powdered root or extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Deja de usarla y consulta si aparece color amarillo en ojos o piel, orina oscura, náusea o dolor de estómago."
+      ],
+      "en": [
+        "Stop use and consult if yellowing of the eyes or skin, dark urine, nausea or stomach pain appears."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a tu médico antes de usarla si tomas propranolol.",
+        "No la uses si tienes problemas del hígado.",
+        "No la uses si tienes hipertrofia prostática benigna o cáncer de próstata."
+      ],
+      "en": [
+        "Ask your doctor before use if you take propranolol.",
+        "Do not use it if you have a liver disorder.",
+        "Do not use it if you have benign prostate enlargement or prostate cancer."
+      ]
+    },
+    "forms": {
+      "es": "Raíz seca en polvo o extracto acuoso estandarizado.",
+      "en": "Dried powdered root or standardized water extract."
+    }
   },
   {
     "id": "tribulus",
@@ -771,7 +1081,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=tribulus.terrestris&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como fruto y raíz secos en decocción o extractos no estandarizados.",
+      "en": "Orally, as dried fruit and root in decoction or non-standardized extracts."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede tener efecto diurético.",
+        "Deja de usarlo si aparece una reacción alérgica."
+      ],
+      "en": [
+        "It may have a diuretic effect.",
+        "Stop use if an allergic reaction occurs."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud antes de usarlo si estás embarazada.",
+        "No lo uses si tienes presión baja o deficiencia hepática, según la medicina tradicional china."
+      ],
+      "en": [
+        "Ask a health professional before use if you are pregnant.",
+        "Do not use it if you have low blood pressure or liver deficiency, according to traditional Chinese medicine."
+      ]
+    },
+    "forms": {
+      "es": "Fruto y raíz secos en polvo, extractos secos, tinturas, extractos fluidos, decocciones e infusiones.",
+      "en": "Dried powdered fruit and root, dry extracts, tinctures, fluid extracts, decoctions and infusions."
+    }
   },
   {
     "id": "arnica",
@@ -827,7 +1165,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/721.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa sobre la piel como gel o crema, o como dilución homeopática. La fuente advierte que tomarla por boca es probablemente insegura.",
+      "en": "It is used on the skin as a gel or cream, or as a homeopathic dilution. The source warns that taking it by mouth is likely unsafe; it does not give a time or say whether to take it with food."
+    },
+    "sideEffects": {
+      "es": [
+        "Tomarla por boca puede causar vómito, daño al corazón, falla de órganos, sangrado y coma.",
+        "Puede causar reacción alérgica en personas sensibles a la familia de la margarita y la ambrosía."
+      ],
+      "en": [
+        "Taken by mouth it can cause vomiting, heart damage, organ failure, bleeding and coma.",
+        "It can cause an allergic reaction in people sensitive to the daisy and ragweed family."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede aumentar el riesgo de sangrado con anticoagulantes o antiplaquetarios; usa precaución.",
+        "Deja de usarla al menos dos semanas antes de una cirugía programada."
+      ],
+      "en": [
+        "It may increase bleeding risk with anticoagulant or antiplatelet drugs; use caution.",
+        "Stop using it at least two weeks before a scheduled surgery."
+      ]
+    },
+    "forms": {
+      "es": "Gel, crema, pomada y dilución homeopática para la piel; los suplementos orales se consideran probablemente inseguros.",
+      "en": "Gels, creams, ointments and homeopathic dilutions for the skin; oral supplements are considered likely unsafe."
+    }
   },
   {
     "id": "eucalyptus",
@@ -883,7 +1249,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/700.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usan las hojas o el aceite en pequeñas cantidades como saborizante, o en la piel o por inhalación. La fuente advierte que el aceite por boca puede ser peligroso.",
+      "en": "The leaves or oil are used in small amounts as a flavoring, or on the skin or by inhalation. The source warns that the oil by mouth can be dangerous."
+    },
+    "sideEffects": {
+      "es": [
+        "El aceite por boca puede causar náusea, vómito y diarrea.",
+        "Puede causar reacción alérgica en personas sensibles a otros aceites esenciales."
+      ],
+      "en": [
+        "The oil by mouth can cause nausea, vomiting and diarrhea.",
+        "It may cause an allergic reaction in people sensitive to other essential oils."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede bajar el azúcar en sangre; vigílala si usas medicamentos para la diabetes.",
+        "Deja de usarlo al menos dos semanas antes de una cirugía programada."
+      ],
+      "en": [
+        "It may lower blood sugar; monitor it if you use diabetes medicines.",
+        "Stop using it at least two weeks before a scheduled surgery."
+      ]
+    },
+    "forms": {
+      "es": "Hojas, aceite y eucaliptol, un componente químico del aceite.",
+      "en": "Leaves, oil and eucalyptol, a chemical in the oil."
+    }
   },
   {
     "id": "pennyroyal",
@@ -939,6 +1333,34 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/480.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "conviene consultar antes con un profesional de salud.",
+      "en": "it is best to consult a health professional first."
+    },
+    "sideEffects": {
+      "es": [
+        "El aceite por boca puede causar daño grave al hígado y a los riñones, y al sistema nervioso."
+      ],
+      "en": [
+        "The oil taken by mouth can cause serious liver and kidney damage, and nervous system damage."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede aumentar el riesgo de daño al hígado con acetaminofén (paracetamol).",
+        "Puede disminuir la absorción de hierro.",
+        "No lo uses durante el embarazo ni la lactancia."
+      ],
+      "en": [
+        "It may increase the risk of liver damage with acetaminophen (paracetamol).",
+        "It may reduce iron absorption.",
+        "Do not use it during pregnancy or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Hojas secas y aceite esencial de la planta.",
+      "en": "Dried leaves and the essential oil of the plant."
+    }
   }
 ]

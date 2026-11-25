@@ -55,7 +55,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=serrapeptase2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma unas horas después de una comida, según la monografía de Health Canada. Debe ser de liberación retardada.",
+      "en": "Taken a few hours after a meal, according to the Health Canada monograph. It must be a delayed-release product."
+    },
+    "sideEffects": {
+      "es": [
+        "Sarpullido o dificultad para respirar, que pueden ser señales de una reacción alérgica; deja de usarla si aparecen."
+      ],
+      "en": [
+        "A rash or trouble breathing, which can be signs of an allergic reaction; stop using it if they appear."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes o antiinflamatorios: pregúntale a tu médico antes de usarla.",
+        "Úlceras, problemas de riñón o hígado, o cirugía próxima: consulta antes de usarla."
+      ],
+      "en": [
+        "Blood thinners or anti-inflammatory drugs: ask your doctor before using it.",
+        "Ulcers, kidney or liver problems, or upcoming surgery: check with a doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas o tabletas de liberación retardada (con cubierta entérica), o gránulos.",
+      "en": "Delayed-release (enteric-coated) capsules or tablets, or granules."
+    }
   },
   {
     "id": "indole-3-carbinol",
@@ -113,7 +139,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=indole3carbinol&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, en la forma que indique el producto. La monografía de Health Canada acepta formas orales.",
+      "en": "Taken by mouth, in the form the product uses. The Health Canada monograph accepts oral forms."
+    },
+    "sideEffects": {
+      "es": [
+        "Síntomas del hígado, como ojos o piel amarillos, orina oscura o dolor abdominal.",
+        "Síntomas de estrógeno bajo, como dolor en las articulaciones, cambios de ánimo, sofocos o sudores nocturnos."
+      ],
+      "en": [
+        "Liver symptoms, such as yellow eyes or skin, dark urine or abdominal pain.",
+        "Low estrogen symptoms, such as joint pain, mood changes, hot flashes or night sweats."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas del hígado: consulta antes de usarlo.",
+        "Combinarlo con otros productos de efecto estrogénico (trébol rojo, soya, dong quai) tiene reglas especiales."
+      ],
+      "en": [
+        "Liver problems: check with a doctor before using it.",
+        "Combining it with other estrogen-like products (red clover, soy, dong quai) has special rules."
+      ]
+    },
+    "foods": {
+      "es": "Viene de las verduras crucíferas, como el brócoli y la col.",
+      "en": "It comes from cruciferous vegetables, such as broccoli and cabbage."
+    },
+    "forms": {
+      "es": "Cápsulas o tabletas para uso oral.",
+      "en": "Capsules or tablets for oral use."
+    }
   },
   {
     "id": "dim",
@@ -172,7 +230,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=diindolylmethane&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, en la forma que indique el producto. La monografía de Health Canada acepta formas orales.",
+      "en": "Taken by mouth, in the form the product uses. The Health Canada monograph accepts oral forms."
+    },
+    "sideEffects": {
+      "es": [
+        "Síntomas del hígado, como ojos o piel amarillos, orina oscura o dolor abdominal.",
+        "Síntomas de estrógeno bajo, como dolor en las articulaciones, cambios de ánimo, sofocos o sudores nocturnos."
+      ],
+      "en": [
+        "Liver symptoms, such as yellow eyes or skin, dark urine or abdominal pain.",
+        "Low estrogen symptoms, such as joint pain, mood changes, hot flashes or night sweats."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas del hígado: consulta antes de usarlo.",
+        "Combinarlo con otros productos de efecto estrogénico (trébol rojo, soya, dong quai) tiene reglas especiales."
+      ],
+      "en": [
+        "Liver problems: check with a doctor before using it.",
+        "Combining it with other estrogen-like products (red clover, soy, dong quai) has special rules."
+      ]
+    },
+    "foods": {
+      "es": "Se forma al digerir verduras crucíferas, como el brócoli.",
+      "en": "It forms when cruciferous vegetables, such as broccoli, are digested."
+    },
+    "forms": {
+      "es": "Cápsulas o tabletas para uso oral.",
+      "en": "Capsules or tablets for oral use."
+    }
   },
   {
     "id": "carrot",
@@ -229,7 +319,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=carrot2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "La zanahoria es un alimento común y una fuente de vitamina A.",
+      "en": "Carrot is a common food and a source of vitamin A."
+    },
+    "forms": {
+      "es": "Formas líquidas, polvos o masticables, según la edad, según la monografía.",
+      "en": "Liquid, powder or chewable forms, depending on age, according to the monograph."
+    },
+    "howToTake": {
+      "es": "Se toma por boca, como polvo estandarizado o como extracto estandarizado, según el producto.",
+      "en": "Taken by mouth, as a standardized powder or a standardized extract, depending on the product."
+    },
+    "interactions": {
+      "es": [
+        "Si fumas, consulta antes de usar productos con betacaroteno en cantidades altas."
+      ],
+      "en": [
+        "If you smoke, check with a professional before using products with high amounts of beta-carotene."
+      ]
+    }
   },
   {
     "id": "papaya",
@@ -287,7 +397,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/488.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "La fruta madura es un alimento común. Como medicina, las hojas se toman en extracto por vía oral, según la fuente.",
+      "en": "The ripe fruit is a common food. As medicine, the leaves are taken as an extract by mouth, according to the source."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas y vómito al tomar el extracto de hoja como medicina."
+      ],
+      "en": [
+        "Nausea and vomiting when taking the leaf extract as medicine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo: la fruta sin madurar, por su papaína, es posiblemente insegura durante el embarazo."
+      ],
+      "en": [
+        "Pregnancy: unripe fruit, because of its papain, is possibly unsafe during pregnancy."
+      ]
+    },
+    "foods": {
+      "es": "En la fruta de papaya, sobre todo cuando está madura.",
+      "en": "In papaya fruit, especially when ripe."
+    },
+    "forms": {
+      "es": "Fruta fresca, extracto de hojas o fruta aplicada sobre la piel.",
+      "en": "Fresh fruit, leaf extract, or fruit applied to the skin."
+    }
   },
   {
     "id": "rose-hip",
@@ -346,7 +484,43 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/839.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Como alimento se consume el fruto. Como medicina se toma en extracto por vía oral, según la fuente.",
+      "en": "As food, the fruit is eaten. As medicine, it is taken as an extract by mouth, according to the source."
+    },
+    "foods": {
+      "es": "En el fruto del rosal silvestre, conocido como escaramujo.",
+      "en": "In the fruit of the wild rose bush, known as rose hip."
+    },
+    "forms": {
+      "es": "Extracto del fruto.",
+      "en": "Fruit extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar diarrea."
+      ],
+      "en": [
+        "It can cause diarrhea."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antiácidos con aluminio: la vitamina C de la rosa mosqueta puede hacer que el cuerpo absorba más aluminio.",
+        "Estrógenos: puede aumentar los efectos y los efectos secundarios de los estrógenos.",
+        "Litio: puede hacer que el cuerpo lo elimine peor; habla con tu profesional de salud antes de usarla.",
+        "Embarazo o lactancia: consulta antes de usarla como medicina.",
+        "Piedras en el riñón: en cantidades grandes podría aumentar el riesgo."
+      ],
+      "en": [
+        "Antacids with aluminum: the vitamin C in rose hip can make the body absorb more aluminum.",
+        "Estrogens: it can increase the effects and side effects of estrogens.",
+        "Lithium: it can make the body clear it more slowly; talk with your health professional before using it.",
+        "Pregnancy or breastfeeding: check with a professional before using it as medicine.",
+        "Kidney stones: large amounts might raise the risk."
+      ]
+    }
   },
   {
     "id": "peanut-oil",
@@ -403,7 +577,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/483.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa como aceite de cocina.",
+      "en": "Used as a cooking oil."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas en personas con alergia al cacahuate."
+      ],
+      "en": [
+        "Allergic reactions in people who are allergic to peanuts."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Alergia al cacahuate: no lo uses sin consultar."
+      ],
+      "en": [
+        "Peanut allergy: do not use it without checking first."
+      ]
+    },
+    "foods": {
+      "es": "Se extrae del cacahuate.",
+      "en": "It is extracted from peanuts."
+    },
+    "forms": {
+      "es": "Aceite de cacahuate.",
+      "en": "Peanut oil."
+    }
   },
   {
     "id": "palm-oil",
@@ -462,7 +664,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1139.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa como aceite de cocina. Como medicina por vía oral, la fuente lo considera posiblemente seguro.",
+      "en": "Used as a cooking oil. As medicine by mouth, the source considers it possibly safe."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede subir el colesterol, porque contiene una grasa que lo eleva; no conviene abusar de él."
+      ],
+      "en": [
+        "It can raise cholesterol because it contains a fat that does this; avoid eating too much."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo: se considera posiblemente seguro en el último trimestre, según la fuente; consulta antes."
+      ],
+      "en": [
+        "Pregnancy: considered possibly safe in the last trimester, according to the source; check first."
+      ]
+    },
+    "foods": {
+      "es": "Se extrae de la fruta de la palma de aceite.",
+      "en": "It is extracted from the fruit of the oil palm."
+    },
+    "forms": {
+      "es": "Aceite de palma rojo, en alimentos.",
+      "en": "Red palm oil, in food."
+    }
   },
   {
     "id": "lipase",
@@ -521,7 +751,19 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/203.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: la fuente recomienda evitarla."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: the source recommends avoiding it."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en plantas, animales, bacterias y mohos.",
+      "en": "It is found in plants, animals, bacteria and molds."
+    }
   },
   {
     "id": "antioxidants",
@@ -580,7 +822,31 @@
       },
       "source": "https://www.nccih.nih.gov/health/antioxidant-supplements-what-you-need-to-know"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento de vitaminas antioxidantes, como la C y la E.",
+      "en": "Taken by mouth as a supplement of antioxidant vitamins, such as C and E."
+    },
+    "sideEffects": {
+      "es": [
+        "Cantidades altas de vitamina E pueden aumentar el riesgo de sangrado.",
+        "Cantidades altas de vitamina C pueden causar diarrea, náuseas y cólicos."
+      ],
+      "en": [
+        "High amounts of vitamin E may increase the risk of bleeding.",
+        "High amounts of vitamin C can cause diarrhea, nausea and stomach cramps."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes u otras medicinas que afectan la coagulación: la vitamina E puede interactuar con ellas.",
+        "Quimioterapia o radioterapia: la vitamina C puede interactuar con estos tratamientos."
+      ],
+      "en": [
+        "Blood thinners or other drugs that affect clotting: vitamin E can interact with them.",
+        "Chemotherapy or radiation: vitamin C can interact with these treatments."
+      ]
+    }
   },
   {
     "id": "glucomannan",
@@ -638,7 +904,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=glucomannan&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se mezcla bien con líquido y se toma de inmediato, según la monografía.",
+      "en": "Mix well with liquid and drink right away, according to the monograph."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de pecho, vómito o dificultad para tragar o respirar: busca atención médica de inmediato."
+      ],
+      "en": [
+        "Chest pain, vomiting, or trouble swallowing or breathing: get medical help right away."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo para mezclar con líquido.",
+      "en": "Powder to mix with liquid."
+    },
+    "foods": {
+      "es": "Viene de la raíz del konjac, una planta que se usa en fideos y alimentos tipo gelatina de la cocina asiática.",
+      "en": "It comes from the root of konjac, a plant used in noodles and jelly-like foods in Asian cooking."
+    }
   },
   {
     "id": "inulin",
@@ -698,7 +992,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Tómalo mezclado con bastante líquido, justo antes de consumirlo. Conviene tomarlo en varias tomas con las comidas.",
+      "en": "Take it mixed with plenty of liquid, just before drinking. It is best taken in several portions with meals."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales, por eso conviene tomarlo con las comidas."
+      ],
+      "en": [
+        "Stomach or gut discomfort, which is why it is best taken with meals."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Fiebre o problemas digestivos sin diagnóstico: no lo uses, según la fuente."
+      ],
+      "en": [
+        "Fever or undiagnosed digestive trouble: do not use it, according to the source."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como polvo para mezclar con líquido, entre otras formas por boca.",
+      "en": "Sold as a powder to mix with liquid, among other oral forms."
+    },
+    "foods": {
+      "es": "Chicoria, cebolla, ajo, puerro, espárrago, plátano y trigo.",
+      "en": "Chicory, onion, garlic, leek, asparagus, banana and wheat."
+    }
   },
   {
     "id": "fos",
@@ -756,7 +1078,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Tómalo mezclado con bastante líquido, justo antes de consumirlo. Conviene tomarlo en varias tomas con las comidas.",
+      "en": "Take it mixed with plenty of liquid, just before drinking. It is best taken in several portions with meals."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales, por eso conviene tomarlo con las comidas."
+      ],
+      "en": [
+        "Stomach or gut discomfort, which is why it is best taken with meals."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Fiebre o problemas digestivos sin diagnóstico: no lo uses, según la fuente."
+      ],
+      "en": [
+        "Fever or undiagnosed digestive trouble: do not use it, according to the source."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como polvo para mezclar con líquido, entre otras formas por boca.",
+      "en": "Sold as a powder to mix with liquid, among other oral forms."
+    },
+    "foods": {
+      "es": "Cebolla, ajo, plátano, espárrago y chicoria.",
+      "en": "Onion, garlic, banana, asparagus and chicory."
+    }
   },
   {
     "id": "gos",
@@ -814,7 +1164,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Tómalo mezclado con bastante líquido, justo antes de consumirlo. Conviene tomarlo en varias tomas con las comidas.",
+      "en": "Take it mixed with plenty of liquid, just before drinking. It is best taken in several portions with meals."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales, por eso conviene tomarlo con las comidas."
+      ],
+      "en": [
+        "Stomach or gut discomfort, which is why it is best taken with meals."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Fiebre o problemas digestivos sin diagnóstico: no lo uses, según la fuente."
+      ],
+      "en": [
+        "Fever or undiagnosed digestive trouble: do not use it, according to the source."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como polvo para mezclar con líquido, entre otras formas por boca.",
+      "en": "Sold as a powder to mix with liquid, among other oral forms."
+    },
+    "foods": {
+      "es": "Legumbres como frijoles y lentejas, y la leche materna.",
+      "en": "Legumes such as beans and lentils, and breast milk."
+    }
   },
   {
     "id": "acacia-fiber",
@@ -872,7 +1250,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=prebio2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Tómalo mezclado con bastante líquido, justo antes de consumirlo. Conviene tomarlo en varias tomas con las comidas.",
+      "en": "Take it mixed with plenty of liquid, just before drinking. It is best taken in several portions with meals."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales, por eso conviene tomarlo con las comidas."
+      ],
+      "en": [
+        "Stomach or gut discomfort, which is why it is best taken with meals."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Fiebre o problemas digestivos sin diagnóstico: no lo uses, según la fuente."
+      ],
+      "en": [
+        "Fever or undiagnosed digestive trouble: do not use it, according to the source."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como polvo para mezclar con líquido, entre otras formas por boca.",
+      "en": "Sold as a powder to mix with liquid, among other oral forms."
+    },
+    "foods": {
+      "es": "Es la goma de la savia de árboles de acacia, que se usa como espesante en alimentos y bebidas.",
+      "en": "It is the gum from the sap of acacia trees, used as a thickener in foods and drinks."
+    }
   },
   {
     "id": "oat-beta-glucan",
@@ -930,7 +1336,15 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=beta.glucane&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "Avena y cebada, sobre todo en el salvado.",
+      "en": "Oats and barley, mostly in the bran."
+    },
+    "forms": {
+      "es": "Se vende como fibra en polvo y en otras formas por boca.",
+      "en": "Sold as a fiber powder and in other oral forms."
+    }
   },
   {
     "id": "yeast-beta-glucan",
@@ -988,7 +1402,15 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=beta.glucane&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "Sale de la pared celular de la levadura de panadería y de cerveza.",
+      "en": "It comes from the cell wall of baker's and brewer's yeast."
+    },
+    "forms": {
+      "es": "Se vende como polvo o en otras formas por boca, hecho de levadura.",
+      "en": "Sold as a powder or in other oral forms, made from yeast."
+    }
   },
   {
     "id": "digestive-enzymes",
@@ -1046,7 +1468,41 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales; deja de usarlo si aparecen."
+      ],
+      "en": [
+        "Stomach or gut discomfort; stop using it if it occurs."
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas o tabletas con cubierta entérica, gránulos o pellets.",
+      "en": "Enteric-coated capsules or tablets, granules or pellets."
+    },
+    "howToTake": {
+      "es": "Se toman con una comida o justo antes de ella. Las cápsulas o tabletas con cubierta se tragan enteras, sin masticar ni triturar.",
+      "en": "Taken with a meal or right before it. Coated capsules or tablets are swallowed whole, without chewing or crushing."
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes o antiinflamatorios: consulta antes si el producto tiene enzimas que rompen proteínas.",
+        "Úlceras o lesiones del estómago, o una cirugía próxima: consulta antes.",
+        "Diabetes: consulta antes si tiene enzimas que rompen carbohidratos.",
+        "Embarazo o lactancia: consulta antes de usarlas."
+      ],
+      "en": [
+        "Blood thinners or anti-inflammatories: check first if the product has enzymes that break down proteins.",
+        "Stomach ulcers or lesions, or upcoming surgery: check first.",
+        "Diabetes: check first if it has enzymes that break down carbohydrates.",
+        "Pregnancy or breastfeeding: check with a professional before using them."
+      ]
+    },
+    "foods": {
+      "es": "La piña tiene bromelina y la papaya tiene papaína, dos enzimas que ayudan a digerir proteínas.",
+      "en": "Pineapple has bromelain and papaya has papain, two enzymes that help digest proteins."
+    }
   },
   {
     "id": "lactase",
@@ -1103,7 +1559,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma con una comida o justo antes de ella, sobre todo si vas a tomar productos con lactosa.",
+      "en": "Taken with a meal or right before it, mainly when you are going to have products with lactose."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y tabletas; algunas tienen una cubierta que se disuelve en el intestino.",
+      "en": "Sold as capsules and tablets; some have a coating that dissolves in the intestine."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar molestias digestivas; si aparecen, deja de usarla.",
+        "Puede causar reacción alérgica; si aparece, deja de usarla."
+      ],
+      "en": [
+        "It can cause digestive discomfort; stop using it if that happens.",
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Si tienes diabetes, consulta antes de usarla (las enzimas que rompen carbohidratos).",
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "If you have diabetes, check first (enzymes that break down carbohydrates).",
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "alpha-galactosidase",
@@ -1161,7 +1645,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma con una comida o justo antes de ella.",
+      "en": "Taken with a meal or right before it."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y tabletas; algunas tienen una cubierta que se disuelve en el intestino.",
+      "en": "Sold as capsules and tablets; some have a coating that dissolves in the intestine."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción alérgica; si aparece, deja de usarla."
+      ],
+      "en": [
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Si tienes diabetes, consulta antes de usarla (las enzimas que rompen carbohidratos).",
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "If you have diabetes, check first (enzymes that break down carbohydrates).",
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "bromelain",
@@ -1218,7 +1728,41 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma con una comida o justo antes de ella; para molestias o hinchazón también se puede tomar aparte, según la etiqueta.",
+      "en": "Taken with a meal or right before it; for minor pain or swelling it can also be taken apart from meals, per the label."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y tabletas; algunas tienen una cubierta que se disuelve en el intestino.",
+      "en": "Sold as capsules and tablets; some have a coating that dissolves in the intestine."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar molestias digestivas.",
+        "Puede causar reacción alérgica; si aparece, deja de usarla."
+      ],
+      "en": [
+        "It can cause digestive discomfort.",
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes o antiinflamatorios: consulta antes de usarla.",
+        "Úlceras o lesiones del estómago, o una cirugía próxima: consulta antes.",
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Blood thinners or anti-inflammatories: check with a professional before using it.",
+        "Stomach ulcers or lesions, or upcoming surgery: check first.",
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene del tallo y la fruta de la piña.",
+      "en": "It is obtained from the stem and fruit of pineapple."
+    }
   },
   {
     "id": "papain",
@@ -1275,7 +1819,41 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=enzyme.multi&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma con una comida o justo antes de ella.",
+      "en": "Taken with a meal or right before it."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y tabletas; algunas tienen una cubierta que se disuelve en el intestino.",
+      "en": "Sold as capsules and tablets; some have a coating that dissolves in the intestine."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción alérgica; si aparece, deja de usarla."
+      ],
+      "en": [
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes o antiinflamatorios: consulta antes de usarla.",
+        "Úlceras o lesiones del estómago, o una cirugía próxima: consulta antes.",
+        "Alergia al látex o a frutas como aguacate, plátano, kiwi o piña: consulta antes.",
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Blood thinners or anti-inflammatories: check with a professional before using it.",
+        "Stomach ulcers or lesions, or upcoming surgery: check first.",
+        "Allergy to latex or to fruits such as avocado, banana, kiwi or pineapple: check first.",
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene del látex de la papaya verde.",
+      "en": "It is obtained from the latex of unripe papaya."
+    }
   },
   {
     "id": "betaine-hcl",
@@ -1331,7 +1909,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma junto con una comida principal.",
+      "en": "Taken together with a main meal."
+    },
+    "interactions": {
+      "es": [
+        "Úlcera de estómago o exceso de ácido en el estómago: consulta antes de usarla.",
+        "Colesterol alto: consulta antes, sobre todo con cantidades altas de betaína.",
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Stomach ulcer or too much stomach acid: check with a professional before using it.",
+        "High cholesterol: check first, especially with high amounts of betaine.",
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    },
+    "foods": {
+      "es": "La betaína, la molécula base, está en la remolacha, la espinaca y los cereales integrales.",
+      "en": "Betaine, the base molecule, is found in beets, spinach and whole grains."
+    }
   },
   {
     "id": "peppermint-oil",
@@ -1389,7 +1987,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=peppermint.menthepoivree&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca, como hoja seca en infusión, como extracto o como aceite esencial, según el producto.",
+      "en": "Taken by mouth, as dried leaf in infusion, as an extract or as essential oil, depending on the product."
+    },
+    "forms": {
+      "es": "Hoja seca para infusión, extractos y aceite esencial.",
+      "en": "Dried leaf for infusion, extracts and essential oil."
+    },
+    "sideEffects": {
+      "es": [
+        "El aceite esencial puede causar reflujo del estómago hacia el esófago.",
+        "Si aparece alergia, deja de usarlo."
+      ],
+      "en": [
+        "The essential oil can cause reflux from the stomach into the esophagus.",
+        "If an allergy appears, stop using it."
+      ]
+    },
+    "foods": {
+      "es": "La hoja de menta se usa fresca o seca en tés, postres y comidas.",
+      "en": "Mint leaf is used fresh or dried in teas, desserts and meals."
+    }
   },
   {
     "id": "marshmallow-root",
@@ -1449,7 +2077,25 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=althaea.officinalis.root.racine2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "La raíz seca o en polvo se deja reposar en agua fría un rato, se cuela y se toma, tibia si quieres. Tómala unas horas antes o después de otros medicamentos.",
+      "en": "The dried or powdered root is steeped in cold water for a while, strained and drunk, warmed if you like. Take it a few hours before or after other medicines."
+    },
+    "forms": {
+      "es": "Raíz seca o en polvo para infusión en agua fría.",
+      "en": "Dried or powdered root for infusion in cold water."
+    },
+    "interactions": {
+      "es": [
+        "Tómala unas horas antes o después de otros medicamentos o productos de salud, porque puede afectar cómo se absorben.",
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Take it a few hours before or after other medicines or health products, because it can affect how they are absorbed.",
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "aloe-vera",
@@ -1507,7 +2153,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=aloe.oral.orale2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Laxante estimulante de uso corto por vía oral; la monografía dice que solo se usa si el estreñimiento ocasional no mejora con cambios en la dieta.",
+      "en": "Short-term stimulant laxative taken by mouth; the monograph says it is used only if occasional constipation does not improve with diet changes."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea; deja de usarlo si aparece."
+      ],
+      "en": [
+        "Diarrhea; stop using it if it occurs."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad inflamatoria intestinal, fiebre o problemas digestivos sin diagnóstico: no lo uses.",
+        "Problemas de riñón o estreñimiento crónico: consulta antes de usarlo."
+      ],
+      "en": [
+        "Inflammatory bowel disease, fever or undiagnosed digestive trouble: do not use it.",
+        "Kidney problems or chronic constipation: check with a doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco y extractos, como tintura o extracto fluido, del látex de la planta.",
+      "en": "Dried powder and extracts, such as tincture or fluid extract, from the plant's latex."
+    }
   },
   {
     "id": "dgl",
@@ -1565,7 +2237,15 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=deg.lic.reg.oral.orale2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Debe mezclarse con saliva para que funcione, por eso se usan formas masticables.",
+      "en": "It must be mixed with saliva to work, which is why chewable forms are used."
+    },
+    "forms": {
+      "es": "Barra masticable, gel masticable, gránulo o tableta masticable.",
+      "en": "Chewable bar, chewable gel, granules or chewable tablet."
+    }
   },
   {
     "id": "artichoke-leaf",
@@ -1623,7 +2303,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=globe.artichoke.artichaut2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "La hoja seca se prepara en infusión o decocción: se pone en agua, se deja unos minutos, se cuela y se bebe.",
+      "en": "The dried leaf is prepared as an infusion or decoction: put in water, left for a few minutes, strained and drunk."
+    },
+    "forms": {
+      "es": "Hoja seca para infusión, polvo y extractos, como seco, tintura o extracto fluido.",
+      "en": "Dried leaf for infusion, powder and extracts, such as dry extract, tincture or fluid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción alérgica; si aparece, deja de usarla."
+      ],
+      "en": [
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Cálculos en la vesícula: consulta antes de usarla.",
+        "No la uses si tienes obstrucción de las vías biliares.",
+        "Embarazo: consulta antes de usarla."
+      ],
+      "en": [
+        "Gallstones: check with a professional before using it.",
+        "Do not use it if you have a bile duct blockage.",
+        "Pregnancy: check with a professional before using it."
+      ]
+    },
+    "foods": {
+      "es": "La alcachofa se come como verdura, aunque el suplemento usa sus hojas.",
+      "en": "Artichoke is eaten as a vegetable, though the supplement uses its leaves."
+    }
   },
   {
     "id": "fennel",
@@ -1681,7 +2393,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fennel.fenouil.sweet.doux2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "El fruto o semilla seca se infusiona con agua caliente unos minutos, se cuela y se bebe. Consulta antes de usarlo por más de una o dos semanas.",
+      "en": "The dried fruit or seed is steeped in hot water for a few minutes, strained and drunk. Check with a professional before using it for more than one or two weeks."
+    },
+    "forms": {
+      "es": "Fruto o semilla seca para infusión, polvo y extractos, como seco, tintura o extracto fluido.",
+      "en": "Dried fruit or seed for infusion, powder and extracts, such as dry extract, tincture or fluid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción alérgica; si aparece, deja de usarlo."
+      ],
+      "en": [
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    },
+    "foods": {
+      "es": "El bulbo, las hojas y las semillas del hinojo se usan en ensaladas, comidas y tés.",
+      "en": "The bulb, leaves and seeds of fennel are used in salads, meals and teas."
+    }
   },
   {
     "id": "senna",
@@ -1739,7 +2479,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=senna.sene&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Como laxante estimulante, solo si el estreñimiento ocasional no mejora con cambios en la dieta ni con laxantes formadores de masa.",
+      "en": "As a stimulant laxative, only if occasional constipation does not improve with diet changes or bulk-forming laxatives."
+    },
+    "forms": {
+      "es": "Hoja o fruto seco en polvo, y extractos, como seco, tintura o extracto fluido.",
+      "en": "Dried leaf or fruit as powder, and extracts, such as dry extract, tincture or fluid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar diarrea; si aparece, deja de usarlo.",
+        "Puede causar reacción alérgica; si aparece, deja de usarlo."
+      ],
+      "en": [
+        "It can cause diarrhea; stop using it if that happens.",
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas del corazón, corticoides o diuréticos: pueden sumar a la pérdida de sales del cuerpo; consulta antes.",
+        "Enfermedad del riñón o intestino perezoso: consulta antes de usarlo.",
+        "No lo uses si estás embarazada o dando pecho.",
+        "No lo uses si tienes enfermedad inflamatoria del intestino, fiebre o molestias digestivas sin diagnóstico."
+      ],
+      "en": [
+        "Heart medicines, corticosteroids or diuretics: they can add to the loss of body salts; check first.",
+        "Kidney disease or a lazy bowel: check with a professional before using it.",
+        "Do not use it if you are pregnant or breastfeeding.",
+        "Do not use it if you have inflammatory bowel disease, fever or undiagnosed digestive trouble."
+      ]
+    }
   },
   {
     "id": "cascara",
@@ -1797,7 +2569,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cascara.sagrada2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, de forma ocasional; empieza con pocas tomas por semana. El efecto laxante tarda varias horas. Tómala unas horas antes o después de otros medicamentos.",
+      "en": "Taken by mouth, only occasionally; start with only a few times a week. The laxative effect takes several hours. Take it a few hours before or after other medicines."
+    },
+    "forms": {
+      "es": "Corteza seca en polvo y extractos, como seco, tintura o extracto fluido.",
+      "en": "Dried bark as powder, and extracts, such as dry extract, tincture or fluid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar diarrea; si aparece, deja de usarla.",
+        "Puede causar reacción alérgica; si aparece, deja de usarla."
+      ],
+      "en": [
+        "It can cause diarrhea; stop using it if that happens.",
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas del corazón, corticoides o diuréticos: pueden sumar a la pérdida de sales del cuerpo; consulta antes.",
+        "Enfermedad del riñón o intestino perezoso: consulta antes de usarlo.",
+        "No lo uses si estás embarazada o dando pecho.",
+        "No lo uses si tienes enfermedad inflamatoria del intestino, fiebre o molestias digestivas sin diagnóstico."
+      ],
+      "en": [
+        "Heart medicines, corticosteroids or diuretics: they can add to the loss of body salts; check first.",
+        "Kidney disease or a lazy bowel: check with a professional before using it.",
+        "Do not use it if you are pregnant or breastfeeding.",
+        "Do not use it if you have inflammatory bowel disease, fever or undiagnosed digestive trouble."
+      ]
+    }
   },
   {
     "id": "triphala",
@@ -1854,7 +2658,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=triphala2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa en Ayurveda como laxante suave; la fuente dice que no es ni estimulante ni formador de masa.",
+      "en": "Used in Ayurveda as a mild laxative; the source says it is neither a stimulant nor a bulk-forming laxative."
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco y extractos, como tintura o extracto fluido.",
+      "en": "Dried powder and extracts, such as tincture or fluid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede tener un efecto laxante."
+      ],
+      "en": [
+        "It can have a laxative effect."
+      ]
+    }
   },
   {
     "id": "olive-leaf",
@@ -1912,7 +2740,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=feuille.olea.europaea.leaf2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Puede tener efecto diurético, es decir, más orina."
+      ],
+      "en": [
+        "It may have a diuretic effect, meaning more urine."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma con comida. Si lo usas por su efecto diurético, que sea solo de forma ocasional.",
+      "en": "Take it with food. If you use it for its diuretic effect, use it only occasionally."
+    },
+    "forms": {
+      "es": "Hoja seca para infusión, y extractos, como tintura, extracto fluido o seco.",
+      "en": "Dried leaf for infusion, and extracts, such as tincture, fluid extract or dry extract."
+    },
+    "interactions": {
+      "es": [
+        "Otros diuréticos: consulta antes de combinarlo.",
+        "Enfermedad del riñón: consulta antes de usarlo.",
+        "Embarazo o lactancia: consulta antes de usarlo."
+      ],
+      "en": [
+        "Other diuretics: check with a professional before combining them.",
+        "Kidney disorder: check with a professional before using it.",
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "astragalus",
@@ -1970,7 +2826,23 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=astragalus.astragale2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "La raíz seca o en polvo se pone en una olla con agua suficiente para cubrirla, se hierve unos minutos, se cuela y se bebe.",
+      "en": "The dried or powdered root is put in a pot with enough water to cover it, boiled for a few minutes, strained and drunk."
+    },
+    "forms": {
+      "es": "Raíz seca o en polvo para decocción, y extractos, como tintura o extracto fluido.",
+      "en": "Dried or powdered root for decoction, and extracts, such as tincture or fluid extract."
+    }
   },
   {
     "id": "goldenseal",
@@ -2028,7 +2900,23 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=goldenseal.oral2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Otros medicamentos o productos de salud: tómalos con unas horas de diferencia."
+      ],
+      "en": [
+        "Other medicines or health products: take them a few hours apart."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca, unas horas antes o después de otros medicamentos o productos de salud.",
+      "en": "Taken by mouth, a few hours before or after other medicines or health products."
+    },
+    "forms": {
+      "es": "Raíz seca en polvo y extractos, como tintura, extracto fluido o decocción.",
+      "en": "Dried root as powder, and extracts, such as tincture, fluid extract or decoction."
+    }
   },
   {
     "id": "hawthorn",
@@ -2086,7 +2974,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=crataegus.monogyna&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Las hojas, flores o frutos secos se preparan en infusión o decocción: se ponen en agua, se dejan unos minutos, se cuelan y se beben. También hay extractos.",
+      "en": "Dried leaves, flowers or fruits are prepared as an infusion or decoction: put in water, left for a few minutes, strained and drunk. Extracts are also sold."
+    },
+    "forms": {
+      "es": "Fruto, flor y hoja secos para infusión, polvo y extractos, como tintura o extracto fluido.",
+      "en": "Dried fruit, flower and leaf for infusion, powder and extracts, such as tincture or fluid extract."
+    },
+    "interactions": {
+      "es": [
+        "Digoxina u otros glucósidos cardíacos: consulta antes de usarlo.",
+        "Medicinas para la presión o el corazón: consulta antes de usarlo.",
+        "Dolor de pecho, latidos irregulares o falta de aire: consulta antes de usarlo."
+      ],
+      "en": [
+        "Digoxin or other cardiac glycosides: check with a professional before using it.",
+        "Blood pressure or heart medicines: check with a professional before using it.",
+        "Chest pain, irregular heartbeat or shortness of breath: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "horse-chestnut",
@@ -2144,7 +3052,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=horse.chestnut2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa como extracto seco, tintura o decocción, según la preparación del producto.",
+      "en": "Used as a dry extract, tincture or decoction, depending on how the product is made."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza, mareo, irritación del estómago o comezón."
+      ],
+      "en": [
+        "Headache, dizziness, stomach irritation or itching."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Extractos secos, tinturas o polvo de la semilla.",
+      "en": "Dry extracts, tinctures or powder of the seed."
+    }
   },
   {
     "id": "uva-ursi",
@@ -2202,7 +3134,25 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=arctostaphylos.uva.ursi2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Las hojas secas se preparan en infusión o decocción. Tómala unas horas antes o después de otros medicamentos, y no con alimentos ni medicinas que vuelvan la orina más ácida. Solo de forma ocasional.",
+      "en": "The dried leaves are prepared as an infusion or decoction. Take it a few hours before or after other medicines, and not with foods or medicines that make urine more acidic. Only occasionally."
+    },
+    "forms": {
+      "es": "Hoja seca para infusión, polvo y extractos, como tintura o extracto fluido.",
+      "en": "Dried leaf for infusion, powder and extracts, such as tincture or fluid extract."
+    },
+    "interactions": {
+      "es": [
+        "Alimentos o medicinas que vuelven la orina más ácida: no los tomes junto con ella.",
+        "No la uses si estás embarazada o dando pecho."
+      ],
+      "en": [
+        "Foods or medicines that make urine more acidic: do not take them together.",
+        "Do not use it if you are pregnant or breastfeeding."
+      ]
+    }
   },
   {
     "id": "pygeum",
@@ -2260,7 +3210,21 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=pygeum&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Próstata: pide a tu médico descartar cáncer de próstata antes de usarla.",
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Prostate: ask your doctor to rule out prostate cancer before using it.",
+        "Pregnancy or breastfeeding: check with a doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Corteza seca en polvo y extractos, estandarizados o no.",
+      "en": "Dried bark as powder, and extracts, standardized or not."
+    }
   },
   {
     "id": "activated-charcoal",
@@ -2317,7 +3281,27 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/269.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral; la fuente dice que es probablemente seguro a corto plazo.",
+      "en": "Taken by mouth; the source says it is likely safe short-term."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento y heces negras, que son efectos comunes."
+      ],
+      "en": [
+        "Constipation and black stools, which are common side effects."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Obstrucción intestinal o tránsito intestinal lento: no lo uses sin hablar con un profesional de salud."
+      ],
+      "en": [
+        "Intestinal blockage or slow bowel movement: do not use it without talking to a health professional."
+      ]
+    }
   },
   {
     "id": "cats-claw",
@@ -2377,7 +3361,17 @@
       },
       "source": "https://www.nccih.nih.gov/health/cats-claw"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Cirugía próxima o anticoagulantes: puede aumentar el riesgo de sangrado; avisa a tu médico.",
+        "Embarazo: algunos estudios sugieren que no es seguro."
+      ],
+      "en": [
+        "Upcoming surgery or blood thinners: may raise bleeding risk; tell your doctor.",
+        "Pregnancy: some studies suggest it is unsafe."
+      ]
+    }
   },
   {
     "id": "gentian",
@@ -2435,7 +3429,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=gentian2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Embarazo: no la uses."
+      ],
+      "en": [
+        "Pregnancy: do not use it."
+      ]
+    },
+    "forms": {
+      "es": "Raíz seca en polvo y extractos, como tintura, extracto fluido o decocción.",
+      "en": "Dried root as powder, and extracts, such as tincture, fluid extract or decoction."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar dolores de cabeza."
+      ],
+      "en": [
+        "It can cause headaches."
+      ]
+    }
   },
   {
     "id": "boldo",
@@ -2493,7 +3507,25 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=boldo2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Problemas de riñón o hígado: consulta antes de usarla.",
+        "Embarazo o lactancia: no la uses."
+      ],
+      "en": [
+        "Kidney or liver problems: check with a doctor before using it.",
+        "Pregnancy or breastfeeding: do not use it."
+      ]
+    },
+    "howToTake": {
+      "es": "Las hojas secas se preparan en infusión o decocción: se ponen en agua, se dejan unos minutos, se cuelan y se beben. Consulta antes de usarlas por más de unas semanas.",
+      "en": "The dried leaves are prepared as an infusion or decoction: put in water, left for a few minutes, strained and drunk. Check with a professional before using them for more than a few weeks."
+    },
+    "forms": {
+      "es": "Hoja seca para infusión y extractos, como seco o tintura.",
+      "en": "Dried leaf for infusion and extracts, such as dry extract or tincture."
+    }
   },
   {
     "id": "caraway",
@@ -2551,7 +3583,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=caraway.carvi2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, como aceite esencial o como fruto seco en polvo o extracto, según el producto.",
+      "en": "Taken by mouth, as essential oil or as dried fruit powder or extract, depending on the product."
+    },
+    "forms": {
+      "es": "Aceite esencial, polvo seco y extractos, como tintura o extracto fluido.",
+      "en": "Essential oil, dried powder and extracts, such as tincture or fluid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción alérgica; si aparece, deja de usarlo."
+      ],
+      "en": [
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarlo.",
+        "Dolor agudo de abdomen: consulta antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a professional before using it.",
+        "Acute abdominal pain: check with a professional before using it."
+      ]
+    },
+    "foods": {
+      "es": "Las semillas de alcaravea se usan para sazonar panes, quesos, repollo y otros platos.",
+      "en": "Caraway seeds are used to season breads, cheeses, cabbage and other dishes."
+    }
   },
   {
     "id": "avens",
@@ -2609,7 +3671,19 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=avens2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Polvo seco y extractos, como tintura o extracto fluido.",
+      "en": "Dried powder and extracts, such as tincture or fluid extract."
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "thyme",
@@ -2667,7 +3741,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=thyme.oral.orale&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Embarazo: consulta antes de usarla."
+      ],
+      "en": [
+        "Pregnancy: check with a doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca, como hierba seca en infusión o como extracto, según el producto.",
+      "en": "Taken by mouth, as dried herb in infusion or as an extract, depending on the product."
+    },
+    "forms": {
+      "es": "Hierba seca para infusión, polvo y extractos, como tintura o extracto fluido.",
+      "en": "Dried herb for infusion, powder and extracts, such as tincture or fluid extract."
+    },
+    "foods": {
+      "es": "El tomillo se usa fresco o seco como hierba para sazonar comidas y para té.",
+      "en": "Thyme is used fresh or dried as a herb to season meals and for tea."
+    }
   },
   {
     "id": "horseradish",
@@ -2725,7 +3819,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=horseradish.raifort2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Puede tener efecto diurético, es decir, más orina."
+      ],
+      "en": [
+        "It may have a diuretic effect, meaning more urine."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca, como raíz seca en polvo o extracto. Para su efecto diurético, que sea solo de forma ocasional.",
+      "en": "Taken by mouth, as dried root powder or extract. For its diuretic effect, use it only occasionally."
+    },
+    "forms": {
+      "es": "Raíz seca en polvo y extractos, como tintura o extracto fluido.",
+      "en": "Dried root as powder and extracts, such as tincture or fluid extract."
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la tiroides o antiácidos: consulta antes de usarlo.",
+        "Tiroides lenta, exceso de ácido en el estómago o reflujo: consulta antes.",
+        "No lo uses si estás embarazada, o si tienes enfermedad del riñón o del estómago, o úlceras."
+      ],
+      "en": [
+        "Thyroid medicines or antacids: check with a professional before using it.",
+        "Underactive thyroid, excess stomach acid or reflux: check first.",
+        "Do not use it if you are pregnant, or if you have kidney or stomach disease, or ulcers."
+      ]
+    },
+    "foods": {
+      "es": "El rábano picante se ralla fresco para salsas y como condimento.",
+      "en": "Horseradish is grated fresh for sauces and as a condiment."
+    }
   },
   {
     "id": "linden",
@@ -2783,6 +3909,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=linden.tilleul.euro2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Flor seca para infusión, polvo y extractos, como tintura o extracto fluido.",
+      "en": "Dried flower for infusion, powder and extracts, such as tincture or fluid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción alérgica; si aparece, deja de usarlo."
+      ],
+      "en": [
+        "It can cause an allergic reaction; stop using it if that happens."
+      ]
+    },
+    "foods": {
+      "es": "Las flores del tilo se usan en infusión, en el conocido té de tilo.",
+      "en": "Linden flowers are used in infusion, in the well-known linden tea."
+    }
   }
 ]

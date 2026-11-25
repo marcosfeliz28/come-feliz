@@ -1,0 +1,1000 @@
+[
+  {
+    "id": "trehalose",
+    "name": {
+      "es": "Trehalosa",
+      "en": "Trehalose"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Carbohidrato formado por dos moléculas de glucosa que sube el azúcar en sangre más despacio que la glucosa. Se vende en polvo para mezclar con agua.",
+      "en": "A carbohydrate made of two glucose molecules that raises blood sugar more slowly than glucose. It is sold as a powder to mix with water."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado durante ejercicio prolongado, con resultados mixtos",
+        "Se ha estudiado por su respuesta de glucosa e insulina"
+      ],
+      "en": [
+        "Studied during prolonged exercise, with mixed results",
+        "Studied for its glucose and insulin response"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "En 12 hombres, una bebida de trehalosa ayudó a mantener el rendimiento en ejercicio prolongado, pero en ejercicio intermitente intenso no hubo diferencias entre concentraciones. Los estudios son pequeños.",
+      "en": "In 12 men, a trehalose drink helped maintain performance in prolonged exercise, but in intense intermittent exercise there were no differences between concentrations. The studies are small."
+    },
+    "cautions": {
+      "es": [
+        "Es un carbohidrato: si tienes diabetes o vigilas tu azúcar en sangre, consulta con tu médico antes de usarla.",
+        "Si tienes problemas de estómago o intolerancia a azúcares, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It is a carbohydrate: if you have diabetes or watch your blood sugar, ask your doctor before using it.",
+        "If you have stomach problems or sugar intolerance, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Trehalosa y rendimiento en ejercicio prolongado (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8145241/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Respuesta de glucosa e insulina tras trehalosa (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5292800/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo para mezclar con agua.",
+      "en": "Powder to mix with water."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Un estudio con 12 hombres usó una bebida con 8 % de trehalosa durante ejercicio prolongado. No es un consejo personal.",
+        "en": "A study of 12 men used a drink with 8% trehalose during prolonged exercise. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8145241/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "cissus-quadrangularis",
+    "name": {
+      "es": "Cissus quadrangularis",
+      "en": "Cissus quadrangularis"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Planta tropical trepadora cuyo tallo se usa en extractos. Se vende en cápsulas y polvo, sola o en mezclas para deportistas.",
+      "en": "A tropical climbing plant whose stem is used in extracts. It is sold as capsules and powder, alone or in sports blends."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en el manejo del peso, en ensayos pequeños",
+        "Se ha estudiado por marcadores de los huesos"
+      ],
+      "en": [
+        "Studied in weight management, in small trials",
+        "Studied for bone markers"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Una revisión dice que varios estudios en humanos apoyan su uso en el manejo del peso, pero pide mejores estudios y extractos estandarizados. Otra revisión no halló estudios que muestren un efecto anabólico.",
+      "en": "A review says several human studies support its use in weight management, but calls for better studies and standardized extracts. Another review found no studies showing an anabolic effect."
+    },
+    "cautions": {
+      "es": [
+        "Los estudios son pequeños y de corto plazo; faltan datos de seguridad de largo plazo. Consulta con tu médico antes de usarla.",
+        "Si estás embarazada, dando pecho, tomas medicamentos o tienes diabetes, no la uses sin hablar con tu médico."
+      ],
+      "en": [
+        "The studies are small and short term; long-term safety data are lacking. Ask your doctor before using it.",
+        "If you are pregnant, breast-feeding, take medicines or have diabetes, do not use it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Revisión de la eficacia y seguridad de Cissus quadrangularis (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22976133/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Cissus quadrangularis y marcadores de hueso: revisión sistemática (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12288206/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Cápsulas y polvo de extracto.",
+      "en": "Capsules and extract powder."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Las fuentes no dan una cantidad segura recomendada en humanos que se pueda citar aquí. Pregunta a tu médico.",
+        "en": "The sources give no recommended safe amount for humans that can be quoted here. Ask your doctor."
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/22976133/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "creatyl-l-leucine",
+    "name": {
+      "es": "Creatil-L-leucina",
+      "en": "Creatyl-L-leucine"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Compuesto de creatina unida al aminoácido leucina, que se propone como forma alternativa de creatina. Se vende en polvo y bebidas para deportistas.",
+      "en": "A compound of creatine bound to the amino acid leucine, proposed as an alternative form of creatine. It is sold in powders and drinks for athletes."
+    },
+    "usedFor": {
+      "es": [
+        "No hay estudios en humanos; un estudio en ratas no halló que sea una fuente útil de creatina"
+      ],
+      "en": [
+        "There are no human studies; one rat study found it is not a useful source of creatine"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Un estudio de 7 días en ratas halló que no se acumuló en tejidos, se absorbió poco y no subió la creatina del músculo como la creatina monohidratada. Fue financiado por una empresa de bebidas energéticas.",
+      "en": "A 7-day rat study found it did not accumulate in tissues, was poorly absorbed and did not raise muscle creatine like creatine monohydrate. It was funded by an energy drink company."
+    },
+    "cautions": {
+      "es": [
+        "No hay estudios de seguridad en humanos. Consulta con tu médico antes de usarla.",
+        "Si tienes enfermedad de los riñones, estás embarazada, das pecho o tomas medicamentos, no la uses sin hablar con tu médico."
+      ],
+      "en": [
+        "There are no human safety studies. Ask your doctor before using it.",
+        "If you have kidney disease, are pregnant, breast-feeding or take medicines, do not use it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Creatil-L-leucina en ratas: estudio de biodisponibilidad (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840086/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo y bebidas para deportistas.",
+      "en": "Powder and drinks for athletes."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente es un estudio en ratas y no da una cantidad para humanos. Pregunta a tu médico.",
+        "en": "The source is a rat study and gives no amount for humans. Ask your doctor."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8840086/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ketone-ester",
+    "name": {
+      "es": "Éster de cetonas",
+      "en": "Ketone ester"
+    },
+    "aka": [
+      "cetonas exógenas"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Bebida con un compuesto que el cuerpo convierte en beta-hidroxibutirato, un cuerpo cetónico. Se ha usado en estudios con deportistas.",
+      "en": "A drink with a compound the body turns into beta-hydroxybutyrate, a ketone body. It has been used in studies with athletes."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado antes del ejercicio, con resultados mixtos",
+        "Se ha estudiado durante la recuperación"
+      ],
+      "en": [
+        "Studied before exercise, with mixed results",
+        "Studied during recovery"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "En 12 atletas entrenados, una bebida de éster de cetonas no cambió el rendimiento frente a la bebida de control, pero bajó el pH de la sangre y obligó a respirar más fuerte. Otros estudios dan resultados distintos.",
+      "en": "In 12 trained athletes, a ketone ester drink did not change performance versus the control drink, but it lowered blood pH and made breathing harder. Other studies give different results."
+    },
+    "cautions": {
+      "es": [
+        "Cambia la acidez de la sangre; no se estudió en personas sin entrenamiento ni con enfermedades crónicas. Consulta con tu médico antes de usarlo.",
+        "Si tienes diabetes, estás embarazada o dando pecho, o tomas medicamentos, no lo uses sin hablar con tu médico.",
+        "Puede causar molestias de estómago."
+      ],
+      "en": [
+        "It changes blood acidity; it was not studied in untrained people or those with chronic conditions. Ask your doctor before using it.",
+        "If you have diabetes, are pregnant or breast-feeding, or take medicines, do not use it without talking to your doctor.",
+        "It can cause stomach upset."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Cetoacidosis nutricional en ejercicio incremental en atletas (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6450328/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Éster de cetonas durante la recuperación del ejercicio (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5440563/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Bebida líquida lista para tomar.",
+      "en": "Ready-to-drink liquid."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Un estudio en 12 atletas entrenados usó 330 mg por kg de peso corporal antes del ejercicio incremental. No es un consejo personal.",
+        "en": "A study in 12 trained athletes used 330 mg per kg of body weight before incremental exercise. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6450328/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "canola-protein",
+    "name": {
+      "es": "Proteína de canola",
+      "en": "Canola protein"
+    },
+    "aka": [
+      "proteína de colza"
+    ],
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína aislada de la semilla de canola. Se vende en polvo como opción vegetal, sola o mezclada con proteína de chícharo.",
+      "en": "Protein isolated from canola seed. It is sold as a powder as a plant-based option, alone or mixed with pea protein."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para la síntesis de proteína del músculo tras el ejercicio"
+      ],
+      "en": [
+        "Studied for muscle protein synthesis after exercise"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "En 36 mujeres jóvenes, la proteína de canola o la de suero no aumentó la síntesis muscular más que el placebo en la recuperación temprana. Una mezcla de chícharo y canola la aumentó, aunque menos que el suero de leche.",
+      "en": "In 36 young women, canola or whey protein did not raise muscle protein synthesis more than placebo in early recovery. A pea and canola blend raised it, though less than whey."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes alergia a la canola o a las semillas, consulta con tu médico antes de usarla.",
+        "Si tienes enfermedad de los riñones o del hígado, consulta con tu médico antes de usarla.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "If you are allergic to canola or seeds, ask your doctor before using it.",
+        "If you have kidney or liver disease, ask your doctor before using it.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Proteína de canola o suero tras ejercicio de fuerza en mujeres (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12799512/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Aislados de proteína vegetal frente a suero (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11153912/",
+        "kind": "oficial"
+      }
+    ],
+    "foods": {
+      "es": "Semilla de canola.",
+      "en": "Canola seed."
+    },
+    "forms": {
+      "es": "Polvo para mezclar con agua.",
+      "en": "Powder to mix with water."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Un ensayo en mujeres jóvenes usó 20 g de proteína en una bebida tras el ejercicio de fuerza. No es un consejo personal.",
+        "en": "A trial in young women used 20 g of protein in a drink after strength exercise. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12799512/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sodium-nitrate",
+    "name": {
+      "es": "Nitrato de sodio",
+      "en": "Sodium nitrate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Sal de sodio del nitrato. Se vende en polvo o cápsulas como fuente de nitrato, el mismo compuesto que contienen la remolacha y las verduras de hoja.",
+      "en": "The sodium salt of nitrate. It is sold as a powder or capsules as a source of nitrate, the same compound found in beets and leafy vegetables."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en ciclismo y resistencia, sin mejora en un ensayo con 13 atletas",
+        "Se ha estudiado el nitrato de la dieta en deportistas, con resultados mixtos"
+      ],
+      "en": [
+        "Studied in cycling and endurance, with no improvement in a trial of 13 athletes",
+        "Dietary nitrate has been studied in athletes, with mixed results"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "En un ensayo cruzado con 13 atletas, el nitrato de sodio no mejoró la distancia ni la potencia en 40 minutos de ciclismo frente al placebo. Un metaanálisis de 2026 con deportistas no halló un efecto combinado significativo.",
+      "en": "In a crossover trial with 13 athletes, sodium nitrate did not improve distance or power in 40 minutes of cycling versus placebo. A 2026 meta-analysis in athletes found no significant pooled effect."
+    },
+    "cautions": {
+      "es": [
+        "Contiene sodio; si tienes presión alta, enfermedad del corazón o de los riñones, consulta con tu médico antes de usarlo.",
+        "Cantidades altas necesitan más estudio; no excedas lo que indique tu médico.",
+        "Si estás embarazada, dando pecho o tomas medicamentos, no lo uses sin hablar con tu médico."
+      ],
+      "en": [
+        "It contains sodium; if you have high blood pressure, heart or kidney disease, ask your doctor before using it.",
+        "High amounts need more study; do not go beyond what your doctor says.",
+        "If you are pregnant, breast-feeding or take medicines, do not use it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Nitrato de sodio y rendimiento en atletas de resistencia (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22811030/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Nitrato de la dieta y rendimiento en atletas: metaanálisis (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13709359",
+        "kind": "oficial"
+      }
+    ],
+    "foods": {
+      "es": "Remolacha y verduras de hoja como espinaca y arúgula.",
+      "en": "Beets and leafy vegetables such as spinach and arugula."
+    },
+    "forms": {
+      "es": "Polvo y cápsulas.",
+      "en": "Powder and capsules."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Las fuentes no dan una cantidad segura para el suplemento de sal. Pregunta a tu médico.",
+        "en": "The sources give no safe amount for the salt supplement. Ask your doctor."
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/22811030/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "alpha-ketoglutarate",
+    "name": {
+      "es": "Alfa-cetoglutarato",
+      "en": "Alpha-ketoglutarate"
+    },
+    "aka": [
+      "AKG"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Compuesto que el cuerpo produce en el ciclo de la energía de las células. Se vende como suplemento en cápsulas y polvo, solo o unido a calcio.",
+      "en": "A compound the body makes in the cell energy cycle. It is sold as a supplement in capsules and powder, alone or bound to calcium."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en humanos, con pocos ensayos pequeños y cortos"
+      ],
+      "en": [
+        "Studied in humans, with few small and short trials"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Las revisiones dicen que los ensayos en humanos son limitados en tamaño y duración, lo que impide sacar conclusiones sobre seguridad y eficacia a largo plazo.",
+      "en": "Reviews say human trials are limited in size and length, which prevents conclusions on long-term safety and efficacy."
+    },
+    "cautions": {
+      "es": [
+        "Faltan datos de seguridad a largo plazo en humanos. Consulta con tu médico antes de usarlo.",
+        "Si estás embarazada, dando pecho, tienes enfermedad de los riñones o tomas medicamentos, no lo uses sin hablar con tu médico."
+      ],
+      "en": [
+        "Long-term human safety data are lacking. Ask your doctor before using it.",
+        "If you are pregnant, breast-feeding, have kidney disease or take medicines, do not use it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Alfa-cetoglutarato como suplemento para mejorar la salud en humanos (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/34952764/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Cápsulas y polvo.",
+      "en": "Capsules and powder."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad recomendada en humanos; pide estudios para fijarla. Pregunta a tu médico.",
+        "en": "The source gives no recommended amount in humans; it calls for studies to set one. Ask your doctor."
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/34952764/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "kutki",
+    "name": {
+      "es": "Kutki",
+      "en": "Kutki"
+    },
+    "aka": [
+      "Picrorhiza",
+      "Picrorhiza kurrooa"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Raíz y rizoma secos de una planta de montaña usada en la medicina ayurvédica como tónico amargo para el apetito y la digestión.",
+      "en": "Dried root and rhizome of a mountain plant used in Ayurvedic medicine as a bitter tonic for appetite and digestion."
+    },
+    "usedFor": {
+      "es": [
+        "Tónico amargo para el apetito y la digestión, según su uso tradicional",
+        "Laxante suave para el estreñimiento ocasional, según su uso tradicional"
+      ],
+      "en": [
+        "Bitter tonic for appetite and digestion, according to its traditional use",
+        "Mild laxative for occasional constipation, according to its traditional use"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada la acepta como producto de salud natural con uso tradicional; no hay muchos estudios clínicos modernos.",
+      "en": "Health Canada accepts it as a natural health product based on traditional use; there are few modern clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "No la uses durante el embarazo ni la lactancia.",
+        "No la uses si tienes fiebre o un problema digestivo sin diagnosticar.",
+        "Si la usas como laxante por más de siete días, consulta con tu médico.",
+        "Consulta con tu médico o farmacéutico antes de usarla si tomas otros medicamentos."
+      ],
+      "en": [
+        "Do not use it during pregnancy or breastfeeding.",
+        "Do not use it with fever or an undiagnosed digestive problem.",
+        "If you use it as a laxative for more than seven days, consult your doctor.",
+        "Ask your doctor or pharmacist before using it if you take other medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada, monografía de Kutki",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=kutki&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por vía oral, como raíz seca en polvo o como extracto líquido. Según la monografía, tómala unas horas antes o después de otros medicamentos o productos de salud. La monografía no indica tomarla con comida.",
+      "en": "It is taken by mouth, as dried powdered root or as a liquid extract. According to the monograph, take it a few hours before or after other medicines or health products. The monograph does not say to take it with food."
+    },
+    "sideEffects": {
+      "es": [
+        "Efecto laxante, que es la reacción adversa conocida"
+      ],
+      "en": [
+        "A laxative effect, which is the known adverse reaction"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Otros medicamentos o productos de salud: la monografía pide separar la toma unas horas"
+      ],
+      "en": [
+        "Other medicines or health products: the monograph asks to take them a few hours apart"
+      ]
+    },
+    "forms": {
+      "es": "Se vende como raíz seca en polvo, extracto seco, tintura o extracto líquido.",
+      "en": "It is sold as dried powdered root, dry extract, tincture or liquid extract."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Para tónico amargo o protector del hígado, la monografía de Health Canada indica de 1 a 3 gramos de raíz seca por día para adultos. Para laxante, de 1,5 a 3 gramos por día.",
+        "en": "For bitter tonic or liver protection, the Health Canada monograph gives 1 to 3 grams of dried root per day for adults. For laxative use, 1.5 to 3 grams per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=kutki&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "joint-complex",
+    "name": {
+      "es": "Complejo para articulaciones",
+      "en": "Joint complex"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Mezcla de ingredientes para las articulaciones, como glucosamina, condroitina y MSM, según el producto.",
+      "en": "A blend of joint ingredients, such as glucosamine, chondroitin and MSM, depending on the product."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la salud de las articulaciones",
+        "Ayudar a sentir menos molestia en las articulaciones, según los ingredientes"
+      ],
+      "en": [
+        "Supporting joint health",
+        "Helping to feel less joint discomfort, depending on the ingredients"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada tiene un monógrafo que permite decir que ciertos ingredientes ayudan a la salud de las articulaciones. La fuente no resume la fuerza de la evidencia.",
+      "en": "Health Canada has a monograph that allows claims that certain ingredients support joint health. The source does not summarize how strong the evidence is."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico antes de usarlo si estás embarazada o dando pecho.",
+        "Consulta con tu médico si tomas medicinas para la sangre o vas a tener una cirugía.",
+        "Deja de usarlo si tienes una reacción alérgica."
+      ],
+      "en": [
+        "Ask your doctor before using it if you are pregnant or breastfeeding.",
+        "Ask your doctor if you take blood thinners or are going to have surgery.",
+        "Stop using it if you have an allergic reaction."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Productos para la salud de las articulaciones (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.joint.health2&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por vía oral. Según el ingrediente, la fuente pide usarlo durante semanas antes de notar un efecto.",
+      "en": "Taken by mouth. Depending on the ingredient, the source says to use it for several weeks before expecting an effect."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias del estómago o cambios en el intestino.",
+        "Reacción alérgica: si ocurre, deja de usarlo.",
+        "Diarrea en productos con mucho magnesio."
+      ],
+      "en": [
+        "Stomach discomfort or changes in the bowel.",
+        "Allergic reaction: stop use if it happens.",
+        "Diarrhea in products with a lot of magnesium."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la sangre (anticoagulantes): la bromelina, la cúrcuma y la corteza de sauce pueden sumar su efecto.",
+        "Antiinflamatorios y antibióticos: la bromelina puede interactuar con ellos.",
+        "Salicilatos o antiinflamatorios no esteroides: la corteza de sauce contiene salicilatos.",
+        "Antes de una cirugía: la fuente pide precaución con la bromelina y con el aceite de pescado combinado con corteza de sauce.",
+        "Embarazo o lactancia: la corteza de sauce no debe usarse, y otros ingredientes requieren consultar primero."
+      ],
+      "en": [
+        "Blood thinners (anticoagulants): bromelain, turmeric and willow bark may add to their effect.",
+        "Anti-inflammatory drugs and antibiotics: bromelain may interact with them.",
+        "Salicylates or NSAIDs: willow bark contains salicylates.",
+        "Before surgery: the source advises caution with bromelain and with fish oil combined with willow bark.",
+        "Pregnancy or breastfeeding: willow bark must not be used, and other ingredients require asking first."
+      ]
+    },
+    "forms": {
+      "es": "Formas orales autorizadas en Health Canada; el monógrafo no especifica cuáles.",
+      "en": "Oral forms accepted by Health Canada; the monograph does not specify which ones."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos, según el ingrediente: glucosamina clorhidrato de 1500 a 2000 mg al día; condroitina de 800 a 1200 mg al día; MSM de 1500 a 6000 mg al día.",
+        "en": "Adults, by ingredient: glucosamine hydrochloride 1500 to 2000 mg per day; chondroitin 800 to 1200 mg per day; MSM 1500 to 6000 mg per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.joint.health2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "african-wild-mango",
+    "name": {
+      "es": "Mango salvaje africano",
+      "en": "African wild mango"
+    },
+    "aka": [
+      "Irvingia gabonensis"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Semilla de un árbol africano (Irvingia gabonensis), también llamado mango salvaje africano. Se vende como extracto seco.",
+      "en": "Seed of an African tree (Irvingia gabonensis), also called African wild mango. It is sold as a dry extract."
+    },
+    "usedFor": {
+      "es": [
+        "Complemento de una dieta con menos calorías y ejercicio para el control de peso",
+        "Apoyo para el colesterol y el azúcar en sangre, según la fuente"
+      ],
+      "en": [
+        "Support with a lower-calorie diet and exercise for weight management",
+        "Support for cholesterol and blood sugar, per the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada permite decir que ayuda al control de peso con dieta y ejercicio, y a la salud del colesterol y la glucosa. La fuente no resume los estudios.",
+      "en": "Health Canada allows claims for weight management with diet and exercise, and for healthy cholesterol and glucose. The source does not summarize the studies."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico antes de usarlo si tienes diabetes o estás dando pecho.",
+        "No lo uses durante el embarazo: los productos para control de peso no deben usarse en esa etapa."
+      ],
+      "en": [
+        "Ask your doctor before using it if you have diabetes or are breastfeeding.",
+        "Do not use it during pregnancy: weight-management products must not be used in that stage."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Mango salvaje africano, semilla (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=irvingia.gabonensis&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Por vía oral, antes de las comidas en los usos de peso, colesterol y glucosa. La fuente no indica una duración fija.",
+      "en": "By mouth, before meals for the weight, cholesterol and glucose uses. The source gives no set duration."
+    },
+    "sideEffects": {
+      "es": [
+        "Síntomas de azúcar baja (hipoglucemia): ansiedad, mareo, temblor, sudor, náuseas o dolor de cabeza. Si aparecen, deja de usarlo.",
+        "La fuente no describe otros efectos secundarios frecuentes."
+      ],
+      "en": [
+        "Low blood sugar (hypoglycemia) symptoms: anxiety, dizziness, tremor, sweating, nausea or headache. Stop use if they occur.",
+        "The source does not describe other common side effects."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Diabetes o medicinas para la glucosa: el producto también se usa para el azúcar en sangre, así que consulta antes de usarlo.",
+        "Embarazo: los productos para control de peso no deben usarse durante el embarazo.",
+        "Lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Diabetes or blood sugar medicines: the product is also used for blood sugar, so ask before using it.",
+        "Pregnancy: weight-management products must not be used during pregnancy.",
+        "Breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Extracto seco estandarizado para los usos de peso, colesterol y glucosa; polvos o tés para el uso antioxidante.",
+      "en": "Standardized dry extract for weight, cholesterol and glucose uses; powders or teas for antioxidant use."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Para control de peso, colesterol o glucosa: 150 mg de extracto seco estandarizado, dos veces al día, antes de las comidas.",
+        "en": "For weight management, cholesterol or glucose: 150 mg of standardized dry extract, twice a day, before meals."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=irvingia.gabonensis&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sodium-bicarbonate",
+    "name": {
+      "es": "Bicarbonato de sodio",
+      "en": "Sodium bicarbonate"
+    },
+    "aka": [
+      "bicarbonato sódico",
+      "baking soda"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Sal de sodio. La fuente oficial la describe como antiácido en tabletas y polvo; también se vende como suplemento para el deporte.",
+      "en": "A sodium salt. The official source describes it as an antacid in tablets and powder; it is also sold as a sports supplement."
+    },
+    "usedFor": {
+      "es": [
+        "Aliviar la acidez del estómago, como antiácido",
+        "Hacer la sangre o la orina menos ácidas en algunas condiciones, si lo indica un médico"
+      ],
+      "en": [
+        "Relieving stomach acid and heartburn, as an antacid",
+        "Making blood or urine less acidic in some conditions, if a doctor prescribes it"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "La fuente oficial describe el uso como antiácido y para algunas condiciones médicas. No cubre el uso deportivo, así que esa parte no está respaldada aquí.",
+      "en": "The official source describes use as an antacid and for some medical conditions. It does not cover sports use, so that use is not backed here."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes presión alta, insuficiencia cardiaca o enfermedad de los riñones, consulta con tu médico antes de usarlo.",
+        "Aumenta el sodio del cuerpo; si sigues una dieta baja en sodio, pregunta a tu médico primero.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you have high blood pressure, heart failure or kidney disease, ask your doctor before using it.",
+        "It increases the sodium in your body; if you follow a low-sodium diet, ask your doctor first.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus",
+        "url": "https://medlineplus.gov/druginfo/meds/a682001.html",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca en tabletas o en polvo. Puede tomarse con o sin comida; para la acidez, la fuente indica tomarlo después de las comidas y no con el estómago muy lleno.",
+      "en": "Taken by mouth as a tablet or powder. It may be taken with or without food; for heartburn, the source says to take it after meals and not on an overly full stomach."
+    },
+    "sideEffects": {
+      "es": [
+        "Más sed, retortijones de estómago y gases.",
+        "Dolor de cabeza fuerte, vómito con aspecto de café molido, hinchazón de piernas o sangre en la orina: deja de tomarlo y llama a tu médico."
+      ],
+      "en": [
+        "More thirst, stomach cramps and gas.",
+        "Severe headache, vomiting that looks like coffee grounds, leg swelling or blood in the urine: stop taking it and call your doctor."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Presión alta, insuficiencia cardiaca o enfermedad de los riñones: pide a tu médico que lo revise antes de usarlo.",
+        "Otros medicamentos, vitaminas y productos herbales: avísale a tu médico y a tu farmacéutico."
+      ],
+      "en": [
+        "High blood pressure, heart failure or kidney disease: ask your doctor to check before using it.",
+        "Other medicines, vitamins and herbal products: tell your doctor and pharmacist."
+      ]
+    },
+    "forms": {
+      "es": "Tabletas y polvo para tomar por la boca.",
+      "en": "Tablets and powder taken by mouth."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente oficial no da una cantidad para uso deportivo; solo indica no tomarlo por más de dos semanas sin que un médico lo diga.",
+        "en": "The official source gives no amount for sports use; it says not to take it for more than two weeks unless a doctor says so."
+      },
+      "source": "https://medlineplus.gov/druginfo/meds/a682001.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "l-norvaline",
+    "name": {
+      "es": "L-norvalina",
+      "en": "L-norvaline"
+    },
+    "aka": [
+      "norvalina"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Aminoácido no esencial, isómero de la valina pero sin ramificaciones en su estructura. Se vende como polvo o cápsulas, y el fabricante dice que se usa en mezclas previas al entrenamiento.",
+      "en": "A non-essential amino acid, an isomer of valine but unbranched in its structure. It is sold as a powder or capsules, and the manufacturer says it is used in pre-workout blends."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que apoya los niveles de óxido nítrico y el flujo sanguíneo",
+        "El fabricante dice que apoya el rendimiento y la resistencia en el ejercicio"
+      ],
+      "en": [
+        "The manufacturer says it supports nitric oxide levels and healthy blood flow",
+        "The manufacturer says it supports exercise performance and endurance"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
+      "en": "There is no official review; this information comes from the manufacturer's label. No official safety or efficacy summary was found."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, tomas medicamentos o tienes una condición médica, consulta con tu médico antes de usarlo.",
+        "Si tomas medicamentos para la presión, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you are pregnant or nursing, take medicines or have a medical condition, ask your doctor before using it.",
+        "If you take blood pressure medicine, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://purebulk.com/products/l-norvaline",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Se vende en polvo o en cápsulas. El fabricante dice tomarlo una vez en el día, o según indique un profesional de salud.",
+      "en": "Sold as a powder or capsules. The manufacturer says to take it once daily, or as a healthcare professional directs."
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la presión: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Blood pressure medicines: ask your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo o cápsulas.",
+      "en": "Powder or capsules."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "400 mg al día, según la etiqueta del fabricante.",
+        "en": "400 mg daily, per the manufacturer's label."
+      },
+      "source": "https://purebulk.com/products/l-norvaline"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ecdysterone",
+    "name": {
+      "es": "Ecdisterona (beta-ecdisterona)",
+      "en": "Ecdysterone (beta-ecdysterone)"
+    },
+    "aka": [
+      "beta-ecdisterona"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Compuesto de tipo esteroide que viene de algunas plantas. Se vende en cápsulas o polvo para el deporte.",
+      "en": "A steroid-like compound that comes from some plants. It is sold as capsules or powder for sports."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que apoya las hormonas",
+        "El fabricante dice que se usa para la recuperación después de entrenar"
+      ],
+      "en": [
+        "The manufacturer says it supports hormonal balance",
+        "The manufacturer says it is used for recovery after workouts"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
+      "en": "There is no official review; this information comes from the manufacturer's label. No official safety or efficacy summary was found."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes problemas de los riñones, notas cambios al orinar o tomas medicamentos para la presión, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you have kidney problems, notice changes when you urinate, or take blood pressure medicine, ask your doctor before using it.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://doublewoodsupplements.com/products/beta-ecdysterone",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca en cápsulas. El fabricante recomienda una o dos cápsulas diarias y no pasar de cuatro.",
+      "en": "Taken by mouth as capsules. The manufacturer recommends one or two capsules once daily, and not going over four capsules."
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la presión: consulta con tu médico antes de usarlo.",
+        "Problemas de los riñones: pide a tu médico que lo revise antes de usarlo."
+      ],
+      "en": [
+        "Blood pressure medicines: ask your doctor before using it.",
+        "Kidney problems: ask your doctor to check before using it."
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas que se toman por la boca.",
+      "en": "Capsules taken by mouth."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Una o dos cápsulas de 250 mg al día, según la etiqueta del fabricante.",
+        "en": "One or two capsules of 250 mg daily, per the manufacturer's label."
+      },
+      "source": "https://doublewoodsupplements.com/products/beta-ecdysterone"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "mct-oil",
+    "name": {
+      "es": "Aceite MCT en polvo",
+      "en": "MCT oil powder"
+    },
+    "aka": [
+      "triglicéridos de cadena media"
+    ],
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Grasa de cadena media, también llamada MCT. El fabricante la vende en polvo para mezclar con bebidas, por ejemplo café o licuados.",
+      "en": "A medium-chain fat, also called MCT. The manufacturer sells it as a powder to mix into drinks such as coffee or shakes."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que es una forma sencilla de añadir MCT a la dieta",
+        "El fabricante dice que se usa para hornear y como alternativa a la crema para café"
+      ],
+      "en": [
+        "The manufacturer says it is a simple way to add MCTs to your diet",
+        "The manufacturer says it can be used in baking and as a coffee creamer alternative"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No se encontró un resumen oficial de seguridad o de eficacia.",
+      "en": "There is no official review; this information comes from the manufacturer's label. No official safety or efficacy summary was found."
+    },
+    "cautions": {
+      "es": [
+        "Contiene caseinato de sodio, que viene de la leche: si tienes alergia a la leche, consulta con tu médico antes de usarlo.",
+        "Si tienes una condición médica, estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It contains sodium caseinate, a milk derivative: if you have a milk allergy, ask your doctor before using it.",
+        "If you have a medical condition or are pregnant or nursing, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.priceplow.com/nutricost/mct-oil-powder",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Se mezcla en bebidas calientes o frías, o se usa en recetas para hornear.",
+      "en": "Mix it into hot or cold drinks, or use it in baking."
+    },
+    "forms": {
+      "es": "Polvo para mezclar en bebidas o recetas.",
+      "en": "Powder to mix into drinks or recipes."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Una medida (de 10 a 12.6 g) al día, según la etiqueta del fabricante.",
+        "en": "One scoop (10 to 12.6 g) daily, per the manufacturer's label."
+      },
+      "source": "https://www.priceplow.com/nutricost/mct-oil-powder"
+    },
+    "reviewed": false
+  }
+]

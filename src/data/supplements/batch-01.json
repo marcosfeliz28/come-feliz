@@ -54,7 +54,43 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/833.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento de proteína. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth as a protein supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Más evacuaciones, hinchazón o gases",
+        "Náuseas, acné o dolor de cabeza",
+        "Sed, poco apetito o cansancio"
+      ],
+      "en": [
+        "More bowel movements, bloating or gas",
+        "Nausea, acne or headache",
+        "Thirst, reduced appetite or tiredness"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede reducir la absorción de la levodopa; no la tomes al mismo tiempo",
+        "Puede reducir el efecto de algunos antibióticos y de los bisfosfonatos",
+        "Evítala si eres alérgico a la leche de vaca"
+      ],
+      "en": [
+        "May reduce how much levodopa is absorbed; do not take them at the same time",
+        "May reduce the effect of some antibiotics and of bisphosphonates",
+        "Avoid it if you are allergic to cow's milk"
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene del suero: la parte acuosa de la leche que se separa de la cuajada al hacer queso.",
+      "en": "It comes from whey: the watery part of milk that separates from the curds when cheese is made."
+    },
+    "forms": {
+      "es": "Polvo, en tipos como aislado, concentrado e hidrolizado.",
+      "en": "Powder, in types such as isolate, concentrate and hydrolyzed."
+    }
   },
   {
     "id": "creatine",
@@ -111,7 +147,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/873.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, con una fase inicial de carga seguida de una fase de mantenimiento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, with an initial loading phase followed by a maintenance phase. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Deshidratación, malestar de estómago o calambres musculares",
+        "Puede empeorar la enfermedad del riñón en quien ya la tiene"
+      ],
+      "en": [
+        "Dehydration, stomach upset or muscle cramps",
+        "May worsen kidney disease in people who already have it"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "No se sabe si interactúa con medicamentos; pregunta a tu médico si tomas alguno",
+        "La cafeína junto con la creatina puede empeorar síntomas de la enfermedad de Parkinson"
+      ],
+      "en": [
+        "It is not known whether it interacts with medicines; ask your doctor if you take any",
+        "Caffeine together with creatine may worsen symptoms of Parkinson disease"
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en la carne roja y los mariscos.",
+      "en": "It is found naturally in red meat and seafood."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo, y está en muchos suplementos deportivos.",
+      "en": "Sold as capsules and powder, and found in many sports supplements."
+    }
   },
   {
     "id": "collagen-peptides",
@@ -164,7 +232,33 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1606.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": ["Por vía oral los efectos secundarios son raros"],
+      "en": ["Taken by mouth, side effects are rare"]
+    },
+    "interactions": {
+      "es": [
+        "No se sabe si interactúa con medicamentos",
+        "Se recomienda evitarlo durante el embarazo y la lactancia"
+      ],
+      "en": [
+        "It is not known whether it interacts with medicines",
+        "It is advised to avoid it during pregnancy and breastfeeding"
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as powder."
+    },
+    "foods": {
+      "es": "El colágeno está de forma natural en el cartílago, los huesos y la piel de los animales, de donde se obtienen los péptidos.",
+      "en": "Collagen is naturally found in the cartilage, bones and skin of animals, which is where the peptides come from."
+    }
   },
   {
     "id": "vitamin-d",
@@ -211,6 +305,10 @@
       {
         "name": "MedlinePlus: Vitamin D",
         "url": "https://medlineplus.gov/ency/article/002405.htm"
+      },
+      {
+        "name": "Health Canada: monografía de vitamina D (concentración alta)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
       }
     ],
     "dose": {
@@ -221,7 +319,43 @@
       },
       "source": "https://medlineplus.gov/ency/article/002405.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. Para productos de concentración alta, Health Canada indica tomarlo junto con suficiente calcio, y con comida y unas horas aparte de otros medicamentos si el producto trae calcio o zinc. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. For high-strength products, Health Canada says to take it with enough calcium, and with food and a few hours apart from other medicines if the product also contains calcium or zinc. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas, estreñimiento o debilidad en exceso",
+        "En exceso puede dañar el riñón y subir el calcio en la sangre"
+      ],
+      "en": [
+        "Nausea, constipation or weakness when taken in excess",
+        "Excess can damage the kidneys and raise blood calcium"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Una enfermedad que reduce su absorción puede requerir más",
+        "Pregunta antes de usarlo si tomas antiácidos, anticonvulsivos, digoxina, colestiramina, colestipol, aceite mineral, esteroides, estatinas o diuréticos tiazídicos",
+        "Pregunta antes si tienes enfermedad del riñón o si tomas otros productos con vitamina D",
+        "Si el producto incluye vitamina K de tipo menaquinona, consulta antes si tomas anticoagulantes"
+      ],
+      "en": [
+        "A disease that reduces its absorption may require more",
+        "Ask before using it if you take antacids, anticonvulsants, digoxin, cholestyramine, colestipol, mineral oil, steroids, statins or thiazide diuretics",
+        "Ask first if you have kidney disease or take other products with vitamin D",
+        "If the product includes vitamin K as menaquinone, ask first if you take blood thinners"
+      ]
+    },
+    "foods": {
+      "es": "Pescado graso como atún, salmón y caballa; también hígado de res, queso, yemas de huevo y hongos.",
+      "en": "Fatty fish such as tuna, salmon and mackerel; also beef liver, cheese, egg yolks and mushrooms."
+    },
+    "forms": {
+      "es": "Suplementos de ergocalciferol o de colecalciferol; el fabricante los vende en cápsulas blandas y en polvo.",
+      "en": "Supplements of ergocalciferol or cholecalciferol; the manufacturer sells them as softgels and powder."
+    }
   },
   {
     "id": "vitamin-c",
@@ -278,7 +412,37 @@
       },
       "source": "https://medlineplus.gov/ency/article/002404.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, como suplemento o por medio de alimentos y bebidas enriquecidos. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, as a supplement or through fortified foods and drinks. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago y diarrea con cantidades muy altas",
+        "Rara vez, piedras en el riñón"
+      ],
+      "en": [
+        "Stomach upset and diarrhea with very large amounts",
+        "Rarely, kidney stones"
+      ]
+    },
+    "foods": {
+      "es": "Frutas y vegetales como cítricos, kiwi, mango, fresas, brócoli, pimientos, espinaca y tomate.",
+      "en": "Fruits and vegetables such as citrus, kiwi, mango, strawberries, broccoli, peppers, spinach and tomatoes."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo; también hay alimentos y bebidas enriquecidos.",
+      "en": "Sold as capsules and powder; fortified foods and drinks are also available."
+    },
+    "interactions": {
+      "es": [
+        "Los suplementos en cantidades grandes no se recomiendan durante el embarazo"
+      ],
+      "en": [
+        "Supplements in large amounts are not recommended during pregnancy"
+      ]
+    }
   },
   {
     "id": "vitamin-b12",
@@ -333,7 +497,19 @@
       },
       "source": "https://medlineplus.gov/ency/article/002403.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma en pastillas o en multivitamínicos; también hay tabletas que se disuelven bajo la lengua. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken as pills or in multivitamins; there are also tablets that dissolve under the tongue. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "foods": {
+      "es": "Pescado, carne, aves, huevos, leche y lácteos; también hígado de res y almejas.",
+      "en": "Fish, meat, poultry, eggs, milk and dairy; also beef liver and clams."
+    },
+    "forms": {
+      "es": "Multivitamínicos, pastillas, tabletas que se disuelven bajo la lengua, o inyección o gel nasal con receta.",
+      "en": "Multivitamins, pills, tablets that dissolve under the tongue, or a prescription injection or nasal gel."
+    }
   },
   {
     "id": "b-complex",
@@ -382,7 +558,19 @@
       },
       "source": "https://medlineplus.gov/ency/article/002399.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": ["Algunas vitaminas B pueden ser tóxicas en cantidades altas"],
+      "en": ["Some B vitamins can be toxic in large amounts"]
+    },
+    "foods": {
+      "es": "Varía según la vitamina; por ejemplo, verduras de hoja verde, pescado graso, hígado, huevos, legumbres y nueces.",
+      "en": "It varies by vitamin; for example, dark leafy vegetables, fatty fish, liver, eggs, legumes and nuts."
+    },
+    "forms": {
+      "es": "Pastillas, líquido, gomitas o polvo; también en cereales y leche enriquecidos.",
+      "en": "Pills, liquid, gummies or powder; also in fortified cereals and milk."
+    }
   },
   {
     "id": "folic-acid",
@@ -443,7 +631,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1017.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Puede tomarse con o sin comida. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "It can be taken with or without food. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, náuseas o diarrea",
+        "Irritabilidad, confusión o cambios de conducta en cantidades altas"
+      ],
+      "en": [
+        "Stomach upset, nausea or diarrhea",
+        "Irritability, confusion or behavior changes in large amounts"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede reducir el efecto de algunos medicamentos para las convulsiones",
+        "Puede alterar el efecto de medicamentos contra el cáncer, como la capecitabina"
+      ],
+      "en": [
+        "It may reduce the effect of some seizure medicines",
+        "It may alter the effect of cancer medicines such as capecitabine"
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde, okra, espárragos, frijoles, levadura, hongos e hígado; también jugo de naranja y de tomate.",
+      "en": "Leafy vegetables, okra, asparagus, beans, yeast, mushrooms and liver; also orange juice and tomato juice."
+    },
+    "forms": {
+      "es": "Suplemento, a menudo junto con otras vitaminas B; también se añade a cereales, harinas y panes.",
+      "en": "A supplement, often together with other B vitamins; it is also added to cereals, flour and bread."
+    }
   },
   {
     "id": "iron",
@@ -500,7 +720,39 @@
       },
       "source": "https://medlineplus.gov/ency/article/002422.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma en pastillas o líquido; conviene combinarlo con carne, pescado o alimentos con vitamina C para absorberlo mejor. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken as pills or liquid; it is best combined with meat, fish or foods with vitamin C to absorb it better. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "interactions": {
+      "es": [
+        "El té negro reduce su absorción",
+        "Las personas con hemocromatosis deben evitarlo"
+      ],
+      "en": [
+        "Black tea reduces its absorption",
+        "People with hemochromatosis should avoid it"
+      ]
+    },
+    "foods": {
+      "es": "Huevo, hígado, carne roja magra, pollo oscuro, ostras, salmón, atún, frijoles secos, espinaca, brócoli y granos integrales.",
+      "en": "Eggs, liver, lean red meat, dark poultry meat, oysters, salmon, tuna, dried beans, spinach, broccoli and whole grains."
+    },
+    "forms": {
+      "es": "Pastillas o líquido; el fabricante también lo vende en polvo. Hay fórmulas infantiles y alimentos enriquecidos con hierro.",
+      "en": "Pills or liquid; the manufacturer also sells it as powder. There are infant formulas and foods fortified with iron."
+    },
+    "sideEffects": {
+      "es": [
+        "Si se toma de más, sobre todo en niños: náuseas, vómito, mareo y dolor de cabeza",
+        "Cansancio y pérdida de apetito en caso de intoxicación por hierro"
+      ],
+      "en": [
+        "If too much is taken, especially in children: nausea, vomiting, dizziness and headache",
+        "Tiredness and loss of appetite in case of iron poisoning"
+      ]
+    }
   },
   {
     "id": "calcium",
@@ -555,7 +807,39 @@
       },
       "source": "https://medlineplus.gov/ency/article/002412.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se vende como citrato o carbonato: el citrato se absorbe bien con o sin comida, y el carbonato mejor con comida.",
+      "en": "Sold as citrate or carbonate: citrate is absorbed well with or without food, and carbonate is better absorbed with food."
+    },
+    "sideEffects": {
+      "es": [
+        "Un aumento corto por lo general no causa molestias",
+        "El uso largo y alto puede aumentar el riesgo de piedras en el riñón"
+      ],
+      "en": [
+        "A short-term increase usually causes no discomfort",
+        "Long-term high intake may raise the risk of kidney stones"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos medicamentos pueden interferir con su absorción",
+        "La intolerancia a la lactosa puede dificultar obtener suficiente calcio"
+      ],
+      "en": [
+        "Some medicines may interfere with its absorption",
+        "Lactose intolerance can make it harder to get enough calcium"
+      ]
+    },
+    "foods": {
+      "es": "Lácteos, yogur y quesos; verduras de hoja verde como brócoli y col rizada; sardinas y salmón enlatados con espina; almendras y tahini.",
+      "en": "Dairy, yogurt and cheese; leafy greens such as broccoli and kale; canned sardines and salmon with soft bones; almonds and tahini."
+    },
+    "forms": {
+      "es": "Suplementos solos o con vitamina D, en multivitamínicos y como carbonato en antiácidos de venta libre.",
+      "en": "Supplements alone or with vitamin D, in multivitamins, and as carbonate in over-the-counter antacids."
+    }
   },
   {
     "id": "magnesium",
@@ -612,7 +896,29 @@
       },
       "source": "https://medlineplus.gov/ency/article/002423.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "El exceso suele venir de suplementos de alta concentración o de laxantes de magnesio",
+        "Los efectos secundarios por exceso no son comunes"
+      ],
+      "en": [
+        "Excess usually comes from high-strength supplements or magnesium laxatives",
+        "Side effects from high intake are not common"
+      ]
+    },
+    "foods": {
+      "es": "Sobre todo verduras de hoja verde oscuras; también plátano, damasco seco, aguacate, nueces, semillas, frijoles, soya y leche.",
+      "en": "Mainly dark green leafy vegetables; also bananas, dried apricots, avocado, nuts, seeds, beans, soy and milk."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as powder and as capsules."
+    }
   },
   {
     "id": "zinc",
@@ -659,6 +965,10 @@
       {
         "name": "MedlinePlus: Zinc in diet",
         "url": "https://medlineplus.gov/ency/article/002416.htm"
+      },
+      {
+        "name": "Health Canada: monografía de multivitaminas y minerales",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
       }
     ],
     "dose": {
@@ -669,7 +979,37 @@
       },
       "source": "https://medlineplus.gov/ency/article/002416.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Diarrea, cólicos y vómitos con cantidades altas",
+        "Los aerosoles y geles nasales con zinc pueden causar pérdida del olfato"
+      ],
+      "en": [
+        "Diarrhea, cramps and vomiting with large amounts",
+        "Zinc nasal sprays and gels can cause loss of smell"
+      ]
+    },
+    "foods": {
+      "es": "Carne de res, cerdo y cordero, pollo oscuro, nueces, granos integrales, legumbres y levadura.",
+      "en": "Beef, pork, lamb, dark chicken meat, nuts, whole grains, legumes and yeast."
+    },
+    "forms": {
+      "es": "En la mayoría de los multivitamínicos y minerales; también pastillas para la garganta y aerosoles o geles nasales.",
+      "en": "In most multivitamin and mineral supplements; also cold lozenges and nasal sprays or gels."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "interactions": {
+      "es": [
+        "Si no estás seguro de tomar suficiente cobre, pregunta antes: el zinc en suplemento puede causar falta de cobre"
+      ],
+      "en": [
+        "If you are unsure you get enough copper, ask first: zinc supplements can cause a copper deficiency"
+      ]
+    }
   },
   {
     "id": "potassium",
@@ -716,6 +1056,10 @@
       {
         "name": "MedlinePlus: Potassium in diet",
         "url": "https://medlineplus.gov/ency/article/002413.htm"
+      },
+      {
+        "name": "Health Canada: monografía de multivitaminas y minerales",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
       }
     ],
     "dose": {
@@ -726,7 +1070,41 @@
       },
       "source": "https://medlineplus.gov/ency/article/002413.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Diuréticos, laxantes, IECA, ARA-II y espironolactona pueden alterar el potasio en la sangre",
+        "La enfermedad del riñón o de las glándulas suprarrenales afecta los niveles de potasio",
+        "No lo uses junto con sustitutos de sal con potasio ni con otros suplementos de potasio"
+      ],
+      "en": [
+        "Diuretics, laxatives, ACE inhibitors, ARBs and spironolactone can alter blood potassium",
+        "Kidney disease or adrenal gland disorders affect potassium levels",
+        "Do not use it together with potassium salt substitutes or other potassium supplements"
+      ]
+    },
+    "foods": {
+      "es": "Frijoles, lentejas, jitomate, papa, camote, calabaza, cítricos, plátano, kiwi, ciruela, leche, yogur, salmón y bacalao.",
+      "en": "Beans, lentils, tomatoes, potatoes, sweet potatoes, squash, citrus, bananas, kiwi, prunes, milk, yogurt, salmon and cod."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo en una sola toma con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it in a single serving with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Demasiado potasio en la sangre puede causar ritmos del corazón anormales y peligrosos",
+        "Muy poco potasio puede causar músculos débiles y ritmos del corazón anormales"
+      ],
+      "en": [
+        "Too much potassium in the blood can cause abnormal and dangerous heart rhythms",
+        "Too little potassium can cause weak muscles and abnormal heart rhythms"
+      ]
+    }
   },
   {
     "id": "omega-3",
@@ -771,6 +1149,10 @@
       {
         "name": "NCCIH: Omega-3 Supplements: What You Need To Know",
         "url": "https://www.nccih.nih.gov/health/omega3-supplements-what-you-need-to-know"
+      },
+      {
+        "name": "Health Canada: monografía de aceite de pescado",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fish.oil.huile.poisson&lang=eng"
       }
     ],
     "dose": {
@@ -781,7 +1163,39 @@
       },
       "source": "https://www.nccih.nih.gov/health/omega3-supplements-what-you-need-to-know"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, normalmente en cápsulas de suplemento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, usually as supplement capsules. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Mal sabor, mal aliento, acidez o diarrea",
+        "Dolor de cabeza y sudor con mal olor"
+      ],
+      "en": [
+        "Bad taste, bad breath, heartburn or diarrhea",
+        "Headache and bad-smelling sweat"
+      ]
+    },
+    "foods": {
+      "es": "Pescados como salmón, caballa y atún, y mariscos; también linaza, aceite de soya, aceite de canola, chía y nueces.",
+      "en": "Fish such as salmon, mackerel and tuna, and shellfish; also flaxseed, soybean oil, canola oil, chia seeds and walnuts."
+    },
+    "forms": {
+      "es": "Aceite de pescado, aceite de hígado de pescado, aceite de krill, aceite de algas y aceite de linaza.",
+      "en": "Fish oil, fish liver oil, krill oil, algal oil and flaxseed oil."
+    },
+    "interactions": {
+      "es": [
+        "Si tienes ansiedad o depresión, pregunta antes de usarlo",
+        "Si tienes artritis reumatoide, no cambies tus medicamentos recetados sin consultar a tu proveedor de salud"
+      ],
+      "en": [
+        "If you have anxiety or depression, ask before using it",
+        "If you have rheumatoid arthritis, do not change your prescribed medicines without talking to your health care provider"
+      ]
+    }
   },
   {
     "id": "melatonin",
@@ -832,7 +1246,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/melatonin-what-you-need-to-know"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral antes de la hora de dormir, a una hora fija para acostarse. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth before bedtime, paired with going to bed at a set time. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza, mareo, náuseas o somnolencia",
+        "En niños: somnolencia, mojar la cama o agitación"
+      ],
+      "en": [
+        "Headache, dizziness, nausea or sleepiness",
+        "In children: drowsiness, bedwetting or agitation"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Las personas con epilepsia o que toman anticoagulantes necesitan supervisión médica",
+        "Las guías de medicina del sueño recomiendan no usarla en la demencia"
+      ],
+      "en": [
+        "People with epilepsy or taking blood thinners need medical supervision",
+        "Sleep medicine guidelines recommend against use in dementia"
+      ]
+    },
+    "forms": {
+      "es": "Tabletas, cápsulas, líquido o gomitas; la mayoría de los suplementos son sintéticos.",
+      "en": "Tablets, capsules, liquid or gummies; most supplements are synthetic."
+    }
   },
   {
     "id": "ashwagandha",
@@ -883,7 +1325,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/ashwagandha"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth as a supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Somnolencia, malestar de estómago, diarrea o vómito",
+        "Rara vez, daño al hígado"
+      ],
+      "en": [
+        "Drowsiness, stomach upset, diarrhea or vomiting",
+        "Rarely, liver injury"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede interactuar con medicamentos para la diabetes, la presión, la tiroides, sedantes e inmunosupresores",
+        "No se recomienda antes de una cirugía ni con enfermedades autoinmunes"
+      ],
+      "en": [
+        "It may interact with medicines for diabetes, blood pressure, thyroid, sedatives and immunosuppressants",
+        "It is not recommended before surgery or with autoimmune disorders"
+      ]
+    },
+    "forms": {
+      "es": "Suplementos hechos con extractos de raíz, de hoja o de raíz y hoja.",
+      "en": "Supplements made with root, leaf, or root and leaf extracts."
+    }
   },
   {
     "id": "turmeric",
@@ -940,7 +1410,39 @@
       },
       "source": "https://www.nccih.nih.gov/health/turmeric"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento; también hay productos para la piel. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth as a supplement; there are also products for the skin. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas, acidez, malestar de estómago, diarrea o estreñimiento",
+        "Ronchas o comezón si se aplica en la piel"
+      ],
+      "en": [
+        "Nausea, heartburn, stomach upset, diarrhea or constipation",
+        "Hives or itching when applied to the skin"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunas hierbas y medicamentos interactúan de forma dañina",
+        "Durante el embarazo puede no ser seguro"
+      ],
+      "en": [
+        "Some herbs and medicines interact in harmful ways",
+        "It may be unsafe during pregnancy"
+      ]
+    },
+    "foods": {
+      "es": "El rizoma (tallo subterráneo) de la planta se usa en la cocina.",
+      "en": "The rhizome (underground stem) of the plant is used in cooking."
+    },
+    "forms": {
+      "es": "Suplementos orales, muchos con curcumina de mayor absorción, y productos tópicos.",
+      "en": "Oral supplements, many with higher-absorption curcumin, and topical products."
+    }
   },
   {
     "id": "ginger",
@@ -997,7 +1499,33 @@
       },
       "source": "https://www.nccih.nih.gov/health/ginger"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa como alimento y como suplemento oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Used as a food and as an oral supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias abdominales, acidez o diarrea",
+        "Irritación de la boca y la garganta"
+      ],
+      "en": [
+        "Abdominal discomfort, heartburn or diarrhea",
+        "Mouth and throat irritation"
+      ]
+    },
+    "interactions": {
+      "es": ["Algunas hierbas y medicamentos interactúan de forma dañina"],
+      "en": ["Some herbs and medicines interact in harmful ways"]
+    },
+    "foods": {
+      "es": "Su rizoma, el tallo subterráneo de la planta, se usa como alimento.",
+      "en": "Its rhizome, the underground stem of the plant, is used as food."
+    },
+    "forms": {
+      "es": "Productos orales vendidos como suplementos; también hay productos tópicos.",
+      "en": "Oral products sold as supplements; there are also topical products."
+    }
   },
   {
     "id": "green-tea-extract",
@@ -1056,7 +1584,39 @@
       },
       "source": "https://www.nccih.nih.gov/health/green-tea"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Como bebida se toma en té; los extractos se toman en tabletas o cápsulas. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "As a drink it is taken as tea; extracts are taken as tablets or capsules. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas, estreñimiento o molestias abdominales",
+        "Puede subir la presión arterial"
+      ],
+      "en": [
+        "Nausea, constipation or abdominal discomfort",
+        "It can raise blood pressure"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede bajar el nivel en sangre del nadolol y de la atorvastatina",
+        "Contiene cafeína; durante el embarazo y la lactancia conviene un consumo moderado"
+      ],
+      "en": [
+        "It can lower blood levels of nadolol and atorvastatin",
+        "It contains caffeine; moderate intake is advised during pregnancy and breastfeeding"
+      ]
+    },
+    "foods": {
+      "es": "El té verde, el negro y el oolong vienen de la misma planta, Camellia sinensis.",
+      "en": "Green, black and oolong teas all come from the same plant, Camellia sinensis."
+    },
+    "forms": {
+      "es": "Extractos en tabletas o cápsulas, y productos que combinan té verde con otros ingredientes.",
+      "en": "Extracts in tablets or capsules, and products that combine green tea with other ingredients."
+    }
   },
   {
     "id": "probiotics",
@@ -1105,6 +1665,10 @@
       {
         "name": "NCCIH: Probiotics: Usefulness and Safety",
         "url": "https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety"
+      },
+      {
+        "name": "Health Canada: monografía de probióticos",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=probio&lang=eng"
       }
     ],
     "dose": {
@@ -1115,7 +1679,39 @@
       },
       "source": "https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Pueden causar infecciones, y algunos productos tienen microorganismos no listados",
+        "Pocos estudios han medido su seguridad a fondo"
+      ],
+      "en": [
+        "They can cause infections, and some products contain microorganisms not on the label",
+        "Few studies have examined their safety in detail"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "El riesgo es mayor con enfermedades graves o defensas bajas",
+        "En bebés prematuros pueden causar infecciones graves"
+      ],
+      "en": [
+        "Risk is higher with serious illness or a weak immune system",
+        "In premature infants they can cause serious infections"
+      ]
+    },
+    "foods": {
+      "es": "En el yogur y otros alimentos fermentados.",
+      "en": "In yogurt and other fermented foods."
+    },
+    "forms": {
+      "es": "Suplementos, y también productos de belleza y alimentos.",
+      "en": "Supplements, and also beauty products and foods."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. Health Canada indica tomar los probióticos unas horas antes o después de los antibióticos.",
+      "en": "Taken by mouth. Health Canada says to take probiotics a few hours before or after antibiotics."
+    }
   },
   {
     "id": "psyllium-fiber",
@@ -1156,6 +1752,10 @@
       {
         "name": "MedlinePlus: Blond Psyllium",
         "url": "https://medlineplus.gov/druginfo/natural/866.html"
+      },
+      {
+        "name": "Health Canada: monografía de psyllium",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=psyillium&lang=eng"
       }
     ],
     "dose": {
@@ -1166,7 +1766,29 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/866.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se mezcla bien con líquido y se bebe de inmediato, con bastante líquido en cada toma; para bajar de peso puede tomarse justo antes de las comidas. Health Canada indica tomarlo durante el día, no justo antes de dormir, y unas horas aparte de otros medicamentos.",
+      "en": "Mix well with liquid and drink it right away, with plenty of liquid at each serving; for weight loss it can be taken just before meals. Health Canada says to take it during the day, not right before bedtime, and a few hours apart from other medicines."
+    },
+    "sideEffects": {
+      "es": ["Gases, dolor de estómago, diarrea, estreñimiento o náuseas"],
+      "en": ["Gas, stomach pain, diarrhea, constipation or nausea"]
+    },
+    "interactions": {
+      "es": [
+        "Puede reducir la absorción de carbamazepina, litio, metformina y digoxina, entre otros",
+        "Puede reducir la absorción de hierro y de riboflavina"
+      ],
+      "en": [
+        "It may reduce the absorption of carbamazepine, lithium, metformin and digoxin, among others",
+        "It may reduce the absorption of iron and riboflavin"
+      ]
+    },
+    "forms": {
+      "es": "Presente en muchos productos, como laxantes, cereales, panes y barras.",
+      "en": "Found in many products, such as laxatives, cereals, breads and bars."
+    }
   },
   {
     "id": "glucosamine",
@@ -1217,7 +1839,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Se ha asociado con más riesgo de sangrado en quienes toman warfarina",
+        "Puede subir el azúcar en la sangre en algunas personas"
+      ],
+      "en": [
+        "It has been linked to a higher bleeding risk in people taking warfarin",
+        "It may raise blood sugar in some people"
+      ]
+    },
+    "forms": {
+      "es": "Se vende como suplemento, sola o con condroitina, en polvo y en cápsulas; en otros países hay presentaciones con receta.",
+      "en": "Sold as a supplement, alone or with chondroitin, as powder and capsules; in other countries there are prescription versions."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "No se han identificado problemas de seguridad importantes en estudios grandes",
+        "Puede subir el azúcar en la sangre en algunas personas"
+      ],
+      "en": [
+        "No major safety problems have been identified in large studies",
+        "It may raise blood sugar in some people"
+      ]
+    }
   },
   {
     "id": "chondroitin",
@@ -1271,7 +1921,31 @@
       },
       "source": "https://www.nccih.nih.gov/health/glucosamine-and-chondroitin-for-osteoarthritis"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Se vende como suplemento, sola o con glucosamina, en cápsulas y en polvo.",
+      "en": "Sold as a supplement, alone or with glucosamine, as capsules and powder."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "No se han identificado problemas de seguridad importantes en estudios grandes"
+      ],
+      "en": ["No major safety problems have been identified in large studies"]
+    },
+    "interactions": {
+      "es": [
+        "Se ha asociado con más riesgo de sangrado en quienes toman warfarina",
+        "Se sabe poco sobre su seguridad en el embarazo y la lactancia"
+      ],
+      "en": [
+        "It has been linked to a higher bleeding risk in people who take warfarin",
+        "Little is known about its safety during pregnancy and breastfeeding"
+      ]
+    }
   },
   {
     "id": "coenzyme-q10",
@@ -1322,7 +1996,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/coenzyme-q10"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Insomnio o molestias digestivas leves",
+        "No se han reportado efectos secundarios graves"
+      ],
+      "en": [
+        "Mild insomnia or digestive upset",
+        "No serious side effects have been reported"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede interactuar con la warfarina, un anticoagulante, y con la insulina",
+        "Puede no ser compatible con algunos tratamientos contra el cáncer"
+      ],
+      "en": [
+        "It may interact with warfarin, a blood thinner, and with insulin",
+        "It may not be compatible with some cancer treatments"
+      ]
+    },
+    "forms": {
+      "es": "Se vende como suplemento dietético, en cápsulas blandas y en polvo.",
+      "en": "Sold as a dietary supplement, as softgels and powder."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "biotin",
@@ -1375,7 +2077,29 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/313.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, o como inyección que aplica un proveedor de salud. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, or as an injection given by a health provider. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "interactions": {
+      "es": [
+        "Puede interferir con algunos análisis de laboratorio",
+        "Las claras de huevo crudo, si se comen con regularidad durante meses, impiden su absorción"
+      ],
+      "en": [
+        "It may interfere with some lab tests",
+        "Raw egg whites, if eaten regularly for months, can prevent its absorption"
+      ]
+    },
+    "foods": {
+      "es": "Huevo, leche, plátano, cereales, chocolate, yema de huevo, leguminosas, nueces, hígado, cerdo y levadura.",
+      "en": "Eggs, milk, bananas, cereals, chocolate, egg yolk, legumes, nuts, liver, pork and yeast."
+    },
+    "forms": {
+      "es": "La mayoría de los multivitamínicos la contienen en cantidades bajas; también hay productos cosméticos para la piel.",
+      "en": "Most multivitamins contain it in low amounts; there are also cosmetic products for the skin."
+    }
   },
   {
     "id": "vitamin-a",
@@ -1426,7 +2150,39 @@
       },
       "source": "https://medlineplus.gov/ency/article/002400.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Piel amarilla o naranja con mucho betacaroteno, que desaparece al bajar el consumo",
+        "En exceso puede causar enfermedad y daño grave"
+      ],
+      "en": [
+        "Yellow or orange skin with high beta-carotene intake, which resolves when intake drops",
+        "Excess can cause illness and serious harm"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "El betacaroteno puede aumentar el riesgo de cáncer en fumadores actuales y exfumadores",
+        "Las cantidades grandes durante el embarazo pueden causar defectos de nacimiento"
+      ],
+      "en": [
+        "Beta-carotene may increase cancer risk in current and former smokers",
+        "Large amounts during pregnancy can cause birth defects"
+      ]
+    },
+    "foods": {
+      "es": "Hígado de res y otras vísceras, arenque, salmón, bacalao, huevo, queso, zanahoria, camote, mango, melón, brócoli y espinaca.",
+      "en": "Beef liver and other organ meats, herring, salmon, cod, eggs, cheese, carrots, sweet potatoes, mangoes, cantaloupe, broccoli and spinach."
+    },
+    "forms": {
+      "es": "Retinil acetato o retinil palmitato, betacaroteno, o una mezcla de ambos; el fabricante también lo vende en cápsulas blandas.",
+      "en": "Retinyl acetate or retinyl palmitate, beta-carotene, or a mix of both; the manufacturer also sells it as softgels."
+    }
   },
   {
     "id": "vitamin-e",
@@ -1473,6 +2229,10 @@
       {
         "name": "MedlinePlus: Vitamin E",
         "url": "https://medlineplus.gov/ency/article/002406.htm"
+      },
+      {
+        "name": "Health Canada: monografía de multivitaminas y minerales",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
       }
     ],
     "dose": {
@@ -1483,7 +2243,33 @@
       },
       "source": "https://medlineplus.gov/ency/article/002406.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se obtiene sobre todo de los alimentos; también hay suplementos. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "It comes mainly from food; supplements are also available. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Los suplementos en cantidades altas pueden aumentar el riesgo de hemorragia cerebral"
+      ],
+      "en": [
+        "Supplements in high amounts may increase the risk of brain bleeding"
+      ]
+    },
+    "foods": {
+      "es": "Aceites vegetales como de germen de trigo, girasol y soya; almendras, cacahuates, semillas de girasol, espinaca y brócoli.",
+      "en": "Vegetable oils such as wheat germ, sunflower and soybean oil; almonds, peanuts, sunflower seeds, spinach and broccoli."
+    },
+    "forms": {
+      "es": "Suplementos de alfa-tocoferol; el fabricante los vende en cápsulas blandas.",
+      "en": "Alpha-tocopherol supplements; the manufacturer sells them as softgels."
+    },
+    "interactions": {
+      "es": [
+        "Si tienes cáncer, pregunta antes de usar cantidades altas en suplemento"
+      ],
+      "en": ["If you have cancer, ask before using high-strength supplements"]
+    }
   },
   {
     "id": "vitamin-k",
@@ -1532,7 +2318,27 @@
       },
       "source": "https://medlineplus.gov/ency/article/002407.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "La warfarina, un anticoagulante, interactúa con la vitamina K; puede ser necesario comer menos alimentos con vitamina K"
+      ],
+      "en": [
+        "Warfarin, a blood thinner, interacts with vitamin K; you may need to eat fewer vitamin K foods"
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde como col rizada, espinaca y lechuga romana; coles de Bruselas, brócoli, coliflor y repollo.",
+      "en": "Leafy greens such as kale, spinach and romaine lettuce; Brussels sprouts, broccoli, cauliflower and cabbage."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas y en polvo.",
+      "en": "Sold as softgels and as powder."
+    }
   },
   {
     "id": "selenium",
@@ -1579,6 +2385,10 @@
       {
         "name": "MedlinePlus: Selenium in diet",
         "url": "https://medlineplus.gov/ency/article/002414.htm"
+      },
+      {
+        "name": "Health Canada: monografía de multivitaminas y minerales",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
       }
     ],
     "dose": {
@@ -1589,7 +2399,37 @@
       },
       "source": "https://medlineplus.gov/ency/article/002414.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Exceso puede causar caída del cabello, problemas en las uñas, náuseas, irritabilidad y fatiga"
+      ],
+      "en": [
+        "Excess can cause hair loss, nail problems, nausea, irritability and fatigue"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Enfermedades digestivas graves, como la de Crohn, pueden afectar su absorción",
+        "Si has tenido cáncer de piel que no es melanoma, pregunta antes de usar cantidades altas"
+      ],
+      "en": [
+        "Serious digestive disorders, such as Crohn disease, may affect its absorption",
+        "If you have had non-melanoma skin cancer, ask before using high amounts"
+      ]
+    },
+    "foods": {
+      "es": "Nueces de Brasil, pescado, mariscos, carne roja, granos, huevo, pollo, hígado, ajo y levadura de cerveza.",
+      "en": "Brazil nuts, fish, shellfish, red meat, grains, eggs, chicken, liver, garlic and brewer's yeast."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo en una sola toma, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it in a single serving, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
+    }
   },
   {
     "id": "iodine",
@@ -1644,7 +2484,29 @@
       },
       "source": "https://medlineplus.gov/ency/article/002421.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Consumo muy alto puede reducir la función de la glándula tiroides"
+      ],
+      "en": ["Very high intake can reduce the function of the thyroid gland"]
+    },
+    "interactions": {
+      "es": [
+        "Cantidades altas junto con medicamentos antitiroideos pueden tener efecto aditivo"
+      ],
+      "en": [
+        "High amounts together with anti-thyroid medicines can have an additive effect"
+      ]
+    },
+    "foods": {
+      "es": "Mariscos como bacalao y lubina, algas (kelp), lácteos y plantas cultivadas en suelo rico en yodo.",
+      "en": "Seafood such as cod and sea bass, kelp, dairy products and plants grown in iodine-rich soil."
+    },
+    "forms": {
+      "es": "Sal de mesa yodada.",
+      "en": "Iodized table salt."
+    }
   },
   {
     "id": "spirulina",
@@ -1703,7 +2565,33 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/923.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, a diario. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, daily. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": ["Náuseas, vómitos, diarrea, dolor de cabeza o mareo"],
+      "en": ["Nausea, vomiting, diarrhea, headache or dizziness"]
+    },
+    "interactions": {
+      "es": [
+        "Puede interactuar con medicamentos para la diabetes, inmunosupresores y anticoagulantes",
+        "Se advierte cautela antes de una cirugía y con enfermedades autoinmunes"
+      ],
+      "en": [
+        "It may interact with diabetes medicines, immunosuppressants and blood thinners",
+        "Caution is advised before surgery and with autoimmune disorders"
+      ]
+    },
+    "forms": {
+      "es": "Se vende como suplemento en Estados Unidos; algunos productos se cultivan en condiciones controladas.",
+      "en": "Sold as a supplement in the United States; some products are grown under controlled conditions."
+    },
+    "foods": {
+      "es": "Se ha usado como alimento durante siglos en México y en algunos países africanos.",
+      "en": "It has been used as food for centuries in Mexico and some African countries."
+    }
   },
   {
     "id": "maca",
@@ -1756,7 +2644,29 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/555.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "La raíz se come como verdura y también se toma por vía oral como medicina. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "The root is eaten as a vegetable and also taken by mouth as medicine. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "interactions": {
+      "es": [
+        "No se sabe si interactúa con medicamentos",
+        "Si tienes una condición que pueda empeorar con estrógeno, no uses sus extractos"
+      ],
+      "en": [
+        "It is not known whether it interacts with medicines",
+        "If you have a condition that estrogen could worsen, do not use these extracts"
+      ]
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    },
+    "foods": {
+      "es": "La raíz crece en las mesetas de los Andes y se cultiva como verdura de raíz; es pariente del rábano.",
+      "en": "The root grows on the Andes plateaus and is cultivated as a root vegetable; it is related to radish."
+    }
   },
   {
     "id": "asian-ginseng",
@@ -1807,7 +2717,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/asian-ginseng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, en preparados de ginseng rojo o blanco. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, as red or white ginseng preparations. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Insomnio, el efecto más común",
+        "Rara vez, sarpullido grave, daño al hígado o alergias graves"
+      ],
+      "en": [
+        "Insomnia, the most common effect",
+        "Rarely, severe rash, liver damage or serious allergic reactions"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede bajar el azúcar en la sangre; quienes tienen diabetes deben consultar a su proveedor de salud",
+        "Puede interactuar con algunos medicamentos y afectar la coagulación"
+      ],
+      "en": [
+        "It may lower blood sugar; people with diabetes should consult their health care provider",
+        "It may interact with some medicines and affect blood clotting"
+      ]
+    },
+    "forms": {
+      "es": "Productos a base de hierbas vendidos como suplementos, en preparados rojos o blancos.",
+      "en": "Herbal products sold as supplements, in red or white preparations."
+    }
   },
   {
     "id": "valerian",
@@ -1858,7 +2796,29 @@
       },
       "source": "https://www.nccih.nih.gov/health/valerian"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza, malestar de estómago, sensación de embotamiento o sueños vívidos",
+        "Tras uso prolongado, puede causar síntomas de abstinencia si se deja de golpe"
+      ],
+      "en": [
+        "Headache, stomach upset, mental dullness or vivid dreams",
+        "After long-term use, withdrawal symptoms can occur if it is stopped suddenly"
+      ]
+    },
+    "interactions": {
+      "es": ["No debe tomarse con alcohol ni con sedantes"],
+      "en": ["It should not be taken with alcohol or sedatives"]
+    },
+    "forms": {
+      "es": "Productos a base de hierbas para uso oral, vendidos como suplementos.",
+      "en": "Herbal products for oral use, sold as supplements."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "echinacea",
@@ -1909,7 +2869,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/echinacea"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento; también hay productos para la piel. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth as a supplement; there are also products for the skin. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor abdominal, náuseas o dolor de estómago",
+        "Algunas personas tienen alergias, que pueden ser graves"
+      ],
+      "en": [
+        "Abdominal pain, nausea or stomach pain",
+        "Some people have allergic reactions, which may be severe"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Hay evidencia contradictoria sobre interacciones con medicamentos que el hígado metaboliza",
+        "Existe una preocupación teórica con inmunosupresores y con la cafeína"
+      ],
+      "en": [
+        "There is conflicting evidence on interactions with drugs cleared by the liver",
+        "There is a theoretical concern with immunosuppressants and caffeine"
+      ]
+    },
+    "forms": {
+      "es": "Productos vendidos como suplementos, sobre todo para resfriados y otras infecciones respiratorias; también para la piel.",
+      "en": "Products sold as supplements, mainly for colds and other respiratory infections; some are also used on the skin."
+    }
   },
   {
     "id": "garlic",
@@ -1960,7 +2948,37 @@
       },
       "source": "https://www.nccih.nih.gov/health/garlic"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se vende como suplemento y también se aplica en la piel; el ajo fresco se usa en la cocina.",
+      "en": "Sold as a supplement and also applied to the skin; fresh garlic is used in cooking."
+    },
+    "sideEffects": {
+      "es": [
+        "Mal aliento, olor corporal, gases, dolor abdominal o náuseas",
+        "El ajo crudo aplicado en la piel puede causar irritación fuerte"
+      ],
+      "en": [
+        "Breath and body odor, gas, abdominal pain or nausea",
+        "Raw garlic applied to the skin can cause strong irritation"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede aumentar el riesgo de sangrado con anticoagulantes, aspirina y antes de una cirugía"
+      ],
+      "en": [
+        "It may increase bleeding risk with anticoagulants, aspirin and before surgery"
+      ]
+    },
+    "foods": {
+      "es": "El ajo es un condimento común en la cocina.",
+      "en": "Garlic is a common seasoning in cooking."
+    },
+    "forms": {
+      "es": "Suplementos orales y productos para aplicar en la piel.",
+      "en": "Oral supplements and products for application to the skin."
+    }
   },
   {
     "id": "apple-cider-vinegar",
@@ -2019,7 +3037,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/816.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa sobre todo en alimentos, como aderezos y para cocinar. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "It is used mostly in foods, such as dressings and in cooking. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Consumido en cantidades grandes a largo plazo puede bajar el potasio",
+        "Aplicado en la piel puede causar quemaduras químicas"
+      ],
+      "en": [
+        "Large amounts long term can lead to low potassium",
+        "Applied to the skin, it can cause chemical burns"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede interactuar con digoxina, insulina, medicamentos para la diabetes y diuréticos",
+        "No debe usarse si tienes potasio bajo en la sangre"
+      ],
+      "en": [
+        "It may interact with digoxin, insulin, diabetes medicines and diuretics",
+        "Do not use it if you have low blood potassium"
+      ]
+    },
+    "foods": {
+      "es": "Se hace fermentando el jugo de manzanas trituradas.",
+      "en": "It is made by fermenting the juice of crushed apples."
+    },
+    "forms": {
+      "es": "Vinagre líquido; también hay tabletas, cápsulas y polvo. El contenido varía entre productos.",
+      "en": "Liquid vinegar; there are also tablets, capsules and powder. Content varies between products."
+    }
   },
   {
     "id": "caffeine",
@@ -2070,7 +3120,39 @@
       },
       "source": "https://medlineplus.gov/caffeine.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "La mayoría la consume en bebidas. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Most people consume it in drinks. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Nerviosismo, temblor, insomnio, dolor de cabeza y ritmo cardiaco rápido",
+        "Aumenta la acidez del estómago"
+      ],
+      "en": [
+        "Restlessness, shakiness, insomnia, headache and fast heart rate",
+        "Increases stomach acid"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede interferir con la absorción del calcio",
+        "Puede interactuar con estimulantes, algunos antibióticos, medicamentos para el asma y para el corazón"
+      ],
+      "en": [
+        "It may interfere with calcium absorption",
+        "It may interact with stimulants, certain antibiotics, asthma medicines and heart medicines"
+      ]
+    },
+    "foods": {
+      "es": "Granos de café, hojas de té, nuez de kola y vainas de cacao.",
+      "en": "Coffee beans, tea leaves, kola nuts and cacao pods."
+    },
+    "forms": {
+      "es": "Se añade a algunos medicamentos, alimentos y bebidas, como bebidas energéticas y gomas de mascar energéticas.",
+      "en": "Added to some medicines, foods and drinks, such as energy drinks and energy gums."
+    }
   },
   {
     "id": "electrolytes",
@@ -2129,7 +3211,11 @@
       },
       "source": "https://medlineplus.gov/ency/article/002350.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se reponen tomando bebidas que contengan electrolitos; el agua sola no aporta cantidades importantes.",
+      "en": "They are replaced by drinking fluids that contain electrolytes; water alone provides no significant amount."
+    }
   },
   {
     "id": "multivitamin",
@@ -2172,6 +3258,10 @@
       {
         "name": "MedlinePlus: Vitamins",
         "url": "https://medlineplus.gov/ency/article/002399.htm"
+      },
+      {
+        "name": "Health Canada: monografía de multivitaminas y minerales",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
       }
     ],
     "dose": {
@@ -2182,7 +3272,35 @@
       },
       "source": "https://medlineplus.gov/ency/article/002399.htm"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Las vitaminas liposolubles se absorben mejor con algo de grasa en la comida. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Fat-soluble vitamins are absorbed better with some fat in the meal. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Algunas vitaminas en cantidades altas pueden ser tóxicas",
+        "Las liposolubles pueden acumularse en el cuerpo y causar daño",
+        "Con mucho hierro: estreñimiento, diarrea o vómito; con mucho magnesio: diarrea"
+      ],
+      "en": [
+        "Some vitamins in high amounts can be toxic",
+        "Fat-soluble vitamins can build up in the body and cause harm",
+        "With a lot of iron: constipation, diarrhea or vomiting; with a lot of magnesium: diarrhea"
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde oscuras, pescado graso, hígado, huevos, legumbres, nueces y cítricos.",
+      "en": "Dark leafy vegetables, fatty fish, liver, eggs, legumes, nuts and citrus fruits."
+    },
+    "forms": {
+      "es": "Líquido, gomitas, polvo o pastillas; también en alimentos enriquecidos como cereales y leche.",
+      "en": "Liquid, gummies, powder or pills; also in fortified foods such as cereals and milk."
+    },
+    "interactions": {
+      "es": ["Si fumas, pregunta antes de usar productos con betacaroteno"],
+      "en": ["If you smoke, ask before using products with beta-carotene"]
+    }
   },
   {
     "id": "cinnamon",
@@ -2233,7 +3351,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/cinnamon"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Con cantidades grandes o uso prolongado: molestias digestivas o alergias",
+        "El aceite o el polvo aplicados en la piel pueden irritarla"
+      ],
+      "en": [
+        "With large amounts or long-term use: digestive upset or allergic reactions",
+        "Oil or powder applied to the skin can irritate it"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La canela casia contiene cumarina, que puede afectar a personas con enfermedad del hígado",
+        "Hay preocupaciones teóricas con un medicamento contra el cáncer y con la nicotina"
+      ],
+      "en": [
+        "Cassia cinnamon contains coumarin, which may affect people with liver disease",
+        "There are theoretical concerns with an anticancer medicine and with nicotine"
+      ]
+    },
+    "forms": {
+      "es": "Suplemento para diabetes o peso, especia para cocinar, y casia para uso tópico como repelente.",
+      "en": "A supplement for diabetes or weight, a cooking spice, and cassia for topical use as a repellent."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral, como especia o como suplemento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, as a spice or as a supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "ginkgo",
@@ -2288,7 +3434,29 @@
       },
       "source": "https://www.nccih.nih.gov/health/ginkgo"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "La mayoría se toma como extracto de hoja. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Most is taken as a leaf extract. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": ["Mareo, dolor de cabeza y molestias del estómago o del intestino"],
+      "en": ["Dizziness, headache, and stomach or intestinal symptoms"]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes como la warfarina pueden aumentar el riesgo de sangrado",
+        "En el embarazo puede ser inseguro y causar trabajo de parto prematuro"
+      ],
+      "en": [
+        "Anticoagulants such as warfarin may raise bleeding risk",
+        "It may be unsafe in pregnancy and could cause early labor"
+      ]
+    },
+    "forms": {
+      "es": "Se vende como suplemento dietético; las semillas son tóxicas si se comen.",
+      "en": "Sold as a dietary supplement; the seeds are toxic if eaten."
+    }
   },
   {
     "id": "milk-thistle",
@@ -2343,7 +3511,27 @@
       },
       "source": "https://www.nccih.nih.gov/health/milk-thistle"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": ["Hinchazón, náuseas y gases"],
+      "en": ["Bloating, nausea and gas"]
+    },
+    "interactions": {
+      "es": [
+        "Algunas hierbas y medicamentos interactúan de forma dañina; consulta antes con tu médico si tomas medicinas"
+      ],
+      "en": [
+        "Some herbs and medicines interact in harmful ways; check with your doctor first if you take medicines"
+      ]
+    },
+    "forms": {
+      "es": "Se vende como suplemento, a menudo como extracto que contiene silimarina.",
+      "en": "Sold as a supplement, often as an extract containing silymarin."
+    }
   },
   {
     "id": "st-johns-wort",
@@ -2394,7 +3582,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/st-johns-wort"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral; también hay preparados tópicos, sobre todo para heridas. El fabricante indica tomarlo en una sola toma, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth; there are also topical preparations, mainly for wounds. The manufacturer says to take it in a single serving, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea, mareo, insomnio e inquietud",
+        "Hormigueo en la piel y reacciones fuertes en la piel tras exponerse al sol"
+      ],
+      "en": [
+        "Diarrhea, dizziness, trouble sleeping and restlessness",
+        "Skin tingling and severe skin reactions after sun exposure"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede debilitar el efecto de anticonceptivos, antidepresivos, anticoagulantes y medicamentos para el VIH y el cáncer",
+        "Combinado con medicamentos que afectan la serotonina aumenta el riesgo de efectos por serotonina"
+      ],
+      "en": [
+        "It may weaken the effect of birth control pills, antidepressants, blood thinners, and HIV and cancer medicines",
+        "Combined with serotonin-affecting medicines it increases the risk of serotonin-related effects"
+      ]
+    },
+    "forms": {
+      "es": "Productos a base de hierbas vendidos como suplementos, y también preparados tópicos.",
+      "en": "Herbal products sold as supplements, and also topical preparations."
+    }
   },
   {
     "id": "elderberry",
@@ -2443,7 +3659,27 @@
       },
       "source": "https://www.nccih.nih.gov/health/elderberry"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Algunas hierbas y medicamentos interactúan de forma dañina; consulta a tu proveedor de salud si tomas medicinas"
+      ],
+      "en": [
+        "Some herbs and medicines interact in harmful ways; talk with your health care provider if you take medicines"
+      ]
+    },
+    "foods": {
+      "es": "Bayas moradas oscuras del saúco europeo o negro; cocerlas elimina la toxina de las bayas crudas o sin madurar.",
+      "en": "Dark purple berries of the European or black elder tree; cooking removes the toxin in raw or unripe berries."
+    },
+    "forms": {
+      "es": "Se vende como suplemento dietético, que no requiere aprobación de la FDA antes de venderse.",
+      "en": "Sold as a dietary supplement, which does not need FDA approval before sale."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "rhodiola",
@@ -2496,7 +3732,27 @@
       },
       "source": "https://www.nccih.nih.gov/health/rhodiola"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": ["Mareo, dolor de cabeza, insomnio y boca seca o exceso de saliva"],
+      "en": ["Dizziness, headache, insomnia and dry mouth or excess saliva"]
+    },
+    "interactions": {
+      "es": [
+        "Se han reportado interacciones con losartán, un medicamento para la presión arterial"
+      ],
+      "en": [
+        "Interactions with losartan, a blood pressure medicine, have been reported"
+      ]
+    },
+    "forms": {
+      "es": "Productos a base de hierbas para uso oral, vendidos como suplementos.",
+      "en": "Herbal products for oral use, sold as supplements."
+    },
+    "howToTake": {
+      "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    }
   },
   {
     "id": "l-theanine",
@@ -2545,7 +3801,33 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1053.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, sobre todo por adultos. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, mostly by adults. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": ["Dolor de cabeza o somnolencia leves"],
+      "en": ["Mild headache or sleepiness"]
+    },
+    "interactions": {
+      "es": [
+        "Puede bajar la presión arterial, así que se debe tener cuidado con medicamentos para la presión",
+        "Puede aumentar la somnolencia con sedantes"
+      ],
+      "en": [
+        "It may lower blood pressure, so care is needed with blood pressure medicines",
+        "It may add to sleepiness with sedatives"
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en el té y en algunos hongos.",
+      "en": "It is found in tea and some mushrooms."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as powder."
+    }
   },
   {
     "id": "nac",
@@ -2600,7 +3882,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1018.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma sobre todo por vía oral; también hay uso por vena o por inhalación que aplica un profesional. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken mostly by mouth; there is also intravenous or inhaled use given by a professional. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Boca seca, náuseas, vómitos y diarrea",
+        "Olor desagradable que a algunas personas les cuesta tolerar"
+      ],
+      "en": [
+        "Dry mouth, nausea, vomiting and diarrhea",
+        "An unpleasant odor that some people find hard to tolerate"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La nitroglicerina no debe combinarse con este producto",
+        "Puede aumentar el riesgo de moretones y sangrado en personas con trastornos de la coagulación"
+      ],
+      "en": [
+        "Nitroglycerin should not be combined with it",
+        "It may increase bruising and bleeding in people with bleeding disorders"
+      ]
+    },
+    "forms": {
+      "es": "Está en muchos suplementos dietéticos; también hay productos con receta médica.",
+      "en": "It is found in many dietary supplements; there are also prescription products."
+    }
   },
   {
     "id": "berberine",
@@ -2659,7 +3969,29 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1126.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma sobre todo por vía oral, en adultos; también hay gotas oftálmicas y geles. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken mostly by mouth, by adults; there are also eye drops and gels. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": ["Diarrea, estreñimiento, gases y malestar de estómago"],
+      "en": ["Diarrhea, constipation, gas and stomach upset"]
+    },
+    "interactions": {
+      "es": [
+        "Puede interactuar con medicamentos para la diabetes, la presión, la coagulación y los sedantes",
+        "También con ciclosporina, tacrolimus y losartán"
+      ],
+      "en": [
+        "It may interact with medicines for diabetes, blood pressure, clotting and with sedatives",
+        "Also with cyclosporine, tacrolimus and losartan"
+      ]
+    },
+    "forms": {
+      "es": "Clorhidrato y sulfato de berberina; el fabricante vende el clorhidrato en polvo.",
+      "en": "Berberine hydrochloride and sulfate; the manufacturer sells the hydrochloride as powder."
+    }
   },
   {
     "id": "alpha-lipoic-acid",
@@ -2714,6 +4046,32 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/767.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral, sobre todo por adultos y a diario. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth, mostly by adults and daily. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": ["Dolor de cabeza, acidez, náuseas y vómitos"],
+      "en": ["Headache, heartburn, nausea and vomiting"]
+    },
+    "interactions": {
+      "es": [
+        "Puede bajar el azúcar junto con medicamentos para la diabetes",
+        "Puede interactuar con anticoagulantes y con la hormona tiroidea"
+      ],
+      "en": [
+        "It may lower blood sugar together with diabetes medicines",
+        "It may interact with blood thinners and thyroid hormone"
+      ]
+    },
+    "foods": {
+      "es": "Carne roja, zanahorias, betabel, espinaca, brócoli y papa.",
+      "en": "Red meat, carrots, beets, spinach, broccoli and potatoes."
+    },
+    "forms": {
+      "es": "Se vende como suplemento en cápsulas y en polvo; también hay una crema para la piel y productos intravenosos que aplica un proveedor.",
+      "en": "Sold as a supplement as capsules and powder; there are also a skin cream and intravenous products given by a provider."
+    }
   }
 ]

@@ -55,7 +55,25 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=hyssop.hysope2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, como hierba seca en infusión o como extracto.",
+      "en": "Taken by mouth, as dried herb in infusion or as extract."
+    },
+    "forms": {
+      "es": "Hierba seca para infusión, extractos secos, tinturas y decocciones.",
+      "en": "Dried herb for infusion, dry extracts, tinctures and decoctions."
+    },
+    "interactions": {
+      "es": [
+        "Embarazo: no lo uses.",
+        "Lactancia: consulta antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy: do not use it.",
+        "Breastfeeding: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "catnip",
@@ -113,7 +131,25 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=catnip2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, como hierba seca en infusión o como extracto.",
+      "en": "Taken by mouth, as dried herb in infusion or as extract."
+    },
+    "forms": {
+      "es": "Hierba seca para infusión, extractos secos, tinturas y decocciones.",
+      "en": "Dried herb for infusion, dry extracts, tinctures and decoctions."
+    },
+    "interactions": {
+      "es": [
+        "Embarazo: no lo uses.",
+        "Lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Pregnancy: do not use it.",
+        "Breastfeeding: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "juniper",
@@ -171,7 +207,23 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=juniper&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como fruto seco en infusión o extracto, solo de forma ocasional. Si se usa por más de un mes, consulta a tu profesional.",
+      "en": "Taken by mouth as dried fruit in infusion or extract, for occasional use only. If used for more than a month, ask your health professional."
+    },
+    "forms": {
+      "es": "Fruto seco, extractos secos, tinturas y decocciones.",
+      "en": "Dried fruit, dry extracts, tinctures and decoctions."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de los riñones: no se debe usar."
+      ],
+      "en": [
+        "Kidney disorder: do not use it."
+      ]
+    }
   },
   {
     "id": "birch",
@@ -217,6 +269,10 @@
       {
         "name": "Health Canada: Abedul (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=birch.bouleau&lang=eng"
+      },
+      {
+        "name": "Health Canada: Abedul (monografía)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_birch_english.pdf"
       }
     ],
     "dose": {
@@ -227,7 +283,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=birch.bouleau&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como hoja seca en infusión o extracto, solo de forma ocasional como diurético.",
+      "en": "Taken by mouth as dried leaf in infusion or extract, for occasional use only as a diuretic."
+    },
+    "forms": {
+      "es": "Hoja seca, extractos secos, tinturas y decocciones.",
+      "en": "Dried leaf, dry extracts, tinctures and decoctions."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Lactancia: consulta antes de usarlo."
+      ],
+      "en": [
+        "Breastfeeding: ask before using it."
+      ]
+    }
   },
   {
     "id": "lungwort",
@@ -285,7 +365,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lungwort.oral2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como hoja seca en infusión o extracto.",
+      "en": "Taken by mouth as dried leaf in infusion or extract."
+    },
+    "forms": {
+      "es": "Hoja seca, extractos secos, tinturas y decocciones.",
+      "en": "Dried leaf, dry extracts, tinctures and decoctions."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede haber efecto diurético, es decir, más orina."
+      ],
+      "en": [
+        "A diuretic effect may occur, meaning more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarla."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a professional before using it."
+      ]
+    }
   },
   {
     "id": "lactobacillus-acidophilus",
@@ -343,7 +447,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/790.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, sola o junto con otros probióticos. También puede aplicarse en la vagina como supositorio o tableta. Tómalo separado de los antibióticos.",
+      "en": "Taken by mouth, alone or with other probiotics. It can also be placed in the vagina as a suppository or tablet. Take it apart from antibiotics."
+    },
+    "sideEffects": {
+      "es": [
+        "Gases o hinchazón, que suelen ser leves."
+      ],
+      "en": [
+        "Gas or bloating, usually mild."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antibióticos: pueden reducir su efecto; sepáralos."
+      ],
+      "en": [
+        "Antibiotics: they can reduce its effect; keep them apart."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en el intestino, la boca y la vagina, y se añade a alimentos fermentados como el yogur.",
+      "en": "Found in the gut, mouth and vagina, and added to fermented foods such as yogurt."
+    },
+    "forms": {
+      "es": "Suplemento probiótico por boca; también supositorios y tabletas vaginales.",
+      "en": "Probiotic supplement taken by mouth; also vaginal suppositories and tablets."
+    }
   },
   {
     "id": "bifidobacterium-lactis",
@@ -401,7 +533,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/891.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, sola o junto con otros probióticos. Tómalo separado de los antibióticos.",
+      "en": "Taken by mouth, alone or with other probiotics. Take it apart from antibiotics."
+    },
+    "sideEffects": {
+      "es": [
+        "Gases o hinchazón.",
+        "Diarrea en algunos niños."
+      ],
+      "en": [
+        "Gas or bloating.",
+        "Diarrhea in some children."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antibióticos: pueden reducir su efecto; sepáralos."
+      ],
+      "en": [
+        "Antibiotics: they can reduce its effect; keep them apart."
+      ]
+    },
+    "forms": {
+      "es": "Suplemento probiótico por boca.",
+      "en": "Probiotic supplement taken by mouth."
+    },
+    "foods": {
+      "es": "Yogur y otros alimentos fermentados con probióticos.",
+      "en": "Yogurt and other fermented foods with probiotics."
+    }
   },
   {
     "id": "shark-cartilage",
@@ -459,7 +621,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/909.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca o se aplica en la piel. Sigue la etiqueta y consulta a un profesional de salud.",
+      "en": "Taken by mouth or applied to the skin. Follow the label and ask a health professional."
+    },
+    "forms": {
+      "es": "Polvo, extracto o líquido.",
+      "en": "Powder, extract or liquid."
+    },
+    "sideEffects": {
+      "es": [
+        "Mal sabor de boca, náuseas, vómitos, malestar de estómago o estreñimiento."
+      ],
+      "en": [
+        "Bad taste in the mouth, nausea, vomiting, stomach upset or constipation."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos que bajan la actividad del sistema inmune, como los de después de un trasplante.",
+        "Suplementos de calcio: pueden subir demasiado el calcio.",
+        "Enfermedades autoinmunes como el lupus: pueden empeorar."
+      ],
+      "en": [
+        "Medicines that lower immune activity, such as those used after a transplant.",
+        "Calcium supplements: they can raise calcium too much.",
+        "Autoimmune diseases such as lupus: they can get worse."
+      ]
+    }
   },
   {
     "id": "deer-antler-velvet",
@@ -517,7 +707,21 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/808.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. Sigue la etiqueta y consulta a un profesional de salud.",
+      "en": "Taken by mouth. Follow the label and ask a health professional."
+    },
+    "interactions": {
+      "es": [
+        "Pastillas anticonceptivas: pueden cambiar su efecto; usa otro método, como el condón.",
+        "Estrógenos: pueden cambiar el efecto de las pastillas de estrógeno."
+      ],
+      "en": [
+        "Birth control pills: they may change their effect; use another method, such as a condom.",
+        "Estrogens: they may change the effect of estrogen pills."
+      ]
+    }
   },
   {
     "id": "royal-jelly",
@@ -575,7 +779,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/1086"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, fresca o en preparados secos, en polvo o extracto. Las personas embarazadas o que dan pecho deben consultar antes.",
+      "en": "Taken by mouth, fresh or as dry preparations, powder or extract. Pregnant or breastfeeding people should ask first."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Asma o alergias: no se debe usar si las tienes."
+      ],
+      "en": [
+        "Asthma or allergies: do not use it if you have them."
+      ]
+    },
+    "foods": {
+      "es": "Es una secreción de las abejas, producida dentro de la colmena.",
+      "en": "It is a secretion of honeybees, made inside the hive."
+    },
+    "forms": {
+      "es": "Fresca, seca, en polvo o extracto.",
+      "en": "Fresh, dried, powdered or as extract."
+    }
   },
   {
     "id": "chlorella",
@@ -633,7 +865,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_chlorella--cholrella-vulgaris_english.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o extracto. Sigue la cantidad que indica la etiqueta; la fuente pone un límite de cantidad.",
+      "en": "Taken by mouth as dry powder or extract. Follow the amount on the label; the source sets a limit on the amount."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo de alga rota, extracto seco, tintura y decocción.",
+      "en": "Broken-cell algae powder, dry extract, tincture and decoction."
+    }
   },
   {
     "id": "cordyceps",
@@ -691,7 +947,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o como extracto acuoso o alcohólico, según el producto.",
+      "en": "Taken by mouth as dry powder or as water or alcohol extract, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo.",
+        "Efecto diurético: más orina."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear.",
+        "A diuretic effect: more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta antes si tomas medicinas para la sangre.",
+        "Diabetes: consulta antes de usarlo."
+      ],
+      "en": [
+        "Blood thinners: ask first if you take them.",
+        "Diabetes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco, extractos acuosos y extractos alcohólicos.",
+      "en": "Dry powder, water extracts and alcohol extracts."
+    }
   },
   {
     "id": "lions-mane",
@@ -751,7 +1035,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o como extracto acuoso o alcohólico, según el producto.",
+      "en": "Taken by mouth as dry powder or as water or alcohol extract, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo.",
+        "Efecto diurético: más orina."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear.",
+        "A diuretic effect: more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta antes si tomas medicinas para la sangre.",
+        "Diabetes: consulta antes de usarlo."
+      ],
+      "en": [
+        "Blood thinners: ask first if you take them.",
+        "Diabetes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco, extractos acuosos y extractos alcohólicos.",
+      "en": "Dry powder, water extracts and alcohol extracts."
+    },
+    "foods": {
+      "es": "La melena de león es un hongo comestible que se cocina fresco.",
+      "en": "Lion's mane is an edible mushroom cooked fresh."
+    }
   },
   {
     "id": "maitake",
@@ -810,7 +1126,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o como extracto acuoso o alcohólico, según el producto.",
+      "en": "Taken by mouth as dry powder or as water or alcohol extract, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo.",
+        "Efecto diurético: más orina."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear.",
+        "A diuretic effect: more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta antes si tomas medicinas para la sangre.",
+        "Diabetes: consulta antes de usarlo."
+      ],
+      "en": [
+        "Blood thinners: ask first if you take them.",
+        "Diabetes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco, extractos acuosos y extractos alcohólicos.",
+      "en": "Dry powder, water extracts and alcohol extracts."
+    },
+    "foods": {
+      "es": "El maitake es un hongo comestible que se cocina en platos y sopas.",
+      "en": "Maitake is an edible mushroom cooked in dishes and soups."
+    }
   },
   {
     "id": "chaga",
@@ -868,7 +1216,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o como extracto acuoso o alcohólico, según el producto.",
+      "en": "Taken by mouth as dry powder or as water or alcohol extract, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo.",
+        "Efecto diurético: más orina."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear.",
+        "A diuretic effect: more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta antes si tomas medicinas para la sangre.",
+        "Diabetes: consulta antes de usarlo."
+      ],
+      "en": [
+        "Blood thinners: ask first if you take them.",
+        "Diabetes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco, extractos acuosos y extractos alcohólicos.",
+      "en": "Dry powder, water extracts and alcohol extracts."
+    }
   },
   {
     "id": "shiitake",
@@ -926,7 +1302,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o como extracto acuoso o alcohólico, según el producto.",
+      "en": "Taken by mouth as dry powder or as water or alcohol extract, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo.",
+        "Efecto diurético: más orina."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear.",
+        "A diuretic effect: more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta antes si tomas medicinas para la sangre.",
+        "Diabetes: consulta antes de usarlo."
+      ],
+      "en": [
+        "Blood thinners: ask first if you take them.",
+        "Diabetes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco, extractos acuosos y extractos alcohólicos.",
+      "en": "Dry powder, water extracts and alcohol extracts."
+    },
+    "foods": {
+      "es": "El shiitake es un hongo comestible que se cocina fresco o seco.",
+      "en": "Shiitake is an edible mushroom cooked fresh or dried."
+    }
   },
   {
     "id": "turkey-tail",
@@ -985,7 +1393,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o como extracto acuoso o alcohólico, según el producto.",
+      "en": "Taken by mouth as dry powder or as water or alcohol extract, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo.",
+        "Efecto diurético: más orina."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear.",
+        "A diuretic effect: more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta antes si tomas medicinas para la sangre.",
+        "Diabetes: consulta antes de usarlo."
+      ],
+      "en": [
+        "Blood thinners: ask first if you take them.",
+        "Diabetes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco, extractos acuosos y extractos alcohólicos.",
+      "en": "Dry powder, water extracts and alcohol extracts."
+    }
   },
   {
     "id": "tremella",
@@ -1044,7 +1480,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o como extracto acuoso o alcohólico, según el producto.",
+      "en": "Taken by mouth as dry powder or as water or alcohol extract, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo.",
+        "Efecto diurético: más orina."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear.",
+        "A diuretic effect: more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta antes si tomas medicinas para la sangre.",
+        "Diabetes: consulta antes de usarlo."
+      ],
+      "en": [
+        "Blood thinners: ask first if you take them.",
+        "Diabetes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco, extractos acuosos y extractos alcohólicos.",
+      "en": "Dry powder, water extracts and alcohol extracts."
+    },
+    "foods": {
+      "es": "Es un hongo comestible que se usa en sopas y postres de la cocina asiática.",
+      "en": "It is an edible mushroom used in soups and desserts in Asian cooking."
+    }
   },
   {
     "id": "agaricus-blazei",
@@ -1103,7 +1571,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/dbImages/mono_mushrooms_en.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo seco o como extracto acuoso o alcohólico, según el producto.",
+      "en": "Taken by mouth as dry powder or as water or alcohol extract, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas; si aparecen, deja de usarlo.",
+        "Efecto diurético: más orina."
+      ],
+      "en": [
+        "Allergic reactions; stop if they appear.",
+        "A diuretic effect: more urine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta antes si tomas medicinas para la sangre.",
+        "Diabetes: consulta antes de usarlo."
+      ],
+      "en": [
+        "Blood thinners: ask first if you take them.",
+        "Diabetes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Polvo seco, extractos acuosos y extractos alcohólicos.",
+      "en": "Dry powder, water extracts and alcohol extracts."
+    },
+    "foods": {
+      "es": "Es un hongo comestible, que también se toma en té.",
+      "en": "It is an edible mushroom, also taken as tea."
+    }
   },
   {
     "id": "gelatin",
@@ -1161,7 +1661,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1051.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa en alimentos. Como medicina se ha usado por boca en cápsulas o como gelatina tanato.",
+      "en": "Used in foods. As medicine it has been taken by mouth in capsules or as gelatin tannate."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de garganta, encías inflamadas o llagas en la boca con cantidades altas."
+      ],
+      "en": [
+        "Sore throat, swollen gums or mouth sores with high amounts."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "No se sabe si interactúa con medicamentos; consulta antes si tomas alguno."
+      ],
+      "en": [
+        "It is not known if it interacts with medicines; check first if you take any."
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene del colágeno animal, sobre todo de vacas y cerdos, y se usa en alimentos.",
+      "en": "Made from animal collagen, mostly from cows and pigs, and used in foods."
+    },
+    "forms": {
+      "es": "Cápsulas, gelatina tanato y gelatina de piel de burro; también ingrediente de alimentos y cosméticos.",
+      "en": "Capsules, gelatin tannate and donkey-hide gelatin; also an ingredient in foods and cosmetics."
+    }
   },
   {
     "id": "black-tea",
@@ -1219,7 +1747,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/997.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma como bebida caliente, en té. Tomarlo en cantidades moderadas es lo más seguro; las cantidades muy grandes pueden no serlo.",
+      "en": "Taken as a hot drink, as tea. Moderate amounts are the safest; very large amounts may not be safe."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza y latidos irregulares por la cafeína, sobre todo en cantidades grandes."
+      ],
+      "en": [
+        "Headache and irregular heartbeat from caffeine, especially in large amounts."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Efedrina u otros medicamentos estimulantes: pueden aumentar el riesgo de problemas del corazón.",
+        "Naranja amarga: puede subir la presión y el ritmo cardíaco."
+      ],
+      "en": [
+        "Ephedrine or other stimulant medicines: may raise the risk of heart problems.",
+        "Bitter orange: may raise blood pressure and heart rate."
+      ]
+    },
+    "foods": {
+      "es": "Es el té que se hace con las hojas fermentadas de la planta Camellia sinensis.",
+      "en": "It is the tea made from fermented leaves of the Camellia sinensis plant."
+    },
+    "forms": {
+      "es": "Hojas secas para preparar té.",
+      "en": "Dried leaves to make tea."
+    }
   },
   {
     "id": "alfalfa",
@@ -1277,7 +1835,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/19.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, sobre todo como hoja. Consulta antes de usarla.",
+      "en": "Taken by mouth, mostly as leaf. Ask before using it."
+    },
+    "sideEffects": {
+      "es": [
+        "Con uso prolongado puede causar reacciones parecidas al lupus."
+      ],
+      "en": [
+        "Long-term use may cause reactions similar to lupus."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina (anticoagulante): la alfalfa tiene mucha vitamina K y puede reducir su efecto.",
+        "Anticonceptivos y estrógenos: pueden cambiar su efecto."
+      ],
+      "en": [
+        "Warfarin (anticoagulant): alfalfa is rich in vitamin K and may reduce its effect.",
+        "Birth control pills and estrogens: their effect may change."
+      ]
+    },
+    "forms": {
+      "es": "Hierba o extracto de hojas, en suplementos.",
+      "en": "Herb or leaf extract, in supplements."
+    },
+    "foods": {
+      "es": "Los brotes y las hojas de alfalfa se comen en ensaladas y sándwiches.",
+      "en": "Alfalfa sprouts and leaves are eaten in salads and sandwiches."
+    }
   },
   {
     "id": "oregano-oil",
@@ -1336,7 +1924,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/644.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Las hojas y el aceite se usan en comidas. Consulta antes de usarlo.",
+      "en": "The leaf and oil are used in foods. Ask before using it."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago. En la piel puede irritar en concentraciones altas."
+      ],
+      "en": [
+        "Stomach upset. On the skin it may irritate at high concentrations."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la diabetes: puede bajar demasiado el azúcar.",
+        "Anticoagulantes y antiplaquetarios: pueden aumentar el riesgo de sangrado."
+      ],
+      "en": [
+        "Diabetes medicines: may lower blood sugar too much.",
+        "Anticoagulant and antiplatelet drugs: may increase bleeding risk."
+      ]
+    },
+    "foods": {
+      "es": "Hojas de orégano, frescas o secas, y aceite de orégano que se comen en alimentos.",
+      "en": "Fresh or dried oregano leaves and oregano oil eaten in foods."
+    },
+    "forms": {
+      "es": "Hojas secas, hojas frescas y aceite de orégano.",
+      "en": "Dried leaves, fresh leaves and oregano oil."
+    }
   },
   {
     "id": "clove",
@@ -1395,7 +2013,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/251.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa como especia en alimentos. Como medicina se usa en enjuagues, geles, cremas y aceites.",
+      "en": "Used as a spice in foods. As medicine it is used in mouthwashes, gels, creams and oils."
+    },
+    "sideEffects": {
+      "es": [
+        "Irritación de la boca, las encías o la piel al usar el aceite."
+      ],
+      "en": [
+        "Irritation of the mouth, gums or skin from the oil."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos que el hígado descompone: puede cambiar su efecto.",
+        "Plantas o suplementos que bajan el azúcar o frenan la coagulación: pueden aumentar el riesgo de sangrado."
+      ],
+      "en": [
+        "Medicines the liver breaks down: may change their effect.",
+        "Herbs or supplements that lower blood sugar or slow clotting: may increase bleeding risk."
+      ]
+    },
+    "foods": {
+      "es": "Es la flor seca del árbol Syzygium aromaticum, usada como especia en comidas.",
+      "en": "It is the dried flower bud of the Syzygium aromaticum tree, used as a spice in foods."
+    },
+    "forms": {
+      "es": "Especia, enjuagues, geles, cremas y aceites.",
+      "en": "Spice, mouthwashes, gels, creams and oils."
+    }
   },
   {
     "id": "calendula",
@@ -1454,7 +2102,33 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/235.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa por boca o en la piel, sobre todo como preparado de la flor.",
+      "en": "Used by mouth or on the skin, mostly as a flower preparation."
+    },
+    "interactions": {
+      "es": [
+        "Alergia a la ambrosía y plantas parecidas: puede causar reacción alérgica.",
+        "Medicamentos sedantes: pueden causar sueño y respiración lenta."
+      ],
+      "en": [
+        "Allergy to ragweed and similar plants: may cause an allergic reaction.",
+        "Sedative medicines: may cause sleepiness and slowed breathing."
+      ]
+    },
+    "forms": {
+      "es": "Preparados de la flor para uso por boca o en la piel.",
+      "en": "Flower preparations for use by mouth or on the skin."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción alérgica si eres sensible a plantas como la ambrosía, las margaritas o los crisantemos."
+      ],
+      "en": [
+        "It can cause an allergic reaction if you are sensitive to plants such as ragweed, daisies or chrysanthemums."
+      ]
+    }
   },
   {
     "id": "dong-quai",
@@ -1512,7 +2186,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/936.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, sobre todo en combinaciones de hierbas. Consulta antes de usarlo.",
+      "en": "Taken by mouth, mostly in herb combinations. Ask before using it."
+    },
+    "sideEffects": {
+      "es": [
+        "Eructos, gases y presión alta.",
+        "Puede volver la piel más sensible al sol."
+      ],
+      "en": [
+        "Burping, gas and high blood pressure.",
+        "May make the skin more sensitive to sunlight."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina: aumenta el riesgo de moretones y sangrado.",
+        "Estrógenos: puede aumentar los efectos del estrógeno."
+      ],
+      "en": [
+        "Warfarin: increases the risk of bruising and bleeding.",
+        "Estrogens: may increase estrogen effects."
+      ]
+    },
+    "forms": {
+      "es": "Raíz, usualmente dentro de combinaciones de productos.",
+      "en": "Root, usually within product combinations."
+    }
   },
   {
     "id": "eleuthero",
@@ -1571,7 +2273,33 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/985.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, a menudo junto con otras hierbas como andrographis y equinácea.",
+      "en": "Taken by mouth, often with other herbs such as andrographis and echinacea."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea, malestar de estómago y dolor de cabeza."
+      ],
+      "en": [
+        "Diarrhea, stomach upset and headache."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Digoxina: puede aumentar sus efectos.",
+        "Problemas del corazón: puede causar latidos rápidos o presión alta."
+      ],
+      "en": [
+        "Digoxin: may increase its effects.",
+        "Heart conditions: may cause a fast heartbeat or high blood pressure."
+      ]
+    },
+    "forms": {
+      "es": "Extractos y productos a base de hierbas, a menudo combinados.",
+      "en": "Extracts and herbal products, often combined."
+    }
   },
   {
     "id": "capsicum",
@@ -1631,7 +2359,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/945.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como extracto, chile o polvo. En la piel se usa como crema, parche o gel, y en la nariz como espray.",
+      "en": "Taken by mouth as extract, chili or powder. On the skin it is used as cream, patch or gel, and in the nose as a spray."
+    },
+    "sideEffects": {
+      "es": [
+        "Irritación del estómago, sudoración y goteo nasal al tomarlo.",
+        "Ardor e irritación de la piel al aplicarlo."
+      ],
+      "en": [
+        "Stomach irritation, sweating and runny nose when taken.",
+        "Burning and skin irritation when applied."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Aspirina: puede reducir cuánta aspirina absorbe el cuerpo.",
+        "Ciprofloxacino: puede aumentar sus efectos y efectos secundarios."
+      ],
+      "en": [
+        "Aspirin: may reduce how much aspirin the body absorbs.",
+        "Ciprofloxacin: may increase its effects and side effects."
+      ]
+    },
+    "foods": {
+      "es": "Es el fruto del chile o pimiento rojo, que contiene capsaicina.",
+      "en": "It is the fruit of the red chili or pepper plant, which contains capsaicin."
+    },
+    "forms": {
+      "es": "Extractos, polvo, pastillas para chupar, cremas, parches y espráis nasales.",
+      "en": "Extracts, powder, lozenges, creams, patches and nasal sprays."
+    }
   },
   {
     "id": "grapefruit",
@@ -1690,7 +2450,29 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/946.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se come como fruta o se bebe como jugo. Como medicina se usan la pectina, los extractos y la fruta liofilizada.",
+      "en": "Eaten as fruit or drunk as juice. As medicine, pectin, extracts and freeze-dried fruit are used."
+    },
+    "interactions": {
+      "es": [
+        "Amiodarona: el jugo de toronja puede aumentar sus efectos y efectos secundarios.",
+        "Ritmo cardíaco irregular: puede empeorarlo."
+      ],
+      "en": [
+        "Amiodarone: grapefruit juice may increase its effects and side effects.",
+        "Irregular heartbeat: may make it worse."
+      ]
+    },
+    "foods": {
+      "es": "Es una fruta cítrica, fuente de vitamina C y fibra.",
+      "en": "It is a citrus fruit, a source of vitamin C and fiber."
+    },
+    "forms": {
+      "es": "Fruta, jugo, pectina, extractos y fruta liofilizada.",
+      "en": "Fruit, juice, pectin, extracts and freeze-dried fruit."
+    }
   },
   {
     "id": "slippery-elm",
@@ -1749,7 +2531,31 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/978.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como polvo de la corteza interna. Tómalo separado de los medicamentos por boca.",
+      "en": "Taken by mouth as powdered inner bark. Take it apart from oral medicines."
+    },
+    "sideEffects": {
+      "es": [
+        "En la piel puede causar reacciones alérgicas e irritación."
+      ],
+      "en": [
+        "On the skin it may cause allergic reactions and irritation."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos por boca: la fibra puede reducir su absorción y su efecto."
+      ],
+      "en": [
+        "Oral medicines: the fiber may reduce their absorption and effect."
+      ]
+    },
+    "forms": {
+      "es": "Corteza interna seca, en polvo.",
+      "en": "Dried inner bark, powdered."
+    }
   },
   {
     "id": "wild-yam",
@@ -1808,7 +2614,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/970.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca o se aplica en la piel como crema.",
+      "en": "Taken by mouth or applied to the skin as a cream."
+    },
+    "sideEffects": {
+      "es": [
+        "Vómito, malestar de estómago y dolor de cabeza con cantidades grandes."
+      ],
+      "en": [
+        "Vomiting, stomach upset and headache with large amounts."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Estrógenos: puede reducir el efecto de las pastillas de estrógeno.",
+        "Cáncer de mama, endometriosis u otras condiciones sensibles al estrógeno: no se debe usar."
+      ],
+      "en": [
+        "Estrogens: may reduce the effect of estrogen pills.",
+        "Breast cancer, endometriosis or other estrogen-sensitive conditions: do not use it."
+      ]
+    },
+    "foods": {
+      "es": "Solo algunos tipos de ñame silvestre se pueden comer.",
+      "en": "Only some types of wild yam can be eaten."
+    },
+    "forms": {
+      "es": "Cremas para la piel y productos por boca.",
+      "en": "Skin creams and products taken by mouth."
+    }
   },
   {
     "id": "blessed-thistle",
@@ -1866,7 +2702,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/94.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Tradicionalmente se toma por boca como té o como extracto líquido.",
+      "en": "Traditionally taken by mouth as a tea or liquid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago y vómito con cantidades grandes.",
+        "Reacción alérgica en la piel en algunas personas."
+      ],
+      "en": [
+        "Stomach upset and vomiting with large amounts.",
+        "Allergic skin reaction in some people."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antiácidos y otros medicamentos que bajan el ácido del estómago: puede reducir su efecto."
+      ],
+      "en": [
+        "Antacids and other medicines that lower stomach acid: may reduce their effect."
+      ]
+    },
+    "foods": {
+      "es": "Se consume en alimentos en forma de té.",
+      "en": "It is consumed in foods, as a tea."
+    },
+    "forms": {
+      "es": "Té y extracto líquido.",
+      "en": "Tea and liquid extract."
+    }
   },
   {
     "id": "pau-darco",
@@ -1925,7 +2791,33 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/647.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como cápsulas, tabletas, extractos, polvos o té. Algunos productos han resultado mal etiquetados.",
+      "en": "Taken by mouth as capsules, tablets, extracts, powders or tea. Some products have been found mislabeled."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas, vómitos, diarrea y mareo con cantidades altas.",
+        "Sangrado interno con cantidades altas."
+      ],
+      "en": [
+        "Nausea, vomiting, diarrhea and dizziness with high amounts.",
+        "Internal bleeding with high amounts."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiagregantes: aumentan el riesgo de moretones y sangrado."
+      ],
+      "en": [
+        "Anticoagulant and antiplatelet drugs: increase the risk of bruising and bleeding."
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas, extractos, polvos y tés.",
+      "en": "Capsules, tablets, extracts, powders and teas."
+    }
   },
   {
     "id": "lavender",
@@ -1983,7 +2875,37 @@
       },
       "source": "https://www.nccih.nih.gov/health/lavender"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como cápsulas o té. También se usa en aromaterapia y en la piel.",
+      "en": "Taken by mouth as capsules or tea. It is also used in aromatherapy and on the skin."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas en la piel con productos tópicos.",
+        "Se han reportado casos de hinchazón de mamas en niños, sin causa clara."
+      ],
+      "en": [
+        "Allergic skin reactions with topical products.",
+        "Breast swelling has been reported in some children, with no clear cause."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos sedantes o hierbas sedantes: pueden interactuar, sobre todo antes de una cirugía."
+      ],
+      "en": [
+        "Sedative medicines or herbs: may interact, especially before surgery."
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas, té, productos tópicos y aceites de aromaterapia.",
+      "en": "Capsules, tea, topical products and aromatherapy oils."
+    },
+    "foods": {
+      "es": "La lavanda se usa en pequeñas cantidades como saborizante en comidas y tés.",
+      "en": "Lavender is used in small amounts as a flavoring in foods and teas."
+    }
   },
   {
     "id": "acai",
@@ -2042,7 +2964,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/acai"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma como pulpa o como jugo. La pulpa se ha usado con seguridad en estudios de hasta unos meses.",
+      "en": "Taken as pulp or juice. The pulp has been used safely in studies lasting a few months."
+    },
+    "sideEffects": {
+      "es": [
+        "El jugo crudo puede tener parásitos; en casos raros se ha asociado con la enfermedad de Chagas."
+      ],
+      "en": [
+        "Raw juice may contain parasites; in rare cases it has been linked to Chagas disease."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la diabetes: puede cambiar el azúcar en sangre."
+      ],
+      "en": [
+        "Diabetes medicines: may change blood sugar."
+      ]
+    },
+    "foods": {
+      "es": "Fruto de una palma tropical de Centro y Sudamérica, parte de la alimentación local.",
+      "en": "Fruit of a tropical palm from Central and South America, part of local diets."
+    },
+    "forms": {
+      "es": "Pulpa, jugo y suplementos.",
+      "en": "Pulp, juice and supplements."
+    }
   },
   {
     "id": "blueberry",
@@ -2100,7 +3050,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1013.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se come como fruta o se toma como jugo o polvo. Como medicina se usan frutas liofilizadas y extractos de hoja.",
+      "en": "Eaten as fruit or taken as juice or powder. As medicine, freeze-dried fruit and leaf extracts are used."
+    },
+    "sideEffects": {
+      "es": [
+        "Bebidas con arándano liofilizado pueden causar estreñimiento, diarrea, náuseas o vómito."
+      ],
+      "en": [
+        "Drinks made with freeze-dried blueberry may cause constipation, diarrhea, nausea or vomiting."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la diabetes: puede bajar el azúcar en sangre.",
+        "Deficiencia genética de una enzima de los glóbulos rojos: consulta antes de comerlo.",
+        "Leche: conviene separarla del arándano para no reducir sus beneficios."
+      ],
+      "en": [
+        "Diabetes medicines: may lower blood sugar.",
+        "Inherited red blood cell enzyme deficiency: ask before eating it.",
+        "Milk: keep it apart from blueberries so their benefits are not reduced."
+      ]
+    },
+    "foods": {
+      "es": "Fruto comestible de la planta Vaccinium angustifolium, parte de la dieta común.",
+      "en": "Edible fruit of the Vaccinium angustifolium plant, part of common diets."
+    },
+    "forms": {
+      "es": "Fruta, jugo, polvo liofilizado, extractos y hojas.",
+      "en": "Fruit, juice, freeze-dried powder, extracts and leaves."
+    }
   },
   {
     "id": "mangosteen",
@@ -2158,7 +3140,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1081.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, o se aplica como gel en las encías.",
+      "en": "Taken by mouth, or applied as a gel to the gums."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento, hinchazón, náuseas, vómito y cansancio."
+      ],
+      "en": [
+        "Constipation, bloating, nausea, vomiting and tiredness."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiagregantes: aumentan el riesgo de moretones y sangrado.",
+        "Donepezilo: puede aumentar sus efectos."
+      ],
+      "en": [
+        "Anticoagulant and antiplatelet drugs: increase the risk of bruising and bleeding.",
+        "Donepezil: may increase its effects."
+      ]
+    },
+    "foods": {
+      "es": "Fruta morada oscura de Asia del Sureste, de pulpa dulce y un poco ácida.",
+      "en": "Dark purple fruit from Southeast Asia, with sweet and slightly acidic pulp."
+    },
+    "forms": {
+      "es": "Pulpa de la fruta y gel para las encías.",
+      "en": "Fruit pulp and gum gel."
+    }
   },
   {
     "id": "honey",
@@ -2216,7 +3228,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/738.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se come en comidas, se aplica en la piel y en heridas, o se usa en gotas para ojos o espray nasal, según el producto.",
+      "en": "Eaten in foods, applied to the skin and wounds, or used as eye drops or nasal spray, depending on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas en personas alérgicas al polen."
+      ],
+      "en": [
+        "Allergic reactions in people allergic to pollen."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: puede aumentar el riesgo de moretones y sangrado.",
+        "Fenitoína: puede aumentar cuánto absorbe el cuerpo de este medicamento.",
+        "Bebés menores de un año: no deben tomarla por riesgo de botulismo."
+      ],
+      "en": [
+        "Anticoagulant drugs: may increase bruising and bleeding.",
+        "Phenytoin: may increase how much of this medicine the body absorbs.",
+        "Infants under one year old: must not take it because of botulism risk."
+      ]
+    },
+    "foods": {
+      "es": "Producto de las abejas, hecho del néctar de las plantas.",
+      "en": "Bee product made from plant nectar."
+    },
+    "forms": {
+      "es": "Miel, cremas, apósitos, gasas, gotas para ojos y espray nasal.",
+      "en": "Honey, creams, dressings, gauze, eye drops and nasal spray."
+    }
   },
   {
     "id": "pine-bark-extract",
@@ -2274,7 +3318,33 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1019.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como extracto, o se aplica en la piel como crema o polvo tópico.",
+      "en": "Taken by mouth as an extract, or applied to the skin as a cream or topical powder."
+    },
+    "sideEffects": {
+      "es": [
+        "Mareo y problemas de estómago en algunas personas."
+      ],
+      "en": [
+        "Dizziness and stomach problems in some people."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la diabetes: puede bajar demasiado el azúcar.",
+        "Inmunosupresores: puede aumentar la actividad del sistema inmune."
+      ],
+      "en": [
+        "Diabetes medicines: may lower blood sugar too much.",
+        "Immunosuppressants: may increase immune activity."
+      ]
+    },
+    "forms": {
+      "es": "Extracto, cremas y polvos tópicos.",
+      "en": "Extract, creams and topical powders."
+    }
   },
   {
     "id": "grape",
@@ -2332,7 +3402,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/472.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se come como fruta o se toma como jugo. Como medicina se usan extractos de semilla, hoja o fruta, y cremas.",
+      "en": "Eaten as fruit or taken as juice. As medicine, seed, leaf or fruit extracts and creams are used."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea al comer muchas uvas.",
+        "Reacciones alérgicas en algunas personas."
+      ],
+      "en": [
+        "Diarrhea when eating many grapes.",
+        "Allergic reactions in some people."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Ciclosporina: el jugo de uva puede reducir su absorción; sepáralos varias horas.",
+        "Anticoagulantes: el extracto puede aumentar el riesgo de sangrado."
+      ],
+      "en": [
+        "Cyclosporine: grape juice may reduce its absorption; keep them apart for several hours.",
+        "Anticoagulants: the extract may increase bleeding risk."
+      ]
+    },
+    "foods": {
+      "es": "Es el fruto de la vid, que se come entero y en jugos y jaleas.",
+      "en": "It is the fruit of the grapevine, eaten whole and in juices and jellies."
+    },
+    "forms": {
+      "es": "Fruta, jugo, jalea, extractos de semilla y hoja, cremas, pomadas y espráis.",
+      "en": "Fruit, juice, jelly, seed and leaf extracts, creams, ointments and sprays."
+    }
   },
   {
     "id": "spearmint",
@@ -2390,7 +3492,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/845.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como té o como extracto, y también se aplica en la piel.",
+      "en": "Taken by mouth as tea or extract, and also applied to the skin."
+    },
+    "sideEffects": {
+      "es": [
+        "Suele tolerarse bien; la reacción alérgica en la piel es rara."
+      ],
+      "en": [
+        "Usually well tolerated; allergic skin reaction is rare."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos que dañan el hígado: aumentan el riesgo de daño hepático.",
+        "Medicamentos sedantes: pueden causar sueño y respiración lenta."
+      ],
+      "en": [
+        "Medicines that can harm the liver: increase the risk of liver damage.",
+        "Sedative medicines: may cause sleepiness and slowed breathing."
+      ]
+    },
+    "foods": {
+      "es": "Es una menta usada como saborizante en alimentos y cosméticos.",
+      "en": "It is a mint used as a flavoring in foods and cosmetics."
+    },
+    "forms": {
+      "es": "Té, extracto y aceite esencial.",
+      "en": "Tea, extract and essential oil."
+    }
   },
   {
     "id": "bilberry",
@@ -2448,7 +3580,27 @@
       },
       "source": "https://www.nccih.nih.gov/health/bilberry"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como fruto o como extracto del fruto. Las hojas pueden no ser seguras en cantidades altas.",
+      "en": "Taken by mouth as fruit or fruit extract. The leaves may not be safe in high amounts."
+    },
+    "interactions": {
+      "es": [
+        "Cualquier medicamento: consulta antes con tu profesional, porque algunas hierbas interactúan de forma dañina."
+      ],
+      "en": [
+        "Any medicine: ask your health professional first, since some herbs interact in harmful ways."
+      ]
+    },
+    "foods": {
+      "es": "Es el fruto de la planta de arándano silvestre, considerado seguro en cantidades de alimentos.",
+      "en": "It is the fruit of the wild bilberry plant, considered safe in food amounts."
+    },
+    "forms": {
+      "es": "Fruto, extracto de fruto y hojas, como suplemento.",
+      "en": "Fruit, fruit extract and leaves, as a supplement."
+    }
   },
   {
     "id": "monk-fruit",
@@ -2507,7 +3659,19 @@
       },
       "source": "https://www.fda.gov/food/food-additives-petitions/high-intensity-sweeteners"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa como edulcorante en alimentos y bebidas, por lo que se consume con la comida o bebida.",
+      "en": "Used as a sweetener in foods and drinks, so it is consumed with food or drinks."
+    },
+    "foods": {
+      "es": "Fruta de Siraitia grosvenorii, también llamada luo han guo, usada para endulzar.",
+      "en": "Fruit of Siraitia grosvenorii, also called luo han guo, used for sweetening."
+    },
+    "forms": {
+      "es": "Extracto de la fruta, usado como edulcorante en alimentos y bebidas.",
+      "en": "Fruit extract, used as a sweetener in foods and drinks."
+    }
   },
   {
     "id": "pomegranate",
@@ -2565,7 +3729,37 @@
       },
       "source": "https://www.nccih.nih.gov/health/pomegranate"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma como jugo o como extracto. El jugo se considera seguro; la raíz, el tallo y la cáscara pueden no serlo en cantidades grandes.",
+      "en": "Taken as juice or extract. The juice is considered safe; the root, stem and peel may not be safe in large amounts."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas en algunas personas.",
+        "Reacciones alérgicas, aunque se han reportado pocas veces."
+      ],
+      "en": [
+        "Digestive discomfort in some people.",
+        "Allergic reactions, though reported only rarely."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos: consulta antes, porque algunas hierbas interactúan de forma dañina."
+      ],
+      "en": [
+        "Medicines: ask first, since some herbs interact in harmful ways."
+      ]
+    },
+    "foods": {
+      "es": "Es la fruta del granado, y su jugo se bebe como alimento.",
+      "en": "It is the fruit of the pomegranate tree, and its juice is drunk as food."
+    },
+    "forms": {
+      "es": "Jugo, extracto, y partes de la planta como raíz, tallo y cáscara.",
+      "en": "Juice, extract, and plant parts such as root, stem and peel."
+    }
   },
   {
     "id": "noni",
@@ -2623,6 +3817,34 @@
       },
       "source": "https://www.nccih.nih.gov/health/noni"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma como jugo o té. Hay informes de daño al hígado con jugo o té tomados durante semanas.",
+      "en": "Taken as juice or tea. There are reports of liver damage with juice or tea taken for several weeks."
+    },
+    "sideEffects": {
+      "es": [
+        "Daño al hígado reportado con jugo o té tomados durante semanas."
+      ],
+      "en": [
+        "Liver damage reported with juice or tea taken for several weeks."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos que suben el potasio, bajan la presión o dañan el hígado: pueden ser riesgosos."
+      ],
+      "en": [
+        "Medicines that raise potassium, lower blood pressure or harm the liver: may be risky."
+      ]
+    },
+    "foods": {
+      "es": "Árbol de las islas del Pacífico, Asia del Sureste, Australia e India; su fruto se consume como jugo.",
+      "en": "Tree of the Pacific Islands, Southeast Asia, Australia and India; its fruit is consumed as juice."
+    },
+    "forms": {
+      "es": "Jugo, té y extracto de fruta.",
+      "en": "Juice, tea and fruit extract."
+    }
   }
 ]

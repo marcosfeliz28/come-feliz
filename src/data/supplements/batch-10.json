@@ -1,0 +1,4435 @@
+[
+  {
+    "id": "bone-broth-protein",
+    "name": {
+      "es": "Proteína de caldo de huesos",
+      "en": "Bone broth protein"
+    },
+    "category": "proteinas",
+    "what": {
+      "es": "Polvo hecho de caldo de huesos de res o pollo, secado. Aporta proteína y aminoácidos del colágeno, sobre todo glicina y prolina.",
+      "en": "Powder made from dried beef or chicken bone broth. It gives protein and collagen amino acids, mainly glycine and proline."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar proteína a tu dieta",
+        "Aportar aminoácidos del colágeno"
+      ],
+      "en": [
+        "Adding protein to your diet",
+        "Providing collagen amino acids"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay revisión oficial. Los estudios analizan sobre todo la composición de caldos de huesos; hay pocos datos en personas sobre beneficios para la salud.",
+      "en": "There is no official review. Studies mostly analyze the composition of bone broths; there is little data in people on health benefits."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgica o alérgico al animal del que viene, como res o pollo.",
+        "No es una proteína completa; no reemplaza otras fuentes de proteína.",
+        "Si tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you are allergic to the animal it comes from, such as beef or chicken.",
+        "It is not a complete protein; it does not replace other protein sources.",
+        "If you have kidney disease or take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Characterization of pork bones: nutritional composition and gelatin bioactivity (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13678348/"
+      },
+      {
+        "name": "Nutritional composition of bone extracts from bovine, chicken, sheep and goat (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10534695/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se mezcla el polvo con agua o con una sopa caliente, con o sin comida. Sigue la etiqueta del producto.",
+      "en": "The powder is mixed with water or hot soup, with or without food. Follow the product label."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas leves",
+        "Hinchazón"
+      ],
+      "en": [
+        "Mild digestive discomfort",
+        "Bloating"
+      ]
+    },
+    "foods": {
+      "es": "Caldos hechos con huesos de res, pollo o pescado cocidos por mucho tiempo.",
+      "en": "Broths made with beef, chicken or fish bones cooked for a long time."
+    },
+    "forms": {
+      "es": "Polvo con sabor o sin sabor, y cápsulas.",
+      "en": "Flavored or unflavored powder, and capsules."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sleep-support-blend",
+    "name": {
+      "es": "Mezcla para dormir",
+      "en": "Sleep support blend"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Producto que combina varios ingredientes para el sueño, como valeriana, lúpulo, pasiflora, L-teanina, magnesio o melatonina. La mezcla y las cantidades cambian mucho de un producto a otro.",
+      "en": "Product that combines several sleep ingredients, such as valerian, hops, passionflower, L-theanine, magnesium or melatonin. The mix and amounts vary a lot between products."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a conciliar el sueño, según las monografías de cada ingrediente"
+      ],
+      "en": [
+        "Helping to fall asleep, according to each ingredient's monograph"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada tiene monografías de la valeriana y de la melatonina, pero no de la mezcla completa. Cada ingrediente tiene su propia evidencia y precauciones.",
+      "en": "Health Canada has monographs for valerian and melatonin, but not for the full blend. Each ingredient has its own evidence and cautions."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar sueño: no manejes ni uses máquinas hasta saber cómo te afecta.",
+        "Evita el alcohol y otros productos que den sueño; consulta con tu médico si tomas medicamentos.",
+        "No lo uses si estás embarazada o dando pecho sin consultar con tu médico.",
+        "Si el insomnio dura más de unas semanas, consulta con tu médico."
+      ],
+      "en": [
+        "It may cause drowsiness: do not drive or use machinery until you know how it affects you.",
+        "Avoid alcohol and other products that cause drowsiness; talk with your doctor if you take medicines.",
+        "Do not use it if you are pregnant or breastfeeding without talking with your doctor.",
+        "If insomnia lasts more than a few weeks, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Valerian monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=valerian2&lang=eng"
+      },
+      {
+        "name": "Health Canada: Melatonin (oral) monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=melatonin.oral2&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula, tableta o gomita, de treinta a sesenta minutos antes de dormir, según la etiqueta.",
+      "en": "Taken by mouth as a capsule, tablet or gummy, thirty to sixty minutes before bedtime, as the label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Somnolencia durante el día",
+        "Dolor de cabeza",
+        "Náuseas o molestias de estómago"
+      ],
+      "en": [
+        "Daytime drowsiness",
+        "Headache",
+        "Nausea or stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Sedantes y medicamentos para dormir: pueden sumar efecto",
+        "Medicamentos para convulsiones, presión o anticoagulantes: consulta con tu médico",
+        "Alcohol: suma sueño"
+      ],
+      "en": [
+        "Sedatives and sleep medicines: effects may add up",
+        "Seizure, blood pressure or blood-thinning medicines: ask your doctor",
+        "Alcohol: adds drowsiness"
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas, gomitas y líquidos.",
+      "en": "Capsules, tablets, gummies and liquids."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la monografía de la valeriana, de 0.3 a 12 gramos de raíz seca al día, sin pasar de 3.6 gramos por toma, de 30 a 60 minutos antes de dormir. Para la melatonina la fuente da de 0.1 a 10 mg al día.",
+        "en": "Adults: according to the valerian monograph, 0.3 to 12 grams of dried root a day, not over 3.6 grams per single dose, 30 to 60 minutes before bedtime. For melatonin the source gives 0.1 to 10 mg a day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=valerian2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-melatonin-blend",
+    "name": {
+      "es": "Magnesio con melatonina",
+      "en": "Magnesium with melatonin"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Producto que junta un mineral, el magnesio, con la hormona del sueño melatonina. Se vende en cápsulas, tabletas o gomitas para la noche.",
+      "en": "Product that combines a mineral, magnesium, with the sleep hormone melatonin. Sold as capsules, tablets or gummies for night time."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a conciliar el sueño, según la monografía de la melatonina"
+      ],
+      "en": [
+        "Helping to fall asleep, according to the melatonin monograph"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada apoya la melatonina como ayuda para dormir. MedlinePlus dice que hoy no se aconsejan los suplementos de magnesio y que la falta de magnesio es rara.",
+      "en": "Health Canada supports melatonin as a sleep aid. MedlinePlus says magnesium supplements are not currently advised and that a true shortage of magnesium is rare."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o dando pecho; consulta con tu médico.",
+        "Consulta con tu médico si tomas medicamentos para convulsiones, presión, anticoagulantes, esteroides o que dan sueño.",
+        "Si tienes enfermedad de los riñones, el magnesio extra puede acumularse; consulta con tu médico.",
+        "Puede causar sueño: ten cuidado al manejar."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding; talk with your doctor.",
+        "Talk with your doctor if you take medicines for seizures, blood pressure, blood thinners, steroids or that cause drowsiness.",
+        "If you have kidney disease, extra magnesium can build up; talk with your doctor.",
+        "It may cause drowsiness: be careful when driving."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Melatonin (oral) monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=melatonin.oral2&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, de treinta a sesenta minutos antes de dormir, según la etiqueta del producto.",
+      "en": "Taken by mouth, thirty to sixty minutes before bedtime, as the product label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza",
+        "Confusión o náuseas",
+        "Diarrea por el magnesio"
+      ],
+      "en": [
+        "Headache",
+        "Confusion or nausea",
+        "Diarrhea from the magnesium"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para convulsiones, presión, anticoagulantes o esteroides: consulta con tu médico",
+        "Sedantes: pueden sumar efecto",
+        "Algunos antibióticos y medicamentos para los huesos: el magnesio puede bajar su absorción"
+      ],
+      "en": [
+        "Medicines for seizures, blood pressure, blood thinners or steroids: ask your doctor",
+        "Sedatives: effects may add up",
+        "Some antibiotics and bone medicines: magnesium may lower their absorption"
+      ]
+    },
+    "foods": {
+      "es": "El magnesio está en verduras de hoja verde, nueces, semillas, legumbres y cereales integrales.",
+      "en": "Magnesium is found in green leafy vegetables, nuts, seeds, legumes and whole grains."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y gomitas.",
+      "en": "Capsules, tablets and gummies."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, la melatonina va de 0.1 a 10 mg al día, de 30 a 60 minutos antes de dormir. La fuente no da una cantidad de magnesio como suplemento.",
+        "en": "Adults: according to the source, melatonin ranges from 0.1 to 10 mg a day, 30 to 60 minutes before bedtime. The source gives no amount of magnesium as a supplement."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=melatonin.oral2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "hemp-seed-oil",
+    "name": {
+      "es": "Aceite de semilla de cáñamo",
+      "en": "Hemp seed oil"
+    },
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite prensado de las semillas del cáñamo. Tiene sobre todo grasas poliinsaturadas, como ácido linoleico y linolénico. No es aceite de CBD ni de cannabis medicinal.",
+      "en": "Oil pressed from hemp seeds. It is mostly polyunsaturated fat, such as linoleic and linolenic acid. It is not CBD oil or medical cannabis oil."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar grasas esenciales de la dieta"
+      ],
+      "en": [
+        "Providing essential dietary fats"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Las revisiones describen la composición de grasas del aceite, pero hay pocos ensayos en personas sobre beneficios para la salud.",
+      "en": "Reviews describe the oil's fat composition, but there are few trials in people on health benefits."
+    },
+    "cautions": {
+      "es": [
+        "Es un aceite con calorías; tenlo en cuenta en tu día.",
+        "Compra aceite de semilla, no de flores, y guárdalo frío y oscuro porque se pone rancio con facilidad.",
+        "Si tomas medicamentos o estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It is a calorie-containing oil; keep it in mind in your day.",
+        "Buy seed oil, not flower oil, and store it cold and dark because it goes rancid easily.",
+        "If you take medicines or are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "A review of hemp as food and nutritional supplement (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7891210/"
+      },
+      {
+        "name": "Fatty acid composition and health benefits of some seed oils of emerging interest (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12641930/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por cucharadas o en cápsulas blandas, o se añade a ensaladas sin calentarlo. Sigue la etiqueta.",
+      "en": "Taken by the spoonful or as softgels, or added to salads without heating. Follow the label."
+    },
+    "sideEffects": {
+      "es": [
+        "Heces blandas o diarrea",
+        "Molestias de estómago",
+        "Sabor a pescado o eructos"
+      ],
+      "en": [
+        "Loose stools or diarrhea",
+        "Stomach upset",
+        "Fishy taste or burping"
+      ]
+    },
+    "foods": {
+      "es": "Semillas de cáñamo, también llamadas corazones de cáñamo.",
+      "en": "Hemp seeds, also called hemp hearts."
+    },
+    "forms": {
+      "es": "Aceite líquido y cápsulas blandas.",
+      "en": "Liquid oil and softgels."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "digestive-bitters",
+    "name": {
+      "es": "Amargos digestivos",
+      "en": "Digestive bitters"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Mezclas líquidas o en gotas de plantas de sabor amargo, como genciana, diente de león o alcachofa. Se toman antes de las comidas como ayuda para la digestión.",
+      "en": "Liquid or drop blends of bitter-tasting plants, such as gentian, dandelion or artichoke. Taken before meals as a digestion aid."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a la digestión, según la monografía de la genciana",
+        "Estimular el apetito, según la monografía de la genciana"
+      ],
+      "en": [
+        "Helping digestion, according to the gentian monograph",
+        "Stimulating appetite, according to the gentian monograph"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada tiene una monografía de la genciana, una planta común en los amargos. No evalúa las mezclas completas, que cambian mucho entre productos.",
+      "en": "Health Canada has a monograph for gentian, a common plant in bitters. It does not assess full blends, which vary a lot between products."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada, según Health Canada.",
+        "Evítalo si tienes úlcera o inflamación aguda del estómago o del duodeno.",
+        "Si estás dando pecho o tomas medicamentos, consulta con tu médico.",
+        "Muchos amargos llevan alcohol; revisa la etiqueta."
+      ],
+      "en": [
+        "Do not use it if you are pregnant, according to Health Canada.",
+        "Avoid it if you have an ulcer or acute inflammation of the stomach or duodenum.",
+        "If you are breastfeeding or take medicines, talk with your doctor.",
+        "Many bitters contain alcohol; check the label."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Gentian monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=gentian2&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toman gotas o un chorrito, solos o en agua, de quince a sesenta minutos antes de comer, según la etiqueta.",
+      "en": "Drops or a splash are taken, alone or in water, fifteen to sixty minutes before eating, as the label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza",
+        "Sabor muy amargo",
+        "Molestias de estómago"
+      ],
+      "en": [
+        "Headache",
+        "Very bitter taste",
+        "Stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para el ácido del estómago: pide consejo a tu médico",
+        "Anticoagulantes: consulta con tu médico"
+      ],
+      "en": [
+        "Stomach acid medicines: ask your doctor",
+        "Blood thinners: ask your doctor"
+      ]
+    },
+    "foods": {
+      "es": "Rúcula, diente de león, alcachofa, endivia y otras verduras amargas.",
+      "en": "Arugula, dandelion, artichoke, endive and other bitter vegetables."
+    },
+    "forms": {
+      "es": "Gotas o tinturas, a veces en espray, cápsulas y tés.",
+      "en": "Drops or tinctures, sometimes as a spray, capsules and teas."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la monografía de la genciana, de 0.1 a 6 gramos de raíz seca al día, de 15 a 60 minutos antes de las comidas.",
+        "en": "Adults: according to the gentian monograph, 0.1 to 6 grams of dried root a day, 15 to 60 minutes before meals."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=gentian2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "apple-cider-vinegar-gummies",
+    "name": {
+      "es": "Vinagre de manzana en gomitas",
+      "en": "Apple cider vinegar gummies"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Vinagre de manzana en forma de gomitas masticables. Suelen traer azúcar o pectina y menos ácido que el vinagre líquido.",
+      "en": "Apple cider vinegar as chewable gummies. They usually contain sugar or pectin and less acid than liquid vinegar."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para el peso y el azúcar en sangre, sin evidencia sólida"
+      ],
+      "en": [
+        "Popular use for weight and blood sugar, without solid evidence"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que no hay suficiente información fiable para saber si el vinagre de manzana ayuda con la obesidad, la diabetes u otros usos. No habla de las gomitas.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether apple cider vinegar helps with obesity, diabetes or other uses. It does not discuss gummies."
+    },
+    "cautions": {
+      "es": [
+        "Grandes cantidades por mucho tiempo pueden bajar el potasio; no pases de lo que dice la etiqueta.",
+        "Si tomas digoxina o insulina, consulta con tu médico.",
+        "Las gomitas pueden tener azúcar y dañar los dientes; si tienes diabetes, consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Large amounts for a long time may lower potassium; do not go over what the label says.",
+        "If you take digoxin or insulin, talk with your doctor.",
+        "Gummies may contain sugar and harm teeth; if you have diabetes, talk with your doctor.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Apple cider vinegar",
+        "url": "https://medlineplus.gov/druginfo/natural/816.html"
+      }
+    ],
+    "howToTake": {
+      "es": "Se mastican según la etiqueta, con o sin comida. Sigue la cantidad del producto y la de tu médico.",
+      "en": "Chewed as the label says, with or without food. Follow the product's amount and your doctor's advice."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago o acidez",
+        "Náuseas",
+        "Daño al esmalte de los dientes"
+      ],
+      "en": [
+        "Stomach upset or heartburn",
+        "Nausea",
+        "Damage to tooth enamel"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Digoxina: el potasio bajo aumenta sus efectos",
+        "Insulina y medicamentos para la diabetes: pueden bajar el potasio o el azúcar"
+      ],
+      "en": [
+        "Digoxin: low potassium increases its effects",
+        "Insulin and diabetes medicines: may lower potassium or sugar"
+      ]
+    },
+    "foods": {
+      "es": "Se hace con manzanas fermentadas.",
+      "en": "It is made from fermented apples."
+    },
+    "forms": {
+      "es": "Gomitas masticables.",
+      "en": "Chewable gummies."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "bentonite-clay",
+    "name": {
+      "es": "Arcilla bentonita",
+      "en": "Bentonite clay"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Arcilla de origen volcánico que se usa como suplemento en polvo o líquido. Se ha usado para limpiar el cuerpo, pero eso es un uso popular, no probado.",
+      "en": "Clay of volcanic origin used as a powder or liquid supplement. It has been used to detoxify the body, but that is a popular use, not a proven one."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para limpiar el cuerpo, sin pruebas sólidas"
+      ],
+      "en": [
+        "Popular use to detoxify the body, without solid proof"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Una revisión breve dice que hay literatura sobre su seguridad al tomarla por mucho tiempo, pero no hay ensayos grandes en personas. Describe un caso grave de potasio bajo en una niña.",
+      "en": "A brief review says there is literature on safety with long-term oral use, but no large trials in people. It describes a serious case of low potassium in a girl."
+    },
+    "cautions": {
+      "es": [
+        "Puede unirse a minerales y medicamentos en el intestino; sepárala de ellos y consulta con tu médico.",
+        "Algunos productos tienen plomo u otros metales: elige solo los que tengan análisis de laboratorio.",
+        "Evítala si tienes estreñimiento o enfermedad de los riñones; consulta con tu médico.",
+        "No la des a niños; hubo un caso grave de potasio bajo."
+      ],
+      "en": [
+        "It may bind minerals and medicines in the gut; separate it from them and talk with your doctor.",
+        "Some products contain lead or other metals: choose only ones with lab testing.",
+        "Avoid it if you are constipated or have kidney disease; talk with your doctor.",
+        "Do not give it to children; there was a serious low-potassium case."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Bentonite clay as a natural remedy: a brief review (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5632318/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se mezcla el polvo con agua, lejos de otros medicamentos y suplementos. Sigue la etiqueta y la indicación de tu médico.",
+      "en": "The powder is mixed with water, away from other medicines and supplements. Follow the label and your doctor's advice."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento",
+        "Hinchazón",
+        "Potasio bajo con uso excesivo"
+      ],
+      "en": [
+        "Constipation",
+        "Bloating",
+        "Low potassium with excessive use"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos orales: la arcilla puede bajar su absorción",
+        "Suplementos de hierro u otros minerales: pueden quedar atrapados",
+        "Antibióticos como los macrólidos: evita tomarlos a la vez"
+      ],
+      "en": [
+        "Oral medicines: the clay may lower their absorption",
+        "Iron or other mineral supplements: may get trapped",
+        "Antibiotics such as macrolides: avoid taking them together"
+      ]
+    },
+    "forms": {
+      "es": "Polvo, líquido y cápsulas.",
+      "en": "Powder, liquid and capsules."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad segura; si la usas, sigue la etiqueta y consulta con tu médico.",
+        "en": "The source gives no safe amount; if you use it, follow the label and talk with your doctor."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5632318/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "betaine-hcl-pepsin",
+    "name": {
+      "es": "Betaína con pepsina",
+      "en": "Betaine HCl with pepsin"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Mezcla de betaína clorhidrato, una fuente de ácido, con pepsina, una enzima que digiere proteínas. Se vende en cápsulas para tomar con comidas con proteína.",
+      "en": "Blend of betaine hydrochloride, an acid source, with pepsin, an enzyme that digests protein. Sold as capsules to take with protein-containing meals."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la digestión de proteínas cuando hay poco ácido en el estómago"
+      ],
+      "en": [
+        "Supporting protein digestion when stomach acid is low"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay revisión oficial. Hay estudios pequeños en voluntarios con poco ácido causado por medicamentos y reportes de casos; no hay ensayos grandes sobre síntomas.",
+      "en": "There is no official review. There are small studies in volunteers with low acid caused by medicines and case reports; there are no large trials on symptoms."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si tienes úlcera, gastritis o reflujo fuerte; puede irritar el estómago. Consulta con tu médico.",
+        "No la tomes junto con antiinflamatorios ni esteroides sin consultar con tu médico.",
+        "Si sientes ardor, déjala y consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you have an ulcer, gastritis or strong reflux; it may irritate the stomach. Talk with your doctor.",
+        "Do not take it with anti-inflammatory drugs or steroids without talking with your doctor.",
+        "If you feel burning, stop and talk with your doctor.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Gastric re-acidification with betaine HCl in healthy volunteers with induced low acid (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3946491/"
+      },
+      {
+        "name": "Nutritional interventions for reflux, IBS and low stomach acid: case report (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4991651/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula, a mitad o al inicio de una comida con proteína, según la etiqueta.",
+      "en": "Taken by mouth as a capsule, in the middle or at the start of a protein-containing meal, as the label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Ardor o acidez en el estómago",
+        "Náuseas",
+        "Dolor de estómago"
+      ],
+      "en": [
+        "Burning or heartburn in the stomach",
+        "Nausea",
+        "Stomach pain"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para el ácido del estómago: pueden anular el efecto",
+        "Antiinflamatorios y esteroides: pueden irritar más el estómago"
+      ],
+      "en": [
+        "Stomach acid medicines: may cancel the effect",
+        "Anti-inflammatory drugs and steroids: may irritate the stomach more"
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ox-bile",
+    "name": {
+      "es": "Bilis de buey",
+      "en": "Ox bile"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Bilis de res secada, con sales biliares. Las sales biliares ayudan a separar las grasas para que se digieran. Se vende en cápsulas para tomar con comidas con grasa.",
+      "en": "Dried beef bile, containing bile salts. Bile salts help break up fats so they can be digested. Sold as capsules to take with fatty meals."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la digestión de las grasas cuando falta bilis, según casos clínicos"
+      ],
+      "en": [
+        "Supporting fat digestion when bile is lacking, according to clinical reports"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay revisión oficial. Los datos son de pocos pacientes, como personas con cirugía del intestino, y mostraron menos grasa en las heces pero a veces más diarrea. No hay datos en personas sanas.",
+      "en": "There is no official review. Data come from few patients, such as people with bowel surgery, and showed less fat in stool but sometimes more diarrhea. There is no data in healthy people."
+    },
+    "cautions": {
+      "es": [
+        "Puede causar diarrea; si pasa, déjala y consulta con tu médico.",
+        "Evítala si tienes problemas de vesícula, vías biliares o hígado sin consultar con tu médico.",
+        "Úsala solo con la guía de tu médico si sospechas que no digieres bien las grasas.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "It may cause diarrhea; if it does, stop and talk with your doctor.",
+        "Avoid it if you have gallbladder, bile duct or liver problems without talking with your doctor.",
+        "Use it only under your doctor's guidance if you think you do not digest fats well.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Ox bile treatment of severe steatorrhea in an ileectomy-ileostomy patient (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/7054048/"
+      },
+      {
+        "name": "Conjugated bile acid replacement therapy in short bowel syndrome (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/12500242/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula, con una comida que tenga grasa, según la etiqueta y tu médico.",
+      "en": "Taken by mouth as a capsule, with a meal that contains fat, as the label and your doctor say."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea",
+        "Molestias de estómago",
+        "Náuseas"
+      ],
+      "en": [
+        "Diarrhea",
+        "Stomach upset",
+        "Nausea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para bajar el colesterol: pide consejo a tu médico",
+        "Otros suplementos digestivos: pide consejo a tu médico"
+      ],
+      "en": [
+        "Cholesterol-lowering medicines: ask your doctor",
+        "Other digestive supplements: ask your doctor"
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas, a veces con enzimas.",
+      "en": "Capsules and tablets, sometimes with enzymes."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad segura para personas sanas; sigue la etiqueta y la guía de tu médico.",
+        "en": "The source gives no safe amount for healthy people; follow the label and your doctor's guidance."
+      },
+      "source": "https://pubmed.ncbi.nlm.nih.gov/7054048/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "d-mannose",
+    "name": {
+      "es": "D-manosa",
+      "en": "D-mannose"
+    },
+    "aka": [
+      "manosa",
+      "mannose"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Un azúcar sencillo que se encuentra en algunas frutas. En suplemento se vende en polvo o cápsulas, sobre todo para las vías urinarias.",
+      "en": "A simple sugar found in some fruits. As a supplement it is sold as powder or capsules, mainly for the urinary tract."
+    },
+    "usedFor": {
+      "es": [
+        "Infecciones urinarias que se repiten, aunque los estudios no coinciden"
+      ],
+      "en": [
+        "Recurrent urinary tract infections, although studies disagree"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Una revisión de 2022 vio beneficio en muchos estudios pequeños, pero un ensayo grande en mujeres con infecciones repetidas no mostró beneficio frente al placebo. Los antibióticos siguen siendo la primera opción en una infección aguda.",
+      "en": "A 2022 review saw benefit in many small studies, but a large trial in women with recurrent infections showed no benefit over placebo. Antibiotics remain the first choice in an acute infection."
+    },
+    "cautions": {
+      "es": [
+        "No sustituye el tratamiento de una infección urinaria; si tienes fiebre, dolor de espalda o sangre en la orina, consulta con tu médico.",
+        "Si tienes diabetes, puede afectar el azúcar en la sangre; consulta con tu médico.",
+        "Si estás embarazada, usa con cuidado y consulta con tu médico.",
+        "En cantidades altas puede dar diarrea e hinchazón."
+      ],
+      "en": [
+        "It does not replace treatment of a urinary infection; if you have fever, back pain or blood in urine, talk with your doctor.",
+        "If you have diabetes, it may affect blood sugar; talk with your doctor.",
+        "If you are pregnant, use with caution and talk with your doctor.",
+        "In high amounts it can cause diarrhea and bloating."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Role of D-mannose in urinary tract infections: narrative review (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939087/"
+      },
+      {
+        "name": "D-mannose for prevention of recurrent urinary tract infection among women: randomized trial (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11002776/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se disuelve el polvo en agua o se toman cápsulas, a veces en dos tomas. Sigue la etiqueta y la guía de tu médico.",
+      "en": "The powder is dissolved in water or capsules are taken, sometimes in two portions. Follow the label and your doctor's guidance."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea",
+        "Hinchazón",
+        "Gases"
+      ],
+      "en": [
+        "Diarrhea",
+        "Bloating",
+        "Intestinal gas"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos y dieta para la diabetes: puede cambiar el azúcar en la sangre",
+        "Antibióticos para una infección: no los sustituye"
+      ],
+      "en": [
+        "Diabetes medicines and diet: it may change blood sugar",
+        "Antibiotics for an infection: it does not replace them"
+      ]
+    },
+    "foods": {
+      "es": "Arándanos rojos, manzanas, naranjas, duraznos y algunas bayas tienen pequeñas cantidades.",
+      "en": "Cranberries, apples, oranges, peaches and some berries have small amounts."
+    },
+    "forms": {
+      "es": "Polvo, cápsulas y sobres.",
+      "en": "Powder, capsules and sachets."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Según la revisión, los ensayos con D-manosa sola usaron de 2 a 3 gramos al día, sin efectos graves reportados.",
+        "en": "According to the review, single-ingredient trials used 2 to 3 grams a day with no serious adverse events reported."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939087/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "urinary-support-blend",
+    "name": {
+      "es": "Mezcla para las vías urinarias",
+      "en": "Urinary support blend"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Producto que junta ingredientes como arándano rojo, D-manosa, uva ursi o vitamina C para apoyar las vías urinarias. La mezcla cambia mucho entre productos.",
+      "en": "Product that combines ingredients such as cranberry, D-mannose, uva ursi or vitamin C to support the urinary tract. The mix varies a lot between products."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional del arándano para infecciones urinarias que se repiten, en mujeres, según Health Canada"
+      ],
+      "en": [
+        "Traditional cranberry use for recurrent urinary tract infections in women, according to Health Canada"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada tiene una monografía del arándano rojo seco. No evalúa mezclas completas, y la D-manosa tiene resultados mixtos en ensayos.",
+      "en": "Health Canada has a monograph for dried cranberry. It does not assess full blends, and D-mannose has mixed results in trials."
+    },
+    "cautions": {
+      "es": [
+        "No sustituye el tratamiento de una infección urinaria; con fiebre, dolor de espalda o sangre en la orina, consulta con tu médico.",
+        "Si has tenido piedras en el riñón, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o dando pecho, o tomas anticoagulantes, consulta con tu médico."
+      ],
+      "en": [
+        "It does not replace treatment of a urinary infection; with fever, back pain or blood in urine, talk with your doctor.",
+        "If you have had kidney stones, talk with your doctor before using it.",
+        "If you are pregnant or breastfeeding, or take blood thinners, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Cranberry (dried) monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cranberry.dried.canneberge.deshydrate2&lang=eng"
+      },
+      {
+        "name": "Role of D-mannose in urinary tract infections: narrative review (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8939087/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula o tableta, con agua, según la etiqueta del producto.",
+      "en": "Taken by mouth as a capsule or tablet, with water, as the product label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago",
+        "Diarrea",
+        "Sabor ácido en algunos productos"
+      ],
+      "en": [
+        "Stomach upset",
+        "Diarrhea",
+        "Sour taste in some products"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes como la warfarina: consulta con tu médico",
+        "Medicamentos para la diabetes: la D-manosa puede cambiar el azúcar"
+      ],
+      "en": [
+        "Blood thinners such as warfarin: ask your doctor",
+        "Diabetes medicines: D-mannose may change blood sugar"
+      ]
+    },
+    "foods": {
+      "es": "Arándanos rojos frescos, secos o en jugo sin azúcar.",
+      "en": "Fresh, dried or unsweetened cranberry juice."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas, polvos y gomitas.",
+      "en": "Capsules, tablets, powders and gummies."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la monografía, de 400 a 1,200 mg de jugo seco de arándano al día, por al menos 4 semanas para infecciones urinarias repetidas. Es solo la parte del arándano.",
+        "en": "Adults: according to the monograph, 400 to 1,200 mg of dried cranberry juice a day, for at least 4 weeks for recurrent urinary tract infections. This covers the cranberry part only."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cranberry.dried.canneberge.deshydrate2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "womens-multivitamin",
+    "name": {
+      "es": "Multivitamínico para mujeres",
+      "en": "Women's multivitamin"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Multivitamínico pensado para mujeres adultas. Suele traer hierro, calcio, ácido fólico y vitamina D, aunque cambia según el producto.",
+      "en": "Multivitamin designed for adult women. It usually has iron, calcium, folic acid and vitamin D, though it varies by product."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar vitaminas y minerales a la dieta",
+        "Cubrir faltas de nutrientes cuando la dieta no alcanza"
+      ],
+      "en": [
+        "Adding vitamins and minerals to the diet",
+        "Covering nutrient gaps when the diet falls short"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada describe los multivitamínicos con minerales en general. Una revisión dice que, sin una falta de nutrientes, tomarlo siempre no cambia los resultados de salud importantes.",
+      "en": "Health Canada describes multivitamin and mineral products in general. A review says that, without a nutrient gap, routine use does not change major health outcomes."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o planeas estarlo, pide a tu médico un producto adecuado; no uses uno general sin consultar.",
+        "Evita pasarte de lo que dice la etiqueta: algunas vitaminas y minerales en exceso hacen daño.",
+        "Mantén el frasco fuera del alcance de los niños; el hierro es peligroso si lo toman por error.",
+        "Consulta con tu médico si tomas medicamentos o tienes una enfermedad."
+      ],
+      "en": [
+        "If you are pregnant or planning to be, ask your doctor for a suitable product; do not use a general one without advice.",
+        "Do not go over what the label says: some vitamins and minerals harm in excess.",
+        "Keep the bottle out of the reach of children; iron is dangerous if swallowed by mistake.",
+        "Talk with your doctor if you take medicines or have a medical condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "Multivitamins in adult medical practice: evidence, risks and prescribing (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12921372/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en tableta, cápsula o gomita, de preferencia con una comida. Sigue la etiqueta.",
+      "en": "Taken by mouth as a tablet, capsule or gummy, preferably with a meal. Follow the label."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas o molestias de estómago",
+        "Estreñimiento, sobre todo si trae hierro",
+        "Orina de color amarillo intenso"
+      ],
+      "en": [
+        "Nausea or stomach upset",
+        "Constipation, especially with iron",
+        "Bright yellow urine"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: la vitamina K puede cambiar su efecto",
+        "Antibióticos y medicamentos para la tiroides: los minerales pueden bajar su absorción"
+      ],
+      "en": [
+        "Blood thinners: vitamin K may change their effect",
+        "Antibiotics and thyroid medicines: minerals may lower their absorption"
+      ]
+    },
+    "foods": {
+      "es": "Frutas, verduras, legumbres, lácteos, carnes, huevos y cereales integrales aportan estos nutrientes.",
+      "en": "Fruits, vegetables, legumes, dairy, meat, eggs and whole grains provide these nutrients."
+    },
+    "forms": {
+      "es": "Tabletas, cápsulas y gomitas.",
+      "en": "Tablets, capsules and gummies."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "mens-multivitamin",
+    "name": {
+      "es": "Multivitamínico para hombres",
+      "en": "Men's multivitamin"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Multivitamínico pensado para hombres adultos. Suele traer menos hierro que los de mujeres y más zinc, selenio o vitaminas del grupo B, según el producto.",
+      "en": "Multivitamin designed for adult men. It usually has less iron than women's versions and more zinc, selenium or B vitamins, depending on the product."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar vitaminas y minerales a la dieta",
+        "Cubrir faltas de nutrientes cuando la dieta no alcanza"
+      ],
+      "en": [
+        "Adding vitamins and minerals to the diet",
+        "Covering nutrient gaps when the diet falls short"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada describe los multivitamínicos con minerales en general. Una revisión dice que, sin una falta de nutrientes, tomarlo siempre no cambia los resultados de salud importantes.",
+      "en": "Health Canada describes multivitamin and mineral products in general. A review says that, without a nutrient gap, routine use does not change major health outcomes."
+    },
+    "cautions": {
+      "es": [
+        "Si ya tomas otros suplementos con zinc, selenio o vitamina A, revisa que no sumes de más; consulta con tu médico.",
+        "Evita pasarte de lo que dice la etiqueta: algunas vitaminas y minerales en exceso hacen daño.",
+        "Mantén el frasco fuera del alcance de los niños; el hierro es peligroso si lo toman por error.",
+        "Consulta con tu médico si tomas medicamentos o tienes una enfermedad."
+      ],
+      "en": [
+        "If you already take other supplements with zinc, selenium or vitamin A, check you are not adding too much; talk with your doctor.",
+        "Do not go over what the label says: some vitamins and minerals harm in excess.",
+        "Keep the bottle out of the reach of children; iron is dangerous if swallowed by mistake.",
+        "Talk with your doctor if you take medicines or have a medical condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "Multivitamins in adult medical practice: evidence, risks and prescribing (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12921372/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en tableta, cápsula o gomita, de preferencia con una comida. Sigue la etiqueta.",
+      "en": "Taken by mouth as a tablet, capsule or gummy, preferably with a meal. Follow the label."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas o molestias de estómago",
+        "Estreñimiento, sobre todo si trae hierro",
+        "Orina de color amarillo intenso"
+      ],
+      "en": [
+        "Nausea or stomach upset",
+        "Constipation, especially with iron",
+        "Bright yellow urine"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: la vitamina K puede cambiar su efecto",
+        "Antibióticos y medicamentos para la tiroides: los minerales pueden bajar su absorción"
+      ],
+      "en": [
+        "Blood thinners: vitamin K may change their effect",
+        "Antibiotics and thyroid medicines: minerals may lower their absorption"
+      ]
+    },
+    "foods": {
+      "es": "Frutas, verduras, legumbres, lácteos, carnes, huevos y cereales integrales aportan estos nutrientes.",
+      "en": "Fruits, vegetables, legumes, dairy, meat, eggs and whole grains provide these nutrients."
+    },
+    "forms": {
+      "es": "Tabletas, cápsulas y gomitas.",
+      "en": "Tablets, capsules and gummies."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "kids-multivitamin",
+    "name": {
+      "es": "Multivitamínico para niños",
+      "en": "Kids' multivitamin"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Multivitamínico en gomitas, masticables o líquido hecho para niños. Aporta vitaminas y a veces minerales. Su uso en niños debe decidirlo su pediatra.",
+      "en": "Multivitamin as gummies, chewables or liquid made for children. It provides vitamins and sometimes minerals. Its use in children should be decided by their pediatrician."
+    },
+    "usedFor": {
+      "es": [
+        "Sumar vitaminas cuando la dieta del niño no alcanza, si lo indica el pediatra"
+      ],
+      "en": [
+        "Adding vitamins when a child's diet falls short, if the pediatrician says so"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus advierte que el hierro de las vitaminas es una causa grave de intoxicación en niños. Muchos niños con dieta variada no necesitan multivitamínico; decide el pediatra.",
+      "en": "MedlinePlus warns that iron in vitamins is a serious cause of poisoning in children. Many children with a varied diet do not need a multivitamin; the pediatrician decides."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con el pediatra o con tu médico antes de dárselo a un niño.",
+        "Guárdalo fuera de su alcance: parecen dulces y el hierro en exceso puede ser grave. Si lo toma de más, llama a tu centro de toxicología o pide ayuda médica de inmediato.",
+        "Nunca le des vitaminas de adultos ni prenatales a un niño.",
+        "No lo uses como sustituto de una dieta variada."
+      ],
+      "en": [
+        "Talk with the pediatrician or your doctor before giving it to a child.",
+        "Store it out of reach: they look like candy and too much iron can be serious. If a child takes too much, call your poison center or get medical help right away.",
+        "Never give adult or prenatal vitamins to a child.",
+        "Do not use it as a substitute for a varied diet."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Iron overdose",
+        "url": "https://medlineplus.gov/ency/article/002659.htm"
+      },
+      {
+        "name": "MedlinePlus: Multiple vitamin overdose",
+        "url": "https://medlineplus.gov/ency/article/002596.htm"
+      },
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Lo da un adulto, con una comida, según la etiqueta para la edad del niño y la indicación del pediatra.",
+      "en": "An adult gives it, with a meal, as the label for the child's age and the pediatrician say."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago",
+        "Náuseas o diarrea",
+        "Caries si es una gomita con azúcar"
+      ],
+      "en": [
+        "Stomach upset",
+        "Nausea or diarrhea",
+        "Cavities if it is a sugary gummy"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Otros suplementos con vitaminas: puede haber exceso; consulta con el pediatra",
+        "Medicamentos que toma el niño: consulta con el pediatra"
+      ],
+      "en": [
+        "Other vitamin supplements: there may be an excess; ask the pediatrician",
+        "Medicines the child takes: ask the pediatrician"
+      ]
+    },
+    "foods": {
+      "es": "Frutas, verduras, lácteos, huevos, carnes y cereales aportan estos nutrientes.",
+      "en": "Fruits, vegetables, dairy, eggs, meat and cereals provide these nutrients."
+    },
+    "forms": {
+      "es": "Gomitas, tabletas masticables y líquido.",
+      "en": "Gummies, chewable tablets and liquid."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "prenatal-vitamin",
+    "name": {
+      "es": "Vitamina prenatal",
+      "en": "Prenatal vitamin"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Multivitamínico hecho para el embarazo y la lactancia. Suele traer ácido fólico, hierro, calcio y otras vitaminas. Elegir cuál usar es una decisión de tu médico.",
+      "en": "Multivitamin made for pregnancy and breastfeeding. It usually has folic acid, iron, calcium and other vitamins. Choosing which one to use is your doctor's decision."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar nutrientes que se necesitan en el embarazo, según indique tu médico"
+      ],
+      "en": [
+        "Providing nutrients needed in pregnancy, as your doctor says"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "MedlinePlus explica que el ácido fólico antes y durante el embarazo es importante y que se debe tomar solo lo que recomienda el profesional de salud. El producto y la cantidad los decide tu médico.",
+      "en": "MedlinePlus explains that folic acid before and during pregnancy is important and that you should take only what your health care provider recommends. The product and amount are decided by your doctor."
+    },
+    "cautions": {
+      "es": [
+        "Consulta con tu médico para elegir el producto y la cantidad; esta ficha no es un consejo personal.",
+        "Tomar de más de un suplemento puede dar un exceso de vitaminas o hierro; avisa a tu médico de todo lo que tomas.",
+        "Guárdala fuera del alcance de los niños: el hierro de estas vitaminas es peligroso si lo toman por error."
+      ],
+      "en": [
+        "Talk with your doctor to choose the product and amount; this entry is not personal advice.",
+        "Taking more than one supplement can give too many vitamins or too much iron; tell your doctor everything you take.",
+        "Keep it out of reach of children: the iron in these vitamins is dangerous if swallowed by mistake."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Folic acid and birth defect prevention",
+        "url": "https://medlineplus.gov/ency/article/002092.htm"
+      },
+      {
+        "name": "MedlinePlus: Iron overdose",
+        "url": "https://medlineplus.gov/ency/article/002659.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, con comida si el hierro cae mal, según lo indique tu médico y la etiqueta.",
+      "en": "Taken by mouth, with food if iron upsets your stomach, as your doctor and the label say."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento",
+        "Náuseas o molestias de estómago",
+        "Heces oscuras por el hierro"
+      ],
+      "en": [
+        "Constipation",
+        "Nausea or stomach upset",
+        "Dark stools from iron"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antibióticos y medicamentos para la tiroides: el hierro y el calcio pueden bajar su absorción",
+        "Antiácidos: pueden bajar la absorción del hierro"
+      ],
+      "en": [
+        "Antibiotics and thyroid medicines: iron and calcium may lower their absorption",
+        "Antacids: may lower iron absorption"
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde, legumbres, cítricos, carnes, huevos y lácteos aportan estos nutrientes.",
+      "en": "Green leafy vegetables, legumes, citrus, meat, eggs and dairy provide these nutrients."
+    },
+    "forms": {
+      "es": "Tabletas, cápsulas y gomitas.",
+      "en": "Tablets, capsules and gummies."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Esta ficha no da una cantidad; la decide tu médico según tu caso.",
+        "en": "This entry gives no amount; your doctor decides it based on your case."
+      },
+      "source": "https://medlineplus.gov/ency/article/002092.htm"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "keto-electrolyte-salts",
+    "name": {
+      "es": "Sales de electrolitos para keto",
+      "en": "Keto electrolyte salts"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Mezcla de sodio, potasio y magnesio, a veces con otros minerales, pensada para quienes siguen una dieta muy baja en carbohidratos. Suele venderse en polvo o cápsulas.",
+      "en": "Blend of sodium, potassium and magnesium, sometimes with other minerals, meant for people on a very low-carbohydrate diet. Usually sold as powder or capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Reponer minerales que se pierden al empezar una dieta keto, según revisiones"
+      ],
+      "en": [
+        "Replacing minerals lost when starting a keto diet, according to reviews"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Las revisiones dicen que la dieta keto aumenta la pérdida de sodio, potasio y magnesio por la orina y que se recomienda cuidar la hidratación y los electrolitos. No hay una cantidad oficial para estos productos.",
+      "en": "Reviews say the keto diet increases urinary loss of sodium, potassium and magnesium and that care with hydration and electrolytes is advised. There is no official amount for these products."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes presión alta, enfermedad del corazón o de los riñones, consulta con tu médico antes de usarlas.",
+        "El potasio y el sodio en exceso son peligrosos; sigue la etiqueta y no los sumes a otros suplementos.",
+        "Si tomas diuréticos o medicamentos para la presión, consulta con tu médico.",
+        "Los síntomas como dolor de cabeza o cansancio también pueden tener otras causas; consulta con tu médico si persisten."
+      ],
+      "en": [
+        "If you have high blood pressure, heart or kidney disease, talk with your doctor before using them.",
+        "Too much potassium and sodium is dangerous; follow the label and do not add them to other supplements.",
+        "If you take diuretics or blood pressure medicines, talk with your doctor.",
+        "Symptoms such as headache or tiredness can have other causes; talk with your doctor if they persist."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Consumer reports of keto flu associated with the ketogenic diet (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082414/"
+      },
+      {
+        "name": "The ketogenic diet is not for everyone: contraindications, side effects and drug interactions (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12777878/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se mezcla el polvo con agua o se toman cápsulas, repartido en el día, según la etiqueta y tu médico.",
+      "en": "The powder is mixed with water or capsules are taken, spread through the day, as the label and your doctor say."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea o molestias de estómago",
+        "Náuseas",
+        "Palpitaciones si hay exceso de potasio"
+      ],
+      "en": [
+        "Diarrhea or stomach upset",
+        "Nausea",
+        "Palpitations if there is too much potassium"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Diuréticos y medicamentos para la presión: pueden cambiar el potasio y el sodio",
+        "Medicamentos del corazón como la digoxina: el potasio puede afectarlos",
+        "Medicamentos para los riñones: consulta con tu médico"
+      ],
+      "en": [
+        "Diuretics and blood pressure medicines: may change potassium and sodium",
+        "Heart medicines such as digoxin: potassium may affect them",
+        "Kidney medicines: ask your doctor"
+      ]
+    },
+    "foods": {
+      "es": "Aguacate, espinaca, nueces, semillas, pescado y caldos aportan potasio, magnesio y sodio.",
+      "en": "Avocado, spinach, nuts, seeds, fish and broths provide potassium, magnesium and sodium."
+    },
+    "forms": {
+      "es": "Polvos para mezclar, cápsulas y tabletas efervescentes.",
+      "en": "Mixing powders, capsules and effervescent tablets."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Las fuentes no dan una cantidad segura para estos productos; sigue la etiqueta y la guía de tu médico.",
+        "en": "The sources give no safe amount for these products; follow the label and your doctor's guidance."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7082414/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "7-keto-dhea",
+    "name": {
+      "es": "7-keto DHEA",
+      "en": "7-keto DHEA"
+    },
+    "aka": [
+      "7-keto-DHEA",
+      "3-acetil-7-keto-DHEA"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Un derivado de la DHEA, una hormona del cuerpo. En suplemento se vende en cápsulas, casi siempre con fines de control del peso. No es lo mismo que la DHEA.",
+      "en": "A derivative of DHEA, a hormone the body makes. As a supplement it is sold in capsules, mostly for weight management. It is not the same as DHEA."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para el peso corporal, con resultados mixtos en estudios"
+      ],
+      "en": [
+        "Popular use for body weight, with mixed results in studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Una revisión sistemática de 4 ensayos pequeños y cortos halló resultados mixtos para el peso. En 2017 la FDA propuso no incluirlo en su lista de sustancias para preparaciones, por falta de pruebas de seguridad y eficacia.",
+      "en": "A systematic review of 4 small, short trials found mixed results for weight. In 2017 the FDA proposed not adding it to its bulk drug substances list, citing a lack of safety and efficacy evidence."
+    },
+    "cautions": {
+      "es": [
+        "Es una sustancia hormonal: consulta con tu médico antes de usarla, sobre todo si tienes una condición hormonal.",
+        "No lo uses si estás embarazada o dando pecho; las mujeres estuvieron poco representadas en los estudios.",
+        "Los estudios duraron pocas semanas; no se conoce su seguridad a largo plazo.",
+        "Puede dar positivo en controles antidopaje; las reglas deportivas la restringen."
+      ],
+      "en": [
+        "It is a hormonal substance: talk with your doctor before using it, especially if you have a hormone-related condition.",
+        "Do not use it if you are pregnant or breastfeeding; women were underrepresented in studies.",
+        "Studies lasted only a few weeks; long-term safety is unknown.",
+        "It may test positive in anti-doping controls; sport rules restrict it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "A systematic review of the impact of 7-keto-DHEA on body weight (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10348924/"
+      },
+      {
+        "name": "MedlinePlus: DHEA",
+        "url": "https://medlineplus.gov/druginfo/natural/331.html"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula, con agua, repartido en el día, según la etiqueta y tu médico.",
+      "en": "Taken by mouth as a capsule, with water, spread through the day, as the label and your doctor say."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Mareo o vértigo"
+      ],
+      "en": [
+        "Nausea",
+        "Dizziness or vertigo"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos hormonales: pide consejo a tu médico",
+        "Otros suplementos de DHEA: no los sumes"
+      ],
+      "en": [
+        "Hormone medicines: ask your doctor",
+        "Other DHEA supplements: do not combine them"
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas o tabletas.",
+      "en": "Capsules or tablets."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "En los ensayos de la revisión se usaron de 102 a 200 mg al día, repartidos en dos tomas, según la fuente.",
+        "en": "In the trials of the review, 102 to 200 mg a day were used, split into two doses, according to the source."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10348924/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "caralluma",
+    "name": {
+      "es": "Caralluma fimbriata",
+      "en": "Caralluma fimbriata"
+    },
+    "aka": [
+      "caralluma"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Planta suculenta de la India. Su extracto se vende en cápsulas, casi siempre para el control del apetito y el peso.",
+      "en": "A succulent plant from India. Its extract is sold as capsules, mostly for appetite and weight control."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular para el apetito y el peso, sin resultados claros en ensayos"
+      ],
+      "en": [
+        "Popular use for appetite and weight, without clear results in trials"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "En un ensayo de 12 semanas el extracto no mostró diferencias frente al placebo en peso ni en apetito. Se toleró bien en general, pero el estudio fue pequeño y corto.",
+      "en": "In a 12-week trial the extract showed no difference from placebo in weight or appetite. It was generally well tolerated, but the study was small and short."
+    },
+    "cautions": {
+      "es": [
+        "No hay pruebas de que ayude a bajar de peso; consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o dando pecho, evítalo; no hay información fiable.",
+        "Si tienes presión alta o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "There is no proof it helps lose weight; talk with your doctor before using it.",
+        "If you are pregnant or breastfeeding, avoid it; there is no reliable information.",
+        "If you have high blood pressure or take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Caralluma fimbriata in overweight and obese patients: randomized placebo-controlled trial (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4314845/"
+      },
+      {
+        "name": "Safety assessment of a hydroethanolic extract of Caralluma fimbriata (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23771637/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula, con agua, antes de las comidas, según la etiqueta del producto.",
+      "en": "Taken by mouth as a capsule, with water, before meals, as the product label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Estreñimiento o gases",
+        "Insomnio o palpitaciones leves"
+      ],
+      "en": [
+        "Nausea",
+        "Constipation or gas",
+        "Insomnia or mild palpitations"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la presión: pide consejo a tu médico",
+        "Medicamentos para la diabetes: pueden sumar efecto en el azúcar"
+      ],
+      "en": [
+        "Blood pressure medicines: ask your doctor",
+        "Diabetes medicines: effects on blood sugar may add up"
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas y extractos.",
+      "en": "Capsules and extracts."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "En un ensayo de 12 semanas se usó 1 gramo de extracto al día, sin diferencias frente al placebo, según la fuente.",
+        "en": "In a 12-week trial 1 gram of extract a day was used, with no difference from placebo, according to the source."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4314845/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tart-cherry",
+    "name": {
+      "es": "Cereza ácida (extracto)",
+      "en": "Tart cherry extract"
+    },
+    "aka": [
+      "cereza Montmorency",
+      "Montmorency cherry"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Fruto de la cereza ácida, como la Montmorency, en jugo, concentrado, polvo o extracto en cápsulas. Se usa para el descanso y la recuperación después del ejercicio.",
+      "en": "Fruit of the tart cherry, such as Montmorency, as juice, concentrate, powder or capsule extract. Used for rest and recovery after exercise."
+    },
+    "usedFor": {
+      "es": [
+        "Calidad del sueño, según estudios pequeños",
+        "Recuperación de los músculos después del ejercicio, según estudios"
+      ],
+      "en": [
+        "Sleep quality, according to small studies",
+        "Muscle recovery after exercise, according to studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Una revisión sistemática halló mejoras en el sueño en algunos estudios, pero con pocos participantes, cantidades muy distintas y resultados mixtos. Para la recuperación muscular las revisiones hablan de apoyo preliminar.",
+      "en": "A systematic review found sleep improvements in some studies, but with few participants, very different amounts and mixed results. For muscle recovery, reviews describe preliminary support."
+    },
+    "cautions": {
+      "es": [
+        "Los resultados son mixtos; no esperes el mismo efecto en todas las personas.",
+        "El jugo tiene azúcar; si tienes diabetes, consulta con tu médico.",
+        "Evítalo si eres alérgica o alérgico a las cerezas o a plantas de su familia.",
+        "Si estás embarazada o dando pecho, o tomas medicamentos, consulta con tu médico."
+      ],
+      "en": [
+        "Results are mixed; do not expect the same effect in everyone.",
+        "The juice contains sugar; if you have diabetes, talk with your doctor.",
+        "Avoid it if you are allergic to cherries or related plants.",
+        "If you are pregnant or breastfeeding, or take medicines, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "The effect of tart cherry on sleep quality and sleep disorders: systematic review (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12438961/"
+      },
+      {
+        "name": "Montmorency tart cherry on performance and post-exercise recovery: scoping review (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13173514/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma el jugo o el concentrado diluido, o cápsulas con agua, a menudo por la tarde o la noche, según la etiqueta.",
+      "en": "The juice or diluted concentrate is drunk, or capsules are taken with water, often in the evening or at night, as the label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago",
+        "Diarrea con jugo en cantidad alta"
+      ],
+      "en": [
+        "Stomach upset",
+        "Diarrhea with large amounts of juice"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: pide consejo a tu médico",
+        "Medicamentos para la diabetes: el jugo tiene azúcar"
+      ],
+      "en": [
+        "Blood thinners: ask your doctor",
+        "Diabetes medicines: the juice contains sugar"
+      ]
+    },
+    "foods": {
+      "es": "Cerezas ácidas frescas, secas o congeladas y su jugo.",
+      "en": "Fresh, dried or frozen tart cherries and their juice."
+    },
+    "forms": {
+      "es": "Jugo, concentrado, polvo, cápsulas y gomitas.",
+      "en": "Juice, concentrate, powder, capsules and gummies."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "En los estudios de sueño se usaron, por ejemplo, 1000 mg de extracto por 7 días o 240 ml de jugo dos veces al día por 2 semanas, según la fuente.",
+        "en": "In the sleep studies, for example, 1000 mg of extract for 7 days or 240 ml of juice twice a day for 2 weeks were used, according to the source."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12438961/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "probiotic-gummies",
+    "name": {
+      "es": "Probióticos en gomitas",
+      "en": "Probiotic gummies"
+    },
+    "category": "probioticos",
+    "what": {
+      "es": "Bacterias vivas, como lactobacilos o bifidobacterias, en forma de gomitas masticables. Suelen traer azúcar o prebióticos.",
+      "en": "Live bacteria, such as lactobacilli or bifidobacteria, as chewable gummies. They usually contain sugar or prebiotics."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la salud del intestino, según Health Canada"
+      ],
+      "en": [
+        "Supporting gut health, according to Health Canada"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada permite decir que los probióticos apoyan la salud intestinal. NCCIH aclara que los efectos dependen de cada cepa y que no se pueden asumir para otras. No evalúa la forma en gomita.",
+      "en": "Health Canada allows saying that probiotics support gut health. NCCIH clarifies that effects depend on each strain and cannot be assumed for others. It does not assess the gummy form."
+    },
+    "cautions": {
+      "es": [
+        "No los uses sin consultar con tu médico si tu sistema inmune está debilitado, según Health Canada.",
+        "Consulta con tu médico si tienes fiebre, vómito, diarrea con sangre o dolor fuerte de vientre.",
+        "NCCIH advierte de infecciones graves en bebés prematuros; no los des a bebés sin indicación médica.",
+        "Las gomitas pueden tener azúcar; si tienes diabetes, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use them without talking with your doctor if your immune system is weakened, according to Health Canada.",
+        "Talk with your doctor if you have fever, vomiting, bloody diarrhea or severe belly pain.",
+        "NCCIH warns of serious infections in premature infants; do not give them to babies without medical advice.",
+        "Gummies may contain sugar; if you have diabetes, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Probiotics monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=probio&lang=eng"
+      },
+      {
+        "name": "NCCIH: Probiotics, usefulness and safety",
+        "url": "https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety"
+      }
+    ],
+    "howToTake": {
+      "es": "Se mastican según la etiqueta, con o sin comida. Revisa en la etiqueta si hay que guardarlas en frío.",
+      "en": "Chewed as the label says, with or without food. Check the label for whether they need refrigeration."
+    },
+    "sideEffects": {
+      "es": [
+        "Gases",
+        "Hinchazón",
+        "Molestias leves de estómago"
+      ],
+      "en": [
+        "Intestinal gas",
+        "Bloating",
+        "Mild stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos que bajan las defensas: consulta con tu médico",
+        "Antibióticos: pueden reducir el efecto de las bacterias"
+      ],
+      "en": [
+        "Medicines that lower immunity: ask your doctor",
+        "Antibiotics: may reduce the effect of the bacteria"
+      ]
+    },
+    "foods": {
+      "es": "Yogur, kéfir, chucrut, kimchi y otros alimentos fermentados.",
+      "en": "Yogurt, kefir, sauerkraut, kimchi and other fermented foods."
+    },
+    "forms": {
+      "es": "Gomitas masticables, a veces con prebióticos.",
+      "en": "Chewable gummies, sometimes with prebiotics."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "womens-probiotic",
+    "name": {
+      "es": "Probiótico para mujeres",
+      "en": "Women's probiotic"
+    },
+    "category": "probioticos",
+    "what": {
+      "es": "Probiótico con cepas de lactobacilos que se estudian para la salud de la vagina y las vías urinarias, como L. rhamnosus y L. reuteri. Se toma por la boca, en cápsulas.",
+      "en": "Probiotic with lactobacillus strains studied for vaginal and urinary health, such as L. rhamnosus and L. reuteri. Taken by mouth as capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Salud vaginal, según estudios con cepas específicas"
+      ],
+      "en": [
+        "Vaginal health, according to studies of specific strains"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Una revisión dice que hay poca evidencia de que los probióticos tomados por la boca lleguen a la vagina, que los efectos dependen de cada cepa y que se necesitan más estudios.",
+      "en": "A review says there is little evidence that probiotics taken by mouth reach the vagina, that effects depend on each strain and that more studies are needed."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes picazón, flujo con mal olor o dolor, consulta con tu médico; no lo trates solo con un probiótico.",
+        "No lo uses sin consultar con tu médico si tu sistema inmune está debilitado.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you have itching, foul-smelling discharge or pain, talk with your doctor; do not treat it with a probiotic alone.",
+        "Do not use it without talking with your doctor if your immune system is weakened.",
+        "If you are pregnant or breastfeeding, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Oral and vaginal probiotic solutions for women's health: narrative review (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11356851/"
+      },
+      {
+        "name": "NCCIH: Probiotics, usefulness and safety",
+        "url": "https://www.nccih.nih.gov/health/probiotics-usefulness-and-safety"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula, con agua, según la etiqueta; algunos requieren guardarse en frío.",
+      "en": "Taken by mouth as a capsule, with water, as the label says; some need refrigeration."
+    },
+    "sideEffects": {
+      "es": [
+        "Gases",
+        "Hinchazón",
+        "Molestias leves de estómago"
+      ],
+      "en": [
+        "Intestinal gas",
+        "Bloating",
+        "Mild stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos que bajan las defensas: consulta con tu médico",
+        "Antibióticos: pueden reducir el efecto de las bacterias"
+      ],
+      "en": [
+        "Medicines that lower immunity: ask your doctor",
+        "Antibiotics: may reduce the effect of the bacteria"
+      ]
+    },
+    "foods": {
+      "es": "Yogur, kéfir y otros alimentos fermentados.",
+      "en": "Yogurt, kefir and other fermented foods."
+    },
+    "forms": {
+      "es": "Cápsulas, a veces con prebióticos.",
+      "en": "Capsules, sometimes with prebiotics."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lactoferrin",
+    "name": {
+      "es": "Lactoferrina",
+      "en": "Lactoferrin"
+    },
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína que se encuentra en la leche y que une el hierro. En suplemento casi siempre viene de la leche de vaca y se vende en cápsulas o polvo.",
+      "en": "A protein found in milk that binds iron. As a supplement it mostly comes from cow's milk and is sold as capsules or powder."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar las defensas, según estudios mayormente de laboratorio",
+        "Aportar proteína de la leche"
+      ],
+      "en": [
+        "Supporting immune defenses, according to mostly lab studies",
+        "Providing a milk protein"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Una revisión de 2023 dice que la mayoría de la evidencia viene de animales y células, y pide más estudios para saber la eficacia y las cantidades seguras. No es una página oficial.",
+      "en": "A 2023 review says most of the evidence comes from animals and cells, and calls for more studies on efficacy and safe amounts. It is not an official page."
+    },
+    "cautions": {
+      "es": [
+        "Evítala si eres alérgica o alérgico a la leche de vaca; consulta con tu médico.",
+        "Si tienes exceso de hierro en el cuerpo o una enfermedad de la sangre, consulta con tu médico antes de usarla.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Avoid it if you are allergic to cow's milk; talk with your doctor.",
+        "If you have iron overload or a blood disorder, talk with your doctor before using it.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Nutraceutical and health-promoting potential of lactoferrin: current knowledge (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10104436/"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula o polvo, con o sin comida, según la etiqueta del producto.",
+      "en": "Taken by mouth as a capsule or powder, with or without food, as the product label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago",
+        "Estreñimiento o diarrea",
+        "Reacción alérgica en personas con alergia a la leche"
+      ],
+      "en": [
+        "Stomach upset",
+        "Constipation or diarrhea",
+        "Allergic reaction in people with milk allergy"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Suplementos de hierro: puede cambiar su absorción; consulta con tu médico",
+        "Medicamentos que se unen al hierro: consulta con tu médico"
+      ],
+      "en": [
+        "Iron supplements: it may change their absorption; ask your doctor",
+        "Medicines that bind iron: ask your doctor"
+      ]
+    },
+    "foods": {
+      "es": "Está en la leche de los mamíferos, incluida la humana, y en el calostro.",
+      "en": "It is found in the milk of mammals, including human milk, and in colostrum."
+    },
+    "forms": {
+      "es": "Cápsulas, polvo y gotas.",
+      "en": "Capsules, powder and drops."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "quercetin-bromelain",
+    "name": {
+      "es": "Quercetina con bromelina",
+      "en": "Quercetin with bromelain"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Mezcla de quercetina, un pigmento de frutas y verduras, con bromelina, una enzima de la piña. Se vende en cápsulas, muy usada en temporada de alergias.",
+      "en": "Blend of quercetin, a pigment found in fruits and vegetables, with bromelain, an enzyme from pineapple. Sold as capsules, often used in allergy season."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de antioxidantes, según Health Canada (quercetina)",
+        "Uso popular en temporada de alergias, sin evidencia sólida"
+      ],
+      "en": [
+        "Source of antioxidants, according to Health Canada (quercetin)",
+        "Popular use in allergy season, without solid evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada describe la quercetina como fuente de antioxidantes y fija límites de cantidad. No hay una fuente oficial sobre la mezcla con bromelina.",
+      "en": "Health Canada describes quercetin as a source of antioxidants and sets amount limits. There is no official source on the blend with bromelain."
+    },
+    "cautions": {
+      "es": [
+        "Pide consejo a tu médico si tomas anticoagulantes u otros medicamentos; pueden interactuar.",
+        "Evítala si eres alérgica o alérgico a la piña o al látex.",
+        "Health Canada pide consultar con el médico para usar la quercetina por más de unas doce semanas.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Ask your doctor if you take blood thinners or other medicines; they may interact.",
+        "Avoid it if you are allergic to pineapple or latex.",
+        "Health Canada asks you to talk with your doctor to use quercetin for more than about twelve weeks.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Quercetin monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=quercetin2&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Quercetin",
+        "url": "https://medlineplus.gov/druginfo/natural/294.html"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula, con una comida, según la etiqueta del producto.",
+      "en": "Taken by mouth as a capsule, with a meal, as the product label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago",
+        "Dolor de cabeza",
+        "Diarrea o náuseas"
+      ],
+      "en": [
+        "Stomach upset",
+        "Headache",
+        "Diarrhea or nausea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: pueden sumar efecto",
+        "Antibióticos: consulta con tu médico antes de combinarlos"
+      ],
+      "en": [
+        "Blood thinners: effects may add up",
+        "Antibiotics: ask your doctor before combining them"
+      ]
+    },
+    "foods": {
+      "es": "La quercetina está en cebolla, manzana, bayas y té; la bromelina, en la piña.",
+      "en": "Quercetin is in onion, apple, berries and tea; bromelain is in pineapple."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la monografía, la quercetina como antioxidante no debe pasar de 1,200 mg al día ni de 600 mg por toma, con comida. No cubre la bromelina.",
+        "en": "Adults: according to the monograph, quercetin as an antioxidant should not exceed 1,200 mg a day or 600 mg per single dose, with food. It does not cover bromelain."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=quercetin2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "nac-respiratory-blend",
+    "name": {
+      "es": "Mezcla respiratoria con NAC",
+      "en": "Respiratory blend with NAC"
+    },
+    "aka": [
+      "NAC",
+      "N-acetilcisteína"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Producto para las vías respiratorias que junta N-acetilcisteína (NAC) con otros ingredientes, como vitamina C, zinc o hierbas. La mezcla cambia mucho entre productos.",
+      "en": "Respiratory product that combines N-acetylcysteine (NAC) with other ingredients, such as vitamin C, zinc or herbs. The mix varies a lot between products."
+    },
+    "usedFor": {
+      "es": [
+        "Uso popular de la NAC para la tos y los pulmones, con evidencia limitada"
+      ],
+      "en": [
+        "Popular NAC use for cough and lungs, with limited evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que la NAC se usa para la tos y otras condiciones del pulmón, pero que no hay buena evidencia para muchos de esos usos. Cada ingrediente extra tiene su propia información.",
+      "en": "MedlinePlus says NAC is used for cough and other lung conditions, but there is no good evidence for many of those uses. Each extra ingredient has its own information."
+    },
+    "cautions": {
+      "es": [
+        "MedlinePlus indica que la FDA ha considerado la NAC un medicamento y no un suplemento; consulta con tu médico.",
+        "No sustituye el tratamiento de un problema respiratorio; si hay falta de aire o fiebre, consulta con tu médico.",
+        "Si estás embarazada o dando pecho, o tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "MedlinePlus says the FDA has treated NAC as a drug rather than a supplement; talk with your doctor.",
+        "It does not replace treatment of a breathing problem; if you have shortness of breath or fever, talk with your doctor.",
+        "If you are pregnant or breastfeeding, or take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: N-acetyl cysteine (NAC)",
+        "url": "https://medlineplus.gov/druginfo/natural/1018.html"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, en cápsula o tableta, con agua, según la etiqueta del producto.",
+      "en": "Taken by mouth as a capsule or tablet, with water, as the product label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas o vómito",
+        "Diarrea",
+        "Olor a azufre en el aliento"
+      ],
+      "en": [
+        "Nausea or vomiting",
+        "Diarrhea",
+        "Sulfur smell on the breath"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Nitroglicerina: la NAC puede causar dolor de cabeza y presión baja; consulta con tu médico",
+        "Medicamentos para la presión: pueden sumar efecto"
+      ],
+      "en": [
+        "Nitroglycerin: NAC may cause headache and low blood pressure; ask your doctor",
+        "Blood pressure medicines: effects may add up"
+      ]
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y polvos.",
+      "en": "Capsules, tablets and powders."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "immune-support-blend",
+    "name": {
+      "es": "Mezcla para las defensas (C, zinc y D)",
+      "en": "Immune support blend (C, zinc and D)"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Producto que junta vitamina C, zinc y vitamina D, a veces con otras plantas, para apoyar las defensas. Se vende en cápsulas, tabletas, polvos o gomitas.",
+      "en": "Product that combines vitamin C, zinc and vitamin D, sometimes with other plants, to support immune defenses. Sold as capsules, tablets, powders or gummies."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el resfriado común, según NCCIH, con resultados mixtos"
+      ],
+      "en": [
+        "Supporting the common cold, according to NCCIH, with mixed results"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que la vitamina C no previene la mayoría de los resfriados y solo acorta un poco los síntomas, y que el zinc oral puede acortarlos si se empieza pronto. No evalúa la mezcla completa.",
+      "en": "NCCIH says vitamin C does not stop most colds and only slightly shortens symptoms, and that oral zinc may shorten them if started early. It does not assess the full blend."
+    },
+    "cautions": {
+      "es": [
+        "Mucha vitamina C causa diarrea y cólicos; mucho zinc por mucho tiempo puede causar falta de cobre.",
+        "Revisa la etiqueta para no sumar de más si ya tomas otros suplementos; consulta con tu médico.",
+        "El zinc puede afectar a algunos antibióticos; consulta con tu médico si tomas medicamentos.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "A lot of vitamin C causes diarrhea and cramps; a lot of zinc for a long time can cause copper deficiency.",
+        "Check the label so you do not add too much if you already take other supplements; talk with your doctor.",
+        "Zinc may affect some antibiotics; talk with your doctor if you take medicines.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: The common cold and complementary health approaches",
+        "url": "https://nccih.nih.gov/health/providers/digest/cold-science"
+      },
+      {
+        "name": "MedlinePlus: Vitamin C",
+        "url": "https://medlineplus.gov/ency/article/002404.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca, con una comida, según la etiqueta del producto, para evitar molestias de estómago.",
+      "en": "Taken by mouth, with a meal, as the product label says, to avoid stomach upset."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Diarrea o cólicos",
+        "Sabor metálico por el zinc"
+      ],
+      "en": [
+        "Nausea",
+        "Diarrhea or cramps",
+        "Metallic taste from zinc"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos antibióticos: el zinc puede cambiar su efecto",
+        "Anticoagulantes: pide consejo a tu médico"
+      ],
+      "en": [
+        "Some antibiotics: zinc may change their effect",
+        "Blood thinners: ask your doctor"
+      ]
+    },
+    "foods": {
+      "es": "Cítricos, pimientos y kiwi dan vitamina C; carnes, mariscos y semillas, zinc; pescado y huevo, vitamina D.",
+      "en": "Citrus, peppers and kiwi give vitamin C; meat, shellfish and seeds give zinc; fish and eggs give vitamin D."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas, polvos y gomitas.",
+      "en": "Capsules, tablets, powders and gummies."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "elderberry-gummies",
+    "name": {
+      "es": "Saúco en gomitas",
+      "en": "Elderberry gummies"
+    },
+    "aka": [
+      "sauco",
+      "elderberry"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Extracto o jugo de las bayas del saúco negro en forma de gomitas masticables. Suelen traer azúcar y a veces vitamina C o zinc.",
+      "en": "Extract or juice of black elderberry berries as chewable gummies. They usually contain sugar and sometimes vitamin C or zinc."
+    },
+    "usedFor": {
+      "es": [
+        "Síntomas de resfriado y gripe, según estudios preliminares"
+      ],
+      "en": [
+        "Cold and flu symptoms, according to preliminary studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "NCCIH dice que hay pocos estudios y que algunos sugieren alivio de síntomas de resfriado o gripe, pero no hay buena evidencia para el COVID-19. No habla de las gomitas.",
+      "en": "NCCIH says there are few studies and some suggest relief of cold or flu symptoms, but there is no good evidence for COVID-19. It does not discuss gummies."
+    },
+    "cautions": {
+      "es": [
+        "Las bayas crudas o verdes y las hojas o tallos del saúco son venenosas; compra solo productos hechos para tomar.",
+        "No uses el saúco para tratar el COVID-19.",
+        "Hay poca información sobre su seguridad en el embarazo y la lactancia; consulta con tu médico.",
+        "Si tomas medicamentos, consulta con tu médico; las gomitas pueden tener azúcar."
+      ],
+      "en": [
+        "Raw or unripe berries and elder leaves or stems are poisonous; buy only products made for consumption.",
+        "Do not use elderberry to treat COVID-19.",
+        "Little is known about its safety in pregnancy and breastfeeding; talk with your doctor.",
+        "If you take medicines, talk with your doctor; gummies may contain sugar."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: Elderberry, usefulness and safety",
+        "url": "https://www.nccih.nih.gov/health/elderberry"
+      }
+    ],
+    "howToTake": {
+      "es": "Se mastican según la etiqueta, con o sin comida. Sigue la cantidad que indica el producto.",
+      "en": "Chewed as the label says, with or without food. Follow the amount on the product."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago",
+        "Náuseas o diarrea si hay exceso",
+        "Reacción alérgica en personas sensibles"
+      ],
+      "en": [
+        "Stomach upset",
+        "Nausea or diarrhea if taken in excess",
+        "Allergic reaction in sensitive people"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos que bajan las defensas: consulta con tu médico",
+        "Medicamentos para la diabetes: las gomitas pueden tener azúcar"
+      ],
+      "en": [
+        "Medicines that lower immunity: ask your doctor",
+        "Diabetes medicines: gummies may contain sugar"
+      ]
+    },
+    "foods": {
+      "es": "Las bayas cocidas del saúco negro en jarabes, jaleas y jugos.",
+      "en": "Cooked black elderberries in syrups, jellies and juices."
+    },
+    "forms": {
+      "es": "Gomitas masticables.",
+      "en": "Chewable gummies."
+    },
+    "reviewed": false
+  },
+  {
+    "id": "zinc-lozenges",
+    "name": {
+      "es": "Zinc en pastillas para chupar",
+      "en": "Zinc lozenges"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Zinc en forma de pastilla que se disuelve despacio en la boca, casi siempre como acetato o gluconato de zinc. Se usa al empezar un resfriado.",
+      "en": "Zinc as a lozenge that dissolves slowly in the mouth, usually as zinc acetate or gluconate. Used at the start of a cold."
+    },
+    "usedFor": {
+      "es": [
+        "Acortar los síntomas del resfriado si se empieza pronto, según NCCIH"
+      ],
+      "en": [
+        "Shortening cold symptoms if started early, according to NCCIH"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "NCCIH dice que las pastillas de zinc pueden acortar el resfriado si se empiezan en las primeras 24 horas y se usan menos de dos semanas. No parecen ayudar a evitar el resfriado.",
+      "en": "NCCIH says zinc lozenges may shorten a cold if started within the first 24 hours and used for under two weeks. They do not appear to help avoid catching a cold."
+    },
+    "cautions": {
+      "es": [
+        "Nunca uses zinc dentro de la nariz: se ha ligado a la pérdida del olfato, a veces permanente.",
+        "El uso largo o en cantidades altas puede causar falta de cobre; no pases de la etiqueta.",
+        "Puede afectar a algunos antibióticos; consulta con tu médico si tomas medicamentos.",
+        "Si estás embarazada o dando pecho, consulta con tu médico."
+      ],
+      "en": [
+        "Never use zinc inside the nose: it has been linked to loss of smell, sometimes permanent.",
+        "Long-term use or high amounts can cause copper deficiency; do not go over the label.",
+        "It may affect some antibiotics; talk with your doctor if you take medicines.",
+        "If you are pregnant or breastfeeding, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "NCCIH: The common cold and complementary health approaches",
+        "url": "https://nccih.nih.gov/health/providers/digest/cold-science"
+      },
+      {
+        "name": "MedlinePlus: Zinc in diet",
+        "url": "https://medlineplus.gov/ency/article/002416.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Se dejan disolver despacio en la boca, sin masticar, repartidas en el día, según la etiqueta.",
+      "en": "They are left to dissolve slowly in the mouth, without chewing, spread through the day, as the label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Mal sabor o irritación de la garganta",
+        "Diarrea"
+      ],
+      "en": [
+        "Nausea",
+        "Bad taste or throat irritation",
+        "Diarrhea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos antibióticos: el zinc puede cambiar su efecto",
+        "Penicilamina: el zinc puede bajar su efecto"
+      ],
+      "en": [
+        "Some antibiotics: zinc may change their effect",
+        "Penicillamine: zinc may lower its effect"
+      ]
+    },
+    "foods": {
+      "es": "Ostras, carne de res, semillas de calabaza, legumbres y nueces aportan zinc.",
+      "en": "Oysters, beef, pumpkin seeds, legumes and nuts provide zinc."
+    },
+    "forms": {
+      "es": "Pastillas para chupar, a veces con vitamina C o hierbas.",
+      "en": "Lozenges, sometimes with vitamin C or herbs."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "En un metaanálisis de 3 ensayos con pastillas de acetato de zinc se usaron de 80 a 92 mg de zinc al día, por menos de 2 semanas, según la fuente.",
+        "en": "In a meta-analysis of 3 trials of zinc acetate lozenges, 80 to 92 mg of zinc a day were used, for under 2 weeks, according to the source."
+      },
+      "source": "https://nccih.nih.gov/health/providers/digest/cold-science"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "calcium-ascorbate",
+    "name": {
+      "es": "Ascorbato de calcio (vitamina C tamponada)",
+      "en": "Calcium ascorbate (buffered vitamin C)"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina C unida al calcio. Es una sal menos ácida que el ácido ascórbico y por eso se vende como vitamina C «tamponada» o suave para el estómago.",
+      "en": "Vitamin C bound to calcium. It is a less acidic salt than ascorbic acid, so it is sold as «buffered» vitamin C that is gentler on the stomach."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitamina C y algo de calcio",
+        "Ayudar en la formación de colágeno y en la cicatrización, según la fuente"
+      ],
+      "en": [
+        "Providing vitamin C and some calcium",
+        "Helping collagen formation and wound healing, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada acepta esta sal como fuente de vitamina C y de calcio. No hay pruebas de que sea mejor que otras formas de vitamina C.",
+      "en": "Health Canada accepts this salt as a source of vitamin C and calcium. There is no proof it is better than other forms of vitamin C."
+    },
+    "cautions": {
+      "es": [
+        "Las cantidades altas de vitamina C pueden dar malestar de estómago y diarrea, y rara vez cálculos en el riñón.",
+        "Cuenta también el calcio que aporta esta sal junto con el de otros suplementos.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "High amounts of vitamin C can cause stomach upset and diarrhea, and rarely kidney stones.",
+        "Count the calcium this salt provides together with calcium from other supplements.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Vitamin C",
+        "url": "https://medlineplus.gov/ency/article/002404.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, y separado unas horas de otras medicinas, como pide la fuente para los productos con calcio.",
+      "en": "With food, and a few hours apart from other medicines, as the source asks for products with calcium."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Diarrea",
+        "Gases o hinchazón"
+      ],
+      "en": [
+        "Stomach upset",
+        "Diarrhea",
+        "Gas or bloating"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "El calcio puede estorbar la absorción de algunas medicinas; sepáralas unas horas.",
+        "La vitamina C ayuda a absorber el hierro; tenlo en cuenta si tomas hierro."
+      ],
+      "en": [
+        "Calcium can interfere with the absorption of some medicines; space them a few hours apart.",
+        "Vitamin C helps absorb iron; keep it in mind if you take iron."
+      ]
+    },
+    "foods": {
+      "es": "La vitamina C está en cítricos, fresas, kiwi, pimientos, brócoli y tomates. El calcio, en lácteos, hojas verdes y sardinas con espinas.",
+      "en": "Vitamin C is in citrus, strawberries, kiwi, peppers, broccoli and tomatoes. Calcium is in dairy, leafy greens and canned sardines with bones."
+    },
+    "forms": {
+      "es": "Polvo cristalino, cápsulas y tabletas.",
+      "en": "Crystalline powder, capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, hasta 2,000 mg de vitamina C y hasta 1,500 mg de calcio en total al día en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, up to 2,000 mg of vitamin C and up to 1,500 mg of calcium in total per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "liposomal-vitamin-c",
+    "name": {
+      "es": "Vitamina C liposomal",
+      "en": "Liposomal vitamin C"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina C mezclada con fosfolípidos (grasas parecidas a las de las células) en un líquido. El fabricante dice que así se absorbe mejor, pero eso no está confirmado por una fuente oficial.",
+      "en": "Vitamin C mixed with phospholipids (fats similar to those in cells) in a liquid. The manufacturer says it is absorbed better this way, but no official source confirms that."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitamina C",
+        "Formar colágeno y ayudar a cicatrizar, según la fuente de la vitamina C"
+      ],
+      "en": [
+        "Providing vitamin C",
+        "Collagen formation and wound healing, according to the vitamin C source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La vitamina C está bien estudiada, pero la forma liposomal no tiene revisión oficial. La cantidad que trae viene de la etiqueta del fabricante.",
+      "en": "Vitamin C is well studied, but the liposomal form has no official review. The amount it contains comes from the manufacturer's label."
+    },
+    "cautions": {
+      "es": [
+        "Cantidades altas de vitamina C pueden causar malestar de estómago y diarrea.",
+        "Algunos productos traen sodio; revísalo si cuidas la sal.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "High amounts of vitamin C can cause stomach upset and diarrhea.",
+        "Some products contain sodium; check it if you watch your salt.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/199733.pdf",
+        "kind": "fabricante"
+      },
+      {
+        "name": "MedlinePlus: Vitamin C",
+        "url": "https://medlineplus.gov/ency/article/002404.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Líquido que se agita bien y se mezcla con un poco de agua o jugo, según la etiqueta del fabricante. Se guarda en frío después de abrirlo.",
+      "en": "A liquid that is shaken well and mixed with a little water or juice, according to the manufacturer's label. Keep it cold after opening."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Diarrea",
+        "Sabor fuerte o textura grasosa en algunas personas"
+      ],
+      "en": [
+        "Stomach upset",
+        "Diarrhea",
+        "Strong taste or a greasy feel in some people"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La vitamina C puede aumentar la absorción del hierro.",
+        "Si tomas medicinas para los cálculos del riñón o tienes antecedentes de ellos, habla con tu médico."
+      ],
+      "en": [
+        "Vitamin C can increase iron absorption.",
+        "If you take medicines for kidney stones or have had them, talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "La vitamina C natural está en cítricos, kiwi, fresas, pimientos y brócoli.",
+      "en": "Natural vitamin C is in citrus, kiwi, strawberries, peppers and broccoli."
+    },
+    "forms": {
+      "es": "Líquido en frasco; también hay cápsulas y sobres.",
+      "en": "Liquid in a bottle; there are also capsules and packets."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 1 cucharadita (5 ml) con una onza de agua o jugo; esa porción trae 1,000 mg de vitamina C.",
+        "en": "Per the manufacturer's label: 1 teaspoon (5 ml) with one ounce of water or juice; that serving has 1,000 mg of vitamin C."
+      },
+      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/199733.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-d3-k2",
+    "name": {
+      "es": "Vitamina D3 con K2",
+      "en": "Vitamin D3 with K2"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Combinación de vitamina D3 (colecalciferol) y vitamina K2 (menaquinona) en un solo producto. La vitamina D ayuda a absorber el calcio y la K2 se estudia por su papel en los huesos.",
+      "en": "A combination of vitamin D3 (cholecalciferol) and vitamin K2 (menaquinone) in one product. Vitamin D helps absorb calcium, and K2 is studied for its role in bones."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a absorber y usar el calcio y el fósforo, según la fuente",
+        "Mantener los huesos, según la fuente"
+      ],
+      "en": [
+        "Helping absorb and use calcium and phosphorus, according to the source",
+        "Maintaining bones, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada reconoce la vitamina D para los huesos y acepta la K2 como ingrediente complementario. La mezcla en sí no tiene una revisión oficial propia.",
+      "en": "Health Canada recognizes vitamin D for bones and accepts K2 as a complementary ingredient. The mix itself has no official review of its own."
+    },
+    "cautions": {
+      "es": [
+        "La K2 puede cambiar el efecto de los anticoagulantes; consulta con tu médico antes de usarla si los tomas.",
+        "No lo uses si tienes calcio alto en la sangre o en la orina, ni si tienes problemas de riñón, sin hablar con tu médico.",
+        "Demasiada vitamina D puede dar náuseas, debilidad y problemas de riñón. Si notas síntomas, déjalo y consulta con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "K2 can change the effect of blood thinners; talk with your doctor before using it if you take them.",
+        "Do not use it if you have high calcium in the blood or urine, or kidney problems, without talking with your doctor.",
+        "Too much vitamin D can cause nausea, weakness and kidney problems. If you notice symptoms, stop and talk with your doctor.",
+        "If you are pregnant or breastfeeding, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Vitamin D monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Vitamin D",
+        "url": "https://medlineplus.gov/ency/article/002405.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida que tenga algo de grasa, y con suficiente calcio en tu alimentación, como pide la fuente.",
+      "en": "With a meal that has some fat, and with enough calcium in your diet, as the source asks."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas o estreñimiento",
+        "Sed, debilidad o cansancio si hay exceso de vitamina D"
+      ],
+      "en": [
+        "Nausea or constipation",
+        "Thirst, weakness or tiredness if there is too much vitamin D"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes como la warfarina: la vitamina K puede cambiar su efecto.",
+        "Antiácidos, anticonvulsivos, estatinas, esteroides y diuréticos tiazídicos pueden interactuar con la vitamina D.",
+        "Otros suplementos con vitamina D o calcio."
+      ],
+      "en": [
+        "Blood thinners such as warfarin: vitamin K can change their effect.",
+        "Antacids, anticonvulsants, statins, steroids and thiazide diuretics can interact with vitamin D.",
+        "Other supplements with vitamin D or calcium."
+      ]
+    },
+    "foods": {
+      "es": "La vitamina D está en pescados grasos, yema de huevo y alimentos fortificados. La vitamina K de tipo menaquinona está en quesos, huevos y alimentos fermentados.",
+      "en": "Vitamin D is in fatty fish, egg yolk and fortified foods. Vitamin K of the menaquinone type is in cheese, eggs and fermented foods."
+    },
+    "forms": {
+      "es": "Gotas, cápsulas blandas y tabletas.",
+      "en": "Drops, softgels and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más: según la fuente, de 25 a 62.5 µg (1,000 a 2,500 UI) de vitamina D3 y hasta 120 µg de vitamina K2 (19 años o más).",
+        "en": "Adults 18 and older: according to the source, 25 to 62.5 µg (1,000 to 2,500 IU) of vitamin D3 and up to 120 µg of vitamin K2 (19 and older)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-a-palmitate",
+    "name": {
+      "es": "Vitamina A (palmitato de retinilo)",
+      "en": "Vitamin A (retinyl palmitate)"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma de vitamina A ya lista para usar (retinol unido a un ácido graso). Es la vitamina A de los multivitamínicos y de los alimentos fortificados.",
+      "en": "A ready-to-use form of vitamin A (retinol bound to a fatty acid). It is the vitamin A found in multivitamins and fortified foods."
+    },
+    "usedFor": {
+      "es": [
+        "Mantener la visión, la piel y las mucosas, según la fuente",
+        "Apoyar el sistema inmune, según la fuente"
+      ],
+      "en": [
+        "Maintaining vision, skin and mucous membranes, according to the source",
+        "Supporting the immune system, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada lista el palmitato de retinilo con un tope de cantidad. MedlinePlus advierte que el exceso de vitamina A se acumula y puede enfermar.",
+      "en": "Health Canada lists retinyl palmitate with an upper limit. MedlinePlus warns that too much vitamin A builds up and can make you sick."
+    },
+    "cautions": {
+      "es": [
+        "Demasiada vitamina A se acumula en el cuerpo y puede ser tóxica, sobre todo en niños.",
+        "Cantidades altas durante el embarazo pueden causar defectos de nacimiento; consulta con tu médico antes de usarla.",
+        "Si fumas o tomas betacaroteno, habla con tu médico antes de combinarlos."
+      ],
+      "en": [
+        "Too much vitamin A builds up in the body and can be toxic, especially in children.",
+        "High amounts during pregnancy can cause birth defects; talk with your doctor before using it.",
+        "If you smoke or take beta-carotene, talk with your doctor before combining them."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Vitamin A",
+        "url": "https://medlineplus.gov/ency/article/002400.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con una comida que tenga algo de grasa, porque la vitamina A se absorbe mejor así.",
+      "en": "With a meal that has some fat, because vitamin A is absorbed better that way."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza y náuseas con exceso",
+        "Piel seca o descamada",
+        "Dolor de huesos con uso largo y exceso"
+      ],
+      "en": [
+        "Headache and nausea with excess",
+        "Dry or peeling skin",
+        "Bone pain with long, excessive use"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Otros productos con vitamina A o betacaroteno suman la cantidad total.",
+        "Medicinas para el acné derivadas de la vitamina A pueden sumar efectos."
+      ],
+      "en": [
+        "Other products with vitamin A or beta-carotene add to the total.",
+        "Acne medicines derived from vitamin A can add up effects."
+      ]
+    },
+    "foods": {
+      "es": "Hígado, pescados como arenque y salmón, huevos, lácteos y cereales fortificados. El betacaroteno está en zanahorias, camote y espinacas.",
+      "en": "Liver, fish such as herring and salmon, eggs, dairy and fortified cereals. Beta-carotene is in carrots, sweet potato and spinach."
+    },
+    "forms": {
+      "es": "Cápsulas blandas, tabletas y gotas.",
+      "en": "Softgels, tablets and drops."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, hasta 3,022 µg RAE de vitamina A como palmitato de retinilo en total al día.",
+        "en": "Adults 19 and older: according to the source, up to 3,022 µg RAE of vitamin A as retinyl palmitate in total per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "mixed-tocopherols",
+    "name": {
+      "es": "Tocoferoles mixtos (vitamina E)",
+      "en": "Mixed tocopherols (vitamin E)"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina E que trae varias formas de tocoferol (alfa, beta, gamma y delta) en lugar de solo alfa. Así se parece más a la vitamina E de los alimentos.",
+      "en": "Vitamin E that contains several forms of tocopherol (alpha, beta, gamma and delta) instead of alpha alone. This makes it closer to the vitamin E in food."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitamina E como antioxidante",
+        "Proteger las grasas del cuerpo de la oxidación, según la fuente"
+      ],
+      "en": [
+        "Providing vitamin E as an antioxidant",
+        "Protecting body fats from oxidation, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada y MedlinePlus hablan de la vitamina E en general, sobre todo del alfa-tocoferol. La mezcla de tocoferoles no tiene una revisión oficial propia.",
+      "en": "Health Canada and MedlinePlus talk about vitamin E in general, mostly alpha-tocopherol. The mix of tocopherols has no official review of its own."
+    },
+    "cautions": {
+      "es": [
+        "Las cantidades altas de vitamina E en suplemento pueden aumentar el riesgo de sangrado, incluso en el cerebro.",
+        "Si tomas anticoagulantes o tienes cáncer, enfermedad del corazón o diabetes, consulta con tu médico antes de usarla.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "High amounts of vitamin E as a supplement may raise the risk of bleeding, including in the brain.",
+        "If you take blood thinners or have cancer, heart disease or diabetes, talk with your doctor before using it.",
+        "If you are pregnant or breastfeeding, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Vitamin E",
+        "url": "https://medlineplus.gov/ency/article/002406.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con una comida que tenga algo de grasa, porque la vitamina E se absorbe con grasa.",
+      "en": "With a meal that has some fat, because vitamin E is absorbed with fat."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Náuseas",
+        "Más facilidad para sangrar con cantidades altas"
+      ],
+      "en": [
+        "Stomach upset",
+        "Nausea",
+        "Easier bleeding with high amounts"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiplaquetarios: pueden aumentar el riesgo de sangrado.",
+        "Vitamina K y otros suplementos que afectan la sangre."
+      ],
+      "en": [
+        "Blood thinners and antiplatelet drugs: they can increase the bleeding risk.",
+        "Vitamin K and other supplements that affect the blood."
+      ]
+    },
+    "foods": {
+      "es": "Aceites vegetales (girasol, germen de trigo), almendras, avellanas, semillas de girasol y verduras de hoja verde.",
+      "en": "Vegetable oils (sunflower, wheat germ), almonds, hazelnuts, sunflower seeds and leafy green vegetables."
+    },
+    "forms": {
+      "es": "Cápsulas blandas y aceites.",
+      "en": "Softgels and oils."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, hasta 1,000 mg de alfa-tocoferol en total al día de todas las fuentes. La cantidad es la del alfa-tocoferol.",
+        "en": "Adults 19 and older: according to the source, up to 1,000 mg of alpha-tocopherol in total per day from all sources. The amount is that of alpha-tocopherol."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "tocotrienols",
+    "name": {
+      "es": "Tocotrienoles",
+      "en": "Tocotrienols"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Otro grupo de compuestos de la familia de la vitamina E, que se extrae sobre todo del aceite de palma o del salvado de arroz. Se vende en cápsulas blandas.",
+      "en": "Another group of compounds in the vitamin E family, mostly extracted from palm oil or rice bran. It is sold in softgels."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que aporta una forma de vitamina E",
+        "Se vende como antioxidante, según la etiqueta"
+      ],
+      "en": [
+        "The manufacturer says it provides a form of vitamin E",
+        "Sold as an antioxidant, according to the label"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para los tocotrienoles.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for tocotrienols."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta pide consultar con tu médico si tomas anticoagulantes o antiplaquetarios, o si tienes un trastorno de sangrado.",
+        "Si estás embarazada o dando pecho, o tienes una enfermedad, consulta con tu médico antes de usarlo.",
+        "No pases la cantidad que indica la etiqueta."
+      ],
+      "en": [
+        "The label asks you to talk with your doctor if you take blood thinners or antiplatelet drugs, or have a bleeding disorder.",
+        "If you are pregnant or breastfeeding, or have a medical condition, talk with your doctor before using it.",
+        "Do not go over the amount on the label."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/231799.pdf",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Cápsula blanda con las comidas, según la etiqueta del fabricante, o como indique un profesional de la salud.",
+      "en": "A softgel with meals, according to the manufacturer's label, or as a health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Náuseas"
+      ],
+      "en": [
+        "Stomach upset",
+        "Nausea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiplaquetarios, según la advertencia de la etiqueta."
+      ],
+      "en": [
+        "Blood thinners and antiplatelet drugs, per the label warning."
+      ]
+    },
+    "foods": {
+      "es": "Aceite de palma, salvado de arroz, cebada y avena, en cantidades pequeñas.",
+      "en": "Palm oil, rice bran, barley and oats, in small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas blandas de gelatina o vegetales.",
+      "en": "Softgels, gelatin-based or vegetarian."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 1 cápsula blanda 2 veces al día; cada una trae 50 mg de tocotrienoles mixtos.",
+        "en": "Per the manufacturer's label: 1 softgel 2 times a day; each one has 50 mg of mixed tocotrienols."
+      },
+      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/231799.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "benfotiamine",
+    "name": {
+      "es": "Benfotiamina (vitamina B1)",
+      "en": "Benfotiamine (vitamin B1)"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma de vitamina B1 (tiamina) que se disuelve en grasa. Health Canada la lista como una fuente permitida de tiamina.",
+      "en": "A form of vitamin B1 (thiamine) that dissolves in fat. Health Canada lists it as an accepted source of thiamine."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitamina B1",
+        "Apoyar la producción de energía y la función de los nervios, según la fuente"
+      ],
+      "en": [
+        "Providing vitamin B1",
+        "Supporting energy production and nerve function, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda la tiamina en general. No hay una revisión oficial de la benfotiamina como producto aparte.",
+      "en": "The source supports thiamine in general. There is no official review of benfotiamine as a separate product."
+    },
+    "cautions": {
+      "es": [
+        "MedlinePlus no conoce intoxicaciones por exceso de tiamina, pero no uses cantidades más altas que las de la etiqueta.",
+        "Si tienes diabetes, daño de nervios o tomas medicinas, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "MedlinePlus knows of no poisoning from too much thiamine, but do not use more than the label says.",
+        "If you have diabetes, nerve damage or take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Thiamin",
+        "url": "https://medlineplus.gov/ency/article/002401.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida o sin ella, según como lo tolere tu estómago.",
+      "en": "With or without food, depending on how your stomach tolerates it."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago leve",
+        "Náuseas"
+      ],
+      "en": [
+        "Mild stomach upset",
+        "Nausea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Si bebes alcohol con frecuencia, habla con tu médico: el alcohol baja la tiamina."
+      ],
+      "en": [
+        "If you drink alcohol often, talk with your doctor: alcohol lowers thiamine."
+      ]
+    },
+    "foods": {
+      "es": "La tiamina está en cereales integrales y enriquecidos, germen de trigo, cerdo, pescado, huevo, legumbres y semillas.",
+      "en": "Thiamine is in whole and enriched grains, wheat germ, pork, fish, eggs, legumes and seeds."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, hasta 100 mg de tiamina en total al día en productos de salud natural.",
+        "en": "Adults: according to the source, up to 100 mg of thiamine in total per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "methylated-b-complex",
+    "name": {
+      "es": "Complejo B metilado",
+      "en": "Methylated B complex"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Mezcla de vitaminas del grupo B que usa formas ya activadas, como la metilcobalamina (B12) y el folato metilado, en lugar de las formas comunes.",
+      "en": "A mix of B vitamins that uses already-activated forms, such as methylcobalamin (B12) and methylated folate, instead of the common forms."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitaminas B",
+        "Apoyar el metabolismo y los nervios, según la fuente"
+      ],
+      "en": [
+        "Providing B vitamins",
+        "Supporting metabolism and nerves, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada acepta la metilcobalamina y el folato como fuentes. No hay pruebas de que las formas metiladas funcionen mejor que las comunes.",
+      "en": "Health Canada accepts methylcobalamin and folate as sources. There is no proof methylated forms work better than common ones."
+    },
+    "cautions": {
+      "es": [
+        "La vitamina B6 en cantidades altas puede dañar los nervios (hormigueo o adormecimiento); si lo notas, déjala y consulta con tu médico.",
+        "La niacina puede enrojecer la piel en personas sensibles.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Vitamin B6 in high amounts can damage nerves (tingling or numbness); if you notice it, stop and talk with your doctor.",
+        "Niacin can flush the skin in sensitive people.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Vitamin B12",
+        "url": "https://medlineplus.gov/ency/article/002403.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con una comida, por la mañana, para que no caiga pesado al estómago.",
+      "en": "With a meal, in the morning, so it is easier on the stomach."
+    },
+    "sideEffects": {
+      "es": [
+        "Orina muy amarilla o fosforescente",
+        "Náuseas",
+        "Hormigueo con exceso de piridoxina"
+      ],
+      "en": [
+        "Bright yellow urine",
+        "Nausea",
+        "Tingling with excess pyridoxine"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos anticonvulsivos y la metformina pueden bajar la vitamina cobalamina.",
+        "Medicinas con metotrexato o para la epilepsia pueden cambiar el efecto del folato."
+      ],
+      "en": [
+        "Some anticonvulsants and metformin can lower cobalamin.",
+        "Medicines with methotrexate or for epilepsy can change the effect of folate."
+      ]
+    },
+    "foods": {
+      "es": "Carnes, pescado, huevos, lácteos, legumbres, cereales fortificados y verduras de hoja verde.",
+      "en": "Meat, fish, eggs, dairy, legumes, fortified cereals and leafy greens."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y gotas.",
+      "en": "Capsules, tablets and drops."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, hasta 1,000 µg de vitamina B12, 1,000 µg de folato y 100 mg de vitamina B6 al día en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, up to 1,000 µg of vitamin B12, 1,000 µg of folate and 100 mg of vitamin B6 per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-malate",
+    "name": {
+      "es": "Malato de magnesio",
+      "en": "Magnesium malate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Magnesio unido al ácido málico, que está en las manzanas. Health Canada lo acepta como fuente de magnesio.",
+      "en": "Magnesium bound to malic acid, found in apples. Health Canada accepts it as a source of magnesium."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar magnesio",
+        "Apoyar los músculos y los nervios, según la fuente"
+      ],
+      "en": [
+        "Providing magnesium",
+        "Supporting muscles and nerves, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda el magnesio en general. No hay una revisión oficial del malato como producto aparte.",
+      "en": "The source supports magnesium in general. There is no official review of malate as a separate product."
+    },
+    "cautions": {
+      "es": [
+        "Demasiado magnesio da diarrea; las personas con problemas de riñón no deben usarlo sin hablar con su médico.",
+        "No existe prueba oficial de que sirva más que otras formas para el cansancio o el dolor muscular.",
+        "Si tomas medicinas, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much magnesium causes diarrhea; people with kidney problems should not use it without talking with their doctor.",
+        "There is no official proof that it works better than other forms for tiredness or muscle pain.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida si te cae pesado al estómago, a cualquier hora.",
+      "en": "With food if it upsets your stomach, at any time."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea",
+        "Náuseas",
+        "Calambres de estómago"
+      ],
+      "en": [
+        "Diarrhea",
+        "Nausea",
+        "Stomach cramps"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede estorbar la absorción de algunos antibióticos y de medicinas para los huesos; sepáralos unas horas.",
+        "Diuréticos y medicinas para el corazón pueden cambiar los niveles de magnesio."
+      ],
+      "en": [
+        "It can interfere with the absorption of some antibiotics and bone medicines; space them a few hours apart.",
+        "Diuretics and heart medicines can change magnesium levels."
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde, plátano, aguacate, almendras, legumbres, semillas, tofu, cereales integrales y leche.",
+      "en": "Leafy green vegetables, banana, avocado, almonds, legumes, seeds, tofu, whole grains and milk."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 20 a 500 mg de magnesio elemental al día en productos de salud natural; con más de 350 mg puede dar diarrea. La cantidad es la del magnesio, no la del compuesto.",
+        "en": "Adults 19 and older: according to the source, 20 to 500 mg of elemental magnesium per day in natural health products; above 350 mg it may cause diarrhea. The amount is that of magnesium, not of the compound."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-taurate",
+    "name": {
+      "es": "Taurato de magnesio",
+      "en": "Magnesium taurate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Magnesio unido a la taurina, un aminoácido. Health Canada lo acepta como fuente de magnesio.",
+      "en": "Magnesium bound to taurine, an amino acid. Health Canada accepts it as a source of magnesium."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar magnesio",
+        "Apoyar la función de los músculos, incluido el del corazón, según la fuente"
+      ],
+      "en": [
+        "Providing magnesium",
+        "Supporting muscle function, including the heart muscle, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda el magnesio en general. No hay una revisión oficial del taurato como producto aparte.",
+      "en": "The source supports magnesium in general. There is no official review of taurate as a separate product."
+    },
+    "cautions": {
+      "es": [
+        "Demasiado magnesio da diarrea; las personas con problemas de riñón no deben usarlo sin hablar con su médico.",
+        "Si tienes problemas del corazón o de la presión, consulta con tu médico antes de usarlo.",
+        "Si tomas medicinas, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much magnesium causes diarrhea; people with kidney problems should not use it without talking with their doctor.",
+        "If you have heart or blood pressure problems, talk with your doctor before using it.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, a cualquier hora; algunas personas lo toman por la noche.",
+      "en": "With food, at any time; some people take it in the evening."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea",
+        "Náuseas",
+        "Calambres de estómago"
+      ],
+      "en": [
+        "Diarrhea",
+        "Nausea",
+        "Stomach cramps"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede estorbar la absorción de algunos antibióticos y de medicinas para los huesos; sepáralos unas horas.",
+        "Diuréticos y medicinas para el corazón pueden cambiar los niveles de magnesio."
+      ],
+      "en": [
+        "It can interfere with the absorption of some antibiotics and bone medicines; space them a few hours apart.",
+        "Diuretics and heart medicines can change magnesium levels."
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde, plátano, aguacate, almendras, legumbres, semillas, tofu, cereales integrales y leche.",
+      "en": "Leafy green vegetables, banana, avocado, almonds, legumes, seeds, tofu, whole grains and milk."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 20 a 500 mg de magnesio elemental al día en productos de salud natural; con más de 350 mg puede dar diarrea. La cantidad es la del magnesio, no la del compuesto.",
+        "en": "Adults 19 and older: according to the source, 20 to 500 mg of elemental magnesium per day in natural health products; above 350 mg it may cause diarrhea. The amount is that of magnesium, not of the compound."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-chloride",
+    "name": {
+      "es": "Cloruro de magnesio",
+      "en": "Magnesium chloride"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Sal de magnesio que se disuelve bien en agua. Se vende en polvo, escamas o líquido, y Health Canada la acepta como fuente de magnesio.",
+      "en": "A magnesium salt that dissolves well in water. It is sold as powder, flakes or liquid, and Health Canada accepts it as a source of magnesium."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar magnesio",
+        "Apoyar el equilibrio de electrolitos, según la fuente"
+      ],
+      "en": [
+        "Providing magnesium",
+        "Supporting electrolyte balance, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda el magnesio en general. Los usos en la piel o en baños no están cubiertos por esta fuente.",
+      "en": "The source supports magnesium in general. Uses on the skin or in baths are not covered by this source."
+    },
+    "cautions": {
+      "es": [
+        "Demasiado magnesio da diarrea; las personas con problemas de riñón no deben usarlo sin hablar con su médico.",
+        "Tomado por la boca puede ser laxante en cantidades altas.",
+        "Si tomas medicinas, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much magnesium causes diarrhea; people with kidney problems should not use it without talking with their doctor.",
+        "Taken by mouth it can act as a laxative in high amounts.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Disuelto en agua o jugo, con comida, para que el sabor salado sea más suave.",
+      "en": "Dissolved in water or juice, with food, so the salty taste is milder."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea",
+        "Náuseas",
+        "Calambres de estómago"
+      ],
+      "en": [
+        "Diarrhea",
+        "Nausea",
+        "Stomach cramps"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede estorbar la absorción de algunos antibióticos y de medicinas para los huesos; sepáralos unas horas.",
+        "Diuréticos y medicinas para el corazón pueden cambiar los niveles de magnesio."
+      ],
+      "en": [
+        "It can interfere with the absorption of some antibiotics and bone medicines; space them a few hours apart.",
+        "Diuretics and heart medicines can change magnesium levels."
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde, plátano, aguacate, almendras, legumbres, semillas, tofu, cereales integrales y leche.",
+      "en": "Leafy green vegetables, banana, avocado, almonds, legumes, seeds, tofu, whole grains and milk."
+    },
+    "forms": {
+      "es": "Escamas, polvo, líquido y tabletas.",
+      "en": "Flakes, powder, liquid and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 20 a 500 mg de magnesio elemental al día en productos de salud natural; con más de 350 mg puede dar diarrea. La cantidad es la del magnesio, no la del compuesto.",
+        "en": "Adults 19 and older: according to the source, 20 to 500 mg of elemental magnesium per day in natural health products; above 350 mg it may cause diarrhea. The amount is that of magnesium, not of the compound."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "zinc-picolinate",
+    "name": {
+      "es": "Picolinato de zinc",
+      "en": "Zinc picolinate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Zinc unido al ácido picolínico. Se vende como una forma que el cuerpo absorbe con facilidad, aunque eso no está confirmado por una fuente oficial.",
+      "en": "Zinc bound to picolinic acid. It is sold as a form the body absorbs easily, although no official source confirms that."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar zinc",
+        "Apoyar la piel, el sistema inmune y los huesos, según la fuente"
+      ],
+      "en": [
+        "Providing zinc",
+        "Supporting skin, the immune system and bones, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo acepta con un tope más bajo que otras sales de zinc, solo para adultos y con límite de tiempo.",
+      "en": "Health Canada accepts it with a lower limit than other zinc salts, for adults only and with a time limit."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o dando pecho, según la fuente.",
+        "Úsalo solo en adultos y consulta con tu médico antes de pasar de doce semanas.",
+        "El zinc en exceso puede causar falta de cobre; consulta con tu médico si lo tomas por mucho tiempo."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding, according to the source.",
+        "Use it in adults only and talk with your doctor before going past twelve weeks.",
+        "Too much zinc can cause a copper shortage; talk with your doctor if you take it for a long time."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Zinc in diet",
+        "url": "https://medlineplus.gov/ency/article/002416.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida y separado unas horas de otras medicinas, como pide la fuente.",
+      "en": "With food and a few hours apart from other medicines, as the source asks."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Malestar o calambres de estómago",
+        "Sabor metálico"
+      ],
+      "en": [
+        "Nausea",
+        "Stomach upset or cramps",
+        "Metallic taste"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos antibióticos (quinolonas y tetraciclinas) se absorben peor con zinc; sepáralos unas horas.",
+        "El zinc en cantidad alta baja el cobre y puede afectar el hierro."
+      ],
+      "en": [
+        "Some antibiotics (quinolones and tetracyclines) are absorbed worse with zinc; space them a few hours apart.",
+        "High zinc lowers copper and can affect iron."
+      ]
+    },
+    "foods": {
+      "es": "Carne de res, cerdo y cordero, mariscos, nueces, cereales integrales y legumbres.",
+      "en": "Beef, pork and lamb, shellfish, nuts, whole grains and legumes."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, hasta 25 mg de zinc elemental al día de picolinato, y consultar con un médico para pasar de 12 semanas.",
+        "en": "Adults 19 and older: according to the source, up to 25 mg of elemental zinc per day from picolinate, and ask a doctor before going past 12 weeks."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "zinc-bisglycinate",
+    "name": {
+      "es": "Bisglicinato de zinc",
+      "en": "Zinc bisglycinate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Zinc unido a dos moléculas de glicina, un aminoácido. Health Canada lo acepta como fuente de zinc.",
+      "en": "Zinc bound to two molecules of glycine, an amino acid. Health Canada accepts it as a source of zinc."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar zinc",
+        "Apoyar la piel, el sistema inmune y el tejido conectivo, según la fuente"
+      ],
+      "en": [
+        "Providing zinc",
+        "Supporting skin, the immune system and connective tissue, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda el zinc en general. No hay una revisión oficial del bisglicinato como producto aparte, ni pruebas de que sea mejor que otras sales.",
+      "en": "The source supports zinc in general. There is no official review of bisglycinate as a separate product, nor proof it is better than other salts."
+    },
+    "cautions": {
+      "es": [
+        "El zinc en exceso puede causar falta de cobre; consulta con tu médico si lo tomas por mucho tiempo.",
+        "Cantidades altas dan náuseas, calambres de estómago y vómito.",
+        "Si estás embarazada, dando pecho o tomas medicinas, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much zinc can cause a copper shortage; talk with your doctor if you take it for a long time.",
+        "High amounts cause nausea, stomach cramps and vomiting.",
+        "If you are pregnant, breastfeeding or take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Zinc in diet",
+        "url": "https://medlineplus.gov/ency/article/002416.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, y separado unas horas de otras medicinas, como pide la fuente.",
+      "en": "With food, and a few hours apart from other medicines, as the source asks."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Calambres de estómago",
+        "Sabor metálico"
+      ],
+      "en": [
+        "Nausea",
+        "Stomach cramps",
+        "Metallic taste"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos antibióticos se absorben peor con zinc; sepáralos unas horas.",
+        "El zinc puede bajar el cobre y estorbar el hierro."
+      ],
+      "en": [
+        "Some antibiotics are absorbed worse with zinc; space them a few hours apart.",
+        "Zinc can lower copper and interfere with iron."
+      ]
+    },
+    "foods": {
+      "es": "Carne de res, cerdo, mariscos, nueces, cereales integrales y legumbres.",
+      "en": "Beef, pork, shellfish, nuts, whole grains and legumes."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato.",
+        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "chromium-picolinate",
+    "name": {
+      "es": "Picolinato de cromo",
+      "en": "Chromium picolinate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Cromo unido al ácido picolínico. Es la forma de cromo más vendida en suplementos y Health Canada la acepta con restricciones.",
+      "en": "Chromium bound to picolinic acid. It is the most sold form of chromium in supplements and Health Canada accepts it with restrictions."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar el metabolismo normal de la glucosa, según la fuente",
+        "Aportar cromo"
+      ],
+      "en": [
+        "Supporting normal glucose metabolism, according to the source",
+        "Providing chromium"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada acepta usos sobre el azúcar en la sangre, pero pide precauciones y límite de tiempo. MedlinePlus dice que el cromo no se recomienda como único tratamiento de la diabetes.",
+      "en": "Health Canada accepts uses about blood sugar, but asks for precautions and a time limit. MedlinePlus says chromium is not recommended as the sole treatment for diabetes."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses si estás embarazada o dando pecho, según la fuente.",
+        "Si tienes diabetes o problemas de riñón, consulta con tu médico antes de usarlo, sobre todo con cantidades altas.",
+        "Consulta con tu médico antes de usarlo por más de seis meses."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding, according to the source.",
+        "If you have diabetes or kidney problems, talk with your doctor before using it, especially in high amounts.",
+        "Talk with your doctor before using it for more than six months."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Chromium in diet",
+        "url": "https://medlineplus.gov/ency/article/002418.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, a cualquier hora.",
+      "en": "With food, at any time."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Dolor de cabeza",
+        "Mareo"
+      ],
+      "en": [
+        "Stomach upset",
+        "Headache",
+        "Dizziness"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la diabetes: puede bajar más el azúcar en la sangre.",
+        "Medicinas para la tiroides y antiácidos pueden cambiar su absorción; sepáralos unas horas."
+      ],
+      "en": [
+        "Diabetes medicines: it can lower blood sugar further.",
+        "Thyroid medicines and antacids can change absorption; space them a few hours apart."
+      ]
+    },
+    "foods": {
+      "es": "Levadura de cerveza, carne, hígado, huevos, ostras, germen de trigo y brócoli.",
+      "en": "Brewer's yeast, meat, liver, eggs, oysters, wheat germ and broccoli."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 2.2 a 500 µg de cromo al día; con 200 µg o más hay que consultar al médico si hay diabetes o problemas de riñón.",
+        "en": "Adults 19 and older: according to the source, 2.2 to 500 µg of chromium per day; at 200 µg or more, ask a doctor if there is diabetes or kidney disease."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "selenomethionine",
+    "name": {
+      "es": "Selenometionina",
+      "en": "Selenomethionine"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Forma de selenio unida al aminoácido metionina. Es la forma que se encuentra de manera natural en los granos y la levadura enriquecida con selenio.",
+      "en": "A form of selenium bound to the amino acid methionine. It is the form found naturally in grains and selenium-enriched yeast."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar selenio",
+        "Apoyar la función de la tiroides y actuar como antioxidante, según la fuente"
+      ],
+      "en": [
+        "Providing selenium",
+        "Supporting thyroid function and acting as an antioxidant, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada acepta la selenometionina como fuente de selenio, con un tope. El exceso de selenio es dañino.",
+      "en": "Health Canada accepts selenomethionine as a source of selenium, with an upper limit. Too much selenium is harmful."
+    },
+    "cautions": {
+      "es": [
+        "El exceso de selenio causa caída del cabello, uñas frágiles, náuseas y cansancio.",
+        "Si tuviste cáncer de piel no melanoma, consulta con tu médico antes de usarlo.",
+        "No lo combines con otros suplementos de selenio sin consultar con tu médico."
+      ],
+      "en": [
+        "Too much selenium causes hair loss, brittle nails, nausea and tiredness.",
+        "If you have had non-melanoma skin cancer, talk with your doctor before using it.",
+        "Do not combine it with other selenium supplements without talking with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Selenium in diet",
+        "url": "https://medlineplus.gov/ency/article/002414.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida o sin ella, a cualquier hora.",
+      "en": "With or without food, at any time."
+    },
+    "sideEffects": {
+      "es": [
+        "Aliento con olor a ajo",
+        "Náuseas",
+        "Caída del cabello con exceso"
+      ],
+      "en": [
+        "Garlic-smelling breath",
+        "Nausea",
+        "Hair loss with excess"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: el selenio podría aumentar el riesgo de sangrado.",
+        "Algunas medicinas de quimioterapia: consulta con tu médico."
+      ],
+      "en": [
+        "Blood thinners: selenium might raise the bleeding risk.",
+        "Some chemotherapy medicines: talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Nueces de Brasil, pescado, mariscos, carne, huevos, granos y germen de trigo.",
+      "en": "Brazil nuts, fish, shellfish, meat, eggs, grains and wheat germ."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 3.5 a 200 µg de selenio al día; con más de 70 µg hay que consultar al médico si hubo cáncer de piel no melanoma.",
+        "en": "Adults 19 and older: according to the source, 3.5 to 200 µg of selenium per day; above 70 µg, ask a doctor if there was non-melanoma skin cancer."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "iron-polysaccharide",
+    "name": {
+      "es": "Hierro polisacárido",
+      "en": "Polysaccharide iron complex"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Hierro unido a un polisacárido (un tipo de carbohidrato). Se vende como una forma de hierro que suele caer más suave al estómago.",
+      "en": "Iron bound to a polysaccharide (a type of carbohydrate). It is sold as a form of iron that is usually gentler on the stomach."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a formar glóbulos rojos, según la fuente",
+        "Aportar hierro cuando la alimentación no alcanza"
+      ],
+      "en": [
+        "Helping form red blood cells, according to the source",
+        "Providing iron when diet is not enough"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada lista el complejo de hierro con polisacárido como fuente de hierro. No hay pruebas de que cause menos efectos secundarios que otras sales de hierro.",
+      "en": "Health Canada lists the polysaccharide-iron complex as a source of iron. There is no proof it causes fewer side effects than other iron salts."
+    },
+    "cautions": {
+      "es": [
+        "Mantén el hierro fuera del alcance de los niños: un frasco puede ser muy dañino para un niño.",
+        "No tomes hierro sin que tu médico lo sepa; el exceso se acumula y puede dañar el cuerpo.",
+        "Si tienes una enfermedad que acumula hierro, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Keep iron out of children's reach: a bottle can seriously harm a child.",
+        "Do not take iron without your doctor knowing; excess builds up and can harm the body.",
+        "If you have a condition that stores iron, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Iron in diet",
+        "url": "https://medlineplus.gov/ency/article/002422.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, y separado unas horas de otras medicinas, como pide la fuente. La vitamina C ayuda a absorberlo.",
+      "en": "With food, and a few hours apart from other medicines, as the source asks. Vitamin C helps absorb it."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento",
+        "Diarrea o náuseas",
+        "Heces oscuras"
+      ],
+      "en": [
+        "Constipation",
+        "Diarrhea or nausea",
+        "Dark stools"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antiácidos, calcio y té negro bajan la absorción del hierro.",
+        "Algunos antibióticos y medicinas para la tiroides se absorben peor con hierro; sepáralos unas horas."
+      ],
+      "en": [
+        "Antacids, calcium and black tea lower iron absorption.",
+        "Some antibiotics and thyroid medicines are absorbed worse with iron; space them a few hours apart."
+      ]
+    },
+    "foods": {
+      "es": "Hígado, carne roja, ostras, legumbres, cereales fortificados y verduras de hoja verde.",
+      "en": "Liver, red meat, oysters, legumes, fortified cereals and leafy greens."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y líquido.",
+      "en": "Capsules, tablets and liquid."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 1.4 a 45 mg de hierro elemental al día; con más de 35 mg pueden aparecer estreñimiento, diarrea o vómito.",
+        "en": "Adults 19 and older: according to the source, 1.4 to 45 mg of elemental iron per day; above 35 mg constipation, diarrhea or vomiting may appear."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "coral-calcium",
+    "name": {
+      "es": "Calcio de coral",
+      "en": "Coral calcium"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Calcio (carbonato de calcio) que viene del esqueleto de coral molido. Health Canada lo acepta como fuente de calcio si el ingrediente está purificado.",
+      "en": "Calcium (calcium carbonate) that comes from ground coral skeleton. Health Canada accepts it as a source of calcium if the ingredient is purified."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar calcio",
+        "Ayudar a mantener los huesos y los dientes, según la fuente"
+      ],
+      "en": [
+        "Providing calcium",
+        "Helping maintain bones and teeth, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente acepta calcio de origen de coral, pero no dice que sea mejor que otras formas de calcio. No hay una revisión oficial del calcio de coral como producto aparte.",
+      "en": "The source accepts calcium of coral origin, but does not say it is better than other forms of calcium. There is no official review of coral calcium as a separate product."
+    },
+    "cautions": {
+      "es": [
+        "Elige productos que indiquen que el calcio está purificado y probado para metales pesados.",
+        "Mucho calcio por mucho tiempo aumenta el riesgo de cálculos en el riñón en algunas personas.",
+        "Si tomas medicinas o tienes problemas de riñón, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Choose products that say the calcium is purified and tested for heavy metals.",
+        "A lot of calcium for a long time raises the risk of kidney stones in some people.",
+        "If you take medicines or have kidney problems, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Vitamin D monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Calcium in diet",
+        "url": "https://medlineplus.gov/ency/article/002412.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, porque el carbonato de calcio se absorbe mejor así, y en porciones pequeñas durante el día.",
+      "en": "With food, because calcium carbonate is absorbed better that way, and in small portions during the day."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento",
+        "Gases e hinchazón"
+      ],
+      "en": [
+        "Constipation",
+        "Gas and bloating"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede bajar la absorción de antibióticos, medicinas de la tiroides y hierro; sepáralos unas horas.",
+        "Otros productos con calcio o vitamina D suman la cantidad total."
+      ],
+      "en": [
+        "It can lower the absorption of antibiotics, thyroid medicines and iron; space them a few hours apart.",
+        "Other products with calcium or vitamin D add to the total."
+      ]
+    },
+    "foods": {
+      "es": "El calcio de la dieta está en lácteos, verduras de hoja verde como la col rizada, sardinas con espinas, tofu y almendras.",
+      "en": "Dietary calcium is in dairy, leafy greens such as kale, canned sardines with bones, tofu and almonds."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y polvo.",
+      "en": "Capsules, tablets and powder."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 65 a 1,500 mg de calcio elemental al día en productos de salud natural.",
+        "en": "Adults: according to the source, 65 to 1,500 mg of elemental calcium per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "potassium-gluconate",
+    "name": {
+      "es": "Gluconato de potasio",
+      "en": "Potassium gluconate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Potasio unido al ácido glucónico. Health Canada lo acepta como fuente de potasio, un electrolito que el cuerpo necesita para los músculos y el corazón.",
+      "en": "Potassium bound to gluconic acid. Health Canada accepts it as a source of potassium, an electrolyte the body needs for muscles and the heart."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar potasio como electrolito, según la fuente"
+      ],
+      "en": [
+        "Providing potassium as an electrolyte, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente permite este producto como fuente de electrolitos y limita mucho la cantidad. Demasiado potasio es peligroso para el corazón.",
+      "en": "The source allows this product as a source of electrolytes and limits the amount tightly. Too much potassium is dangerous for the heart."
+    },
+    "cautions": {
+      "es": [
+        "No lo uses junto con sustitutos de sal con potasio u otros suplementos de potasio, según la fuente.",
+        "Si tienes problemas de riñón o tomas medicinas para la presión o diuréticos, consulta con tu médico antes de usarlo.",
+        "Demasiado potasio en la sangre puede causar latidos peligrosos del corazón."
+      ],
+      "en": [
+        "Do not use it with potassium salt substitutes or other potassium supplements, according to the source.",
+        "If you have kidney problems or take blood pressure medicines or diuretics, talk with your doctor before using it.",
+        "Too much potassium in the blood can cause dangerous heart rhythms."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Potassium in diet",
+        "url": "https://medlineplus.gov/ency/article/002413.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida y un vaso lleno de agua, para cuidar el estómago.",
+      "en": "With food and a full glass of water, to protect the stomach."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Malestar o gases de estómago",
+        "Diarrea"
+      ],
+      "en": [
+        "Nausea",
+        "Stomach upset or gas",
+        "Diarrhea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Inhibidores de la ECA y bloqueadores de los receptores de angiotensina para la presión pueden subir el potasio.",
+        "Diuréticos ahorradores de potasio como la espironolactona.",
+        "Otros suplementos o sales con potasio."
+      ],
+      "en": [
+        "ACE inhibitors and angiotensin receptor blockers for blood pressure can raise potassium.",
+        "Potassium-sparing diuretics such as spironolactone.",
+        "Other supplements or salts with potassium."
+      ]
+    },
+    "foods": {
+      "es": "Frijoles, lentejas, tomates, papas con cáscara, camote, plátano, cítricos, melón, leche, yogur y pescado.",
+      "en": "Beans, lentils, tomatoes, potatoes with skin, sweet potato, banana, citrus, cantaloupe, milk, yogurt and fish."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y polvo.",
+      "en": "Capsules, tablets and powder."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 100 a 200 mg de potasio al día para usos como electrolito en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, 100 to 200 mg of potassium per day for electrolyte uses in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "boron-glycinate",
+    "name": {
+      "es": "Glicinato de boro",
+      "en": "Boron glycinate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Boro unido a la glicina. El boro es un elemento traza que está en frutas y verduras; Health Canada lo acepta solo como ingrediente complementario.",
+      "en": "Boron bound to glycine. Boron is a trace element found in fruits and vegetables; Health Canada accepts it only as a complementary ingredient."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar boro",
+        "Complementar otros minerales en una fórmula"
+      ],
+      "en": [
+        "Providing boron",
+        "Complementing other minerals in a formula"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada dice que no se puede apoyar ningún beneficio solo con boro. MedlinePlus dice que casi todos sus usos no tienen buena evidencia.",
+      "en": "Health Canada says no benefit can be supported with boron alone. MedlinePlus says almost all its uses lack good evidence."
+    },
+    "cautions": {
+      "es": [
+        "Con cantidades altas el boro puede ser tóxico; no pases lo que indica la etiqueta.",
+        "No lo uses si tienes problemas de riñón, ni si tienes una condición sensible a los estrógenos, sin hablar con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "In high amounts boron can be toxic; do not go over what the label says.",
+        "Do not use it if you have kidney problems or an estrogen-sensitive condition without talking with your doctor.",
+        "If you are pregnant or breastfeeding, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Boron",
+        "url": "https://medlineplus.gov/druginfo/natural/894.html"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida y agua, a cualquier hora.",
+      "en": "With food and water, at any time."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Dolor de cabeza con exceso",
+        "Diarrea o vómito con exceso"
+      ],
+      "en": [
+        "Stomach upset",
+        "Headache with excess",
+        "Diarrhea or vomiting with excess"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede actuar un poco como el estrógeno; consulta con tu médico si usas terapia hormonal.",
+        "Puede cambiar cómo el cuerpo usa el calcio y el magnesio."
+      ],
+      "en": [
+        "It may act a little like estrogen; talk with your doctor if you use hormone therapy.",
+        "It can change how the body uses calcium and magnesium."
+      ]
+    },
+    "foods": {
+      "es": "Frutas como manzanas, peras y uvas pasas, aguacate, nueces, legumbres y verduras.",
+      "en": "Fruits such as apples, pears and raisins, avocado, nuts, legumes and vegetables."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente de Health Canada, hasta 700 µg de boro al día como ingrediente complementario; MedlinePlus dice que no pases de 20 mg al día.",
+        "en": "Adults 19 and older: according to Health Canada, up to 700 µg of boron per day as a complementary ingredient; MedlinePlus says not to go over 20 mg per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "iodine-drops",
+    "name": {
+      "es": "Yodo en gotas",
+      "en": "Iodine drops"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Yodo en forma líquida que se mide en gotas. El yodo es un mineral que la tiroides necesita para funcionar.",
+      "en": "Iodine in liquid form measured in drops. Iodine is a mineral the thyroid needs to work."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar yodo",
+        "Apoyar la función de la tiroides, según la fuente"
+      ],
+      "en": [
+        "Providing iodine",
+        "Supporting thyroid function, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada acepta el yodo para la tiroides con un tope claro. MedlinePlus advierte que el exceso reduce el funcionamiento de la tiroides.",
+      "en": "Health Canada accepts iodine for the thyroid with a clear limit. MedlinePlus warns that too much reduces thyroid function."
+    },
+    "cautions": {
+      "es": [
+        "Demasiado yodo puede dañar la tiroides; cuenta bien las gotas y no las aumentes por tu cuenta.",
+        "Si tienes problemas de tiroides o tomas medicinas para la tiroides, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much iodine can harm the thyroid; count the drops carefully and do not increase them on your own.",
+        "If you have thyroid problems or take thyroid medicines, talk with your doctor before using it.",
+        "If you are pregnant or breastfeeding, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Iodine in diet",
+        "url": "https://medlineplus.gov/ency/article/002421.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Diluido en agua o jugo, con comida, contando las gotas con cuidado.",
+      "en": "Diluted in water or juice, with food, counting the drops carefully."
+    },
+    "sideEffects": {
+      "es": [
+        "Sabor metálico",
+        "Malestar de estómago",
+        "Cambios en la tiroides con exceso"
+      ],
+      "en": [
+        "Metallic taste",
+        "Stomach upset",
+        "Thyroid changes with excess"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas antitiroideas: con yodo en cantidad alta pueden sumar efectos y causar hipotiroidismo.",
+        "Otros suplementos con yodo o algas, como el kelp."
+      ],
+      "en": [
+        "Anti-thyroid medicines: with high iodine they can add effects and cause hypothyroidism.",
+        "Other supplements with iodine or seaweed, such as kelp."
+      ]
+    },
+    "foods": {
+      "es": "Sal yodada, pescado y mariscos, lácteos y algas como el kelp.",
+      "en": "Iodized salt, fish and seafood, dairy and seaweed such as kelp."
+    },
+    "forms": {
+      "es": "Líquido en gotero.",
+      "en": "Liquid in a dropper bottle."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 14 a 800 µg de yodo al día en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, 14 to 800 µg of iodine per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "cyanocobalamin",
+    "name": {
+      "es": "Cianocobalamina (vitamina B12)",
+      "en": "Cyanocobalamin (vitamin B12)"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma sintética y estable de vitamina B12. Es la que más se usa en suplementos y alimentos fortificados.",
+      "en": "A synthetic, stable form of vitamin B12. It is the one most used in supplements and fortified foods."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a formar glóbulos rojos, según la fuente",
+        "Apoyar los nervios y el metabolismo, según la fuente"
+      ],
+      "en": [
+        "Helping form red blood cells, according to the source",
+        "Supporting nerves and metabolism, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada acepta la cianocobalamina como fuente de B12. La B12 es importante para quien no come productos animales o no la absorbe bien.",
+      "en": "Health Canada accepts cyanocobalamin as a source of B12. B12 matters for people who eat no animal products or do not absorb it well."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes dudas de si te falta B12, pídele a tu médico un análisis antes de empezar.",
+        "Si tienes un problema de los ojos llamado atrofia óptica hereditaria, consulta con tu médico antes de usarla.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you wonder whether you lack B12, ask your doctor for a test before starting.",
+        "If you have an eye condition called hereditary optic atrophy, talk with your doctor before using it.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Vitamin B12",
+        "url": "https://medlineplus.gov/ency/article/002403.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida o sin ella, a cualquier hora.",
+      "en": "With or without food, at any time."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza leve",
+        "Malestar de estómago",
+        "Picazón o sarpullido muy raro"
+      ],
+      "en": [
+        "Mild headache",
+        "Stomach upset",
+        "Very rare itching or rash"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Metformina y medicinas para reducir el ácido del estómago pueden bajar la cobalamina.",
+        "Algunos antibióticos pueden cambiar sus niveles."
+      ],
+      "en": [
+        "Metformin and acid-reducing stomach medicines can lower cobalamin.",
+        "Some antibiotics can change its levels."
+      ]
+    },
+    "foods": {
+      "es": "Hígado, almejas, carnes, aves, huevos, lácteos y cereales o levadura nutricional fortificados.",
+      "en": "Liver, clams, meat, poultry, eggs, dairy and fortified cereals or nutritional yeast."
+    },
+    "forms": {
+      "es": "Tabletas, cápsulas, gotas, pastillas masticables y sublinguales.",
+      "en": "Tablets, capsules, drops, chewables and sublingual lozenges."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 0.14 a 1,000 µg de vitamina B12 al día en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, 0.14 to 1,000 µg of vitamin B12 per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "vitamin-b12-sublingual",
+    "name": {
+      "es": "Vitamina B12 sublingual",
+      "en": "Sublingual vitamin B12"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina B12 en pastilla, gota o spray que se deja disolver bajo la lengua. Puede venir como cianocobalamina o metilcobalamina.",
+      "en": "Vitamin B12 as a lozenge, drop or spray that dissolves under the tongue. It can come as cyanocobalamin or methylcobalamin."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitamina B12",
+        "Ayudar a formar glóbulos rojos y apoyar los nervios, según la fuente"
+      ],
+      "en": [
+        "Providing vitamin B12",
+        "Helping form red blood cells and supporting nerves, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada y MedlinePlus respaldan la B12 en general. La vía sublingual no tiene una revisión oficial propia, y no hay prueba de que absorba mejor que tragarla.",
+      "en": "Health Canada and MedlinePlus support B12 in general. The sublingual route has no official review of its own, and there is no proof it absorbs better than swallowing."
+    },
+    "cautions": {
+      "es": [
+        "Si crees que te falta B12, pide un análisis a tu médico antes de empezar.",
+        "Si tienes un problema de absorción, como enfermedad de Crohn o cirugía de estómago, consulta con tu médico.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you think you lack B12, ask your doctor for a test before starting.",
+        "If you have an absorption problem, such as Crohn disease or stomach surgery, talk with your doctor.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Vitamin B12",
+        "url": "https://medlineplus.gov/ency/article/002403.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Se deja disolver bajo la lengua sin masticar ni tragar enseguida, mejor con la boca vacía.",
+      "en": "Let it dissolve under the tongue without chewing or swallowing right away, preferably with an empty mouth."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza leve",
+        "Mareo",
+        "Sabor dulce o a menta residual"
+      ],
+      "en": [
+        "Mild headache",
+        "Dizziness",
+        "Lingering sweet or mint taste"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Metformina y medicinas que reducen el ácido del estómago pueden bajar la cobalamina."
+      ],
+      "en": [
+        "Metformin and acid-reducing stomach medicines can lower cobalamin."
+      ]
+    },
+    "foods": {
+      "es": "Hígado, almejas, carnes, aves, huevos, lácteos y cereales fortificados.",
+      "en": "Liver, clams, meat, poultry, eggs, dairy and fortified cereals."
+    },
+    "forms": {
+      "es": "Pastillas sublinguales, gotas y spray.",
+      "en": "Sublingual lozenges, drops and spray."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 0.14 a 1,000 µg de vitamina B12 al día en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, 0.14 to 1,000 µg of vitamin B12 per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "nmn",
+    "name": {
+      "es": "NMN (mononucleótido de nicotinamida)",
+      "en": "NMN (nicotinamide mononucleotide)"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Compuesto derivado de la vitamina B3 que el cuerpo usa para fabricar NAD, una molécula necesaria para producir energía en las células.",
+      "en": "A compound derived from vitamin B3 that the body uses to make NAD, a molecule needed to produce energy in cells."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar un precursor de NAD, según la fuente",
+        "Apoyar el metabolismo de la energía, según la fuente"
+      ],
+      "en": [
+        "Providing a precursor of NAD, according to the source",
+        "Supporting energy metabolism, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada lo acepta con topes de cantidad y de tiempo y con avisos para el embarazo y la diabetes. Los estudios en personas son pocos y cortos.",
+      "en": "Health Canada accepts it with limits on amount and time and with warnings for pregnancy and diabetes. Studies in people are few and short."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo, según la fuente.",
+        "Si tienes diabetes, consulta con tu médico antes de usarlo, según la fuente.",
+        "Pide consejo a tu médico antes de usarlo más de las semanas que indica la fuente."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, talk with your doctor before using it, according to the source.",
+        "If you have diabetes, talk with your doctor before using it, according to the source.",
+        "Ask your doctor before using it for longer than the weeks the source gives."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Con o sin comida; algunas personas lo toman por la mañana. No pases la cantidad por toma que da la fuente.",
+      "en": "With or without food; some people take it in the morning. Do not go over the single-serving amount the source gives."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Náuseas",
+        "Enrojecimiento de la piel en algunas personas"
+      ],
+      "en": [
+        "Stomach upset",
+        "Nausea",
+        "Skin flushing in some people"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Si combinas niacina o niacinamida con NMN, la cantidad total tiene un tope.",
+        "Medicinas para la diabetes: habla con tu médico por el aviso de la fuente."
+      ],
+      "en": [
+        "If you combine niacin or niacinamide with NMN, the total amount has a limit.",
+        "Diabetes medicines: talk with your doctor because of the source's warning."
+      ]
+    },
+    "foods": {
+      "es": "Brócoli, repollo, pepino, tomate, aguacate y edamame, en cantidades muy pequeñas.",
+      "en": "Broccoli, cabbage, cucumber, tomato, avocado and edamame, in very small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas, polvo y gotas sublinguales.",
+      "en": "Capsules, powder and sublingual drops."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más: según la fuente, hasta 1,200 mg al día y no más de 600 mg por toma; consultar a un médico para pasar de 12 semanas (250 mg o menos) u 8 semanas (más de 250 mg).",
+        "en": "Adults 18 and older: according to the source, up to 1,200 mg per day and no more than 600 mg per single dose; ask a doctor before going past 12 weeks (250 mg or less) or 8 weeks (more than 250 mg)."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  }
+]

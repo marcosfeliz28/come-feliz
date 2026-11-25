@@ -43,6 +43,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Thiamine (vitamin B1)",
+        "url": "https://medlineplus.gov/druginfo/meds/a682586.html"
+      },
+      {
+        "name": "MedlinePlus: Thiamin",
+        "url": "https://medlineplus.gov/ency/article/002401.htm"
       }
     ],
     "dose": {
@@ -53,7 +61,41 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, como tableta, cápsula o gotas líquidas, una a tres veces según el producto, tu edad y tu condición. Sigue las instrucciones de la etiqueta o de tu médico.",
+      "en": "Taken by mouth as a tablet, capsule or liquid drops, one to three times depending on the product, your age and your condition. Follow the product label or your doctor's directions."
+    },
+    "forms": {
+      "es": "Se vende en tabletas, cápsulas y gotas líquidas, sola o junto con otras vitaminas.",
+      "en": "Sold as tablets, capsules and liquid drops, alone or together with other vitamins."
+    },
+    "sideEffects": {
+      "es": [
+        "Enrojecimiento de la piel, ronchas, picazón, debilidad o sudor.",
+        "Náuseas o inquietud."
+      ],
+      "en": [
+        "Flushing, hives, itching, weakness or sweating.",
+        "Nausea or restlessness."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Alcohol: si bebes con frecuencia, habla con tu médico, porque el alcohol dificulta que el cuerpo absorba la tiamina.",
+        "Problemas para absorber alimentos o diálisis: consulta con tu médico antes de tomarla.",
+        "Otros medicamentos, vitaminas o hierbas: dile a tu médico lo que tomas, porque puede cambiar las cantidades."
+      ],
+      "en": [
+        "Alcohol: if you drink often, talk with your doctor, because alcohol makes it hard for the body to absorb thiamine.",
+        "Trouble absorbing food or dialysis: talk with your doctor before taking it.",
+        "Other medicines, vitamins or herbs: tell your doctor what you take, because amounts may need to change."
+      ]
+    },
+    "foods": {
+      "es": "Cereales integrales y enriquecidos, germen de trigo, carne de res y de cerdo, trucha y atún, huevo, legumbres, nueces y semillas.",
+      "en": "Whole grain and enriched cereals, wheat germ, beef and pork, trout and tuna, eggs, legumes, nuts and seeds."
+    }
   },
   {
     "id": "riboflavin",
@@ -99,6 +141,15 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Riboflavin",
+        "url": "https://medlineplus.gov/ency/article/002411.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/riboflavin-vitamin-b2-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -109,7 +160,27 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water, and it is also sold as capsules."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "No se conoce envenenamiento por riboflavina: el cuerpo elimina el exceso por la orina."
+      ],
+      "en": [
+        "No poisoning from riboflavin is known: the body removes the extra in the urine."
+      ]
+    },
+    "foods": {
+      "es": "Lácteos, huevos, verduras de hoja verde, carnes magras, hígado y riñones, legumbres y nueces. Algunos panes y cereales están enriquecidos.",
+      "en": "Dairy products, eggs, green leafy vegetables, lean meats, liver and kidneys, legumes and nuts. Some breads and cereals are fortified."
+    }
   },
   {
     "id": "niacin",
@@ -155,6 +226,10 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Niacinamide",
+        "url": "https://medlineplus.gov/druginfo/natural/1534.html"
       }
     ],
     "dose": {
@@ -165,7 +240,39 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, sola o dentro de un complejo de vitaminas B. También hay productos recetados, que se usan bajo supervisión médica.",
+      "en": "Taken by mouth, alone or within a vitamin B complex. There are also prescription products, used under medical supervision."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, gases, mareo, dolor de cabeza o sarpullido.",
+        "Puede subir el azúcar en sangre."
+      ],
+      "en": [
+        "Upset stomach, gas, dizziness, headache or rash.",
+        "May raise blood sugar."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Warfarina: puede aumentar el efecto anticoagulante y el riesgo de sangrado.",
+        "Carbamazepina y primidona: el cuerpo puede eliminarlas más lento."
+      ],
+      "en": [
+        "Warfarin: may increase the blood-thinning effect and bleeding risk.",
+        "Carbamazepine and primidone: the body may break them down more slowly."
+      ]
+    },
+    "foods": {
+      "es": "Está en carne, pescado, leche, huevos, verduras verdes y cereales.",
+      "en": "Found in meat, fish, milk, eggs, green vegetables and cereals."
+    },
+    "forms": {
+      "es": "Se vende en complejos de vitaminas B, en cremas y geles para la piel, y en productos recetados.",
+      "en": "Sold in vitamin B complexes, in creams and gels for the skin, and in prescription products."
+    }
   },
   {
     "id": "vitamin-b6",
@@ -211,6 +318,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Pyridoxine (vitamin B6)",
+        "url": "https://medlineplus.gov/druginfo/meds/a682587.html"
+      },
+      {
+        "name": "MedlinePlus: Vitamin B6",
+        "url": "https://medlineplus.gov/ency/article/002402.htm"
       }
     ],
     "dose": {
@@ -221,7 +336,41 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, una vez en tableta normal o de liberación prolongada. Las de liberación prolongada se tragan enteras, sin masticar, triturar ni partir.",
+      "en": "Taken by mouth, once, as a regular or extended-release tablet. Extended-release tablets are swallowed whole, without chewing, crushing or cutting."
+    },
+    "forms": {
+      "es": "Se vende en tabletas normales y de liberación prolongada.",
+      "en": "Sold as regular and extended-release tablets."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, dolor de cabeza o somnolencia.",
+        "Hormigueo, ardor o sensación de opresión en manos y pies.",
+        "Con cantidades muy altas: falta de coordinación, adormecimiento y cambios en la sensibilidad."
+      ],
+      "en": [
+        "Upset stomach, headache or sleepiness.",
+        "Tingling, burning or a tight feeling in the hands and feet.",
+        "With very high amounts: poor coordination, numbness and sensory changes."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Otros medicamentos, vitaminas, suplementos o hierbas: dile a tu médico lo que tomas, porque puede cambiar las cantidades o vigilarte más.",
+        "Embarazo o lactancia: avisa a tu médico antes de tomarla."
+      ],
+      "en": [
+        "Other medicines, vitamins, supplements or herbs: tell your doctor what you take, because amounts may need to change or you may need closer checks.",
+        "Pregnancy or breastfeeding: tell your doctor before taking it."
+      ]
+    },
+    "foods": {
+      "es": "Atún y salmón, plátano, legumbres, carne de res y de cerdo, nueces, aves, cereales integrales, garbanzos y cereales enriquecidos.",
+      "en": "Tuna and salmon, banana, legumes, beef and pork, nuts, poultry, whole grains, chickpeas and fortified cereals."
+    }
   },
   {
     "id": "pyridoxal-5-phosphate",
@@ -267,6 +416,15 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Pyridoxine (vitamin B6)",
+        "url": "https://medlineplus.gov/druginfo/meds/a682587.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/pyridoxal-5-phosphate-p-5-p-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -277,7 +435,35 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas. Las instrucciones de la fuente oficial son para la piridoxina (vitamina B) en general.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water, and it is also sold as capsules. The official source's directions are for pyridoxine (a B vitamin) in general."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, dolor de cabeza o somnolencia.",
+        "Hormigueo, ardor o sensación de opresión en manos y pies."
+      ],
+      "en": [
+        "Upset stomach, headache or sleepiness.",
+        "Tingling, burning or a tight feeling in the hands and feet."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Otros medicamentos, vitaminas, suplementos o hierbas: dile a tu médico lo que tomas, porque puede cambiar las cantidades o vigilarte más.",
+        "Embarazo o lactancia: avisa a tu médico antes de tomarla."
+      ],
+      "en": [
+        "Other medicines, vitamins, supplements or herbs: tell your doctor what you take, because amounts may need to change or you may need closer checks.",
+        "Pregnancy or breastfeeding: tell your doctor before taking it."
+      ]
+    }
   },
   {
     "id": "vitamin-d2",
@@ -323,6 +509,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Ergocalciferol (vitamin D2)",
+        "url": "https://medlineplus.gov/druginfo/meds/a616042.html"
+      },
+      {
+        "name": "MedlinePlus: Vitamin D",
+        "url": "https://medlineplus.gov/ency/article/002405.htm"
       }
     ],
     "dose": {
@@ -333,7 +527,43 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en cápsula que se traga entera, sin masticar ni triturar, a la misma hora. Tu médico puede cambiar la cantidad según cómo respondas.",
+      "en": "Taken by mouth, as a capsule swallowed whole, without chewing or crushing, at about the same time. Your doctor may change the amount depending on how you respond."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Piel pálida y cansancio.",
+        "Si aparece cansancio con náuseas, vómito, mucha sed, orinar más, estreñimiento, pérdida de peso, somnolencia o dolores y debilidad en los músculos, avisa a tu médico de inmediato."
+      ],
+      "en": [
+        "Pale skin and tiredness.",
+        "If tiredness appears with nausea, vomiting, great thirst, urinating more, constipation, weight loss, drowsiness or muscle aches and weakness, tell your doctor right away."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Suplementos de calcio, otros suplementos de vitamina D y aceite mineral: pueden interactuar; avisa a tu médico.",
+        "Calcio o vitamina D altos en la sangre, o problemas para absorber alimentos: tu médico probablemente te dirá que no la uses.",
+        "Enfermedad del riñón o del hígado: consulta con tu médico antes de usarla.",
+        "Si comes demasiado calcio, los efectos secundarios pueden ser graves."
+      ],
+      "en": [
+        "Calcium supplements, other vitamin D supplements and mineral oil: they can interact; tell your doctor.",
+        "High calcium or vitamin D in the blood, or trouble absorbing food: your doctor will probably tell you not to use it.",
+        "Kidney or liver disease: talk with your doctor before using it.",
+        "If you get too much calcium from food, side effects can be serious."
+      ]
+    },
+    "foods": {
+      "es": "Pescados grasos como atún, salmón y caballa, hígado de res, queso, yema de huevo y hongos. Muchos alimentos, como la leche y los cereales, están enriquecidos.",
+      "en": "Fatty fish such as tuna, salmon and mackerel, beef liver, cheese, egg yolks and mushrooms. Many foods, such as milk and cereals, are fortified."
+    }
   },
   {
     "id": "methylfolate",
@@ -379,6 +609,10 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Folic Acid",
+        "url": "https://medlineplus.gov/druginfo/natural/1017.html"
       }
     ],
     "dose": {
@@ -389,7 +623,39 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "La fuente dice que el folato se puede tomar con comida o sin ella. Es la forma activa del folato que el cuerpo usa directamente.",
+      "en": "The source says folate can be taken with or without food. It is the active form of folate that the body uses directly."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, náuseas y diarrea, sobre todo con cantidades altas.",
+        "Irritabilidad, confusión o cambios de conducta."
+      ],
+      "en": [
+        "Upset stomach, nausea and diarrhea, mainly at high amounts.",
+        "Irritability, confusion or behavior changes."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Fluorouracilo y capecitabina (medicamentos contra el cáncer): pueden interactuar con el folato.",
+        "Fenitoína, fenobarbital y primidona (para las convulsiones): pueden interactuar con el folato."
+      ],
+      "en": [
+        "Fluorouracil and capecitabine (cancer medicines): can interact with folate.",
+        "Phenytoin, phenobarbital and primidone (for seizures): can interact with folate."
+      ]
+    },
+    "foods": {
+      "es": "Está en verduras de hoja verde, espárragos, frijoles, hígado y jugo de naranja.",
+      "en": "Found in leafy vegetables, asparagus, beans, liver and orange juice."
+    },
+    "forms": {
+      "es": "Se vende como L-metilfolato, como ácido fólico, en complejos de vitamina B y en otros multivitamínicos.",
+      "en": "Sold as L-methylfolate, as folic acid, in vitamin B complexes and in other multivitamins."
+    }
   },
   {
     "id": "methylcobalamin",
@@ -435,6 +701,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Cyanocobalamin (vitamin B12)",
+        "url": "https://medlineplus.gov/druginfo/meds/a625017.html"
+      },
+      {
+        "name": "MedlinePlus: Vitamin B12",
+        "url": "https://medlineplus.gov/ency/article/002403.htm"
       }
     ],
     "dose": {
@@ -445,7 +719,27 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "La fuente oficial describe la cianocobalamina (vitamina B) en tableta que se toma por boca, por lo general con una comida. Sigue las instrucciones de la etiqueta o de tu médico.",
+      "en": "The official source describes cyanocobalamin (a B vitamin) as a tablet taken by mouth, usually with a meal. Follow the product label or your doctor's directions."
+    },
+    "interactions": {
+      "es": [
+        "Problemas de sangrado, derrame cerebral, diabetes o enfermedad del corazón: avisa a tu médico antes de tomarla.",
+        "Otros medicamentos, vitaminas, suplementos o hierbas: dile a tu médico lo que tomas.",
+        "Cirugía, incluso dental: avisa que tomas esta vitamina."
+      ],
+      "en": [
+        "Bleeding problems, stroke, diabetes or heart disease: tell your doctor before taking it.",
+        "Other medicines, vitamins, supplements or herbs: tell your doctor what you take.",
+        "Surgery, including dental: tell them you take this vitamin."
+      ]
+    },
+    "foods": {
+      "es": "Alimentos de origen animal, como pescado, carne, aves, huevos, leche y derivados, hígado de res y mariscos. En plantas solo si están enriquecidas, como algunos cereales.",
+      "en": "Animal foods such as fish, meat, poultry, eggs, milk and dairy, beef liver and shellfish. In plants only if fortified, such as some cereals."
+    }
   },
   {
     "id": "choline",
@@ -491,6 +785,11 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/choline-l-bitartrate",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -501,7 +800,15 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water, and it is also sold as capsules."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    }
   },
   {
     "id": "pantothenic-acid",
@@ -547,6 +854,15 @@
       {
         "name": "Health Canada: Dietary reference intakes, vitamins",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "MedlinePlus: Pantothenic acid and biotin",
+        "url": "https://medlineplus.gov/ency/article/002410.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/vitamin-b5-calcium-pantothenate-pantothenic-acid-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -557,7 +873,27 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water, and it is also sold as capsules."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Con cantidades grandes puede aparecer diarrea; fuera de eso no suele causar síntomas."
+      ],
+      "en": [
+        "With large amounts, diarrhea may appear; otherwise it does not usually cause symptoms."
+      ]
+    },
+    "foods": {
+      "es": "Casi todos los alimentos tienen un poco: carnes, huevos, aguacate, brócoli, col rizada, legumbres, lentejas, leche, hongos, papas y cereales integrales.",
+      "en": "Almost all foods have some: meat, eggs, avocado, broccoli, kale, legumes, lentils, milk, mushrooms, potatoes and whole grains."
+    }
   },
   {
     "id": "chromium",
@@ -603,6 +939,15 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Chromium in diet",
+        "url": "https://medlineplus.gov/ency/article/002418.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/chromium-supplement",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -613,7 +958,27 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que se toma con un vaso de agua, y se vende en polvo y en cápsulas. Si tienes diabetes, habla con tu médico antes de usarlo.",
+      "en": "Taken by mouth. The manufacturer says to take it with a glass of water, and it is sold as a powder and as capsules. If you have diabetes, talk with your doctor before using it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Por su poca absorción y alta eliminación, la toxicidad no es común."
+      ],
+      "en": [
+        "Because it is poorly absorbed and quickly removed, toxicity is not common."
+      ]
+    },
+    "foods": {
+      "es": "Levadura de cerveza, carne de res, hígado, huevos, pollo, ostras, germen de trigo, brócoli y granos integrales.",
+      "en": "Brewer's yeast, beef, liver, eggs, chicken, oysters, wheat germ, broccoli and whole grains."
+    }
   },
   {
     "id": "copper",
@@ -659,6 +1024,10 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Copper in diet",
+        "url": "https://medlineplus.gov/ency/article/002419.htm"
       }
     ],
     "dose": {
@@ -669,7 +1038,29 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "En cantidades grandes el cobre es venenoso.",
+        "La falta de cobre puede causar anemia y huesos débiles."
+      ],
+      "en": [
+        "In large amounts copper is poisonous.",
+        "Too little copper can lead to anemia and weak bones."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de Wilson (el cuerpo acumula cobre): no lo uses sin indicación de tu médico."
+      ],
+      "en": [
+        "Wilson disease (the body builds up copper): do not use it without your doctor's advice."
+      ]
+    },
+    "foods": {
+      "es": "Ostras y otros mariscos, granos integrales, frijoles, nueces, papas, hígado y riñones, verduras de hoja verde oscuro, frutas secas, cacao y levadura.",
+      "en": "Oysters and other shellfish, whole grains, beans, nuts, potatoes, liver and kidneys, dark leafy greens, dried fruit, cocoa and yeast."
+    }
   },
   {
     "id": "manganese",
@@ -715,6 +1106,11 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/manganese-gluconate-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -725,7 +1121,15 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, medido con una báscula precisa.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water, measured with an accurate scale."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    }
   },
   {
     "id": "molybdenum",
@@ -840,7 +1244,39 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, separado de suplementos de calcio, hierro y magnesio, porque el fosfato se une a esos minerales y se absorbe menos. Según la fuente, hay que tener cuidado si tienes problemas de riñón.",
+      "en": "Taken by mouth, separate from calcium, iron and magnesium supplements, because phosphate binds to those minerals and is absorbed less. The source says to be careful with kidney problems."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago y diarrea.",
+        "Dolor de cabeza."
+      ],
+      "en": [
+        "Stomach upset and diarrhea.",
+        "Headache."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Bisfosfonatos (medicamentos para los huesos): pueden bajar mucho el calcio si se toma mucho fosfato.",
+        "Erdafitinib y futibatinib: pueden subir mucho el fosfato en sangre; la fuente dice no combinarlos."
+      ],
+      "en": [
+        "Bisphosphonates (bone medicines): can lower calcium too much if a lot of phosphate is taken.",
+        "Erdafitinib and futibatinib: can raise phosphate in the blood a lot; the source says not to combine them."
+      ]
+    },
+    "foods": {
+      "es": "Está en carne, pescado, huevos y lácteos. También en colas, vino, cerveza y cereales integrales.",
+      "en": "Found in meat, fish, eggs and dairy. Also in colas, wine, beer and whole grain cereals."
+    },
+    "forms": {
+      "es": "Se vende como sales de fosfato en tabletas, por ejemplo de sodio o de potasio.",
+      "en": "Sold as phosphate salts in tablets, such as sodium or potassium phosphate."
+    }
   },
   {
     "id": "silicon",
@@ -998,6 +1434,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Magnesium citrate",
+        "url": "https://medlineplus.gov/druginfo/meds/a619019.html"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
       }
     ],
     "dose": {
@@ -1008,7 +1452,41 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se mezcla el polvo con agua fría u otro líquido, o se toma el líquido con un vaso lleno de agua. No lo uses más de una semana seguida sin indicación de tu médico. Suele causar evacuación en pocas horas.",
+      "en": "Mix the powder with cold water or another liquid, or take the liquid with a full glass of water. Do not use it for more than a week in a row unless your doctor says so. It usually causes a bowel movement within hours."
+    },
+    "forms": {
+      "es": "Se vende como polvo para mezclar con líquido, como líquido y como cápsulas.",
+      "en": "Sold as a powder to mix with liquid, as a liquid and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Heces sueltas, acuosas o más frecuentes.",
+        "Si ves sangre en las heces o no puedes evacuar después de usarlo, deja de tomarlo y llama a tu médico de inmediato."
+      ],
+      "en": [
+        "Loose, watery or more frequent stools.",
+        "If you see blood in your stool or cannot have a bowel movement after use, stop taking it and call your doctor right away."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Otros medicamentos: tómalos al menos dos horas antes o dos horas después del citrato de magnesio.",
+        "Enfermedad de los riñones o dieta baja en magnesio o en sodio: consulta con tu médico antes de usarlo.",
+        "Dolor de estómago, náuseas, vómito o cambios del hábito intestinal por más de dos semanas: habla con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Other medicines: take them at least two hours before or two hours after magnesium citrate.",
+        "Kidney disease or a magnesium- or sodium-restricted diet: talk with your doctor before using it.",
+        "Stomach pain, nausea, vomiting or bowel changes lasting more than two weeks: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde oscuro, plátano, chabacano seco, aguacate, almendras, anacardos, legumbres, semillas, tofu, granos integrales y leche.",
+      "en": "Dark leafy greens, bananas, dried apricots, avocado, almonds, cashews, legumes, seeds, tofu, whole grains and milk."
+    }
   },
   {
     "id": "magnesium-glycinate",
@@ -1054,6 +1532,15 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/magnesium-glycinate-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1064,7 +1551,37 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water, and it is also sold as capsules."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Los efectos por exceso de magnesio no son comunes, salvo si los riñones funcionan mal o se toma demasiado en suplemento."
+      ],
+      "en": [
+        "Effects from too much magnesium are not common, except if the kidneys work poorly or too much is taken as a supplement."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Función reducida de los riñones: consulta con tu médico antes de usarlo.",
+        "Laxantes con magnesio: suman magnesio y pueden causar exceso."
+      ],
+      "en": [
+        "Reduced kidney function: talk with your doctor before using it.",
+        "Laxatives that contain magnesium: they add magnesium and can cause an excess."
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde oscuro, plátano, chabacano seco, aguacate, almendras, anacardos, legumbres, semillas, tofu, granos integrales y leche.",
+      "en": "Dark leafy greens, bananas, dried apricots, avocado, almonds, cashews, legumes, seeds, tofu, whole grains and milk."
+    }
   },
   {
     "id": "magnesium-oxide",
@@ -1110,6 +1627,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Magnesium Oxide",
+        "url": "https://medlineplus.gov/druginfo/meds/a601074.html"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
       }
     ],
     "dose": {
@@ -1120,7 +1645,37 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como tableta o cápsula, con líquido. Con jugo de cítrico el sabor se disimula. Para usarlo como laxante se toma con un vaso lleno de agua fría o jugo de fruta.",
+      "en": "Taken by mouth as a tablet or capsule, with liquid. Citrus juice can hide the taste. To use it as a laxative, take it with a full glass of cold water or fruit juice."
+    },
+    "sideEffects": {
+      "es": [
+        "Calambres y diarrea.",
+        "Sarpullido, picazón, mareo o cambios de ánimo: avisa a tu médico de inmediato."
+      ],
+      "en": [
+        "Cramping and diarrhea.",
+        "Rash, itching, dizziness or mood changes: call your doctor right away."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Aspirina, cimetidina y ranitidina: pueden interactuar con el óxido de magnesio."
+      ],
+      "en": [
+        "Aspirin, cimetidine and ranitidine: can interact with magnesium oxide."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como tableta o cápsula.",
+      "en": "Sold as a tablet or capsule."
+    },
+    "foods": {
+      "es": "Verduras de hoja verde oscuro, plátano, chabacano seco, aguacate, almendras, anacardos, legumbres, semillas, tofu, granos integrales y leche.",
+      "en": "Dark leafy greens, bananas, dried apricots, avocado, almonds, cashews, legumes, seeds, tofu, whole grains and milk."
+    }
   },
   {
     "id": "magnesium-l-threonate",
@@ -1166,6 +1721,10 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
       }
     ],
     "dose": {
@@ -1176,7 +1735,29 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Los efectos por exceso de magnesio no son comunes, salvo si los riñones funcionan mal o se toma demasiado en suplemento."
+      ],
+      "en": [
+        "Effects from too much magnesium are not common, except if the kidneys work poorly or too much is taken as a supplement."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Función reducida de los riñones: consulta con tu médico antes de usarlo.",
+        "Laxantes con magnesio: suman magnesio y pueden causar exceso."
+      ],
+      "en": [
+        "Reduced kidney function: talk with your doctor before using it.",
+        "Laxatives that contain magnesium: they add magnesium and can cause an excess."
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde oscuro, plátano, chabacano seco, aguacate, almendras, anacardos, legumbres, semillas, tofu, granos integrales y leche.",
+      "en": "Dark leafy greens, bananas, dried apricots, avocado, almonds, cashews, legumes, seeds, tofu, whole grains and milk."
+    }
   },
   {
     "id": "calcium-carbonate",
@@ -1222,6 +1803,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Calcium carbonate",
+        "url": "https://medlineplus.gov/druginfo/meds/a601032.html"
+      },
+      {
+        "name": "MedlinePlus: Calcium in diet",
+        "url": "https://medlineplus.gov/ency/article/002412.htm"
       }
     ],
     "dose": {
@@ -1232,7 +1821,39 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Como suplemento, se toma con comida o después de comer, con un vaso lleno de agua. Las tabletas masticables se mastican bien antes de tragar. No lo uses como antiácido más de dos semanas sin indicación de tu médico.",
+      "en": "As a supplement, take it with food or after meals, with a full glass of water. Chewable tablets are chewed well before swallowing. Do not use it as an antacid for more than two weeks unless your doctor says so."
+    },
+    "forms": {
+      "es": "Se vende en tabletas, tabletas masticables, cápsulas y líquido.",
+      "en": "Sold as tablets, chewable tablets, capsules and liquid."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, vómito, dolor de estómago, eructos y estreñimiento.",
+        "Boca seca, orinar más, pérdida del apetito o sabor metálico."
+      ],
+      "en": [
+        "Upset stomach, vomiting, stomach pain, belching and constipation.",
+        "Dry mouth, increased urination, loss of appetite or a metallic taste."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Otros medicamentos: no tomes el calcio en la hora o dos horas antes o después de ellos, porque puede reducir su efecto.",
+        "Enfermedad de los riñones o problemas del estómago: avisa a tu médico antes de usarlo."
+      ],
+      "en": [
+        "Other medicines: do not take calcium within an hour or two before or after them, because it can reduce their effect.",
+        "Kidney disease or stomach conditions: tell your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Lácteos como leche, yogur y queso; verduras de hoja verde como brócoli, col y bok choy; salmón y sardinas con espinas; almendras, semillas y frijoles.",
+      "en": "Dairy such as milk, yogurt and cheese; leafy greens such as broccoli, collards and bok choy; salmon and sardines with bones; almonds, seeds and beans."
+    }
   },
   {
     "id": "calcium-citrate",
@@ -1278,6 +1899,15 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Calcium in diet",
+        "url": "https://medlineplus.gov/ency/article/002412.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/calcium-citrate-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1288,7 +1918,35 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua, y también se vende en cápsulas.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water, and it is also sold as capsules."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Una cantidad alta de calcio durante mucho tiempo aumenta el riesgo de cálculos en los riñones en algunas personas."
+      ],
+      "en": [
+        "A high amount of calcium over a long time raises the risk of kidney stones in some people."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos: algunos pueden cambiar cómo se absorbe el calcio; dile a tu médico qué suplementos y medicinas tomas."
+      ],
+      "en": [
+        "Medicines: some can change how calcium is absorbed; tell your doctor which supplements and medicines you take."
+      ]
+    },
+    "foods": {
+      "es": "Lácteos como leche, yogur y queso; verduras de hoja verde como brócoli, col y bok choy; salmón y sardinas con espinas; almendras, semillas y frijoles.",
+      "en": "Dairy such as milk, yogurt and cheese; leafy greens such as broccoli, collards and bok choy; salmon and sardines with bones; almonds, seeds and beans."
+    }
   },
   {
     "id": "ferrous-sulfate",
@@ -1336,6 +1994,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Iron Supplements",
+        "url": "https://medlineplus.gov/druginfo/meds/a682778.html"
+      },
+      {
+        "name": "MedlinePlus: Iron in diet",
+        "url": "https://medlineplus.gov/ency/article/002422.htm"
       }
     ],
     "dose": {
@@ -1346,7 +2012,39 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, de preferencia con comida o justo después de comer, a una hora parecida, siempre. Las tabletas se tragan enteras, sin partirlas ni masticarlas.",
+      "en": "Taken by mouth, preferably with food or right after a meal, at about the same time, always. Swallow tablets whole, without splitting or chewing them."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento, dolor de estómago, diarrea y náuseas.",
+        "Manchas en los dientes."
+      ],
+      "en": [
+        "Constipation, stomach pain, diarrhea and nausea.",
+        "Staining of the teeth."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Doxiciclina, minociclina y tetraciclina (antibióticos): se toman en otro momento, no juntos.",
+        "Otros productos que contienen hierro: consulta con tu médico antes de combinarlos."
+      ],
+      "en": [
+        "Doxycycline, minocycline and tetracycline (antibiotics): take at a separate time, not together.",
+        "Other products that contain iron: check with your doctor before combining them."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en tabletas, cápsulas y líquidos como gotas o elixir.",
+      "en": "Sold as tablets, capsules and liquids such as drops or elixir."
+    },
+    "foods": {
+      "es": "Frijoles secos, frutas secas, huevos (sobre todo la yema), cereales enriquecidos con hierro, hígado, carne roja magra, ostras, aves, salmón, atún y granos integrales.",
+      "en": "Dried beans, dried fruit, eggs (especially yolks), iron-fortified cereals, liver, lean red meat, oysters, poultry, salmon, tuna and whole grains."
+    }
   },
   {
     "id": "iron-bisglycinate",
@@ -1394,6 +2092,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Iron Supplements",
+        "url": "https://medlineplus.gov/druginfo/meds/a682778.html"
+      },
+      {
+        "name": "MedlinePlus: Iron in diet",
+        "url": "https://medlineplus.gov/ency/article/002422.htm"
       }
     ],
     "dose": {
@@ -1404,7 +2110,39 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, de preferencia con comida o justo después de comer, a una hora parecida, siempre. Así suele causar menos molestias al estómago.",
+      "en": "Taken by mouth, preferably with food or right after a meal, at about the same time, always. This usually causes less stomach upset."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento, dolor de estómago, diarrea y náuseas.",
+        "Manchas en los dientes."
+      ],
+      "en": [
+        "Constipation, stomach pain, diarrhea and nausea.",
+        "Staining of the teeth."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Doxiciclina, minociclina y tetraciclina (antibióticos): se toman en otro momento, no juntos.",
+        "Otros productos que contienen hierro: consulta con tu médico antes de combinarlos."
+      ],
+      "en": [
+        "Doxycycline, minocycline and tetracycline (antibiotics): take at a separate time, not together.",
+        "Other products that contain iron: check with your doctor before combining them."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en tabletas, cápsulas y líquidos como gotas o elixir.",
+      "en": "Sold as tablets, capsules and liquids such as drops or elixir."
+    },
+    "foods": {
+      "es": "Frijoles secos, frutas secas, huevos (sobre todo la yema), cereales enriquecidos con hierro, hígado, carne roja magra, ostras, aves, salmón, atún y granos integrales.",
+      "en": "Dried beans, dried fruit, eggs (especially yolks), iron-fortified cereals, liver, lean red meat, oysters, poultry, salmon, tuna and whole grains."
+    }
   },
   {
     "id": "zinc-gluconate",
@@ -1450,6 +2188,10 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Zinc",
+        "url": "https://medlineplus.gov/ency/article/002416.htm"
       }
     ],
     "dose": {
@@ -1460,7 +2202,37 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. Cantidades grandes pueden molestar el estómago.",
+      "en": "Taken by mouth. Large amounts can upset the stomach."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea, calambres y vómitos cuando se toman cantidades grandes.",
+        "Pérdida del olfato con aerosoles o geles de zinc para la nariz."
+      ],
+      "en": [
+        "Diarrhea, cramps and vomiting when large amounts are taken.",
+        "Loss of smell with zinc nasal sprays or gels."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Uso prolongado en exceso: puede bajar los niveles de cobre, hierro o magnesio."
+      ],
+      "en": [
+        "Long-term excess: can lower copper, iron or magnesium levels."
+      ]
+    },
+    "forms": {
+      "es": "Los suplementos pueden contener zinc gluconato, zinc sulfato o zinc acetato.",
+      "en": "Supplements may contain zinc gluconate, zinc sulfate or zinc acetate."
+    },
+    "foods": {
+      "es": "Está en carne de res, cerdo, cordero, pollo (carne oscura), pescado, nueces, granos enteros, legumbres y levadura.",
+      "en": "Found in beef, pork, lamb, dark chicken meat, fish, nuts, whole grains, legumes and yeast."
+    }
   },
   {
     "id": "potassium-citrate",
@@ -1506,6 +2278,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Potassium",
+        "url": "https://medlineplus.gov/druginfo/meds/a601099.html"
+      },
+      {
+        "name": "MedlinePlus: Potassium in diet",
+        "url": "https://medlineplus.gov/ency/article/002413.htm"
       }
     ],
     "dose": {
@@ -1516,7 +2296,41 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por lo general se toma con las comidas o justo después, con un vaso lleno de agua o de jugo de fruta. El polvo y las tabletas efervescentes se disuelven en agua fría o jugo y se mezclan bien justo antes de tomarlos.",
+      "en": "It is usually taken with meals or right after them, with a full glass of water or fruit juice. Powder and effervescent tablets are dissolved in cold water or juice and mixed well just before taking."
+    },
+    "forms": {
+      "es": "Se vende en líquido, polvo, gránulos, tabletas efervescentes, tabletas y cápsulas de liberación prolongada.",
+      "en": "Sold as a liquid, powder, granules, effervescent tablets, tablets and extended-release capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, vómito y diarrea.",
+        "Llama a tu médico de inmediato si hay confusión, hormigueo, debilidad o pesadez en las piernas, piel fría y pálida, dolor o hinchazón del estómago o heces negras."
+      ],
+      "en": [
+        "Upset stomach, vomiting and diarrhea.",
+        "Call your doctor right away if there is confusion, tingling, weakness or heaviness in the legs, cold pale skin, stomach pain or swelling, or black stools."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Sustitutos de sal: muchos contienen potasio; dile a tu médico si los usas.",
+        "Enfermedad del corazón, del riñón o de las glándulas suprarrenales (Addison): consulta con tu médico antes de usarlo.",
+        "Algunos medicamentos no deben tomarse con potasio y otros necesitan más vigilancia: revisa con tu médico y tu farmacéutico."
+      ],
+      "en": [
+        "Salt substitutes: many contain potassium; tell your doctor if you use them.",
+        "Heart, kidney or adrenal gland (Addison) disease: talk with your doctor before using it.",
+        "Some medicines should not be taken with potassium and others need closer monitoring: check with your doctor and pharmacist."
+      ]
+    },
+    "foods": {
+      "es": "Verduras y frutas: frijoles, lentejas, tomate, papa con cáscara, camote, calabaza, cítricos, melón, plátano, kiwi, ciruela pasa y chabacano; también leche, yogur, nueces, carne y pescado.",
+      "en": "Vegetables and fruit: beans, lentils, tomatoes, potatoes with skin, sweet potatoes, winter squash, citrus fruit, cantaloupe, bananas, kiwi, prunes and apricots; also milk, yogurt, nuts, meat and fish."
+    }
   },
   {
     "id": "fluoride",
@@ -1562,6 +2376,14 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "MedlinePlus: Fluoride",
+        "url": "https://medlineplus.gov/druginfo/meds/a682727.html"
+      },
+      {
+        "name": "MedlinePlus: Fluoride in diet",
+        "url": "https://medlineplus.gov/ency/article/002420.htm"
       }
     ],
     "dose": {
@@ -1572,7 +2394,41 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, una vez. El líquido se puede tomar directo o mezclado con cereal, jugo u otros alimentos; las tabletas se disuelven en la boca, se mastican o se agregan al agua o jugo. No tomes lácteos una hora antes ni una hora después.",
+      "en": "Taken by mouth, once. The liquid can be taken straight or mixed with cereal, juice or other foods; tablets are dissolved in the mouth, chewed or added to water or juice. Do not have dairy for an hour before or after."
+    },
+    "forms": {
+      "es": "Se vende en líquido, tabletas y tabletas masticables.",
+      "en": "Sold as a liquid, tablets and chewable tablets."
+    },
+    "sideEffects": {
+      "es": [
+        "Manchas en los dientes.",
+        "Llama a tu médico de inmediato si hay mucha saliva, sabor salado o a jabón, dolor de estómago, vómito, diarrea, sarpullido, debilidad, temblor o convulsiones."
+      ],
+      "en": [
+        "Staining of the teeth.",
+        "Call your doctor right away if there is a lot of saliva, a salty or soapy taste, stomach pain, vomiting, diarrhea, rash, weakness, tremor or seizures."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Suplementos de calcio, magnesio o hierro: pueden interactuar; avisa a tu médico antes de combinarlos.",
+        "Dieta baja en sodio o sin sodio: avisa a tu médico antes de usarlo.",
+        "Alergia a la tartrazina (colorante amarillo): avisa a tu médico."
+      ],
+      "en": [
+        "Calcium, magnesium or iron supplements: they can interact; tell your doctor before combining them.",
+        "Low-sodium or sodium-free diet: tell your doctor before using it.",
+        "Allergy to tartrazine (a yellow dye): tell your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Agua fluorada, alimentos preparados con agua fluorada, mariscos y pescado, té y gelatina.",
+      "en": "Fluoridated water, food prepared with fluoridated water, seafood and fish, tea and gelatin."
+    }
   },
   {
     "id": "colloidal-silver",
@@ -1630,7 +2486,33 @@
       },
       "source": "https://www.nccih.nih.gov/health/colloidal-silver-what-you-need-to-know"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se vende como líquido para tomar por boca, pero la FDA advierte que no es seguro ni eficaz para tratar ninguna enfermedad.",
+      "en": "Sold as a liquid to take by mouth, but the FDA warns it is not safe or effective for treating any disease."
+    },
+    "sideEffects": {
+      "es": [
+        "Argiria: la piel se pone gris azulada y suele ser permanente.",
+        "Puede causar problemas en los riñones, el hígado o el sistema nervioso."
+      ],
+      "en": [
+        "Argyria: skin turns bluish gray and is usually permanent.",
+        "Can cause kidney, liver or nervous system problems."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Ciertos antibióticos y la tiroxina: puede bajar la absorción de estos medicamentos."
+      ],
+      "en": [
+        "Certain antibiotics and thyroxine: can reduce the absorption of these medicines."
+      ]
+    },
+    "forms": {
+      "es": "Es un líquido con partículas muy pequeñas de plata; en estudios se usó como aerosol nasal.",
+      "en": "A liquid with very small silver particles; studies used it as a nasal spray."
+    }
   },
   {
     "id": "oats",
@@ -1689,7 +2571,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/814.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se come como alimento, sobre todo como avena entera o salvado de avena. Empieza con poca cantidad y sube despacio para evitar gases.",
+      "en": "Usually eaten as food, mostly as whole oats or oat bran. Start with a small amount and increase slowly to avoid gas."
+    },
+    "sideEffects": {
+      "es": [
+        "Gases e hinchazón.",
+        "Sarpullido si se pone en la piel un producto con extracto de avena."
+      ],
+      "en": [
+        "Gas and bloating.",
+        "Rash if a product with oat extract is put on the skin."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Insulina: puede bajar el azúcar en sangre más de lo esperado; vigila tu azúcar.",
+        "Medicamentos para la diabetes: pueden bajar el azúcar en sangre demasiado."
+      ],
+      "en": [
+        "Insulin: can lower blood sugar more than expected; monitor your sugar.",
+        "Diabetes medicines: can lower blood sugar too much."
+      ]
+    },
+    "foods": {
+      "es": "Es un cereal: se come entera, en copos o como salvado de avena.",
+      "en": "It is a cereal: eaten whole, as flakes or as oat bran."
+    },
+    "forms": {
+      "es": "Se vende como avena entera, salvado de avena, paja de avena y loción con extracto de avena.",
+      "en": "Sold as whole oats, oat bran, oat straw and as a lotion with oat extract."
+    }
   },
   {
     "id": "coconut-water",
@@ -1745,7 +2659,39 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1261.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se bebe como bebida, sola o en otras preparaciones. La fuente dice que se usa sobre todo para reponer líquidos, no como medicina.",
+      "en": "Drunk as a beverage, on its own or in other preparations. The source says it is mostly used to replace fluids, not as a medicine."
+    },
+    "sideEffects": {
+      "es": [
+        "En general se tolera bien, según la fuente.",
+        "Puede subir el potasio en sangre si los riñones no lo eliminan bien."
+      ],
+      "en": [
+        "It is usually well tolerated, according to the source.",
+        "It can raise potassium in the blood if the kidneys do not clear it well."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la presión arterial: pueden hacer que la presión baje demasiado.",
+        "Medicamentos para la diabetes: pueden bajar el azúcar en sangre demasiado."
+      ],
+      "en": [
+        "Blood pressure medicines: can make pressure drop too much.",
+        "Diabetes medicines: can lower blood sugar too much."
+      ]
+    },
+    "foods": {
+      "es": "Es el líquido claro del interior del coco joven; el coco maduro cambia ese líquido por pulpa.",
+      "en": "It is the clear liquid inside young coconuts; mature coconuts replace it with flesh."
+    },
+    "forms": {
+      "es": "Se vende como bebida, en botella o en lata.",
+      "en": "Sold as a drink, in bottles or cans."
+    }
   },
   {
     "id": "fucus",
@@ -1804,7 +2750,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/726.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se usa por boca, como planta entera o como extracto.",
+      "en": "Used by mouth, as the whole plant or as an extract."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede empeorar problemas de tiroides por el exceso de yodo.",
+        "Puede alargar el sangrado durante y después de una cirugía."
+      ],
+      "en": [
+        "Can worsen thyroid problems because of excess iodine.",
+        "Can prolong bleeding during and after surgery."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Amiodarona y litio: pueden alterar la función de la tiroides por el yodo.",
+        "Otros suplementos que frenan la coagulación, como el ginkgo o el ajo: pueden aumentar el sangrado."
+      ],
+      "en": [
+        "Amiodarone and lithium: can change thyroid function because of iodine.",
+        "Other supplements that slow clotting, such as ginkgo or garlic: can increase bleeding."
+      ]
+    },
+    "foods": {
+      "es": "Es un alga marrón que crece en el Mar Báltico, el océano Atlántico y el Pacífico Norte.",
+      "en": "It is a brown seaweed that grows in the Baltic Sea, the Atlantic Ocean and the North Pacific."
+    }
   },
   {
     "id": "casein",
@@ -1853,6 +2827,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/casein-protein-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1863,7 +2846,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Alergia a la leche: contiene derivados de la leche, así que evítalo si eres alérgico.",
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Milk allergy: it contains milk by-products, so avoid it if you are allergic.",
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo para mezclar con agua u otro líquido.",
+      "en": "Sold as a powder to mix with water or another liquid."
+    },
+    "foods": {
+      "es": "Leche y productos lácteos. También hay proteína en carnes, pescado, huevos y legumbres.",
+      "en": "Milk and dairy products. Protein is also found in meat, fish, eggs and legumes."
+    }
   },
   {
     "id": "soy-protein",
@@ -1912,6 +2927,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/soy-protein-isolate-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1922,7 +2946,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo para mezclar con agua u otro líquido.",
+      "en": "Sold as a powder to mix with water or another liquid."
+    },
+    "foods": {
+      "es": "Soya, frijoles y otras legumbres.",
+      "en": "Soy, beans and other legumes."
+    }
   },
   {
     "id": "pea-protein",
@@ -1971,6 +3025,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/pea-protein-powder-clean",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1981,7 +3044,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo para mezclar con agua u otro líquido.",
+      "en": "Sold as a powder to mix with water or another liquid."
+    },
+    "foods": {
+      "es": "Chícharos (guisantes) y otras legumbres.",
+      "en": "Peas and other legumes."
+    }
   },
   {
     "id": "rice-protein",
@@ -2029,6 +3122,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/rice-protein-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2039,7 +3141,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo para mezclar con agua u otro líquido.",
+      "en": "Sold as a powder to mix with water or another liquid."
+    }
   },
   {
     "id": "hemp-protein",
@@ -2087,6 +3215,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/hemp-seed-protein",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2097,7 +3234,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo para mezclar con agua u otro líquido.",
+      "en": "Sold as a powder to mix with water or another liquid."
+    }
   },
   {
     "id": "beef-protein",
@@ -2145,6 +3308,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/paleo-beef-protein-powder-isolate",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2155,7 +3327,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo para mezclar con agua u otro líquido.",
+      "en": "Sold as a powder to mix with water or another liquid."
+    },
+    "foods": {
+      "es": "Carne de res y otras carnes.",
+      "en": "Beef and other meats."
+    }
   },
   {
     "id": "whey-isolate",
@@ -2205,6 +3407,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/whey-protein-powder-isolate-90-percent-clean",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2215,7 +3426,43 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. Tómalo unas horas antes o después de otros medicamentos o productos para la salud.",
+      "en": "If it comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. Take it a few hours before or after other medicines or health products."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Alergia a la leche: contiene derivados de la leche, así que evítalo si eres alérgico.",
+        "Otros medicamentos: tómalo unas horas antes o después de ellos.",
+        "Sustitutos de sal o suplementos con potasio: no los uses junto con productos de suero de leche que aporten potasio.",
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Milk allergy: it contains milk by-products, so avoid it if you are allergic.",
+        "Other medicines: take it a few hours before or after them.",
+        "Salt substitutes or potassium supplements: do not use them together with whey products that provide potassium.",
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo para mezclar con agua u otro líquido.",
+      "en": "Sold as a powder to mix with water or another liquid."
+    },
+    "foods": {
+      "es": "Leche y productos lácteos; el suero de leche es la parte líquida que queda al hacer queso.",
+      "en": "Milk and dairy products; whey is the liquid part left when cheese is made."
+    }
   },
   {
     "id": "potato-protein",
@@ -2263,6 +3510,10 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
       }
     ],
     "dose": {
@@ -2273,7 +3524,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    }
   },
   {
     "id": "cricket-protein",
@@ -2321,6 +3594,10 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
       }
     ],
     "dose": {
@@ -2331,7 +3608,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    }
   },
   {
     "id": "wheat-protein",
@@ -2380,6 +3679,10 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
       }
     ],
     "dose": {
@@ -2390,7 +3693,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Germen de trigo y otros granos.",
+      "en": "Wheat germ and other grains."
+    }
   },
   {
     "id": "fish-protein",
@@ -2439,6 +3768,10 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
       }
     ],
     "dose": {
@@ -2449,7 +3782,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si tomas mucha proteína: consulta con tu médico.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Pescado, carnes, huevos y leche.",
+      "en": "Fish, meat, eggs and milk."
+    }
   },
   {
     "id": "leucine",
@@ -2493,6 +3852,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-leucine-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2503,7 +3871,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "isoleucine",
@@ -2547,6 +3945,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-isoleucine-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2557,7 +3964,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. El fabricante dice que se toma junto con leucina y valina, los otros dos aminoácidos ramificados.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it. The manufacturer says it is taken together with leucine and valine, the other two branched-chain amino acids."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "valine",
@@ -2601,6 +4038,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-valine-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2611,7 +4057,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "glycine",
@@ -2655,6 +4131,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/glycine-pure-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2665,7 +4150,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "taurine",
@@ -2710,6 +4225,11 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/taurine",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2720,6 +4240,22 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido, como agua o jugo, justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid, such as water or juice, right before taking it. The manufacturer says to take it with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    }
   }
 ]

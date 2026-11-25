@@ -44,6 +44,11 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-citrulline-pure-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -54,7 +59,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para enfermedades del corazón, para la disfunción eréctil o anticoagulantes.",
+        "Enfermedad del corazón: consulta antes de aumentar la actividad física mientras lo usas."
+      ],
+      "en": [
+        "Medicines for heart disease, erectile dysfunction or blood thinners.",
+        "Heart disease: ask before increasing physical activity while using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. Si aporta cantidades altas de citrulina, consulta con un médico si lo usas por más de ocho semanas.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it. If it provides high amounts of citrulline, ask a doctor if you use it for more than eight weeks."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    }
   },
   {
     "id": "l-ornithine",
@@ -100,6 +131,11 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://us.myprotein.com/sports-nutrition/100-l-ornithine-hcl/11092460.html",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -110,7 +146,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "El fabricante sugiere agregar el polvo a un batido de proteína de uso diario.",
+      "en": "The manufacturer suggests adding the powder to a daily protein shake."
+    },
+    "forms": {
+      "es": "Se vende en polvo, que se puede agregar a un batido o a una bebida diaria.",
+      "en": "It is sold as a powder that can be added to a shake or a daily drink."
+    }
   },
   {
     "id": "l-lysine",
@@ -154,6 +216,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-lysine-hcl",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -164,7 +235,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-methionine",
@@ -210,6 +311,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-methionine",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -220,7 +330,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-tyrosine",
@@ -266,6 +406,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-tyrosine",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -276,7 +425,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-phenylalanine",
@@ -322,6 +501,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-phenylalanine-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -332,7 +520,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-histidine",
@@ -376,6 +594,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-histidine-hcl-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -386,7 +613,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-proline",
@@ -430,6 +687,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-proline",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -440,7 +706,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-serine",
@@ -484,6 +780,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-serine",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -494,7 +799,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-cysteine",
@@ -540,6 +875,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-cysteine-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -550,7 +894,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-carnitine",
@@ -597,6 +971,11 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-carnitine-base-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -607,7 +986,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Trastornos de convulsiones: consulta antes de usarlo.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Seizure disorders: ask before using it.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Para mejorar el rendimiento, la fuente sugiere tomarlo unas horas antes del ejercicio.",
+      "en": "To help performance, the source suggests taking it a few hours before exercise."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    }
   },
   {
     "id": "beta-alanine",
@@ -653,6 +1058,11 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/en-in/collections/all/products/beta-alanine-pills",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -663,7 +1073,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Enrojecimiento, hormigueo o sensación de piquete en la piel; si pasa, la fuente indica reducir la cantidad.",
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Flushing, tingling or prickling of the skin; if it happens, the source says to reduce the amount.",
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "It is sold in capsules and as a powder."
+    }
   },
   {
     "id": "l-alanine",
@@ -707,6 +1145,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-alanine-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -717,7 +1164,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-threonine",
@@ -761,6 +1238,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-threonine-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -771,7 +1257,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-asparagine",
@@ -815,6 +1331,10 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
       }
     ],
     "dose": {
@@ -825,7 +1345,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-aspartic-acid",
@@ -869,6 +1415,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-aspartic-acid-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -879,7 +1434,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "l-glutamic-acid",
@@ -924,6 +1509,15 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Protein in diet",
+        "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-glutamic-acid-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -934,7 +1528,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si la cantidad total de proteína y aminoácidos es alta."
+      ],
+      "en": [
+        "Digestive discomfort if the total amount of protein and amino acids is high."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado o de riñón, si la cantidad total de proteína y aminoácidos es alta.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Liver or kidney problems, if the total amount of protein and amino acids is high.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, se mezcla con líquido justo antes de tomarlo.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    },
+    "foods": {
+      "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
+      "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    }
   },
   {
     "id": "agmatine",
@@ -980,6 +1604,11 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/agmatine-sulfate-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -990,7 +1619,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas si se toman cantidades altas."
+      ],
+      "en": [
+        "Digestive discomfort if large amounts are taken."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Trastornos del ánimo o psiquiátricos, diabetes o enfermedad del corazón.",
+        "Antidepresivos o analgésicos opioides."
+      ],
+      "en": [
+        "Mood or psychiatric disorders, diabetes or heart disease.",
+        "Antidepressants or opioid pain medicines."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. Si se toma en cantidades altas, consulta con un médico si lo usas por más de tres semanas.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it. If taken in high amounts, ask a doctor if you use it for more than three weeks."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    }
   },
   {
     "id": "hmb",
@@ -1037,6 +1692,11 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/hmb-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1047,7 +1707,23 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Medicamentos para el colesterol: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Cholesterol medicines: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Si el producto viene en polvo, mézclalo con suficiente líquido justo antes de tomarlo. El fabricante dice que se toma con un vaso de agua.",
+      "en": "If the product comes as a powder, mix it with enough liquid right before taking it. The manufacturer says it is taken with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    }
   },
   {
     "id": "dmaa",
@@ -1106,7 +1782,27 @@
       },
       "source": "https://www.fda.gov/food/information-select-dietary-supplement-ingredients-and-other-substances/dmaa-products-marketed-dietary-supplements"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Estrecha los vasos sanguíneos y puede subir la presión arterial.",
+        "Falta de aire, opresión en el pecho, ritmo del corazón irregular e infarto.",
+        "Convulsiones y otros problemas neurológicos y psicológicos."
+      ],
+      "en": [
+        "It narrows blood vessels and can raise blood pressure.",
+        "Shortness of breath, tightness in the chest, irregular heartbeat and heart attack.",
+        "Seizures and other neurological and psychological problems."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Cafeína y otros estimulantes: la FDA dice que juntos aumentan el riesgo para tu salud."
+      ],
+      "en": [
+        "Caffeine and other stimulants: the FDA says that together they raise the risk to your health."
+      ]
+    }
   },
   {
     "id": "dmha",
@@ -1397,7 +2093,21 @@
       },
       "source": "https://www.fda.gov/inspections-compliance-enforcement-and-criminal-investigations/warning-letters/titan-sarms-llc-719645-12122025"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Toxicidad del hígado, con reacciones que pueden poner en riesgo la vida.",
+        "Riesgo de infarto y de derrame cerebral."
+      ],
+      "en": [
+        "Liver toxicity, with reactions that can be life-threatening.",
+        "Risk of heart attack and stroke."
+      ]
+    },
+    "forms": {
+      "es": "Se han vendido en cápsulas, según una carta de advertencia de la FDA.",
+      "en": "They have been sold as capsules, according to an FDA warning letter."
+    }
   },
   {
     "id": "garcinia-cambogia",
@@ -1446,6 +2156,11 @@
       {
         "name": "NCCIH: Garcinia Cambogia: Usefulness and Safety",
         "url": "https://www.nccih.nih.gov/health/garcinia-cambogia"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/garcinia-cambogia-60-hca",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1456,7 +2171,39 @@
       },
       "source": "https://www.nccih.nih.gov/health/garcinia-cambogia"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Daño al hígado; en algunos casos fue grave, aunque es poco frecuente.",
+        "Dolor de cabeza, náuseas, diarrea u otras molestias digestivas."
+      ],
+      "en": [
+        "Liver damage; some cases were severe, although this is uncommon.",
+        "Headache, nausea, diarrhea or other digestive symptoms."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos que afectan el hígado o la serotonina.",
+        "Cualquier otro medicamento: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Medicines that affect the liver or serotonin.",
+        "Any other medicine: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca con agua. Habla con tu médico antes de usarla, porque se han reportado casos de daño al hígado.",
+      "en": "Taken by mouth with water. Talk with your doctor before using it, because cases of liver damage have been reported."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "La cáscara del fruto se usa mucho en la cocina y, en la tradición, como conservador de alimentos.",
+      "en": "The fruit rind is widely used in cooking and, traditionally, as a food preservative."
+    }
   },
   {
     "id": "chitosan",
@@ -1506,6 +2253,10 @@
       {
         "name": "MedlinePlus Medical Encyclopedia: Herbal remedies and supplements for weight loss",
         "url": "https://medlineplus.gov/ency/patientinstructions/000347.htm"
+      },
+      {
+        "name": "Health Canada: Chitosan monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=chitosan2&lang=eng"
       }
     ],
     "dose": {
@@ -1516,7 +2267,37 @@
       },
       "source": "https://www.nccih.nih.gov/health/weight-control"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Alergia a los mariscos: no debes tomarlo.",
+        "Anticoagulantes: consulta con tu médico antes de usarlo.",
+        "Otros medicamentos o productos: puede cambiar cómo se absorben, así que tómalo con horas de diferencia.",
+        "Embarazo: no lo uses para controlar el peso. Lactancia: consulta con tu médico."
+      ],
+      "en": [
+        "Shellfish allergy: you should not take it.",
+        "Blood thinners: talk with your doctor before using it.",
+        "Other medicines or products: it can change how they are absorbed, so take it hours apart.",
+        "Pregnancy: do not use it for weight control. Breastfeeding: talk with your doctor."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma con las comidas, unas horas antes o después de otros medicamentos o productos para la salud, porque puede cambiar cómo se absorben.",
+      "en": "Take it with meals, a few hours before or after other medicines or health products, because it can change how they are absorbed."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas."
+      ],
+      "en": [
+        "Digestive discomfort."
+      ]
+    }
   },
   {
     "id": "hops",
@@ -1562,6 +2343,11 @@
       {
         "name": "MedlinePlus: Hops",
         "url": "https://medlineplus.gov/druginfo/natural/856.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/hops-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1572,7 +2358,37 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/856.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Mareo y somnolencia en algunas personas."
+      ],
+      "en": [
+        "Dizziness and sleepiness in some people."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos o productos con efecto sedante, por la somnolencia.",
+        "Estrógenos o medicamentos que el hígado procesa: consulta antes de usarlo."
+      ],
+      "en": [
+        "Sedative medicines or products, because of added sleepiness.",
+        "Estrogens or medicines the liver processes: ask before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en bebidas, tabletas, cápsulas, cremas y geles.",
+      "en": "It is sold in drinks, tablets, capsules, creams and gels."
+    },
+    "foods": {
+      "es": "Se consume con frecuencia en alimentos y bebidas.",
+      "en": "It is commonly consumed in foods and drinks."
+    },
+    "howToTake": {
+      "es": "Se toma por boca, en tabletas, cápsulas o bebidas. El fabricante dice que el extracto en polvo se toma con un vaso de agua.",
+      "en": "Taken by mouth, as tablets, capsules or drinks. The manufacturer says the powder extract is taken with a glass of water."
+    }
   },
   {
     "id": "horsetail",
@@ -1617,6 +2433,11 @@
       {
         "name": "MedlinePlus: Horsetail",
         "url": "https://medlineplus.gov/druginfo/natural/843.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/horsetail-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1627,7 +2448,33 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/843.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Déficit de tiamina (una vitamina del complejo B) si el producto contiene tiaminasa."
+      ],
+      "en": [
+        "Thiamine (a B vitamin) deficiency if the product contains thiaminase."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Litio o efavirenz (medicina para el VIH): consulta antes de usarlo.",
+        "Productos con cromo o hierbas que bajan el azúcar en la sangre."
+      ],
+      "en": [
+        "Lithium or efavirenz (an HIV medicine): ask before using it.",
+        "Products with chromium or herbs that lower blood sugar."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el extracto en polvo se toma en una sola toma. Habla antes con tu médico: los productos con tiaminasa pueden ser inseguros.",
+      "en": "Taken by mouth. The manufacturer says the powder extract is taken in a single serving. Talk with your doctor first: products with thiaminase can be unsafe."
+    },
+    "forms": {
+      "es": "Se vende como extracto en polvo, en té y en cremas.",
+      "en": "Sold as a powder extract, as tea and as creams."
+    }
   },
   {
     "id": "passionflower",
@@ -1683,7 +2530,37 @@
       },
       "source": "https://www.nccih.nih.gov/health/passionflower"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Somnolencia, mareo y confusión."
+      ],
+      "en": [
+        "Drowsiness, dizziness and confusion."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anestésicos antes de una cirugía: evítalo salvo que tu médico lo recomiende.",
+        "Cualquier medicamento: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Anesthesia drugs before surgery: avoid it unless your doctor recommends it.",
+        "Any medicine: ask your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Se usa como saborizante en algunos alimentos.",
+      "en": "It is used as a flavoring in some foods."
+    },
+    "forms": {
+      "es": "Se toma como té o como extracto.",
+      "en": "It is taken as a tea or as an extract."
+    },
+    "howToTake": {
+      "es": "Como té, la fuente indica que puede usarse hasta siete noches; el extracto, hasta ocho semanas.",
+      "en": "As a tea, the source says it may be used for up to seven nights; the extract for up to eight weeks."
+    }
   },
   {
     "id": "red-clover",
@@ -1728,6 +2605,11 @@
       {
         "name": "NCCIH: Red Clover",
         "url": "https://www.nccih.nih.gov/health/red-clover"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/red-clover-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1738,7 +2620,23 @@
       },
       "source": "https://www.nccih.nih.gov/health/red-clover"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Medicamentos hormonales o con efecto parecido al estrógeno: consulta antes de usarlo."
+      ],
+      "en": [
+        "Hormone medicines or medicines with an estrogen-like effect: ask before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el extracto en polvo se toma en una sola toma.",
+      "en": "Taken by mouth. The manufacturer says the powder extract is taken in a single serving."
+    },
+    "forms": {
+      "es": "Se vende como extracto en polvo, en cápsulas y en té.",
+      "en": "Sold as a powder extract, as capsules and as tea."
+    }
   },
   {
     "id": "sage",
@@ -1784,6 +2682,11 @@
       {
         "name": "NCCIH: Sage",
         "url": "https://www.nccih.nih.gov/health/sage"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/sage-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1794,7 +2697,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/sage"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Toxicidad por tuyona si se toma en cantidades altas o por mucho tiempo."
+      ],
+      "en": [
+        "Thujone toxicity if large amounts are taken or for a long time."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Cualquier medicamento: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Any medicine: ask your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en alimentos como condimento, en cantidades normales.",
+      "en": "It is found in foods as a seasoning, in normal amounts."
+    },
+    "howToTake": {
+      "es": "Se usa como condimento en la cocina o se toma como extracto. El fabricante dice que el extracto en polvo se toma en una sola toma.",
+      "en": "It is used as a spice in cooking or taken as an extract. The manufacturer says the powder extract is taken in a single serving."
+    },
+    "forms": {
+      "es": "Se vende como extracto en polvo y en té.",
+      "en": "Sold as a powder extract and as tea."
+    }
   },
   {
     "id": "butterbur",
@@ -1837,6 +2768,11 @@
       {
         "name": "NCCIH: Butterbur",
         "url": "https://www.nccih.nih.gov/health/butterbur"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/butterbur-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1847,7 +2783,31 @@
       },
       "source": "https://www.nccih.nih.gov/health/butterbur"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Eructos, diarrea, somnolencia, sarpullido y malestar de estómago."
+      ],
+      "en": [
+        "Belching, diarrhea, drowsiness, rash and stomach upset."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Cualquier medicamento: consulta con tu médico antes de usarlo, porque puede interactuar."
+      ],
+      "en": [
+        "Any medicine: ask your doctor before using it, as it may interact."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca. NCCIH dice que solo se deben considerar productos tratados para quitar los alcaloides pirrolizidínicos y etiquetados como libres de ellos. El fabricante dice que el extracto en polvo se toma con un vaso de agua.",
+      "en": "Taken by mouth. NCCIH says only products processed to remove pyrrolizidine alkaloids and labeled as free of them should be considered. The manufacturer says the powder extract is taken with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    }
   },
   {
     "id": "chasteberry",
@@ -1893,6 +2853,11 @@
       {
         "name": "NCCIH: Chasteberry",
         "url": "https://www.nccih.nih.gov/health/chasteberry"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/chasteberry-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1903,7 +2868,33 @@
       },
       "source": "https://www.nccih.nih.gov/health/chasteberry"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Náuseas, dolor de estómago, diarrea, dolor de cabeza o picazón."
+      ],
+      "en": [
+        "Nausea, stomach pain, diarrhea, headache or itching."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Cáncer sensible a hormonas, de mama, útero u ovario: puede no ser seguro.",
+        "Embarazo o lactancia: la fuente indica que podría no ser seguro."
+      ],
+      "en": [
+        "Hormone-sensitive cancers, of the breast, uterus or ovary: may not be safe.",
+        "Pregnancy or breastfeeding: the source says it may be unsafe."
+      ]
+    },
+    "howToTake": {
+      "es": "En estudios se usó un extracto del fruto durante hasta tres meses.",
+      "en": "In studies a fruit extract was used for up to three months."
+    },
+    "forms": {
+      "es": "Se vende como extracto en polvo y en cápsulas.",
+      "en": "Sold as a powder extract and as capsules."
+    }
   },
   {
     "id": "dandelion",
@@ -1950,6 +2941,11 @@
       {
         "name": "NCCIH: Dandelion",
         "url": "https://www.nccih.nih.gov/health/dandelion"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/dandelion-extract",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1960,7 +2956,37 @@
       },
       "source": "https://www.nccih.nih.gov/health/dandelion"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Medicamentos para la diabetes, anticoagulantes, antiplaquetarios o diuréticos."
+      ],
+      "en": [
+        "Medicines for diabetes, anticoagulants, antiplatelet drugs or water pills."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra en alimentos en cantidades normales, según la fuente.",
+      "en": "It is found in foods in normal amounts, according to the source."
+    },
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el extracto en polvo se toma con un vaso de agua. Las hojas y la raíz también se comen o se toman en té.",
+      "en": "Taken by mouth. The manufacturer says the powder extract is taken with a glass of water. The leaves and root are also eaten or taken as tea."
+    },
+    "forms": {
+      "es": "Se vende como extracto en polvo, en cápsulas y en té.",
+      "en": "Sold as a powder extract, as capsules and as tea."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacción alérgica en la piel si tienes eccema y lo usas sobre la piel.",
+        "Posible reacción alérgica si eres sensible a plantas parecidas, como ambrosía, crisantemos, caléndulas y margaritas."
+      ],
+      "en": [
+        "Skin allergic reaction if you have eczema and use it on the skin.",
+        "Possible allergic reaction if you are sensitive to related plants such as ragweed, chrysanthemums, marigolds and daisies."
+      ]
+    }
   },
   {
     "id": "feverfew",
@@ -2003,6 +3029,11 @@
       {
         "name": "NCCIH: Feverfew",
         "url": "https://www.nccih.nih.gov/health/feverfew"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/feverfew-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2013,7 +3044,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/feverfew"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Náuseas, problemas digestivos e hinchazón.",
+        "Llagas o irritación de la boca si se mastican las hojas frescas."
+      ],
+      "en": [
+        "Nausea, digestive problems and bloating.",
+        "Sores or mouth irritation if fresh leaves are chewed."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la migraña, por posible interacción.",
+        "Cualquier medicamento: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Migraine medicines, because it may interact with them.",
+        "Any medicine: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el extracto se toma con un vaso de agua.",
+      "en": "Taken by mouth. The manufacturer says the extract is taken with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y como extracto en polvo; también como té.",
+      "en": "Sold as capsules and as a powder extract; also as tea."
+    }
   },
   {
     "id": "licorice-root",
@@ -2060,6 +3119,11 @@
       {
         "name": "NCCIH: Licorice Root",
         "url": "https://www.nccih.nih.gov/health/licorice-root"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/licorice-root-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2070,7 +3134,39 @@
       },
       "source": "https://www.nccih.nih.gov/health/licorice-root"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Ritmo del corazón irregular, sobre todo si se toma en cantidad alta o por mucho tiempo.",
+        "Riesgo mayor en personas con presión alta o problemas del corazón o de los riñones."
+      ],
+      "en": [
+        "Irregular heartbeat, especially with large amounts or long-term use.",
+        "Higher risk in people with high blood pressure or heart or kidney conditions."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Corticoides: se han reportado interacciones.",
+        "Embarazo: el consumo alto puede aumentar el riesgo de parto antes de tiempo."
+      ],
+      "en": [
+        "Corticosteroids: interactions have been reported.",
+        "Pregnancy: large amounts can increase the risk of early delivery."
+      ]
+    },
+    "foods": {
+      "es": "Se usa como saborizante en dulces y otros alimentos.",
+      "en": "It is used as a flavoring in candy and other foods."
+    },
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el extracto en polvo se toma en una sola toma. Habla con tu médico antes de usarlo, sobre todo si tienes presión alta.",
+      "en": "Taken by mouth. The manufacturer says the powder extract is taken in a single serving. Talk with your doctor before using it, especially if you have high blood pressure."
+    },
+    "forms": {
+      "es": "Se vende como extracto en polvo, en cápsulas, en té y en caramelos.",
+      "en": "Sold as a powder extract, as capsules, as tea and as candy."
+    }
   },
   {
     "id": "krill-oil",
@@ -2117,6 +3213,11 @@
       {
         "name": "Health Canada: Krill Oil monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=krill.oil.huile&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/krill-oil-softgels",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2127,7 +3228,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=krill.oil.huile&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Reacción alérgica: deja de usarlo si aparece."
+      ],
+      "en": [
+        "Allergic reaction: stop using it if it appears."
+      ]
+    },
+    "howToTake": {
+      "es": "Se toma por boca, en cápsulas blandas con un vaso de agua. Se guarda en el refrigerador después de abrirlo, salvo si viene encapsulado.",
+      "en": "Taken by mouth, as softgels with a glass of water. Refrigerate after opening, unless it is encapsulated."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas.",
+      "en": "Sold as softgels."
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    }
   },
   {
     "id": "phosphatidylserine",
@@ -2174,6 +3299,11 @@
       {
         "name": "Health Canada: Phosphatidylserine monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=phosphatidylserine2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/phosphatidyl-serine",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2184,7 +3314,15 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=phosphatidylserine2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que se toma en una sola toma, y se vende en polvo y en cápsulas.",
+      "en": "Taken by mouth. The manufacturer says it is taken in a single serving, and it is sold as a powder and as capsules."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    }
   },
   {
     "id": "lecithin",
@@ -2231,6 +3369,11 @@
       {
         "name": "Health Canada: Lecithin monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lecithin2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/lecithin",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2241,7 +3384,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=lecithin2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
+    },
+    "interactions": {
+      "es": [
+        "Alergia a la soya, la canola o el girasol: revisa la etiqueta antes de usarla."
+      ],
+      "en": [
+        "Allergy to soy, canola or sunflower: check the label before using it."
+      ]
+    },
+    "foods": {
+      "es": "Soya, canola, girasol y otras semillas; también se usa como emulsionante en alimentos.",
+      "en": "Soy, canola, sunflower and other seeds; it is also used as an emulsifier in foods."
+    }
   },
   {
     "id": "conjugated-linoleic-acid",
@@ -2289,6 +3452,11 @@
       {
         "name": "Health Canada: Conjugated Linoleic Acid monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=conj.linoleic.acid&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/cla-conjugated-lineoleic-acid",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2299,7 +3467,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=conj.linoleic.acid&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se puede tomar con comida. Pregunta a tu médico si lo usas por más de seis meses. El fabricante dice que el polvo se toma con un vaso de agua.",
+      "en": "It can be taken with food. Ask your doctor if you use it for more than six months. The manufacturer says the powder is taken with a glass of water."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas blandas.",
+      "en": "Sold as a powder and as softgels."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas."
+      ],
+      "en": [
+        "Digestive discomfort."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo: no lo uses. Lactancia: consulta con tu médico.",
+        "Enfermedad del corazón, diabetes, síndrome metabólico o resistencia a la insulina: no lo uses.",
+        "Obesidad o riesgo del corazón: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy: do not use it. Breastfeeding: talk with your doctor.",
+        "Heart disease, diabetes, metabolic syndrome or insulin resistance: do not use it.",
+        "Obesity or heart risk factors: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Carne y lácteos de rumiantes, como res y vaca.",
+      "en": "Meat and dairy from ruminants, such as cattle and cows."
+    }
   },
   {
     "id": "plant-sterols",
@@ -2346,6 +3546,11 @@
       {
         "name": "Health Canada: Free Plant Sterols monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=free.plant.sterols.vegetaux&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/phytosterols-supplements",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2356,7 +3561,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=free.plant.sterols.vegetaux&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma con alimentos, según la fuente oficial.",
+      "en": "It is taken with food, according to the official source."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas y en polvo.",
+      "en": "Sold as capsules and as a powder."
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta con tu médico antes de usarlos."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: talk with your doctor before using them."
+      ]
+    },
+    "foods": {
+      "es": "Aceites vegetales, nueces, semillas y granos. También se añaden a algunos alimentos.",
+      "en": "Vegetable oils, nuts, seeds and grains. They are also added to some foods."
+    }
   },
   {
     "id": "borage-oil",
@@ -2403,6 +3628,11 @@
       {
         "name": "Health Canada: Borage Oil monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=borage.bourrache2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/borage-oil",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2413,7 +3643,15 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=borage.bourrache2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en cápsulas blandas, según indique la etiqueta o un médico.",
+      "en": "Taken by mouth, as softgels, as directed by the label or a doctor."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas.",
+      "en": "Sold as softgels."
+    }
   },
   {
     "id": "haematococcus-pluvialis",
@@ -2460,6 +3698,11 @@
       {
         "name": "Health Canada: Haematococcus pluvialis extract monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=haematococcus.pluvialis&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/astaxanthin",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2470,7 +3713,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=haematococcus.pluvialis&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en cápsula blanda con un vaso de agua. Pregunta a tu médico si lo usas por más de tres meses con cantidades altas.",
+      "en": "Taken by mouth, as a softgel with a glass of water. Ask your doctor if you use it for more than three months at high amounts."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas blandas.",
+      "en": "Sold as softgels."
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Algunos salmones y mariscos, a los que da su color rojo.",
+      "en": "Some salmon and shellfish, which it colors red."
+    }
   },
   {
     "id": "l-glutamine",
@@ -2516,6 +3779,15 @@
       {
         "name": "Health Canada: L-Glutamine monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.glutamine2&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: L-glutamine",
+        "url": "https://medlineplus.gov/druginfo/meds/a617035.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-glutamine",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2526,7 +3798,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.glutamine2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "howToTake": {
+      "es": "Para productos de recuperación, tómalo poco después del ejercicio. El polvo se mezcla con un vaso de líquido frío o a temperatura ambiente, o con comida suave como puré de manzana o yogur, justo antes de tomarlo.",
+      "en": "For recovery products, take it shortly after exercise. The powder is mixed with a glass of cold or room-temperature liquid, or with soft food such as applesauce or yogurt, right before taking it."
+    },
+    "forms": {
+      "es": "Se vende en polvo y en cápsulas.",
+      "en": "Sold as a powder and as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento, náuseas, dolor de cabeza y dolor de estómago.",
+        "Tos y dolor de espalda, piernas, pies, manos o brazos."
+      ],
+      "en": [
+        "Constipation, nausea, headache and stomach pain.",
+        "Cough and pain in the back, legs, feet, hands or arms."
+      ]
+    }
   },
   {
     "id": "bovine-colostrum",
@@ -2575,6 +3873,11 @@
       {
         "name": "Health Canada: Bovine Colostrum monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=bovine.colostrum.bovin2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/colostrum",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2585,7 +3888,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=bovine.colostrum.bovin2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Alergia a la leche de vaca: no debes usarlo.",
+        "Diabetes, antecedentes de cáncer o enfermedad del sistema inmune: consulta antes.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Cow's milk allergy: do not use it.",
+        "Diabetes, cancer history or immune disorders: ask before using it.",
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se vende en polvo, según la monografía oficial.",
+      "en": "It is sold as a powder, according to the official monograph."
+    },
+    "howToTake": {
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua. Pregunta a tu médico si lo usas por más de doce semanas.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water. Ask your doctor if you use it for more than twelve weeks."
+    }
   },
   {
     "id": "citrus-bioflavonoids",
@@ -2642,7 +3965,21 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=citrus.bioflav.agrumes2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Anticoagulantes u otros medicamentos: consulta con tu médico antes de usarlos.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlos."
+      ],
+      "en": [
+        "Blood thinners or other medicines: talk with your doctor before using them.",
+        "Pregnancy or breastfeeding: talk with your doctor before using them."
+      ]
+    },
+    "foods": {
+      "es": "La cáscara y la pulpa de cítricos como el limón, la lima y la naranja.",
+      "en": "The peel and pulp of citrus fruit such as lemon, lime and orange."
+    }
   },
   {
     "id": "red-wine-extract",
@@ -2699,6 +4036,14 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=red.wine.ext.vin.rouge2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: ask your doctor before using it."
+      ]
+    }
   }
 ]

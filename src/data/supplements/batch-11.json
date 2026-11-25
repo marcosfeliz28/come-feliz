@@ -1,0 +1,3844 @@
+[
+  {
+    "id": "nicotinamide-riboside",
+    "name": {
+      "es": "Nicotinamida ribósido",
+      "en": "Nicotinamide riboside"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Otro precursor del NAD derivado de la vitamina B3. Se vende en cápsulas como suplemento para el envejecimiento saludable.",
+      "en": "Another NAD precursor derived from vitamin B3. It is sold in capsules as a healthy-aging supplement."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que se usa para apoyar los niveles de NAD",
+        "Se vende para el metabolismo y el envejecimiento saludable, según la etiqueta"
+      ],
+      "en": [
+        "The manufacturer says it is used to support NAD levels",
+        "Sold for metabolism and healthy aging, according to the label"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+    },
+    "cautions": {
+      "es": [
+        "Esto no es un consejo médico: la etiqueta pide consultar con un médico si estás embarazada, dando pecho, tomas medicinas o tienes una enfermedad.",
+        "No pases la cantidad que indica la etiqueta.",
+        "No hay estudios largos que muestren su seguridad a largo plazo."
+      ],
+      "en": [
+        "This is not medical advice: the label asks you to talk with a doctor if you are pregnant, breastfeeding, take medicines or have a medical condition.",
+        "Do not go over the amount on the label.",
+        "There are no long studies that show long-term safety."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/232083.pdf",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Una cápsula, o como indique un profesional de la salud, según la etiqueta del fabricante. La etiqueta dice que no causa enrojecimiento.",
+      "en": "One capsule, or as a health professional directs, according to the manufacturer's label. The label says it does not cause flushing."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Náuseas",
+        "Dolor de cabeza"
+      ],
+      "en": [
+        "Stomach upset",
+        "Nausea",
+        "Headache"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La etiqueta no lista interacciones; si tomas medicinas, pregunta a tu médico."
+      ],
+      "en": [
+        "The label lists no interactions; if you take medicines, ask your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Leche y levadura, en cantidades muy pequeñas.",
+      "en": "Milk and yeast, in very small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas vegetales.",
+      "en": "Vegetarian capsules."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 1 cápsula; esa cápsula trae 100 mg de nicotinamida ribósido.",
+        "en": "Per the manufacturer's label: 1 capsule; that capsule has 100 mg of nicotinamide riboside."
+      },
+      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/232083.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "trans-resveratrol",
+    "name": {
+      "es": "Trans-resveratrol",
+      "en": "Trans-resveratrol"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Forma pura de resveratrol, un polifenol de la uva, el vino tinto y la raíz de Reynoutria japonica (nudo japonés). Se vende en cápsulas, a veces con quercetina u otros ingredientes.",
+      "en": "The pure form of resveratrol, a polyphenol from grapes, red wine and the root of Reynoutria japonica (Japanese knotweed). It is sold in capsules, sometimes with quercetin or other ingredients."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar un antioxidante, según la fuente"
+      ],
+      "en": [
+        "Providing an antioxidant, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada solo acepta el uso como antioxidante, con tope de cantidad y límite de tiempo. No hay pruebas firmes de otros beneficios.",
+      "en": "Health Canada only accepts use as an antioxidant, with an amount limit and a time limit. There is no firm proof of other benefits."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo.",
+        "Puede cambiar el efecto de otras medicinas; consulta con tu médico antes de usarlo.",
+        "Con cantidades altas hay molestias digestivas; consulta con tu médico antes de pasar de tres meses."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, talk with your doctor before using it.",
+        "It can change the effect of other medicines; talk with your doctor before using it.",
+        "High amounts cause digestive discomfort; talk with your doctor before going past three months."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Resveratrol monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=resveratrol&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Con una comida que tenga algo de grasa, según como lo tolere tu estómago.",
+      "en": "With a meal that has some fat, depending on how your stomach tolerates it."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas",
+        "Gases o diarrea",
+        "Náuseas"
+      ],
+      "en": [
+        "Digestive discomfort",
+        "Gas or diarrhea",
+        "Nausea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas como la carbamazepina pueden cambiar sus niveles; la fuente pide consultar con un médico.",
+        "Anticoagulantes y antiplaquetarios: consulta con tu médico."
+      ],
+      "en": [
+        "Medicines such as carbamazepine may change their levels; the source asks you to talk with a doctor.",
+        "Blood thinners and antiplatelet drugs: talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Uvas, vino tinto, cacahuates y algunas bayas, en cantidades pequeñas.",
+      "en": "Grapes, red wine, peanuts and some berries, in small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas y polvo.",
+      "en": "Capsules and powder."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más: según la fuente, no más de 1 g de resveratrol al día; consultar a un médico para pasar de 3 meses con más de 500 mg.",
+        "en": "Adults 18 and older: according to the source, no more than 1 g of resveratrol per day; ask a doctor before going past 3 months with more than 500 mg."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=resveratrol&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pterostilbene",
+    "name": {
+      "es": "Pterostilbeno",
+      "en": "Pterostilbene"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Compuesto parecido al resveratrol que está en los arándanos y en la madera de Pterocarpus marsupium. Se vende en cápsulas.",
+      "en": "A compound similar to resveratrol found in blueberries and in the wood of Pterocarpus marsupium. It is sold in capsules."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que es un compuesto vegetal tipo resveratrol",
+        "Se vende como antioxidante, según la etiqueta"
+      ],
+      "en": [
+        "The manufacturer says it is a resveratrol-like plant compound",
+        "Sold as an antioxidant, according to the label"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta pide consultar con tu médico si estás embarazada, dando pecho o tomas medicinas recetadas, sobre todo para la diabetes.",
+        "No pases la cantidad que indica la etiqueta."
+      ],
+      "en": [
+        "The label asks you to talk with your doctor if you are pregnant, breastfeeding or taking prescription medicines, especially for diabetes.",
+        "Do not go over the amount on the label."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/81393.pdf",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Una cápsula, según la etiqueta del fabricante.",
+      "en": "One capsule, according to the manufacturer's label."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas",
+        "Dolor de cabeza"
+      ],
+      "en": [
+        "Digestive discomfort",
+        "Headache"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la diabetes o el azúcar en la sangre, según la advertencia de la etiqueta."
+      ],
+      "en": [
+        "Diabetes or blood sugar medicines, per the label warning."
+      ]
+    },
+    "foods": {
+      "es": "Arándanos y uvas, en cantidades pequeñas.",
+      "en": "Blueberries and grapes, in small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas vegetales.",
+      "en": "Vegetarian capsules."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 1 cápsula 1 vez; esa cápsula trae 50 mg de pterostilbeno.",
+        "en": "Per the manufacturer's label: 1 capsule once; that capsule has 50 mg of pterostilbene."
+      },
+      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/81393.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "fisetin",
+    "name": {
+      "es": "Fisetina",
+      "en": "Fisetin"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Flavonoide (pigmento vegetal) que está en pequeñas cantidades en fresas, manzanas y cebollas. El extracto de los suplementos viene del tallo del árbol Rhus succedanea.",
+      "en": "A flavonoid (plant pigment) found in small amounts in strawberries, apples and onions. The extract in supplements comes from the stem of the Rhus succedanea tree."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que es un flavonoide para apoyar el cerebro que envejece",
+        "Se vende como antioxidante, según la etiqueta"
+      ],
+      "en": [
+        "The manufacturer says it is a flavonoid to support the aging brain",
+        "Sold as an antioxidant, according to the label"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+    },
+    "cautions": {
+      "es": [
+        "Esto no es un consejo médico: la etiqueta pide consultar con un médico si estás embarazada, dando pecho, tomas medicinas o tienes una enfermedad.",
+        "No sigas esquemas con cantidades muy altas que circulan en internet sin hablar con tu médico.",
+        "Los estudios en personas son pocos."
+      ],
+      "en": [
+        "This is not medical advice: the label asks you to talk with a doctor if you are pregnant, breastfeeding, take medicines or have a medical condition.",
+        "Do not follow schemes with very high amounts found online without talking with your doctor.",
+        "Studies in people are few."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/25178.pdf",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Una cápsula con agua, según la etiqueta del fabricante.",
+      "en": "One capsule with water, according to the manufacturer's label."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas",
+        "Dolor de cabeza"
+      ],
+      "en": [
+        "Digestive discomfort",
+        "Headache"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "No hay interacciones oficiales listadas; si tomas anticoagulantes u otras medicinas, pregunta a tu médico."
+      ],
+      "en": [
+        "No official interactions are listed; if you take blood thinners or other medicines, ask your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Fresas, manzanas, caquis, uvas, cebollas y pepinos, en cantidades pequeñas.",
+      "en": "Strawberries, apples, persimmons, grapes, onions and cucumbers, in small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas vegetales.",
+      "en": "Vegetarian capsules."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 1 cápsula con agua; esa cápsula trae 100 mg de fisetina.",
+        "en": "Per the manufacturer's label: 1 capsule with water; that capsule has 100 mg of fisetin."
+      },
+      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/25178.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "spermidine",
+    "name": {
+      "es": "Espermidina",
+      "en": "Spermidine"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Poliamina que el cuerpo fabrica y que también está en alimentos como el germen de trigo, la soya y el queso madurado. Los suplementos la sacan del germen de trigo o de arroz, o la fabrican.",
+      "en": "A polyamine the body makes and that is also in foods such as wheat germ, soy and aged cheese. Supplements get it from wheat or rice germ, or make it synthetically."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que aporta espermidina, un compuesto de las células",
+        "Se vende dentro de los productos de envejecimiento saludable"
+      ],
+      "en": [
+        "The manufacturer says it provides spermidine, a compound of cells",
+        "Sold among healthy-aging products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta dice que es solo para adultos sanos de dieciocho años o más y que no se use durante el embarazo ni la lactancia.",
+        "Si tienes alergia al trigo, revisa los ingredientes: algunos productos usan germen de trigo.",
+        "Consulta con un médico calificado antes de usarlo, sobre todo si tomas medicinas."
+      ],
+      "en": [
+        "The label says it is only for healthy adults eighteen or older and not for use during pregnancy or breastfeeding.",
+        "If you are allergic to wheat, check the ingredients: some products use wheat germ.",
+        "Talk with a qualified doctor before using it, especially if you take medicines."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://ie.iherb.com/pr/toniiq-spermidine-60-capsules/155904",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Cápsulas con agua, según la etiqueta del fabricante, o como recomiende un profesional de la salud.",
+      "en": "Capsules with water, according to the manufacturer's label, or as a health professional recommends."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Gases o hinchazón"
+      ],
+      "en": [
+        "Stomach upset",
+        "Gas or bloating"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La etiqueta no lista interacciones; consulta con tu médico si tomas medicinas."
+      ],
+      "en": [
+        "The label lists no interactions; talk with your doctor if you take medicines."
+      ]
+    },
+    "foods": {
+      "es": "Germen de trigo, soya, champiñones, queso madurado, chícharos y frutas como la toronja.",
+      "en": "Wheat germ, soy, mushrooms, aged cheese, peas and fruits such as grapefruit."
+    },
+    "forms": {
+      "es": "Cápsulas con espermidina o con extracto de germen.",
+      "en": "Capsules with spermidine or with germ extract."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 2 cápsulas 1 vez; esa porción trae 21 mg de espermidina trihidrocloruro y 100 mg de extracto de germen de arroz.",
+        "en": "Per the manufacturer's label: 2 capsules once; that serving has 21 mg of spermidine trihydrochloride and 100 mg of rice germ extract."
+      },
+      "source": "https://ie.iherb.com/pr/toniiq-spermidine-60-capsules/155904"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "quercetin-phytosome",
+    "name": {
+      "es": "Quercetina fitosoma",
+      "en": "Quercetin phytosome"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Quercetina (un pigmento de plantas como la cebolla y la manzana) unida a lecitina de girasol. El fabricante dice que esta unión ayuda a que se absorba mejor.",
+      "en": "Quercetin (a pigment from plants such as onion and apple) bound to sunflower lecithin. The manufacturer says this bond helps it absorb better."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que aporta quercetina",
+        "Se vende como antioxidante, según la etiqueta"
+      ],
+      "en": [
+        "The manufacturer says it provides quercetin",
+        "Sold as an antioxidant, according to the label"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para esta forma.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this form."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta pide consultar con un médico si estás embarazada, dando pecho, tomas medicinas recetadas o tienes una enfermedad.",
+        "Si eres alérgica o alérgico a la soya o al girasol, revisa los ingredientes.",
+        "No pases la cantidad que indica la etiqueta."
+      ],
+      "en": [
+        "The label asks you to talk with a doctor if you are pregnant, breastfeeding, taking prescription medicines or have a medical condition.",
+        "If you are allergic to soy or sunflower, check the ingredients.",
+        "Do not go over the amount on the label."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://ca.iherb.com/pr/emerald-laboratories-quercetin-phytosome-250-mg-60-vegetable-caps/112409",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, como indica la etiqueta del fabricante, o como te indique un profesional de la salud.",
+      "en": "With food, as the manufacturer's label says, or as a health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza",
+        "Malestar de estómago",
+        "Hormigueo en las manos o los pies en algunas personas"
+      ],
+      "en": [
+        "Headache",
+        "Stomach upset",
+        "Tingling in the hands or feet in some people"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La quercetina puede cambiar el efecto de algunos antibióticos, anticoagulantes y medicinas para el riñón; consulta con tu médico."
+      ],
+      "en": [
+        "Quercetin can change the effect of some antibiotics, blood thinners and kidney medicines; talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Cebollas, manzanas con cáscara, uvas, bayas, brócoli, té y alcaparras.",
+      "en": "Onions, apples with skin, grapes, berries, broccoli, tea and capers."
+    },
+    "forms": {
+      "es": "Cápsulas vegetales.",
+      "en": "Vegetarian capsules."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: de 1 a 2 cápsulas con comida; cada cápsula trae 250 mg de quercetina fitosoma.",
+        "en": "Per the manufacturer's label: 1 to 2 capsules with food; each capsule has 250 mg of quercetin phytosome."
+      },
+      "source": "https://ca.iherb.com/pr/emerald-laboratories-quercetin-phytosome-250-mg-60-vegetable-caps/112409"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pqq",
+    "name": {
+      "es": "PQQ (pirroloquinolina quinona)",
+      "en": "PQQ (pyrroloquinoline quinone)"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Compuesto parecido a una vitamina que está en muy poca cantidad en algunos alimentos y en la leche materna. Se vende como la sal disódica en cápsulas.",
+      "en": "A vitamin-like compound found in very small amounts in some foods and in breast milk. It is sold as the disodium salt in capsules."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que se usa para la energía de las células y la salud del cerebro"
+      ],
+      "en": [
+        "The manufacturer says it is used for cell energy and brain health"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta dice que es solo para adultos y que no se use durante el embarazo ni la lactancia.",
+        "La etiqueta pide consultar con tu médico si tomas medicinas o tienes una enfermedad."
+      ],
+      "en": [
+        "The label says it is for adults only and not for use during pregnancy or breastfeeding.",
+        "The label asks you to talk with your doctor if you take medicines or have a medical condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/203768.pdf",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Una cápsula con agua, según la etiqueta del fabricante.",
+      "en": "One capsule with water, according to the manufacturer's label."
+    },
+    "sideEffects": {
+      "es": [
+        "Dolor de cabeza",
+        "Dificultad para dormir en algunas personas",
+        "Malestar de estómago"
+      ],
+      "en": [
+        "Headache",
+        "Trouble sleeping in some people",
+        "Stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La etiqueta no lista interacciones; si tomas medicinas, consulta con tu médico."
+      ],
+      "en": [
+        "The label lists no interactions; if you take medicines, talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Soya fermentada (natto), perejil, kiwi, papaya, pimiento verde y té, en cantidades muy pequeñas.",
+      "en": "Fermented soy (natto), parsley, kiwi, papaya, green pepper and tea, in very small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas vegetales.",
+      "en": "Vegetarian capsules."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 1 cápsula con agua 1 vez; esa cápsula trae 20 mg de PQQ.",
+        "en": "Per the manufacturer's label: 1 capsule with water once; that capsule has 20 mg of PQQ."
+      },
+      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/203768.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ubiquinol",
+    "name": {
+      "es": "Ubiquinol",
+      "en": "Ubiquinol"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Forma activa (reducida) de la coenzima Q10, un compuesto que las células usan para producir energía. El cuerpo lo fabrica y también está en algunos alimentos.",
+      "en": "The active (reduced) form of coenzyme Q10, a compound cells use to produce energy. The body makes it and it is also in some foods."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la salud del corazón y los vasos, según la fuente",
+        "Aportar un antioxidante, según la fuente"
+      ],
+      "en": [
+        "Supporting heart and blood vessel health, according to the source",
+        "Providing an antioxidant, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada acepta el ubiquinol para el corazón y como antioxidante, con topes de cantidad. No se ha probado que sea mejor que la CoQ10 común.",
+      "en": "Health Canada accepts ubiquinol for the heart and as an antioxidant, with amount limits. It has not been proven better than regular CoQ10."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo, según la fuente.",
+        "Si tomas medicinas para la presión, consulta con tu médico: puede bajarla más.",
+        "Con cantidades altas, consulta con tu médico si tomas anticoagulantes."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, talk with your doctor before using it, according to the source.",
+        "If you take blood pressure medicines, talk with your doctor: it can lower it further.",
+        "With high amounts, talk with your doctor if you take blood thinners."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Ubiquinol monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=ubiquinol2&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Con una comida que tenga grasa, porque se absorbe mejor así.",
+      "en": "With a meal that has fat, because it is absorbed better that way."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Náuseas o diarrea",
+        "Dificultad para dormir en algunas personas"
+      ],
+      "en": [
+        "Stomach upset",
+        "Nausea or diarrhea",
+        "Trouble sleeping in some people"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la presión: pueden sumarse efectos.",
+        "Anticoagulantes como la warfarina: con cantidades altas la fuente pide consultar con un médico."
+      ],
+      "en": [
+        "Blood pressure medicines: effects can add up.",
+        "Blood thinners such as warfarin: with high amounts the source asks you to talk with a doctor."
+      ]
+    },
+    "foods": {
+      "es": "Carne de res y de cerdo, pescados grasos como la sardina, vísceras, aceites vegetales, nueces y brócoli.",
+      "en": "Beef and pork, fatty fish such as sardines, organ meats, vegetable oils, nuts and broccoli."
+    },
+    "forms": {
+      "es": "Cápsulas blandas de gelatina o vegetales.",
+      "en": "Softgels, gelatin-based or vegetarian."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más: según la fuente, no más de 300 mg de ubiquinol al día como antioxidante; de 15 a 300 mg para la salud del corazón.",
+        "en": "Adults 18 and older: according to the source, no more than 300 mg of ubiquinol per day as an antioxidant; 15 to 300 mg for heart health."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=ubiquinol2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "lutein-zeaxanthin",
+    "name": {
+      "es": "Luteína con zeaxantina",
+      "en": "Lutein with zeaxanthin"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Dos carotenoides (pigmentos amarillos de las plantas) que se encuentran en la mácula del ojo. Se venden juntos en cápsulas blandas, a menudo sacados de la flor de cempasúchil.",
+      "en": "Two carotenoids (yellow plant pigments) found in the macula of the eye. They are sold together in softgels, often taken from the marigold flower."
+    },
+    "usedFor": {
+      "es": [
+        "Apoyar la salud de los ojos, según la fuente",
+        "Aportar un antioxidante, según la fuente"
+      ],
+      "en": [
+        "Supporting eye health, according to the source",
+        "Providing an antioxidant, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada acepta la luteína para la salud del ojo con cantidades de seis miligramos o más. MedlinePlus dice que parece útil para la degeneración macular. La zeaxantina sola no tiene una revisión propia aquí.",
+      "en": "Health Canada accepts lutein for eye health at amounts of six milligrams or more. MedlinePlus says it appears helpful for macular degeneration. Zeaxanthin alone has no review of its own here."
+    },
+    "cautions": {
+      "es": [
+        "Con cantidades de betacaroteno altas la luteína puede absorberse menos.",
+        "Una cantidad muy alta puede teñir la piel de amarillo, un cambio inofensivo que se quita al reducirla.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "With high amounts of beta-carotene, lutein may be absorbed less.",
+        "A very high amount can turn the skin yellowish, a harmless change that fades when you reduce it.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Lutein",
+        "url": "https://medlineplus.gov/druginfo/natural/754.html"
+      },
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Con una comida que tenga grasa, porque los carotenoides se absorben mejor con grasa.",
+      "en": "With a meal that has fat, because carotenoids are absorbed better with fat."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago leve",
+        "Piel amarillenta con cantidades muy altas"
+      ],
+      "en": [
+        "Mild stomach upset",
+        "Yellowish skin with very high amounts"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Betacaroteno: puede bajar la absorción de la luteína.",
+        "Vitamina E en cantidad alta puede disminuir la luteína en la sangre."
+      ],
+      "en": [
+        "Beta-carotene: it can lower lutein absorption.",
+        "High vitamin E can lower lutein in the blood."
+      ]
+    },
+    "foods": {
+      "es": "Yema de huevo, espinacas, col rizada, maíz, pimiento naranja, kiwi, uvas y calabacín.",
+      "en": "Egg yolk, spinach, kale, corn, orange pepper, kiwi, grapes and zucchini."
+    },
+    "forms": {
+      "es": "Cápsulas blandas, a veces con otros nutrientes para los ojos.",
+      "en": "Softgels, sometimes with other eye nutrients."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 6 a 20 mg de luteína al día; MedlinePlus dice que hasta 20 mg al día parece seguro.",
+        "en": "Adults: according to the source, 6 to 20 mg of lutein per day; MedlinePlus says up to 20 mg per day appears safe."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "liposomal-glutathione",
+    "name": {
+      "es": "Glutatión liposomal",
+      "en": "Liposomal glutathione"
+    },
+    "category": "aminoacidos",
+    "what": {
+      "es": "Glutatión (un compuesto de tres aminoácidos que el cuerpo fabrica) mezclado con fosfolípidos para tomarlo en cápsula. El fabricante dice que mejora su absorción.",
+      "en": "Glutathione (a compound of three amino acids the body makes) mixed with phospholipids to take as a capsule. The manufacturer says it improves absorption."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que aporta glutatión, un antioxidante del cuerpo"
+      ],
+      "en": [
+        "The manufacturer says it provides glutathione, a body antioxidant"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este producto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this product."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta pide que embarazadas, madres que dan pecho, menores de dieciocho años y personas con una enfermedad consulten con un médico antes de usarlo.",
+        "Revisa los ingredientes si tienes alergias a la soya o al girasol (lecitina).",
+        "No pases la cantidad que indica la etiqueta."
+      ],
+      "en": [
+        "The label asks pregnant women, nursing mothers, people under eighteen and people with a medical condition to talk with a doctor before using it.",
+        "Check the ingredients if you are allergic to soy or sunflower (lecithin).",
+        "Do not go over the amount on the label."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://ca.iherb.com/pr/codeage-liposomal-glutathione-60-vegetable-capsules-250-mg-per-capsule/104057",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Cápsulas con ocho onzas de agua o una bebida, con o sin comida, según la etiqueta del fabricante.",
+      "en": "Capsules with eight ounces of water or a drink, with or without food, according to the manufacturer's label."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Gases o hinchazón"
+      ],
+      "en": [
+        "Stomach upset",
+        "Gas or bloating"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La etiqueta no lista interacciones; si tomas medicinas, consulta con tu médico."
+      ],
+      "en": [
+        "The label lists no interactions; if you take medicines, talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "El glutatión está en espárragos, aguacate, espinacas y carnes, aunque la cocción lo reduce.",
+      "en": "Glutathione is in asparagus, avocado, spinach and meat, although cooking reduces it."
+    },
+    "forms": {
+      "es": "Cápsulas, líquido y pastillas.",
+      "en": "Capsules, liquid and lozenges."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 2 cápsulas con 8 onzas de agua; esa porción trae 500 mg de glutatión.",
+        "en": "Per the manufacturer's label: 2 capsules with 8 ounces of water; that serving has 500 mg of glutathione."
+      },
+      "source": "https://ca.iherb.com/pr/codeage-liposomal-glutathione-60-vegetable-capsules-250-mg-per-capsule/104057"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "r-lipoic-acid",
+    "name": {
+      "es": "Ácido R-lipoico",
+      "en": "R-lipoic acid"
+    },
+    "category": "otros",
+    "what": {
+      "es": "La forma natural del ácido alfa-lipoico, un compuesto que las células usan para producir energía y que actúa como antioxidante. Se vende aparte de la mezcla común.",
+      "en": "The natural form of alpha-lipoic acid, a compound cells use to produce energy and that acts as an antioxidant. It is sold apart from the common mix."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar un antioxidante, según la fuente",
+        "Apoyar el metabolismo normal de la glucosa, según la fuente"
+      ],
+      "en": [
+        "Providing an antioxidant, according to the source",
+        "Supporting normal glucose metabolism, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada acepta la forma R con un tope de la mitad de lo que acepta para la mezcla DL. No hay prueba de que la forma R sea mejor.",
+      "en": "Health Canada accepts the R form with a limit of half of what it accepts for the DL mix. There is no proof the R form is better."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes diabetes, consulta con tu médico antes de usarlo: puede bajar el azúcar demasiado.",
+        "Si notas sudor, palidez, escalofríos, dolor de cabeza, mareo o confusión, déjalo y consulta con tu médico enseguida.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you have diabetes, talk with your doctor before using it: it can lower blood sugar too much.",
+        "If you notice sweating, paleness, chills, headache, dizziness or confusion, stop and talk with your doctor right away.",
+        "If you are pregnant or breastfeeding, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Alpha-Lipoic Acid monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=alpha.lipoic.acid2&lang=eng"
+      }
+    ],
+    "howToTake": {
+      "es": "Con el estómago vacío, antes de una comida, o como indique la etiqueta.",
+      "en": "On an empty stomach, before a meal, or as the label says."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Dolor de cabeza",
+        "Picazón o sarpullido"
+      ],
+      "en": [
+        "Nausea",
+        "Headache",
+        "Itching or rash"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la diabetes o insulina: puede bajar más el azúcar en la sangre.",
+        "Medicinas para la tiroides: puede cambiar su efecto."
+      ],
+      "en": [
+        "Diabetes medicines or insulin: it can lower blood sugar further.",
+        "Thyroid medicines: it can change their effect."
+      ]
+    },
+    "foods": {
+      "es": "Espinacas, brócoli, tomates, papas, carnes de órgano y levadura, en cantidades pequeñas.",
+      "en": "Spinach, broccoli, tomatoes, potatoes, organ meats and yeast, in small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más: según la fuente, hasta 300 mg de ácido R-lipoico al día como antioxidante; 300 mg para el metabolismo de la glucosa.",
+        "en": "Adults 18 and older: according to the source, up to 300 mg of R-lipoic acid per day as an antioxidant; 300 mg for glucose metabolism."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=alpha.lipoic.acid2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "urolithin-a",
+    "name": {
+      "es": "Urolitina A",
+      "en": "Urolithin A"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Compuesto que las bacterias del intestino fabrican a partir de la granada y las nueces. El suplemento es urolitina A ya hecha, en cápsulas blandas.",
+      "en": "A compound gut bacteria make from pomegranate and walnuts. The supplement is ready-made urolithin A in softgels."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que aporta urolitina A",
+        "Se vende dentro de los productos de envejecimiento saludable"
+      ],
+      "en": [
+        "The manufacturer says it provides urolithin A",
+        "Sold among healthy-aging products"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta dice que es solo para adultos y pide consultar con un médico si estás embarazada o planeas estarlo, dando pecho, esperas una cirugía o tomas medicinas con regularidad.",
+        "No hay estudios largos que muestren su seguridad a largo plazo."
+      ],
+      "en": [
+        "The label says it is for adults only and asks you to talk with a doctor if you are pregnant or plan to be, breastfeeding, expecting surgery or taking medicines regularly.",
+        "There are no long studies showing long-term safety."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://ca.iherb.com/pr/timeline-urolithin-a-60-softgels/160198",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Cápsulas blandas con comida o sin ella; la etiqueta del fabricante sugiere usarlas por un tiempo largo.",
+      "en": "Softgels with or without food; the manufacturer's label suggests using them for a long time."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Gases o diarrea"
+      ],
+      "en": [
+        "Stomach upset",
+        "Gas or diarrhea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La etiqueta no lista interacciones; avisa a tu médico si tomas medicinas, sobre todo antes de una cirugía."
+      ],
+      "en": [
+        "The label lists no interactions; tell your doctor if you take medicines, especially before surgery."
+      ]
+    },
+    "foods": {
+      "es": "Granada, nueces y fresas aportan los precursores, que las bacterias del intestino convierten en cantidades variables.",
+      "en": "Pomegranate, walnuts and strawberries provide the precursors, which gut bacteria convert in varying amounts."
+    },
+    "forms": {
+      "es": "Cápsulas blandas de gelatina o vegetales.",
+      "en": "Softgels, gelatin-based or vegetarian."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 2 cápsulas blandas 1 vez, por al menos 4 meses; esa porción trae 500 mg de urolitina A.",
+        "en": "Per the manufacturer's label: 2 softgels once, for at least 4 months; that serving has 500 mg of urolithin A."
+      },
+      "source": "https://ca.iherb.com/pr/timeline-urolithin-a-60-softgels/160198"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "apigenin",
+    "name": {
+      "es": "Apigenina",
+      "en": "Apigenin"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Flavonoide (pigmento vegetal) que está en el perejil, el apio y la manzanilla. Se vende en cápsulas como extracto.",
+      "en": "A flavonoid (plant pigment) found in parsley, celery and chamomile. It is sold in capsules as an extract."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que aporta apigenina, un flavonoide",
+        "Algunas personas lo toman por la noche, según la etiqueta de otros productos"
+      ],
+      "en": [
+        "The manufacturer says it provides apigenin, a flavonoid",
+        "Some people take it in the evening, per other product labels"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este compuesto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this compound."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta dice que es solo para adultos y pide consultar con tu médico si estás embarazada o dando pecho, tomas medicinas o tienes una enfermedad.",
+        "Puede dar sueño; no manejes si te sientes adormecido."
+      ],
+      "en": [
+        "The label says it is for adults only and asks you to talk with your doctor if you are pregnant or breastfeeding, take medicines or have a medical condition.",
+        "It may cause drowsiness; do not drive if you feel sleepy."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.iherb.com/pr/swanson-apigenin-50-mg-90-capsules/116327",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Una cápsula con agua, según la etiqueta del fabricante.",
+      "en": "One capsule with water, according to the manufacturer's label."
+    },
+    "sideEffects": {
+      "es": [
+        "Somnolencia",
+        "Malestar de estómago"
+      ],
+      "en": [
+        "Drowsiness",
+        "Stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Sedantes y medicinas para dormir: pueden sumarse efectos.",
+        "Anticoagulantes: consulta con tu médico antes de combinarlo."
+      ],
+      "en": [
+        "Sedatives and sleep medicines: effects can add up.",
+        "Blood thinners: talk with your doctor before combining it."
+      ]
+    },
+    "foods": {
+      "es": "Perejil, apio, manzanilla, alcachofa, naranja y orégano.",
+      "en": "Parsley, celery, chamomile, artichoke, orange and oregano."
+    },
+    "forms": {
+      "es": "Cápsulas vegetales.",
+      "en": "Vegetarian capsules."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 1 cápsula vegana con agua 1 vez; esa cápsula trae 50 mg de apigenina.",
+        "en": "Per the manufacturer's label: 1 vegan capsule with water once; that capsule has 50 mg of apigenin."
+      },
+      "source": "https://www.iherb.com/pr/swanson-apigenin-50-mg-90-capsules/116327"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "berberine-hcl",
+    "name": {
+      "es": "Clorhidrato de berberina",
+      "en": "Berberine HCl"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Berberina unida al ácido clorhídrico, que es la forma que casi siempre se vende en cápsulas. La berberina es un compuesto amarillo y amargo de plantas como el agracejo y el hidrastis.",
+      "en": "Berberine bound to hydrochloric acid, the form almost always sold in capsules. Berberine is a yellow, bitter compound from plants such as barberry and goldenseal."
+    },
+    "usedFor": {
+      "es": [
+        "El azúcar en la sangre, según estudios",
+        "Las grasas en la sangre, según estudios"
+      ],
+      "en": [
+        "Blood sugar, according to studies",
+        "Blood fats, according to studies"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus dice que posiblemente ayuda a bajar un poco el azúcar y las grasas en la sangre. No hay una revisión del clorhidrato como producto aparte, y interactúa con muchas medicinas.",
+      "en": "MedlinePlus says it possibly helps lower blood sugar and fats a little. There is no review of the hydrochloride as a separate product, and it interacts with many medicines."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada o dando pecho: puede dañar al bebé.",
+        "No se la des a recién nacidos ni a bebés con ictericia (bilirrubina alta).",
+        "Interactúa con muchas medicinas, como la ciclosporina; consulta con tu médico antes de usarla.",
+        "Puede bajar la presión y el azúcar más de lo esperado con medicinas para eso."
+      ],
+      "en": [
+        "Do not use it if you are pregnant or breastfeeding: it can harm the baby.",
+        "Do not give it to newborns or babies with jaundice (high bilirubin).",
+        "It interacts with many medicines, such as cyclosporine; talk with your doctor before using it.",
+        "It may lower blood pressure and blood sugar more than expected with medicines for those."
+      ]
+    },
+    "sources": [
+      {
+        "name": "MedlinePlus: Berberine",
+        "url": "https://medlineplus.gov/druginfo/natural/1126.html"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, en varias tomas pequeñas, para cuidar el estómago.",
+      "en": "With food, in several small servings, to protect the stomach."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea o estreñimiento",
+        "Gases intestinales",
+        "Malestar de estómago"
+      ],
+      "en": [
+        "Diarrhea or constipation",
+        "Intestinal gas",
+        "Stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Ciclosporina: no combinar.",
+        "Medicinas para la diabetes, la presión y anticoagulantes.",
+        "Metformina y medicinas que el hígado procesa por las vías CYP."
+      ],
+      "en": [
+        "Cyclosporine: do not combine.",
+        "Diabetes, blood pressure and blood thinner medicines.",
+        "Metformin and medicines the liver processes through CYP pathways."
+      ]
+    },
+    "foods": {
+      "es": "Agracejo, hidrastis, uva de Oregón, cúrcuma de árbol y otras plantas, en cantidades pequeñas.",
+      "en": "Barberry, goldenseal, Oregon grape, tree turmeric and other plants, in small amounts."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Adultos: según la fuente, se usaron hasta 1.5 g de berberina al día por 6 meses sin problemas serios; no es una recomendación oficial.",
+        "en": "Adults: according to the source, up to 1.5 g of berberine per day was used for 6 months without serious problems; it is not an official recommendation."
+      },
+      "source": "https://medlineplus.gov/druginfo/natural/1126.html"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sea-moss",
+    "name": {
+      "es": "Musgo marino (sea moss)",
+      "en": "Sea moss"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Alga roja (como el musgo de Irlanda) que se seca y se muele. Se vende en cápsulas o como gel y se usa también para espesar alimentos.",
+      "en": "A red seaweed (such as Irish moss) that is dried and ground. It is sold in capsules or as a gel and is also used to thicken foods."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que es un suplemento de alga marina",
+        "Se vende para apoyar la nutrición con minerales del mar"
+      ],
+      "en": [
+        "The manufacturer says it is a seaweed supplement",
+        "Sold to support nutrition with minerals from the sea"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para este producto.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this product."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta pide que embarazadas o madres lactantes, personas con una enfermedad o que tomen medicinas consulten con su médico antes de usarlo.",
+        "Como otras algas marinas, puede traer yodo; si tienes problemas de tiroides, consulta con tu médico."
+      ],
+      "en": [
+        "The label asks pregnant or breastfeeding women, people with a medical condition or those taking medicines to talk with their doctor before using it.",
+        "Like other seaweeds, it can contain iodine; if you have thyroid problems, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/sea-moss-capsules",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Cápsulas con un vaso lleno de agua, según la etiqueta del fabricante.",
+      "en": "Capsules with a full glass of water, according to the manufacturer's label."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Gases o hinchazón"
+      ],
+      "en": [
+        "Stomach upset",
+        "Gas or bloating"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la tiroides: el yodo de las algas puede cambiar su efecto.",
+        "Anticoagulantes: algunas algas pueden afectar la coagulación; consulta con tu médico."
+      ],
+      "en": [
+        "Thyroid medicines: the iodine in seaweed can change their effect.",
+        "Blood thinners: some seaweeds can affect clotting; talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Es un alga marina; otras algas comestibles son el kelp, el nori y el wakame.",
+      "en": "It is itself a seaweed; other edible seaweeds are kelp, nori and wakame."
+    },
+    "forms": {
+      "es": "Cápsulas, polvo y gel.",
+      "en": "Capsules, powder and gel."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 3 cápsulas con 8 a 12 onzas de agua, o como indique un profesional de la salud.",
+        "en": "Per the manufacturer's label: 3 capsules with 8 to 12 ounces of water, or as a health professional directs."
+      },
+      "source": "https://www.bulksupplements.com/products/sea-moss-capsules"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "liquid-trace-minerals",
+    "name": {
+      "es": "Minerales traza líquidos",
+      "en": "Liquid trace minerals"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Concentrado líquido de minerales que se saca de agua de mar o de lagos salados. La etiqueta indica magnesio, cloruro, sodio, potasio, sulfato, litio y boro, además de muchos otros elementos en cantidades traza.",
+      "en": "A liquid mineral concentrate taken from sea water or salt lakes. The label lists magnesium, chloride, sodium, potassium, sulfate, lithium and boron, plus many other elements in trace amounts."
+    },
+    "usedFor": {
+      "es": [
+        "El fabricante dice que aporta magnesio y minerales traza",
+        "Se usa para agregar minerales a una bebida"
+      ],
+      "en": [
+        "The manufacturer says it provides magnesium and trace minerals",
+        "Used to add minerals to a drink"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante. No hay una cantidad oficial para esta mezcla.",
+      "en": "There is no official review; this information comes from the manufacturer's label. There is no official amount for this blend."
+    },
+    "cautions": {
+      "es": [
+        "La etiqueta lista muchos elementos en cantidades traza, incluso algunos metales pesados; consulta con tu médico antes de usarlo, sobre todo si tienes problemas de riñón.",
+        "Trae sodio y potasio; cuéntalos si cuidas la sal o tomas medicinas para la presión.",
+        "La etiqueta pide consultar con tu médico si estás embarazada, dando pecho, tomas medicinas o tienes una enfermedad."
+      ],
+      "en": [
+        "The label lists many elements in trace amounts, including some heavy metals; talk with your doctor before using it, especially if you have kidney problems.",
+        "It has sodium and potassium; count them if you watch your salt or take blood pressure medicines.",
+        "The label asks you to talk with your doctor if you are pregnant, breastfeeding, take medicines or have a medical condition."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/80278.pdf",
+        "kind": "fabricante"
+      }
+    ],
+    "howToTake": {
+      "es": "Se mezcla en jugo o con comida, o se agrega a agua, contando las gotas, según la etiqueta del fabricante.",
+      "en": "It is mixed into juice or food, or added to water, counting the drops, according to the manufacturer's label."
+    },
+    "sideEffects": {
+      "es": [
+        "Sabor salado o amargo",
+        "Diarrea o malestar de estómago"
+      ],
+      "en": [
+        "Salty or bitter taste",
+        "Diarrhea or stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "El magnesio puede estorbar antibióticos y medicinas para los huesos; sepáralos unas horas.",
+        "El potasio y el sodio pueden afectar medicinas para la presión o el corazón."
+      ],
+      "en": [
+        "Magnesium can interfere with antibiotics and bone medicines; space them a few hours apart.",
+        "Potassium and sodium can affect blood pressure or heart medicines."
+      ]
+    },
+    "forms": {
+      "es": "Gotero o botella de líquido concentrado.",
+      "en": "Dropper or bottle of liquid concentrate."
+    },
+    "dose": {
+      "kind": "label",
+      "text": {
+        "es": "Según la etiqueta del fabricante: 1/2 cucharadita (unas 40 gotas) 1 o 2 veces con jugo o comida; una porción trae 250 mg de magnesio y 650 mg de cloruro.",
+        "en": "Per the manufacturer's label: 1/2 teaspoon (about 40 drops) once or twice with juice or food; one serving has 250 mg of magnesium and 650 mg of chloride."
+      },
+      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/80278.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "calcium-bisglycinate",
+    "name": {
+      "es": "Bisglicinato de calcio",
+      "en": "Calcium bisglycinate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Calcio unido a dos moléculas de glicina, un aminoácido. Health Canada lo acepta como fuente de calcio.",
+      "en": "Calcium bound to two molecules of glycine, an amino acid. Health Canada accepts it as a source of calcium."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar calcio",
+        "Ayudar a mantener los huesos y los dientes, según la fuente"
+      ],
+      "en": [
+        "Providing calcium",
+        "Helping maintain bones and teeth, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "La fuente respalda el calcio en general. No hay una revisión oficial del bisglicinato como producto aparte, ni prueba de que se absorba mejor.",
+      "en": "The source supports calcium in general. There is no official review of bisglycinate as a separate product, nor proof it absorbs better."
+    },
+    "cautions": {
+      "es": [
+        "Mucho calcio por mucho tiempo aumenta el riesgo de cálculos en el riñón en algunas personas.",
+        "Si tienes calcio alto en la sangre o en la orina, no lo uses sin hablar con tu médico.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "A lot of calcium for a long time raises the risk of kidney stones in some people.",
+        "If you have high calcium in your blood or urine, do not use it without talking with your doctor.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Vitamin D monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Calcium in diet",
+        "url": "https://medlineplus.gov/ency/article/002412.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con o sin comida, en porciones pequeñas repartidas durante el día.",
+      "en": "With or without food, in small portions spread through the day."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento",
+        "Gases o hinchazón",
+        "Náuseas"
+      ],
+      "en": [
+        "Constipation",
+        "Gas or bloating",
+        "Nausea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Baja la absorción de antibióticos, medicinas de la tiroides y hierro; sepáralos unas horas.",
+        "Otros productos con calcio o vitamina D suman la cantidad total."
+      ],
+      "en": [
+        "It lowers the absorption of antibiotics, thyroid medicines and iron; space them a few hours apart.",
+        "Other products with calcium or vitamin D add to the total."
+      ]
+    },
+    "foods": {
+      "es": "Lácteos, verduras de hoja verde como la col rizada, sardinas con espinas, tofu, almendras y alimentos fortificados.",
+      "en": "Dairy, leafy greens such as kale, canned sardines with bones, tofu, almonds and fortified foods."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 65 a 1,500 mg de calcio elemental al día en productos de salud natural. La cantidad es la del calcio, no la del compuesto.",
+        "en": "Adults: according to the source, 65 to 1,500 mg of elemental calcium per day in natural health products. The amount is that of calcium, not of the compound."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "calcium-citrate-malate",
+    "name": {
+      "es": "Citrato malato de calcio",
+      "en": "Calcium citrate malate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Calcio unido a los ácidos cítrico y málico. Se usa mucho para fortificar jugos y también se vende en tabletas.",
+      "en": "Calcium bound to citric and malic acids. It is widely used to fortify juices and is also sold in tablets."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar calcio",
+        "Ayudar a mantener los huesos y los dientes, según la fuente"
+      ],
+      "en": [
+        "Providing calcium",
+        "Helping maintain bones and teeth, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada lista esta sal como fuente de calcio. MedlinePlus dice que el citrato de calcio se absorbe bien con o sin comida.",
+      "en": "Health Canada lists this salt as a source of calcium. MedlinePlus says calcium citrate is absorbed well with or without food."
+    },
+    "cautions": {
+      "es": [
+        "Mucho calcio por mucho tiempo aumenta el riesgo de cálculos en el riñón en algunas personas.",
+        "Si tienes problemas de riñón o calcio alto, no lo uses sin hablar con tu médico.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "A lot of calcium for a long time raises the risk of kidney stones in some people.",
+        "If you have kidney problems or high calcium, do not use it without talking with your doctor.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Vitamin D monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Calcium in diet",
+        "url": "https://medlineplus.gov/ency/article/002412.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con o sin comida; MedlinePlus dice que el citrato de calcio se absorbe bien en ayunas.",
+      "en": "With or without food; MedlinePlus says calcium citrate is absorbed well on an empty stomach."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento",
+        "Gases o hinchazón",
+        "Náuseas"
+      ],
+      "en": [
+        "Constipation",
+        "Gas or bloating",
+        "Nausea"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Baja la absorción de antibióticos, medicinas de la tiroides y hierro; sepáralos unas horas.",
+        "Otros productos con calcio o vitamina D suman la cantidad total."
+      ],
+      "en": [
+        "It lowers the absorption of antibiotics, thyroid medicines and iron; space them a few hours apart.",
+        "Other products with calcium or vitamin D add to the total."
+      ]
+    },
+    "foods": {
+      "es": "Lácteos, verduras de hoja verde como la col rizada, sardinas con espinas, tofu, almendras y alimentos fortificados.",
+      "en": "Dairy, leafy greens such as kale, canned sardines with bones, tofu, almonds and fortified foods."
+    },
+    "forms": {
+      "es": "Tabletas, tabletas masticables y jugos fortificados.",
+      "en": "Tablets, chewables and fortified juices."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos: según la fuente, de 65 a 1,500 mg de calcio elemental al día en productos de salud natural. La cantidad es la del calcio, no la del compuesto.",
+        "en": "Adults: according to the source, 65 to 1,500 mg of elemental calcium per day in natural health products. The amount is that of calcium, not of the compound."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "copper-bisglycinate",
+    "name": {
+      "es": "Bisglicinato de cobre",
+      "en": "Copper bisglycinate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Cobre unido a la glicina. Health Canada lo acepta como fuente de cobre, un mineral que el cuerpo necesita en cantidades muy pequeñas.",
+      "en": "Copper bound to glycine. Health Canada accepts it as a source of copper, a mineral the body needs in very small amounts."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar cobre",
+        "Ayudar a formar tejido conectivo y glóbulos rojos, según la fuente"
+      ],
+      "en": [
+        "Providing copper",
+        "Helping form connective tissue and red blood cells, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda el cobre en general, con topes. MedlinePlus advierte que mucho cobre es venenoso y que la mayoría de las personas ya lo obtiene de los alimentos.",
+      "en": "The source supports copper in general, with upper limits. MedlinePlus warns that a lot of copper is poisonous and that most people already get it from food."
+    },
+    "cautions": {
+      "es": [
+        "En cantidades altas el cobre es venenoso; no pases la cantidad de la etiqueta.",
+        "Si tienes la enfermedad de Wilson o problemas del hígado, no lo uses sin hablar con tu médico.",
+        "Si tomas zinc en cantidad alta, pregunta a tu médico si necesitas cobre."
+      ],
+      "en": [
+        "In high amounts copper is poisonous; do not go over the amount on the label.",
+        "If you have Wilson disease or liver problems, do not use it without talking with your doctor.",
+        "If you take high zinc, ask your doctor whether you need copper."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Copper in diet",
+        "url": "https://medlineplus.gov/ency/article/002419.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, separado unas horas de medicinas.",
+      "en": "With food, a few hours apart from medicines."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Malestar de estómago",
+        "Sabor metálico"
+      ],
+      "en": [
+        "Nausea",
+        "Stomach upset",
+        "Metallic taste"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "El zinc en cantidad alta baja el cobre.",
+        "La vitamina C en cantidad alta puede cambiar su absorción."
+      ],
+      "en": [
+        "High zinc lowers copper.",
+        "High vitamin C can change its absorption."
+      ]
+    },
+    "foods": {
+      "es": "Ostras y mariscos, cereales integrales, frijoles, nueces, papas, vísceras, hojas verdes, ciruelas pasas, cacao y levadura.",
+      "en": "Oysters and shellfish, whole grains, beans, nuts, potatoes, organ meats, leafy greens, prunes, cocoa and yeast."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 65 a 8,000 µg de cobre al día en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, 65 to 8,000 µg of copper per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "zinc-citrate",
+    "name": {
+      "es": "Citrato de zinc",
+      "en": "Zinc citrate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Zinc unido al ácido cítrico. Health Canada lo acepta como fuente de zinc.",
+      "en": "Zinc bound to citric acid. Health Canada accepts it as a source of zinc."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar zinc",
+        "Apoyar la piel, el sistema inmune y el tejido conectivo, según la fuente"
+      ],
+      "en": [
+        "Providing zinc",
+        "Supporting skin, the immune system and connective tissue, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda el zinc en general. MedlinePlus dice que no se sabe si una forma es mejor que otra.",
+      "en": "The source supports zinc in general. MedlinePlus says it is not known whether one form is better than another."
+    },
+    "cautions": {
+      "es": [
+        "El zinc en exceso puede causar falta de cobre; consulta con tu médico si lo tomas por mucho tiempo.",
+        "Cantidades altas dan náuseas, calambres de estómago y vómito.",
+        "Si estás embarazada, dando pecho o tomas medicinas, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much zinc can cause a copper shortage; talk with your doctor if you take it for a long time.",
+        "High amounts cause nausea, stomach cramps and vomiting.",
+        "If you are pregnant, breastfeeding or take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Zinc in diet",
+        "url": "https://medlineplus.gov/ency/article/002416.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, y separado unas horas de otras medicinas, como pide la fuente.",
+      "en": "With food, and a few hours apart from other medicines, as the source asks."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Calambres de estómago",
+        "Sabor metálico"
+      ],
+      "en": [
+        "Nausea",
+        "Stomach cramps",
+        "Metallic taste"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos antibióticos se absorben peor con zinc; sepáralos unas horas.",
+        "El zinc puede bajar el cobre y estorbar el hierro."
+      ],
+      "en": [
+        "Some antibiotics are absorbed worse with zinc; space them a few hours apart.",
+        "Zinc can lower copper and interfere with iron."
+      ]
+    },
+    "foods": {
+      "es": "Carne de res, cerdo y cordero, mariscos, nueces, cereales integrales y legumbres.",
+      "en": "Beef, pork and lamb, shellfish, nuts, whole grains and legumes."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y pastillas.",
+      "en": "Capsules, tablets and lozenges."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato.",
+        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "zinc-sulfate",
+    "name": {
+      "es": "Sulfato de zinc",
+      "en": "Zinc sulfate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Sal de zinc muy común en multivitamínicos. Health Canada la acepta como fuente de zinc.",
+      "en": "A zinc salt very common in multivitamins. Health Canada accepts it as a source of zinc."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar zinc",
+        "Apoyar la piel, el sistema inmune y el tejido conectivo, según la fuente"
+      ],
+      "en": [
+        "Providing zinc",
+        "Supporting skin, the immune system and connective tissue, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "MedlinePlus nombra el sulfato de zinc entre las formas de los suplementos y dice que no se sabe si una forma es mejor. Puede irritar más el estómago.",
+      "en": "MedlinePlus names zinc sulfate among the supplement forms and says it is not known whether one form is better. It may irritate the stomach more."
+    },
+    "cautions": {
+      "es": [
+        "El zinc en exceso puede causar falta de cobre; consulta con tu médico si lo tomas por mucho tiempo.",
+        "Cantidades altas dan náuseas, calambres de estómago y vómito.",
+        "Si estás embarazada, dando pecho o tomas medicinas, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much zinc can cause a copper shortage; talk with your doctor if you take it for a long time.",
+        "High amounts cause nausea, stomach cramps and vomiting.",
+        "If you are pregnant, breastfeeding or take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Zinc in diet",
+        "url": "https://medlineplus.gov/ency/article/002416.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, y separado unas horas de otras medicinas, como pide la fuente.",
+      "en": "With food, and a few hours apart from other medicines, as the source asks."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas",
+        "Calambres de estómago",
+        "Sabor metálico"
+      ],
+      "en": [
+        "Nausea",
+        "Stomach cramps",
+        "Metallic taste"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos antibióticos se absorben peor con zinc; sepáralos unas horas.",
+        "El zinc puede bajar el cobre y estorbar el hierro."
+      ],
+      "en": [
+        "Some antibiotics are absorbed worse with zinc; space them a few hours apart.",
+        "Zinc can lower copper and interfere with iron."
+      ]
+    },
+    "foods": {
+      "es": "Carne de res, cerdo y cordero, mariscos, nueces, cereales integrales y legumbres.",
+      "en": "Beef, pork and lamb, shellfish, nuts, whole grains and legumes."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y pastillas.",
+      "en": "Capsules, tablets and lozenges."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 0.7 a 50 mg de zinc elemental al día de fuentes que no son picolinato.",
+        "en": "Adults 19 and older: according to the source, 0.7 to 50 mg of elemental zinc per day from sources other than picolinate."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "magnesium-aspartate",
+    "name": {
+      "es": "Aspartato de magnesio",
+      "en": "Magnesium aspartate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Magnesio unido al ácido aspártico, un aminoácido. Health Canada lo acepta como fuente de magnesio.",
+      "en": "Magnesium bound to aspartic acid, an amino acid. Health Canada accepts it as a source of magnesium."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar magnesio",
+        "Apoyar los músculos y los nervios, según la fuente"
+      ],
+      "en": [
+        "Providing magnesium",
+        "Supporting muscles and nerves, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda el magnesio en general. No hay una revisión oficial del aspartato como producto aparte.",
+      "en": "The source supports magnesium in general. There is no official review of aspartate as a separate product."
+    },
+    "cautions": {
+      "es": [
+        "Demasiado magnesio da diarrea; las personas con problemas de riñón no deben usarlo sin hablar con su médico.",
+        "Si tomas medicinas, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Too much magnesium causes diarrhea; people with kidney problems should not use it without talking with their doctor.",
+        "If you take medicines, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Magnesium in diet",
+        "url": "https://medlineplus.gov/ency/article/002423.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida si te cae pesado al estómago.",
+      "en": "With food if it upsets your stomach."
+    },
+    "sideEffects": {
+      "es": [
+        "Diarrea",
+        "Náuseas",
+        "Calambres de estómago"
+      ],
+      "en": [
+        "Diarrhea",
+        "Nausea",
+        "Stomach cramps"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede estorbar la absorción de algunos antibióticos y de medicinas para los huesos; sepáralos unas horas."
+      ],
+      "en": [
+        "It can interfere with the absorption of some antibiotics and bone medicines; space them a few hours apart."
+      ]
+    },
+    "foods": {
+      "es": "Verduras de hoja verde, plátano, aguacate, almendras, legumbres, semillas y cereales integrales.",
+      "en": "Leafy green vegetables, banana, avocado, almonds, legumes, seeds and whole grains."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 20 a 500 mg de magnesio elemental al día; con más de 350 mg puede dar diarrea. La cantidad es la del magnesio, no la del compuesto.",
+        "en": "Adults 19 and older: according to the source, 20 to 500 mg of elemental magnesium per day; above 350 mg it may cause diarrhea. The amount is that of magnesium, not of the compound."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "iron-fumarate",
+    "name": {
+      "es": "Fumarato ferroso",
+      "en": "Ferrous fumarate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Sal de hierro con alto contenido de hierro elemental. Es de las más usadas en tabletas y en alimentos fortificados.",
+      "en": "An iron salt with a high content of elemental iron. It is one of the most used in tablets and fortified foods."
+    },
+    "usedFor": {
+      "es": [
+        "Ayudar a formar glóbulos rojos, según la fuente",
+        "Aportar hierro cuando la alimentación no alcanza"
+      ],
+      "en": [
+        "Helping form red blood cells, according to the source",
+        "Providing iron when diet is not enough"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada lista el fumarato ferroso como fuente de hierro. MedlinePlus explica que el hierro de suplementos se absorbe peor que el de la carne.",
+      "en": "Health Canada lists ferrous fumarate as a source of iron. MedlinePlus explains that iron from supplements is absorbed less than iron from meat."
+    },
+    "cautions": {
+      "es": [
+        "Mantén el hierro fuera del alcance de los niños: un frasco puede ser muy dañino para un niño.",
+        "No tomes hierro sin que tu médico lo sepa; el exceso se acumula y puede dañar el cuerpo.",
+        "Si tienes una enfermedad que acumula hierro, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Keep iron out of children's reach: a bottle can seriously harm a child.",
+        "Do not take iron without your doctor knowing; excess builds up and can harm the body.",
+        "If you have a condition that stores iron, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Iron in diet",
+        "url": "https://medlineplus.gov/ency/article/002422.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida si te cae pesado, y separado unas horas de otras medicinas. La vitamina C ayuda a absorberlo.",
+      "en": "With food if it upsets you, and a few hours apart from other medicines. Vitamin C helps absorb it."
+    },
+    "sideEffects": {
+      "es": [
+        "Estreñimiento",
+        "Náuseas o vómito",
+        "Heces oscuras"
+      ],
+      "en": [
+        "Constipation",
+        "Nausea or vomiting",
+        "Dark stools"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antiácidos, calcio y té negro bajan su absorción.",
+        "Algunos antibióticos y medicinas para la tiroides se absorben peor con hierro; sepáralos unas horas."
+      ],
+      "en": [
+        "Antacids, calcium and black tea lower its absorption.",
+        "Some antibiotics and thyroid medicines are absorbed worse with iron; space them a few hours apart."
+      ]
+    },
+    "foods": {
+      "es": "Hígado, carne roja, ostras, legumbres, cereales fortificados y verduras de hoja verde.",
+      "en": "Liver, red meat, oysters, legumes, fortified cereals and leafy greens."
+    },
+    "forms": {
+      "es": "Tabletas, tabletas masticables y líquido.",
+      "en": "Tablets, chewables and liquid."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 1.4 a 45 mg de hierro elemental al día; con más de 35 mg pueden aparecer estreñimiento, diarrea o vómito.",
+        "en": "Adults 19 and older: according to the source, 1.4 to 45 mg of elemental iron per day; above 35 mg constipation, diarrhea or vomiting may appear."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "selenium-yeast",
+    "name": {
+      "es": "Levadura enriquecida con selenio",
+      "en": "Selenium-enriched yeast"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Levadura que crece en un medio con selenio y lo guarda en forma orgánica, sobre todo como selenometionina. Health Canada la acepta como fuente de selenio.",
+      "en": "Yeast grown in a selenium medium that stores it in organic form, mostly as selenomethionine. Health Canada accepts it as a source of selenium."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar selenio",
+        "Apoyar la tiroides y actuar como antioxidante, según la fuente"
+      ],
+      "en": [
+        "Providing selenium",
+        "Supporting the thyroid and acting as an antioxidant, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda el selenio en general, con un tope. El exceso de selenio es dañino. No hay una revisión oficial de la levadura como producto aparte.",
+      "en": "The source supports selenium in general, with an upper limit. Too much selenium is harmful. There is no official review of yeast as a separate product."
+    },
+    "cautions": {
+      "es": [
+        "El exceso de selenio causa caída del cabello, uñas frágiles, náuseas y cansancio.",
+        "Si eres alérgico a la levadura, revisa el producto; puede dar molestias.",
+        "Si tuviste cáncer de piel no melanoma, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Too much selenium causes hair loss, brittle nails, nausea and tiredness.",
+        "If you are allergic to yeast, check the product; it can cause discomfort.",
+        "If you have had non-melanoma skin cancer, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Selenium in diet",
+        "url": "https://medlineplus.gov/ency/article/002414.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida o sin ella, a cualquier hora.",
+      "en": "With or without food, at any time."
+    },
+    "sideEffects": {
+      "es": [
+        "Aliento con olor a ajo",
+        "Náuseas",
+        "Caída del cabello con exceso"
+      ],
+      "en": [
+        "Garlic-smelling breath",
+        "Nausea",
+        "Hair loss with excess"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes: el selenio podría aumentar el riesgo de sangrado.",
+        "Otros suplementos con selenio suman la cantidad total."
+      ],
+      "en": [
+        "Blood thinners: selenium might raise the bleeding risk.",
+        "Other supplements with selenium add to the total."
+      ]
+    },
+    "foods": {
+      "es": "Nueces de Brasil, pescado, mariscos, carne, huevos, granos, germen de trigo y levadura de cerveza.",
+      "en": "Brazil nuts, fish, shellfish, meat, eggs, grains, wheat germ and brewer's yeast."
+    },
+    "forms": {
+      "es": "Cápsulas y tabletas.",
+      "en": "Capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 3.5 a 200 µg de selenio al día; con más de 70 µg hay que consultar al médico si hubo cáncer de piel no melanoma.",
+        "en": "Adults 19 and older: according to the source, 3.5 to 200 µg of selenium per day; above 70 µg, ask a doctor if there was non-melanoma skin cancer."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sodium-ascorbate",
+    "name": {
+      "es": "Ascorbato de sodio (vitamina C)",
+      "en": "Sodium ascorbate (vitamin C)"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Vitamina C unida al sodio. Es una sal menos ácida que el ácido ascórbico y se vende en polvo o cápsulas como vitamina C suave para el estómago.",
+      "en": "Vitamin C bound to sodium. It is a less acidic salt than ascorbic acid and is sold as powder or capsules as a stomach-gentle vitamin C."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitamina C",
+        "Ayudar a formar colágeno y a cicatrizar, según la fuente"
+      ],
+      "en": [
+        "Providing vitamin C",
+        "Helping form collagen and heal wounds, according to the source"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada lo acepta como fuente de vitamina C. No hay pruebas de que sea mejor que el ácido ascórbico, y aporta sodio.",
+      "en": "Health Canada accepts it as a source of vitamin C. There is no proof it is better than ascorbic acid, and it provides sodium."
+    },
+    "cautions": {
+      "es": [
+        "Aporta sodio; cuéntalo si cuidas la sal o tienes la presión alta o problemas del corazón.",
+        "Cantidades altas de vitamina C pueden dar malestar de estómago y diarrea, y rara vez cálculos en el riñón.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It provides sodium; count it if you watch your salt or have high blood pressure or heart problems.",
+        "High amounts of vitamin C can cause stomach upset and diarrhea, and rarely kidney stones.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Vitamin C",
+        "url": "https://medlineplus.gov/ency/article/002404.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Disuelto en agua o con comida, a cualquier hora.",
+      "en": "Dissolved in water or with food, at any time."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago",
+        "Diarrea",
+        "Gases o hinchazón"
+      ],
+      "en": [
+        "Stomach upset",
+        "Diarrhea",
+        "Gas or bloating"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "La vitamina C ayuda a absorber el hierro; tenlo en cuenta si tomas hierro.",
+        "Medicinas para la presión o el corazón: el sodio extra puede importar."
+      ],
+      "en": [
+        "Vitamin C helps absorb iron; keep it in mind if you take iron.",
+        "Blood pressure or heart medicines: the extra sodium may matter."
+      ]
+    },
+    "foods": {
+      "es": "Cítricos, fresas, kiwi, pimientos, brócoli, tomates y coles de Bruselas.",
+      "en": "Citrus, strawberries, kiwi, peppers, broccoli, tomatoes and Brussels sprouts."
+    },
+    "forms": {
+      "es": "Polvo cristalino, cápsulas y tabletas.",
+      "en": "Crystalline powder, capsules and tablets."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 6 a 2,000 mg de vitamina C al día en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, 6 to 2,000 mg of vitamin C per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "riboflavin-5-phosphate",
+    "name": {
+      "es": "Riboflavina 5'-fosfato (B2 activa)",
+      "en": "Riboflavin 5'-phosphate (active B2)"
+    },
+    "category": "vitaminas",
+    "what": {
+      "es": "Forma ya activada de la vitamina B2 (riboflavina). Health Canada la lista como una fuente permitida de riboflavina.",
+      "en": "The already-activated form of vitamin B2 (riboflavin). Health Canada lists it as an accepted source of riboflavin."
+    },
+    "usedFor": {
+      "es": [
+        "Aportar vitamina B2",
+        "Ayudar en el metabolismo de la energía y las mucosas, según la fuente"
+      ],
+      "en": [
+        "Providing vitamin B2",
+        "Helping energy metabolism and mucous membranes, according to the source"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La fuente respalda la riboflavina en general. MedlinePlus dice que no se conoce ningún envenenamiento por riboflavina. No hay prueba de que esta forma sea mejor.",
+      "en": "The source supports riboflavin in general. MedlinePlus says there is no known poisoning from riboflavin. There is no proof this form is better."
+    },
+    "cautions": {
+      "es": [
+        "Hace que la orina se vea amarillo intenso; es normal e inofensivo.",
+        "Si tomas medicinas o tienes una enfermedad, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It turns urine bright yellow; this is normal and harmless.",
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: Multi-vitamin/mineral supplements monograph",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Riboflavin",
+        "url": "https://medlineplus.gov/ency/article/002411.htm"
+      }
+    ],
+    "howToTake": {
+      "es": "Con comida, por la mañana.",
+      "en": "With food, in the morning."
+    },
+    "sideEffects": {
+      "es": [
+        "Orina amarillo intenso",
+        "Malestar de estómago leve"
+      ],
+      "en": [
+        "Bright yellow urine",
+        "Mild stomach upset"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Algunos antibióticos como las tetraciclinas pueden interactuar; consulta con tu médico."
+      ],
+      "en": [
+        "Some antibiotics such as tetracyclines can interact; talk with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Lácteos, huevos, verduras de hoja verde, carnes magras, vísceras, legumbres y nueces.",
+      "en": "Dairy, eggs, leafy green vegetables, lean meats, organ meats, legumes and nuts."
+    },
+    "forms": {
+      "es": "Cápsulas, tabletas y complejos B.",
+      "en": "Capsules, tablets and B complexes."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 19 años o más: según la fuente, de 0.08 a 100 mg de riboflavina al día en productos de salud natural.",
+        "en": "Adults 19 and older: according to the source, 0.08 to 100 mg of riboflavin per day in natural health products."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multi_vitmin_suppl&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "d-aspartic-acid",
+    "name": {
+      "es": "Ácido D-aspártico",
+      "en": "D-aspartic acid"
+    },
+    "aka": [
+      "D-Asp",
+      "DAA"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Forma D del aminoácido aspártico. Se vende en polvo o cápsulas como suplemento para deportistas; el cuerpo también la produce en pequeña cantidad.",
+      "en": "The D form of the amino acid aspartic acid. It is sold as a powder or capsules as a sports supplement; the body also makes a small amount."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en hombres que entrenan fuerza, con resultados que no muestran beneficio",
+        "Se ha estudiado su efecto sobre las hormonas, con resultados mixtos"
+      ],
+      "en": [
+        "Studied in men who do strength training, with results that show no benefit",
+        "Studied for its effect on hormones, with mixed results"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Una revisión sistemática halló 4 estudios en humanos con resultados inconsistentes y de baja calidad. En hombres que entrenan fuerza, un ensayo de 12 semanas no mostró cambios en la testosterona. No hay respaldo para promesas hormonales.",
+      "en": "A systematic review found 4 human studies with inconsistent, low-quality results. In men who train with weights, a 12-week trial showed no change in testosterone. There is no support for hormone claims."
+    },
+    "cautions": {
+      "es": [
+        "Es un suplemento de riesgo incierto: la revisión dice que no está claro si las cantidades usadas en humanos son seguras. Consulta con tu médico antes de usarlo.",
+        "En un estudio, tres participantes tuvieron irritabilidad, nerviosismo, latidos rápidos o dolor de cabeza.",
+        "No lo uses si estás embarazada, dando pecho, si tienes una condición hormonal o tomas medicamentos, sin hablar antes con tu médico.",
+        "No lo uses por largo tiempo: los autores de un ensayo no recomiendan su uso prolongado."
+      ],
+      "en": [
+        "It is a supplement with uncertain risk: the review says it is unclear whether the amounts used in humans are safe. Ask your doctor before using it.",
+        "In one study, three participants had irritability, nervousness, a fast heartbeat or headache.",
+        "Do not use it if you are pregnant, breast-feeding, have a hormone condition or take medicines without talking to your doctor first.",
+        "Do not use it for a long time: the authors of one trial do not recommend long-term use."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Ensayo de 12 semanas con ácido D-aspártico (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5571970/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Revisión sistemática sobre ácido D-aspártico y testosterona (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5340133/",
+        "kind": "oficial"
+      }
+    ],
+    "sideEffects": {
+      "es": [
+        "Irritabilidad, nerviosismo, latidos rápidos o dolor de cabeza en algunos participantes de un estudio."
+      ],
+      "en": [
+        "Irritability, nervousness, a fast heartbeat or headache in some participants of one study."
+      ]
+    },
+    "forms": {
+      "es": "Polvo y cápsulas para tomar por la boca.",
+      "en": "Powder and capsules taken by mouth."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "En un ensayo en hombres que entrenan fuerza se usaron 6 g al día durante 12 semanas, sin cambios en la testosterona. No es un consejo personal.",
+        "en": "A trial in men who train with weights used 6 g a day for 12 weeks, with no change in testosterone. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5571970/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "turkesterone",
+    "name": {
+      "es": "Turkesterona",
+      "en": "Turkesterone"
+    },
+    "aka": [
+      "ecdisteroide"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Compuesto de la familia de los ecdisteroides que se extrae de plantas como Ajuga turkestanica. Se vende en cápsulas y polvo para deportistas.",
+      "en": "A compound of the ecdysteroid family extracted from plants such as Ajuga turkestanica. It is sold as capsules and powder for athletes."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en animales y células; en humanos hay muy poca información",
+        "Un ensayo pequeño de 4 semanas no halló diferencias en composición corporal ni fuerza de agarre"
+      ],
+      "en": [
+        "Studied in animals and cells; there is very little human information",
+        "A small 4-week trial found no differences in body composition or grip strength"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La revisión no describe ningún ensayo en humanos con turkesterona sola. Un ensayo de 4 semanas con 24 jóvenes no halló diferencias frente al placebo.",
+      "en": "The review describes no human trial of turkesterone alone. A 4-week trial in 24 young adults found no differences versus placebo."
+    },
+    "cautions": {
+      "es": [
+        "No hay datos de seguridad específicos de la turkesterona en humanos. Consulta con tu médico antes de usarla.",
+        "El contenido de los productos puede variar según la planta y cómo se cultivó.",
+        "Si estás embarazada, dando pecho o tomas medicamentos, no la uses sin hablar con tu médico.",
+        "Si compites en deporte con controles antidopaje, pregunta a tu federación: los ecdisteroides están en vigilancia."
+      ],
+      "en": [
+        "There are no turkesterone-specific safety data in humans. Ask your doctor before using it.",
+        "The content of products can vary with the plant and how it was grown.",
+        "If you are pregnant, breast-feeding or take medicines, do not use it without talking to your doctor.",
+        "If you compete in a sport with doping controls, ask your federation: ecdysteroids are on a monitoring list."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Ecdysterone y turkesterona en el deporte (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11085066/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Ensayo de un suplemento de ecdisteroides (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12379694/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Cápsulas y polvo de extracto de planta.",
+      "en": "Capsules and plant-extract powder."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Ninguna fuente da una cantidad estudiada de turkesterona sola en humanos, así que aquí no se da una cantidad.",
+        "en": "No source gives a studied amount of turkesterone alone in humans, so no amount is given here."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11085066/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "creatine-nitrate",
+    "name": {
+      "es": "Nitrato de creatina",
+      "en": "Creatine nitrate"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Creatina unida a nitrato. Se vende en polvo y cápsulas como alternativa a la creatina monohidratada.",
+      "en": "Creatine bound to nitrate. It is sold as a powder and capsules as an alternative to creatine monohydrate."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para la resistencia muscular, con evidencia limitada"
+      ],
+      "en": [
+        "Studied for muscle endurance, with limited evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La revisión dice que no es más biodisponible que la creatina monohidratada a igual cantidad y que hay algo de evidencia para la resistencia muscular, que quizá venga del nitrato.",
+      "en": "The review says it is not more bioavailable than creatine monohydrate at the same amount and that there is some evidence for muscle endurance, which may come from the nitrate."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usar el nitrato de creatina.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "La fuente no muestra que esta forma sea más segura o más eficaz que la creatina monohidratada."
+      ],
+      "en": [
+        "If you have kidney disease or take medicines, ask your doctor before using el nitrato de creatina.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it.",
+        "The source does not show that this form is safer or more effective than creatine monohydrate."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Análisis de formas alternativas de creatina (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo y cápsulas.",
+      "en": "Powder and capsules."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad para esta forma de creatina; solo describe la evidencia disponible. Pregunta a tu médico o a un profesional de la salud.",
+        "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "creatine-ethyl-ester",
+    "name": {
+      "es": "Éster etílico de creatina",
+      "en": "Creatine ethyl ester"
+    },
+    "aka": [
+      "CEE"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Creatina unida a un grupo etilo. Se vende en polvo y cápsulas como alternativa a la creatina monohidratada.",
+      "en": "Creatine bound to an ethyl group. It is sold as a powder and capsules as an alternative to creatine monohydrate."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para subir la creatina del músculo, con menos efecto que la monohidratada"
+      ],
+      "en": [
+        "Studied for raising muscle creatine, with less effect than the monohydrate form"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La revisión dice que parte del ingrediente se degrada a creatinina al digerirse. La creatina del músculo subió, pero menos que con la monohidratada, y no hay evidencia de que sea mejor.",
+      "en": "The review says some of the ingredient breaks down into creatinine during digestion. Muscle creatine rose, but less than with the monohydrate, and there is no evidence it is better."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usar el éster etílico de creatina.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "La fuente no muestra que esta forma sea más segura o más eficaz que la creatina monohidratada."
+      ],
+      "en": [
+        "If you have kidney disease or take medicines, ask your doctor before using el éster etílico de creatina.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it.",
+        "The source does not show that this form is safer or more effective than creatine monohydrate."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Análisis de formas alternativas de creatina (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo y cápsulas.",
+      "en": "Powder and capsules."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad para esta forma de creatina; solo describe la evidencia disponible. Pregunta a tu médico o a un profesional de la salud.",
+        "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "buffered-creatine",
+    "name": {
+      "es": "Creatina tamponada",
+      "en": "Buffered creatine"
+    },
+    "aka": [
+      "creatina alcalina"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Creatina con un ingrediente alcalino que, según los fabricantes, la hace más estable. Se vende en cápsulas y polvo.",
+      "en": "Creatine with an alkaline ingredient that, according to makers, makes it more stable. It is sold as capsules and powder."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado frente a la creatina monohidratada, sin ventaja en músculo, fuerza ni composición corporal"
+      ],
+      "en": [
+        "Studied against creatine monohydrate, with no advantage in muscle, strength or body composition"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La revisión dice que no dio mayores cambios en creatina del músculo, composición corporal, fuerza ni capacidad anaeróbica que la monohidratada..",
+      "en": "The review says it did not give greater changes in muscle creatine, body composition, strength or anaerobic capacity than the monohydrate.."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usar la creatina tamponada.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "La fuente no muestra que esta forma sea más segura o más eficaz que la creatina monohidratada."
+      ],
+      "en": [
+        "If you have kidney disease or take medicines, ask your doctor before using la creatina tamponada.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it.",
+        "The source does not show that this form is safer or more effective than creatine monohydrate."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Análisis de formas alternativas de creatina (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Ensayo de creatina tamponada (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3479057/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Cápsulas y polvo.",
+      "en": "Capsules and powder."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad para esta forma de creatina; solo describe la evidencia disponible. Pregunta a tu médico o a un profesional de la salud.",
+        "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "creatine-magnesium-chelate",
+    "name": {
+      "es": "Quelato de magnesio y creatina",
+      "en": "Creatine magnesium chelate"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Creatina unida a magnesio. Se vende en cápsulas y polvo, a veces en mezclas, como alternativa a la monohidratada.",
+      "en": "Creatine bound to magnesium. It is sold as capsules and powder, sometimes in blends, as an alternative to the monohydrate."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para fuerza, potencia y resistencia muscular, con evidencia limitada"
+      ],
+      "en": [
+        "Studied for strength, power and muscle endurance, with limited evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La revisión dice que no hay evidencia de que sea más biodisponible, eficaz o segura que la monohidratada, y que hay evidencia limitada de que sea igual de eficaz.",
+      "en": "The review says there is no evidence it is more bioavailable, effective or safe than the monohydrate, and limited evidence it is as effective."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usar el quelato de creatina.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "La fuente no muestra que esta forma sea más segura o más eficaz que la creatina monohidratada."
+      ],
+      "en": [
+        "If you have kidney disease or take medicines, ask your doctor before using el quelato de creatina.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it.",
+        "The source does not show that this form is safer or more effective than creatine monohydrate."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Análisis de formas alternativas de creatina (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Cápsulas y polvo.",
+      "en": "Capsules and powder."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad para esta forma de creatina; solo describe la evidencia disponible. Pregunta a tu médico o a un profesional de la salud.",
+        "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "creatine-citrate",
+    "name": {
+      "es": "Citrato de creatina",
+      "en": "Creatine citrate"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Creatina unida a ácido cítrico. Se vende en polvo y cápsulas.",
+      "en": "Creatine bound to citric acid. It is sold as a powder and capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado por su efecto en la creatina de la sangre y un posible efecto en el rendimiento"
+      ],
+      "en": [
+        "Studied for its effect on blood creatine and a possible effect on performance"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La revisión dice que sube la creatina en sangre de forma parecida a la monohidratada y que no se ha medido en músculo ni cerebro. Ningún estudio indica que sea más eficaz o segura.",
+      "en": "The review says it raises blood creatine similarly to the monohydrate and that muscle or brain levels have not been assessed. No study indicates it is more effective or safe."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usar el citrato de creatina.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "La fuente no muestra que esta forma sea más segura o más eficaz que la creatina monohidratada."
+      ],
+      "en": [
+        "If you have kidney disease or take medicines, ask your doctor before using el citrato de creatina.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it.",
+        "The source does not show that this form is safer or more effective than creatine monohydrate."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Análisis de formas alternativas de creatina (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo y cápsulas.",
+      "en": "Powder and capsules."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad para esta forma de creatina; solo describe la evidencia disponible. Pregunta a tu médico o a un profesional de la salud.",
+        "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "creatine-malate",
+    "name": {
+      "es": "Malato de creatina",
+      "en": "Creatine malate"
+    },
+    "aka": [
+      "tri-malato de creatina"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Creatina unida a ácido málico. Se vende en polvo y cápsulas, en versiones di-, tri- y otras.",
+      "en": "Creatine bound to malic acid. It is sold as a powder and capsules, in di-, tri- and other versions."
+    },
+    "usedFor": {
+      "es": [
+        "La fuente no encontró estudios que respalden un uso concreto"
+      ],
+      "en": [
+        "The source found no studies that back a specific use"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La revisión clasifica el malato de creatina como sin evidencia disponible: no resume estudios sobre su eficacia ni seguridad.",
+      "en": "The review classes creatine malate as having no available evidence: it summarizes no studies on its efficacy or safety."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usar el malato de creatina.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "La fuente no muestra que esta forma sea más segura o más eficaz que la creatina monohidratada."
+      ],
+      "en": [
+        "If you have kidney disease or take medicines, ask your doctor before using el malato de creatina.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it.",
+        "The source does not show that this form is safer or more effective than creatine monohydrate."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Análisis de formas alternativas de creatina (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo y cápsulas.",
+      "en": "Powder and capsules."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad para esta forma de creatina; solo describe la evidencia disponible. Pregunta a tu médico o a un profesional de la salud.",
+        "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "creatine-pyruvate",
+    "name": {
+      "es": "Piruvato de creatina",
+      "en": "Creatine pyruvate"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Creatina unida a ácido pirúvico. Se vende en polvo y cápsulas.",
+      "en": "Creatine bound to pyruvic acid. It is sold as a powder and capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en ejercicio intermitente de alta intensidad, con evidencia limitada"
+      ],
+      "en": [
+        "Studied in intermittent high-intensity exercise, with limited evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La revisión dice que mejoró un ejercicio intermitente de agarre, pero hay evidencia contradictoria para el ejercicio de resistencia.",
+      "en": "The review says it improved an intermittent handgrip exercise, but there is conflicting evidence for endurance exercise."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usar el piruvato de creatina.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "La fuente no muestra que esta forma sea más segura o más eficaz que la creatina monohidratada."
+      ],
+      "en": [
+        "If you have kidney disease or take medicines, ask your doctor before using el piruvato de creatina.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it.",
+        "The source does not show that this form is safer or more effective than creatine monohydrate."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Análisis de formas alternativas de creatina (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo y cápsulas.",
+      "en": "Powder and capsules."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad para esta forma de creatina; solo describe la evidencia disponible. Pregunta a tu médico o a un profesional de la salud.",
+        "en": "The source gives no amount for this form of creatine; it only describes the available evidence. Ask your doctor or a health professional."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ornithine-alpha-ketoglutarate",
+    "name": {
+      "es": "Ornitina alfa-cetoglutarato",
+      "en": "Ornithine alpha-ketoglutarate"
+    },
+    "aka": [
+      "OKG"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Sal formada por una molécula de alfa-cetoglutarato y dos de ornitina. El cuerpo la usa para formar otros aminoácidos como glutamina, arginina y prolina.",
+      "en": "A salt made of one molecule of alpha-ketoglutarate and two of ornithine. The body uses it to form other amino acids such as glutamine, arginine and proline."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en pacientes con quemaduras, cirugía o desnutrición",
+        "Se ha propuesto para la masa muscular en adultos mayores, pero no se ha probado"
+      ],
+      "en": [
+        "Studied in patients with burns, surgery or malnutrition",
+        "Proposed for muscle mass in older adults, but not tested"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La revisión dice que faltan pruebas de su efecto en la masa y función muscular de adultos mayores. Los estudios en humanos son de pacientes, no de deportistas, y no informan efectos secundarios.",
+      "en": "The review says evidence of its effect on muscle mass and function in older adults is lacking. The human studies are in patients, not athletes, and do not report side effects."
+    },
+    "cautions": {
+      "es": [
+        "Los estudios son en pacientes; no hay datos de seguridad en deportistas sanos. Consulta con tu médico antes de usarla.",
+        "Si estás embarazada, dando pecho o tienes enfermedad del hígado o de los riñones, no la uses sin hablar con tu médico."
+      ],
+      "en": [
+        "The studies are in patients; there are no safety data in healthy athletes. Ask your doctor before using it.",
+        "If you are pregnant, breast-feeding or have liver or kidney disease, do not use it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Revisión sobre ornitina alfa-cetoglutarato (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12880233/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo y cápsulas para tomar por la boca.",
+      "en": "Powder and capsules taken by mouth."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Los estudios en pacientes (quemados, ancianos con desnutrición) usaron entre 10 y 20 g al día. Son pacientes, no deportistas, y no es un consejo personal.",
+        "en": "Studies in patients (burns, malnourished older adults) used between 10 and 20 g a day. They are patients, not athletes, and this is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12880233/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "glycine-propionyl-l-carnitine",
+    "name": {
+      "es": "Glicina propionil-L-carnitina",
+      "en": "Glycine propionyl-L-carnitine"
+    },
+    "aka": [
+      "GPLC"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Compuesto de glicina y propionil-L-carnitina. Se vende en polvo y cápsulas, solo o en mezclas previas al entrenamiento.",
+      "en": "A compound of glycine and propionyl-L-carnitine. It is sold as a powder and capsules, alone or in pre-workout blends."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en hombres que entrenan fuerza, para la potencia en sprints repetidos y el lactato",
+        "Se ha estudiado por su efecto en marcadores de óxido nítrico"
+      ],
+      "en": [
+        "Studied in men who do strength training, for power in repeated sprints and lactate",
+        "Studied for its effect on nitric oxide markers"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Un ensayo pequeño en 24 hombres entrenados halló más potencia en los últimos sprints y menos lactato con una toma única. Otro ensayo de 8 semanas no halló efecto en el rendimiento aeróbico ni anaeróbico. Los resultados son mixtos.",
+      "en": "A small trial in 24 trained men found more power in the later sprints and less lactate after a single intake. Another 8-week trial found no effect on aerobic or anaerobic performance. Results are mixed."
+    },
+    "cautions": {
+      "es": [
+        "La información de seguridad es limitada: el ensayo principal no informa efectos secundarios. Consulta con tu médico antes de usarla.",
+        "Si estás embarazada, dando pecho, tienes problemas del corazón o tomas medicamentos, no la uses sin hablar con tu médico.",
+        "Muchos productos la mezclan con estimulantes; revisa la etiqueta con tu médico o farmacéutico."
+      ],
+      "en": [
+        "Safety information is limited: the main trial does not report side effects. Ask your doctor before using it.",
+        "If you are pregnant, breast-feeding, have heart problems or take medicines, do not use it without talking to your doctor.",
+        "Many products mix it with stimulants; check the label with your doctor or pharmacist."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Ensayo de glicina propionil-L-carnitina en hombres entrenados (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2674410/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Ensayo de 8 semanas con glicina propionil-L-carnitina (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/18272931/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo y cápsulas, solo o en mezclas.",
+      "en": "Powder and capsules, alone or in blends."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "En un ensayo en hombres que entrenan fuerza se usó una toma única de 4,5 g unos 90 minutos antes de la prueba. No es un consejo personal.",
+        "en": "A trial in men who train with weights used a single intake of 4.5 g about 90 minutes before testing. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2674410/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "theobromine",
+    "name": {
+      "es": "Teobromina",
+      "en": "Theobromine"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Compuesto parecido a la cafeína que se encuentra sobre todo en el cacao. Se vende como polvo o cápsulas aislado, y su efecto estimulante es más suave.",
+      "en": "A compound similar to caffeine found mainly in cocoa. It is sold isolated as a powder or capsules, and its stimulant effect is milder."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado por sus efectos en el ánimo y la alerta",
+        "Se ha estudiado para la tos, sin pruebas definitivas"
+      ],
+      "en": [
+        "Studied for its effects on mood and alertness",
+        "Studied for cough, without definitive evidence"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "La revisión dice que parece segura en humanos y con menos efectos no deseados que la cafeína, pero reconoce que gran parte de la evidencia es preliminar y que no hay datos suficientes para otros usos.",
+      "en": "The review says it appears safe in humans and has fewer unwanted effects than caffeine, but admits much of the evidence is preliminary and there are not enough data for other uses."
+    },
+    "cautions": {
+      "es": [
+        "Es tóxica para perros y otras mascotas: guarda los productos lejos de ellas.",
+        "Cantidades altas se han asociado con náuseas, vómito, dolor de cabeza y diarrea en estudios; consulta con tu médico antes de usarla.",
+        "Si estás embarazada, dando pecho, tienes problemas del corazón o tomas medicamentos, no la uses sin hablar con tu médico.",
+        "No la mezcles con otros estimulantes sin consultar con tu médico."
+      ],
+      "en": [
+        "It is toxic to dogs and other pets: keep products away from them.",
+        "High amounts have been linked to nausea, vomiting, headache and diarrhea in studies; ask your doctor before using it.",
+        "If you are pregnant, breast-feeding, have heart problems or take medicines, do not use it without talking to your doctor.",
+        "Do not mix it with other stimulants without asking your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Revisión sobre teobromina y el cacao (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4335269/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Revisión del cacao y la presión arterial (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6478304/",
+        "kind": "oficial"
+      }
+    ],
+    "sideEffects": {
+      "es": [
+        "Náuseas, vómito, dolor de cabeza y diarrea con cantidades altas."
+      ],
+      "en": [
+        "Nausea, vomiting, headache and diarrhea with high amounts."
+      ]
+    },
+    "foods": {
+      "es": "Cacao y chocolate, sobre todo el chocolate oscuro.",
+      "en": "Cocoa and chocolate, mostly dark chocolate."
+    },
+    "forms": {
+      "es": "Polvo y cápsulas aislados, y dentro de productos de cacao.",
+      "en": "Isolated powder and capsules, and inside cocoa products."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad segura para el suplemento aislado; algunos estudios con cantidades altas tuvieron efectos no deseados. Pregunta a tu médico.",
+        "en": "The source gives no safe amount for the isolated supplement; some studies with high amounts had unwanted effects. Ask your doctor."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4335269/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "waxy-maize-starch",
+    "name": {
+      "es": "Almidón de maíz ceroso",
+      "en": "Waxy maize starch"
+    },
+    "aka": [
+      "waxy maize"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Almidón de una variedad de maíz casi sin amilosa. Es un carbohidrato en polvo que se mezcla con agua y se usa antes o después de entrenar.",
+      "en": "Starch from a corn variety with almost no amylose. It is a powder carbohydrate mixed with water and used before or after training."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado como fuente de carbohidrato para reponer el glucógeno del músculo",
+        "Se ha estudiado antes del ejercicio en ciclismo"
+      ],
+      "en": [
+        "Studied as a carbohydrate source to replenish muscle glycogen",
+        "Studied before exercise in cycling"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Una revisión describe estudios pequeños (8 y 10 hombres): tras 24 horas, el glucógeno se repuso más con glucosa, luego con almidón ceroso y maltodextrina. La velocidad de vaciado del estómago es solo una hipótesis.",
+      "en": "A review describes small studies (8 and 10 men): after 24 hours, glycogen was replenished most with glucose, then waxy starch and maltodextrin. Faster stomach emptying is only a hypothesis."
+    },
+    "cautions": {
+      "es": [
+        "Es un carbohidrato: si tienes diabetes o vigilas tu azúcar en sangre, consulta con tu médico antes de usarlo.",
+        "Si tienes problemas de estómago, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It is a carbohydrate: if you have diabetes or watch your blood sugar, ask your doctor before using it.",
+        "If you have stomach problems, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Fundamentos del glucógeno para entrenadores y atletas (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6019055/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo para mezclar con agua.",
+      "en": "Powder to mix with water."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da una cantidad para el uso deportivo; sigue lo que indique tu médico o un profesional de la salud.",
+        "en": "The source gives no amount for sports use; follow what your doctor or a health professional says."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6019055/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "micellar-casein",
+    "name": {
+      "es": "Caseína micelar",
+      "en": "Micellar casein"
+    },
+    "category": "proteinas",
+    "what": {
+      "es": "Proteína de la leche en su forma natural, que forma un gel en el estómago y se digiere despacio. Se vende en polvo.",
+      "en": "Milk protein in its natural form, which forms a gel in the stomach and is digested slowly. It is sold as a powder."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado como proteína de digestión lenta para la síntesis de proteína muscular",
+        "Se ha estudiado combinada con proteínas rápidas"
+      ],
+      "en": [
+        "Studied as a slow-digesting protein for muscle protein synthesis",
+        "Studied combined with fast proteins"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Los estudios, pequeños y de corto plazo, indican que se digiere despacio y que produce una respuesta de síntesis muscular menor que la del suero de leche en hombres jóvenes. Falta evidencia a largo plazo.",
+      "en": "Small, short-term studies indicate it digests slowly and gives a smaller muscle protein synthesis response than whey in young men. Long-term evidence is lacking."
+    },
+    "cautions": {
+      "es": [
+        "Contiene proteína de leche: no la uses si eres alérgico a la leche.",
+        "Si tienes enfermedad de los riñones o del hígado, consulta con tu médico antes de usarla.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It contains milk protein: do not use it if you are allergic to milk.",
+        "If you have kidney or liver disease, ask your doctor before using it.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Procesamiento de la caseína y aminoácidos en sangre (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7468913/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Suero hidrolizado, caseína o soya y síntesis de proteína muscular (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/19589961/",
+        "kind": "oficial"
+      }
+    ],
+    "foods": {
+      "es": "Leche y productos lácteos.",
+      "en": "Milk and dairy products."
+    },
+    "forms": {
+      "es": "Polvo para mezclar con agua o leche.",
+      "en": "Powder to mix with water or milk."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Las fuentes no dan una cantidad recomendada; sigue lo que indique tu médico o un profesional de la salud.",
+        "en": "The sources give no recommended amount; follow what your doctor or a health professional says."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7468913/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "sodium-citrate",
+    "name": {
+      "es": "Citrato de sodio",
+      "en": "Sodium citrate"
+    },
+    "category": "minerales",
+    "what": {
+      "es": "Sal de sodio del ácido cítrico. Se usa como amortiguador de la acidez de la sangre y se ha estudiado en deportistas antes de esfuerzos intensos.",
+      "en": "The sodium salt of citric acid. It is used as a buffer of blood acidity and has been studied in athletes before intense efforts."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado antes de carreras y natación, con resultados mixtos",
+        "Se ha estudiado para subir el pH de la sangre"
+      ],
+      "en": [
+        "Studied before running and swimming, with mixed results",
+        "Studied for raising blood pH"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Los estudios muestran que sube el bicarbonato de la sangre, pero el efecto en el rendimiento es inconsistente: un ensayo en corredoras no halló mejora y uno en natación tampoco. Pueden aparecer molestias de estómago.",
+      "en": "Studies show it raises blood bicarbonate, but the effect on performance is inconsistent: a trial in female runners found no improvement, and a swimming trial found none either. Stomach upset can occur."
+    },
+    "cautions": {
+      "es": [
+        "Contiene sodio: si tienes presión alta, enfermedad del corazón o de los riñones, consulta con tu médico antes de usarlo.",
+        "Puede causar náuseas y molestias de estómago; pruébalo con tu médico antes de una competencia, no el mismo día.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It contains sodium: if you have high blood pressure, heart or kidney disease, ask your doctor before using it.",
+        "It can cause nausea and stomach upset; try it with your doctor before a competition, not on the same day.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Ingesta de citrato de sodio y ventana de ingestión (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8128256",
+        "kind": "oficial"
+      },
+      {
+        "name": "Citrato de sodio y tiempo en corredoras de 1500 m (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3763336/",
+        "kind": "oficial"
+      }
+    ],
+    "sideEffects": {
+      "es": [
+        "Náuseas y malestar de estómago, los síntomas más frecuentes en un estudio."
+      ],
+      "en": [
+        "Nausea and stomach upset, the most common symptoms in one study."
+      ]
+    },
+    "forms": {
+      "es": "Polvo y cápsulas.",
+      "en": "Powder and capsules."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Un estudio en 16 personas usó 500 mg por kg de peso corporal en cápsulas, tomados en menos de 60 minutos y terminando 150 a 270 minutos antes del ejercicio. No es un consejo personal.",
+        "en": "A study in 16 people used 500 mg per kg of body weight in capsules, taken in under 60 minutes and finished 150 to 270 minutes before exercise. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8128256"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "phosphatidic-acid",
+    "name": {
+      "es": "Ácido fosfatídico",
+      "en": "Phosphatidic acid"
+    },
+    "category": "rendimiento",
+    "what": {
+      "es": "Fosfolípido que forma parte de las membranas de las células. Se vende en cápsulas, normalmente extraído de la soya.",
+      "en": "A phospholipid that is part of cell membranes. It is sold as capsules, usually extracted from soy."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado junto con entrenamiento de fuerza para fuerza y masa magra",
+        "Un ensayo mayor no halló diferencias frente al placebo"
+      ],
+      "en": [
+        "Studied alongside strength training for strength and lean mass",
+        "A larger trial found no differences versus placebo"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Un ensayo pequeño de 8 semanas halló más fuerza en sentadilla, pero un ensayo posterior con 28 hombres no halló diferencias entre las cantidades ni frente al placebo. El segundo ensayo fue financiado por el proveedor del producto.",
+      "en": "A small 8-week trial found more squat strength, but a later trial with 28 men found no differences between amounts or versus placebo. The second trial was funded by the product supplier."
+    },
+    "cautions": {
+      "es": [
+        "Suele venir de la soya: si eres alérgico a la soya, no lo uses sin consultar con tu médico.",
+        "Si estás embarazada, dando pecho o tomas medicamentos, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "It is usually soy-derived: if you are allergic to soy, do not use it without asking your doctor.",
+        "If you are pregnant, breast-feeding or take medicines, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Ensayo con ácido fosfatídico en hombres entrenados (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4974867/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Ácido fosfatídico, masa magra y fuerza en hombres entrenados (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3506449/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Cápsulas para tomar por la boca.",
+      "en": "Capsules taken by mouth."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Un ensayo en hombres entrenados usó 250 mg o 375 mg al día durante 8 semanas, tomados 60 minutos antes de entrenar, sin diferencias frente al placebo. No es un consejo personal.",
+        "en": "A trial in trained men used 250 mg or 375 mg a day for 8 weeks, taken 60 minutes before training, with no differences versus placebo. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4974867/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "epicatechin",
+    "name": {
+      "es": "Epicatequina",
+      "en": "Epicatechin"
+    },
+    "aka": [
+      "(-)-epicatequina"
+    ],
+    "category": "plantas",
+    "what": {
+      "es": "Flavonoide que se encuentra en el té, el cacao y algunas frutas. Se vende aislado en cápsulas, normalmente extraído del té verde.",
+      "en": "A flavonoid found in tea, cocoa and some fruits. It is sold isolated in capsules, usually extracted from green tea."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado en pocos ensayos pequeños para la fuerza muscular",
+        "Se ha estudiado combinado con ejercicio, con resultados mixtos"
+      ],
+      "en": [
+        "Studied in a few small trials for muscle strength",
+        "Studied combined with exercise, with mixed results"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Una revisión sistemática dice que los estudios en humanos son pequeños, a menudo sin aleatorizar y con cantidades distintas, y que no hay protocolo estándar ni evidencia clínica suficiente. Un ensayo halló que frenó adaptaciones aeróbicas con ciclismo.",
+      "en": "A systematic review says the human studies are small, often not randomized and use different amounts, and there is no standard protocol or enough clinical evidence. One trial found it blunted aerobic adaptations with cycling."
+    },
+    "cautions": {
+      "es": [
+        "No hay datos de seguridad suficientes en humanos para uso prolongado; en animales, cantidades muy altas durante meses causaron daño. Consulta con tu médico antes de usarla.",
+        "Si estás embarazada, dando pecho o tomas medicamentos, no la uses sin hablar con tu médico."
+      ],
+      "en": [
+        "There are not enough human safety data for long-term use; in animals, very high intakes for months caused harm. Ask your doctor before using it.",
+        "If you are pregnant, breast-feeding or take medicines, do not use it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Revisión sistemática de epicatequina y atrofia muscular (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10818576/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Epicatequina y adaptaciones al ciclismo (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6308990/",
+        "kind": "oficial"
+      }
+    ],
+    "foods": {
+      "es": "Té, cacao y chocolate, uvas negras, manzanas, frambuesas y cerezas.",
+      "en": "Tea, cocoa and chocolate, black grapes, apples, raspberries and cherries."
+    },
+    "forms": {
+      "es": "Cápsulas y polvo.",
+      "en": "Capsules and powder."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Los estudios en humanos usaron cantidades distintas, desde 25 mg al día durante 1 semana hasta 400 mg al día durante 4 semanas, con resultados mixtos. No es un consejo personal.",
+        "en": "Human studies used different amounts, from 25 mg a day for 1 week to 400 mg a day for 4 weeks, with mixed results. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10818576/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "laxogenin",
+    "name": {
+      "es": "Laxogenina",
+      "en": "Laxogenin"
+    },
+    "aka": [
+      "5-alfa-hidroxi-laxogenina",
+      "5-alpha-hydroxy-laxogenin"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Esteroide vegetal (sapogenina). La versión que se vende en suplementos, 5-alfa-hidroxi-laxogenina, es sintética y se anuncia como anabólica; no hay datos en humanos.",
+      "en": "A plant steroid (sapogenin). The version sold in supplements, 5-alpha-hydroxy-laxogenin, is synthetic and is advertised as anabolic; there are no human data."
+    },
+    "usedFor": {
+      "es": [
+        "No hay estudios en humanos; solo pruebas en células de laboratorio"
+      ],
+      "en": [
+        "There are no human studies; only lab cell tests"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "El artículo dice que no hay datos en humanos y que la forma que se vende es sintética. En células, a concentraciones altas activó el receptor de andrógenos, lo que plantea dudas de seguridad. Está en la lista de ingredientes de aviso de la FDA.",
+      "en": "The article says there are no human data and the form sold is synthetic. In cells, at high concentrations, it activated the androgen receptor, which raises safety concerns. It is on the FDA ingredient advisory list."
+    },
+    "cautions": {
+      "es": [
+        "Ingrediente de riesgo: no hay datos de seguridad en humanos y puede afectar órganos reproductivos como la próstata. Consulta con tu médico antes de pensar en usarlo.",
+        "No lo uses si estás embarazada, dando pecho, tienes un problema hormonal o tomas medicamentos.",
+        "Si compites con controles antidopaje, evítalo: puede ser un ingrediente prohibido o venir mezclado con otros.",
+        "La etiqueta puede no coincidir con el contenido real del producto."
+      ],
+      "en": [
+        "Risky ingredient: there are no human safety data and it may affect reproductive organs such as the prostate. Ask your doctor before thinking of using it.",
+        "Do not use it if you are pregnant, breast-feeding, have a hormone problem or take medicines.",
+        "If you compete with doping controls, avoid it: it may be a banned ingredient or come mixed with others.",
+        "The label may not match what is really in the product."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Propiedades androgénicas de la 5-alfa-hidroxi-laxogenina (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9151512/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Cápsulas y polvo.",
+      "en": "Capsules and powder."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente no da ninguna cantidad segura en humanos, así que aquí no se da una cantidad. Pregunta a tu médico.",
+        "en": "The source gives no safe amount in humans, so no amount is given here. Ask your doctor."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9151512/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "glucuronolactone",
+    "name": {
+      "es": "Glucuronolactona",
+      "en": "Glucuronolactone"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Compuesto que el cuerpo produce a partir de la glucosa. Se añade a bebidas energéticas y mezclas previas al entrenamiento.",
+      "en": "A compound the body makes from glucose. It is added to energy drinks and pre-workout blends."
+    },
+    "usedFor": {
+      "es": [
+        "Se encuentra como ingrediente de bebidas energéticas; no hay un uso respaldado por estudios"
+      ],
+      "en": [
+        "Found as an ingredient of energy drinks; there is no use backed by studies"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "EFSA evaluó la glucuronolactona en bebidas energéticas en 2009 y concluyó que el consumo regular de esas bebidas no era un problema de seguridad para este ingrediente. No evalúa efectos en el rendimiento.",
+      "en": "EFSA assessed glucuronolactone in energy drinks in 2009 and concluded that regular consumption of those drinks was not a safety concern for this ingredient. It does not assess effects on performance."
+    },
+    "cautions": {
+      "es": [
+        "EFSA también anotó casos de problemas agudos de salud en jóvenes que tomaron bebidas energéticas en cantidades muy altas o con ejercicio; consulta con tu médico antes de usarlas.",
+        "Si estás embarazada, dando pecho o tomas medicamentos, no las uses sin hablar con tu médico."
+      ],
+      "en": [
+        "EFSA also noted cases of acute health problems in young people who drank energy drinks in very high amounts or with exercise; ask your doctor before using them.",
+        "If you are pregnant, breast-feeding or take medicines, do not use them without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Opinión de EFSA sobre dos ingredientes de bebidas energéticas",
+        "url": "https://www.efsa.europa.eu/en/press/news/ans090212",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Bebidas energéticas, polvos y mezclas previas al entrenamiento.",
+      "en": "Energy drinks, powders and pre-workout blends."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "La fuente describe el consumo en bebidas energéticas pero no da una cantidad recomendada para suplemento. Pregunta a tu médico.",
+        "en": "The source describes intake from energy drinks but gives no recommended amount for a supplement. Ask your doctor."
+      },
+      "source": "https://www.efsa.europa.eu/en/press/news/ans090212"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "isomaltulose",
+    "name": {
+      "es": "Isomaltulosa",
+      "en": "Isomaltulose"
+    },
+    "aka": [
+      "palatinosa"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Carbohidrato de absorción lenta formado por glucosa y fructosa unidas. Se vende en polvo para mezclar con agua antes o durante el ejercicio.",
+      "en": "A slow-absorbing carbohydrate made of glucose and fructose joined together. It is sold as a powder to mix with water before or during exercise."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado antes del ejercicio por su efecto más suave sobre el azúcar en sangre",
+        "Se ha estudiado en ejercicio de resistencia, con resultados mixtos"
+      ],
+      "en": [
+        "Studied before exercise for its gentler effect on blood sugar",
+        "Studied in endurance exercise, with mixed results"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Las revisiones dicen que da un índice glucémico bajo, pero que el efecto en el rendimiento es inconsistente cuando se iguala la cantidad de carbohidrato frente a otros carbohidratos.",
+      "en": "Reviews say it has a low glycemic index, but its effect on performance is inconsistent when carbohydrate intake is matched against other carbohydrates."
+    },
+    "cautions": {
+      "es": [
+        "Es un carbohidrato: si tienes diabetes, consulta con tu médico antes de usarla.",
+        "Si tienes problemas de estómago o intolerancia a azúcares, consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "It is a carbohydrate: if you have diabetes, ask your doctor before using it.",
+        "If you have stomach problems or sugar intolerance, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Isomaltulosa de bajo índice glucémico: ensayos clínicos (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409720/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Carbohidratos de nueva generación para la recuperación (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7796021/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo para mezclar con agua.",
+      "en": "Powder to mix with water."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Las fuentes no dan una cantidad recomendada para el deporte; sigue lo que indique tu médico o un profesional de la salud.",
+        "en": "The sources give no recommended amount for sports; follow what your doctor or a health professional says."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5409720/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "beta-hydroxybutyrate-salts",
+    "name": {
+      "es": "Sales de beta-hidroxibutirato",
+      "en": "Beta-hydroxybutyrate salts"
+    },
+    "aka": [
+      "cetonas exógenas",
+      "BHB"
+    ],
+    "category": "otros",
+    "what": {
+      "es": "Cuerpo cetónico unido a sodio, potasio o calcio. Se vende en polvo para mezclar con agua y se usa para elevar las cetonas en sangre sin cambiar la dieta.",
+      "en": "A ketone body bound to sodium, potassium or calcium. It is sold as a powder to mix with water and is used to raise blood ketones without changing the diet."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado antes del ejercicio, donde no mejoró el esfuerzo intenso",
+        "Se ha estudiado para la recuperación y la adaptación al entrenamiento"
+      ],
+      "en": [
+        "Studied before exercise, where it did not improve intense effort",
+        "Studied for recovery and training adaptation"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Una revisión dice que la ingesta aguda ofrece poco beneficio en pruebas de rendimiento. En un estudio con 10 hombres, subió la oxidación de grasa pero empeoró el ejercicio de alta intensidad. EFSA concluyó que su seguridad como nuevo alimento no está establecida.",
+      "en": "A review says acute intake gives little benefit in performance tests. In a study of 10 men, it raised fat oxidation but impaired high-intensity exercise. EFSA concluded that its safety as a novel food has not been established."
+    },
+    "cautions": {
+      "es": [
+        "Aportan mucho sodio, potasio o calcio: si tienes enfermedad del corazón o de los riñones, o sigues una dieta baja en sal, consulta con tu médico antes de usarlas.",
+        "Pueden causar molestias de estómago.",
+        "Si estás embarazada, dando pecho, tienes diabetes o tomas medicamentos, no las uses sin hablar con tu médico."
+      ],
+      "en": [
+        "They provide a lot of sodium, potassium or calcium: if you have heart or kidney disease, or follow a low-salt diet, ask your doctor before using them.",
+        "They can cause stomach upset.",
+        "If you are pregnant, breast-feeding, have diabetes or take medicines, do not use them without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Cetosis exógena para la recuperación y la adaptación al ejercicio (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12614059/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Seguridad de las sales de BHB como nuevo alimento (EFSA, PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558159/",
+        "kind": "oficial"
+      }
+    ],
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas, que pueden ir de leves a fuertes."
+      ],
+      "en": [
+        "Digestive discomfort, which can range from mild to severe."
+      ]
+    },
+    "forms": {
+      "es": "Polvo para mezclar con agua y cápsulas.",
+      "en": "Powder to mix with water, and capsules."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Las fuentes no dan una cantidad segura recomendada; la seguridad como alimento nuevo no está establecida. Pregunta a tu médico.",
+        "en": "The sources give no recommended safe amount; safety as a novel food is not established. Ask your doctor."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9558159/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "glycerol",
+    "name": {
+      "es": "Glicerol",
+      "en": "Glycerol"
+    },
+    "aka": [
+      "glicerina"
+    ],
+    "category": "rendimiento",
+    "what": {
+      "es": "Alcohol de azúcar que retiene agua en el cuerpo. Se vende en polvo o líquido para mezclar con una bebida antes del ejercicio, para llegar más hidratado.",
+      "en": "A sugar alcohol that holds water in the body. It is sold as a powder or liquid to mix in a drink before exercise, to start better hydrated."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado antes del ejercicio de resistencia, con resultados inconsistentes"
+      ],
+      "en": [
+        "Studied before endurance exercise, with inconsistent results"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Aumenta el agua del cuerpo, pero los estudios no muestran una mejora constante del rendimiento: un ensayo de 5 km en calor no halló mejora. Una guía de entrenadores deportivos no la recomienda por los efectos secundarios y la evidencia insuficiente.",
+      "en": "It increases body water, but studies do not show a consistent performance gain: a 5-km trial in the heat found none. A guideline of athletic trainers does not recommend it because of side effects and insufficient evidence."
+    },
+    "cautions": {
+      "es": [
+        "Una guía de entrenadores deportivos no recomienda esta práctica por posibles dolor de cabeza, mareo y náuseas. Consulta con tu médico antes de usarlo.",
+        "Retiene líquido; si tienes presión alta, enfermedad del corazón, de los riñones o diabetes, no lo uses sin hablar con tu médico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "A guideline of athletic trainers does not recommend this practice because of possible headache, lightheadedness and nausea. Ask your doctor before using it.",
+        "It holds fluid; if you have high blood pressure, heart or kidney disease or diabetes, do not use it without talking to your doctor.",
+        "If you are pregnant or breast-feeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Hiperhidratación antes del ejercicio: revisión sistemática (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10587316/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Posición de la NATA sobre reposición de líquidos (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/",
+        "kind": "oficial"
+      }
+    ],
+    "sideEffects": {
+      "es": [
+        "Náuseas, malestar de estómago, mareo y dolor de cabeza."
+      ],
+      "en": [
+        "Nausea, stomach discomfort, dizziness and headache."
+      ]
+    },
+    "forms": {
+      "es": "Polvo y líquido para mezclar con bebidas.",
+      "en": "Powder and liquid to mix with drinks."
+    },
+    "dose": {
+      "kind": "none",
+      "text": {
+        "es": "Las fuentes no dan una cantidad recomendada para atletas; una guía no recomienda el uso. Pregunta a tu médico.",
+        "en": "The sources give no recommended amount for athletes; one guideline does not recommend use. Ask your doctor."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5634236/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "hmb-free-acid",
+    "name": {
+      "es": "HMB ácido libre",
+      "en": "HMB free acid"
+    },
+    "aka": [
+      "beta-hidroxi-beta-metilbutirato ácido libre"
+    ],
+    "category": "aminoacidos",
+    "what": {
+      "es": "Forma ácida del HMB, un compuesto que el cuerpo produce a partir de la leucina. Se vende en cápsulas y líquido como alternativa a la sal de calcio.",
+      "en": "The acid form of HMB, a compound the body makes from leucine. It is sold as capsules and liquid as an alternative to the calcium salt."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado junto con entrenamiento de fuerza",
+        "Se ha comparado con la sal de calcio por cuánto se absorbe"
+      ],
+      "en": [
+        "Studied alongside strength training",
+        "Compared with the calcium salt for how much is absorbed"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Un ensayo cruzado de 2024 con 16 adultos jóvenes halló que la sal de calcio se absorbía mejor que el ácido libre, al contrario de trabajos anteriores. Los resultados entre estudios no coinciden.",
+      "en": "A 2024 crossover trial in 16 young adults found the calcium salt was absorbed better than the free acid, the opposite of earlier work. Results do not agree between studies."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada, dando pecho, tienes enfermedad de los riñones o tomas medicamentos, consulta con tu médico antes de usarlo.",
+        "No hay evidencia clara de que el ácido libre sea mejor que la sal de calcio."
+      ],
+      "en": [
+        "If you are pregnant, breast-feeding, have kidney disease or take medicines, ask your doctor before using it.",
+        "There is no clear evidence that the free acid is better than the calcium salt."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Biodisponibilidad de HMB de calcio frente a ácido libre (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987370/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Comparación de HMB ácido libre y sal de calcio (PubMed)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/26373270/",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Cápsulas y líquido.",
+      "en": "Capsules and liquid."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "El ensayo cruzado comparó 1 g de cada forma en 16 adultos jóvenes. Es un estudio de absorción, no un consejo personal.",
+        "en": "The crossover trial compared 1 g of each form in 16 young adults. It is an absorption study, not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10987370/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ursolic-acid",
+    "name": {
+      "es": "Ácido ursólico",
+      "en": "Ursolic acid"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Compuesto que se encuentra en la cáscara de la manzana y en la hoja de níspero. Se vende en cápsulas.",
+      "en": "A compound found in apple peel and in loquat leaf. It is sold as capsules."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado con entrenamiento de fuerza, con resultados mixtos y sin cambio en la masa muscular",
+        "Se ha estudiado en la señal de crecimiento del músculo tras ejercicio"
+      ],
+      "en": [
+        "Studied with strength training, with mixed results and no change in muscle mass",
+        "Studied for muscle growth signaling after exercise"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "En 8 semanas de entrenamiento de fuerza con ácido ursólico hubo menos grasa y más fuerza, pero sin cambio en la masa muscular. Una toma única tras el ejercicio no cambió las señales de crecimiento medidas. Los estudios son pequeños.",
+      "en": "In 8 weeks of strength training with ursolic acid there was less body fat and more strength, but no change in muscle mass. A single intake after exercise did not change the growth signals measured. The studies are small."
+    },
+    "cautions": {
+      "es": [
+        "No hay datos de seguridad de largo plazo en humanos. Consulta con tu médico antes de usarlo.",
+        "Si estás embarazada, dando pecho o tomas medicamentos, no lo uses sin hablar con tu médico."
+      ],
+      "en": [
+        "There are no long-term human safety data. Ask your doctor before using it.",
+        "If you are pregnant, breast-feeding or take medicines, do not use it without talking to your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Ácido ursólico, irisina y fuerza con entrenamiento (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4211129/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Ácido ursólico frente a leucina y señales de crecimiento (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4271592/",
+        "kind": "oficial"
+      }
+    ],
+    "foods": {
+      "es": "Cáscara de manzana y hoja de níspero.",
+      "en": "Apple peel and loquat leaf."
+    },
+    "forms": {
+      "es": "Cápsulas de extracto.",
+      "en": "Capsules of extract."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Un estudio en hombres entrenados usó una toma única de 3 g después del ejercicio, sin cambio en las señales de crecimiento medidas. No es un consejo personal.",
+        "en": "A study in trained men used a single 3 g intake after exercise, with no change in the growth signals measured. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4271592/"
+    },
+    "reviewed": false
+  }
+]

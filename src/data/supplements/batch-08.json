@@ -59,7 +59,41 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, en las formas aceptadas; los shots energéticos se toman de una vez. Si el producto aporta mucha cafeína, la monografía indica esperar de tres a cuatro horas entre tomas.",
+      "en": "Orally, in the accepted forms; energy shots are taken at once. For products with a high caffeine content, the monograph says to wait three to four hours between intakes."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacción alérgica o de hipersensibilidad; deja de usarla si aparece.",
+        "Dolor de pecho y latidos irregulares en contenidos altos.",
+        "Nerviosismo, ansiedad, insomnio, temblor o dolor de cabeza en los productos con más cafeína."
+      ],
+      "en": [
+        "Allergy or hypersensitivity; stop use if it appears.",
+        "Chest pain and irregular heartbeat at higher caffeine contents.",
+        "Nervousness, anxiety, insomnia, tremor or headache in the products with the most caffeine."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tienes presión alta o glaucoma.",
+        "Evita otros productos con cafeína o que suben la presión en las cantidades más altas."
+      ],
+      "en": [
+        "Ask a health professional if you have high blood pressure or glaucoma.",
+        "Avoid other caffeine products or ones that raise blood pressure at the highest amounts."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en las hojas de té, la semilla del café, la nuez de cola, la hoja de yerba mate y guayusa, la semilla de guaraná y la semilla del cacao.",
+      "en": "It is found naturally in tea leaves, coffee seeds, kola nut, yerba mate and guayusa leaves, guarana seeds and cacao seeds."
+    },
+    "forms": {
+      "es": "Cafeína pura, citrato de cafeína y bebidas energéticas en forma de shot.",
+      "en": "Pure caffeine, caffeine citrate and caffeinated energy shots."
+    }
   },
   {
     "id": "l-carnitine-l-tartrate",
@@ -117,7 +151,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.carnitine2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, unas dos a cuatro horas antes del ejercicio para ciertos usos de recuperación y rendimiento.",
+      "en": "Orally, about two to four hours before exercise for certain recovery and performance uses."
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tienes un trastorno convulsivo.",
+        "Consulta a tu médico si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Ask a health professional if you have a seizure disorder.",
+        "Ask your doctor if you are pregnant or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como L-carnitina, levocarnitina, fumarato de L-carnitina o tartrato de L-carnitina.",
+      "en": "Sold as L-carnitine, levocarnitine, L-carnitine fumarate or L-carnitine tartrate."
+    },
+    "foods": {
+      "es": "Carne roja, pescado, aves y lácteos.",
+      "en": "Red meat, fish, poultry and dairy."
+    }
   },
   {
     "id": "acetyl-l-carnitine",
@@ -175,7 +231,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=l.carnitine2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral. La monografía de carnitina indica tomarla unas dos a cuatro horas antes del ejercicio para ciertos usos.",
+      "en": "Orally. The carnitine monograph says to take it about two to four hours before exercise for certain uses."
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si estás embarazada o amamantando.",
+        "Si se combina con L-carnitina, hay un límite conjunto de cantidad."
+      ],
+      "en": [
+        "Ask a health professional if you are pregnant or breastfeeding.",
+        "If combined with L-carnitine, there is a combined limit on amount."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como acetil-L-carnitina.",
+      "en": "Sold as acetyl-L-carnitine."
+    },
+    "foods": {
+      "es": "Carne roja, aves, pescado y lácteos aportan carnitina, que el cuerpo convierte en esta forma.",
+      "en": "Red meat, poultry, fish and dairy provide carnitine, which the body converts into this form."
+    }
   },
   {
     "id": "collagen-type-i-iii",
@@ -223,6 +301,11 @@
       {
         "name": "Health Canada: Hydrolyzed collagen monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=hydrolized.collagen&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.swansonvitamins.com/p/zhou-collagen-peptides-unflavored-18-oz-510-g-pwdr",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -233,7 +316,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=hydrolized.collagen&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma una sola vez, con comidas o entre ellas, mezclado en líquidos fríos o calientes, jugos o batidos, según la etiqueta del fabricante.",
+      "en": "Taken in a single serving, with meals or between them, mixed into cold or hot liquids, juices or smoothies, per the manufacturer's label."
+    },
+    "forms": {
+      "es": "Se vende como polvo para mezclar en bebidas.",
+      "en": "Sold as a powder to mix into drinks."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar molestias digestivas."
+      ],
+      "en": [
+        "It can cause digestive discomfort."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Embarazo o lactancia: consulta antes de usarlo.",
+        "Si tomas medicamentos o tienes enfermedad del riñón, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Pregnancy or breastfeeding: check with a professional before using it.",
+        "If you take medicines or have kidney disease, check with your doctor before using it."
+      ]
+    },
+    "foods": {
+      "es": "Está en la piel, los huesos y el cartílago de los animales; el caldo de huesos y la gelatina lo contienen.",
+      "en": "It is in the skin, bones and cartilage of animals; bone broth and gelatin contain it."
+    }
   },
   {
     "id": "creatine-hcl",
@@ -291,7 +404,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, en polvo mezclado con líquido justo antes de tomarlo. La monografía indica una fase de carga de cinco a siete días o de al menos cuatro semanas, o sin carga durante al menos cuatro semanas.",
+      "en": "Orally, as a powder mixed with liquid just before taking it. The monograph describes a loading phase of five to seven days or at least four weeks, or no loading for at least four weeks."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar aumento de peso.",
+        "Puede causar deshidratación, molestias de estómago y calambres musculares."
+      ],
+      "en": [
+        "It may cause weight gain.",
+        "It may cause dehydration, upset stomach and muscle cramps."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tienes problemas de riñón o trastorno bipolar.",
+        "La cafeína puede reducir sus beneficios para el rendimiento deportivo."
+      ],
+      "en": [
+        "Ask a health professional if you have kidney disease or bipolar disorder.",
+        "Caffeine may reduce its benefits for athletic performance."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en la carne roja y en los mariscos.",
+      "en": "It is found naturally in red meat and seafood."
+    },
+    "forms": {
+      "es": "Polvo de creatina. La monografía lista monohidrato, anhidra, citrato, éster etílico, malato, piruvato, clorhidrato y gluconato.",
+      "en": "Creatine powder. The monograph lists monohydrate, anhydrous, citrate, ethyl ester, malate, pyruvate, hydrochloride and gluconate."
+    }
   },
   {
     "id": "glucosamine-hcl",
@@ -345,7 +490,35 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/807.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, que es la forma más común; también se aplica en gel o crema.",
+      "en": "Orally, the most common form; it is also applied as a gel or cream."
+    },
+    "sideEffects": {
+      "es": [
+        "Hinchazón, náusea, diarrea o estreñimiento, generalmente leves."
+      ],
+      "en": [
+        "Bloating, nausea, diarrhea or constipation, generally mild."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Puede aumentar el efecto de la warfarina y el riesgo de sangrado; la fuente indica no combinarlos.",
+        "Puede reducir el efecto de algunos medicamentos para la diabetes; vigila el azúcar en sangre.",
+        "Consulta a un profesional si tienes asma, glaucoma o alergia a los mariscos."
+      ],
+      "en": [
+        "It can increase the effect of warfarin and the risk of bleeding; the source says not to combine them.",
+        "It may reduce the effect of some diabetes medicines; monitor blood sugar.",
+        "Ask a health professional if you have asthma, glaucoma or a shellfish allergy."
+      ]
+    },
+    "forms": {
+      "es": "Sulfato de glucosamina, clorhidrato de glucosamina y N-acetilglucosamina; algunos productos son tópicos o enemas.",
+      "en": "Glucosamine sulfate, glucosamine hydrochloride and N-acetyl glucosamine; some products are topical or enemas."
+    }
   },
   {
     "id": "citrulline-malate",
@@ -399,7 +572,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral. La citrulina es precursora de la L-arginina.",
+      "en": "Orally. Citrulline is a precursor of L-arginine."
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tienes enfermedad cardiovascular o tomas medicamentos para el corazón, la disfunción eréctil o anticoagulantes.",
+        "Consulta si lo usarás por más de ocho semanas en cantidades altas."
+      ],
+      "en": [
+        "Ask a health professional if you have cardiovascular disease or take heart, erectile dysfunction or blood-thinning medicines.",
+        "Ask a professional if you will use it for more than eight weeks at high amounts."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como L-citrulina, citrulina malato o citrulina etil éster.",
+      "en": "Sold as L-citrulline, citrulline malate or citrulline ethyl ester."
+    },
+    "foods": {
+      "es": "La citrulina está en la sandía, sobre todo en la parte blanca cerca de la cáscara.",
+      "en": "Citrulline is found in watermelon, mostly in the white part near the rind."
+    }
   },
   {
     "id": "arginine-akg",
@@ -457,7 +652,35 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales en cantidades altas."
+      ],
+      "en": [
+        "Stomach discomfort at higher intakes."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta si tienes enfermedad cardiovascular o tomas medicamentos para la disfunción eréctil.",
+        "No la uses en cantidades altas después de un infarto.",
+        "Consulta si tomas anticoagulantes."
+      ],
+      "en": [
+        "Ask if you have cardiovascular disease or take medicines for erectile dysfunction.",
+        "Do not use it at the highest amounts after a heart attack.",
+        "Ask if you take blood thinners."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en carne roja, aves, pescado y lácteos.",
+      "en": "It is found naturally in red meat, poultry, fish and dairy."
+    },
+    "forms": {
+      "es": "Se vende como L-arginina, DL-arginina, alfa-cetoglutarato de L-arginina, clorhidrato de L-arginina y otras sales.",
+      "en": "Sold as L-arginine, DL-arginine, L-arginine alpha-ketoglutarate, L-arginine monohydrochloride and other salts."
+    }
   },
   {
     "id": "dmae",
@@ -519,7 +742,39 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como deanol o bitartrato de deanol.",
+      "en": "Orally, as deanol or deanol bitartrate."
+    },
+    "sideEffects": {
+      "es": [
+        "Somnolencia, confusión, dolor de cabeza o cambios de ánimo.",
+        "Náusea o problemas digestivos."
+      ],
+      "en": [
+        "Drowsiness, confusion, headache or mood changes.",
+        "Nausea or digestive problems."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta si tomas medicamentos colinérgicos o anticolinérgicos.",
+        "No lo uses durante el embarazo ni la lactancia."
+      ],
+      "en": [
+        "Ask if you take cholinergic or anticholinergic medicines.",
+        "Do not use it during pregnancy or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Deanol, bitartrato de deanol y otras sales o ésteres de DMAE.",
+      "en": "Deanol, deanol bitartrate and other DMAE salts or esters."
+    },
+    "foods": {
+      "es": "Pescados como la sardina y la anchoa.",
+      "en": "Fish such as sardines and anchovies."
+    }
   },
   {
     "id": "egg-protein",
@@ -567,6 +822,11 @@
       {
         "name": "Health Canada: Workout Supplements monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.myprotein.com/sports-nutrition/whole-egg-powder/10530401.html",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -577,7 +837,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Según el fabricante, se mezcla con agua y se toma antes o después del ejercicio. El polvo se asienta con el tiempo, así que conviene mezclarlo justo antes de tomarlo.",
+      "en": "According to the manufacturer, it is mixed with water and taken before or after exercise. The powder settles over time, so it is best mixed just before taking it."
+    },
+    "sideEffects": {
+      "es": [
+        "La página del fabricante no incluye advertencia de efectos secundarios."
+      ],
+      "en": [
+        "The manufacturer's page includes no side-effect warning."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Contiene huevo, que es un alérgeno; ten cuidado si tienes alergia al huevo.",
+        "Se procesa en una planta que también maneja leche."
+      ],
+      "en": [
+        "Contains egg, an allergen; use caution if you have an egg allergy.",
+        "It is made in a facility that also handles milk."
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene de la clara del huevo, que se encuentra de forma natural en el huevo.",
+      "en": "It is obtained from the egg white, which is found naturally in eggs."
+    },
+    "forms": {
+      "es": "Polvo de clara de huevo de gallinas de corral.",
+      "en": "Free-range egg white powder."
+    }
   },
   {
     "id": "maltodextrin",
@@ -631,7 +921,15 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como carbohidrato durante ejercicio de alta intensidad y de resistencia.",
+      "en": "Orally, as a carbohydrate during high-intensity and endurance exercise."
+    },
+    "forms": {
+      "es": "Se vende como maltodextrina, según la monografía.",
+      "en": "Sold as maltodextrin, according to the monograph."
+    }
   },
   {
     "id": "dextrose",
@@ -689,7 +987,19 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como carbohidrato durante ejercicio de alta intensidad y de resistencia.",
+      "en": "Orally, as a carbohydrate during high-intensity and endurance exercise."
+    },
+    "forms": {
+      "es": "Se vende como dextrosa, D-glucosa, D-glucosa monohidratada o glucosa, según la monografía.",
+      "en": "Sold as dextrose, D-glucose, D-glucose monohydrate or glucose, according to the monograph."
+    },
+    "foods": {
+      "es": "Es el azúcar de la uva y la miel; el suplemento se obtiene normalmente del maíz.",
+      "en": "It is the sugar in grapes and honey; the supplement is usually made from corn."
+    }
   },
   {
     "id": "cyclic-dextrin",
@@ -733,6 +1043,11 @@
       {
         "name": "Health Canada: Workout Supplements monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.transparentlabs.com/products/cyclic-dextrin",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -743,7 +1058,15 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Según el fabricante, se mezcla con agua o un batido y se toma antes, durante o después del entrenamiento, y puede tomarse a diario.",
+      "en": "According to the manufacturer, it is mixed with water or a shake and taken before, during or after training; it can be taken daily."
+    },
+    "forms": {
+      "es": "Polvo fino, sin sabor o con sabor, según el fabricante.",
+      "en": "Fine powder, unflavored or flavored, according to the manufacturer."
+    }
   },
   {
     "id": "bcaa",
@@ -801,7 +1124,23 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tienes problemas de hígado o riñón y tomas grandes cantidades de proteína o aminoácidos."
+      ],
+      "en": [
+        "Ask a health professional if you have liver or kidney disease and take large amounts of protein or amino acids."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como L-leucina, L-isoleucina y L-valina, en formas como ésteres etílicos, clorhidratos y acetilados.",
+      "en": "Sold as L-leucine, L-isoleucine and L-valine, in forms such as ethyl esters, hydrochlorides and acetylated forms."
+    },
+    "foods": {
+      "es": "Carne, pescado, huevos, lácteos y legumbres.",
+      "en": "Meat, fish, eggs, dairy and legumes."
+    }
   },
   {
     "id": "eaa",
@@ -849,6 +1188,11 @@
       {
         "name": "Health Canada: Workout Supplements monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/en-bh/products/essential-amino-acids-powder",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -859,7 +1203,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Según el fabricante, es un polvo que se mezcla con agua.",
+      "en": "According to the manufacturer, it is a powder mixed with water."
+    },
+    "sideEffects": {
+      "es": [
+        "La página del fabricante no incluye advertencias de efectos secundarios."
+      ],
+      "en": [
+        "The manufacturer's page includes no side-effect warnings."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a tu médico si tomas antidepresivos, porque el triptófano puede interactuar con ellos.",
+        "Consulta a un profesional de salud si tienes problemas de hígado o riñón y tomas en cantidades altas."
+      ],
+      "en": [
+        "Ask your doctor if you take antidepressants, since tryptophan may interact with them.",
+        "Ask a health professional if you have liver or kidney disease and take high amounts."
+      ]
+    },
+    "forms": {
+      "es": "Polvo; según el fabricante también se ofrece en cápsulas.",
+      "en": "Powder; according to the manufacturer, capsules are also offered."
+    },
+    "foods": {
+      "es": "Carne, pescado, huevos, lácteos y soya.",
+      "en": "Meat, fish, eggs, dairy and soy."
+    }
   },
   {
     "id": "yohimbine-hcl",
@@ -921,7 +1295,37 @@
       },
       "source": "https://www.nccih.nih.gov/health/yohimbe"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento.",
+      "en": "Taken orally as a supplement."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago, taquicardia, ansiedad y presión alta.",
+        "En casos graves se ha asociado con arritmias, infartos y convulsiones."
+      ],
+      "en": [
+        "Stomach upset, fast heartbeat, anxiety and high blood pressure.",
+        "In serious cases it has been linked to arrhythmias, heart attacks and seizures."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "No la uses si tomas inhibidores de la MAO o antidepresivos tricíclicos.",
+        "Consulta a un profesional de salud antes de usarla si tomas otros medicamentos.",
+        "Consulta a tu médico si estás embarazada o amamantando, porque podría ser insegura."
+      ],
+      "en": [
+        "Do not use it if you take MAO inhibitors or tricyclic antidepressants.",
+        "Talk to a health professional before use if you take other medicines.",
+        "Ask your doctor if you are pregnant or breastfeeding, as it might be unsafe."
+      ]
+    },
+    "forms": {
+      "es": "Suplementos dietéticos con yohimbe o yohimbina, y medicamentos con yohimbina.",
+      "en": "Dietary supplements labeled with yohimbe or yohimbine, and medicines containing yohimbine."
+    }
   },
   {
     "id": "pre-workout-blend",
@@ -973,6 +1377,11 @@
       {
         "name": "FDA: Caution, bodybuilding products can be risky",
         "url": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://us.myprotein.com/sports-nutrition/the-pre-workout/11351665.html",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -983,7 +1392,35 @@
       },
       "source": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Daño al hígado, incluidos casos graves.",
+        "Acné grave, caída del cabello, cambios de ánimo y, en casos raros, infarto o derrame cerebral."
+      ],
+      "en": [
+        "Liver injury, including serious cases.",
+        "Severe acne, hair loss, mood changes and, in rare cases, heart attack or stroke."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Combinarlo con otros estimulantes o productos de apoyo al hígado puede aumentar el riesgo de reacciones graves.",
+        "Consulta a un profesional de salud antes de usarlo, sobre todo si no conoces sus ingredientes."
+      ],
+      "en": [
+        "Combining it with other stimulants or liver-support products may increase the risk of serious reactions.",
+        "Ask a health professional before use, especially if you do not know its ingredients."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como suplemento dietético en tiendas y en línea.",
+      "en": "Sold as a dietary supplement in stores and online."
+    },
+    "howToTake": {
+      "es": "Se mezcla una medida con agua en una botella mezcladora y se toma antes de entrenar, según la etiqueta del fabricante.",
+      "en": "One scoop is mixed with water in a shaker bottle and taken before training, per the manufacturer's label."
+    }
   },
   {
     "id": "fat-burner-blend",
@@ -1043,7 +1480,35 @@
       },
       "source": "https://www.nccih.nih.gov/health/tips/tips-know-the-facts-about-supplements-marketed-for-weight-loss"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento.",
+      "en": "Taken orally as a supplement."
+    },
+    "sideEffects": {
+      "es": [
+        "Los productos con cafeína o guaraná pueden subir el ritmo cardíaco y causar latidos irregulares.",
+        "Los productos adulterados pueden tener medicamentos ocultos o ingredientes ilegales que causan daño grave."
+      ],
+      "en": [
+        "Products with caffeine or guarana can raise heart rate and cause irregular heartbeat.",
+        "Tainted products may contain hidden drugs or illegal ingredients that cause serious harm."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Si tomas medicamentos, o tienes problemas del corazón o presión alta, consulta con tu médico antes de usarlo.",
+        "Embarazo o lactancia: consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you take medicines, or have heart problems or high blood pressure, talk with your doctor before using it.",
+        "Pregnancy or breastfeeding: talk with your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Se venden como suplementos o supresores del apetito que contienen cafeína, guaraná, té verde, naranja amarga o açaí.",
+      "en": "Sold as supplements or appetite suppressants containing caffeine, guarana, green tea, bitter orange or acai."
+    }
   },
   {
     "id": "testosterone-booster-blend",
@@ -1097,7 +1562,37 @@
       },
       "source": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento.",
+      "en": "Taken orally as a supplement."
+    },
+    "sideEffects": {
+      "es": [
+        "Daño al hígado, incluidos casos graves.",
+        "Acné grave, caída del cabello, cambios de ánimo y, en casos raros, infarto o derrame cerebral.",
+        "Algunos productos pueden contener esteroides ilegales u otros ingredientes ocultos."
+      ],
+      "en": [
+        "Liver injury, including serious cases.",
+        "Severe acne, hair loss, mood changes and, in rare cases, heart attack or stroke.",
+        "Some products may contain illegal steroids or other hidden ingredients."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Usar dos o más productos a la vez, incluidos estimulantes, puede aumentar el riesgo de reacciones graves.",
+        "No lo dejes de golpe sin consejo médico, porque puede haber problemas de abstinencia."
+      ],
+      "en": [
+        "Using two or more products at once, including stimulants, may increase the risk of serious reactions.",
+        "Do not stop abruptly without medical advice, since withdrawal problems can occur."
+      ]
+    },
+    "forms": {
+      "es": "Se venden como suplementos dietéticos, medicamentos o suplementos proteicos en tiendas y en línea.",
+      "en": "Sold as dietary supplements, drugs or protein supplements in stores and online."
+    }
   },
   {
     "id": "alpha-gpc",
@@ -1155,7 +1650,19 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Ask a health professional if you are pregnant or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Ingrediente sintético, también conocido como alfoscerato de colina.",
+      "en": "Synthetic ingredient, also known as choline alfoscerate."
+    }
   },
   {
     "id": "citicoline",
@@ -1213,7 +1720,29 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Puede causar dolor de cabeza o molestias gastrointestinales."
+      ],
+      "en": [
+        "It may cause headache or stomach discomfort."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tomas medicamentos dopaminérgicos o colinérgicos.",
+        "Consulta si tienes trastorno por déficit de atención (TDAH)."
+      ],
+      "en": [
+        "Ask a health professional if you take dopaminergic or cholinergic drugs.",
+        "Ask a health professional if you have ADD or ADHD."
+      ]
+    },
+    "forms": {
+      "es": "Sintético, como citicolina o citicolina sódica.",
+      "en": "Synthetic, as citicoline or citicoline sodium."
+    }
   },
   {
     "id": "gaba",
@@ -1272,7 +1801,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Evita combinarlo con alcohol en productos con alto contenido de GABA.",
+        "Consulta a un profesional de salud si estás embarazada o amamantando.",
+        "Consulta a un profesional si lo usas por más de cuatro semanas."
+      ],
+      "en": [
+        "Avoid combining it with alcohol in products with high GABA content.",
+        "Ask a health professional if you are pregnant or breastfeeding.",
+        "Ask a professional if you use it for more than four weeks."
+      ]
+    },
+    "forms": {
+      "es": "Sintético, o producido por biosíntesis microbiana o a partir de la alga Laminaria japonica.",
+      "en": "Synthetic, or made by microbial biosynthesis or from the seaweed Laminaria japonica."
+    },
+    "howToTake": {
+      "es": "Se toma por boca. Evita tomarlo con alcohol si el producto tiene una cantidad alta.",
+      "en": "Taken by mouth. Avoid taking it with alcohol if the product has a high amount."
+    },
+    "foods": {
+      "es": "En pequeñas cantidades en el tomate, el té y alimentos fermentados.",
+      "en": "In small amounts in tomatoes, tea and fermented foods."
+    }
   },
   {
     "id": "huperzine-a",
@@ -1333,7 +1886,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Mareo, calambres musculares, agitación, náusea, vómito, diarrea o exceso de saliva; deja de usarla si aparecen."
+      ],
+      "en": [
+        "Dizziness, muscle cramps, agitation, nausea, vomiting, diarrhea or excess saliva; stop use if they appear."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta si tienes presión alta o un trastorno cardiovascular.",
+        "Consulta si tomas medicamentos que afectan la acetilcolina.",
+        "No lo uses si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Ask if you have high blood pressure or a cardiovascular disorder.",
+        "Ask if you take medicines that affect acetylcholine.",
+        "Do not use it if you are pregnant or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Aislado de la planta Huperzia serrata, o sintético.",
+      "en": "Isolate from the Huperzia serrata plant, or synthetic."
+    }
   },
   {
     "id": "theacrine",
@@ -1394,7 +1971,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Puede afectar el ritmo cardíaco o la presión; ten cuidado si tienes presión alta o glaucoma."
+      ],
+      "en": [
+        "It may affect heart rate or blood pressure; be careful if you have high blood pressure or glaucoma."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta si estás embarazada o amamantando.",
+        "Consulta si tienes presión alta o glaucoma.",
+        "Consulta si lo usas por más de ocho semanas en cantidades altas."
+      ],
+      "en": [
+        "Ask if you are pregnant or breastfeeding.",
+        "Ask if you have high blood pressure or glaucoma.",
+        "Ask if you use it for more than eight weeks at high amounts."
+      ]
+    },
+    "forms": {
+      "es": "Aislado de las hojas de té (Camellia sinensis) o del fruto de Theobroma grandiflorum, o sintético.",
+      "en": "Isolate from tea leaves (Camellia sinensis) or Theobroma grandiflorum fruit, or synthetic."
+    }
   },
   {
     "id": "n-acetyl-l-tyrosine",
@@ -1455,7 +2056,23 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, hasta una hora antes o durante periodos de estrés físico. La monografía indica uso ocasional.",
+      "en": "Orally, up to one hour before or during periods of physical stress. The monograph indicates occasional use."
+    },
+    "interactions": {
+      "es": [
+        "Consulta si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Ask if you are pregnant or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "Se vende como N-acetil-L-tirosina; también se listan L-tirosina y L-tirosina etil éster.",
+      "en": "Sold as N-acetyl-L-tyrosine; L-tyrosine and L-tyrosine ethyl ester are also listed."
+    }
   },
   {
     "id": "dl-phenylalanine",
@@ -1512,7 +2129,15 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Se vende como DL-fenilalanina, L-fenilalanina, éster metílico de L-fenilalanina o N-acetil-L-fenilalanina.",
+      "en": "Sold as DL-phenylalanine, L-phenylalanine, L-phenylalanine methyl ester or N-acetyl-L-phenylalanine."
+    },
+    "foods": {
+      "es": "Carne, pescado, huevos, lácteos y soya aportan fenilalanina.",
+      "en": "Meat, fish, eggs, dairy and soy provide phenylalanine."
+    }
   },
   {
     "id": "whey-hydrolysate",
@@ -1575,7 +2200,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=whey.prod.lactoserum2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, en polvo que se mezcla bien con líquido justo antes de tomarlo. La monografía indica tomarlo a unas horas de otros medicamentos.",
+      "en": "Orally, as a powder mixed well with liquid just before taking it. The monograph says to take it a few hours apart from other medicines."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales, sobre todo en productos con alto contenido de proteína."
+      ],
+      "en": [
+        "Gastrointestinal discomfort, especially in higher-protein products."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "No lo combines con sustitutos de sal con potasio ni con suplementos de potasio.",
+        "Consulta a un profesional de salud si tienes problemas de hígado o riñón, o si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Do not combine it with potassium-based salt substitutes or potassium supplements.",
+        "Ask a health professional if you have liver or kidney disease, or are pregnant or breastfeeding."
+      ]
+    },
+    "foods": {
+      "es": "Es un derivado de la leche de vaca y de cabra.",
+      "en": "It is a milk by-product from cow and goat milk."
+    },
+    "forms": {
+      "es": "Concentrado, aislado o hidrolizado de proteína de suero de leche.",
+      "en": "Whey protein concentrate, isolate or hydrolysate."
+    }
   },
   {
     "id": "mass-gainer",
@@ -1630,6 +2285,11 @@
       {
         "name": "Health Canada: monografía de productos de suero de leche (Whey products)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=whey.prod.lactoserum2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.muscletech.com/products/100-mass-gainer",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1640,7 +2300,33 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Según el fabricante, se mezcla con agua fría o leche descremada, preferiblemente en licuadora, y se toma entre comidas o justo después del entrenamiento.",
+      "en": "According to the manufacturer, it is mixed with cold water or skim milk, preferably in a blender, and taken between meals or right after training."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales, según la fuente sobre productos con mucha proteína."
+      ],
+      "en": [
+        "Gastrointestinal discomfort, according to the source on higher-protein products."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Contiene leche, soya y coco; ten cuidado si tienes alergia a esos ingredientes.",
+        "Consulta a un profesional de salud si tienes problemas de hígado o riñón."
+      ],
+      "en": [
+        "Contains milk, soy and coconut; use caution if you are allergic to these ingredients.",
+        "Ask a health professional if you have liver or kidney disease."
+      ]
+    },
+    "forms": {
+      "es": "Polvo que se mezcla con agua o leche.",
+      "en": "Powder mixed with water or milk."
+    }
   },
   {
     "id": "betaine-anhydrous",
@@ -1698,7 +2384,31 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral. La monografía indica tomar el clorhidrato de betaína con una comida.",
+      "en": "Orally. The monograph says to take betaine hydrochloride with a meal; it does not give the time of day."
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tienes úlcera péptica o exceso de ácido en el estómago.",
+        "Consulta a un profesional si tienes colesterol alto y tomas productos con mucha betaína.",
+        "Consulta a tu médico si estás embarazada o amamantando."
+      ],
+      "en": [
+        "Ask a health professional if you have peptic ulcer or excess stomach acid.",
+        "Ask a professional if you have high cholesterol and take products with high betaine.",
+        "Ask your doctor if you are pregnant or breastfeeding."
+      ]
+    },
+    "forms": {
+      "es": "La monografía menciona clorhidrato de betaína y formas orales, sin listar productos.",
+      "en": "The monograph mentions betaine hydrochloride and oral forms, without listing products."
+    },
+    "foods": {
+      "es": "Remolacha, espinaca y cereales integrales.",
+      "en": "Beets, spinach and whole grains."
+    }
   },
   {
     "id": "garlic-oil",
@@ -1757,7 +2467,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=garlic_ail&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como bulbo seco en polvo, extracto seco, tintura, extracto fluido, decocción, infusión o aceite esencial.",
+      "en": "Orally, as dried bulb powder, dry extract, tincture, fluid extract, decoction, infusion or essential oil."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción alérgica o de hipersensibilidad; deja de usarlo si aparece."
+      ],
+      "en": [
+        "It may cause an allergic or hypersensitivity reaction; stop use if it appears."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tomas anticoagulantes o inhibidores de proteasa.",
+        "Consulta si tienes diabetes, estás embarazada o amamantando."
+      ],
+      "en": [
+        "Ask a health professional if you take anticoagulants or protease inhibitors.",
+        "Ask if you have diabetes, or are pregnant or breastfeeding."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en el bulbo del ajo, un alimento común.",
+      "en": "It is found naturally in the bulb of garlic, a common food."
+    },
+    "forms": {
+      "es": "Bulbo seco en polvo, extractos secos, tinturas, extractos fluidos y aceite esencial.",
+      "en": "Dried bulb powder, dry extracts, tinctures, fluid extracts and essential oil."
+    }
   },
   {
     "id": "omega-7",
@@ -1815,7 +2555,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como aceite fijo.",
+      "en": "Orally, as a fixed oil."
+    },
+    "interactions": {
+      "es": [
+        "Si usas aceite de semilla, consulta a un profesional de salud si estás embarazada o amamantando."
+      ],
+      "en": [
+        "If you use the seed oil, ask a health professional if you are pregnant or breastfeeding."
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene del fruto y la semilla del espino amarillo (sea buckthorn).",
+      "en": "It comes from the fruit and seed of sea buckthorn."
+    },
+    "forms": {
+      "es": "Aceites fijos sin estandarizar o estandarizados; el aceite de semilla se refrigera tras abrirlo, salvo que esté encapsulado.",
+      "en": "Non-standardized or standardized fixed oils; seed oil should be refrigerated after opening unless encapsulated."
+    }
   },
   {
     "id": "omega-9",
@@ -1872,7 +2632,19 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, sobre todo en forma de aceite de oliva.",
+      "en": "Orally, mainly as olive oil."
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en el aceite de oliva, y también en aceites de canola, cártamo, girasol, almendra, chía, uva, calabaza y germen de trigo.",
+      "en": "It is found naturally in olive oil, and also in canola, safflower, sunflower, almond, chia, grape seed, pumpkin seed and wheat germ oils."
+    },
+    "forms": {
+      "es": "Aceites fijos sin estandarizar o estandarizados.",
+      "en": "Non-standardized or standardized fixed oils."
+    }
   },
   {
     "id": "omega-3-6-9-blend",
@@ -1929,7 +2701,41 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como aceites o cápsulas blandas.",
+      "en": "Orally, as oils or soft capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias gastrointestinales con el aceite de nigella.",
+        "Reacción alérgica con aceite de krill, calamar o nigella; deja de usarlo si aparece."
+      ],
+      "en": [
+        "Gastrointestinal discomfort with nigella oil.",
+        "Allergic reaction with krill, squid or nigella oil; stop use if it appears."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si estás embarazada o amamantando, con aceites como cáñamo o krill.",
+        "Consulta si tienes artritis reumatoide o trastornos de ansiedad o depresión, en el caso del aceite de pescado.",
+        "No uses el aceite de nigella durante el embarazo."
+      ],
+      "en": [
+        "Ask a health professional if you are pregnant or breastfeeding, with oils such as hemp or krill.",
+        "Ask if you have rheumatoid arthritis or anxiety or depression, for fish oil.",
+        "Do not use nigella oil during pregnancy."
+      ]
+    },
+    "foods": {
+      "es": "Se obtiene de semillas como linaza, cáñamo y borraja, y de pescado, krill y calamar.",
+      "en": "It is obtained from seeds such as flax, hemp and borage, and from fish, krill and squid."
+    },
+    "forms": {
+      "es": "Aceites fijos y cápsulas blandas con cubierta entérica, comunes en aceites marinos.",
+      "en": "Fixed oils and enteric-coated soft capsules, common for marine oils."
+    }
   },
   {
     "id": "dha",
@@ -1986,7 +2792,37 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral, como aceite de Schizochytrium, de pescado, de krill u otros aceites marinos.",
+      "en": "Orally, as Schizochytrium oil, fish oil, krill oil or other marine oils."
+    },
+    "sideEffects": {
+      "es": [
+        "Reacciones alérgicas con aceites de krill y calamar; deja de usarlo si aparecen."
+      ],
+      "en": [
+        "Allergic reactions with krill and squid oils; stop use if they appear."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta si tienes artritis reumatoide o trastornos de ansiedad o depresión, en el caso del aceite de pescado.",
+        "Consulta a un profesional de salud si estás embarazada o amamantando, con aceites de krill o calamar."
+      ],
+      "en": [
+        "Ask if you have rheumatoid arthritis or anxiety or depression, for fish oil.",
+        "Ask a health professional if you are pregnant or breastfeeding, with krill or squid oils."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en el pescado, el krill, el calamar, la foca y el bacalao.",
+      "en": "It is found naturally in fish, krill, squid, seal and cod."
+    },
+    "forms": {
+      "es": "Aceite de Schizochytrium, aceite de pescado, krill, calamar, foca o hígado de bacalao; a menudo en cápsulas blandas con cubierta entérica.",
+      "en": "Schizochytrium oil, fish oil, krill, squid, seal or cod liver oil; often in enteric-coated soft capsules."
+    }
   },
   {
     "id": "zma",
@@ -2038,6 +2874,11 @@
       {
         "name": "Health Canada: valores de referencia de vitaminas",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-vitamins.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://in.iherb.com/pr/nutrabio-zma-180-capsules/80781",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2048,7 +2889,41 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, de preferencia con el estómago vacío, un rato antes de dormir. Evita tomarlo con alimentos o suplementos con calcio o lácteos, según la etiqueta del fabricante.",
+      "en": "Taken by mouth, preferably on an empty stomach, a while before bed. Avoid taking it with foods or supplements with calcium or dairy, per the manufacturer's label."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "El zinc puede causar náuseas, sobre todo con el estómago vacío.",
+        "El magnesio en suplemento puede causar diarrea."
+      ],
+      "en": [
+        "Zinc can cause nausea, especially on an empty stomach.",
+        "Magnesium in a supplement can cause diarrhea."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Calcio o lácteos: según la etiqueta, evita tomarlos junto con él.",
+        "Antibióticos, medicamentos para la presión o diuréticos: consulta con tu médico antes de usarlo.",
+        "Embarazo o lactancia: no lo uses sin hablar con tu médico."
+      ],
+      "en": [
+        "Calcium or dairy: per the label, avoid taking them together.",
+        "Antibiotics, blood pressure medicines or diuretics: talk with your doctor before using it.",
+        "Pregnancy or breastfeeding: do not use it without talking with your doctor."
+      ]
+    },
+    "foods": {
+      "es": "Zinc: carne, mariscos y semillas. Magnesio: frutos secos, semillas y verduras de hoja. Piridoxina (vitamina B): pescado, aves y papa.",
+      "en": "Zinc: meat, shellfish and seeds. Magnesium: nuts, seeds and leafy greens. Pyridoxine (vitamin B): fish, poultry and potato."
+    }
   },
   {
     "id": "synephrine-hcl",
@@ -2110,7 +2985,39 @@
       },
       "source": "https://www.nccih.nih.gov/health/bitter-orange"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por vía oral como suplemento, a menudo para bajar de peso o para el rendimiento deportivo.",
+      "en": "Taken orally as a supplement, often for weight loss or sports performance."
+    },
+    "sideEffects": {
+      "es": [
+        "Se han reportado ritmos cardíacos anormales, infartos y derrames cerebrales con productos de naranja amarga.",
+        "Algunos estudios lo relacionan con más presión y frecuencia cardíaca."
+      ],
+      "en": [
+        "Abnormal heart rhythms, heart attacks and strokes have been reported with bitter orange products.",
+        "Some studies link it to higher blood pressure and heart rate."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tomas cualquier medicamento.",
+        "No lo uses si estás embarazada o amamantando, porque podría no ser seguro."
+      ],
+      "en": [
+        "Ask a health professional if you take any medicine.",
+        "Do not use it if you are pregnant or breastfeeding, as it may not be safe."
+      ]
+    },
+    "foods": {
+      "es": "Se encuentra de forma natural en la naranja agria (sevilla), que se usa en la cocina, y en su cáscara y aceites esenciales.",
+      "en": "It is found naturally in sour orange (Seville), used in cooking, and in its peel and essential oils."
+    },
+    "forms": {
+      "es": "Suplementos de varios ingredientes, aceite de naranja amarga para la piel o para aromaterapia, y extractos.",
+      "en": "Multi-ingredient supplements, bitter orange oil for the skin or aromatherapy, and extracts."
+    }
   },
   {
     "id": "colon-cleanse-blend",
@@ -2175,6 +3082,34 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=senna.sene&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Por vía oral. El psilio se mezcla bien con líquido y se toma unas horas separado de otros medicamentos; el sen también se toma unas horas separado de otros productos de salud.",
+      "en": "Orally. Psyllium is mixed well with liquid and taken a few hours apart from other medicines; senna is also taken a few hours apart from other health products."
+    },
+    "sideEffects": {
+      "es": [
+        "Gases e hinchazón temporales por el psilio.",
+        "Diarrea o reacción alérgica por el sen; deja de usarlo si aparece."
+      ],
+      "en": [
+        "Temporary gas and bloating from psyllium.",
+        "Diarrhea or allergic reaction from senna; stop use if it appears."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Consulta a un profesional de salud si tienes problemas de riñón o estreñimiento crónico, o si tomas diuréticos o corticoides.",
+        "No lo uses si estás embarazada o amamantando, ni si tienes enfermedad inflamatoria intestinal."
+      ],
+      "en": [
+        "Ask a health professional if you have kidney disease or chronic constipation, or take diuretics or corticosteroids.",
+        "Do not use it if you are pregnant or breastfeeding, or if you have inflammatory bowel disease."
+      ]
+    },
+    "forms": {
+      "es": "Semilla y cáscara de psilio en polvo; hojas y frutos de sen en polvo o en extractos.",
+      "en": "Powdered psyllium seed and husk; powdered senna leaves and fruit or extracts."
+    }
   }
 ]
