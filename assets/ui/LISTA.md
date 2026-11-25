@@ -59,3 +59,13 @@ No sustituye H-0.3 hasta que Marcos apruebe una alternativa. No se avanzó a H-1
 | `muestras/criterios-h2-h3.md` | Alcance y datos ilustrativos | Entregado para revisión |
 
 Nada de este bloque está integrado ni verificado en la app. Claude debe devolver ruta, versión, prueba y resultado antes de cambiar el estado.
+
+
+## H4 · Atlas y cuerpo · muestra base
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h4/atlas-base-muestra.webp` | Concepto frente/espalda para validar luz y fibras | Muestra; no GLB |
+| `h4/atlas-inventario.md` | Matriz de 13 zonas y QA pendiente | Inventario abierto |
+
+La muestra es más musculada y masculina de lo ideal para una figura neutral; no se multiplica todavía por zona. Falta modelo 3D, giro, toque, mapa 2D, ES/EN, consulta y QA.
