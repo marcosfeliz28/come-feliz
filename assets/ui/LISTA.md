@@ -156,3 +156,13 @@ Cotejado con las rutas reales de Claude. No existe `permissions.tsx`; los permis
 | `h9/checklist-tienda.md` | Requisitos previos a capturas y publicación | Checklist solamente |
 
 No se crearon capturas ni materiales de tienda.
+
+
+## H3 · Fotos editoriales · Tanda 01
+
+| IDs | Archivos | Estado |
+|---|---|---|
+| `fr-guineo-maduro`, `fr-lechosa`, `fr-pina`, `fr-china`, `b-auyama`, `b-remolacha` | 6 WebP 384² en `food-photos/thumbs/` y 6 WebP 1024² en `food-photos/webp/` | Entregados; no registrados en app |
+| `ui/h3/fotos-tanda-01.md` | Jobs, coste, pesos y QA por ID | Entregado |
+
+Lote Higgsfield de seis solicitudes únicas: 4.5 créditos preestimados y confirmados por la herramienta; 6/6 jobs completados. Sin reintentos, duplicados ni producción H7 adicional.
