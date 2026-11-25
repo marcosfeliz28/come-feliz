@@ -13,3 +13,5 @@ Estado: **integrado por Claude en `ee17c2cb`; pendiente de prueba en teléfono**
 `tabbar.svg` y `splash.svg` anteriores quedan como exploración y no deben conectarse. Claude debe actualizar los activos corregidos y devolver prueba visual en iOS/Android.
 
 Validación pendiente: render a 24/32 px, escala de grises, claro/oscuro y teléfono. La revisión de fuente confirma cuatro pares relleno/contorno; no se afirma prueba visual en este corte.
+
+QA visual adicional: los cuatro pares se renderizaron desde el SVG real a 24 y 32 px sobre bosque. Hoy, Progreso, Coach y Ajustes conservan silueta reconocible; relleno/contorno se distingue sin depender del color. Claro y teléfono siguen pendientes. Claude integró las siluetas y recortó las líneas internas de Coach para heredar correctamente el tema.
