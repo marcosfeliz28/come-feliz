@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-labelledby="t d">
+  <title id="t">Cinco pestañas Come Feliz</title><desc id="d">Estados activo e inactivo de Hoy, Comidas, Entrena, Progreso y Más.</desc>
+  <style>.label{font:700 22px Inter,system-ui,sans-serif}.inactive{color:#82998D}.active{color:#92D3B0}.icon{fill:none;stroke:currentColor;stroke-width:10;stroke-linecap:round;stroke-linejoin:round}</style>
+  <rect width="1200" height="330" rx="42" fill="#192C25"/><path d="M60 164h1080" stroke="#82998D" opacity=".45"/>
+  <g transform="translate(80 42)" class="active"><circle cx="70" cy="54" r="42" class="icon"/><path d="M70 28v52M44 54h52" class="icon"/><text x="70" y="132" fill="currentColor" text-anchor="middle" class="label">Hoy</text><circle cx="70" cy="164" r="5" fill="currentColor"/></g>
+  <g transform="translate(320 42)" class="inactive"><path d="M26 22h88v68H26zM38 36h64M38 50h44M38 64h52" class="icon"/><text x="70" y="132" fill="currentColor" text-anchor="middle" class="label">Comidas</text></g>
+  <g transform="translate(560 42)" class="inactive"><path d="M18 54h104M28 34v40M112 34v40M42 28v52M98 28v52" class="icon"/><text x="70" y="132" fill="currentColor" text-anchor="middle" class="label">Entrena</text></g>
+  <g transform="translate(800 42)" class="inactive"><path d="M24 92V62M54 92V42M84 92V22M114 92V52" class="icon"/><text x="70" y="132" fill="currentColor" text-anchor="middle" class="label">Progreso</text></g>
+  <g transform="translate(1040 42)" class="inactive"><circle cx="32" cy="56" r="6" fill="currentColor"/><circle cx="70" cy="56" r="6" fill="currentColor"/><circle cx="108" cy="56" r="6" fill="currentColor"/><text x="70" y="132" fill="currentColor" text-anchor="middle" class="label">Más</text></g>
+  <g transform="translate(80 210)" class="inactive"><circle cx="70" cy="42" r="32" class="icon"/><path d="M70 22v40M50 42h40" class="icon"/></g>
+  <g transform="translate(320 210)" class="active"><path d="M38 10h64v54H38zM48 22h44M48 34h30M48 46h36" class="icon"/><circle cx="70" cy="88" r="5" fill="currentColor"/></g>
+  <g transform="translate(560 210)" class="active"><path d="M26 42h88M34 24v36M106 24v36M46 18v48M94 18v48" class="icon"/><circle cx="70" cy="88" r="5" fill="currentColor"/></g>
+  <g transform="translate(800 210)" class="active"><path d="M34 66V44M58 66V30M82 66V16M106 66V38" class="icon"/><circle cx="70" cy="88" r="5" fill="currentColor"/></g>
+  <g transform="translate(1040 210)" class="active"><circle cx="42" cy="42" r="6" fill="currentColor"/><circle cx="70" cy="42" r="6" fill="currentColor"/><circle cx="98" cy="42" r="6" fill="currentColor"/><circle cx="70" cy="88" r="5" fill="currentColor"/></g>
+</svg>

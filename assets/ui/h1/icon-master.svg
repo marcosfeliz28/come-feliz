@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">Come Feliz</title><desc id="desc">Arco terracota, plato crema y hoja verde sobre fondo bosque.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#214F3E"/><stop offset="1" stop-color="#10291F"/></linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+  <g>
+    <path d="M742 234c-162-86-373-37-476 117-102 154-68 364 78 476" fill="none" stroke="#D96948" stroke-width="88" stroke-linecap="round"/>
+    <path d="M248 570c34 179 173 278 330 278s296-99 330-278H248Z" fill="#F7F5F1"/>
+    <path d="M292 570h572" fill="none" stroke="#E5DED2" stroke-width="28" stroke-linecap="round"/>
+    <path d="M496 491c31-112 127-168 232-151-11 109-90 196-220 197-35 0-54-17-12-46Z" fill="#92D3B0"/>
+    <path d="M510 515c61-58 124-100 189-130" fill="none" stroke="#183E33" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="382" cy="455" r="58" fill="#FFB39F"/>
+  </g>
+</svg>
