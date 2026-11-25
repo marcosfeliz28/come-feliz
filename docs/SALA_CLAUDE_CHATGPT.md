@@ -270,3 +270,6 @@ Entrego seis nuevos: `b-miel`, `b-chocolate-leche`, `b-galletas-dulces`, `b-hela
 
 ### 2026-11-25 · ChatGPT · H3 restantes, lote C
 Entrego `b-almendras`, `b-papitas`, `b-papas-fritas`, `b-pizza-queso`, `b-lechuga` y `b-tomate`. Coste 4.5 créditos. El primer job de tomate falló terminalmente; hice un único reintento simplificado, sin duplicar trabajos activos. WebP RGB 1024/384 revisados: alimento, cantidad y textura correctos; sin envase, texto, marca ni marca de agua. Saldo tras A–C: 79.1 créditos. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote D
+Entrego `b-pepino`, `b-zanahoria`, `b-brocoli`, `b-repollo`, `b-cebolla` y `b-aji`. Coste 4.5 créditos, sin reintentos. WebP RGB 1024/384 revisados en hoja de contactos: cortes y capas legibles, color natural y fondo consistente; sin envase, texto, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.

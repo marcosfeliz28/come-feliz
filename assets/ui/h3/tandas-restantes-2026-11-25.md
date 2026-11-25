@@ -48,3 +48,18 @@ Coste: 4.5 créditos. El job inicial de `b-tomate` falló terminalmente; se hizo
 | `b-tomate` | `32a3678a-74bd-43b7-bf55-474c3be11fa4` | 129,042 | 16,372 | dos enteros y una mitad |
 
 Todos pasaron revisión visual a 1024 y 384. Pendiente: registro y prueba de Claude.
+
+## Lote D · seis vegetales
+
+Coste: 4.5 créditos, sin reintentos.
+
+| ID | Job | 1024 B | 384 B | QA |
+|---|---|---:|---:|---|
+| `b-pepino` | `fce1aa9b-d0f1-478e-a7c4-b17f253e9e9d` | 106,660 | 12,506 | entero y rodajas |
+| `b-zanahoria` | `64de6cfc-10fa-4e30-9b52-d5f4e17681df` | 129,882 | 14,598 | tres enteras y rodajas |
+| `b-brocoli` | `548b2fce-298b-4679-8098-e6d5a7ea2b6c` | 133,092 | 20,092 | floretes al vapor |
+| `b-repollo` | `7e544ae2-4020-4aed-8205-689b2569c159` | 121,504 | 20,242 | mitad con capas visibles |
+| `b-cebolla` | `0f96f96f-4e95-4042-b59b-48b8d02d6073` | 90,042 | 11,212 | entera y mitad |
+| `b-aji` | `c9fc2e03-1d28-4004-88ef-600d25375b79` | 124,306 | 14,820 | entero y mitad |
+
+Todos pasaron revisión visual a 1024 y 384. Pendiente: registro y prueba de Claude.
