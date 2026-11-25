@@ -143,3 +143,286 @@ Sigue `docs/INSTRUCTIVO_CHATGPT_PAQUETE_G.md`: **G1** atlas 3D (solo músculos, 
 Rama `chatgpt/visual` (o `chatgpt/auditoria`) creada desde `claude/expo-calorie-counter-app-8ltevm`, commits pequeños,
 y un resumen con lo que hiciste y lo que **no** pudiste comprobar. Sin acceso al repositorio: ZIP con las mismas rutas.
 No hagas merge, no publiques, no toques cobros ni permisos. Claude revisa y une; Marcos aprueba.
+
+---
+
+## Parte H — Todo el diseño de la app (todas las áreas)
+
+**Decisión del dueño (25 de noviembre de 2026), palabra por palabra:**
+
+> «Todas las imágenes, toda la parte de diseño debe ser hecho por ChatGPT. Todo, absolutamente todo debe ser hecho por ChatGPT, de todas las áreas. Con la misma calidad, en 3D, con efectos y animación.»
+
+Esta parte **amplía** B1, B2 y B3 (no las reemplaza): ahora no es solo el atlas, el mapa y las fotos, sino **todo el
+aspecto de la app**, en todas las áreas, con **un mismo estilo 3D**, con efectos y animación y la **misma calidad** en
+cada pantalla. Una pantalla vieja y otra nueva no pueden verse de épocas distintas.
+
+### H0. Quién hace qué en lo visual
+
+- **ChatGPT** hace **todas** las imágenes y **todo** el diseño: 3D, efectos, animación, íconos, ilustraciones y el
+  aspecto de cada pantalla.
+- **Claude (el Cerebro) y sus ayudantes NO hacen imágenes ni diseño visual.** No generan imágenes (nada de Higgsfield,
+  Canva ni otras herramientas de IA de imagen) y no deciden cómo se ve algo. Solo **integran** los archivos de
+  ChatGPT, los conectan en el código y los **prueban**.
+- Las capturas que salgan de las pruebas de Claude son **solo para comprobar** que lo de ChatGPT quedó bien puesto.
+  No son diseño ni se entregan como diseño.
+- **Marcos y el dueño** aprueban lo que se publica.
+
+### H1. Inventario de pantallas (`src/app/`, 62 archivos)
+
+Todas las pantallas viven en `src/app/`; las 5 pestañas en `src/app/(tabs)/`. Cada pantalla necesita su diseño
+final, sus estados vacíos y de carga y sus transiciones.
+
+**1. Inicio / Hoy**
+
+| Archivo | Qué es |
+|---|---|
+| `(tabs)/_layout.tsx` | La barra de pestañas de abajo (íconos y estado activo) |
+| `(tabs)/index.tsx` | «Hoy»: anillos de calorías y macros, comidas del día, agua, atajos |
+| `_layout.tsx` | Marco general de la app: cabeceras, fondo y transición entre pantallas |
+| `month.tsx` | «Tu mes»: el mes del diario en pocos números |
+| `weekly-review.tsx` | Revisión semanal: gasto estimado y propuesta de meta |
+| `consistency.tsx` | «Tu constancia»: días registrados e insignias |
+| `wins.tsx` | «Logros sin báscula»: lo que cambió y la báscula no ve |
+| `habits.tsx` | Hábitos del día con interruptores |
+| `share.tsx` | Tarjeta verde para compartir (misma imagen en claro y oscuro) |
+
+**2. Comida y macros**
+
+| Archivo | Qué es |
+|---|---|
+| `(tabs)/log.tsx` | Diario: lista de lo comido, por comida del día |
+| `add.tsx` | Añadir comida: buscar, recientes, atajos |
+| `food.tsx` | Ficha de un alimento y elegir la porción |
+| `meal.tsx` | Detalle de una comida del día |
+| `plate.tsx` | «Arma tu plato»: varios alimentos antes de guardar |
+| `custom-food.tsx` | Crear un alimento propio |
+| `my-foods.tsx` | Mis alimentos propios |
+| `saved-meals.tsx` | Comidas guardadas |
+| `save-meal.tsx` | Guardar una comida para repetirla |
+| `copy-meal.tsx` | Copiar una comida a otro día |
+| `recipe.tsx` | Recetas y sus macros |
+| `scan.tsx` | Escáner de código de barras |
+| `photo.tsx` | Foto de la comida con IA (con aviso de consentimiento) |
+| `pending-photos.tsx` | «Foto ahora, anotar después» |
+| `voice.tsx` | Anotar comida hablando |
+| `compare.tsx` | Comparar dos alimentos lado a lado |
+| `what-to-eat.tsx` | «¿Qué como ahora?»: ideas según lo que queda del día |
+| `protein-split.tsx` | Proteína por comida |
+| `fasting.tsx` | Ayuno: temporizador de la ventana |
+
+**3. Metas, agua, peso y progreso**
+
+| Archivo | Qué es |
+|---|---|
+| `(tabs)/progress.tsx` | Pestaña de progreso: gráficas y resúmenes |
+| `goals.tsx` | Metas de calorías y macros |
+| `weight.tsx` | Registro y tendencia del peso |
+| `measurements.tsx` | Medidas del cuerpo y grasa estimada |
+| `progress-photos.tsx` | Fotos de progreso (privadas en el teléfono) |
+| `checkin.tsx` | Chequeo periódico |
+| `reminders.tsx` | Recordatorios (agua, comidas, ayuno) |
+
+(El agua se ve dentro de «Hoy» e «Inicio»; tiene su propio vaso y animación en esa pantalla.)
+
+**4. Ejercicio (Entrenar, rutinas, récords, atlas 3D)**
+
+| Archivo | Qué es |
+|---|---|
+| `exercises.tsx` | Entrenar: el atlas 3D y el mapa 2D de músculos, y la biblioteca |
+| `exercise.tsx` | Ficha de un ejercicio (imágenes inicio y final, pasos, errores) |
+| `workout.tsx` | Entrenamiento en curso |
+| `workout-exercise.tsx` | Un ejercicio dentro del entrenamiento: anotar series |
+| `routines.tsx` | Mis rutinas |
+| `routine-edit.tsx` | Crear o editar una rutina |
+| `routine-run.tsx` | Hacer una rutina paso a paso |
+| `records.tsx` | Mis récords |
+| `records-compare.tsx` | Comparar récords |
+
+**5. Retos, planes y coach**
+
+| Archivo | Qué es |
+|---|---|
+| `(tabs)/coach.tsx` | Pestaña «Retos y planes» / coach |
+| `guide.tsx` | Guía de 21 días, día por día |
+| `plans.tsx` | Lista de planes y retos |
+| `plan-product.tsx` | Qué incluye cada plan antes de pedir nada |
+| `plan-eligibility.tsx` | Requisitos para un plan personalizado |
+| `intake.tsx` | Formulario de salud, una pregunta por pantalla |
+| `my-plan.tsx` | Estado de mi plan |
+| `chat.tsx` | Chat con Marcos (texto y audio) |
+| `coach-send.tsx` | Enviar un mensaje al coach por WhatsApp, viendo el texto antes |
+| `premium.tsx` | Planes Básico, Plus y Coach y qué trae cada uno |
+| `redeem.tsx` | «Tengo un código» (códigos de las tiendas) |
+
+**6. Suplementos (lista + detalle + 512 fichas)**
+
+| Archivo | Qué es |
+|---|---|
+| `supplements.tsx` | Lista de suplementos con búsqueda y categorías |
+| `supplement.tsx` | Detalle de uno (sirve para las **512 fichas** de `src/data/supplements/`) |
+
+**7. Ajustes, privacidad y bienvenida**
+
+| Archivo | Qué es |
+|---|---|
+| `(tabs)/settings.tsx` | Ajustes |
+| `profile.tsx` | Perfil: datos del cuerpo y objetivo |
+| `privacy-info.tsx` | Información de privacidad |
+| `diagnostics.tsx` | Diagnóstico técnico (para el desarrollador; diseño sencillo) |
+| `onboarding.tsx` | Bienvenida y primeros pasos |
+
+**8. Fuera de `src/app/` (también son diseño)**
+
+| Qué | Dónde |
+|---|---|
+| Ícono de la app, ícono adaptable de Android (primer plano, fondo y monocromo), favicon, ícono de notificación | `assets/icon.png`, `assets/android-icon-*.png`, `assets/favicon.png`, `assets/notification-icon.png` |
+| Pantalla de arranque (splash) | `assets/splash-icon.png` (y su fondo, en la configuración de la app) |
+| Capturas y gráficos de tienda | `assets/store/` (`feature-graphic.png`, `icon-512.png`, `thumbs/`, `webp/`) |
+| Imágenes de planes y medallas | `assets/plans/` |
+| Fotos de comida | `assets/food-photos/` |
+| Atlas 3D | `assets/atlas/atlas.html` |
+
+Total: **62 archivos** en `src/app/` (60 pantallas más los 2 marcos `_layout.tsx`), más los 6 grupos de la
+tabla 8.
+
+### H2. Qué debe entregar ChatGPT en cada área
+
+**En todas las áreas, con el mismo nivel de calidad:**
+
+1. **Diseño de las pantallas** en estilo 3D: paleta, tipografía (la app usa DM Serif Display e Inter, en
+   `assets/fonts/`), espacios, tarjetas, botones y estados (normal, pulsado, desactivado, error).
+2. **Ilustraciones** y objetos 3D de cada área (ver la lista de abajo).
+3. **Íconos** en el mismo estilo 3D (los de la barra de pestañas, atajos y categorías), con versión en claro y oscuro.
+4. **Estados vacíos** («aún no hay nada»), con ilustración y un texto corto que Claude conecta.
+5. **Transiciones y micro-animaciones**: entrar y salir de pantallas, pulsar un botón, completar un anillo, sumar agua,
+   marcar un hábito, terminar una serie.
+6. **Estados de carga** (esqueletos o animación breve), nunca una pantalla en blanco.
+7. **Una versión estática de cada animación** para «reducir movimiento» (H3).
+
+**Por área:**
+
+| Área | Debe entregar ChatGPT |
+|---|---|
+| Inicio / Hoy | Diseño de «Hoy» y de la barra de pestañas; anillos 3D de calorías y macros con animación al llenarse; vaso de agua 3D que se llena; tarjetas de Tu mes, constancia, logros y hábitos; insignias 3D; tarjeta de compartir (verde, igual en claro y oscuro); vacíos |
+| Comida y macros | Diseño del diario, de añadir, de la ficha de alimento y de «Arma tu plato»; plato y cubiertos 3D; ilustraciones de las comidas que aún no tienen foto (las fotos de `docs/FOTOS_PARA_CHATGPT_153.md`); visor del escáner y animaciones de foto y voz (ondas); temporizador de ayuno; vacíos de cada lista |
+| Metas, agua, peso, progreso | Diseño de metas, peso, medidas, fotos de progreso y chequeo; gráficas con estilo 3D y animación de entrada; ilustración de meta cumplida; recordatorios; vacíos |
+| Ejercicio | Atlas 3D de los 13 músculos (G1) y mapa 2D (G2); las **120 imágenes** de los 60 ejercicios (B2); diseño de Entrenar, rutinas, anotar series y récords; medalla 3D de récord nuevo; animación al terminar una serie y al terminar el entrenamiento; vacíos |
+| Retos y planes / coach | Diseño de la guía de 21 días, planes, formulario de salud, chat y «Tengo un código»; objetos 3D de los retos y las medallas (`assets/plans/`); animación de «día hecho»; vacíos |
+| Suplementos | Diseño de la lista y del detalle; los 9 íconos 3D de categoría y una ilustración por suplemento (B1: 512 entradas, solo ingredientes naturales, sin frascos ni marcas); vacío de búsqueda sin resultados |
+| Ajustes, privacidad, bienvenida | Diseño de ajustes, perfil y privacidad; bienvenida con los íconos 3D que giran (`docs/ICONOS_3D_PARA_CHATGPT.md`); animación de bienvenida |
+| Íconos de la app | Ícono principal, ícono adaptable de Android (primer plano, fondo y monocromo), favicon e ícono de notificación (silueta de un solo color) |
+| Splash | Pantalla de arranque con animación breve y su versión estática |
+| Capturas de tienda | Capturas de pantalla y gráfico destacado para las tiendas, con texto añadido por Claude o Marcos, no dibujado en la imagen (ver H3), y solo con el diseño final aprobado |
+
+### H3. Reglas técnicas para que funcione dentro de la app
+
+**Lo que la app ya usa** (revisado en `package.json`): `react-native-reanimated` (animaciones en código),
+`react-native-svg` (vectores), `expo-video` (video), `react-native-webview` (el atlas 3D), `expo-asset` y `expo-font`.
+Las imágenes se cargan con `require()` y el componente de imagen de React Native. `src/lib/motion.ts` ya detecta
+«reducir movimiento».
+
+**Formatos permitidos (no necesitan permiso):**
+
+| Qué | Formato |
+|---|---|
+| Ilustraciones, fotos, objetos 3D renderizados | **WebP** (o PNG si necesita transparencia exacta); tres tamaños **@1x, @2x, @3x** para lo que sea de tamaño fijo, o el par `thumbs/` 384 px y `webp/` 1024 px como en B1/B2 |
+| Íconos y formas planas | **SVG** limpio (sin texto, sin fuentes incrustadas, sin filtros pesados) además del PNG @1x/@2x/@3x |
+| Animaciones cortas (menos de 6 s, en bucle o una vez) | **Video MP4 (H.264) sin audio**, con una **imagen fija** de la misma animación; o una **secuencia de imágenes WebP** si es muy corta (menos de 30 cuadros) |
+| Modelos 3D | **GLB** (un solo archivo, texturas incluidas o en WebP), cargado dentro de `assets/atlas/atlas.html` en la WebView, **sin red** |
+| Íconos de la app y de notificación | PNG con las medidas que ya tienen los archivos de `assets/` (ver cada uno) |
+
+**Formatos que necesitan permiso del lead (Claude):** **Lottie JSON** (haría falta añadir `lottie-react-native` a
+`package.json`), Rive, Skia, `expo-image`, `expo-gl`/`three` nativos o cualquier otra dependencia. Si ChatGPT cree que
+hace falta, **que lo diga y espere la aprobación**; mientras tanto entrega la animación en MP4 o WebP. Nada de tocar
+`package.json`.
+
+**Dónde poner los archivos** (consistente con B1/B2/G; Claude los conecta en el código):
+
+| Qué | Carpeta y nombre |
+|---|---|
+| Suplementos | `assets/supplements/` (ver B1): `category/<categoria>.webp`, `thumbs/<id>.webp`, `webp/<id>.webp` |
+| Ejercicios | `assets/own-exercises/<id>-inicio` y `<id>-final` (ver B2) |
+| Comida | `assets/food-photos/thumbs/` y `webp/` (nombre en minúsculas) |
+| Planes y medallas | `assets/plans/<nombre>.webp` |
+| Atlas 3D | `assets/atlas/` (el `atlas.html` y el `.glb`) |
+| Ilustraciones de pantallas | `assets/ui/<area>/<nombre>.webp`, con `<area>` = `hoy`, `comida`, `progreso`, `ejercicio`, `retos`, `suplementos`, `ajustes` |
+| Íconos 3D | `assets/ui/iconos/<nombre>.webp` y `<nombre>.svg` (más `-dark` para el modo oscuro si cambia) |
+| Estados vacíos | `assets/ui/vacios/<pantalla>.webp` |
+| Animaciones | `assets/ui/anim/<nombre>.mp4` y `<nombre>-fija.webp` (la versión estática) |
+| Splash y app | `assets/` (donde ya están) |
+| Tienda | `assets/store/` |
+
+Nombres: minúsculas, sin acentos ni espacios, con guiones (`anillo-calorias.webp`). Si hay modo oscuro:
+`<nombre>.webp` y `<nombre>-dark.webp`. Cada entrega lleva una lista `assets/ui/LISTA.md` con: archivo, pantalla donde
+va, tamaño en píxeles y peso.
+
+**Reglas que el diseño debe cumplir:**
+
+1. **Modo claro y oscuro.** Cada pantalla y cada imagen que dependa del fondo se ve bien en los dos. Las
+   ilustraciones con fondo propio traen su versión `-dark`, o usan fondo transparente.
+2. **«Reducir movimiento».** Toda animación tiene una **versión estática** (la imagen fija) y no hay nada que
+   parpadee, tiemble o se mueva sin que la persona lo pida. La app ya lee la preferencia del sistema; ChatGPT solo
+   entrega las dos versiones y Claude elige cuál mostrar.
+3. **Contraste del texto:** al menos **4.5:1** el texto normal y **3:1** el grande o los controles; letra de **16 px
+   o más**; controles de **44 px o más**; nada que dependa solo del color. Un efecto 3D, un brillo o una sombra
+   **nunca** quedan debajo del texto de modo que lo hagan difícil de leer.
+4. **El texto es texto de verdad.** **Nunca** pongas palabras ni números dentro de una imagen: los textos viven en
+   `src/i18n/es.ts` y `src/i18n/en.ts` (traducción y lectores de pantalla). La imagen deja el espacio y Claude
+   pone el texto encima. Si la imagen es solo adorno, no lleva descripción; si dice algo, Claude le pone la
+   `accessibilityLabel`.
+5. **Rendimiento.** Pensado para teléfonos modestos. Límites por archivo (propuesta inicial del equipo, no una medida; si un diseño necesita más, avisa y se ajusta):
+   - ilustración o ícono: **150 KB** como máximo (miniaturas: **40 KB**);
+   - imagen de pantalla completa: **300 KB**;
+   - animación en MP4: **1 MB** y **6 s**; secuencia de WebP: **500 KB** en total;
+   - modelo GLB: **3 MB** (el atlas) y **1 MB** cualquier otro; texturas de **1024 px** como máximo;
+   - todo lo nuevo de esta Parte H junto, **menos de 25 MB** extra en la app (si hace falta más, avisa y se hablará).
+   - Animaciones a **30 cuadros por segundo**, una a la vez por pantalla, sin efectos que dependan de la red.
+6. **Funciona sin internet.** Nada de cargar imágenes, fuentes ni modelos de una dirección web.
+7. **Misma calidad en todas las áreas:** misma dirección de luz, mismo material, mismas sombras y mismo ángulo de
+   cámara en todos los objetos 3D. Primero crea una **hoja de estilo** (paleta, luz, materiales, ejemplos de botón,
+   tarjeta, ícono y objeto) y pásala a Claude para que Marcos la apruebe **antes** de hacer el resto.
+
+### H4. Reglas de marca (iguales a las de arriba; valen para todo lo visual)
+
+- **Sin nombres de marcas** (ni logos, ni envases, ni frascos con etiqueta, ni productos reconocibles).
+- **Sin nombres de clientes.**
+- **Sin los dibujos de RepDB** (`assets/exercises/`): nunca como referencia ni entrada para una IA, y no entran en
+  las versiones de tienda.
+- **Sin el rostro ni el cuerpo de una persona real** sin permiso por escrito. Figura neutra, sin rasgos.
+- **Nada de «garantizado»**: ni en imágenes, ni en capturas ni en textos de tienda.
+- **Nada de «antes y después» del cuerpo**, ni promesas de kilos, de músculo o de resultados.
+- **Nada de fertilidad ni de posparto.**
+- Marcos **no** es médico ni nutricionista; ninguna imagen lo sugiere (sin batas, estetoscopios ni «dietista»).
+- Suplementos: sin cifras de dosis dibujadas, sin promesas; la proteína whey **nunca se quita**.
+- Las imágenes **no llevan texto** (ver H3, punto 4).
+
+### H5. Orden de trabajo
+
+1. **H-0 · Hoja de estilo** (paleta, luz, materiales, tipografía, ejemplos de botón, tarjeta, ícono, objeto 3D,
+   animación). Se entrega **primero** y Marcos la aprueba. Nada más empieza sin ella.
+2. **H-1 · Íconos y app:** íconos 3D, ícono de la app, splash, barra de pestañas, ícono de notificación.
+3. **H-2 · Inicio / Hoy** y bienvenida (es lo primero que se ve).
+4. **H-3 · Comida y macros** (fotos pendientes incluidas).
+5. **H-4 · Ejercicio:** atlas 3D (G1), mapa 2D (G2) y las 120 imágenes (B2).
+6. **H-5 · Metas, agua, peso y progreso.**
+7. **H-6 · Retos, planes y coach.**
+8. **H-7 · Suplementos:** 9 de categoría primero, luego las 512 (B1).
+9. **H-8 · Ajustes, privacidad y diagnóstico.**
+10. **H-9 · Capturas y gráficos de tienda** (al final, con el diseño ya aprobado).
+
+Cada paso es una entrega aparte, con commits pequeños. Cuando termina uno, avisa y espera el visto bueno antes de
+seguir con el siguiente si algo cambió en la hoja de estilo.
+
+### H6. Cómo se entrega y quién integra
+
+- ChatGPT trabaja en la rama **`chatgpt/visual`**, creada desde `claude/expo-calorie-counter-app-8ltevm`. Solo toca
+  `assets/` y los documentos de diseño; **no** edita `src/`, `package.json`, `server/` ni `coach-app/`.
+- Sin acceso al repositorio: un **ZIP** con las mismas rutas.
+- **Claude (el lead) integra y prueba:** conecta los archivos en el código (como `foodPhotos.ts` y
+  `supplementImages.ts`), aplica el diseño a las pantallas, escoge la versión estática con «reducir movimiento»,
+  corre las pruebas y revisa el resultado en pantalla. Si algo no funciona, Claude lo devuelve a ChatGPT con el
+  error concreto.
+- ChatGPT dice con claridad qué **no pudo comprobar** (por ejemplo cómo se ve en un teléfono real).
+- No merges, no publicar, no tocar cobros ni permisos. Marcos y el dueño aprueban.
+- **Claude y sus ayudantes no hacen imágenes ni diseño visual.** Las capturas de las pruebas son solo para
+  comprobar.

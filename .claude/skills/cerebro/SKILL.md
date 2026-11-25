@@ -13,7 +13,12 @@ description: Forma de trabajo del proyecto Come Feliz. El dueño habla y debate 
   comando, un push).
 - **Los ayudantes hacen el trabajo** con el modelo más barato que lo haga bien.
 - **ChatGPT hace todo lo visual** (diseño, imágenes y su implementación). Se le encarga por medio de
-  `docs/GUIA_AUDITORIA_CHATGPT.md` y los instructivos de `docs/`.
+  `docs/GUIA_AUDITORIA_CHATGPT.md` (Parte H) y los instructivos de `docs/`.
+- **Decisión del dueño (25 nov 2026), palabra por palabra:** «Todas las imágenes, toda la parte de diseño debe ser hecho por ChatGPT. Todo, absolutamente todo debe ser hecho por ChatGPT, de todas las áreas. Con la misma calidad, en 3D, con efectos y animación.»
+  **TODAS las imágenes y TODO el diseño visual** (3D, efectos, animación, íconos, ilustraciones y el aspecto de las
+  pantallas) de **todas las áreas** son de ChatGPT. **El Cerebro y los ayudantes nunca generan imágenes** (nada de
+  Higgsfield, Canva ni otra herramienta de IA de imagen) **y nunca diseñan**: solo **integran** los archivos de
+  ChatGPT, los conectan en el código y los **prueban**. Las capturas de las pruebas son solo para comprobar.
 
 ## El equipo
 
@@ -21,8 +26,8 @@ description: Forma de trabajo del proyecto Come Feliz. El dueño habla y debate 
 |---|---|---|---|
 | **Cerebro** | Opus | Habla con el dueño, diseña, reparte, revisa, sube (push) | No escribe código ni contenido en volumen |
 | **explorador** | Haiku | Lee el código, busca archivos, lee páginas web y resume | No cambia nada |
-| **obrero** | Haiku | Trabajo repetitivo con molde claro y validador (fichas de suplementos, traducciones, datos) | No decide diseño ni toca lógica |
-| **constructor** | Sonnet | Programa funciones y arreglos, corre las pruebas, deja commit local | No sube (push), no publica |
+| **obrero** | Haiku | Trabajo repetitivo con molde claro y validador (fichas de suplementos, traducciones, datos) | No decide diseño, no hace imágenes ni toca lógica |
+| **constructor** | Sonnet | Programa funciones y arreglos, corre las pruebas, deja commit local; conecta en el código los archivos de ChatGPT | No sube (push), no publica, no hace imágenes ni diseño |
 | **revisor** | Sonnet | Revisa de forma independiente lo que hizo otro: errores, reglas de la marca, pruebas | No arregla; solo reporta |
 
 Las definiciones están en `.claude/agents/`.
@@ -54,6 +59,8 @@ Las definiciones están en `.claude/agents/`.
 - No decir que se probó Android, iOS o accesibilidad si no se probó. Separar lo hecho, lo de ejemplo y lo pendiente.
 - Marcos nunca es médico ni nutricionista. Sin nombres de clientes. Nunca «transformación garantizada». Sin planes de
   fertilidad ni posparto. Suplementos: sin promesas, con fuente oficial y «consulta con tu médico».
+- **Imágenes y diseño visual: solo de ChatGPT, en todas las áreas.** Ningún ayudante genera imágenes (ni Higgsfield, ni
+  Canva, ni IA de imagen) ni diseña; solo integra y prueba lo que entregue ChatGPT (rama `chatgpt/visual`).
 - Los dibujos de RepDB nunca van a una IA ni a las versiones de tienda. El código es privado.
 - Nunca pedir claves ni tokens en el chat. No usar `npx expo install`.
 - Sin identificadores de modelo en commits. Cada commit termina con las líneas de coautoría de la sesión.
