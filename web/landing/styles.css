@@ -1,0 +1,136 @@
+/* Estructura y estilo provisionales; el diseño final lo entrega ChatGPT.
+   Aquí solo hay maquetación, tokens de la app y accesibilidad. Los huecos de imagen
+   (.slot) esperan las piezas de docs/PAGINA_PUBLICA.md. Sin dependencias ni fuentes externas. */
+
+:root {
+  --forest: #183E33;
+  --cream: #F7F5F1;
+  --terracotta: #B74426;
+  --bg: #F7F5F1;
+  --surface: #FFFFFF;
+  --text: #183E33;
+  --muted: #4A5F57;
+  --accent: #B74426;
+  --line: #DCD6CB;
+  --btn-bg: #183E33;
+  --btn-text: #F7F5F1;
+  --focus: #B74426;
+  --radius: 16px;
+  --gutter: 16px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #10201B;
+    --surface: #192C25;
+    --text: #F7F5F1;
+    --muted: #B7C4BD;
+    --accent: #E58A6B;
+    --line: #2B4339;
+    --btn-bg: #F7F5F1;
+    --btn-text: #183E33;
+    --focus: #E58A6B;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible, summary:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.skip {
+  position: absolute; left: var(--gutter); top: -100px; z-index: 10;
+  background: var(--btn-bg); color: var(--btn-text); padding: 10px 16px; border-radius: 8px;
+}
+.skip:focus { top: 8px; }
+
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter); }
+section { padding: 56px 0; }
+h1, h2, h3 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(2.1rem, 7vw, 3.6rem); font-weight: 800; }
+h2 { font-size: clamp(1.6rem, 4.5vw, 2.3rem); font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0 0 1em; }
+.eyebrow { color: var(--accent); font-weight: 700; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .75rem; }
+.lead { font-size: 1.2rem; color: var(--muted); max-width: 40rem; }
+
+/* Cabecera */
+header.top { padding: 14px 0; border-bottom: 1px solid var(--line); }
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+nav.main { display: none; gap: 20px; }
+nav.main a { color: var(--text); text-decoration: none; font-weight: 500; }
+nav.main a:hover { text-decoration: underline; }
+.lang { font-weight: 700; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; color: var(--text); }
+
+/* Hero */
+.hero .wrap { display: grid; gap: 32px; }
+.stores { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+.store {
+  display: inline-flex; flex-direction: column; justify-content: center;
+  min-height: 56px; padding: 8px 20px; border-radius: 12px;
+  border: 1.5px dashed var(--muted); color: var(--text); background: transparent;
+  line-height: 1.2;
+}
+.store small { color: var(--muted); font-size: .8rem; }
+.store strong { font-size: 1.05rem; }
+.soon { color: var(--muted); font-size: .95rem; }
+
+/* Huecos de imagen (provisionales) */
+.photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.photos img, .photo { border-radius: var(--radius); aspect-ratio: 1 / 1; object-fit: cover; width: 100%; background: var(--surface); }
+.photos .big { grid-column: span 2; grid-row: span 2; }
+.slot {
+  border: 1.5px dashed var(--line); border-radius: var(--radius); background: var(--surface);
+  color: var(--muted); font-size: .9rem; padding: 18px; display: flex; align-items: center; justify-content: center;
+  text-align: center; min-height: 160px;
+}
+
+/* Tarjetas */
+.grid { display: grid; gap: 16px; margin-top: 28px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+.card p:last-child { margin-bottom: 0; }
+.card img { border-radius: 12px; margin-bottom: 16px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.tag { display: inline-block; font-size: .8rem; font-weight: 700; color: var(--accent); border: 1px solid var(--accent); border-radius: 999px; padding: 2px 10px; margin-bottom: 10px; }
+.band { background: var(--surface); border-block: 1px solid var(--line); }
+ul.plain { padding-left: 1.2em; margin: 0 0 1em; }
+ul.plain li { margin-bottom: .4em; }
+.weeks { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin: 12px 0 16px; }
+.weeks li { border: 1px solid var(--line); border-radius: 999px; padding: 4px 14px; font-weight: 600; }
+
+/* FAQ */
+details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; margin-bottom: 10px; }
+summary { cursor: pointer; font-weight: 600; padding: 16px 0; list-style-position: outside; }
+details[open] summary { margin-bottom: 4px; }
+details p { color: var(--muted); }
+
+/* Pie */
+footer { border-top: 1px solid var(--line); padding: 32px 0 48px; color: var(--muted); font-size: .95rem; }
+footer p { max-width: 46rem; }
+.notice { font-size: .95rem; color: var(--muted); border-left: 3px solid var(--accent); padding-left: 14px; }
+
+@media (min-width: 720px) {
+  :root { --gutter: 32px; }
+  section { padding: 80px 0; }
+  nav.main { display: flex; }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .grid.three { grid-template-columns: repeat(3, 1fr); }
+}
+@media (min-width: 960px) {
+  .hero .wrap { grid-template-columns: 1.1fr 1fr; align-items: center; gap: 56px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+.grid + p { margin-top: 24px; }
