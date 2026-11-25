@@ -185,3 +185,22 @@ Complementan las láminas H5/H6 anteriores; no las duplican y no usan generació
 | `valerian` | Job documentado en `ui/h7/piloto-individual-01.md` | Rechazada por ambigüedad botánica; sin activo |
 
 Dos generaciones máximas, 1.5 créditos exactos preestimados. No se disparó el resto del inventario ni se editó el registro de aplicación.
+
+
+## H4 · Control reutilizable de selección
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h4/control-seleccion.html` | Estados libre, pulsada, seleccionada, sin coincidencias y respaldo 2D | Lámina editable en HTML/SVG |
+| `h4/criterios-control-seleccion.md` | Contrato de interacción y 13 IDs activos | Entregado |
+
+No afirma ni sustituye un modelo 3D. Cotejado con `src/lib/muscles.ts`.
+
+## H3 · Fotos editoriales · Tanda 02
+
+| IDs | Archivos | Estado |
+|---|---|---|
+| `b-sardinas`, `b-salmon`, `b-arroz-integral`, `b-pasta`, `b-papa-hervida`, `b-pure-papa` | 6 WebP 384² en `food-photos/thumbs/` y 6 WebP 1024² en `food-photos/webp/` | Entregados; no registrados en app |
+| `ui/h3/fotos-tanda-02.md` | Cotejo, jobs, coste, pesos, hashes y QA | Entregado |
+
+Lote Higgsfield de seis solicitudes únicas: 4.5 créditos confirmados en preflight, 6/6 completadas, sin reintentos. Los 12 destinos estaban ausentes en ambas ramas antes de generar.
