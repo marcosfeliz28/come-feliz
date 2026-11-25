@@ -24,7 +24,7 @@ import {
   selectMuscle,
   selectZone,
 } from '../lib/workoutSelection';
-import { spacing } from '../theme';
+import { spacing, useColors } from '../theme';
 
 /**
  * «Entrenar» (free exercise log): choose a body area or search, then open an exercise to log its sets.
@@ -35,6 +35,7 @@ import { spacing } from '../theme';
 export default function WorkoutScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
+  const c = useColors();
   const [side, setSide] = useState<BodySide>('front');
   // The 3D atlas is mounted only where it can be shown; if it fails later, it turns this off (the 2D map).
   const [atlasOk, setAtlasOk] = useState(() => FEATURES.atlas3d && Platform.OS !== 'web');
@@ -70,7 +71,7 @@ export default function WorkoutScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('workout.eyebrow')} title={t('workout.title')} subtitle={t('workout.intro')} />
 
-      <Card style={{ gap: spacing.md }}>
+      <Card style={{ borderTopWidth: 4, borderTopColor: c.primary, paddingVertical: spacing.lg, gap: spacing.md }}>
         <Segmented<BodySide>
           value={side}
           onChange={changeSideTo}
@@ -104,7 +105,9 @@ export default function WorkoutScreen() {
                   <Chip
                     key={zone}
                     label={t(`workout.zone.${zone}`)}
+                    accessibilityLabel={t(`workout.zone.${zone}`)}
                     selected={selection.zone === zone}
+                    icon={selection.zone === zone ? 'checkmark' : undefined}
                     onPress={() => setSelection((s) => selectZone(s, s.zone === zone ? null : zone))}
                   />
                 ))}
@@ -124,7 +127,9 @@ export default function WorkoutScreen() {
               <Chip
                 key={m}
                 label={MUSCLE_INFO[m].technical[locale]}
+                accessibilityLabel={MUSCLE_INFO[m].technical[locale]}
                 selected={selection.muscle === m}
+                icon={selection.muscle === m ? 'checkmark' : undefined}
                 onPress={() => setSelection((s) => selectMuscle(s, m))}
               />
             ))}
@@ -145,9 +150,9 @@ export default function WorkoutScreen() {
       <Card style={{ gap: spacing.md }}>
         <SectionTitle>{t('workout.equipment')}</SectionTitle>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          <Chip label={t('workout.allGear')} selected={gear === null} onPress={() => setGear(null)} />
+          <Chip label={t('workout.allGear')} accessibilityLabel={t('workout.allGear')} selected={gear === null} icon={gear === null ? 'checkmark' : undefined} onPress={() => setGear(null)} />
           {OWN_GEAR.map((g) => (
-            <Chip key={g} label={t(`workout.gear.${g}`)} selected={gear === g} onPress={() => setGear(g)} />
+            <Chip key={g} label={t(`workout.gear.${g}`)} accessibilityLabel={t(`workout.gear.${g}`)} selected={gear === g} icon={gear === g ? 'checkmark' : undefined} onPress={() => setGear(g)} />
           ))}
         </View>
       </Card>

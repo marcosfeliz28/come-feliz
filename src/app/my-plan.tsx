@@ -59,13 +59,13 @@ export default function MyPlanScreen() {
           !p.ok || !p.plan ? (
             <InfoNote key={p.id} text={t('myPlan.unreadable')} />
           ) : (
-            <Card key={p.id} style={{ gap: spacing.md }}>
+            <Card key={p.id} style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
               <Text style={{ ...strong, fontSize: font.title }} accessibilityRole="header">
                 {`${p.plan.kind === 'diet' ? t('myPlan.diet') : p.plan.kind === 'routine' ? t('myPlan.routine') : t('myPlan.full')}: ${p.plan.title}`}
               </Text>
               {p.plan.notes ? <Text style={body}>{p.plan.notes}</Text> : null}
               {p.plan.days.map((d, i) => (
-                <View key={i} style={{ gap: spacing.xs }}>
+                <View key={i} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
                   <Text style={strong}>{d.label}</Text>
                   {d.meals?.map((m, j) => (
                     <View key={j} style={{ gap: 2 }}>
@@ -85,9 +85,9 @@ export default function MyPlanScreen() {
                           onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.exercise!, source: 'plan' } })}
                           accessibilityRole="button"
                           accessibilityLabel={t('myPlan.logSetsA11y', { name: e.name })}
-                          style={{ minHeight: 44, justifyContent: 'center' }}
+                          style={{ minHeight: 48, justifyContent: 'center' }}
                         >
-                          <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700' }}>{t('myPlan.logSets')}</Text>
+                          <Text style={{ color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('myPlan.logSets')}</Text>
                         </Pressable>
                       ) : null}
                     </View>
