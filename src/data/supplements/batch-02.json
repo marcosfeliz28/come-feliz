@@ -43,6 +43,11 @@
       {
         "name": "MedlinePlus: L-Arginine",
         "url": "https://medlineplus.gov/druginfo/natural/875.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-arginine-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -129,6 +134,11 @@
       {
         "name": "MedlinePlus: L-Tryptophan",
         "url": "https://medlineplus.gov/druginfo/natural/326.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/l-tryptophan-supplement",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -216,6 +226,11 @@
       {
         "name": "MedlinePlus: 5-HTP",
         "url": "https://medlineplus.gov/druginfo/natural/794.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/5htp-capsules",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -300,6 +315,11 @@
       {
         "name": "NCCIH: SAMe in Depth",
         "url": "https://www.nccih.nih.gov/health/sadenosyllmethionine-same-in-depth"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/same-supplement-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -464,6 +484,11 @@
       {
         "name": "MedlinePlus: Quercetin",
         "url": "https://medlineplus.gov/druginfo/natural/294.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/quercetin-dihydrate-capsules",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -553,6 +578,11 @@
       {
         "name": "MedlinePlus: Resveratrol",
         "url": "https://medlineplus.gov/druginfo/natural/307.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/resveratrol-pills",
+        "kind": "fabricante"
       }
     ],
     "howToTake": {
@@ -638,6 +668,11 @@
       {
         "name": "MedlinePlus: Lycopene",
         "url": "https://medlineplus.gov/druginfo/natural/554.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/lycopene-supplements",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -717,6 +752,11 @@
       {
         "name": "MedlinePlus: Lutein",
         "url": "https://medlineplus.gov/druginfo/natural/754.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/lutein-and-zeaxanthin",
+        "kind": "fabricante"
       }
     ],
     "howToTake": {
@@ -798,6 +838,11 @@
       {
         "name": "MedlinePlus: Boron",
         "url": "https://medlineplus.gov/druginfo/natural/894.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/boron-citrate-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -889,6 +934,11 @@
       {
         "name": "MedlinePlus: Niacinamide",
         "url": "https://medlineplus.gov/druginfo/natural/1534.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/niacinamide-capsules",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1045,6 +1095,11 @@
       {
         "name": "NCCIH: Flaxseed and Flaxseed Oil",
         "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/flaxseed-oil-1000mg-softgels",
+        "kind": "fabricante"
       }
     ],
     "howToTake": {
@@ -1130,6 +1185,11 @@
       {
         "name": "NCCIH: Red Yeast Rice",
         "url": "https://www.nccih.nih.gov/health/red-yeast-rice"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/organic-red-yeast-rice",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1211,6 +1271,11 @@
       {
         "name": "NCCIH: Saw Palmetto",
         "url": "https://www.nccih.nih.gov/health/saw-palmetto"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/saw-palmetto-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1286,6 +1351,11 @@
       {
         "name": "NCCIH: Cranberry",
         "url": "https://www.nccih.nih.gov/health/cranberry"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/cranberry-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1373,6 +1443,11 @@
       {
         "name": "NCCIH: Fenugreek",
         "url": "https://www.nccih.nih.gov/health/fenugreek"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/fenugreek-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1464,6 +1539,11 @@
       {
         "name": "MedlinePlus: Omega-6 Fatty Acids",
         "url": "https://medlineplus.gov/druginfo/natural/496.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/borage-oil",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1547,6 +1627,11 @@
       {
         "name": "MedlinePlus: Methylsulfonylmethane (MSM)",
         "url": "https://medlineplus.gov/druginfo/natural/522.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/msm-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1630,6 +1715,11 @@
       {
         "name": "MedlinePlus: Beta-Carotene",
         "url": "https://medlineplus.gov/druginfo/natural/999.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/beta-carotene-vitamin",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1711,6 +1801,11 @@
       {
         "name": "MedlinePlus: Cod Liver Oil",
         "url": "https://medlineplus.gov/druginfo/natural/1040.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/cod-liver-oil-softgels",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1789,6 +1884,11 @@
       {
         "name": "MedlinePlus: Coconut Oil",
         "url": "https://medlineplus.gov/druginfo/natural/1092.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/coconut-oil-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -1969,6 +2069,11 @@
       {
         "name": "Health Canada: monografía de aceite de nigela",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=nigella.sativa&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/black-seed-oil-capsules",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2054,6 +2159,11 @@
       {
         "name": "MedlinePlus: Bitter Melon",
         "url": "https://medlineplus.gov/druginfo/natural/795.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/bitter-melon-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2127,6 +2237,11 @@
       {
         "name": "MedlinePlus: Boswellia Serrata",
         "url": "https://medlineplus.gov/druginfo/natural/63.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/boswellia-serrata-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2277,6 +2392,11 @@
       {
         "name": "MedlinePlus: Propolis",
         "url": "https://medlineplus.gov/druginfo/natural/390.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/bee-propolis-supplement",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2356,6 +2476,11 @@
       {
         "name": "MedlinePlus: Raspberry Ketone",
         "url": "https://medlineplus.gov/druginfo/natural/1262.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/raspberry-ketone-capsules",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2443,6 +2568,11 @@
       {
         "name": "MedlinePlus: Green Coffee",
         "url": "https://medlineplus.gov/druginfo/natural/1264.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/green-coffee-bean-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2524,6 +2654,11 @@
       {
         "name": "MedlinePlus: Guarana",
         "url": "https://medlineplus.gov/druginfo/natural/935.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/guarana-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2690,6 +2825,11 @@
       {
         "name": "MedlinePlus: Gymnema",
         "url": "https://medlineplus.gov/druginfo/natural/841.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/gymnema-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2763,6 +2903,11 @@
       {
         "name": "MedlinePlus: Stevia",
         "url": "https://medlineplus.gov/druginfo/natural/682.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/stevia-extract-90-percent-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -2990,6 +3135,11 @@
       {
         "name": "MedlinePlus: Horny Goat Weed",
         "url": "https://medlineplus.gov/druginfo/natural/699.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/horny-goat-weed-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3069,6 +3219,11 @@
       {
         "name": "MedlinePlus: Hibiscus sabdariffa",
         "url": "https://medlineplus.gov/druginfo/natural/211.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/hibiscus-flower-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3148,6 +3303,11 @@
       {
         "name": "MedlinePlus: Goji",
         "url": "https://medlineplus.gov/druginfo/natural/1025.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/goji-juice-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3227,6 +3387,11 @@
       {
         "name": "MedlinePlus: American Ginseng",
         "url": "https://medlineplus.gov/druginfo/natural/967.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/american-ginseng-extract-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3539,6 +3704,11 @@
       {
         "name": "NCCIH: Chamomile",
         "url": "https://www.nccih.nih.gov/health/chamomile"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/chamomile-capsules",
+        "kind": "fabricante"
       }
     ],
     "howToTake": {
@@ -3616,6 +3786,11 @@
       {
         "name": "NCCIH: Grape Seed Extract",
         "url": "https://www.nccih.nih.gov/health/grape-seed-extract"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/grape-seed-capsules",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3701,6 +3876,11 @@
       {
         "name": "NCCIH: Black Cohosh",
         "url": "https://www.nccih.nih.gov/health/black-cohosh"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/black-cohosh-extract-powder",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3778,6 +3958,11 @@
       {
         "name": "NCCIH: Hoodia",
         "url": "https://www.nccih.nih.gov/health/hoodia"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/hoodia-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3851,6 +4036,11 @@
       {
         "name": "MedlinePlus: Bee Pollen",
         "url": "https://medlineplus.gov/druginfo/natural/78.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/bee-pollen-capsules",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3935,6 +4125,11 @@
       {
         "name": "MedlinePlus: Devil's Claw",
         "url": "https://medlineplus.gov/druginfo/natural/984.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/devils-claw-pills",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -4010,6 +4205,11 @@
       {
         "name": "MedlinePlus: Willow Bark",
         "url": "https://medlineplus.gov/druginfo/natural/955.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://www.bulksupplements.com/products/white-willow-bark-capsules",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {

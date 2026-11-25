@@ -18,6 +18,15 @@ const bad = (mutate: (e: Record<string, any>) => void): unknown => {
   return [e];
 };
 
+// Owner decision 24 Nov 2026: manufacturer labels are allowed as extra sources, on top of at least one official source.
+function expectOfficialPlusOptionalLabel(sources: { name: string; url: string; kind?: string }[]): void {
+  expect(sources.filter((src) => isAllowedSourceUrl(src.url)).length).toBeGreaterThanOrEqual(1);
+  for (const src of sources) {
+    if (src.kind === 'fabricante') expect(src.name).toBe('Etiqueta del fabricante');
+    else expect(isAllowedSourceUrl(src.url)).toBe(true);
+  }
+}
+
 describe('batch-01.json', () => {
   const list = parseSupplements(batch01);
 
@@ -33,11 +42,11 @@ describe('batch-01.json', () => {
     for (const s of list) expect(s.reviewed).toBe(false);
   });
 
-  it('has 1-3 official sources on https for every entry', () => {
+  it('has 1-3 sources for every entry: at least one official, extras official or manufacturer label', () => {
     for (const s of list) {
       expect(s.sources.length).toBeGreaterThanOrEqual(1);
       expect(s.sources.length).toBeLessThanOrEqual(3);
-      for (const src of s.sources) expect(isAllowedSourceUrl(src.url)).toBe(true);
+      expectOfficialPlusOptionalLabel(s.sources);
     }
   });
 
@@ -204,7 +213,7 @@ describe('batch-02.json', () => {
     for (const s of list) {
       expect(s.reviewed).toBe(false);
       expect(s.sources.length).toBeGreaterThanOrEqual(1);
-      for (const src of s.sources) expect(isAllowedSourceUrl(src.url)).toBe(true);
+      expectOfficialPlusOptionalLabel(s.sources);
     }
   });
 
