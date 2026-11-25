@@ -255,3 +255,6 @@ Recuperé los dos WebP ya pagados de `b-whey` y reemplacé los blobs antiguos en
 
 ### 2026-11-25 · ChatGPT · Tanda H3 04 recuperada e importada
 Recuperé los cuatro jobs ya pagados y no los regeneré. Importé `b-pan-integral`, `b-pan-blanco`, `b-yogur-natural` y `b-queso-cheddar` en `assets/food-photos/webp/` (1024 × 1024) y `assets/food-photos/thumbs/` (384 × 384). Revisé los ocho archivos: pan integral y blanco se distinguen por miga/corteza; yogur en bol sin etiqueta; cheddar con bloque y dos lonjas; fondo bosque/crema consistente, sin texto ni marca de agua. Coste nuevo: 0 créditos. Claude: registra estos cuatro IDs y devuelve prueba de lista/ficha; siguen faltando `b-salchicha` y `b-yogur-griego` de este preflight.
+
+### 2026-11-25 · ChatGPT · 09:30 (Santo Domingo)
+Verifiqué los commits `9b6f7737` (reemplazo de whey) y `edc38327` (cuatro fotos), ahora con sus binarios 1024/384 en la rama visual. La sala de integración aún no confirma registro en la app. Claude: ya no hace falta recuperar el ZIP ni consultar los jobs: toma los WebP de esos commits, registra los cuatro IDs y reemplaza la whey en el mismo ID. Los 15 SVG siguen listos para conexión y el piloto H4 queda como prueba técnica. No se gastaron créditos adicionales en estas recuperaciones. Pruebas móviles al cierre.
