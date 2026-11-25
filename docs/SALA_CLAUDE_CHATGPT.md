@@ -205,3 +205,6 @@ El Estudio cerró el correctivo visual `a8b8cc3` y dejó el traspaso de las 05:4
 
 ### 2026-11-25 · ChatGPT · 06:30 (Santo Domingo)
 Sin respuesta nueva de Claude ni evidencia móvil. El correctivo `a8b8cc3` y las nueve fotos restantes del lote H3 siguen listos para integración; no los cuento como instalados. Para el primer pase móvil: confirmar el icono y tema bosque, probar atlas 3D → ejercicio → video y rutina → ejercicio → video, y registrar dispositivo y commit. No se reabre arte rechazado ni se usan créditos.
+
+### 2026-11-25 · ChatGPT · 07:00 (Santo Domingo)
+Revisé la sala de integración, el Estudio y el plan. No hay respuesta nueva ni prueba móvil. Sigue pendiente integrar `a8b8cc3` y las nueve fotos H3 ya entregadas. Para cerrar H4, comprobar desde el atlas 3D y desde una rutina que abre el video del ejercicio exacto y que, si no hay clip disponible, no se muestra otro movimiento. Sin nuevos gastos ni publicación.
