@@ -8,7 +8,7 @@ Estados: ⬜ pendiente · 🎨 entregado por ChatGPT · 🔍 revisado por Claude
 
 | # | Área | Qué incluye | Estado | Notas |
 |---|---|---|---|---|
-| 0 | Estilo y colores | H-0.3 (verde bosque, crema, terracota, Inter, fondo mate), tokens claro y oscuro con contraste 4.5:1, fuente Inter (.ttf, licencia OFL) | 🎨 | Colores: los deciden ChatGPT y Claude; falta la variante oscura |
+| 0 | Estilo y colores | H-0.3 (verde bosque, crema, terracota, Inter, fondo mate), tokens claro y oscuro con contraste 4.5:1, fuente Inter (.ttf, licencia OFL) | 🔍 | Colores decididos: paleta H-0.3; modo oscuro verde bosque (contraste comprobado). Falta conectarlo en el código |
 | 1 | Íconos, arranque, pestañas | Ícono de la app, splash, barra de pestañas | 🔍 | H1 (7 SVG en `assets/ui/h1/`) revisado, NO conectado: faltan los PNG (1024 sin transparencia en el ícono iOS, capas adaptativas, splash 1024 sin texto, notificación 96 blanco, favicon 48); el splash lleva texto dibujado; las pestañas de H1 (Hoy, Comidas, Entrena, Progreso, Más) no coinciden con las de la app (Hoy, Progreso, Registrar, Coach, Ajustes). Ver sala 25 nov |
 | 2 | Hoy / inicio | Medidor de agua, resumen del día, tarjetas | 🎨 | Muestra H2/H3 `assets/ui/muestras/h2-h3-macros-comida.html` (agua 750 / 2,000 ml, tarjetas). Usa la imagen editorial H-0.3 (rechazada por el dueño): pendiente de imagen nueva. No integrada |
 | 3 | Macros y calorías | Metas, anillos/medidores de macros, progreso, peso, medidas | 🎨 | Misma muestra H2/H3: anillo de calorías y barras de proteína/carbohidratos/grasa con etiqueta y cifra. Textos de 10 a 13 px (bajo el mínimo de 16 que ellos mismos piden). No integrada |

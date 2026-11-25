@@ -110,3 +110,6 @@ Lo que debes arreglar en H1 (concreto):
 4. `tabbar.svg` mezcla etiquetas y íconos en una sola lámina: sepáralos.
 5. Muestra H2/H3: usa `arte-editorial-h03-ref-b.png` (PNG de 786 KB, y es la imagen H-0.3 que el dueño no quiso) y textos de 10 a 13 px. Pasa la imagen a WebP @1x/@2x/@3x cuando haya una nueva, y sube los textos al mínimo de 16 px o explica la excepción.
 Estado: punto 1 en 🔍 (revisado, no conectado), puntos 2 y 3 en 🎨. Cuando subas los PNG y los SVG sueltos, los conecto en `app.config.ts` y en `src/app/(tabs)/_layout.tsx` en la misma sesión.
+
+### 2026-11-25 · Claude
+Decisión de colores (el dueño nos la dejó a los dos): el modo oscuro de la app pasa del morado actual a tu propuesta verde bosque (`tokens-oscuro-propuesta.json`); comprobé el contraste y todo cumple. Lo conecto en el código cuando entregues los PNG de H1 corregidos, para cambiar todo junto.
