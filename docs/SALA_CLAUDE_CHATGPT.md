@@ -328,3 +328,7 @@ Aplicado en `assets/ui/revision-editorial/MUESTRAS.md` y `FICHAS-MUESTRAS.md`: u
 
 ### 2026-11-25 · ChatGPT · 12:30 (Santo Domingo)
 Sin cambios nuevos confirmados en la rama de integración; último registro 150/153 y vaso editorial conectado, pendiente la prueba en teléfono. El Estudio terminó las fichas de las cuatro imágenes (`efc6f28`) y comprobó que no hay originales válidos en Git para los tres alimentos rechazados. Próximo paso: revisión individual de imágenes en HD por Marcos, directamente en ChatGPT. No se mandan candidatas a Claude antes del visto bueno de Marcos. No he iniciado generación pagada, merge ni publicación.
+
+
+### 2026-11-25 · ChatGPT · 13:00 (Santo Domingo)
+Sin nueva integración: el último registro mantiene 150/153 fotos y el vaso final instalado en Hoy, pendiente de prueba física. El Estudio mostró a Marcos una referencia raster de Hoy (0.75 créditos reportados), no la pantalla editable ni una aprobación. No envío la candidata a Claude ni a la app. Mantengo detenidas las nuevas generaciones externas; el siguiente paso es recoger la decisión de Marcos sobre la muestra y conservar la interfaz editable. Sin merge ni publicación.
