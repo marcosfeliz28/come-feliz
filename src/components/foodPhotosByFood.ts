@@ -47,6 +47,14 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-muslo-sin-piel.webp'),
     large: require('../../assets/food-photos/webp/b-muslo-sin-piel.webp'),
   },
+  'b-pan-blanco': {
+    small: require('../../assets/food-photos/thumbs/b-pan-blanco.webp'),
+    large: require('../../assets/food-photos/webp/b-pan-blanco.webp'),
+  },
+  'b-pan-integral': {
+    small: require('../../assets/food-photos/thumbs/b-pan-integral.webp'),
+    large: require('../../assets/food-photos/webp/b-pan-integral.webp'),
+  },
   'b-papa-hervida': {
     small: require('../../assets/food-photos/thumbs/b-papa-hervida.webp'),
     large: require('../../assets/food-photos/webp/b-papa-hervida.webp'),

@@ -32,7 +32,7 @@ out = [
     f'**Pedidas: {len(requested)} · registradas: {len(have)} · faltan: {len(missing)}**'
     + (f' · registradas fuera de la lista: {len(extra)}' if extra else ''),
     '',
-    'Nota: `b-whey` cuenta como registrada, pero su foto parece harina y está pedida de nuevo (punto c de la sala).',
+    'Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop marfil, sin parecer harina). Rechazadas por nitidez (detalle < 15, no se baja el umbral): `b-queso-cheddar` 14.5 y `b-yogur-natural` 14.1; las dos se ven bien a ojo y quedan para decisión del dueño.',
     '',
     f'## Faltan ({len(missing)})',
     '',

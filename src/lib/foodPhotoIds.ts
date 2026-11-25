@@ -12,6 +12,8 @@ export const FOODS_WITH_OWN_PHOTO: ReadonlySet<string> = new Set<string>([
   'b-jamon-pavo',
   'b-lomo-cerdo',
   'b-muslo-sin-piel',
+  'b-pan-blanco',
+  'b-pan-integral',
   'b-papa-hervida',
   'b-pasta',
   'b-pavo-pechuga',

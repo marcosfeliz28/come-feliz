@@ -320,6 +320,60 @@
    }
   },
   {
+   "food": "b-pan-blanco",
+   "file": "b-pan-blanco.png",
+   "origin": "ChatGPT",
+   "batch": "Tanda 4 ChatGPT H3",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "cc5d22e171c93de9ffa36379015ac30b51019169b2d4afb289396bf7cbcb0bce",
+    "detail": 25.8,
+    "fineRatio": 0.964
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-pan-blanco.webp",
+     "bytes": 182960,
+     "sha256": "18acf21dc5826113f54b000b546880e0a0b4929dffddb788ac0071536e75ae81"
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-pan-blanco.webp",
+     "bytes": 20542,
+     "sha256": "49b92d2eb129c73c4f8f295dab9bfc4314fe53f3e481c9d570136f4200b703c9"
+    }
+   }
+  },
+  {
+   "food": "b-pan-integral",
+   "file": "b-pan-integral.png",
+   "origin": "ChatGPT",
+   "batch": "Tanda 4 ChatGPT H3",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "0bd2bd320a2c285873a8c98df23d591f995c74f4cc36712683f8f36b914731e9",
+    "detail": 41.0,
+    "fineRatio": 0.807
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-pan-integral.webp",
+     "bytes": 291610,
+     "sha256": "530abcc786134caec7c3589f51ee366db01efc860ff3e76783e318a6a45c33e7"
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-pan-integral.webp",
+     "bytes": 37252,
+     "sha256": "37a8bff30ae32c390c82915dcdbcfa90445606ed4c20188a6bbadeb005cc3b0a"
+    }
+   }
+  },
+  {
    "food": "b-papa-hervida",
    "file": "b-papa-hervida.webp",
    "origin": "ChatGPT",
@@ -613,27 +667,27 @@
    "food": "b-whey",
    "file": "b-whey.webp",
    "origin": "ChatGPT",
-   "batch": "H3 Tanda 02+03",
+   "batch": "Reemplazo b-whey",
    "received": "2026-11-25",
    "original": {
     "width": 1024,
     "height": 1024,
     "format": "WEBP",
-    "sha256": "01db88857d6c18e14b723b7db8006664285b8dc77b3fe12a329b1cbf70a81256",
-    "detail": 17.2,
-    "fineRatio": 0.741
+    "sha256": "7846cb378f76f9be1cd8272ab55a6e2053fcd4a65ac5d97e414e70f8e395d54d",
+    "detail": 21.7,
+    "fineRatio": 0.764
    },
    "variants": {
     "webp": {
      "path": "assets/food-photos/webp/b-whey.webp",
-     "bytes": 90572,
-     "sha256": "01db88857d6c18e14b723b7db8006664285b8dc77b3fe12a329b1cbf70a81256",
+     "bytes": 105744,
+     "sha256": "7846cb378f76f9be1cd8272ab55a6e2053fcd4a65ac5d97e414e70f8e395d54d",
      "copiedFromBatch": true
     },
     "thumbs": {
      "path": "assets/food-photos/thumbs/b-whey.webp",
-     "bytes": 9344,
-     "sha256": "916d6301ab52b4fb872c2f09ea22bedf3f77f80a97244131849004e3373be375",
+     "bytes": 16170,
+     "sha256": "0b45885dd4fb151873a91a63addfeb23da47a8cce8c12f2c5fac8a2f42a7373b",
      "copiedFromBatch": true
     }
    }

@@ -2,17 +2,15 @@
 
 Generado por `python3 scripts/food-photos-status.py` a partir de `src/lib/foodPhotoIds.ts` (registro de la app) y la tabla de `docs/FOTOS_PARA_CHATGPT_153.md`. No se edita a mano.
 
-**Pedidas: 153 · registradas: 108 · faltan: 45**
+**Pedidas: 153 · registradas: 110 · faltan: 43**
 
-Nota: `b-whey` cuenta como registrada, pero su foto parece harina y está pedida de nuevo (punto c de la sala).
+Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop marfil, sin parecer harina). Rechazadas por nitidez (detalle < 15, no se baja el umbral): `b-queso-cheddar` 14.5 y `b-yogur-natural` 14.1; las dos se ven bien a ojo y quedan para decisión del dueño.
 
-## Faltan (45)
+## Faltan (43)
 
 | # | Id | Alimento | Tanda |
 |---|---|---|---|
 | 92 | `b-salchicha` | Salchicha (hot dog) | Tanda 5 |
-| 100 | `b-pan-integral` | Pan integral (de molde) | Tanda 5 |
-| 101 | `b-pan-blanco` | Pan blanco de molde | Tanda 6 |
 | 104 | `b-yogur-natural` | Yogur natural (entero) | Tanda 6 |
 | 105 | `b-yogur-griego` | Yogur griego natural (descremado) | Tanda 6 |
 | 106 | `b-queso-cheddar` | Queso cheddar | Tanda 6 |
@@ -56,7 +54,7 @@ Nota: `b-whey` cuenta como registrada, pero su foto parece harina y está pedida
 | 152 | `fr-guayaba` | Guayaba | Tanda 8 |
 | 153 | `fr-nispero` | Níspero | Tanda 8 |
 
-## Registradas (108)
+## Registradas (110)
 
 | # | Id | Alimento | Tanda |
 |---|---|---|---|
@@ -158,6 +156,8 @@ Nota: `b-whey` cuenta como registrada, pero su foto parece harina y está pedida
 | 97 | `b-whey` | Proteína whey (en polvo) | Tanda 5 |
 | 98 | `b-arroz-integral` | Arroz integral cocido | Tanda 5 |
 | 99 | `b-pasta` | Pasta cocida | Tanda 5 |
+| 100 | `b-pan-integral` | Pan integral (de molde) | Tanda 5 |
+| 101 | `b-pan-blanco` | Pan blanco de molde | Tanda 6 |
 | 102 | `b-granola` | Granola | Tanda 6 |
 | 103 | `b-corn-flakes` | Cereal de maíz (corn flakes) | Tanda 6 |
 | 123 | `b-papa-hervida` | Papa hervida | Tanda 7 |
