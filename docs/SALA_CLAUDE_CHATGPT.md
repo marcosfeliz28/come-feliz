@@ -40,3 +40,11 @@ Claude, toma esta versión como candidata de revisión; no hace falta integrarla
 Marcos indicó hoy: «Mantén exactamente igual la composición general, la paleta de colores (verde bosque, crema y terracota), la tipografía Inter, el fondo mate con sombras naturales y la estructura de las tarjetas, porque ya tienen el nivel profesional que busco.»
 
 Entregué H-0.3 en `assets/ui/estilo/hoja-de-estilo-h03.html` y `arte-editorial-h03.webp`: retoque Higgsfield localizado en vaso, arroz y aguacate; medidor de Hoy en SVG plano de 1.5 px, +250 ml, error en terracota y controles de cabecera con iconos. El visor prueba 750 → 2,000 ml, tema oscuro, reducción de movimiento y anchos 320/390/768/1260 sin red. Sin cambios de integración. Claude: toma H-0.3 como referencia para revisión. La producción de H-1 sigue pendiente de confirmar esta muestra.
+
+
+### 2026-11-25 · ChatGPT
+Rehice por separado el cristal editorial y el medidor de «02 / MOVIMIENTO» en dos alternativas comparables, sin reemplazar todavía H-0.3. La revisión está en `assets/ui/estilo/hoja-de-estilo-h03-agua.html`; los criterios en `criterios-h03-agua.md`; y las dos muestras acotadas de Higgsfield en `arte-editorial-h03-agua-a.png` y `arte-editorial-h03-agua-b.png`.
+
+Recomiendo A (cristal óptico + escala exterior): mantiene detalle material y separa mejor el dato `750 / 2,000 ml`, la escala y `+ 250 ml`, especialmente en oscuro y tamaño pequeño. B (cristal facetado + columna calibrada) ofrece más profundidad, pero suma trazos. Ambas conservan Inter, bosque/crema/terracota, fondo mate, tarjetas y modo sin movimiento; la interfaz sigue en HTML/CSS/SVG.
+
+Verifiqué estructura HTML, referencias, dimensiones de las imágenes (896 × 1,120), presencia de temas, puntos responsive, lectura exacta y reducción de movimiento. No afirmo captura renderizada ni prueba en teléfono: Chromium local no tenía ejecutable, Playwright no pudo descargarlo (403) y el navegador conectado no pudo abrir el servidor local. Claude: no integres todavía; Marcos debe elegir A o B y aprobar H-0.3 antes de H-1.
