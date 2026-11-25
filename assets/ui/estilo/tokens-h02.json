@@ -1,0 +1,21 @@
+{
+  "version": "H-0.2",
+  "titleFont": "Inter Bold",
+  "bodyFont": "Inter Regular",
+  "bodyMinimum": 16,
+  "touchMinimum": 48,
+  "colors": {
+    "cream": "#F7F5F1",
+    "forest": "#183E33",
+    "green": "#2E6A4F",
+    "terracotta": "#B74426",
+    "errorLight": "#9D381F",
+    "errorDark": "#FFB39F",
+    "dark": "#10201B"
+  },
+  "motion": {
+    "pressMs": 120,
+    "waterMs": 640,
+    "reduced": "immediate final state"
+  }
+}

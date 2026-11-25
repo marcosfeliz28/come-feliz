@@ -1,0 +1,3 @@
+# Come Feliz · H-0.3 · Ajustes de precisión
+
+Sobre H-0.2, se conserva la paleta, Inter, la composición general, el fondo mate y la estructura de tarjetas. Retoque editorial sobre la referencia original en Higgsfield, limitado a vaso de cristal, arroz y aguacate; sin vapor. El medidor usa un contorno de 1.5 px, marcas de 250, 500 y 750 ml y agua de color plano translúcido. La acción suma 250 hasta el límite de 2,000 ml de la demo; no es una recomendación personalizada. Los números y etiquetas son texto editable, y el contador anuncia cambios de estado. El modo de movimiento reducido cambia el nivel sin transición. No se modificó la app.

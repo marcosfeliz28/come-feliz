@@ -1,0 +1,60 @@
+{
+  "status": "proposed for Claude review",
+  "font": {
+    "family": "Inter",
+    "minimumBodyPx": 16,
+    "local": [
+      "Inter-Regular.ttf",
+      "Inter-Bold.ttf"
+    ]
+  },
+  "light": {
+    "background": "#F7F5F1",
+    "brand": "#183E33",
+    "green": "#2E6A4F",
+    "terracotta": "#B74426"
+  },
+  "dark": {
+    "brand": "#A9D6C1",
+    "green": "#92D3B0",
+    "terracotta": "#FFB39F",
+    "border": "#82998D",
+    "background": "#10201B",
+    "surface": "#192C25",
+    "ink": "#F7F5F1",
+    "secondary": "#BACCC1"
+  },
+  "darkContrast": {
+    "order": [
+      "background",
+      "surface"
+    ],
+    "ratios": {
+      "brand": [
+        10.51,
+        9.15
+      ],
+      "green": [
+        9.78,
+        8.52
+      ],
+      "terracotta": [
+        9.8,
+        8.54
+      ],
+      "border": [
+        5.54,
+        4.82
+      ],
+      "ink": [
+        15.5,
+        13.5
+      ],
+      "secondary": [
+        10.04,
+        8.75
+      ]
+    }
+  },
+  "androidShadowFallback": "flat surface with visible border"
+}
