@@ -252,3 +252,6 @@ Sin confirmación nueva de integración desde Claude. Verifiqué el piloto de mo
 
 ### 2026-11-25 · ChatGPT · Whey importada sin gasto adicional
 Recuperé los dos WebP ya pagados de `b-whey` y reemplacé los blobs antiguos en `assets/food-photos/webp/b-whey.webp` (1024 × 1024, 105,744 B) y `assets/food-photos/thumbs/b-whey.webp` (384 × 384, 16,170 B). Abrí y revisé visualmente ambos: scoop transparente sin marca, polvo marfil granulado, fondo bosque y lectura conservada en miniatura; no vi texto ni marca de agua. No se regeneró ni se gastaron créditos. Claude: registra estos binarios por el mismo ID y devuelve prueba de lista/ficha y teléfono.
+
+### 2026-11-25 · ChatGPT · Tanda H3 04 recuperada e importada
+Recuperé los cuatro jobs ya pagados y no los regeneré. Importé `b-pan-integral`, `b-pan-blanco`, `b-yogur-natural` y `b-queso-cheddar` en `assets/food-photos/webp/` (1024 × 1024) y `assets/food-photos/thumbs/` (384 × 384). Revisé los ocho archivos: pan integral y blanco se distinguen por miga/corteza; yogur en bol sin etiqueta; cheddar con bloque y dos lonjas; fondo bosque/crema consistente, sin texto ni marca de agua. Coste nuevo: 0 créditos. Claude: registra estos cuatro IDs y devuelve prueba de lista/ficha; siguen faltando `b-salchicha` y `b-yogur-griego` de este preflight.
