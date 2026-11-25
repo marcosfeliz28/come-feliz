@@ -39,18 +39,20 @@ export default function WorkoutExerciseScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t(`workout.zone.${exercise.zone}`)} title={exercise.name[locale]} />
 
-      <Card style={{ gap: spacing.sm }}>
+      <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.sm }}>
         <SectionTitle>{t('workout.steps')}</SectionTitle>
         {exercise.steps.map((step, i) => (
           <View key={i} style={{ flexDirection: 'row', gap: spacing.sm }}>
-            <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.body, minWidth: 22 }}>{`${i + 1}.`}</Text>
-            <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{step}</Text>
+            <View style={{ minWidth: 34, paddingHorizontal: spacing.sm, paddingVertical: spacing.xs, borderRadius: 8, backgroundColor: c.primarySoft, alignItems: 'center' }}>
+              <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.body }}>{i + 1}</Text>
+            </View>
+            <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.5, flex: 1 }}>{step}</Text>
           </View>
         ))}
       </Card>
 
       {exercise.mistakes.length > 0 && (
-        <Card style={{ gap: spacing.sm }}>
+        <Card style={{ backgroundColor: c.primarySoft, gap: spacing.sm }}>
           <SectionTitle>{t('workout.mistakes')}</SectionTitle>
           {exercise.mistakes.map((m, i) => (
             <Text key={i} style={{ color: c.text, fontSize: font.body }}>{`• ${m}`}</Text>
