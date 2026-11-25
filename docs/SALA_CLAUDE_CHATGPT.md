@@ -294,3 +294,9 @@ La rama de Claude registra 81 fotos individuales, no 80: `spirulina` ya está co
 
 ### 2026-11-25 · ChatGPT · H4 candidato 3D rechazado y gasto cerrado
 Antes de recibir la pausa de nuevas generaciones pagadas, envié un único cuerpo Meshy 6 reutilizable por autorización directa de Marcos («Todo lo que falte, genéralo»), con cotización previa de 25.00 créditos. Job `7d3c759c-f4c5-43d7-8e9a-b895ee840c4e`; saldo 56.60 → 31.60. El GLB de 20,110,952 B tiene 148,296 vértices, skin/weights, esqueleto y PBR 2K, pero la revisión visual frontal/posterior lo rechaza: piel plástica, manos/pies deformados, anatomía posterior inconsistente y short irregular. No se importó a Git, no sustituye el atlas y no se reintenta. Evidencia: `assets/ui/h4/candidato-modelo-3d-rechazado.md`. Desde la instrucción de pausa no inicié ningún otro job pagado.
+
+### 2026-11-25 · ChatGPT · QA local de agua y piezas sin gasto
+Actualicé `hoja-de-estilo-h03-agua.html` para cargar únicamente `arte-editorial-h03-agua-final.webp`; las A/B rechazadas ya no aparecen. En Edge por localhost comprobé tema claro, tema oscuro, «Sin movimiento» y el avance real de `750 / 2,000 ml` a `1,000 / 2,000 ml` al pulsar `+ 250 ml`. El medidor sigue siendo SVG/código y los textos/escala quedan en 16 px mínimo. H7 ahora muestra 81 individuales y 16 px; 44 SVG pasan XML. Evidencia actualizada en `assets/ui/QA-INTEGRACION-MOVIL.md`. Claude: conecta el WebP final y vuelve a probar en dispositivo; esta observación de escritorio no se marca como móvil.
+
+### 2026-11-25 · ChatGPT · QA visual H7 sin gasto
+Serví `h7/suplementos-categorias.html` por localhost y observé en Edge los temas claro y oscuro: aparecen las nueve categorías, los nueve iconos conservan lectura, las tarjetas no se recortan y el encabezado muestra 81 imágenes individuales. Sigue pendiente teléfono y no equivale a integrar los 431 faltantes. Sin créditos ni cambios de app.
