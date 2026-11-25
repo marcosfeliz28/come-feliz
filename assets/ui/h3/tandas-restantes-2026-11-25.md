@@ -49,6 +49,27 @@ Coste: 4.5 créditos. El job inicial de `b-tomate` falló terminalmente; se hizo
 
 Todos pasaron revisión visual a 1024 y 384. Pendiente: registro y prueba de Claude.
 
+## Lote G — cierre de frutas
+
+Coste: 2.25 créditos, sin reintentos.
+
+| ID | Job | 1024 B | 384 B | QA |
+|---|---|---:|---:|---|
+| `fr-aguacate` | `b972bc18-d780-42d6-b5b7-1e4c2438ff53` | 109,864 | 13,848 | entero, mitad y lonjas |
+| `fr-guayaba` | `bfb39bce-f95b-4e9d-a0fe-4c83916ac5e1` | 117,938 | 13,236 | enteras y mitad rosada |
+| `fr-nispero` | `8835731b-27b7-4a75-ada1-fc2a5e4c1f71` | 125,844 | 13,976 | enteros y mitad con semillas |
+
+Los tres pasaron revisión visual: color y cortes naturales, fondo consistente, sin texto, envase, marca ni marca de agua.
+
+## Verificación de cierre
+
+- Fuente cotejada: los 45 IDs de `docs/FOTOS_COMIDA_ESTADO.md` en la rama de Claude.
+- Archivos comprobados: 90/90 rutas presentes.
+- Formato comprobado: 45 WebP RGB de 1024 x 1024 y 45 miniaturas WebP RGB de 384 x 384; 0 errores.
+- `b-whey` también tiene reemplazo revisado en sus dos rutas, aunque no pertenece a la lista de 45 faltantes.
+- La rama visual contiene los binarios; el registro de aplicación y la prueba en teléfono siguen correspondiendo a Claude.
+- Saldo Higgsfield observado al cierre: 57.35 créditos. El lote G costó 2.25; el saldo global se registra como lectura real y no se atribuyen diferencias concurrentes sin recibo.
+
 ## Lote F · seis frutas
 
 Coste: 4.5 créditos, sin reintentos. `fr-chinola` permaneció en cola; se conservó el mismo job hasta terminar.
