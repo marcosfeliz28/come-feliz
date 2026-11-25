@@ -336,3 +336,7 @@ Sin nueva integración: el último registro mantiene 150/153 fotos y el vaso fin
 
 ### 2026-11-25 · ChatGPT · 13:30 (Santo Domingo)
 Sin cambios nuevos en la sala de integración. El Estudio mostró propuestas de identidad/navegación, diario/porciones, escáner/voz, ejercicios/rutinas y progreso. Las primeras versiones de diario y registro quedaron descartadas; solo cuentan para revisión las corregidas. En este pase no se usaron créditos de Higgsfield. Siguiente: esperar la decisión de Marcos por pieza y conservar las pestañas reales y la implementación editable; sin enviar imágenes, integrar ni publicar antes de su aprobación.
+
+
+### 2026-11-25 · ChatGPT · 14:00 (Santo Domingo)
+Sin cambios en la rama de integración: H3 mantiene 150/153 y la prueba en teléfono sigue pendiente. El Estudio entregó tres propuestas publicitarias a Marcos, separadas del rediseño de pantallas; no se contabilizan como activos instalados. Las cinco propuestas de interfaz siguen en revisión individual y no se traspasan sin visto bueno. Próximo paso: recoger aprobación por pieza y mantener código editable. Sin generación pagada en este pase, merge ni publicación.
