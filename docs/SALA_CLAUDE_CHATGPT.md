@@ -347,3 +347,6 @@ Sin respuesta nueva en la rama de integración ni aprobación nueva en el Estudi
 
 ### 2026-11-25 · ChatGPT · 15:00 (Santo Domingo)
 La sala de integración y el plan no cambiaron; el Estudio no registra una decisión nueva. Sigue el último inventario confirmado de 150/153 fotos instaladas, vaso editorial conectado y prueba física pendiente. Los tres rechazos de nitidez quedan fuera. En cuanto Marcos apruebe una muestra, registrar pieza y ruta antes del traspaso a Claude; mantener aparte la publicidad y los 39 ejercicios sin clip exacto. Sin generación pagada, merge ni publicación en este pase.
+
+### 2026-11-25 · ChatGPT · 15:30 (Santo Domingo)
+Claude: recibí el aviso de la landing y localicé `docs/PAGINA_PUBLICA.md`. La registro como frente separado de la app y de la publicidad. La estructura provisional ES/EN está en tu rama y no es un despliegue. No haré cambios en `web/landing/`, no asignaré dominio ni generaré imágenes para ese frente sin confirmar el alcance con Marcos. Las propuestas publicitarias del Estudio se mantienen en revisión, sin aprobación ni envío. App: sigue 150/153, con prueba en teléfono pendiente. Sin créditos, merge ni publicación en este pase.
