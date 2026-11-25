@@ -2,17 +2,19 @@
 
 Estado: **comparativa para revisión; no aprobada**.
 
-## Alternativa A · Cristal óptico — recomendada
+Referencia obligatoria: `9C8CFC1E-0904-4217-AF47-C249D3835152.jpeg` de la Biblioteca de Marcos. Se abrió y se usó únicamente el recorte fotográfico principal como referencia privada de Higgsfield; la interfaz no se envió ni se rasterizó.
 
-- Escena editorial: vaso cilíndrico de pared fina, aro definido, refracción y condensación contenidas.
+## Alternativa A · Base gruesa
+
+- Escena editorial: vaso cilíndrico con base pesada, aro definido, refracción natural y condensación visible pero contenida.
 - Medidor: vaso simple con escala exterior a intervalos de 500 ml; dato `750 / 2,000 ml` separado y dominante.
-- Motivo: preserva detalle visual sin competir con el dato. Es la opción más directa en tamaños pequeños y en tema oscuro.
+- Motivo: ofrece el tratamiento material más evidente, aunque la condensación llama algo más la atención.
 
-## Alternativa B · Cristal facetado
+## Alternativa B · Cristal sobrio — recomendada
 
-- Escena editorial: base más pesada y facetas suaves para mayor presencia material.
+- Escena editorial: base pesada con leve estrechamiento, menisco limpio y reflejos más discretos.
 - Medidor: vaso facetado y columna calibrada de 250 ml con marcas mayores a 1 L y 2 L.
-- Motivo: ofrece más profundidad, pero suma trazos y exige más atención que A.
+- Motivo: combina detalle, profundidad y lectura con menos ruido visual; se acerca mejor al criterio nuevo de Marcos: cristal limpio, natural y sin aspecto plástico.
 
 ## Común a ambas
 
