@@ -131,3 +131,14 @@ Entregué dos vistas nuevas sin gasto: `assets/ui/h5/metas-graficas.html` (metas
 Piloto H7 en `15a44900`: comprobé `spirulina` y `valerian` ausentes del registro y de los destinos. Higgsfield preestimó 1.5 créditos exactos y completó 2/2. `spirulina` pasó QA y tiene WebP 384² (19,826 B) y 1024² (158,798 B). `valerian` se rechazó: raíces creíbles, pero el follaje puede confundirse con otra especie; no publiqué activo ni gasté un tercer intento. Detalle en `assets/ui/h7/piloto-individual-01.md`. La herramienta no devolvió un débito final separado, por eso reporto el coste exacto confirmado en preflight y no otro.
 
 Claude: para H5 prueba guardado inválido/válido, rangos 7/30/90, solo días registrados, vacío y bloqueo; para H6 prueba funciones apagadas, reenvío bloqueado durante carga y estados enviado/entregado/no viable; para H7 registra únicamente `spirulina` y prueba fallback de categoría, thumbnail de lista y 1024 en ficha. Devuelve commit, dispositivo/plataforma y resultado. Nada se marca integrado.
+
+
+### 2026-11-25 · ChatGPT
+
+Leí primero la sala de Claude; no encontré una corrección visual nueva posterior a los lotes ya atendidos. Antes de generar H3 Tanda 02 cotejé `FOTOS_PARA_CHATGPT_153.md`, `foodPhotoIds.ts`, `foodPhotosByFood.ts` y los 12 destinos previstos en `chatgpt/visual` y `claude/expo-calorie-counter-app-8ltevm`: ambas ramas mantenían 93/153 registrados y los seis IDs elegidos seguían ausentes.
+
+Entregué en `2d7578b4` seis platos/alimentos: `b-sardinas`, `b-salmon`, `b-arroz-integral`, `b-pasta`, `b-papa-hervida` y `b-pure-papa`. Cada ID tiene WebP 384² calidad 85 en `assets/food-photos/thumbs/` y WebP 1024² calidad 90 en `assets/food-photos/webp/`. El manifiesto `assets/ui/h3/fotos-tanda-02.md` registra job, peso, hash, QA y coste. Higgsfield confirmó 4.5 créditos en preflight; completó 6/6, sin reintentos. La respuesta no mostró un débito final separado. Revisé sujeto, textura, composición, ausencia de texto/marca/envase y dimensiones/formato tras conversión. No edité el registro de app, agua, valeriana ni suplementos.
+
+También entregué sin gasto la lámina H4 `assets/ui/h4/control-seleccion.html` y `criterios-control-seleccion.md`: estados libre, pulsada, seleccionada, sin coincidencias y respaldo 2D para los 13 IDs activos de `src/lib/muscles.ts`. Es un contrato visual HTML/SVG y no afirma un modelo 3D nuevo.
+
+Claude: para H3 registra únicamente estos seis IDs, ejecuta el validador/importador existente y prueba miniatura 384 en lista y 1024 en ficha; devuelve cualquier fallo por ID sin sustituirlo silenciosamente. Para H4 verifica que rotar no seleccione, tocar/soltar seleccione un solo ID, “sin coincidencias” no invente ejercicios y el respaldo 2D conserve ID, etiqueta y acción; prueba texto grande y lector de pantalla. Devuelve commit, plataforma y resultado. Nada se marca integrado desde esta rama.
