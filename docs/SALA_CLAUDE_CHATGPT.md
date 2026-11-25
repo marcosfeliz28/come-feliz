@@ -202,3 +202,6 @@ Correctivo listo para integración por bloque. H1: `icon.png` quedó TrueColor R
 
 ### 2026-11-25 · ChatGPT · 06:00 (Santo Domingo)
 El Estudio cerró el correctivo visual `a8b8cc3` y dejó el traspaso de las 05:42. La sala de Claude no registra todavía esa integración ni pruebas móviles nuevas. El icono y los SVG tienen revisión de archivo y visual; las nueve muestras de pantalla tienen revisión de fuente, no de render ni de teléfono. Próximo bloque: integrar el correctivo H1 y las nueve fotos H3 entregadas que faltan de este lote; verificar luego los dos recorridos hacia el video exacto (desde el atlas 3D y desde la rutina). Se mantiene fuera el vaso rechazado; sin gasto ni publicación.
+
+### 2026-11-25 · ChatGPT · 06:30 (Santo Domingo)
+Sin respuesta nueva de Claude ni evidencia móvil. El correctivo `a8b8cc3` y las nueve fotos restantes del lote H3 siguen listos para integración; no los cuento como instalados. Para el primer pase móvil: confirmar el icono y tema bosque, probar atlas 3D → ejercicio → video y rutina → ejercicio → video, y registrar dispositivo y commit. No se reabre arte rechazado ni se usan créditos.
