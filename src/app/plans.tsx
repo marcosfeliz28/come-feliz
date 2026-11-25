@@ -39,8 +39,8 @@ export default function PlansScreen() {
 
   return (
     <GalaxyScreen>
-      <View style={{ gap: spacing.sm }}>
-        <GEyebrow>{t('plans.hub.eyebrow')}</GEyebrow>
+      <View style={{ gap: spacing.sm, paddingVertical: spacing.lg, paddingHorizontal: spacing.xl, borderRadius: 20, backgroundColor: '#183E33' }}>
+        <GEyebrow color="#FFD0B9">{t('plans.hub.eyebrow')}</GEyebrow>
         <GTitle size={font.hero - 2}>{t('plans.sectionTitle')}</GTitle>
         <GBody muted>{t('plans.hub.subtitle', { coach })}</GBody>
       </View>
@@ -76,15 +76,16 @@ export default function PlansScreen() {
       <ProductCard accent="move" icon="barbell-outline" title={t('plans.hub.glutesTitle')} text={t('plans.hub.glutesCard')} pill={t('plans.hub.soon')} />
       {/* Personalized plans (Fase C): 4 to 16 weeks, each one on the same path as the challenges. Until then, «Próximamente». */}
       {(FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview ? (
-        <GCard accent="health">
+        <GCard accent="health" style={{ gap: spacing.lg, paddingVertical: spacing.xl }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
             <GIconBox icon="person-outline" accent="health" />
             <View style={{ flex: 1, gap: 6 }}>
               <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>{t('plans.planTitle')}</Text>
-              <Text style={{ color: galaxy.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{t('plans.planCard', { coach })}</Text>
+              <Text style={{ color: galaxy.textMuted, fontSize: font.body, lineHeight: Math.round(font.body * 1.45) }}>{t('plans.planCard', { coach })}</Text>
             </View>
           </View>
           <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{t('intake.weeksTitle')}</Text>
+          <GPill accent="health" icon="person-outline" label={t('plans.hub.directCheck')} />
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
             {PLAN_WEEKS.map((w) => (
               <GChip
@@ -96,7 +97,7 @@ export default function PlansScreen() {
               />
             ))}
           </View>
-          <GBody muted size={font.small}>
+          <GBody muted size={font.body}>
             {t('intake.notMedical')}
           </GBody>
         </GCard>
