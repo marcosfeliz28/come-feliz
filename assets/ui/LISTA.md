@@ -247,3 +247,12 @@ Auditoría sin créditos sobre la rama de Claude `788485aa`. Reutiliza el atlas 
 | `INVENTARIO-REUTILIZABLE-H2-H8.md` | SVG/WebP reales, usos seguros y carencias | Entregado |
 
 La variante oscura existente permanece intacta. No se modificó configuración de la app, no se rasterizó interfaz y no se usaron créditos.
+
+
+## H1 · Estados activos por forma
+
+| Archivos | Cambio | Estado |
+|---|---|---|
+| `h1/tabs/{hoy,progreso,coach,ajustes}-active.svg` | Silueta rellena; inactivos permanecen como contorno | Fuente revisada; render y teléfono pendientes |
+
+H4 actualizado contra el mapa de Claude: 26/61 movimientos conectados, 25/64 ejercicios propios con video y 39 sin video. No se duplicó su tabla ni se generaron clips.
