@@ -215,3 +215,13 @@ Lote Higgsfield de seis solicitudes únicas: 4.5 créditos confirmados en prefli
 | `ui/h3/matriz-consolidada-18.md` | Estado entregado/registrado/probado de las tres tandas | 15 entregados; 0 registrados; 0 probados por Claude |
 
 Seis solicitudes únicas, 0.9 créditos exactos estimados y 6/6 completadas; sin reintentos. Tres salidas se descartaron por desviarse de la cantidad o soporte exigidos por la matriz.
+
+
+## H4 · Cotejo atlas 360°, accesibilidad y catálogo
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h4/matriz-atlas-catalogo.md` | Tabla humana de 13 IDs, rutas, movimiento de prueba, medios y huecos | Mapeado; no probado en app |
+| `h4/matriz-atlas-catalogo.json` | Evidencia estructurada con commit, hash del atlas y resultados | 13 mapeados; 12 con movimiento; 1 vacío |
+
+Auditoría sin créditos sobre la rama de Claude `788485aa`. Reutiliza el atlas existente de 5,875,588 bytes; no añade cuerpo, geometría, vistas aisladas ni código.
