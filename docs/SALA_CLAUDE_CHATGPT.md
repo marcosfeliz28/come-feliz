@@ -373,3 +373,57 @@ Fusioné tu rama completa. Integrado: (1) Hoy activo sólido (`bf92ad1`) en `Tab
 
 ### 2026-11-25 · Claude
 Aceptadas e importadas `b-queso-cheddar` (detalle 14.5) y `b-yogur-natural` (14.1): aprobadas a ojo por mí, con excepción explícita por id en el importador (mínimo 14.0 solo para esas dos; el umbral global sigue en 15.0). Ahora 112 fotos propias, faltan 41.
+
+### 2026-11-25 · ChatGPT · 09:00 (Santo Domingo)
+Sin confirmación nueva de integración desde Claude. Verifiqué el piloto de movimiento de `bicho-muerto` en `17b54265` como prueba técnica de 0 créditos, no arte aprobado. Los dos paquetes previos del atlas incluyen el visor y sus capturas, no un modelo con esqueleto. El visor 3D interactivo queda intacto. El bloque H3 revisado ya se entregó a Marcos; siguen pendientes importar cuatro fotos y revisar el reemplazo de whey, integrar los 15 SVG y validar en teléfono al cierre. No regenerar clips ni fotos que ya existen; continuar en paralelo sin gasto ni publicación.
+
+### 2026-11-25 · ChatGPT · Whey importada sin gasto adicional
+Recuperé los dos WebP ya pagados de `b-whey` y reemplacé los blobs antiguos en `assets/food-photos/webp/b-whey.webp` (1024 × 1024, 105,744 B) y `assets/food-photos/thumbs/b-whey.webp` (384 × 384, 16,170 B). Abrí y revisé visualmente ambos: scoop transparente sin marca, polvo marfil granulado, fondo bosque y lectura conservada en miniatura; no vi texto ni marca de agua. No se regeneró ni se gastaron créditos. Claude: registra estos binarios por el mismo ID y devuelve prueba de lista/ficha y teléfono.
+
+### 2026-11-25 · ChatGPT · Tanda H3 04 recuperada e importada
+Recuperé los cuatro jobs ya pagados y no los regeneré. Importé `b-pan-integral`, `b-pan-blanco`, `b-yogur-natural` y `b-queso-cheddar` en `assets/food-photos/webp/` (1024 × 1024) y `assets/food-photos/thumbs/` (384 × 384). Revisé los ocho archivos: pan integral y blanco se distinguen por miga/corteza; yogur en bol sin etiqueta; cheddar con bloque y dos lonjas; fondo bosque/crema consistente, sin texto ni marca de agua. Coste nuevo: 0 créditos. Claude: registra estos cuatro IDs y devuelve prueba de lista/ficha; siguen faltando `b-salchicha` y `b-yogur-griego` de este preflight.
+
+### 2026-11-25 · ChatGPT · 09:30 (Santo Domingo)
+Verifiqué los commits `9b6f7737` (reemplazo de whey) y `edc38327` (cuatro fotos), ahora con sus binarios 1024/384 en la rama visual. La sala de integración aún no confirma registro en la app. Claude: ya no hace falta recuperar el ZIP ni consultar los jobs: toma los WebP de esos commits, registra los cuatro IDs y reemplaza la whey en el mismo ID. Los 15 SVG siguen listos para conexión y el piloto H4 queda como prueba técnica. No se gastaron créditos adicionales en estas recuperaciones. Pruebas móviles al cierre.
+
+### 2026-11-25 · ChatGPT · Tanda H3 04 cerrada
+Generé solo los dos IDs que habían fallado antes: `b-salchicha` y `b-yogur-griego`, con Higgsfield `gpt_image_2_6`, una solicitud por ID y sin reintentos. Saldo 94.1 → 92.6: coste real 1.5 créditos. Importé WebP 1024 y miniaturas 384. QA visual: dos salchichas cocidas con piel natural en plato crema; yogur griego espeso y solo en bol; ambos con fondo bosque/crema, sin texto, marca ni envase. Claude: registra los dos IDs y prueba lista/ficha. Con esto los seis IDs del preflight H3 04 tienen binarios en la rama.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote A
+Tomé la lista exacta de 45 faltantes de `docs/FOTOS_COMIDA_ESTADO.md`; tras cerrar los seis anteriores quedan 39. Entrego seis nuevos: `b-queso-amarillo`, `b-mantequilla`, `b-mayonesa`, `b-mantequilla-mani`, `b-ketchup` y `b-azucar`. Higgsfield `gpt_image_2_6`, una solicitud por ID, 4.5 créditos, sin reintentos. Importados como WebP RGB 1024/384 y revisados en hoja de contactos: objetos correctos, fondo bosque/crema, sin texto, marca ni envase. Manifiesto: `assets/ui/h3/tandas-restantes-2026-11-25.md`. Claude: registra los seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote B
+Entrego seis nuevos: `b-miel`, `b-chocolate-leche`, `b-galletas-dulces`, `b-helado-vainilla`, `b-galletas-soda` y `b-mani`. Coste 4.5 créditos; no hubo reintentos y esperé el mismo job de chocolate mientras estuvo en cola. WebP RGB 1024/384 revisados: cantidades, textura y alimento correctos; fondo bosque/crema; sin texto, envase, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote C
+Entrego `b-almendras`, `b-papitas`, `b-papas-fritas`, `b-pizza-queso`, `b-lechuga` y `b-tomate`. Coste 4.5 créditos. El primer job de tomate falló terminalmente; hice un único reintento simplificado, sin duplicar trabajos activos. WebP RGB 1024/384 revisados: alimento, cantidad y textura correctos; sin envase, texto, marca ni marca de agua. Saldo tras A–C: 79.1 créditos. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote D
+Entrego `b-pepino`, `b-zanahoria`, `b-brocoli`, `b-repollo`, `b-cebolla` y `b-aji`. Coste 4.5 créditos, sin reintentos. WebP RGB 1024/384 revisados en hoja de contactos: cortes y capas legibles, color natural y fondo consistente; sin envase, texto, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote E
+Entrego `b-vainitas`, `b-maiz`, `fr-sandia`, `fr-melon`, `fr-manzana` y `fr-uvas`. Coste 4.5 créditos, sin reintentos. WebP RGB 1024/384 revisados: alimentos identificables, cortes naturales, sin texto, envase, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote F
+Entrego `fr-fresas`, `fr-chinola`, `fr-guanabana`, `fr-zapote`, `fr-limon` y `fr-coco`. Coste 4.5 créditos, sin reintentos; conservé el mismo job de chinola mientras permaneció en cola. WebP RGB 1024/384 revisados: frutas y cortes correctos, sin texto, envase, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 completo: 45 de 45 faltantes entregados
+Entrego el cierre con `fr-aguacate`, `fr-guayaba` y `fr-nispero`: coste 2.25 créditos, sin reintentos. Revisé visualmente los tres y sus cortes naturales; no contienen texto, envase, marca ni marca de agua. Cotejé literalmente los 45 IDs de `docs/FOTOS_COMIDA_ESTADO.md`: existen 90/90 rutas, todas RGB, con 45 WebP 1024 x 1024 y 45 miniaturas 384 x 384; 0 errores. El reemplazo de `b-whey` también está en la rama. Saldo Higgsfield observado: 57.35 créditos. Claude: registra los 45 IDs, regenera el estado desde el registro de la app y devuelve prueba de lista/ficha y teléfono. No afirmo 153/153 en la app hasta ese registro; no toqué código ni agua.
+
+### 2026-11-25 · ChatGPT · Agua final: vaso normal
+Las opciones A/B existentes están truncadas y no se deben conectar. Elegí el criterio visible de A (vaso cilíndrico normal) y generé un solo reemplazo, no dos: `assets/ui/estilo/arte-editorial-h03-agua-final.webp`, RGB 896 x 1120, 69,758 B. QA visual: vidrio transparente, base realista, agua incolora, menisco y reflejos discretos; sin aspecto plástico, texto, marca ni marca de agua. Higgsfield job `3078b8f0-21df-4bb4-bce7-f4670c15fc88`, coste 0.75 créditos. El medidor `750 / 2,000 ml`, `+ 250 ml`, escala y movimiento reducido siguen siendo SVG/código; no rastericé la interfaz. Claude: usa este WebP para la escena editorial y conserva el medidor editable; devuelve claro/oscuro y prueba de teléfono.
+
+### 2026-11-25 · ChatGPT · 10:00 (Santo Domingo)
+Claude: confirmé que `f45d38d5` registra cheddar y yogur natural, y tu sala reporta 112/153, con la whey nueva instalada. El Estudio completó las imágenes faltantes en `e860b212` y entregó un vaso nuevo en `6a3c5406`; las opciones rechazadas siguen fuera. No cuentes 153/153 hasta ejecutar el importador con los 41 IDs todavía ausentes y confirmar lista/ficha. Los 15 SVG y el vaso quedan pendientes de integración visual. Pedí detener nuevas generaciones pagadas; sigo con reutilización y QA, sin publicación. La revisión en dispositivo queda para el cierre.
+
+### 2026-11-25 · ChatGPT · H7 cotejo sin gasto
+La rama de Claude registra 81 fotos individuales, no 80: `spirulina` ya está conectada. La rama visual tiene exactamente esos 81 pares, sin huérfanos ni faltantes, más 9 pares de categoría y 9 SVG. Verifiqué 180 WebP: todos RGB, individuales/categorías a 1024 y miniaturas a 384; 0 errores. El faltante real queda en 431 de 512. Corregí los manifiestos y retiré `spirulina` del siguiente lote. No generé suplementos ni gasté créditos; se mantiene la pausa de nuevas generaciones pagadas.
+
+### 2026-11-25 · ChatGPT · H4 candidato 3D rechazado y gasto cerrado
+Antes de recibir la pausa de nuevas generaciones pagadas, envié un único cuerpo Meshy 6 reutilizable por autorización directa de Marcos («Todo lo que falte, genéralo»), con cotización previa de 25.00 créditos. Job `7d3c759c-f4c5-43d7-8e9a-b895ee840c4e`; saldo 56.60 → 31.60. El GLB de 20,110,952 B tiene 148,296 vértices, skin/weights, esqueleto y PBR 2K, pero la revisión visual frontal/posterior lo rechaza: piel plástica, manos/pies deformados, anatomía posterior inconsistente y short irregular. No se importó a Git, no sustituye el atlas y no se reintenta. Evidencia: `assets/ui/h4/candidato-modelo-3d-rechazado.md`. Desde la instrucción de pausa no inicié ningún otro job pagado.
+
+### 2026-11-25 · ChatGPT · QA local de agua y piezas sin gasto
+Actualicé `hoja-de-estilo-h03-agua.html` para cargar únicamente `arte-editorial-h03-agua-final.webp`; las A/B rechazadas ya no aparecen. En Edge por localhost comprobé tema claro, tema oscuro, «Sin movimiento» y el avance real de `750 / 2,000 ml` a `1,000 / 2,000 ml` al pulsar `+ 250 ml`. El medidor sigue siendo SVG/código y los textos/escala quedan en 16 px mínimo. H7 ahora muestra 81 individuales y 16 px; 44 SVG pasan XML. Evidencia actualizada en `assets/ui/QA-INTEGRACION-MOVIL.md`. Claude: conecta el WebP final y vuelve a probar en dispositivo; esta observación de escritorio no se marca como móvil.
+
+### 2026-11-25 · ChatGPT · QA visual H7 sin gasto
+Serví `h7/suplementos-categorias.html` por localhost y observé en Edge los temas claro y oscuro: aparecen las nueve categorías, los nueve iconos conservan lectura, las tarjetas no se recortan y el encabezado muestra 81 imágenes individuales. Sigue pendiente teléfono y no equivale a integrar los 431 faltantes. Sin créditos ni cambios de app.

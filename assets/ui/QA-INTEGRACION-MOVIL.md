@@ -37,3 +37,11 @@ Criterio de estado: **archivo** = fuente inspeccionada o metadatos medidos; **vi
 El navegador de auditoría rechazó `file://` y también la carga de `localhost`; no se convirtió esa limitación en una aprobación visual. La revisión visual real se limitó a los rasteres H1/H7 abiertos localmente. No hay dispositivo ni simulador disponible en esta sesión.
 
 Estándar editorial aplicado: nada infantil, caricaturesco, brillante como plástico o con sombras exageradas. El control H4 es una representación de estados, no una aprobación de anatomía. El atlas final debe conservar fibras naturales, short deportivo, luz de estudio y profundidad creíble; 3D solo donde ayuda a seleccionar, UI plana y nítida.
+
+## Revisión local posterior — agua y H7
+
+- `hoja-de-estilo-h03-agua.html` se sirvió por localhost y se observó en Edge: el WebP final carga completo, claro y oscuro conservan lectura y el control «Sin movimiento» cambia a estado activo.
+- En movimiento reducido, `+ 250 ml` cambió el dato observado de `750 / 2,000 ml` a `1,000 / 2,000 ml` sin depender de animación. Se mantiene la escala exterior y el medidor SVG editable.
+- La muestra ya no carga las escenas A/B rechazadas; ambas referencias visibles apuntan al WebP final y solo se muestra la opción elegida.
+- Se corrigieron los textos auxiliares y la escala a 16 px mínimo. No es prueba en teléfono.
+- H7: 44 SVG pasan parseo XML; la muestra corrige 81 individuales y etiquetas de 16 px. Se observó en Edge en claro y oscuro: nueve categorías completas, iconos legibles y tarjetas sin recorte. Los 180 WebP pasan formato/dimensiones; no fue probada en teléfono.
