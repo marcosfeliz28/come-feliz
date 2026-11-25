@@ -39,6 +39,18 @@ export const SUPPLEMENT_CATEGORY_PHOTOS: Partial<Record<SupplementCategory, Supp
 
 /** One illustration per supplement id (assets/supplements/<id>), when delivered. */
 export const SUPPLEMENT_PHOTOS: Record<string, SupplementPhotoFiles> = {
+  'capsicum': { small: require('../../assets/supplements/thumbs/capsicum.webp'), large: require('../../assets/supplements/webp/capsicum.webp') },
+  'carrot': { small: require('../../assets/supplements/thumbs/carrot.webp'), large: require('../../assets/supplements/webp/carrot.webp') },
+  'clove': { small: require('../../assets/supplements/thumbs/clove.webp'), large: require('../../assets/supplements/webp/clove.webp') },
+  'coconut-water': { small: require('../../assets/supplements/thumbs/coconut-water.webp'), large: require('../../assets/supplements/webp/coconut-water.webp') },
+  'grape': { small: require('../../assets/supplements/thumbs/grape.webp'), large: require('../../assets/supplements/webp/grape.webp') },
+  'grapefruit': { small: require('../../assets/supplements/thumbs/grapefruit.webp'), large: require('../../assets/supplements/webp/grapefruit.webp') },
+  'honey': { small: require('../../assets/supplements/thumbs/honey.webp'), large: require('../../assets/supplements/webp/honey.webp') },
+  'mangosteen': { small: require('../../assets/supplements/thumbs/mangosteen.webp'), large: require('../../assets/supplements/webp/mangosteen.webp') },
+  'oats': { small: require('../../assets/supplements/thumbs/oats.webp'), large: require('../../assets/supplements/webp/oats.webp') },
+  'papaya': { small: require('../../assets/supplements/thumbs/papaya.webp'), large: require('../../assets/supplements/webp/papaya.webp') },
+  'pomegranate': { small: require('../../assets/supplements/thumbs/pomegranate.webp'), large: require('../../assets/supplements/webp/pomegranate.webp') },
+  'white-kidney-bean': { small: require('../../assets/supplements/thumbs/white-kidney-bean.webp'), large: require('../../assets/supplements/webp/white-kidney-bean.webp') },
   'acai': { small: require('../../assets/supplements/thumbs/acai.webp'), large: require('../../assets/supplements/webp/acai.webp') },
   'apple-cider-vinegar': { small: require('../../assets/supplements/thumbs/apple-cider-vinegar.webp'), large: require('../../assets/supplements/webp/apple-cider-vinegar.webp') },
   'ashwagandha': { small: require('../../assets/supplements/thumbs/ashwagandha.webp'), large: require('../../assets/supplements/webp/ashwagandha.webp') },
