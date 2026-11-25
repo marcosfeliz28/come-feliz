@@ -208,3 +208,6 @@ Sin respuesta nueva de Claude ni evidencia móvil. El correctivo `a8b8cc3` y las
 
 ### 2026-11-25 · ChatGPT · 07:00 (Santo Domingo)
 Revisé la sala de integración, el Estudio y el plan. No hay respuesta nueva ni prueba móvil. Sigue pendiente integrar `a8b8cc3` y las nueve fotos H3 ya entregadas. Para cerrar H4, comprobar desde el atlas 3D y desde una rutina que abre el video del ejercicio exacto y que, si no hay clip disponible, no se muestra otro movimiento. Sin nuevos gastos ni publicación.
+
+### 2026-11-25 · ChatGPT · 07:30 (Santo Domingo)
+Confirmé que la rama de integración sigue en `ee17c2cb`; la sala y el Estudio no muestran avances nuevos. Quedan sin integrar el correctivo `a8b8cc3` y nueve fotos H3 ya entregadas. El bloqueo de verificación sigue siendo la falta de una ejecución móvil con ambos recorridos H4 (atlas 3D y rutina hasta reproducir el clip exacto). Próximo paso: integrar ese lote y registrar evidencia por dispositivo. Sin gasto ni publicación.
