@@ -1500,8 +1500,8 @@
       ]
     },
     "foods": {
-      "es": "La piña tiene bromelina y la papaya tiene papaína, dos enzimas que ayudan a digerir proteínas.",
-      "en": "Pineapple has bromelain and papaya has papain, two enzymes that help digest proteins."
+      "es": "La piña tiene bromelina y la papaya tiene papaína, enzimas que ayudan a digerir proteínas.",
+      "en": "Pineapple has bromelain and papaya has papain, enzymes that help digest proteins."
     }
   },
   {
@@ -2371,12 +2371,14 @@
       "es": [
         "No lo uses si estás embarazada.",
         "Si estás dando pecho, tienes dolor abdominal fuerte o los síntomas persisten, consulta con tu médico.",
-        "Si tienes una reacción alérgica, deja de usarlo."
+        "Si tienes una reacción alérgica, deja de usarlo.",
+        "Consulta con tu médico antes de usarlo por más de 1 o 2 semanas."
       ],
       "en": [
         "Do not use it if you are pregnant.",
         "If you are breastfeeding, have severe abdominal pain or symptoms persist, ask your doctor.",
-        "If you have an allergic reaction, stop using it."
+        "If you have an allergic reaction, stop using it.",
+        "Check with your doctor before using it for more than 1 or 2 weeks."
       ]
     },
     "sources": [
@@ -2395,8 +2397,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "El fruto o semilla seca se infusiona con agua caliente unos minutos, se cuela y se bebe. Consulta antes de usarlo por más de una o dos semanas.",
-      "en": "The dried fruit or seed is steeped in hot water for a few minutes, strained and drunk. Check with a professional before using it for more than one or two weeks."
+      "es": "El fruto o semilla seca se infusiona con agua caliente unos minutos, se cuela y se bebe. Consulta antes de usarlo por tiempo prolongado.",
+      "en": "The dried fruit or seed is steeped in hot water for a few minutes, strained and drunk. Check with a professional before using it for a long time."
     },
     "forms": {
       "es": "Fruto o semilla seca para infusión, polvo y extractos, como seco, tintura o extracto fluido.",

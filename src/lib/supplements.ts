@@ -223,21 +223,33 @@ function pairList(v: unknown, path: string, min: number, max: number, itemMin: n
   return { es, en };
 }
 
-/** Text for the new wide-information fields: the usual rules, and no digits at all (amounts live only in `dose`). */
-function plain(v: unknown, path: string, min: number, max: number): string {
+/*
+ * Number words a wide field (howToTake, sideEffects, interactions, foods, forms) must never have: counts of units,
+ * servings, times or durations written in words are amounts in disguise («dos cápsulas», «ocho semanas»).
+ * Amounts live only in `dose`; limits from a monograph go in `cautions`, with digits. «un/una/one» are allowed.
+ */
+export const NUMBER_WORDS: Record<'es' | 'en', RegExp> = {
+  es: /\b(?:dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|once|doce|quince|veinte|treinta|cuarenta|sesenta|cien|ciento|onzas?|cucharadas?|cucharaditas?)\b/i,
+  en: /\b(?:two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|sixty|hundred|ounces?|tablespoons?|teaspoons?)\b/i,
+};
+
+/** Text for the new wide-information fields: the usual rules, no digits at all and no number words (amounts live only in `dose`). */
+function plain(v: unknown, path: string, min: number, max: number, lang: 'es' | 'en'): string {
   const s = text(v, path, min, max);
   if (/\d/.test(s)) fail(path, 'must not contain digits (amounts only in dose)');
+  const m = NUMBER_WORDS[lang].exec(s);
+  if (m) fail(path, `must not contain amounts in words (amounts only in dose): "${m[0]}"`);
   return s;
 }
 
 function plainPair(v: unknown, path: string, min: number, max: number): { es: string; en: string } {
   if (!isRecord(v) || Object.keys(v).sort().join(',') !== 'en,es') return fail(path, 'must have exactly es and en');
-  return { es: plain(v.es, `${path}.es`, min, max), en: plain(v.en, `${path}.en`, min, max) };
+  return { es: plain(v.es, `${path}.es`, min, max, 'es'), en: plain(v.en, `${path}.en`, min, max, 'en') };
 }
 
 function plainPairList(v: unknown, path: string, min: number, max: number, itemMin: number, itemMax: number) {
   const r = pairList(v, path, min, max, itemMin, itemMax);
-  for (const lang of ['es', 'en'] as const) r[lang].forEach((x, i) => plain(x, `${path}.${lang}[${i}]`, itemMin, itemMax));
+  for (const lang of ['es', 'en'] as const) r[lang].forEach((x, i) => plain(x, `${path}.${lang}[${i}]`, itemMin, itemMax, lang));
   return r;
 }
 

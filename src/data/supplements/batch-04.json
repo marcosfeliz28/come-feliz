@@ -33,11 +33,13 @@
     "cautions": {
       "es": [
         "Si tienes enfermedad del corazón o tomas anticoagulantes o medicamentos para la presión, pregunta antes de usarla.",
-        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico.",
+        "Si aporta cantidades altas de citrulina, consulta con un médico si la usas por más de 8 semanas."
       ],
       "en": [
         "If you have heart disease or take blood thinners or blood pressure medicines, ask before using it.",
-        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor.",
+        "If it provides high amounts of citrulline, ask a doctor if you use it for more than 8 weeks."
       ]
     },
     "sources": [
@@ -79,8 +81,8 @@
       ]
     },
     "howToTake": {
-      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. Si aporta cantidades altas de citrulina, consulta con un médico si lo usas por más de ocho semanas.",
-      "en": "If the product comes as a powder, mix it with liquid right before taking it. If it provides high amounts of citrulline, ask a doctor if you use it for more than eight weeks."
+      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. Si aporta cantidades altas de citrulina, consulta con un médico si lo usas por tiempo prolongado.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it. If it provides high amounts of citrulline, ask a doctor if you use it for a long time."
     },
     "forms": {
       "es": "Se vende en polvo y en cápsulas.",
@@ -1593,11 +1595,13 @@
     "cautions": {
       "es": [
         "Si tienes un problema del ánimo, psiquiátrico, diabetes o de la presión, o tomas antidepresivos, pregunta antes de usarla.",
-        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico.",
+        "Si se toma en cantidades altas, consulta con un médico si lo usas por más de 3 semanas."
       ],
       "en": [
         "If you have a mood, psychiatric, diabetes or heart condition, or take antidepressants, ask before using it.",
-        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor.",
+        "If taken in high amounts, ask a doctor if you use it for more than 3 weeks."
       ]
     },
     "sources": [
@@ -1639,8 +1643,8 @@
       ]
     },
     "howToTake": {
-      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. Si se toma en cantidades altas, consulta con un médico si lo usas por más de tres semanas.",
-      "en": "If the product comes as a powder, mix it with liquid right before taking it. If taken in high amounts, ask a doctor if you use it for more than three weeks."
+      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. Si se toma en cantidades altas, consulta con un médico si lo usas por tiempo prolongado.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it. If taken in high amounts, ask a doctor if you use it for a long time."
     },
     "forms": {
       "es": "Se vende en polvo y en cápsulas.",
@@ -1764,7 +1768,7 @@
       "en": [
         "The FDA advises not to buy or use it, even when it is listed under other names such as 'geranium extract'.",
         "Like other stimulants, it can affect blood pressure and heart rhythm.",
-        "If you already took it and have chest pain, shortness of breath or irregular heartbeat, seek medical care right away and talk to your doctor.",
+        "If you already took it and have chest pain, shortness of breath or irregular heartbeat, seek medical care right away.",
         "If you take medicines or have heart problems, talk to your doctor before using any stimulant."
       ]
     },
@@ -2509,11 +2513,13 @@
     "cautions": {
       "es": [
         "Puede interactuar con medicamentos para la anestesia; evítala antes de una cirugía salvo que tu médico lo indique.",
-        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+        "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico.",
+        "Como té, la fuente indica que puede usarse hasta 7 noches; como extracto, hasta 8 semanas."
       ],
       "en": [
         "It may interact with anesthesia drugs; avoid it before surgery unless your doctor recommends it.",
-        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor.",
+        "As a tea, the source says it may be used for up to 7 nights; as an extract, for up to 8 weeks."
       ]
     },
     "sources": [
@@ -2558,8 +2564,8 @@
       "en": "It is taken as a tea or as an extract."
     },
     "howToTake": {
-      "es": "Como té, la fuente indica que puede usarse hasta siete noches; el extracto, hasta ocho semanas.",
-      "en": "As a tea, the source says it may be used for up to seven nights; the extract for up to eight weeks."
+      "es": "Se toma como té o como extracto; la fuente pone un límite de tiempo distinto para cada forma (ver precauciones).",
+      "en": "Taken as a tea or as an extract; the source sets a different time limit for each form (see cautions)."
     }
   },
   {
@@ -2888,8 +2894,8 @@
       ]
     },
     "howToTake": {
-      "es": "En estudios se usó un extracto del fruto durante hasta tres meses.",
-      "en": "In studies a fruit extract was used for up to three months."
+      "es": "Se toma por la boca; en los estudios se usó un extracto del fruto.",
+      "en": "Taken by mouth; in studies a fruit extract was used."
     },
     "forms": {
       "es": "Se vende como extracto en polvo y en cápsulas.",
@@ -3469,8 +3475,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Se puede tomar con comida. Pregunta a tu médico si lo usas por más de seis meses. El fabricante dice que el polvo se toma con un vaso de agua.",
-      "en": "It can be taken with food. Ask your doctor if you use it for more than six months. The manufacturer says the powder is taken with a glass of water."
+      "es": "Se puede tomar con comida. Pregunta a tu médico si lo usas por tiempo prolongado. El fabricante dice que el polvo se toma con un vaso de agua.",
+      "en": "It can be taken with food. Ask your doctor if you use it for a long time. The manufacturer says the powder is taken with a glass of water."
     },
     "forms": {
       "es": "Se vende en polvo y en cápsulas blandas.",
@@ -3687,11 +3693,13 @@
     "cautions": {
       "es": [
         "Si notas fatiga visual que no mejora o empeora, consulta con tu médico.",
-        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico.",
+        "Pregunta a tu médico si lo usas por más de 3 meses con cantidades altas."
       ],
       "en": [
         "If eye strain persists or worsens, talk with your doctor.",
-        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor.",
+        "Ask your doctor if you use it for more than 3 months at high amounts."
       ]
     },
     "sources": [
@@ -3715,8 +3723,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Se toma por boca, en cápsula blanda con un vaso de agua. Pregunta a tu médico si lo usas por más de tres meses con cantidades altas.",
-      "en": "Taken by mouth, as a softgel with a glass of water. Ask your doctor if you use it for more than three months at high amounts."
+      "es": "Se toma por boca, en cápsula blanda con un vaso de agua. Pregunta a tu médico si lo usas por tiempo prolongado con cantidades altas.",
+      "en": "Taken by mouth, as a softgel with a glass of water. Ask your doctor if you use it for a long time at high amounts."
     },
     "forms": {
       "es": "Se vende en cápsulas blandas.",
@@ -3861,12 +3869,14 @@
       "es": [
         "No lo uses si eres alérgico a la leche de vaca.",
         "Si tienes diabetes, cáncer previo o un trastorno del sistema inmune, o tomas medicamentos que lo suprimen, consulta con tu médico.",
-        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico."
+        "Si tomas medicamentos, estás embarazada o amamantando, consulta con tu médico.",
+        "Pregunta a tu médico si lo usas por más de 12 semanas."
       ],
       "en": [
         "Do not use it if you are allergic to cow's milk.",
         "If you have diabetes, a history of cancer or an immune disorder, or take immune-suppressing medicines, talk with your doctor.",
-        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        "If you take medicines, are pregnant or are breastfeeding, talk with your doctor.",
+        "Ask your doctor if you use it for more than 12 weeks."
       ]
     },
     "sources": [
@@ -3906,8 +3916,8 @@
       "en": "It is sold as a powder, according to the official monograph."
     },
     "howToTake": {
-      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua. Pregunta a tu médico si lo usas por más de doce semanas.",
-      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water. Ask your doctor if you use it for more than twelve weeks."
+      "es": "Se toma por boca. El fabricante dice que el polvo se toma con un vaso de agua. Pregunta a tu médico si lo usas por tiempo prolongado.",
+      "en": "Taken by mouth. The manufacturer says the powder is taken with a glass of water. Ask your doctor if you use it for a long time."
     }
   },
   {

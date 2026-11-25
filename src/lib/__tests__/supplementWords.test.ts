@@ -113,6 +113,23 @@ describe('wide information and manufacturer-label sources (owner decision, 24 No
     expect(() => ok({ ...base, sideEffects: { es: ['Náuseas en 5 casos'], en: ['Nausea in 5 cases'] } })).toThrow(/digits/);
     expect(() => ok({ ...base, forms: { es: 'Cápsulas de 500 miligramos.', en: 'Capsules of 500 milligrams.' } })).toThrow();
   });
+  it('refuses amounts written in words in the wide fields, in both languages, in any case', () => {
+    const bad = (field: string, value: unknown) => expect(() => ok({ ...base, [field]: value })).toThrow(/amounts in words/);
+    bad('howToTake', { es: 'Se toma una a dos cucharaditas con agua.', en: 'Taken with water.' });
+    bad('howToTake', { es: 'Se toma con agua, según la etiqueta.', en: 'Take two capsules with water.' });
+    bad('howToTake', { es: 'Se toma DOS veces con comida.', en: 'Taken with food, per the label.' });
+    bad('howToTake', { es: 'Cápsulas con ocho onzas de agua o una bebida.', en: 'Capsules with a drink, per the label.' });
+    bad('sideEffects', { es: ['Náuseas durante cinco días'], en: ['Nausea'] });
+    bad('sideEffects', { es: ['Náuseas'], en: ['Nausea for Seven days'] });
+    bad('interactions', { es: ['Tómalo dos horas antes de otros medicamentos'], en: ['Other medicines'] });
+    bad('interactions', { es: ['Otros medicamentos'], en: ['Take it thirty minutes apart from medicines'] });
+    bad('foods', { es: 'Dos enzimas de la piña y la papaya.', en: 'Pineapple and papaya.' });
+    bad('forms', { es: 'Cápsulas, polvo o líquido.', en: 'Capsules, a tablespoon of powder or liquid.' });
+  });
+  it('does not ban «un/una/one», words that only contain a number word, or number words outside the wide fields', () => {
+    expect(() => ok({ ...base, howToTake: { es: 'Una cápsula con agua, según la etiqueta; ten cuidado.', en: 'One capsule with water, per the label; tennis players too.' } })).not.toThrow();
+    expect(() => ok({ ...base, cautions: { es: ['Si lo usas por más de 8 semanas, consulta con tu médico.', 'Consulta con tu médico dos veces.'], en: ['If you use it for more than 8 weeks, ask your doctor.', 'Ask your doctor twice.'] } })).not.toThrow();
+  });
   it('still forbids promises in the new fields and unknown source kinds', () => {
     expect(() => ok({ ...base, howToTake: { es: 'Es un producto que quema grasa rápido.', en: 'It is a fat burner for everyone.' } })).toThrow();
     expect(() => ok({ ...base, sources: [{ ...mf, kind: 'otro' }] })).toThrow(/kind/);

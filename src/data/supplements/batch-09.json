@@ -15,10 +15,10 @@
     },
     "usedFor": {
       "es": [
-        "El fabricante dice que se usa como hierba ayurvédica para el equilibrio hormonal femenino"
+        "El fabricante dice que es una hierba ayurvédica de uso tradicional"
       ],
       "en": [
-        "The manufacturer says it is used as an Ayurvedic herb for female hormonal balance"
+        "The manufacturer says it is an Ayurvedic herb of traditional use"
       ]
     },
     "evidence": "insuficiente",
@@ -46,8 +46,8 @@
       }
     ],
     "howToTake": {
-      "es": "Cápsulas, según la etiqueta dos tomas repartidas en la jornada, o como indique tu médico.",
-      "en": "Capsules; per the label, taken in two portions spread over the day, or as your doctor directs."
+      "es": "Cápsulas, repartidas durante el día según la etiqueta, o como indique tu médico.",
+      "en": "Capsules, spread over the day per the label, or as your doctor directs."
     },
     "forms": {
       "es": "Cápsulas de polvo de raíz orgánica; también se vende en polvo y en extracto líquido.",
@@ -125,68 +125,6 @@
         "en": "Per the manufacturer's label: 2 capsules a day (they hold 800 mg of moringa)."
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/313858.pdf"
-    },
-    "reviewed": false
-  },
-  {
-    "id": "neem-leaf",
-    "name": {
-      "es": "Neem (hoja)",
-      "en": "Neem (leaf)"
-    },
-    "aka": [
-      "Azadirachta indica"
-    ],
-    "category": "plantas",
-    "what": {
-      "es": "Hoja de neem (Azadirachta indica), un árbol usado en la medicina ayurvédica. Se vende en cápsulas, líquido y polvo.",
-      "en": "Neem leaf (Azadirachta indica), a tree used in Ayurvedic medicine. It is sold as capsules, liquid and powder."
-    },
-    "usedFor": {
-      "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
-      ],
-      "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
-      ]
-    },
-    "evidence": "insuficiente",
-    "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
-    },
-    "cautions": {
-      "es": [
-        "Mantén el frasco fuera del alcance de los niños y no lo uses si el sello está roto, según la etiqueta.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
-      ],
-      "en": [
-        "Keep the bottle out of children's reach and do not use it if the seal is broken, per the label.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
-      ]
-    },
-    "sources": [
-      {
-        "name": "Etiqueta del fabricante",
-        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/212649.pdf",
-        "kind": "fabricante"
-      }
-    ],
-    "howToTake": {
-      "es": "Cápsulas con agua, entre dos y tres tomas repartidas en la jornada, según la etiqueta.",
-      "en": "Capsules with water, in two or three portions spread over the day, per the label."
-    },
-    "forms": {
-      "es": "Cápsulas de hoja; también extracto líquido y polvo.",
-      "en": "Leaf capsules; also liquid extract and powder."
-    },
-    "dose": {
-      "kind": "label",
-      "text": {
-        "es": "Según la etiqueta del fabricante: 1 cápsula de 500 mg, de dos a tres veces al día, con agua.",
-        "en": "Per the manufacturer's label: 1 capsule of 500 mg, two to three times a day, with water."
-      },
-      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/212649.pdf"
     },
     "reviewed": false
   },
@@ -474,128 +412,6 @@
     "reviewed": false
   },
   {
-    "id": "muira-puama",
-    "name": {
-      "es": "Muira puama (raíz)",
-      "en": "Muira puama (root)"
-    },
-    "aka": [
-      "Ptychopetalum olacoides",
-      "madera de la potencia"
-    ],
-    "category": "plantas",
-    "what": {
-      "es": "Raíz de Ptychopetalum olacoides, un arbusto de la Amazonia conocido como «madera de la potencia». Se vende en cápsulas y líquido.",
-      "en": "Root of Ptychopetalum olacoides, an Amazon shrub known as «potency wood». It is sold as capsules and liquid."
-    },
-    "usedFor": {
-      "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
-      ],
-      "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
-      ]
-    },
-    "evidence": "insuficiente",
-    "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
-    },
-    "cautions": {
-      "es": [
-        "Mantén el frasco fuera del alcance de los niños y no lo uses si el sello está roto, según la etiqueta.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
-      ],
-      "en": [
-        "Keep the bottle out of children's reach and do not use it if the seal is broken, per the label.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
-      ]
-    },
-    "sources": [
-      {
-        "name": "Etiqueta del fabricante",
-        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/202984.pdf",
-        "kind": "fabricante"
-      }
-    ],
-    "howToTake": {
-      "es": "Cápsula con agua, de dos a tres tomas repartidas en la jornada, según la etiqueta.",
-      "en": "Capsule with water, in two or three portions spread over the day, per the label."
-    },
-    "forms": {
-      "es": "Cápsulas de raíz, extractos líquidos y polvo.",
-      "en": "Root capsules, liquid extracts and powder."
-    },
-    "dose": {
-      "kind": "label",
-      "text": {
-        "es": "Según la etiqueta del fabricante: 1 cápsula de 400 mg, de dos a tres veces al día, con agua.",
-        "en": "Per the manufacturer's label: 1 capsule of 400 mg, two to three times a day, with water."
-      },
-      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/202984.pdf"
-    },
-    "reviewed": false
-  },
-  {
-    "id": "catuaba",
-    "name": {
-      "es": "Catuaba (corteza)",
-      "en": "Catuaba (bark)"
-    },
-    "category": "plantas",
-    "what": {
-      "es": "Corteza de un árbol brasileño usado en la medicina tradicional. Se vende en cápsulas, polvo y líquidos.",
-      "en": "Bark of a Brazilian tree used in traditional medicine. It is sold as capsules, powder and liquids."
-    },
-    "usedFor": {
-      "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
-      ],
-      "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
-      ]
-    },
-    "evidence": "insuficiente",
-    "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
-    },
-    "cautions": {
-      "es": [
-        "La etiqueta no trae advertencias; eso no sustituye el consejo de un profesional de salud.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
-      ],
-      "en": [
-        "The label lists no warnings; that does not replace advice from a health professional.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
-      ]
-    },
-    "sources": [
-      {
-        "name": "Etiqueta del fabricante",
-        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/288419.pdf",
-        "kind": "fabricante"
-      }
-    ],
-    "howToTake": {
-      "es": "Cápsula con las comidas, repartida en tres tomas, según la etiqueta.",
-      "en": "Capsule with meals, in three portions, per the label."
-    },
-    "forms": {
-      "es": "Cápsulas, polvo de corteza y extractos líquidos.",
-      "en": "Capsules, bark powder and liquid extracts."
-    },
-    "dose": {
-      "kind": "label",
-      "text": {
-        "es": "Según la etiqueta del fabricante: 1 cápsula de 450 mg, 3 veces al día, con las comidas.",
-        "en": "Per the manufacturer's label: 1 capsule of 450 mg, 3 times a day, with meals."
-      },
-      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/288419.pdf"
-    },
-    "reviewed": false
-  },
-  {
     "id": "maca-negra",
     "name": {
       "es": "Maca negra",
@@ -611,16 +427,16 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
+        "Se toma por la boca para problemas de salud después de la menopausia, según MedlinePlus"
       ],
       "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
+        "People take it by mouth for health problems after menopause, according to MedlinePlus"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
+      "es": "MedlinePlus dice que no hay información confiable suficiente para saber si ayuda y que no hay buena evidencia científica para sus usos. La información del producto viene de la etiqueta del fabricante.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and no good scientific evidence for its uses. The product information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -637,6 +453,11 @@
         "name": "Etiqueta del fabricante",
         "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/329928.pdf",
         "kind": "fabricante"
+      },
+      {
+        "name": "MedlinePlus: Maca",
+        "url": "https://medlineplus.gov/druginfo/natural/555.html",
+        "kind": "oficial"
       }
     ],
     "howToTake": {
@@ -673,16 +494,16 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
+        "Se toma por la boca para problemas de salud después de la menopausia, según MedlinePlus"
       ],
       "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
+        "People take it by mouth for health problems after menopause, according to MedlinePlus"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
+      "es": "MedlinePlus dice que no hay información confiable suficiente para saber si ayuda y que no hay buena evidencia científica para sus usos. La información del producto viene de la etiqueta del fabricante.",
+      "en": "MedlinePlus says there is not enough reliable information to know whether it helps and no good scientific evidence for its uses. The product information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -699,6 +520,11 @@
         "name": "Etiqueta del fabricante",
         "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/330069.pdf",
         "kind": "fabricante"
+      },
+      {
+        "name": "MedlinePlus: Maca",
+        "url": "https://medlineplus.gov/druginfo/natural/555.html",
+        "kind": "oficial"
       }
     ],
     "howToTake": {
@@ -888,8 +714,8 @@
       }
     ],
     "howToTake": {
-      "es": "Cápsulas vegetales, tres en cada toma y varias tomas repartidas en la jornada, según la etiqueta.",
-      "en": "Vegetable capsules, three in each portion and several portions spread over the day, per the label."
+      "es": "Cápsulas vegetales, en varias tomas repartidas durante el día, según la etiqueta.",
+      "en": "Vegetable capsules, in several portions spread over the day, per the label."
     },
     "forms": {
       "es": "Cápsulas vegetales y polvo verde para mezclar con agua o batidos.",
@@ -921,10 +747,10 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
+        "El fabricante dice que aporta vitaminas, minerales, enzimas y proteína, y que apoya la energía y los antioxidantes"
       ],
       "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
+        "The manufacturer says it provides vitamins, minerals, enzymes and protein, and supports energy and antioxidants"
       ]
     },
     "evidence": "insuficiente",
@@ -1162,134 +988,6 @@
     "reviewed": false
   },
   {
-    "id": "lemon-verbena",
-    "name": {
-      "es": "Hierba luisa (extracto líquido)",
-      "en": "Lemon verbena (liquid extract)"
-    },
-    "aka": [
-      "Aloysia citriodora",
-      "lemon verbena"
-    ],
-    "category": "plantas",
-    "what": {
-      "es": "Hoja seca de Aloysia citriodora, la hierba luisa, en extracto líquido con alcohol para tomar en gotas.",
-      "en": "Dried leaf of Aloysia citriodora, lemon verbena, in an alcohol-based liquid extract taken in drops."
-    },
-    "usedFor": {
-      "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
-      ],
-      "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
-      ]
-    },
-    "evidence": "insuficiente",
-    "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
-    },
-    "cautions": {
-      "es": [
-        "Consulta con un médico antes de usarla durante el embarazo, si das pecho o si tomas medicinas, según la etiqueta.",
-        "La etiqueta dice que puede tener contraindicaciones y que no la uses si eres alérgica a algún ingrediente.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
-      ],
-      "en": [
-        "Talk with a doctor before using it during pregnancy, if you breastfeed or take medicines, per the label.",
-        "The label says it may have contraindications and not to use it if you are allergic to any ingredient.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
-      ]
-    },
-    "sources": [
-      {
-        "name": "Etiqueta del fabricante",
-        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/234045.pdf",
-        "kind": "fabricante"
-      }
-    ],
-    "howToTake": {
-      "es": "Gotas disueltas en jugo o agua, agitando bien el frasco antes de usar, según la etiqueta.",
-      "en": "Drops mixed into juice or water, shaking the bottle well first, per the label."
-    },
-    "forms": {
-      "es": "Extracto líquido en gotero; la hoja también se vende para té.",
-      "en": "Liquid extract with a dropper; the leaf is also sold for tea."
-    },
-    "dose": {
-      "kind": "label",
-      "text": {
-        "es": "Según la etiqueta del fabricante: hasta 30 gotas (1 mL) en 3 a 4 onzas de jugo o agua, hasta 4 veces al día.",
-        "en": "Per the manufacturer's label: up to 30 drops (1 mL) in 3 to 4 ounces of juice or water, up to 4 times a day."
-      },
-      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/234045.pdf"
-    },
-    "reviewed": false
-  },
-  {
-    "id": "black-ginger",
-    "name": {
-      "es": "Jengibre negro (Kaempferia parviflora)",
-      "en": "Black ginger (Kaempferia parviflora)"
-    },
-    "aka": [
-      "Kaempferia parviflora",
-      "krachai dam"
-    ],
-    "category": "plantas",
-    "what": {
-      "es": "Extracto del rizoma de Kaempferia parviflora, una planta de Tailandia parecida al jengibre. Se vende estandarizado en polimetoxiflavonas.",
-      "en": "Extract of the rhizome of Kaempferia parviflora, a Thai plant related to ginger. It is sold standardized to polymethoxyflavones."
-    },
-    "usedFor": {
-      "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
-      ],
-      "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
-      ]
-    },
-    "evidence": "insuficiente",
-    "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
-    },
-    "cautions": {
-      "es": [
-        "Mantén el frasco fuera del alcance de los niños y no lo uses si el sello está roto, según la etiqueta.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
-      ],
-      "en": [
-        "Keep the bottle out of children's reach and do not use it if the seal is broken, per the label.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
-      ]
-    },
-    "sources": [
-      {
-        "name": "Etiqueta del fabricante",
-        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/176446.pdf",
-        "kind": "fabricante"
-      }
-    ],
-    "howToTake": {
-      "es": "Una cápsula vegetal con agua, en una sola toma, según la etiqueta.",
-      "en": "One vegetable capsule with water, in a single portion, per the label."
-    },
-    "forms": {
-      "es": "Cápsulas vegetales de extracto.",
-      "en": "Vegetable capsules of extract."
-    },
-    "dose": {
-      "kind": "label",
-      "text": {
-        "es": "Según la etiqueta del fabricante: 1 cápsula vegetal de 100 mg al día, con agua (extracto con 15 % de polimetoxiflavonas).",
-        "en": "Per the manufacturer's label: 1 vegetable capsule of 100 mg a day, with water (extract with 15% polymethoxyflavones)."
-      },
-      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/176446.pdf"
-    },
-    "reviewed": false
-  },
-  {
     "id": "fadogia-agrestis",
     "name": {
       "es": "Fadogia agrestis",
@@ -1302,10 +1000,10 @@
     },
     "usedFor": {
       "es": [
-        "El fabricante lo clasifica como suplemento de salud masculina"
+        "El fabricante lo presenta como un extracto del tallo de una planta africana"
       ],
       "en": [
-        "The manufacturer classifies it as a men's health supplement"
+        "The manufacturer presents it as an extract of the stem of an African plant"
       ]
     },
     "evidence": "insuficiente",
@@ -1318,13 +1016,15 @@
         "No lo uses si estás embarazada, das pecho o eres menor de edad, según la etiqueta.",
         "La etiqueta pide no manejar maquinaria pesada hasta saber cómo te afecta.",
         "Si notas una reacción adversa, deja de usarlo y consulta enseguida con tu médico.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
+        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad.",
+        "No hay datos de seguridad en personas."
       ],
       "en": [
         "Do not use it if you are pregnant, breastfeeding or under age, per the label.",
         "The label asks you not to operate heavy machinery until you know how it affects you.",
         "If you notice an adverse reaction, stop using it and talk with your doctor right away.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
+        "Talk with your doctor before using it, especially if you take medicines or have a medical condition.",
+        "There are no safety data in people."
       ]
     },
     "sources": [
@@ -1430,27 +1130,29 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
+        "Se ha estudiado en animales como posible apoyo para la depresión; faltan ensayos en personas"
       ],
       "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
+        "Studied in animals as a possible support for depression; trials in people are needed"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
+      "es": "No hay una revisión oficial de seguridad ni de eficacia. Una revisión científica solo recoge evidencia en animales; la información del producto viene de la etiqueta del fabricante.",
+      "en": "There is no official review of safety or efficacy. A scientific review only gathers animal evidence; the product information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
         "No la uses si tomas un inhibidor de la MAO (un tipo de antidepresivo), según la etiqueta.",
         "Consulta con tu médico si tienes presión alta, enfermedad del corazón o del pulmón, según la etiqueta.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
+        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad.",
+        "Si tomas medicinas para el párkinson o productos con L-dopa, consulta con tu médico antes de usarlo, según la etiqueta."
       ],
       "en": [
         "Do not use it if you take an MAO inhibitor (a type of antidepressant), per the label.",
         "Talk with your doctor if you have high blood pressure, heart or lung disease, per the label.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
+        "Talk with your doctor before using it, especially if you take medicines or have a medical condition.",
+        "If you take Parkinson's medicines or products containing L-dopa, talk with your doctor before using it, per the label."
       ]
     },
     "sources": [
@@ -1458,11 +1160,16 @@
         "name": "Etiqueta del fabricante",
         "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/203153.pdf",
         "kind": "fabricante"
+      },
+      {
+        "name": "Mucuna pruriens y trastornos depresivos: revisión (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11587415/",
+        "kind": "oficial"
       }
     ],
     "howToTake": {
-      "es": "Cápsula con agua, según la etiqueta en una o dos tomas.",
-      "en": "Capsule with water, per the label in one or two portions."
+      "es": "Cápsula con agua, según la etiqueta.",
+      "en": "Capsule with water, per the label."
     },
     "interactions": {
       "es": [
@@ -1568,16 +1275,16 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
+        "Uso tradicional en la medicina china para el cansancio y el insomnio, según una revisión científica"
       ],
       "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
+        "Traditional use in Chinese medicine for fatigue and insomnia, according to a scientific review"
       ]
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
+      "es": "No hay una revisión oficial de seguridad ni de eficacia. El uso tradicional viene de una revisión científica y la información del producto, de la etiqueta del fabricante.",
+      "en": "There is no official review of safety or efficacy. The traditional use comes from a scientific review and the product information from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -1594,11 +1301,16 @@
         "name": "Etiqueta del fabricante",
         "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/5975.pdf",
         "kind": "fabricante"
+      },
+      {
+        "name": "Schisandra chinensis: revisión del conocimiento actual (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6412213/",
+        "kind": "oficial"
       }
     ],
     "howToTake": {
-      "es": "Cápsulas entre comidas, una o dos por toma, o como indique tu profesional de salud.",
-      "en": "Capsules between meals, one or two per portion, or as your health professional directs."
+      "es": "Cápsulas entre comidas, o como indique tu profesional de salud.",
+      "en": "Capsules between meals, or as your health professional directs."
     },
     "forms": {
       "es": "Cápsulas vegetales de extracto; también polvo, tinturas y té.",
@@ -1658,8 +1370,8 @@
       }
     ],
     "howToTake": {
-      "es": "Una cápsula vegetal con comida y agua, una o dos veces, según la etiqueta.",
-      "en": "One vegetable capsule with food and water, once or twice, per the label."
+      "es": "Una cápsula vegetal con comida y agua, según la etiqueta.",
+      "en": "A vegetable capsule with food and water, per the label."
     },
     "sideEffects": {
       "es": [
@@ -1735,8 +1447,8 @@
       }
     ],
     "howToTake": {
-      "es": "Una cápsula con agua, una o dos veces, según la etiqueta; solo para adultos.",
-      "en": "One capsule with water, once or twice, per the label; for adults only."
+      "es": "Una cápsula con agua, según la etiqueta; solo para adultos.",
+      "en": "A capsule with water, per the label; for adults only."
     },
     "forms": {
       "es": "Cápsulas de polvo de ambas raíces; también tés y mezclas líquidas.",
@@ -1799,8 +1511,8 @@
       }
     ],
     "howToTake": {
-      "es": "Cucharadas de jarabe, según la etiqueta con una toma de mantenimiento o varias en uso intensivo; puedes mezclarlo con agua.",
-      "en": "Spoonfuls of syrup, per the label with one maintenance portion or several for intensive use; you can mix it with water."
+      "es": "Jarabe medido según la etiqueta, en una toma de mantenimiento o en más tomas en uso intensivo; puedes mezclarlo con agua.",
+      "en": "Syrup measured per the label, as a maintenance serving or more servings in intensive use; you can mix it with water."
     },
     "forms": {
       "es": "Jarabe líquido; también gomitas, cápsulas y pastillas.",
@@ -1863,8 +1575,8 @@
       }
     ],
     "howToTake": {
-      "es": "Cápsulas con agua, de dos a tres veces, o como indique tu profesional de salud.",
-      "en": "Capsules with water, two to three times, or as your health professional directs."
+      "es": "Cápsulas con agua, según la etiqueta, o como indique tu profesional de salud.",
+      "en": "Capsules with water, per the label, or as your health professional directs."
     },
     "forms": {
       "es": "Cápsulas de hoja, extracto líquido y la hierba seca para cocinar.",
@@ -1992,8 +1704,8 @@
       }
     ],
     "howToTake": {
-      "es": "Una cápsula con o sin comida, dos veces, según la etiqueta, o como indique un profesional de salud.",
-      "en": "One capsule with or without food, twice, per the label, or as a health professional directs."
+      "es": "Una cápsula con o sin comida, según la etiqueta, o como indique un profesional de salud.",
+      "en": "A capsule with or without food, per the label, or as a health professional directs."
     },
     "interactions": {
       "es": [
@@ -2037,10 +1749,10 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
+        "El fabricante dice que se ha usado de forma tradicional como tónico para la resistencia física y mental"
       ],
       "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
+        "The manufacturer says it has traditionally been used as a tonic for physical and mental stamina"
       ]
     },
     "evidence": "insuficiente",
@@ -2066,8 +1778,8 @@
       }
     ],
     "howToTake": {
-      "es": "Una tableta entre comidas, dos veces, según la etiqueta.",
-      "en": "One tablet between meals, twice, per the label."
+      "es": "Una tableta entre comidas, según la etiqueta.",
+      "en": "A tablet between meals, per the label."
     },
     "forms": {
       "es": "Tabletas y cápsulas de hoja o extracto; también té.",
@@ -2192,8 +1904,8 @@
       }
     ],
     "howToTake": {
-      "es": "Una cápsula vegetal, una o dos veces, o como indique un profesional de salud.",
-      "en": "One vegetable capsule, once or twice, or as a health professional directs."
+      "es": "Una cápsula vegetal, según la etiqueta, o como indique un profesional de salud.",
+      "en": "A vegetable capsule, per the label, or as a health professional directs."
     },
     "forms": {
       "es": "Cápsulas vegetales de extracto; también polvo y líquidos.",
@@ -2225,10 +1937,10 @@
     },
     "usedFor": {
       "es": [
-        "El fabricante la ofrece para el bienestar sexual"
+        "El fabricante dice que es una hierba ayurvédica de uso tradicional"
       ],
       "en": [
-        "The manufacturer offers it for sexual wellness"
+        "The manufacturer says it is an Ayurvedic herb of traditional use"
       ]
     },
     "evidence": "insuficiente",
@@ -2256,8 +1968,8 @@
       }
     ],
     "howToTake": {
-      "es": "Cápsulas, dos veces, o como indique tu médico.",
-      "en": "Capsules, twice, or as your doctor directs."
+      "es": "Cápsulas, según la etiqueta, o como indique tu médico.",
+      "en": "Capsules, per the label, or as your doctor directs."
     },
     "forms": {
       "es": "Cápsulas de raíz orgánica y polvo.",
@@ -2350,10 +2062,10 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
+        "El fabricante dice que en China se usa para relajar la tensión y los espasmos del cuello y los hombros"
       ],
       "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
+        "The manufacturer says that in China it is used to relax tightness and spasms of the neck and shoulders"
       ]
     },
     "evidence": "insuficiente",
@@ -2381,8 +2093,8 @@
       }
     ],
     "howToTake": {
-      "es": "Dos tabletas entre comidas, dos veces, según la etiqueta.",
-      "en": "Two tablets between meals, twice, per the label."
+      "es": "Tabletas entre comidas, según la etiqueta.",
+      "en": "Tablets between meals, per the label."
     },
     "interactions": {
       "es": [
@@ -2455,8 +2167,8 @@
       }
     ],
     "howToTake": {
-      "es": "Dos cápsulas con agua en una sola toma, según la etiqueta; solo para adultos.",
-      "en": "Two capsules with water in a single portion, per the label; for adults only."
+      "es": "Cápsulas con agua en una sola toma, según la etiqueta; solo para adultos.",
+      "en": "Capsules with water in a single serving, per the label; for adults only."
     },
     "forms": {
       "es": "Cápsulas de raíz, polvo y líquidos.",
@@ -2469,68 +2181,6 @@
         "en": "Per the manufacturer's label: 2 capsules (900 mg of root) a day, with water."
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/308569.pdf"
-    },
-    "reviewed": false
-  },
-  {
-    "id": "yacon-root",
-    "name": {
-      "es": "Yacón (raíz)",
-      "en": "Yacon (root)"
-    },
-    "aka": [
-      "Smallanthus sonchifolius"
-    ],
-    "category": "plantas",
-    "what": {
-      "es": "Raíz del yacón (Smallanthus sonchifolius), una planta de los Andes de sabor dulce. Se vende en cápsulas y polvo.",
-      "en": "Root of yacon (Smallanthus sonchifolius), a sweet-tasting plant from the Andes. It is sold as capsules and powder."
-    },
-    "usedFor": {
-      "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
-      ],
-      "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
-      ]
-    },
-    "evidence": "insuficiente",
-    "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
-    },
-    "cautions": {
-      "es": [
-        "Mantén el frasco fuera del alcance de los niños y no lo uses si el sello está roto, según la etiqueta.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
-      ],
-      "en": [
-        "Keep the bottle out of children's reach and do not use it if the seal is broken, per the label.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
-      ]
-    },
-    "sources": [
-      {
-        "name": "Etiqueta del fabricante",
-        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/187576.pdf",
-        "kind": "fabricante"
-      }
-    ],
-    "howToTake": {
-      "es": "Una cápsula con agua antes de comer, dos veces, según la etiqueta.",
-      "en": "One capsule with water before meals, twice, per the label."
-    },
-    "forms": {
-      "es": "Cápsulas de raíz, polvo y jarabe.",
-      "en": "Root capsules, powder and syrup."
-    },
-    "dose": {
-      "kind": "label",
-      "text": {
-        "es": "Según la etiqueta del fabricante: 1 cápsula de 400 mg, 2 veces al día, con agua antes de las comidas.",
-        "en": "Per the manufacturer's label: 1 capsule of 400 mg, 2 times a day, with water before meals."
-      },
-      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/187576.pdf"
     },
     "reviewed": false
   },
@@ -2581,8 +2231,8 @@
       }
     ],
     "howToTake": {
-      "es": "Cápsulas, dos veces, o como indique tu médico.",
-      "en": "Capsules, twice, or as your doctor directs."
+      "es": "Cápsulas, según la etiqueta, o como indique tu médico.",
+      "en": "Capsules, per the label, or as your doctor directs."
     },
     "forms": {
       "es": "Cápsulas de raíz orgánica y polvo.",
@@ -2614,10 +2264,10 @@
     },
     "usedFor": {
       "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
+        "El fabricante dice que se considera una hierba de la medicina ayurvédica para apoyar la digestión"
       ],
       "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
+        "The manufacturer says it is considered an Ayurvedic medicine herb to support healthy digestion"
       ]
     },
     "evidence": "insuficiente",
@@ -2643,8 +2293,8 @@
       }
     ],
     "howToTake": {
-      "es": "Una cápsula, dos veces, de preferencia después de comer y con agua tibia, según la etiqueta.",
-      "en": "One capsule, twice, preferably after meals and with warm water, per the label."
+      "es": "Una cápsula, de preferencia después de comer y con agua tibia, según la etiqueta.",
+      "en": "A capsule, preferably after meals and with warm water, per the label."
     },
     "forms": {
       "es": "Cápsulas y tabletas de extracto y polvo de fruto.",
@@ -2707,8 +2357,8 @@
       }
     ],
     "howToTake": {
-      "es": "Una a dos cucharaditas con agua tibia después de comer, según la etiqueta.",
-      "en": "One to two teaspoons with warm water after eating, per the label."
+      "es": "Polvo con agua tibia después de comer, según la etiqueta.",
+      "en": "Powder with warm water after eating, per the label."
     },
     "forms": {
       "es": "Polvo de fruto; también tabletas y cápsulas.",
@@ -2725,68 +2375,6 @@
     "reviewed": false
   },
   {
-    "id": "kale-powder",
-    "name": {
-      "es": "Col rizada (kale) en polvo",
-      "en": "Kale powder"
-    },
-    "aka": [
-      "kale"
-    ],
-    "category": "plantas",
-    "what": {
-      "es": "Hojas de col rizada deshidratadas y molidas en polvo para mezclar con agua.",
-      "en": "Kale leaves dehydrated and ground into a powder to mix with water."
-    },
-    "usedFor": {
-      "es": [
-        "Se vende como suplemento de hierbas; la etiqueta no indica un uso concreto"
-      ],
-      "en": [
-        "Sold as an herbal supplement; the label does not state a specific use"
-      ]
-    },
-    "evidence": "insuficiente",
-    "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
-    },
-    "cautions": {
-      "es": [
-        "Si tomas anticoagulantes, consulta con tu médico antes de usar productos de hojas verdes, porque contienen vitamina K.",
-        "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
-      ],
-      "en": [
-        "If you take blood thinners, talk with your doctor before using leafy greens products, because they contain vitamin K.",
-        "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
-      ]
-    },
-    "sources": [
-      {
-        "name": "Etiqueta del fabricante",
-        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/284515.pdf",
-        "kind": "fabricante"
-      }
-    ],
-    "howToTake": {
-      "es": "Un poco de polvo mezclado en un vaso de agua, con las comidas, según la etiqueta.",
-      "en": "A little powder stirred into a glass of water, with meals, per the label."
-    },
-    "forms": {
-      "es": "Polvo para mezclar con agua o batidos; también cápsulas.",
-      "en": "Mixing powder for water or smoothies; also capsules."
-    },
-    "dose": {
-      "kind": "label",
-      "text": {
-        "es": "Según la etiqueta del fabricante: 1/4 de cucharadita (1000 mg) en un vaso de agua, 3 veces al día, con las comidas.",
-        "en": "Per the manufacturer's label: 1/4 teaspoon (1000 mg) in a glass of water, 3 times a day, with meals."
-      },
-      "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/284515.pdf"
-    },
-    "reviewed": false
-  },
-  {
     "id": "hyaluronic-acid",
     "name": {
       "es": "Ácido hialurónico (oral)",
@@ -2798,8 +2386,8 @@
     ],
     "category": "otros",
     "what": {
-      "es": "Molécula que el cuerpo tiene en la piel y las articulaciones. En suplemento se toma por la boca, casi siempre como hialuronato de sodio, en cápsulas o tabletas.",
-      "en": "A molecule the body has in skin and joints. As a supplement it is taken by mouth, usually as sodium hyaluronate, in capsules or tablets."
+      "es": "Molécula que el cuerpo tiene en la piel y las articulaciones. En suplemento se toma por la boca, casi siempre como hialuronato de sodio, en cápsulas, tabletas o líquido.",
+      "en": "A molecule the body has in skin and joints. As a supplement it is taken by mouth, usually as sodium hyaluronate, in capsules, tablets or liquid."
     },
     "usedFor": {
       "es": [
@@ -2820,12 +2408,12 @@
       "es": [
         "No se ha establecido cuánto tomar; la cantidad de los estudios no es una recomendación personal.",
         "Si estás embarazada o dando pecho, no lo uses sin consultar con tu médico.",
-        "Si tomas aspirina, antiinflamatorios u otros medicamentos, consulta con tu médico antes de usarlo."
+        "Si tomas medicamentos o tienes una enfermedad, consulta con tu médico antes de usarlo."
       ],
       "en": [
         "An amount has not been established; the amounts in studies are not personal advice.",
         "If you are pregnant or breastfeeding, do not use it without talking with your doctor.",
-        "If you take aspirin, anti-inflammatory drugs or other medicines, talk with your doctor before using it."
+        "If you take medicines or have a medical condition, talk with your doctor before using it."
       ]
     },
     "sources": [
@@ -2839,27 +2427,15 @@
       }
     ],
     "howToTake": {
-      "es": "Se toma por la boca, en cápsula o tableta, con agua. Sigue la etiqueta del producto y la indicación de tu médico.",
-      "en": "Taken by mouth as a capsule or tablet, with water. Follow the product label and your doctor's advice."
+      "es": "Se toma por la boca, en cápsula, tableta o líquido. En el ensayo de la fuente se usó una solución líquida por la mañana. Sigue la etiqueta del producto y la indicación de tu médico.",
+      "en": "Taken by mouth as a capsule, tablet or liquid. The trial in the source used a liquid solution in the morning. Follow the product label and your doctor's advice."
     },
     "sideEffects": {
       "es": [
-        "Malestar de estómago leve",
-        "Erupción en la piel, en casos poco frecuentes"
+        "En un ensayo con adultos sanos solo se reportaron eventos leves, sin un patrón relacionado con el tratamiento"
       ],
       "en": [
-        "Mild stomach upset",
-        "Skin rash, in uncommon cases"
-      ]
-    },
-    "interactions": {
-      "es": [
-        "Aspirina y antiinflamatorios: pide consejo a tu médico",
-        "Hierbas como ginkgo o hierba de San Juan: pide consejo a tu médico"
-      ],
-      "en": [
-        "Aspirin and anti-inflammatory drugs: ask your doctor",
-        "Herbs such as ginkgo or St. John's wort: ask your doctor"
+        "In a trial in healthy adults only mild events were reported, with no treatment-related pattern"
       ]
     },
     "foods": {
@@ -3127,7 +2703,7 @@
         "Appearance of hair, skin and nails, according to small studies"
       ]
     },
-    "evidence": "limitada",
+    "evidence": "insuficiente",
     "evidenceNote": {
       "es": "No hay una revisión oficial de la mezcla. Revisiones de la literatura dicen que la evidencia en personas sanas es débil y que las etiquetas a veces prometen más de lo que se ha probado.",
       "en": "There is no official review of the blend. Literature reviews say evidence in healthy people is weak and that labels sometimes claim more than has been shown."

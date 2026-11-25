@@ -405,8 +405,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Por vía oral, como hierba seca en polvo o extractos no estandarizados. La monografía indica una frecuencia de tres veces; no dice si se toma con comida.",
-      "en": "Orally, as dried herb powder or non-standardized extracts. The monograph gives a frequency of three times."
+      "es": "Por vía oral, como hierba seca en polvo o extractos no estandarizados, con la frecuencia que indica la monografía.",
+      "en": "Orally, as dried herb powder or non-standardized extracts, with the frequency the monograph gives."
     },
     "sideEffects": {
       "es": [
@@ -1183,11 +1183,11 @@
     "interactions": {
       "es": [
         "Puede aumentar el riesgo de sangrado con anticoagulantes o antiplaquetarios; usa precaución.",
-        "Deja de usarla al menos dos semanas antes de una cirugía programada."
+        "Deja de usarla antes de una cirugía programada, según indique tu médico."
       ],
       "en": [
         "It may increase bleeding risk with anticoagulant or antiplatelet drugs; use caution.",
-        "Stop using it at least two weeks before a scheduled surgery."
+        "Stop using it before a scheduled surgery, as your doctor directs."
       ]
     },
     "forms": {
@@ -1267,11 +1267,11 @@
     "interactions": {
       "es": [
         "Puede bajar el azúcar en sangre; vigílala si usas medicamentos para la diabetes.",
-        "Deja de usarlo al menos dos semanas antes de una cirugía programada."
+        "Deja de usarlo antes de una cirugía programada, según indique tu médico."
       ],
       "en": [
         "It may lower blood sugar; monitor it if you use diabetes medicines.",
-        "Stop using it at least two weeks before a scheduled surgery."
+        "Stop using it before a scheduled surgery, as your doctor directs."
       ]
     },
     "forms": {
@@ -1334,10 +1334,6 @@
       "source": "https://medlineplus.gov/druginfo/natural/480.html"
     },
     "reviewed": false,
-    "howToTake": {
-      "es": "conviene consultar antes con un profesional de salud.",
-      "en": "it is best to consult a health professional first."
-    },
     "sideEffects": {
       "es": [
         "El aceite por boca puede causar daño grave al hígado y a los riñones, y al sistema nervioso."

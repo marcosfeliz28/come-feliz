@@ -2856,8 +2856,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Se toma por vía oral. El fabricante indica tomarlo en una o dos tomas, o como te indique tu profesional de salud.",
-      "en": "Taken by mouth. The manufacturer says to take it in one or two servings, or as your health professional directs."
+      "es": "Se toma por vía oral. El fabricante indica seguir las tomas de la etiqueta, o como te indique tu profesional de salud.",
+      "en": "Taken by mouth. The manufacturer says to follow the servings on the label, or as your health professional directs."
     },
     "forms": {
       "es": "Se vende en polvo.",
@@ -3056,12 +3056,14 @@
       "es": [
         "MedlinePlus lo considera posiblemente seguro por la boca y no describe efectos secundarios específicos.",
         "Los antibióticos pueden reducir su efecto: tómalo al menos 2 horas antes o después de ellos.",
-        "En embarazo, lactancia y bebés prematuros muy pequeños no hay información suficiente. Consulta con tu médico antes de usarlo."
+        "En embarazo, lactancia y bebés prematuros muy pequeños no hay información suficiente. Consulta con tu médico antes de usarlo.",
+        "Tómalo al menos 2 horas antes o después de los antibióticos."
       ],
       "en": [
         "MedlinePlus considers it possibly safe by mouth and does not describe specific side effects.",
         "Antibiotics can reduce its effect: take it at least 2 hours before or after them.",
-        "In pregnancy, breastfeeding and very small premature infants there is not enough information. Talk with your doctor before using it."
+        "In pregnancy, breastfeeding and very small premature infants there is not enough information. Talk with your doctor before using it.",
+        "Take it at least 2 hours before or after antibiotics."
       ]
     },
     "sources": [
@@ -3072,10 +3074,10 @@
     ],
     "interactions": {
       "es": [
-        "Antibióticos: pueden reducir su efecto; tómalo al menos dos horas antes o después de ellos."
+        "Antibióticos: pueden reducir su efecto; tómalo separado de ellos, según la etiqueta o tu médico."
       ],
       "en": [
-        "Antibiotics: may reduce its effect; take it at least two hours before or after them."
+        "Antibiotics: may reduce its effect; take it apart from them, as the label or your doctor says."
       ]
     },
     "dose": {

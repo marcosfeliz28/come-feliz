@@ -120,8 +120,8 @@
       }
     ],
     "howToTake": {
-      "es": "Se toma por la boca, en cápsula, tableta o gomita, de treinta a sesenta minutos antes de dormir, según la etiqueta.",
-      "en": "Taken by mouth as a capsule, tablet or gummy, thirty to sixty minutes before bedtime, as the label says."
+      "es": "Se toma por la boca, en cápsula, tableta o gomita, antes de dormir, según la etiqueta.",
+      "en": "Taken by mouth as a capsule, tablet or gummy, before bedtime, as the label says."
     },
     "sideEffects": {
       "es": [
@@ -210,8 +210,8 @@
       }
     ],
     "howToTake": {
-      "es": "Se toma por la boca, de treinta a sesenta minutos antes de dormir, según la etiqueta del producto.",
-      "en": "Taken by mouth, thirty to sixty minutes before bedtime, as the product label says."
+      "es": "Se toma por la boca, antes de dormir, según la etiqueta del producto.",
+      "en": "Taken by mouth, before bedtime, as the product label says."
     },
     "sideEffects": {
       "es": [
@@ -302,8 +302,8 @@
       }
     ],
     "howToTake": {
-      "es": "Se toma por cucharadas o en cápsulas blandas, o se añade a ensaladas sin calentarlo. Sigue la etiqueta.",
-      "en": "Taken by the spoonful or as softgels, or added to salads without heating. Follow the label."
+      "es": "Se toma como aceite o en cápsulas blandas, o se añade a ensaladas sin calentarlo. Sigue la etiqueta.",
+      "en": "Taken as an oil or in softgels, or added to salads without heating. Follow the label."
     },
     "sideEffects": {
       "es": [
@@ -374,8 +374,8 @@
       }
     ],
     "howToTake": {
-      "es": "Se toman gotas o un chorrito, solos o en agua, de quince a sesenta minutos antes de comer, según la etiqueta.",
-      "en": "Drops or a splash are taken, alone or in water, fifteen to sixty minutes before eating, as the label says."
+      "es": "Se toman gotas o un chorrito, solos o en agua, antes de comer, según la etiqueta.",
+      "en": "Drops or a splash are taken, alone or in water, before eating, as the label says."
     },
     "sideEffects": {
       "es": [
@@ -414,86 +414,6 @@
         "en": "Adults: according to the gentian monograph, 0.1 to 6 grams of dried root a day, 15 to 60 minutes before meals."
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=gentian2&lang=eng"
-    },
-    "reviewed": false
-  },
-  {
-    "id": "apple-cider-vinegar-gummies",
-    "name": {
-      "es": "Vinagre de manzana en gomitas",
-      "en": "Apple cider vinegar gummies"
-    },
-    "category": "otros",
-    "what": {
-      "es": "Vinagre de manzana en forma de gomitas masticables. Suelen traer azúcar o pectina y menos ácido que el vinagre líquido.",
-      "en": "Apple cider vinegar as chewable gummies. They usually contain sugar or pectin and less acid than liquid vinegar."
-    },
-    "usedFor": {
-      "es": [
-        "Uso popular para el peso y el azúcar en sangre, sin evidencia sólida"
-      ],
-      "en": [
-        "Popular use for weight and blood sugar, without solid evidence"
-      ]
-    },
-    "evidence": "insuficiente",
-    "evidenceNote": {
-      "es": "MedlinePlus dice que no hay suficiente información fiable para saber si el vinagre de manzana ayuda con la obesidad, la diabetes u otros usos. No habla de las gomitas.",
-      "en": "MedlinePlus says there is not enough reliable information to know whether apple cider vinegar helps with obesity, diabetes or other uses. It does not discuss gummies."
-    },
-    "cautions": {
-      "es": [
-        "Grandes cantidades por mucho tiempo pueden bajar el potasio; no pases de lo que dice la etiqueta.",
-        "Si tomas digoxina o insulina, consulta con tu médico.",
-        "Las gomitas pueden tener azúcar y dañar los dientes; si tienes diabetes, consulta con tu médico.",
-        "Si estás embarazada o dando pecho, consulta con tu médico."
-      ],
-      "en": [
-        "Large amounts for a long time may lower potassium; do not go over what the label says.",
-        "If you take digoxin or insulin, talk with your doctor.",
-        "Gummies may contain sugar and harm teeth; if you have diabetes, talk with your doctor.",
-        "If you are pregnant or breastfeeding, talk with your doctor."
-      ]
-    },
-    "sources": [
-      {
-        "name": "MedlinePlus: Apple cider vinegar",
-        "url": "https://medlineplus.gov/druginfo/natural/816.html"
-      }
-    ],
-    "howToTake": {
-      "es": "Se mastican según la etiqueta, con o sin comida. Sigue la cantidad del producto y la de tu médico.",
-      "en": "Chewed as the label says, with or without food. Follow the product's amount and your doctor's advice."
-    },
-    "sideEffects": {
-      "es": [
-        "Molestias de estómago o acidez",
-        "Náuseas",
-        "Daño al esmalte de los dientes"
-      ],
-      "en": [
-        "Stomach upset or heartburn",
-        "Nausea",
-        "Damage to tooth enamel"
-      ]
-    },
-    "interactions": {
-      "es": [
-        "Digoxina: el potasio bajo aumenta sus efectos",
-        "Insulina y medicamentos para la diabetes: pueden bajar el potasio o el azúcar"
-      ],
-      "en": [
-        "Digoxin: low potassium increases its effects",
-        "Insulin and diabetes medicines: may lower potassium or sugar"
-      ]
-    },
-    "foods": {
-      "es": "Se hace con manzanas fermentadas.",
-      "en": "It is made from fermented apples."
-    },
-    "forms": {
-      "es": "Gomitas masticables.",
-      "en": "Chewable gummies."
     },
     "reviewed": false
   },
@@ -804,8 +724,8 @@
       }
     ],
     "howToTake": {
-      "es": "Se disuelve el polvo en agua o se toman cápsulas, a veces en dos tomas. Sigue la etiqueta y la guía de tu médico.",
-      "en": "The powder is dissolved in water or capsules are taken, sometimes in two portions. Follow the label and your doctor's guidance."
+      "es": "Se disuelve el polvo en agua o se toman cápsulas, a veces repartido en varias tomas. Sigue la etiqueta y la guía de tu médico.",
+      "en": "The powder is dissolved in water or capsules are taken, sometimes split into several servings. Follow the label and your doctor's guidance."
     },
     "sideEffects": {
       "es": [
@@ -1194,96 +1114,6 @@
     "forms": {
       "es": "Gomitas, tabletas masticables y líquido.",
       "en": "Gummies, chewable tablets and liquid."
-    },
-    "reviewed": false
-  },
-  {
-    "id": "prenatal-vitamin",
-    "name": {
-      "es": "Vitamina prenatal",
-      "en": "Prenatal vitamin"
-    },
-    "category": "vitaminas",
-    "what": {
-      "es": "Multivitamínico hecho para el embarazo y la lactancia. Suele traer ácido fólico, hierro, calcio y otras vitaminas. Elegir cuál usar es una decisión de tu médico.",
-      "en": "Multivitamin made for pregnancy and breastfeeding. It usually has folic acid, iron, calcium and other vitamins. Choosing which one to use is your doctor's decision."
-    },
-    "usedFor": {
-      "es": [
-        "Aportar nutrientes que se necesitan en el embarazo, según indique tu médico"
-      ],
-      "en": [
-        "Providing nutrients needed in pregnancy, as your doctor says"
-      ]
-    },
-    "evidence": "moderada",
-    "evidenceNote": {
-      "es": "MedlinePlus explica que el ácido fólico antes y durante el embarazo es importante y que se debe tomar solo lo que recomienda el profesional de salud. El producto y la cantidad los decide tu médico.",
-      "en": "MedlinePlus explains that folic acid before and during pregnancy is important and that you should take only what your health care provider recommends. The product and amount are decided by your doctor."
-    },
-    "cautions": {
-      "es": [
-        "Consulta con tu médico para elegir el producto y la cantidad; esta ficha no es un consejo personal.",
-        "Tomar de más de un suplemento puede dar un exceso de vitaminas o hierro; avisa a tu médico de todo lo que tomas.",
-        "Guárdala fuera del alcance de los niños: el hierro de estas vitaminas es peligroso si lo toman por error."
-      ],
-      "en": [
-        "Talk with your doctor to choose the product and amount; this entry is not personal advice.",
-        "Taking more than one supplement can give too many vitamins or too much iron; tell your doctor everything you take.",
-        "Keep it out of reach of children: the iron in these vitamins is dangerous if swallowed by mistake."
-      ]
-    },
-    "sources": [
-      {
-        "name": "MedlinePlus: Folic acid and birth defect prevention",
-        "url": "https://medlineplus.gov/ency/article/002092.htm"
-      },
-      {
-        "name": "MedlinePlus: Iron overdose",
-        "url": "https://medlineplus.gov/ency/article/002659.htm"
-      }
-    ],
-    "howToTake": {
-      "es": "Se toma por la boca, con comida si el hierro cae mal, según lo indique tu médico y la etiqueta.",
-      "en": "Taken by mouth, with food if iron upsets your stomach, as your doctor and the label say."
-    },
-    "sideEffects": {
-      "es": [
-        "Estreñimiento",
-        "Náuseas o molestias de estómago",
-        "Heces oscuras por el hierro"
-      ],
-      "en": [
-        "Constipation",
-        "Nausea or stomach upset",
-        "Dark stools from iron"
-      ]
-    },
-    "interactions": {
-      "es": [
-        "Antibióticos y medicamentos para la tiroides: el hierro y el calcio pueden bajar su absorción",
-        "Antiácidos: pueden bajar la absorción del hierro"
-      ],
-      "en": [
-        "Antibiotics and thyroid medicines: iron and calcium may lower their absorption",
-        "Antacids: may lower iron absorption"
-      ]
-    },
-    "foods": {
-      "es": "Verduras de hoja verde, legumbres, cítricos, carnes, huevos y lácteos aportan estos nutrientes.",
-      "en": "Green leafy vegetables, legumes, citrus, meat, eggs and dairy provide these nutrients."
-    },
-    "forms": {
-      "es": "Tabletas, cápsulas y gomitas.",
-      "en": "Tablets, capsules and gummies."
-    },
-    "dose": {
-      "kind": "none",
-      "text": {
-        "es": "Esta ficha no da una cantidad; la decide tu médico según tu caso.",
-        "en": "This entry gives no amount; your doctor decides it based on your case."
-      },
-      "source": "https://medlineplus.gov/ency/article/002092.htm"
     },
     "reviewed": false
   },

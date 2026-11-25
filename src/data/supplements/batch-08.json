@@ -30,14 +30,14 @@
         "Puede causar nerviosismo, insomnio, palpitaciones y presión alta. Si sientes dolor en el pecho o el corazón irregular, déjala y consulta con tu médico.",
         "Un poco de polvo puro puede equivaler a muchas tazas de café; mídelo con cuidado.",
         "Evítala si tienes presión alta, glaucoma o problemas del corazón; consulta con tu médico.",
-        "No la combines con bebidas energéticas ni con otros estimulantes.",
+        "No la combines con bebidas energéticas ni con otros estimulantes; con mucha cafeína, espera 3 a 4 horas entre tomas.",
         "Si estás embarazada o dando pecho, no pases de trescientos miligramos de cafeína en 24 horas y consulta con tu médico."
       ],
       "en": [
         "It may cause nervousness, insomnia, palpitations and high blood pressure. If you feel chest pain or an irregular heartbeat, stop and talk with your doctor.",
         "A small amount of pure powder can equal many cups of coffee; measure it carefully.",
         "Avoid it if you have high blood pressure, glaucoma or heart problems; talk with your doctor.",
-        "Do not combine it with energy drinks or other stimulants.",
+        "Do not combine it with energy drinks or other stimulants; with high caffeine amounts, wait 3 to 4 hours between intakes.",
         "If you are pregnant or breastfeeding, do not go over three hundred milligrams of caffeine in 24 hours and talk with your doctor."
       ]
     },
@@ -61,8 +61,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Por vía oral, en las formas aceptadas; los shots energéticos se toman de una vez. Si el producto aporta mucha cafeína, la monografía indica esperar de tres a cuatro horas entre tomas.",
-      "en": "Orally, in the accepted forms; energy shots are taken at once. For products with a high caffeine content, the monograph says to wait three to four hours between intakes."
+      "es": "Por vía oral, en las formas aceptadas; los shots energéticos se toman de una vez. Si el producto aporta mucha cafeína, la monografía indica esperar entre tomas.",
+      "en": "Orally, in the accepted forms; energy shots are taken at once. For products with a high caffeine content, the monograph says to wait between intakes."
     },
     "sideEffects": {
       "es": [
@@ -153,8 +153,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Por vía oral, unas dos a cuatro horas antes del ejercicio para ciertos usos de recuperación y rendimiento.",
-      "en": "Orally, about two to four hours before exercise for certain recovery and performance uses."
+      "es": "Por vía oral, antes del ejercicio, con el margen que indique la etiqueta, para ciertos usos de recuperación y rendimiento.",
+      "en": "Orally, before exercise, with the lead time the label gives, for certain recovery and performance uses."
     },
     "interactions": {
       "es": [
@@ -233,8 +233,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Por vía oral. La monografía de carnitina indica tomarla unas dos a cuatro horas antes del ejercicio para ciertos usos.",
-      "en": "Orally. The carnitine monograph says to take it about two to four hours before exercise for certain uses."
+      "es": "Por vía oral. La monografía de carnitina indica tomarla antes del ejercicio para ciertos usos.",
+      "en": "Orally. The carnitine monograph says to take it before exercise for certain uses."
     },
     "interactions": {
       "es": [
@@ -406,8 +406,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Por vía oral, en polvo mezclado con líquido justo antes de tomarlo. La monografía indica una fase de carga de cinco a siete días o de al menos cuatro semanas, o sin carga durante al menos cuatro semanas.",
-      "en": "Orally, as a powder mixed with liquid just before taking it. The monograph describes a loading phase of five to seven days or at least four weeks, or no loading for at least four weeks."
+      "es": "Por vía oral, en polvo mezclado con líquido justo antes de tomarlo. La monografía describe una fase de carga o una toma sin carga, según el uso.",
+      "en": "Orally, as a powder mixed with liquid just before taking it. The monograph describes a loading phase or a no-loading approach, depending on the use."
     },
     "sideEffects": {
       "es": [
@@ -550,12 +550,14 @@
       "es": [
         "Puede causar malestar de estómago o diarrea.",
         "Si tienes enfermedad del corazón o tomas medicamentos para la presión, consulta con tu médico.",
-        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla."
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "Si la usas en cantidades altas, consulta si la tomas por más de 8 semanas."
       ],
       "en": [
         "It may cause stomach upset or diarrhea.",
         "If you have heart disease or take blood pressure medicines, talk with your doctor.",
-        "If you are pregnant or breastfeeding, ask your doctor before using it."
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "If you use it at high amounts, ask if you take it for more than 8 weeks."
       ]
     },
     "sources": [
@@ -580,11 +582,11 @@
     "interactions": {
       "es": [
         "Consulta a un profesional de salud si tienes enfermedad cardiovascular o tomas medicamentos para el corazón, la disfunción eréctil o anticoagulantes.",
-        "Consulta si lo usarás por más de ocho semanas en cantidades altas."
+        "Consulta si lo usarás por tiempo prolongado en cantidades altas."
       ],
       "en": [
         "Ask a health professional if you have cardiovascular disease or take heart, erectile dysfunction or blood-thinning medicines.",
-        "Ask a professional if you will use it for more than eight weeks at high amounts."
+        "Ask a professional if you will use it for a long time at high amounts."
       ]
     },
     "forms": {
@@ -1296,10 +1298,6 @@
       "source": "https://www.nccih.nih.gov/health/yohimbe"
     },
     "reviewed": false,
-    "howToTake": {
-      "es": "Se toma por vía oral como suplemento.",
-      "en": "Taken orally as a supplement."
-    },
     "sideEffects": {
       "es": [
         "Malestar de estómago, taquicardia, ansiedad y presión alta.",
@@ -1416,10 +1414,6 @@
     "forms": {
       "es": "Se vende como suplemento dietético en tiendas y en línea.",
       "en": "Sold as a dietary supplement in stores and online."
-    },
-    "howToTake": {
-      "es": "Se mezcla una medida con agua en una botella mezcladora y se toma antes de entrenar, según la etiqueta del fabricante.",
-      "en": "One scoop is mixed with water in a shaker bottle and taken before training, per the manufacturer's label."
     }
   },
   {
@@ -1481,10 +1475,6 @@
       "source": "https://www.nccih.nih.gov/health/tips/tips-know-the-facts-about-supplements-marketed-for-weight-loss"
     },
     "reviewed": false,
-    "howToTake": {
-      "es": "Se toma por vía oral como suplemento.",
-      "en": "Taken orally as a supplement."
-    },
     "sideEffects": {
       "es": [
         "Los productos con cafeína o guaraná pueden subir el ritmo cardíaco y causar latidos irregulares.",
@@ -1563,10 +1553,6 @@
       "source": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
     },
     "reviewed": false,
-    "howToTake": {
-      "es": "Se toma por vía oral como suplemento.",
-      "en": "Taken orally as a supplement."
-    },
     "sideEffects": {
       "es": [
         "Daño al hígado, incluidos casos graves.",
@@ -1581,11 +1567,11 @@
     },
     "interactions": {
       "es": [
-        "Usar dos o más productos a la vez, incluidos estimulantes, puede aumentar el riesgo de reacciones graves.",
+        "Usar varios productos a la vez, incluidos estimulantes, puede aumentar el riesgo de reacciones graves.",
         "No lo dejes de golpe sin consejo médico, porque puede haber problemas de abstinencia."
       ],
       "en": [
-        "Using two or more products at once, including stimulants, may increase the risk of serious reactions.",
+        "Using several products at once, including stimulants, may increase the risk of serious reactions.",
         "Do not stop abruptly without medical advice, since withdrawal problems can occur."
       ]
     },
@@ -1776,13 +1762,13 @@
     "cautions": {
       "es": [
         "Puede dar sueño: ten cuidado si vas a conducir o usar máquinas.",
-        "Con cantidades altas, no lo mezcles con alcohol y pregunta a tu médico si lo usas por más de unas semanas.",
+        "Con cantidades altas, no lo mezcles con alcohol y pregunta a tu médico si lo usas por más de 4 semanas.",
         "Si tomas medicamentos para dormir o para la presión, consulta con tu médico.",
         "Si estás embarazada o amamantando, no lo tomes sin hablar con tu médico."
       ],
       "en": [
         "It may cause drowsiness: take care if you drive or use machines.",
-        "At higher amounts do not mix it with alcohol, and ask your doctor if you use it for more than a few weeks.",
+        "At higher amounts do not mix it with alcohol, and ask your doctor if you use it for more than 4 weeks.",
         "If you take sleep or blood pressure medicines, ask your doctor.",
         "If you are pregnant or breastfeeding, do not take it without talking with your doctor."
       ]
@@ -1806,12 +1792,12 @@
       "es": [
         "Evita combinarlo con alcohol en productos con alto contenido de GABA.",
         "Consulta a un profesional de salud si estás embarazada o amamantando.",
-        "Consulta a un profesional si lo usas por más de cuatro semanas."
+        "Consulta a un profesional si lo usas por tiempo prolongado."
       ],
       "en": [
         "Avoid combining it with alcohol in products with high GABA content.",
         "Ask a health professional if you are pregnant or breastfeeding.",
-        "Ask a professional if you use it for more than four weeks."
+        "Ask a professional if you use it for a long time."
       ]
     },
     "forms": {
@@ -1984,12 +1970,12 @@
       "es": [
         "Consulta si estás embarazada o amamantando.",
         "Consulta si tienes presión alta o glaucoma.",
-        "Consulta si lo usas por más de ocho semanas en cantidades altas."
+        "Consulta si lo usas por tiempo prolongado en cantidades altas."
       ],
       "en": [
         "Ask if you are pregnant or breastfeeding.",
         "Ask if you have high blood pressure or glaucoma.",
-        "Ask if you use it for more than eight weeks at high amounts."
+        "Ask if you use it for a long time at high amounts."
       ]
     },
     "forms": {
@@ -2986,10 +2972,6 @@
       "source": "https://www.nccih.nih.gov/health/bitter-orange"
     },
     "reviewed": false,
-    "howToTake": {
-      "es": "Se toma por vía oral como suplemento, a menudo para bajar de peso o para el rendimiento deportivo.",
-      "en": "Taken orally as a supplement, often for weight loss or sports performance."
-    },
     "sideEffects": {
       "es": [
         "Se han reportado ritmos cardíacos anormales, infartos y derrames cerebrales con productos de naranja amarga.",

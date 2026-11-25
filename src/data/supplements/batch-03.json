@@ -63,8 +63,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Se toma por boca, como tableta, cápsula o gotas líquidas, una a tres veces según el producto, tu edad y tu condición. Sigue las instrucciones de la etiqueta o de tu médico.",
-      "en": "Taken by mouth as a tablet, capsule or liquid drops, one to three times depending on the product, your age and your condition. Follow the product label or your doctor's directions."
+      "es": "Se toma por boca, como tableta, cápsula o gotas líquidas, con la frecuencia que indique el producto, tu edad y tu condición. Sigue las instrucciones de la etiqueta o de tu médico.",
+      "en": "Taken by mouth as a tablet, capsule or liquid drops, as often as the product, your age and your condition call for. Follow the product label or your doctor's directions."
     },
     "forms": {
       "es": "Se vende en tabletas, cápsulas y gotas líquidas, sola o junto con otras vitaminas.",
@@ -1423,11 +1423,13 @@
     "cautions": {
       "es": [
         "En cantidades altas puede causar diarrea y molestias del estómago.",
-        "Puede interactuar con algunos medicamentos; consulta con tu médico antes de usarlo."
+        "Puede interactuar con algunos medicamentos; consulta con tu médico antes de usarlo.",
+        "Si tienes dolor de estómago, náuseas, vómito o cambios intestinales por más de 2 semanas, habla con tu médico antes de usarlo."
       ],
       "en": [
         "In high amounts it can cause diarrhea and stomach upset.",
-        "It can interact with some medicines; talk with your doctor before using it."
+        "It can interact with some medicines; talk with your doctor before using it.",
+        "If you have stomach pain, nausea, vomiting or bowel changes for more than 2 weeks, talk with your doctor before using it."
       ]
     },
     "sources": [
@@ -1473,14 +1475,14 @@
     },
     "interactions": {
       "es": [
-        "Otros medicamentos: tómalos al menos dos horas antes o dos horas después del citrato de magnesio.",
+        "Otros medicamentos: tómalos separados del citrato de magnesio, con el margen que indique la etiqueta o tu médico.",
         "Enfermedad de los riñones o dieta baja en magnesio o en sodio: consulta con tu médico antes de usarlo.",
-        "Dolor de estómago, náuseas, vómito o cambios del hábito intestinal por más de dos semanas: habla con tu médico antes de usarlo."
+        "Dolor de estómago, náuseas, vómito o cambios del hábito intestinal que duran más de lo esperado: habla con tu médico antes de usarlo."
       ],
       "en": [
-        "Other medicines: take them at least two hours before or two hours after magnesium citrate.",
+        "Other medicines: take them apart from magnesium citrate, with the gap the label or your doctor gives.",
         "Kidney disease or a magnesium- or sodium-restricted diet: talk with your doctor before using it.",
-        "Stomach pain, nausea, vomiting or bowel changes lasting more than two weeks: talk with your doctor before using it."
+        "Stomach pain, nausea, vomiting or bowel changes that last longer than expected: talk with your doctor before using it."
       ]
     },
     "foods": {
@@ -1792,11 +1794,13 @@
     "cautions": {
       "es": [
         "Puede causar estreñimiento y gases.",
-        "Puede interactuar con algunos antibióticos y medicamentos para la tiroides; separa las tomas. Consulta con tu médico antes de usarlo."
+        "Puede interactuar con algunos antibióticos y medicamentos para la tiroides; separa las tomas. Consulta con tu médico antes de usarlo.",
+        "No lo uses como antiácido por más de 2 semanas sin indicación de tu médico."
       ],
       "en": [
         "It can cause constipation and gas.",
-        "It can interact with some antibiotics and thyroid medicines; spread the intake apart and talk with your doctor before using it."
+        "It can interact with some antibiotics and thyroid medicines; spread the intake apart and talk with your doctor before using it.",
+        "Do not use it as an antacid for more than 2 weeks unless your doctor says so."
       ]
     },
     "sources": [
@@ -1823,8 +1827,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Como suplemento, se toma con comida o después de comer, con un vaso lleno de agua. Las tabletas masticables se mastican bien antes de tragar. No lo uses como antiácido más de dos semanas sin indicación de tu médico.",
-      "en": "As a supplement, take it with food or after meals, with a full glass of water. Chewable tablets are chewed well before swallowing. Do not use it as an antacid for more than two weeks unless your doctor says so."
+      "es": "Como suplemento, se toma con comida o después de comer, con un vaso lleno de agua. Las tabletas masticables se mastican bien antes de tragar. No lo uses como antiácido por mucho tiempo sin indicación de tu médico.",
+      "en": "As a supplement, take it with food or after meals, with a full glass of water. Chewable tablets are chewed well before swallowing. Do not use it as an antacid for a long time unless your doctor says so."
     },
     "forms": {
       "es": "Se vende en tabletas, tabletas masticables, cápsulas y líquido.",
@@ -1842,11 +1846,11 @@
     },
     "interactions": {
       "es": [
-        "Otros medicamentos: no tomes el calcio en la hora o dos horas antes o después de ellos, porque puede reducir su efecto.",
+        "Otros medicamentos: no tomes el calcio cerca de ellos, mantén el margen que indique la etiqueta o tu médico, porque puede reducir su efecto.",
         "Enfermedad de los riñones o problemas del estómago: avisa a tu médico antes de usarlo."
       ],
       "en": [
-        "Other medicines: do not take calcium within an hour or two before or after them, because it can reduce their effect.",
+        "Other medicines: do not take calcium close to them; keep the gap the label or your doctor gives, because it can reduce their effect.",
         "Kidney disease or stomach conditions: tell your doctor before using it."
       ]
     },
@@ -2487,10 +2491,6 @@
       "source": "https://www.nccih.nih.gov/health/colloidal-silver-what-you-need-to-know"
     },
     "reviewed": false,
-    "howToTake": {
-      "es": "Se vende como líquido para tomar por boca, pero la FDA advierte que no es seguro ni eficaz para tratar ninguna enfermedad.",
-      "en": "Sold as a liquid to take by mouth, but the FDA warns it is not safe or effective for treating any disease."
-    },
     "sideEffects": {
       "es": [
         "Argiria: la piel se pone gris azulada y suele ser permanente.",
@@ -3966,8 +3966,8 @@
     },
     "reviewed": false,
     "howToTake": {
-      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. El fabricante dice que se toma junto con leucina y valina, los otros dos aminoácidos ramificados.",
-      "en": "If the product comes as a powder, mix it with liquid right before taking it. The manufacturer says it is taken together with leucine and valine, the other two branched-chain amino acids."
+      "es": "Si el producto viene en polvo, mézclalo con líquido justo antes de tomarlo. El fabricante dice que se toma junto con leucina y valina, los otros aminoácidos ramificados.",
+      "en": "If the product comes as a powder, mix it with liquid right before taking it. The manufacturer says it is taken together with leucine and valine, the other branched-chain amino acids."
     },
     "forms": {
       "es": "Se vende en polvo.",

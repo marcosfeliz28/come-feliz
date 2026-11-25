@@ -327,18 +327,18 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado en ciclismo y resistencia, sin mejora en un ensayo con 13 atletas",
-        "Se ha estudiado el nitrato de la dieta en deportistas, con resultados mixtos"
+        "Se ha estudiado el nitrato (remolacha o sales) en deportistas, sin efecto combinado significativo",
+        "Los autores dicen que los resultados no son definitivos: muchos intervalos fueron amplios"
       ],
       "en": [
-        "Studied in cycling and endurance, with no improvement in a trial of 13 athletes",
-        "Dietary nitrate has been studied in athletes, with mixed results"
+        "Nitrate (beetroot or salts) has been studied in athletes, with no significant pooled effect",
+        "The authors say results are not definitive: many intervals were wide"
       ]
     },
     "evidence": "limitada",
     "evidenceNote": {
-      "es": "En un ensayo cruzado con 13 atletas, el nitrato de sodio no mejoró la distancia ni la potencia en 40 minutos de ciclismo frente al placebo. Un metaanálisis de 2026 con deportistas no halló un efecto combinado significativo.",
-      "en": "In a crossover trial with 13 athletes, sodium nitrate did not improve distance or power in 40 minutes of cycling versus placebo. A 2026 meta-analysis in athletes found no significant pooled effect."
+      "es": "Un metaanálisis de 45 ensayos con 659 deportistas reunió todas las fuentes de nitrato (jugo de remolacha y sales como el nitrato de sodio) y no halló un efecto combinado significativo en seis resultados.",
+      "en": "A meta-analysis of 45 trials with 659 athletes pooled all nitrate sources (beetroot juice and salts such as sodium nitrate) and found no significant pooled effect on six outcomes."
     },
     "cautions": {
       "es": [
@@ -474,13 +474,13 @@
       "es": [
         "No la uses durante el embarazo ni la lactancia.",
         "No la uses si tienes fiebre o un problema digestivo sin diagnosticar.",
-        "Si la usas como laxante por más de siete días, consulta con tu médico.",
+        "Si la usas como laxante por más de 7 días, consulta con tu médico.",
         "Consulta con tu médico o farmacéutico antes de usarla si tomas otros medicamentos."
       ],
       "en": [
         "Do not use it during pregnancy or breastfeeding.",
         "Do not use it with fever or an undiagnosed digestive problem.",
-        "If you use it as a laxative for more than seven days, consult your doctor.",
+        "If you use it as a laxative for more than 7 days, consult your doctor.",
         "Ask your doctor or pharmacist before using it if you take other medicines."
       ]
     },
@@ -492,8 +492,8 @@
       }
     ],
     "howToTake": {
-      "es": "Se toma por vía oral, como raíz seca en polvo o como extracto líquido. Según la monografía, tómala unas horas antes o después de otros medicamentos o productos de salud. La monografía no indica tomarla con comida.",
-      "en": "It is taken by mouth, as dried powdered root or as a liquid extract. According to the monograph, take it a few hours before or after other medicines or health products. The monograph does not say to take it with food."
+      "es": "Se toma por vía oral, como raíz seca en polvo o como extracto líquido. Según la monografía, tómala separada de otros medicamentos o productos de salud.",
+      "en": "It is taken by mouth, as dried powdered root or as a liquid extract. According to the monograph, take it apart from other medicines or health products."
     },
     "sideEffects": {
       "es": [
@@ -505,10 +505,10 @@
     },
     "interactions": {
       "es": [
-        "Otros medicamentos o productos de salud: la monografía pide separar la toma unas horas"
+        "Otros medicamentos o productos de salud: la monografía pide separar las tomas"
       ],
       "en": [
-        "Other medicines or health products: the monograph asks to take them a few hours apart"
+        "Other medicines or health products: the monograph asks to take them apart"
       ]
     },
     "forms": {
@@ -661,17 +661,15 @@
       }
     ],
     "howToTake": {
-      "es": "Por vía oral, antes de las comidas en los usos de peso, colesterol y glucosa. La fuente no indica una duración fija.",
-      "en": "By mouth, before meals for the weight, cholesterol and glucose uses. The source gives no set duration."
+      "es": "Por vía oral, antes de las comidas en los usos de peso, colesterol y glucosa.",
+      "en": "By mouth, before meals for the weight, cholesterol and glucose uses."
     },
     "sideEffects": {
       "es": [
-        "Síntomas de azúcar baja (hipoglucemia): ansiedad, mareo, temblor, sudor, náuseas o dolor de cabeza. Si aparecen, deja de usarlo.",
-        "La fuente no describe otros efectos secundarios frecuentes."
+        "Síntomas de azúcar baja (hipoglucemia): ansiedad, mareo, temblor, sudor, náuseas o dolor de cabeza. Si aparecen, deja de usarlo."
       ],
       "en": [
-        "Low blood sugar (hypoglycemia) symptoms: anxiety, dizziness, tremor, sweating, nausea or headache. Stop use if they occur.",
-        "The source does not describe other common side effects."
+        "Low blood sugar (hypoglycemia) symptoms: anxiety, dizziness, tremor, sweating, nausea or headache. Stop use if they occur."
       ]
     },
     "interactions": {
@@ -819,11 +817,13 @@
     "cautions": {
       "es": [
         "Si estás embarazada o dando pecho, tomas medicamentos o tienes una condición médica, consulta con tu médico antes de usarlo.",
-        "Si tomas medicamentos para la presión, consulta con tu médico antes de usarlo."
+        "Si tomas medicamentos para la presión, consulta con tu médico antes de usarlo.",
+        "No hay estudios en personas."
       ],
       "en": [
         "If you are pregnant or nursing, take medicines or have a medical condition, ask your doctor before using it.",
-        "If you take blood pressure medicine, ask your doctor before using it."
+        "If you take blood pressure medicine, ask your doctor before using it.",
+        "There are no studies in people."
       ]
     },
     "sources": [
@@ -852,8 +852,8 @@
     "dose": {
       "kind": "label",
       "text": {
-        "es": "400 mg al día, según la etiqueta del fabricante.",
-        "en": "400 mg daily, per the manufacturer's label."
+        "es": "Según la etiqueta del fabricante: 400 mg al día.",
+        "en": "Per the manufacturer's label: 400 mg daily."
       },
       "source": "https://purebulk.com/products/l-norvaline"
     },
@@ -875,12 +875,10 @@
     },
     "usedFor": {
       "es": [
-        "El fabricante dice que apoya las hormonas",
-        "El fabricante dice que se usa para la recuperación después de entrenar"
+        "El fabricante lo presenta para el apoyo hormonal y la recuperación."
       ],
       "en": [
-        "The manufacturer says it supports hormonal balance",
-        "The manufacturer says it is used for recovery after workouts"
+        "The manufacturer presents it for hormonal support and recovery."
       ]
     },
     "evidence": "insuficiente",
@@ -891,11 +889,15 @@
     "cautions": {
       "es": [
         "Si tienes problemas de los riñones, notas cambios al orinar o tomas medicamentos para la presión, consulta con tu médico antes de usarlo.",
-        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo.",
+        "No hay una revisión de seguridad de este suplemento; consulta con tu médico antes de usarlo.",
+        "Si compites con controles antidopaje, pregunta a tu federación: la agencia antidopaje WADA añadió la ecdisterona a su programa de monitoreo en 2020."
       ],
       "en": [
         "If you have kidney problems, notice changes when you urinate, or take blood pressure medicine, ask your doctor before using it.",
-        "If you are pregnant or breast-feeding, ask your doctor before using it."
+        "If you are pregnant or breast-feeding, ask your doctor before using it.",
+        "There is no safety review of this supplement; ask your doctor before using it.",
+        "If you compete with doping controls, ask your federation: the anti-doping agency WADA added ecdysterone to its monitoring program in 2020."
       ]
     },
     "sources": [
@@ -903,11 +905,16 @@
         "name": "Etiqueta del fabricante",
         "url": "https://doublewoodsupplements.com/products/beta-ecdysterone",
         "kind": "fabricante"
+      },
+      {
+        "name": "Ecdysterone y turkesterona en el deporte (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11085066/",
+        "kind": "oficial"
       }
     ],
     "howToTake": {
-      "es": "Se toma por la boca en cápsulas. El fabricante recomienda una o dos cápsulas diarias y no pasar de cuatro.",
-      "en": "Taken by mouth as capsules. The manufacturer recommends one or two capsules once daily, and not going over four capsules."
+      "es": "Se toma por la boca en cápsulas, según la etiqueta del fabricante.",
+      "en": "Taken by mouth as capsules, per the manufacturer's label."
     },
     "interactions": {
       "es": [
@@ -944,8 +951,8 @@
     ],
     "category": "acidos_grasos",
     "what": {
-      "es": "Grasa de cadena media, también llamada MCT. El fabricante la vende en polvo para mezclar con bebidas, por ejemplo café o licuados.",
-      "en": "A medium-chain fat, also called MCT. The manufacturer sells it as a powder to mix into drinks such as coffee or shakes."
+      "es": "Grasa de cadena media, también llamada MCT. Se vende en polvo para mezclar con agua o con otras bebidas; el fabricante dice que se puede usar para hornear.",
+      "en": "A medium-chain fat, also called MCT. It is sold as a powder to mix with water or other drinks; the manufacturer says it can be used for baking."
     },
     "usedFor": {
       "es": [
@@ -965,23 +972,25 @@
     "cautions": {
       "es": [
         "Contiene caseinato de sodio, que viene de la leche: si tienes alergia a la leche, consulta con tu médico antes de usarlo.",
-        "Si tienes una condición médica, estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+        "Si tienes una condición médica, estás embarazada o dando pecho, consulta con tu médico antes de usarlo.",
+        "La etiqueta dice que demasiado puede causar molestias de estómago, sobre todo al empezar, y pide comenzar con media porción."
       ],
       "en": [
         "It contains sodium caseinate, a milk derivative: if you have a milk allergy, ask your doctor before using it.",
-        "If you have a medical condition or are pregnant or nursing, ask your doctor before using it."
+        "If you have a medical condition or are pregnant or nursing, ask your doctor before using it.",
+        "The label says too much can cause stomach discomfort, especially at first, and asks you to start with half a serving."
       ]
     },
     "sources": [
       {
         "name": "Etiqueta del fabricante",
-        "url": "https://www.priceplow.com/nutricost/mct-oil-powder",
+        "url": "https://www.vitacost.com/products/nutricost-mct-oil-powder-unflavored-16-2-oz-454-g-143249",
         "kind": "fabricante"
       }
     ],
     "howToTake": {
-      "es": "Se mezcla en bebidas calientes o frías, o se usa en recetas para hornear.",
-      "en": "Mix it into hot or cold drinks, or use it in baking."
+      "es": "Se mezcla con agua, o se usa en recetas para hornear, según la etiqueta.",
+      "en": "Mix it with water, or use it in baking, as the label says."
     },
     "forms": {
       "es": "Polvo para mezclar en bebidas o recetas.",
@@ -990,10 +999,10 @@
     "dose": {
       "kind": "label",
       "text": {
-        "es": "Una medida (de 10 a 12.6 g) al día, según la etiqueta del fabricante.",
-        "en": "One scoop (10 to 12.6 g) daily, per the manufacturer's label."
+        "es": "Una medida (10 g) al día mezclada con 6 a 10 onzas de agua, según la etiqueta del fabricante.",
+        "en": "One scoop (10 g) daily mixed with 6 to 10 ounces of water, per the manufacturer's label."
       },
-      "source": "https://www.priceplow.com/nutricost/mct-oil-powder"
+      "source": "https://www.vitacost.com/products/nutricost-mct-oil-powder-unflavored-16-2-oz-454-g-143249"
     },
     "reviewed": false
   }

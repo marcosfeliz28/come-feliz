@@ -426,10 +426,10 @@
     "reviewed": false
   },
   {
-    "id": "quercetin-phytosome",
+    "id": "quercetin-lecithin",
     "name": {
-      "es": "Quercetina fitosoma",
-      "en": "Quercetin phytosome"
+      "es": "Quercetina con lecitina",
+      "en": "Quercetin with lecithin"
     },
     "category": "plantas",
     "what": {
@@ -505,8 +505,8 @@
     "dose": {
       "kind": "label",
       "text": {
-        "es": "Según la etiqueta del fabricante: de 1 a 2 cápsulas con comida; cada cápsula trae 250 mg de quercetina fitosoma.",
-        "en": "Per the manufacturer's label: 1 to 2 capsules with food; each capsule has 250 mg of quercetin phytosome."
+        "es": "Según la etiqueta del fabricante: de 1 a 2 cápsulas con comida; cada cápsula trae 250 mg de quercetina con lecitina.",
+        "en": "Per the manufacturer's label: 1 to 2 capsules with food; each capsule has 250 mg of quercetin with lecithin."
       },
       "source": "https://ca.iherb.com/pr/emerald-laboratories-quercetin-phytosome-250-mg-60-vegetable-caps/112409"
     },
@@ -817,8 +817,8 @@
       }
     ],
     "howToTake": {
-      "es": "Cápsulas con ocho onzas de agua o una bebida, con o sin comida, según la etiqueta del fabricante.",
-      "en": "Capsules with eight ounces of water or a drink, with or without food, according to the manufacturer's label."
+      "es": "Cápsulas con agua o una bebida, con o sin comida, según la etiqueta del fabricante.",
+      "en": "Capsules with water or a drink, with or without food, according to the manufacturer's label."
     },
     "sideEffects": {
       "es": [
@@ -1109,98 +1109,6 @@
         "en": "Per the manufacturer's label: 1 vegan capsule with water once; that capsule has 50 mg of apigenin."
       },
       "source": "https://www.iherb.com/pr/swanson-apigenin-50-mg-90-capsules/116327"
-    },
-    "reviewed": false
-  },
-  {
-    "id": "berberine-hcl",
-    "name": {
-      "es": "Clorhidrato de berberina",
-      "en": "Berberine HCl"
-    },
-    "category": "plantas",
-    "what": {
-      "es": "Berberina unida al ácido clorhídrico, que es la forma que casi siempre se vende en cápsulas. La berberina es un compuesto amarillo y amargo de plantas como el agracejo y el hidrastis.",
-      "en": "Berberine bound to hydrochloric acid, the form almost always sold in capsules. Berberine is a yellow, bitter compound from plants such as barberry and goldenseal."
-    },
-    "usedFor": {
-      "es": [
-        "El azúcar en la sangre, según estudios",
-        "Las grasas en la sangre, según estudios"
-      ],
-      "en": [
-        "Blood sugar, according to studies",
-        "Blood fats, according to studies"
-      ]
-    },
-    "evidence": "limitada",
-    "evidenceNote": {
-      "es": "MedlinePlus dice que posiblemente ayuda a bajar un poco el azúcar y las grasas en la sangre. No hay una revisión del clorhidrato como producto aparte, y interactúa con muchas medicinas.",
-      "en": "MedlinePlus says it possibly helps lower blood sugar and fats a little. There is no review of the hydrochloride as a separate product, and it interacts with many medicines."
-    },
-    "cautions": {
-      "es": [
-        "No la uses si estás embarazada o dando pecho: puede dañar al bebé.",
-        "No se la des a recién nacidos ni a bebés con ictericia (bilirrubina alta).",
-        "Interactúa con muchas medicinas, como la ciclosporina; consulta con tu médico antes de usarla.",
-        "Puede bajar la presión y el azúcar más de lo esperado con medicinas para eso."
-      ],
-      "en": [
-        "Do not use it if you are pregnant or breastfeeding: it can harm the baby.",
-        "Do not give it to newborns or babies with jaundice (high bilirubin).",
-        "It interacts with many medicines, such as cyclosporine; talk with your doctor before using it.",
-        "It may lower blood pressure and blood sugar more than expected with medicines for those."
-      ]
-    },
-    "sources": [
-      {
-        "name": "MedlinePlus: Berberine",
-        "url": "https://medlineplus.gov/druginfo/natural/1126.html"
-      }
-    ],
-    "howToTake": {
-      "es": "Con comida, en varias tomas pequeñas, para cuidar el estómago.",
-      "en": "With food, in several small servings, to protect the stomach."
-    },
-    "sideEffects": {
-      "es": [
-        "Diarrea o estreñimiento",
-        "Gases intestinales",
-        "Malestar de estómago"
-      ],
-      "en": [
-        "Diarrhea or constipation",
-        "Intestinal gas",
-        "Stomach upset"
-      ]
-    },
-    "interactions": {
-      "es": [
-        "Ciclosporina: no combinar.",
-        "Medicinas para la diabetes, la presión y anticoagulantes.",
-        "Metformina y medicinas que el hígado procesa por las vías CYP."
-      ],
-      "en": [
-        "Cyclosporine: do not combine.",
-        "Diabetes, blood pressure and blood thinner medicines.",
-        "Metformin and medicines the liver processes through CYP pathways."
-      ]
-    },
-    "foods": {
-      "es": "Agracejo, hidrastis, uva de Oregón, cúrcuma de árbol y otras plantas, en cantidades pequeñas.",
-      "en": "Barberry, goldenseal, Oregon grape, tree turmeric and other plants, in small amounts."
-    },
-    "forms": {
-      "es": "Cápsulas y tabletas.",
-      "en": "Capsules and tablets."
-    },
-    "dose": {
-      "kind": "studied",
-      "text": {
-        "es": "Adultos: según la fuente, se usaron hasta 1.5 g de berberina al día por 6 meses sin problemas serios; no es una recomendación oficial.",
-        "en": "Adults: according to the source, up to 1.5 g of berberine per day was used for 6 months without serious problems; it is not an official recommendation."
-      },
-      "source": "https://medlineplus.gov/druginfo/natural/1126.html"
     },
     "reviewed": false
   },
@@ -2315,13 +2223,13 @@
     "cautions": {
       "es": [
         "Es un suplemento de riesgo incierto: la revisión dice que no está claro si las cantidades usadas en humanos son seguras. Consulta con tu médico antes de usarlo.",
-        "En un estudio, tres participantes tuvieron irritabilidad, nerviosismo, latidos rápidos o dolor de cabeza.",
+        "En un estudio, tres participantes tuvieron irritabilidad, nerviosismo, latidos rápidos o dolor de cabeza, sin saber si eran del grupo del suplemento.",
         "No lo uses si estás embarazada, dando pecho, si tienes una condición hormonal o tomas medicamentos, sin hablar antes con tu médico.",
         "No lo uses por largo tiempo: los autores de un ensayo no recomiendan su uso prolongado."
       ],
       "en": [
         "It is a supplement with uncertain risk: the review says it is unclear whether the amounts used in humans are safe. Ask your doctor before using it.",
-        "In one study, three participants had irritability, nervousness, a fast heartbeat or headache.",
+        "In one study, three participants had irritability, nervousness, a fast heartbeat or headache, without knowing whether they were in the supplement group.",
         "Do not use it if you are pregnant, breast-feeding, have a hormone condition or take medicines without talking to your doctor first.",
         "Do not use it for a long time: the authors of one trial do not recommend long-term use."
       ]
@@ -2340,10 +2248,10 @@
     ],
     "sideEffects": {
       "es": [
-        "Irritabilidad, nerviosismo, latidos rápidos o dolor de cabeza en algunos participantes de un estudio."
+        "Irritabilidad, nerviosismo, latidos rápidos o dolor de cabeza; se reportó en un estudio, sin saber si era el grupo del suplemento."
       ],
       "en": [
-        "Irritability, nervousness, a fast heartbeat or headache in some participants of one study."
+        "Irritability, nervousness, a fast heartbeat or headache; reported in one study, without knowing whether it was the supplement group."
       ]
     },
     "forms": {
@@ -2351,12 +2259,12 @@
       "en": "Powder and capsules taken by mouth."
     },
     "dose": {
-      "kind": "studied",
+      "kind": "none",
       "text": {
-        "es": "En un ensayo en hombres que entrenan fuerza se usaron 6 g al día durante 12 semanas, sin cambios en la testosterona. No es un consejo personal.",
-        "en": "A trial in men who train with weights used 6 g a day for 12 weeks, with no change in testosterone. This is not personal advice."
+        "es": "Las fuentes dicen que no está claro si las cantidades usadas en humanos son seguras y que no se recomienda su uso prolongado, así que aquí no se da una cantidad.",
+        "en": "The sources say it is unclear whether the amounts used in humans are safe and that long-term use is not recommended, so no amount is given here."
       },
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5571970/"
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5340133/"
     },
     "reviewed": false
   },
@@ -2392,15 +2300,13 @@
     "cautions": {
       "es": [
         "No hay datos de seguridad específicos de la turkesterona en humanos. Consulta con tu médico antes de usarla.",
-        "El contenido de los productos puede variar según la planta y cómo se cultivó.",
         "Si estás embarazada, dando pecho o tomas medicamentos, no la uses sin hablar con tu médico.",
-        "Si compites en deporte con controles antidopaje, pregunta a tu federación: los ecdisteroides están en vigilancia."
+        "Si compites en deporte con controles antidopaje, pregunta a tu federación: la agencia antidopaje WADA añadió la ecdisterona a su programa de monitoreo en 2020."
       ],
       "en": [
         "There are no turkesterone-specific safety data in humans. Ask your doctor before using it.",
-        "The content of products can vary with the plant and how it was grown.",
         "If you are pregnant, breast-feeding or take medicines, do not use it without talking to your doctor.",
-        "If you compete in a sport with doping controls, ask your federation: ecdysteroids are on a monitoring list."
+        "If you compete in a sport with doping controls, ask your federation: the anti-doping agency WADA added ecdysterone to its monitoring program in 2020."
       ]
     },
     "sources": [
@@ -3403,21 +3309,19 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "El artículo dice que no hay datos en humanos y que la forma que se vende es sintética. En células, a concentraciones altas activó el receptor de andrógenos, lo que plantea dudas de seguridad. Está en la lista de ingredientes de aviso de la FDA.",
-      "en": "The article says there are no human data and the form sold is synthetic. In cells, at high concentrations, it activated the androgen receptor, which raises safety concerns. It is on the FDA ingredient advisory list."
+      "es": "El artículo dice que no hay datos en humanos y que la forma que se vende es sintética. En células, a concentraciones altas activó el receptor de andrógenos, lo que plantea dudas de seguridad. Está en una lista de la FDA desde 2019.",
+      "en": "The article says there are no human data and the form sold is synthetic. In cells, at high concentrations, it activated the androgen receptor, which raises safety concerns. It has been on an FDA list since 2019."
     },
     "cautions": {
       "es": [
         "Ingrediente de riesgo: no hay datos de seguridad en humanos y puede afectar órganos reproductivos como la próstata. Consulta con tu médico antes de pensar en usarlo.",
         "No lo uses si estás embarazada, dando pecho, tienes un problema hormonal o tomas medicamentos.",
-        "Si compites con controles antidopaje, evítalo: puede ser un ingrediente prohibido o venir mezclado con otros.",
-        "La etiqueta puede no coincidir con el contenido real del producto."
+        "Un artículo científico dice que desde 2019 la 5-alfa-hidroxi-laxogenina figura en una lista de la FDA y se ha comprobado que está en suplementos dietéticos."
       ],
       "en": [
         "Risky ingredient: there are no human safety data and it may affect reproductive organs such as the prostate. Ask your doctor before thinking of using it.",
         "Do not use it if you are pregnant, breast-feeding, have a hormone problem or take medicines.",
-        "If you compete with doping controls, avoid it: it may be a banned ingredient or come mixed with others.",
-        "The label may not match what is really in the product."
+        "A scientific article says that since 2019 5-alpha-hydroxy-laxogenin has been included in an FDA list and has been found in dietary supplements."
       ]
     },
     "sources": [
@@ -3653,7 +3557,7 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado antes del ejercicio de resistencia, con resultados inconsistentes"
+        "Se ha estudiado antes del ejercicio de resistencia aeróbica, con resultados inconsistentes"
       ],
       "en": [
         "Studied before endurance exercise, with inconsistent results"
@@ -3726,11 +3630,9 @@
     },
     "usedFor": {
       "es": [
-        "Se ha estudiado junto con entrenamiento de fuerza",
         "Se ha comparado con la sal de calcio por cuánto se absorbe"
       ],
       "en": [
-        "Studied alongside strength training",
         "Compared with the calcium salt for how much is absorbed"
       ]
     },
