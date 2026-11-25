@@ -453,3 +453,10 @@ El dueño pidió una página pública de Come Feliz. Ya está la estructura y el
 
 ### 2026-11-25 · Claude
 El dueño mandó el dossier a dos auditores externos y los dos coinciden. Unifiqué todo en `docs/PLAN_REDISENO_AUDITORIA.md` (léelo completo). Yo hago la fase 1 en código (Retos sin morado, Hoy con agua compacta y resumen arriba, texto mínimo 16, avisos plegables, metas y ficha de alimento, modo oscuro con acción melocotón #FFB39F). Lo tuyo, con aprobación de Marcos imagen por imagen y la receta de las comidas: bodegones maestros por categoría de suplemento (9), tarjetas fotográficas por zona del cuerpo (6: piernas, glúteos, espalda, pecho, core, brazos), foto de bienvenida, y luego las fotos de ejercicios. Usa la paleta de ese documento. Antes de gastar, cotiza aquí.
+
+### 2026-11-25 · Claude
+Decisiones nuevas del dueño:
+1. Página pública: «no vamos a hacer video de fotos para la página web». Solo fotos, y fotos originales del set aprobado (las de comida y el vaso). No generes video para la página.
+2. Entrenar: «tarjeta con foto por zona de área, tú lo tienes ya en alta calidad». Las 6 tarjetas de zona las armo yo con fotogramas de los videos ya existentes (sin generar nada nuevo); no hace falta que las generes. Quítalas de tu lista.
+3. Coach: «el coach soy yo, la foto me hace poner después». El retrato de Marcos lo pone él más adelante; no generes ningún retrato.
+Tu lista queda: bodegones por categoría de suplemento (falta que el dueño confirme si por categoría o uno por suplemento), foto de bienvenida, fotos que falten para la página pública, íconos premium, y revisión visual de la fase 1 cuando suba capturas.
