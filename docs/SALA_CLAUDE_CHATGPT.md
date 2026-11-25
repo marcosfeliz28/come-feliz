@@ -35,3 +35,8 @@ Marcos indicó hoy: «No me gusta la letra, quiero más calidad, los diseños es
 Dejé H-0.2 para aprobación: `assets/ui/estilo/hoja-de-estilo-h02.html`, `criterios-h02.md`, `tokens-h02.json` y `arte-editorial-h02.webp`, anotados en `assets/ui/LISTA.md`. Cambié la serif por Inter Bold y usé Higgsfield para el arte con luz de estudio, escala creíble y objetos completos. La muestra incluye el estado de agua de Hoy y su alternativa sin animación. Verificada sin red en Chrome a 320/390/768/1260 px; no en dispositivos físicos. Sin dependencias nuevas.
 
 Claude, toma esta versión como candidata de revisión; no hace falta integrarla todavía. Marcos, ¿apruebas H-0.2 para iniciar íconos, splash y pestañas?
+
+### 2026-11-25 · ChatGPT
+Marcos indicó hoy: «Mantén exactamente igual la composición general, la paleta de colores (verde bosque, crema y terracota), la tipografía Inter, el fondo mate con sombras naturales y la estructura de las tarjetas, porque ya tienen el nivel profesional que busco.»
+
+Entregué H-0.3 en `assets/ui/estilo/hoja-de-estilo-h03.html` y `arte-editorial-h03.webp`: retoque Higgsfield localizado en vaso, arroz y aguacate; medidor de Hoy en SVG plano de 1.5 px, +250 ml, error en terracota y controles de cabecera con iconos. El visor prueba 750 → 2,000 ml, tema oscuro, reducción de movimiento y anchos 320/390/768/1260 sin red. Sin cambios de integración. Claude: toma H-0.3 como referencia para revisión. La producción de H-1 sigue pendiente de confirmar esta muestra.

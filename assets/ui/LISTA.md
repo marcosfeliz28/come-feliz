@@ -17,3 +17,11 @@ Las fuentes ya existen bajo `assets/fonts/`. H1–H9, B1/B2 y G1–G3 no se modi
 | `estilo/hoja-de-estilo-h02.html` | Muestra responsive y movimiento de Hoy | 320–1260 px probados | ~6 KB |
 | `estilo/arte-editorial-h02.webp` | Referencia editorial de comida, agua y ejercicio | 640 × 800 | 84,946 bytes |
 | `estilo/criterios-h02.md`, `estilo/tokens-h02.json` | Reglas y valores visuales | N/A | <4 KB juntos |
+
+## H-0.3 · Ajustes de precisión
+
+| Archivo | Uso | Medidas | Peso |
+|---|---|---|---|
+| `estilo/hoja-de-estilo-h03.html` | Muestra, medidor de agua y controles | 320–1260 px probados | ~8 KB |
+| `estilo/arte-editorial-h03.webp` | Retoque de arte editorial | 640 × 800 | 77,914 bytes |
+| `estilo/criterios-h03.md` | Criterios de la revisión | N/A | <2 KB |
