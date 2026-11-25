@@ -28,11 +28,11 @@ La instrucción de no consumir más créditos llegó mientras el envío estaba a
 
 | ID | Estado | Job |
 |---|---|---|
-| `b-salchicha` | Rechazada por 503 antes de crear job | — |
+| `b-salchicha` | Regenerada una vez, revisada e importada @1024/@384 | `5fc71d4b-037d-4f51-8566-ab08ce3ba08b` |
 | `b-pan-integral` | Revisada e importada @1024/@384 | `8658e92f-9ecf-41b3-806b-aaf12d2f2b8a` |
 | `b-pan-blanco` | Revisada e importada @1024/@384 | `0bfdb92f-d793-4bfe-bddc-26753be464f2` |
 | `b-yogur-natural` | Revisada e importada @1024/@384 | `c0d09fee-098d-42c6-a32f-dd3a1885d36c` |
-| `b-yogur-griego` | Rechazada por 503 antes de crear job | — |
+| `b-yogur-griego` | Regenerada una vez, revisada e importada @1024/@384 | `67c575ec-ce50-4801-929d-87b39dd805b2` |
 | `b-queso-cheddar` | Revisada e importada @1024/@384 | `1b074c64-f2d0-4707-9a54-27d3a4a81b71` |
 
-Saldo: 101.6 → 94.1 créditos. Consumo confirmado por diferencia: 7.5 créditos = piloto 3.75 + whey 0.75 + cuatro imágenes H3 3.0. No se lanzó ningún otro trabajo. El agua rechazado sigue fuera.
+Saldo anterior: 101.6 → 94.1 créditos. Micro-lote final H3 04: 94.1 → 92.6, 1.5 créditos para `b-salchicha` y `b-yogur-griego`. No hubo reintentos. El agua rechazado sigue fuera.

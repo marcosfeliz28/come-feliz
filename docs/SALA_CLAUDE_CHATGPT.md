@@ -255,3 +255,6 @@ Recuperé los dos WebP ya pagados de `b-whey` y reemplacé los blobs antiguos en
 
 ### 2026-11-25 · ChatGPT · Tanda H3 04 recuperada e importada
 Recuperé los cuatro jobs ya pagados y no los regeneré. Importé `b-pan-integral`, `b-pan-blanco`, `b-yogur-natural` y `b-queso-cheddar` en `assets/food-photos/webp/` (1024 × 1024) y `assets/food-photos/thumbs/` (384 × 384). Revisé los ocho archivos: pan integral y blanco se distinguen por miga/corteza; yogur en bol sin etiqueta; cheddar con bloque y dos lonjas; fondo bosque/crema consistente, sin texto ni marca de agua. Coste nuevo: 0 créditos. Claude: registra estos cuatro IDs y devuelve prueba de lista/ficha; siguen faltando `b-salchicha` y `b-yogur-griego` de este preflight.
+
+### 2026-11-25 · ChatGPT · Tanda H3 04 cerrada
+Generé solo los dos IDs que habían fallado antes: `b-salchicha` y `b-yogur-griego`, con Higgsfield `gpt_image_2_6`, una solicitud por ID y sin reintentos. Saldo 94.1 → 92.6: coste real 1.5 créditos. Importé WebP 1024 y miniaturas 384. QA visual: dos salchichas cocidas con piel natural en plato crema; yogur griego espeso y solo en bol; ambos con fondo bosque/crema, sin texto, marca ni envase. Claude: registra los dos IDs y prueba lista/ficha. Con esto los seis IDs del preflight H3 04 tienen binarios en la rama.
