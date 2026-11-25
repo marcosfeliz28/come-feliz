@@ -22,7 +22,18 @@
     "facil": "Levanta la cadera hasta donde la controles.",
     "dificil": "Pausa arriba durante dos segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie on your back with both feet flat and your knees bent.",
+      "Press your heels into the floor and lift your hips.",
+      "Lower slowly without suddenly releasing the tension."
+    ],
+    "errores_en": [
+      "Arching your back.",
+      "Pushing only through your toes."
+    ],
+    "facil_en": "Lift your hips only as high as you can control.",
+    "dificil_en": "Pause at the top for two seconds."
   },
   {
     "id": "patada-de-gluteo-en-cuatro",
@@ -47,7 +58,18 @@
     "facil": "Mueve la pierna en un recorrido corto.",
     "dificil": "Mantén el muslo arriba un segundo.",
     "series_sugeridas": "2 x 6-10 por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Start on your hands and knees.",
+      "Lift one thigh while keeping the knee bent.",
+      "Slowly lower your knee and switch sides when you finish."
+    ],
+    "errores_en": [
+      "Twisting your pelvis.",
+      "Arching your back to lift your leg."
+    ],
+    "facil_en": "Move your leg through a short range.",
+    "dificil_en": "Hold your thigh up for one second."
   },
   {
     "id": "paso-lateral-en-semisentadilla",
@@ -72,7 +94,18 @@
     "facil": "Empieza más erguido.",
     "dificil": "Baja un poco más sin perder el control.",
     "series_sugeridas": "2 x 5-8 pasos por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Bend your knees and hips slightly.",
+      "Take a short step to the side and bring your other foot toward it.",
+      "Finish the steps, then go back the same way."
+    ],
+    "errores_en": [
+      "Bringing your feet together or crossing them.",
+      "Letting your knees cave inward."
+    ],
+    "facil_en": "Start in a more upright position.",
+    "dificil_en": "Squat a little lower without losing control."
   },
   {
     "id": "puente-con-mancuerna",
@@ -97,7 +130,18 @@
     "facil": "Usa una mancuerna liviana o hazlo sin peso.",
     "dificil": "Haz una pausa arriba antes de bajar.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie on your back with your feet flat and hold the dumbbell on your hips.",
+      "Push into the floor to lift your hips.",
+      "Lower slowly while keeping the dumbbell steady."
+    ],
+    "errores_en": [
+      "Letting go of the dumbbell during the movement.",
+      "Raising your hips past the point where you can control your back."
+    ],
+    "facil_en": "Use a light dumbbell or do the exercise without weight.",
+    "dificil_en": "Pause at the top before lowering."
   },
   {
     "id": "empuje-de-cadera-con-barra",
@@ -123,7 +167,19 @@
     "facil": "Practica primero con la barra vacía o sin carga.",
     "dificil": "Aumenta un poco la carga cuando domines el recorrido.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Rest your upper back against a sturdy bench and center the padded bar over your hips.",
+      "Press through your feet to lift your hips.",
+      "Finish with your shoulders, hips, and knees in line.",
+      "Lower without letting the bar drop."
+    ],
+    "errores_en": [
+      "Arching your back to lift higher.",
+      "Using an unsecured bench."
+    ],
+    "facil_en": "Practice with an empty bar or without weight first.",
+    "dificil_en": "Add a little weight once you can control the full movement."
   },
   {
     "id": "abduccion-en-maquina",
@@ -148,7 +204,18 @@
     "facil": "Reduce el peso y abre menos las rodillas.",
     "dificil": "Haz una pausa breve con las rodillas abiertas.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat and rest your legs against the pads.",
+      "Slowly move your knees apart.",
+      "Bring them back together slowly without letting the weight plates slam."
+    ],
+    "errores_en": [
+      "Leaning to move more weight.",
+      "Bringing your knees together abruptly."
+    ],
+    "facil_en": "Reduce the weight and move your knees through a smaller range.",
+    "dificil_en": "Pause briefly with your knees apart."
   },
   {
     "id": "extension-de-cadera-en-maquina",
@@ -173,7 +240,18 @@
     "facil": "Usa menos peso y acorta el recorrido.",
     "dificil": "Baja la pierna contando hasta tres.",
     "series_sugeridas": "2 x 6-10 por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the machine and hold the supports.",
+      "Move one leg back without twisting your pelvis.",
+      "Return with control and switch legs when you finish."
+    ],
+    "errores_en": [
+      "Kicking back with a jerk.",
+      "Arching your back to gain range."
+    ],
+    "facil_en": "Use less weight and shorten the range.",
+    "dificil_en": "Take a count of three to lower your leg."
   },
   {
     "id": "peso-muerto-rumano-en-smith",
@@ -199,7 +277,19 @@
     "facil": "Reduce el peso y baja menos.",
     "dificil": "Haz una bajada más lenta sin buscar profundidad extra.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Grip the guided bar with your knees slightly bent.",
+      "Push your hips back and lower the bar close to your thighs.",
+      "Stop when you feel tension in the backs of your legs without rounding your back.",
+      "Stand up by bringing your hips forward."
+    ],
+    "errores_en": [
+      "Bending your knees too much.",
+      "Rounding your back as you lower."
+    ],
+    "facil_en": "Use less weight and do not lower as far.",
+    "dificil_en": "Lower more slowly without trying to go deeper."
   },
   {
     "id": "sentadilla-al-aire",
@@ -224,7 +314,18 @@
     "facil": "Haz una sentadilla corta con un apoyo firme cerca.",
     "dificil": "Pausa abajo un segundo.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Stand with your feet slightly apart.",
+      "Bend your knees and hips as if you were sitting down.",
+      "Push into the floor to stand back up."
+    ],
+    "errores_en": [
+      "Lifting your heels.",
+      "Letting your knees cave inward as you come up."
+    ],
+    "facil_en": "Do a shallow squat with a sturdy support nearby.",
+    "dificil_en": "Pause at the bottom for one second."
   },
   {
     "id": "zancada-hacia-atras",
@@ -249,7 +350,18 @@
     "facil": "Sujétate de una pared y baja menos.",
     "dificil": "Sostén dos mancuernas livianas.",
     "series_sugeridas": "2 x 6-10 por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Take a steady step backward.",
+      "Bend both knees while keeping your torso stable.",
+      "Push through your front foot to return."
+    ],
+    "errores_en": [
+      "Taking too short a step.",
+      "Letting your front knee cave inward."
+    ],
+    "facil_en": "Hold a wall for support and do not go as low.",
+    "dificil_en": "Hold two light dumbbells."
   },
   {
     "id": "sentadilla-goblet",
@@ -274,7 +386,18 @@
     "facil": "Usa una mancuerna más liviana.",
     "dificil": "Baja en tres segundos y sube con control.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hold a dumbbell in front of your chest.",
+      "Bend your hips and knees to lower, keeping your feet firmly planted.",
+      "Push into the floor to stand without moving the weight away from your chest."
+    ],
+    "errores_en": [
+      "Letting the dumbbell drift away from you.",
+      "Raising your hips first and leaving your chest behind."
+    ],
+    "facil_en": "Use a lighter dumbbell.",
+    "dificil_en": "Take three seconds to lower and stand up with control."
   },
   {
     "id": "peso-muerto-rumano-con-mancuernas",
@@ -300,7 +423,19 @@
     "facil": "Practica el gesto sin peso.",
     "dificil": "Añade carga poco a poco cuando controles la bajada.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hold the dumbbells in front of your thighs.",
+      "Push your hips back with your knees slightly bent.",
+      "Lower the dumbbells close to your legs.",
+      "Stand back up by squeezing your glutes."
+    ],
+    "errores_en": [
+      "Letting the dumbbells drift away from your body.",
+      "Lowering farther than you can without rounding your back."
+    ],
+    "facil_en": "Practice the motion without weights.",
+    "dificil_en": "Gradually add weight once you can control the descent."
   },
   {
     "id": "prensa-de-piernas",
@@ -325,7 +460,18 @@
     "facil": "Reduce la carga y el recorrido.",
     "dificil": "Haz la bajada más lenta.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat and place your entire feet flat on the platform.",
+      "Release the safety catch as directed for the machine and lower without lifting your hips.",
+      "Push without locking your knees and engage the safety catch when you finish."
+    ],
+    "errores_en": [
+      "Lifting your hips off the back pad.",
+      "Bouncing at the bottom."
+    ],
+    "facil_en": "Reduce the weight and shorten the range.",
+    "dificil_en": "Lower more slowly."
   },
   {
     "id": "extension-de-rodilla",
@@ -349,7 +495,18 @@
     "facil": "Reduce la carga.",
     "dificil": "Mantén un segundo la posición alta sin forzar la rodilla.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Set the roller just above your ankles and line your knees up with the pivot.",
+      "Straighten your legs smoothly.",
+      "Bend them again without letting the weight drop."
+    ],
+    "errores_en": [
+      "Kicking abruptly.",
+      "Lifting your hips off the seat."
+    ],
+    "facil_en": "Reduce the weight.",
+    "dificil_en": "Hold the top position for one second without forcing your knees."
   },
   {
     "id": "curl-femoral-sentado",
@@ -373,7 +530,18 @@
     "facil": "Usa una carga liviana.",
     "dificil": "Controla el regreso durante tres segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the backrest and line up your knees with the pivot.",
+      "Bend your knees to move the roller down.",
+      "Return slowly without lifting your hips."
+    ],
+    "errores_en": [
+      "Sliding forward on the seat.",
+      "Letting the weight drop on the return."
+    ],
+    "facil_en": "Use a light weight.",
+    "dificil_en": "Take three seconds to return."
   },
   {
     "id": "sentadilla-con-barra",
@@ -399,7 +567,19 @@
     "facil": "Ensaya con una barra liviana y supervisión.",
     "dificil": "Suma carga en incrementos pequeños sin perder la técnica.",
     "series_sugeridas": "3 x 5-8",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Rest the bar on your upper back and adjust the rack safeties.",
+      "Take short steps out of the rack and plant your feet firmly.",
+      "Bend your hips and knees while keeping your feet planted.",
+      "Stand up steadily and return the bar to the rack."
+    ],
+    "errores_en": [
+      "Resting the bar on your neck.",
+      "Squatting deeper than you can control."
+    ],
+    "facil_en": "Practice with a light bar and supervision.",
+    "dificil_en": "Increase the weight in small steps without losing your form."
   },
   {
     "id": "elevacion-de-talones-de-pie",
@@ -423,7 +603,18 @@
     "facil": "Usa las dos manos en la pared.",
     "dificil": "Hazlo con una pierna y un apoyo firme.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Stand with one hand on a stable wall.",
+      "Raise your heels with your weight evenly distributed across both feet.",
+      "Slowly lower until your heels touch the floor."
+    ],
+    "errores_en": [
+      "Bouncing off the floor.",
+      "Shifting all your weight onto the outside edges of your feet."
+    ],
+    "facil_en": "Place both hands on the wall.",
+    "dificil_en": "Use one leg and a sturdy support."
   },
   {
     "id": "pantorrilla-en-maquina-sentado",
@@ -448,7 +639,18 @@
     "facil": "Usa menos peso.",
     "dificil": "Pausa arriba antes de bajar.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Place your knees under the adjusted pad.",
+      "Rest the balls of your feet on the platform.",
+      "Raise your heels, then lower slowly."
+    ],
+    "errores_en": [
+      "Letting your heels drop.",
+      "Moving your knees out to the sides."
+    ],
+    "facil_en": "Use less weight.",
+    "dificil_en": "Pause at the top before lowering."
   },
   {
     "id": "pantorrilla-en-maquina-de-pie",
@@ -473,7 +675,18 @@
     "facil": "Reduce la carga y usa un recorrido corto.",
     "dificil": "Baja los talones en tres segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the pads to your shoulders.",
+      "Plant your feet firmly on the platform.",
+      "Raise your heels and return slowly without bouncing."
+    ],
+    "errores_en": [
+      "Bending and straightening your knees to gain momentum.",
+      "Swaying from side to side."
+    ],
+    "facil_en": "Reduce the weight and use a short range.",
+    "dificil_en": "Take three seconds to lower your heels."
   },
   {
     "id": "remo-a-una-mano",
@@ -498,7 +711,18 @@
     "facil": "Usa una mancuerna liviana.",
     "dificil": "Haz una pausa arriba sin girar el torso.",
     "series_sugeridas": "2 x 6-10 por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Place your free hand on a sturdy surface.",
+      "Hinge forward, keeping your back steady.",
+      "Pull your elbow toward your hip, then slowly lower the dumbbell."
+    ],
+    "errores_en": [
+      "Twisting your chest as you pull.",
+      "Shrugging your shoulder as you pull."
+    ],
+    "facil_en": "Use a light dumbbell.",
+    "dificil_en": "Pause at the top without twisting your torso."
   },
   {
     "id": "remo-inclinado-con-mancuernas",
@@ -523,7 +747,18 @@
     "facil": "Reduce la carga o apoya el pecho en un banco firme.",
     "dificil": "Controla la bajada durante tres segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Bend your knees slightly and hinge forward at your hips.",
+      "Let the dumbbells hang below your shoulders.",
+      "Pull your elbows back, then lower slowly."
+    ],
+    "errores_en": [
+      "Moving your torso to start each repetition.",
+      "Shrugging your shoulders toward your ears."
+    ],
+    "facil_en": "Use less weight or support your chest on a sturdy bench.",
+    "dificil_en": "Take three seconds to lower."
   },
   {
     "id": "levantamiento-en-w",
@@ -548,7 +783,18 @@
     "facil": "Despega solo las manos unos centímetros.",
     "dificil": "Sostén la posición alta dos segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie face down with your forehead on a towel.",
+      "Bring your arms out to the sides and bend your elbows into a W shape.",
+      "Lift your hands and elbows slightly, then lower them."
+    ],
+    "errores_en": [
+      "Lifting your head at the same time.",
+      "Arching your back to raise your arms."
+    ],
+    "facil_en": "Lift only your hands a few centimeters.",
+    "dificil_en": "Hold the raised position for two seconds."
   },
   {
     "id": "jalon-al-pecho-en-maquina",
@@ -573,7 +819,18 @@
     "facil": "Usa menos carga.",
     "dificil": "Mantén un segundo la barra abajo sin inclinarte.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the thigh pad and grip the bar.",
+      "Drive your elbows down to bring the bar toward your upper chest.",
+      "Let the bar rise with control."
+    ],
+    "errores_en": [
+      "Pulling the bar behind your neck.",
+      "Swinging your torso backward."
+    ],
+    "facil_en": "Use less weight.",
+    "dificil_en": "Hold the bar at the bottom for one second without leaning."
   },
   {
     "id": "remo-en-maquina-con-apoyo",
@@ -598,7 +855,18 @@
     "facil": "Baja el peso.",
     "dificil": "Pausa al acercar los agarres.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat so your chest rests against the pad without rounding your back.",
+      "Pull the handles by bringing your elbows back.",
+      "Extend your arms again without letting the weight drop."
+    ],
+    "errores_en": [
+      "Lifting your chest off the pad.",
+      "Shrugging your shoulders."
+    ],
+    "facil_en": "Reduce the weight.",
+    "dificil_en": "Pause with the handles close to you."
   },
   {
     "id": "remo-con-barra",
@@ -623,7 +891,18 @@
     "facil": "Usa la barra vacía.",
     "dificil": "Añade una pausa breve cerca del abdomen.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Grip the bar and hinge forward at the hips.",
+      "Pull the bar toward your lower abdomen.",
+      "Lower slowly without changing your posture."
+    ],
+    "errores_en": [
+      "Lifting your torso to pull.",
+      "Letting the bar drift too far away from your body."
+    ],
+    "facil_en": "Use the empty bar.",
+    "dificil_en": "Pause briefly with the bar close to your abdomen."
   },
   {
     "id": "dominada-asistida",
@@ -648,7 +927,18 @@
     "facil": "Aumenta la asistencia según el funcionamiento de la máquina.",
     "dificil": "Reduce un poco la asistencia.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Choose enough assistance and step carefully onto the support.",
+      "Hold the handles and pull up by driving your elbows down.",
+      "Lower with control and step off the machine slowly."
+    ],
+    "errores_en": [
+      "Swinging your legs.",
+      "Letting go of the support or dropping suddenly."
+    ],
+    "facil_en": "Increase the assistance as directed for the machine.",
+    "dificil_en": "Reduce the assistance slightly."
   },
   {
     "id": "flexion-inclinada",
@@ -673,7 +963,18 @@
     "facil": "Usa una pared o un apoyo más alto.",
     "dificil": "Elige un apoyo un poco más bajo.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Place your hands on a sturdy surface that will not move.",
+      "Keep your body in a straight line from shoulders to feet.",
+      "Lower your chest toward the support, then push back up."
+    ],
+    "errores_en": [
+      "Letting your hips sag.",
+      "Flaring your elbows too far."
+    ],
+    "facil_en": "Use a wall or higher support.",
+    "dificil_en": "Choose a slightly lower support."
   },
   {
     "id": "flexion-en-el-piso",
@@ -698,7 +999,18 @@
     "facil": "Hazla sobre un apoyo inclinado.",
     "dificil": "Baja contando hasta tres.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Place your hands and feet on the floor and align your body.",
+      "Bend your elbows and bring your chest toward the floor.",
+      "Push back up without shifting your hips."
+    ],
+    "errores_en": [
+      "Letting your lower back sag.",
+      "Shortening the range of motion as you tire."
+    ],
+    "facil_en": "Use an elevated surface for your hands.",
+    "dificil_en": "Take a count of three to lower."
   },
   {
     "id": "press-de-pecho-en-el-piso",
@@ -723,7 +1035,18 @@
     "facil": "Usa menos peso.",
     "dificil": "Pausa con los brazos apoyados antes de empujar.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie on your back with your knees bent and hold the dumbbells.",
+      "Press them up without clashing them together.",
+      "Lower until your upper arms gently touch the floor."
+    ],
+    "errores_en": [
+      "Banging your elbows on the floor.",
+      "Bending your wrists backward."
+    ],
+    "facil_en": "Use less weight.",
+    "dificil_en": "Pause with your upper arms resting on the floor before pressing."
   },
   {
     "id": "press-de-pecho-en-maquina",
@@ -748,7 +1071,18 @@
     "facil": "Reduce la carga.",
     "dificil": "Haz el regreso en tres segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat so the handles are near mid-chest height.",
+      "Push the handles forward.",
+      "Return slowly without lifting your back off the pad."
+    ],
+    "errores_en": [
+      "Shrugging your shoulders.",
+      "Letting the weight drop on the return."
+    ],
+    "facil_en": "Reduce the weight.",
+    "dificil_en": "Take three seconds to return."
   },
   {
     "id": "press-plano-con-barra",
@@ -774,7 +1108,19 @@
     "facil": "Usa una barra liviana y pide a alguien que te supervise.",
     "dificil": "Aumenta poco a poco solo con control y asistencia disponible.",
     "series_sugeridas": "3 x 5-8",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie on the bench with both feet planted and set up the safety supports.",
+      "Grip the bar and lower it toward your chest with control.",
+      "Press up without lifting your hips.",
+      "Return the bar to the rack with help if needed."
+    ],
+    "errores_en": [
+      "Bouncing the bar off your chest.",
+      "Lifting your hips off the bench."
+    ],
+    "facil_en": "Use a light bar and ask someone to spot you.",
+    "dificil_en": "Increase the weight gradually only if you have control and a spotter is available."
   },
   {
     "id": "apertura-en-maquina",
@@ -799,7 +1145,18 @@
     "facil": "Usa un arco más corto.",
     "dificil": "Sostén un segundo al acercar los agarres.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat and place your arms against the pads.",
+      "Bring the handles together in an arc in front of your chest.",
+      "Open your arms slowly without letting them go too far back."
+    ],
+    "errores_en": [
+      "Slamming the handles together.",
+      "Forcing your shoulders too far back."
+    ],
+    "facil_en": "Use a shorter arc.",
+    "dificil_en": "Hold for one second with the handles close together."
   },
   {
     "id": "elevacion-lateral-con-mancuernas",
@@ -823,7 +1180,18 @@
     "facil": "Usa menos peso y sube menos.",
     "dificil": "Baja en tres segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Let your arms hang at your sides with your elbows slightly bent.",
+      "Raise your arms out to the sides to about shoulder height.",
+      "Slowly lower the dumbbells."
+    ],
+    "errores_en": [
+      "Swinging your torso.",
+      "Shrugging your shoulders toward your ears."
+    ],
+    "facil_en": "Use less weight and do not lift as high.",
+    "dificil_en": "Take three seconds to lower."
   },
   {
     "id": "press-de-hombros-con-mancuernas",
@@ -848,7 +1216,18 @@
     "facil": "Hazlo sentado con respaldo y carga liviana.",
     "dificil": "Prueba una repetición alternada por lado.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hold the dumbbells at shoulder height.",
+      "Press overhead without arching your back.",
+      "Lower with control to the starting position."
+    ],
+    "errores_en": [
+      "Flaring your ribs to press.",
+      "Clashing the dumbbells together at the top."
+    ],
+    "facil_en": "Sit with back support and use light weights.",
+    "dificil_en": "Try alternating one repetition per side."
   },
   {
     "id": "apertura-posterior-con-mancuernas",
@@ -873,7 +1252,18 @@
     "facil": "Prueba con mancuernas más livianas.",
     "dificil": "Haz una pausa en la apertura.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hinge forward at the hips with your knees slightly bent.",
+      "Raise your arms out to the sides with a slight bend in the elbows.",
+      "Lower without changing the angle of your torso."
+    ],
+    "errores_en": [
+      "Using your back to gain momentum.",
+      "Turning the exercise into a row."
+    ],
+    "facil_en": "Try lighter dumbbells.",
+    "dificil_en": "Pause with your arms out to the sides."
   },
   {
     "id": "press-de-hombros-en-maquina",
@@ -898,7 +1288,18 @@
     "facil": "Reduce el peso y el recorrido.",
     "dificil": "Baja despacio contando hasta tres.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat so the handles start near your shoulders.",
+      "Press while keeping your back against the pad.",
+      "Lower slowly without forcing the range of motion."
+    ],
+    "errores_en": [
+      "Arching your lower back.",
+      "Snapping your elbows into a locked position."
+    ],
+    "facil_en": "Reduce the weight and shorten the range.",
+    "dificil_en": "Lower slowly for a count of three."
   },
   {
     "id": "apertura-posterior-en-maquina",
@@ -923,7 +1324,18 @@
     "facil": "Usa menos peso.",
     "dificil": "Pausa al final de la apertura.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Sit facing the pad and grip the handles.",
+      "Open your arms without lifting your chest off the pad.",
+      "Return slowly without letting the plates slam."
+    ],
+    "errores_en": [
+      "Shrugging your shoulders.",
+      "Pushing your chest away from the pad."
+    ],
+    "facil_en": "Use less weight.",
+    "dificil_en": "Pause at the end of the outward movement."
   },
   {
     "id": "press-vertical-con-barra",
@@ -948,7 +1360,18 @@
     "facil": "Practica con una barra liviana y un recorrido cómodo.",
     "dificil": "Sube la carga en incrementos pequeños.",
     "series_sugeridas": "3 x 5-8",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hold the bar at shoulder height with your feet planted.",
+      "Brace your abdomen and press the bar upward.",
+      "Lower to the front of your shoulders with control."
+    ],
+    "errores_en": [
+      "Arching your back to get the bar past your head.",
+      "Using a bounce from your knees."
+    ],
+    "facil_en": "Practice with a light bar and a comfortable range of motion.",
+    "dificil_en": "Increase the weight in small increments."
   },
   {
     "id": "curl-con-mancuernas",
@@ -972,7 +1395,18 @@
     "facil": "Hazlo sentado con carga liviana.",
     "dificil": "Baja ambas mancuernas en tres segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Keep your elbows close to your sides.",
+      "Bend your elbows to bring the weights toward your shoulders.",
+      "Lower without swinging your torso."
+    ],
+    "errores_en": [
+      "Using your hips to gain momentum.",
+      "Letting your elbows move too far forward."
+    ],
+    "facil_en": "Sit down and use light weights.",
+    "dificil_en": "Take three seconds to lower both dumbbells."
   },
   {
     "id": "curl-martillo",
@@ -998,7 +1432,18 @@
     "facil": "Usa menos carga.",
     "dificil": "Pausa arriba sin mover el codo.",
     "series_sugeridas": "2 x 6-10 por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hold the dumbbells with your palms facing inward.",
+      "Bend one elbow without rotating your wrist.",
+      "Lower slowly and alternate arms."
+    ],
+    "errores_en": [
+      "Rotating your wrist outward.",
+      "Shrugging your shoulder toward your ear."
+    ],
+    "facil_en": "Use less weight.",
+    "dificil_en": "Pause at the top without moving your elbow."
   },
   {
     "id": "extension-de-triceps-con-mancuerna",
@@ -1022,7 +1467,18 @@
     "facil": "Usa menos peso y un recorrido corto.",
     "dificil": "Controla la bajada durante tres segundos.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hold one dumbbell overhead with both hands.",
+      "Bend your elbows and lower the dumbbell behind your head through a comfortable range.",
+      "Straighten your elbows without moving your lower back."
+    ],
+    "errores_en": [
+      "Flaring your elbows too far.",
+      "Arching your lower back."
+    ],
+    "facil_en": "Use less weight and a shorter range.",
+    "dificil_en": "Take three seconds to lower."
   },
   {
     "id": "curl-con-barra",
@@ -1047,7 +1503,18 @@
     "facil": "Usa una barra liviana.",
     "dificil": "Pausa arriba sin detenerte contra el hombro.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hold the bar with your palms facing up.",
+      "Raise the bar by bending your elbows.",
+      "Lower slowly without moving your elbows away from your sides."
+    ],
+    "errores_en": [
+      "Leaning your torso backward.",
+      "Curling your wrists inward."
+    ],
+    "facil_en": "Use a light bar.",
+    "dificil_en": "Pause at the top without resting the bar against your shoulders."
   },
   {
     "id": "curl-en-maquina",
@@ -1071,7 +1538,18 @@
     "facil": "Reduce la carga.",
     "dificil": "Baja el peso más despacio.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat so your elbows line up with the pivot.",
+      "Bend your elbows to bring the handles closer.",
+      "Return with control without letting the weight drop."
+    ],
+    "errores_en": [
+      "Lifting your arms off the pad.",
+      "Forcing your elbows to straighten."
+    ],
+    "facil_en": "Reduce the weight.",
+    "dificil_en": "Lower the weight more slowly."
   },
   {
     "id": "extension-de-triceps-en-maquina",
@@ -1095,7 +1573,18 @@
     "facil": "Usa menos peso.",
     "dificil": "Haz una pausa corta al extender.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat and position your arms as directed for the machine.",
+      "Push the handles by straightening your elbows.",
+      "Return without moving your shoulders."
+    ],
+    "errores_en": [
+      "Pushing with your torso.",
+      "Letting go of the handles before the weight comes to rest."
+    ],
+    "facil_en": "Use less weight.",
+    "dificil_en": "Pause briefly with your elbows extended."
   },
   {
     "id": "press-cerrado-con-barra",
@@ -1121,7 +1610,19 @@
     "facil": "Ensaya con barra liviana y supervisión.",
     "dificil": "Añade poco peso si mantienes las muñecas estables.",
     "series_sugeridas": "3 x 5-8",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie on the bench with your feet planted and set the rack safeties.",
+      "Grip the bar slightly narrower than in your usual bench press.",
+      "Lower the bar toward your chest with your elbows close to your body.",
+      "Press up and return the bar to the rack with control."
+    ],
+    "errores_en": [
+      "Placing your hands too close together.",
+      "Bending your wrists backward."
+    ],
+    "facil_en": "Practice with a light bar and supervision.",
+    "dificil_en": "Add a little weight if you can keep your wrists steady."
   },
   {
     "id": "plancha-en-antebrazos",
@@ -1146,7 +1647,18 @@
     "facil": "Apoya las rodillas.",
     "dificil": "Sostén la postura unos segundos más sin perder el control.",
     "series_sugeridas": "2 x 15-25 segundos",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Rest on your forearms with your elbows under your shoulders.",
+      "Lengthen your body and gently brace your abdomen.",
+      "Breathe without letting your hips sag."
+    ],
+    "errores_en": [
+      "Holding your breath.",
+      "Arching your lower back."
+    ],
+    "facil_en": "Rest your knees on the floor.",
+    "dificil_en": "Hold for a few more seconds without losing control."
   },
   {
     "id": "bicho-muerto",
@@ -1170,7 +1682,18 @@
     "facil": "Mueve solo las piernas y toca el suelo con el talón cerca del cuerpo.",
     "dificil": "Alarga un poco más la pierna en cada repetición.",
     "series_sugeridas": "2 x 6-10 por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie on your back with your knees raised and your arms reaching toward the ceiling.",
+      "Extend one arm and the opposite leg without lifting your lower back off the floor.",
+      "Return and switch sides."
+    ],
+    "errores_en": [
+      "Lowering your leg until your back arches.",
+      "Rushing as you switch sides."
+    ],
+    "facil_en": "Move only your legs and touch the floor with your heel close to your body.",
+    "dificil_en": "Reach a little farther with your leg on each repetition."
   },
   {
     "id": "plancha-lateral-corta",
@@ -1195,7 +1718,18 @@
     "facil": "Mantén la cadera elevada menos tiempo.",
     "dificil": "Estira las piernas y apóyate sobre los pies.",
     "series_sugeridas": "2 x 15-25 segundos por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie on your side with your knees bent.",
+      "Support yourself on your forearm and lift your hips.",
+      "Breathe, lower slowly, and switch sides."
+    ],
+    "errores_en": [
+      "Turning your chest toward the floor.",
+      "Shrugging the shoulder on the supporting side."
+    ],
+    "facil_en": "Hold your hips up for less time.",
+    "dificil_en": "Straighten your legs and support yourself on your feet."
   },
   {
     "id": "toques-de-talon",
@@ -1220,7 +1754,18 @@
     "facil": "Acerca los talones para reducir el recorrido.",
     "dificil": "Aleja un poco los talones sin perder el control del cuello.",
     "series_sugeridas": "2 x 6-10 por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Lie on your back with your feet on the floor and your knees bent.",
+      "Lift your shoulders slightly if it feels comfortable.",
+      "Reach one hand toward the heel on the same side and alternate slowly."
+    ],
+    "errores_en": [
+      "Pulling your head forward.",
+      "Jerking as you move."
+    ],
+    "facil_en": "Bring your heels closer to shorten the range.",
+    "dificil_en": "Move your heels a little farther away without losing control of your neck."
   },
   {
     "id": "abdominal-en-maquina",
@@ -1244,7 +1789,18 @@
     "facil": "Reduce el peso y el recorrido.",
     "dificil": "Exhala al cerrar y sostén un segundo.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat and pads.",
+      "Bring your chest toward your pelvis using a short movement.",
+      "Return slowly without whipping your back backward."
+    ],
+    "errores_en": [
+      "Pulling the handles with your arms alone.",
+      "Bouncing to start each repetition."
+    ],
+    "facil_en": "Reduce the weight and shorten the range.",
+    "dificil_en": "Exhale as you crunch and hold for one second."
   },
   {
     "id": "rotacion-de-torso-en-maquina",
@@ -1268,7 +1824,18 @@
     "facil": "Usa carga liviana y gira menos.",
     "dificil": "Haz una pausa breve antes de regresar al centro.",
     "series_sugeridas": "2 x 6-10 por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the seat and secure the machine's supports.",
+      "Rotate slowly through a comfortable range.",
+      "Return to the center and switch sides as directed for the machine."
+    ],
+    "errores_en": [
+      "Jerking as you turn.",
+      "Forcing the end of the rotation."
+    ],
+    "facil_en": "Use a light weight and rotate less.",
+    "dificil_en": "Pause briefly before returning to the center."
   },
   {
     "id": "elevacion-de-rodillas-en-estacion",
@@ -1293,7 +1860,18 @@
     "facil": "Sube una rodilla a la vez.",
     "dificil": "Mantén ambas arriba un segundo.",
     "series_sugeridas": "3 x 8-12",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Rest your forearms and back against the pads of the fixed station.",
+      "Raise your knees without swinging.",
+      "Lower your legs slowly before repeating."
+    ],
+    "errores_en": [
+      "Swinging your feet to gain height.",
+      "Shrugging your shoulders toward your ears."
+    ],
+    "facil_en": "Raise one knee at a time.",
+    "dificil_en": "Hold both knees up for one second."
   },
   {
     "id": "rodar-barra-desde-rodillas",
@@ -1318,7 +1896,18 @@
     "facil": "Rueda solo unos centímetros con un tope estable.",
     "dificil": "Amplía un poco el recorrido si mantienes la espalda estable.",
     "series_sugeridas": "2 x 4-8",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Kneel on a mat and grip a bar with its round plates secured.",
+      "Slowly roll the bar forward while keeping your abdomen braced.",
+      "Return before your lower back begins to sag."
+    ],
+    "errores_en": [
+      "Rolling too far forward.",
+      "Jerking your hips back to return."
+    ],
+    "facil_en": "Roll only a few centimeters and use a stable stop.",
+    "dificil_en": "Roll a little farther if you can keep your back steady."
   },
   {
     "id": "levantarse-del-piso-sin-salto",
@@ -1344,7 +1933,18 @@
     "facil": "Usa una superficie firme elevada para las manos.",
     "dificil": "Pausa un segundo en la plancha.",
     "series_sugeridas": "2 x 4-8",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Bend forward and place your hands on the floor, with your knees slightly bent.",
+      "Walk your hands out into a short plank.",
+      "Walk your hands back toward your feet and stand up."
+    ],
+    "errores_en": [
+      "Letting your hips sag in the plank.",
+      "Jerking up to stand."
+    ],
+    "facil_en": "Use a sturdy raised surface for your hands.",
+    "dificil_en": "Pause for one second in the plank."
   },
   {
     "id": "caminata-con-mancuernas",
@@ -1370,7 +1970,18 @@
     "facil": "Haz un trayecto más corto con poco peso.",
     "dificil": "Alarga el trayecto unos pasos.",
     "series_sugeridas": "2 x 20-30 segundos",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Hold a dumbbell at each side.",
+      "Walk with short steps and keep your chest upright.",
+      "Stop before lowering the dumbbells to the floor with control."
+    ],
+    "errores_en": [
+      "Leaning to one side.",
+      "Walking too fast and losing control of the weights."
+    ],
+    "facil_en": "Walk a shorter distance with light weights.",
+    "dificil_en": "Add a few steps to the walk."
   },
   {
     "id": "peso-muerto-con-barra",
@@ -1398,7 +2009,19 @@
     "facil": "Practica con carga liviana sobre soportes estables y con supervisión.",
     "dificil": "Suma peso solo si controlas la salida y la vuelta al piso.",
     "series_sugeridas": "3 x 5-8",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Bring your feet close to the bar and grip it by bending at the hips and knees.",
+      "Brace your abdomen and push into the floor to stand.",
+      "Keep the bar close to your body.",
+      "Lower by bending at your hips first, then at your knees."
+    ],
+    "errores_en": [
+      "Letting the bar drift away from your legs.",
+      "Jerking the bar off the floor."
+    ],
+    "facil_en": "Practice with light weight on stable supports and with supervision.",
+    "dificil_en": "Add weight only if you can control the lift and the return to the floor."
   },
   {
     "id": "remo-en-maquina-de-aire",
@@ -1424,7 +2047,18 @@
     "facil": "Empieza despacio y con resistencia baja.",
     "dificil": "Alarga un poco cada serie sin subir el ritmo de golpe.",
     "series_sugeridas": "2 x 45-60 segundos",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Adjust the foot straps.",
+      "Push with your legs first, then bring the handle toward your ribs.",
+      "Straighten your arms before bending your knees on the return."
+    ],
+    "errores_en": [
+      "Pulling with your arms before pushing with your legs.",
+      "Pulling the handle toward your neck."
+    ],
+    "facil_en": "Start slowly at low resistance.",
+    "dificil_en": "Make each set a little longer without suddenly speeding up."
   },
   {
     "id": "estiramiento-de-pantorrilla-en-pared",
@@ -1448,7 +2082,18 @@
     "facil": "Acorta el paso.",
     "dificil": "Aleja un poco el pie de atrás sin forzar.",
     "series_sugeridas": "2 x 15-20 segundos por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Place your hands on a wall.",
+      "Step one foot back, keeping its heel on the floor.",
+      "Lean forward slowly until you feel a gentle stretch, then switch sides."
+    ],
+    "errores_en": [
+      "Lifting your back heel.",
+      "Bouncing."
+    ],
+    "facil_en": "Take a shorter step.",
+    "dificil_en": "Move your back foot a little farther away without forcing the stretch."
   },
   {
     "id": "estiramiento-de-cadera-arrodillado",
@@ -1472,7 +2117,18 @@
     "facil": "Haz el gesto de pie con un paso corto y apoyo firme.",
     "dificil": "Sostén unos segundos más sin aumentar la tensión.",
     "series_sugeridas": "2 x 15-20 segundos por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Kneel on one knee on a mat and place your other foot in front.",
+      "Keep your torso upright and bring your hips slightly forward.",
+      "Hold a gentle stretch, then switch sides."
+    ],
+    "errores_en": [
+      "Arching your back instead of moving your hips.",
+      "Moving forward until it hurts."
+    ],
+    "facil_en": "Try it standing with a short step and a sturdy support.",
+    "dificil_en": "Hold a few more seconds without increasing the stretch."
   },
   {
     "id": "estiramiento-de-pecho-en-marco",
@@ -1497,6 +2153,17 @@
     "facil": "Reduce el paso y baja el apoyo del brazo.",
     "dificil": "Sostén unos segundos más sin forzar.",
     "series_sugeridas": "2 x 15-20 segundos por lado",
-    "seguridad": "Si sientes dolor, para y consulta con tu médico."
+    "seguridad": "Si sientes dolor, para y consulta con tu médico.",
+    "pasos_en": [
+      "Place one forearm against a sturdy doorframe.",
+      "Take a small step forward until you feel a gentle stretch.",
+      "Breathe, return slowly, and switch sides."
+    ],
+    "errores_en": [
+      "Shrugging your shoulder toward your ear.",
+      "Forcing your arm backward."
+    ],
+    "facil_en": "Take a shorter step and place your arm lower.",
+    "dificil_en": "Hold a few more seconds without forcing the stretch."
   }
 ]
