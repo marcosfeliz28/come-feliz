@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "fecha": "2026-11-25",
+  "rama": "claude/expo-calorie-counter-app-8ltevm",
+  "commit": "788485aafdc7454ca696a72c8e9217952c752839",
+  "atlas": {
+    "path": "assets/atlas/atlas.html",
+    "sha": "1238600581d72ae03afb1441706c1e4cececb6f1",
+    "bytes": 5875588,
+    "isolatedViews": false,
+    "reuse": true
+  },
+  "rows": [
+    {
+      "id": "deltoids",
+      "label": {
+        "es": "Deltoides",
+        "en": "Deltoids"
+      },
+      "zone": "shoulders",
+      "side": "both",
+      "mapped": true,
+      "catalogCount": 10,
+      "testMovement": {
+        "id": "levantamiento-en-w",
+        "es": "Levantamiento de brazos en W",
+        "en": "Prone W raise",
+        "route": "/workout-exercise?id=levantamiento-en-w"
+      },
+      "media": {
+        "key": null,
+        "bundled": false,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "pectorals",
+      "label": {
+        "es": "Pectorales",
+        "en": "Pectorals"
+      },
+      "zone": "chest",
+      "side": "front",
+      "mapped": true,
+      "catalogCount": 8,
+      "testMovement": {
+        "id": "pushup",
+        "es": "Flexiones",
+        "en": "Push-ups",
+        "route": "/workout-exercise?id=pushup"
+      },
+      "media": {
+        "key": "flexiones",
+        "bundled": true,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "biceps",
+      "label": {
+        "es": "Bíceps",
+        "en": "Biceps"
+      },
+      "zone": "arms",
+      "side": "front",
+      "mapped": true,
+      "catalogCount": 6,
+      "testMovement": {
+        "id": "jalon-al-pecho-en-maquina",
+        "es": "Jalón al pecho en máquina",
+        "en": "Machine lat pulldown",
+        "route": "/workout-exercise?id=jalon-al-pecho-en-maquina"
+      },
+      "media": {
+        "key": null,
+        "bundled": false,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "triceps",
+      "label": {
+        "es": "Tríceps",
+        "en": "Triceps"
+      },
+      "zone": "arms",
+      "side": "back",
+      "mapped": true,
+      "catalogCount": 11,
+      "testMovement": {
+        "id": "pushup",
+        "es": "Flexiones",
+        "en": "Push-ups",
+        "route": "/workout-exercise?id=pushup"
+      },
+      "media": {
+        "key": "flexiones",
+        "bundled": true,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "forearms",
+      "label": {
+        "es": "Antebrazos",
+        "en": "Forearms"
+      },
+      "zone": "arms",
+      "side": "both",
+      "mapped": true,
+      "catalogCount": 3,
+      "testMovement": {
+        "id": "curl-martillo",
+        "es": "Curl martillo",
+        "en": "Dumbbell hammer curl",
+        "route": "/workout-exercise?id=curl-martillo"
+      },
+      "media": {
+        "key": null,
+        "bundled": false,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "abs",
+      "label": {
+        "es": "Abdomen (recto abdominal)",
+        "en": "Abs (rectus abdominis)"
+      },
+      "zone": "core",
+      "side": "front",
+      "mapped": true,
+      "catalogCount": 12,
+      "testMovement": {
+        "id": "plank",
+        "es": "Plancha",
+        "en": "Plank",
+        "route": "/workout-exercise?id=plank"
+      },
+      "media": {
+        "key": "plancha",
+        "bundled": true,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "obliques",
+      "label": {
+        "es": "Oblicuos",
+        "en": "Obliques"
+      },
+      "zone": "core",
+      "side": "front",
+      "mapped": true,
+      "catalogCount": 4,
+      "testMovement": {
+        "id": "plank",
+        "es": "Plancha",
+        "en": "Plank",
+        "route": "/workout-exercise?id=plank"
+      },
+      "media": {
+        "key": "plancha",
+        "bundled": true,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "lats",
+      "label": {
+        "es": "Dorsales",
+        "en": "Lats"
+      },
+      "zone": "back",
+      "side": "back",
+      "mapped": true,
+      "catalogCount": 10,
+      "testMovement": {
+        "id": "remo-a-una-mano",
+        "es": "Remo a una mano con mancuerna",
+        "en": "One-arm dumbbell row",
+        "route": "/workout-exercise?id=remo-a-una-mano"
+      },
+      "media": {
+        "key": null,
+        "bundled": false,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "lowerBack",
+      "label": {
+        "es": "Lumbares",
+        "en": "Lower back"
+      },
+      "zone": "back",
+      "side": "back",
+      "mapped": true,
+      "catalogCount": 0,
+      "testMovement": null,
+      "media": {
+        "key": null,
+        "bundled": false,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "glutes",
+      "label": {
+        "es": "Glúteos",
+        "en": "Glutes"
+      },
+      "zone": "glutes",
+      "side": "back",
+      "mapped": true,
+      "catalogCount": 15,
+      "testMovement": {
+        "id": "squat",
+        "es": "Sentadilla",
+        "en": "Squat",
+        "route": "/workout-exercise?id=squat"
+      },
+      "media": {
+        "key": "sentadilla",
+        "bundled": true,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "quads",
+      "label": {
+        "es": "Cuádriceps",
+        "en": "Quadriceps"
+      },
+      "zone": "legs",
+      "side": "front",
+      "mapped": true,
+      "catalogCount": 10,
+      "testMovement": {
+        "id": "squat",
+        "es": "Sentadilla",
+        "en": "Squat",
+        "route": "/workout-exercise?id=squat"
+      },
+      "media": {
+        "key": "sentadilla",
+        "bundled": true,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "hamstrings",
+      "label": {
+        "es": "Isquiotibiales",
+        "en": "Hamstrings"
+      },
+      "zone": "legs",
+      "side": "back",
+      "mapped": true,
+      "catalogCount": 11,
+      "testMovement": {
+        "id": "glute_bridge",
+        "es": "Puente de glúteos",
+        "en": "Glute bridge",
+        "route": "/workout-exercise?id=glute_bridge"
+      },
+      "media": {
+        "key": "puente-gluteos",
+        "bundled": true,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    },
+    {
+      "id": "calves",
+      "label": {
+        "es": "Pantorrillas",
+        "en": "Calves"
+      },
+      "zone": "calves",
+      "side": "both",
+      "mapped": true,
+      "catalogCount": 4,
+      "testMovement": {
+        "id": "elevacion-de-talones-de-pie",
+        "es": "Elevación de talones de pie",
+        "en": "Standing calf raise",
+        "route": "/workout-exercise?id=elevacion-de-talones-de-pie"
+      },
+      "media": {
+        "key": null,
+        "bundled": false,
+        "mountedInWorkoutExercise": false
+      },
+      "isolatedView": false,
+      "testedInApp": false
+    }
+  ],
+  "gaps": {
+    "isolatedViews": 13,
+    "lowerBackCatalogEmpty": true,
+    "workoutExerciseMountsMedia": false,
+    "routineRunLinksDetail": false,
+    "routineRunMountsMedia": false
+  }
+}

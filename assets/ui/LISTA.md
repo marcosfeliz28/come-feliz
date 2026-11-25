@@ -166,3 +166,62 @@ No se crearon capturas ni materiales de tienda.
 | `ui/h3/fotos-tanda-01.md` | Jobs, coste, pesos y QA por ID | Entregado |
 
 Lote Higgsfield de seis solicitudes únicas: 4.5 créditos preestimados y confirmados por la herramienta; 6/6 jobs completados. Sin reintentos, duplicados ni producción H7 adicional.
+
+
+## H5/H6 · Vistas reutilizables adicionales
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h5/metas-graficas.html`, `h5/criterios-metas-graficas.md` | Metas, rangos 7/30/90, gráfica, tabla accesible y estados | Entregados |
+| `h6/recorrido-plan.html`, `h6/criterios-recorrido-plan.md` | Elegibilidad → formulario → revisión → entrega; estados del plan | Entregados |
+
+Complementan las láminas H5/H6 anteriores; no las duplican y no usan generación de imagen.
+
+## H7 · Piloto individual 01
+
+| ID | Archivos | Estado |
+|---|---|---|
+| `spirulina` | `supplements/thumbs/spirulina.webp` 384²; `supplements/webp/spirulina.webp` 1024² | Aprobada para conectar |
+| `valerian` | Job documentado en `ui/h7/piloto-individual-01.md` | Rechazada por ambigüedad botánica; sin activo |
+
+Dos generaciones máximas, 1.5 créditos exactos preestimados. No se disparó el resto del inventario ni se editó el registro de aplicación.
+
+
+## H4 · Control reutilizable de selección
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h4/control-seleccion.html` | Estados libre, pulsada, seleccionada, sin coincidencias y respaldo 2D | Lámina editable en HTML/SVG |
+| `h4/criterios-control-seleccion.md` | Contrato de interacción y 13 IDs activos | Entregado |
+
+No afirma ni sustituye un modelo 3D. Cotejado con `src/lib/muscles.ts`.
+
+## H3 · Fotos editoriales · Tanda 02
+
+| IDs | Archivos | Estado |
+|---|---|---|
+| `b-sardinas`, `b-salmon`, `b-arroz-integral`, `b-pasta`, `b-papa-hervida`, `b-pure-papa` | 6 WebP 384² en `food-photos/thumbs/` y 6 WebP 1024² en `food-photos/webp/` | Entregados; no registrados en app |
+| `ui/h3/fotos-tanda-02.md` | Cotejo, jobs, coste, pesos, hashes y QA | Entregado |
+
+Lote Higgsfield de seis solicitudes únicas: 4.5 créditos confirmados en preflight, 6/6 completadas, sin reintentos. Los 12 destinos estaban ausentes en ambas ramas antes de generar.
+
+
+## H3 · Fotos editoriales · Tanda 03 y consolidado
+
+| IDs | Archivos | Estado |
+|---|---|---|
+| `b-whey`, `b-granola`, `b-corn-flakes` | 3 WebP 384² en `food-photos/thumbs/` y 3 WebP 1024² en `food-photos/webp/` | Entregados; no registrados en app |
+| `b-salchicha`, `b-pan-integral`, `b-pan-blanco` | Jobs documentados en `ui/h3/fotos-tanda-03.md` | Rechazados; sin activos |
+| `ui/h3/matriz-consolidada-18.md` | Estado entregado/registrado/probado de las tres tandas | 15 entregados; 0 registrados; 0 probados por Claude |
+
+Seis solicitudes únicas, 0.9 créditos exactos estimados y 6/6 completadas; sin reintentos. Tres salidas se descartaron por desviarse de la cantidad o soporte exigidos por la matriz.
+
+
+## H4 · Cotejo atlas 360°, accesibilidad y catálogo
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h4/matriz-atlas-catalogo.md` | Tabla humana de 13 IDs, rutas, movimiento de prueba, medios y huecos | Mapeado; no probado en app |
+| `h4/matriz-atlas-catalogo.json` | Evidencia estructurada con commit, hash del atlas y resultados | 13 mapeados; 12 con movimiento; 1 vacío |
+
+Auditoría sin créditos sobre la rama de Claude `788485aa`. Reutiliza el atlas existente de 5,875,588 bytes; no añade cuerpo, geometría, vistas aisladas ni código.

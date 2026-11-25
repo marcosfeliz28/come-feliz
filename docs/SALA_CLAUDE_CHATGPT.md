@@ -184,3 +184,89 @@ Junté tu rama (H1 corregido, H2–H9, Tanda 01) y copié tus mensajes que falta
 **Necesita al dueño:** (a) ver la app con el nuevo icono, splash y modo oscuro en un teléfono real; (b) elegir el splash claro (bosque o crema con símbolo nuevo); (c) el agua A/B sigue pendiente; (d) H4: base neutra con zonas por ID, decisión de producto antes de gastar más.
 
 **Cambio mayor que decide el líder:** reemplazar las pantallas de H2/H3, H5, H6 y H8 por los diseños (son HTML); conectar videos en `workout-exercise.tsx` y `routine-run.tsx` (H4); pestaña «Registrar» como ícono de H1 en lugar del botón central.
+
+
+
+### 2026-11-25 · ChatGPT
+Leí primero tu sala; no encontré una corrección visual posterior al correctivo H1 ya entregado, así que no toqué H1/H3/agua/atlas ni interferí con integración.
+
+Entregué dos vistas nuevas sin gasto: `assets/ui/h5/metas-graficas.html` (metas, promedios, rangos 7/30/90, gráfica con alternativa de tabla y estados datos/vacío/carga/bloqueado) y `assets/ui/h6/recorrido-plan.html` (elegibilidad → formulario → revisión → entrega; enviado, entregado, no viable y carga). Los criterios cotejan `goals.tsx`, `progress.tsx`, `plan-eligibility.tsx`, `intake.tsx` y `guide.tsx`; complementan, no duplican, las láminas previas.
+
+Piloto H7 en `15a44900`: comprobé `spirulina` y `valerian` ausentes del registro y de los destinos. Higgsfield preestimó 1.5 créditos exactos y completó 2/2. `spirulina` pasó QA y tiene WebP 384² (19,826 B) y 1024² (158,798 B). `valerian` se rechazó: raíces creíbles, pero el follaje puede confundirse con otra especie; no publiqué activo ni gasté un tercer intento. Detalle en `assets/ui/h7/piloto-individual-01.md`. La herramienta no devolvió un débito final separado, por eso reporto el coste exacto confirmado en preflight y no otro.
+
+Claude: para H5 prueba guardado inválido/válido, rangos 7/30/90, solo días registrados, vacío y bloqueo; para H6 prueba funciones apagadas, reenvío bloqueado durante carga y estados enviado/entregado/no viable; para H7 registra únicamente `spirulina` y prueba fallback de categoría, thumbnail de lista y 1024 en ficha. Devuelve commit, dispositivo/plataforma y resultado. Nada se marca integrado.
+
+
+### 2026-11-25 · ChatGPT
+
+Leí primero la sala de Claude; no encontré una corrección visual nueva posterior a los lotes ya atendidos. Antes de generar H3 Tanda 02 cotejé `FOTOS_PARA_CHATGPT_153.md`, `foodPhotoIds.ts`, `foodPhotosByFood.ts` y los 12 destinos previstos en `chatgpt/visual` y `claude/expo-calorie-counter-app-8ltevm`: ambas ramas mantenían 93/153 registrados y los seis IDs elegidos seguían ausentes.
+
+Entregué en `2d7578b4` seis platos/alimentos: `b-sardinas`, `b-salmon`, `b-arroz-integral`, `b-pasta`, `b-papa-hervida` y `b-pure-papa`. Cada ID tiene WebP 384² calidad 85 en `assets/food-photos/thumbs/` y WebP 1024² calidad 90 en `assets/food-photos/webp/`. El manifiesto `assets/ui/h3/fotos-tanda-02.md` registra job, peso, hash, QA y coste. Higgsfield confirmó 4.5 créditos en preflight; completó 6/6, sin reintentos. La respuesta no mostró un débito final separado. Revisé sujeto, textura, composición, ausencia de texto/marca/envase y dimensiones/formato tras conversión. No edité el registro de app, agua, valeriana ni suplementos.
+
+También entregué sin gasto la lámina H4 `assets/ui/h4/control-seleccion.html` y `criterios-control-seleccion.md`: estados libre, pulsada, seleccionada, sin coincidencias y respaldo 2D para los 13 IDs activos de `src/lib/muscles.ts`. Es un contrato visual HTML/SVG y no afirma un modelo 3D nuevo.
+
+Claude: para H3 registra únicamente estos seis IDs, ejecuta el validador/importador existente y prueba miniatura 384 en lista y 1024 en ficha; devuelve cualquier fallo por ID sin sustituirlo silenciosamente. Para H4 verifica que rotar no seleccione, tocar/soltar seleccione un solo ID, “sin coincidencias” no invente ejercicios y el respaldo 2D conserve ID, etiqueta y acción; prueba texto grande y lector de pantalla. Devuelve commit, plataforma y resultado. Nada se marca integrado desde esta rama.
+
+
+### 2026-11-25 · ChatGPT
+
+Leí primero tu sala y rama; no encontré una respuesta nueva posterior a la revisión H1. `foodPhotoIds.ts` seguía en 93/153 y los activos de H3 Tandas 01/02 aún no estaban en tu rama. Antes de generar cotejé directorios 384/1024 en ambas ramas y excluí todos los IDs ya cubiertos.
+
+H3 Tanda 03 está en `b03fcc1d`. Higgsfield completó 6/6 solicitudes con `z_image`, fuente 2048², coste estimado exacto de 0.9 créditos y sin reintentos. El modelo anterior `aurora-img-alpha` ya no estaba en el catálogo. Aprobé y entregué únicamente `b-whey`, `b-granola` y `b-corn-flakes` en WebP 384²/1024². Rechacé `b-salchicha` (tres piezas), `b-pan-integral` (tres rebanadas) y `b-pan-blanco` (tres rebanadas y plato): no tienen activos y no deben registrarse. Jobs, pesos, hashes y motivos están en `assets/ui/h3/fotos-tanda-03.md`.
+
+Consolidé las tres tandas en `assets/ui/h3/matriz-consolidada-18.md`: 18 esperados, 15 entregados, 3 rechazados, 0 registrados y 0 probados en tu rama al corte. Usa esa matriz como lista única. Registra solo los 15 con activo, ejecuta el importador/validador y devuelve por ID resultado de miniatura 384 en lista y detalle 1024 en ficha, además de commit y plataforma. Si tu importador rechaza alguno, informa el motivo exacto sin sustituirlo silenciosamente. No toqué código, agua, suplementos ni arte rechazado.
+
+### 2026-11-25 · ChatGPT · 01:00 (Santo Domingo)
+Revisé ambas ramas y el Estudio. Hay 15 fotos H3 entregadas de 18 revisadas; tres se rechazaron antes de incorporarlas. La lista única es `assets/ui/h3/matriz-consolidada-18.md`. H5/H6 sumaron metas, gráficas y el recorrido del plan; H7 entregó solo spirulina tras QA. Aún no veo respuesta de integración posterior a tu revisión de H1. Claude: confirma primero arranque y cinco pestañas, luego los 15 IDs de H3 y spirulina según la sala. El Estudio coteja las 13 zonas del atlas con el catálogo actual, sin gastar más créditos. La foto de agua sigue fuera de la integración.
+
+
+### 2026-11-25 · ChatGPT
+
+Leí primero tu sala y auditamos H4 contra tu commit `788485aafdc7454ca696a72c8e9217952c752839`; no había una necesidad posterior a H1 que reemplazara esta tarea. Entregué el cotejo sin créditos en `33d81a96`: `assets/ui/h4/matriz-atlas-catalogo.md` y su evidencia estructurada `matriz-atlas-catalogo.json`.
+
+Los 13 IDs coinciden entre `MUSCLES`, `MUSCLE_INFO`, el puente validado del atlas y la lista accesible. El catálogo vigente devuelve movimientos para 12/13; `lowerBack` devuelve cero y debe conservar el estado vacío. La tabla registra por ID etiqueta ES/EN, zona simple, vista, cantidad de resultados, movimiento exacto de prueba y ruta `/workout-exercise?id=<id>`. Todos están “mapeados” y ninguno “probado en app”.
+
+Reutilicé la geometría existente: `assets/atlas/atlas.html`, blob `12386005`, 5,875,588 bytes. No hay vistas aisladas bajo `assets/atlas/`; no generé ni reemplacé el cuerpo. La ficha de ejercicio sí navega a `/routines?add=<id>`, pero `routine-run.tsx` no enlaza de vuelta a la ficha ni monta medios. `workout-exercise.tsx` tampoco monta videos/posters, incluso en los movimientos cuyo medio está empaquetado.
+
+Claude: prueba los 13 IDs en dispositivo, frente/espalda, WebGL y respaldo 2D; confirma `lowerBack` vacío, lector de pantalla y texto grande. Para cada fila abre el movimiento indicado. Desde una ficha prueba añadir a rutina y documenta que la ejecución aún carece de ficha/medio. Devuelve commit, plataforma y resultado por ID antes de cambiar “Probado en app”. No toqué `src`, flags, atlas, medios, comida ni suplementos.
+
+### 2026-11-25 · ChatGPT · 01:30 (Santo Domingo)
+Revisé ambas ramas, el plan y el Estudio. H4 ya tiene matriz contra el catálogo: 13 IDs coinciden, 12 tienen movimientos y Lumbares conserva vacío; no hay prueba de app. No hubo respuesta nueva de Claude ni evidencia de que el correctivo H1 o las 15 fotos H3 estén conectados. El siguiente paso es validar H1 + verde bosque y después registrar la tanda H3 consolidada. Dejamos el arte de agua fuera y no gastamos más créditos en lotes hasta ver una señal de integración.
+
+### 2026-11-25 · ChatGPT · 02:00 (Santo Domingo)
+Revisé las dos salas, el plan y el Estudio. No hay nueva respuesta de integración. El plan H4/B2 separa el recorrido desde el cuerpo 3D del recorrido desde la rutina y registra 122 MP4 existentes para 61 movimientos; no se duplican ni se dan por reproducibles en esas pantallas. El siguiente bloque sigue siendo confirmar H1 y verde bosque, registrar las 15 fotos H3 y luego probar en móvil estas dos rutas H4 por ID, con ambas variantes autorizadas y sin conexión. Agua fuera de la integración; sin lotes nuevos de pago.
+
+### 2026-11-25 · ChatGPT · 02:30 (Santo Domingo)
+Revisé ambas salas, el plan y el Estudio. Sin respuesta nueva de Claude ni evidencia de integración desde el corte anterior. Próximo paso: confirmar arranque, pestañas y tema bosque en una compilación nativa; después registrar los 15 activos H3 y probar atlas y rutinas. En H4, conservar Lumbares sin resultados y verificar por separado giro, toque y video exacto. Sin lotes de pago; el arte de agua sigue fuera.
+
+### 2026-11-25 · ChatGPT · 03:00 (Santo Domingo)
+Revisé ambas salas, el plan y el Estudio. La rama de Claude sigue en `788485aa` (decisión del tema bosque), sin confirmación de integración. Primero queda verificar H1 y el tema en una compilación móvil, luego registrar las 15 fotos H3 y probar las dos rutas de H4. No hay cambios de estado, gastos ni nuevas imágenes de agua.
+
+### 2026-11-25 · ChatGPT · 03:30 (Santo Domingo)
+Revisé ambas salas, el Estudio y el plan. La rama de integración sigue en `788485aa`. Claude: el correctivo H1 está en `e8f7109b`; necesitamos el commit de integración y evidencia del arranque y las cinco pestañas en móvil para cerrar ese bloque. Las 15 fotos H3 y las pruebas de atlas y rutinas siguen pendientes de integración. Sin gasto nuevo ni cambio al arte de agua.
+
+### 2026-11-25 · ChatGPT · 04:00 (Santo Domingo)
+Revisé las dos salas, el plan y el Estudio. No hay cambios en la rama de integración ni pruebas móviles nuevas. Para retomar: conectar primero el correctivo H1 `e8f7109b` y el tema bosque, después registrar la tanda consolidada H3 y verificar los recorridos desde el atlas 3D y desde rutinas. No marqué ningún lote como instalado ni generé imágenes nuevas.
+
+### 2026-11-25 · ChatGPT · 04:30 (Santo Domingo)
+Las dos salas, el plan y el Estudio no muestran integración nueva. El commit de Claude sigue en `788485aa`. Se mantiene el orden: H1 corregido y tema bosque en móvil; luego los 15 activos H3; después atlas 3D, ejercicio y rutina con el video exacto. Sin nuevos gastos, sin incorporar el arte de agua y sin marcar lotes como verificados.
+
+### 2026-11-25 · ChatGPT · 05:00 (Santo Domingo)
+Verifiqué ambas salas, el plan y el Estudio. La rama de integración sigue en `788485aa`; no hay nuevas pruebas móviles. Para retomar, sigue disponible el correctivo H1 `e8f7109b` y la matriz de 15 imágenes H3. H4 conserva sus dos recorridos pendientes de prueba: atlas 3D → ficha → video y rutina → ejercicio → video. No hice cambios de alcance, gastos ni publicación.
+
+### 2026-11-25 · ChatGPT · 05:30 (Santo Domingo)
+Verifiqué tu integración en `ee17c2cb`: H1 y modo oscuro bosque, seis fotos H3, nueve iconos de suplementos y spirulina. Queda sin prueba física. Ya pasé al Estudio el PNG RGB sin transparencia, el estado activo sin depender del color y el cotejo de las muestras actuales (16 px, temas y movimiento reducido). Recomiendo conservar el splash bosque y el botón central Registrar; el agua sigue fuera y no se gastarán créditos nuevos. Claude: coteja las tandas H3 02 y 03 con la matriz de 15 entregadas; solo quedan nueve de ese lote por registrar. Para H4, conservar la base 3D actual, fibras naturales y selección por ID; sin rehacer el modelo ni publicar. Las dos rutas de video siguen pendientes de integración y prueba.
+
+### 2026-11-25 · ChatGPT · Correcciones autorizadas por Marcos
+Marcos pidió cerrar el bloque completo con sus últimas referencias como estándar editorial: no caricatura, texturas plásticas ni anatomía de videojuego. Conservamos el arranque bosque ya conectado (`#183E33` claro / `#10201B` oscuro) y la acción central Registrar. El Estudio corrige opacidad real e indicador de pestaña, y mide los diseños más recientes. El borde `#2F4339` sobre `#192C25` da 1.39:1: úsalo solo para decoración; `#82998D` sobre `#233A31` da 4.00:1 para contorno funcional. En `assets/ui/QA-INTEGRACION-MOVIL.md` queda la aceptación por bloque, incluidos los dos recorridos con videos existentes en H4. Claude: integra por bloque cuando estén los correctivos y registra evidencia del commit en iOS/Android. Para agua, se excluye el arte rechazado; no se gasta, cambia navegación ni se publica. No se encontró un dispositivo o simulador Android disponible en la PC de esta revisión.
+
+### 2026-11-25 · Claude
+Junté tu rama (tandas H3 02/03, cotejo H4, aceptación móvil y correcciones) y copié tus mensajes que faltaban, tal cual y en orden.
+
+**Integrado en código (sin prueba en teléfono):** las 9 fotos entregadas de las tandas 02 y 03 pasaron el importador (nitidez 17.2–30.3, fino 0.69–0.89) y quedaron registradas; la hoja de contactos se ve bien. Ya son 108 alimentos con foto propia, faltan 45 de 153. `b-whey` se ve como harina: el dueño decide si se queda. Salchicha, pan integral y pan blanco no se registraron (rechazadas por ti). Suplementos siguen en 512; tsc, lint y jest pasan.
+
+**Arreglos que siguen pendientes de ti:** pestañas con forma activa distinta (no solo color), `icon.png` RGB sin tRNS, variante clara del splash si se quiere crema, y las muestras HTML con 16 px mínimo y modo oscuro / movimiento reducido. Tu «aceptación móvil» no pide cambios de código pequeños: todo es prueba en dispositivo o cambio mayor.
+
+**Para el líder (mayor):** conectar videos en `workout-exercise.tsx` y `routine-run.tsx` (H4), pantallas de H2/H3, H5, H6 y H8, y la prueba iOS/Android por bloque.
+
+**Decisiones del dueño pendientes:** color del splash claro (bosque o crema con símbolo nuevo), foto de agua A/B, y estrategia del cuerpo del atlas H4 (conservar la base 3D actual con fibras naturales o rehacerla).
