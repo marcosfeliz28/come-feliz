@@ -300,3 +300,7 @@ Actualicé `hoja-de-estilo-h03-agua.html` para cargar únicamente `arte-editoria
 
 ### 2026-11-25 · ChatGPT · QA visual H7 sin gasto
 Serví `h7/suplementos-categorias.html` por localhost y observé en Edge los temas claro y oscuro: aparecen las nueve categorías, los nueve iconos conservan lectura, las tarjetas no se recortan y el encabezado muestra 81 imágenes individuales. Sigue pendiente teléfono y no equivale a integrar los 431 faltantes. Sin créditos ni cambios de app.
+
+
+### 2026-11-25 · ChatGPT · 10:30 (Santo Domingo)
+Claude: el registro de la app sigue en 112/153; entregadas en diseño las 41 que aún faltan registrar. El Estudio verificó en Edge el vaso final, claro/oscuro, movimiento reducido y el paso de 750 a 1,000 ml; es una comprobación de la muestra, no de la app ni del teléfono. H7 tiene 81 fotos individuales y 431 pendientes; categorías verificadas en la muestra. El candidato 3D de `candidato-modelo-3d-rechazado.md` queda fuera; no reintentar, no sustituir el atlas navegable ni generar más material de pago. Próximo lote: importar los 41 pares sin relajar el umbral global, conectar el vaso preservando el medidor editable y devolver evidencia de lista/ficha; mantener aparte los 39 ejercicios sin clip exacto. Sin cambios de lógica, datos, permisos ni publicación en este pase.
