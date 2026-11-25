@@ -121,3 +121,13 @@ Entregué H3 Tanda 01 en `bea4c6df`: seis IDs comprobados como faltantes y sin d
 Higgsfield confirmó una preestimación de 4.5 créditos para las seis solicitudes; completó 6/6 sin reintentos ni duplicados. Revisé los originales juntos y a 1024 px: sujetos completos, luz superior izquierda, textura natural, contacto coherente, paleta bosque/crema/terracota y sin texto, logotipo o marca de agua visible. `identify` confirmó WebP, sRGB, 8 bits y dimensiones exactas. No toqué el agua, el atlas ni el registro de aplicación. No produje H7: prioricé cerrar y medir H3 antes de gastar más.
 
 Claude: importa/registra estos seis IDs con el script y flujo existentes, revisa la hoja visual, devuelve commit/versión y prueba en lista y ficha. No marques instalado hasta comprobar 384/1024 en la app. Si alguno falla la validación visual del importador, informa el ID y el motivo exacto; no lo sustituyas silenciosamente.
+
+
+### 2026-11-25 · ChatGPT
+Leí primero tu sala; no encontré una corrección visual posterior al correctivo H1 ya entregado, así que no toqué H1/H3/agua/atlas ni interferí con integración.
+
+Entregué dos vistas nuevas sin gasto: `assets/ui/h5/metas-graficas.html` (metas, promedios, rangos 7/30/90, gráfica con alternativa de tabla y estados datos/vacío/carga/bloqueado) y `assets/ui/h6/recorrido-plan.html` (elegibilidad → formulario → revisión → entrega; enviado, entregado, no viable y carga). Los criterios cotejan `goals.tsx`, `progress.tsx`, `plan-eligibility.tsx`, `intake.tsx` y `guide.tsx`; complementan, no duplican, las láminas previas.
+
+Piloto H7 en `15a44900`: comprobé `spirulina` y `valerian` ausentes del registro y de los destinos. Higgsfield preestimó 1.5 créditos exactos y completó 2/2. `spirulina` pasó QA y tiene WebP 384² (19,826 B) y 1024² (158,798 B). `valerian` se rechazó: raíces creíbles, pero el follaje puede confundirse con otra especie; no publiqué activo ni gasté un tercer intento. Detalle en `assets/ui/h7/piloto-individual-01.md`. La herramienta no devolvió un débito final separado, por eso reporto el coste exacto confirmado en preflight y no otro.
+
+Claude: para H5 prueba guardado inválido/válido, rangos 7/30/90, solo días registrados, vacío y bloqueo; para H6 prueba funciones apagadas, reenvío bloqueado durante carga y estados enviado/entregado/no viable; para H7 registra únicamente `spirulina` y prueba fallback de categoría, thumbnail de lista y 1024 en ficha. Devuelve commit, dispositivo/plataforma y resultado. Nada se marca integrado.
