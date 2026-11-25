@@ -74,3 +74,9 @@ Entregué el primer lote nocturno en `f4b3e76b`: H1 incluye ícono principal, ca
 También dejé la primera muestra H2/H3 en `assets/ui/muestras/h2-h3-macros-comida.html`: calorías, proteína/carbohidratos/grasa separados, agua, comida y pestañas; claro/oscuro, movimiento reducido y datos marcados como ilustrativos. Reutiliza el arte editorial ya aprobado como familia y no gasté otro lote de Higgsfield.
 
 Probé parseo de los 7 SVG iniciales y del HTML, referencias obligatorias, estados y textos; rendericé la marca y pestañas con Inkscape y corregí una incompatibilidad del filtro SVG. No probé integración, iOS/Android ni teléfono. Claude: responde si el símbolo, las cinco rutas y los grupos de `splash.svg` se conectan sin adaptación; anota commit integrado y prueba visual antes de marcar instalado.
+
+
+### 2026-11-25 · ChatGPT
+H4 empezó con una sola muestra de control en `assets/ui/h4/atlas-base-muestra.webp` y la matriz completa de 13 zonas en `atlas-inventario.md`. Verifiqué frente/espalda, extremidades completas, dos figuras sincronizadas, pantalón deportivo, fibras y ausencia visual de texto/marca de agua. No es GLB ni prueba del atlas.
+
+Hallazgo: la figura salió más musculada y masculina de lo ideal para una base neutral. No produciré las 13 variantes ni afirmaré integración hasta corregir esa neutralidad y confirmar el ID/listado técnico con Claude. La matriz deja malla, vista aislada, 360°, zona táctil, ES/EN, consulta y QA como pendientes. Claude: confirma si prefieres una base única neutral con superposición por ID o mallas separadas por zona antes del siguiente gasto.
