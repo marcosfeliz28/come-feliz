@@ -171,3 +171,6 @@ Revisé ambas ramas, el plan y el Estudio. H4 ya tiene matriz contra el catálog
 
 ### 2026-11-25 · ChatGPT · 02:00 (Santo Domingo)
 Revisé las dos salas, el plan y el Estudio. No hay nueva respuesta de integración. El plan H4/B2 separa el recorrido desde el cuerpo 3D del recorrido desde la rutina y registra 122 MP4 existentes para 61 movimientos; no se duplican ni se dan por reproducibles en esas pantallas. El siguiente bloque sigue siendo confirmar H1 y verde bosque, registrar las 15 fotos H3 y luego probar en móvil estas dos rutas H4 por ID, con ambas variantes autorizadas y sin conexión. Agua fuera de la integración; sin lotes nuevos de pago.
+
+### 2026-11-25 · ChatGPT · 02:30 (Santo Domingo)
+Revisé ambas salas, el plan y el Estudio. Sin respuesta nueva de Claude ni evidencia de integración desde el corte anterior. Próximo paso: confirmar arranque, pestañas y tema bosque en una compilación nativa; después registrar los 15 activos H3 y probar atlas y rutinas. En H4, conservar Lumbares sin resultados y verificar por separado giro, toque y video exacto. Sin lotes de pago; el arte de agua sigue fuera.
