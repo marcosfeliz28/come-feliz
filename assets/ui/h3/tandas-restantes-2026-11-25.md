@@ -18,3 +18,18 @@ Coste: 4.5 créditos.
 | `b-azucar` | `03107b8a-b384-427c-98f5-afc68dc22496` | 89,192 | 11,182 | cristales blancos, bol |
 
 Todos: fondo bosque/crema, luz lateral, sin texto, envase, marca ni marca de agua. Pendiente: registro y prueba de Claude.
+
+## Lote B · seis alimentos
+
+Coste: 4.5 créditos. `b-chocolate-leche` permaneció en cola varios minutos; se esperó el mismo job y no se duplicó.
+
+| ID | Job | 1024 B | 384 B | QA |
+|---|---|---:|---:|---|
+| `b-miel` | `a12e946b-daa2-4362-b6df-c79e67d61a72` | 81,878 | 11,110 | miel ámbar en bol |
+| `b-chocolate-leche` | `c521fb5f-eb04-46de-8a9a-faf776ae17bf` | 106,334 | 12,102 | barra sin marca, cortes reales |
+| `b-galletas-dulces` | `61b74435-4cd8-44a3-af5c-c2127209c46d` | 139,346 | 15,102 | cinco galletas redondas |
+| `b-helado-vainilla` | `c22829df-e3c3-4ed6-84b6-d56d2d731939` | 81,980 | 12,060 | dos bolas, textura de pala |
+| `b-galletas-soda` | `49d4dce4-707d-4c89-9d11-722ecdaa729f` | 114,060 | 16,626 | seis crackers perforados |
+| `b-mani` | `e12f7c4f-7c2d-47f9-bcfa-01b3644de0df` | 129,102 | 18,234 | maní tostado sin cáscara |
+
+Todos pasaron revisión visual 1024 y hoja de contactos. Pendiente: registro y prueba de Claude.

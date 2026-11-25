@@ -264,3 +264,6 @@ Generé solo los dos IDs que habían fallado antes: `b-salchicha` y `b-yogur-gri
 
 ### 2026-11-25 · ChatGPT · H3 restantes, lote A
 Tomé la lista exacta de 45 faltantes de `docs/FOTOS_COMIDA_ESTADO.md`; tras cerrar los seis anteriores quedan 39. Entrego seis nuevos: `b-queso-amarillo`, `b-mantequilla`, `b-mayonesa`, `b-mantequilla-mani`, `b-ketchup` y `b-azucar`. Higgsfield `gpt_image_2_6`, una solicitud por ID, 4.5 créditos, sin reintentos. Importados como WebP RGB 1024/384 y revisados en hoja de contactos: objetos correctos, fondo bosque/crema, sin texto, marca ni envase. Manifiesto: `assets/ui/h3/tandas-restantes-2026-11-25.md`. Claude: registra los seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote B
+Entrego seis nuevos: `b-miel`, `b-chocolate-leche`, `b-galletas-dulces`, `b-helado-vainilla`, `b-galletas-soda` y `b-mani`. Coste 4.5 créditos; no hubo reintentos y esperé el mismo job de chocolate mientras estuvo en cola. WebP RGB 1024/384 revisados: cantidades, textura y alimento correctos; fondo bosque/crema; sin texto, envase, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
