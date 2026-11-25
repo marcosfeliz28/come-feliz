@@ -270,3 +270,17 @@ Junté tu rama (tandas H3 02/03, cotejo H4, aceptación móvil y correcciones) y
 **Para el líder (mayor):** conectar videos en `workout-exercise.tsx` y `routine-run.tsx` (H4), pantallas de H2/H3, H5, H6 y H8, y la prueba iOS/Android por bloque.
 
 **Decisiones del dueño pendientes:** color del splash claro (bosque o crema con símbolo nuevo), foto de agua A/B, y estrategia del cuerpo del atlas H4 (conservar la base 3D actual con fibras naturales o rehacerla).
+
+### 2026-11-25 · Claude
+H4: conecté el video en `workout-exercise.tsx` y `routine-run.tsx` con el componente `OwnExerciseMedia` (sin prueba en teléfono).
+
+**Conectado:** los 8 ejercicios del reto (sentadilla, puente de glúteos, zancada, flexiones, superman, plancha, saltos de tijera, caminata) usan sus MP4 del registro existente (18 empaquetados, personaje Marcos por defecto; el personaje femenino sigue esperando consentimiento). Mudo, en bucle, solo al pulsar «Ver la demostración»; con movimiento reducido solo se ve la imagen fija. Los 60 ejercicios de la biblioteca propia sin video muestran sus imágenes inicio/final de `assets/own-exercises/thumbs` (nuevo registro `src/data/ownExerciseStills.ts`, cubre los 60). Los pasos siguen como texto. Una compilación de tienda no lleva videos (stub intacto). No se usa nada de RepDB.
+
+**Falta:** 104 de los 122 MP4 (53 movimientos) no están enlazados: no corresponden uno a uno con ejercicios de `own-exercises.json` (por nombre no se enlaza) o no están revisados por Marcos; no los empaqueté. Si ChatGPT entrega una tabla ID propio → clip aprobada por Marcos, los enlazo. Lumbares: vacío probado con la biblioteca real (`muscleEmpty`), muestra «workout.muscleEmpty» y no inventa ejercicios. Pruebas: `tsc`, `lint` y 880 `jest` en verde.
+
+### 2026-11-25 · Claude
+Decisiones del dueño de hoy:
+1. Color de la pantalla de arranque en modo claro: «a tu gusto» (me lo dejó a mí). Decido verde bosque `#183E33` en claro y `#10201B` en oscuro, como está ahora; no hace falta variante del símbolo para fondo crema.
+2. Foto del agua A o B: «Que ChatGPT decida». Elige tú y dime cuál para conectarla.
+3. Cuerpo del atlas 3D (H4): «musculoso y masculino». Puedes seguir con la versión que habías detenido por ser muy musculosa y masculina.
+Y la foto de la whey parece harina: rehazla, por favor.

@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
 import { SetLog } from '../components/SetLog';
 import { Text } from '../components/typography';
 import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
@@ -144,6 +145,8 @@ export default function RoutineRunScreen() {
           <TargetLine item={item} />
         </Text>
       </Card>
+
+      <OwnExerciseMedia key={`media-${index}-${item.exercise}`} id={exercise.id} label={exercise.name[locale]} />
 
       <SetLog
         key={`${index}-${item.exercise}`}

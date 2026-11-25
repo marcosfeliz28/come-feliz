@@ -2,6 +2,7 @@ import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
+import { OwnExerciseMedia } from '../components/OwnExerciseMedia';
 import { SetLog } from '../components/SetLog';
 import { Text } from '../components/typography';
 import { Button, Card, EmptyState, PageHeader, Screen, SectionTitle, Small } from '../components/ui';
@@ -40,6 +41,8 @@ export default function WorkoutExerciseScreen() {
     <Screen>
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t(`workout.zone.${exercise.zone}`)} title={exercise.name[locale]} />
+
+      <OwnExerciseMedia id={exercise.id} label={exercise.name[locale]} />
 
       <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.sm }}>
         <SectionTitle>{t('workout.steps')}</SectionTitle>
