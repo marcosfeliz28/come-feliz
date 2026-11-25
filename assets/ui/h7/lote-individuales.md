@@ -6,17 +6,19 @@ Nueve SVG separados, transparentes, viewBox 64, sin texto ni marca: `proteinas`,
 
 Nota de mapeo: el ID de datos `acidos_grasos` usa el archivo visual `acidos-grasos.svg`.
 
-## Lote pequeño propuesto · 8 individuales
+## Cotejo
 
-No producir hasta comprobar archivos huérfanos y registro actual:
+Comparación exacta de los 512 IDs de `batch-01.json` a `batch-13.json` contra las 80 entradas actuales de `SUPPLEMENT_PHOTOS`: quedan 432 sin foto individual. Los ocho candidatos siguientes están ausentes del registro.
 
-1. `whey-protein` — polvo de proteína neutro; preservar whey.
-2. `creatine` — polvo cristalino en plato pequeño.
-3. `omega-3` — pescado azul y aceite, sin cápsula marcada.
-4. `vitamin-c` — cítricos naturales.
-5. `magnesium` — alimentos ricos en magnesio, sin dosis.
-6. `probiotics` — alimentos fermentados neutros.
-7. `ashwagandha` — raíz y polvo.
-8. `turmeric` — rizoma y polvo.
+## Lote pequeño propuesto · 8 individuales ausentes
 
-Antes de generar: comparar los ocho IDs con `SUPPLEMENT_PHOTOS`, `assets/supplements/thumbs/` y `assets/supplements/webp/`. Si un par 384/1024 ya es válido, se omite. Sin envases, marcas, textos ni cifras de dosis.
+1. `collagen-peptides` — péptidos sin envase, polvo neutro.
+2. `vitamin-d` — fuente alimentaria natural y luz, sin cápsulas marcadas.
+3. `magnesium` — semillas y hojas verdes, sin dosis.
+4. `l-theanine` — hojas de té, sin marca.
+5. `evening-primrose-oil` — flores y aceite en cuenco.
+6. `spirulina` — polvo verde en plato pequeño.
+7. `valerian` — raíz y hojas.
+8. `electrolytes` — minerales y agua limpia, sin texto ni cifra.
+
+Antes de generar: comprobar también archivos huérfanos en `assets/supplements/thumbs/` y `assets/supplements/webp/`. Si un par 384/1024 ya existe y es válido, se registra y se omite. Sin envases, marcas, textos ni cifras de dosis. No se han generado aún estas ocho imágenes.
