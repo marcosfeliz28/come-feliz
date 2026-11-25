@@ -169,7 +169,7 @@ export default function RoutineEditScreen() {
           const label = exercise ? exercise.name[locale] : t('routines.unavailableName');
           const timed = d.timed;
           return (
-            <View key={d.key} style={{ gap: spacing.sm, paddingBottom: spacing.sm }}>
+            <View key={d.key} style={{ gap: spacing.md, padding: spacing.md, borderRadius: 12, backgroundColor: c.surfaceAlt }}>
               <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{`${i + 1}. ${label}`}</Text>
               {available ? (
                 <View style={{ flexDirection: 'row', gap: spacing.md }}>
@@ -207,7 +207,7 @@ export default function RoutineEditScreen() {
                   />
                 </View>
               )}
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.sm }}>
                 <IconButton icon="arrow-up-outline" label={t('routines.up', { name: label })} disabled={i === 0} onPress={() => setDrafts((list) => moveItem(list, i, i - 1))} />
                 <IconButton
                   icon="arrow-down-outline"
