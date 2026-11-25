@@ -256,3 +256,14 @@ La variante oscura existente permanece intacta. No se modificó configuración d
 | `h1/tabs/{hoy,progreso,coach,ajustes}-active.svg` | Silueta rellena; inactivos permanecen como contorno | Fuente revisada; render y teléfono pendientes |
 
 H4 actualizado contra el mapa de Claude: 26/61 movimientos conectados, 25/64 ejercicios propios con video y 39 sin video. No se duplicó su tabla ni se generaron clips.
+
+
+## Piezas SVG H2–H8 + piloto de bajo costo
+
+| Entrega | Contenido | Estado |
+|---|---|---|
+| `PIEZAS-SVG-H2-H8.md` y carpetas `h2-h3/vectors`, `h5/vectors`, `h6/vectors`, `h8/vectors` | 15 vectores escalables; medidor, acciones, gráficas, servicios, chat y ajustes | Revisados visualmente sobre bosque; integración pendiente |
+| `h4/piloto-video-bajo-costo-01.md` | Puente con mancuerna, 3.042 s, sin audio | Muestra Higgsfield 3.75 créditos; coach/teléfono pendientes |
+| `h3/reemplazo-b-whey.md` | WebP 1024 y 384 | Muestra Higgsfield 0.75 créditos; conexión pendiente |
+
+No se generó el resto del lote. El costo mínimo medido para animar 38 videos adicionales supera el saldo si cada uno conserva fotograma propio; se requiere aprobar el piloto y reusar/3D antes de escalar.

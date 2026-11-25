@@ -35,3 +35,9 @@ Tanda 03: `b-whey` —requiere reemplazo—, `b-granola`, `b-corn-flakes`.
 ## Actualización H4 posterior al corte
 
 Verificado en `docs/MAPA_VIDEOS_EJERCICIOS.md` de Claude, blob `a0aad0e717e24298c06c6fc280c3366f5ecd71bc`: 26/61 movimientos aprobados por correspondencia y conectados; 52 MP4 + 52 portadas para ambos personajes en preview/desarrollo (~36 MB); 25/64 ejercicios propios con video; 39 sin video. La compilación de tienda conserva el stub vacío. Esto no equivale a aprobación técnica ni prueba iOS/Android. No se copia la tabla ID→clip en esta rama.
+
+## Nuevos activos del pase económico
+
+- 15 SVG independientes en `h2-h3/vectors`, `h5/vectors`, `h6/vectors` y `h8/vectors`; editables y temables, sin rasterizar interfaz.
+- Piloto `puente-con-mancuerna`: media Higgsfield `b25d83a6-57aa-4ec1-85bb-9e1d204a5a31`, 3.042 s, H.264 736 × 400, 24 fps, 411,956 bytes, sin audio; no integrado ni aprobado por coach.
+- Reemplazo `b-whey`: media 1024 `6580be2d-8c9a-496d-89cf-8dda6b89fc19` y thumb 384 `9f39a02d-1426-4341-96ff-4ebc10e20b38`; no integrado.
