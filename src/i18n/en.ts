@@ -1255,6 +1255,12 @@ export const en: Translation = {
     side: { front: 'Front', back: 'Back' },
     searchPlaceholder: 'Search: “squat”',
     searchLabel: 'Search exercises',
+    zoneCount_one: '1 exercise',
+    zoneCount_other: '{{count}} exercises',
+    viewByMuscle: 'View by muscle',
+    viewByZones: 'View by zone',
+    allZones: 'All zones',
+    zoneTitle: '{{zone}} exercises',
     equipment: 'Equipment',
     allGear: 'All',
     gear: {

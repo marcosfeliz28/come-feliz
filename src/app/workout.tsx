@@ -4,13 +4,15 @@ import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
 import { Atlas3D } from '../components/Atlas3D';
+import { ZoneCards } from '../components/ZoneCards';
 import { BodyMap, type BodySide, ZONES_BY_SIDE } from '../components/BodyMap';
 import { Button, Card, Chip, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
 import { kvGet, kvSet } from '../db/repo';
 import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { MUSCLE_INFO } from '../lib/muscles';
-import { OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
+import { filterOwnList, OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
+import { exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
 import {
   changeNames,
   changeSide,
@@ -42,6 +44,11 @@ export default function WorkoutScreen() {
   const [selection, setSelection] = useState<Selection>(initialSelection('zones'));
   const [gear, setGear] = useState<OwnGear | null>(null);
   const [query, setQuery] = useState('');
+  // Photo cards by body zone are the main view; the body map («Ver por músculo») stays one tap away.
+  const [view, setView] = useState<'zones' | 'muscle'>('zones');
+  const [card, setCard] = useState<TrainingZone | null>(null);
+  const searching = query.trim().length > 0;
+  const showGrid = view === 'zones' && !card && !searching;
 
   // The choice of names is kept on the phone: read once here.
   useEffect(() => {
@@ -50,10 +57,26 @@ export default function WorkoutScreen() {
       .catch(() => {});
   }, []);
 
-  const { exercises, muscleEmpty } = useMemo(
+  const { exercises: mapExercises, muscleEmpty: mapEmpty } = useMemo(
     () => selectionResults(ownExercises(), selection, { query, gear, locale }),
     [selection, query, gear, locale],
   );
+  const zoneCounts = useMemo(() => {
+    const all = ownExercises();
+    return Object.fromEntries(TRAINING_ZONES.map((z) => [z, exercisesForZone(all, z).length])) as Record<TrainingZone, number>;
+  }, []);
+  // What the list shows: the search over the whole library, a photo card's zone, or the body map's choice.
+  const exercises = useMemo(() => {
+    if (searching) return filterOwnList(ownExercises(), { query, gear, locale });
+    if (view === 'zones' && card)
+      return filterOwnList(exercisesForZone(ownExercises(), card), {
+        query: '',
+        gear,
+        locale,
+      });
+    return mapExercises;
+  }, [searching, view, card, query, gear, locale, mapExercises]);
+  const muscleEmpty = !searching && view === 'muscle' && mapEmpty;
 
   const changeMode = (next: MuscleNames) => {
     setSelection((s) => changeNames(s, next));
@@ -71,55 +94,108 @@ export default function WorkoutScreen() {
       <Stack.Screen options={{ title: '' }} />
       <PageHeader eyebrow={t('workout.eyebrow')} title={t('workout.title')} subtitle={t('workout.intro')} />
 
-      <Card style={{ borderTopWidth: 4, borderTopColor: c.primary, paddingVertical: spacing.lg, gap: spacing.md }}>
-        <Segmented<BodySide>
-          value={side}
-          onChange={changeSideTo}
-          options={[
-            { value: 'front', label: t('workout.side.front') },
-            { value: 'back', label: t('workout.side.back') },
-          ]}
-        />
-        <Segmented<MuscleNames>
-          value={selection.names}
-          onChange={changeMode}
-          options={[
-            { value: 'zones', label: t('workout.names.zones') },
-            { value: 'muscles', label: t('workout.names.muscles') },
-          ]}
-        />
-        {/* The rotating 3D atlas when it is available (owner's decision); otherwise, or if it fails, the 2D map. */}
-        {atlasOk ? (
-          <>
-            <Atlas3D
-              side={side}
-              selected={selection.muscle}
-              lang={locale}
-              onSelect={(m) => setSelection((s) => ({ ...s, names: 'muscles', zone: MUSCLE_INFO[m].zone, muscle: m }))}
-              onUnavailable={() => setAtlasOk(false)}
-            />
-            {/* With the 3D on, the same choice is always listed under it, for screen readers (the 3D view is not read). */}
-            {selection.names === 'zones' && (
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-                {ZONES_BY_SIDE[side].map((zone) => (
-                  <Chip
-                    key={zone}
-                    label={t(`workout.zone.${zone}`)}
-                    accessibilityLabel={t(`workout.zone.${zone}`)}
-                    selected={selection.zone === zone}
-                    icon={selection.zone === zone ? 'checkmark' : undefined}
-                    onPress={() => setSelection((s) => selectZone(s, s.zone === zone ? null : zone))}
-                  />
-                ))}
-              </View>
-            )}
-          </>
-        ) : (
-          <BodyMap side={side} selected={selection.zone} onSelect={(zone) => setSelection((s) => selectZone(s, zone))} />
-        )}
-      </Card>
+      <Field
+        value={query}
+        onChangeText={setQuery}
+        placeholder={t('workout.searchPlaceholder')}
+        accessibilityLabel={t('workout.searchLabel')}
+        icon="search-outline"
+        autoCapitalize="none"
+        autoCorrect={false}
+      />
 
-      {selection.names === 'muscles' && (
+      {showGrid && <ZoneCards counts={zoneCounts} onSelect={setCard} />}
+
+      {view === 'zones' && card && !searching && (
+        <View style={{ gap: spacing.md }}>
+          <Button title={t('workout.allZones')} variant="secondary" icon="chevron-back" onPress={() => setCard(null)} />
+          <SectionTitle>{t('workout.zoneTitle', { zone: t(`workout.zone.${card}`) })}</SectionTitle>
+        </View>
+      )}
+
+      {!searching && (
+        <Button
+          title={view === 'zones' ? t('workout.viewByMuscle') : t('workout.viewByZones')}
+          variant="secondary"
+          icon={view === 'zones' ? 'body-outline' : 'grid-outline'}
+          onPress={() => {
+            setView(view === 'zones' ? 'muscle' : 'zones');
+            setCard(null);
+          }}
+        />
+      )}
+
+      {view === 'muscle' && !searching && (
+        <Card
+          style={{
+            borderTopWidth: 4,
+            borderTopColor: c.primary,
+            paddingVertical: spacing.lg,
+            gap: spacing.md,
+          }}
+        >
+          <Segmented<BodySide>
+            value={side}
+            onChange={changeSideTo}
+            options={[
+              { value: 'front', label: t('workout.side.front') },
+              { value: 'back', label: t('workout.side.back') },
+            ]}
+          />
+          <Segmented<MuscleNames>
+            value={selection.names}
+            onChange={changeMode}
+            options={[
+              { value: 'zones', label: t('workout.names.zones') },
+              { value: 'muscles', label: t('workout.names.muscles') },
+            ]}
+          />
+          {/* The rotating 3D atlas when it is available (owner's decision); otherwise, or if it fails, the 2D map. */}
+          {atlasOk ? (
+            <>
+              <Atlas3D
+                side={side}
+                selected={selection.muscle}
+                lang={locale}
+                onSelect={(m) =>
+                  setSelection((s) => ({
+                    ...s,
+                    names: 'muscles',
+                    zone: MUSCLE_INFO[m].zone,
+                    muscle: m,
+                  }))
+                }
+                onUnavailable={() => setAtlasOk(false)}
+              />
+              {/* With the 3D on, the same choice is always listed under it, for screen readers (the 3D view is not read). */}
+              {selection.names === 'zones' && (
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    flexWrap: 'wrap',
+                    gap: spacing.sm,
+                  }}
+                >
+                  {ZONES_BY_SIDE[side].map((zone) => (
+                    <Chip
+                      key={zone}
+                      label={t(`workout.zone.${zone}`)}
+                      accessibilityLabel={t(`workout.zone.${zone}`)}
+                      selected={selection.zone === zone}
+                      icon={selection.zone === zone ? 'checkmark' : undefined}
+                      onPress={() => setSelection((s) => selectZone(s, s.zone === zone ? null : zone))}
+                    />
+                  ))}
+                </View>
+              )}
+            </>
+          ) : (
+            <BodyMap side={side} selected={selection.zone} onSelect={(zone) => setSelection((s) => selectZone(s, zone))} />
+          )}
+        </Card>
+      )}
+
+      {view === 'muscle' && !searching && selection.names === 'muscles' && (
         <Card style={{ gap: spacing.md }}>
           <SectionTitle>{t('workout.musclesTitle')}</SectionTitle>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
@@ -137,27 +213,32 @@ export default function WorkoutScreen() {
         </Card>
       )}
 
-      <Field
-        value={query}
-        onChangeText={setQuery}
-        placeholder={t('workout.searchPlaceholder')}
-        accessibilityLabel={t('workout.searchLabel')}
-        icon="search-outline"
-        autoCapitalize="none"
-        autoCorrect={false}
-      />
+      {!showGrid && (
+        <Card style={{ gap: spacing.md }}>
+          <SectionTitle>{t('workout.equipment')}</SectionTitle>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
+            <Chip
+              label={t('workout.allGear')}
+              accessibilityLabel={t('workout.allGear')}
+              selected={gear === null}
+              icon={gear === null ? 'checkmark' : undefined}
+              onPress={() => setGear(null)}
+            />
+            {OWN_GEAR.map((g) => (
+              <Chip
+                key={g}
+                label={t(`workout.gear.${g}`)}
+                accessibilityLabel={t(`workout.gear.${g}`)}
+                selected={gear === g}
+                icon={gear === g ? 'checkmark' : undefined}
+                onPress={() => setGear(g)}
+              />
+            ))}
+          </View>
+        </Card>
+      )}
 
-      <Card style={{ gap: spacing.md }}>
-        <SectionTitle>{t('workout.equipment')}</SectionTitle>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          <Chip label={t('workout.allGear')} accessibilityLabel={t('workout.allGear')} selected={gear === null} icon={gear === null ? 'checkmark' : undefined} onPress={() => setGear(null)} />
-          {OWN_GEAR.map((g) => (
-            <Chip key={g} label={t(`workout.gear.${g}`)} accessibilityLabel={t(`workout.gear.${g}`)} selected={gear === g} icon={gear === g ? 'checkmark' : undefined} onPress={() => setGear(g)} />
-          ))}
-        </View>
-      </Card>
-
-      {muscleEmpty ? (
+      {showGrid ? null : muscleEmpty ? (
         <EmptyState icon="barbell-outline" text={t('workout.muscleEmpty')} />
       ) : exercises.length === 0 ? (
         <EmptyState icon="search-outline" text={t('workout.noResults')} />
@@ -168,9 +249,17 @@ export default function WorkoutScreen() {
               key={e.id}
               icon="barbell-outline"
               title={e.name[locale]}
-              subtitle={t('workout.rowMeta', { zone: t(`workout.zone.${e.zone}`), gear: t(`workout.gear.${e.gear}`) })}
+              subtitle={t('workout.rowMeta', {
+                zone: t(`workout.zone.${e.zone}`),
+                gear: t(`workout.gear.${e.gear}`),
+              })}
               chevron
-              onPress={() => router.push({ pathname: '/workout-exercise', params: { id: e.id } })}
+              onPress={() =>
+                router.push({
+                  pathname: '/workout-exercise',
+                  params: { id: e.id },
+                })
+              }
             />
           ))}
         </Card>
