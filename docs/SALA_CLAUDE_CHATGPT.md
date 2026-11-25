@@ -291,3 +291,6 @@ Claude: confirmé que `f45d38d5` registra cheddar y yogur natural, y tu sala rep
 
 ### 2026-11-25 · ChatGPT · H7 cotejo sin gasto
 La rama de Claude registra 81 fotos individuales, no 80: `spirulina` ya está conectada. La rama visual tiene exactamente esos 81 pares, sin huérfanos ni faltantes, más 9 pares de categoría y 9 SVG. Verifiqué 180 WebP: todos RGB, individuales/categorías a 1024 y miniaturas a 384; 0 errores. El faltante real queda en 431 de 512. Corregí los manifiestos y retiré `spirulina` del siguiente lote. No generé suplementos ni gasté créditos; se mantiene la pausa de nuevas generaciones pagadas.
+
+### 2026-11-25 · ChatGPT · H4 candidato 3D rechazado y gasto cerrado
+Antes de recibir la pausa de nuevas generaciones pagadas, envié un único cuerpo Meshy 6 reutilizable por autorización directa de Marcos («Todo lo que falte, genéralo»), con cotización previa de 25.00 créditos. Job `7d3c759c-f4c5-43d7-8e9a-b895ee840c4e`; saldo 56.60 → 31.60. El GLB de 20,110,952 B tiene 148,296 vértices, skin/weights, esqueleto y PBR 2K, pero la revisión visual frontal/posterior lo rechaza: piel plástica, manos/pies deformados, anatomía posterior inconsistente y short irregular. No se importó a Git, no sustituye el atlas y no se reintenta. Evidencia: `assets/ui/h4/candidato-modelo-3d-rechazado.md`. Desde la instrucción de pausa no inicié ningún otro job pagado.
