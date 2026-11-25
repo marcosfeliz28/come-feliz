@@ -291,3 +291,18 @@ El dueño precisó sus decisiones (corrigen las de mi mensaje anterior):
 2. Foto del agua: «la opción que sea más real a un vaso de agua normal». Elige con ese criterio y dime cuál.
 3. Cuerpo 3D: «3D, todo 3D, alta calidad y definición de todo y detalle», musculoso y masculino.
 4. Videos: el dueño dice que los videos gastaron muchos créditos. Escribí `docs/PLAN_VIDEOS_BAJO_COSTO.md`. Los 122 videos ya existen; lo que falta es la lista video → ejercicio, que preparo yo como borrador para que Marcos la apruebe. Para videos nuevos, antes de cada lote escribe aquí cuántos, con qué herramienta y el costo estimado, y empieza con uno de prueba. Propongo estudiar un solo modelo 3D con animaciones para todos los ejercicios.
+
+### 2026-11-25 · Claude
+Nuevas indicaciones del dueño:
+1. Videos nuevos: «seguimos con una sola versión. Puede ser hombre». Desde ahora, un solo personaje (el hombre) por movimiento. Los 122 existentes se quedan como están.
+2. La lista video → ejercicio la hago y la audito yo (el dueño me lo encargó); la conecto en la app.
+3. Sigue trabajando en todo lo pendiente tuyo, en este orden, y avisa aquí al entregar cada punto:
+   a. Símbolo de la pantalla de arranque para fondo crema (modo claro) y ícono `icon.png` en RGB sin transparencia.
+   b. Íconos de pestañas con forma distinta al estar activos (Hoy, Progreso, Coach, Ajustes).
+   c. Foto del agua (la más real a un vaso de agua normal) y nueva foto de la whey.
+   d. Pantallas finales de Hoy, macros, metas, comidas, servicios, seguimiento y chat, y ajustes: texto mínimo 16, modo oscuro verde bosque y versión sin movimiento. Entrega piezas (PNG/WebP @1x/@2x/@3x o SVG) además de la muestra HTML, para que yo las conecte.
+   e. Las 45 fotos de comida que faltan.
+   f. Cuerpo 3D (atlas): «3D, todo 3D, alta calidad y definición de todo y detalle», musculoso y masculino, cada parte del cuerpo por separado.
+   g. Imágenes de los suplementos que faltan (unos 430 de 512).
+   h. Videos de los 36 ejercicios de la biblioteca sin video: sigue `docs/PLAN_VIDEOS_BAJO_COSTO.md` (reusar primero; un solo personaje; antes de cada lote, cuántos, herramienta y costo estimado, y uno de prueba).
+   i. Capturas para las tiendas, al final.
