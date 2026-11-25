@@ -90,9 +90,11 @@ export default function MeasurementsScreen() {
 
   return (
     <Screen>
-      <Small>{t('measurements.hint')}</Small>
+      <Card style={{ backgroundColor: c.surfaceAlt }}>
+        <Text style={{ color: c.text, fontSize: font.body, lineHeight: font.body * 1.5 }}>{t('measurements.hint')}</Text>
+      </Card>
       {profile && (
-        <Card style={{ gap: spacing.sm }}>
+        <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
           <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.title, fontWeight: '700' }}>
             {body.pct !== null
               ? t('measurements.fatTitle', { value: formatNumber(body.pct, locale) })

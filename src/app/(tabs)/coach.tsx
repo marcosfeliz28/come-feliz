@@ -140,6 +140,7 @@ function PersonalPlans() {
   return (
     <View style={{ gap: spacing.sm }}>
       <SectionTitle>{t('planStatus.sectionTitle')}</SectionTitle>
+      <StatusPill icon="person-outline" tone="sage" label={t('plans.hub.directCheck')} />
       {plans.map((p) => (
         <PersonalPlanCard key={p.id} service={p} />
       ))}
@@ -165,11 +166,11 @@ function PersonalPlanCard({ service }: { service: PlanService }) {
   if (!view) return null;
   const form = { pathname: '/intake' as const, params: { serviceId: service.id } };
   return (
-    <Card style={{ gap: spacing.sm }}>
+    <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
       <Text accessibilityRole="header" style={{ fontSize: font.large, fontWeight: '700', color: c.text }}>
         {t(`planStatus.${view}.title`)}
       </Text>
-      <Text style={{ fontSize: font.small, color: c.textMuted }}>{t(`planStatus.${view}.text`)}</Text>
+      <Text style={{ fontSize: font.body, color: c.textMuted }}>{t(`planStatus.${view}.text`)}</Text>
       {view === 'formPending' && <Button title={t('planStatus.formPending.action')} icon="document-text-outline" onPress={() => router.push(form)} />}
       {view === 'inReview' && <Button title={t('planStatus.inReview.action')} icon="create-outline" variant="secondary" onPress={() => router.push(form)} />}
       {view === 'delivered' && FEATURES.chat && <Button title={t('planStatus.delivered.action')} icon="clipboard-outline" onPress={() => router.push('/my-plan')} />}

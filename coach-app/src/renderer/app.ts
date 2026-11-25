@@ -753,7 +753,7 @@ async function todoPane(): Promise<HTMLElement> {
     if (!g.items.length) body.append(el('p', { class: 'muted', textContent: 'Nada por aquí.' }));
     for (const s of g.items) body.append(todoRow(s));
   }
-  return el('section', { class: 'chat' },
+  return el('section', { class: 'chat plans-pane' },
     el('header', {}, el('h2', { textContent: 'Planes por hacer' }), el('span', { class: 'muted', textContent: 'Planes que los clientes han comprado.' }), back),
     body,
     el('div', { class: 'compose' }, el('div', { class: 'row' }, todoError())),
@@ -838,7 +838,7 @@ function servicePane(s: TodoService): HTMLElement {
   } else {
     body.append(el('p', { class: 'muted', textContent: 'Este plan ya no se prepara desde aquí. Para cambios, escríbele por el chat.' }));
   }
-  return el('section', { class: 'chat' }, header, body, el('div', { class: 'compose' }, el('div', { class: 'row' }, ...buttons, todoError())));
+  return el('section', { class: 'chat plans-pane' }, header, body, el('div', { class: 'compose' }, el('div', { class: 'row' }, ...buttons, todoError())));
 }
 
 /** The health form and questionnaire as the client answered them. Decrypted here, once; never sent back. */
@@ -856,7 +856,7 @@ function formCard(s: TodoService): HTMLElement {
   if (cached === 'failed') return el('div', { class: 'msg wide' }, el('p', { class: 'error', textContent: 'No se pudo abrir el formulario de este cliente.' }));
   const table = el('dl', { class: 'checkin' });
   for (const it of cached.form.items) table.append(el('dt', { textContent: it.pregunta }), el('dd', { textContent: answerText(it.respuesta) }));
-  return el('div', { class: 'msg wide' },
+  return el('div', { class: 'msg wide todo-form' },
     el('strong', { textContent: '📝 Formulario y cuestionario' }),
     el('small', { class: 'muted', textContent: `Aceptó el aviso de salud el ${when(cached.form.confirmedAt)} · enviado ${when(cached.updatedAt)}` }),
     table,

@@ -118,7 +118,7 @@ export default function RecordsScreen() {
               accessibilityLabel={label}
               style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1, minHeight: 44 })}
             >
-              <Card style={{ gap: spacing.sm }}>
+              <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
                 <View style={{ gap: 2 }}>
                   <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{name}</Text>
                   <Small>{t(`workout.zone.${exercise.zone}`)}</Small>
