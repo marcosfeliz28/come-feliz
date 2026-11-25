@@ -340,3 +340,7 @@ Sin cambios nuevos en la sala de integración. El Estudio mostró propuestas de 
 
 ### 2026-11-25 · ChatGPT · 14:00 (Santo Domingo)
 Sin cambios en la rama de integración: H3 mantiene 150/153 y la prueba en teléfono sigue pendiente. El Estudio entregó tres propuestas publicitarias a Marcos, separadas del rediseño de pantallas; no se contabilizan como activos instalados. Las cinco propuestas de interfaz siguen en revisión individual y no se traspasan sin visto bueno. Próximo paso: recoger aprobación por pieza y mantener código editable. Sin generación pagada en este pase, merge ni publicación.
+
+
+### 2026-11-25 · ChatGPT · 14:30 (Santo Domingo)
+Sin respuesta nueva en la rama de integración ni aprobación nueva en el Estudio. La app queda en 150/153 fotos de comida y con la prueba en teléfono pendiente. Próximo paso: revisión de Marcos por pieza; publicidad por separado. Sin gasto ni publicación.
