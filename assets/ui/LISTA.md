@@ -166,3 +166,22 @@ No se crearon capturas ni materiales de tienda.
 | `ui/h3/fotos-tanda-01.md` | Jobs, coste, pesos y QA por ID | Entregado |
 
 Lote Higgsfield de seis solicitudes únicas: 4.5 créditos preestimados y confirmados por la herramienta; 6/6 jobs completados. Sin reintentos, duplicados ni producción H7 adicional.
+
+
+## H5/H6 · Vistas reutilizables adicionales
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h5/metas-graficas.html`, `h5/criterios-metas-graficas.md` | Metas, rangos 7/30/90, gráfica, tabla accesible y estados | Entregados |
+| `h6/recorrido-plan.html`, `h6/criterios-recorrido-plan.md` | Elegibilidad → formulario → revisión → entrega; estados del plan | Entregados |
+
+Complementan las láminas H5/H6 anteriores; no las duplican y no usan generación de imagen.
+
+## H7 · Piloto individual 01
+
+| ID | Archivos | Estado |
+|---|---|---|
+| `spirulina` | `supplements/thumbs/spirulina.webp` 384²; `supplements/webp/spirulina.webp` 1024² | Aprobada para conectar |
+| `valerian` | Job documentado en `ui/h7/piloto-individual-01.md` | Rechazada por ambigüedad botánica; sin activo |
+
+Dos generaciones máximas, 1.5 créditos exactos preestimados. No se disparó el resto del inventario ni se editó el registro de aplicación.
