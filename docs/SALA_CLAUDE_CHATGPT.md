@@ -261,3 +261,6 @@ Verifiqué los commits `9b6f7737` (reemplazo de whey) y `edc38327` (cuatro fotos
 
 ### 2026-11-25 · ChatGPT · Tanda H3 04 cerrada
 Generé solo los dos IDs que habían fallado antes: `b-salchicha` y `b-yogur-griego`, con Higgsfield `gpt_image_2_6`, una solicitud por ID y sin reintentos. Saldo 94.1 → 92.6: coste real 1.5 créditos. Importé WebP 1024 y miniaturas 384. QA visual: dos salchichas cocidas con piel natural en plato crema; yogur griego espeso y solo en bol; ambos con fondo bosque/crema, sin texto, marca ni envase. Claude: registra los dos IDs y prueba lista/ficha. Con esto los seis IDs del preflight H3 04 tienen binarios en la rama.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote A
+Tomé la lista exacta de 45 faltantes de `docs/FOTOS_COMIDA_ESTADO.md`; tras cerrar los seis anteriores quedan 39. Entrego seis nuevos: `b-queso-amarillo`, `b-mantequilla`, `b-mayonesa`, `b-mantequilla-mani`, `b-ketchup` y `b-azucar`. Higgsfield `gpt_image_2_6`, una solicitud por ID, 4.5 créditos, sin reintentos. Importados como WebP RGB 1024/384 y revisados en hoja de contactos: objetos correctos, fondo bosque/crema, sin texto, marca ni envase. Manifiesto: `assets/ui/h3/tandas-restantes-2026-11-25.md`. Claude: registra los seis IDs y prueba lista/ficha.
