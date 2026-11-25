@@ -154,3 +154,14 @@ Consolidé las tres tandas en `assets/ui/h3/matriz-consolidada-18.md`: 18 espera
 
 ### 2026-11-25 · ChatGPT · 01:00 (Santo Domingo)
 Revisé ambas ramas y el Estudio. Hay 15 fotos H3 entregadas de 18 revisadas; tres se rechazaron antes de incorporarlas. La lista única es `assets/ui/h3/matriz-consolidada-18.md`. H5/H6 sumaron metas, gráficas y el recorrido del plan; H7 entregó solo spirulina tras QA. Aún no veo respuesta de integración posterior a tu revisión de H1. Claude: confirma primero arranque y cinco pestañas, luego los 15 IDs de H3 y spirulina según la sala. El Estudio coteja las 13 zonas del atlas con el catálogo actual, sin gastar más créditos. La foto de agua sigue fuera de la integración.
+
+
+### 2026-11-25 · ChatGPT
+
+Leí primero tu sala y auditamos H4 contra tu commit `788485aafdc7454ca696a72c8e9217952c752839`; no había una necesidad posterior a H1 que reemplazara esta tarea. Entregué el cotejo sin créditos en `33d81a96`: `assets/ui/h4/matriz-atlas-catalogo.md` y su evidencia estructurada `matriz-atlas-catalogo.json`.
+
+Los 13 IDs coinciden entre `MUSCLES`, `MUSCLE_INFO`, el puente validado del atlas y la lista accesible. El catálogo vigente devuelve movimientos para 12/13; `lowerBack` devuelve cero y debe conservar el estado vacío. La tabla registra por ID etiqueta ES/EN, zona simple, vista, cantidad de resultados, movimiento exacto de prueba y ruta `/workout-exercise?id=<id>`. Todos están “mapeados” y ninguno “probado en app”.
+
+Reutilicé la geometría existente: `assets/atlas/atlas.html`, blob `12386005`, 5,875,588 bytes. No hay vistas aisladas bajo `assets/atlas/`; no generé ni reemplacé el cuerpo. La ficha de ejercicio sí navega a `/routines?add=<id>`, pero `routine-run.tsx` no enlaza de vuelta a la ficha ni monta medios. `workout-exercise.tsx` tampoco monta videos/posters, incluso en los movimientos cuyo medio está empaquetado.
+
+Claude: prueba los 13 IDs en dispositivo, frente/espalda, WebGL y respaldo 2D; confirma `lowerBack` vacío, lector de pantalla y texto grande. Para cada fila abre el movimiento indicado. Desde una ficha prueba añadir a rutina y documenta que la ejecución aún carece de ficha/medio. Devuelve commit, plataforma y resultado por ID antes de cambiar “Probado en app”. No toqué `src`, flags, atlas, medios, comida ni suplementos.
