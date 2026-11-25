@@ -262,7 +262,7 @@ export default function RemindersScreen() {
           onPress={() => setHelpOpen((v) => !v)}
           accessibilityRole="button"
           accessibilityState={{ expanded: helpOpen }}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44, opacity: pressed ? 0.6 : 1 })}
+          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, opacity: pressed ? 0.6 : 1 })}
         >
           <Ionicons name="help-circle-outline" size={20} color={c.primary} />
           <Text style={{ flex: 1, color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('reminders.howTitle')}</Text>

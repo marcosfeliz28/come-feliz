@@ -249,7 +249,7 @@ export default function MealScreen() {
             (proteinSplit && proteinSplit[meal] > 0 ? (
               <Card style={{ gap: spacing.sm }}>
                 <MacroBar label={t('proteinSplit.mealTitle')} value={totals.protein} goal={proteinSplit[meal]} color={c.protein} />
-                <Pressable onPress={() => router.push('/protein-split')} accessibilityRole="button" style={{ minHeight: 44, justifyContent: 'center' }}>
+                <Pressable onPress={() => router.push('/protein-split')} accessibilityRole="button" style={{ minHeight: 48, justifyContent: 'center' }}>
                   <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('proteinSplit.change')}</Text>
                 </Pressable>
               </Card>

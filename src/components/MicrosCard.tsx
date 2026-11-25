@@ -71,7 +71,7 @@ export function MicrosCard({ entries, title }: { entries: readonly LogEntry[]; t
             >
               <Text style={{ color: c.textMuted, fontSize: font.small }}>{i.label}</Text>
               <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{amount}</Text>
-              {coverage ? <Text style={{ color: c.textMuted, fontSize: font.small - 1 }}>{coverage}</Text> : null}
+              {coverage ? <Text style={{ color: c.textMuted, fontSize: font.small }}>{coverage}</Text> : null}
             </View>
           );
         })}

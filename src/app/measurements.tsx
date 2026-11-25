@@ -136,7 +136,7 @@ export default function MeasurementsScreen() {
                 accessibilityRole="button"
                 accessibilityState={{ selected: k === kind }}
                 style={{
-                  minHeight: 44,
+                  minHeight: 48,
                   justifyContent: 'center',
                   paddingHorizontal: spacing.md,
                   paddingVertical: 6,

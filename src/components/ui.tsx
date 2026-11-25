@@ -121,7 +121,7 @@ export function PageHeader({ eyebrow, title, subtitle, right }: { eyebrow?: stri
   return (
     <View style={{ gap: 6 }}>
       {eyebrow ? (
-        <Text style={{ color: c.textMuted, fontSize: font.small - 1, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
+        <Text style={{ color: c.textMuted, fontSize: font.small, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{eyebrow}</Text>
       ) : null}
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
         <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.page, fontWeight: '700', letterSpacing: -0.4, flexShrink: 1 }}>
@@ -195,7 +195,7 @@ export function Button({ title, onPress, variant = 'primary', icon, loading, dis
           gap: spacing.sm,
           opacity: loading ? 0.85 : pressed ? 0.85 : 1,
           minHeight: small ? 48 : 52,
-          minWidth: 44,
+          minWidth: 48,
           maxWidth: '100%',
         },
         style,
@@ -237,7 +237,7 @@ export function IconButton({
       disabled={disabled}
       onPress={onPress}
       hitSlop={4}
-      style={({ pressed }) => ({ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+      style={({ pressed }) => ({ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
     >
       <Ionicons name={icon} size={size} color={disabled ? c.border : (color ?? c.primary)} />
     </Pressable>
@@ -257,18 +257,23 @@ type FieldProps = TextInputProps & {
   icon?: IconName;
   /** A control at the end, inside the box (e.g. a button to clear the text). */
   right?: ReactNode;
+  /** A stacked row: the label on the left and the numeric box on the right (Metas diarias, 25 Nov 2026). */
+  row?: boolean;
 };
 
-export function Field({ label, error, suffix, containerStyle, style, icon, right, ...input }: FieldProps) {
+export function Field({ label, error, suffix, containerStyle, style, icon, right, row, ...input }: FieldProps) {
   const c = useColors();
   // The whole box shows the focus (a thicker terracotta border), instead of the browser's own ring
   // around the inner text only.
   const [focused, setFocused] = useState(false);
   return (
     <View style={[{ gap: spacing.xs }, containerStyle]}>
-      {label && <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>}
+      {label && !row && <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>}
+      <View style={row ? { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md } : undefined}>
+      {label && row && <Text style={{ flex: 1, flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{label}</Text>}
       <View
         style={{
+          ...(row ? { width: 156 } : null),
           flexDirection: 'row',
           alignItems: 'center',
           backgroundColor: c.surface,
@@ -283,7 +288,7 @@ export function Field({ label, error, suffix, containerStyle, style, icon, right
         {icon ? <Ionicons name={icon} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" /> : null}
         <TextInput
           placeholderTextColor={c.textMuted}
-          style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 46 }, NO_WEB_OUTLINE, style]}
+          style={[{ flex: 1, minWidth: 0, color: c.text, fontSize: font.body, paddingVertical: spacing.md, minHeight: 48 }, NO_WEB_OUTLINE, style]}
           {...input}
           onFocus={(e) => {
             setFocused(true);
@@ -300,6 +305,7 @@ export function Field({ label, error, suffix, containerStyle, style, icon, right
         />
         {suffix && <Text style={{ color: c.textMuted, fontSize: font.body }}>{suffix}</Text>}
         {right}
+      </View>
       </View>
       {error ? (
         <Text accessibilityLiveRegion="polite" style={{ color: c.danger, fontSize: font.small }}>
@@ -549,7 +555,7 @@ export function Badge({ label, color }: { label: string; color?: string }) {
   const tint = color ?? c.primary;
   return (
     <View style={{ backgroundColor: c.surfaceAlt, borderRadius: radius.pill, paddingHorizontal: spacing.sm, paddingVertical: 2 }}>
-      <Text style={{ color: tint, fontSize: 11, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: tint, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
     </View>
   );
 }

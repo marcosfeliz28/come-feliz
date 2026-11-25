@@ -245,7 +245,7 @@ function AdultConfirmation({ form }: { form: ProfileFormState }) {
         accessibilityRole="checkbox"
         accessibilityState={{ checked }}
         accessibilityLabel={t('profile.adultConfirm', { age: MIN_AGE })}
-        style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 44, paddingVertical: spacing.xs }}
+        style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, paddingVertical: spacing.xs }}
       >
         <Ionicons name={checked ? 'checkbox' : 'square-outline'} size={24} color={error ? c.danger : c.primary} />
         <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{t('profile.adultConfirm', { age: MIN_AGE })}</Text>

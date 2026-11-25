@@ -8,6 +8,9 @@ import { percentsTo100 } from '../lib/format';
 import { useTween } from '../lib/motion';
 import { font, FONT_FAMILY, radius, spacing, useColors } from '../theme';
 
+/** Size of the text inside charts (axes, values, dates): nothing under 16 (plan of 25 Nov 2026). */
+const AXIS_FONT = 16;
+
 /** One ring of a progress chart; the arc moves smoothly to a new value (at once with reduced motion). */
 function Arc({ center, r, stroke, progress, color }: { center: number; r: number; stroke: number; progress: number; color: string }) {
   const c = useColors();
@@ -165,9 +168,9 @@ export function CalorieChart({
   const [width, onLayout] = useWidth();
   const [selected, setSelected] = useState<number | null>(null);
   const [table, setTable] = useState(false);
-  const axisW = 40;
-  const top = showValues ? 18 : 10;
-  const labelH = bars.some((b) => b.sublabel) ? 30 : 18;
+  const axisW = 54;
+  const top = showValues ? 22 : 12;
+  const labelH = bars.some((b) => b.sublabel) ? 44 : 24;
   const plotH = height - top - labelH;
   const ticks = axisTicks(Math.max(goal, ...bars.map((b) => b.value ?? 0), 1));
   const maxTick = ticks[ticks.length - 1];
@@ -200,7 +203,7 @@ export function CalorieChart({
                   <Line key={`g${tk}`} x1={axisW} x2={width} y1={yOf(tk)} y2={yOf(tk)} stroke={c.border} strokeWidth={1} />
                 ))}
                 {ticks.map((tk) => (
-                  <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={yOf(tk) + 4} fontSize={10} fill={c.textMuted} textAnchor="end">
+                  <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={yOf(tk) + 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
                     {formatAxis(tk)}
                   </SvgText>
                 ))}
@@ -213,7 +216,7 @@ export function CalorieChart({
                 {showValues &&
                   bars.map((b, i) =>
                     b.value !== null && b.value > 0 ? (
-                      <SvgText fontFamily={FONT_FAMILY} key={`v${i}`} x={axisW + i * slot + slot / 2} y={Math.max(10, yOf(b.value) - 5)} fontSize={10} fontWeight="bold" fill={c.text} textAnchor="middle">
+                      <SvgText fontFamily={FONT_FAMILY} key={`v${i}`} x={axisW + i * slot + slot / 2} y={Math.max(AXIS_FONT, yOf(b.value) - 5)} fontSize={AXIS_FONT} fontWeight="bold" fill={c.text} textAnchor="middle">
                         {formatAxis(b.value)}
                       </SvgText>
                     ) : null,
@@ -221,21 +224,21 @@ export function CalorieChart({
                 {goal > 0 && (
                   <>
                     <Line x1={axisW} x2={width} y1={yOf(goal)} y2={yOf(goal)} stroke={c.brand} strokeWidth={1.5} />
-                    <SvgText fontFamily={FONT_FAMILY} x={width - 2} y={yOf(goal) - 5} fontSize={10} fontWeight="bold" fill={c.brand} textAnchor="end">
+                    <SvgText fontFamily={FONT_FAMILY} x={width - 2} y={yOf(goal) - 5} fontSize={AXIS_FONT} fontWeight="bold" fill={c.brand} textAnchor="end">
                       {goalLabel}
                     </SvgText>
                   </>
                 )}
                 {bars.map((b, i) =>
                   (bars.length - 1 - i) % labelEvery === 0 ? (
-                    <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 13} fontSize={10} fill={c.textMuted}>
+                    <SvgText fontFamily={FONT_FAMILY} key={`l${i}`} {...labelAt(i)} y={top + plotH + 18} fontSize={AXIS_FONT} fill={c.textMuted}>
                       {b.label}
                     </SvgText>
                   ) : null,
                 )}
                 {bars.map((b, i) =>
                   b.sublabel && (bars.length - 1 - i) % labelEvery === 0 ? (
-                    <SvgText fontFamily={FONT_FAMILY} key={`s${i}`} {...labelAt(i)} y={top + plotH + 26} fontSize={10} fill={c.textMuted}>
+                    <SvgText fontFamily={FONT_FAMILY} key={`s${i}`} {...labelAt(i)} y={top + plotH + 38} fontSize={AXIS_FONT} fill={c.textMuted}>
                       {b.sublabel}
                     </SvgText>
                   ) : null,
@@ -260,7 +263,7 @@ export function CalorieChart({
         onPress={() => setTable((v) => !v)}
         accessibilityRole="button"
         accessibilityState={{ expanded: table }}
-        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
+        style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.6 : 1 })}
       >
         <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{table ? tableLabels.hide : tableLabels.show}</Text>
       </Pressable>
@@ -323,10 +326,10 @@ export function LineChart({
   const lo = ticks[0];
   const hi = ticks[ticks.length - 1];
   const decimals = ticks.length > 1 && ticks[1] - ticks[0] < 1 ? 1 : 0;
-  const axisW = 44;
+  const axisW = 54;
   const padR = 12;
-  const top = 18;
-  const bottom = 22;
+  const top = 22;
+  const bottom = 26;
   const plotH = height - top - bottom;
   const xs = points.map((p) => p.x);
   const minX = Math.min(...xs);
@@ -340,7 +343,7 @@ export function LineChart({
   // The latest weigh-in is labelled beside its own dot (left of it, above, or below near the top),
   // never the trend's value next to a dot that says something else.
   const lastY = py(last.value);
-  const lastLabelY = lastY - 10 < 12 ? lastY + 18 : lastY - 10;
+  const lastLabelY = lastY - 10 < 18 ? lastY + 20 : lastY - 10;
   return (
     <View style={{ gap: spacing.sm }}>
       {smooth && legend && (
@@ -362,7 +365,7 @@ export function LineChart({
               <Line key={`g${tk}`} x1={axisW} x2={width - padR} y1={py(tk)} y2={py(tk)} stroke={c.border} strokeWidth={1} />
             ))}
             {ticks.map((tk) => (
-              <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={py(tk) + 4} fontSize={10} fill={c.textMuted} textAnchor="end">
+              <SvgText fontFamily={FONT_FAMILY} key={`t${tk}`} x={axisW - 6} y={py(tk) + 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
                 {tk.toFixed(decimals)}
               </SvgText>
             ))}
@@ -382,7 +385,7 @@ export function LineChart({
               fontFamily={FONT_FAMILY}
               x={points.length > 1 ? px(last.x) - 8 : px(last.x)}
               y={lastLabelY}
-              fontSize={11}
+              fontSize={AXIS_FONT}
               fontWeight="bold"
               fill={c.text}
               textAnchor={points.length > 1 ? 'end' : 'middle'}
@@ -390,12 +393,12 @@ export function LineChart({
               {formatValue(last.value)}
             </SvgText>
             {first.label && (
-              <SvgText fontFamily={FONT_FAMILY} x={px(first.x)} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor={points.length > 1 ? 'start' : 'middle'}>
+              <SvgText fontFamily={FONT_FAMILY} x={px(first.x)} y={height - 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor={points.length > 1 ? 'start' : 'middle'}>
                 {first.label}
               </SvgText>
             )}
             {last.label && points.length > 1 && (
-              <SvgText fontFamily={FONT_FAMILY} x={px(last.x)} y={height - 4} fontSize={10} fill={c.textMuted} textAnchor="end">
+              <SvgText fontFamily={FONT_FAMILY} x={px(last.x)} y={height - 5} fontSize={AXIS_FONT} fill={c.textMuted} textAnchor="end">
                 {last.label}
               </SvgText>
             )}

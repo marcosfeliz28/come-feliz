@@ -42,7 +42,7 @@ import { radius, spacing, useColors, font } from '../theme';
  */
 
 const POLL_MS = 15_000;
-const TALL = { minHeight: 44 } as const;
+const TALL = { minHeight: 48 } as const;
 
 type AudioNote = 'error' | 'empty' | 'too_long' | 'too_big' | null;
 

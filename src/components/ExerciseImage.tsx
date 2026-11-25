@@ -79,7 +79,7 @@ export function ExerciseImage({ id, size, playing = false, frame = 1, radius = 1
 /** The credit RepDB's licence asks for, visible and linked (word for word, in both languages). */
 export function RepdbCredit() {
   return (
-    <Pressable onPress={() => void openPage(REPDB_URL)} accessibilityRole="link" hitSlop={8} style={{ alignSelf: 'center', minHeight: 44, justifyContent: 'center' }}>
+    <Pressable onPress={() => void openPage(REPDB_URL)} accessibilityRole="link" hitSlop={8} style={{ alignSelf: 'center', minHeight: 48, justifyContent: 'center' }}>
       <Text style={{ color: galaxy.textMuted, fontSize: font.small, textDecorationLine: 'underline' }}>{REPDB_CREDIT}</Text>
     </Pressable>
   );

@@ -140,8 +140,8 @@ describe('the app’s text size setting', () => {
   it('scales every font size and goes back to normal', () => {
     applyTextSize('normal');
     const normal = { ...font };
-    // Redesign of 2 October 2026 (tokens.json): metadata 12, secondary 14, body 16, page titles 28, numbers 36.
-    expect(normal).toEqual({ meta: 12, small: 14, body: 16, large: 18, title: 22, page: 28, hero: 36 });
+    // Phase 1 of the redesign (25 Nov 2026): nothing essential under 16, so metadata and secondary text are 16 as well.
+    expect(normal).toEqual({ meta: 16, small: 16, body: 16, large: 18, title: 22, page: 28, hero: 36 });
     applyTextSize('large');
     expect(font.body).toBe(Math.round(16 * TEXT_SCALES.large));
     applyTextSize('xlarge');

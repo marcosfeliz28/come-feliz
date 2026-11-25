@@ -19,10 +19,10 @@ export default function TabsLayout() {
       screenOptions={{
         tabBarActiveTintColor: c.primary,
         tabBarInactiveTintColor: c.textMuted,
-        // 56 points above the safe area (49 by default): the brand font is taller than the system one
+        // 64 points above the safe area (49 by default; the labels are 16): the brand font is taller than the system one
         // and its descenders were cut. The bar adds the safe area as padding, so it is part of the height.
-        tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border, height: 56 + insets.bottom, paddingHorizontal: side },
-        tabBarLabelStyle: { fontFamily: FONT_FAMILY, fontWeight: '600', fontSize: 11 },
+        tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border, height: 64 + insets.bottom, paddingHorizontal: side },
+        tabBarLabelStyle: { fontFamily: FONT_FAMILY, fontWeight: '600', fontSize: 16 },
         headerStyle: { backgroundColor: c.background },
         headerTitleStyle: { color: c.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
         headerShadowVisible: false,

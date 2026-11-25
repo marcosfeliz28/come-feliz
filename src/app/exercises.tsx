@@ -61,7 +61,7 @@ export default function ExercisesScreen() {
           style={{ flex: 1, color: galaxy.text, fontSize: font.body, paddingVertical: spacing.sm }}
         />
         {query !== '' && (
-          <Pressable onPress={() => reset(() => setQuery(''))} accessibilityRole="button" accessibilityLabel={t('plans.library.clearSearch')} hitSlop={10} style={{ minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' }}>
+          <Pressable onPress={() => reset(() => setQuery(''))} accessibilityRole="button" accessibilityLabel={t('plans.library.clearSearch')} hitSlop={10} style={{ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="close-circle" size={20} color={galaxy.textMuted} />
           </Pressable>
         )}

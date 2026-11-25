@@ -48,7 +48,7 @@ export function StreakLine({ streak, align = 'center', onPress, hint }: { streak
         accessibilityLabel={text}
         accessibilityHint={hint}
         hitSlop={8}
-        style={({ pressed }) => [style, { minHeight: 44, opacity: pressed ? 0.7 : 1 }]}
+        style={({ pressed }) => [style, { minHeight: 48, opacity: pressed ? 0.7 : 1 }]}
       >
         {body}
       </Pressable>

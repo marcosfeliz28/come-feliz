@@ -66,7 +66,7 @@ export function UndoBar() {
         accessibilityRole="button"
         hitSlop={8}
         disabled={busy}
-        style={{ minHeight: 44, minWidth: 44, justifyContent: 'center', paddingHorizontal: spacing.sm }}
+        style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: spacing.sm }}
       >
         <Text style={{ color: c.background, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('common.undo')}</Text>
       </Pressable>

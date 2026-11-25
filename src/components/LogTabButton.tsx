@@ -26,8 +26,8 @@ export function LogTabButton() {
       style={({ pressed }) => ({ flex: 1, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.8 : 1 })}
     >
       {/* Where the other tabs have their icon; the round button sits above the bar. */}
-      <View style={{ height: 26 }} />
-      <Text style={{ color: c.textMuted, fontSize: 11, fontWeight: '600' }} numberOfLines={1}>
+      <View style={{ height: 30 }} />
+      <Text style={{ color: c.textMuted, fontSize: 16, fontWeight: '600' }} numberOfLines={1}>
         {t('tabs.log')}
       </Text>
       <View

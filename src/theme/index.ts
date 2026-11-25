@@ -37,6 +37,8 @@ export type Colors = {
   lightRed: string;
   plateVeg: string;
   plateOther: string;
+  /** The plan's accent (25 Nov 2026): bars and highlights; mint in dark mode. */
+  accent: string;
 };
 
 /*
@@ -49,12 +51,12 @@ export type Colors = {
 const light: Colors = {
   background: '#F7F5F1',
   surface: '#FFFFFF',
-  surfaceAlt: '#E7F0E9',
-  border: '#DCE3DD',
-  text: '#182B25',
-  textMuted: '#52645C',
+  surfaceAlt: '#EFEAE3',
+  border: '#DED6C9',
+  text: '#183E33',
+  textMuted: '#4F5F57',
   primary: '#B74426',
-  onPrimary: '#FFFFFF',
+  onPrimary: '#F7F5F1',
   primarySoft: '#FBECE3',
   success: '#2E6A4F',
   danger: '#9C2C2C',
@@ -77,21 +79,23 @@ const light: Colors = {
   lightRed: '#C92A2A',
   plateVeg: '#5E8C31',
   plateOther: '#8A8F86',
+  accent: '#2E6F5B',
 };
 
 // Same meanings in dark mode, now the forest green of ChatGPT's proposal (25 November 2026,
 // assets/ui/estilo/tokens-oscuro-propuesta.json; owner's decision): page, card, ink, secondary text, brand,
 // green, terracotta and control border are its values (every text pair 4.5:1 or more, borders 3:1 or more).
-// surfaceAlt and border were not in the proposal: Claude kept their step from the card.
+// 25 November 2026 (docs/PLAN_REDISENO_AUDITORIA.md): surfaceAlt, border, onPrimary (#10201B on #FFB39F) and the
+// mint accent follow the plan; #B74426 is never text on a dark surface (3.1:1).
 const dark: Colors = {
   background: '#10201B',
   surface: '#192C25',
-  surfaceAlt: '#233A31',
-  border: '#2F4339',
+  surfaceAlt: '#20362D',
+  border: '#2A4036',
   text: '#F7F5F1',
   textMuted: '#BACCC1',
   primary: '#FFB39F',
-  onPrimary: '#1A0E08',
+  onPrimary: '#10201B',
   primarySoft: '#3B231A',
   success: '#92D3B0',
   danger: '#FF8A80',
@@ -114,6 +118,7 @@ const dark: Colors = {
   lightRed: '#FF8787',
   plateVeg: '#B5D98A',
   plateOther: '#7D8479',
+  accent: '#A9D6C1',
 };
 
 export const palettes = { light, dark };
@@ -129,6 +134,9 @@ export const screenPadding = (width: number) => (width < 360 ? 16 : 20);
 
 /** Content stops growing here on tablets and computers; wider, it is centered. */
 export const CONTENT_MAX_WIDTH = 720;
+
+/** Minimum sizes of touch targets (plan, 25 Nov 2026): buttons 52, rows, chips and hit areas 48. */
+export const TOUCH = { button: 52, target: 48 } as const;
 
 /** Controls 12, cards 20, sheets 24 (tokens.json). */
 export const radius = { sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, pill: 999 };
@@ -152,10 +160,10 @@ export const FONT_SERIF = Platform.select({
   default: "'DM Serif Display', Georgia, 'Times New Roman', serif",
 });
 
-/** Body 16, secondary 14, metadata 12 (auxiliary only), page titles 28, featured numbers 36. */
+/** Nothing essential under 16 (25 Nov 2026 plan): body, secondary and metadata 16, page titles 28, featured numbers 36. */
 const BASE_FONT = {
-  meta: 12,
-  small: 14,
+  meta: 16,
+  small: 16,
   body: 16,
   large: 18,
   title: 22,

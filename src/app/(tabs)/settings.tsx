@@ -435,7 +435,7 @@ export default function SettingsScreen() {
 
       <Small>{t('settings.dataSources')}</Small>
       {/* The exercise library's credit, as RepDB's licence asks: visible and linked. */}
-      <Pressable onPress={() => void openPage(REPDB_URL)} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+      <Pressable onPress={() => void openPage(REPDB_URL)} accessibilityRole="link" style={{ minHeight: 48, justifyContent: 'center' }}>
         <Small style={{ textDecorationLine: 'underline' }}>{`${t('settings.exerciseSource')} ${REPDB_CREDIT}`}</Small>
       </Pressable>
 

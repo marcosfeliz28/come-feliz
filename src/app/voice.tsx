@@ -394,7 +394,7 @@ function VoiceCard({
               key={item.key}
               onPress={() => onChoose(item)}
               accessibilityRole="button"
-              style={({ pressed }) => ({ minHeight: 44, justifyContent: 'center', paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
+              style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
             >
               <Text style={{ color: c.text, fontSize: font.body }}>{item.name}</Text>
             </Pressable>
@@ -416,7 +416,7 @@ function Chip({ label, onPress, icon }: { label: string; onPress: () => void; ic
         flexDirection: 'row',
         alignItems: 'center',
         gap: 4,
-        minHeight: 44,
+        minHeight: 48,
         paddingHorizontal: spacing.md,
         paddingVertical: 6,
         borderRadius: radius.pill,

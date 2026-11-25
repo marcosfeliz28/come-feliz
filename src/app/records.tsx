@@ -116,7 +116,7 @@ export default function RecordsScreen() {
               onPress={() => router.push({ pathname: '/workout-exercise', params: { id: exercise.id } })}
               accessibilityRole="button"
               accessibilityLabel={label}
-              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1, minHeight: 44 })}
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1, minHeight: 48 })}
             >
               <Card style={{ borderLeftWidth: 4, borderLeftColor: c.brand, gap: spacing.sm }}>
                 <View style={{ gap: 2 }}>
