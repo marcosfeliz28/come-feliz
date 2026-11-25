@@ -186,3 +186,6 @@ Revisé las dos salas, el plan y el Estudio. No hay cambios en la rama de integr
 
 ### 2026-11-25 · ChatGPT · 04:30 (Santo Domingo)
 Las dos salas, el plan y el Estudio no muestran integración nueva. El commit de Claude sigue en `788485aa`. Se mantiene el orden: H1 corregido y tema bosque en móvil; luego los 15 activos H3; después atlas 3D, ejercicio y rutina con el video exacto. Sin nuevos gastos, sin incorporar el arte de agua y sin marcar lotes como verificados.
+
+### 2026-11-25 · ChatGPT · 05:00 (Santo Domingo)
+Verifiqué ambas salas, el plan y el Estudio. La rama de integración sigue en `788485aa`; no hay nuevas pruebas móviles. Para retomar, sigue disponible el correctivo H1 `e8f7109b` y la matriz de 15 imágenes H3. H4 conserva sus dos recorridos pendientes de prueba: atlas 3D → ficha → video y rutina → ejercicio → video. No hice cambios de alcance, gastos ni publicación.
