@@ -3,9 +3,9 @@ import batch01 from '../../data/supplements/batch-01.json';
 import { allSupplements, BATCHES, loadCatalog, supplementById } from '../supplementCatalog';
 
 describe('supplementCatalog', () => {
-  it('loads the 496 supplements of batches 01 to 12 with the app catalog', () => {
-    expect(BATCHES.map((b) => b.name)).toEqual(['batch-01', 'batch-02', 'batch-03', 'batch-04', 'batch-05', 'batch-06', 'batch-07', 'batch-08', 'batch-09', 'batch-10', 'batch-11', 'batch-12']);
-    expect(allSupplements().length).toBe(496);
+  it('loads the 512 supplements of batches 01 to 13 with the app catalog', () => {
+    expect(BATCHES.map((b) => b.name)).toEqual(['batch-01', 'batch-02', 'batch-03', 'batch-04', 'batch-05', 'batch-06', 'batch-07', 'batch-08', 'batch-09', 'batch-10', 'batch-11', 'batch-12', 'batch-13']);
+    expect(allSupplements().length).toBe(512);
   });
 
   it('finds a supplement by id and returns undefined for an unknown id', () => {

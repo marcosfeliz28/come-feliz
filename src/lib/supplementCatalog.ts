@@ -10,6 +10,7 @@ import batch09 from '../data/supplements/batch-09.json';
 import batch10 from '../data/supplements/batch-10.json';
 import batch11 from '../data/supplements/batch-11.json';
 import batch12 from '../data/supplements/batch-12.json';
+import batch13 from '../data/supplements/batch-13.json';
 import { parseSupplements, type Supplement } from './supplements';
 
 /**
@@ -35,6 +36,7 @@ export const BATCHES: readonly SupplementBatch[] = [
   { name: 'batch-10', data: batch10 },
   { name: 'batch-11', data: batch11 },
   { name: 'batch-12', data: batch12 },
+  { name: 'batch-13', data: batch13 },
 ];
 
 export type LoadedCatalog = {

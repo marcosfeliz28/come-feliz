@@ -1,0 +1,1147 @@
+[
+  {
+    "id": "holy-basil-seed",
+    "name": {
+      "es": "Semilla de albahaca sagrada (tulsi)",
+      "en": "Holy basil seed (tulsi)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Semilla seca de Ocimum tenuiflorum, la planta que se conoce como tulsi en la medicina ayurvédica. Es distinta de la hoja de albahaca sagrada.",
+      "en": "Dried seed of Ocimum tenuiflorum, the plant known as tulsi in Ayurvedic medicine. It is different from the holy basil leaf."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional ayurvédico como demulcente para la tos, según Health Canada",
+        "Uso tradicional ayurvédico como tónico del corazón, según Health Canada",
+        "Uso tradicional ayurvédico para ayudar a la digestión, según Health Canada"
+      ],
+      "en": [
+        "Traditional Ayurvedic use as a demulcent for cough, according to Health Canada",
+        "Traditional Ayurvedic use as a heart tonic, according to Health Canada",
+        "Traditional Ayurvedic use to aid digestion, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "Si tienes una condición del corazón o de los vasos sanguíneos, consulta con tu médico antes de usarla.",
+        "Si tomas medicinas para el corazón o la presión, consulta con tu médico antes de usarla.",
+        "Si la tos o la molestia digestiva siguen o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "If you have a heart or blood vessel condition, ask your doctor before using it.",
+        "If you take heart or blood pressure medicines, ask your doctor before using it.",
+        "If the cough or the digestive discomfort continues or gets worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de semilla de albahaca sagrada",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=basil.seed.graine2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "interactions": {
+      "es": [
+        "Medicinas para el corazón: consulta con tu médico antes de usarla.",
+        "Medicinas para la presión: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Heart medicines: ask your doctor before using it.",
+        "Blood pressure medicines: ask your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Semilla seca, polvo, extracto seco, tintura o extracto fluido.",
+      "en": "Dried seed, powder, dry extract, tincture or fluid extract."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 1 a 2 g de semilla seca al día (polvo o extracto con etanol). No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 1 to 2 g of dried seed per day (powder or ethanol extract). This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=basil.seed.graine2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "kelp",
+    "name": {
+      "es": "Kelp (algas pardas)",
+      "en": "Kelp (brown seaweed)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Algas pardas secas, como Laminaria digitata, Saccharina japonica, Ascophyllum nodosum y Fucus vesiculosus. Aportan yodo, y la cantidad cambia según el producto.",
+      "en": "Dried brown seaweeds, such as Laminaria digitata, Saccharina japonica, Ascophyllum nodosum and Fucus vesiculosus. They provide iodine, and the amount changes with the product."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de antioxidantes, según Health Canada",
+        "Fucus vesiculosus: uso tradicional como alterativo del sistema glandular, según Health Canada",
+        "Fucus vesiculosus: uso para apoyar la función normal de la tiroides, según Health Canada"
+      ],
+      "en": [
+        "Source of antioxidants, according to Health Canada",
+        "Fucus vesiculosus: traditional use as an alterative of the glandular system, according to Health Canada",
+        "Fucus vesiculosus: use to support normal thyroid function, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta estos usos por monografía, con límites de cantidad, pero no cita estudios clínicos fuertes en personas.",
+      "en": "Health Canada accepts these uses by monograph, with amount limits, but it does not cite strong clinical studies in people."
+    },
+    "cautions": {
+      "es": [
+        "Si tomas anticoagulantes, consulta con tu médico antes de usarlo.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo.",
+        "Aporta yodo; si tienes un problema de tiroides, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If you take blood thinners, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "It provides iodine; if you have a thyroid problem, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de kelp (algas pardas)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=kelp.prod.varech&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta con tu médico.",
+        "Problemas de tiroides: consulta con tu médico por el yodo."
+      ],
+      "en": [
+        "Blood thinners: ask your doctor.",
+        "Thyroid problems: ask your doctor because of the iodine."
+      ]
+    },
+    "foods": {
+      "es": "Algas pardas comestibles, como kombu y otras algas de mar.",
+      "en": "Edible brown seaweeds, such as kombu and other sea algae."
+    },
+    "forms": {
+      "es": "Alga seca, polvo, extracto seco, tintura o extracto fluido.",
+      "en": "Dried seaweed, powder, dry extract, tincture or fluid extract."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: hasta 1 g de kelp al día como antioxidante; de 0,8 a 1 g de Fucus vesiculosus al día para los otros usos; el yodo total no debe pasar de 800 mcg al día.",
+        "en": "Adults 18 and older, according to the source: up to 1 g of kelp per day as an antioxidant; 0.8 to 1 g of Fucus vesiculosus per day for the other uses; total iodine must not exceed 800 mcg per day."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=kelp.prod.varech&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ceylon-cinnamon",
+    "name": {
+      "es": "Canela de Ceilán (Cinnamomum verum)",
+      "en": "Ceylon cinnamon (Cinnamomum verum)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Corteza seca de Cinnamomum verum, la canela verdadera. Es distinta de la canela cassia (Cinnamomum aromaticum), que es la más común en los supermercados.",
+      "en": "Dried bark of Cinnamomum verum, true cinnamon. It is different from cassia cinnamon (Cinnamomum aromaticum), which is the most common one in supermarkets."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de antioxidantes, según Health Canada",
+        "Uso tradicional en herbolaria para molestias digestivas, como gases e hinchazón, según Health Canada",
+        "Uso tradicional en herbolaria para la pérdida de apetito, según Health Canada",
+        "Uso tradicional ayurvédico para molestias intestinales leves, según Health Canada"
+      ],
+      "en": [
+        "Source of antioxidants, according to Health Canada",
+        "Traditional herbal use for digestive complaints, such as gas and bloating, according to Health Canada",
+        "Traditional herbal use for loss of appetite, according to Health Canada",
+        "Traditional Ayurvedic use for minor bowel complaints, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta estos usos por monografía y por textos de herbolaria; no cita estudios clínicos fuertes en personas.",
+      "en": "Health Canada accepts these uses by monograph and herbal texts; it does not cite strong clinical studies in people."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada, según Health Canada.",
+        "Si estás dando pecho, consulta con tu médico antes de usarla.",
+        "Si tienes diabetes, consulta con tu médico antes de usarla.",
+        "Si los síntomas digestivos siguen o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant, according to Health Canada.",
+        "If you are breastfeeding, ask your doctor before using it.",
+        "If you have diabetes, ask your doctor before using it.",
+        "If digestive symptoms continue or get worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de canela de Ceilán",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cinnamomum.verum&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "Para el apetito, la fuente indica tomarla un rato antes de las comidas; para molestias digestivas, después de las comidas.",
+      "en": "For appetite, the source says to take it a while before meals; for digestive complaints, after meals."
+    },
+    "interactions": {
+      "es": [
+        "Diabetes y sus medicinas: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Diabetes and its medicines: ask your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Corteza en polvo, extracto seco, tintura, extracto fluido o té.",
+      "en": "Powdered bark, dry extract, tincture, fluid extract or tea."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: hasta 4 g de corteza seca al día como antioxidante; de 0,5 a 1,3 g, 3 veces al día, para digestión o apetito (herbolaria). No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: up to 4 g of dried bark per day as an antioxidant; 0.5 to 1.3 g, 3 times per day, for digestion or appetite (herbal medicine). This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cinnamomum.verum&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "black-horehound",
+    "name": {
+      "es": "Ballota negra (Ballota nigra)",
+      "en": "Black horehound (Ballota nigra)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Parte aérea seca de Ballota nigra, una planta de la familia de la menta usada en la herbolaria europea.",
+      "en": "Dried aerial part of Ballota nigra, a plant of the mint family used in European herbal medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional en herbolaria para aliviar náuseas y vómitos, según Health Canada",
+        "Uso tradicional en herbolaria para aliviar espasmos digestivos, según Health Canada"
+      ],
+      "en": [
+        "Traditional herbal use to help relieve nausea and vomiting, according to Health Canada",
+        "Traditional herbal use to help relieve digestive spasms, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada, según Health Canada.",
+        "Si estás dando pecho, consulta con tu médico antes de usarla.",
+        "Si las náuseas, los vómitos o los espasmos siguen o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant, according to Health Canada.",
+        "If you are breastfeeding, ask your doctor before using it.",
+        "If nausea, vomiting or spasms continue or get worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de ballota negra",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=black.horehound.ballote.noire2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Hierba seca, polvo, extracto seco, tintura, extracto fluido o infusión.",
+      "en": "Dried herb, powder, dry extract, tincture, fluid extract or infusion."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 0,3 a 12 g de parte aérea seca al día (hierba seca, polvo o extractos). No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 0.3 to 12 g of dried aerial part per day (dried herb, powder or extracts). This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=black.horehound.ballote.noire2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "ground-ivy",
+    "name": {
+      "es": "Hiedra terrestre (Glechoma hederacea)",
+      "en": "Ground ivy (Glechoma hederacea)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Parte aérea seca de Glechoma hederacea, una planta rastrera de la familia de la menta usada en la herbolaria tradicional.",
+      "en": "Dried aerial part of Glechoma hederacea, a creeping plant of the mint family used in traditional herbal medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional en herbolaria para ayudar a la digestión, según Health Canada",
+        "Uso tradicional como expectorante para la tos y la mucosidad, según Health Canada",
+        "Uso tradicional como astringente para la diarrea, según Health Canada",
+        "Uso tradicional como diurético, según Health Canada"
+      ],
+      "en": [
+        "Traditional herbal use to aid digestion, according to Health Canada",
+        "Traditional use as an expectorant for cough and mucus, according to Health Canada",
+        "Traditional use as an astringent for diarrhea, according to Health Canada",
+        "Traditional use as a diuretic, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "Como diurético, úsala solo de forma ocasional.",
+        "Si los síntomas siguen o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "As a diuretic, use it only occasionally.",
+        "If symptoms continue or get worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de hiedra terrestre (uso oral)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=ground.ivy.oral2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "sideEffects": {
+      "es": [
+        "Puede producir efecto diurético, según la fuente"
+      ],
+      "en": [
+        "A diuretic effect may occur, according to the source"
+      ]
+    },
+    "forms": {
+      "es": "Hierba seca, polvo, extracto seco, tintura, extracto fluido o infusión.",
+      "en": "Dried herb, powder, dry extract, tincture, fluid extract or infusion."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 2 a 12 g de parte aérea seca al día. No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 2 to 12 g of dried aerial part per day. This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=ground.ivy.oral2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "self-heal",
+    "name": {
+      "es": "Prunela (Prunella vulgaris)",
+      "en": "Self-heal (Prunella vulgaris)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Brotes y hojas secos de Prunella vulgaris, una planta usada en la herbolaria europea y en la medicina china con el nombre xiakucao.",
+      "en": "Dried shoots and leaves of Prunella vulgaris, a plant used in European herbal medicine and in Chinese medicine under the name xiakucao."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional en herbolaria para aliviar el dolor de garganta, según Health Canada",
+        "Uso tradicional como astringente para la diarrea, según Health Canada",
+        "Uso tradicional como astringente para las hemorroides, según Health Canada"
+      ],
+      "en": [
+        "Traditional herbal use to help relieve sore throats, according to Health Canada",
+        "Traditional use as an astringent for diarrhea, according to Health Canada",
+        "Traditional use as an astringent for hemorrhoids, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "Si los síntomas siguen o empeoran, consulta con tu médico.",
+        "Si la diarrea es fuerte o dura, o si hay sangre en las heces, consulta con tu médico.",
+        "La fuente no da información sobre embarazo ni lactancia; si estás en esa situación, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "If symptoms continue or get worse, talk with your doctor.",
+        "If diarrhea is severe or lasts, or if there is blood in the stool, talk with your doctor.",
+        "The source gives no information on pregnancy or breastfeeding; if you are in that situation, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de hierba de la brujería (Prunella vulgaris)",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=heal.all.oral2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "La hierba seca se prepara como infusión o decocción: se pone en agua, se deja reposar o hervir a fuego lento, se cuela y se bebe.",
+      "en": "The dried herb is prepared as an infusion or decoction: put it in water, let it steep or simmer, strain it and drink it."
+    },
+    "forms": {
+      "es": "Hierba seca para infusión o decocción, polvo, extracto seco, tintura o extracto fluido.",
+      "en": "Dried herb for infusion or decoction, powder, dry extract, tincture or fluid extract."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 28 a 32 g de brotes y hojas secos al día en infusión o decocción; de 0,75 a 3 g al día en extracto con etanol. No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 28 to 32 g of dried shoots and leaves per day as an infusion or decoction; 0.75 to 3 g per day as an ethanol extract. This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=heal.all.oral2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "flaxseed-oil",
+    "name": {
+      "es": "Aceite de linaza",
+      "en": "Flaxseed oil"
+    },
+    "category": "acidos_grasos",
+    "what": {
+      "es": "Aceite que se extrae de las semillas de lino (Linum usitatissimum). Es una fuente de ácido alfa-linolénico (ALA, un omega-3) y de ácido linoleico (omega-6).",
+      "en": "Oil pressed from flax seeds (Linum usitatissimum). It is a source of alpha-linolenic acid (ALA, an omega-3) and linoleic acid (omega-6)."
+    },
+    "usedFor": {
+      "es": [
+        "Fuente de ácidos grasos esenciales (ALA y linoleico), según Health Canada",
+        "Fuente de omega-3 (ALA), según Health Canada",
+        "Fuente de omega-6 (ácido linoleico), según Health Canada"
+      ],
+      "en": [
+        "Source of essential fatty acids (ALA and linoleic acid), according to Health Canada",
+        "Source of omega-3 (ALA), according to Health Canada",
+        "Source of omega-6 (linoleic acid), according to Health Canada"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Health Canada acepta el aceite como fuente de ácidos grasos esenciales para el mantenimiento de la salud, según las ingestas del Instituto de Medicina de EE. UU. No lo presenta como tratamiento.",
+      "en": "Health Canada accepts the oil as a source of essential fatty acids for the maintenance of good health, based on US Institute of Medicine intakes. It does not present it as a treatment."
+    },
+    "cautions": {
+      "es": [
+        "La fuente no pide advertencias especiales, pero si tomas medicinas o tienes una condición de salud, consulta con tu médico antes de usarlo.",
+        "El aceite de linaza no es lo mismo que el omega-3 de pescado (EPA y DHA); consulta con tu médico si buscas ese tipo."
+      ],
+      "en": [
+        "The source does not ask for special warnings, but if you take medicines or have a health condition, ask your doctor before using it.",
+        "Flaxseed oil is not the same as fish omega-3 (EPA and DHA); ask your doctor if you are looking for that type."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de aceite de linaza",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=flaxseed.lin.oil.huile2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "foods": {
+      "es": "Semillas de lino (linaza) y su aceite.",
+      "en": "Flax seeds (linseed) and their oil."
+    },
+    "forms": {
+      "es": "Aceite líquido y cápsulas blandas.",
+      "en": "Liquid oil and softgel capsules."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 0,23 a 32 g de aceite al día como fuente de omega-3 (ALA); de 7,7 a 32 g al día como fuente de omega-6. No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 0.23 to 32 g of oil per day as a source of omega-3 (ALA); 7.7 to 32 g per day as a source of omega-6. This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=flaxseed.lin.oil.huile2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "plant-stanol-esters",
+    "name": {
+      "es": "Ésteres de estanoles vegetales",
+      "en": "Plant stanol esters"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Compuestos de origen vegetal, parecidos al colesterol, que se obtienen de semillas y plantas como soya, girasol, maíz y trigo. Se usan en alimentos enriquecidos y suplementos.",
+      "en": "Plant compounds, similar to cholesterol, obtained from seeds and plants such as soy, sunflower, corn and wheat. They are used in fortified foods and supplements."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado para bajar el colesterol total y el colesterol LDL, según Health Canada",
+        "Se ha estudiado para ayudar a mantener niveles de colesterol saludables, según Health Canada"
+      ],
+      "en": [
+        "Studied to help lower total and LDL cholesterol, according to Health Canada",
+        "Studied to help maintain healthy cholesterol levels, according to Health Canada"
+      ]
+    },
+    "evidence": "moderada",
+    "evidenceNote": {
+      "es": "Health Canada acepta el uso para bajar el colesterol total y LDL en adultos, con apoyo de ensayos en personas y de la FDA de EE. UU. y la Comisión Europea. No sustituye el tratamiento que te indique tu médico.",
+      "en": "Health Canada accepts the use to lower total and LDL cholesterol in adults, backed by human trials and by the US FDA and the European Commission. It does not replace the treatment your doctor prescribes."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlos.",
+        "Si tomas medicinas para el colesterol, consulta con tu médico antes de usarlos."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, ask your doctor before using them.",
+        "If you take cholesterol medicines, ask your doctor before using them."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de ésteres de estanoles vegetales",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=plant.stanol.esters&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "La fuente indica tomarlos con una comida.",
+      "en": "The source says to take them with a meal."
+    },
+    "foods": {
+      "es": "Soya, girasol, maíz, trigo, centeno, canola, aceite de oliva y cacahuate.",
+      "en": "Soy, sunflower, corn, wheat, rye, canola, olive oil and peanut."
+    },
+    "forms": {
+      "es": "Alimentos enriquecidos, como margarinas y yogures, y suplementos.",
+      "en": "Fortified foods, such as spreads and yogurts, and supplements."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 1,8 a 5,1 g de ésteres de estanoles al día (con al menos 80 % de sitostanol y campestanol). No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 1.8 to 5.1 g of plant stanol esters per day (with at least 80% sitostanol and campestanol). This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=plant.stanol.esters&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "marshmallow-leaf",
+    "name": {
+      "es": "Hoja de malvavisco (Althaea officinalis)",
+      "en": "Marshmallow leaf (Althaea officinalis)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Hoja seca de Althaea officinalis, una planta rica en mucílago. Es distinta de la raíz de malvavisco, que se vende por separado.",
+      "en": "Dried leaf of Althaea officinalis, a plant rich in mucilage. It is different from marshmallow root, which is sold separately."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como demulcente para la irritación de boca y garganta y la tos seca, según Health Canada",
+        "Uso tradicional como demulcente para la inflamación leve del estómago e intestino, según Health Canada"
+      ],
+      "en": [
+        "Traditional use as a demulcent for mouth and throat irritation and dry cough, according to Health Canada",
+        "Traditional use as a demulcent for mild stomach and gut inflammation, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "La fuente pide tomarla unas horas antes o después de otras medicinas; consulta con tu médico.",
+        "Si los síntomas siguen o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "The source asks you to take it some hours before or after other medicines; ask your doctor.",
+        "If symptoms continue or get worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de hoja de malvavisco",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=marshmallow.leaf.guimauve.feuille2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "La hoja seca se prepara como infusión en agua fría: se deja reposar, se mueve seguido, se cuela y se puede calentar un poco antes de beberla. Tómala lejos de otras medicinas.",
+      "en": "The dried leaf is prepared as a cold-water infusion: let it steep, stir often, strain it and warm it a little if you like. Take it well apart from other medicines."
+    },
+    "interactions": {
+      "es": [
+        "Otras medicinas: tómala unas horas antes o después, según la fuente."
+      ],
+      "en": [
+        "Other medicines: take it some hours before or after, according to the source."
+      ]
+    },
+    "forms": {
+      "es": "Hoja seca para infusión, polvo y extracto fluido.",
+      "en": "Dried leaf for infusion, powder and fluid extract."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 2 a 15 g de hoja seca al día en infusión fría, sin pasar de 5 g por toma; extracto fluido de 2 a 15 ml al día, sin pasar de 5 ml por toma. No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 2 to 15 g of dried leaf per day as a cold infusion, not more than 5 g per single dose; fluid extract 2 to 15 ml per day, not more than 5 ml per single dose. This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=marshmallow.leaf.guimauve.feuille2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "black-walnut-hull",
+    "name": {
+      "es": "Cáscara verde de nogal negro",
+      "en": "Black walnut hull"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Cáscara verde, sin madurar, del fruto del nogal negro (Juglans nigra). Se usa fresca en extractos y tinturas.",
+      "en": "The green, unripe hull of the fruit of the black walnut (Juglans nigra). It is used fresh in extracts and tinctures."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional en herbolaria como vermífugo, para ayudar a expulsar lombrices intestinales, según Health Canada"
+      ],
+      "en": [
+        "Traditional herbal use as a vermifuge, to help expel intestinal worms, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "Úsalo solo de forma ocasional; para usarlo más tiempo que lo que indica la fuente, consulta con tu médico.",
+        "Si sospechas que tienes parásitos, no te trates solo: consulta con tu médico para un diagnóstico.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo.",
+        "Si los síntomas siguen o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Use it only occasionally; to use it longer than the source says, ask your doctor.",
+        "If you suspect you have parasites, do not treat yourself: ask your doctor for a diagnosis.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "If symptoms continue or get worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de nogal negro",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=juglans.nigra2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "forms": {
+      "es": "Polvo, extracto seco, tintura o extracto fluido.",
+      "en": "Powder, dry extract, tincture or fluid extract."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 0,65 a 2,75 g de cáscara verde al día; solo para uso ocasional, y consultar a un médico para pasar de 14 días. No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 0.65 to 2.75 g of unripe hull per day; for occasional use only, and ask a doctor to go beyond 14 days. This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=juglans.nigra2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "roman-chamomile",
+    "name": {
+      "es": "Manzanilla romana (Chamaemelum nobile)",
+      "en": "Roman chamomile (Chamaemelum nobile)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Flor seca de Chamaemelum nobile, también llamada manzanilla inglesa o noble. Es otra planta distinta de la manzanilla alemana.",
+      "en": "Dried flower of Chamaemelum nobile, also called English or noble chamomile. It is a different plant from German chamomile."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para aliviar malestar digestivo leve (indigestión, náuseas, gases), según Health Canada"
+      ],
+      "en": [
+        "Traditional use to help relieve mild digestive upset (indigestion, nausea, gas), according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "Deja de usarla si aparece una reacción alérgica; consulta con tu médico si eres alérgica o alérgico a plantas de la familia de la margarita.",
+        "Si los síntomas siguen o empeoran, consulta con tu médico.",
+        "La fuente no da información sobre embarazo ni lactancia; si estás en esa situación, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Stop using it if an allergic reaction appears; ask your doctor if you are allergic to plants of the daisy family.",
+        "If symptoms continue or get worse, talk with your doctor.",
+        "The source gives no information on pregnancy or breastfeeding; if you are in that situation, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de manzanilla romana",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=chamomile.roman2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "sideEffects": {
+      "es": [
+        "Reacción de hipersensibilidad o alergia; la fuente indica dejar de usarla"
+      ],
+      "en": [
+        "Hypersensitivity or allergic reaction; the source says to stop using it"
+      ]
+    },
+    "forms": {
+      "es": "Flor seca para infusión, polvo, extracto seco, tintura o extracto fluido.",
+      "en": "Dried flower for infusion, powder, dry extract, tincture or fluid extract."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 1,8 a 12 g de flor seca al día (hierba, polvo o extractos). No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 1.8 to 12 g of dried flower per day (herb, powder or extracts). This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=chamomile.roman2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "angelica",
+    "name": {
+      "es": "Angélica (Angelica archangelica)",
+      "en": "Angelica (Angelica archangelica)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Raíz, hoja o semilla seca de Angelica archangelica, una planta europea usada en la herbolaria. Es distinta del dong quai (Angelica sinensis).",
+      "en": "Dried root, leaf or seed of Angelica archangelica, a European plant used in herbal medicine. It is different from dong quai (Angelica sinensis)."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como expectorante para la tos y los resfriados, según Health Canada",
+        "Uso tradicional para ayudar a la digestión y los gases, según Health Canada",
+        "Uso tradicional para provocar sudor en estados febriles, según Health Canada",
+        "Uso tradicional como diurético, según Health Canada"
+      ],
+      "en": [
+        "Traditional use as an expectorant for cough and colds, according to Health Canada",
+        "Traditional use to aid digestion and gas, according to Health Canada",
+        "Traditional use to induce sweating in feverish conditions, according to Health Canada",
+        "Traditional use as a diuretic, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "No la uses si estás embarazada, según Health Canada.",
+        "Si estás dando pecho, consulta con tu médico antes de usarla.",
+        "Si tienes úlcera péptica, consulta con tu médico antes de usarla.",
+        "Mientras la uses, evita el sol fuerte, la luz ultravioleta y las terapias con UV.",
+        "Como diurético, úsala solo de forma ocasional; si los síntomas siguen o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "Do not use it if you are pregnant, according to Health Canada.",
+        "If you are breastfeeding, ask your doctor before using it.",
+        "If you have a peptic ulcer, ask your doctor before using it.",
+        "While using it, avoid strong sun, ultraviolet light and UV therapy.",
+        "As a diuretic, use it only occasionally; if symptoms continue or get worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de angélica",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=angelica.angelique2&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "interactions": {
+      "es": [
+        "Úlcera péptica: consulta con tu médico antes de usarla.",
+        "Terapia con luz ultravioleta: la fuente pide evitarla mientras uses angélica."
+      ],
+      "en": [
+        "Peptic ulcer: ask your doctor before using it.",
+        "Ultraviolet light therapy: the source asks you to avoid it while using angelica."
+      ]
+    },
+    "forms": {
+      "es": "Raíz, hoja o semilla secas, polvo, extracto seco, tintura, extracto fluido, decocción o infusión.",
+      "en": "Dried root, leaf or seed, powder, dry extract, tincture, fluid extract, decoction or infusion."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: raíz y rizoma de 0,3 a 12 g secos al día; hoja de 0,4 a 5 g, 3 veces al día; semilla de 1 a 2 g, 3 veces al día. No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: root and rhizome 0.3 to 12 g dried per day; leaf 0.4 to 5 g, 3 times per day; seed 1 to 2 g, 3 times per day. This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=angelica.angelique2&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "figwort",
+    "name": {
+      "es": "Escrofularia (Scrophularia nodosa)",
+      "en": "Figwort (Scrophularia nodosa)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Parte aérea seca de Scrophularia nodosa, una planta europea usada en la herbolaria tradicional.",
+      "en": "Dried aerial part of Scrophularia nodosa, a European plant used in traditional herbal medicine."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional como diurético, según Health Canada",
+        "Uso tradicional como analgésico, según Health Canada",
+        "Uso tradicional para síntomas de la piel como eccema, psoriasis y picazón, según Health Canada",
+        "Uso tradicional como laxante suave, según Health Canada"
+      ],
+      "en": [
+        "Traditional use as a diuretic, according to Health Canada",
+        "Traditional use as an analgesic, according to Health Canada",
+        "Traditional use for skin symptoms such as eczema, psoriasis and itching, according to Health Canada",
+        "Traditional use as a mild laxative, according to Health Canada"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "Health Canada acepta este uso solo como uso tradicional, basado en textos de herbolaria; no cita estudios clínicos fuertes.",
+      "en": "Health Canada accepts this use only as a traditional use, based on herbal texts; it does not cite strong clinical studies."
+    },
+    "cautions": {
+      "es": [
+        "Si tienes una enfermedad del corazón, consulta con tu médico antes de usarla.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarla.",
+        "Como diurético, úsala solo de forma ocasional.",
+        "Si los síntomas siguen o empeoran, consulta con tu médico."
+      ],
+      "en": [
+        "If you have heart disease, ask your doctor before using it.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it.",
+        "As a diuretic, use it only occasionally.",
+        "If symptoms continue or get worse, talk with your doctor."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Health Canada: monografía de escrofularia",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=figwort.scrofulaire&lang=eng",
+        "kind": "oficial"
+      }
+    ],
+    "sideEffects": {
+      "es": [
+        "Puede producir efecto diurético, según la fuente"
+      ],
+      "en": [
+        "A diuretic effect may occur, according to the source"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad del corazón: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Heart disease: ask your doctor before using it."
+      ]
+    },
+    "forms": {
+      "es": "Hierba seca, polvo, extracto seco, tintura, extracto fluido, decocción o infusión.",
+      "en": "Dried herb, powder, dry extract, tincture, fluid extract, decoction or infusion."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos de 18 años o más, según la fuente: de 0,2 a 8 g de parte aérea seca al día. No es un consejo personal.",
+        "en": "Adults 18 and older, according to the source: 0.2 to 8 g of dried aerial part per day. This is not personal advice."
+      },
+      "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=figwort.scrofulaire&lang=eng"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "nattokinase",
+    "name": {
+      "es": "Nattokinasa",
+      "en": "Nattokinase"
+    },
+    "category": "otros",
+    "what": {
+      "es": "Enzima que se purifica del natto, un alimento japonés de soya fermentada con Bacillus subtilis. Se vende en cápsulas con polvo.",
+      "en": "An enzyme purified from natto, a Japanese food of soybeans fermented with Bacillus subtilis. It is sold as capsules with powder."
+    },
+    "usedFor": {
+      "es": [
+        "Se ha estudiado por su efecto en la presión arterial",
+        "Se ha estudiado por su efecto en los lípidos de la sangre, con resultados poco claros"
+      ],
+      "en": [
+        "Studied for its effect on blood pressure",
+        "Studied for its effect on blood lipids, with unclear results"
+      ]
+    },
+    "evidence": "limitada",
+    "evidenceNote": {
+      "es": "Un metaanálisis de siete ensayos pequeños encontró bajas de presión arterial, pero los autores las llaman preliminares; no vio mejora en los lípidos con cantidades bajas y por poco tiempo. Falta seguridad a largo plazo.",
+      "en": "A meta-analysis of seven small trials found lower blood pressure, but the authors call it preliminary; it did not see lipid improvement with low amounts for a short time. Long-term safety is missing."
+    },
+    "cautions": {
+      "es": [
+        "Puede afectar la coagulación de la sangre: si tomas anticoagulantes, aspirina u otros antiplaquetarios, no la uses sin hablar con tu médico; se ha descrito una hemorragia cerebral con aspirina.",
+        "Si tienes un trastorno de sangrado, vas a tener una cirugía o tienes la presión baja, consulta con tu médico antes de usarla.",
+        "No la uses si eres alérgico o alérgica a la soya o al natto.",
+        "La seguridad a largo plazo no está bien establecida; consulta con tu médico antes de usarla y no la uses por tu cuenta durante meses."
+      ],
+      "en": [
+        "It may affect blood clotting: if you take blood thinners, aspirin or other antiplatelet drugs, do not use it without talking with your doctor; a brain hemorrhage with aspirin has been described.",
+        "If you have a bleeding disorder, are going to have surgery or have low blood pressure, ask your doctor before using it.",
+        "Do not use it if you are allergic to soy or natto.",
+        "Long-term safety is not well established; ask your doctor before using it and do not use it on your own for months."
+      ]
+    },
+    "sources": [
+      {
+        "name": "Nattokinasa y factores de riesgo cardiovascular: metaanálisis (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11266782/",
+        "kind": "oficial"
+      },
+      {
+        "name": "Nattokinasa: revisión sobre su uso oral (PMC)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5372539/",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "Se toma por la boca en cápsulas; las fuentes no dicen si debe tomarse con comida.",
+      "en": "It is taken by mouth in capsules; the sources do not say whether it should be taken with food."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas",
+        "Reacción alérgica, sobre todo si eres alérgico a la soya o al natto",
+        "Más riesgo de sangrado, sobre todo junto con aspirina u otros medicamentos"
+      ],
+      "en": [
+        "Digestive discomfort",
+        "Allergic reaction, especially if you are allergic to soy or natto",
+        "Higher risk of bleeding, especially together with aspirin or other medicines"
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiplaquetarios, como la aspirina: consulta con tu médico.",
+        "Cirugía: pregunta a tu médico si debes dejarla antes."
+      ],
+      "en": [
+        "Blood thinners and antiplatelet drugs, such as aspirin: ask your doctor.",
+        "Surgery: ask your doctor whether you should stop it beforehand."
+      ]
+    },
+    "foods": {
+      "es": "Natto, el alimento japonés de soya fermentada.",
+      "en": "Natto, the Japanese food of fermented soybeans."
+    },
+    "forms": {
+      "es": "Cápsulas con polvo, a veces de cubierta vegetal.",
+      "en": "Capsules with powder, sometimes with a plant-based shell."
+    },
+    "dose": {
+      "kind": "studied",
+      "text": {
+        "es": "Los ensayos del metaanálisis usaron de 1200 a 8000 unidades fibrinolíticas (FU) al día, de 8 semanas a 36 meses. No es un consejo personal.",
+        "en": "The trials in the meta-analysis used 1200 to 8000 fibrinolytic units (FU) per day, for 8 weeks to 36 months. This is not personal advice."
+      },
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11266782/"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "butchers-broom",
+    "name": {
+      "es": "Rusco o gilbarbera (Ruscus aculeatus)",
+      "en": "Butcher's broom (Ruscus aculeatus)"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Rizoma seco de Ruscus aculeatus, un arbusto del Mediterráneo. La monografía europea cubre el polvo del rizoma y extractos secos en formas sólidas.",
+      "en": "Dried rhizome of Ruscus aculeatus, a Mediterranean shrub. The European monograph covers the powdered rhizome and dry extracts in solid forms."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para molestia y pesadez de piernas por problemas venosos leves, según la EMA",
+        "Uso tradicional para la picazón y el ardor de hemorroides, tras revisión médica, según la EMA"
+      ],
+      "en": [
+        "Traditional use for discomfort and heaviness of the legs from minor venous problems, according to the EMA",
+        "Traditional use for itching and burning of hemorrhoids, after a medical check, according to the EMA"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La EMA lo acepta solo como producto herbal de uso tradicional, basado en un uso de muchos años. No cita estudios que prueben el beneficio.",
+      "en": "The EMA accepts it only as a traditional herbal product, based on long-standing use. It does not cite studies that prove a benefit."
+    },
+    "cautions": {
+      "es": [
+        "Si los síntomas siguen más de 2 semanas, consulta con tu médico.",
+        "Si tienes la piel inflamada, úlceras, hinchazón repentina de una o las dos piernas, o insuficiencia del corazón o del riñón, consulta con tu médico antes de usarlo.",
+        "Si hay sangrado por el recto, consulta con tu médico.",
+        "No se recomienda en menores de 18 años, ni durante el embarazo o la lactancia, porque no hay datos suficientes."
+      ],
+      "en": [
+        "If symptoms last more than 2 weeks, talk with your doctor.",
+        "If you have skin inflammation, ulcers, sudden swelling of one or both legs, or heart or kidney failure, ask your doctor before using it.",
+        "If there is rectal bleeding, talk with your doctor.",
+        "It is not recommended under 18, or during pregnancy or breastfeeding, because there are not enough data."
+      ]
+    },
+    "sources": [
+      {
+        "name": "EMA: monografía europea de herbolaria de Ruscus aculeatus",
+        "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/european-union-herbal-monograph-ruscus-aculeatus-l-rhizoma-revision-1_en.pdf",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "Por la boca, en formas sólidas como polvo o extractos secos, según la monografía.",
+      "en": "By mouth, in solid forms such as powder or dry extracts, according to the monograph."
+    },
+    "sideEffects": {
+      "es": [
+        "La monografía no reporta efectos secundarios conocidos; si aparece una reacción, consulta con un médico"
+      ],
+      "en": [
+        "The monograph reports no known side effects; if a reaction appears, talk with a doctor"
+      ]
+    },
+    "forms": {
+      "es": "Formas sólidas por la boca: polvo del rizoma y extractos secos.",
+      "en": "Solid forms by mouth: powdered rhizome and dry extracts."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos, según la EMA: polvo de rizoma 350 mg, 3 veces al día; extracto seco en agua 150 a 200 mg por toma, máximo 450 mg al día; extractos con etanol 86 mg, 1 a 2 veces al día, o 45 mg, 2 veces al día. No es un consejo personal.",
+        "en": "Adults, according to the EMA: powdered rhizome 350 mg, 3 times daily; dry water extract 150 to 200 mg per dose, maximum 450 mg per day; ethanol extracts 86 mg, 1 to 2 times daily, or 45 mg, 2 times daily. This is not personal advice."
+      },
+      "source": "https://www.ema.europa.eu/en/documents/herbal-monograph/european-union-herbal-monograph-ruscus-aculeatus-l-rhizoma-revision-1_en.pdf"
+    },
+    "reviewed": false
+  },
+  {
+    "id": "pumpkin-seed-oil",
+    "name": {
+      "es": "Aceite de semilla de calabaza",
+      "en": "Pumpkin seed oil"
+    },
+    "category": "plantas",
+    "what": {
+      "es": "Aceite graso de las semillas de Cucurbita pepo, la calabaza. La monografía europea cubre la semilla, sus extractos y este aceite.",
+      "en": "Fatty oil from the seeds of Cucurbita pepo, the pumpkin. The European monograph covers the seed, its extracts and this oil."
+    },
+    "usedFor": {
+      "es": [
+        "Uso tradicional para síntomas urinarios por próstata agrandada o vejiga hiperactiva, según la EMA"
+      ],
+      "en": [
+        "Traditional use for urinary symptoms from an enlarged prostate or overactive bladder, according to the EMA"
+      ]
+    },
+    "evidence": "insuficiente",
+    "evidenceNote": {
+      "es": "La EMA lo acepta solo como uso tradicional, basado en el uso de muchos años, después de que un médico descarte problemas graves. No cita estudios que prueben el beneficio.",
+      "en": "The EMA accepts it only as a traditional use, based on long-standing use, after a doctor has ruled out serious conditions. It does not cite studies that prove a benefit."
+    },
+    "cautions": {
+      "es": [
+        "Úsalo solo después de que un médico descarte problemas graves de próstata o de vías urinarias.",
+        "Si empeora, o si aparece fiebre, espasmos, sangre en la orina, dolor al orinar o no puedes orinar, consulta con tu médico.",
+        "No se recomienda en menores de 18 años.",
+        "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Use it only after a doctor has ruled out serious prostate or urinary problems.",
+        "If it gets worse, or if fever, spasms, blood in the urine, painful urination or inability to urinate appear, talk with your doctor.",
+        "It is not recommended under 18.",
+        "If you are pregnant or breastfeeding, ask your doctor before using it."
+      ]
+    },
+    "sources": [
+      {
+        "name": "EMA: monografía comunitaria de herbolaria de Cucurbita pepo, semilla",
+        "url": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-cucurbita-pepo-l-semen_en.pdf",
+        "kind": "oficial"
+      }
+    ],
+    "howToTake": {
+      "es": "Por la boca, en formas sólidas como cápsulas, según la monografía.",
+      "en": "By mouth, in solid forms such as capsules, according to the monograph."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias leves del estómago o el intestino"
+      ],
+      "en": [
+        "Mild stomach or gut complaints"
+      ]
+    },
+    "foods": {
+      "es": "Semillas de calabaza.",
+      "en": "Pumpkin seeds."
+    },
+    "forms": {
+      "es": "Cápsulas blandas de aceite y aceite líquido.",
+      "en": "Softgel oil capsules and liquid oil."
+    },
+    "dose": {
+      "kind": "reference",
+      "text": {
+        "es": "Adultos y mayores, según la EMA: de 1 a 1,2 g de aceite, 3 veces al día; máximo diario de 3 a 4 g. Se puede usar a largo plazo con la guía de un médico. No es un consejo personal.",
+        "en": "Adults and the elderly, according to the EMA: 1 to 1.2 g of oil, 3 times daily; daily total 3 to 4 g. Long-term use is possible with a doctor's guidance. This is not personal advice."
+      },
+      "source": "https://www.ema.europa.eu/en/documents/herbal-monograph/final-community-herbal-monograph-cucurbita-pepo-l-semen_en.pdf"
+    },
+    "reviewed": false
+  }
+]
