@@ -1,5 +1,5 @@
 {
-  "status": "proposed for Claude review",
+  "status": "integrated in ee17c2cb; pending phone review",
   "font": {
     "family": "Inter",
     "minimumBodyPx": 16,
@@ -22,7 +22,9 @@
     "background": "#10201B",
     "surface": "#192C25",
     "ink": "#F7F5F1",
-    "secondary": "#BACCC1"
+    "secondary": "#BACCC1",
+    "surfaceAlt": "#233A31",
+    "controlBorder": "#2F4339"
   },
   "darkContrast": {
     "order": [
@@ -56,5 +58,11 @@
       ]
     }
   },
-  "androidShadowFallback": "flat surface with visible border"
+  "androidShadowFallback": "flat surface with visible border",
+  "splash": {
+    "default": "forest",
+    "lightBackground": "#183E33",
+    "darkBackground": "#10201B",
+    "creamAlternative": "deferred until owner decision and dark-bowl symbol"
+  }
 }

@@ -225,3 +225,25 @@ Seis solicitudes únicas, 0.9 créditos exactos estimados y 6/6 completadas; sin
 | `h4/matriz-atlas-catalogo.json` | Evidencia estructurada con commit, hash del atlas y resultados | 13 mapeados; 12 con movimiento; 1 vacío |
 
 Auditoría sin créditos sobre la rama de Claude `788485aa`. Reutiliza el atlas existente de 5,875,588 bytes; no añade cuerpo, geometría, vistas aisladas ni código.
+
+
+## Correctivo de integración · 2026-11-25
+
+| Entrega | Resultado | Estado |
+|---|---|---|
+| `h1/icon.png` + `h1/icon-master.svg` | PNG RGB 1024² a sangre, sin alfa/tRNS | Revisado en archivo y visual; teléfono pendiente |
+| `h1/tabs/*.svg` | Cinco pestañas diferenciadas; activo/inactivo por grosor 2.6/1.6, Hoy casa, Registrar central | Revisado a 32 px; teléfono pendiente |
+| `h2-h3/`, `h4/`, `h5/`, `h6/`, `h8/` | Mínimo 16 px, claro/oscuro, movimiento reducido | Revisión de fuente; render HTML y teléfono pendientes |
+| `h7/icons/*.svg` | Nueve categorías verificadas a 32 px sobre bosque | Revisión visual; 44 px y teléfono pendientes |
+| `QA-INTEGRACION-MOVIL.md` | Evidencia por archivo y criterio editorial vigente | Entregado |
+
+
+## H1 claro + inventario reutilizable H2–H8
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h1/splash-symbol-cream.svg` | Símbolo transparente legible sobre fondo crema | Fuente revisada; integración y teléfono pendientes |
+| `h1/splash-symbol-cream.md` | Contraste WCAG y contrato de exportación | Entregado |
+| `INVENTARIO-REUTILIZABLE-H2-H8.md` | SVG/WebP reales, usos seguros y carencias | Entregado |
+
+La variante oscura existente permanece intacta. No se modificó configuración de la app, no se rasterizó interfaz y no se usaron créditos.

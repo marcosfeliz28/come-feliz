@@ -139,13 +139,14 @@ const config: ExpoConfig = {
     [
       'expo-splash-screen',
       {
-        image: './assets/splash-icon.png',
+        // Light: cream page (#F7F5F1) with the cream-page variant of the mark (splash-icon-light.png, a
+        // mechanical 1024² export of assets/ui/h1/splash-symbol-cream.svg). Dark: deep forest (#10201B)
+        // with the current mark, whose bowl is cream. Owner decision, 25 Nov 2026: both versions.
+        image: './assets/splash-icon-light.png',
         imageWidth: 180,
         resizeMode: 'contain',
-        // H1 (ChatGPT, 25 Nov 2026): the mark alone, centered. Light and dark start on forest green: the
-        // mark's bowl is cream (#F7F5F1) and would vanish on the cream page color.
-        backgroundColor: '#183E33',
-        dark: { backgroundColor: '#10201B' },
+        backgroundColor: '#F7F5F1',
+        dark: { image: './assets/splash-icon.png', backgroundColor: '#10201B' },
       },
     ],
     [

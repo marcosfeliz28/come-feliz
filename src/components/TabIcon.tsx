@@ -3,20 +3,29 @@ import Svg, { Circle, G, Path } from 'react-native-svg';
 
 /**
  * The tab bar icons of H1 (ChatGPT, 25 November 2026; assets/ui/h1/tabs/*.svg, viewBox 24, no text).
- * The delivered active and inactive files only differ in color, so one drawing takes the tab's tint.
+ * Corrected set (ChatGPT, a8b8cc3): the drawing is the same active or not (Hoy is a house, so it does not
+ * repeat «Registrar»), and the active state also thickens the stroke, 2.6 against 1.6, so it does not rely
+ * on color alone. One drawing takes the tab's tint and the `focused` weight.
  * «Registrar» (the round button in the middle) keeps its own button, see LogTabButton.
  */
 export type TabIconName = 'hoy' | 'progreso' | 'coach' | 'ajustes';
 
-export function TabIcon({ name, color, size = 24 }: { name: TabIconName; color: ColorValue; size?: number }) {
+export function TabIcon({
+  name,
+  color,
+  size = 24,
+  focused = false,
+}: {
+  name: TabIconName;
+  color: ColorValue;
+  size?: number;
+  focused?: boolean;
+}) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false}>
-      <G fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round">
+      <G fill="none" stroke={color} strokeWidth={focused ? 2.6 : 1.6} strokeLinecap="round" strokeLinejoin="round">
         {name === 'hoy' && (
-          <>
-            <Circle cx={12} cy={12} r={8} />
-            <Path d="M12 8v8M8 12h8" />
-          </>
+          <Path d="M3.5 11.3 12 4l8.5 7.3v8.2H14v-5h-4v5H3.5z" />
         )}
         {name === 'progreso' && <Path d="M5 19v-5m5 5V9m5 10V5m4 14v-8" />}
         {name === 'coach' && (

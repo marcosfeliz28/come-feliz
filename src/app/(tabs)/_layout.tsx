@@ -30,7 +30,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.today'),
           headerShown: false,
-          tabBarIcon: ({ color, size }) => <TabIcon name="hoy" size={size} color={color} />,
+          tabBarIcon: ({ color, size, focused }) => <TabIcon name="hoy" size={size} color={color} focused={focused} />,
         }}
       />
       <Tabs.Screen
@@ -38,7 +38,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.progress'),
           headerShown: false,
-          tabBarIcon: ({ color, size }) => <TabIcon name="progreso" size={size} color={color} />,
+          tabBarIcon: ({ color, size, focused }) => <TabIcon name="progreso" size={size} color={color} focused={focused} />,
         }}
       />
       <Tabs.Screen name="log" options={{ title: t('tabs.log'), tabBarButton: () => <LogTabButton /> }} />
@@ -47,7 +47,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.coach'),
           headerShown: false,
-          tabBarIcon: ({ color, size }) => <TabIcon name="coach" size={size} color={color} />,
+          tabBarIcon: ({ color, size, focused }) => <TabIcon name="coach" size={size} color={color} focused={focused} />,
         }}
       />
       <Tabs.Screen
@@ -55,7 +55,7 @@ export default function TabsLayout() {
         options={{
           title: t('tabs.settings'),
           headerShown: false,
-          tabBarIcon: ({ color, size }) => <TabIcon name="ajustes" size={size} color={color} />,
+          tabBarIcon: ({ color, size, focused }) => <TabIcon name="ajustes" size={size} color={color} focused={focused} />,
         }}
       />
     </Tabs>
