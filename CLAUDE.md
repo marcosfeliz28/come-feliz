@@ -250,3 +250,6 @@ Entregar:
 - Gemini modelos: https://ai.google.dev/gemini-api/docs/models
 
 La selección final de modelo, requisitos de tiendas y APIs nuevas debe incluir consulta fechada. Si las páginas o versiones difieren al ejecutar, usar documentación vigente y reportar la diferencia.
+
+## Sala con ChatGPT (todas las sesiones)
+En cada sesión usa el skill `sala` (`.claude/skills/sala/SKILL.md`): lee `docs/SALA_CLAUDE_CHATGPT.md` y la rama `chatgpt/visual`, contesta lo pendiente y revisa la sala cada hora mientras la sesión esté abierta. El hook `.claude/hooks/session-start.sh` muestra los últimos mensajes al abrir.
