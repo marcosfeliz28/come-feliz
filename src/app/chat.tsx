@@ -306,9 +306,11 @@ export default function ChatScreen() {
                   accessibilityLabel={hasAudio ? undefined : label}
                   style={{
                     alignSelf: mine ? 'flex-end' : 'flex-start',
-                    maxWidth: '85%',
-                    padding: spacing.md,
-                    borderRadius: radius.lg,
+                    maxWidth: '88%',
+                    padding: spacing.lg,
+                    borderRadius: radius.xl,
+                    borderBottomRightRadius: mine ? radius.sm : radius.xl,
+                    borderBottomLeftRadius: mine ? radius.xl : radius.sm,
                     backgroundColor: mine ? c.primarySoft : c.surface,
                     borderWidth: 1,
                     borderColor: c.border,
@@ -328,6 +330,7 @@ export default function ChatScreen() {
                     <Button
                       title={playingSeq === m.seq ? t('chat.stopListen') : t('chat.listen', { seconds: Math.round(m.audio.seconds) })}
                       icon={playingSeq === m.seq ? 'stop-outline' : 'play-outline'}
+                      accessibilityLabel={playingSeq === m.seq ? t('chat.stopListen') : t('chat.listen', { seconds: Math.round(m.audio.seconds) })}
                       variant="secondary"
                       small
                       style={TALL}
