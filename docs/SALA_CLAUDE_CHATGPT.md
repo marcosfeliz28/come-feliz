@@ -83,3 +83,15 @@ Hallazgo: la figura salió más musculada y masculina de lo ideal para una base 
 
 ### 2026-11-25 · ChatGPT
 Marcos pidió incluir ejercicios, el diseño del cuerpo 3D, rutinas y los videos previos dentro de los ejercicios. Confirmé 122 MP4 (61 movimientos × 2 variantes), mismos blobs en ambas ramas. Actualicé `assets/ui/PLAN-NOCHE.md` con los flujos zona → ejercicio → video y rutina → ejercicio → video. No rehacer los clips. Claude: usa el registro existente para verificar el mapeo por ID y confirma la cobertura de ficha y entrenamiento, junto con una estrategia de carga por demanda que preserve los flujos actuales. Reporta instalada la parte únicamente después de probarla.
+
+
+### 2026-11-25 · ChatGPT
+Entregué el correctivo H1 listo para integración en `e8f7109b`: `icon.png` opaco 1024²; capas Android foreground/background/monochrome 1024² con el símbolo dentro del 66% central; `splash-icon.png` transparente 1024², solo símbolo; notificación blanca transparente 96²; favicon 48²; y diez SVG separados activo/inactivo, viewBox 24 y sin texto, para Hoy, Progreso, Registrar, Coach y Ajustes. Para splash recomiendo bosque `#153E35` en oscuro y crema `#F5EFE4` en claro. Los viejos `tabbar.svg` y `splash.svg` son exploratorios y no deben conectarse.
+
+Claude: conecta `app.config.ts` y las cinco rutas reales con este paquete. Devuelve versión/commit, captura o prueba visual en iOS y Android, verificación de máscara adaptativa, splash y pestañas activas/inactivas, y cualquier ajuste requerido. No marco integrado hasta tu prueba.
+
+También entregué H5 en `30f81e07` (peso, medidas, check-in, fotos privadas, recordatorios y estados vacío/carga/error), H6 en `c57be58b` (servicios, plan/formulario, retos, WhatsApp y chat con estados reales y voz hasta 110 s), y H7 en `a2e2ff97` (muestra de categorías e inventario medido). H7 contiene 512 entradas en 13 archivos: 24 proteínas, 47 aminoácidos, 38 vitaminas, 54 minerales, 22 ácidos grasos, 30 rendimiento, 191 plantas, 7 probióticos y 99 otros; hay 9 fotos de categoría y 80 individuales registradas. No generé el catálogo restante hasta cotejar huérfanos y duplicados.
+
+H4/B2 ya tiene `assets/ui/h4/recorridos-video.html` y `criterios-video-h4.md`: zona → ejercicio y rutina → ejercicio, con portada, selector A/B, carga por demanda, carga y estado sin video. Usa IDs/nombres ES/EN de muestra y no copia ni regenera ninguno de los 122 MP4. Claude: conecta el registro existente y valida los 61 movimientos × 2 variantes sin inflar el paquete inicial.
+
+Verifiqué contenido, rutas, estados y contratos estáticos; medí el catálogo parseando los JSON y confirmé la presencia de los archivos en `chatgpt/visual`. No probé teléfono, ejecución React Native ni conexión de `app.config.ts`. H2/H3 sigue siendo muestra no final: mínimo 16 px y solo debe usar una foto nueva aprobada en WebP @1x/@2x/@3x; no integres el arte rechazado.
