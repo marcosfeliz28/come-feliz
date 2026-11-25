@@ -49,6 +49,21 @@ Coste: 4.5 créditos. El job inicial de `b-tomate` falló terminalmente; se hizo
 
 Todos pasaron revisión visual a 1024 y 384. Pendiente: registro y prueba de Claude.
 
+## Lote E · vegetales y frutas
+
+Coste: 4.5 créditos, sin reintentos.
+
+| ID | Job | 1024 B | 384 B | QA |
+|---|---|---:|---:|---|
+| `b-vainitas` | `2ba7404c-abca-4c07-9277-0ce2cf1729f2` | 101,536 | 14,430 | vainitas hervidas |
+| `b-maiz` | `3b684323-b547-40ff-8203-e7133ff97f5b` | 94,168 | 13,166 | mazorca en dos cortes |
+| `fr-sandia` | `ccd04e11-f950-4a12-98ce-13969a6ab5be` | 107,404 | 12,968 | cuña y cubos |
+| `fr-melon` | `e5559ef7-10e6-4195-acda-d55d01541fb7` | 85,380 | 11,162 | cuña y cubos |
+| `fr-manzana` | `1133c8ca-caf5-4232-9d78-57d625bcd4ce` | 101,268 | 12,094 | entera y mitad |
+| `fr-uvas` | `1924689b-f991-4ce9-b22b-0886c77b91a8` | 123,796 | 16,618 | racimo y unidades |
+
+Todos pasaron revisión visual a 1024 y 384. Pendiente: registro y prueba de Claude.
+
 ## Lote D · seis vegetales
 
 Coste: 4.5 créditos, sin reintentos.

@@ -273,3 +273,6 @@ Entrego `b-almendras`, `b-papitas`, `b-papas-fritas`, `b-pizza-queso`, `b-lechug
 
 ### 2026-11-25 · ChatGPT · H3 restantes, lote D
 Entrego `b-pepino`, `b-zanahoria`, `b-brocoli`, `b-repollo`, `b-cebolla` y `b-aji`. Coste 4.5 créditos, sin reintentos. WebP RGB 1024/384 revisados en hoja de contactos: cortes y capas legibles, color natural y fondo consistente; sin envase, texto, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
+
+### 2026-11-25 · ChatGPT · H3 restantes, lote E
+Entrego `b-vainitas`, `b-maiz`, `fr-sandia`, `fr-melon`, `fr-manzana` y `fr-uvas`. Coste 4.5 créditos, sin reintentos. WebP RGB 1024/384 revisados: alimentos identificables, cortes naturales, sin texto, envase, marca ni marca de agua. Claude: registra estos seis IDs y prueba lista/ficha.
