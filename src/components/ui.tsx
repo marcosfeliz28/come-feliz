@@ -412,6 +412,7 @@ export function ListRow({
   right,
   onPress,
   icon,
+  iconNode,
   iconColor,
   chevron,
 }: {
@@ -420,6 +421,8 @@ export function ListRow({
   right?: ReactNode;
   onPress?: () => void;
   icon?: IconName;
+  /** A drawn icon (e.g. an SVG) in place of `icon`. */
+  iconNode?: ReactNode;
   iconColor?: string;
   chevron?: boolean;
 }) {
@@ -438,7 +441,7 @@ export function ListRow({
         opacity: pressed ? 0.6 : 1,
       })}
     >
-      {icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} />}
+      {iconNode ?? (icon && <Ionicons name={icon} size={22} color={iconColor ?? c.primary} />)}
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={2}>
           {title}

@@ -11,6 +11,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-atun-agua.webp'),
     large: require('../../assets/food-photos/webp/b-atun-agua.webp'),
   },
+  'b-auyama': {
+    small: require('../../assets/food-photos/thumbs/b-auyama.webp'),
+    large: require('../../assets/food-photos/webp/b-auyama.webp'),
+  },
   'b-carne-molida-80-20': {
     small: require('../../assets/food-photos/thumbs/b-carne-molida-80-20.webp'),
     large: require('../../assets/food-photos/webp/b-carne-molida-80-20.webp'),
@@ -38,6 +42,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'b-pechuga-plancha': {
     small: require('../../assets/food-photos/thumbs/b-pechuga-plancha.webp'),
     large: require('../../assets/food-photos/webp/b-pechuga-plancha.webp'),
+  },
+  'b-remolacha': {
+    small: require('../../assets/food-photos/thumbs/b-remolacha.webp'),
+    large: require('../../assets/food-photos/webp/b-remolacha.webp'),
   },
   'b-res-magra': {
     small: require('../../assets/food-photos/thumbs/b-res-magra.webp'),
@@ -294,6 +302,22 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'dr-ron': {
     small: require('../../assets/food-photos/thumbs/dr-ron.webp'),
     large: require('../../assets/food-photos/webp/dr-ron.webp'),
+  },
+  'fr-china': {
+    small: require('../../assets/food-photos/thumbs/fr-china.webp'),
+    large: require('../../assets/food-photos/webp/fr-china.webp'),
+  },
+  'fr-guineo-maduro': {
+    small: require('../../assets/food-photos/thumbs/fr-guineo-maduro.webp'),
+    large: require('../../assets/food-photos/webp/fr-guineo-maduro.webp'),
+  },
+  'fr-lechosa': {
+    small: require('../../assets/food-photos/thumbs/fr-lechosa.webp'),
+    large: require('../../assets/food-photos/webp/fr-lechosa.webp'),
+  },
+  'fr-pina': {
+    small: require('../../assets/food-photos/thumbs/fr-pina.webp'),
+    large: require('../../assets/food-photos/webp/fr-pina.webp'),
   },
   'la-arepa': {
     small: require('../../assets/food-photos/thumbs/la-arepa.webp'),

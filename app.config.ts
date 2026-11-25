@@ -69,7 +69,7 @@ const config: ExpoConfig = {
   android: {
     package: IS_DEV ? `${BUNDLE_ID}.dev` : BUNDLE_ID,
     adaptiveIcon: {
-      backgroundColor: '#E8590C',
+      backgroundColor: '#183E33',
       foregroundImage: './assets/android-icon-foreground.png',
       backgroundImage: './assets/android-icon-background.png',
       monochromeImage: './assets/android-icon-monochrome.png',
@@ -142,8 +142,10 @@ const config: ExpoConfig = {
         image: './assets/splash-icon.png',
         imageWidth: 180,
         resizeMode: 'contain',
-        backgroundColor: '#FFF8F3',
-        dark: { backgroundColor: '#141216' },
+        // H1 (ChatGPT, 25 Nov 2026): the mark alone, centered. Light and dark start on forest green: the
+        // mark's bowl is cream (#F7F5F1) and would vanish on the cream page color.
+        backgroundColor: '#183E33',
+        dark: { backgroundColor: '#10201B' },
       },
     ],
     [
@@ -181,7 +183,7 @@ const config: ExpoConfig = {
       'expo-notifications',
       {
         icon: './assets/notification-icon.png',
-        color: '#D9480F',
+        color: '#B74426',
       },
     ],
     [

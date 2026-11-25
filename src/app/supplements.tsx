@@ -3,7 +3,7 @@ import { Fragment, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { SUPPLEMENT_CATEGORY_ICONS } from '../components/supplementImages';
+import { SupplementCategoryIcon } from '../components/SupplementCategoryIcon';
 import { SupplementNotice } from '../components/SupplementNotice';
 import { Card, Chip, Divider, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle } from '../components/ui';
 import { currentLocale } from '../i18n';
@@ -61,7 +61,7 @@ export default function SupplementsScreen() {
               {i > 0 && <Divider />}
               <ListRow
                 title={s.name[locale]}
-                icon={SUPPLEMENT_CATEGORY_ICONS[s.category]}
+                iconNode={<SupplementCategoryIcon category={s.category} size={32} />}
                 subtitle={`${t(`supplements.category.${s.category}`)} · ${t(`supplements.evidence.${s.evidence}`)}`}
                 chevron
                 onPress={() => router.push({ pathname: '/supplement', params: { id: s.id } })}

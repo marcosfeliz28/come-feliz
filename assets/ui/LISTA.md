@@ -59,3 +59,110 @@ No sustituye H-0.3 hasta que Marcos apruebe una alternativa. No se avanzó a H-1
 | `muestras/criterios-h2-h3.md` | Alcance y datos ilustrativos | Entregado para revisión |
 
 Nada de este bloque está integrado ni verificado en la app. Claude debe devolver ruta, versión, prueba y resultado antes de cambiar el estado.
+
+
+## H4 · Atlas y cuerpo · muestra base
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h4/atlas-base-muestra.webp` | Concepto frente/espalda para validar luz y fibras | Muestra; no GLB |
+| `h4/atlas-inventario.md` | Matriz de 13 zonas y QA pendiente | Inventario abierto |
+
+La muestra es más musculada y masculina de lo ideal para una figura neutral; no se multiplica todavía por zona. Falta modelo 3D, giro, toque, mapa 2D, ES/EN, consulta y QA.
+
+
+## H1 · Paquete correctivo para integración
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h1/icon.png` | Ícono iOS 1,024 × 1,024, opaco y a sangre | Listo para conectar |
+| `h1/android-foreground.png`, `android-background.png`, `android-monochrome.png` | Capas Android 1,024 × 1,024; símbolo dentro del 66% central | Listas para conectar |
+| `h1/splash-icon.png` | Símbolo transparente 1,024 × 1,024, sin texto | Listo; fondo claro/oscuro documentado |
+| `h1/notification.png`, `h1/favicon.png` | Notificación blanca 96² y favicon 48² | Listos para conectar |
+| `h1/tabs/*.svg` | Hoy, Progreso, Registrar, Coach y Ajustes; activo/inactivo, viewBox 24, sin texto | Diez vectores separados |
+| `h1/criterios-h1-integracion.md` | Rutas, geometría y recomendación de fondos | Entregado |
+
+Este paquete en `e8f7109b` sustituye para integración a los exploratorios `h1/tabbar.svg` y `h1/splash.svg`. Falta prueba visual de Claude en iOS y Android.
+
+## H4/B2 · Recorridos con los videos existentes
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h4/recorridos-video.html` | Zona → ejercicio y rutina → ejercicio con reproductor | Muestra editable |
+| `h4/criterios-video-h4.md` | Portada, dos variantes, carga por demanda y estado sin video | Contrato de integración |
+
+La muestra referencia IDs y nombres ES/EN del catálogo. No contiene, copia ni regenera los 122 MP4 existentes.
+
+## H5 · Progreso y seguimiento
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h5/progreso-seguimiento.html` | Peso, medidas, check-in, fotos privadas y recordatorios | Muestra editable |
+| `h5/criterios-h5.md` | Casos listo, vacío, carga y error | Entregado |
+
+Lote `30f81e07`; sin datos reales ni integración.
+
+## H6 · Servicios, retos y chat
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h6/servicios-chat.html` | Servicios del coach, plan/formulario, reto, WhatsApp y chat | Muestra editable |
+| `h6/criterios-h6.md` | Estados listo, vacío, carga y error; voz hasta 110 s | Entregado |
+
+Lote `c57be58b`; sin mensajes ni datos reales.
+
+## H7 · Suplementos y categorías
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h7/suplementos-categorias.html` | Categorías y primera muestra usando fotos ya registradas | Muestra editable |
+| `h7/inventario-h7.md` | Medición de 512 entradas y cobertura fotográfica | Inventario medido |
+
+Lote `a2e2ff97`: 13 archivos de catálogo, 9 categorías y 80 fotos individuales registradas. No se generó el catálogo completo; quedan hasta 432 imágenes por cotejar antes de producir.
+
+
+## H2/H3 · Diario y captura sin fotografía pendiente
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h2-h3/diario-captura.html` | Diario, porción, escáner y voz | Muestra editable |
+| `h2-h3/criterios-diario-captura.md` | Estados listo, vacío, carga, error y permiso | Entregado |
+| `h2-h3/matriz-fotos-h3.md` | Cotejo exacto de fotos | 153 solicitadas; 93 registradas; 60 faltantes |
+
+No usa la foto editorial pendiente ni el arte de agua rechazado. El lote pequeño de H3 propone ocho IDs, pero no se generaron imágenes.
+
+## H7 · Iconos y lote individual
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h7/icons/*.svg` | Nueve categorías, viewBox 64, sin texto | Entregados |
+| `h7/lote-individuales.md` | Cotejo 512/80 y ocho candidatos ausentes | Especificado; no generado |
+
+Los candidatos iniciales duplicados se descartaron antes de generar. La lista final contiene solo IDs ausentes de `SUPPLEMENT_PHOTOS`.
+
+## H8 · Ajustes, perfil y permisos
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h8/ajustes-permisos.html` | Ajustes, perfil, privacidad, diagnóstico y permisos | Muestra editable |
+| `h8/criterios-h8.md` | Contrato de estados e integración | Entregado |
+
+Cotejado con las rutas reales de Claude. No existe `permissions.tsx`; los permisos se presentan como estados de las funciones y de Ajustes.
+
+## H9 · Tienda
+
+| Archivo | Uso | Estado |
+|---|---|---|
+| `h9/checklist-tienda.md` | Requisitos previos a capturas y publicación | Checklist solamente |
+
+No se crearon capturas ni materiales de tienda.
+
+
+## H3 · Fotos editoriales · Tanda 01
+
+| IDs | Archivos | Estado |
+|---|---|---|
+| `fr-guineo-maduro`, `fr-lechosa`, `fr-pina`, `fr-china`, `b-auyama`, `b-remolacha` | 6 WebP 384² en `food-photos/thumbs/` y 6 WebP 1024² en `food-photos/webp/` | Entregados; no registrados en app |
+| `ui/h3/fotos-tanda-01.md` | Jobs, coste, pesos y QA por ID | Entregado |
+
+Lote Higgsfield de seis solicitudes únicas: 4.5 créditos preestimados y confirmados por la herramienta; 6/6 jobs completados. Sin reintentos, duplicados ni producción H7 adicional.

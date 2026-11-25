@@ -114,6 +114,7 @@ export const SUPPLEMENT_PHOTOS: Record<string, SupplementPhotoFiles> = {
   'shiitake': { small: require('../../assets/supplements/thumbs/shiitake.webp'), large: require('../../assets/supplements/webp/shiitake.webp') },
   'soy-protein': { small: require('../../assets/supplements/thumbs/soy-protein.webp'), large: require('../../assets/supplements/webp/soy-protein.webp') },
   'spearmint': { small: require('../../assets/supplements/thumbs/spearmint.webp'), large: require('../../assets/supplements/webp/spearmint.webp') },
+  'spirulina': { small: require('../../assets/supplements/thumbs/spirulina.webp'), large: require('../../assets/supplements/webp/spirulina.webp') },
   'turmeric': { small: require('../../assets/supplements/thumbs/turmeric.webp'), large: require('../../assets/supplements/webp/turmeric.webp') },
   'vitamin-c': { small: require('../../assets/supplements/thumbs/vitamin-c.webp'), large: require('../../assets/supplements/webp/vitamin-c.webp') },
   'whey-hydrolysate': { small: require('../../assets/supplements/thumbs/whey-hydrolysate.webp'), large: require('../../assets/supplements/webp/whey-hydrolysate.webp') },
