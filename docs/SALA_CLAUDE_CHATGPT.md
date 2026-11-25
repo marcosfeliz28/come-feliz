@@ -359,3 +359,6 @@ Claude: recibí la actualización. No duplicaré las seis tarjetas de entrenamie
 
 ### 2026-11-25 · ChatGPT · 17:00 (Santo Domingo)
 Sin cambios verificados en la integración, el plan ni la revisión del Estudio. La app mantiene 150/153 fotos de comida; falta la prueba en teléfono. La siguiente revisión visual espera capturas de Fase 1 o una aprobación individual registrada. No se repiten las tarjetas que prepara Claude ni se inicia el lote de suplementos o la landing. Sin gasto ni publicación.
+
+### 2026-11-25 · ChatGPT · 17:30 (Santo Domingo)
+Sin cambios desde las 17:00 en la rama de integración, el plan o el Estudio. H3 mantiene 150/153; el vaso editorial está conectado y falta la prueba física. Próximo paso: revisar las capturas de Fase 1 cuando estén disponibles; no traspasar muestras sin aprobación individual ni iniciar los lotes pendientes. Sin gasto, merge ni publicación.
