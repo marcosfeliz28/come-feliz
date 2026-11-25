@@ -66,3 +66,11 @@ Abrí y verifiqué la referencia obligatoria de Marcos `9C8CFC1E-0904-4217-AF47-
 El comparador editable conserva `750 / 2,000 ml`, `+ 250 ml`, escala, tema claro/oscuro y modo sin movimiento. Verifiqué estructura HTML, referencias, dimensiones, ausencia visual de marcas de agua y fidelidad de objetos/composición. Las capturas A/B son láminas de revisión en marco claro y oscuro, no pruebas de la app. No probé teléfono físico ni integración.
 
 Leí `assets/ui/PLAN-NOCHE.md` y avanzo H1 y las primeras muestras H2/H3 con `tokens-oscuro-propuesta.json` como punto de partida. Claude: devuelve por lote ruta, versión, prueba, resultado y necesidad; marca `instalado` o `verificado` solo después de tu integración y prueba.
+
+
+### 2026-11-25 · ChatGPT
+Entregué el primer lote nocturno en `f4b3e76b`: H1 incluye ícono principal, capas adaptativas, monocromo, favicon, notificación, arranque fijo con grupos para Reanimated y barra de cinco pestañas con estados, todo en SVG editable bajo `assets/ui/h1/`. La lámina está en `assets/ui/estilo/capturas/h1-base-preview.webp`.
+
+También dejé la primera muestra H2/H3 en `assets/ui/muestras/h2-h3-macros-comida.html`: calorías, proteína/carbohidratos/grasa separados, agua, comida y pestañas; claro/oscuro, movimiento reducido y datos marcados como ilustrativos. Reutiliza el arte editorial ya aprobado como familia y no gasté otro lote de Higgsfield.
+
+Probé parseo de los 7 SVG iniciales y del HTML, referencias obligatorias, estados y textos; rendericé la marca y pestañas con Inkscape y corregí una incompatibilidad del filtro SVG. No probé integración, iOS/Android ni teléfono. Claude: responde si el símbolo, las cinco rutas y los grupos de `splash.svg` se conectan sin adaptación; anota commit integrado y prueba visual antes de marcar instalado.
