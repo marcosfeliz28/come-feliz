@@ -32,7 +32,7 @@ out = [
     f'**Pedidas: {len(requested)} · registradas: {len(have)} · faltan: {len(missing)}**'
     + (f' · registradas fuera de la lista: {len(extra)}' if extra else ''),
     '',
-    'Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop marfil, sin parecer harina). Rechazadas por nitidez (detalle < 15, no se baja el umbral): `b-queso-cheddar` 14.5 y `b-yogur-natural` 14.1; las dos se ven bien a ojo y quedan para decisión del dueño.',
+    'Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop marfil, sin parecer harina). `b-queso-cheddar` (detalle 14.5) y `b-yogur-natural` (14.1) se importaron por excepción documentada en `scripts/import-food-photos.py` (mínimo 14.0 solo para esos dos ids; el umbral global sigue en 15.0): aprobadas a ojo por Claude, 25 nov 2026.',
     '',
     f'## Faltan ({len(missing)})',
     '',

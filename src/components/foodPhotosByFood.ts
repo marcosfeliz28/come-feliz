@@ -75,6 +75,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
     small: require('../../assets/food-photos/thumbs/b-pure-papa.webp'),
     large: require('../../assets/food-photos/webp/b-pure-papa.webp'),
   },
+  'b-queso-cheddar': {
+    small: require('../../assets/food-photos/thumbs/b-queso-cheddar.webp'),
+    large: require('../../assets/food-photos/webp/b-queso-cheddar.webp'),
+  },
   'b-remolacha': {
     small: require('../../assets/food-photos/thumbs/b-remolacha.webp'),
     large: require('../../assets/food-photos/webp/b-remolacha.webp'),
@@ -98,6 +102,10 @@ export const FOOD_PHOTOS_BY_FOOD: Record<string, FoodPhotoFiles> = {
   'b-whey': {
     small: require('../../assets/food-photos/thumbs/b-whey.webp'),
     large: require('../../assets/food-photos/webp/b-whey.webp'),
+  },
+  'b-yogur-natural': {
+    small: require('../../assets/food-photos/thumbs/b-yogur-natural.webp'),
+    large: require('../../assets/food-photos/webp/b-yogur-natural.webp'),
   },
   'do-arenque-guisado': {
     small: require('../../assets/food-photos/thumbs/do-arenque-guisado.webp'),

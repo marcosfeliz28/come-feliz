@@ -519,6 +519,33 @@
    }
   },
   {
+   "food": "b-queso-cheddar",
+   "file": "b-queso-cheddar.png",
+   "origin": "ChatGPT",
+   "batch": "Tanda 4 ChatGPT H3",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "b17829427478039028f8d6b16f5b3b42b686b493c7a6dad4ecf6911e89df0d79",
+    "detail": 14.5,
+    "fineRatio": 0.815
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-queso-cheddar.webp",
+     "bytes": 99398,
+     "sha256": "42cb1ba1688a8c43246b058f9dc4576ede8849ae3ab50ed500ea583cba9e5200"
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-queso-cheddar.webp",
+     "bytes": 11826,
+     "sha256": "c79a1130407182569d2318a94134325feb4e6b93c355b03f668ed2d2ecce3aa7"
+    }
+   }
+  },
+  {
    "food": "b-remolacha",
    "file": "b-remolacha.webp",
    "origin": "ChatGPT",
@@ -689,6 +716,33 @@
      "bytes": 16170,
      "sha256": "0b45885dd4fb151873a91a63addfeb23da47a8cce8c12f2c5fac8a2f42a7373b",
      "copiedFromBatch": true
+    }
+   }
+  },
+  {
+   "food": "b-yogur-natural",
+   "file": "b-yogur-natural.png",
+   "origin": "ChatGPT",
+   "batch": "Tanda 4 ChatGPT H3",
+   "received": "2026-11-25",
+   "original": {
+    "width": 1024,
+    "height": 1024,
+    "format": "PNG",
+    "sha256": "703352b2a53b825d44bb4e6d3b68458a7946b2b4dc8c79bbcf9064faa7aa492e",
+    "detail": 14.1,
+    "fineRatio": 0.894
+   },
+   "variants": {
+    "webp": {
+     "path": "assets/food-photos/webp/b-yogur-natural.webp",
+     "bytes": 67770,
+     "sha256": "f8a95abd4d8100b1e27df0b78fa895ab9ee52b23c5f08a92e0a965377f6ec1f8"
+    },
+    "thumbs": {
+     "path": "assets/food-photos/thumbs/b-yogur-natural.webp",
+     "bytes": 7200,
+     "sha256": "1eb407e702c6726cc31524ceef4e63393ae4fb4d7adc7f87c12720a4e430e870"
     }
    }
   },

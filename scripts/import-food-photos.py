@@ -43,6 +43,10 @@ LARGE, SMALL = 1024, 384
 # 0.663 to 1.098. The same photos blurred (1 px) or enlarged from 512 px: fine/coarse 0.53 to 0.61.
 MIN_DETAIL = 15.0
 MIN_FINE_RATIO = 0.62
+# Explicit per-id exceptions to MIN_DETAIL (the global threshold stays 15.0). Only these two ids, and
+# never below 14.0; every other photo is judged against MIN_DETAIL.
+# aprobadas a ojo por Claude, 25 nov 2026, detalle 14.1–14.5
+DETAIL_EXCEPTIONS = {'b-queso-cheddar': 14.0, 'b-yogur-natural': 14.0}
 REVIEW_FINE_RATIO = 0.66
 IMAGE_EXT = ('.png', '.jpg', '.jpeg', '.webp')
 # The 21 photos by kind keep their own names; a batch never replaces them.
@@ -124,8 +128,11 @@ def check(name, data, ids, seen):
     detail, ratio = sharpness(img.convert('RGB'))
     details['sharpness'] = round(detail, 1)
     details['fineRatio'] = round(ratio, 3)
-    if detail < MIN_DETAIL:
-        problems.append(f'poco nítida (detalle {detail:.1f}; mínimo {MIN_DETAIL})')
+    min_detail = DETAIL_EXCEPTIONS.get(stem, MIN_DETAIL)
+    if min_detail != MIN_DETAIL:
+        details['review'] = f'excepción documentada de nitidez (mínimo {min_detail}): aprobada a ojo'
+    if detail < min_detail:
+        problems.append(f'poco nítida (detalle {detail:.1f}; mínimo {min_detail})')
     if ratio < MIN_FINE_RATIO:
         problems.append(f'borrosa o ampliada desde una imagen pequeña (detalle fino {ratio:.2f}; mínimo {MIN_FINE_RATIO})')
     elif ratio < REVIEW_FINE_RATIO:

@@ -2,18 +2,16 @@
 
 Generado por `python3 scripts/food-photos-status.py` a partir de `src/lib/foodPhotoIds.ts` (registro de la app) y la tabla de `docs/FOTOS_PARA_CHATGPT_153.md`. No se edita a mano.
 
-**Pedidas: 153 · registradas: 110 · faltan: 43**
+**Pedidas: 153 · registradas: 112 · faltan: 41**
 
-Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop marfil, sin parecer harina). Rechazadas por nitidez (detalle < 15, no se baja el umbral): `b-queso-cheddar` 14.5 y `b-yogur-natural` 14.1; las dos se ven bien a ojo y quedan para decisión del dueño.
+Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop marfil, sin parecer harina). `b-queso-cheddar` (detalle 14.5) y `b-yogur-natural` (14.1) se importaron por excepción documentada en `scripts/import-food-photos.py` (mínimo 14.0 solo para esos dos ids; el umbral global sigue en 15.0): aprobadas a ojo por Claude, 25 nov 2026.
 
-## Faltan (43)
+## Faltan (41)
 
 | # | Id | Alimento | Tanda |
 |---|---|---|---|
 | 92 | `b-salchicha` | Salchicha (hot dog) | Tanda 5 |
-| 104 | `b-yogur-natural` | Yogur natural (entero) | Tanda 6 |
 | 105 | `b-yogur-griego` | Yogur griego natural (descremado) | Tanda 6 |
-| 106 | `b-queso-cheddar` | Queso cheddar | Tanda 6 |
 | 107 | `b-queso-amarillo` | Queso amarillo (americano, en lonjas) | Tanda 6 |
 | 108 | `b-mantequilla` | Mantequilla | Tanda 6 |
 | 109 | `b-mayonesa` | Mayonesa | Tanda 6 |
@@ -54,7 +52,7 @@ Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop m
 | 152 | `fr-guayaba` | Guayaba | Tanda 8 |
 | 153 | `fr-nispero` | Níspero | Tanda 8 |
 
-## Registradas (110)
+## Registradas (112)
 
 | # | Id | Alimento | Tanda |
 |---|---|---|---|
@@ -160,6 +158,8 @@ Nota: `b-whey` se reemplazó el 25-11-2026 por la foto nueva de ChatGPT (scoop m
 | 101 | `b-pan-blanco` | Pan blanco de molde | Tanda 6 |
 | 102 | `b-granola` | Granola | Tanda 6 |
 | 103 | `b-corn-flakes` | Cereal de maíz (corn flakes) | Tanda 6 |
+| 104 | `b-yogur-natural` | Yogur natural (entero) | Tanda 6 |
+| 106 | `b-queso-cheddar` | Queso cheddar | Tanda 6 |
 | 123 | `b-papa-hervida` | Papa hervida | Tanda 7 |
 | 124 | `b-pure-papa` | Puré de papa | Tanda 7 |
 | 133 | `b-auyama` | Auyama hervida | Tanda 7 |
