@@ -38,6 +38,7 @@ import {
   type WeightRow,
 } from '../../db/repo';
 import { currentLocale } from '../../i18n';
+import { shouldStackHoyCards } from '../../lib/hoyLayout';
 import { currentCoachMessage, dismissCoachMessage, tipOfDay, type LiveMessage } from '../../lib/coachMessages';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
 import { HABITS_KV, sanitizeHabits, toggleHabit, type Habit, type HabitsState } from '../../lib/habits';
@@ -68,7 +69,8 @@ export default function TodayScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
-  const { width } = useWindowDimensions();
+  const { width, fontScale } = useWindowDimensions();
+  const stackCards = shouldStackHoyCards(width, fontScale);
   const locale = currentLocale();
   const tier = useTier();
   const goals = useApp((s) => s.goals);
@@ -469,16 +471,16 @@ export default function TodayScreen() {
             <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
               {light ? (
                 // The approved light design: water and movement side by side under the hero photo.
-                <View style={{ flexDirection: 'row', gap: ED.gap, alignItems: 'stretch' }}>
-                  <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
-                  <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} />
+                <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
+                  <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
+                  <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} />
                 </View>
               ) : (
-                <View style={{ flexDirection: 'row', gap: ED.gap, alignItems: 'stretch' }}>
+                <View style={{ flexDirection: stackCards ? 'column' : 'row', gap: ED.gap, alignItems: 'stretch' }}>
                   <MoveRoutineCard onPress={() => router.push('/workout')} />
-                  <View style={{ flex: 1, gap: ED.gap }}>
-                    <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
-                    <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} />
+                  <View style={{ flex: stackCards ? undefined : 1, gap: ED.gap }}>
+                    <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} stacked={stackCards} />
+                    <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} stacked={stackCards} />
                   </View>
                 </View>
               )}

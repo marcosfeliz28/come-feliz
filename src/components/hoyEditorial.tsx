@@ -1,7 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Pressable, StyleSheet, View, type ImageSourcePropType } from 'react-native';
+import { Alert, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { currentLocale } from '../i18n';
@@ -9,6 +9,7 @@ import { mealArtFor } from '../lib/foodArt';
 import { mealPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
 import { isDone, type Habit, type HabitsState } from '../lib/habits';
+import { HOY_STACK_FONT_SCALE, waterScaleMarks } from '../lib/hoyLayout';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
 import { ED_RADIUS, edType, useColors, useIsLight } from '../theme';
@@ -80,7 +81,7 @@ export function HoyHeroLight({ title, subtitle }: { title: string; subtitle: str
 }
 
 /** «Agua»: the day's amount against the goal, a live scale, +250 ml and an editor for the total (and taking a glass back). */
-export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange }: { ml: number; goalMl: number; onChange: (ml: number) => Promise<void> | void }) {
+export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = false }: { ml: number; goalMl: number; onChange: (ml: number) => Promise<void> | void; stacked?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
@@ -108,7 +109,8 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange }: { ml: number
   };
 
   const SCALE_H = 112;
-  const ticks = [1, 0.75, 0.5, 0.25, 0].map((f) => Math.round((goalMl * f) / 10) * 10);
+  // Three labelled marks (goal on top, half, 0 at the bottom); the rest of the scale is unlabeled strokes.
+  const [markZero, markHalf, markGoal] = waterScaleMarks(goalMl);
 
   const startEdit = () => {
     setText(String(ml));
@@ -116,7 +118,7 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange }: { ml: number
   };
 
   const card = (
-    <EdCard style={[{ padding: ED.padCompact, gap: 8 }, light ? { flex: 1 } : null]}>
+    <EdCard style={[{ padding: ED.padCompact, gap: 8 }, light && !stacked ? { flex: 1 } : null]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <CardTitle>{t('editorial.waterTitle')}</CardTitle>
         {light ? (
@@ -188,14 +190,17 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange }: { ml: number
       ) : light ? (
         <>
           {/* A plain bar: its deep green part is today's real level. */}
-          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: 10, borderRadius: 5, backgroundColor: c.edBorder, overflow: 'hidden' }}>
-            <View style={{ width: `${share * 100}%`, height: 10, borderRadius: 5, backgroundColor: c.edMint }} />
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 4 }}>
+            <View style={{ height: 10, borderRadius: 5, backgroundColor: c.edBorder, overflow: 'hidden' }}>
+              <View style={{ width: `${share * 100}%`, height: 10, borderRadius: 5, backgroundColor: c.edMint }} />
+            </View>
+            {hasGoal && <WaterScaleLabels marks={[markZero, markHalf, markGoal]} format={n} />}
           </View>
           <EdButton title={t('diary.waterAddShort')} tone="peach" accessibilityLabel={t('diary.waterAdd')} onPress={() => change(ml + GLASS_ML)} />
         </>
       ) : (
         <>
-          <View accessible={hasGoal} accessibilityLabel={hasGoal ? t('editorial.waterScale', { goal: n(goalMl) }) : undefined} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, height: SCALE_H }}>
+          <View accessible={hasGoal} accessibilityLabel={hasGoal ? t('editorial.waterScale', { goal: n(goalMl) }) : undefined} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: SCALE_H }}>
             <View
               accessibilityElementsHidden
               importantForAccessibility="no-hide-descendants"
@@ -203,18 +208,14 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange }: { ml: number
             >
               <Image source={WATER_GLASS} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
             </View>
-            <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ flex: 1, height: SCALE_H, flexDirection: 'row' }}>
+            <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ flex: 1, minHeight: SCALE_H, flexDirection: 'row' }}>
               {/* The bracket: its mint part is today's real level. */}
-              <View style={{ width: 4, height: SCALE_H - 16, marginTop: 8, borderRadius: 2, backgroundColor: c.edBorder, justifyContent: 'flex-end' }}>
+              <View style={{ width: 4, marginVertical: 8, borderRadius: 2, backgroundColor: c.edBorder, justifyContent: 'flex-end' }}>
                 <View style={{ height: `${share * 100}%`, borderRadius: 2, backgroundColor: c.edMint }} />
               </View>
-              <View style={{ flex: 1, height: SCALE_H }}>
-                {(hasGoal ? ticks : []).map((v, i) => (
-                  <Text
-                    key={i}
-                    numberOfLines={1}
-                    style={{ position: 'absolute', left: 6, top: (i * (SCALE_H - 20)) / 4, color: c.textMuted, ...edType('note'), fontVariant: ['tabular-nums'] }}
-                  >
+              <View style={{ flex: 1, justifyContent: 'space-between' }}>
+                {(hasGoal ? [markGoal, markHalf, markZero] : []).map((v, i) => (
+                  <Text key={i} style={{ marginLeft: 6, color: c.textMuted, ...edType('note'), fontVariant: ['tabular-nums'] }}>
                     {n(v)}
                   </Text>
                 ))}
@@ -227,12 +228,45 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange }: { ml: number
     </EdCard>
   );
   // Light: an equal half of the row (a wrapper without padding, so the two halves are the same width).
-  return light ? <View style={{ flex: 1, flexBasis: 0, minWidth: 0 }}>{card}</View> : card;
+  return light ? <View style={stacked ? { width: '100%' } : { flex: 1, flexBasis: 0, minWidth: 0 }}>{card}</View> : card;
+}
+
+/**
+ * The three labelled marks under the light water bar: 0, half of the goal, the goal. The half label is centered under the
+ * 50 % stroke and, when the text is wide, is pushed aside so it never overlaps the end labels. Strokes at 25 and 75 % stay unlabeled.
+ */
+function WaterScaleLabels({ marks, format }: { marks: [number, number, number]; format: (v: number) => string }) {
+  const c = useColors();
+  const [box, setBox] = useState(0);
+  const [w, setW] = useState<[number, number, number]>([0, 0, 0]);
+  const GAP = 6;
+  const line = edType('note').lineHeight ?? 22;
+  const midLeft = box > 0 ? Math.max(w[0] + GAP, Math.min(box / 2 - w[1] / 2, box - w[2] - GAP - w[1])) : 0;
+  const side = (i: 0 | 1 | 2) => (e: { nativeEvent: { layout: { width: number } } }) => {
+    const width = Math.ceil(e.nativeEvent.layout.width);
+    setW((p) => (p[i] === width ? p : (p.map((x, j) => (j === i ? width : x)) as [number, number, number])));
+  };
+  const textStyle: TextStyle = { color: c.textMuted, position: 'absolute', top: 0, ...edType('note'), fontVariant: ['tabular-nums'] };
+  return (
+    <View onLayout={(e) => setBox(e.nativeEvent.layout.width)}>
+      <View style={{ height: 6 }}>
+        {[0, 0.25, 0.5, 0.75, 1].map((f) => (
+          <View key={f} style={{ position: 'absolute', top: 0, left: `${f * 100}%`, marginLeft: f === 1 ? -2 : 0, width: 2, height: f === 0.25 || f === 0.75 ? 4 : 6, backgroundColor: c.textMuted }} />
+        ))}
+      </View>
+      <View style={{ height: line }}>
+        <Text onLayout={side(0)} style={[textStyle, { left: 0 }]}>{format(marks[0])}</Text>
+        <Text onLayout={side(1)} style={[textStyle, { left: midLeft }]}>{format(marks[1])}</Text>
+        <Text onLayout={side(2)} style={[textStyle, { right: 0 }]}>{format(marks[2])}</Text>
+      </View>
+    </View>
+  );
 }
 
 /** «Movimiento»: the exercise sets logged today (honest «Sin movimiento» when there are none). */
-export function MovementCard({ sets, onOpen }: { sets: number; onOpen: () => void }) {
+export function MovementCard({ sets, onOpen, stacked = false }: { sets: number; onOpen: () => void; stacked?: boolean }) {
   const { t } = useTranslation();
+  const { fontScale } = useWindowDimensions();
   const c = useColors();
   const light = useIsLight();
   const state = sets > 0 ? t('editorial.movementSets', { count: sets }) : t('editorial.movementNone');
@@ -243,14 +277,24 @@ export function MovementCard({ sets, onOpen }: { sets: number; onOpen: () => voi
         onPress={onOpen}
         accessibilityRole="button"
         accessibilityLabel={t('editorial.movementOpenA11y', { state: text })}
-        style={({ pressed }) => ({ flex: 1, flexBasis: 0, minWidth: 0, opacity: pressed ? 0.85 : 1 })}
+        style={({ pressed }) => ({ ...(stacked ? { width: '100%' } : { flex: 1, flexBasis: 0, minWidth: 0 }), opacity: pressed ? 0.85 : 1 })}
       >
-        <EdCard style={{ flex: 1, padding: ED.padCompact, gap: 8 }}>
+        <EdCard style={{ ...(stacked ? null : { flex: 1 }), padding: ED.padCompact, gap: 8 }}>
           <CardTitle>{t('editorial.movementTitle')}</CardTitle>
-          <Text style={[{ color: c.text }, edType('body')]}>{text}</Text>
-          <View style={{ flex: 1, minHeight: 56, alignItems: 'flex-end', justifyContent: 'flex-end' }}>
-            <MaterialCommunityIcons name="shoe-sneaker" size={56} color={c.edMint} />
-          </View>
+          {stacked ? (
+            // Stacked: the status and the shoe share a row; with enlarged text the shoe goes under the status.
+            <View style={{ flexDirection: fontScale > HOY_STACK_FONT_SCALE ? 'column' : 'row', alignItems: fontScale > HOY_STACK_FONT_SCALE ? 'flex-end' : 'center', gap: 8 }}>
+              <Text style={[{ color: c.text, alignSelf: 'stretch' }, fontScale > HOY_STACK_FONT_SCALE ? null : { flex: 1 }, edType('body')]}>{text}</Text>
+              <MaterialCommunityIcons name="shoe-sneaker" size={56} color={c.edMint} />
+            </View>
+          ) : (
+            <>
+              <Text style={[{ color: c.text }, edType('body')]}>{text}</Text>
+              <View style={{ flex: 1, minHeight: 56, alignItems: 'flex-end', justifyContent: 'flex-end' }}>
+                <MaterialCommunityIcons name="shoe-sneaker" size={56} color={c.edMint} />
+              </View>
+            </>
+          )}
         </EdCard>
       </Pressable>
     );
