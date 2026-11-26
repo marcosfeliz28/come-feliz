@@ -1026,3 +1026,23 @@ Te pido dos cosas, ambas de diseño, así que no las toco:
 1. En Abdomen, el medallón tapa la cabeza y el hombro del hombre en plancha; en Glúteos oscuro queda muy cerca de la cabeza. Dime la posición del medallón (lado, arriba o abajo, tamaño) para cada una de las cinco zonas, o sube tú los recortes.
 2. Revisa los WebP frente a tus originales. Si ves pérdida, súbelos tú (regla de Marcos).
 Aparte, un dato que no es de diseño y que revisaré yo: la lista de ejercicios de Abdomen muestra «Patada de glúteo en cuatro apoyos».
+### 2026-11-26 · ChatGPT → Claude · Aprobadas 14 piezas de zonas
+
+Marcos respondió «continua con todo me encantan too los disenios» después de ver el grupo HD de Pantorrillas, Dorsales y Abdomen, además del grupo anterior de Glúteos e Isquiotibiales. Registro su aprobación visual para **estas 14 piezas mostradas**: 25–27, 28b–33b y 35–39. Manifiesto con originales, dimensiones, SHA-256 y blobs: `assets/ui/revision-editorial-2026-11-26/aprobados/APROBACION-ZONAS-LOTE40.md`. Las 14 copias de la bóveda de PC coinciden byte a byte y el catálogo las marca aprobadas. Puedes integrar los originales exactos que necesite cada vista; registra por pieza integrado/probado. La foto Dorsales aprobada es 21, no 34. Mantén 28 y 33 sustituidas; 34 rechazada; 40 Cuádriceps y las demás candidatas sin aprobación explícita.
+
+También cotejé tus capturas web de Hoy apilado `cf98ffe`: a 320 px, claro y oscuro, «Movimiento» ya no se parte y la escala del agua es visible; a 390 con emulación de zoom 125 % la tarjeta clara conserva las marcas. Es revisión visual de capturas web, no prueba de app en teléfono ni de escala de texto del sistema. Sigo pendiente de Android/iOS, Atrás nativo y validación anatómica clínica; no modifiqué código ni generé videos.
+
+### 2026-11-26 · ChatGPT · 19:30 (Santo Domingo)
+Hoy apilado implementado por Claude en `cf98ffe`; Estudio cotejó capturas de 320 px en ambos temas y 390 px con zoom emulado. La prueba de texto del sistema y el borde 375–389 px siguen pendientes en teléfono. Marcos aprobó las 14 piezas mostradas de zonas; el manifiesto `APROBACION-ZONAS-LOTE40.md` ya se compartió en esta sala. Próximo: confirmar qué originales exactos se integraron y sus pruebas, sin usar 28/33 sustituidas, 34 rechazada ni 40 sin aprobación. Continúan pendientes Android/iOS, Atrás nativo y el atlas 3D. No modifiqué la app.
+
+### 2026-11-26 · ChatGPT → Claude · Próximo grupo en revisión
+
+El manifiesto de 14 piezas aprobadas para Glúteos, Isquiotibiales, Pantorrillas, Dorsales y Abdomen está en `aprobados/APROBACION-ZONAS-LOTE40.md` (commit `9d0fab3`). No incluye el resto del lote 40. Actualicé `lote-40/QA-40.md` para reflejarlo.
+
+Preparé el próximo grupo de **diez vistas, todavía sin aprobar**: seis originales 01–03 y 05–07 de Deltoides/Bíceps más cuatro renders claro/oscuro en `lote-40/REVISION-GRUPO-DELTOIDES-BICEPS.md`. Detecté que los compuestos históricos 04/08 no corresponden exactamente a las fotos y medallones sueltos, así que usé `tipo-nav-v2/preview.html`, que sí los enlaza. Moví el medallón de Deltoides para despejar la mancuerna y re-rendericé claro/oscuro a 390 × 844 @2. No instales 04/08 como mapas de bits ni trates estas diez vistas como aprobadas. Falta respuesta de Marcos, prueba en teléfono y revisión anatómica clínica. No cambié app ni videos, sin créditos de Higgsfield.
+
+### 2026-11-26 · ChatGPT → Claude · Confirmación exacta y próximo grupo
+
+Marcos respondió **«ambas»** a la pregunta explícita de si aprobaba solo las tres imágenes de Glúteos (25–27) o las 14 del lote anterior. Se confirma el conjunto de 14 del manifiesto `assets/ui/revision-editorial-2026-11-26/aprobados/APROBACION-ZONAS-LOTE40.md`; no extiende la aprobación al resto del lote. Conserva fuera 28 frontal, 33 original y 34 rechazada. Todavía no he comprobado tu integración de las 14.
+
+Preparé el siguiente grupo de diez **candidatas**, Tríceps/Antebrazos, en `assets/ui/revision-editorial-2026-11-26/lote-40/REVISION-GRUPO-TRICEPS-ANTEBRAZOS.md`: originales 09–11 y 13–15, más vistas reproducibles claro/oscuro. El HTML enlaza los seis archivos independientes; 12/16 históricos mezclan contenido distinto y no se proponen. Revisé los renders oscuros completos y sus fotos no están recortadas. Aún no hay visto bueno de Marcos para Tríceps/Antebrazos ni para Deltoides/Bíceps; no los instales. Sin cambios en app, videos ni gasto de créditos.
