@@ -12,9 +12,10 @@ import { ownExerciseVideo, DEFAULT_CHARACTER } from '../lib/exerciseVideos';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { canonicalOwnId, ownExercises, type OwnExercise, type OwnZone } from '../lib/ownExercises';
 import { type DetailZone, exercisesForDetail } from '../lib/trainingZones';
-import { CONTENT_MAX_WIDTH, edType, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, edType, font, useColors } from '../theme';
 import { BodyMap, type BodyCrop } from './BodyMap';
-import { CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdTitle } from './editorial';
+import { CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, EdScreen } from './editorial';
+import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 
 /*
@@ -74,10 +75,12 @@ const ART: Record<DetailZone, ZoneArt> = {
     sub: 'workout.zoneCalvesSub',
   },
   lats: {
-    photo: require('../../assets/zones/back.webp'),
-    photoRatio: 4 / 3,
+    // Approved photo 21 (v2). The anatomy medallion and card art of designs 31/32 are candidates 35/36, not approved: the 2D map stays.
+    photo: ED_PHOTOS.lats.large,
+    photoRatio: ED_PHOTOS.lats.ratio,
+    wholePhoto: true,
     map: { side: 'back', zone: 'back', crop: { x: 50, y: 70, w: 100, h: 100 } },
-    medallionAt: { right: true, top: 0.05, size: 0.32 },
+    medallionAt: { right: true, top: 17 / 390, size: 106 / 390 },
     sub: 'workout.zoneLatsSub',
   },
   abs: {
@@ -107,28 +110,26 @@ function ExerciseTile({ exercise, locale }: { exercise: OwnExercise; locale: 'es
       style={({ pressed }) => ({
         width: '47%',
         flexGrow: 1,
-        minHeight: 48,
+        minHeight: 104,
+        flexDirection: 'row',
+        alignItems: 'center',
         gap: 10,
-        padding: 12,
-        borderRadius: ED.cardRadius,
+        padding: 10,
+        borderRadius: 16,
         borderWidth: 1,
         borderColor: c.edBorder,
         backgroundColor: c.edCard,
         opacity: pressed ? 0.8 : 1,
       })}
     >
-      <View style={{ width: 64, height: 64, borderRadius: 12, overflow: 'hidden', backgroundColor: c.edTile }}>
+      <View style={{ width: 48, height: 48, borderRadius: 12, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}>
         {thumb ? (
-          <Image source={thumb} accessible={false} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
+          <Image source={thumb} accessible={false} resizeMode="contain" style={{ width: '100%', height: '100%', backgroundColor: c.edTile }} />
         ) : (
-          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="barbell-outline" size={28} color={c.edMint} />
-          </View>
+          <Ionicons name="barbell-outline" size={35} color={c.text} />
         )}
       </View>
-      <Text style={[{ color: c.text }, edType('label')]}>
-        {name}
-      </Text>
+      <Text style={[{ color: c.text, flex: 1, flexShrink: 1 }, edType('label')]}>{name}</Text>
     </Pressable>
   );
 }
@@ -147,25 +148,30 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
   const exercises = exercisesForDetail(ownExercises(), zone);
   const title = zone === 'abs' ? t('workout.zone.core') : MUSCLE_INFO[zone].technical[locale];
   const size = Math.round(column * art.medallionAt.size);
-  const edge = art.medallionAt.right ? { right: 20 } : { left: 24 };
+  const edge = art.medallionAt.right ? { right: 18 } : { left: 24 };
   return (
     <EdScreen scrollRef={scroll} contentStyle={{ paddingBottom: ED.group + insets.bottom }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingHorizontal: ED.inset }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 58, marginHorizontal: ED.inset, borderBottomWidth: 1, borderBottomColor: c.edBorder }}>
         <Pressable
           onPress={onBack}
           accessibilityRole="button"
           accessibilityLabel={t('common.back')}
           style={({ pressed }) => ({ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 6, opacity: pressed ? 0.6 : 1 })}
         >
-          <Ionicons name="arrow-back" size={26} color={c.text} />
-          <Text style={[{ color: c.text }, edType('label')]}>{t('common.back')}</Text>
+          <Ionicons name="arrow-back" size={24} color={c.text} />
+          <Text style={[{ color: c.text }, edType('label'), { fontWeight: '600' }]}>{t('common.back')}</Text>
         </Pressable>
         <View style={{ position: 'absolute', left: 0, right: 0, alignItems: 'center' }} pointerEvents="none">
-          <EdBrand look="plain" />
+          <EdBrand look="caps" />
         </View>
       </View>
-      <View style={{ height: 1, backgroundColor: c.edBorder, marginHorizontal: ED.inset }} />
-      <EdTitle title={t('workout.title')} subtitle={t('workout.pickZone')} />
+      <View style={{ paddingHorizontal: ED.inset + 2, gap: 2, paddingBottom: 2 }}>
+        <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{t('editorial.zoneKicker')}</Text>
+        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle'), { fontSize: Math.round(39 * (font.body / 16)), lineHeight: Math.round(41 * (font.body / 16)) }]}>
+          {t('workout.title')}
+        </DisplayText>
+        <Text style={[{ color: c.edMuted }, edType('body')]}>{t('workout.pickZone')}</Text>
+      </View>
 
       <View style={{ height: Math.round(art.wholePhoto ? column / art.photoRatio : column), backgroundColor: c.edTile }}>
         <CoverPhoto source={art.photo} ratio={art.photoRatio} focusX={0.5} focusY={0.5} />
@@ -173,7 +179,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
           accessible
           accessibilityRole="image"
           accessibilityLabel={t('workout.zoneAtlas', { zone: title })}
-          style={{ position: 'absolute', top: Math.round(column * art.medallionAt.top), ...edge, width: size, height: size, borderRadius: size / 2, overflow: 'hidden', borderWidth: 2, borderColor: c.edBorder, backgroundColor: c.edCard, alignItems: 'center', justifyContent: 'center' }}
+          style={{ position: 'absolute', top: Math.round(column * art.medallionAt.top), ...edge, width: size, height: size, borderRadius: size / 2, overflow: 'hidden', borderWidth: 2, borderColor: '#F7F5F1', backgroundColor: '#F7F1E7', alignItems: 'center', justifyContent: 'center', shadowColor: '#10201B', shadowOpacity: 0.2, shadowRadius: 13, shadowOffset: { width: 0, height: 3 }, elevation: 3 }}
         >
           {art.medallion ? (
             <Image source={art.medallion} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
@@ -185,7 +191,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
         </View>
       </View>
 
-      <EdCard style={{ marginHorizontal: ED.margin, gap: 12 }}>
+      <EdCard style={{ marginHorizontal: ED.margin, gap: 12, minHeight: 180, paddingTop: 14, paddingHorizontal: ED.padCompact }}>
         {art.cardArt && (
           <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, right: 0, width: '30%', height: Math.round(column * 0.25) }}>
             <CoverPhoto source={art.cardArt} ratio={1} focusX={0.5} focusY={0.35} />
@@ -207,18 +213,26 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
           </View>
         )}
         <View style={{ gap: 4, paddingRight: art.cardArt ? '28%' : 0 }}>
-          <Text accessibilityRole="header" style={[{ color: c.text }, edType('screenTitle')]}>
+          <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('screenTitle'), { fontSize: Math.round(32 * (font.body / 16)), lineHeight: Math.round(33 * (font.body / 16)) }]}>
             {title}
-          </Text>
-          <Text style={[{ color: c.text }, edType('body')]}>{t(art.sub)}</Text>
+          </DisplayText>
+          <Text style={[{ color: c.edMuted }, edType('body')]}>{t(art.sub)}</Text>
         </View>
-        <EdButton title={t('workout.viewExercises')} onPress={() => scroll.current?.scrollTo({ y: Math.max(0, listY.current - 12), animated: true })} />
+        <EdButton tone="ink" title={t('workout.viewExercises')} onPress={() => scroll.current?.scrollTo({ y: Math.max(0, listY.current - 12), animated: true })} />
       </EdCard>
 
       <View
         onLayout={(e) => {
           listY.current = e.nativeEvent.layout.y;
         }}
+        style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4, paddingHorizontal: ED.margin + 1, marginTop: 2 }}
+      >
+        <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('cardTitle'), { fontSize: Math.round(21 * (font.body / 16)), lineHeight: Math.round(24 * (font.body / 16)) }]}>
+          {t('editorial.zoneExercises')}
+        </DisplayText>
+        <Text style={[{ color: c.edMuted, textTransform: 'uppercase' }, edType('label')]}>{t('editorial.zoneVerified')}</Text>
+      </View>
+      <View
         accessibilityRole="list"
         style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: ED.margin }}
       >

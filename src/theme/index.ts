@@ -60,6 +60,9 @@ export type Colors = {
   edCream: string;
   edOnCream: string;
   edOnCreamMuted: string;
+  /** Secondary text on editorial cards (v2 spec, 26 Nov 2026) and the fill under the chart / behind the coach initial. */
+  edMuted: string;
+  edChart: string;
   /** Small pill («Próximamente», «Ejemplo») and its text. */
   edPill: string;
   edOnPill: string;
@@ -108,10 +111,13 @@ const light: Colors = {
   // assets/ui/revision-editorial-2026-11-26/aprobados/0X-*-claro.png): warm page, card almost the page's tone with a fine
   // border, deep green controls (buttons, switches, bars), terracotta action, pale terracotta pills.
   edBackground: '#F7F5F1',
-  edCard: '#F7F3EE',
+  // v2 (aprobados/APROBACION-TIPO-NAV-V2.md, tipo-nav-v2/ESPECIFICACION.md): card, border and secondary text of the table.
+  edCard: '#FFFCF7',
   edTile: '#EAE5DE',
-  edTabBar: '#F7F3EF',
-  edBorder: '#D8D4CF',
+  edTabBar: '#FFFCF7',
+  edBorder: '#D7CCBD',
+  edMuted: '#52675C',
+  edChart: '#E8EDE5',
   edMint: '#1D4B3E',
   edOnMint: '#FFFFFF',
   edPeach: '#B74426',
@@ -165,8 +171,10 @@ const dark: Colors = {
   edBackground: '#10201B',
   edCard: '#192C25',
   edTile: '#1B362A',
-  edTabBar: '#0E221D',
-  edBorder: '#284A3A',
+  edTabBar: '#192C25',
+  edBorder: '#63776A',
+  edMuted: '#C9D8CE',
+  edChart: '#294536',
   edMint: '#A9D6C1',
   edOnMint: '#10201B',
   edPeach: '#FFB39F',
@@ -260,15 +268,19 @@ export const font = { ...BASE_FONT, display: DISPLAY_FONT };
  * height at text size 1x. Serif = Source Serif 4, sans = IBM Plex Sans. Read it with `edType`, which follows the text size setting.
  */
 export const ED_TYPE = {
-  screenTitle: { serif: true, weight: '600', size: 42, line: 46 },
-  sectionTitle: { serif: true, weight: '600', size: 28, line: 33 },
-  cardTitle: { serif: true, weight: '600', size: 22, line: 27 },
-  dataMain: { serif: false, weight: '600', size: 36, line: 42, tnum: true },
+  screenTitle: { serif: true, weight: '700', size: 42, line: 46, track: -0.04 },
+  sectionTitle: { serif: true, weight: '600', size: 28, line: 33, track: -0.02 },
+  cardTitle: { serif: true, weight: '600', size: 22, line: 27, track: -0.02 },
+  /** Brand «COME FELIZ» (v2): serif 700 17, +0.025em. */
+  brand: { serif: true, weight: '700', size: 17, line: 20, track: 0.025 },
+  /** Small capitals above a title («PESO ACTUAL», v2): sans 650 16, +0.04em. */
+  overline: { serif: false, weight: '700', size: 16, line: 20, track: 0.04 },
+  dataMain: { serif: false, weight: '700', size: 34, line: 40, tnum: true, track: -0.045 },
   dataSecondary: { serif: false, weight: '600', size: 24, line: 30, tnum: true },
   body: { serif: false, weight: '400', size: 16, line: 24 },
   label: { serif: false, weight: '500', size: 16, line: 22 },
   button: { serif: false, weight: '600', size: 16, line: 22 },
-  tab: { serif: false, weight: '500', size: 16, line: 22 },
+  tab: { serif: false, weight: '500', size: 16, line: 20, track: -0.03 },
   note: { serif: false, weight: '400', size: 16, line: 22 },
 } as const;
 
@@ -284,6 +296,7 @@ export function edType(key: EdTypeKey): TextStyle {
     fontSize: Math.round(t.size * k),
     lineHeight: Math.round(t.line * k),
     ...('tnum' in t ? { fontVariant: ['tabular-nums'] as TextStyle['fontVariant'] } : null),
+    ...('track' in t ? { letterSpacing: Math.round(t.size * k * t.track * 100) / 100 } : null),
   };
 }
 

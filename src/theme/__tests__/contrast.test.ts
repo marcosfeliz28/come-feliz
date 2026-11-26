@@ -49,6 +49,8 @@ const TEXT_PAIRS: Pair[] = [
   ['textMuted', 'edBackground'],
   ['textMuted', 'edCard'],
   ['textMuted', 'edTile'],
+  ['edMuted', 'edBackground'],
+  ['edMuted', 'edCard'],
   ['edMint', 'edBackground'],
   ['edMint', 'edCard'],
   ['edOnMint', 'edMint'],

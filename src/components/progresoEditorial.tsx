@@ -2,14 +2,13 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Line, Polygon, Polyline, Text as SvgText } from 'react-native-svg';
+import Svg, { Circle, Line, Path, Polygon, Polyline, Text as SvgText } from 'react-native-svg';
 
 import { currentLocale } from '../i18n';
 import { formatNumber, formatWeekdayShort } from '../lib/format';
 import type { Locale } from '../lib/types';
-import { edType, font, FONT_FAMILY, useColors, useIsLight } from '../theme';
-import { CardTitle, CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, Fade } from './editorial';
+import { edType, font, FONT_FAMILY, useColors } from '../theme';
+import { CardTitle, DisplayText, ED, EdButton, EdCard, EdPhotoHero } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 
@@ -19,56 +18,12 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export type WeekWeight = { date: string; value: number };
 
 /**
- * The top of «Progreso». Dark: ChatGPT's approved running photo (08) under the brand, the title, «Cada paso cuenta» in italic
- * serif and the short terracotta rule. Light: brand, title and subtitle, then the same photo in a rounded card.
+ * The top of «Progreso» (v2, approved 26 Nov 2026; designs 25/26): brand (COME in ink, FELIZ in the action color), the title,
+ * «Cada paso cuenta.» in the secondary ink and ChatGPT's approved jogger photo (23) in a rounded card with the
+ * «Escena ilustrativa» label. Light and dark share this layout; only the tokens change.
  */
 export function ProgressHero({ title, subtitle }: { title: string; subtitle: string }) {
-  const c = useColors();
-  const light = useIsLight();
-  const insets = useSafeAreaInsets();
-  if (light) {
-    return (
-      <View style={{ gap: ED.gap }}>
-        <View style={{ height: insets.top + 8 }} />
-        <EdBrand look="split" />
-        <View style={{ paddingHorizontal: ED.inset, gap: 2 }}>
-          <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle')]}>
-            {title}
-          </DisplayText>
-          <Text style={[{ color: c.text }, edType('cardTitle'), { fontStyle: 'italic', fontWeight: '400' }]}>{subtitle}</Text>
-        </View>
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: 190, marginHorizontal: ED.margin, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.edTile }}>
-          <CoverPhoto source={ED_PHOTOS.run.large} ratio={ED_PHOTOS.run.ratio} focusX={0.4} focusY={0.35} />
-        </View>
-      </View>
-    );
-  }
-  return (
-    <View style={{ minHeight: 300, justifyContent: 'flex-end', overflow: 'hidden', paddingBottom: 18 }}>
-      <CoverPhoto source={ED_PHOTOS.run.large} ratio={ED_PHOTOS.run.ratio} focusX={0.4} focusY={0.4} />
-      <Fade color={c.edBackground} from={0} to={1} style={{ top: '30%' }} />
-      {/* A soft veil under the brand, so it reads over the bright sky of the photo. */}
-      <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 130 }}>
-        <Fade color={c.edBackground} from={0.85} to={0} />
-      </View>
-      <View style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
-        <SafeTop />
-        <EdBrand leafFirst spaced />
-      </View>
-      <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingTop: 96 }}>
-        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: '#FFFFFF' }, edType('screenTitle')]}>
-          {title}
-        </DisplayText>
-        <Text style={[{ color: '#FFFFFF' }, edType('cardTitle'), { fontStyle: 'italic', fontWeight: '400' }]}>{subtitle}</Text>
-        <View style={{ width: 52, height: 3, borderRadius: 2, backgroundColor: c.edPeach, marginTop: 8 }} />
-      </View>
-    </View>
-  );
-}
-
-function SafeTop() {
-  const insets = useSafeAreaInsets();
-  return <View style={{ height: insets.top }} />;
+  return <EdPhotoHero title={title} subtitle={subtitle} photo={ED_PHOTOS.progressHero} height={190} focusY={0.11} />;
 }
 
 /**
@@ -90,7 +45,6 @@ export function WeekWeightCard({
 }) {
   const { t } = useTranslation();
   const c = useColors();
-  const light = useIsLight();
   const [width, setWidth] = useState(0);
   const n1 = (v: number) => formatNumber(v, locale, 1);
   // A weigh-in that is not a number never reaches the chart (it would break the scale and the lines).
@@ -101,16 +55,16 @@ export function WeekWeightCard({
   const change = first && last ? last.value - first.value : 0;
   const changeText = `${change > 0 ? '+' : change < 0 ? '−' : ''}${n1(Math.abs(change))} ${unit}`;
 
-  // The chart's vertical range: four equal steps (0,5 kg or more) that hold every weight, with a little air.
+  // The chart's vertical range: three equal steps (0,5 kg or more) that hold every weight, with a little air.
   const lo = weights.length ? Math.min(...weights.map((w) => w.value)) : 0;
   const hi = weights.length ? Math.max(...weights.map((w) => w.value)) : 1;
-  const step = [0.5, 1, 2, 5, 10, 20, 50].find((st) => hi - lo <= st * 3) ?? 50;
+  const step = [0.5, 1, 2, 5, 10, 20, 50].find((st) => hi - lo <= st * 1.5) ?? 50;
   const bottom = Math.floor((lo - step * 0.2) / step) * step;
-  const top = bottom + step * 4;
-  const ticks = [0, 1, 2, 3, 4].map((k) => top - k * step);
+  const top = bottom + step * 3;
+  const ticks = [0, 1, 2, 3].map((k) => top - k * step);
 
   const LEFT = 52;
-  const H = 150;
+  const H = 124;
   const PAD_B = 26;
   const plotW = Math.max(width - LEFT - 6, 10);
   const plotH = H - PAD_B - 8;
@@ -129,25 +83,22 @@ export function WeekWeightCard({
             {ticks.map((v, i) => (
               <Line key={i} x1={LEFT} x2={LEFT + plotW} y1={y(v)} y2={y(v)} stroke={c.edBorder} strokeWidth={1} />
             ))}
-            {days.map((d, i) => (
-              <Line key={d} x1={x(i)} x2={x(i)} y1={8} y2={8 + plotH} stroke={c.edBorder} strokeWidth={1} />
-            ))}
             {ticks.map((v, i) => (
-              <SvgText key={`l${i}`} x={LEFT - 6} y={y(v) + 5} fontSize={16} fill={c.text} textAnchor="end" fontFamily={FONT_FAMILY}>
+              <SvgText key={`l${i}`} x={LEFT - 6} y={y(v) + 5} fontSize={16} fill={c.edMuted} textAnchor="end" fontFamily={FONT_FAMILY}>
                 {n1(v)}
               </SvgText>
             ))}
             {days.map((d, i) => (
-              <SvgText key={`d${d}`} x={x(i)} y={H - 4} fontSize={16} fill={c.text} textAnchor="middle" fontFamily={FONT_FAMILY}>
+              <SvgText key={`d${d}`} x={x(i)} y={H - 4} fontSize={16} fill={c.edMuted} textAnchor="middle" fontFamily={FONT_FAMILY}>
                 {cap(formatWeekdayShort(d, locale))}
               </SvgText>
             ))}
-            {light && pts.length > 1 && (
-              <Polygon points={`${x(pts[0].i)},${8 + plotH} ${pts.map((p) => `${x(p.i)},${y(p.v)}`).join(' ')} ${x(pts[pts.length - 1].i)},${8 + plotH}`} fill={c.edMint} fillOpacity={0.1} />
+            {pts.length > 1 && (
+              <Polygon points={`${x(pts[0].i)},${8 + plotH} ${pts.map((p) => `${x(p.i)},${y(p.v)}`).join(' ')} ${x(pts[pts.length - 1].i)},${8 + plotH}`} fill={c.edChart} />
             )}
-            {pts.length > 1 && <Polyline points={pts.map((p) => `${x(p.i)},${y(p.v)}`).join(' ')} fill="none" stroke={c.edMint} strokeWidth={2.5} strokeLinejoin="round" />}
+            {pts.length > 1 && <Polyline points={pts.map((p) => `${x(p.i)},${y(p.v)}`).join(' ')} fill="none" stroke={c.text} strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round" />}
             {pts.map((p) => (
-              <Circle key={p.i} cx={x(p.i)} cy={y(p.v)} r={5} fill={c.edMint} />
+              <Circle key={p.i} cx={x(p.i)} cy={y(p.v)} r={4.5} fill={c.text} stroke={c.edCard} strokeWidth={2} />
             ))}
           </Svg>
         )}
@@ -156,81 +107,46 @@ export function WeekWeightCard({
   const noWeights = (
     <View style={{ gap: 8 }}>
       <Text style={[{ color: c.text }, edType('body')]}>{t('editorial.weightNone')}</Text>
-      <EdButton title={t('editorial.weightAdd')} tone={light ? 'peach' : 'mint'} onPress={onLog} />
+      <EdButton title={t('editorial.weightAdd')} tone="peach" onPress={onLog} />
     </View>
   );
 
-  if (light) {
-    // The approved light design: «Actual», «Inicio» and «Cambio» in one card, the chart («Peso (kg)») in another.
-    const serif = { fontFamily: font.display, fontWeight: '600' as const };
-    return (
-      <>
-        {weights.length > 0 && (
-          <EdCard style={{ gap: ED.gap }}>
-            <View accessible accessibilityLabel={`${t('editorial.weightNow')}: ${n1(last.value)} ${unit}. ${t('editorial.weightStart')}: ${n1(first.value)} ${unit}. ${t('editorial.weightChange')}: ${weights.length > 1 ? changeText : '—'}`} style={{ gap: ED.gap }}>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 12 }}>
-                <Text style={[{ color: c.text, fontFamily: font.display, fontWeight: '400' }, edType('sectionTitle')]}>{t('editorial.weightNow')}</Text>
-                <Text style={[{ color: c.text }, edType('dataMain'), serif]}>{`${n1(last.value)} ${unit}`}</Text>
-              </View>
-              <View style={{ height: 1, backgroundColor: c.edBorder }} />
-              <View style={{ flexDirection: 'row' }}>
-                {[
-                  { label: t('editorial.weightStart'), value: `${n1(first.value)} ${unit}` },
-                  { label: t('editorial.weightChange'), value: weights.length > 1 ? changeText : '—' },
-                ].map((st, i) => (
-                  <View key={st.label} style={{ flex: 1, paddingLeft: i === 0 ? 0 : ED.padCompact, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
-                    <Text style={[{ color: c.text }, edType('label')]}>{st.label}</Text>
-                    <Text style={[{ color: c.text }, edType('dataSecondary'), serif]}>{st.value}</Text>
-                  </View>
-                ))}
+  // v2 (designs 25/26): «PESO ACTUAL» card with «Actual», the figure, «Inicio» and «Cambio»; then the chart card.
+  // Light and dark are the same layout. Real weigh-ins only (the design's example figures are not installed).
+  const serif = { fontFamily: font.display, fontWeight: '700' as const };
+  return (
+    <>
+      {weights.length > 0 && (
+        <EdCard style={{ gap: ED.gap }}>
+          <View accessible accessibilityLabel={`${t('editorial.weightNow')}: ${n1(last.value)} ${unit}. ${t('editorial.weightStart')}: ${n1(first.value)} ${unit}. ${t('editorial.weightChange')}: ${weights.length > 1 ? changeText : '—'}`} style={{ gap: ED.gap }}>
+            <View style={{ gap: 6 }}>
+              <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{t('editorial.weightNowOverline')}</Text>
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', columnGap: 9 }}>
+                <Text style={[{ color: c.text }, edType('sectionTitle'), serif, { fontWeight: '600' }]}>{t('editorial.weightNow')}</Text>
+                <Text style={[{ color: c.text }, edType('dataMain')]}>{`${n1(last.value)} ${unit}`}</Text>
               </View>
             </View>
-          </EdCard>
-        )}
-        <EdCard style={{ gap: ED.gap }}>
-          <Text style={[{ color: c.text }, edType('label')]}>{`${t('editorial.weightTitle')} (${unit})`}</Text>
-          {chart}
-          {weights.length === 0 && noWeights}
+            <View style={{ height: 1, backgroundColor: c.edBorder }} />
+            <View style={{ flexDirection: 'row' }}>
+              {[
+                { label: t('editorial.weightStart'), value: `${n1(first.value)} ${unit}` },
+                { label: t('editorial.weightChange'), value: weights.length > 1 ? changeText : '—' },
+              ].map((st, i) => (
+                <View key={st.label} style={{ flex: 1, paddingLeft: i === 0 ? 0 : ED.padCompact, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
+                  <Text style={[{ color: c.edMuted }, edType('label')]}>{st.label}</Text>
+                  <Text style={[{ color: c.text }, edType('dataSecondary'), { fontSize: Math.round(20 * (font.body / 16)), lineHeight: Math.round(23 * (font.body / 16)), fontWeight: '700' }]}>{st.value}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
         </EdCard>
-      </>
-    );
-  }
-
-  return (
-    <EdCard style={{ gap: ED.gap }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
-          <MaterialCommunityIcons name="scale-bathroom" size={28} color={c.edOnMint} />
-        </View>
-        <CardTitle>{t('editorial.weightTitle')}</CardTitle>
-      </View>
-      {chart}
-      {weights.length === 0 ? (
-        <View style={{ gap: 8 }}>
-          <Text style={[{ color: c.text }, edType('body')]}>{t('editorial.weightNone')}</Text>
-          <EdButton title={t('editorial.weightAdd')} tone="mint" onPress={onLog} />
-        </View>
-      ) : (
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: ED.gap }}>
-          {/* The weight figure now is the main data (36/42); start and change follow as secondary data (24/30). */}
-          <View style={{ gap: 2 }}>
-            <Text style={[{ color: c.text }, edType('label')]}>{`${t('editorial.weightNow')} (${cap(formatWeekdayShort(last.date, locale))})`}</Text>
-            <Text style={[{ color: c.text }, edType('dataMain')]}>{`${n1(last.value)} ${unit}`}</Text>
-          </View>
-          <View style={{ flexDirection: 'row' }}>
-            {[
-              { label: `${t('editorial.weightStart')} (${cap(formatWeekdayShort(first.date, locale))})`, value: `${n1(first.value)} ${unit}`, mint: false },
-              { label: t('editorial.weightChange'), value: weights.length > 1 ? changeText : '—', mint: weights.length > 1 },
-            ].map((s, i) => (
-              <View key={s.label} style={{ flex: 1, paddingLeft: i === 0 ? 0 : ED.padCompact, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
-                <Text style={[{ color: c.text }, edType('label')]}>{s.label}</Text>
-                <Text style={[{ color: s.mint ? c.edMint : c.text }, edType('dataSecondary')]}>{s.value}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
       )}
-    </EdCard>
+      <EdCard style={{ gap: ED.gap }}>
+        <Text style={[{ color: c.text }, edType('label'), { fontWeight: '700' }]}>{`${t('editorial.weightTitle')} (${unit})`}</Text>
+        {chart}
+        {weights.length === 0 && noWeights}
+      </EdCard>
+    </>
   );
 }
 
@@ -275,30 +191,26 @@ export function NoRecordsCard() {
 }
 
 /**
- * «Metas» (light «Progreso»): ChatGPT's approved shoe, dumbbell and water photo (11) behind «Define tu próxima meta» and
- * «Crear meta», which opens the goals screen. In the dark design the same photo is only a band at the bottom.
+ * «Metas» (v2, designs 25/26): the title, «Define tu próxima meta.», «Crear meta» (opens the goals screen) and, on the right,
+ * ChatGPT's line drawing of a summit with a flag point (drawn in code from tipo-nav-v2/pantallas-v2.html, in the ink color).
  */
 export function GoalsCard({ onPress }: { onPress: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
-  const light = useIsLight();
-  if (!light) {
-    return (
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: 190, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.edTile }}>
-        <CoverPhoto source={ED_PHOTOS.goals.large} ratio={ED_PHOTOS.goals.ratio} focusX={0.4} focusY={0.5} />
-      </View>
-    );
-  }
   return (
-    <EdCard style={{ minHeight: 170, padding: 0 }}>
-      <CoverPhoto source={ED_PHOTOS.goals.small} ratio={ED_PHOTOS.goals.ratio} focusX={0.85} focusY={0.5} />
-      <Fade color={c.edCard} from={1} to={0} direction="right" style={{ width: '75%' }} />
-      <View style={{ padding: ED.pad, gap: 8, alignItems: 'flex-start', maxWidth: '62%' }}>
-        <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('sectionTitle')]}>
+    <EdCard style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingVertical: 14, paddingHorizontal: ED.padCompact }}>
+      <View style={{ flex: 1, gap: 4, alignItems: 'flex-start' }}>
+        <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('sectionTitle'), { fontSize: Math.round(25 * (font.body / 16)), lineHeight: Math.round(30 * (font.body / 16)) }]}>
           {t('editorial.goalsTitle')}
         </DisplayText>
-        <Text style={[{ color: c.text }, edType('body')]}>{t('editorial.goalsText')}</Text>
-        <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} accessibilityHint={t('editorial.goalsHint')} />
+        <Text style={[{ color: c.edMuted }, edType('body')]}>{t('editorial.goalsText')}</Text>
+        <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} accessibilityHint={t('editorial.goalsHint')} style={{ marginTop: 6, paddingHorizontal: 14, borderRadius: 10 }} />
+      </View>
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 91, height: 74 }}>
+        <Svg width={91} height={74} viewBox="0 0 91 74">
+          <Path d="M7 53h74M10 48l10-22 13 11 14-26 15 27 13-9 8 19M12 61h66" stroke={c.text} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <Circle cx={47} cy={11} r={4} stroke={c.text} strokeWidth={2} fill="none" />
+        </Svg>
       </View>
     </EdCard>
   );

@@ -18,4 +18,12 @@ export const ED_PHOTOS = {
   settings: { large: require('../../assets/ui/fotos/ajustes-objetos-1024.webp'), small: require('../../assets/ui/fotos/ajustes-objetos-512.webp'), ratio: 1536 / 1024 },
   /** 11 · shoe, dumbbell and water: «Metas» in «Progreso». */
   goals: { large: require('../../assets/ui/fotos/meta-objetos-1024.webp'), small: require('../../assets/ui/fotos/meta-objetos-512.webp'), ratio: 1536 / 1024 },
-} as const satisfies Record<string, { large: ImageSourcePropType; small: ImageSourcePropType; ratio: number }>;
+  /** 23 · jogger on the Malecón (SHA-256 f16513a6…): «Progreso» hero, v2. Illustrative scene. */
+  progressHero: { large: require('../../assets/ui/fotos/progreso-rd-1024.webp'), ratio: 1536 / 1024 },
+  /** 24 · illustrative coaching session (SHA-256 0d13f1c1…): «Coach» hero, v2. Fictitious people, never Marcos. */
+  coachHero: { large: require('../../assets/ui/fotos/coach-consulta-1024.webp'), ratio: 1536 / 1024 },
+  /** 21 · woman seen from behind (SHA-256 2a5e58a1…): «Dorsales» hero, v2. */
+  lats: { large: require('../../assets/ui/fotos/dorsales-espalda-1024.webp'), ratio: 1536 / 1024 },
+  /** 22 · short side plank (SHA-256 7adc668b…): «Oblicuos» hero. Registered; the app has no obliques view yet. */
+  obliques: { large: require('../../assets/ui/fotos/oblicuos-corto-1024.webp'), ratio: 1536 / 1024 },
+} as const satisfies Record<string, { large: ImageSourcePropType; small?: ImageSourcePropType; ratio: number }>;

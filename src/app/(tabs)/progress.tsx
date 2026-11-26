@@ -24,7 +24,7 @@ import { type TrendPoint, trendShown, weightTrend } from '../../lib/trend';
 import { hasFeature } from '../../lib/tiers';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp, useTier } from '../../store/app';
-import { font, radius, spacing, useColors, useIsLight } from '../../theme';
+import { font, radius, spacing, useColors } from '../../theme';
 
 type Range = 7 | 30 | 90;
 
@@ -33,7 +33,6 @@ type Data = { from: string; to: string; days: DayTotals[]; weights: WeightRow[];
 export default function ProgressScreen() {
   const { t } = useTranslation();
   const c = useColors();
-  const light = useIsLight();
   const locale = currentLocale();
   const tier = useTier();
   const goals = useApp((s) => s.goals);
@@ -141,17 +140,16 @@ export default function ProgressScreen() {
 
   return (
     <EdScreen contentStyle={{ paddingTop: 0 }}>
-      <ProgressHero title={t('progress.title')} subtitle={t(light ? 'editorial.progressSubtitleLight' : 'editorial.progressSubtitle')} />
+      <ProgressHero title={t('progress.title')} subtitle={t('editorial.progressSubtitleLight')} />
 
       {/* The approved design (26 Nov 2026) with real data only: weight and movement of the last 7 days. */}
-      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap, marginTop: light ? 4 : -16 }}>
+      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap, marginTop: 4 }}>
         {week7 && (
           <>
             <WeekWeightCard days={days7} weights={week7.weights} unit={unit} locale={locale} onLog={() => router.push('/weight')} />
-            {light && <GoalsCard onPress={() => router.push('/goals')} />}
+            <GoalsCard onPress={() => router.push('/goals')} />
             <WeekMovementCard sets={week7.sets} activeDays={week7.activeDays} />
             {week7.weights.length === 0 && week7.sets === 0 && <NoRecordsCard />}
-            {!light && <GoalsCard onPress={() => router.push('/goals')} />}
           </>
         )}
       </View>

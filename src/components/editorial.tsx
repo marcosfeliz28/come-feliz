@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useTranslation } from 'react-i18next';
 import { useId, useState, type ReactNode, type Ref } from 'react';
 import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type ViewProps, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -60,15 +61,24 @@ export function EdScreen({ children, contentStyle, scrollRef, ...rest }: ScrollV
  * «COME FELIZ» in the display serif. `default`: capitals with the leaf (before or after the name). `plain`: «Come Feliz» as
  * written (light «Hoy»). `split`: COME in ink and FELIZ in terracotta (light «Progreso»). An optional button goes on the right.
  */
-export function EdBrand({ leafFirst = false, right, spaced = false, look = 'default' }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean; look?: 'default' | 'plain' | 'split' }) {
+export function EdBrand({ leafFirst = false, right, spaced = false, look = 'default' }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean; look?: 'default' | 'plain' | 'split' | 'caps' }) {
   const c = useColors();
   const leaf = <Ionicons name="leaf" size={24} color={c.edMint} />;
-  const base = { ...edType('cardTitle'), fontSize: look === 'default' ? edType('cardTitle').fontSize : Math.round(Number(edType('cardTitle').fontSize) * 1.25) };
+  // v2 brand (tipo-nav-v2): serif 700 17 with +0.025em; `caps` (zone detail) is 19 in one ink.
+  const brandStyle = edType('brand');
+  const base =
+    look === 'split'
+      ? brandStyle
+      : look === 'caps'
+        ? { ...brandStyle, fontSize: Math.round(Number(brandStyle.fontSize) * (19 / 17)), letterSpacing: Number(brandStyle.letterSpacing) * (19 / 17) }
+        : { ...edType('cardTitle'), fontSize: look === 'default' ? edType('cardTitle').fontSize : Math.round(Number(edType('cardTitle').fontSize) * 1.25) };
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, paddingHorizontal: ED.inset }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: look === 'split' ? 22 : 48, paddingHorizontal: ED.inset }}>
       <View accessible accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         {look === 'default' && leafFirst && leaf}
-        {look === 'split' ? (
+        {look === 'caps' ? (
+          <DisplayText style={{ color: c.text, ...base, textTransform: 'uppercase' }}>{BRAND.appName}</DisplayText>
+        ) : look === 'split' ? (
           <DisplayText style={{ color: c.text, ...base, textTransform: 'uppercase' }}>
             {BRAND.appName.split(' ')[0]}
             <DisplayText style={{ color: c.edPeach, ...base, textTransform: 'uppercase' }}>{` ${BRAND.appName.split(' ').slice(1).join(' ')}`}</DisplayText>
@@ -195,7 +205,7 @@ export function EdButton({
 }: {
   title: string;
   onPress: () => void;
-  tone?: 'mint' | 'peach' | 'outline' | 'cream';
+  tone?: 'mint' | 'peach' | 'outline' | 'cream' | 'ink';
   icon?: keyof typeof Ionicons.glyphMap;
   accessibilityLabel?: string;
   accessibilityHint?: string;
@@ -203,8 +213,8 @@ export function EdButton({
   height?: number;
 }) {
   const c = useColors();
-  const bg = tone === 'mint' ? c.edMint : tone === 'peach' ? c.edPeach : tone === 'cream' ? c.edCream : 'transparent';
-  const fg = tone === 'mint' ? c.edOnMint : tone === 'peach' ? c.edOnPeach : tone === 'cream' ? c.edOnCream : c.text;
+  const bg = tone === 'mint' ? c.edMint : tone === 'peach' ? c.edPeach : tone === 'cream' ? c.edCream : tone === 'ink' ? c.text : 'transparent';
+  const fg = tone === 'mint' ? c.edOnMint : tone === 'peach' ? c.edOnPeach : tone === 'cream' ? c.edOnCream : tone === 'ink' ? c.edBackground : c.text;
   return (
     <Pressable
       onPress={onPress}
@@ -240,6 +250,43 @@ export function EdPill({ label, tone = 'peach' }: { label: string; tone?: 'peach
   return (
     <View style={{ alignSelf: 'flex-start', minHeight: 32, paddingHorizontal: 12, borderRadius: ED_RADIUS.chip, justifyContent: 'center', backgroundColor: tone === 'peach' ? c.edPill : c.edMint }}>
       <Text style={[{ color: tone === 'peach' ? c.edOnPill : c.edOnMint }, edType('label')]}>{label}</Text>
+    </View>
+  );
+}
+
+/** «Escena ilustrativa» label on a photo that is an illustration, not a real person or place (v2 designs 25 to 28). */
+export function SceneChip() {
+  const { t } = useTranslation();
+  return (
+    <View style={{ position: 'absolute', left: 10, bottom: 10, minHeight: 32, paddingHorizontal: 10, borderRadius: 8, justifyContent: 'center', backgroundColor: 'rgba(255,254,250,0.93)' }}>
+      <Text style={[{ color: '#183E33' }, edType('label')]}>{t('editorial.coachScene')}</Text>
+    </View>
+  );
+}
+
+/**
+ * Header of «Progreso» and «Coach» (v2, designs 25 to 28): brand (COME in ink, FELIZ in the action color), title, subtitle in the
+ * secondary ink, then an approved photo in a rounded card with «Escena ilustrativa». Light and dark are the same layout.
+ */
+export function EdPhotoHero({ title, subtitle, photo, height, focusY }: { title: string; subtitle: string; photo: { large: ImageSourcePropType; ratio: number }; height: number; focusY: number }) {
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ gap: ED.gap }}>
+      <View style={{ height: insets.top + 5 }} />
+      <View style={{ gap: 5 }}>
+        <EdBrand look="split" />
+        <View style={{ paddingHorizontal: ED.inset, gap: 2 }}>
+          <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle'), { lineHeight: Math.round(Number(edType('screenTitle').fontSize) * 1.02) }]}>
+            {title}
+          </DisplayText>
+          <Text style={[{ color: c.edMuted }, edType('body'), { lineHeight: Math.round(Number(edType('body').fontSize) * 1.25) }]}>{subtitle}</Text>
+        </View>
+      </View>
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height, marginHorizontal: ED.margin, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.edTile }}>
+        <CoverPhoto source={photo.large} ratio={photo.ratio} focusX={0.5} focusY={focusY} />
+        <SceneChip />
+      </View>
     </View>
   );
 }

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Text } from '../../components/typography';
 
-import { ChatSoonCard, CoachHero, CoachHeroLight, CoachIntroCard, CoachRowsLight, CoachTiles, ServicesButton } from '../../components/coachEditorial';
+import { CoachHero, CoachIntroCard, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { PlansBanner } from '../../components/PlansBanner';
 import { Avatar, Button, Card, SectionTitle, StatusPill, type IconName } from '../../components/ui';
@@ -18,7 +18,7 @@ import { formatDateLong } from '../../lib/format';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
-import { font, radius, spacing, useColors, useIsLight } from '../../theme';
+import { font, radius, spacing, useColors } from '../../theme';
 
 /**
  * The coach (redesign of 2 October 2026, COA01 and COA02): who the coach is (initials until there
@@ -28,7 +28,6 @@ import { font, radius, spacing, useColors, useIsLight } from '../../theme';
 export default function CoachScreen() {
   const { t } = useTranslation();
   const c = useColors();
-  const light = useIsLight();
   const locale = currentLocale();
   const tier = useTier();
   const coachUntil = useApp((s) => s.coachUntil);
@@ -38,39 +37,20 @@ export default function CoachScreen() {
   const coachFirst = BRAND.coachName.split(' ')[0];
 
   return (
-    <EdScreen>
-      {light ? (
-        <CoachHeroLight title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
-      ) : (
-        <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitle')} />
-      )}
+    <EdScreen contentStyle={{ paddingTop: 0 }}>
+      <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
 
-      {/* The approved designs (26 Nov 2026). Retos and Mensajes stay «Próximamente»; the chat is not in the app yet. */}
+      {/* The approved v2 designs (26 Nov 2026). Retos and Mensajes stay «Pronto»; the chat is not in the app yet. */}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
-        {light ? (
-          <>
-            <CoachIntroCard />
-            <CoachRowsLight
-              rows={[
-                { icon: 'clipboard-text-outline', title: t('editorial.coachPlansTitle'), text: t('editorial.coachPlansText'), onPress: () => router.push(unlocked ? '/workout' : '/premium') },
-                { icon: 'trophy-outline', title: t('editorial.coachChallenges'), text: t('editorial.coachSoonText'), onPress: null },
-                { icon: 'message-text-outline', title: t('editorial.coachMessages'), text: t('editorial.coachSoonText'), onPress: null },
-              ]}
-            />
-            <ServicesButton onPress={() => router.push(FEATURES.plansPreview ? '/plans' : '/premium')} />
-          </>
-        ) : (
-          <>
-            <CoachTiles
-              tiles={[
-                { icon: 'dumbbell', title: t('editorial.coachPlanTitle'), action: { label: t('editorial.coachPlanAction'), onPress: () => router.push(unlocked ? '/workout' : '/premium') } },
-                { icon: 'flag-variant-outline', title: t('editorial.coachChallenges'), action: null },
-                { icon: 'message-text-outline', title: t('editorial.coachMessages'), action: null },
-              ]}
-            />
-            <ChatSoonCard />
-          </>
-        )}
+        <CoachIntroCard />
+        <CoachRows
+          rows={[
+            { icon: 'planes', title: t('editorial.coachPlansTitle'), text: t('editorial.coachPlansText'), onPress: () => router.push(unlocked ? '/workout' : '/premium') },
+            { icon: 'retos', title: t('editorial.coachChallenges'), text: t('editorial.coachSoonText'), onPress: null },
+            { icon: 'mensajes', title: t('editorial.coachMessages'), text: t('editorial.coachSoonText'), onPress: null },
+          ]}
+        />
+        <ServicesButton onPress={() => router.push(FEATURES.plansPreview ? '/plans' : '/premium')} />
       </View>
 
       {/* What the app already offered on this screen (who the coach is, plans, what is shared and how), kept below the design. */}

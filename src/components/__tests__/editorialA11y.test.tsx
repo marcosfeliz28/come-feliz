@@ -5,7 +5,7 @@ import type { LogEntry } from '../../lib/types';
 import { EdTabBar } from '../EdTabBar';
 import { WaterCard, NutritionCard, MealPhotoCard, TodayPlanCard, BalanceCard } from '../hoyEditorial';
 import { WeekWeightCard } from '../progresoEditorial';
-import { CoachTiles } from '../coachEditorial';
+import { CoachRows } from '../coachEditorial';
 import { SystemSettingRow } from '../ajustesEditorial';
 import { es } from '../../i18n/es';
 import { en } from '../../i18n/en';
@@ -103,8 +103,8 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
     expect(labels(bad)).toContain(es.editorial.weightChartA11yNone);
   });
 
-  test('coach tiles: «Próximamente» tiles are read as one item', () => {
-    const r = render(<CoachTiles tiles={[{ icon: 'dumbbell', title: 'Retos', action: null }]} />);
+  test('coach rows: «Pronto» rows are read as one item, with the full «Próximamente»', () => {
+    const r = render(<CoachRows rows={[{ icon: 'retos', title: 'Retos', text: 'Próximamente.', onPress: null }]} />);
     expect(labels(r)).toContain('Retos. Próximamente');
   });
 
