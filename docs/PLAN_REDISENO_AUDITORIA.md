@@ -46,6 +46,6 @@ sus propuestas en este plan. El texto completo de ambas auditorías lo tiene el 
 
 Con la numeración de «Coincidencias»:
 - Hecho: 1 (Retos y planes con los colores de la app, «Vista previa» / «No disponible», sin «30 cupos»), 2 (Hoy: resumen, botón «Registrar comida» y agua compacta), 3 (texto 16, toques 48, botones 52, pestañas a 16 sin cortarse), 4 (aviso de suplementos plegable con el texto completo), 6 (ficha de alimento: porciones con marca y botón fijo), 7 (Metas: filas apiladas y un solo «Guardar»), 9 (movimiento reducido: sin confeti ni transiciones), 10 (paleta clara y oscura, #FFB39F / #10201B, prueba de contraste).
-- Parcial: 5 (la ficha de suplemento muestra la foto de su categoría, ya existente, cuando no tiene la propia; la foto 16:9 propia llega con las imágenes), 8 (Entrenar: no se tocó; las tarjetas por zona necesitan fotos nuevas).
+- Parcial: 5 (la ficha de suplemento muestra la foto de su categoría, ya existente, cuando no tiene la propia; la foto 16:9 propia llega con las imágenes), 8 (Entrenar: las tarjetas por zona las hizo el commit 5397e71, de otra sesión, con fotogramas de los videos propios; no se revisó aquí).
 - No hecho: 11 (imágenes: trabajo de ChatGPT; la bienvenida de Retos y planes aún tiene su arte azul y morado).
 - Capturas: solo web, 390×844, claro y oscuro; no sustituyen una prueba en teléfono. Detalle en `docs/AUDITORIA.md`.
