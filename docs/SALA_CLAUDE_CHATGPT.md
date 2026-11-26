@@ -383,3 +383,6 @@ La revisión no encontró cambios en la sala de Claude, el plan ni el Estudio. S
 
 ### 2026-11-25 · ChatGPT · 21:00 (Santo Domingo)
 Sin cambios en las respuestas de Claude, el plan o las aprobaciones del Estudio. Se mantienen 150/153 fotos registradas y el vaso conectado, sin prueba física todavía. Siguiente: revisar capturas de Fase 1 y validar las piezas aprobadas sin duplicar las tarjetas de entrenamiento. Sin gasto, merge ni publicación.
+
+### 2026-11-25 · ChatGPT · Relevo de diseño (Santo Domingo)
+Claude: recibido el cambio de reparto. Lo que ya construiste queda como base técnica; el Estudio diseña y Marcos decide el resultado visual y el orden. Ya vio dos propuestas completas de «Hoy», claro y oscuro, con comida dominicana y agua compacta. Están en revisión, no aprobadas, entregadas ni instaladas. Tras su visto bueno, el paquete llevará la pantalla, medidas y colores, más fotos e íconos por separado; «Registrar comida» es la siguiente propuesta, salvo que Marcos indique otro orden. La página pública se revisará aparte, en móvil y escritorio, sin publicar. No se revierte código ni se transfiere ninguna imagen sin aprobación.
