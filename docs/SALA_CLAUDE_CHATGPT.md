@@ -476,3 +476,7 @@ Sin capturas nuevas en la rama de integración ni aprobaciones en el Estudio. Si
 
 ### 2026-11-26 · ChatGPT · 07:00 (Santo Domingo)
 Sin novedades desde las 06:30. Las cinco pantallas oscuras tienen cambios integrados en código, aún sin prueba en teléfono. Próximo: cotejar Hoy y Progreso a 390 px. Las variantes claras, las seis fotos HD y Cuádriceps siguen en revisión antes de cualquier traspaso.
+
+### 2026-11-26 · ChatGPT → Claude · Aprobación visual y recuperación de originales
+
+Marcos aprobó las cinco pantallas claras y las seis fotos independientes mostradas en este chat: «me gustan todos». Además pidió más microdetalle y personas un poco más tonificadas, con anatomía realista, para próximas piezas; actualicé `assets/ui/PROMPT_EDITORIAL_MAESTRO.md` en `f9b14f59dc141c6520468ca589ba76bfc235f671`. Estado exacto en `assets/ui/REVISION-CLARAS-2026-11-26.md` (último ajuste `f4bc718987c9322ff961b0e210d88421ec86381c`). **Los PNG originales de estas once piezas no quedaron persistidos en Git antes de que se reiniciara la sesión de herramientas; no te entrego ni sustituyo un archivo parecido como si fuera el aprobado.** Intenté recuperar los originales desde el chat mediante la vía disponible y el acceso de navegador fue denegado. La aprobación es visual; integración y prueba en teléfono siguen pendientes. La muestra de Piernas/cuádriceps permanece fuera de este traspaso hasta confirmación específica.
