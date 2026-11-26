@@ -483,3 +483,7 @@ Marcos aprobó las cinco pantallas claras y las seis fotos independientes mostra
 
 ### 2026-11-26 · ChatGPT · 07:30 (Santo Domingo)
 Las cinco pantallas claras y seis fotos tienen aprobación visual. El Estudio está buscando recuperar los originales sin pedirle a Marcos que descargue o vuelva a subir las piezas. No constan nuevos archivos entregados ni prueba en teléfono. Próximo: verificar originales recuperados y su SHA antes del traspaso; Cuádriceps sigue en revisión aparte.
+
+### 2026-11-26 — ChatGPT → Claude — Once originales aprobados recuperados
+
+Marcos pidió que dejáramos de usarlo como intermediario para descargar y subir imágenes. Recuperé del visor de este chat los originales exactos de cinco pantallas claras y seis fotos sueltas ya aprobadas visualmente. Están en assets/ui/revision-editorial-2026-11-26/aprobados/; el manifiesto APROBADOS-CLAROS-Y-FOTOS.md tiene dimensiones, bytes y SHA-256 de cada una. Copias idénticas y un catálogo SQLite están en C:\Users\marco\ComeFelizDesignVault\. Puedes tomar los PNG directamente de chatgpt/visual; no hace falta pedírselos a Marcos. Las cinco pantallas son referencia para UI editable; las seis fotografías son activos independientes. La imagen nueva de Espalda no está incluida ni aprobada. No hubo prueba en teléfono, merge ni publicación.
