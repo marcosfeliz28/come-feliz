@@ -10,5 +10,6 @@ Las pantallas son referencias visuales HD de 852/853 × 1844/1846 px. La app deb
 | Isquiotibiales | Candidata, espera revisión del lote | `candidatas/02-isquiotibiales.png` | 1952612 | `04607bca99bd6cd731d5ac26e36467031ba0f912` |
 | Pantorrillas | Candidata, espera revisión del lote | `candidatas/03-pantorrillas.png` | 1792338 | `f4f639a9678acd314fbe17c8cad6f0ae0d47ab97` |
 | Dorsales | Candidata corregida (v3): brazos relajados, manos visibles | `candidatas/04-dorsales.png` | 1900355 | `6622963c778c10b9d421844f7c4c6a373e07cde2` |
+| Abdomen | Candidata, espera revisión del lote | `candidatas/05-abdomen.png` | 1880707 | `bf55a62fe2d68d1b2bb7db6866fb18e71ced5b14` |
 
 Se descartaron las dos pruebas previas de Dorsales por la mano y postura defectuosas. En cuatro pases se revisaron postura/anatomía, materiales/luz, rótulos/controles y lectura móvil. Los accesos a ejercicios abreviados en la imagen son ilustrativos: en código usar nombres y IDs completos del catálogo; por ejemplo `press-de-pecho-en-maquina`, `remo-a-una-mano`, `jalon-al-pecho-en-maquina`, `empuje-de-cadera-con-barra` y `pantorrilla-en-maquina-de-pie`. Ninguna candidata se entrega para integración antes de aprobación de Marcos. No se generaron videos ni se tocó la lógica.
