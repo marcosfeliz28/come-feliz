@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come Feliz · tipografía y navegación editorial v2</title>
+  <style>
+    @font-face{font-family:Source;src:url('../../../fonts/SourceSerif4-Variable.ttf') format('truetype');font-weight:400 900;font-display:block}
+    @font-face{font-family:Plex;src:url('../../../fonts/IBMPlexSans-Variable.ttf') format('truetype');font-weight:300 800;font-display:block}
+    *{box-sizing:border-box} html,body{margin:0;width:390px;height:844px;overflow:hidden} body{font-family:Plex,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+    body.light{--bg:#F7F5F1;--card:#FFFCF7;--ink:#183E33;--muted:#52675C;--line:#D7CCBD;--action:#B74426;--onaction:#FFFFFF;--tile:#F2EEE7;--nav:#FFFCF7}
+    body.dark{--bg:#10201B;--card:#192C25;--ink:#F7F5F1;--muted:#C9D8CE;--line:#63776A;--action:#FFB39F;--onaction:#10201B;--tile:#20382E;--nav:#192C25}
+    .screen{width:390px;height:844px;background:var(--bg);color:var(--ink);position:relative;overflow:hidden}
+    .top{height:58px;margin:0 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:relative}
+    .back{display:flex;align-items:center;gap:6px;font-size:16px;font-weight:550;letter-spacing:-.01em;min-width:82px;height:48px}
+    .back svg{width:21px;height:21px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .brand{font:700 19px/1 Source,Georgia,serif;letter-spacing:.035em;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
+    .kicker{margin:14px 22px 0;font:650 16px/1.2 Plex,sans-serif;letter-spacing:.06em;color:var(--action);text-transform:uppercase}
+    h1{font:650 39px/1.04 Source,Georgia,serif;letter-spacing:-.038em;margin:3px 22px 0}
+    .subhead{margin:4px 22px 14px;font:440 16px/1.28 Plex,sans-serif;color:var(--muted)}
+    .hero{position:relative;width:390px;height:260px;overflow:hidden;background:#827d74}
+    .hero>img{width:100%;height:100%;object-fit:cover;object-position:center 48%;display:block}
+    .hero.vertical>img{object-position:center 43%}
+    .medallion{position:absolute;right:18px;top:17px;width:106px;height:106px;border:2px solid #F7F5F1;border-radius:50%;overflow:hidden;background:#F7F1E7;box-shadow:0 3px 13px #10201b33}
+    .medallion img{width:100%;height:100%;object-fit:cover;object-position:center}
+    .zonecard{position:relative;overflow:hidden;margin:13px 20px 0;background:var(--card);border:1px solid var(--line);border-radius:19px;min-height:180px;padding:14px 15px 14px 17px}
+    .zonecard .art{position:absolute;right:12px;top:12px;width:105px;height:74px;object-fit:cover;object-position:49% 40%;border:1px solid var(--line);border-radius:12px;background:#F7F1E7}
+    .zonecard h2{font:650 32px/1.03 Source,Georgia,serif;letter-spacing:-.035em;margin:0;position:relative;max-width:245px}
+    .zonecard p{font:450 16px/1.28 Plex,sans-serif;color:var(--muted);margin:5px 0 12px;position:relative;max-width:220px}
+    .cta{position:relative;height:52px;background:var(--ink);color:var(--bg);border-radius:13px;display:flex;align-items:center;justify-content:center;font:650 17px/1 Plex,sans-serif;letter-spacing:-.015em}
+    .section{margin:14px 21px 9px;display:flex;align-items:baseline;justify-content:space-between}
+    .section h3{font:650 21px/1.1 Source,Georgia,serif;letter-spacing:-.02em;margin:0}
+    .section small{font:500 16px/1 Plex,sans-serif;color:var(--muted);letter-spacing:.02em;text-transform:uppercase}
+    .exercises{display:flex;gap:10px;margin:0 20px}
+    .exercise{flex:1;min-width:0;height:104px;border:1px solid var(--line);border-radius:16px;background:var(--card);display:flex;align-items:center;gap:10px;padding:10px}
+    .exercise svg{flex:none;width:35px;height:35px;stroke:var(--ink);stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .exercise span{font:560 16px/1.15 Plex,Arial,sans-serif;letter-spacing:-.015em}
+    .empty{margin:0 20px;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:14px 16px;min-height:98px;display:flex;align-items:center;gap:12px}
+    .empty .i{width:31px;height:31px;border:1.7px solid var(--action);border-radius:50%;color:var(--action);font:650 22px/27px Source,serif;text-align:center;flex:none}
+    .empty span{font:550 16px/1.25 Plex,sans-serif}
+    .empty a{display:block;color:var(--action);font-size:16px;margin-top:2px;text-decoration:underline;text-underline-offset:3px}
+    .navsample{padding:18px 20px}
+    .navsample h1{margin:8px 0 7px}.navsample .lede{font:450 16px/1.45 Plex,sans-serif;color:var(--muted);margin:0 0 18px}
+    .specimen{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:15px 18px;margin:0 0 18px}
+    .specimen .eyebrow{font:650 16px/1 Plex,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--action);margin-bottom:7px}
+    .specimen .serif{font:650 35px/1.03 Source,serif;letter-spacing:-.035em}
+    .specimen .sans{font:450 16px/1.36 Plex,sans-serif;color:var(--muted);margin-top:7px}
+    .specimen .metric{display:flex;align-items:baseline;gap:10px;margin-top:12px}.metric b{font:650 29px/1 Plex,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em}.metric span{font:500 16px/1 Plex,sans-serif;color:var(--muted)}
+    .samplelabel{font:650 16px/1 Plex,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px}
+    .tabbar{height:91px;background:var(--nav);border:1px solid var(--line);border-radius:17px;display:flex;align-items:center;padding:4px 2px;box-shadow:0 4px 18px #10201b12}
+    .tab{width:20%;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink);position:relative}
+    .tab.active{color:var(--action)}.tab.active:after{content:'';position:absolute;bottom:0;width:24px;height:3px;border-radius:3px;background:var(--action)}
+    .tab svg{width:27px;height:27px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .tab.active svg{stroke-width:2.3}
+    .tab span{font:560 16px/1 Plex,sans-serif;letter-spacing:-.025em}
+    .tab.register svg{width:40px;height:40px;border-radius:50%;padding:10px;background:var(--action);stroke:var(--onaction);stroke-width:2.3}
+    .tab.register{gap:2px}
+  </style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+  const A='../lote-40/candidatas/';
+  const zone={
+    deltoides:{hero:'01-deltoides-hero.png',med:'02-deltoides-anatomia.png',art:'03-deltoides-anatomia-3d.png',title:'Deltoides',desc:'Parte superior del hombro',e:['Elevación lateral','Press de hombros']},
+    biceps:{hero:'05-biceps-hero.png',med:'06-biceps-anatomia.png',art:'07-biceps-anatomia-3d.png',title:'Bíceps',desc:'Parte frontal del brazo',e:['Curl con mancuernas','Curl martillo']},
+    triceps:{hero:'09-triceps-hero.png',med:'10-triceps-anatomia.png',art:'11-triceps-anatomia-3d.png',title:'Tríceps',desc:'Parte posterior del brazo',e:['Extensión de tríceps','Press cerrado']},
+    antebrazos:{hero:'13-antebrazos-hero.png',med:'14-antebrazos-anatomia.png',art:'15-antebrazos-anatomia-3d.png',title:'Antebrazos',desc:'Parte inferior del brazo',e:['Curl martillo','Curl con barra'],related:true},
+    oblicuos:{hero:'oblicuos-hero-corto.png',localHero:true,med:'18-oblicuos-anatomia.png',art:'19-oblicuos-anatomia-3d.png',title:'Oblicuos',desc:'Lados del abdomen',e:['Plancha lateral corta','Rotación de torso en máquina']},
+    dorsales:{hero:'dorsales-hero-espalda.png',localHero:true,med:'35-dorsales-anatomia.png',art:'36-dorsales-anatomia-3d.png',title:'Dorsales',desc:'Parte lateral de la espalda',e:['Remo a una mano','Jalón al pecho']},
+    lumbares:{hero:'21-lumbares-hero.png',med:'22-lumbares-anatomia.png',art:'23-lumbares-anatomia-3d.png',title:'Lumbares',desc:'Parte baja de la espalda',e:[],vertical:true}
+  };
+  const icon={
+    hoy:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M7.5 2.5v4M16.5 2.5v4M3 9.5h18"/><path d="M7.5 13.5h3v3h-3zM14 13.5h3v3h-3z"/>',
+    progreso:'<path d="M3 20.5h18"/><rect x="4.5" y="13" width="3" height="7.5" rx="1"/><rect x="10.5" y="9" width="3" height="11.5" rx="1"/><rect x="16.5" y="4.5" width="3" height="16" rx="1"/><path d="m5 10 6-5 4 2 4-4"/>',
+    registrar:'<path d="M12 4v16M4 12h16"/>',
+    coach:'<path d="M4 4.5h16v13H9.5L4 21v-16.5Z"/><circle cx="12" cy="9" r="2.1"/><path d="M8.2 15c.45-1.7 1.8-2.6 3.8-2.6s3.35.9 3.8 2.6"/>',
+    ajustes:'<path d="M10.2 2.5h3.6l.55 2.1 1.8.75 1.9-1.1 2.55 2.55-1.1 1.9.75 1.8 2.1.55v3.6l-2.1.55-.75 1.8 1.1 1.9-2.55 2.55-1.9-1.1-1.8.75-.55 2.1h-3.6l-.55-2.1-1.8-.75-1.9 1.1-2.55-2.55 1.1-1.9-.75-1.8-2.1-.55v-3.6l2.1-.55.75-1.8-1.1-1.9 2.55-2.55 1.9 1.1 1.8-.75.55-2.1Z"/><circle cx="12" cy="12" r="3"/>'
+  };
+  const svg=(name)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${icon[name]}</svg>`;
+  const tabs=(active)=>`<div class="tabbar">${[['hoy','Hoy'],['progreso','Progreso'],['registrar','Registrar'],['coach','Coach'],['ajustes','Ajustes']].map(([id,label])=>`<div class="tab ${id==='registrar'?'register':''} ${active===id?'active':''}">${svg(id)}<span>${label}</span></div>`).join('')}</div>`;
+  const exerciseIcon='<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 17v6m4-9v12m4-10v8m4-4h8m4-4v8m4-10v12m4-9v6"/></svg>';
+  const p=new URLSearchParams(location.search),theme=p.get('theme')==='dark'?'dark':'light';document.body.className=theme;
+  const key=p.get('zone');
+  if(key&&zone[key]){
+    const z=zone[key];
+    document.getElementById('app').innerHTML=`<div class="screen"><div class="top"><div class="back"><svg viewBox="0 0 24 24"><path d="m13.5 5-7 7 7 7M7 12h13"/></svg>Atrás</div><div class="brand">COME FELIZ</div></div><div class="kicker">Movimiento / Zona corporal</div><h1>Entrenar</h1><div class="subhead">Elige una zona</div><div class="hero ${z.vertical?'vertical':''}"><img src="${z.localHero?z.hero:A+z.hero}" alt=""><div class="medallion"><img src="${A+z.med}" alt=""></div></div><div class="zonecard"><img class="art" src="${A+z.art}" alt=""><h2>${z.title}</h2><p>${z.desc}</p><div class="cta">${z.e.length?(z.related?'Ver relacionados':'Ver ejercicios'):'Explorar catálogo general'}</div></div><div class="section"><h3>${z.related?'Trabajan antebrazos':z.e.length?'Ejercicios de la zona':'Estado del catálogo'}</h3><small>${z.e.length?'Verificados':'0 verificados'}</small></div>${z.e.length?`<div class="exercises">${z.e.map(n=>`<div class="exercise">${exerciseIcon}<span>${n}</span></div>`).join('')}</div>`:`<div class="empty"><span class="i">i</span><span>Sin ejercicios específicos verificados<a>Volver a zonas</a></span></div>`}</div>`;
+  }else{
+    document.getElementById('app').innerHTML=`<div class="screen navsample"><div class="kicker" style="margin:0">Come Feliz · Sistema editorial</div><h1>Más claridad.<br>Más precisión.</h1><p class="lede">Titulares con carácter, datos tabulares, texto legible y navegación vectorial de trazo estable.</p><div class="specimen"><div class="eyebrow">Jerarquía tipográfica</div><div class="serif">Entrenar con intención</div><div class="sans">Source Serif 4 en titulares. IBM Plex Sans en controles, cifras y lectura continua.</div><div class="metric"><b>750 / 2,000</b><span>ml de agua</span></div></div><div class="samplelabel">Hoy · calendario activo</div>${tabs('hoy')}<div class="samplelabel">Progreso · gráfica activa</div>${tabs('progreso')}<div class="samplelabel">Coach · conversación activa</div>${tabs('coach')}</div>`;
+  }
+</script>
+</body>
+</html>
