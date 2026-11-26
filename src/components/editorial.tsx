@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useId, type ReactNode, type Ref } from 'react';
-import { Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { useId, useState, type ReactNode, type Ref } from 'react';
+import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -56,16 +56,27 @@ export function EdScreen({ children, contentStyle, scrollRef, ...rest }: ScrollV
   );
 }
 
-/** «COME FELIZ» in the display serif, with the leaf (before or after the name) and an optional button on the right. */
-export function EdBrand({ leafFirst = false, right, spaced = false }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean }) {
+/**
+ * «COME FELIZ» in the display serif. `default`: capitals with the leaf (before or after the name). `plain`: «Come Feliz» as
+ * written (light «Hoy»). `split`: COME in ink and FELIZ in terracotta (light «Progreso»). An optional button goes on the right.
+ */
+export function EdBrand({ leafFirst = false, right, spaced = false, look = 'default' }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean; look?: 'default' | 'plain' | 'split' }) {
   const c = useColors();
   const leaf = <Ionicons name="leaf" size={24} color={c.edMint} />;
+  const base = { ...edType('cardTitle'), fontSize: look === 'default' ? edType('cardTitle').fontSize : Math.round(Number(edType('cardTitle').fontSize) * 1.25) };
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, paddingHorizontal: ED.inset }}>
       <View accessible accessibilityRole="header" accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-        {leafFirst && leaf}
-        <DisplayText style={{ color: c.text, ...edType('cardTitle'), letterSpacing: spaced ? 3 : 0.5, textTransform: 'uppercase' }}>{BRAND.appName}</DisplayText>
-        {!leafFirst && leaf}
+        {look === 'default' && leafFirst && leaf}
+        {look === 'split' ? (
+          <DisplayText style={{ color: c.text, ...base, textTransform: 'uppercase' }}>
+            {BRAND.appName.split(' ')[0]}
+            <DisplayText style={{ color: c.edPeach, ...base, textTransform: 'uppercase' }}>{` ${BRAND.appName.split(' ').slice(1).join(' ')}`}</DisplayText>
+          </DisplayText>
+        ) : (
+          <DisplayText style={{ color: c.text, ...base, letterSpacing: look === 'plain' ? 0 : spaced ? 3 : 0.5, textTransform: look === 'plain' ? 'none' : 'uppercase' }}>{BRAND.appName}</DisplayText>
+        )}
+        {look === 'default' && !leafFirst && leaf}
       </View>
       {right}
     </View>
@@ -129,18 +140,27 @@ export function Fade({ color, from = 0, to = 1, direction = 'down', style }: { c
 }
 
 /**
- * The space reserved for a photo that ChatGPT has not delivered as a separate file: a quiet gradient of the card's colors,
- * hidden from screen readers. Nothing is cropped out of the design PNGs.
+ * One of ChatGPT's approved photos, filling its box like `cover` but with a chosen focus (0 to 1 on each axis; 0.5 is the
+ * center), so the subject stays in view at any card shape. Decorative: hidden from screen readers. Never retouched.
  */
-export function PhotoReserve({ style }: { style?: StyleProp<ViewStyle> }) {
+export function CoverPhoto({ source, ratio, focusX = 0.5, focusY = 0.5, style }: { source: ImageSourcePropType; ratio: number; focusX?: number; focusY?: number; style?: StyleProp<ViewStyle> }) {
   const c = useColors();
+  const [box, setBox] = useState({ w: 0, h: 0 });
+  let img: { width: number; height: number; left: number; top: number } | null = null;
+  if (box.w > 0 && box.h > 0) {
+    // Displayed size: the smallest one that covers the box at the photo's own proportions.
+    const width = Math.max(box.w, box.h * ratio);
+    const height = width / ratio;
+    img = { width, height, left: -(width - box.w) * focusX, top: -(height - box.h) * focusY };
+  }
   return (
     <View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[StyleSheet.absoluteFill, { backgroundColor: c.inverse, overflow: 'hidden' }, style]}
+      onLayout={(e) => setBox({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}
+      style={[StyleSheet.absoluteFill, { backgroundColor: c.edTile, overflow: 'hidden' }, style]}
     >
-      <Fade color={c.edBackground} from={0} to={0.55} />
+      {img && <Image source={source} accessible={false} resizeMode="stretch" style={{ position: 'absolute', ...img }} />}
     </View>
   );
 }
@@ -213,8 +233,8 @@ export function EdButton({
 export function EdPill({ label, tone = 'peach' }: { label: string; tone?: 'peach' | 'mint' }) {
   const c = useColors();
   return (
-    <View style={{ alignSelf: 'flex-start', minHeight: 32, paddingHorizontal: 12, borderRadius: ED_RADIUS.chip, justifyContent: 'center', backgroundColor: tone === 'peach' ? c.edPeach : c.edMint }}>
-      <Text style={[{ color: tone === 'peach' ? c.edOnPeach : c.edOnMint }, edType('label')]}>{label}</Text>
+    <View style={{ alignSelf: 'flex-start', minHeight: 32, paddingHorizontal: 12, borderRadius: ED_RADIUS.chip, justifyContent: 'center', backgroundColor: tone === 'peach' ? c.edPill : c.edMint }}>
+      <Text style={[{ color: tone === 'peach' ? c.edOnPill : c.edOnMint }, edType('label')]}>{label}</Text>
     </View>
   );
 }

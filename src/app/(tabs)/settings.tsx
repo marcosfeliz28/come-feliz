@@ -7,7 +7,7 @@ import { Alert, Pressable, useColorScheme, View, type ScrollView } from 'react-n
 import { Text } from '../../components/typography';
 
 import { AccountCard } from '../../components/AccountCard';
-import { SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
+import { SettingsHeroLight, SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
 import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
 import { useReducedMotion } from '../../lib/motion';
 import { Card, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
@@ -219,41 +219,80 @@ export default function SettingsScreen() {
   };
 
   return (
-    <EdScreen scrollRef={scrollRef}>
-      <EdBrand leafFirst spaced />
-      <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
+    <EdScreen scrollRef={scrollRef} contentStyle={dark ? undefined : { paddingTop: 0 }}>
+      {dark ? (
+        <>
+          <EdBrand leafFirst spaced />
+          <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
+        </>
+      ) : (
+        <SettingsHeroLight title={t('settings.title')} subtitle={t('editorial.settingsSubtitleLight')} />
+      )}
 
-      {/* The approved design (26 Nov 2026). Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
-      <View style={{ paddingHorizontal: ED.margin, gap: ED.group }}>
-        <SettingsPhotoBand />
-        <SettingsSection title={t('editorial.settingsProfile')}>
-          <SettingsRow icon="person-outline" title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
-          <SettingsRow icon="options-outline" title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
-        </SettingsSection>
-        <SettingsSection title={t('editorial.settingsPrivacy')}>
-          <SettingsRow icon="shield-checkmark-outline" title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
-          <SettingsRow icon="server-outline" title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
-        </SettingsSection>
-        <SettingsSection title={t('editorial.settingsAccessibility')}>
-          <SystemSettingRow
-            icon="play-circle-outline"
-            title={t('editorial.settingsReduceMotion')}
-            hint={`${t('editorial.settingsReduceMotionHint')} ${t(reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
-            on={reducedMotion}
-            stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
-            last
-          />
-        </SettingsSection>
-        <SettingsSection title={t('editorial.settingsAppearance')}>
-          <SystemSettingRow
-            icon="moon-outline"
-            title={t('editorial.settingsDark')}
-            hint={t(dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
-            on={dark}
-            stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
-            last
-          />
-        </SettingsSection>
+      {/* The approved designs (26 Nov 2026). Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
+      <View style={{ paddingHorizontal: ED.margin, gap: dark ? ED.group : 24 }}>
+        {dark && <SettingsPhotoBand />}
+        {dark ? (
+          <>
+            <SettingsSection title={t('editorial.settingsProfile')}>
+              <SettingsRow icon="person-outline" title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
+              <SettingsRow icon="options-outline" title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
+            </SettingsSection>
+            <SettingsSection title={t('editorial.settingsPrivacy')}>
+              <SettingsRow icon="shield-checkmark-outline" title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+              <SettingsRow icon="server-outline" title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
+            </SettingsSection>
+            <SettingsSection title={t('editorial.settingsAccessibility')}>
+              <SystemSettingRow
+                icon="play-circle-outline"
+                title={t('editorial.settingsReduceMotion')}
+                hint={`${t('editorial.settingsReduceMotionHint')} ${t(reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+                on={reducedMotion}
+                stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
+                last
+              />
+            </SettingsSection>
+            <SettingsSection title={t('editorial.settingsAppearance')}>
+              <SystemSettingRow
+                icon="moon-outline"
+                title={t('editorial.settingsDark')}
+                hint={t(dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+                on={dark}
+                stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
+                last
+              />
+            </SettingsSection>
+          </>
+        ) : (
+          <>
+            <SettingsSection title={t('editorial.settingsAccount')}>
+              <SettingsRow icon="person-outline" title={t('editorial.settingsProfile')} onPress={() => router.push('/profile')} />
+              <SettingsRow icon="lock-closed-outline" title={t('editorial.settingsPrivacyRow')} last onPress={() => router.push('/privacy-info')} />
+            </SettingsSection>
+            <SettingsSection title={t('editorial.settingsPreferences')}>
+              <SystemSettingRow
+                icon="moon-outline"
+                title={t('editorial.settingsDark')}
+                hint={t(dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+                on={dark}
+                stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
+              />
+              <SystemSettingRow
+                icon="pulse-outline"
+                title={t('editorial.settingsReduceMotion')}
+                hint={`${t('editorial.settingsReduceMotionHint')} ${t(reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+                on={reducedMotion}
+                stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
+                last
+              />
+            </SettingsSection>
+            <SettingsSection title={t('editorial.settingsHelp')}>
+              <SettingsRow icon="shield-outline" title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+              <SettingsRow icon="medkit-outline" title={t('editorial.settingsDiagnostics')} onPress={() => router.push('/diagnostics')} />
+              <SettingsRow icon="server-outline" title={t('editorial.settingsStorage')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
+            </SettingsSection>
+          </>
+        )}
       </View>
 
       {/* What the app already had on this screen, kept below the design. */}

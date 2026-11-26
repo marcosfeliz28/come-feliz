@@ -13,7 +13,7 @@ import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
 import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
-import { MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
+import { BalanceCard, HoyHeroLight, MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
 import { DayHeader, DaySummaryCard, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
 import type { IconName } from '../../components/ui';
 import { Card, Divider, ErrorNote, SectionTitle, SwitchRow } from '../../components/ui';
@@ -62,11 +62,12 @@ import { computeProtectedStreak, milestoneToCelebrate, sanitizeCelebrated, type 
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { displayWeight, weightUnit } from '../../lib/units';
 import { useAdvanced, useApp, useTier } from '../../store/app';
-import { font, radius, spacing, useColors } from '../../theme';
+import { font, radius, spacing, useColors, useIsLight } from '../../theme';
 
 export default function TodayScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  const light = useIsLight();
   const { width } = useWindowDimensions();
   const locale = currentLocale();
   const tier = useTier();
@@ -440,9 +441,15 @@ export default function TodayScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <EdScreen contentStyle={wide ? { maxWidth: 1200 } : undefined}>
-        <EdBrand right={<EdIconButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />} />
-        <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} />
+      <EdScreen contentStyle={[wide ? { maxWidth: 1200 } : null, light ? { paddingTop: 0 } : null]}>
+        {light ? (
+          <HoyHeroLight title={dayLabel} subtitle={age === 0 ? t('editorial.daySubtitle') : formatDateLong(date, locale)} />
+        ) : (
+          <>
+            <EdBrand right={<EdIconButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />} />
+            <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} />
+          </>
+        )}
 
         {loadError && (
           <View style={{ paddingHorizontal: ED.margin }}>
@@ -458,18 +465,27 @@ export default function TodayScreen() {
           <>
             {/* The approved design (26 Nov 2026): movement + water, the meal of the day, nutrition and the plan. */}
             <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
-              <View style={{ flexDirection: 'row', gap: ED.gap, alignItems: 'stretch' }}>
-                <MoveRoutineCard onPress={() => router.push('/workout')} />
-                <View style={{ flex: 1, gap: ED.gap }}>
+              {light ? (
+                // The approved light design: water and movement side by side under the hero photo.
+                <View style={{ flexDirection: 'row', gap: ED.gap, alignItems: 'stretch' }}>
                   <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
                   <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} />
                 </View>
-              </View>
+              ) : (
+                <View style={{ flexDirection: 'row', gap: ED.gap, alignItems: 'stretch' }}>
+                  <MoveRoutineCard onPress={() => router.push('/workout')} />
+                  <View style={{ flex: 1, gap: ED.gap }}>
+                    <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
+                    <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} />
+                  </View>
+                </View>
+              )}
               <MealPhotoCard
                 entries={entries}
                 onOpen={(meal) => router.push({ pathname: '/meal', params: { meal, date } })}
                 onAdd={() => openAdd(suggestedMeal())}
               />
+              {light && !hideNumbers && <BalanceCard totals={totals} goals={dayGoals} />}
               <NutritionCard entries={entries} onMeal={(meal, logged) => (logged ? router.push({ pathname: '/meal', params: { meal, date } }) : openAdd(meal))} />
               <TodayPlanCard state={habits} date={date} error={habitsError} onToggle={toggleHabitToday} onOpenHabits={() => router.push('/habits')} label={label} />
             </View>

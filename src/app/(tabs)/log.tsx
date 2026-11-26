@@ -2,10 +2,10 @@ import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, View, type ImageSourcePropType } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import { ED, EdBrand, EdButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
-import { FOOD_PHOTOS } from '../../components/foodPhotos';
+import { CardTitle, CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
+import { ED_PHOTOS } from '../../components/editorialPhotos';
 import { Text, TextInput } from '../../components/typography';
 import { getEntriesForDate } from '../../db/repo';
 import { currentLocale } from '../../i18n';
@@ -14,7 +14,7 @@ import { formatDayMonthLong } from '../../lib/format';
 import { suggestedMeal } from '../../lib/meals';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { useApp } from '../../store/app';
-import { ED_RADIUS, edType, useColors } from '../../theme';
+import { ED_RADIUS, edType, useColors, useIsLight } from '../../theme';
 
 const MEAL_ICON: Record<MealType, keyof typeof MaterialCommunityIcons.glyphMap> = {
   breakfast: 'coffee-outline',
@@ -32,6 +32,7 @@ const MEAL_ICON: Record<MealType, keyof typeof MaterialCommunityIcons.glyphMap> 
 export default function LogScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  const light = useIsLight();
   const locale = currentLocale();
   const dataVersion = useApp((s) => s.dataVersion);
   const [entries, setEntries] = useState<LogEntry[]>([]);
@@ -56,7 +57,116 @@ export default function LogScreen() {
     router.push({ pathname: '/add', params: q.length >= 2 ? { meal, date, q } : { meal, date } });
     setQuery('');
   };
-  const photo = FOOD_PHOTOS.plate.large as ImageSourcePropType;
+  const photo = (
+    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: light ? 220 : 230, marginTop: 4, marginHorizontal: ED.margin, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.edTile }}>
+      <CoverPhoto source={ED_PHOTOS.plate.large} ratio={ED_PHOTOS.plate.ratio} focusX={0.5} focusY={0.5} />
+    </View>
+  );
+  const mealRows = MEAL_TYPES.map((m) => {
+    const items = entries.filter((e) => e.meal === m);
+    const summary = items.length > 0 ? items.map((e) => e.name).join(', ') : t('editorial.mealNone');
+    const name = t(`meals.${m}`);
+    return (
+      <Pressable
+        key={m}
+        onPress={() => (items.length > 0 ? router.push({ pathname: '/meal', params: { meal: m, date } }) : router.push({ pathname: '/add', params: { meal: m, date } }))}
+        accessibilityRole="button"
+        accessibilityLabel={t('editorial.mealRowA11y', { meal: name, text: summary })}
+        style={({ pressed }) => ({
+          minHeight: 76,
+          flexDirection: 'row',
+          alignItems: 'center',
+          borderRadius: ED.cardRadius,
+          borderWidth: 1,
+          borderColor: c.edBorder,
+          backgroundColor: c.edCard,
+          paddingRight: 12,
+          opacity: pressed ? 0.8 : 1,
+        })}
+      >
+        <View style={{ width: 64, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', borderRightWidth: 1, borderRightColor: c.edBorder, marginVertical: 14 }}>
+          <MaterialCommunityIcons name={MEAL_ICON[m]} size={32} color={c.edMint} />
+        </View>
+        <View style={{ flex: 1, paddingVertical: 12, paddingLeft: 14, gap: 2 }}>
+          <Text style={[{ color: c.text }, edType('label')]}>{name}</Text>
+          <Text numberOfLines={2} style={[{ color: c.text }, edType('body')]}>
+            {summary}
+          </Text>
+        </View>
+        <Ionicons name="chevron-forward" size={24} color={c.text} />
+      </Pressable>
+    );
+  });
+  const open = (pathname: '/scan' | '/voice' | '/custom-food') => router.push({ pathname, params: { meal, date } });
+
+  if (light) {
+    // The approved light design: title, photo, search card, three ways to add, and the day's meals.
+    const rows: { icon: keyof typeof Ionicons.glyphMap; title: string; onPress: () => void }[] = [
+      { icon: 'camera-outline', title: t('editorial.scanRow'), onPress: () => open('/scan') },
+      { icon: 'mic-outline', title: t('editorial.voiceRow'), onPress: () => open('/voice') },
+      { icon: 'create-outline', title: t('editorial.manualRow'), onPress: () => open('/custom-food') },
+    ];
+    return (
+      <EdScreen>
+        <EdTitle title={t('editorial.logTitle')} subtitle={t('editorial.logSubtitle')} />
+        {photo}
+        <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
+          <EdCard style={{ gap: ED.gap }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+              <Ionicons name="search-outline" size={28} color={c.text} />
+              <CardTitle>{t('editorial.searchTitle')}</CardTitle>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'stretch', minHeight: 56, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, overflow: 'hidden' }}>
+              <TextInput
+                value={query}
+                onChangeText={setQuery}
+                onSubmitEditing={search}
+                returnKeyType="search"
+                placeholder={t('editorial.searchPlaceholder')}
+                placeholderTextColor={c.edOnCreamMuted}
+                accessibilityLabel={t('editorial.searchLabel')}
+                style={[{ flex: 1, minHeight: 56, paddingHorizontal: 14, color: c.text, outlineWidth: 0 }, edType('label')] as object}
+              />
+              <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: c.edPeach }}>
+                <Ionicons name="search" size={28} color={c.edOnPeach} />
+              </Pressable>
+            </View>
+          </EdCard>
+          {rows.map((r) => (
+            <Pressable
+              key={r.title}
+              onPress={r.onPress}
+              accessibilityRole="button"
+              accessibilityLabel={r.title}
+              style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
+            >
+              <EdCard style={{ flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 72, paddingVertical: 12 }}>
+                <Ionicons name={r.icon} size={32} color={c.text} />
+                <CardTitle style={{ flex: 1 }}>{r.title}</CardTitle>
+                <Ionicons name="chevron-forward" size={24} color={c.text} />
+              </EdCard>
+            </Pressable>
+          ))}
+        </View>
+        <EdSectionTitle style={{ paddingHorizontal: ED.inset, paddingTop: ED.group - ED.gap }}>{t('editorial.mealsToday')}</EdSectionTitle>
+        <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
+          {entries.length === 0 ? (
+            <Pressable
+              onPress={() => router.push({ pathname: '/add', params: { meal, date } })}
+              accessibilityRole="button"
+              accessibilityLabel={`${t('editorial.mealsTodayEmpty')} ${t('editorial.addFood')}`}
+              style={({ pressed }) => ({ minHeight: 130, borderRadius: ED.cardRadius, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 8, padding: ED.pad, opacity: pressed ? 0.8 : 1 })}
+            >
+              <MaterialCommunityIcons name="room-service-outline" size={44} color={c.edMint} />
+              <Text style={[{ color: c.text, textAlign: 'center' }, edType('body')]}>{t('editorial.mealsTodayEmpty')}</Text>
+            </Pressable>
+          ) : (
+            mealRows
+          )}
+        </View>
+      </EdScreen>
+    );
+  }
 
   return (
     <EdScreen>
@@ -106,47 +216,11 @@ export default function LogScreen() {
         </View>
       </View>
 
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: 230, marginTop: 4, marginHorizontal: ED.margin, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.inverse }}>
-        <Image source={photo} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
-      </View>
+      {photo}
 
       <EdSectionTitle style={{ paddingHorizontal: ED.inset, paddingTop: ED.group - ED.gap }}>{t('editorial.mealsToday')}</EdSectionTitle>
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
-        {MEAL_TYPES.map((m) => {
-          const items = entries.filter((e) => e.meal === m);
-          const summary = items.length > 0 ? items.map((e) => e.name).join(', ') : t('editorial.mealNone');
-          const name = t(`meals.${m}`);
-          return (
-            <Pressable
-              key={m}
-              onPress={() => (items.length > 0 ? router.push({ pathname: '/meal', params: { meal: m, date } }) : router.push({ pathname: '/add', params: { meal: m, date } }))}
-              accessibilityRole="button"
-              accessibilityLabel={t('editorial.mealRowA11y', { meal: name, text: summary })}
-              style={({ pressed }) => ({
-                minHeight: 76,
-                flexDirection: 'row',
-                alignItems: 'center',
-                borderRadius: ED.cardRadius,
-                borderWidth: 1,
-                borderColor: c.edBorder,
-                backgroundColor: c.edCard,
-                paddingRight: 12,
-                opacity: pressed ? 0.8 : 1,
-              })}
-            >
-              <View style={{ width: 64, alignItems: 'center', justifyContent: 'center', alignSelf: 'stretch', borderRightWidth: 1, borderRightColor: c.edBorder, marginVertical: 14 }}>
-                <MaterialCommunityIcons name={MEAL_ICON[m]} size={32} color={c.edMint} />
-              </View>
-              <View style={{ flex: 1, paddingVertical: 12, paddingLeft: 14, gap: 2 }}>
-                <Text style={[{ color: c.text }, edType('label')]}>{name}</Text>
-                <Text numberOfLines={2} style={[{ color: c.text }, edType('body')]}>
-                  {summary}
-                </Text>
-              </View>
-              <Ionicons name="chevron-forward" size={24} color={c.text} />
-            </Pressable>
-          );
-        })}
+        {mealRows}
         <EdButton title={t('editorial.addFood')} icon="add" onPress={() => router.push({ pathname: '/add', params: { meal, date } })} style={{ marginTop: ED.gap }} />
       </View>
     </EdScreen>

@@ -1,24 +1,59 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { edType, useColors } from '../theme';
-import { ED, EdCard, PhotoReserve, EdSectionTitle } from './editorial';
+import { edType, FONT_FAMILY, useColors, useIsLight } from '../theme';
+import { CoverPhoto, DisplayText, ED, EdCard, EdSectionTitle } from './editorial';
+import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 
-/** The band that holds ChatGPT's photo of «Ajustes» (phone, glass and notebook): reserved until it is delivered as a separate file. */
+/** The band that holds ChatGPT's approved photo of «Ajustes» (10: phone, glass and notebook), in the dark design. */
 export function SettingsPhotoBand() {
   const c = useColors();
   return (
     <View style={{ height: 190, borderRadius: ED.photoRadius, overflow: 'hidden', borderWidth: 1, borderColor: c.edBorder }}>
-      <PhotoReserve />
+      <CoverPhoto source={ED_PHOTOS.settings.large} ratio={ED_PHOTOS.settings.ratio} focusX={0.5} focusY={0.5} />
     </View>
   );
 }
 
-/** A section: its serif title in mint and a card with its rows. */
+/** The top of the light «Ajustes»: the same photo across the full width (under the status bar), then the title and subtitle. */
+export function SettingsHeroLight({ title, subtitle }: { title: string; subtitle: string }) {
+  const c = useColors();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={{ gap: 4 }}>
+      <View style={{ height: 190 + insets.top, backgroundColor: c.edTile }}>
+        <CoverPhoto source={ED_PHOTOS.settings.large} ratio={ED_PHOTOS.settings.ratio} focusX={0.5} focusY={0.3} />
+      </View>
+      <View style={{ paddingHorizontal: ED.inset, paddingTop: 12, gap: 4 }}>
+        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle')]}>
+          {title}
+        </DisplayText>
+        <Text style={[{ color: c.textMuted }, edType('body')]}>{subtitle}</Text>
+      </View>
+    </View>
+  );
+}
+
+/**
+ * A section. Dark: its serif title in mint and a card with its rows. Light: a bold sans title and the rows on the page,
+ * separated by fine lines, as in the approved light design.
+ */
 export function SettingsSection({ title, children }: { title: string; children: ReactNode }) {
   const c = useColors();
+  const light = useIsLight();
+  if (light) {
+    return (
+      <View style={{ gap: 4 }}>
+        <Text accessibilityRole="header" style={[{ color: c.text }, edType('cardTitle'), { fontFamily: FONT_FAMILY, fontWeight: '700' }]}>
+          {title}
+        </Text>
+        <View style={{ borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}>{children}</View>
+      </View>
+    );
+  }
   return (
     <View style={{ gap: ED.gap }}>
       <EdSectionTitle style={{ color: c.edMint }}>{title}</EdSectionTitle>
@@ -82,6 +117,7 @@ export function SystemSettingRow({
   last?: boolean;
 }) {
   const c = useColors();
+  const light = useIsLight();
   return (
     <View
       accessible
@@ -99,8 +135,8 @@ export function SystemSettingRow({
         disabled
         accessible={false}
         importantForAccessibility="no-hide-descendants"
-        trackColor={{ true: c.edMint, false: c.edTile }}
-        thumbColor={c.edCream}
+        trackColor={{ true: c.edMint, false: light ? c.edBorder : c.edTile }}
+        thumbColor={light ? '#FFFFFF' : c.edCream}
       />
     </View>
   );

@@ -60,6 +60,9 @@ export type Colors = {
   edCream: string;
   edOnCream: string;
   edOnCreamMuted: string;
+  /** Small pill («Próximamente», «Ejemplo») and its text. */
+  edPill: string;
+  edOnPill: string;
 };
 
 /*
@@ -101,18 +104,23 @@ const light: Colors = {
   plateVeg: '#5E8C31',
   plateOther: '#8A8F86',
   accent: '#2E6F5B',
+  // Light editorial palette (ChatGPT's approved light screens of 26 Nov 2026, measured by Claude from
+  // assets/ui/revision-editorial-2026-11-26/aprobados/0X-*-claro.png): warm page, card almost the page's tone with a fine
+  // border, deep green controls (buttons, switches, bars), terracotta action, pale terracotta pills.
   edBackground: '#F7F5F1',
-  edCard: '#FFFFFF',
-  edTile: '#EFEAE3',
-  edTabBar: '#FFFFFF',
-  edBorder: '#DED6C9',
-  edMint: '#2E6F5B',
+  edCard: '#F7F3EE',
+  edTile: '#EAE5DE',
+  edTabBar: '#F7F3EF',
+  edBorder: '#D8D4CF',
+  edMint: '#1D4B3E',
   edOnMint: '#FFFFFF',
   edPeach: '#B74426',
-  edOnPeach: '#F7F5F1',
+  edOnPeach: '#FFFFFF',
   edCream: '#FBECE3',
   edOnCream: '#183E33',
   edOnCreamMuted: '#4F5F57',
+  edPill: '#EBD2C6',
+  edOnPill: '#9A3B1F',
 };
 
 // Same meanings in dark mode, now the forest green of ChatGPT's proposal (25 November 2026,
@@ -166,9 +174,16 @@ const dark: Colors = {
   edCream: '#F5E0D0',
   edOnCream: '#183E33',
   edOnCreamMuted: '#4F5F57',
+  edPill: '#FFB39F',
+  edOnPill: '#10201B',
 };
 
 export const palettes = { light, dark };
+
+/** True in light appearance: the editorial screens have their own approved light layouts. */
+export function useIsLight(): boolean {
+  return useColorScheme() !== 'dark';
+}
 
 export function useColors(): Colors {
   return useColorScheme() === 'dark' ? dark : light;
