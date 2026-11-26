@@ -2390,7 +2390,25 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
+      "en": "Taken by mouth, as a powder or in capsules, as the label or your doctor says. The source does not show that this form works better than creatine monohydrate."
+    },
+    "foods": {
+      "es": "La creatina de la dieta viene de alimentos como la carne de res y el pescado; esta forma se vende como suplemento.",
+      "en": "Dietary creatine comes from foods such as beef and fish; this form is sold as a supplement."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de los riñones: consulta con tu médico antes de usarla.",
+        "Medicamentos: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Kidney disease: ask your doctor before using it.",
+        "Medicines: ask your doctor before using it."
+      ]
+    }
   },
   {
     "id": "creatine-ethyl-ester",
@@ -2450,7 +2468,25 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
+      "en": "Taken by mouth, as a powder or in capsules, as the label or your doctor says. The source does not show that this form works better than creatine monohydrate."
+    },
+    "foods": {
+      "es": "La creatina de la dieta viene de alimentos como la carne de res y el pescado; esta forma se vende como suplemento.",
+      "en": "Dietary creatine comes from foods such as beef and fish; this form is sold as a supplement."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de los riñones: consulta con tu médico antes de usarla.",
+        "Medicamentos: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Kidney disease: ask your doctor before using it.",
+        "Medicines: ask your doctor before using it."
+      ]
+    }
   },
   {
     "id": "buffered-creatine",
@@ -2515,7 +2551,25 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
+      "en": "Taken by mouth, as a powder or in capsules, as the label or your doctor says. The source does not show that this form works better than creatine monohydrate."
+    },
+    "foods": {
+      "es": "La creatina de la dieta viene de alimentos como la carne de res y el pescado; esta forma se vende como suplemento.",
+      "en": "Dietary creatine comes from foods such as beef and fish; this form is sold as a supplement."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de los riñones: consulta con tu médico antes de usarla.",
+        "Medicamentos: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Kidney disease: ask your doctor before using it.",
+        "Medicines: ask your doctor before using it."
+      ]
+    }
   },
   {
     "id": "creatine-magnesium-chelate",
@@ -2572,7 +2626,25 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
+      "en": "Taken by mouth, as a powder or in capsules, as the label or your doctor says. The source does not show that this form works better than creatine monohydrate."
+    },
+    "foods": {
+      "es": "La creatina de la dieta viene de alimentos como la carne de res y el pescado; esta forma se vende como suplemento.",
+      "en": "Dietary creatine comes from foods such as beef and fish; this form is sold as a supplement."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de los riñones: consulta con tu médico antes de usarla.",
+        "Medicamentos: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Kidney disease: ask your doctor before using it.",
+        "Medicines: ask your doctor before using it."
+      ]
+    }
   },
   {
     "id": "creatine-citrate",
@@ -2629,7 +2701,25 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
+      "en": "Taken by mouth, as a powder or in capsules, as the label or your doctor says. The source does not show that this form works better than creatine monohydrate."
+    },
+    "foods": {
+      "es": "La creatina de la dieta viene de alimentos como la carne de res y el pescado; esta forma se vende como suplemento.",
+      "en": "Dietary creatine comes from foods such as beef and fish; this form is sold as a supplement."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de los riñones: consulta con tu médico antes de usarla.",
+        "Medicamentos: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Kidney disease: ask your doctor before using it.",
+        "Medicines: ask your doctor before using it."
+      ]
+    }
   },
   {
     "id": "creatine-malate",
@@ -2689,7 +2779,25 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
+      "en": "Taken by mouth, as a powder or in capsules, as the label or your doctor says. The source does not show that this form works better than creatine monohydrate."
+    },
+    "foods": {
+      "es": "La creatina de la dieta viene de alimentos como la carne de res y el pescado; esta forma se vende como suplemento.",
+      "en": "Dietary creatine comes from foods such as beef and fish; this form is sold as a supplement."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de los riñones: consulta con tu médico antes de usarla.",
+        "Medicamentos: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Kidney disease: ask your doctor before using it.",
+        "Medicines: ask your doctor before using it."
+      ]
+    }
   },
   {
     "id": "creatine-pyruvate",
@@ -2746,7 +2854,25 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9761713/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, en polvo o en cápsulas, como indique la etiqueta o tu médico. La fuente no muestra que esta forma funcione mejor que la creatina monohidratada.",
+      "en": "Taken by mouth, as a powder or in capsules, as the label or your doctor says. The source does not show that this form works better than creatine monohydrate."
+    },
+    "foods": {
+      "es": "La creatina de la dieta viene de alimentos como la carne de res y el pescado; esta forma se vende como suplemento.",
+      "en": "Dietary creatine comes from foods such as beef and fish; this form is sold as a supplement."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad de los riñones: consulta con tu médico antes de usarla.",
+        "Medicamentos: consulta con tu médico antes de usarla."
+      ],
+      "en": [
+        "Kidney disease: ask your doctor before using it.",
+        "Medicines: ask your doctor before using it."
+      ]
+    }
   },
   {
     "id": "ornithine-alpha-ketoglutarate",

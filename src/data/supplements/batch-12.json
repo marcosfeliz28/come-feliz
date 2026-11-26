@@ -243,7 +243,15 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6450328/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago."
+      ],
+      "en": [
+        "Stomach discomfort."
+      ]
+    }
   },
   {
     "id": "canola-protein",
@@ -1004,6 +1012,14 @@
       },
       "source": "https://www.vitacost.com/products/nutricost-mct-oil-powder-unflavored-16-2-oz-454-g-143249"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Demasiado puede causar molestias de estómago, sobre todo al empezar; la etiqueta pide comenzar con poca cantidad."
+      ],
+      "en": [
+        "Too much can cause stomach discomfort, especially at the start; the label says to begin with a small amount."
+      ]
+    }
   }
 ]

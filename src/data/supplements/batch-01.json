@@ -539,6 +539,16 @@
     "forms": {
       "es": "Multivitamínicos, pastillas, tabletas que se disuelven bajo la lengua, o inyección o gel nasal con receta.",
       "en": "Multivitamins, pills, tablets that dissolve under the tongue, or a prescription injection or nasal gel."
+    },
+    "interactions": {
+      "es": [
+        "Se absorbe mejor junto con otras vitaminas B y con magnesio, según la fuente.",
+        "Problemas para absorber esta vitamina: necesitan seguimiento médico."
+      ],
+      "en": [
+        "It is better absorbed when taken with other B vitamins and magnesium, according to the source.",
+        "Problems absorbing this vitamin need medical follow-up."
+      ]
     }
   },
   {
@@ -600,6 +610,18 @@
     "forms": {
       "es": "Pastillas, líquido, gomitas o polvo; también en cereales y leche enriquecidos.",
       "en": "Pills, liquid, gummies or powder; also in fortified cereals and milk."
+    },
+    "howToTake": {
+      "es": "Se toma por boca en pastilla, líquido, gomita o polvo. Revisa en la etiqueta qué vitaminas trae y cuánto, y no pases de la cantidad diaria recomendada sin la guía de un profesional.",
+      "en": "Taken by mouth as a pill, liquid, gummy or powder. Check the label for which vitamins it has and how much, and do not go above the recommended daily amount without a health professional's guidance."
+    },
+    "interactions": {
+      "es": [
+        "Medicinas con receta o sin receta: pregunta a tu médico o farmacéutico antes de combinarlas."
+      ],
+      "en": [
+        "Prescription or over-the-counter medicines: ask your doctor or pharmacist before combining them."
+      ]
     }
   },
   {
@@ -963,6 +985,16 @@
     "forms": {
       "es": "Se vende en polvo y en cápsulas.",
       "en": "Sold as powder and as capsules."
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad grave del riñón: el exceso de magnesio es más probable; consulta antes de usarlo.",
+        "Laxantes con magnesio: suman magnesio y pueden causar exceso."
+      ],
+      "en": [
+        "Severe kidney disease: too much magnesium is more likely; ask before using it.",
+        "Laxatives that contain magnesium: they add magnesium and can cause too much."
+      ]
     }
   },
   {
@@ -2190,11 +2222,15 @@
     "interactions": {
       "es": [
         "Puede interferir con algunos análisis de laboratorio",
-        "Las claras de huevo crudo, si se comen con regularidad durante meses, impiden su absorción"
+        "Las claras de huevo crudo, si se comen con regularidad durante meses, impiden su absorción",
+        "Ácido alfa lipoico: tomados juntos, cada uno puede reducir la absorción del otro.",
+        "Ácido pantoténico (una vitamina B): tomadas juntas, cada una puede reducir la absorción de la otra."
       ],
       "en": [
         "It may interfere with some lab tests",
-        "Raw egg whites, if eaten regularly for months, can prevent its absorption"
+        "Raw egg whites, if eaten regularly for months, can prevent its absorption",
+        "Alpha-lipoic acid: taken together, each can reduce the absorption of the other.",
+        "Pantothenic acid (a B vitamin): taken together, each can reduce the absorption of the other."
       ]
     },
     "foods": {
@@ -2204,6 +2240,14 @@
     "forms": {
       "es": "La mayoría de los multivitamínicos la contienen en cantidades bajas; también hay productos cosméticos para la piel.",
       "en": "Most multivitamins contain it in low amounts; there are also cosmetic products for the skin."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede dar resultados falsamente altos o bajos en muchos análisis de sangre; quizá debas dejarla antes de un análisis."
+      ],
+      "en": [
+        "It can cause falsely high or falsely low results in many blood tests; you may need to stop it before a blood draw."
+      ]
     }
   },
   {
@@ -2441,10 +2485,12 @@
     "reviewed": false,
     "interactions": {
       "es": [
-        "La warfarina, un anticoagulante, interactúa con la vitamina K; puede ser necesario comer menos alimentos con vitamina K"
+        "La warfarina, un anticoagulante, interactúa con la vitamina K; puede ser necesario comer menos alimentos con vitamina K",
+        "Uso largo de antibióticos: puede llevar a una falta de vitamina K."
       ],
       "en": [
-        "Warfarin, a blood thinner, interacts with vitamin K; you may need to eat fewer vitamin K foods"
+        "Warfarin, a blood thinner, interacts with vitamin K; you may need to eat fewer vitamin K foods",
+        "Long-term antibiotic use can lead to a vitamin K shortage."
       ]
     },
     "foods": {
@@ -2801,6 +2847,16 @@
     "foods": {
       "es": "La raíz crece en las mesetas de los Andes y se cultiva como verdura de raíz; es pariente del rábano.",
       "en": "The root grows on the Andes plateaus and is cultivated as a root vegetable; it is related to radish."
+    },
+    "sideEffects": {
+      "es": [
+        "Los extractos podrían actuar como el estrógeno; evítalos si una condición sensible a las hormonas podría empeorar.",
+        "En embarazo y lactancia no se sabe si es segura en cantidades de suplemento; limítate a la que hay en la comida."
+      ],
+      "en": [
+        "Extracts might act like estrogen; avoid them if a hormone-sensitive condition could get worse.",
+        "During pregnancy and breastfeeding it is not known whether supplement amounts are safe; stick to food amounts."
+      ]
     }
   },
   {
@@ -3869,6 +3925,16 @@
     "howToTake": {
       "es": "Se toma por vía oral. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
       "en": "Taken by mouth. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas, vómitos y diarrea intensa si las bayas se comen crudas o sin madurar.",
+        "Otras partes del árbol tienen sustancias tóxicas; cocinar las bayas las elimina."
+      ],
+      "en": [
+        "Nausea, vomiting and severe diarrhea if the berries are eaten raw or unripe.",
+        "Other parts of the tree contain toxic substances; cooking the berries removes them."
+      ]
     }
   },
   {
@@ -4201,6 +4267,10 @@
     "forms": {
       "es": "Clorhidrato y sulfato de berberina; el fabricante vende el clorhidrato en polvo.",
       "en": "Berberine hydrochloride and sulfate; the manufacturer sells the hydrochloride as powder."
+    },
+    "foods": {
+      "es": "Plantas como el sello de oro y la uva de Oregón.",
+      "en": "Plants such as goldenseal and Oregon grape."
     }
   },
   {

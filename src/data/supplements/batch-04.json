@@ -87,6 +87,10 @@
     "forms": {
       "es": "Se vende en polvo y en cápsulas.",
       "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Presente en la sandía.",
+      "en": "Found in watermelon."
     }
   },
   {
@@ -1014,6 +1018,10 @@
     "forms": {
       "es": "Se vende en polvo y en cápsulas.",
       "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Carne roja y lácteos.",
+      "en": "Red meat and dairy."
     }
   },
   {
@@ -1921,7 +1929,15 @@
       },
       "source": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-final-rule-declaring-dietary-supplements-containing-ephedrine"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Puede causar infarto, derrame y muerte, sobre todo si se combina con cafeína u otros estimulantes."
+      ],
+      "en": [
+        "It can cause heart attack, stroke and death, especially when combined with caffeine or other stimulants."
+      ]
+    }
   },
   {
     "id": "higenamine",
@@ -3657,6 +3673,14 @@
     "forms": {
       "es": "Se vende en cápsulas blandas.",
       "en": "Sold as softgels."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias digestivas en algunas personas."
+      ],
+      "en": [
+        "Digestive discomfort in some people."
+      ]
     }
   },
   {
@@ -3832,6 +3856,10 @@
         "Constipation, nausea, headache and stomach pain.",
         "Cough and pain in the back, legs, feet, hands or arms."
       ]
+    },
+    "foods": {
+      "es": "Carne, huevos, lácteos y legumbres.",
+      "en": "Meat, eggs, dairy and legumes."
     }
   },
   {

@@ -2836,7 +2836,11 @@
       },
       "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2711914/"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "Membrana entre la cáscara y la clara del huevo.",
+      "en": "The membrane between the eggshell and the egg white."
+    }
   },
   {
     "id": "marine-collagen",

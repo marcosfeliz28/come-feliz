@@ -173,6 +173,14 @@
     "foods": {
       "es": "Carne roja, pescado, aves y lácteos.",
       "en": "Red meat, fish, poultry and dairy."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas, diarrea u olor corporal parecido al pescado."
+      ],
+      "en": [
+        "Nausea, diarrhea or a fish-like body odor."
+      ]
     }
   },
   {
@@ -253,6 +261,14 @@
     "foods": {
       "es": "Carne roja, aves, pescado y lácteos aportan carnitina, que el cuerpo convierte en esta forma.",
       "en": "Red meat, poultry, fish and dairy provide carnitine, which the body converts into this form."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago, náuseas o inquietud."
+      ],
+      "en": [
+        "Stomach discomfort, nausea or restlessness."
+      ]
     }
   },
   {
@@ -596,6 +612,14 @@
     "foods": {
       "es": "La citrulina está en la sandía, sobre todo en la parte blanca cerca de la cáscara.",
       "en": "Citrulline is found in watermelon, mostly in the white part near the rind."
+    },
+    "sideEffects": {
+      "es": [
+        "Malestar de estómago o diarrea."
+      ],
+      "en": [
+        "Stomach upset or diarrhea."
+      ]
     }
   },
   {
@@ -931,6 +955,14 @@
     "forms": {
       "es": "Se vende como maltodextrina, según la monografía.",
       "en": "Sold as maltodextrin, according to the monograph."
+    },
+    "sideEffects": {
+      "es": [
+        "Si tomas mucho, puede causar hinchazón o diarrea."
+      ],
+      "en": [
+        "If you take a lot, it can cause bloating or diarrhea."
+      ]
     }
   },
   {
@@ -1001,6 +1033,14 @@
     "foods": {
       "es": "Es el azúcar de la uva y la miel; el suplemento se obtiene normalmente del maíz.",
       "en": "It is the sugar in grapes and honey; the supplement is usually made from corn."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar caries si se toma seguido en forma líquida."
+      ],
+      "en": [
+        "It can cause cavities if taken often as a liquid."
+      ]
     }
   },
   {
@@ -1068,6 +1108,14 @@
     "forms": {
       "es": "Polvo fino, sin sabor o con sabor, según el fabricante.",
       "en": "Fine powder, unflavored or flavored, according to the manufacturer."
+    },
+    "sideEffects": {
+      "es": [
+        "Si tomas mucho, puede causar hinchazón o diarrea."
+      ],
+      "en": [
+        "If you take a lot, it can cause bloating or diarrhea."
+      ]
     }
   },
   {
@@ -1142,6 +1190,14 @@
     "foods": {
       "es": "Carne, pescado, huevos, lácteos y legumbres.",
       "en": "Meat, fish, eggs, dairy and legumes."
+    },
+    "sideEffects": {
+      "es": [
+        "Náuseas o malestar de estómago."
+      ],
+      "en": [
+        "Nausea or stomach upset."
+      ]
     }
   },
   {
@@ -1811,6 +1867,14 @@
     "foods": {
       "es": "En pequeñas cantidades en el tomate, el té y alimentos fermentados.",
       "en": "In small amounts in tomatoes, tea and fermented foods."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede dar sueño: ten cuidado si vas a conducir o usar máquinas."
+      ],
+      "en": [
+        "It can cause drowsiness: be careful if you drive or use machinery."
+      ]
     }
   },
   {
@@ -1981,6 +2045,10 @@
     "forms": {
       "es": "Aislado de las hojas de té (Camellia sinensis) o del fruto de Theobroma grandiflorum, o sintético.",
       "en": "Isolate from tea leaves (Camellia sinensis) or Theobroma grandiflorum fruit, or synthetic."
+    },
+    "foods": {
+      "es": "Algunas plantas, como el té kucha.",
+      "en": "Some plants, such as kucha tea."
     }
   },
   {

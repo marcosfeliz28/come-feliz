@@ -439,7 +439,15 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/331.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como suplemento. Un profesional de salud puede decirte qué producto y qué cantidad se ajustan a tu caso.",
+      "en": "Taken by mouth as a supplement. A health professional can tell you which product and amount fit your case."
+    },
+    "forms": {
+      "es": "Suplementos para tomar, cremas para la piel y productos vaginales; hay uno con receta para el tejido vaginal delgado.",
+      "en": "Oral supplements, skin creams and vaginal products; one prescription product exists for thinning vaginal tissue."
+    }
   },
   {
     "id": "quercetin",
@@ -1050,7 +1058,15 @@
       },
       "source": "https://www.nccih.nih.gov/health/evening-primrose-oil"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca como suplemento dietético. Habla con tu proveedor de salud sobre cómo tomarlo, sobre todo si tomas medicinas.",
+      "en": "Taken by mouth as a dietary supplement. Talk with your health care provider about how to take it, especially if you take medicines."
+    },
+    "forms": {
+      "es": "Suplemento dietético para tomar por boca y productos para aplicar en la piel.",
+      "en": "A dietary supplement taken by mouth and products applied to the skin."
+    }
   },
   {
     "id": "flaxseed",
@@ -2347,7 +2363,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/905.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca, como extracto o como polvo del hongo entero. Un proveedor de salud puede indicarte qué producto se ajusta a tu caso.",
+      "en": "Taken by mouth, as an extract or as powdered whole mushroom. A health care provider can tell you which product fits your case."
+    }
   },
   {
     "id": "propolis",
@@ -3029,7 +3049,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/332.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. Un proveedor de salud puede indicarte qué cantidad y por cuánto tiempo, según tu caso.",
+      "en": "Taken by mouth. A health care provider can tell you how much and for how long, based on your case."
+    }
   },
   {
     "id": "bacillus-coagulans",
@@ -3088,7 +3112,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/1185.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma por boca. Si usas antibióticos, tómalo separado de ellos, antes o después, con buen margen de tiempo, como indique la etiqueta o tu médico.",
+      "en": "Taken by mouth. If you use antibiotics, take it apart from them, before or after with a good gap, as the label or your doctor says."
+    }
   },
   {
     "id": "horny-goat-weed",
@@ -3501,7 +3529,11 @@
       },
       "source": "https://www.nccih.nih.gov/health/yohimbe"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Se vende sobre todo como suplemento dietético; la cantidad de yohimbina varía mucho y algunos productos casi no la tienen.",
+      "en": "Sold mostly as a dietary supplement; the amount of yohimbine varies widely and some products have very little."
+    }
   },
   {
     "id": "bitter-orange",
@@ -3665,7 +3697,11 @@
       },
       "source": "https://www.nccih.nih.gov/health/kava"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se toma como bebida de kava, que se prepara con agua y se sirve en bares de kava, o como suplemento dietético.",
+      "en": "Taken as a kava drink, which is prepared with water and served at kava bars, or as a dietary supplement."
+    }
   },
   {
     "id": "chamomile",

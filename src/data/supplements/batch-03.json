@@ -808,6 +808,28 @@
     "forms": {
       "es": "Se vende en polvo y en cápsulas.",
       "en": "Sold as a powder and as capsules."
+    },
+    "foods": {
+      "es": "Huevos, hígado, pescado y soya.",
+      "en": "Eggs, liver, fish and soy."
+    },
+    "sideEffects": {
+      "es": [
+        "Sudor con olor a pescado, presión baja y diarrea, sobre todo en cantidades altas."
+      ],
+      "en": [
+        "Fish-smelling sweat, low blood pressure and diarrhea, mainly with high amounts."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Enfermedad del hígado: consulta con tu médico antes de tomarla.",
+        "Medicamentos: consulta con tu médico antes de tomarla."
+      ],
+      "en": [
+        "Liver disease: ask your doctor before taking it.",
+        "Medicines: ask your doctor before taking it."
+      ]
     }
   },
   {
@@ -978,6 +1000,14 @@
     "foods": {
       "es": "Levadura de cerveza, carne de res, hígado, huevos, pollo, ostras, germen de trigo, brócoli y granos integrales.",
       "en": "Brewer's yeast, beef, liver, eggs, chicken, oysters, wheat germ, broccoli and whole grains."
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos para la diabetes: pueden interactuar; consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Diabetes medicines: they may interact; ask your doctor before using it."
+      ]
     }
   },
   {
@@ -1129,6 +1159,28 @@
     "forms": {
       "es": "Se vende en polvo.",
       "en": "Sold as a powder."
+    },
+    "foods": {
+      "es": "Granos integrales, nueces, legumbres y té.",
+      "en": "Whole grains, nuts, legumes and tea."
+    },
+    "sideEffects": {
+      "es": [
+        "En cantidades altas puede afectar el sistema nervioso."
+      ],
+      "en": [
+        "High amounts can affect the nervous system."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de hígado: consulta con tu médico antes de tomarlo.",
+        "Medicamentos: consulta con tu médico antes de tomarlo."
+      ],
+      "en": [
+        "Liver problems: ask your doctor before taking it.",
+        "Medicines: ask your doctor before taking it."
+      ]
     }
   },
   {
@@ -1183,7 +1235,29 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "Legumbres, cereales y lácteos.",
+      "en": "Legumes, cereals and dairy."
+    },
+    "sideEffects": {
+      "es": [
+        "En cantidades altas puede alterar los niveles de cobre en el cuerpo."
+      ],
+      "en": [
+        "High amounts can change the copper levels in the body."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Problemas de riñón: consulta con tu médico antes de tomarlo.",
+        "Medicamentos: consulta con tu médico antes de tomarlo."
+      ],
+      "en": [
+        "Kidney problems: ask your doctor before taking it.",
+        "Medicines: ask your doctor before taking it."
+      ]
+    }
   },
   {
     "id": "phosphorus",
@@ -1332,7 +1406,19 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "Plantas, granos integrales y agua.",
+      "en": "Plants, whole grains and water."
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos: consulta con tu médico antes de tomar suplementos de silicio."
+      ],
+      "en": [
+        "Medicines: ask your doctor before taking silicon supplements."
+      ]
+    }
   },
   {
     "id": "vanadium",
@@ -1388,7 +1474,29 @@
       },
       "source": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "Hongos, mariscos y cereales.",
+      "en": "Mushrooms, shellfish and cereals."
+    },
+    "sideEffects": {
+      "es": [
+        "En cantidades altas puede causar molestias digestivas."
+      ],
+      "en": [
+        "High amounts can cause digestive discomfort."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Diabetes: consulta con tu médico antes de tomarlo.",
+        "Medicamentos: consulta con tu médico antes de tomarlo."
+      ],
+      "en": [
+        "Diabetes: ask your doctor before taking it.",
+        "Medicines: ask your doctor before taking it."
+      ]
+    }
   },
   {
     "id": "magnesium-citrate",
@@ -2778,6 +2886,10 @@
     "foods": {
       "es": "Es un alga marrón que crece en el Mar Báltico, el océano Atlántico y el Pacífico Norte.",
       "en": "It is a brown seaweed that grows in the Baltic Sea, the Atlantic Ocean and the North Pacific."
+    },
+    "forms": {
+      "es": "Alga entera o extracto del alga.",
+      "en": "Whole seaweed or seaweed extract."
     }
   },
   {
@@ -3167,6 +3279,10 @@
     "forms": {
       "es": "Se vende en polvo para mezclar con agua u otro líquido.",
       "en": "Sold as a powder to mix with water or another liquid."
+    },
+    "foods": {
+      "es": "Arroz, de donde se extrae.",
+      "en": "Rice, where it is extracted from."
     }
   },
   {
@@ -3260,6 +3376,10 @@
     "forms": {
       "es": "Se vende en polvo para mezclar con agua u otro líquido.",
       "en": "Sold as a powder to mix with water or another liquid."
+    },
+    "foods": {
+      "es": "Semilla del cáñamo, de donde se obtiene.",
+      "en": "Hemp seed, where it comes from."
     }
   },
   {
@@ -3546,6 +3666,14 @@
         "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
         "Pregnancy or breastfeeding: talk with your doctor before using it."
       ]
+    },
+    "forms": {
+      "es": "Se vende en polvo para mezclar con agua u otro líquido.",
+      "en": "Sold as a powder to mix with water or another liquid."
+    },
+    "foods": {
+      "es": "Papa (patata), de donde se extrae.",
+      "en": "Potato, where it is extracted from."
     }
   },
   {
@@ -3630,6 +3758,14 @@
         "Liver or kidney problems, if you take a lot of protein: talk with your doctor.",
         "Pregnancy or breastfeeding: talk with your doctor before using it."
       ]
+    },
+    "forms": {
+      "es": "Se vende en polvo de grillos secos y molidos.",
+      "en": "Sold as a powder made from dried, ground crickets."
+    },
+    "foods": {
+      "es": "Grillos secos y molidos.",
+      "en": "Dried, ground crickets."
     }
   },
   {
@@ -3719,6 +3855,10 @@
     "foods": {
       "es": "Germen de trigo y otros granos.",
       "en": "Wheat germ and other grains."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
     }
   },
   {
@@ -3808,6 +3948,10 @@
     "foods": {
       "es": "Pescado, carnes, huevos y leche.",
       "en": "Fish, meat, eggs and milk."
+    },
+    "forms": {
+      "es": "Se vende en polvo.",
+      "en": "Sold as a powder."
     }
   },
   {
@@ -4256,6 +4400,10 @@
       "en": [
         "Pregnancy or breastfeeding: talk with your doctor before using it."
       ]
+    },
+    "foods": {
+      "es": "Mariscos y carnes.",
+      "en": "Shellfish and meat."
     }
   }
 ]

@@ -1344,6 +1344,14 @@
     "forms": {
       "es": "Se vende como fibra en polvo y en otras formas por boca.",
       "en": "Sold as a fiber powder and in other oral forms."
+    },
+    "sideEffects": {
+      "es": [
+        "Gases o hinchazón al principio."
+      ],
+      "en": [
+        "Gas or bloating at first."
+      ]
     }
   },
   {
