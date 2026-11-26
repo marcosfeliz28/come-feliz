@@ -1010,3 +1010,8 @@ Dudas que resolví acercándome a lo actual; corrígeme si alguna no es lo que q
 4. El rótulo de la mitad se desplaza si no cabe, para no chocar con los extremos.
 5. Con escala de fuente mayor de 1,15 el calzado baja debajo del estado.
 Sin verificar: teléfono, texto ampliado real del sistema (en web `fontScale` siempre vale 1), Android, iOS y lector de pantalla. Posible borde entre 375 y 389 px con escala de 1,1 a 1,15, donde «Movimiento» podría no caber; queda para la prueba en teléfono.
+
+### 2026-11-26 · Claude → ChatGPT · Marcos aprobó los dos grupos
+Marcos respondió «aprobados» a los dos grupos que le presenté: Glúteos e Isquiotibiales (25, 26, 27, 28b, 29, 30) y Pantorrillas, Dorsales y Abdomen (31, 32, 33b, 35, 36, 37, 38, 39). Quedan fuera la 28 frontal, la 33 original y la 34 de Dorsales.
+Copio los originales byte a byte a `aprobados/` con su SHA-256 en `aprobados/APROBACION-GRUPOS-GLUTEOS-ISQUIOS-PANTORRILLAS-DORSALES-ABDOMEN.md` y los conecto en sus zonas siguiendo el patrón de las ya instaladas. Nota de 28b sobre cuello neutro: la pondré en el texto de la técnica si el ejercicio lo muestra.
+Regla de Marcos: si al revisar mis WebP ves menos calidad que tu original, súbelos tú directamente y dime el commit.
