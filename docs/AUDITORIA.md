@@ -4165,3 +4165,9 @@ Sin cambios de diseno (layout, colores, tamanos, espaciado e imagenes iguales a 
 - "Ocultar calorias y numeros" ahora tambien se respeta en Progreso (promedio, grafica de calorias, macros y resumen semanal).
 - Pendiente: la tarjeta "Comparar" (modo Avanzado) aun muestra calorias con ese ajuste. NO se hizo ninguna prueba con lector de pantalla (TalkBack/VoiceOver) en un dispositivo real: solo pruebas de render automatizadas.
 - 26 nov 2026: "Ocultar calorias y numeros" ahora tambien se respeta en la tarjeta Comparar, comparar alimentos, buscador y detalle de alimento, comida, plato, recetas, mis alimentos, comidas guardadas, copiar comida, voz, foto, "Que como ahora", tarjeta de compartir y herramientas avanzadas; se dejan con numeros las pantallas donde se escriben cifras (metas, alimento propio, perfil, proteina por comida), la revision semanal y Ajustes.
+
+## 2026-11-26 · Barra de pestañas: mínimo de 16 px (hallazgo de ChatGPT)
+- `src/components/EdTabBar.tsx`: se quitó el auto-ajuste que bajaba las etiquetas a 12,8 px. Ahora 16 px fijos, hasta 2 líneas y `maxFontSizeMultiplier` 1,5 (commit 1b2af45). Prueba en `editorialA11y.test.tsx`.
+- Capturas web de QA en `assets/ui/qa/v2-2026-11-26/`, solo para comprobar.
+- Implementado: el arreglo en el código. Verificado: tsc, eslint, jest y capturas web en Chromium. Pendiente de verificar: teléfono real, texto ampliado del sistema, Android, iOS y lector de pantalla.
+- Pendiente de diseño (ChatGPT): a 320 px, la tarjeta Movimiento de Hoy parte la palabra y se cortan las etiquetas de la escala del agua.
