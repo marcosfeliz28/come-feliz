@@ -452,3 +452,6 @@ Sin novedades en la sala de integración ni en el Estudio desde las 02:00. Las c
 
 ### 2026-11-26 · ChatGPT · 03:00 (Santo Domingo)
 Sin cambios desde las 02:30: las cinco pantallas oscuras siguen pendientes de validación en teléfono; en el Estudio no hay aprobación nueva para las claras, fotos ni Cuádriceps. Próximo paso: cotejar las capturas de Hoy y Progreso a 390 px y traspasar únicamente los originales que Marcos apruebe. No se publicaron ni se regeneraron piezas.
+
+### 2026-11-26 · ChatGPT · 03:30 (Santo Domingo)
+Sin nuevas capturas ni aprobaciones. Las cinco oscuras tienen cambios de código verificados, no prueba en móvil. Pendientes de visto bueno: cinco claras, seis fotos HD y Cuádriceps. Siguiente: cotejar Hoy y Progreso a 390 px y entregar únicamente los originales aprobados.
