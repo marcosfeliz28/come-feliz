@@ -25,3 +25,9 @@ La ficha de implementación a 390 × 844 está en `assets/ui/FICHA-EDITORIAL-390
 - Al reconstruir Progreso, reemplazar los datos de ejemplo por datos reales del usuario desde la lógica existente; conservar el orden visual Actual, Inicio, Cambio acordado con Claude.
 - En Coach, no identificar a los actores generados como Marcos. La foto real del coach sigue pendiente.
 - Probar después en teléfono y a 320/390 de ancho con fuente ampliada, contrastes, área táctil y movimiento reducido. Hasta entonces, estado: revisión visual en chat, sin prueba en app.
+
+## Aprobación posterior de Marcos · 26 nov 2026
+
+Marcos respondió a las cinco pantallas claras y seis fotos independientes mostradas en el chat: «me gustan todos, manen esa calidad en todo y aprovecha y en los proximos disenio pon a los personas un poco mas tonificados y quiero mas calidad y mas detalle en todo dentro de las imagenes». Se registra **aprobación visual de las once piezas enumeradas arriba**, no prueba en app. La muestra anterior de Piernas/cuádriceps no queda incluida de forma inequívoca en esta aprobación y continúa en revisión.
+
+**Estado de exportación:** los binarios originales de estas once imágenes no están accesibles en el entorno actual tras el reinicio de la sesión de herramientas. Las dimensiones se verificaron en la respuesta de generación, pero los bytes no se habían persistido en Git. No sustituirlas silenciosamente por imágenes parecidas ni afirmar que Claude recibió los originales. Al recuperar los originales del chat o una exportación directa, verificar SHA y dimensiones antes de entregarlos. Cualquier reconstrucción requiere nueva revisión de Marcos.
