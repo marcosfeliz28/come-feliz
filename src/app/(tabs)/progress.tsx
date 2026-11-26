@@ -10,7 +10,7 @@ import { CalorieChart, LineChart, MacroSplit, type ChartBar } from '../../compon
 import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
-import { DisplayText, ED, EdScreen } from '../../components/editorial';
+import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { NoRecordsCard, ProgressHero, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
 import { Card, Chip, Divider, EmptyState, InfoNote, ListRow, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, listWorkoutSetsForDate, type DayTotals, type WeightRow } from '../../db/repo';
@@ -148,10 +148,10 @@ export default function ProgressScreen() {
       </View>
 
       {/* What the app already showed on this screen, kept below the design. */}
-      <View style={{ paddingHorizontal: ED.margin + 8, paddingTop: 16, gap: spacing.xl }}>
-      <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: 28 }}>
+      <View style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
+      <EdSectionTitle>
         {t('editorial.moreProgress')}
-      </DisplayText>
+      </EdSectionTitle>
       <Segmented<Range>
         value={range}
         onChange={setRange}

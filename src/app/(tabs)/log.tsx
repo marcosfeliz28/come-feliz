@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, View, type ImageSourcePropType } from 'react-native';
 
-import { DisplayText, ED, EdBrand, EdButton, EdScreen, EdTitle } from '../../components/editorial';
+import { ED, EdBrand, EdButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { FOOD_PHOTOS } from '../../components/foodPhotos';
 import { Text, TextInput } from '../../components/typography';
 import { getEntriesForDate } from '../../db/repo';
@@ -14,7 +14,7 @@ import { formatDayMonthLong } from '../../lib/format';
 import { suggestedMeal } from '../../lib/meals';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { useApp } from '../../store/app';
-import { font, useColors } from '../../theme';
+import { ED_RADIUS, edType, useColors } from '../../theme';
 
 const MEAL_ICON: Record<MealType, keyof typeof MaterialCommunityIcons.glyphMap> = {
   breakfast: 'coffee-outline',
@@ -61,14 +61,14 @@ export default function LogScreen() {
   return (
     <EdScreen>
       <EdBrand leafFirst />
-      <EdTitle title={t('editorial.logTitle')} size={34} />
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: ED.inset }}>
+      <EdTitle title={t('editorial.logTitle')} />
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: ED.inset }}>
         <Ionicons name="calendar-outline" size={26} color={c.edMint} />
-        <Text style={{ color: c.text, fontSize: font.large }}>{`${t('common.today')}, ${formatDayMonthLong(date, locale)}`}</Text>
+        <Text style={[{ color: c.text }, edType('body')]}>{`${t('common.today')}, ${formatDayMonthLong(date, locale)}`}</Text>
       </View>
 
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap, paddingTop: 4 }}>
-        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 14, borderRadius: 12, backgroundColor: c.edCream }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 14, borderRadius: ED_RADIUS.field, backgroundColor: c.edCream }}>
           <Ionicons name="search" size={24} color={c.edOnCream} />
           <TextInput
             value={query}
@@ -78,7 +78,7 @@ export default function LogScreen() {
             placeholder={t('editorial.searchPlaceholder')}
             placeholderTextColor={c.edOnCreamMuted}
             accessibilityLabel={t('editorial.searchLabel')}
-            style={{ flex: 1, minHeight: 52, color: c.edOnCream, fontSize: font.large, outlineWidth: 0 } as object}
+            style={[{ flex: 1, minHeight: 52, color: c.edOnCream, outlineWidth: 0 }, edType('label')] as object}
           />
           {query.trim().length >= 2 && (
             <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', marginRight: -8 }}>
@@ -106,14 +106,12 @@ export default function LogScreen() {
         </View>
       </View>
 
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: 230, marginTop: 4, backgroundColor: c.inverse }}>
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ height: 230, marginTop: 4, marginHorizontal: ED.margin, borderRadius: ED.photoRadius, overflow: 'hidden', backgroundColor: c.inverse }}>
         <Image source={photo} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
       </View>
 
-      <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: 32, paddingHorizontal: ED.inset, paddingTop: 8 }}>
-        {t('editorial.mealsToday')}
-      </DisplayText>
-      <View style={{ paddingHorizontal: ED.margin, gap: 10 }}>
+      <EdSectionTitle style={{ paddingHorizontal: ED.inset, paddingTop: ED.group - ED.gap }}>{t('editorial.mealsToday')}</EdSectionTitle>
+      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
         {MEAL_TYPES.map((m) => {
           const items = entries.filter((e) => e.meal === m);
           const summary = items.length > 0 ? items.map((e) => e.name).join(', ') : t('editorial.mealNone');
@@ -128,7 +126,7 @@ export default function LogScreen() {
                 minHeight: 76,
                 flexDirection: 'row',
                 alignItems: 'center',
-                borderRadius: 12,
+                borderRadius: ED.cardRadius,
                 borderWidth: 1,
                 borderColor: c.edBorder,
                 backgroundColor: c.edCard,
@@ -140,8 +138,8 @@ export default function LogScreen() {
                 <MaterialCommunityIcons name={MEAL_ICON[m]} size={32} color={c.edMint} />
               </View>
               <View style={{ flex: 1, paddingVertical: 12, paddingLeft: 14, gap: 2 }}>
-                <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{name}</Text>
-                <Text numberOfLines={2} style={{ color: c.text, fontSize: font.body }}>
+                <Text style={[{ color: c.text }, edType('label')]}>{name}</Text>
+                <Text numberOfLines={2} style={[{ color: c.text }, edType('body')]}>
                   {summary}
                 </Text>
               </View>
@@ -149,7 +147,7 @@ export default function LogScreen() {
             </Pressable>
           );
         })}
-        <EdButton title={t('editorial.addFood')} icon="add" height={60} onPress={() => router.push({ pathname: '/add', params: { meal, date } })} style={{ marginTop: 6 }} />
+        <EdButton title={t('editorial.addFood')} icon="add" onPress={() => router.push({ pathname: '/add', params: { meal, date } })} style={{ marginTop: ED.gap }} />
       </View>
     </EdScreen>
   );

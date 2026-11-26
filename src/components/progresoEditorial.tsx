@@ -8,7 +8,7 @@ import Svg, { Circle, Line, Polyline, Text as SvgText } from 'react-native-svg';
 import { currentLocale } from '../i18n';
 import { formatNumber, formatWeekdayShort } from '../lib/format';
 import type { Locale } from '../lib/types';
-import { font, FONT_FAMILY, useColors } from '../theme';
+import { edType, FONT_FAMILY, useColors } from '../theme';
 import { CardTitle, DisplayText, ED, EdBrand, EdButton, EdCard, Fade, PhotoReserve } from './editorial';
 import { Text } from './typography';
 
@@ -26,16 +26,16 @@ export function ProgressHero({ title, subtitle }: { title: string; subtitle: str
   return (
     <View style={{ minHeight: 300, justifyContent: 'flex-end', overflow: 'hidden', paddingBottom: 18 }}>
       <PhotoReserve />
-      <Fade color="#0A2018" from={0} to={1} style={{ top: '30%' }} />
+      <Fade color={c.edBackground} from={0} to={1} style={{ top: '30%' }} />
       <View style={{ position: 'absolute', left: 0, right: 0, top: 0 }}>
         <SafeTop />
         <EdBrand leafFirst spaced />
       </View>
       <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingTop: 96 }}>
-        <DisplayText accessibilityRole="header" style={{ color: '#FFFFFF', fontSize: 44, lineHeight: 50 }}>
+        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: '#FFFFFF' }, edType('screenTitle')]}>
           {title}
         </DisplayText>
-        <Text style={{ color: '#FFFFFF', fontFamily: font.display, fontStyle: 'italic', fontSize: 26 }}>{subtitle}</Text>
+        <Text style={[{ color: '#FFFFFF' }, edType('cardTitle'), { fontStyle: 'italic', fontWeight: '400' }]}>{subtitle}</Text>
         <View style={{ width: 52, height: 3, borderRadius: 2, backgroundColor: c.edPeach, marginTop: 8 }} />
       </View>
     </View>
@@ -96,12 +96,12 @@ export function WeekWeightCard({
     : t('editorial.weightChartA11yNone');
 
   return (
-    <EdCard style={{ gap: 10 }}>
+    <EdCard style={{ gap: ED.gap }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={{ width: 44, height: 44, borderRadius: 10, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
           <MaterialCommunityIcons name="scale-bathroom" size={28} color={c.edOnMint} />
         </View>
-        <CardTitle style={{ fontSize: 28 }}>{t('editorial.weightTitle')}</CardTitle>
+        <CardTitle>{t('editorial.weightTitle')}</CardTitle>
       </View>
       <View accessible accessibilityLabel={a11y} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
         {width > 0 && (
@@ -131,25 +131,27 @@ export function WeekWeightCard({
       </View>
       {weights.length === 0 ? (
         <View style={{ gap: 8 }}>
-          <Text style={{ color: c.text, fontSize: font.body }}>{t('editorial.weightNone')}</Text>
-          <EdButton title={t('editorial.weightAdd')} tone="mint" height={48} onPress={onLog} />
+          <Text style={[{ color: c.text }, edType('body')]}>{t('editorial.weightNone')}</Text>
+          <EdButton title={t('editorial.weightAdd')} tone="mint" onPress={onLog} />
         </View>
       ) : (
-        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ flexDirection: 'row' }}>
-          {[
-            { label: `${t('editorial.weightStart')} (${cap(formatWeekdayShort(first.date, locale))})`, value: `${n1(first.value)} ${unit}`, mint: false },
-            { label: `${t('editorial.weightNow')} (${cap(formatWeekdayShort(last.date, locale))})`, value: `${n1(last.value)} ${unit}`, mint: false },
-            { label: t('editorial.weightChange'), value: weights.length > 1 ? changeText : '—', mint: weights.length > 1 },
-          ].map((s, i) => (
-            <View key={s.label} style={{ flex: 1, paddingLeft: i === 0 ? 0 : 10, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
-              <Text numberOfLines={1} style={{ color: c.text, fontSize: font.small }}>
-                {s.label}
-              </Text>
-              <Text numberOfLines={1} style={{ color: s.mint ? c.edMint : c.text, fontSize: font.large, fontWeight: '700' }}>
-                {s.value}
-              </Text>
-            </View>
-          ))}
+        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: ED.gap }}>
+          {/* The weight figure now is the main data (36/42); start and change follow as secondary data (24/30). */}
+          <View style={{ gap: 2 }}>
+            <Text style={[{ color: c.text }, edType('label')]}>{`${t('editorial.weightNow')} (${cap(formatWeekdayShort(last.date, locale))})`}</Text>
+            <Text style={[{ color: c.text }, edType('dataMain')]}>{`${n1(last.value)} ${unit}`}</Text>
+          </View>
+          <View style={{ flexDirection: 'row' }}>
+            {[
+              { label: `${t('editorial.weightStart')} (${cap(formatWeekdayShort(first.date, locale))})`, value: `${n1(first.value)} ${unit}`, mint: false },
+              { label: t('editorial.weightChange'), value: weights.length > 1 ? changeText : '—', mint: weights.length > 1 },
+            ].map((s, i) => (
+              <View key={s.label} style={{ flex: 1, paddingLeft: i === 0 ? 0 : ED.padCompact, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
+                <Text style={[{ color: c.text }, edType('label')]}>{s.label}</Text>
+                <Text style={[{ color: s.mint ? c.edMint : c.text }, edType('dataSecondary')]}>{s.value}</Text>
+              </View>
+            ))}
+          </View>
         </View>
       )}
     </EdCard>
@@ -162,21 +164,21 @@ export function WeekMovementCard({ sets, activeDays }: { sets: number; activeDay
   const c = useColors();
   const locale = currentLocale();
   return (
-    <EdCard style={{ gap: 10 }}>
+    <EdCard style={{ gap: ED.gap }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={{ width: 44, height: 44, borderRadius: 10, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
           <MaterialCommunityIcons name="run-fast" size={28} color={c.edOnMint} />
         </View>
-        <CardTitle style={{ fontSize: 28 }}>{t('editorial.movementWeekTitle')}</CardTitle>
+        <CardTitle>{t('editorial.movementWeekTitle')}</CardTitle>
       </View>
       <View style={{ flexDirection: 'row' }}>
         {[
           { v: formatNumber(sets, locale), l: t('editorial.movementWeekSets') },
           { v: formatNumber(activeDays, locale), l: t('editorial.movementWeekDays') },
         ].map((s, i) => (
-          <View key={s.l} accessible accessibilityLabel={`${s.l}: ${s.v}`} style={{ flex: 1, paddingLeft: i === 0 ? 0 : 10, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
-            <Text style={{ color: c.text, fontFamily: font.display, fontWeight: '700', fontSize: 28 }}>{s.v}</Text>
-            <Text style={{ color: c.text, fontSize: font.small }}>{s.l}</Text>
+          <View key={s.l} accessible accessibilityLabel={`${s.l}: ${s.v}`} style={{ flex: 1, paddingLeft: i === 0 ? 0 : ED.padCompact, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
+            <Text style={[{ color: c.text }, edType('dataSecondary')]}>{s.v}</Text>
+            <Text style={[{ color: c.text }, edType('label')]}>{s.l}</Text>
           </View>
         ))}
       </View>
@@ -189,9 +191,9 @@ export function NoRecordsCard() {
   const { t } = useTranslation();
   const c = useColors();
   return (
-    <EdCard style={{ gap: 6 }}>
-      <CardTitle style={{ fontSize: 24 }}>{t('editorial.emptyTitle')}</CardTitle>
-      <Text style={{ color: c.text, fontSize: font.body }}>{t('editorial.emptyText')}</Text>
+    <EdCard style={{ gap: 8 }}>
+      <CardTitle>{t('editorial.emptyTitle')}</CardTitle>
+      <Text style={[{ color: c.text }, edType('body')]}>{t('editorial.emptyText')}</Text>
     </EdCard>
   );
 }

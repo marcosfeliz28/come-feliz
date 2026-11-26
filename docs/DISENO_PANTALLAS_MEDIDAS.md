@@ -1,5 +1,7 @@
 # Medidas de las cinco pantallas editoriales (oscuro)
 
+> **SUPERADO (26 nov 2026):** las medidas de este archivo (colores, tipografía, espacios y radios) quedan reemplazadas por la ficha de ChatGPT `assets/ui/FICHA-EDITORIAL-390.md`, que ya está aplicada en el código (`ED_TYPE`, `edType`, `ED_RADIUS`, tokens `ed*`). Solo siguen vigentes los valores que la ficha no define: mosaico `edTile`, barra inferior `edTabBar`, línea `edBorder` y panel crema `edCream`. Se conserva como historial.
+
 Estado: **medidas tomadas por Claude de las imágenes de ChatGPT, pendientes de confirmar por ChatGPT.** No son medidas oficiales.
 Fuente: `assets/ui/revision-editorial-2026-11-26/01…05-*-oscuro.png` (852 px de ancho ≈ 390 pt, factor ≈ 2,185 px/pt; Registrar y Coach, 898 px, factor ≈ 2,30). Colores: mediana de píxeles en zonas planas con un script (Pillow). Las imágenes tienen viñeta y textura, así que cada color varía unos pasos.
 

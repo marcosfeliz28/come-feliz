@@ -4,7 +4,7 @@ import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { tabBarSidePadding } from '../lib/webLayout';
-import { font, useColors } from '../theme';
+import { edType, useColors } from '../theme';
 import { TabIcon, type TabIconName } from './TabIcon';
 import { Text } from './typography';
 
@@ -51,7 +51,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
               {focused ? (
                 <View style={{ alignItems: 'center', justifyContent: 'center', gap: 2, minWidth: 84, height: 60, paddingHorizontal: 6, borderRadius: 16, backgroundColor: c.edMint }}>
                   <Ionicons name="add-circle-outline" size={26} color={c.edOnMint} />
-                  <Text numberOfLines={1} style={{ color: c.edOnMint, fontSize: font.small, fontWeight: '700' }}>
+                  <Text numberOfLines={1} style={[{ color: c.edOnMint }, edType('tab')]}>
                     {title}
                   </Text>
                 </View>
@@ -63,7 +63,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
                     <Ionicons name="add" size={32} color={c.edOnPeach} />
                   </View>
                   <View style={{ height: 30 }} />
-                  <Text numberOfLines={1} style={{ color: c.text, fontSize: font.small }}>
+                  <Text numberOfLines={1} style={[{ color: c.text }, edType('tab')]}>
                     {title}
                   </Text>
                 </>
@@ -75,7 +75,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
         return (
           <Pressable key={route.key} {...common} accessibilityRole="tab" style={({ pressed }) => ({ flex: 1, minHeight: 68, alignItems: 'center', justifyContent: 'center', gap: 2, opacity: pressed ? 0.8 : 1 })}>
             <TabIcon name={ICON[route.name] ?? 'hoy'} size={26} color={color} focused={focused} />
-            <Text numberOfLines={1} style={{ color, fontSize: font.small, fontWeight: focused ? '700' : '400' }}>
+            <Text numberOfLines={1} style={[{ color }, edType('tab')]}>
               {title}
             </Text>
             {focused && <View style={{ position: 'absolute', bottom: 3, width: 36, height: 3, borderRadius: 2, backgroundColor: c.edMint }} />}

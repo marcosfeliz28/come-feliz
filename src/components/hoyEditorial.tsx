@@ -10,7 +10,7 @@ import { formatNumber } from '../lib/format';
 import { isDone, type Habit, type HabitsState } from '../lib/habits';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
-import { font, useColors } from '../theme';
+import { ED_RADIUS, edType, useColors } from '../theme';
 import { CardTitle, ED, EdButton, EdCard, Fade, PhotoReserve } from './editorial';
 import { FoodArt } from './FoodArt';
 import { Text } from './typography';
@@ -37,14 +37,14 @@ export function MoveRoutineCard({ onPress }: { onPress: () => void }) {
       style={({ pressed }) => ({ flex: 1, minHeight: 320, borderRadius: ED.photoRadius, overflow: 'hidden', borderWidth: 1, borderColor: c.edBorder, justifyContent: 'flex-end', opacity: pressed ? 0.9 : 1 })}
     >
       <PhotoReserve />
-      <Fade color="#0A2018" from={0} to={0.85} style={{ top: '45%' }} />
-      <View style={{ padding: ED.pad, gap: 8 }}>
-        <Text accessibilityRole="header" style={{ color: '#FFFFFF', fontFamily: font.display, fontWeight: '700', fontSize: 26, lineHeight: 30 }}>
+      <Fade color={c.edBackground} from={0} to={0.85} style={{ top: '45%' }} />
+      <View style={{ padding: ED.padCompact, gap: 8 }}>
+        <Text accessibilityRole="header" style={[{ color: '#FFFFFF' }, edType('cardTitle')]}>
           {t('editorial.moveCardTitle')}
         </Text>
-        <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 8 }}>
-          <Text style={{ flex: 1, color: '#FFFFFF', fontSize: font.body }}>{t('editorial.moveCardText')}</Text>
-          <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
+        <View style={{ gap: 8 }}>
+          <Text style={[{ color: '#FFFFFF' }, edType('body')]}>{t('editorial.moveCardText')}</Text>
+          <View style={{ alignSelf: 'flex-end', width: 48, height: 48, borderRadius: 24, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
             <Ionicons name="arrow-forward" size={26} color={c.edOnMint} />
           </View>
         </View>
@@ -80,7 +80,7 @@ export function WaterCard({ ml, goalMl, onChange }: { ml: number; goalMl: number
   const ticks = [1, 0.75, 0.5, 0.25, 0].map((f) => Math.round((goalMl * f) / 10) * 10);
 
   return (
-    <EdCard style={{ padding: 12, gap: 6 }}>
+    <EdCard style={{ padding: ED.padCompact, gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
         <CardTitle>{t('editorial.waterTitle')}</CardTitle>
         <Pressable
@@ -90,7 +90,7 @@ export function WaterCard({ ml, goalMl, onChange }: { ml: number; goalMl: number
           }}
           accessibilityRole="button"
           accessibilityLabel={t('editorial.waterEdit')}
-          style={({ pressed }) => ({ width: 48, height: 48, marginRight: -10, marginTop: -8, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+          style={({ pressed }) => ({ width: 48, height: 48, marginRight: -14, marginTop: -12, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
         >
           <Ionicons name="pencil-outline" size={22} color={c.text} />
         </Pressable>
@@ -98,9 +98,9 @@ export function WaterCard({ ml, goalMl, onChange }: { ml: number; goalMl: number
       <Text
         accessible
         accessibilityLabel={t('diary.waterA11y', { current: n(ml), goal: n(goalMl) })}
-        style={{ color: c.text, fontSize: font.body, fontVariant: ['tabular-nums'], marginTop: -8 }}
+        style={[{ color: c.text }, edType('note'), { fontVariant: ['tabular-nums'] }]}
       >
-        <Text style={{ color: c.edMint, fontSize: 22, fontWeight: '700' }}>{n(ml)}</Text>
+        <Text style={[{ color: c.edMint }, edType('dataSecondary')]}>{n(ml)}</Text>
         {` / ${n(goalMl)} ml`}
       </Text>
 
@@ -135,7 +135,7 @@ export function WaterCard({ ml, goalMl, onChange }: { ml: number; goalMl: number
             accessibilityState={{ disabled: ml <= 0 }}
             style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: ml <= 0 ? 0.45 : pressed ? 0.6 : 1 })}
           >
-            <Text style={{ color: c.edMint, fontSize: font.body, fontWeight: '700' }}>{t('diary.waterRemoveShort')}</Text>
+            <Text style={[{ color: c.edMint }, edType('button')]}>{t('diary.waterRemoveShort')}</Text>
           </Pressable>
         </View>
       ) : (
@@ -158,7 +158,7 @@ export function WaterCard({ ml, goalMl, onChange }: { ml: number; goalMl: number
                   <Text
                     key={v}
                     numberOfLines={1}
-                    style={{ position: 'absolute', left: 6, top: (i * (SCALE_H - 20)) / 4, color: c.textMuted, fontSize: font.small, lineHeight: 20, fontVariant: ['tabular-nums'] }}
+                    style={{ position: 'absolute', left: 6, top: (i * (SCALE_H - 20)) / 4, color: c.textMuted, ...edType('note'), fontVariant: ['tabular-nums'] }}
                   >
                     {n(v)}
                   </Text>
@@ -166,7 +166,7 @@ export function WaterCard({ ml, goalMl, onChange }: { ml: number; goalMl: number
               </View>
             </View>
           </View>
-          <EdButton title={t('diary.waterAddShort')} accessibilityLabel={t('diary.waterAdd')} onPress={() => change(ml + GLASS_ML)} height={48} />
+          <EdButton title={t('diary.waterAddShort')} accessibilityLabel={t('diary.waterAdd')} onPress={() => change(ml + GLASS_ML)} />
         </>
       )}
     </EdCard>
@@ -179,27 +179,25 @@ export function MovementCard({ sets, onOpen }: { sets: number; onOpen: () => voi
   const c = useColors();
   const state = sets > 0 ? t('editorial.movementSets', { count: sets }) : t('editorial.movementNone');
   return (
-    <EdCard style={{ padding: 12, gap: 8 }}>
+    <EdCard style={{ padding: ED.padCompact, gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' }}>
-        <CardTitle style={{ fontSize: 22, flex: 1, paddingTop: 2 }}>{t('editorial.movementTitle')}</CardTitle>
+        <CardTitle style={{ flex: 1, paddingTop: 2 }}>{t('editorial.movementTitle')}</CardTitle>
         <Pressable
           onPress={() => Alert.alert(t('editorial.movementTitle'), t('editorial.movementInfoText'), [{ text: t('common.ok') }])}
           accessibilityRole="button"
           accessibilityLabel={t('editorial.movementInfo')}
-          style={({ pressed }) => ({ width: 48, height: 48, marginRight: -12, marginTop: -10, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+          style={({ pressed }) => ({ width: 48, height: 48, marginRight: -16, marginTop: -14, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
         >
           <Ionicons name="information-circle-outline" size={24} color={c.text} />
         </Pressable>
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <MaterialCommunityIcons name="shoe-sneaker" size={30} color={c.edMint} />
-        <Text style={{ flex: 1, color: c.text, fontSize: font.body }}>{t('editorial.movementToday')}</Text>
+        <Text style={[{ flex: 1, color: c.text }, edType('body')]}>{t('editorial.movementToday')}</Text>
       </View>
       <EdButton
         title={state}
         tone="outline"
-        height={48}
-        textSize={font.body}
         onPress={onOpen}
         accessibilityLabel={t('editorial.movementOpenA11y', { state })}
       />
@@ -250,11 +248,11 @@ export function MealPhotoCard({ entries, onOpen, onAdd }: { entries: LogEntry[];
         </View>
       )}
       <Fade color="#16120D" from={0.97} to={0} direction="right" style={{ width: '66%' }} />
-      <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '46%', padding: ED.pad, justifyContent: 'center', gap: 6 }}>
-        <Text accessibilityRole="header" style={{ color: '#FFFFFF', fontFamily: font.display, fontWeight: '700', fontSize: 24, lineHeight: 28 }}>
+      <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '46%', padding: ED.pad, justifyContent: 'center', gap: 8 }}>
+        <Text accessibilityRole="header" style={[{ color: '#FFFFFF' }, edType('cardTitle')]}>
           {t('editorial.mealCardTitle')}
         </Text>
-        <Text numberOfLines={4} style={{ color: '#FFFFFF', fontSize: font.body }}>
+        <Text numberOfLines={4} style={[{ color: '#FFFFFF' }, edType('body')]}>
           {text}
         </Text>
       </View>
@@ -273,9 +271,9 @@ export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal
   const { t } = useTranslation();
   const c = useColors();
   return (
-    <EdCard style={{ gap: 10 }}>
+    <EdCard style={{ gap: ED.gap }}>
       <CardTitle>{t('editorial.nutritionTitle')}</CardTitle>
-      <View style={{ flexDirection: 'row', gap: 8 }}>
+      <View style={{ flexDirection: 'row', gap: ED.gap }}>
         {MEAL_TYPES.filter((m): m is 'breakfast' | 'lunch' | 'dinner' => m !== 'snack').map((meal) => {
           const logged = entries.some((e) => e.meal === meal);
           const name = t(`meals.${meal}`);
@@ -285,10 +283,10 @@ export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal
               onPress={() => onMeal(meal, logged)}
               accessibilityRole="button"
               accessibilityLabel={t(logged ? 'editorial.mealDoneA11y' : 'editorial.mealTodoA11y', { meal: name })}
-              style={({ pressed }) => ({ flex: 1, minHeight: 104, borderRadius: 12, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 2, opacity: pressed ? 0.8 : 1 })}
+              style={({ pressed }) => ({ flex: 1, minHeight: 104, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 2, opacity: pressed ? 0.8 : 1 })}
             >
               <MaterialCommunityIcons name={MEAL_ICON[meal]} size={30} color={c.text} />
-              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} style={{ color: c.text, fontSize: font.body }}>
+              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} style={[{ color: c.text }, edType('label')]}>
                 {name}
               </Text>
               <Ionicons name={logged ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={logged ? c.edMint : c.textMuted} />
@@ -323,25 +321,25 @@ export function TodayPlanCard({
   const c = useColors();
   const habits = state?.habits ?? [];
   return (
-    <View style={{ backgroundColor: c.edCream, borderRadius: ED.cardRadius, padding: ED.pad, gap: 4 }}>
+    <View style={{ backgroundColor: c.edCream, borderRadius: ED.cardRadius, padding: ED.pad, gap: 8 }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         <Ionicons name="calendar-outline" size={26} color="#C0582F" />
-        <Text accessibilityRole="header" style={{ color: c.edOnCream, fontFamily: font.display, fontWeight: '700', fontSize: 24 }}>
+        <Text accessibilityRole="header" style={[{ color: c.edOnCream }, edType('cardTitle')]}>
           {t('editorial.planTitle')}
         </Text>
       </View>
       {error ? (
-        <Text style={{ color: c.edOnCream, fontSize: font.body }}>{t('editorial.planLoadError')}</Text>
+        <Text style={[{ color: c.edOnCream }, edType('body')]}>{t('editorial.planLoadError')}</Text>
       ) : habits.length === 0 ? (
         <View style={{ gap: 4 }}>
-          <Text style={{ color: c.edOnCream, fontSize: font.body }}>{state ? t('editorial.planEmpty') : t('common.loading')}</Text>
+          <Text style={[{ color: c.edOnCream }, edType('body')]}>{state ? t('editorial.planEmpty') : t('common.loading')}</Text>
           {state && (
             <Pressable
               onPress={onOpenHabits}
               accessibilityRole="button"
               style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
             >
-              <Text style={{ color: c.edOnCream, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('editorial.planAdd')}</Text>
+              <Text style={[{ color: c.edOnCream, textDecorationLine: 'underline' }, edType('button')]}>{t('editorial.planAdd')}</Text>
             </Pressable>
           )}
         </View>
@@ -357,7 +355,7 @@ export function TodayPlanCard({
                 accessibilityState={{ checked: done }}
                 accessibilityLabel={label(h)}
                 style={({ pressed }) => ({
-                  minHeight: 48,
+                  minHeight: 56,
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: 12,
@@ -369,12 +367,12 @@ export function TodayPlanCard({
                 <View style={{ width: 26, height: 26, borderRadius: 6, borderWidth: 2, borderColor: c.edOnCream, alignItems: 'center', justifyContent: 'center', backgroundColor: done ? c.edOnCream : 'transparent' }}>
                   {done && <Ionicons name="checkmark" size={18} color={c.edCream} />}
                 </View>
-                <Text style={{ flex: 1, color: c.edOnCream, fontSize: font.body }}>{label(h)}</Text>
+                <Text style={[{ flex: 1, color: c.edOnCream }, edType('body')]}>{label(h)}</Text>
               </Pressable>
             );
           })}
           <Pressable onPress={onOpenHabits} accessibilityRole="button" style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}>
-            <Text style={{ color: c.edOnCream, fontSize: font.body, fontWeight: '700', textDecorationLine: 'underline' }}>{t('habits.title')}</Text>
+            <Text style={[{ color: c.edOnCream, textDecorationLine: 'underline' }, edType('button')]}>{t('habits.title')}</Text>
           </Pressable>
         </>
       )}

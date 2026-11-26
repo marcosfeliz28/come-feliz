@@ -1,4 +1,4 @@
-import { Platform, useColorScheme } from 'react-native';
+import { Platform, useColorScheme, type TextStyle } from 'react-native';
 
 export type Colors = {
   background: string;
@@ -152,16 +152,17 @@ const dark: Colors = {
   plateVeg: '#B5D98A',
   plateOther: '#7D8479',
   accent: '#A9D6C1',
-  // Measured from ChatGPT's dark designs (docs/DISENO_PANTALLAS_MEDIDAS.md); the page is a little deeper than `background`.
-  edBackground: '#0A2018',
-  edCard: '#132A20',
+  // ChatGPT's ficha editorial 390 (assets/ui/FICHA-EDITORIAL-390.md) fixes page, card, mint and action colors; tile, tab bar,
+  // border and cream panel are not in the ficha, so they keep the values measured earlier (docs/DISENO_PANTALLAS_MEDIDAS.md).
+  edBackground: '#10201B',
+  edCard: '#192C25',
   edTile: '#1B362A',
   edTabBar: '#0E221D',
   edBorder: '#284A3A',
-  edMint: '#9CDBBA',
-  edOnMint: '#0A2018',
-  edPeach: '#FDA687',
-  edOnPeach: '#0A2018',
+  edMint: '#A9D6C1',
+  edOnMint: '#10201B',
+  edPeach: '#FFB39F',
+  edOnPeach: '#10201B',
   edCream: '#F5E0D0',
   edOnCream: '#183E33',
   edOnCreamMuted: '#4F5F57',
@@ -186,6 +187,9 @@ export const TOUCH = { button: 52, target: 48 } as const;
 
 /** Controls 12, cards 20, sheets 24 (tokens.json). */
 export const radius = { sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, pill: 999 };
+
+/** Editorial screens (ficha editorial 390): card 20, photo 24, field 14, primary button 16, chip 12. */
+export const ED_RADIUS = { card: 20, photo: 24, field: 14, button: 16, chip: 12 } as const;
 
 /**
  * The app's body font (ChatGPT's typography spec, 26 Nov 2026): IBM Plex Sans, SIL Open Font License 1.1
@@ -235,6 +239,38 @@ export const TEXT_SCALES = { normal: 1, large: 1.15, xlarge: 1.3 } as const;
  * layout then remounts the navigator so every screen renders with the new sizes.
  */
 export const font = { ...BASE_FONT, display: DISPLAY_FONT };
+
+/**
+ * Type scale of the five editorial screens, from ChatGPT's ficha editorial 390 (assets/ui/FICHA-EDITORIAL-390.md): size and line
+ * height at text size 1x. Serif = Source Serif 4, sans = IBM Plex Sans. Read it with `edType`, which follows the text size setting.
+ */
+export const ED_TYPE = {
+  screenTitle: { serif: true, weight: '600', size: 42, line: 46 },
+  sectionTitle: { serif: true, weight: '600', size: 28, line: 33 },
+  cardTitle: { serif: true, weight: '600', size: 22, line: 27 },
+  dataMain: { serif: false, weight: '600', size: 36, line: 42, tnum: true },
+  dataSecondary: { serif: false, weight: '600', size: 24, line: 30, tnum: true },
+  body: { serif: false, weight: '400', size: 16, line: 24 },
+  label: { serif: false, weight: '500', size: 16, line: 22 },
+  button: { serif: false, weight: '600', size: 16, line: 22 },
+  tab: { serif: false, weight: '500', size: 16, line: 22 },
+  note: { serif: false, weight: '400', size: 16, line: 22 },
+} as const;
+
+export type EdTypeKey = keyof typeof ED_TYPE;
+
+/** Text style of one step of `ED_TYPE`, scaled with the app's text size setting (and the phone's own). */
+export function edType(key: EdTypeKey): TextStyle {
+  const t = ED_TYPE[key];
+  const k = font.body / BASE_FONT.body;
+  return {
+    fontFamily: t.serif ? DISPLAY_FONT : FONT_FAMILY,
+    fontWeight: t.weight,
+    fontSize: Math.round(t.size * k),
+    lineHeight: Math.round(t.line * k),
+    ...('tnum' in t ? { fontVariant: ['tabular-nums'] as TextStyle['fontVariant'] } : null),
+  };
+}
 
 export function applyTextSize(size: keyof typeof TEXT_SCALES): void {
   const k = TEXT_SCALES[size] ?? 1;

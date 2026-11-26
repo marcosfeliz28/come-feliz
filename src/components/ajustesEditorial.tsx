@@ -2,8 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Switch, View } from 'react-native';
 
-import { font, useColors } from '../theme';
-import { DisplayText, ED, EdCard, PhotoReserve } from './editorial';
+import { edType, useColors } from '../theme';
+import { ED, EdCard, PhotoReserve, EdSectionTitle } from './editorial';
 import { Text } from './typography';
 
 /** The band that holds ChatGPT's photo of «Ajustes» (phone, glass and notebook): reserved until it is delivered as a separate file. */
@@ -20,11 +20,9 @@ export function SettingsPhotoBand() {
 export function SettingsSection({ title, children }: { title: string; children: ReactNode }) {
   const c = useColors();
   return (
-    <View style={{ gap: 6 }}>
-      <DisplayText accessibilityRole="header" style={{ color: c.edMint, fontSize: 28, paddingHorizontal: 10 }}>
-        {title}
-      </DisplayText>
-      <EdCard style={{ paddingVertical: 4, paddingHorizontal: 12 }}>{children}</EdCard>
+    <View style={{ gap: ED.gap }}>
+      <EdSectionTitle style={{ color: c.edMint }}>{title}</EdSectionTitle>
+      <EdCard style={{ paddingVertical: 4, paddingHorizontal: ED.padCompact }}>{children}</EdCard>
     </View>
   );
 }
@@ -48,7 +46,7 @@ export function SettingsRow({
       accessibilityRole="button"
       accessibilityLabel={title}
       style={({ pressed }) => ({
-        minHeight: 64,
+        minHeight: 56,
         flexDirection: 'row',
         alignItems: 'center',
         gap: 16,
@@ -58,7 +56,7 @@ export function SettingsRow({
       })}
     >
       <Ionicons name={icon} size={28} color={c.text} />
-      <Text style={{ flex: 1, color: c.text, fontSize: font.large }}>{title}</Text>
+      <Text style={[{ flex: 1, color: c.text }, edType('label')]}>{title}</Text>
       <Ionicons name="chevron-forward" size={24} color={c.text} />
     </Pressable>
   );
@@ -89,12 +87,12 @@ export function SystemSettingRow({
       accessible
       accessibilityLabel={`${title}: ${stateLabel}. ${hint}`}
       accessibilityRole="text"
-      style={{ minHeight: 72, flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}
+      style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 16, paddingVertical: 8, borderBottomWidth: last ? 0 : StyleSheet.hairlineWidth, borderBottomColor: c.edBorder }}
     >
       <Ionicons name={icon} size={28} color={c.text} />
       <View style={{ flex: 1, gap: 2 }}>
-        <Text style={{ color: c.text, fontSize: font.large }}>{title}</Text>
-        <Text style={{ color: c.textMuted, fontSize: font.small }}>{hint}</Text>
+        <Text style={[{ color: c.text }, edType('label')]}>{title}</Text>
+        <Text style={[{ color: c.textMuted }, edType('note')]}>{hint}</Text>
       </View>
       <Switch
         value={on}

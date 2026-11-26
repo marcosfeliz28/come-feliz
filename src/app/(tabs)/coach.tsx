@@ -6,7 +6,7 @@ import { Pressable, View } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { ChatSoonCard, CoachHero, CoachTiles } from '../../components/coachEditorial';
-import { DisplayText, ED, EdScreen } from '../../components/editorial';
+import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { PlansBanner } from '../../components/PlansBanner';
 import { Avatar, Button, Card, SectionTitle, StatusPill, type IconName } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
@@ -53,10 +53,10 @@ export default function CoachScreen() {
       </View>
 
       {/* What the app already offered on this screen (who the coach is, plans, what is shared and how), kept below the design. */}
-      <View style={{ paddingHorizontal: ED.margin + 8, paddingTop: 16, gap: spacing.xl }}>
-      <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: 28 }}>
+      <View style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
+      <EdSectionTitle>
         {t('editorial.coachMore')}
-      </DisplayText>
+      </EdSectionTitle>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
         <Avatar initials={BRAND.coachInitials} size={72} onDark />

@@ -12,7 +12,7 @@ import { Confetti } from '../../components/Confetti';
 import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
-import { DisplayText, ED, EdBrand, EdIconButton, EdScreen, EdTitle } from '../../components/editorial';
+import { ED, EdBrand, EdIconButton, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
 import { DayHeader, DaySummaryCard, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
 import type { IconName } from '../../components/ui';
@@ -442,7 +442,7 @@ export default function TodayScreen() {
     <View style={{ flex: 1 }}>
       <EdScreen contentStyle={wide ? { maxWidth: 1200 } : undefined}>
         <EdBrand right={<EdIconButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />} />
-        <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} size={dayLabel.length > 8 ? 34 : 40} />
+        <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} />
 
         {loadError && (
           <View style={{ paddingHorizontal: ED.margin }}>
@@ -475,10 +475,10 @@ export default function TodayScreen() {
             </View>
 
             {/* What the app already did on this screen, kept below the design: summary, ideas, meals and the day's tools. */}
-            <View style={{ paddingHorizontal: ED.margin + 8, paddingTop: 16, gap: spacing.xl }}>
-              <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: 28 }}>
+            <View style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
+              <EdSectionTitle>
                 {t('editorial.detailTitle')}
-              </DisplayText>
+              </EdSectionTitle>
               <DayHeader
                 title={dayLabel}
                 dateLabel={age <= 1 ? formatDateLong(date, locale) : ''}

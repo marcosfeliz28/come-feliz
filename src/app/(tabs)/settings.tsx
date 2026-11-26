@@ -221,10 +221,10 @@ export default function SettingsScreen() {
   return (
     <EdScreen scrollRef={scrollRef}>
       <EdBrand leafFirst spaced />
-      <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} size={44} />
+      <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} />
 
       {/* The approved design (26 Nov 2026). Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
-      <View style={{ paddingHorizontal: ED.margin, gap: 10 }}>
+      <View style={{ paddingHorizontal: ED.margin, gap: ED.group }}>
         <SettingsPhotoBand />
         <SettingsSection title={t('editorial.settingsProfile')}>
           <SettingsRow icon="person-outline" title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
@@ -258,7 +258,7 @@ export default function SettingsScreen() {
 
       {/* What the app already had on this screen, kept below the design. */}
       <View
-        style={{ paddingHorizontal: ED.margin + 8, paddingTop: 16, gap: spacing.xl }}
+        style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}
         onLayout={(e) => {
           anchors.current.more = e.nativeEvent.layout.y;
         }}

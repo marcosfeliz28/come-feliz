@@ -5,32 +5,35 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { BRAND } from '../config';
-import { CONTENT_MAX_WIDTH, font, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, ED_RADIUS, edType, font, useColors } from '../theme';
 import { Text } from './typography';
 
 /**
  * Building blocks of the five editorial screens (Hoy, Registrar, Progreso, Coach, Ajustes), built to match
- * ChatGPT's approved dark designs of 26 Nov 2026 (assets/ui/revision-editorial-2026-11-26/*.png). Measurements are
- * Claude's, taken from those images, and are pending ChatGPT's confirmation (docs/DISENO_PANTALLAS_MEDIDAS.md).
- * Colors come from the theme's `ed*` tokens; the serif is `font.display`.
+ * ChatGPT's approved dark designs of 26 Nov 2026 (assets/ui/revision-editorial-2026-11-26/*.png). Sizes, radii, spacing and
+ * touch areas are ChatGPT's ficha editorial 390 (assets/ui/FICHA-EDITORIAL-390.md); it supersedes the earlier measurements
+ * (docs/DISENO_PANTALLAS_MEDIDAS.md). Colors come from the theme's `ed*` tokens; type from `edType`.
  */
 export const ED = {
-  /** Space between the screen edge and the cards (7 pt measured; 8 here). */
-  margin: 8,
-  /** Space between a card and its neighbour. */
-  gap: 8,
-  /** Left inset of the header texts (title, subtitle). */
-  inset: 18,
+  /** Side margin: 390 wide screen, 350 usable column. */
+  margin: 20,
+  /** Space between a card and its neighbour (12-16). */
+  gap: 12,
+  /** Space between groups of a screen. */
+  group: 32,
+  /** Left inset of the header texts (title, subtitle): the same column as the cards. */
+  inset: 20,
   /** Photo cards, and cards with data. */
-  photoRadius: 16,
-  cardRadius: 14,
-  /** Padding inside a card. */
-  pad: 14,
+  photoRadius: ED_RADIUS.photo,
+  cardRadius: ED_RADIUS.card,
+  /** Padding inside a card (16 when compact). */
+  pad: 20,
+  padCompact: 16,
 } as const;
 
-/** Text with the display serif (titles). */
+/** Text with the display serif (titles), Source Serif 4 semibold; the size comes from the caller (`edType`). */
 export function DisplayText({ style, ...props }: React.ComponentProps<typeof Text>) {
-  return <Text {...props} style={[{ fontFamily: font.display, fontWeight: '700' }, style]} />;
+  return <Text {...props} style={[{ fontFamily: font.display, fontWeight: '600' }, style]} />;
 }
 
 /** A scrolling editorial screen: deep page color, side margins of 8, content kept to a phone-like column. */
@@ -42,7 +45,7 @@ export function EdScreen({ children, contentStyle, scrollRef, ...rest }: ScrollV
       ref={scrollRef}
       style={{ flex: 1, backgroundColor: c.edBackground }}
       contentContainerStyle={[
-        { paddingTop: insets.top + 8, paddingBottom: 24, gap: ED.gap, width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
+        { paddingTop: insets.top + 8, paddingBottom: ED.group, gap: ED.gap, width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center' },
         contentStyle,
       ]}
       keyboardShouldPersistTaps="handled"
@@ -61,7 +64,7 @@ export function EdBrand({ leafFirst = false, right, spaced = false }: { leafFirs
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, paddingHorizontal: ED.inset }}>
       <View accessible accessibilityRole="header" accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         {leafFirst && leaf}
-        <DisplayText style={{ color: c.text, fontSize: 22, letterSpacing: spaced ? 3 : 0.5, textTransform: 'uppercase' }}>{BRAND.appName}</DisplayText>
+        <DisplayText style={{ color: c.text, ...edType('cardTitle'), letterSpacing: spaced ? 3 : 0.5, textTransform: 'uppercase' }}>{BRAND.appName}</DisplayText>
         {!leafFirst && leaf}
       </View>
       {right}
@@ -84,21 +87,19 @@ export function EdIconButton({ icon, label, onPress }: { icon: keyof typeof Ioni
   );
 }
 
-/** Page title (serif) with an optional subtitle in the body font or the italic serif. */
-export function EdTitle({ title, subtitle, size = 40, italicSubtitle = false }: { title: string; subtitle?: string; size?: number; italicSubtitle?: boolean }) {
+/** Page title: Source Serif 4 semibold 42/46 (38/43 on the narrowest phones), at most two lines, with an optional subtitle. */
+export function EdTitle({ title, subtitle, italicSubtitle = false }: { title: string; subtitle?: string; italicSubtitle?: boolean }) {
   const c = useColors();
+  const { width } = useWindowDimensions();
+  const base = edType('screenTitle');
+  const narrow = width < 340 ? { fontSize: Math.round(Number(base.fontSize) * (38 / 42)), lineHeight: Math.round(Number(base.lineHeight) * (43 / 46)) } : null;
   return (
-    <View style={{ paddingHorizontal: ED.inset, gap: 2 }}>
-      <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: size, lineHeight: Math.round(size * 1.15) }}>
+    <View style={{ paddingHorizontal: ED.inset, gap: 4, paddingBottom: 8 }}>
+      <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, base, narrow]}>
         {title}
       </DisplayText>
       {subtitle ? (
-        <Text
-          style={[
-            { color: c.text, fontSize: font.large },
-            italicSubtitle && { fontFamily: font.display, fontStyle: 'italic', fontSize: font.title },
-          ] as StyleProp<TextStyle>}
-        >
+        <Text style={[{ color: c.text }, italicSubtitle ? { ...edType('cardTitle'), fontStyle: 'italic', fontWeight: '400' } : edType('body')] as StyleProp<TextStyle>}>
           {subtitle}
         </Text>
       ) : null}
@@ -139,7 +140,7 @@ export function PhotoReserve({ style }: { style?: StyleProp<ViewStyle> }) {
       importantForAccessibility="no-hide-descendants"
       style={[StyleSheet.absoluteFill, { backgroundColor: c.inverse, overflow: 'hidden' }, style]}
     >
-      <Fade color="#0A2018" from={0} to={0.55} />
+      <Fade color={c.edBackground} from={0} to={0.55} />
     </View>
   );
 }
@@ -159,7 +160,7 @@ export function EdCard({ children, style, radiusValue = ED.cardRadius }: { child
   );
 }
 
-/** A pill-shaped 48+ pt button (mint, peach or outlined). */
+/** A button at least 52 tall (ficha editorial 390), radius 16, label 16/22 semibold (mint, peach, cream or outlined). */
 export function EdButton({
   title,
   onPress,
@@ -168,7 +169,6 @@ export function EdButton({
   accessibilityLabel,
   style,
   height = 52,
-  textSize,
 }: {
   title: string;
   onPress: () => void;
@@ -177,7 +177,6 @@ export function EdButton({
   accessibilityLabel?: string;
   style?: StyleProp<ViewStyle>;
   height?: number;
-  textSize?: number;
 }) {
   const c = useColors();
   const bg = tone === 'mint' ? c.edMint : tone === 'peach' ? c.edPeach : tone === 'cream' ? c.edCream : 'transparent';
@@ -189,9 +188,9 @@ export function EdButton({
       accessibilityLabel={accessibilityLabel ?? title}
       style={({ pressed }) => [
         {
-          minHeight: height,
+          minHeight: Math.max(height, 52),
           paddingHorizontal: 16,
-          borderRadius: 14,
+          borderRadius: ED_RADIUS.button,
           backgroundColor: bg,
           borderWidth: tone === 'outline' ? 1.5 : 0,
           borderColor: c.edMint,
@@ -205,7 +204,7 @@ export function EdButton({
       ]}
     >
       {icon && <Ionicons name={icon} size={24} color={fg} />}
-      <Text style={{ color: fg, fontSize: textSize ?? font.large, fontWeight: '700', textAlign: 'center', flexShrink: 1 }}>{title}</Text>
+      <Text style={[{ color: fg, textAlign: 'center', flexShrink: 1 }, edType('button')]}>{title}</Text>
     </Pressable>
   );
 }
@@ -214,8 +213,8 @@ export function EdButton({
 export function EdPill({ label, tone = 'peach' }: { label: string; tone?: 'peach' | 'mint' }) {
   const c = useColors();
   return (
-    <View style={{ alignSelf: 'flex-start', minHeight: 32, paddingHorizontal: 12, borderRadius: 999, justifyContent: 'center', backgroundColor: tone === 'peach' ? c.edPeach : c.edMint }}>
-      <Text style={{ color: tone === 'peach' ? c.edOnPeach : c.edOnMint, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
+    <View style={{ alignSelf: 'flex-start', minHeight: 32, paddingHorizontal: 12, borderRadius: ED_RADIUS.chip, justifyContent: 'center', backgroundColor: tone === 'peach' ? c.edPeach : c.edMint }}>
+      <Text style={[{ color: tone === 'peach' ? c.edOnPeach : c.edOnMint }, edType('label')]}>{label}</Text>
     </View>
   );
 }
@@ -226,11 +225,21 @@ export function useColumnWidth(): number {
   return Math.min(width, CONTENT_MAX_WIDTH) - ED.margin * 2;
 }
 
-/** The display title of a card («Agua», «Nutrición»). */
+/** The display title of a card («Agua», «Nutrición»): Source Serif 4 semibold 22/27. */
 export function CardTitle({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
   return (
-    <DisplayText accessibilityRole="header" style={[{ color: c.text, fontSize: 24 }, style]}>
+    <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('cardTitle'), style]}>
+      {children}
+    </DisplayText>
+  );
+}
+
+/** The heading of a section of a screen: Source Serif 4 semibold 28/33. */
+export function EdSectionTitle({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
+  const c = useColors();
+  return (
+    <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('sectionTitle'), style]}>
       {children}
     </DisplayText>
   );
