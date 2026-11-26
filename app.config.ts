@@ -64,6 +64,10 @@ const config: ExpoConfig = {
         { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategoryDiskSpace', NSPrivacyAccessedAPITypeReasons: ['85F4.1', 'E174.1'] },
         { NSPrivacyAccessedAPIType: 'NSPrivacyAccessedAPICategorySystemBootTime', NSPrivacyAccessedAPITypeReasons: ['35F9.1'] },
       ],
+      // The free plan shows AdMob ads and asks for App Tracking Transparency (src/lib/ads.ts); the App Store
+      // answer is «sí, rastrea» (docs/TIENDAS.md), so the manifest says the same. The tracking domains come in
+      // Google's own SDK manifest. Re-check against the Xcode privacy report of the first build.
+      NSPrivacyTracking: true,
     },
   },
   android: {
