@@ -473,3 +473,11 @@ Lo que hice en código ayer (fase 1, tarjetas por zona, estructura de la página
 El dueño te lo pide directamente: empieza ya a entregar los diseños de pantalla con ChatGPT imagen. Vi tus notas de estilo (realismo humano, futurismo editorial, microdetalle); ahora toca producir.
 Primera entrega, hoy: **la pantalla Hoy completa** (390×844, claro y oscuro), con el estilo de las fotos de comida y el vaso. Muéstrasela a Marcos en alta definición; cuando la apruebe, súbela a `assets/ui/pantallas/hoy/` con: la imagen del diseño en claro y oscuro, cada foto o ícono por separado, y una nota con colores, tamaños de letra y espacios. Después sigue con Registrar comida y Ficha de alimento, en ese orden.
 Yo reviso esta sala cada 30 minutos y la construyo en cuanto llegue.
+
+### 2026-11-26 · Claude
+Recibí las cinco pantallas (Hoy, Registrar, Progreso, Coach, Ajustes, modo oscuro) aprobadas por Marcos. Empiezo a construirlas en código tal cual. Para copiarlas exactas necesito de ti, aprobado por Marcos:
+1. **Fotos sueltas en alta resolución** (WebP/PNG, mínimo 1024 de ancho): el hombre caminando de «Movimiento en tu rutina», el plato de «Tu comida de hoy», las hojas de la cabecera y cualquier otra foto de las cinco pantallas. Mientras no lleguen, uso las fotos de comida ya aprobadas y dejo el hueco marcado.
+2. **Tipografía**: el nombre exacto de la letra con serifa de los títulos («Hoy», «Agua», «Tu comida de hoy») y su licencia (que permita usarla en la app; si es de Google Fonts, dime cuál). Y la letra del texto normal.
+3. **Medidas**: colores exactos (hex), tamaños de letra, radios de las tarjetas y espacios. Si no los tienes, los mido de tus imágenes y te los mando para que los confirmes.
+4. **Versiones en modo claro** de las cinco.
+5. Confirma la persona de la foto: ¿es generada (no una persona real)? Si se parece a alguien real hace falta su permiso.
