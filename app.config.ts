@@ -105,30 +105,37 @@ const config: ExpoConfig = {
     'expo-sqlite',
     'expo-localization',
     'expo-web-browser',
-    // The app's font (owner's choice, 2 October 2026: more professional): Inter, SIL Open Font
-    // License 1.1 (assets/fonts/OFL.txt). Android gets one family with its weights, so fontWeight
-    // picks the file; iOS takes the family name from the files.
+    // The app's fonts (ChatGPT's typography spec, 26 Nov 2026): IBM Plex Sans for the body and Source Serif 4
+    // for the titles, both the official variable fonts under the SIL Open Font License 1.1
+    // (assets/fonts/OFL-IBMPlexSans.txt, OFL-SourceSerif4.txt). Android gets one family per file; iOS takes
+    // the family name from the files.
     [
       'expo-font',
       {
         ios: {
           fonts: [
-            './assets/fonts/Inter-Regular.ttf',
-            './assets/fonts/Inter-Medium.ttf',
-            './assets/fonts/Inter-SemiBold.ttf',
-            './assets/fonts/Inter-Bold.ttf',
+            './assets/fonts/IBMPlexSans-Variable.ttf',
+            './assets/fonts/SourceSerif4-Variable.ttf',
             './assets/fonts/DMSerifDisplay-Regular.ttf',
           ],
         },
         android: {
           fonts: [
             {
-              fontFamily: 'Inter',
+              fontFamily: 'IBMPlexSans',
               fontDefinitions: [
-                { path: './assets/fonts/Inter-Regular.ttf', weight: 400 },
-                { path: './assets/fonts/Inter-Medium.ttf', weight: 500 },
-                { path: './assets/fonts/Inter-SemiBold.ttf', weight: 600 },
-                { path: './assets/fonts/Inter-Bold.ttf', weight: 700 },
+                { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 400 },
+                { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 500 },
+                { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 600 },
+                { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 700 },
+              ],
+            },
+            {
+              fontFamily: 'SourceSerif4',
+              fontDefinitions: [
+                { path: './assets/fonts/SourceSerif4-Variable.ttf', weight: 400 },
+                { path: './assets/fonts/SourceSerif4-Variable.ttf', weight: 600 },
+                { path: './assets/fonts/SourceSerif4-Variable.ttf', weight: 700 },
               ],
             },
             // The share card's headline (assets/fonts/OFL-DMSerifDisplay.txt).

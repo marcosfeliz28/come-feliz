@@ -492,6 +492,8 @@ export default function SettingsScreen() {
         <Small style={{ textDecorationLine: 'underline' }}>{`${t('settings.exerciseSource')} ${REPDB_CREDIT}`}</Small>
       </Pressable>
 
+      <Small>{t('settings.fontCredit')}</Small>
+
       <Card style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="pulse-outline" title={t('diagnostics.title')} subtitle={t('diagnostics.rowHint')} chevron onPress={() => router.push('/diagnostics')} />
       </Card>

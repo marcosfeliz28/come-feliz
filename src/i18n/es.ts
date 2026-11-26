@@ -930,6 +930,7 @@ export const es = {
     adPrivacy: 'Privacidad de anuncios',
     version: 'Versión {{version}}',
     shareError: 'No se pudo compartir el archivo.',
+    fontCredit: 'Tipografías: Source Serif 4 (títulos) e IBM Plex Sans (texto), con licencia SIL Open Font License 1.1.',
     dataSources: 'Datos nutricionales: USDA FoodData Central (dominio público); contiene información del sector público con licencia Open Government Licence v3.0 (CoFID 2021, Reino Unido); AFCD Release 3 (FSANZ, Australia); TACO 4ª ed. (NEPA/UNICAMP, Brasil); productos de Open Food Facts (licencia ODbL). Los valores son aproximados.',
     exerciseSource: 'Ejercicios:',
   },

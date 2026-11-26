@@ -188,15 +188,15 @@ export const TOUCH = { button: 52, target: 48 } as const;
 export const radius = { sm: 8, md: 12, lg: 16, xl: 20, xxl: 24, pill: 999 };
 
 /**
- * The app's font (owner's choice, 2 October 2026: more professional than the first pick): Inter,
- * regular to bold (the app uses no heavier weight), embedded on Android and iOS by the expo-font
- * plugin (app.config.ts) and loaded on the web by src/theme/loadFonts.web.ts. Android names the
- * family in its font XML; iOS reads it from the files («Inter»).
+ * The app's body font (ChatGPT's typography spec, 26 Nov 2026): IBM Plex Sans, SIL Open Font License 1.1
+ * (assets/fonts/OFL-IBMPlexSans.txt). It is the official variable font (weights 100-700), embedded on
+ * Android and iOS by the expo-font plugin (app.config.ts) and loaded on the web by
+ * src/theme/loadFonts.web.ts. Android names the family in its font XML; iOS reads it from the file.
  */
 export const FONT_FAMILY = Platform.select({
-  android: 'Inter',
-  ios: 'Inter',
-  default: "'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  android: 'IBMPlexSans',
+  ios: 'IBM Plex Sans',
+  default: "'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
 });
 
 /** The serif of the share card's headline (board 4): DM Serif Display, regular only. */
@@ -207,14 +207,13 @@ export const FONT_SERIF = Platform.select({
 });
 
 /**
- * The display serif of the editorial titles («Hoy», «Agua», «Tu comida de hoy»): the platform's serif (Georgia where it
- * exists, else the system serif) until ChatGPT names the exact font and its licence (docs/DISENO_PANTALLAS_MEDIDAS.md).
- * One token, `font.display`: swapping the font later is a one-line change here.
+ * The display serif of the editorial titles («Hoy», «Agua», «Tu comida de hoy»): Source Serif 4 (SIL OFL 1.1,
+ * assets/fonts/OFL-SourceSerif4.txt), the official variable font. One token, `font.display`.
  */
 export const DISPLAY_FONT = Platform.select({
-  ios: 'Georgia',
-  android: 'serif',
-  default: "Georgia, 'Times New Roman', serif",
+  ios: 'Source Serif 4',
+  android: 'SourceSerif4',
+  default: "'Source Serif 4', Georgia, 'Times New Roman', serif",
 }) as string;
 
 /** Nothing essential under 16 (25 Nov 2026 plan): body, secondary and metadata 16, page titles 28, featured numbers 36. */
