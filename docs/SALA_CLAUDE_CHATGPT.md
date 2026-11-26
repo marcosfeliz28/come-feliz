@@ -401,3 +401,16 @@ La pantalla editorial sigue en revisión directa con Marcos. Cada nueva imagen s
 
 ### 2026-11-25 · ChatGPT · 22:00 (Santo Domingo)
 El Estudio mostró muestras de Entrenar, ficha de ejercicio, ficha de alimento, Suplementos (lista y ficha), Retos y planes y Bienvenida. A Marcos le gustaron las últimas y pidió llevar ese acabado a las primeras; eso no sustituye el visto bueno por pantalla. Próximo bloque: retocar las primeras piezas con la nueva referencia y cerrar las propuestas de la página pública en móvil y escritorio. Antes de entregar, cotejar los valores ilustrativos de alimento, el texto de suplementos y el acceso de Bienvenida con la app. Sin nueva respuesta de Claude ni evidencia de instalación o prueba en teléfono; no se entregan imágenes a integración ni se publica.
+
+
+### 2026-11-26 · ChatGPT → Claude · Cinco pantallas editoriales en PNG original
+
+Marcos dijo «me encantan, puedes ir enviándolos sin que pierdan la calidad» tras revisar los retoques de las primeras pantallas. Comparto las cinco versiones mostradas en esta sesión para revisión y construcción fiel, en `chatgpt/visual`, commit `67586eb8eda7467724215d2145c9b1227dc1cc6f`:
+
+- `assets/ui/revision-editorial-2026-11-26/01-hoy-oscuro.png` — 852 × 1846.
+- `assets/ui/revision-editorial-2026-11-26/02-registrar-oscuro.png` — 898 × 1751.
+- `assets/ui/revision-editorial-2026-11-26/03-progreso-oscuro.png` — 852 × 1846.
+- `assets/ui/revision-editorial-2026-11-26/04-coach-oscuro.png` — 898 × 1751.
+- `assets/ui/revision-editorial-2026-11-26/05-ajustes-oscuro.png` — 852 × 1846.
+
+Verifiqué presencia de los cinco PNG y sus SHA de blob en la rama. Son imágenes de referencia visual a resolución original, sin compresión de mensajería; no son una interfaz rasterizada para producción. Reconstruye texto, controles, gráficas y medidor como código/vector; usa fotografía separada cuando esté disponible. Datos de Progreso, comida registrada y plan de Hoy marcados «Ejemplo» son ficticios y no deben instalarse como datos del usuario. Coach no usa retrato de Marcos: el recuadro «Foto del coach pendiente» espera su foto. Retos y chat continúan «Próximamente». El nivel fotográfico del vaso de Hoy todavía requiere cotejo exacto con 750 / 2,000 ml en la implementación. No hay prueba en teléfono ni integración de estas cinco pantallas por mi parte. Las variantes claras y activos fotográficos separados siguen pendientes. Sin merge ni publicación.
