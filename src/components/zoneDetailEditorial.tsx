@@ -21,10 +21,9 @@ import { Text } from './typography';
 /*
  * Zone detail of «Entrenar», built to ChatGPT's approved designs 12 to 17 (aprobados/12-pectorales.png and 13 to 17 in
  * assets/ui/revision-editorial-2026-11-26/): Pectorales, Glúteos, Isquiotibiales, Pantorrillas, Dorsales and Abdomen. One
- * component for all of them, keyed by muscle (DETAIL_ZONES in lib/trainingZones.ts). Texts, the atlas and the controls are
- * code. Photos exist as loose approved files only for Pectorales (18 hero, 19 medallion, 20 card anatomy); the other zones
- * use the app's own frame of an exercise video (assets/zones) and the 2D body map as medallion until ChatGPT delivers
- * their loose pieces (none is cropped out of the composite PNGs).
+ * component for all of them, keyed by muscle (DETAIL_ZONES in lib/trainingZones.ts). Texts and the controls are code. All
+ * six zones now use loose approved pieces (hero, medallion, card anatomy; see aprobados/ and ART below). The 2D body map
+ * and the app's own exercise frames remain only as fallback for a zone without a loose medallion or photo.
  */
 type ZoneArt = {
   /** Hero photo and its proportions (width / height). */
@@ -54,40 +53,53 @@ const ART: Record<DetailZone, ZoneArt> = {
     sub: 'workout.zoneChestSub',
   },
   glutes: {
-    photo: require('../../assets/zones/glutes.webp'),
-    photoRatio: 4 / 3,
-    map: { side: 'back', zone: 'glutes', crop: { x: 50, y: 170, w: 100, h: 100 } },
+    // Approved 25 (hero), 26 (medallion), 27 (card anatomy).
+    photo: require('../../assets/ui/fotos/gluteos-puente-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/gluteos-anatomia-512.webp'),
     medallionAt: { top: 0.05, size: 0.33 },
+    cardArt: require('../../assets/ui/fotos/gluteos-tarjeta-512.webp'),
     sub: 'workout.zoneGlutesSub',
   },
   hamstrings: {
-    photo: require('../../assets/zones/legs.webp'),
-    photoRatio: 4 / 3,
-    map: { side: 'back', zone: 'legs', crop: { x: 50, y: 205, w: 100, h: 100 } },
+    // Approved 28b (posterior Romanian deadlift hero; never the frontal 28), 29 (medallion), 30 (card anatomy).
+    photo: require('../../assets/ui/fotos/isquiotibiales-rumano-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/isquiotibiales-anatomia-512.webp'),
     medallionAt: { right: true, top: 0.3, size: 0.39 },
+    cardArt: require('../../assets/ui/fotos/isquiotibiales-tarjeta-512.webp'),
     sub: 'workout.zoneHamstringsSub',
   },
   calves: {
-    photo: require('../../assets/zones/legs.webp'),
-    photoRatio: 4 / 3,
-    map: { side: 'back', zone: 'calves', crop: { x: 50, y: 305, w: 100, h: 100 } },
+    // Approved 31 (hero), 32 (medallion), 33b (card anatomy; never the original 33).
+    photo: require('../../assets/ui/fotos/pantorrillas-talones-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/pantorrillas-anatomia-512.webp'),
     medallionAt: { right: true, top: 0.05, size: 0.33 },
+    cardArt: require('../../assets/ui/fotos/pantorrillas-tarjeta-512.webp'),
     sub: 'workout.zoneCalvesSub',
   },
   lats: {
-    // Approved photo 21 (v2). The anatomy medallion and card art of designs 31/32 are candidates 35/36, not approved: the 2D map stays.
+    // Approved 21 (hero, v2), 35 (medallion), 36 (card anatomy). Never the rejected 34.
     photo: ED_PHOTOS.lats.large,
     photoRatio: ED_PHOTOS.lats.ratio,
     wholePhoto: true,
-    map: { side: 'back', zone: 'back', crop: { x: 50, y: 70, w: 100, h: 100 } },
+    medallion: require('../../assets/ui/fotos/dorsales-anatomia-512.webp'),
     medallionAt: { right: true, top: 17 / 390, size: 106 / 390 },
+    cardArt: require('../../assets/ui/fotos/dorsales-tarjeta-512.webp'),
     sub: 'workout.zoneLatsSub',
   },
   abs: {
-    photo: require('../../assets/zones/core.webp'),
-    photoRatio: 4 / 3,
-    map: { side: 'front', zone: 'core', crop: { x: 50, y: 100, w: 100, h: 100 } },
+    // Approved 37 (hero), 38 (medallion), 39 (card anatomy).
+    photo: require('../../assets/ui/fotos/abdomen-plancha-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/abdomen-anatomia-512.webp'),
     medallionAt: { right: true, top: 0.05, size: 0.32 },
+    cardArt: require('../../assets/ui/fotos/abdomen-tarjeta-512.webp'),
     sub: 'workout.zoneAbsSub',
   },
 };
