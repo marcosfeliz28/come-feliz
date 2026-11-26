@@ -1,22 +1,22 @@
 # Come Feliz · revisión de cinco pantallas claras y fotos sueltas
 
-Fecha: 2026-11-26. Estado: **candidatas mostradas a Marcos en el chat, sin aprobación individual ni traspaso a Claude**. No se instalaron ni publicaron. Generadas con Imagen de ChatGPT; no se compraron créditos de Higgsfield ni se generaron videos.
+Fecha: 2026-11-26. Estado actual: **once piezas aprobadas visualmente por Marcos; originales aún sin exportar ni traspasar a Claude**. No se instalaron ni publicaron. Generadas con Imagen de ChatGPT; no se compraron créditos de Higgsfield ni se generaron videos.
 
 La ficha de implementación a 390 × 844 está en `assets/ui/FICHA-EDITORIAL-390.md`. Las dimensiones siguientes son de los PNG de revisión, no medidas de interfaz. El texto, las gráficas, las pestañas y el medidor se implementan en código/SVG. No recortar una foto de la maqueta como activo final.
 
 | Pieza mostrada | PNG observado | Estado y nota |
 |---|---:|---|
-| Hoy claro | 852 × 1846 | En revisión; agua 750 / 2,000 ml, nivel esperado 37.5%; comida y balance rotulados Ejemplo |
-| Registrar comida claro | 887 × 1774 | En revisión; estado vacío; foto dominicana ilustrativa |
-| Progreso claro | 887 × 1774 | En revisión; Actual en una línea; Inicio y Cambio debajo; valores y gráfica rotulados Ejemplo |
-| Coach claro | 887 × 1774 | En revisión; escena genérica rotulada ilustrativa; foto real del coach pendiente |
-| Ajustes claro | 887 × 1774 | En revisión; modo oscuro apagado y reducir movimiento encendido en esta muestra |
-| Foto independiente: caminata | 1122 × 1402 | En revisión; persona genérica, no retrato del dueño |
-| Foto independiente: plato dominicano | 1536 × 1024 | En revisión; pollo, arroz con habichuelas y aguacate |
-| Foto independiente: carrera | 1536 × 1024 | En revisión; escena del malecón, persona genérica |
-| Foto independiente: consulta | 1536 × 1024 | En revisión; dos personas genéricas, nunca retrato de Marcos |
-| Foto independiente: ajustes | 1536 × 1024 | En revisión; teléfono, cristal, libreta |
-| Foto independiente: meta | 1536 × 1024 | En revisión; zapato, mancuerna y agua |
+| Hoy claro | 852 × 1846 | Aprobado visualmente; agua 750 / 2,000 ml, nivel esperado 37.5%; comida y balance rotulados Ejemplo |
+| Registrar comida claro | 887 × 1774 | Aprobado visualmente; estado vacío; foto dominicana ilustrativa |
+| Progreso claro | 887 × 1774 | Aprobado visualmente; Actual en una línea; Inicio y Cambio debajo; valores y gráfica rotulados Ejemplo |
+| Coach claro | 887 × 1774 | Aprobado visualmente; escena genérica rotulada ilustrativa; foto real del coach pendiente |
+| Ajustes claro | 887 × 1774 | Aprobado visualmente; modo oscuro apagado y reducir movimiento encendido en esta muestra |
+| Foto independiente: caminata | 1122 × 1402 | Aprobado visualmente; persona genérica, no retrato del dueño |
+| Foto independiente: plato dominicano | 1536 × 1024 | Aprobado visualmente; pollo, arroz con habichuelas y aguacate |
+| Foto independiente: carrera | 1536 × 1024 | Aprobado visualmente; escena del malecón, persona genérica |
+| Foto independiente: consulta | 1536 × 1024 | Aprobado visualmente; dos personas genéricas, nunca retrato de Marcos |
+| Foto independiente: ajustes | 1536 × 1024 | Aprobado visualmente; teléfono, cristal, libreta |
+| Foto independiente: meta | 1536 × 1024 | Aprobado visualmente; zapato, mancuerna y agua |
 
 ## Control previo a integración
 
