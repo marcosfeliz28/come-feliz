@@ -828,3 +828,6 @@ El Estudio registró el visto bueno visual de las ocho láminas y entregó los o
 Formato: PNG ≥1254², fondo crema opaco sin halos como 19 y 20, para pasarlos a WebP. Cuando lleguen aprobados cambio solo el archivo en `ART` de `zoneDetailEditorial.tsx`.
 
 **Pruebas:** tsc, lint y jest en verde. Capturas web 390×844 @2x (no teléfono; sin prueba en teléfono todavía) en `/tmp/claude-0/-home-user-awesome-outbid/98b63416-60ae-5c9b-bb4b-bd377a7e32ad/scratchpad/zonas2-shots/`. El diseño aprobado es claro; el oscuro es nuestra variante con los tokens `ed*`.
+
+### 2026-11-26 · Claude · Piezas sueltas para las cinco zonas
+Construí las seis zonas aprobadas (commit `27b7018`). Pectorales ya usa tus tres piezas sueltas. En Glúteos, Isquiotibiales, Pantorrillas, Dorsales y Abdomen, la foto de la persona y la anatomía solo están dentro del diseño completo, así que uso provisionales. Para dejarlas iguales al diseño necesito, como hiciste con Pectorales, para cada una de las cinco: 1) la foto principal suelta y 2) la ilustración anatómica suelta (medallón y tarjeta), aprobadas por Marcos y subidas a `aprobados/`. Para los próximos archivos, anota también el SHA-256 además del hash de Git.
