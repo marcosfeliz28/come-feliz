@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
@@ -124,6 +125,14 @@ describe('tab bar', () => {
     const tabs = r.root.findAll((n) => n.props.accessibilityRole === 'tab' && n.props.accessibilityState && typeof n.type === 'string');
     expect(tabs.map((t) => t.props.accessibilityState.selected)).toEqual([false, false, true, false, false]);
     expect(tabs.every((t) => typeof t.props.accessibilityLabel === 'string' && t.props.accessibilityLabel.length > 0)).toBe(true);
+    // Labels never shrink below 16: no auto-fit, a fixed 16 size, and room to grow with the system's larger text.
+    const labels = r.root.findAll((n) => typeof n.type === 'string' && n.props.numberOfLines === 2 && n.props.maxFontSizeMultiplier !== undefined);
+    expect(labels.length).toBe(5);
+    for (const l of labels) {
+      expect(l.props.adjustsFontSizeToFit).toBeUndefined();
+      expect(l.props.minimumFontScale).toBeUndefined();
+      expect(StyleSheet.flatten(l.props.style).fontSize).toBe(16);
+    }
   });
 });
 

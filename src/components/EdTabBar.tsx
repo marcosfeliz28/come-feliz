@@ -60,7 +60,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             ) : (
               <TabIcon name={ICON[route.name] ?? 'hoy'} size={26} color={color} focused={focused} />
             )}
-            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[{ color }, edType('tab')]}>
+            <Text numberOfLines={2} maxFontSizeMultiplier={1.5} style={[{ color, textAlign: 'center' }, edType('tab')]}>
               {title}
             </Text>
             {focused && <View style={{ position: 'absolute', bottom: 0, width: 24, height: 3, borderRadius: 3, backgroundColor: active }} />}
