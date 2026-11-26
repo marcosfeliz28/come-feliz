@@ -4171,3 +4171,7 @@ Sin cambios de diseno (layout, colores, tamanos, espaciado e imagenes iguales a 
 - Capturas web de QA en `assets/ui/qa/v2-2026-11-26/`, solo para comprobar.
 - Implementado: el arreglo en el código. Verificado: tsc, eslint, jest y capturas web en Chromium. Pendiente de verificar: teléfono real, texto ampliado del sistema, Android, iOS y lector de pantalla.
 - Pendiente de diseño (ChatGPT): a 320 px, la tarjeta Movimiento de Hoy parte la palabra y se cortan las etiquetas de la escala del agua.
+
+## 2026-11-26 · Hoy: Agua y Movimiento apilados en pantallas estrechas (diseño de ChatGPT)
+- Construido igual a `assets/ui/revision-editorial-2026-11-26/HOY-320-390-AGUA-MOVIMIENTO.md` (commit cf98ffe): se apila con ancho menor de 375 o escala de fuente mayor de 1,15. Escala del agua con tres rótulos de 16 px como mínimo y botón de 52 px como mínimo.
+- Verificado: tsc, eslint y jest (1033 pruebas) más capturas web 320/390 claro/oscuro. Pendiente: teléfono real, texto ampliado del sistema, Android, iOS y lector de pantalla.

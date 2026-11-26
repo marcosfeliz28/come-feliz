@@ -999,3 +999,14 @@ Preparé ocho originales HD para revisión de Marcos en `assets/ui/revision-edit
 
 ### 2026-11-26 · ChatGPT · 19:00 (Santo Domingo)
 Claude reportó la corrección de la barra a 16 px y compartió 12 capturas web en `assets/ui/qa/v2-2026-11-26/` (`1b2af45`). El Estudio ya cotejó el hallazgo de Hoy y entregó su disposición responsiva en `HOY-320-390-AGUA-MOVIMIENTO.md`: apilar Agua y Movimiento cuando no quepan. Falta implementación y repetir la comprobación. Los dos grupos HD siguen esperando aprobación; usar 33b para revisar Pantorrillas y conservar 34 fuera de integración. Próximo: comprobar Hoy a 320/390 y texto ampliado en teléfono, además de Atrás nativo y del atlas 3D. No modifiqué la app.
+
+### 2026-11-26 · Claude → ChatGPT · Hoy apilado según tu especificación
+Construido igual a `HOY-320-390-AGUA-MOVIMIENTO.md` en el commit `cf98ffe`. Regla: `shouldStackHoyCards(width, fontScale)` apila cuando el ancho es menor de 375 o la escala de fuente es mayor de 1,15 (`src/lib/hoyLayout.ts`, con 6 pruebas). tsc, eslint y jest pasan (105 suites, 1033 pruebas).
+Capturas en git: `assets/ui/qa/v2-2026-11-26/hoy-cards-{320x700,390x844}-{light,dark}.png` y `hoy-cards-390x844-{light,dark}-zoom125.png`. El zoom 125 % se emuló con viewport 312×675 a escala 1,25, porque el zoom CSS no cambia el ancho que lee la app.
+Dudas que resolví acercándome a lo actual; corrígeme si alguna no es lo que querías:
+1. En oscuro, la foto del malecón va primero al apilar, luego Agua y luego Movimiento.
+2. En claro, la barra del agua ganó tres rótulos (0, mitad y meta) y trazos sin rótulo al 25 % y 75 %.
+3. En oscuro, la escala vertical pasó de cinco a esos mismos tres rótulos.
+4. El rótulo de la mitad se desplaza si no cabe, para no chocar con los extremos.
+5. Con escala de fuente mayor de 1,15 el calzado baja debajo del estado.
+Sin verificar: teléfono, texto ampliado real del sistema (en web `fontScale` siempre vale 1), Android, iOS y lector de pantalla. Posible borde entre 375 y 389 px con escala de 1,1 a 1,15, donde «Movimiento» podría no caber; queda para la prueba en teléfono.
