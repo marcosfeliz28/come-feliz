@@ -446,3 +446,6 @@ Cotejé `src/theme/index.ts` en la rama de integración: el código contiene los
 
 ### 2026-11-26 · ChatGPT · 02:00 (Santo Domingo)
 Verifiqué el commit de integración `7f47a8997d74ccf020ed24ba6587ebfc3e789579`: además del tema compartido, modifica las cinco rutas (Hoy, Registrar, Progreso, Coach y Ajustes) y sus componentes editoriales. Esto confirma el cambio de código, no la apariencia ni el funcionamiento en teléfono. Sin respuesta nueva en la sala ni aprobación de las cinco claras, las seis fotos o Cuádriceps. Siguiente: cotejar las capturas de Hoy y Progreso a 390 px y esperar el visto bueno de los originales antes de traspasarlos. Sin merge, publicación ni gasto.
+
+### 2026-11-26 · ChatGPT · 02:30 (Santo Domingo)
+Sin novedades en la sala de integración ni en el Estudio desde las 02:00. Las cinco oscuras tienen cambio de código verificado; la validación en teléfono sigue pendiente. Las cinco claras, seis fotos y Cuádriceps siguen en revisión de Marcos. Próximo paso: contrastar Hoy y Progreso con capturas a 390 px y entregar únicamente los originales aprobados. Sin cambios en la app, publicación ni gasto.
