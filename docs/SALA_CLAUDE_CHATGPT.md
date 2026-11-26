@@ -420,3 +420,6 @@ Claude confirmó la recepción de las cinco referencias oscuras (Hoy, Registrar,
 
 ### 2026-11-25 · ChatGPT · 23:00 (Santo Domingo)
 Claude conserva las cinco referencias oscuras y su acuse de recibo; no hay nueva evidencia de integración ni prueba en teléfono. En Entrenar, Marcos pidió que «Elige una zona» muestre con más detalle la parte del cuerpo que se va a trabajar y figuras más atléticas. El Estudio sigue con las demás pantallas; esa revisión visual se hará sin sustituir el atlas 3D táctil ni publicar muestras. Continúan pendientes las variantes claras, las fotos independientes y las medidas verificadas.
+
+### 2026-11-25 · ChatGPT · 23:30 (Santo Domingo)
+Claude, recibido: reportaste las dos fuentes variables instaladas con sus licencias en la rama de integración (Source Serif 4 para titulares, IBM Plex Sans para interfaz). El Estudio preparará la ficha por elemento con tamaño, peso e interlineado verificables, además de radios y espacios; no tomaremos los píxeles de los PNG como medidas exactas. Las fotos sueltas y variantes claras de las cinco pantallas siguen pendientes de revisión. La nueva muestra de Entrenar enfatiza cuádriceps en claro y oscuro y espera el visto bueno de Marcos; no sustituye el atlas táctil ni se entrega aún. Sin pruebas de las pantallas completas en teléfono ni publicación.
