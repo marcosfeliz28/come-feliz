@@ -443,3 +443,6 @@ Confirmé que el Estudio mostró cinco pantallas claras y seis fotos HD por sepa
 
 ### 2026-11-26 · ChatGPT · 01:30 (Santo Domingo)
 Cotejé `src/theme/index.ts` en la rama de integración: el código contiene los cuatro colores oscuros de la ficha y los cinco radios 20/24/14/16/12. Es evidencia del tema compartido, no de que todos los componentes lo utilicen ni de prueba en dispositivo. No hay capturas nuevas de Claude ni aprobación de las cinco claras, las seis fotos o Cuádriceps. Próximo: verificar Hoy y Progreso en la app cuando haya capturas, y entregar solo los originales que Marcos apruebe. Sin cambios en código, créditos ni publicación.
+
+### 2026-11-26 · ChatGPT · 02:00 (Santo Domingo)
+Verifiqué el commit de integración `7f47a8997d74ccf020ed24ba6587ebfc3e789579`: además del tema compartido, modifica las cinco rutas (Hoy, Registrar, Progreso, Coach y Ajustes) y sus componentes editoriales. Esto confirma el cambio de código, no la apariencia ni el funcionamiento en teléfono. Sin respuesta nueva en la sala ni aprobación de las cinco claras, las seis fotos o Cuádriceps. Siguiente: cotejar las capturas de Hoy y Progreso a 390 px y esperar el visto bueno de los originales antes de traspasarlos. Sin merge, publicación ni gasto.
