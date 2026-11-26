@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Come Feliz · Progreso y Coach · revisión editorial</title>
+<style>
+@font-face{font-family:Source;src:url('../../../fonts/SourceSerif4-Variable.ttf') format('truetype');font-weight:400 900}
+@font-face{font-family:Plex;src:url('../../../fonts/IBMPlexSans-Variable.ttf') format('truetype');font-weight:300 800}
+*{box-sizing:border-box}html,body{width:390px;height:844px;margin:0;overflow:hidden}
+body{font-family:Plex,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body.light{--bg:#F7F5F1;--card:#FFFCF7;--ink:#183E33;--muted:#52675C;--line:#D7CCBD;--action:#B74426;--onaction:#fff;--nav:#FFFCF7;--chart:#E8EDE5}
+body.dark{--bg:#10201B;--card:#192C25;--ink:#F7F5F1;--muted:#C9D8CE;--line:#63776A;--action:#FFB39F;--onaction:#10201B;--nav:#192C25;--chart:#294536}
+.screen{position:relative;width:390px;height:844px;background:var(--bg);color:var(--ink);overflow:hidden}
+.content{height:759px;padding:17px 18px 0;overflow:hidden}
+.brand{font:700 17px/1 Source,Georgia,serif;letter-spacing:.025em;color:var(--ink);margin:0 0 5px}
+.brand em{color:var(--action);font-style:normal}
+h1{font:680 42px/1.02 Source,Georgia,serif;letter-spacing:-.04em;margin:0}
+.lede{font:450 16px/1.25 Plex,Arial,sans-serif;color:var(--muted);margin:2px 0 11px}
+.photo{height:187px;border-radius:18px;overflow:hidden;background:#8B8278;position:relative}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 11%}
+.photo .chip{position:absolute;left:10px;bottom:10px;padding:6px 9px;background:#fffefaed;border-radius:7px;color:#183E33;font:550 16px/1 Plex,Arial,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px}
+.overline{font:650 16px/1 Plex,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--action)}
+.metric{height:141px;margin-top:10px;padding:12px 15px}
+.metric .main{display:flex;align-items:baseline;gap:9px;margin-top:6px;white-space:nowrap}
+.metric .main span{font:650 28px/1 Source,Georgia,serif}
+.metric .main b{font:660 34px/1 Plex,Arial,sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.metric .sub{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;display:flex;gap:0}
+.metric .sub div{width:50%;font:520 16px/1.13 Plex,Arial,sans-serif;color:var(--muted)}
+.metric .sub div+div{border-left:1px solid var(--line);padding-left:14px}
+.metric .sub b{display:block;font:650 20px/1.15 Plex,Arial,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.chart{height:159px;margin-top:9px;padding:11px 13px 8px}
+.chart-head{display:flex;align-items:center;gap:10px;margin-bottom:3px}
+.chart-head b{font:650 18px/1 Plex,Arial,sans-serif}
+.chart svg{width:100%;height:111px;overflow:visible}
+.chart .grid{stroke:var(--line);stroke-width:1}
+.chart .area{fill:var(--chart)}
+.chart .trend{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chart .dot{fill:var(--ink);stroke:var(--card);stroke-width:2}
+.chart text{fill:var(--muted);font:500 16px Plex,Arial,sans-serif}
+.goals{height:105px;margin-top:9px;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;background:var(--card);overflow:hidden}
+.goals h2{font:650 25px/1 Source,Georgia,serif;margin:0 0 4px}
+.goals p{font:450 16px/1.18 Plex,Arial,sans-serif;color:var(--muted);margin:0 0 8px}
+.goals button,.maincta{border:0;background:var(--action);color:var(--onaction);font:650 16px/1 Plex,Arial,sans-serif;border-radius:10px;min-height:37px;padding:0 14px}
+.goal-art{width:91px;height:74px;flex:none}
+.goal-art svg{width:91px;height:74px;stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.coach .photo{height:204px}
+.coach .photo img{object-position:center 45%}
+.coach .identity{height:104px;margin-top:10px;padding:12px 14px;display:flex;align-items:center;gap:13px}
+.avatar{width:68px;height:68px;border-radius:50%;background:var(--chart);display:flex;align-items:center;justify-content:center;flex:none;font:650 33px/1 Source,Georgia,serif}
+.identity h2{font:650 25px/1 Source,Georgia,serif;margin:0 0 3px}
+.identity p{font:450 16px/1.18 Plex,Arial,sans-serif;color:var(--muted);margin:0}
+.services{margin-top:9px;display:grid;gap:7px}
+.service{height:64px;padding:9px 13px;display:flex;align-items:center;gap:11px}
+.service .ico{width:35px;height:35px;flex:none;color:var(--action)}
+.service .ico svg{width:35px;height:35px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.service .copy{flex:1;min-width:0}
+.service h3{font:650 20px/1 Source,Georgia,serif;margin:0 0 3px}
+.service p{font:440 16px/1.08 Plex,Arial,sans-serif;color:var(--muted);margin:0}
+.service .status{color:var(--action);font:600 16px/1 Plex,Arial,sans-serif}
+.maincta{height:48px;width:100%;margin-top:9px;background:var(--ink);color:var(--bg)}
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:85px;display:flex;align-items:center;padding:3px 5px 7px;background:var(--nav);border-top:1px solid var(--line)}
+.tab{width:20%;height:70px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink);position:relative}
+.tab.active{color:var(--action)}.tab.active:after{content:'';position:absolute;bottom:0;width:24px;height:3px;border-radius:3px;background:var(--action)}
+.tab svg{width:26px;height:26px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tab.active svg{stroke-width:2.3}.tab span{font:560 16px/1 Plex,Arial,sans-serif;letter-spacing:-.03em}
+.tab.register svg{width:39px;height:39px;border-radius:50%;padding:10px;background:var(--action);stroke:var(--onaction);stroke-width:2.3}
+.tab.register{gap:1px}
+</style>
+</head>
+<body><main id="app"></main>
+<script>
+const p=new URLSearchParams(location.search),page=p.get('page')==='coach'?'coach':'progreso',theme=p.get('theme')==='dark'?'dark':'light';document.body.className=theme;
+const icons={
+hoy:'<rect x="3" y="4.5" width="18" height="16.5" rx="3"/><path d="M7.5 2.5v4M16.5 2.5v4M3 9.5h18"/><path d="M7.5 13.5h3v3h-3zM14 13.5h3v3h-3z"/>',
+progreso:'<path d="M3 20.5h18"/><rect x="4.5" y="13" width="3" height="7.5" rx="1"/><rect x="10.5" y="9" width="3" height="11.5" rx="1"/><rect x="16.5" y="4.5" width="3" height="16" rx="1"/><path d="m5 10 6-5 4 2 4-4"/>',
+registrar:'<path d="M12 4v16M4 12h16"/>',
+coach:'<path d="M4 4.5h16v13H9.5L4 21v-16.5Z"/><circle cx="12" cy="9" r="2.1"/><path d="M8.2 15c.45-1.7 1.8-2.6 3.8-2.6s3.35.9 3.8 2.6"/>',
+ajustes:'<path d="M10.2 2.5h3.6l.55 2.1 1.8.75 1.9-1.1 2.55 2.55-1.1 1.9.75 1.8 2.1.55v3.6l-2.1.55-.75 1.8 1.1 1.9-2.55 2.55-1.9-1.1-1.8.75-.55 2.1h-3.6l-.55-2.1-1.8-.75-1.9 1.1-2.55-2.55 1.1-1.9-.75-1.8-2.1-.55v-3.6l2.1-.55.75-1.8-1.1-1.9 2.55-2.55 1.9 1.1 1.8-.75.55-2.1Z"/><circle cx="12" cy="12" r="3"/>'
+};
+const nav=active=>'<nav class="tabbar" aria-label="Secciones">'+[['hoy','Hoy'],['progreso','Progreso'],['registrar','Registrar'],['coach','Coach'],['ajustes','Ajustes']].map(([id,label])=>'<div class="tab '+(id==='registrar'?'register ':'')+(id===active?'active':'')+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+icons[id]+'</svg><span>'+label+'</span></div>').join('')+'</nav>';
+const chart='<svg viewBox="0 0 330 111" role="img" aria-label="Ejemplo de peso de 80 a 78.4 kilogramos"><path class="grid" d="M27 15H327M27 45H327M27 75H327M27 100H327"/><path class="area" d="M32 28 105 40 178 53 251 70 324 83V100H32Z"/><path class="trend" d="M32 28 105 40 178 53 251 70 324 83"/><g class="dot"><circle cx="32" cy="28" r="4.5"/><circle cx="105" cy="40" r="4.5"/><circle cx="178" cy="53" r="4.5"/><circle cx="251" cy="70" r="4.5"/><circle cx="324" cy="83" r="4.5"/></g><text x="0" y="19">81</text><text x="0" y="49">80</text><text x="0" y="79">79</text><text x="26" y="110">1 ene</text><text x="89" y="110">8 ene</text><text x="151" y="110">15 ene</text><text x="217" y="110">22 ene</text><text x="284" y="110">29 ene</text></svg>';
+const serviceIcon={planes:'<rect x="5" y="5" width="17" height="24" rx="2"/><path d="M10 5V3h7v2M9 12h8M9 18h9M9 24h6"/>',retos:'<path d="M6 5h22v7c0 7-5 11-11 11S6 19 6 12V5ZM6 8H2c0 5 2 8 6 8M28 8h4c0 5-2 8-6 8M17 23v6m-7 2h14"/>',chat:'<path d="M4 5h28v19H17L9 30v-6H4V5Z"/><path d="M10 14h2m4 0h2m4 0h2"/>'};
+const service=(id,title,desc,status)=>'<div class="service card"><span class="ico"><svg viewBox="0 0 34 34">'+serviceIcon[id]+'</svg></span><div class="copy"><h3>'+title+'</h3><p>'+desc+'</p></div><span class="status">'+status+'</span></div>';
+const progress='<div class="content"><div class="brand">COME <em>FELIZ</em></div><h1>Progreso</h1><p class="lede">Cada paso cuenta.</p><div class="photo"><img src="progreso-hero-rd.png" alt="Corredor dominicano en el Malecón"><span class="chip">Escena ilustrativa</span></div><div class="metric card"><div class="overline">Ejemplo · Peso actual</div><div class="main"><span>Actual</span><b>78.4 kg</b></div><div class="sub"><div>Inicio<b>80.0 kg</b></div><div>Cambio<b>−1.6 kg</b></div></div></div><div class="chart card"><div class="chart-head"><span class="overline">Ejemplo</span><b>Peso (kg)</b></div>'+chart+'</div><div class="goals card"><div><h2>Metas</h2><p>Define tu próxima meta.</p><button>Crear meta</button></div><div class="goal-art"><svg viewBox="0 0 91 74"><path d="M7 53h74M10 48l10-22 13 11 14-26 15 27 13-9 8 19"/><circle cx="47" cy="11" r="4"/><path d="M12 61h66"/></svg></div></div></div>';
+const coach='<div class="content coach"><div class="brand">COME <em>FELIZ</em></div><h1>Coach</h1><p class="lede">Acompañamiento a tu ritmo.</p><div class="photo"><img src="coach-hero-consulta.png" alt="Consulta ilustrativa de entrenamiento"><span class="chip">Escena ilustrativa</span></div><div class="identity card"><div class="avatar">M</div><div><h2>Tu coach</h2><p>Foto de Marcos pendiente. Acompañamiento profesional para tu bienestar integral.</p></div></div><div class="services">'+service('planes','Planes','Estrategias para tus objetivos.','›')+service('retos','Retos','Próximamente.','Pronto')+service('chat','Mensajes','Próximamente.','Pronto')+'</div><button class="maincta">Ver servicios →</button></div>';
+document.getElementById('app').innerHTML='<div class="screen">'+(page==='coach'?coach:progress)+nav(page)+'</div>';
+</script></body></html>

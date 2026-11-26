@@ -18,3 +18,12 @@ Fotos nuevas para revisar por separado: [Oblicuos, plancha corta](oblicuos-hero-
 Especificaciones editables en [ESPECIFICACION.md](ESPECIFICACION.md). Ninguna captura sustituye el texto y los controles en código.
 
 Comparaciones claro/oscuro para revisar en el teléfono: [Navegación](comparativas/navegacion-comparativa.jpg), [Deltoides](comparativas/deltoides-comparativa.jpg), [Bíceps](comparativas/biceps-comparativa.jpg), [Tríceps](comparativas/triceps-comparativa.jpg), [Antebrazos](comparativas/antebrazos-comparativa.jpg), [Oblicuos](comparativas/oblicuos-comparativa.jpg), [Lumbares](comparativas/lumbares-comparativa.jpg) y [Dorsales corregido](comparativas/dorsales-comparativa.jpg). Los PNG de la tabla conservan la resolución completa.
+
+## Pantallas completas: Progreso y Coach
+
+| Vista | Claro HD | Oscuro HD | Comparación móvil |
+|---|---|---|---|
+| Progreso | [Abrir](renders/progreso-light-v2.png) | [Abrir](renders/progreso-dark-v2.png) | [Ver ambas](comparativas/progreso-comparativa-v2.jpg) |
+| Coach | [Abrir](renders/coach-light-v2.png) | [Abrir](renders/coach-dark-v2.png) | [Ver ambas](comparativas/coach-comparativa-v2.jpg) |
+
+Fotos independientes: [corredor en el Malecón](progreso-hero-rd.png) y [consulta ilustrativa](coach-hero-consulta.png). Estos diseños mantienen cifras, gráfica, tarjetas, botones y navegación editables en `pantallas-v2.html`; ambas fotos y pantallas siguen candidatas hasta la revisión de Marcos. La persona de la foto ilustrativa no representa a Marcos.

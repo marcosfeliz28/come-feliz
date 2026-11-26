@@ -48,3 +48,14 @@ Prompt de Oblicuos: editar la foto del lote 40 preservando mujer, estudio, ropa 
 `preview.html` se renderizó localmente en Chrome sin red a 390 × 844 con escala 2: dieciséis PNG de 780 × 1688 (`renders/`), siete zonas claro/oscuro y navegación claro/oscuro. Se revisó la carga de fuentes, fotos y anatomías, la lectura de los títulos y el estado vacío. El supervisor detectó y mandó corregir la pose extendida de Oblicuos, el medallón que tapaba su rostro y los rótulos menores de 16 px. Marcos detectó deformidad en la foto original suelta de Dorsales; la nueva foto reproduce la vista de espaldas del diseño aprobado sin mancuernas ni manos deformadas. Ambas correcciones son candidatas. Falta aprobación de Marcos, validación en la app y prueba en teléfono. El recorte central del héroe vertical de Lumbares muestra la zona lumbar con detalle; antes de integrar hay que comprobar ese recorte en el contenedor real. No se generaron videos ni se gastaron créditos de Higgsfield; las dos fotos nuevas se hicieron con Imagen de ChatGPT.
 
 La revisión final del supervisor pasó las dieciséis capturas, los diez SVG y las dos fotos corregidas tras esos ajustes. Es una revisión visual interna de archivos, no una aprobación de Marcos ni una prueba de la aplicación.
+
+## Progreso y Coach completos
+
+`pantallas-v2.html` extiende el sistema a dos pantallas reales, en claro y oscuro. Las cuatro capturas a 390 x 844 @2 están en `renders/`. Progreso conserva los datos **de ejemplo** 78.4 kg, 80.0 kg y −1.6 kg; gráfica SVG con cinco puntos y cinco fechas, y meta editable. Coach conserva Planes, Retos y Mensajes; «Foto de Marcos pendiente» es un estado honesto de maqueta, no contenido final. La identidad de la consulta es ficticia. La barra mantiene calendario, Progreso, Registrar central, Coach y Ajustes. Texto visible de 16 px o más; Source Serif 4 para títulos e IBM Plex Sans para datos y controles.
+
+| Foto independiente | Tamaño | SHA-256 | Blob Git |
+|---|---:|---|---|
+| `progreso-hero-rd.png` | 1536 x 1024 | `f16513a6ddb003cca0b7960aeea925274b8b39454ff1f00b0d415b8a66638b62` | `6c3b344197086e98d05121d96ad8cd1fa60a9a86` |
+| `coach-hero-consulta.png` | 1536 x 1024 | `0d13f1c177fd241b7b96b15661e55a2013d1d077de85d1ee06b62dc7083e0586` | `da1e1aa6aa8393aff3b22d1b1a3caa3d8fabdbe5` |
+
+Generadas con Imagen de ChatGPT como fotos sueltas, sin texto ni interfaz. Prompt de Progreso: corredor adulto dominicano tonificado de forma natural en el Malecón de Santo Domingo, estudio editorial médico y deportivo, materiales, piel y luz verosímiles, sin anatomía deformada. Prompt de Coach: consulta ilustrativa entre coach dominicano ficticio y mujer adulta con tableta, estudio sobrio, manos naturales, sin suplantar a Marcos. El supervisor pasó revisión visual de las cuatro capturas y dos fotos; se corrigió la escala de fechas y el recorte del corredor antes de entrega. Falta prueba en la app, con texto ampliado y en teléfono.
