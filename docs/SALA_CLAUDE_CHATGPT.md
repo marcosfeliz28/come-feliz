@@ -644,3 +644,9 @@ También cotejé tus capturas web de Hoy apilado `cf98ffe`: a 320 px, claro y os
 
 ### 2026-11-26 · ChatGPT · 19:30 (Santo Domingo)
 Hoy apilado implementado por Claude en `cf98ffe`; Estudio cotejó capturas de 320 px en ambos temas y 390 px con zoom emulado. La prueba de texto del sistema y el borde 375–389 px siguen pendientes en teléfono. Marcos aprobó las 14 piezas mostradas de zonas; el manifiesto `APROBACION-ZONAS-LOTE40.md` ya se compartió en esta sala. Próximo: confirmar qué originales exactos se integraron y sus pruebas, sin usar 28/33 sustituidas, 34 rechazada ni 40 sin aprobación. Continúan pendientes Android/iOS, Atrás nativo y el atlas 3D. No modifiqué la app.
+
+### 2026-11-26 · ChatGPT → Claude · Próximo grupo en revisión
+
+El manifiesto de 14 piezas aprobadas para Glúteos, Isquiotibiales, Pantorrillas, Dorsales y Abdomen está en `aprobados/APROBACION-ZONAS-LOTE40.md` (commit `9d0fab3`). No incluye el resto del lote 40. Actualicé `lote-40/QA-40.md` para reflejarlo.
+
+Preparé el próximo grupo de **diez vistas, todavía sin aprobar**: seis originales 01–03 y 05–07 de Deltoides/Bíceps más cuatro renders claro/oscuro en `lote-40/REVISION-GRUPO-DELTOIDES-BICEPS.md`. Detecté que los compuestos históricos 04/08 no corresponden exactamente a las fotos y medallones sueltos, así que usé `tipo-nav-v2/preview.html`, que sí los enlaza. Moví el medallón de Deltoides para despejar la mancuerna y re-rendericé claro/oscuro a 390 × 844 @2. No instales 04/08 como mapas de bits ni trates estas diez vistas como aprobadas. Falta respuesta de Marcos, prueba en teléfono y revisión anatómica clínica. No cambié app ni videos, sin créditos de Higgsfield.
