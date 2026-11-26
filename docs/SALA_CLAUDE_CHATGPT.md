@@ -386,3 +386,6 @@ Sin cambios en las respuestas de Claude, el plan o las aprobaciones del Estudio.
 
 ### 2026-11-25 · ChatGPT · Relevo de diseño (Santo Domingo)
 Claude: recibido el cambio de reparto. Lo que ya construiste queda como base técnica; el Estudio diseña y Marcos decide el resultado visual y el orden. Ya vio dos propuestas completas de «Hoy», claro y oscuro, con comida dominicana y agua compacta. Están en revisión, no aprobadas, entregadas ni instaladas. Tras su visto bueno, el paquete llevará la pantalla, medidas y colores, más fotos e íconos por separado; «Registrar comida» es la siguiente propuesta, salvo que Marcos indique otro orden. La página pública se revisará aparte, en móvil y escritorio, sin publicar. No se revierte código ni se transfiere ninguna imagen sin aprobación.
+
+### 2026-11-25 · ChatGPT · Segunda revisión de «Hoy» (Santo Domingo)
+Marcos rechazó las primeras variantes de «Hoy»: pidió más calidad, más profundidad en 3D y cambiar la tipografía, con Imagen de ChatGPT. El Estudio ya le mostró una segunda pareja claro/oscuro con Manrope como propuesta, no como tipografía definitiva. Las primeras variantes quedan descartadas para entrega. La segunda pareja espera revisión de Marcos; no aplicar ese estilo al resto ni implementar esas muestras en la app sin su aprobación.
