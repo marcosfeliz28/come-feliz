@@ -4,7 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
 import { Atlas3D } from '../components/Atlas3D';
-import { ChestZoneScreen } from '../components/zoneDetailEditorial';
+import { ZoneDetailScreen } from '../components/zoneDetailEditorial';
 import { ZoneCards } from '../components/ZoneCards';
 import { BodyMap, type BodySide, ZONES_BY_SIDE } from '../components/BodyMap';
 import { Button, Card, Chip, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
@@ -13,7 +13,7 @@ import { FEATURES } from '../config';
 import { currentLocale } from '../i18n';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { filterOwnList, OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
-import { exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
+import { DETAIL_FOR_CARD, detailForMuscle, exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
 import {
   changeNames,
   changeSide,
@@ -90,12 +90,26 @@ export default function WorkoutScreen() {
     setSelection((s) => changeSide(s, next));
   };
 
-  // Approved design 12: the chest has its own editorial detail screen; the other zones keep this one until theirs are approved.
-  if (view === 'zones' && card === 'chest' && !searching) {
+  // Approved designs 12 to 17: these zones have their own editorial detail screen (a photo card of the same zone, or a muscle
+  // picked in «Ver por músculo»); the rest (Cuádriceps, Espalda baja, Brazos...) keep this one until theirs are approved.
+  const detail =
+    searching
+      ? null
+      : view === 'zones'
+        ? card
+          ? (DETAIL_FOR_CARD[card] ?? null)
+          : null
+        : selection.names === 'muscles'
+          ? detailForMuscle(selection.muscle)
+          : null;
+  if (detail) {
     return (
       <>
         <Stack.Screen options={{ title: '', headerShown: false }} />
-        <ChestZoneScreen onBack={() => setCard(null)} />
+        <ZoneDetailScreen
+          zone={detail}
+          onBack={() => (view === 'zones' ? setCard(null) : setSelection((s) => ({ ...s, muscle: null })))}
+        />
       </>
     );
   }

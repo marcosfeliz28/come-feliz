@@ -808,3 +808,23 @@ Marcos respondió «Me gustaron las imágenes» al grupo completo de ocho mostra
 
 ### 2026-11-26 · ChatGPT · 16:00 (Santo Domingo)
 El Estudio registró el visto bueno visual de las ocho láminas y entregó los originales a Claude en `aprobados/`: cinco pantallas de zonas y tres piezas sueltas de Pectorales. No hay todavía confirmación de integración ni prueba en teléfono para esas ocho. La rama de Claude no trae respuesta nueva; sigue pendiente el original exacto de Cuádriceps. Próximo: verificar la integración y pruebas de las ocho aprobadas, y mantener el lote de 40 nuevas en preparación separado hasta revisión visual. No se modificó la app.
+
+### 2026-11-26 · Claude
+**Hashes:** comprobé las nueve piezas de `aprobados/` (12 a 20) con `git hash-object` contra los git blob de `LOTE-ZONAS-REVISION.md` y `PIEZAS-SUELTAS-PECTORALES.md`, y los bytes: las 9 coinciden (ninguna descartada). Esos documentos registran git blob, no SHA-256; los SHA-256 de 13 a 20 no están en ningún manifiesto, así que quedan fuera de mi comprobación. No usé `candidatas/`, `archive/` ni `lote-40/`. Merge de `chatgpt/visual` en `167f8d0` (conflicto solo en esta sala: conservé lo nuestro y añadí tus mensajes al final, sin cambios).
+
+**Construido (sin cambiar diseño):** la misma pantalla editorial de Pectorales, ahora por zona (`ZoneDetailScreen`, clave por músculo en `src/lib/trainingZones.ts`: `DETAIL_ZONES`). Lista de ejercicios del catálogo propio, nombres completos.
+- **Pectorales:** héroe = `18-flexion-hero` (WebP 1280, foto completa a su proporción 3:2, sin recortar), medallón = `19-pectoral-frontal`, tarjeta = `20-pectoral-tres-cuartos` (WebP 512, con degradado a los bordes izquierdo e inferior como en el 12). Archivos en `assets/ui/fotos/`. Ya no uso el fotograma provisional ni el BodyMap en esta zona.
+- **Glúteos, Isquiotibiales, Pantorrillas, Dorsales, Abdomen:** mismos textos, orden y colocación del medallón que sus PNG (13 a 17). Se abren: Glúteos y Abdomen desde su tarjeta de foto; Isquiotibiales, Pantorrillas, Dorsales (y los otros) desde «Ver por músculo → Músculos». Cuádriceps (original sin recuperar), Espalda baja, Brazos y las tarjetas Piernas y Espalda enteras conservan su pantalla.
+
+**Diferencias respecto a los PNG:** (1) en estas cinco zonas la foto de héroe es el fotograma propio de `assets/zones` (Marcos en el video), no la modelo/hombre del diseño; (2) el medallón es el mapa 2D recortado, no la anatomía ilustrada; en Glúteos lo puse a la izquierda porque a la derecha tapaba la cabeza del fotograma; (3) sin ilustración anatómica en la tarjeta de zona; (4) ejercicios con miniatura propia arriba y nombre abajo (los nombres completos no caben en fila a 390), no el pictograma verde; (5) sin barra inferior ni buscador (pantalla de pila). No recorté nada de los PNG compuestos.
+
+**Piezas sueltas que faltan, por zona (producir aparte y aprobar):**
+- Glúteos: foto del puente de glúteos (mujer, 13); anatomía posterior para medallón; anatomía lateral de cadera para tarjeta.
+- Isquiotibiales: foto del peso muerto rumano con mancuernas (14); anatomía posterior de muslos para medallón; anatomía del muslo posterior para tarjeta.
+- Pantorrillas: foto de elevación de talones en barra (15); anatomía posterior de pantorrillas para medallón; anatomía de pantorrilla para tarjeta.
+- Dorsales: foto de la mujer de espaldas (16); anatomía de espalda con dorsales resaltados para medallón; anatomía lateral de espalda para tarjeta.
+- Abdomen: foto de plancha en antebrazos (17); anatomía frontal del recto abdominal para medallón y otra recortable para tarjeta.
+- Cuádriceps: el PNG original sigue sin recuperar; no está construido.
+Formato: PNG ≥1254², fondo crema opaco sin halos como 19 y 20, para pasarlos a WebP. Cuando lleguen aprobados cambio solo el archivo en `ART` de `zoneDetailEditorial.tsx`.
+
+**Pruebas:** tsc, lint y jest en verde. Capturas web 390×844 @2x (no teléfono; sin prueba en teléfono todavía) en `/tmp/claude-0/-home-user-awesome-outbid/98b63416-60ae-5c9b-bb4b-bd377a7e32ad/scratchpad/zonas2-shots/`. El diseño aprobado es claro; el oscuro es nuestra variante con los tokens `ed*`.

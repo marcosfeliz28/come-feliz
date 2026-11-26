@@ -1,6 +1,6 @@
 import { MUSCLE_INFO } from '../muscles';
 import { filterOwnList, ownExercises } from '../ownExercises';
-import { exercisesForZone, TRAINING_ZONES, ZONE_LABEL_KEY, ZONE_MUSCLES } from '../trainingZones';
+import { DETAIL_FOR_CARD, DETAIL_MUSCLES, DETAIL_ZONES, detailForMuscle, exercisesForDetail, exercisesForZone, TRAINING_ZONES, ZONE_LABEL_KEY, ZONE_MUSCLES } from '../trainingZones';
 import { es } from '../../i18n/es';
 import { en } from '../../i18n/en';
 
@@ -47,5 +47,39 @@ describe('Entrenar photo cards', () => {
     expect(en1.map((e) => e.id)).toContain(es1.find((e) => e.name.es.toLowerCase().includes('goblet'))?.id);
     expect(filterOwnList(all, { query: 'zzzzqq', locale: 'es' })).toEqual([]);
     expect(filterOwnList(all, { query: 'SENTADILLA ', locale: 'es' }).length).toBe(es1.length);
+  });
+});
+
+describe('Entrenar editorial zone detail', () => {
+  it('lists the six approved zones, each with real exercises from the own catalog', () => {
+    expect([...DETAIL_ZONES]).toEqual(['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs']);
+    for (const z of DETAIL_ZONES) {
+      for (const m of DETAIL_MUSCLES[z]) expect(MUSCLE_INFO[m]).toBeDefined();
+      const list = exercisesForDetail(ownExercises(), z);
+      expect(list.length).toBeGreaterThan(0);
+      expect(new Set(list.map((e) => e.id)).size).toBe(list.length);
+    }
+  });
+
+  it('opens from the cards of the same zone and from a picked muscle; Cuádriceps and Espalda baja keep the plain list', () => {
+    expect(DETAIL_FOR_CARD).toEqual({ chest: 'pectorals', glutes: 'glutes', core: 'abs' });
+    expect(detailForMuscle('hamstrings')).toBe('hamstrings');
+    expect(detailForMuscle('calves')).toBe('calves');
+    expect(detailForMuscle('lats')).toBe('lats');
+    expect(detailForMuscle('quads')).toBeNull();
+    expect(detailForMuscle('lowerBack')).toBeNull();
+    expect(detailForMuscle(null)).toBeNull();
+  });
+
+  it.each(DETAIL_ZONES)('%s has its subtitle in both languages', (z) => {
+    const key = { pectorals: 'zoneChestSub', glutes: 'zoneGlutesSub', hamstrings: 'zoneHamstringsSub', calves: 'zoneCalvesSub', lats: 'zoneLatsSub', abs: 'zoneAbsSub' }[z] as keyof typeof es.workout;
+    expect(es.workout[key]).toBeTruthy();
+    expect(en.workout[key]).toBeTruthy();
+  });
+
+  it('has the loose approved Pectorales pieces as app-size WebP', () => {
+    for (const f of ['pectorales-flexion-1280.webp', 'pectoral-frontal-512.webp', 'pectoral-tres-cuartos-512.webp']) {
+      expect(existsSync(join(process.cwd(), 'assets/ui/fotos', f))).toBe(true);
+    }
   });
 });

@@ -54,3 +54,48 @@ export function exercisesForZone<T extends Pick<OwnExercise, 'muscles' | 'zone' 
   }
   return out;
 }
+
+/*
+ * The zones that have an approved editorial detail screen (ChatGPT's designs 12 to 17). Keyed by the muscle they are
+ * about; a photo card or a picked muscle opens one. Zones without an approved design (Cuádriceps, Espalda baja, Brazos,
+ * the whole Piernas / Espalda cards) keep the current screen.
+ */
+export const DETAIL_ZONES = ['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs'] as const;
+export type DetailZone = (typeof DETAIL_ZONES)[number];
+
+/** The muscles whose exercises each detail screen lists (keys of MUSCLE_INFO). */
+export const DETAIL_MUSCLES: Readonly<Record<DetailZone, readonly Muscle[]>> = {
+  pectorals: ['pectorals'],
+  glutes: ['glutes'],
+  hamstrings: ['hamstrings'],
+  calves: ['calves'],
+  lats: ['lats'],
+  abs: ['abs', 'obliques'],
+};
+
+/** The detail screen a whole photo card opens (only where the card and the design are the same zone). */
+export const DETAIL_FOR_CARD: Readonly<Partial<Record<TrainingZone, DetailZone>>> = {
+  chest: 'pectorals',
+  glutes: 'glutes',
+  core: 'abs',
+};
+
+/** The detail screen a picked muscle opens (null: it keeps the plain list). */
+export function detailForMuscle(muscle: Muscle | null): DetailZone | null {
+  return muscle && (DETAIL_ZONES as readonly string[]).includes(muscle) ? (muscle as DetailZone) : null;
+}
+
+/** The exercises of a detail screen: those of its muscles, each once. */
+export function exercisesForDetail<T extends Pick<OwnExercise, 'muscles' | 'zone' | 'id'>>(all: readonly T[], zone: DetailZone): T[] {
+  const seen = new Set<string>();
+  const out: T[] = [];
+  for (const muscle of DETAIL_MUSCLES[zone]) {
+    for (const e of exercisesForMuscle(all, muscle)) {
+      if (!seen.has(e.id)) {
+        seen.add(e.id);
+        out.push(e);
+      }
+    }
+  }
+  return out;
+}
