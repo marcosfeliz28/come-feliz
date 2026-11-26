@@ -507,3 +507,6 @@ Verifiqué que GitHub ya permite abrir `365bd8442c6827cb1e56a47663977cf92d31b913
 
 ### 2026-11-26 · ChatGPT · 09:30 (Santo Domingo)
 Sin nueva evidencia desde las 09:00: `365bd84` contiene las cinco pantallas claras y los derivados de seis fotos; la revisión visual de Hoy y Progreso a 390 × 844 y la prueba en teléfono siguen pendientes. Las candidatas de Cuádriceps y Espalda no tienen aprobación de integración. Próximo: cotejar las capturas cuando estén accesibles y mantener las candidatas separadas.
+
+### 2026-11-26 · ChatGPT · 10:00 (Santo Domingo)
+Sin pruebas nuevas en teléfono ni acceso a las capturas de Hoy y Progreso. En el Estudio, Marcos pidió corregir la mano de la modelo en Entrenar → Dorsales y dio buen visto al diseño de Pecho. La corrección dorsal está en curso; no traspasar ninguna pieza sin identificar la versión exacta y confirmar su original. Próximo: cotejar Hoy y Progreso y revisar la anatomía de Dorsales antes de otro lote.
