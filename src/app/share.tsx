@@ -16,6 +16,7 @@ import { currentLocale } from '../i18n';
 import { dateParam, todayKey } from '../lib/dates';
 import { formatDateFull, formatDateLong, formatNumber } from '../lib/format';
 import { sumTotals } from '../lib/nutrition';
+import { useApp } from '../store/app';
 import { DEFAULT_SHARE_OPTIONS, SHARE_PHRASES, shareCardContent, STORY_SIZE, type ShareCardOptions } from '../lib/shareCard';
 import { computeStreak } from '../lib/streak';
 import type { MacroTotals } from '../lib/types';
@@ -45,6 +46,7 @@ export default function ShareScreen() {
   const { width: screenWidth } = useWindowDimensions();
   const cardWidth = Math.min(screenWidth - spacing.lg * 2, 320);
   const cardRef = useRef<View>(null);
+  const hideNumbers = useApp((st) => st.hideNumbers);
   const [options, setOptions] = useState<ShareCardOptions>(DEFAULT_SHARE_OPTIONS);
   const [totals, setTotals] = useState<MacroTotals>({ kcal: 0, protein: 0, carbs: 0, fat: 0 });
   const [streakDays, setStreakDays] = useState(0);
@@ -62,7 +64,7 @@ export default function ShareScreen() {
     }, [date]),
   );
 
-  const content = shareCardContent(options, totals, streakDays);
+  const content = shareCardContent(options, totals, streakDays, hideNumbers);
   const toggle = (key: 'numbers' | 'streak') => (on: boolean) => setOptions((o) => ({ ...o, [key]: on }));
 
   const share = async () => {
@@ -169,10 +171,10 @@ export default function ShareScreen() {
       </View>
 
       <Card style={{ paddingVertical: spacing.xs }}>
-        <SwitchRow title={t('share.numbers')} subtitle={t('share.numbersHint')} value={options.numbers} onValueChange={toggle('numbers')} />
+        {!hideNumbers && <SwitchRow title={t('share.numbers')} subtitle={t('share.numbersHint')} value={options.numbers} onValueChange={toggle('numbers')} />}
         {streakDays > 0 && (
           <>
-            <Divider />
+            {!hideNumbers && <Divider />}
             <SwitchRow title={t('share.streak')} value={options.streak} onValueChange={toggle('streak')} />
           </>
         )}

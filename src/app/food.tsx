@@ -53,6 +53,8 @@ export default function FoodScreen() {
   const touchData = useApp((s) => s.touchData);
   const setUndo = useApp((s) => s.setUndo);
   const showFoodLight = useApp((s) => s.showFoodLight);
+  // «Ocultar calorías y números»: no calories or macros of the food (the portion picker stays).
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   /** A save in progress: a second tap (before the screen updates) doesn't log the food twice. */
@@ -448,6 +450,7 @@ export default function FoodScreen() {
         </Card>
       )}
 
+      {!hideNumbers && (
       <Card style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' }}>
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t('food.nutrition')}</Text>
@@ -475,6 +478,7 @@ export default function FoodScreen() {
           <InfoNote title={t('food.partialTitle')} text={t('food.partialText', { fields: missingMicros.map((m) => t(`macros.${m}`).toLowerCase()).join(', ') })} />
         )}
       </Card>
+      )}
 
       {entry && <Button title={t('food.deleteEntry')} variant="ghost" icon="trash-outline" onPress={remove} />}
     </Screen>

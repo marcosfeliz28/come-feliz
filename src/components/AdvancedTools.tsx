@@ -8,6 +8,7 @@ import { currentLocale } from '../i18n';
 import { fastStatus, splitDuration, windowLabel, type Fast } from '../lib/fasting';
 import { splitTotal, type ProteinSplit } from '../lib/proteinSplit';
 import { useNow } from '../lib/useNow';
+import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
 import { Card, SectionTitle, type IconName } from './ui';
 
@@ -26,6 +27,8 @@ export function AdvancedTools({
   review: { due: boolean; paused: boolean; day: number; ready: boolean };
 }) {
   const { t } = useTranslation();
+  // «Ocultar calorías y números»: the protein split is said without its grams.
+  const hideNumbers = useApp((s) => s.hideNumbers);
   // Weekday names are capitalized on their own (chips) but not inside a Spanish sentence.
   const weekday = currentLocale() === 'es' ? t(`review.weekday.${review.day}`).toLowerCase() : t(`review.weekday.${review.day}`);
   const now = useNow(60000, !!fast, fast?.startedAt);
@@ -63,7 +66,7 @@ export function AdvancedTools({
         <ToolRow
           icon="barbell-outline"
           title={t('proteinSplit.title')}
-          subtitle={proteinSplit ? t('proteinSplit.todaySet', { total: splitTotal(proteinSplit) }) : t('proteinSplit.todayOff')}
+          subtitle={proteinSplit ? (hideNumbers ? t('proteinSplit.subtitle') : t('proteinSplit.todaySet', { total: splitTotal(proteinSplit) })) : t('proteinSplit.todayOff')}
           onPress={() => router.push('/protein-split')}
         />
       </Card>

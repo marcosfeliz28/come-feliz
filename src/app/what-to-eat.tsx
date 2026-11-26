@@ -59,6 +59,8 @@ export default function WhatToEatScreen() {
   const params = useLocalSearchParams<{ date?: string; meal?: string }>();
   const date = dateParam(params.date);
   const goals = useApp((s) => s.goals);
+  // «Ocultar calorías y números»: no calories left, calories or protein per idea.
+  const hideNumbers = useApp((s) => s.hideNumbers);
 
   const [entries, setEntries] = useState<LogEntry[] | null>(null);
   const [query, setQuery] = useState('');
@@ -145,7 +147,7 @@ export default function WhatToEatScreen() {
   const header = (
     <View style={{ gap: spacing.lg, marginBottom: spacing.md }}>
       <PageHeader title={t('whatToEat.title')} subtitle={t('whatToEat.subtitle', { meal: t(`whatToEat.for.${meal}`) })} />
-      {(explore || goalReached) && <BudgetCard remaining={remaining} />}
+      {(explore || goalReached) && !hideNumbers && <BudgetCard remaining={remaining} />}
       {!goalReached && (
         <>
           <Field
@@ -216,7 +218,15 @@ export default function WhatToEatScreen() {
     <EmptyState icon="checkmark-circle-outline" text={t('whatToEat.goalReached')} />
   ) : (
     <View style={{ gap: spacing.md }}>
-      <EmptyState icon="search" text={trimmed ? t('whatToEat.noneQuery', { query: trimmed, kcal: kcalLeft }) : t('whatToEat.noneFit', { kcal: kcalLeft })} />
+      <EmptyState icon="search" text={
+          hideNumbers
+            ? trimmed
+              ? t('whatToEat.noneQueryHidden', { query: trimmed })
+              : t('whatToEat.noneFitHidden')
+            : trimmed
+              ? t('whatToEat.noneQuery', { query: trimmed, kcal: kcalLeft })
+              : t('whatToEat.noneFit', { kcal: kcalLeft })
+        } />
       {trimmed ? <Button title={t('whatToEat.searchAll', { query: trimmed })} variant="secondary" icon="search" onPress={searchElsewhere} /> : null}
     </View>
   );
@@ -302,11 +312,15 @@ function useIdeaText(item: Suggestion) {
   const { t } = useTranslation();
   const locale = currentLocale();
   const n = (v: number) => formatNumber(v, locale);
+  const hideNumbers = useApp((s) => s.hideNumbers);
   return {
+    hideNumbers,
     serving: `${item.servingLabel} · ${n(item.grams)}${NBSP}g`,
     kcal: `${n(item.kcal)}${NBSP}${t('common.kcal')}`,
     protein: t('whatToEat.protein', { amount: `${n(item.protein)}${NBSP}g` }),
-    a11y: t('whatToEat.itemA11y', { name: item.name, serving: item.servingLabel, kcal: n(item.kcal), protein: n(item.protein) }),
+    a11y: hideNumbers
+      ? t('whatToEat.itemA11yHidden', { name: item.name, serving: item.servingLabel })
+      : t('whatToEat.itemA11y', { name: item.name, serving: item.servingLabel, kcal: n(item.kcal), protein: n(item.protein) }),
   };
 }
 
@@ -344,7 +358,7 @@ const IdeaCard = memo(function IdeaCard({
           <View style={{ flex: 1, minWidth: 0, gap: 3 }}>
             <Text style={{ color: c.text, fontSize: font.body + 1, fontWeight: '700' }}>{item.name}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
-            <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>
+            {!text.hideNumbers && <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>}
           </View>
           <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
         </View>

@@ -8,10 +8,12 @@ import { getDailyTotals, getWaterRange, listCompleteDays, listWeights } from '..
 import { currentLocale } from '../i18n';
 import { todayKey } from '../lib/dates';
 import { formatNumber } from '../lib/format';
+import { visibleNutrientRows } from '../lib/hideNumbers';
 import { buildDays, compareStats, type PeriodStats, periodStats, rollingPeriods } from '../lib/periods';
 import { weightTrend } from '../lib/trend';
 import type { Goals, UnitSystem } from '../lib/types';
 import { displayWeight, weightUnit } from '../lib/units';
+import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 import { Card, Segmented, SectionTitle, Small } from './ui';
 
@@ -25,6 +27,7 @@ export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem 
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const [span, setSpan] = useState<Span>(7);
   const [data, setData] = useState<{ current: PeriodStats; previous: PeriodStats } | null>(null);
 
@@ -56,18 +59,20 @@ export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem 
 
   const rows = data
     ? [
-        { label: t('compare.kcal'), a: n(data.current.avg?.kcal), b: n(data.previous.avg?.kcal), d: signed(delta!.kcal) },
-        { label: t('compare.protein'), a: n(data.current.avg?.protein, 0, ' g'), b: n(data.previous.avg?.protein, 0, ' g'), d: signed(delta!.protein, 0, ' g') },
-        { label: t('compare.carbs'), a: n(data.current.avg?.carbs, 0, ' g'), b: n(data.previous.avg?.carbs, 0, ' g'), d: signed(delta!.carbs, 0, ' g') },
-        { label: t('compare.fat'), a: n(data.current.avg?.fat, 0, ' g'), b: n(data.previous.avg?.fat, 0, ' g'), d: signed(delta!.fat, 0, ' g') },
-        { label: t('compare.logged'), a: `${data.current.logged}/${span}`, b: `${data.previous.logged}/${span}`, d: signed(delta!.logged) },
+        { key: 'kcal', label: t('compare.kcal'), a: n(data.current.avg?.kcal), b: n(data.previous.avg?.kcal), d: signed(delta!.kcal) },
+        { key: 'protein', label: t('compare.protein'), a: n(data.current.avg?.protein, 0, ' g'), b: n(data.previous.avg?.protein, 0, ' g'), d: signed(delta!.protein, 0, ' g') },
+        { key: 'carbs', label: t('compare.carbs'), a: n(data.current.avg?.carbs, 0, ' g'), b: n(data.previous.avg?.carbs, 0, ' g'), d: signed(delta!.carbs, 0, ' g') },
+        { key: 'fat', label: t('compare.fat'), a: n(data.current.avg?.fat, 0, ' g'), b: n(data.previous.avg?.fat, 0, ' g'), d: signed(delta!.fat, 0, ' g') },
+        { key: 'logged', label: t('compare.logged'), a: `${data.current.logged}/${span}`, b: `${data.previous.logged}/${span}`, d: signed(delta!.logged) },
         {
+          key: 'water',
           label: t('compare.water'),
           a: n(data.current.avgWaterMl == null ? null : data.current.avgWaterMl / 1000, 1, ' L'),
           b: n(data.previous.avgWaterMl == null ? null : data.previous.avgWaterMl / 1000, 1, ' L'),
           d: signed(delta!.waterMl == null ? null : delta!.waterMl / 1000, 1, ' L'),
         },
         {
+          key: 'weight',
           label: t('compare.weight'),
           a: signed(w(data.current.weightChange), kgDigits, ` ${unit}`) || '—',
           b: signed(w(data.previous.weightChange), kgDigits, ` ${unit}`) || '—',
@@ -93,8 +98,8 @@ export function CompareCard({ goals, units }: { goals: Goals; units: UnitSystem 
         <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.small, textAlign: 'right' }}>{t(span === 7 ? 'compare.prev7' : 'compare.prev30')}</Text>
         <Text style={{ flex: 1, color: c.textMuted, fontSize: font.small, textAlign: 'right' }}>{t('compare.diff')}</Text>
       </View>
-      {rows.map((r) => (
-        <View key={r.label} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>
+      {visibleNutrientRows(rows, hideNumbers).map((r) => (
+        <View key={r.key} style={{ flexDirection: 'row', gap: spacing.sm }} accessible accessibilityLabel={`${r.label}: ${r.a}, ${r.b}, ${r.d}`}>
           <Text style={{ flex: 2, color: c.text, fontSize: font.small + 1 }}>{r.label}</Text>
           <Text style={{ flex: 1.2, color: c.text, fontSize: font.small + 1, fontWeight: '700', textAlign: 'right' }}>{r.a}</Text>
           <Text style={{ flex: 1.2, color: c.textMuted, fontSize: font.small + 1, textAlign: 'right' }}>{r.b}</Text>

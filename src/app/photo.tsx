@@ -61,6 +61,7 @@ export default function PhotoScreen() {
   const locale = currentLocale();
   const tier = useTier();
   const credits = useApp((s) => s.credits);
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const setCredits = useApp((s) => s.setCredits);
   const touchData = useApp((s) => s.touchData);
   // `pending`: the id of a photo saved earlier to log later (improvement 28), analyzed only if the user
@@ -405,6 +406,7 @@ export default function PhotoScreen() {
                         error={typedGrams(row) === null ? t('common.invalidNumber') : null}
                       />
                     )}
+                    {!hideNumbers && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
                       <Small style={{ flex: 1 }}>
                         {`${t('macros.protein')} ${formatNumber(s.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(s.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(s.fat, locale, 1)} g`}
@@ -413,6 +415,7 @@ export default function PhotoScreen() {
                         {formatNumber(s.kcal, locale)} {t('common.kcal')}
                       </Text>
                     </View>
+                    )}
                   </Card>
                 );
               })}

@@ -11,6 +11,7 @@ import { COMPARE_ROWS, compareFoods, type CompareRow } from '../lib/compareFoods
 import { evaluateFood } from '../lib/foodQuality';
 import { resolveFood } from '../lib/foods';
 import { formatNumber } from '../lib/format';
+import { isHiddenNutrient } from '../lib/hideNumbers';
 import type { FoodItem } from '../lib/types';
 import { useApp } from '../store/app';
 import { font, radius, spacing, useColors } from '../theme';
@@ -59,7 +60,7 @@ export default function CompareScreen() {
     { per100g: a.per100g, missing: a.missing, grams: basis === 'serving' ? servingA?.grams : 100 },
     { per100g: b.per100g, missing: b.missing, grams: basis === 'serving' ? servingB?.grams : 100 },
   );
-  const shownRows = COMPARE_ROWS.filter((k) => !(hideNumbers && k === 'kcal')).filter((k) => rows[k].a !== null || rows[k].b !== null);
+  const shownRows = COMPARE_ROWS.filter((k) => !isHiddenNutrient(k, hideNumbers)).filter((k) => rows[k].a !== null || rows[k].b !== null);
   const unit = (k: CompareRow) => (k === 'kcal' ? ` ${t('common.kcal')}` : k === 'sodium' ? ' mg' : ' g');
   const value = (k: CompareRow, v: number | null) => (v === null ? '—' : `${formatNumber(v, locale, k === 'kcal' || k === 'sodium' ? 0 : 1)}${unit(k)}`);
   const light = (f: FoodItem) => {

@@ -63,6 +63,8 @@ export default function MealScreen() {
   const proteinSplit = useApp((s) => s.proteinSplit);
   const [entries, setEntries] = useState<LogEntry[] | null>(null);
   const showFoodLight = useApp((s) => s.showFoodLight);
+  // «Ocultar calorías y números»: no calories, macros or protein targets on this screen.
+  const hideNumbers = useApp((s) => s.hideNumbers);
   /** Each logged food as it is in the catalog (built-in and generic foods: group and traffic light). */
   const [catalog, setCatalog] = useState<Map<string, FoodItem | null>>(new Map());
   /** Logged recipes, with the group of each ingredient (for the plate: a recipe is split, never guessed). */
@@ -143,6 +145,7 @@ export default function MealScreen() {
       ) : (
         <>
           {/* What the meal adds up to. */}
+          {!hideNumbers && (
           <View
             accessible
             accessibilityLabel={t('meal.totalsA11y', { kcal: n(totals.kcal), protein: n(totals.protein), carbs: n(totals.carbs), fat: n(totals.fat) })}
@@ -186,6 +189,7 @@ export default function MealScreen() {
               </View>
             )}
           </View>
+          )}
 
           {/* Plato Come Feliz (improvement 21): the meal by parts, by the grams logged. */}
           {plate && <PlateCard plate={plate} />}
@@ -200,12 +204,16 @@ export default function MealScreen() {
                 key={e.id}
                 onPress={() => router.push({ pathname: '/food', params: { entryId: String(e.id) } })}
                 accessibilityRole="button"
-                accessibilityLabel={t('meal.foodA11y', {
-                  name: e.name,
-                  serving: e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`,
-                  kcal: n(e.kcal),
-                  protein: n(e.protein),
-                }) + (lightOf(e) ? `. ${lightOf(e)!.words}` : '')}
+                accessibilityLabel={
+                  (hideNumbers
+                    ? `${e.name}, ${e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`}`
+                    : t('meal.foodA11y', {
+                        name: e.name,
+                        serving: e.quantity === 1 ? e.servingLabel : `${n(e.quantity, 2)} × ${e.servingLabel}`,
+                        kcal: n(e.kcal),
+                        protein: n(e.protein),
+                      })) + (lightOf(e) ? `. ${lightOf(e)!.words}` : '')
+                }
                 accessibilityHint={t('diary.editEntryHint')}
                 style={({ pressed }) => ({
                   flexDirection: 'row',
@@ -234,10 +242,12 @@ export default function MealScreen() {
                   )}
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-                  <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
-                    {n(e.kcal)}
-                    <Text style={{ fontWeight: '400', color: c.textMuted, fontSize: font.small }}>{`${NBSP}${t('common.kcal')}`}</Text>
-                  </Text>
+                  {!hideNumbers && (
+                    <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>
+                      {n(e.kcal)}
+                      <Text style={{ fontWeight: '400', color: c.textMuted, fontSize: font.small }}>{`${NBSP}${t('common.kcal')}`}</Text>
+                    </Text>
+                  )}
                   <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
                 </View>
               </Pressable>
@@ -245,7 +255,7 @@ export default function MealScreen() {
           </Card>
 
           {/* Avanzado: this meal's protein against the person's own split (or a way to set one). */}
-          {advanced &&
+          {advanced && !hideNumbers &&
             (proteinSplit && proteinSplit[meal] > 0 ? (
               <Card style={{ gap: spacing.sm }}>
                 <MacroBar label={t('proteinSplit.mealTitle')} value={totals.protein} goal={proteinSplit[meal]} color={c.protein} />

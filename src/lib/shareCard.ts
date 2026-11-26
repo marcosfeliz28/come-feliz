@@ -25,10 +25,11 @@ export type ShareCardContent = {
   streakDays: number | null;
 };
 
-export function shareCardContent(options: ShareCardOptions, totals: MacroTotals, streakDays: number): ShareCardContent {
+/** `hideNumbers` is the user setting «Ocultar calorías y números»: then the card never carries figures, whatever the options say. */
+export function shareCardContent(options: ShareCardOptions, totals: MacroTotals, streakDays: number, hideNumbers = false): ShareCardContent {
   return {
     headlineKey: `share.phrase.${options.phrase}`,
-    numbers: options.numbers ? { kcal: totals.kcal, protein: totals.protein, carbs: totals.carbs, fat: totals.fat } : null,
+    numbers: options.numbers && !hideNumbers ? { kcal: totals.kcal, protein: totals.protein, carbs: totals.carbs, fat: totals.fat } : null,
     streakDays: options.streak && streakDays > 0 ? streakDays : null,
   };
 }

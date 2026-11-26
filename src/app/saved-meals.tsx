@@ -22,6 +22,7 @@ export default function SavedMealsScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const meal = isMealType(params.meal) ? params.meal : 'breakfast';
   const date = dateParam(params.date);
@@ -71,9 +72,11 @@ export default function SavedMealsScreen() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
             <Ionicons name="bookmark" size={20} color={c.primary} />
             <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '700' }}>{saved.name}</Text>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
-              {formatNumber(saved.kcal, locale)} {t('common.kcal')}
-            </Text>
+            {!hideNumbers && (
+              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+                {formatNumber(saved.kcal, locale)} {t('common.kcal')}
+              </Text>
+            )}
             <IconButton icon="trash-outline" label={t('savedMeals.delete', { name: saved.name })} color={c.danger} onPress={() => remove(saved)} />
           </View>
           <Body muted>{saved.items.map((i) => i.name).join(' · ')}</Body>

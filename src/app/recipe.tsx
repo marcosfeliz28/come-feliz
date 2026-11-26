@@ -13,12 +13,14 @@ import { sumTotals } from '../lib/nutrition';
 import { parseDecimal } from '../lib/units';
 import { isValidCookedGrams, isValidServings } from '../lib/validate';
 import { discardSavedRecipeDraft, loadSavedRecipeDraft, useRecipeDraft } from '../store/recipeDraft';
+import { useApp } from '../store/app';
 import { font, spacing, useColors } from '../theme';
 
 export default function RecipeScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const routeParams = useLocalSearchParams<{ id?: string; meal?: string; date?: string }>();
   // Captured once: returning here from the ingredient picker (router.dismissTo) resets the route params.
   const [params] = useState(routeParams);
@@ -204,7 +206,7 @@ export default function RecipeScreen() {
                   <Text style={{ color: c.text, fontSize: font.body }} numberOfLines={2}>
                     {item.name}
                   </Text>
-                  <Small>{`${f(item.grams)} g · ${f(item.kcal)} kcal`}</Small>
+                  <Small>{hideNumbers ? `${f(item.grams)} g` : `${f(item.grams)} g · ${f(item.kcal)} kcal`}</Small>
                 </View>
                 <IconButton
                   icon="close-circle-outline"
@@ -230,10 +232,10 @@ export default function RecipeScreen() {
         <Card style={{ gap: spacing.sm }}>
           <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body }}>{t('recipe.perServing')}</Text>
           <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.title }}>
-            {f(perServing.kcal)} kcal · {f(perServing.grams)} g
+            {hideNumbers ? `${f(perServing.grams)} g` : `${f(perServing.kcal)} kcal · ${f(perServing.grams)} g`}
           </Text>
-          <Small>{`${t('macros.protein')} ${f(perServing.protein, 1)} g · ${t('macros.carbs')} ${f(perServing.carbs, 1)} g · ${t('macros.fat')} ${f(perServing.fat, 1)} g`}</Small>
-          <Small>{`${t('recipe.total', { grams: f(rawGrams) })}: ${f(totals.kcal)} kcal`}</Small>
+          {!hideNumbers && <Small>{`${t('macros.protein')} ${f(perServing.protein, 1)} g · ${t('macros.carbs')} ${f(perServing.carbs, 1)} g · ${t('macros.fat')} ${f(perServing.fat, 1)} g`}</Small>}
+          {!hideNumbers && <Small>{`${t('recipe.total', { grams: f(rawGrams) })}: ${f(totals.kcal)} kcal`}</Small>}
           {cookedGrams !== null && validCooked && <Small>{t('recipe.cookedTotal', { grams: f(cookedGrams) })}</Small>}
         </Card>
       )}

@@ -28,6 +28,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
   const serving = defaultServing(item);
   const kcal = nutrientsForGrams(item.per100g, serving.grams).kcal;
   const showFoodLight = useApp((s) => s.showFoodLight);
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const evaluation = showFoodLight ? evaluateFood(item) : null;
   const light = evaluation?.light ?? null;
   const lightText = evaluation && light ? lightWords(t, evaluation, 'short') : '';
@@ -41,7 +42,7 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${item.name}${tag ? `, ${tag}` : ''}. ${details}. ${formatNumber(kcal, locale)} ${t('common.kcal')}${lightText ? `. ${lightText}` : ''}`}
+      accessibilityLabel={[`${item.name}${tag ? `, ${tag}` : ''}`, details, hideNumbers ? '' : `${formatNumber(kcal, locale)} ${t('common.kcal')}`, lightText].filter(Boolean).join('. ')}
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 72, paddingVertical: spacing.sm, opacity: pressed ? 0.6 : 1 })}
     >
       <FoodArt kind={foodArtFor({ name: item.name, group: item.quality?.group })} photo={foodPhotoFor(item.key)} photoUri={item.imageUrl} width={52} rounded={radius.md} />
@@ -63,9 +64,11 @@ export function FoodRow({ item, onPress }: { item: FoodItem; onPress: () => void
         )}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2 }}>
-        <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
-          {formatNumber(kcal, locale)} <Text style={{ color: c.textMuted, fontWeight: '400', fontSize: font.small }}>{t('common.kcal')}</Text>
-        </Text>
+        {!hideNumbers && (
+          <Text style={{ color: c.text, fontWeight: '700', fontSize: font.body, fontVariant: ['tabular-nums'] }}>
+            {formatNumber(kcal, locale)} <Text style={{ color: c.textMuted, fontWeight: '400', fontSize: font.small }}>{t('common.kcal')}</Text>
+          </Text>
+        )}
         <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
       </View>
     </Pressable>

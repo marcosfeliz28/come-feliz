@@ -21,6 +21,7 @@ export default function CopyMealScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const meal = isMealType(params.meal) ? params.meal : 'breakfast';
   const date = dateParam(params.date);
@@ -62,9 +63,11 @@ export default function CopyMealScreen() {
         <Card key={day.date} style={{ gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '700' }}>{label(day.date)}</Text>
-            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
-              {formatNumber(day.kcal, locale)} {t('common.kcal')}
-            </Text>
+            {!hideNumbers && (
+              <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>
+                {formatNumber(day.kcal, locale)} {t('common.kcal')}
+              </Text>
+            )}
           </View>
           <Body muted>{day.entries.map((e) => e.name).join(' · ')}</Body>
           <Button

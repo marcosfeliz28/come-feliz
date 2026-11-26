@@ -256,6 +256,7 @@ function VoiceCard({
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const food = row.food;
   const grams = typedGrams(row);
   const totals = food && grams !== null ? nutrientsForGrams(food.per100g, grams) : null;
@@ -359,7 +360,7 @@ function VoiceCard({
             label={t('photo.gramsOf', { name: food.name })}
             error={grams === null ? t('common.invalidNumber') : null}
           />
-          {totals && (
+          {totals && !hideNumbers && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
               <Small style={{ flex: 1 }}>
                 {`${t('macros.protein')} ${formatNumber(totals.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(totals.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(totals.fat, locale, 1)} g`}

@@ -7,6 +7,7 @@ import { Text } from '../components/typography';
 
 import { Button, Card, Field, Screen, Small } from '../components/ui';
 import { getEntriesForDate, saveMeal } from '../db/repo';
+import { useApp } from '../store/app';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
 import { formatNumber } from '../lib/format';
@@ -21,6 +22,7 @@ export default function SaveMealScreen() {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const params = useLocalSearchParams<{ meal?: string; date?: string }>();
   const meal = isMealType(params.meal) ? params.meal : 'breakfast';
   const date = dateParam(params.date);
@@ -90,7 +92,7 @@ export default function SaveMealScreen() {
                 <Text style={{ color: c.text, fontSize: font.body }}>{e.name}</Text>
                 <Text style={{ color: c.textMuted, fontSize: font.small }}>{e.servingLabel}</Text>
               </View>
-              <Text style={{ color: c.text, fontSize: font.body }}>{formatNumber(e.kcal, locale)}</Text>
+              {!hideNumbers && <Text style={{ color: c.text, fontSize: font.body }}>{formatNumber(e.kcal, locale)}</Text>}
             </Pressable>
           );
         })}

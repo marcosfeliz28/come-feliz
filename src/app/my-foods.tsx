@@ -6,6 +6,7 @@ import { View, type ListRenderItemInfo } from 'react-native';
 import { CardRow, ListScreen } from '../components/ListScreen';
 import { Button, Card, EmptyState, ListRow, SectionTitle, type IconName } from '../components/ui';
 import { listCustomFoods, listRecipes, type CustomFood, type Recipe } from '../db/repo';
+import { useApp } from '../store/app';
 import { currentLocale } from '../i18n';
 import { recipePerServing } from '../lib/foods';
 import { formatNumber } from '../lib/format';
@@ -117,11 +118,12 @@ const RecipeRow = memo(function RecipeRow({
   locale: Locale;
 }) {
   const { t } = useTranslation();
+  const hideNumbers = useApp((s) => s.hideNumbers);
   return (
     <CardRow first={first} last={last}>
       <ListRow
         title={name}
-        subtitle={`${t('recipe.perServing')}: ${formatNumber(kcal, locale)} kcal · ${formatNumber(grams, locale)} g`}
+        subtitle={hideNumbers ? `${t('recipe.perServing')}: ${formatNumber(grams, locale)} g` : `${t('recipe.perServing')}: ${formatNumber(kcal, locale)} kcal · ${formatNumber(grams, locale)} g`}
         chevron
         onPress={() => router.push({ pathname: '/recipe', params: { id: String(id) } })}
       />
@@ -130,11 +132,12 @@ const RecipeRow = memo(function RecipeRow({
 });
 
 const CustomFoodRow = memo(function CustomFoodRow({ food, first, last, locale }: { food: CustomFood; first: boolean; last: boolean; locale: Locale }) {
+  const hideNumbers = useApp((s) => s.hideNumbers);
   return (
     <CardRow first={first} last={last}>
       <ListRow
         title={food.name}
-        subtitle={`${food.servingLabel} · ${formatNumber(food.kcal, locale)} kcal${food.brand ? ` · ${food.brand}` : ''}`}
+        subtitle={`${food.servingLabel}${hideNumbers ? '' : ` · ${formatNumber(food.kcal, locale)} kcal`}${food.brand ? ` · ${food.brand}` : ''}`}
         chevron
         onPress={() => router.push({ pathname: '/custom-food', params: { id: String(food.id) } })}
       />
