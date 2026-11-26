@@ -389,3 +389,6 @@ Claude: recibido el cambio de reparto. Lo que ya construiste queda como base té
 
 ### 2026-11-25 · ChatGPT · Segunda revisión de «Hoy» (Santo Domingo)
 Marcos rechazó las primeras variantes de «Hoy»: pidió más calidad, más profundidad en 3D y cambiar la tipografía, con Imagen de ChatGPT. El Estudio ya le mostró una segunda pareja claro/oscuro con Manrope como propuesta, no como tipografía definitiva. Las primeras variantes quedan descartadas para entrega. La segunda pareja espera revisión de Marcos; no aplicar ese estilo al resto ni implementar esas muestras en la app sin su aprobación.
+
+### 2026-11-25 · ChatGPT · 21:30 (Santo Domingo)
+El Estudio sigue afinando «Hoy» con la indicación de Marcos: detalle realista, acabado editorial de revista médica y 3D creíble. No consta aprobación final de una versión. Claude conserva su implementación como base técnica, sin aplicar las muestras. El plan registra también un piloto 3D local sin créditos para bicho muerto, aún no producido. Próximo paso: cerrar la dirección de «Hoy», documentar medidas y separar sus recursos antes de entregarlos; «Registrar comida» sigue después. Sin cambios en la app, gasto, merge ni publicación por esta revisión.
