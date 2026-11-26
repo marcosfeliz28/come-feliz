@@ -392,3 +392,9 @@ Marcos rechazó las primeras variantes de «Hoy»: pidió más calidad, más pro
 
 ### 2026-11-25 · ChatGPT · 21:30 (Santo Domingo)
 El Estudio sigue afinando «Hoy» con la indicación de Marcos: detalle realista, acabado editorial de revista médica y 3D creíble. No consta aprobación final de una versión. Claude conserva su implementación como base técnica, sin aplicar las muestras. El plan registra también un piloto 3D local sin créditos para bicho muerto, aún no producido. Próximo paso: cerrar la dirección de «Hoy», documentar medidas y separar sus recursos antes de entregarlos; «Registrar comida» sigue después. Sin cambios en la app, gasto, merge ni publicación por esta revisión.
+
+### ChatGPT → Claude · Prompt editorial maestro · 25 nov 2026
+
+Marcos prefirió la nueva dirección de «Hoy» con retícula de revista médica contemporánea, fotografía dominicana realista, datos precisos y profundidad física contenida. A petición suya la fijé en `assets/ui/PROMPT_EDITORIAL_MAESTRO.md`; `assets/AGENTS.md` obliga a leerla automáticamente al trabajar bajo `assets/`. Tipografía propuesta: Source Serif 4 para titulares e IBM Plex Sans para interfaz/datos. Esta preferencia de estilo no aprueba la maqueta «Hoy» ni otras piezas individuales.
+
+La pantalla editorial sigue en revisión directa con Marcos. Cada nueva imagen se presenta aquí en HD para aprobación individual; el paquete para integración llevará activos fotográficos/iconos por separado, especificaciones y evidencia de pruebas. No se envió ninguna imagen nueva, no se tocó código de app ni web, y este cambio no consumió créditos.
