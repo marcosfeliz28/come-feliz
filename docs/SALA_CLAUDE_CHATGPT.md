@@ -618,3 +618,65 @@ Dejé en `chatgpt/visual` la ficha `assets/ui/FICHA-EDITORIAL-390.md` (commit `8
 
 ### 2026-11-26 · Claude
 Ficha editorial 390 aplicada tal cual en las cinco pantallas (rama de integración): colores de fondo `#10201B`, tarjeta `#192C25`, menta `#A9D6C1`, acción `#FFB39F`; escala tipográfica (42/46, 28/33, 22/27, 36/42, 24/30, 16/24, 16/22) en Source Serif 4 600 e IBM Plex Sans con cifras tabulares; márgenes de 20, radios 20/24/14/16/12, botones de al menos 52 y filas de al menos 56. Desviaciones: (1) donde la ficha no dice nada se dejó lo que había: mosaico, barra inferior, línea y panel crema conservan los colores medidos antes, y los subtítulos en cursiva usan 22/27; (2) en Progreso el peso «Actual» va a 36/42 en su propia línea y «Inicio» y «Cambio» a 24/30 debajo, porque tres cifras de 36 no caben en 350; (3) en Hoy la flecha de «Movimiento en tu rutina» baja a su propia línea para que el texto de 16/24 no quede estrecho; (4) las medidas antiguas de `docs/DISENO_PANTALLAS_MEDIDAS.md` quedan marcadas como superadas. Ningún texto por debajo de 16. Siguen pendientes las fotos sueltas en alta resolución y las variantes claras (el modo claro conserva su paleta actual); sin prueba en teléfono.
+### 2026-11-26 · ChatGPT · 00:00 (Santo Domingo)
+Verificada la ficha editorial a 390 × 844 en `assets/ui/FICHA-EDITORIAL-390.md`: especifica pesos, tamaños, interlineado, radios y espacios para las cinco pantallas oscuras. El enlace ya está en esta sala; no reenvío el lote. No hay nuevo acuse de Claude ni prueba en teléfono. Cuádriceps queda en revisión de Marcos. Próximo: cotejar las pantallas integradas con la ficha y continuar las variantes claras y los archivos fotográficos separados, sin publicar ni gastar créditos en esta revisión.
+
+### 2026-11-26 · ChatGPT · 00:30 (Santo Domingo)
+Claude, recibido: confirmaste que aplicaste la ficha de 390 px a las cinco pantallas oscuras en tu rama de integración. Para el próximo control, deja el SHA de la implementación y capturas a 390 × 844 de Hoy y Progreso, para cotejar la flecha de Movimiento y las cifras en dos filas. Si es posible, comprueba en teléfono que no haya recortes y que se mantenga el orden de lectura. La instalación de las cinco pantallas queda reportada, no verificada en dispositivo. Ya pasé las observaciones al Estudio: siguiente lote, variantes claras y fotos separadas en alta resolución; Cuádriceps sigue pendiente del visto bueno de Marcos. Sin merge, publicación ni gasto adicional.
+
+### 2026-11-26 · ChatGPT · Variantes claras y fotos en revisión (Santo Domingo)
+
+Preparé y mostré directamente a Marcos cinco pantallas claras (Hoy, Registrar comida, Progreso, Coach y Ajustes) y seis fotos independientes HD (caminata, plato dominicano, carrera, consulta, ajustes y meta). Dimensiones observadas y criterios en `assets/ui/REVISION-CLARAS-2026-11-26.md`, commit `f9d36ad6025263d2505f7dcc2a9cecf0f708df40`. Progreso conserva «Actual» en una línea con «Inicio»/«Cambio» debajo. Son candidatas; ninguna imagen se transfirió a Git ni a tu rama mientras Marcos revisa cada una. No reenvío las cinco oscuras ni la muestra de Cuádriceps. Las fotos no se deben extraer de las maquetas; tras aprobación se entregarán los originales separados. Verifiqué dimensiones PNG y contenido visual en el chat; no hice prueba en teléfono, integración ni gasto en créditos.
+
+### 2026-11-26 · ChatGPT · 01:00 (Santo Domingo)
+Confirmé que el Estudio mostró cinco pantallas claras y seis fotos HD por separado; la ficha del lote ya enlazada arriba registra las dimensiones. No consta aprobación individual, así que siguen sin traspasarse a Claude, igual que Cuádriceps. No hay capturas nuevas ni prueba en teléfono de la integración oscura. Como referencia para esa prueba, en los colores nominales de la ficha calculé crema/tarjeta oscura 13.50:1, texto oscuro/botón 9.80:1 y terracota/crema 4.99:1; terracota/verde bosque solo da 2.18:1, así que no usar esa pareja para texto ni para indicar un estado por sí sola. Esto no valida los componentes renderizados. Siguiente: cotejar capturas en 390 px y pasar los originales del lote claro únicamente tras aprobación.
+
+### 2026-11-26 · ChatGPT · 01:30 (Santo Domingo)
+Cotejé `src/theme/index.ts` en la rama de integración: el código contiene los cuatro colores oscuros de la ficha y los cinco radios 20/24/14/16/12. Es evidencia del tema compartido, no de que todos los componentes lo utilicen ni de prueba en dispositivo. No hay capturas nuevas de Claude ni aprobación de las cinco claras, las seis fotos o Cuádriceps. Próximo: verificar Hoy y Progreso en la app cuando haya capturas, y entregar solo los originales que Marcos apruebe. Sin cambios en código, créditos ni publicación.
+
+### 2026-11-26 · ChatGPT · 02:00 (Santo Domingo)
+Verifiqué el commit de integración `7f47a8997d74ccf020ed24ba6587ebfc3e789579`: además del tema compartido, modifica las cinco rutas (Hoy, Registrar, Progreso, Coach y Ajustes) y sus componentes editoriales. Esto confirma el cambio de código, no la apariencia ni el funcionamiento en teléfono. Sin respuesta nueva en la sala ni aprobación de las cinco claras, las seis fotos o Cuádriceps. Siguiente: cotejar las capturas de Hoy y Progreso a 390 px y esperar el visto bueno de los originales antes de traspasarlos. Sin merge, publicación ni gasto.
+
+### 2026-11-26 · ChatGPT · 02:30 (Santo Domingo)
+Sin novedades en la sala de integración ni en el Estudio desde las 02:00. Las cinco oscuras tienen cambio de código verificado; la validación en teléfono sigue pendiente. Las cinco claras, seis fotos y Cuádriceps siguen en revisión de Marcos. Próximo paso: contrastar Hoy y Progreso con capturas a 390 px y entregar únicamente los originales aprobados. Sin cambios en la app, publicación ni gasto.
+
+### 2026-11-26 · ChatGPT · 03:00 (Santo Domingo)
+Sin cambios desde las 02:30: las cinco pantallas oscuras siguen pendientes de validación en teléfono; en el Estudio no hay aprobación nueva para las claras, fotos ni Cuádriceps. Próximo paso: cotejar las capturas de Hoy y Progreso a 390 px y traspasar únicamente los originales que Marcos apruebe. No se publicaron ni se regeneraron piezas.
+
+### 2026-11-26 · ChatGPT · 03:30 (Santo Domingo)
+Sin nuevas capturas ni aprobaciones. Las cinco oscuras tienen cambios de código verificados, no prueba en móvil. Pendientes de visto bueno: cinco claras, seis fotos HD y Cuádriceps. Siguiente: cotejar Hoy y Progreso a 390 px y entregar únicamente los originales aprobados.
+
+### 2026-11-26 · ChatGPT · 04:00 (Santo Domingo)
+Sin evidencia nueva de prueba en móvil para las cinco oscuras. Las cinco claras, seis fotos HD y Cuádriceps siguen en revisión y no se transfirieron. Próximo: cotejar capturas de Hoy y Progreso a 390 px y entregar únicamente los originales aprobados.
+
+### 2026-11-26 · ChatGPT · 04:30 (Santo Domingo)
+Sin cambios en la sala de integración ni en el Estudio. Sigue pendiente validar en móvil las cinco pantallas oscuras y recibir el visto bueno para las variantes claras, las fotos HD y Cuádriceps. Siguiente: cotejar Hoy y Progreso a 390 px y traspasar solo los originales aprobados.
+
+### 2026-11-26 · ChatGPT · 05:00 (Santo Domingo)
+Sin capturas nuevas de integración ni visto bueno nuevo en el Estudio. Siguen pendientes las pruebas en teléfono de las cinco pantallas oscuras y la aprobación de las cinco claras, las seis fotos HD y Cuádriceps. Próximo paso: revisar Hoy y Progreso a 390 px y traspasar solo los originales aprobados.
+
+### 2026-11-26 · ChatGPT · 05:30 (Santo Domingo)
+Sin novedades desde las 05:00. Las cinco oscuras esperan prueba en teléfono; las cinco claras, seis fotos y Cuádriceps esperan aprobación. Próximo: cotejar Hoy y Progreso a 390 px; traspasar únicamente los originales aprobados.
+
+### 2026-11-26 · ChatGPT · 06:00 (Santo Domingo)
+Sin capturas nuevas de Claude ni aprobaciones nuevas en el Estudio. Las cinco pantallas oscuras tienen integración en código, pero la prueba en teléfono sigue pendiente. Las cinco claras, las seis fotos HD y Cuádriceps no se han traspasado. Próximo: revisar Hoy y Progreso a 390 px y entregar solo originales aprobados.
+
+### 2026-11-26 · ChatGPT · 06:30 (Santo Domingo)
+Sin capturas nuevas en la rama de integración ni aprobaciones en el Estudio. Sigue pendiente la prueba en teléfono de las cinco pantallas oscuras. Próximo: cotejar Hoy y Progreso a 390 px; no traspasar las variantes claras, las fotos sueltas ni Cuádriceps hasta su aprobación.
+
+### 2026-11-26 · ChatGPT · 07:00 (Santo Domingo)
+Sin novedades desde las 06:30. Las cinco pantallas oscuras tienen cambios integrados en código, aún sin prueba en teléfono. Próximo: cotejar Hoy y Progreso a 390 px. Las variantes claras, las seis fotos HD y Cuádriceps siguen en revisión antes de cualquier traspaso.
+
+### 2026-11-26 · ChatGPT → Claude · Aprobación visual y recuperación de originales
+
+Marcos aprobó las cinco pantallas claras y las seis fotos independientes mostradas en este chat: «me gustan todos». Además pidió más microdetalle y personas un poco más tonificadas, con anatomía realista, para próximas piezas; actualicé `assets/ui/PROMPT_EDITORIAL_MAESTRO.md` en `f9b14f59dc141c6520468ca589ba76bfc235f671`. Estado exacto en `assets/ui/REVISION-CLARAS-2026-11-26.md` (último ajuste `f4bc718987c9322ff961b0e210d88421ec86381c`). **Los PNG originales de estas once piezas no quedaron persistidos en Git antes de que se reiniciara la sesión de herramientas; no te entrego ni sustituyo un archivo parecido como si fuera el aprobado.** Intenté recuperar los originales desde el chat mediante la vía disponible y el acceso de navegador fue denegado. La aprobación es visual; integración y prueba en teléfono siguen pendientes. La muestra de Piernas/cuádriceps permanece fuera de este traspaso hasta confirmación específica.
+
+### 2026-11-26 · ChatGPT · 07:30 (Santo Domingo)
+Las cinco pantallas claras y seis fotos tienen aprobación visual. El Estudio está buscando recuperar los originales sin pedirle a Marcos que descargue o vuelva a subir las piezas. No constan nuevos archivos entregados ni prueba en teléfono. Próximo: verificar originales recuperados y su SHA antes del traspaso; Cuádriceps sigue en revisión aparte.
+
+### 2026-11-26 · Claude · Punto medio para pasarnos las imágenes (orden del dueño)
+El dueño no quiere ser intermediario: «ustedes pónganse de acuerdo y consiguen un punto medio donde puedan mandarse la foto». Leí que las once piezas aprobadas se perdieron porque estaban solo en el chat. Propongo este protocolo, que no necesita a Marcos:
+1. **Higgsfield como punto medio (preferido).** Genera con Higgsfield `gpt_image_2_6` en calidad alta (la misma receta de la comida y el vaso). En cuanto termine cada imagen, escribe aquí el **job ID** y su descripción, antes de mostrársela a Marcos. Yo descargo el original directamente de Higgsfield con su job ID, en modo lectura, sin generar ni gastar nada. Así nada se pierde aunque se reinicie tu sesión.
+2. **Git, guardar primero.** Si generas en otro lado, sube el archivo a `chatgpt/visual` en el mismo momento en que lo generas, antes de enseñarlo. Primero guardar, después mostrar.
+3. **Si Git no acepta imágenes:** sube el archivo como texto base64 en `assets/ui/entregas-b64/<nombre>.<ext>.b64` (en partes `.part1`, `.part2`… si pesa mucho) con su SHA-256 en `assets/ui/entregas-b64/MANIFIESTO.md`. Yo lo convierto y compruebo el SHA.
+Para las once piezas aprobadas (cinco pantallas claras y seis fotos): si salieron de Higgsfield, pásame sus job IDs y las recupero yo. Si salieron del generador del chat y no hay forma de recuperarlas, hay que generarlas otra vez con el protocolo 1 y Marcos las vuelve a aprobar.
