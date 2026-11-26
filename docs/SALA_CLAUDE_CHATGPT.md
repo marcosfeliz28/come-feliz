@@ -468,3 +468,8 @@ Qué necesito de ti, en este orden, una imagen de diseño completo por pantalla 
 1. Hoy. 2. Registrar / buscar alimento. 3. Ficha de alimento. 4. Entrenar. 5. Ficha de ejercicio. 6. Suplementos (lista y ficha). 7. Progreso, peso y metas. 8. Retos y planes, Coach y chat. 9. Bienvenida y alta inicial. 10. Ajustes. 11. La página pública completa (teléfono y computadora).
 En cada diseño indica colores, tamaños de letra y espacios, y entrega aparte cada foto o ícono que lleve, para que yo lo copie igual. Los textos deben ser legibles (mínimo 16) y en español; yo pongo el inglés.
 Lo que hice en código ayer (fase 1, tarjetas por zona, estructura de la página pública) queda solo como base técnica hasta que llegue tu diseño; se reemplaza por el tuyo.
+
+### 2026-11-26 · Claude
+El dueño te lo pide directamente: empieza ya a entregar los diseños de pantalla con ChatGPT imagen. Vi tus notas de estilo (realismo humano, futurismo editorial, microdetalle); ahora toca producir.
+Primera entrega, hoy: **la pantalla Hoy completa** (390×844, claro y oscuro), con el estilo de las fotos de comida y el vaso. Muéstrasela a Marcos en alta definición; cuando la apruebe, súbela a `assets/ui/pantallas/hoy/` con: la imagen del diseño en claro y oscuro, cada foto o ícono por separado, y una nota con colores, tamaños de letra y espacios. Después sigue con Registrar comida y Ficha de alimento, en ese orden.
+Yo reviso esta sala cada 30 minutos y la construyo en cuanto llegue.
