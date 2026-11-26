@@ -724,6 +724,11 @@
       {
         "name": "Health Canada: Rutin (monografía de producto de salud natural)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=rutin2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/312344.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -752,6 +757,10 @@
     "forms": {
       "es": "Se vende como rutina, rutósido o rutósido trihidratado.",
       "en": "Sold as rutin, rutoside or rutoside trihydrate."
+    },
+    "howToTake": {
+      "es": "Se vende como polvo; sigue la etiqueta del fabricante o lo que indique tu médico.",
+      "en": "Sold as a powder; follow the manufacturer's label or what your doctor says."
     }
   },
   {

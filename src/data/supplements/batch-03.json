@@ -1058,6 +1058,11 @@
       {
         "name": "MedlinePlus: Copper in diet",
         "url": "https://medlineplus.gov/ency/article/002419.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/291778.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1090,6 +1095,14 @@
     "foods": {
       "es": "Ostras y otros mariscos, granos integrales, frijoles, nueces, papas, hígado y riñones, verduras de hoja verde oscuro, frutas secas, cacao y levadura.",
       "en": "Oysters and other shellfish, whole grains, beans, nuts, potatoes, liver and kidneys, dark leafy greens, dried fruit, cocoa and yeast."
+    },
+    "howToTake": {
+      "es": "El fabricante indica tomar las cápsulas según la etiqueta, o como te indique tu profesional de salud.",
+      "en": "The manufacturer says to take the capsules as the label states, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
     }
   },
   {
@@ -1225,6 +1238,11 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/309755.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1257,6 +1275,14 @@
         "Kidney problems: ask your doctor before taking it.",
         "Medicines: ask your doctor before taking it."
       ]
+    },
+    "howToTake": {
+      "es": "El fabricante indica tomar las gotas en agua, con comida o bajo la lengua, o como indique tu profesional de salud.",
+      "en": "The manufacturer says to take the drops in water, with food or under the tongue, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Gotas líquidas para tomar por la boca.",
+      "en": "Liquid drops to take by mouth."
     }
   },
   {
@@ -1464,6 +1490,11 @@
       {
         "name": "Health Canada: Dietary reference intakes, elements",
         "url": "https://www.canada.ca/en/health-canada/services/food-nutrition/healthy-eating/dietary-reference-intakes/tables/reference-values-elements.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/295844.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1496,6 +1527,14 @@
         "Diabetes: ask your doctor before taking it.",
         "Medicines: ask your doctor before taking it."
       ]
+    },
+    "howToTake": {
+      "es": "Se vende como líquido que se toma por la boca; sigue la etiqueta del fabricante o lo que te indique tu profesional de salud.",
+      "en": "Sold as a liquid taken by mouth; follow the manufacturer's label or what your health professional tells you."
+    },
+    "forms": {
+      "es": "Líquido de mineral traza.",
+      "en": "Liquid trace mineral."
     }
   },
   {
@@ -1835,6 +1874,11 @@
       {
         "name": "MedlinePlus: Magnesium in diet",
         "url": "https://medlineplus.gov/ency/article/002423.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/307173.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1867,6 +1911,14 @@
     "foods": {
       "es": "Verduras de hoja verde oscuro, plátano, chabacano seco, aguacate, almendras, anacardos, legumbres, semillas, tofu, granos integrales y leche.",
       "en": "Dark leafy greens, bananas, dried apricots, avocado, almonds, cashews, legumes, seeds, tofu, whole grains and milk."
+    },
+    "howToTake": {
+      "es": "El fabricante indica tomar las cápsulas con comida, o como te indique tu médico.",
+      "en": "The manufacturer says to take the capsules with food, or as your doctor directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
     }
   },
   {

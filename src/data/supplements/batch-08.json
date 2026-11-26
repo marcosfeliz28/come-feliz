@@ -668,6 +668,11 @@
       {
         "name": "MedlinePlus: L-Arginine",
         "url": "https://medlineplus.gov/druginfo/natural/875.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/269278.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -706,6 +711,10 @@
     "forms": {
       "es": "Se vende como L-arginina, DL-arginina, alfa-cetoglutarato de L-arginina, clorhidrato de L-arginina y otras sales.",
       "en": "Sold as L-arginine, DL-arginine, L-arginine alpha-ketoglutarate, L-arginine monohydrochloride and other salts."
+    },
+    "howToTake": {
+      "es": "El fabricante indica mezclar el polvo con agua, o como indique tu profesional de salud.",
+      "en": "The manufacturer says to mix the powder with water, or as your health professional directs."
     }
   },
   {
@@ -1164,6 +1173,11 @@
       {
         "name": "Health Canada: Workout Supplements monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/43904.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1198,6 +1212,10 @@
       "en": [
         "Nausea or stomach upset."
       ]
+    },
+    "howToTake": {
+      "es": "Se vende en tabletas. El fabricante indica tomar una porción justo antes y otra justo después del entrenamiento.",
+      "en": "Sold as tablets. The manufacturer says to take one serving right before and another right after a workout."
     }
   },
   {
@@ -1436,6 +1454,11 @@
         "name": "Etiqueta del fabricante",
         "url": "https://us.myprotein.com/sports-nutrition/the-pre-workout/11351665.html",
         "kind": "fabricante"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/327071.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1470,6 +1493,10 @@
     "forms": {
       "es": "Se vende como suplemento dietético en tiendas y en línea.",
       "en": "Sold as a dietary supplement in stores and online."
+    },
+    "howToTake": {
+      "es": "El fabricante indica tomarlos antes del ejercicio. No los uses si eres sensible a la cafeína; no son para menores de edad ni para el embarazo o la lactancia.",
+      "en": "The manufacturer says to take them before exercise. Do not use them if you are sensitive to caffeine; they are not for minors or for pregnancy or breastfeeding."
     }
   },
   {
@@ -1598,6 +1625,11 @@
       {
         "name": "FDA: Caution, bodybuilding products can be risky",
         "url": "https://www.fda.gov/consumers/consumer-updates/caution-bodybuilding-products-can-be-risky"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/337335.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1634,6 +1666,10 @@
     "forms": {
       "es": "Se venden como suplementos dietéticos, medicamentos o suplementos proteicos en tiendas y en línea.",
       "en": "Sold as dietary supplements, drugs or protein supplements in stores and online."
+    },
+    "howToTake": {
+      "es": "Se vende en cápsulas. El fabricante dice que no es para menores de edad y que consultes con tu médico antes de usarlo.",
+      "en": "Sold as capsules. The manufacturer says it is not for minors and that you should check with your doctor before using it."
     }
   },
   {
@@ -1682,6 +1718,11 @@
       {
         "name": "Health Canada: monografía de productos para la función cognitiva",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/310645.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1704,6 +1745,10 @@
     "forms": {
       "es": "Ingrediente sintético, también conocido como alfoscerato de colina.",
       "en": "Synthetic ingredient, also known as choline alfoscerate."
+    },
+    "howToTake": {
+      "es": "Se vende como polvo. El fabricante indica tomarlo con agua, o como indique tu médico.",
+      "en": "Sold as a powder. The manufacturer says to take it with water, or as your doctor directs."
     }
   },
   {
@@ -1752,6 +1797,11 @@
       {
         "name": "Health Canada: monografía de productos para la función cognitiva",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/316490.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1784,6 +1834,10 @@
     "forms": {
       "es": "Sintético, como citicolina o citicolina sódica.",
       "en": "Synthetic, as citicoline or citicoline sodium."
+    },
+    "howToTake": {
+      "es": "Se vende en cápsulas. El fabricante indica seguir la etiqueta o lo que recomiende tu profesional de salud, y no usarlo en el embarazo o la lactancia.",
+      "en": "Sold as capsules. The manufacturer says to follow the label or what your health professional recommends, and not to use it during pregnancy or breastfeeding."
     }
   },
   {
@@ -1926,6 +1980,11 @@
       {
         "name": "Health Canada: monografía de productos para la función cognitiva",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=fonc.cognitive.func&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/312012.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1960,6 +2019,10 @@
     "forms": {
       "es": "Aislado de la planta Huperzia serrata, o sintético.",
       "en": "Isolate from the Huperzia serrata plant, or synthetic."
+    },
+    "howToTake": {
+      "es": "Se vende como polvo. El fabricante indica tomarlo como indique tu médico.",
+      "en": "Sold as a powder. The manufacturer says to take it as your doctor directs."
     }
   },
   {
@@ -2173,6 +2236,11 @@
       {
         "name": "Health Canada: monografía de suplementos para ejercicio (Workout supplements)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=workout.supplements.entrainement&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/312419.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2191,6 +2259,18 @@
     "foods": {
       "es": "Carne, pescado, huevos, lácteos y soya aportan fenilalanina.",
       "en": "Meat, fish, eggs, dairy and soy provide phenylalanine."
+    },
+    "howToTake": {
+      "es": "Se vende como polvo. El fabricante indica tomarlo como indique tu médico.",
+      "en": "Sold as a powder. The manufacturer says to take it as your doctor directs."
+    },
+    "interactions": {
+      "es": [
+        "Fenilcetonuria: contiene fenilalanina, así que consulta con tu médico antes de usarlo."
+      ],
+      "en": [
+        "Phenylketonuria: it contains phenylalanine, so check with your doctor before using it."
+      ]
     }
   },
   {
@@ -2599,6 +2679,11 @@
       {
         "name": "Health Canada: monografía de aceites fijos de uso oral",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=multiple.oil&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/63288.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2629,6 +2714,14 @@
     "forms": {
       "es": "Aceites fijos sin estandarizar o estandarizados; el aceite de semilla se refrigera tras abrirlo, salvo que esté encapsulado.",
       "en": "Non-standardized or standardized fixed oils; seed oil should be refrigerated after opening unless encapsulated."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción en personas con alergia al pescado, porque la etiqueta dice que contiene pescado."
+      ],
+      "en": [
+        "It may cause a reaction in people with a fish allergy, because the label says it contains fish."
+      ]
     }
   },
   {
@@ -3029,6 +3122,11 @@
       {
         "name": "NCCIH: Naranja amarga (bitter orange)",
         "url": "https://www.nccih.nih.gov/health/bitter-orange"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/17502.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3067,6 +3165,10 @@
     "forms": {
       "es": "Suplementos de varios ingredientes, aceite de naranja amarga para la piel o para aromaterapia, y extractos.",
       "en": "Multi-ingredient supplements, bitter orange oil for the skin or aromatherapy, and extracts."
+    },
+    "howToTake": {
+      "es": "El fabricante indica tomar la cápsula con las comidas.",
+      "en": "The manufacturer says to take the capsule with meals."
     }
   },
   {

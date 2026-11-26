@@ -741,6 +741,11 @@
       {
         "name": "MedlinePlus: Lipase",
         "url": "https://medlineplus.gov/druginfo/natural/203.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/322853.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -763,6 +768,22 @@
     "foods": {
       "es": "Se encuentra en plantas, animales, bacterias y mohos.",
       "en": "It is found in plants, animals, bacteria and molds."
+    },
+    "howToTake": {
+      "es": "El fabricante indica tomar la cápsula al inicio de cada comida para apoyar la digestión, o como indique tu profesional de salud.",
+      "en": "The manufacturer says to take the capsule at the start of each meal to support digestion, or as your health professional directs."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "La fuente dice que no hay información suficiente para saber cuáles son los efectos secundarios."
+      ],
+      "en": [
+        "The source says there is not enough reliable information to know what the side effects are."
+      ]
     }
   },
   {
@@ -1400,6 +1421,11 @@
       {
         "name": "Health Canada: Beta-glucano (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=beta.glucane&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/219052.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1418,6 +1444,10 @@
     "forms": {
       "es": "Se vende como polvo o en otras formas por boca, hecho de levadura.",
       "en": "Sold as a powder or in other oral forms, made from yeast."
+    },
+    "howToTake": {
+      "es": "Se vende en cápsulas. El fabricante indica tomarlas según la etiqueta, o como recomiende tu profesional de salud.",
+      "en": "Sold as capsules. The manufacturer says to take them as the label states, or as your health professional recommends."
     }
   },
   {
@@ -1907,6 +1937,11 @@
       {
         "name": "Health Canada: Betaína (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=betaine2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/27073.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1937,6 +1972,10 @@
     "foods": {
       "es": "La betaína, la molécula base, está en la remolacha, la espinaca y los cereales integrales.",
       "en": "Betaine, the base molecule, is found in beets, spinach and whole grains."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
     }
   },
   {
@@ -2740,6 +2779,10 @@
       {
         "name": "Health Canada: Hoja de olivo (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=feuille.olea.europaea.leaf2&lang=eng"
+      },
+      {
+        "name": "MedlinePlus: Olive",
+        "url": "https://medlineplus.gov/druginfo/natural/233.html"
       }
     ],
     "dose": {
@@ -2778,6 +2821,10 @@
         "Kidney disorder: check with a professional before using it.",
         "Pregnancy or breastfeeding: check with a professional before using it."
       ]
+    },
+    "foods": {
+      "es": "El olivo da aceitunas, un fruto comestible que se come como alimento.",
+      "en": "The olive tree gives olives, an edible fruit eaten as food."
     }
   },
   {
@@ -2826,6 +2873,10 @@
       {
         "name": "Health Canada: Astrágalo (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=astragalus.astragale2&lang=eng"
+      },
+      {
+        "name": "NCCIH: Astragalus: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/astragalus"
       }
     ],
     "dose": {
@@ -2852,6 +2903,14 @@
     "forms": {
       "es": "Raíz seca o en polvo para decocción, y extractos, como tintura o extracto fluido.",
       "en": "Dried or powdered root for decoction, and extracts, such as tincture or fluid extract."
+    },
+    "sideEffects": {
+      "es": [
+        "En los estudios con uso oral no se vieron efectos adversos, pero falta una evaluación de seguridad completa."
+      ],
+      "en": [
+        "Studies of oral use did not show adverse effects, but a full safety evaluation is missing."
+      ]
     }
   },
   {
@@ -2900,6 +2959,10 @@
       {
         "name": "Health Canada: Hidrastis (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=goldenseal.oral2&lang=eng"
+      },
+      {
+        "name": "NCCIH: Goldenseal: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/goldenseal"
       }
     ],
     "dose": {
@@ -2926,6 +2989,16 @@
     "forms": {
       "es": "Raíz seca en polvo y extractos, como tintura, extracto fluido o decocción.",
       "en": "Dried root as powder, and extracts, such as tincture, fluid extract or decoction."
+    },
+    "sideEffects": {
+      "es": [
+        "En estudios cortos no hubo efectos dañinos graves; se desconoce la seguridad con uso largo.",
+        "Algunos productos tienen otras hierbas que no aparecen en la etiqueta."
+      ],
+      "en": [
+        "Short studies showed no serious harmful effects; safety with long use is unknown.",
+        "Some products contain other herbs that are not listed on the label."
+      ]
     }
   },
   {
@@ -2974,6 +3047,10 @@
       {
         "name": "Health Canada: Espino, Crataegus (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=crataegus.monogyna&lang=eng"
+      },
+      {
+        "name": "NCCIH: Hawthorn: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/hawthorn"
       }
     ],
     "dose": {
@@ -3003,6 +3080,14 @@
         "Digoxin or other cardiac glycosides: check with a professional before using it.",
         "Blood pressure or heart medicines: check with a professional before using it.",
         "Chest pain, irregular heartbeat or shortness of breath: check with a professional before using it."
+      ]
+    },
+    "sideEffects": {
+      "es": [
+        "Mareo, náuseas, vómito, diarrea y dolor muscular."
+      ],
+      "en": [
+        "Dizziness, nausea, vomiting, diarrhea and muscle pain."
       ]
     }
   },
@@ -3210,6 +3295,11 @@
       {
         "name": "Health Canada: Pygeum (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=pygeum&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/311747.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3234,6 +3324,10 @@
     "forms": {
       "es": "Corteza seca en polvo y extractos, estandarizados o no.",
       "en": "Dried bark as powder, and extracts, standardized or not."
+    },
+    "howToTake": {
+      "es": "Se vende como extracto en polvo. El fabricante indica tomarlo con las comidas, o como indique tu médico.",
+      "en": "Sold as an extract powder. The manufacturer says to take it with meals, or as your doctor directs."
     }
   },
   {
@@ -3281,6 +3375,11 @@
       {
         "name": "MedlinePlus: Activated charcoal",
         "url": "https://medlineplus.gov/druginfo/natural/269.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/82639.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3311,6 +3410,10 @@
       "en": [
         "Intestinal blockage or slow bowel movement: do not use it without talking to a health professional."
       ]
+    },
+    "forms": {
+      "es": "Polvo para mezclar con agua, según un fabricante; también se usa en apósitos para heridas y como colorante negro en alimentos.",
+      "en": "Powder to mix with water, according to one manufacturer; also used in wound dressings and as a black food coloring."
     }
   },
   {
@@ -3361,6 +3464,11 @@
       {
         "name": "NCCIH: Cat's claw",
         "url": "https://www.nccih.nih.gov/health/cats-claw"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/234609.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3381,6 +3489,14 @@
         "Upcoming surgery or blood thinners: may raise bleeding risk; tell your doctor.",
         "Pregnancy: some studies suggest it is unsafe."
       ]
+    },
+    "forms": {
+      "es": "Extracto líquido en gotas que se mezclan con agua o jugo.",
+      "en": "Liquid extract in drops that are mixed with water or juice."
+    },
+    "howToTake": {
+      "es": "El fabricante indica mezclar las gotas con agua o jugo, o como te indique tu médico.",
+      "en": "The manufacturer says to mix the drops with water or juice, or as your doctor directs."
     }
   },
   {
@@ -3429,6 +3545,11 @@
       {
         "name": "Health Canada: Genciana (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=gentian2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/53207.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3459,6 +3580,10 @@
       "en": [
         "It can cause headaches."
       ]
+    },
+    "howToTake": {
+      "es": "El fabricante indica tomar la cápsula vegetal con una comida o con un vaso de agua.",
+      "en": "The manufacturer says to take the vegetable capsule with a meal or a glass of water."
     }
   },
   {
@@ -3909,6 +4034,11 @@
       {
         "name": "Health Canada: Tilo europeo (monografía)",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=linden.tilleul.euro2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/281280.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3935,6 +4065,10 @@
     "foods": {
       "es": "Las flores del tilo se usan en infusión, en el conocido té de tilo.",
       "en": "Linden flowers are used in infusion, in the well-known linden tea."
+    },
+    "howToTake": {
+      "es": "Se vende como extracto líquido en gotas; el fabricante indica mezclarlo con un poco de agua tibia.",
+      "en": "Sold as a liquid extract in drops; the manufacturer says to mix it with a little warm water."
     }
   }
 ]

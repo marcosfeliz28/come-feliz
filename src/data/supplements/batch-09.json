@@ -458,6 +458,10 @@
         "name": "MedlinePlus: Maca",
         "url": "https://medlineplus.gov/druginfo/natural/555.html",
         "kind": "oficial"
+      },
+      {
+        "name": "Health Canada: monografía de maca",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=maca.lepidium.meyenii2&lang=eng"
       }
     ],
     "howToTake": {
@@ -476,7 +480,23 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/329928.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta con tu médico antes de usarla.",
+        "Problemas de presión arterial: consulta con tu médico antes de usarla.",
+        "Condiciones sensibles a hormonas: los extractos podrían actuar como el estrógeno."
+      ],
+      "en": [
+        "Blood thinners: check with your doctor before using it.",
+        "Blood pressure problems: check with your doctor before using it.",
+        "Hormone-sensitive conditions: extracts might act like estrogen."
+      ]
+    },
+    "foods": {
+      "es": "La raíz de maca es un alimento andino que se come en comidas.",
+      "en": "Maca root is an Andean food eaten in meals."
+    }
   },
   {
     "id": "maca-roja",
@@ -525,6 +545,10 @@
         "name": "MedlinePlus: Maca",
         "url": "https://medlineplus.gov/druginfo/natural/555.html",
         "kind": "oficial"
+      },
+      {
+        "name": "Health Canada: monografía de maca",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=maca.lepidium.meyenii2&lang=eng"
       }
     ],
     "howToTake": {
@@ -543,7 +567,23 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/330069.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "Anticoagulantes: consulta con tu médico antes de usarla.",
+        "Problemas de presión arterial: consulta con tu médico antes de usarla.",
+        "Condiciones sensibles a hormonas: los extractos podrían actuar como el estrógeno."
+      ],
+      "en": [
+        "Blood thinners: check with your doctor before using it.",
+        "Blood pressure problems: check with your doctor before using it.",
+        "Hormone-sensitive conditions: extracts might act like estrogen."
+      ]
+    },
+    "foods": {
+      "es": "La raíz de maca es un alimento andino que se come en comidas.",
+      "en": "Maca root is an Andean food eaten in meals."
+    }
   },
   {
     "id": "guduchi",
@@ -1347,8 +1387,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
+      "es": "Las fuentes oficiales describen el ingrediente, pero no hay una revisión oficial de este producto; parte de la información viene de la etiqueta del fabricante.",
+      "en": "Official sources describe the ingredient, but there is no official review of this product; part of the information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -1367,6 +1407,10 @@
         "name": "Etiqueta del fabricante",
         "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/308833.pdf",
         "kind": "fabricante"
+      },
+      {
+        "name": "NCCIH: Turmeric",
+        "url": "https://www.nccih.nih.gov/health/turmeric"
       }
     ],
     "howToTake": {
@@ -1401,7 +1445,11 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/308833.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "La cúrcuma es una raíz que se usa como especia en la cocina.",
+      "en": "Turmeric is a root used as a spice in cooking."
+    }
   },
   {
     "id": "ginger-turmeric-blend",
@@ -1424,8 +1472,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
+      "es": "Las fuentes oficiales describen el ingrediente, pero no hay una revisión oficial de este producto; parte de la información viene de la etiqueta del fabricante.",
+      "en": "Official sources describe the ingredient, but there is no official review of this product; part of the information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -1444,6 +1492,14 @@
         "name": "Etiqueta del fabricante",
         "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/212602.pdf",
         "kind": "fabricante"
+      },
+      {
+        "name": "NCCIH: Turmeric",
+        "url": "https://www.nccih.nih.gov/health/turmeric"
+      },
+      {
+        "name": "NCCIH: Ginger",
+        "url": "https://www.nccih.nih.gov/health/ginger"
       }
     ],
     "howToTake": {
@@ -1462,7 +1518,31 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/212602.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "El jengibre y la cúrcuma son raíces que se usan en la cocina.",
+      "en": "Ginger and turmeric are roots used in cooking."
+    },
+    "sideEffects": {
+      "es": [
+        "Con cúrcuma: náuseas, vómito, reflujo ácido, molestias de estómago, diarrea o estreñimiento.",
+        "Con jengibre: molestias abdominales, acidez, diarrea e irritación de la boca y la garganta."
+      ],
+      "en": [
+        "With turmeric: nausea, vomiting, acid reflux, stomach upset, diarrhea or constipation.",
+        "With ginger: abdominal discomfort, heartburn, diarrhea and mouth and throat irritation."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Cualquier medicamento: algunas hierbas y medicinas interactúan de forma dañina; consulta con tu profesional de salud antes de usarla.",
+        "Embarazo: los suplementos de cúrcuma pueden no ser seguros; consulta antes de usarla."
+      ],
+      "en": [
+        "Any medicine: some herbs and medicines interact in harmful ways; check with your health professional before using it.",
+        "Pregnancy: turmeric supplements may not be safe; check before using it."
+      ]
+    }
   },
   {
     "id": "elderberry-syrup",
@@ -1488,8 +1568,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
+      "es": "Las fuentes oficiales describen el ingrediente, pero no hay una revisión oficial de este producto; parte de la información viene de la etiqueta del fabricante.",
+      "en": "Official sources describe the ingredient, but there is no official review of this product; part of the information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -1508,6 +1588,14 @@
         "name": "Etiqueta del fabricante",
         "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/245061.pdf",
         "kind": "fabricante"
+      },
+      {
+        "name": "NCCIH: Elderberry",
+        "url": "https://www.nccih.nih.gov/health/elderberry"
+      },
+      {
+        "name": "Health Canada: monografía de saúco",
+        "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=elder.sureau2&lang=eng"
       }
     ],
     "howToTake": {
@@ -1526,7 +1614,31 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/245061.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "Las bayas maduras del saúco negro se comen cocidas; crudas o sin madurar pueden enfermar.",
+      "en": "Ripe black elderberries are eaten cooked; raw or unripe ones can make you sick."
+    },
+    "sideEffects": {
+      "es": [
+        "Las bayas crudas o sin madurar y otras partes del árbol pueden causar náuseas, vómito y diarrea fuerte; la cocción elimina la toxina.",
+        "Puede aparecer una reacción alérgica; si ocurre, deja de usarlo."
+      ],
+      "en": [
+        "Raw or unripe berries and other parts of the tree can cause nausea, vomiting and severe diarrhea; cooking removes the toxin.",
+        "An allergic reaction may occur; if it does, stop using it."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Cualquier medicamento: algunas hierbas y medicinas interactúan de forma dañina; consulta con tu profesional de salud antes de usarlo.",
+        "Embarazo o lactancia: se sabe poco sobre su seguridad; consulta antes de usarlo."
+      ],
+      "en": [
+        "Any medicine: some herbs and medicines interact in harmful ways; check with your health professional before using it.",
+        "Pregnancy or breastfeeding: little is known about its safety; check before using it."
+      ]
+    }
   },
   {
     "id": "oregano-leaf",
@@ -1552,8 +1664,8 @@
     },
     "evidence": "insuficiente",
     "evidenceNote": {
-      "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
-      "en": "There is no official review; this information comes from the manufacturer's label."
+      "es": "Las fuentes oficiales describen el ingrediente, pero no hay una revisión oficial de este producto; parte de la información viene de la etiqueta del fabricante.",
+      "en": "Official sources describe the ingredient, but there is no official review of this product; part of the information comes from the manufacturer's label."
     },
     "cautions": {
       "es": [
@@ -1572,6 +1684,10 @@
         "name": "Etiqueta del fabricante",
         "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/297389.pdf",
         "kind": "fabricante"
+      },
+      {
+        "name": "MedlinePlus: Oregano",
+        "url": "https://medlineplus.gov/druginfo/natural/644.html"
       }
     ],
     "howToTake": {
@@ -1590,7 +1706,31 @@
       },
       "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/297389.pdf"
     },
-    "reviewed": false
+    "reviewed": false,
+    "foods": {
+      "es": "La hoja fresca o seca del orégano se come en comidas como hierba de cocina.",
+      "en": "Fresh or dried oregano leaf is eaten in foods as a cooking herb."
+    },
+    "sideEffects": {
+      "es": [
+        "Molestias de estómago leves."
+      ],
+      "en": [
+        "Mild stomach upset."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Medicinas para la diabetes: el orégano podría bajar el azúcar en la sangre; vigílalo con tu médico.",
+        "Medicinas que retrasan la coagulación: podría aumentar el riesgo de sangrado.",
+        "Alergia a plantas de la familia de la menta, como albahaca, lavanda o salvia: puede causar reacción."
+      ],
+      "en": [
+        "Diabetes medicines: oregano might lower blood sugar; monitor it with your doctor.",
+        "Medicines that slow blood clotting: it might raise the risk of bleeding.",
+        "Allergy to plants of the mint family, such as basil, lavender or sage: it may cause a reaction."
+      ]
+    }
   },
   {
     "id": "gotu-kola",

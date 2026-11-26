@@ -1345,6 +1345,11 @@
       {
         "name": "MedlinePlus: Protein in diet",
         "url": "https://medlineplus.gov/ency/article/002467.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/9146.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -1381,6 +1386,10 @@
     "foods": {
       "es": "Está en alimentos con proteína, como carnes, pescado, huevos, leche, soya, frijoles y otras legumbres.",
       "en": "It is found in protein foods such as meat, fish, eggs, milk, soy, beans and other legumes."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
     }
   },
   {
@@ -1919,6 +1928,10 @@
       {
         "name": "FDA: Small Entity Compliance Guide, Final Rule on Dietary Supplements Containing Ephedrine Alkaloids",
         "url": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/small-entity-compliance-guide-final-rule-declaring-dietary-supplements-containing-ephedrine"
+      },
+      {
+        "name": "NCCIH: Ephedra: Usefulness and Safety",
+        "url": "https://www.nccih.nih.gov/health/ephedra"
       }
     ],
     "dose": {
@@ -1936,6 +1949,20 @@
       ],
       "en": [
         "It can cause heart attack, stroke and death, especially when combined with caffeine or other stimulants."
+      ]
+    },
+    "howToTake": {
+      "es": "No se recomienda tomarla: los suplementos con alcaloides de efedrina están prohibidos en Estados Unidos por riesgos graves. Si ya la tomaste, habla con tu médico.",
+      "en": "It is not recommended: supplements with ephedrine alkaloids are banned in the United States because of serious risks. If you already took it, talk with your doctor."
+    },
+    "interactions": {
+      "es": [
+        "Otros estimulantes, como la cafeína: puede haber una interacción peligrosa.",
+        "Enfermedad del corazón o de los vasos sanguíneos: mayor riesgo de daño grave."
+      ],
+      "en": [
+        "Other stimulants such as caffeine: there may be a dangerous interaction.",
+        "Heart or blood vessel disease: higher risk of serious harm."
       ]
     }
   },
@@ -2039,6 +2066,11 @@
       {
         "name": "FDA: Information on Select Dietary Supplement Ingredients and Other Substances",
         "url": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/215778.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2049,7 +2081,11 @@
       },
       "source": "https://www.fda.gov/food/dietary-supplements/information-select-dietary-supplement-ingredients-and-other-substances"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Se vende como polvo.",
+      "en": "Sold as a powder."
+    }
   },
   {
     "id": "sarms",
@@ -3326,6 +3362,11 @@
         "name": "Etiqueta del fabricante",
         "url": "https://www.bulksupplements.com/products/phosphatidyl-serine",
         "kind": "fabricante"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/282119.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3344,6 +3385,14 @@
     "forms": {
       "es": "Se vende en polvo y en cápsulas.",
       "en": "Sold as a powder and as capsules."
+    },
+    "interactions": {
+      "es": [
+        "Medicamentos o una cirugía próxima: el fabricante aconseja consultar antes con tu profesional de salud."
+      ],
+      "en": [
+        "Medicines or upcoming surgery: the manufacturer advises checking with your health professional first."
+      ]
     }
   },
   {
@@ -3396,6 +3445,11 @@
         "name": "Etiqueta del fabricante",
         "url": "https://www.bulksupplements.com/products/lecithin",
         "kind": "fabricante"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/79640.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3426,6 +3480,14 @@
     "foods": {
       "es": "Soya, canola, girasol y otras semillas; también se usa como emulsionante en alimentos.",
       "en": "Soy, canola, sunflower and other seeds; it is also used as an emulsifier in foods."
+    },
+    "sideEffects": {
+      "es": [
+        "Puede causar reacción en personas con alergia a la soya, porque la etiqueta dice que contiene soya."
+      ],
+      "en": [
+        "It may cause a reaction in people with a soy allergy, because the label says it contains soy."
+      ]
     }
   },
   {
@@ -3655,6 +3717,11 @@
         "name": "Etiqueta del fabricante",
         "url": "https://www.bulksupplements.com/products/borage-oil",
         "kind": "fabricante"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/74183.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3680,6 +3747,16 @@
       ],
       "en": [
         "Digestive discomfort in some people."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Antiinflamatorios no esteroides y anticoagulantes: el fabricante aconseja consultar antes con tu médico.",
+        "Otros medicamentos o una condición de salud: consulta antes de usarlo."
+      ],
+      "en": [
+        "Non-steroidal anti-inflammatory drugs and blood thinners: the manufacturer advises checking with your doctor first.",
+        "Other medicines or a health condition: check before using it."
       ]
     }
   },
@@ -3993,6 +4070,11 @@
       {
         "name": "Health Canada: Citrus Bioflavonoids monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=citrus.bioflav.agrumes2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/314098.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -4017,6 +4099,14 @@
     "foods": {
       "es": "La cáscara y la pulpa de cítricos como el limón, la lima y la naranja.",
       "en": "The peel and pulp of citrus fruit such as lemon, lime and orange."
+    },
+    "howToTake": {
+      "es": "El fabricante indica tomar las cápsulas según la etiqueta; es solo para adultos.",
+      "en": "The manufacturer says to take the capsules as the label states; it is for adults only."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
     }
   },
   {
@@ -4064,6 +4154,11 @@
       {
         "name": "Health Canada: Red Wine Extract monograph",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=red.wine.ext.vin.rouge2&lang=eng"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/23236.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -4082,6 +4177,18 @@
       "en": [
         "Pregnancy or breastfeeding: ask your doctor before using it."
       ]
+    },
+    "forms": {
+      "es": "Se vende como polvo de extracto de uva.",
+      "en": "Sold as a grape extract powder."
+    },
+    "howToTake": {
+      "es": "El fabricante lo vende como polvo y dice tomarlo como indique tu médico. No es para personas con una enfermedad grave ni para el embarazo o la lactancia.",
+      "en": "The manufacturer sells it as a powder and says to take it as your doctor directs. It is not for people with a serious medical condition or for pregnancy or breastfeeding."
+    },
+    "foods": {
+      "es": "Se obtiene de la uva, el fruto de la vid.",
+      "en": "It comes from the grape, the fruit of the vine."
     }
   }
 ]

@@ -2645,6 +2645,11 @@
       {
         "name": "MedlinePlus: Iodine in diet",
         "url": "https://medlineplus.gov/ency/article/002421.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/256372.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -2677,6 +2682,10 @@
     "forms": {
       "es": "Sal de mesa yodada.",
       "en": "Iodized table salt."
+    },
+    "howToTake": {
+      "es": "Se vende en gotas. El fabricante indica tomarlas y luego beber agua purificada, o como te indique tu profesional de salud.",
+      "en": "Sold as drops. The manufacturer says to take them and then drink purified water, or as your health professional directs."
     }
   },
   {
@@ -3417,6 +3426,11 @@
       {
         "name": "MedlinePlus: Electrolytes",
         "url": "https://medlineplus.gov/ency/article/002350.htm"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/273177.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -3431,6 +3445,10 @@
     "howToTake": {
       "es": "Se reponen tomando bebidas que contengan electrolitos; el agua sola no aporta cantidades importantes.",
       "en": "They are replaced by drinking fluids that contain electrolytes; water alone provides no significant amount."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas, según la etiqueta de un fabricante.",
+      "en": "Sold as capsules, according to a manufacturer's label."
     }
   },
   {
@@ -3605,6 +3623,10 @@
     "howToTake": {
       "es": "Se toma por vía oral, como especia o como suplemento. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
       "en": "Taken by mouth, as a spice or as a supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+    },
+    "foods": {
+      "es": "Es una especia que se hace de la corteza seca de árboles Cinnamomum; se usa en comidas como especia o saborizante.",
+      "en": "It is a spice made from the dried bark of Cinnamomum trees; it is used in foods as a spice or flavoring."
     }
   },
   {

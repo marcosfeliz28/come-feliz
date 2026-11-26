@@ -2770,6 +2770,16 @@
       {
         "name": "MedlinePlus: Yerba Mate",
         "url": "https://medlineplus.gov/druginfo/natural/828.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/258250.pdf",
+        "kind": "fabricante"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/234408.pdf",
+        "kind": "fabricante"
       }
     ],
     "howToTake": {
@@ -2804,7 +2814,11 @@
       },
       "source": "https://medlineplus.gov/druginfo/natural/828.html"
     },
-    "reviewed": false
+    "reviewed": false,
+    "forms": {
+      "es": "Hojas para preparar té; también se vende como extracto en cápsulas o en gotas líquidas.",
+      "en": "Leaves for brewing tea; also sold as an extract in capsules or liquid drops."
+    }
   },
   {
     "id": "gymnema",
@@ -3019,6 +3033,11 @@
       {
         "name": "MedlinePlus: Saccharomyces boulardii",
         "url": "https://medlineplus.gov/druginfo/natural/332.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/211104.pdf",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3053,6 +3072,10 @@
     "howToTake": {
       "es": "Se toma por boca. Un proveedor de salud puede indicarte qué cantidad y por cuánto tiempo, según tu caso.",
       "en": "Taken by mouth. A health care provider can tell you how much and for how long, based on your case."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
     }
   },
   {
@@ -3094,6 +3117,11 @@
       {
         "name": "MedlinePlus: Bacillus Coagulans",
         "url": "https://medlineplus.gov/druginfo/natural/1185.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/210832.pdf",
+        "kind": "fabricante"
       }
     ],
     "interactions": {
@@ -3116,6 +3144,10 @@
     "howToTake": {
       "es": "Se toma por boca. Si usas antibióticos, tómalo separado de ellos, antes o después, con buen margen de tiempo, como indique la etiqueta o tu médico.",
       "en": "Taken by mouth. If you use antibiotics, take it apart from them, before or after with a good gap, as the label or your doctor says."
+    },
+    "forms": {
+      "es": "Se vende en cápsulas.",
+      "en": "Sold as capsules."
     }
   },
   {
@@ -3501,6 +3533,11 @@
       {
         "name": "NCCIH: Yohimbe",
         "url": "https://www.nccih.nih.gov/health/yohimbe"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/235386.pdf",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -3533,6 +3570,10 @@
     "forms": {
       "es": "Se vende sobre todo como suplemento dietético; la cantidad de yohimbina varía mucho y algunos productos casi no la tienen.",
       "en": "Sold mostly as a dietary supplement; the amount of yohimbine varies widely and some products have very little."
+    },
+    "howToTake": {
+      "es": "Se vende en cápsulas y en extracto líquido. Un fabricante indica mezclar el líquido con agua o jugo; sigue la etiqueta o lo que te indique tu profesional de salud. Es una planta de riesgo: consulta antes.",
+      "en": "Sold as capsules and as a liquid extract. One manufacturer says to mix the liquid with water or juice; follow the label or what your health professional tells you. It is a risky herb: check first."
     }
   },
   {
@@ -4001,6 +4042,11 @@
         "name": "Etiqueta del fabricante",
         "url": "https://www.bulksupplements.com/products/hoodia-pills",
         "kind": "fabricante"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/311986.pdf",
+        "kind": "fabricante"
       }
     ],
     "sideEffects": {
@@ -4033,6 +4079,10 @@
     "forms": {
       "es": "Se vende en cápsulas y en polvo.",
       "en": "Sold as capsules and as powder."
+    },
+    "howToTake": {
+      "es": "Se vende como extracto en polvo. El fabricante indica tomarlo antes de una comida, o como indique tu médico.",
+      "en": "Sold as an extract powder. The manufacturer says to take it before a meal, or as your doctor directs."
     }
   },
   {

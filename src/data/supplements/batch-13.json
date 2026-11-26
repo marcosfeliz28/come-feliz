@@ -196,6 +196,10 @@
         "name": "Health Canada: monografía de canela de Ceilán",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cinnamomum.verum&lang=eng",
         "kind": "oficial"
+      },
+      {
+        "name": "NCCIH: Cinnamon",
+        "url": "https://www.nccih.nih.gov/health/cinnamon"
       }
     ],
     "howToTake": {
@@ -222,7 +226,19 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=cinnamomum.verum&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "sideEffects": {
+      "es": [
+        "Con cantidades grandes o uso prolongado: molestias digestivas o reacciones alérgicas."
+      ],
+      "en": [
+        "With large amounts or long use: digestive symptoms or allergic reactions."
+      ]
+    },
+    "foods": {
+      "es": "Es una especia que se usa en comidas como especia o saborizante.",
+      "en": "It is a spice used in foods as a spice or flavoring."
+    }
   },
   {
     "id": "black-horehound",
@@ -462,6 +478,15 @@
         "name": "Health Canada: monografía de aceite de linaza",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=flaxseed.lin.oil.huile2&lang=eng",
         "kind": "oficial"
+      },
+      {
+        "name": "NCCIH: Flaxseed and Flaxseed Oil",
+        "url": "https://www.nccih.nih.gov/health/flaxseed-and-flaxseed-oil"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/276378.pdf",
+        "kind": "fabricante"
       }
     ],
     "foods": {
@@ -480,7 +505,27 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=flaxseed.lin.oil.huile2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "howToTake": {
+      "es": "Se vende en cápsulas. El fabricante indica tomarlas con comida, o como indique tu profesional de salud.",
+      "en": "Sold as capsules. The manufacturer says to take them with food, or as your health professional directs."
+    },
+    "sideEffects": {
+      "es": [
+        "Con cantidades altas: molestias digestivas como hinchazón, sensación de llenura y diarrea."
+      ],
+      "en": [
+        "With high amounts: digestive discomfort such as bloating, fullness and diarrhea."
+      ]
+    },
+    "interactions": {
+      "es": [
+        "Anticoagulantes y antiplaquetarios: hay razones teóricas para una interacción; consulta con tu médico."
+      ],
+      "en": [
+        "Blood thinners and antiplatelet drugs: there are theoretical reasons for an interaction; check with your doctor."
+      ]
+    }
   },
   {
     "id": "plant-stanol-esters",
@@ -718,6 +763,10 @@
         "name": "Health Canada: monografía de manzanilla romana",
         "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=chamomile.roman2&lang=eng",
         "kind": "oficial"
+      },
+      {
+        "name": "MedlinePlus: Roman Chamomile",
+        "url": "https://medlineplus.gov/druginfo/natural/752.html"
       }
     ],
     "sideEffects": {
@@ -740,7 +789,21 @@
       },
       "source": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=chamomile.roman2&lang=eng"
     },
-    "reviewed": false
+    "reviewed": false,
+    "interactions": {
+      "es": [
+        "No se conocen interacciones con medicinas, según la fuente; si tomas alguna, consulta con tu médico.",
+        "Alergia a la ambrosía y a plantas de la familia de la margarita: puede causar reacción alérgica."
+      ],
+      "en": [
+        "No interactions with medicines are known, according to the source; if you take any, check with your doctor.",
+        "Allergy to ragweed and plants of the daisy family: it may cause an allergic reaction."
+      ]
+    },
+    "foods": {
+      "es": "Se consume en comidas y bebidas, como en infusión.",
+      "en": "It is consumed in foods and drinks, such as in tea."
+    }
   },
   {
     "id": "angelica",

@@ -697,6 +697,11 @@
       {
         "name": "MedlinePlus: Deer Velvet",
         "url": "https://medlineplus.gov/druginfo/natural/808.html"
+      },
+      {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/293533.pdf",
+        "kind": "fabricante"
       }
     ],
     "dose": {
@@ -720,6 +725,18 @@
       "en": [
         "Birth control pills: they may change their effect; use another method, such as a condom.",
         "Estrogens: they may change the effect of estrogen pills."
+      ]
+    },
+    "forms": {
+      "es": "Extracto en cápsulas.",
+      "en": "Extract in capsules."
+    },
+    "sideEffects": {
+      "es": [
+        "La fuente dice que no hay información suficiente para saber cuáles son los efectos secundarios."
+      ],
+      "en": [
+        "The source says there is not enough reliable information to know what the side effects are."
       ]
     }
   },
@@ -2472,6 +2489,16 @@
     "forms": {
       "es": "Fruta, jugo, pectina, extractos y fruta liofilizada.",
       "en": "Fruit, juice, pectin, extracts and freeze-dried fruit."
+    },
+    "sideEffects": {
+      "es": [
+        "En cantidades grandes se ha ligado a más riesgo de cáncer de mama en mujeres después de la menopausia.",
+        "Puede empeorar un ritmo cardíaco irregular."
+      ],
+      "en": [
+        "In large amounts it has been linked to a higher breast cancer risk in postmenopausal women.",
+        "It may worsen an irregular heartbeat."
+      ]
     }
   },
   {
