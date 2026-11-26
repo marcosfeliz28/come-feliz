@@ -1,5 +1,7 @@
 # Come Feliz · galería de 40 diseños
 
+**Corrección:** la foto 34 de Dorsales fue rechazada por Marcos; [ver nueva candidata de espaldas](../tipo-nav-v2/dorsales-hero-espalda.png). La pantalla de Oblicuos usa [nueva foto con rodillas apoyadas](../tipo-nav-v2/oblicuos-hero-corto.png).
+
 Ocho páginas de cinco imágenes en alta resolución para revisar cómodamente desde el teléfono. Todas son candidatas; ninguna de estas 40 se integra antes de la revisión de Marcos.
 
 | Página | Imágenes | Abrir |

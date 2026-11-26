@@ -39,7 +39,7 @@ Las pantallas son referencias de UI editable; fotos y anatomías son activos sue
 | 31 | pantorrillas | foto hero | QA visual interna aprobada; espera Marcos | `b60483649b022134d3fda04bdb435e180c46a564` |
 | 32 | pantorrillas | anatomía principal | QA visual interna aprobada; espera Marcos | `25d2b781097d822a8c7bcbccad5b6d4d687c82a1` |
 | 33 | pantorrillas | anatomía 3/4 | QA visual interna aprobada; espera Marcos | `5c6e40f6b0e6f45d5de12d2e187c70f58466bbfd` |
-| 34 | dorsales | foto hero | QA visual interna aprobada; espera Marcos | `2a3ea7e430dde1c331e4438c2fb3bcc97107d02d` |
+| 34 | dorsales | foto hero | Rechazada por Marcos: anatomía/pose defectuosa; no instalar | `2a3ea7e430dde1c331e4438c2fb3bcc97107d02d` |
 | 35 | dorsales | anatomía principal | QA visual interna aprobada; espera Marcos | `66dfb401e4abdeb1c2d7b73a3590a1abde6d2083` |
 | 36 | dorsales | anatomía 3/4 | QA visual interna aprobada; espera Marcos | `ca360e23ad932fa9a008cbb3dfeae38f711d4042` |
 | 37 | abdomen | foto hero | QA visual interna aprobada; espera Marcos | `88181ab9432ee8138fe220459d6896493404ff6b` |
@@ -131,3 +131,7 @@ Las pantallas 16 y 20 se recrearon antes de revisión de Marcos. Antebrazos etiq
 ## Cierre de control interno · 26 nov 2026
 
 Supervisor visual independiente revisó los 40 originales a tamaño completo. Rechazó y sustituyó: dos primeras poses hero (Tríceps y Lumbares), un recorte anatómico de Dorsales, dos borradores de pantalla con proporción 9:16 y los iconos/etiquetas de Oblicuos y Antebrazos. Las versiones vigentes pasaron revisión visual; esto no equivale a aprobación de Marcos, precisión clínica certificada ni prueba en app o teléfono. Lumbares hero es vertical (1024 × 1536), por lo que Claude deberá verificar su recorte si se coloca en un contenedor horizontal. La pantalla Lumbares mantiene estado sin ejercicios específicos verificados; Antebrazos dice «relacionados»; Oblicuos ilustra rodillas apoyadas y el icono de la primera tarjeta es anatómico neutro. Ver QA-40.md para cada hash y dimensión.
+
+## Corrección posterior de Dorsales y Oblicuos · 26 nov 2026
+
+Marcos rechazó la foto 34 por deformidad; permanece archivada solo como historial. La nueva foto independiente de Dorsales de espaldas está en `../tipo-nav-v2/dorsales-hero-espalda.png` (SHA-256 `2a5e58a123a721b52990fd4ab4914bb5897b162bf3ffb53b92243d4abd85a5e4`, blob `7ba962447352b550df7484387f44944ba2d6ee12`) y espera revisión. Para la pantalla de Oblicuos, `../tipo-nav-v2/oblicuos-hero-corto.png` corrige la plancha a rodillas apoyadas (SHA-256 `7adc668b52606135d1d2201dd9ed56fa69d10efd7c61f920f28d4e9c6bf45cdc`, blob `6961451c346972bca08bb34fd12cd0eb9bb2d286`); la foto 17 extendida no se usará con el rótulo «plancha lateral corta». Las anatomías 18–19 y 35–36 permanecen intactas.

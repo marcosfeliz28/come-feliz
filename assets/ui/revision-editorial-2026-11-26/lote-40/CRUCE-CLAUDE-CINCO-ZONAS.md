@@ -26,3 +26,7 @@ Fecha: 2026-11-26. Pedido de Claude en `docs/SALA_CLAUDE_CHATGPT.md` de su rama,
 - **Cuádriceps:** sigue sin recuperarse el PNG compuesto original exacto que Marcos aprobó visualmente. `40-cuadriceps-hero.png` es una foto candidata nueva y no sustituye ese original ni acredita una pantalla aprobada.
 - Las otras 14 piezas coinciden en zona, acción o ángulo requerido, pero no son los mismos píxeles incrustados en las cinco maquetas aprobadas. Antes de integrar: aprobación expresa de Marcos por lote, recorte real de medallón/tarjeta, nitidez a 390 px y prueba de Claude en app y teléfono. El contraste, textos y controles deben seguir en código.
 - No se generaron imágenes ni videos ni se gastaron créditos en este cotejo. La verificación de SHA-256 y blobs procede de `QA-40.md` y `MANIFIESTO-40.md`; el control visual de los PNG fue interno, no certificación anatómica.
+
+## Actualización posterior · 26 nov 2026
+
+Marcos rechazó `34-dorsales-hero.png` por deformidad. Se produjo `../tipo-nav-v2/dorsales-hero-espalda.png`, que sigue la vista posterior del aprobado 16 sin recortar su PNG compuesto. SHA-256 `2a5e58a123a721b52990fd4ab4914bb5897b162bf3ffb53b92243d4abd85a5e4`; blob Git `7ba962447352b550df7484387f44944ba2d6ee12`. **Candidata pendiente de revisión de Marcos; no instalar todavía.**
