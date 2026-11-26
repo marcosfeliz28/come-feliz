@@ -37,15 +37,34 @@ export const ZONES_BY_SIDE: Record<BodySide, OwnZone[]> = {
   back: ['back', 'shoulders', 'arms', 'glutes', 'legs', 'calves'],
 };
 
-export function BodyMap({ side, selected, onSelect, width = 200 }: { side: BodySide; selected: OwnZone | null; onSelect: (zone: OwnZone | null) => void; width?: number }) {
+/** A window of the 200 × 440 drawing, to show only part of the body (e.g. the torso). */
+export type BodyCrop = { x: number; y: number; w: number; h: number };
+
+export function BodyMap({
+  side,
+  selected,
+  onSelect,
+  width = 200,
+  crop,
+  showControls = true,
+}: {
+  side: BodySide;
+  selected: OwnZone | null;
+  onSelect?: (zone: OwnZone | null) => void;
+  width?: number;
+  crop?: BodyCrop;
+  /** The zone buttons under the drawing (default). Off for a small decorative view whose parent names the zone. */
+  showControls?: boolean;
+}) {
   const { t } = useTranslation();
   const c = useColors();
   const shapes = side === 'front' ? FRONT : BACK;
   const fill = (zone: OwnZone) => (zone === selected ? c.primary : c.border);
-  const pick = (zone: OwnZone) => onSelect(zone === selected ? null : zone);
+  const pick = (zone: OwnZone) => onSelect?.(zone === selected ? null : zone);
+  const box = crop ?? { x: 0, y: 0, w: 200, h: 440 };
   return (
     <View style={{ alignItems: 'center', gap: 8 }}>
-      <Svg width={width} height={(width * 440) / 200} viewBox="0 0 200 440" accessible={false}>
+      <Svg width={width} height={(width * box.h) / box.w} viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} accessible={false}>
         <G fill={c.track} stroke={c.controlBorder} strokeWidth={1.5}>
           <Ellipse cx={100} cy={47} rx={20} ry={27} />
           <Path d="M89 66 L84 77 Q59 75 49 88 Q43 99 42 120 L38 148 Q33 175 32 206 L34 221 L41 221 L46 205 L59 163 L66 134 L70 155 L73 179 L70 214 Q67 239 70 259 L75 307 L72 339 L75 391 L69 412 Q75 420 88 414 L94 389 L97 348 L100 270 L103 348 L106 389 L112 414 Q125 420 131 412 L125 391 L128 339 L125 307 L130 259 Q133 239 130 214 L127 179 L130 155 L134 134 L141 163 L154 205 L159 221 L166 221 L168 206 Q167 175 162 148 L158 120 Q157 99 151 88 Q141 75 116 77 L111 66Z" />
@@ -59,7 +78,7 @@ export function BodyMap({ side, selected, onSelect, width = 200 }: { side: BodyS
           fill="none" stroke={c.controlBorder} strokeWidth={1.1} pointerEvents="none" />
       </Svg>
       {/* The same choice as buttons: screen readers, and anyone who can't aim at a shape. */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
+      {showControls && <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 8 }}>
         {ZONES_BY_SIDE[side].map((zone) => (
           <Pressable
             key={zone}
@@ -72,7 +91,7 @@ export function BodyMap({ side, selected, onSelect, width = 200 }: { side: BodyS
             <Text style={{ color: zone === selected ? c.primary : c.text, fontWeight: '700', fontSize: 16 }}>{zone === selected ? '✓ ' : ''}{t(`workout.zone.${zone}`)}</Text>
           </Pressable>
         ))}
-      </View>
+      </View>}
     </View>
   );
 }

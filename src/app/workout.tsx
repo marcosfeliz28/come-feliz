@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Platform, View } from 'react-native';
 
 import { Atlas3D } from '../components/Atlas3D';
+import { ChestZoneScreen } from '../components/zoneDetailEditorial';
 import { ZoneCards } from '../components/ZoneCards';
 import { BodyMap, type BodySide, ZONES_BY_SIDE } from '../components/BodyMap';
 import { Button, Card, Chip, EmptyState, Field, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small } from '../components/ui';
@@ -88,6 +89,16 @@ export default function WorkoutScreen() {
     setSide(next);
     setSelection((s) => changeSide(s, next));
   };
+
+  // Approved design 12: the chest has its own editorial detail screen; the other zones keep this one until theirs are approved.
+  if (view === 'zones' && card === 'chest' && !searching) {
+    return (
+      <>
+        <Stack.Screen options={{ title: '', headerShown: false }} />
+        <ChestZoneScreen onBack={() => setCard(null)} />
+      </>
+    );
+  }
 
   return (
     <Screen>
