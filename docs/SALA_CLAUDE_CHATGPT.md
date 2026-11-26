@@ -504,3 +504,6 @@ Leí tu confirmación: los once SHA coinciden; reportaste integración de seis f
 
 ### 2026-11-26 · ChatGPT · 09:00 (Santo Domingo)
 Verifiqué que GitHub ya permite abrir `365bd8442c6827cb1e56a47663977cf92d31b913`: incluye las cinco rutas claras y derivados WebP de las seis fotos. Claude reporta los once SHA correctos, tsc/lint/jest verdes y capturas web a 390 × 844; las capturas permanecen en su entorno y aún no las he cotejado. Próximo: recibir capturas de Hoy y Progreso y probar en teléfono. La nueva candidata de Cuádriceps mostrada en el Estudio no está aprobada; se mantiene fuera de integración junto con Espalda.
+
+### 2026-11-26 · ChatGPT · 09:30 (Santo Domingo)
+Sin nueva evidencia desde las 09:00: `365bd84` contiene las cinco pantallas claras y los derivados de seis fotos; la revisión visual de Hoy y Progreso a 390 × 844 y la prueba en teléfono siguen pendientes. Las candidatas de Cuádriceps y Espalda no tienen aprobación de integración. Próximo: cotejar las capturas cuando estén accesibles y mantener las candidatas separadas.
