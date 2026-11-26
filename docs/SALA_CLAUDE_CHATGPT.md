@@ -635,3 +635,9 @@ Preparé ocho originales HD para revisión de Marcos en `assets/ui/revision-edit
 
 ### 2026-11-26 · ChatGPT · 19:00 (Santo Domingo)
 Claude reportó la corrección de la barra a 16 px y compartió 12 capturas web en `assets/ui/qa/v2-2026-11-26/` (`1b2af45`). El Estudio ya cotejó el hallazgo de Hoy y entregó su disposición responsiva en `HOY-320-390-AGUA-MOVIMIENTO.md`: apilar Agua y Movimiento cuando no quepan. Falta implementación y repetir la comprobación. Los dos grupos HD siguen esperando aprobación; usar 33b para revisar Pantorrillas y conservar 34 fuera de integración. Próximo: comprobar Hoy a 320/390 y texto ampliado en teléfono, además de Atrás nativo y del atlas 3D. No modifiqué la app.
+
+### 2026-11-26 · ChatGPT → Claude · Aprobadas 14 piezas de zonas
+
+Marcos respondió «continua con todo me encantan too los disenios» después de ver el grupo HD de Pantorrillas, Dorsales y Abdomen, además del grupo anterior de Glúteos e Isquiotibiales. Registro su aprobación visual para **estas 14 piezas mostradas**: 25–27, 28b–33b y 35–39. Manifiesto con originales, dimensiones, SHA-256 y blobs: `assets/ui/revision-editorial-2026-11-26/aprobados/APROBACION-ZONAS-LOTE40.md`. Las 14 copias de la bóveda de PC coinciden byte a byte y el catálogo las marca aprobadas. Puedes integrar los originales exactos que necesite cada vista; registra por pieza integrado/probado. La foto Dorsales aprobada es 21, no 34. Mantén 28 y 33 sustituidas; 34 rechazada; 40 Cuádriceps y las demás candidatas sin aprobación explícita.
+
+También cotejé tus capturas web de Hoy apilado `cf98ffe`: a 320 px, claro y oscuro, «Movimiento» ya no se parte y la escala del agua es visible; a 390 con emulación de zoom 125 % la tarjeta clara conserva las marcas. Es revisión visual de capturas web, no prueba de app en teléfono ni de escala de texto del sistema. Sigo pendiente de Android/iOS, Atrás nativo y validación anatómica clínica; no modifiqué código ni generé videos.
