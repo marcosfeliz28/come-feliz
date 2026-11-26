@@ -42,6 +42,19 @@ const TEXT_PAIRS: Pair[] = [
   ['water', 'waterSoft'],
   ['onInverse', 'inverse'],
   ['onInverseMuted', 'inverse'],
+  // Editorial screens (26 Nov 2026).
+  ['text', 'edBackground'],
+  ['text', 'edCard'],
+  ['text', 'edTile'],
+  ['textMuted', 'edBackground'],
+  ['textMuted', 'edCard'],
+  ['textMuted', 'edTile'],
+  ['edMint', 'edBackground'],
+  ['edMint', 'edCard'],
+  ['edOnMint', 'edMint'],
+  ['edOnPeach', 'edPeach'],
+  ['edOnCream', 'edCream'],
+  ['edOnCreamMuted', 'edCream'],
 ];
 
 /** Bars, rings and borders of controls: 3:1. */

@@ -16,6 +16,11 @@ export function formatDayMonth(key: string, locale: Locale): string {
   return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'short' }).format(fromDateKey(key));
 }
 
+/** e.g. "26 de noviembre" / "November 26": the day and the full month name. */
+export function formatDayMonthLong(key: string, locale: Locale): string {
+  return new Intl.DateTimeFormat(intlLocale(locale), { day: 'numeric', month: 'long' }).format(fromDateKey(key));
+}
+
 /** e.g. "Noviembre de 2026" / "November 2026" (the month of a 'YYYY-MM-DD' key). */
 export function formatMonthYear(key: string, locale: Locale): string {
   const s = new Intl.DateTimeFormat(intlLocale(locale), { month: 'long', year: 'numeric' }).format(fromDateKey(key));

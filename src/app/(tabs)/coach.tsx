@@ -4,11 +4,11 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Text } from '../../components/typography';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BrandBar } from '../../components/AppHeader';
+import { ChatSoonCard, CoachHero, CoachTiles } from '../../components/coachEditorial';
+import { DisplayText, ED, EdScreen } from '../../components/editorial';
 import { PlansBanner } from '../../components/PlansBanner';
-import { Avatar, Button, Card, PageHeader, Screen, SectionTitle, StatusPill, type IconName } from '../../components/ui';
+import { Avatar, Button, Card, SectionTitle, StatusPill, type IconName } from '../../components/ui';
 import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
@@ -27,7 +27,6 @@ import { font, radius, spacing, useColors } from '../../theme';
  */
 export default function CoachScreen() {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
@@ -38,9 +37,26 @@ export default function CoachScreen() {
   const coachFirst = BRAND.coachName.split(' ')[0];
 
   return (
-    <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
-      <BrandBar />
-      <PageHeader title={t('coach.title')} subtitle={t('coach.subtitle')} />
+    <EdScreen>
+      <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitle')} />
+
+      {/* The approved design (26 Nov 2026). Retos and Mensajes stay «Próximamente»; the chat is not in the app yet. */}
+      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
+        <CoachTiles
+          tiles={[
+            { icon: 'dumbbell', title: t('editorial.coachPlanTitle'), action: { label: t('editorial.coachPlanAction'), onPress: () => router.push(unlocked ? '/workout' : '/premium') } },
+            { icon: 'flag-variant-outline', title: t('editorial.coachChallenges'), action: null },
+            { icon: 'message-text-outline', title: t('editorial.coachMessages'), action: null },
+          ]}
+        />
+        <ChatSoonCard />
+      </View>
+
+      {/* What the app already offered on this screen (who the coach is, plans, what is shared and how), kept below the design. */}
+      <View style={{ paddingHorizontal: ED.margin + 8, paddingTop: 16, gap: spacing.xl }}>
+      <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: 28 }}>
+        {t('editorial.coachMore')}
+      </DisplayText>
 
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
         <Avatar initials={BRAND.coachInitials} size={72} onDark />
@@ -107,7 +123,8 @@ export default function CoachScreen() {
           </View>
         )}
       </View>
-    </Screen>
+      </View>
+    </EdScreen>
   );
 }
 

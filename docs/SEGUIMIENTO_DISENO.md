@@ -20,5 +20,10 @@ Estados: ⬜ pendiente · 🎨 entregado por ChatGPT · 🔍 revisado por Claude
 | 9 | Seguimiento y chat | Chat con Marcos, formulario, mi plan | 🔍 | Cubierto por H6 (`servicios-chat.html`, `recorrido-plan.html`); no integrado |
 | 10 | Ajustes y bienvenida | Bienvenida, ajustes, privacidad, recordatorios, estados vacíos y de carga | 🔍 | H8 (`assets/ui/h8/ajustes-permisos.html`): muestra HTML, permisos como estados de cada función (no existe `permissions.tsx`). Textos de 13 px, sin oscuro. No integrada |
 | 11 | Tiendas | Capturas para App Store y Google Play | 🔍 | H9: solo `assets/ui/h9/checklist-tienda.md`. Bloqueado hasta que lo anterior esté integrado y probado |
+| 12 | Hoy editorial (oscuro, 26 nov) | `01-hoy-oscuro.png` | 🔌 | Construida en código con datos reales (`src/app/(tabs)/index.tsx`, `src/components/hoyEditorial.tsx`). Foto de caminata y hojas: espacio reservado (sin archivo suelto). «Plan de hoy» = hábitos reales. Medidas en `docs/DISENO_PANTALLAS_MEDIDAS.md`. Solo captura web 390×844; no Android/iOS. Claro pendiente |
+| 13 | Registrar editorial (oscuro) | `02-registrar-oscuro.png` | 🔌 | Pestaña central real (`src/app/(tabs)/log.tsx`, barra `EdTabBar`); foto = plato de la app. Sin icono de corazón de la cabecera (sin función). Solo captura web |
+| 14 | Progreso editorial (oscuro) | `03-progreso-oscuro.png` | 🔌 | Peso y movimiento de 7 días con datos reales; «Meta semanal» y pasos no existen en la app: fuera. Fotos del corredor y de la zapatilla: sin archivo suelto. Solo captura web |
+| 15 | Coach editorial (oscuro) | `04-coach-oscuro.png` | 🔌 | «Foto del coach pendiente» conservada; Retos y Mensajes «Próximamente»; foto grande sin archivo suelto. Solo captura web |
+| 16 | Ajustes editorial (oscuro) | `05-ajustes-oscuro.png` | 🔌 | «Reducir movimiento» y «Modo oscuro» muestran el estado del teléfono (la app no guarda esos ajustes); foto sin archivo suelto. Solo captura web |
 
 Mapa de numeración de ChatGPT → puntos de esta lista: H1→1 · H2→2 y 3 · H3 (fotos de comida)→4 · H4→6 y 7 · H5→3 · H6→8 y 9 · H7→5 (íconos y fotos de suplementos) · H8→10 · H9→11.

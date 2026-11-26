@@ -4,16 +4,16 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { Text } from '../../components/typography';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
 import { CalorieChart, LineChart, MacroSplit, type ChartBar } from '../../components/charts';
-import { BrandBar } from '../../components/AppHeader';
 import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
-import { Card, Chip, Divider, EmptyState, InfoNote, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
-import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, type DayTotals, type WeightRow } from '../../db/repo';
+import { DisplayText, ED, EdScreen } from '../../components/editorial';
+import { NoRecordsCard, ProgressHero, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
+import { Card, Chip, Divider, EmptyState, InfoNote, ListRow, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
+import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, listWorkoutSetsForDate, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { averageOfLogged, dailyBars, weeklyBars } from '../../lib/chartData';
 import { fromDateKey, lastNDays, todayKey } from '../../lib/dates';
@@ -32,7 +32,6 @@ type Data = { from: string; to: string; days: DayTotals[]; weights: WeightRow[];
 
 export default function ProgressScreen() {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
@@ -45,6 +44,9 @@ export default function ProgressScreen() {
   const [week, setWeek] = useState<PeriodStats | null>(null);
   const [trend, setTrend] = useState<TrendPoint[]>([]);
   const advanced = useAdvanced();
+  /** The last 7 days (the design's first cards): real weigh-ins and exercise sets, never example data. */
+  const [week7, setWeek7] = useState<{ weights: WeekWeight[]; sets: number; activeDays: number } | null>(null);
+  const days7 = lastNDays(todayKey(), 7);
 
   const locked = range > 7 && !hasFeature(tier, 'advancedStats');
 
@@ -61,6 +63,25 @@ export default function ProgressScreen() {
         },
       );
     }, [goals]),
+  );
+
+  useFocusEffect(
+    useCallback(() => {
+      const keys = lastNDays(todayKey(), 7);
+      const unitsNow = useApp.getState().profile?.units ?? 'metric';
+      Promise.all([listWeights(keys[0], keys[keys.length - 1]), Promise.all(keys.map((k) => listWorkoutSetsForDate(k).catch(() => [])))]).then(
+        ([weights, sets]) => {
+          // One weigh-in per day: the latest of the day.
+          const byDay = new Map(weights.map((w) => [w.date, w.kg]));
+          setWeek7({
+            weights: keys.filter((k) => byDay.has(k)).map((k) => ({ date: k, value: displayWeight(byDay.get(k)!, unitsNow) })),
+            sets: sets.reduce((s, d) => s + d.length, 0),
+            activeDays: sets.filter((d) => d.length > 0).length,
+          });
+        },
+        () => setWeek7({ weights: [], sets: 0, activeDays: 0 }),
+      );
+    }, []),
   );
 
   useFocusEffect(
@@ -112,9 +133,25 @@ export default function ProgressScreen() {
   const unit = weightUnit(units);
 
   return (
-    <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
-      <BrandBar />
-      <PageHeader title={t('progress.title')} />
+    <EdScreen contentStyle={{ paddingTop: 0 }}>
+      <ProgressHero title={t('progress.title')} subtitle={t('editorial.progressSubtitle')} />
+
+      {/* The approved design (26 Nov 2026) with real data only: weight and movement of the last 7 days. */}
+      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap, marginTop: -16 }}>
+        {week7 && (
+          <>
+            <WeekWeightCard days={days7} weights={week7.weights} unit={unit} locale={locale} onLog={() => router.push('/weight')} />
+            <WeekMovementCard sets={week7.sets} activeDays={week7.activeDays} />
+            {week7.weights.length === 0 && week7.sets === 0 && <NoRecordsCard />}
+          </>
+        )}
+      </View>
+
+      {/* What the app already showed on this screen, kept below the design. */}
+      <View style={{ paddingHorizontal: ED.margin + 8, paddingTop: 16, gap: spacing.xl }}>
+      <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: 28 }}>
+        {t('editorial.moreProgress')}
+      </DisplayText>
       <Segmented<Range>
         value={range}
         onChange={setRange}
@@ -257,7 +294,8 @@ export default function ProgressScreen() {
           <LockedCard title={t('compare.lockedTitle')} body={t('compare.lockedBody')} icon="git-compare-outline" />
         ))}
       <AdBanner />
-    </Screen>
+      </View>
+    </EdScreen>
   );
 }
 
@@ -271,7 +309,7 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
   const c = useColors();
   const scale = useTextScale();
   const [width, setWidth] = useState(0);
-  const tiles = width > 0 && (width - spacing.sm * (items.length - 1)) / items.length >= 92 * scale;
+  const tiles = width > 0 && (width - spacing.sm * (items.length - 1)) / items.length >= 112 * scale;
   return (
     <View
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}

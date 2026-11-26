@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Text } from '../../components/typography';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AdBanner } from '../../components/AdBanner';
 import { AdvancedTools } from '../../components/AdvancedTools';
@@ -13,10 +12,11 @@ import { Confetti } from '../../components/Confetti';
 import { LockedCard } from '../../components/LockedCard';
 import { MicrosCard } from '../../components/MicrosCard';
 import { MilestoneCard, StreakLine } from '../../components/StreakCard';
-import { BrandBar } from '../../components/AppHeader';
-import { DayHeader, DaySummaryCard, LogButton, MealRow, NextStepCard, QuickTiles, WaterRow, WhatToEatCard, type QuickAction } from '../../components/today';
+import { DisplayText, ED, EdBrand, EdIconButton, EdScreen, EdTitle } from '../../components/editorial';
+import { MealPhotoCard, MoveRoutineCard, MovementCard, NutritionCard, TodayPlanCard, WaterCard } from '../../components/hoyEditorial';
+import { DayHeader, DaySummaryCard, MealRow, NextStepCard, WhatToEatCard } from '../../components/today';
 import type { IconName } from '../../components/ui';
-import { Card, Divider, ErrorNote, Screen, SectionTitle, SwitchRow } from '../../components/ui';
+import { Card, Divider, ErrorNote, SectionTitle, SwitchRow } from '../../components/ui';
 import { UndoBar } from '../../components/UndoBar';
 import { FEATURES, FREE_HISTORY_DAYS } from '../../config';
 import {
@@ -32,6 +32,7 @@ import {
   listLoggedDays,
   listWeights,
   listPendingPhotoRows,
+  listWorkoutSetsForDate,
   setDayComplete,
   setWater,
   type WeightRow,
@@ -39,6 +40,7 @@ import {
 import { currentLocale } from '../../i18n';
 import { currentCoachMessage, dismissCoachMessage, tipOfDay, type LiveMessage } from '../../lib/coachMessages';
 import { addDays, daysBetween, todayKey } from '../../lib/dates';
+import { HABITS_KV, sanitizeHabits, toggleHabit, type Habit, type HabitsState } from '../../lib/habits';
 import type { Fast } from '../../lib/fasting';
 import { sanitizeGoals } from '../../lib/validate';
 import { weightTrend } from '../../lib/trend';
@@ -65,7 +67,6 @@ import { font, radius, spacing, useColors } from '../../theme';
 export default function TodayScreen() {
   const { t } = useTranslation();
   const c = useColors();
-  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const locale = currentLocale();
   const tier = useTier();
@@ -103,6 +104,11 @@ export default function TodayScreen() {
   const [loadError, setLoadError] = useState(false);
   /** Streak milestone reached just now: its message stays until closed; the confetti plays once. */
   const [celebration, setCelebration] = useState<{ days: number; confetti: boolean } | null>(null);
+  /** Exercise sets logged on the day (card «Movimiento»). */
+  const [workoutSets, setWorkoutSets] = useState(0);
+  /** The daily habits (card «Plan de hoy»); null until read. */
+  const [habits, setHabits] = useState<HabitsState | null>(null);
+  const [habitsError, setHabitsError] = useState(false);
 
   const today = todayKey();
   const age = daysBetween(date, today);
@@ -121,7 +127,7 @@ export default function TodayScreen() {
 
     async function load() {
       const now = todayKey();
-      const [e, w, lw, loggedDays, done, pending, activeFast, rawReview, rawReviewDay] = await Promise.all([
+      const [e, w, lw, loggedDays, done, pending, activeFast, rawReview, rawReviewDay, sets, rawHabits] = await Promise.all([
         getEntriesForDate(date),
         getWater(date),
         latestWeight(),
@@ -131,7 +137,16 @@ export default function TodayScreen() {
         getActiveFast(),
         kvGet<unknown>('weeklyReview'),
         kvGet<unknown>('weeklyReviewDay'),
+        // The two cards of the design that are not part of the diary must not stop the screen if they fail.
+        listWorkoutSetsForDate(date).catch(() => []),
+        kvGet<unknown>(HABITS_KV).then(
+          (raw) => ({ ok: true as const, raw }),
+          () => ({ ok: false as const, raw: null }),
+        ),
       ]);
+      setWorkoutSets(sets.length);
+      setHabitsError(!rawHabits.ok);
+      setHabits(sanitizeHabits(rawHabits.raw));
       setPendingPhotos(pending.length);
       setFast(activeFast);
       currentCoachMessage(currentLocale(), FEATURES.coachMessages).then(setCoachMessage, () => setCoachMessage(null));
@@ -263,11 +278,24 @@ export default function TodayScreen() {
     if (crossed) touchData();
   };
 
-  const quick: QuickAction[] = [
-    { icon: 'barcode-outline', label: t('add.scan'), onPress: () => router.push({ pathname: '/scan', params: { meal: suggestedMeal(), date } }) },
-    { icon: 'camera', label: t('add.photo'), onPress: () => router.push({ pathname: '/photo', params: { meal: suggestedMeal(), date } }) },
-    { icon: 'mic', label: t('add.voice'), onPress: () => router.push({ pathname: '/voice', params: { meal: suggestedMeal(), date } }) },
-  ];
+  const label = (h: Habit) => (h.preset ? t(`habits.preset.${h.preset}`) : (h.name ?? ''));
+  const toggleHabitToday = async (h: Habit) => {
+    if (!habits) return;
+    const before = habits;
+    const next = toggleHabit(habits, h.id, date);
+    setHabits(next);
+    try {
+      await kvSet(HABITS_KV, next);
+      touchData();
+    } catch {
+      setHabits(before);
+      setLoadError(true);
+    }
+  };
+  const greeting = (() => {
+    const h = new Date().getHours();
+    return t(h < 12 ? 'editorial.greetingMorning' : h < 19 ? 'editorial.greetingAfternoon' : 'editorial.greetingEvening');
+  })();
 
   const wide = width >= 768;
   const dayRow = (icon: IconName, title: string, subtitle: string, onPress: () => void) => (
@@ -307,10 +335,6 @@ export default function TodayScreen() {
         <View accessibilityLabel={t('common.loading')} style={{ height: 380, borderRadius: radius.xl, backgroundColor: c.surfaceAlt }} />
       )}
 
-      <LogButton onLog={() => openAdd(suggestedMeal())} />
-
-      <WaterRow ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
-
       {/* A message from the coach only when there is a real one (board 1, third view). */}
       {age === 0 && coachMessage && (
         <CoachMessageCard
@@ -342,8 +366,6 @@ export default function TodayScreen() {
 
         {/* Ideas only for today and while there are calories left: never to eat past the goal. */}
         {age === 0 && remaining > 0 && <WhatToEatCard idea={idea} onPress={() => router.push({ pathname: '/what-to-eat', params: { date } })} />}
-
-        <QuickTiles quick={quick} />
 
         <Card style={{ paddingVertical: spacing.xs }}>
           {MEAL_TYPES.map((meal, i) => (
@@ -418,44 +440,73 @@ export default function TodayScreen() {
 
   return (
     <View style={{ flex: 1 }}>
-      <Screen contentStyle={[{ paddingTop: insets.top + spacing.sm }, wide && { maxWidth: 1200 }]}>
-        <BrandBar />
+      <EdScreen contentStyle={wide ? { maxWidth: 1200 } : undefined}>
+        <EdBrand right={<EdIconButton icon="notifications-outline" label={t('editorial.openReminders')} onPress={() => router.push('/reminders')} />} />
+        <EdTitle title={dayLabel} subtitle={age === 0 ? greeting : formatDateLong(date, locale)} size={dayLabel.length > 8 ? 34 : 40} />
 
-        <DayHeader
-          title={dayLabel}
-          // Older days already have the date as their title.
-          dateLabel={age <= 1 ? formatDateLong(date, locale) : ''}
-          aside={
-            age === 0 && streak ? (
-              <StreakLine streak={streak} align="flex-start" onPress={() => router.push('/consistency')} hint={t('consistency.openHint')} />
-            ) : undefined
-          }
-          onPrev={() => goTo(addDays(date, -1))}
-          onNext={() => goTo(addDays(date, 1))}
-          nextDisabled={date >= today}
-        />
-
-        {loadError && <ErrorNote text={t('diary.loadError')} retryLabel={t('common.retry')} onRetry={reload} />}
+        {loadError && (
+          <View style={{ paddingHorizontal: ED.margin }}>
+            <ErrorNote text={t('diary.loadError')} retryLabel={t('common.retry')} onRetry={reload} />
+          </View>
+        )}
 
         {locked ? (
-          <LockedCard title={t('diary.historyLockedTitle')} body={t('diary.historyLocked')} icon="calendar" />
+          <View style={{ paddingHorizontal: ED.margin }}>
+            <LockedCard title={t('diary.historyLockedTitle')} body={t('diary.historyLocked')} icon="calendar" />
+          </View>
         ) : (
           <>
-            {age === 0 && celebration && <MilestoneCard days={celebration.days} onClose={() => setCelebration(null)} />}
-            {wide ? (
-              <View style={{ flexDirection: 'row', gap: spacing.xl, alignItems: 'flex-start' }}>
-                <View style={{ flex: 1, gap: spacing.xl }}>{first}</View>
-                <View style={{ flex: 1, gap: spacing.xl }}>{second}</View>
+            {/* The approved design (26 Nov 2026): movement + water, the meal of the day, nutrition and the plan. */}
+            <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
+              <View style={{ flexDirection: 'row', gap: ED.gap, alignItems: 'stretch' }}>
+                <MoveRoutineCard onPress={() => router.push('/workout')} />
+                <View style={{ flex: 1, gap: ED.gap }}>
+                  <WaterCard ml={water} goalMl={goals?.waterMl ?? 2000} onChange={changeWater} />
+                  <MovementCard sets={workoutSets} onOpen={() => router.push('/workout')} />
+                </View>
               </View>
-            ) : (
-              <>
-                {first}
-                {second}
-              </>
-            )}
+              <MealPhotoCard
+                entries={entries}
+                onOpen={(meal) => router.push({ pathname: '/meal', params: { meal, date } })}
+                onAdd={() => openAdd(suggestedMeal())}
+              />
+              <NutritionCard entries={entries} onMeal={(meal, logged) => (logged ? router.push({ pathname: '/meal', params: { meal, date } }) : openAdd(meal))} />
+              <TodayPlanCard state={habits} date={date} error={habitsError} onToggle={toggleHabitToday} onOpenHabits={() => router.push('/habits')} label={label} />
+            </View>
+
+            {/* What the app already did on this screen, kept below the design: summary, ideas, meals and the day's tools. */}
+            <View style={{ paddingHorizontal: ED.margin + 8, paddingTop: 16, gap: spacing.xl }}>
+              <DisplayText accessibilityRole="header" style={{ color: c.text, fontSize: 28 }}>
+                {t('editorial.detailTitle')}
+              </DisplayText>
+              <DayHeader
+                title={dayLabel}
+                dateLabel={age <= 1 ? formatDateLong(date, locale) : ''}
+                aside={
+                  age === 0 && streak ? (
+                    <StreakLine streak={streak} align="flex-start" onPress={() => router.push('/consistency')} hint={t('consistency.openHint')} />
+                  ) : undefined
+                }
+                onPrev={() => goTo(addDays(date, -1))}
+                onNext={() => goTo(addDays(date, 1))}
+                nextDisabled={date >= today}
+              />
+              {age === 0 && celebration && <MilestoneCard days={celebration.days} onClose={() => setCelebration(null)} />}
+              {wide ? (
+                <View style={{ flexDirection: 'row', gap: spacing.xl, alignItems: 'flex-start' }}>
+                  <View style={{ flex: 1, gap: spacing.xl }}>{first}</View>
+                  <View style={{ flex: 1, gap: spacing.xl }}>{second}</View>
+                </View>
+              ) : (
+                <>
+                  {first}
+                  {second}
+                </>
+              )}
+            </View>
           </>
         )}
-      </Screen>
+      </EdScreen>
       <UndoBar />
       {age === 0 && celebration?.confetti && celebrations && !reducedMotion && (
         <Confetti key={celebration.days} onDone={() => setCelebration((c) => c && { ...c, confetti: false })} />

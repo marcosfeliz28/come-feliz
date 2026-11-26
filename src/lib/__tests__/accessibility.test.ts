@@ -141,11 +141,15 @@ describe('the app’s text size setting', () => {
     applyTextSize('normal');
     const normal = { ...font };
     // Phase 1 of the redesign (25 Nov 2026): nothing essential under 16, so metadata and secondary text are 16 as well.
-    expect(normal).toEqual({ meta: 16, small: 16, body: 16, large: 18, title: 22, page: 28, hero: 36 });
+    // `display` is the serif of the editorial titles (a font name, not a size): the scale never touches it.
+    const { display, ...sizes } = normal;
+    expect(typeof display).toBe('string');
+    expect(sizes).toEqual({ meta: 16, small: 16, body: 16, large: 18, title: 22, page: 28, hero: 36 });
     applyTextSize('large');
     expect(font.body).toBe(Math.round(16 * TEXT_SCALES.large));
     applyTextSize('xlarge');
-    for (const key of Object.keys(normal) as (keyof typeof normal)[]) expect(font[key]).toBe(Math.round(normal[key] * 1.3));
+    for (const key of Object.keys(sizes) as (keyof typeof sizes)[]) expect(font[key]).toBe(Math.round(sizes[key] * 1.3));
+    expect(font.display).toBe(display);
     applyTextSize('normal');
     expect(font).toEqual(normal);
   });

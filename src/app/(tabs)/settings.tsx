@@ -1,15 +1,16 @@
 import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Pressable, View } from 'react-native';
+import { Alert, Pressable, useColorScheme, View, type ScrollView } from 'react-native';
 import { Text } from '../../components/typography';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AccountCard } from '../../components/AccountCard';
-import { BrandBar } from '../../components/AppHeader';
-import { Card, Divider, ListRow, PageHeader, Screen, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
+import { SettingsPhotoBand, SettingsRow, SettingsSection, SystemSettingRow } from '../../components/ajustesEditorial';
+import { EdBrand, EdScreen, EdTitle, ED } from '../../components/editorial';
+import { useReducedMotion } from '../../lib/motion';
+import { Card, Divider, ListRow, SectionTitle, Segmented, Small, SwitchRow } from '../../components/ui';
 import { AI_PROVIDER, BRAND, FEATURES, LEGAL_URLS } from '../../config';
 import { getEntriesInRange, kvDelete, kvGet, kvSet } from '../../db/repo';
 import { currentLocale, type LanguageSetting } from '../../i18n';
@@ -30,7 +31,11 @@ import { font, spacing, useColors } from '../../theme';
 
 export default function SettingsScreen() {
   const { t } = useTranslation();
-  const insets = useSafeAreaInsets();
+  const scrollRef = useRef<ScrollView>(null);
+  /** Where «Más ajustes» and «Datos» start, to scroll to them from the design's rows. */
+  const anchors = useRef({ more: 0, data: 0 });
+  const reducedMotion = useReducedMotion();
+  const dark = useColorScheme() === 'dark';
   const c = useColors();
   const locale = currentLocale();
   const tier = useTier();
@@ -214,9 +219,50 @@ export default function SettingsScreen() {
   };
 
   return (
-    <Screen contentStyle={{ paddingTop: insets.top + spacing.lg }}>
-      <BrandBar />
-      <PageHeader title={t('settings.title')} />
+    <EdScreen scrollRef={scrollRef}>
+      <EdBrand leafFirst spaced />
+      <EdTitle title={t('settings.title')} subtitle={t('editorial.settingsSubtitle')} size={44} />
+
+      {/* The approved design (26 Nov 2026). Dark mode and reduce motion follow the phone, so they are shown, not changed, here. */}
+      <View style={{ paddingHorizontal: ED.margin, gap: 10 }}>
+        <SettingsPhotoBand />
+        <SettingsSection title={t('editorial.settingsProfile')}>
+          <SettingsRow icon="person-outline" title={t('editorial.settingsPersonal')} onPress={() => router.push('/profile')} />
+          <SettingsRow icon="options-outline" title={t('editorial.settingsPreferences')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.more, animated: !reducedMotion })} />
+        </SettingsSection>
+        <SettingsSection title={t('editorial.settingsPrivacy')}>
+          <SettingsRow icon="shield-checkmark-outline" title={t('editorial.settingsPermissions')} onPress={() => router.push('/privacy-info')} />
+          <SettingsRow icon="server-outline" title={t('editorial.settingsManageData')} last onPress={() => scrollRef.current?.scrollTo({ y: anchors.current.data, animated: !reducedMotion })} />
+        </SettingsSection>
+        <SettingsSection title={t('editorial.settingsAccessibility')}>
+          <SystemSettingRow
+            icon="play-circle-outline"
+            title={t('editorial.settingsReduceMotion')}
+            hint={`${t('editorial.settingsReduceMotionHint')} ${t(reducedMotion ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}`}
+            on={reducedMotion}
+            stateLabel={t(reducedMotion ? 'editorial.stateOn' : 'editorial.stateOff')}
+            last
+          />
+        </SettingsSection>
+        <SettingsSection title={t('editorial.settingsAppearance')}>
+          <SystemSettingRow
+            icon="moon-outline"
+            title={t('editorial.settingsDark')}
+            hint={t(dark ? 'editorial.settingsSystemOn' : 'editorial.settingsSystemOff')}
+            on={dark}
+            stateLabel={t(dark ? 'editorial.stateOn' : 'editorial.stateOff')}
+            last
+          />
+        </SettingsSection>
+      </View>
+
+      {/* What the app already had on this screen, kept below the design. */}
+      <View
+        style={{ paddingHorizontal: ED.margin + 8, paddingTop: 16, gap: spacing.xl }}
+        onLayout={(e) => {
+          anchors.current.more = e.nativeEvent.layout.y;
+        }}
+      >
       <Card
         style={{
           flexDirection: 'row',
@@ -372,6 +418,12 @@ export default function SettingsScreen() {
         ]}
       />
 
+      <View
+        style={{ gap: spacing.sm }}
+        onLayout={(e) => {
+          anchors.current.data = anchors.current.more + e.nativeEvent.layout.y;
+        }}
+      >
       <SectionTitle>{t('settings.data')}</SectionTitle>
       <Small>{t('settings.dataHint')}</Small>
       <Card style={{ paddingVertical: spacing.xs }}>
@@ -387,6 +439,7 @@ export default function SettingsScreen() {
         <Divider />
         <ListRow icon="document-text-outline" title={t('settings.exportCsv')} onPress={exportCsv} />
       </Card>
+      </View>
 
       <SectionTitle>{t('settings.legal')}</SectionTitle>
       <Card style={{ paddingVertical: spacing.xs }}>
@@ -446,6 +499,7 @@ export default function SettingsScreen() {
       <Small style={{ textAlign: 'center' }}>
         {`${BRAND.appName} · ${t('settings.version', { version: Constants.expoConfig?.version ?? '1.0.0' })}`}
       </Small>
-    </Screen>
+      </View>
+    </EdScreen>
   );
 }

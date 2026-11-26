@@ -4147,3 +4147,10 @@ tienda), VoiceOver; revisión profesional del contenido de suplementos y de la t
 - Contraste medido con la fórmula WCAG (prueba `src/theme/__tests__/contrast.test.ts`): todos los pares de texto ≥ 4,5:1 y barras/bordes ≥ 3:1, en claro y oscuro. Ejemplos: texto/fondo 10,9 claro y 15,5 oscuro; texto del botón sobre #B74426 5,0; #10201B sobre #FFB39F 9,8; #B74426 sobre el fondo oscuro 3,1 (por eso no se usa como texto).
 - Prueba: solo en navegador (Chromium 390×844, claro y oscuro). NO es prueba en Android, iOS ni de accesibilidad con lector de pantalla.
 - Pendiente: la imagen de bienvenida de «Retos y planes» conserva su fondo azul oscuro y morado (es un archivo existente; hay que reemplazarlo por uno del estilo de la app, trabajo de ChatGPT con aprobación de Marcos). Las gráficas con ejes en 16 no se revisaron con datos reales en pantalla.
+
+## 26 de noviembre de 2026: cinco pantallas editoriales (oscuro)
+
+- Fusionada `chatgpt/visual` (cinco PNG aprobados por Marcos; sala: se conservó la nuestra y se añadieron sus mensajes). Construidas Hoy, Registrar, Progreso, Coach y Ajustes en modo oscuro con la barra inferior del diseño (`EdTabBar`; «Registrar» ahora es una pestaña real, ya no redirige). Colores medidos de las imágenes en tokens nuevos `ed*` (claro: paleta actual), serifa de plataforma tras `font.display`; ver `docs/DISENO_PANTALLAS_MEDIDAS.md` (pendiente de confirmar por ChatGPT).
+- Datos: todo sale de la app. «Plan de hoy» = hábitos diarios reales; «Movimiento» = series de Entrenar; Peso = pesos reales de 7 días. No se instaló ningún dato de ejemplo. Lo que ya existía (resumen de calorías, ideas, comidas, ajustes, planes del coach) se conserva debajo del diseño. Sin cambios de formato guardado.
+- Fuera por falta de datos: «Meta semanal», pasos, icono de corazón de Registrar. Fotos sin archivo suelto: espacio reservado, nada recortado de los PNG.
+- Pruebas: tsc, lint y jest pasan. Capturas solo web (Chromium 390×844, ×2, oscuro): no son prueba en Android ni iOS.

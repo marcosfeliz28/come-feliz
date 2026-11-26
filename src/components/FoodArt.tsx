@@ -15,6 +15,11 @@ function filesFor(photo: FoodPhotoMatch | null | undefined): FoodPhotoFiles | un
   return photo.food !== undefined ? FOOD_PHOTOS_BY_FOOD[photo.food] : FOOD_PHOTOS[photo.kind];
 }
 
+/** The big (1024 px) file of a food's photo, for wide editorial frames; undefined when there is none. */
+export function foodPhotoLarge(photo: FoodPhotoMatch | null | undefined): ImageSourcePropType | undefined {
+  return filesFor(photo)?.large;
+}
+
 /** Pictures up to this size (points) use the 384 px file; bigger ones the 1024 px file. */
 const SMALL_MAX = 160;
 

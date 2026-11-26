@@ -39,6 +39,27 @@ export type Colors = {
   plateOther: string;
   /** The plan's accent (25 Nov 2026): bars and highlights; mint in dark mode. */
   accent: string;
+  /**
+   * Editorial screens (ChatGPT's approved dark designs of 26 Nov 2026, measured by Claude from the PNGs in
+   * docs/DISENO_PANTALLAS_MEDIDAS.md, pending ChatGPT's confirmation). In light mode they map to the current palette
+   * (the light designs are still pending).
+   */
+  edBackground: string;
+  edCard: string;
+  /** Tiles inside a card (meal tiles, coach cards) and the tab bar. */
+  edTile: string;
+  edTabBar: string;
+  edBorder: string;
+  /** Mint button / bar and its text. */
+  edMint: string;
+  edOnMint: string;
+  /** Peach (terracotta in light) button and its text. */
+  edPeach: string;
+  edOnPeach: string;
+  /** Cream panel («Plan de hoy», search field, coach chat card) and its ink / secondary ink. */
+  edCream: string;
+  edOnCream: string;
+  edOnCreamMuted: string;
 };
 
 /*
@@ -80,6 +101,18 @@ const light: Colors = {
   plateVeg: '#5E8C31',
   plateOther: '#8A8F86',
   accent: '#2E6F5B',
+  edBackground: '#F7F5F1',
+  edCard: '#FFFFFF',
+  edTile: '#EFEAE3',
+  edTabBar: '#FFFFFF',
+  edBorder: '#DED6C9',
+  edMint: '#2E6F5B',
+  edOnMint: '#FFFFFF',
+  edPeach: '#B74426',
+  edOnPeach: '#F7F5F1',
+  edCream: '#FBECE3',
+  edOnCream: '#183E33',
+  edOnCreamMuted: '#4F5F57',
 };
 
 // Same meanings in dark mode, now the forest green of ChatGPT's proposal (25 November 2026,
@@ -119,6 +152,19 @@ const dark: Colors = {
   plateVeg: '#B5D98A',
   plateOther: '#7D8479',
   accent: '#A9D6C1',
+  // Measured from ChatGPT's dark designs (docs/DISENO_PANTALLAS_MEDIDAS.md); the page is a little deeper than `background`.
+  edBackground: '#0A2018',
+  edCard: '#132A20',
+  edTile: '#1B362A',
+  edTabBar: '#0E221D',
+  edBorder: '#284A3A',
+  edMint: '#9CDBBA',
+  edOnMint: '#0A2018',
+  edPeach: '#FDA687',
+  edOnPeach: '#0A2018',
+  edCream: '#F5E0D0',
+  edOnCream: '#183E33',
+  edOnCreamMuted: '#4F5F57',
 };
 
 export const palettes = { light, dark };
@@ -160,6 +206,17 @@ export const FONT_SERIF = Platform.select({
   default: "'DM Serif Display', Georgia, 'Times New Roman', serif",
 });
 
+/**
+ * The display serif of the editorial titles («Hoy», «Agua», «Tu comida de hoy»): the platform's serif (Georgia where it
+ * exists, else the system serif) until ChatGPT names the exact font and its licence (docs/DISENO_PANTALLAS_MEDIDAS.md).
+ * One token, `font.display`: swapping the font later is a one-line change here.
+ */
+export const DISPLAY_FONT = Platform.select({
+  ios: 'Georgia',
+  android: 'serif',
+  default: "Georgia, 'Times New Roman', serif",
+}) as string;
+
 /** Nothing essential under 16 (25 Nov 2026 plan): body, secondary and metadata 16, page titles 28, featured numbers 36. */
 const BASE_FONT = {
   meta: 16,
@@ -178,7 +235,7 @@ export const TEXT_SCALES = { normal: 1, large: 1.15, xlarge: 1.3 } as const;
  * Font sizes, read when each component renders. `applyTextSize` changes them in place; the root
  * layout then remounts the navigator so every screen renders with the new sizes.
  */
-export const font = { ...BASE_FONT };
+export const font = { ...BASE_FONT, display: DISPLAY_FONT };
 
 export function applyTextSize(size: keyof typeof TEXT_SCALES): void {
   const k = TEXT_SCALES[size] ?? 1;
