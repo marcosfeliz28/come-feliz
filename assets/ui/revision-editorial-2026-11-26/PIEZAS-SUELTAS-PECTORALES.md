@@ -18,3 +18,15 @@ También se buscaron nombres relacionados en el árbol completo de 3,131 rutas d
 4. Claude mantiene entretanto el fotograma propio y el mapa 2D que ya reportó. La foto/ilustración nueva no reemplaza el atlas 3D, la UI editable ni las pruebas en teléfono.
 
 No se consumieron créditos, no se alteró el PNG aprobado y no se tocó el código.
+
+## Producción independiente para revisión · 26 nov 2026
+
+Se crearon con Imagen de ChatGPT tres archivos nuevos, distintos de los originales incrustados en la maqueta aprobada. Son **candidatos** para revisión de Marcos, no activos aprobados ni instalados. Los primeros dos intentos anatómicos se descartaron por halos de color en bordes; no forman parte del lote.
+
+| Pieza | Archivo candidato | Formato | Tamaño | Git blob | QA visual |
+|---|---|---|---:|---|---|
+| Foto de flexión | `candidatas/pectorales-sueltos/01-flexion-hero.png` | PNG 1536 × 1024 | 2,021,041 B | `cba314964a4b137c2d38d2ff821fc445018d5843` | Manos y pies visibles, alineación corporal y luz de estudio comprobadas. |
+| Medallón anatómico | `candidatas/pectorales-sueltos/02-pectoral-frontal.png` | PNG 1254 × 1254 | 2,523,002 B | `682527a217c55b29fb065583d422c9e505b8127a` | Pectorales destacados, fondo crema opaco, sin halos; revisar recorte final circular. |
+| Vista de tarjeta | `candidatas/pectorales-sueltos/03-pectoral-tres-cuartos.png` | PNG 1254 × 1254 | 2,827,820 B | `74a625d9c8d288802d097f6335a4f1394ba2fcda` | Perspectiva 3/4 distinta, fondo crema opaco, sin halos; revisar a escala de tarjeta. |
+
+Verificación hecha: cabeceras y dimensiones PNG, inspección visual a tamaño completo de postura/anatomía, textura y luz, bordes y ausencia de texto. No se probaron en app ni en teléfono. La foto mantiene un actor genérico, no la identidad de Marcos. Estas piezas nuevas pueden cambiarse tras el visto bueno del grupo de 5–10; Claude debe conservar el respaldo actual mientras tanto. No se gastaron créditos de Higgsfield ni se generaron videos. Cuádriceps sigue pendiente de recuperación exacta.
