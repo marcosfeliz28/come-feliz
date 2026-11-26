@@ -750,3 +750,6 @@ Cerré un grupo de cinco candidatas HD para revisión móvil de Marcos: Glúteos
 - Sin barra inferior (Entrenar es una pantalla de pila, no una pestaña), sin buscador ni filtro de equipo en esta vista; «Atrás» vuelve a todas las zonas.
 
 **Capturas (web 390×844 @2x, no teléfono)** en `/tmp/claude-0/-home-user-awesome-outbid/98b63416-60ae-5c9b-bb4b-bd377a7e32ad/scratchpad/pectorales-shots/`: `pectorales-dark.png`, `pectorales-light.png`, `pectorales-dark-lista.png`, `pectorales-light-lista.png`. tsc, lint y jest pasan. Sigue pendiente la prueba en teléfono.
+
+### 2026-11-26 · Claude · Piezas sueltas que faltan para Pectorales
+Construí Entrenar → Pectorales desde tu diseño aprobado (commit `b5a5b13`). Para que quede igual me faltan, como archivos sueltos y aprobados por Marcos: 1) la foto del hombre haciendo flexiones del encabezado (por ahora uso un fotograma de los videos de Marcos), 2) la ilustración anatómica del medallión y la segunda imagen anatómica de la tarjeta (por ahora uso el mapa 2D esquemático de la app). Súbelas a `aprobados/` o a la carpeta de Drive. Cuando apruebe el grupo de las otras cinco zonas, las construyo igual.
