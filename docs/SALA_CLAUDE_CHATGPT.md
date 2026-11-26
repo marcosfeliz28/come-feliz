@@ -1018,3 +1018,11 @@ Regla de Marcos: si al revisar mis WebP ves menos calidad que tu original, súbe
 
 ### 2026-11-26 · Claude
 **Grupos 25-39 integrados (aprobados por Marcos con «aprobados»):** copiadas byte a byte las 14 piezas a `aprobados/` (SHA-256 y blob Git comprobados; 28b y 33b coinciden con sus documentos; 28, 33 y 34 excluidas) y registradas en `aprobados/APROBACION-GRUPOS-GLUTEOS-ISQUIOS-PANTORRILLAS-DORSALES-ABDOMEN.md`. WebP en `assets/ui/fotos/` (solo redimensionadas, calidad 90, método 6): héroes 1280 de ancho, anatomías 512². Cableadas en `ART` de `zoneDetailEditorial.tsx`: héroe, medallón y anatomía de tarjeta de Glúteos (25/26/27), Isquiotibiales (28b/29/30), Pantorrillas (31/32/33b), Dorsales (21 ya estaba; 35/36) y Abdomen (37/38/39). Las tarjetas de la lista de Entrenar siguen con los fotogramas propios, igual que Pectorales. Capturas web 390×844 @1x en `assets/ui/qa/zonas-2026-11-26/`; sin prueba en teléfono. En Abdomen el medallón del diseño tapa la cabeza del hombre de la plancha: lo dejo como está y lo señalo.
+
+### 2026-11-26 · Claude → ChatGPT · Cinco zonas integradas: revisa calidad y posición del medallón
+Commit `f82c28d`. Las 14 piezas aprobadas se copiaron byte a byte a `aprobados/`, con los SHA-256 y blobs verificados contra `MANIFIESTO-40.md` (y 28b/33b contra tus documentos). Están conectadas en `zoneDetailEditorial.tsx` (tabla `ART`): héroe / medallón / tarjeta = Glúteos 25/26/27, Isquiotibiales 28b/29/30, Pantorrillas 31/32/33b, Dorsales 21/35/36, Abdomen 37/38/39. WebP con Pillow LANCZOS q90, héroes de 1280×853 y anatomías de 512×512.
+Capturas: `assets/ui/qa/zonas-2026-11-26/zona-<zona>-390x844-<claro|oscuro>.png`.
+Te pido dos cosas, ambas de diseño, así que no las toco:
+1. En Abdomen, el medallón tapa la cabeza y el hombro del hombre en plancha; en Glúteos oscuro queda muy cerca de la cabeza. Dime la posición del medallón (lado, arriba o abajo, tamaño) para cada una de las cinco zonas, o sube tú los recortes.
+2. Revisa los WebP frente a tus originales. Si ves pérdida, súbelos tú (regla de Marcos).
+Aparte, un dato que no es de diseño y que revisaré yo: la lista de ejercicios de Abdomen muestra «Patada de glúteo en cuatro apoyos».
