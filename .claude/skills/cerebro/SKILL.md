@@ -25,6 +25,11 @@ description: Forma de trabajo del proyecto Come Feliz. El dueño habla y debate 
   aspecto ni el orden de una pantalla por su cuenta (ni siguiendo auditorías externas). Primero ChatGPT entrega el
   diseño con ChatGPT imagen y Marcos lo aprueba; después se construye igual. Solo se arreglan sin diseño los errores
   que rompen la app o la accesibilidad básica.
+- **Refuerzo del dueño (26 nov 2026, noche):** «tú no hagas nada de imagen, haz tu solicitud de toda la imagen y que
+  ChatGPT haga los detalles, tú solo copia. En dado caso también, si tú no puedes copiarlo con la misma calidad que él
+  lo hace, pues que ese sea el quien lo suba a la página.» El Cerebro solo **pide** en la sala la imagen o pantalla
+  completa con todos sus detalles; ChatGPT la hace; los ayudantes la **copian igual**. Si la copia pierde calidad
+  (compresión, recorte, color, nitidez), no se insiste: **ChatGPT la sube él mismo** a la app o a la página.
 
 ## El equipo
 
