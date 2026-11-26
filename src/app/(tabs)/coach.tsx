@@ -122,6 +122,8 @@ export default function CoachScreen() {
           onPress={() => setHowOpen((v) => !v)}
           accessibilityRole="button"
           accessibilityState={{ expanded: howOpen }}
+          accessibilityLabel={`${t('coach.howTitle')}. ${t('coach.howText')}`}
+          accessibilityHint={t('editorial.coachHowHint')}
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, opacity: pressed ? 0.7 : 1 })}
         >
           <Ionicons name="barbell-outline" size={26} color={c.brand} />

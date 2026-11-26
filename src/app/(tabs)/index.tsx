@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { AccessibilityInfo, Pressable, useWindowDimensions, View } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { AdBanner } from '../../components/AdBanner';
@@ -274,6 +274,8 @@ export default function TodayScreen() {
       setLoadError(true);
       return;
     }
+    // Say the new total aloud (screen readers don't re-read a number that changed under a button).
+    AccessibilityInfo.announceForAccessibility(t('editorial.waterAnnounce', { current: formatNumber(ml, locale) }));
     // Reaching (or leaving) the water goal changes today's water reminders (src/lib/reminderPlan.ts).
     // Only then: a reload on every glass could undo a quick second tap.
     if (crossed) touchData();

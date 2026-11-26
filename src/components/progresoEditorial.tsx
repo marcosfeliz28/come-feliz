@@ -77,7 +77,7 @@ function SafeTop() {
  */
 export function WeekWeightCard({
   days,
-  weights,
+  weights: rawWeights,
   unit,
   locale,
   onLog,
@@ -93,6 +93,8 @@ export function WeekWeightCard({
   const light = useIsLight();
   const [width, setWidth] = useState(0);
   const n1 = (v: number) => formatNumber(v, locale, 1);
+  // A weigh-in that is not a number never reaches the chart (it would break the scale and the lines).
+  const weights = rawWeights.filter((w) => Number.isFinite(w.value));
   const byDate = new Map(weights.map((w) => [w.date, w.value]));
   const first = weights[0];
   const last = weights[weights.length - 1];
@@ -296,7 +298,7 @@ export function GoalsCard({ onPress }: { onPress: () => void }) {
           {t('editorial.goalsTitle')}
         </DisplayText>
         <Text style={[{ color: c.text }, edType('body')]}>{t('editorial.goalsText')}</Text>
-        <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} />
+        <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} accessibilityHint={t('editorial.goalsHint')} />
       </View>
     </EdCard>
   );

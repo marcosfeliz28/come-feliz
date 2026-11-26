@@ -49,7 +49,9 @@ export function CoachPhotoSlot({ size }: { size: number }) {
       style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: light ? c.edTile : c.edCream, alignItems: 'center', justifyContent: 'center', padding: 8 }}
     >
       <DisplayText style={[{ color: '#183E33' }, edType('screenTitle')]}>{BRAND.coachInitials.charAt(0)}</DisplayText>
-      <Text style={[{ color: c.edOnCream, textAlign: 'center' }, edType('note')]}>{t('editorial.coachPhotoPending')}</Text>
+      <Text numberOfLines={3} adjustsFontSizeToFit minimumFontScale={0.7} style={[{ color: c.edOnCream, textAlign: 'center' }, edType('note')]}>
+        {t('editorial.coachPhotoPending')}
+      </Text>
     </View>
   );
 }
@@ -66,7 +68,7 @@ export function CoachTiles({ tiles }: { tiles: Tile[] }) {
   return (
     <View style={{ gap: ED.gap }}>
       {tiles.map((tile) => (
-        <EdCard key={tile.title} style={{ backgroundColor: c.edTile, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, padding: ED.padCompact, minHeight: 56 }}>
+        <EdCard key={tile.title} accessible={!tile.action} accessibilityLabel={tile.action ? undefined : `${tile.title}. ${t('editorial.comingSoon')}`} style={{ backgroundColor: c.edTile, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, padding: ED.padCompact, minHeight: 56 }}>
           <MaterialCommunityIcons name={tile.icon} size={36} color={c.edMint} />
           <CardTitle style={{ flex: 1, minWidth: 140 }}>{tile.title}</CardTitle>
           {tile.action ? (
@@ -155,7 +157,7 @@ export function CoachRowsLight({ rows }: { rows: Row[] }) {
           </EdCard>
         );
         return r.onPress ? (
-          <Pressable key={r.title} onPress={r.onPress} accessibilityRole="button" accessibilityLabel={`${r.title}. ${r.text}`} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
+          <Pressable key={r.title} onPress={r.onPress} accessibilityRole="button" accessibilityLabel={`${r.title}. ${r.text}`} accessibilityHint={t('editorial.opensScreen')} style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}>
             {body}
           </Pressable>
         ) : (

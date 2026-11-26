@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useId, useState, type ReactNode, type Ref } from 'react';
-import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ScrollViewProps, type ViewProps, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
@@ -66,7 +66,7 @@ export function EdBrand({ leafFirst = false, right, spaced = false, look = 'defa
   const base = { ...edType('cardTitle'), fontSize: look === 'default' ? edType('cardTitle').fontSize : Math.round(Number(edType('cardTitle').fontSize) * 1.25) };
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 48, paddingHorizontal: ED.inset }}>
-      <View accessible accessibilityRole="header" accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+      <View accessible accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         {look === 'default' && leafFirst && leaf}
         {look === 'split' ? (
           <DisplayText style={{ color: c.text, ...base, textTransform: 'uppercase' }}>
@@ -146,11 +146,12 @@ export function Fade({ color, from = 0, to = 1, direction = 'down', style }: { c
 export function CoverPhoto({ source, ratio, focusX = 0.5, focusY = 0.5, style }: { source: ImageSourcePropType; ratio: number; focusX?: number; focusY?: number; style?: StyleProp<ViewStyle> }) {
   const c = useColors();
   const [box, setBox] = useState({ w: 0, h: 0 });
+  const safeRatio = Number.isFinite(ratio) && ratio > 0 ? ratio : 1;
   let img: { width: number; height: number; left: number; top: number } | null = null;
   if (box.w > 0 && box.h > 0) {
     // Displayed size: the smallest one that covers the box at the photo's own proportions.
-    const width = Math.max(box.w, box.h * ratio);
-    const height = width / ratio;
+    const width = Math.max(box.w, box.h * safeRatio);
+    const height = width / safeRatio;
     img = { width, height, left: -(width - box.w) * focusX, top: -(height - box.h) * focusY };
   }
   return (
@@ -166,10 +167,11 @@ export function CoverPhoto({ source, ratio, focusX = 0.5, focusY = 0.5, style }:
 }
 
 /** A card of the editorial screens. */
-export function EdCard({ children, style, radiusValue = ED.cardRadius }: { children: ReactNode; style?: StyleProp<ViewStyle>; radiusValue?: number }) {
+export function EdCard({ children, style, radiusValue = ED.cardRadius, ...a11y }: ViewProps & { children: ReactNode; style?: StyleProp<ViewStyle>; radiusValue?: number }) {
   const c = useColors();
   return (
     <View
+      {...a11y}
       style={[
         { backgroundColor: c.edCard, borderRadius: radiusValue, borderWidth: 1, borderColor: c.edBorder, padding: ED.pad, overflow: 'hidden' },
         style,
@@ -187,6 +189,7 @@ export function EdButton({
   tone = 'mint',
   icon,
   accessibilityLabel,
+  accessibilityHint,
   style,
   height = 52,
 }: {
@@ -195,6 +198,7 @@ export function EdButton({
   tone?: 'mint' | 'peach' | 'outline' | 'cream';
   icon?: keyof typeof Ionicons.glyphMap;
   accessibilityLabel?: string;
+  accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
   height?: number;
 }) {
@@ -206,6 +210,7 @@ export function EdButton({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? title}
+      accessibilityHint={accessibilityHint}
       style={({ pressed }) => [
         {
           minHeight: Math.max(height, 52),

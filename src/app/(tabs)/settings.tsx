@@ -334,7 +334,7 @@ export default function SettingsScreen() {
           title={t('settings.goals')}
           subtitle={
             goals
-              ? `${formatNumber(goals.kcal, locale)} kcal · ${t('macros.proteinShort')} ${Math.round(goals.protein)} g · ${t('macros.carbsShort')} ${Math.round(goals.carbs)} g · ${t('macros.fatShort')} ${Math.round(goals.fat)} g`
+              ? `${formatNumber(goals.kcal, locale)} ${t('common.kcal')} · ${t('macros.proteinShort')} ${Math.round(goals.protein)} g · ${t('macros.carbsShort')} ${Math.round(goals.carbs)} g · ${t('macros.fatShort')} ${Math.round(goals.fat)} g`
               : undefined
           }
           chevron

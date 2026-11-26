@@ -38,6 +38,8 @@ export default function ProgressScreen() {
   const tier = useTier();
   const goals = useApp((s) => s.goals);
   const profile = useApp((s) => s.profile);
+  // «Ocultar calorías y números»: no calorie or macro figures or charts here either.
+  const hideNumbers = useApp((s) => s.hideNumbers);
   const [range, setRange] = useState<Range>(7);
   /** Count only the days the person marked complete (PRO01), when there are some. */
   const [onlyComplete, setOnlyComplete] = useState(false);
@@ -62,6 +64,7 @@ export default function ProgressScreen() {
           setTrend(points);
           setWeek(periodStats(buildDays(from, to, totals, water, complete), goals, points));
         },
+        () => setWeek(null),
       );
     }, [goals]),
   );
@@ -98,6 +101,9 @@ export default function ProgressScreen() {
         const waterDays = water.filter((w) => w.ml > 0);
         const avgWaterMl = waterDays.length ? waterDays.reduce((s, w) => s + w.ml, 0) / waterDays.length : null;
         setData({ from, to, days, weights, avgWaterMl, complete });
+      }).catch(() => {
+        // Not readable now: the cards below stay empty instead of breaking the screen.
+        setData(null);
       });
     }, [range, locked]),
   );
@@ -174,13 +180,15 @@ export default function ProgressScreen() {
           {/* The period and its average, with how many days it includes (PRO01). */}
           <Card style={{ gap: spacing.sm }}>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm }}>
+              {hideNumbers ? <View /> : (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
                 <Ionicons name="flame" size={20} color={c.primary} />
                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('progress.avgTitle')}</Text>
               </View>
+              )}
               <Small>{`${formatDayMonth(data.from, locale)}\u00A0–\u00A0${formatDayMonth(data.to, locale)}`}</Small>
             </View>
-            {avg.value !== null ? (
+            {hideNumbers ? null : avg.value !== null ? (
               <>
                 <Text style={{ color: c.text, fontSize: font.body }}>
                   <Text style={{ fontSize: font.hero, fontWeight: '700', letterSpacing: -0.5 }}>{n(avg.value)}</Text>
@@ -205,6 +213,7 @@ export default function ProgressScreen() {
             />
           </Card>
 
+          {!hideNumbers && (
           <Card style={{ gap: spacing.md }}>
             <SectionTitle>{t('progress.caloriesChart')}</SectionTitle>
             {range === 90 && <Small>{t('progress.weeklyNote')}</Small>}
@@ -230,8 +239,9 @@ export default function ProgressScreen() {
             />
             <InfoNote icon="calendar-outline" title={t('progress.completeTitle', { n: completeSet.size, total: data.days.length })} text={t('progress.noZero')} />
           </Card>
+          )}
 
-          {logged.length > 0 && (
+          {!hideNumbers && logged.length > 0 && (
             <Card style={{ gap: spacing.md }}>
               <SectionTitle>{t('progress.macrosChart')}</SectionTitle>
               <MacroSplit
@@ -264,7 +274,7 @@ export default function ProgressScreen() {
       )}
 
       {/* After the period and its charts (board 4): last week's summary and the habits. */}
-      {goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
+      {!hideNumbers && goals && week && (week.logged > 0 || week.weightChange !== null) && <WeeklySummaryCard stats={week} goals={goals} units={units} />}
       <Card style={{ paddingVertical: spacing.xs }}>
         <ListRow icon="calendar-outline" title={t('month.title')} subtitle={t('month.rowHint')} chevron onPress={() => router.push('/month')} />
         <ListRow icon="flame-outline" title={t('consistency.title')} subtitle={t('consistency.rowHint')} chevron onPress={() => router.push('/consistency')} />

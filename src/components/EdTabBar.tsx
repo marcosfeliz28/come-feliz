@@ -39,7 +39,8 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
     >
       {state.routes.map((route, index) => {
         const focused = state.index === index;
-        const title = descriptors[route.key].options.title ?? route.name;
+        const options = descriptors[route.key].options;
+        const title = options.title ?? route.name;
         const press = () => {
           const event = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
           if (!focused && !event.defaultPrevented) navigation.navigate(route.name, route.params);
@@ -48,7 +49,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
           onPress: press,
           accessibilityRole: 'tab' as const,
           accessibilityState: { selected: focused },
-          accessibilityLabel: title,
+          accessibilityLabel: options.tabBarAccessibilityLabel ?? title,
         };
         if (route.name === 'log') {
           return (
@@ -59,14 +60,14 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
                     <Ionicons name="add" size={32} color={c.edOnPeach} />
                   </View>
                   <View style={{ height: 30 }} />
-                  <Text numberOfLines={1} style={[{ color: c.edPeach }, edType('tab'), { fontWeight: '700' }]}>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[{ color: c.edPeach }, edType('tab'), { fontWeight: '700' }]}>
                     {title}
                   </Text>
                 </>
               ) : focused ? (
-                <View style={{ alignItems: 'center', justifyContent: 'center', gap: 2, minWidth: 84, height: 60, paddingHorizontal: 6, borderRadius: 16, backgroundColor: c.edMint }}>
+                <View style={{ alignItems: 'center', justifyContent: 'center', gap: 2, minWidth: 84, minHeight: 60, paddingHorizontal: 6, borderRadius: 16, backgroundColor: c.edMint }}>
                   <Ionicons name="add-circle-outline" size={26} color={c.edOnMint} />
-                  <Text numberOfLines={1} style={[{ color: c.edOnMint }, edType('tab')]}>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[{ color: c.edOnMint }, edType('tab')]}>
                     {title}
                   </Text>
                 </View>
@@ -78,7 +79,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
                     <Ionicons name="add" size={32} color={c.edOnPeach} />
                   </View>
                   <View style={{ height: 30 }} />
-                  <Text numberOfLines={1} style={[{ color: c.text }, edType('tab')]}>
+                  <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[{ color: c.text }, edType('tab')]}>
                     {title}
                   </Text>
                 </>
@@ -90,7 +91,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
         return (
           <Pressable key={route.key} {...common} accessibilityRole="tab" style={({ pressed }) => ({ flex: 1, minHeight: 68, alignItems: 'center', justifyContent: 'center', gap: 2, opacity: pressed ? 0.8 : 1 })}>
             <TabIcon name={ICON[route.name] ?? 'hoy'} size={26} color={color} focused={focused} />
-            <Text numberOfLines={1} style={[{ color }, edType('tab')]}>
+            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8} style={[{ color }, edType('tab')]}>
               {title}
             </Text>
             {focused && <View style={{ position: 'absolute', bottom: 3, width: 36, height: 3, borderRadius: 2, backgroundColor: active }} />}

@@ -4154,3 +4154,13 @@ tienda), VoiceOver; revisión profesional del contenido de suplementos y de la t
 - Datos: todo sale de la app. «Plan de hoy» = hábitos diarios reales; «Movimiento» = series de Entrenar; Peso = pesos reales de 7 días. No se instaló ningún dato de ejemplo. Lo que ya existía (resumen de calorías, ideas, comidas, ajustes, planes del coach) se conserva debajo del diseño. Sin cambios de formato guardado.
 - Fuera por falta de datos: «Meta semanal», pasos, icono de corazón de Registrar. Fotos sin archivo suelto: espacio reservado, nada recortado de los PNG.
 - Pruebas: tsc, lint y jest pasan. Capturas solo web (Chromium 390×844, ×2, oscuro): no son prueba en Android ni iOS.
+
+## 26 nov 2026 - Pasada de calidad no visual de las cinco pantallas editoriales
+
+Sin cambios de diseno (layout, colores, tamanos, espaciado e imagenes iguales a los disenos aprobados). Hecho:
+- Accesibilidad: el agua anuncia el nuevo total (region viva + `announceForAccessibility`) y, con meta 0, dice "sin meta definida"; la barra de pestanas expone el estado seleccionado (y `tabBarAccessibilityLabel`); las filas "Proximamente" se leen como un solo elemento; botones y habitos con etiqueta es/en y pista; la marca ya no se anuncia como encabezado (el titulo de la pantalla es el unico).
+- Texto grande: la tarjeta "Tu comida de hoy" crece solo si el texto no cabe, la pastilla de foto del coach ajusta su texto y la etiqueta de la barra de pestanas se reduce antes de cortarse. Los tamanos siguen saliendo de `edType` (siguen el ajuste de tamano de texto).
+- i18n: claves nuevas con paridad es/en; "kcal" de Ajustes sale de `common.kcal`.
+- Errores: agua con meta 0 o NaN (antes marcas duplicadas y "0 / 0"), balance con metas 0 o NaN, pesos no numericos, foto con proporcion invalida, lecturas fallidas en Progreso sin captura.
+- "Ocultar calorias y numeros" ahora tambien se respeta en Progreso (promedio, grafica de calorias, macros y resumen semanal).
+- Pendiente: la tarjeta "Comparar" (modo Avanzado) aun muestra calorias con ese ajuste. NO se hizo ninguna prueba con lector de pantalla (TalkBack/VoiceOver) en un dispositivo real: solo pruebas de render automatizadas.
