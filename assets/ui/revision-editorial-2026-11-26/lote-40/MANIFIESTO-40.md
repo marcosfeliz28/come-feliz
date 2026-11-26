@@ -7,26 +7,26 @@ Las pantallas son referencias de UI editable; fotos y anatomías son activos sue
 | N.º | Zona | Tipo | Estado | Git blob |
 |---:|---|---|---|---|
 | 01 | deltoides | foto hero | generado; QA visual pendiente | `06e1c023ffdbdd5a810c38c86b5bddd48db97c20` |
-| 02 | deltoides | anatomía principal | pendiente | — |
+| 02 | deltoides | anatomía principal | generado; QA visual pendiente | `b2892a9f9a32a6a62f1d09588ad64799a8839399` |
 | 03 | deltoides | anatomía 3/4 | pendiente | — |
 | 04 | deltoides | pantalla móvil | pendiente | — |
 | 05 | biceps | foto hero | generado; QA visual pendiente | `ebf072ba558c96a84c8d7d3512ff2eadc9d49ccc` |
-| 06 | biceps | anatomía principal | pendiente | — |
+| 06 | biceps | anatomía principal | generado; QA visual pendiente | `8f949eebaedd9d7ec55d8715d6c7d9fd3ed6e36b` |
 | 07 | biceps | anatomía 3/4 | pendiente | — |
 | 08 | biceps | pantalla móvil | pendiente | — |
-| 09 | triceps | foto hero | generado; QA visual pendiente | `356649b0583bce2071c2943f7c9812b0dded8abd` |
-| 10 | triceps | anatomía principal | pendiente | — |
+| 09 | triceps | foto hero | generado; QA visual pendiente | `0d02502055b3d19bd9538a43ad1c0a2c6f627c60` |
+| 10 | triceps | anatomía principal | generado; QA visual pendiente | `edaca8179dae534c75f56ce0c8039272b7c001a4` |
 | 11 | triceps | anatomía 3/4 | pendiente | — |
 | 12 | triceps | pantalla móvil | pendiente | — |
 | 13 | antebrazos | foto hero | generado; QA visual pendiente | `1d8706e71377be4451c00f58fdf9b28c2c730c07` |
-| 14 | antebrazos | anatomía principal | pendiente | — |
+| 14 | antebrazos | anatomía principal | generado; QA visual pendiente | `2ad269decca14b0bc8355eef8b66ca074804eff8` |
 | 15 | antebrazos | anatomía 3/4 | pendiente | — |
 | 16 | antebrazos | pantalla móvil | pendiente | — |
 | 17 | oblicuos | foto hero | generado; QA visual pendiente | `6b1fbadc4bdee94c7eaf6d7fd1b5f9e4ad7184ca` |
 | 18 | oblicuos | anatomía principal | pendiente | — |
 | 19 | oblicuos | anatomía 3/4 | pendiente | — |
 | 20 | oblicuos | pantalla móvil | pendiente | — |
-| 21 | lumbares | foto hero | generado; QA visual pendiente | `fb862e69b794579118913ac287a746305e57cab3` |
+| 21 | lumbares | foto hero | generado; QA visual pendiente | `ae490d1558aab0ea2a48b00d60889dc44ea836e6` |
 | 22 | lumbares | anatomía principal | pendiente | — |
 | 23 | lumbares | anatomía 3/4 | pendiente | — |
 | 24 | lumbares | pantalla móvil sin ejercicios específicos verificados | pendiente | — |
@@ -36,16 +36,16 @@ Las pantallas son referencias de UI editable; fotos y anatomías son activos sue
 | 28 | isquiotibiales | foto hero | generado; QA visual pendiente | `427139594d9b05e0270618517b9cd7266fed02fc` |
 | 29 | isquiotibiales | anatomía principal | pendiente | — |
 | 30 | isquiotibiales | anatomía 3/4 | pendiente | — |
-| 31 | pantorrillas | foto hero | pendiente | — |
+| 31 | pantorrillas | foto hero | generado; QA visual pendiente | `b60483649b022134d3fda04bdb435e180c46a564` |
 | 32 | pantorrillas | anatomía principal | pendiente | — |
 | 33 | pantorrillas | anatomía 3/4 | pendiente | — |
-| 34 | dorsales | foto hero | pendiente | — |
+| 34 | dorsales | foto hero | generado; QA visual pendiente | `2a3ea7e430dde1c331e4438c2fb3bcc97107d02d` |
 | 35 | dorsales | anatomía principal | pendiente | — |
 | 36 | dorsales | anatomía 3/4 | pendiente | — |
-| 37 | abdomen | foto hero | pendiente | — |
+| 37 | abdomen | foto hero | generado; QA visual pendiente | `88181ab9432ee8138fe220459d6896493404ff6b` |
 | 38 | abdomen | anatomía principal | pendiente | — |
 | 39 | abdomen | anatomía 3/4 | pendiente | — |
-| 40 | cuadriceps | foto hero | pendiente | — |
+| 40 | cuadriceps | foto hero | generado; QA visual pendiente | `f23513598881f8adba0a38c691157f29372da1ed` |
 
 ## Control antes de mostrar
 
@@ -64,3 +64,18 @@ Las pantallas son referencias de UI editable; fotos y anatomías son activos sue
 - `21-lumbares-hero.png`: 1536 × 1024 px, 1855672 B, blob `fb862e69b794579118913ac287a746305e57cab3`; inspección visual pendiente.
 - `25-gluteos-hero.png`: 1536 × 1024 px, 2053985 B, blob `bc04fb46a1068c81999888c08076b0c6a35d0edf`; inspección visual pendiente.
 - `28-isquiotibiales-hero.png`: 1536 × 1024 px, 1988599 B, blob `427139594d9b05e0270618517b9cd7266fed02fc`; inspección visual pendiente.
+
+## Segunda tanda técnica
+
+- `31-pantorrillas-hero.png`: 1536 × 1024 px, 1830104 B, blob `b60483649b022134d3fda04bdb435e180c46a564`; QA visual pendiente.
+- `34-dorsales-hero.png`: 1536 × 1024 px, 1894369 B, blob `2a3ea7e430dde1c331e4438c2fb3bcc97107d02d`; QA visual pendiente.
+- `37-abdomen-hero.png`: 1536 × 1024 px, 2051568 B, blob `88181ab9432ee8138fe220459d6896493404ff6b`; QA visual pendiente.
+- `40-cuadriceps-hero.png`: 1536 × 1024 px, 2014391 B, blob `f23513598881f8adba0a38c691157f29372da1ed`; QA visual pendiente.
+- `06-biceps-anatomia.png`: 1254 × 1254 px, 2523042 B, blob `8f949eebaedd9d7ec55d8715d6c7d9fd3ed6e36b`; QA visual pendiente.
+- `14-antebrazos-anatomia.png`: 1254 × 1254 px, 1747877 B, blob `2ad269decca14b0bc8355eef8b66ca074804eff8`; QA visual pendiente.
+- `09-triceps-hero.png`: 1536 × 1024 px, 1876799 B, blob `0d02502055b3d19bd9538a43ad1c0a2c6f627c60`; QA visual pendiente. Sustituye versión rechazada por técnica/lectura.
+- `21-lumbares-hero.png`: 1536 × 1024 px, 1783092 B, blob `ae490d1558aab0ea2a48b00d60889dc44ea836e6`; QA visual pendiente. Sustituye versión rechazada por técnica/lectura.
+- `02-deltoides-anatomia.png`: 1254 × 1254 px, 1916351 B, blob `b2892a9f9a32a6a62f1d09588ad64799a8839399`; QA visual pendiente.
+- `10-triceps-anatomia.png`: 1254 × 1254 px, 1598672 B, blob `edaca8179dae534c75f56ce0c8039272b7c001a4`; QA visual pendiente.
+
+Dos solicitudes anatómicas iniciales (02 y 10) fueron bloqueadas por la herramienta; se reformularon como modelos didácticos aislados y se generaron sin contenido sensible.
