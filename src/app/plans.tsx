@@ -39,15 +39,16 @@ export default function PlansScreen() {
 
   return (
     <GalaxyScreen>
-      <View style={{ gap: spacing.sm, paddingVertical: spacing.lg, paddingHorizontal: spacing.xl, borderRadius: 20, backgroundColor: '#183E33' }}>
-        <GEyebrow color="#FFD0B9">{t('plans.hub.eyebrow')}</GEyebrow>
-        <GTitle size={font.hero - 2}>{t('plans.sectionTitle')}</GTitle>
+      <View style={{ gap: spacing.sm }}>
+        <GEyebrow>{t('plans.hub.eyebrow')}</GEyebrow>
+        <GTitle size={font.page}>{t('plans.sectionTitle')}</GTitle>
         <GBody muted>{t('plans.hub.subtitle', { coach })}</GBody>
+        <GPill accent="gold" icon="flask-outline" label={t('plans.hub.previewChip')} />
       </View>
 
       <GCard style={{ flexDirection: 'row', alignItems: 'center' }}>
         <View style={{ width: 56, height: 56, borderRadius: 16, borderWidth: 1, borderColor: galaxy.border, backgroundColor: galaxy.raised, alignItems: 'center', justifyContent: 'center' }}>
-          <Text style={{ color: '#FFD0B9', fontSize: font.large, fontWeight: '700' }}>{BRAND.coachInitials}</Text>
+          <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>{BRAND.coachInitials}</Text>
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>{BRAND.coachName}</Text>
@@ -70,10 +71,10 @@ export default function PlansScreen() {
         icon="restaurant-outline"
         title={t('plans.guideTitle')}
         text={t('plans.guideCard')}
-        pill={t('plans.hub.guidePill')}
+        pill={t('plans.hub.previewChip')}
         onPress={() => router.push({ pathname: '/plan-product', params: { kind: 'guide' } })}
       />
-      <ProductCard accent="move" icon="barbell-outline" title={t('plans.hub.glutesTitle')} text={t('plans.hub.glutesCard')} pill={t('plans.hub.soon')} />
+      <ProductCard accent="move" icon="barbell-outline" title={t('plans.hub.glutesTitle')} text={t('plans.hub.glutesCard')} pill={t('plans.hub.unavailable')} />
       {/* Personalized plans (Fase C): 4 to 16 weeks, each one on the same path as the challenges. Until then, «Próximamente». */}
       {(FEATURES.plansStore && FEATURES.chat) || FEATURES.plansPreview ? (
         <GCard accent="health" style={{ gap: spacing.lg, paddingVertical: spacing.xl }}>
@@ -102,7 +103,7 @@ export default function PlansScreen() {
           </GBody>
         </GCard>
       ) : (
-        <ProductCard accent="health" icon="person-outline" title={t('plans.planTitle')} text={t('plans.planCard', { coach })} pill={t('plans.hub.soon')} />
+        <ProductCard accent="health" icon="person-outline" title={t('plans.planTitle')} text={t('plans.planCard', { coach })} pill={t('plans.hub.unavailable')} />
       )}
 
       <ProductCard accent="move" icon="library-outline" title={t('plans.library.title')} text={t('plans.library.card', { count: libraryExercises().length })} onPress={() => router.push('/exercises')} />
@@ -141,7 +142,7 @@ function ProductCard({
       <GIconBox icon={icon} accent={accent} />
       <View style={{ flex: 1, gap: 6 }}>
         <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>{title}</Text>
-        <Text style={{ color: galaxy.textMuted, fontSize: font.small, lineHeight: Math.round(font.small * 1.4) }}>{text}</Text>
+        <Text style={{ color: galaxy.textMuted, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{text}</Text>
         {pill && <GPill accent={accent} label={pill} />}
       </View>
       {onPress && <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} />}
@@ -152,6 +153,6 @@ function ProductCard({
       {body}
     </GCard>
   ) : (
-    <GCard accent={accent}>{body}</GCard>
+    <GCard accent={accent} accessibilityLabel={[title, text, pill].filter(Boolean).join('. ')}>{body}</GCard>
   );
 }

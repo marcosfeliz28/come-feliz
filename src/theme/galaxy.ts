@@ -1,44 +1,94 @@
+import { Appearance } from 'react-native';
+
+import { palettes, type Colors } from './index';
+
 /**
- * The «Retos y planes» style (ChatGPT's proposal, revision 2, approved by the owner on 4 October 2026;
- * docs/AUDITORIA.md). Always dark, whatever the phone's theme: it is the look of that area only, and the
- * rest of the app keeps its own palette. Text pairs measured with the WCAG formula, all at least 4.5:1:
- * text on card 15.5:1, muted on card 9.8:1, white on the button 5.6:1, coral on the background 8.5:1,
- * the soft pills 9.5–11.4:1 and light violet on card 7.2:1 (the base violet is only for shapes).
+ * «Retos y planes» used to have its own dark violet theme (the «galaxia»). On 25 November 2026 it was
+ * removed (docs/PLAN_REDISENO_AUDITORIA.md, phase 1): the area now wears the app's own tokens
+ * (src/theme/index.ts), light and dark. This module keeps the names the area's components already use
+ * (`galaxy.card`, `ACCENTS.food`...) but every value is read from the app palette of the phone's
+ * current scheme each time it is used, so no screen of the area has a color of its own.
+ * Text pairs are the app's own and are measured in src/theme/__tests__/contrast.test.ts.
  */
+const current = (): Colors => (Appearance.getColorScheme() === 'dark' ? palettes.dark : palettes.light);
+
+/** The area's names for the app's tokens. Getters: they follow the scheme at the moment of use. */
 export const galaxy = {
-  bg: '#090B18',
-  /** The blue and graphite glows of the background. */
-  glowTop: '#1D2443',
-  glowSide: '#242130',
-  card: '#191D2C',
+  get bg() {
+    return current().background;
+  },
+  get card() {
+    return current().surface;
+  },
   /** Secondary buttons, unselected chips, inputs. */
-  raised: '#242B3B',
-  bar: '#111624',
-  border: '#394052',
-  text: '#F7F5FF',
-  textMuted: '#C4C4D9',
+  get raised() {
+    return current().surfaceAlt;
+  },
+  get border() {
+    return current().border;
+  },
+  get text() {
+    return current().text;
+  },
+  get textMuted() {
+    return current().textMuted;
+  },
   /** Meaning of the colors: food, exercise, health/water/progress, motivation. */
-  food: '#FF8A63',
-  move: '#9B6BFF',
-  moveText: '#B39BFF',
-  health: '#2DD4BF',
-  healthText: '#5EEAD4',
-  gold: '#FFC857',
-  button: '#B83E24',
-  onButton: '#FFFFFF',
-  /** A chosen option (Secado/Aumento, a portion): white on it is 9.6:1. */
-  chosen: '#713222',
-} as const;
+  get food() {
+    return current().primary;
+  },
+  get move() {
+    return current().success;
+  },
+  get moveText() {
+    return current().success;
+  },
+  get health() {
+    return current().water;
+  },
+  get healthText() {
+    return current().water;
+  },
+  get gold() {
+    return current().warningText;
+  },
+  get button() {
+    return current().primary;
+  },
+  get onButton() {
+    return current().onPrimary;
+  },
+  /** A chosen option (Secado/Aumento, a portion): the primary action color, with its own text color. */
+  get chosen() {
+    return current().primary;
+  },
+};
 
 export type GalaxyAccent = 'food' | 'move' | 'health' | 'gold';
 
+type Accent = { line: string; soft: string; text: string };
+
+function accent(pick: (c: Colors) => { line: string; soft: string }): Accent {
+  return {
+    get line() {
+      return pick(current()).line;
+    },
+    get soft() {
+      return pick(current()).soft;
+    },
+    get text() {
+      return current().text;
+    },
+  };
+}
+
 /** Each accent: its line color, a soft background and a text color readable on that background. */
-export const ACCENTS: Record<GalaxyAccent, { line: string; soft: string; text: string }> = {
-  food: { line: galaxy.food, soft: '#302521', text: '#FFD0B9' },
-  move: { line: galaxy.move, soft: '#2B243D', text: '#D8C7FF' },
-  health: { line: galaxy.health, soft: '#1C3333', text: '#A3EBDF' },
-  gold: { line: galaxy.gold, soft: '#33291A', text: '#FFE3A3' },
+export const ACCENTS: Record<GalaxyAccent, Accent> = {
+  food: accent((c) => ({ line: c.primary, soft: c.primarySoft })),
+  move: accent((c) => ({ line: c.success, soft: c.surfaceAlt })),
+  health: accent((c) => ({ line: c.water, soft: c.waterSoft })),
+  gold: accent((c) => ({ line: c.warningText, soft: c.surfaceAlt })),
 };
 
-/** Cards 23, controls 16 (the proposal's corners). */
-export const galaxyRadius = { card: 23, control: 16 } as const;
+/** Cards 20, controls 16 (the plan's corners). */
+export const galaxyRadius = { card: 20, control: 16 } as const;

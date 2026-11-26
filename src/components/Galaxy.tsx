@@ -13,6 +13,7 @@ import {
   ScrollView,
   StyleSheet,
   Switch,
+  useColorScheme,
   useWindowDimensions,
   View,
   type ImageSourcePropType,
@@ -22,7 +23,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
+import Svg, { Defs, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
 
 import { BRAND } from '../config';
 import { NATIVE_DRIVER, useReducedMotion } from '../lib/motion';
@@ -37,38 +38,9 @@ import { SWITCH_THUMB, type IconName } from './ui';
  * it must stay smooth on modest Android phones, and still when the system asks for reduced motion.
  */
 
-/**
- * Fixed, faint stars (positions in %), drawn once and never animated. Only near the sides: a star over
- * text would read as a dot or an accent.
- */
-const STARS: [number, number, number, number][] = [
-  [2, 6, 1, 0.6], [97, 4, 1.1, 0.6], [3, 19, 0.8, 0.45], [98, 15, 0.8, 0.5], [1.5, 33, 1, 0.5], [96.5, 29, 0.9, 0.45],
-  [3, 46, 0.8, 0.4], [98, 43, 1, 0.5], [2, 58, 0.9, 0.45], [97, 57, 0.8, 0.4], [3, 71, 0.8, 0.4], [98.5, 69, 1, 0.45],
-  [1.5, 83, 0.9, 0.4], [96.5, 81, 0.8, 0.4], [2.5, 95, 0.8, 0.35], [97.5, 93, 0.9, 0.35],
-];
-
+/** The area's page background: the app's own background (the old violet galaxy was removed on 25 Nov 2026). */
 export function GalaxyBackground() {
-  return (
-    <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: galaxy.bg }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-      <Svg width="100%" height="100%">
-        <Defs>
-          <RadialGradient id="glowTop" cx="75%" cy="0%" r="75%">
-            <Stop offset="0" stopColor={galaxy.glowTop} stopOpacity="0.95" />
-            <Stop offset="1" stopColor={galaxy.glowTop} stopOpacity="0" />
-          </RadialGradient>
-          <RadialGradient id="glowSide" cx="0%" cy="55%" r="65%">
-            <Stop offset="0" stopColor={galaxy.glowSide} stopOpacity="0.9" />
-            <Stop offset="1" stopColor={galaxy.glowSide} stopOpacity="0" />
-          </RadialGradient>
-        </Defs>
-        <Rect x="0" y="0" width="100%" height="100%" fill="url(#glowTop)" />
-        <Rect x="0" y="0" width="100%" height="100%" fill="url(#glowSide)" />
-        {STARS.map(([x, y, r, o], i) => (
-          <Circle key={i} cx={`${x}%`} cy={`${y}%`} r={r} fill="#FFFFFF" opacity={o} />
-        ))}
-      </Svg>
-    </View>
-  );
+  return <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: galaxy.bg }]} accessibilityElementsHidden importantForAccessibility="no-hide-descendants" />;
 }
 
 /**
@@ -90,11 +62,14 @@ export function GalaxyScreen({
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const pad = screenPadding(width);
+  const scheme = useColorScheme();
   return (
     <View style={{ flex: 1, backgroundColor: galaxy.bg }}>
-      <StatusBar style="light" />
+      <StatusBar style="auto" />
       <GalaxyBackground />
       <ScrollView
+        // The area's colors are read when it renders: a change of the phone's theme redraws it.
+        key={scheme ?? 'light'}
         keyboardShouldPersistTaps="handled"
         onScroll={onScroll}
         scrollEventThrottle={onScroll ? 100 : undefined}
@@ -133,7 +108,7 @@ export function GalaxyHeader() {
         accessibilityLabel={back ? t('common.back') : BRAND.appName}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, opacity: pressed ? 0.7 : 1 })}
       >
-        <View style={squareButton}>
+        <View style={squareButton()}>
           <Ionicons name={back ? 'arrow-back' : 'happy-outline'} size={22} color={galaxy.food} />
         </View>
         <Text style={{ color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>{BRAND.appName}</Text>
@@ -142,7 +117,7 @@ export function GalaxyHeader() {
         onPress={() => router.push('/profile')}
         accessibilityRole="button"
         accessibilityLabel={t('diary.openProfile')}
-        style={({ pressed }) => [squareButton, { opacity: pressed ? 0.7 : 1 }]}
+        style={({ pressed }) => [squareButton(), { opacity: pressed ? 0.7 : 1 }]}
       >
         <Ionicons name="person-outline" size={22} color={galaxy.food} />
       </Pressable>
@@ -150,7 +125,7 @@ export function GalaxyHeader() {
   );
 }
 
-const squareButton: ViewStyle = {
+const squareButton = (): ViewStyle => ({
   width: TOUCH,
   height: TOUCH,
   borderRadius: 15,
@@ -159,12 +134,12 @@ const squareButton: ViewStyle = {
   backgroundColor: galaxy.card,
   alignItems: 'center',
   justifyContent: 'center',
-};
+});
 
 /* ---------- text ---------- */
 
 export function GEyebrow({ children, color = galaxy.food }: { children: ReactNode; color?: string }) {
-  return <Text style={{ color, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.6, textTransform: 'uppercase' }}>{children}</Text>;
+  return <Text style={{ color, fontSize: font.small, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' }}>{children}</Text>;
 }
 
 export function GTitle({ children, size = font.page, center }: { children: ReactNode; size?: number; center?: boolean }) {
@@ -210,10 +185,10 @@ export function GCard({
     gap: spacing.md,
     overflow: 'hidden',
     shadowColor: '#000000',
-    shadowOpacity: 0.3,
-    shadowRadius: 22,
-    shadowOffset: { width: 0, height: 8 },
-    elevation: 4,
+    shadowOpacity: 0.06,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 4 },
+    elevation: 1,
   };
   const bar = line ? <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 4, backgroundColor: line }} /> : null;
   if (!onPress) {
@@ -264,7 +239,7 @@ export function GButton({ title, onPress, icon, variant = 'primary', disabled, l
       accessibilityState={{ disabled: !!disabled, busy: !!loading }}
       style={({ pressed }) => [
         {
-          minHeight: small ? 44 : 50,
+          minHeight: small ? 48 : 52,
           paddingHorizontal: small ? spacing.lg : spacing.xl,
           borderRadius: galaxyRadius.control,
           backgroundColor: bg,
@@ -284,7 +259,7 @@ export function GButton({ title, onPress, icon, variant = 'primary', disabled, l
       ) : (
         <>
           {icon && <Ionicons name={icon} size={20} color={fg} />}
-          <Text style={{ color: fg, fontSize: small ? font.small + 1 : font.body, fontWeight: '700', textAlign: 'center' }}>{title}</Text>
+          <Text style={{ color: fg, fontSize: font.body, fontWeight: '700', textAlign: 'center' }}>{title}</Text>
         </>
       )}
     </Pressable>
@@ -325,13 +300,13 @@ export function GChip({
         paddingHorizontal: spacing.lg,
         borderRadius: galaxyRadius.control,
         borderWidth: 1,
-        borderColor: selected ? galaxy.food : galaxy.border,
+        borderColor: selected ? galaxy.chosen : galaxy.border,
         backgroundColor: selected ? galaxy.chosen : galaxy.raised,
         opacity: pressed ? 0.8 : 1,
       })}
     >
       {icon && <Ionicons name={icon} size={18} color={selected ? galaxy.onButton : galaxy.textMuted} />}
-      <Text style={{ color: selected ? galaxy.onButton : galaxy.text, fontSize: font.small + 1, fontWeight: selected ? '700' : '600' }}>{label}</Text>
+      <Text style={{ color: selected ? galaxy.onButton : galaxy.text, fontSize: font.body, fontWeight: selected ? '700' : '600' }}>{label}</Text>
     </Pressable>
   );
 }
@@ -340,9 +315,9 @@ export function GChip({
 export function GPill({ label, accent = 'food', icon }: { label: string; accent?: GalaxyAccent; icon?: IconName }) {
   const a = ACCENTS[accent];
   return (
-    <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, paddingVertical: 5, borderRadius: 10, borderWidth: 1, borderColor: `${a.line}66`, backgroundColor: a.soft }}>
+    <View style={{ alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: 10, borderWidth: 1, borderColor: `${a.line}66`, backgroundColor: a.soft }}>
       {icon && <Ionicons name={icon} size={14} color={a.text} />}
-      <Text style={{ color: a.text, fontSize: font.meta + 1, fontWeight: '700' }}>{label}</Text>
+      <Text style={{ color: a.text, fontSize: font.small, fontWeight: '700' }}>{label}</Text>
     </View>
   );
 }

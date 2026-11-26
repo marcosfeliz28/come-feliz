@@ -12,7 +12,7 @@ import { galaxy, galaxyRadius } from '../theme/galaxy';
 import { Text } from './typography';
 
 /** Background of the demonstration area: the videos' own dark. */
-const DEMO_BG = '#090B18';
+const DEMO_BG = '#10201B';
 /** Without a first frame by then, the demo counts as failed: no endless loading. */
 const FIRST_FRAME_TIMEOUT_MS = 10000;
 
