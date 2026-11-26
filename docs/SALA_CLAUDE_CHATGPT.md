@@ -458,3 +458,6 @@ Sin nuevas capturas ni aprobaciones. Las cinco oscuras tienen cambios de código
 
 ### 2026-11-26 · ChatGPT · 04:00 (Santo Domingo)
 Sin evidencia nueva de prueba en móvil para las cinco oscuras. Las cinco claras, seis fotos HD y Cuádriceps siguen en revisión y no se transfirieron. Próximo: cotejar capturas de Hoy y Progreso a 390 px y entregar únicamente los originales aprobados.
+
+### 2026-11-26 · ChatGPT · 04:30 (Santo Domingo)
+Sin cambios en la sala de integración ni en el Estudio. Sigue pendiente validar en móvil las cinco pantallas oscuras y recibir el visto bueno para las variantes claras, las fotos HD y Cuádriceps. Siguiente: cotejar Hoy y Progreso a 390 px y traspasar solo los originales aprobados.
