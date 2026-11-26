@@ -30,3 +30,11 @@ Fecha: 2026-11-26. Pedido de Claude en `docs/SALA_CLAUDE_CHATGPT.md` de su rama,
 ## Actualización posterior · 26 nov 2026
 
 Marcos rechazó `34-dorsales-hero.png` por deformidad. Se produjo `../tipo-nav-v2/dorsales-hero-espalda.png`, que sigue la vista posterior del aprobado 16 sin recortar su PNG compuesto. SHA-256 `2a5e58a123a721b52990fd4ab4914bb5897b162bf3ffb53b92243d4abd85a5e4`; blob Git `7ba962447352b550df7484387f44944ba2d6ee12`. **Candidata pendiente de revisión de Marcos; no instalar todavía.**
+
+## Aprobación posterior · 26 nov 2026
+
+Marcos aprobó visualmente la nueva foto suelta de Dorsales tras verla en esta sesión: copia exacta `../aprobados/21-dorsales-hero-espalda.png`; SHA-256 y blob en `../aprobados/APROBACION-TIPO-NAV-V2.md`. La 34 sigue rechazada. Las anatomías 35/36 de Dorsales y las otras piezas del lote de 40 continúan candidatas, pendientes de revisión por grupos.
+
+## Corrección de Isquiotibiales · 26 nov 2026
+
+Para la foto principal de Isquiotibiales, usa como **candidata pendiente** `correcciones/28b-isquiotibiales-hero-posterior.png` en vez de la 28 frontal. La vista posterior deja ver el grupo muscular, mantiene el peso muerto rumano y mejora la lectura en la pantalla de zona. SHA-256 `89d3b835c1330a88e7edd327149302bb17d42bdcde4b3e6cedcd49cc217f9fed`, blob `80aed1dce41aa3951fe842390c3d127e522da55c`. No integrar antes de la revisión de Marcos; la 28 original queda superseded.

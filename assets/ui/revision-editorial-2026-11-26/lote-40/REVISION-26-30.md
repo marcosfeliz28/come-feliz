@@ -14,11 +14,13 @@ Candidatas para revisión de Marcos. Los archivos están en alta resolución; to
 
 ![27 Gluteos Anatomia 3D](candidatas/27-gluteos-anatomia-3d.png)
 
-## 28 · Isquiotibiales Hero
+## 28b · Isquiotibiales, vista posterior
 
-[Abrir original HD](candidatas/28-isquiotibiales-hero.png)
+La foto 28 frontal queda sustituida por esta candidata: muestra los músculos posteriores del muslo sin cambiar el ejercicio.
 
-![28 Isquiotibiales Hero](candidatas/28-isquiotibiales-hero.png)
+[Abrir original HD](correcciones/28b-isquiotibiales-hero-posterior.png)
+
+![28 Isquiotibiales Hero](correcciones/28b-isquiotibiales-hero-posterior.png)
 
 ## 29 · Isquiotibiales Anatomia
 

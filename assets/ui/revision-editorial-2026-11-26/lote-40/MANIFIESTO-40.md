@@ -33,7 +33,7 @@ Las pantallas son referencias de UI editable; fotos y anatomías son activos sue
 | 25 | gluteos | foto hero | QA visual interna aprobada; espera Marcos | `bc04fb46a1068c81999888c08076b0c6a35d0edf` |
 | 26 | gluteos | anatomía principal | QA visual interna aprobada; espera Marcos | `b6e73b217c2913c237e0b26e80815a9823ecca1d` |
 | 27 | gluteos | anatomía 3/4 | QA visual interna aprobada; espera Marcos | `5af1427b3cee6bb547f890c3b95d9a5c08efa484` |
-| 28 | isquiotibiales | foto hero | QA visual interna aprobada; espera Marcos | `427139594d9b05e0270618517b9cd7266fed02fc` |
+| 28 | isquiotibiales | foto hero | Sustituida por 28b posterior; no integrar | `427139594d9b05e0270618517b9cd7266fed02fc` |
 | 29 | isquiotibiales | anatomía principal | QA visual interna aprobada; espera Marcos | `0e9a04c2d3b9013055d3b59a7977d03358d57fa4` |
 | 30 | isquiotibiales | anatomía 3/4 | QA visual interna aprobada; espera Marcos | `8e1ab28dccf3758ff2121fc7577008fec7340ddf` |
 | 31 | pantorrillas | foto hero | QA visual interna aprobada; espera Marcos | `b60483649b022134d3fda04bdb435e180c46a564` |
@@ -135,3 +135,7 @@ Supervisor visual independiente revisó los 40 originales a tamaño completo. Re
 ## Corrección posterior de Dorsales y Oblicuos · 26 nov 2026
 
 Marcos rechazó la foto 34 por deformidad; permanece archivada solo como historial. La nueva foto independiente de Dorsales de espaldas está en `../tipo-nav-v2/dorsales-hero-espalda.png` (SHA-256 `2a5e58a123a721b52990fd4ab4914bb5897b162bf3ffb53b92243d4abd85a5e4`, blob `7ba962447352b550df7484387f44944ba2d6ee12`) y espera revisión. Para la pantalla de Oblicuos, `../tipo-nav-v2/oblicuos-hero-corto.png` corrige la plancha a rodillas apoyadas (SHA-256 `7adc668b52606135d1d2201dd9ed56fa69d10efd7c61f920f28d4e9c6bf45cdc`, blob `6961451c346972bca08bb34fd12cd0eb9bb2d286`); la foto 17 extendida no se usará con el rótulo «plancha lateral corta». Las anatomías 18–19 y 35–36 permanecen intactas.
+
+## Corrección 28b · 26 nov 2026
+
+`correcciones/28b-isquiotibiales-hero-posterior.png` (1536 × 1024, SHA-256 `89d3b835c1330a88e7edd327149302bb17d42bdcde4b3e6cedcd49cc217f9fed`, blob `80aed1dce41aa3951fe842390c3d127e522da55c`) sustituye a la 28 frontal para el grupo de revisión de Marcos. El original 28 permanece archivado y no debe integrarse. La revisión visual interna pasó técnica aparente, manos, pesos, miembros, luz y detalle; aún no hay visto bueno de Marcos ni prueba en app/teléfono.

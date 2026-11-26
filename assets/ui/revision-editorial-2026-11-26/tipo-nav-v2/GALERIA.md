@@ -1,6 +1,6 @@
 # Come Feliz · letras y navegación v2
 
-Todas son **candidatas** para revisión de Marcos. Capturas a 780 × 1688 px de una vista 390 × 844; fotografía y anatomía originales del lote de 40 sin cambios. Abre cada imagen para ampliar las letras en el teléfono.
+Estado mixto: Marcos aprobó visualmente Dorsales corregido, Progreso, Coach y navegación con «Perfecto! Continua!»; archivos exactos 21–32 en `../aprobados/APROBACION-TIPO-NAV-V2.md`. Deltoides, Bíceps, Tríceps, Antebrazos, Oblicuos y Lumbares de la tabla siguen como candidatas de pantalla. Las capturas son 780 × 1688 px de una vista 390 × 844; abre cada una para ampliar en el teléfono.
 
 | Vista | Claro | Oscuro |
 |---|---|---|

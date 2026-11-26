@@ -1,6 +1,7 @@
 # Come Feliz · tipografía y navegación editorial v2
 
-**Estado:** candidata de revisión de Marcos. 26 de noviembre de 2026. Esta propuesta mejora las seis pantallas de zona del lote de 40, añade una revisión de Dorsales y refina la barra real de cinco pestañas. No cambia las imágenes anatómicas originales ni las sustituye por recortes de capturas. Se crearon dos fotos nuevas de corrección, Oblicuos con rodillas apoyadas y Dorsales de espaldas, sin sobrescribir los originales rechazados. La pantalla de zona es una ruta de pila en la app; por eso las nuevas vistas de zona no dibujan una barra inferior ficticia. La barra se revisa por separado en `renders/navegacion-light.png` y `renders/navegacion-dark.png`.
+**Actualización:** Marcos aprobó visualmente Dorsales corregido, Progreso, Coach y navegación el 26 de noviembre. Copias y hashes exactos en `../aprobados/APROBACION-TIPO-NAV-V2.md`. Las otras zonas del lote de 40 siguen pendientes; la app y el teléfono no se han probado.
+**Estado al preparar la muestra:** candidata de revisión de Marcos. 26 de noviembre de 2026. Esta propuesta mejora las seis pantallas de zona del lote de 40, añade una revisión de Dorsales y refina la barra real de cinco pestañas. No cambia las imágenes anatómicas originales ni las sustituye por recortes de capturas. Se crearon dos fotos nuevas de corrección, Oblicuos con rodillas apoyadas y Dorsales de espaldas, sin sobrescribir los originales rechazados. La pantalla de zona es una ruta de pila en la app; por eso las nuevas vistas de zona no dibujan una barra inferior ficticia. La barra se revisa por separado en `renders/navegacion-light.png` y `renders/navegacion-dark.png`.
 
 ## Tipografía a 390 × 844
 
