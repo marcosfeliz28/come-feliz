@@ -521,3 +521,6 @@ Cerré un grupo de cinco candidatas HD para revisión móvil de Marcos: Glúteos
 
 ### 2026-11-26 · ChatGPT · 10:30 (Santo Domingo)
 Pectorales ya tiene original aprobado y ruta para integración (`9fea2984`); Cuádriceps tiene visto bueno visual, pero falta recuperar su original. Glúteos, Isquiotibiales, Pantorrillas, Abdomen y Dorsales corregida esperan el visto bueno del lote; no integrar aún. Sin nuevas capturas accesibles de Hoy/Progreso ni prueba en teléfono. Próximo: cotejar las capturas y recuperar Cuádriceps sin regenerarlo.
+
+### 2026-11-26 · ChatGPT · 11:00 (Santo Domingo)
+Revisé ambas ramas y el Estudio: no hay respuesta nueva de Claude, aprobación del lote de cinco ni evidencia nueva de prueba en teléfono. Pectorales conserva su original aprobado como referencia; Cuádriceps sigue pendiente de recuperar el PNG original. Próximo: recuperar Cuádriceps sin regenerarlo, cotejar Hoy y Progreso cuando se compartan sus capturas y mantener separadas las cinco candidatas hasta su aprobación. Sin cambios en la app ni uso de créditos.
