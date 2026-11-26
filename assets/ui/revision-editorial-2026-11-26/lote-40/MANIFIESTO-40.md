@@ -21,11 +21,11 @@ Las pantallas son referencias de UI editable; fotos y anatomías son activos sue
 | 13 | antebrazos | foto hero | generado; QA visual pendiente | `1d8706e71377be4451c00f58fdf9b28c2c730c07` |
 | 14 | antebrazos | anatomía principal | generado; QA visual pendiente | `2ad269decca14b0bc8355eef8b66ca074804eff8` |
 | 15 | antebrazos | anatomía 3/4 | generado; QA visual pendiente | `1d883b997ff32df5618a1bb04e02906d8e350c70` |
-| 16 | antebrazos | pantalla móvil | generado; QA visual pendiente | `2e8f7af4fd68d3359f7824358966fe3002ef6de7` |
+| 16 | antebrazos | pantalla móvil | generado; QA visual pendiente | `fca0f44bc3f5f288eb799a749ba33c9a16943431` |
 | 17 | oblicuos | foto hero | generado; QA visual pendiente | `6b1fbadc4bdee94c7eaf6d7fd1b5f9e4ad7184ca` |
 | 18 | oblicuos | anatomía principal | generado; QA visual pendiente | `e8fc2f3445597cc842d119ad1d12430ecee4b0e8` |
 | 19 | oblicuos | anatomía 3/4 | generado; QA visual pendiente | `7d9141f18dc3efcfb4539ccea4c7640566ae1eb9` |
-| 20 | oblicuos | pantalla móvil | generado; QA visual pendiente | `093080aced15de7cf8558b3c61a768096438e11d` |
+| 20 | oblicuos | pantalla móvil | generado; QA visual pendiente | `7c80543f3c9a4d37830607c2d7103378cd613a99` |
 | 21 | lumbares | foto hero | generado; QA visual pendiente | `53e2d5d1a4c53458b0db89ce9d7126b90ba56f11` |
 | 22 | lumbares | anatomía principal | generado; QA visual pendiente | `ff4dd572c1fae2844095868458a79c4ae4cd340c` |
 | 23 | lumbares | anatomía 3/4 | generado; QA visual pendiente | `e7e854d0ab5ac7e688c2ad44a56ea7d2e0717fc9` |
@@ -116,3 +116,9 @@ Dos solicitudes anatómicas iniciales (02 y 10) fueron bloqueadas por la herrami
 - `36-dorsales-anatomia-3d.png`: ? × ? px, 2786270 B, blob `ca360e23ad932fa9a008cbb3dfeae38f711d4042`; QA visual pendiente. Sustituye el recorte anatómico rechazado.
 
 Las pantallas 04, 08 y 12 se regeneraron antes de archivar porque los primeros borradores no conservaron la proporción 390:844; las seis maquetas archivadas usan el formato extra alto de la referencia.
+
+## Ajuste de fidelidad de catálogo
+
+Las pantallas 16 y 20 se recrearon antes de revisión de Marcos. Antebrazos etiqueta sus tarjetas como ejercicios relacionados, no exclusivos. Oblicuos pide plancha corta con rodillas apoyadas y rotación en máquina. Claude debe seguir los IDs, nombres y medios reales del catálogo; la maqueta no certifica técnica.
+- `16-antebrazos-pantalla.png`: 853 × 1844 px, 1781850 B, blob `fca0f44bc3f5f288eb799a749ba33c9a16943431`; QA final pendiente.
+- `20-oblicuos-pantalla.png`: 853 × 1844 px, 1928318 B, blob `7c80543f3c9a4d37830607c2d7103378cd613a99`; QA final pendiente.
