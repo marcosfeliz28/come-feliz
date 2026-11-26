@@ -41,3 +41,9 @@ sus propuestas en este plan. El texto completo de ambas auditorías lo tiene el 
 - Retrato real de Marcos en Coach: requiere fotos de Marcos; ¿se usa?
 - Suplementos: ¿bodegones por categoría (barato) o foto propia para cada uno (unos 100 créditos)?
 - Entrenar: ¿tarjetas por zona ahora y atlas 3D después?
+
+## Estado (25 nov 2026): fase 1 hecha en código
+
+Hecho: 1 (Retos y planes con los colores de la app, «Vista previa» / «No disponible», sin «30 cupos»), 2 (paleta claro y oscuro y prueba de contraste), 3 (texto 16, toques 48 y botones 52, pestañas a 16 sin cortarse), 4 (Hoy: resumen, botón y agua compacta), 7 (Metas: filas apiladas y un solo «Guardar»), 6 (aviso de suplementos plegable con el texto completo; la ficha ya mostraba la foto de su categoría cuando no tiene la propia), 9 (movimiento reducido: sin confeti ni transiciones), la ficha de alimento (porciones con marca, botón fijo) y 10 (modo oscuro #FFB39F / #10201B).
+Parcial: 5 (la ficha de suplemento usa la foto de categoría ya existente; la foto 16:9 propia llega con el trabajo de imágenes), 8 (Entrenar: no se tocó en esta fase; las tarjetas por zona necesitan fotos nuevas), 11 (imágenes: es trabajo de ChatGPT; la bienvenida de Retos y planes aún tiene su arte azul y morado).
+Capturas: solo web, 390×844, claro y oscuro; no sustituyen una prueba en teléfono. Detalle en `docs/AUDITORIA.md`.
