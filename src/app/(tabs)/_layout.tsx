@@ -14,6 +14,8 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const side = tabBarSidePadding(width);
+  // One fifth of the bar (five tabs, side padding aside), at most 90: the label may use the button's own padding too.
+  const labelWidth = Math.min(90, Math.floor((width - side * 2) / 5));
   return (
     <Tabs
       screenOptions={{
@@ -22,7 +24,8 @@ export default function TabsLayout() {
         // 64 points above the safe area (49 by default; the labels are 16): the brand font is taller than the system one
         // and its descenders were cut. The bar adds the safe area as padding, so it is part of the height.
         tabBarStyle: { backgroundColor: c.surface, borderTopColor: c.border, height: 64 + insets.bottom, paddingHorizontal: side },
-        tabBarLabelStyle: { fontFamily: FONT_FAMILY, fontWeight: '600', fontSize: 16 },
+        // The button keeps 5 points of padding at each side that the bar does not let us change: the label takes them back so «Progreso» fits at 16.
+        tabBarLabelStyle: { fontFamily: FONT_FAMILY, fontWeight: '500', fontSize: 16, width: labelWidth, maxWidth: labelWidth, marginHorizontal: -5, textAlign: 'center' },
         headerStyle: { backgroundColor: c.background },
         headerTitleStyle: { color: c.text, fontFamily: FONT_FAMILY, fontWeight: '700' },
         headerShadowVisible: false,

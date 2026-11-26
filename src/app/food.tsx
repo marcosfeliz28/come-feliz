@@ -300,7 +300,7 @@ export default function FoodScreen() {
               flexDirection: 'row',
               alignItems: 'center',
               gap: 4,
-              minHeight: 44,
+              minHeight: 48,
               paddingHorizontal: spacing.md,
               borderRadius: radius.pill,
               backgroundColor: c.primarySoft,
@@ -341,7 +341,10 @@ export default function FoodScreen() {
                 accessibilityRole="radio"
                 accessibilityState={{ checked: active }}
                 style={{
-                  minHeight: 44,
+                  minHeight: 48,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 6,
                   justifyContent: 'center',
                   paddingHorizontal: spacing.md,
                   paddingVertical: spacing.sm,
@@ -351,7 +354,9 @@ export default function FoodScreen() {
                   backgroundColor: active ? c.primarySoft : c.surface,
                 }}
               >
-                <Text style={{ color: c.text, fontWeight: active ? '700' : '500' }}>
+                {/* The chosen portion shows a check as well as the color, so it reads without color. */}
+                {active ? <Ionicons name="checkmark" size={20} color={c.text} accessibilityElementsHidden importantForAccessibility="no" /> : null}
+                <Text style={{ color: c.text, fontSize: font.body, fontWeight: active ? '700' : '500' }}>
                   {s.label}
                   {s.label !== '100 g' ? <Text style={{ color: c.textMuted }}> · {formatNumber(s.grams, locale)} g</Text> : null}
                 </Text>
@@ -362,7 +367,7 @@ export default function FoodScreen() {
             <Pressable
               onPress={() => setPortionForm({ label: '', grams: '' })}
               accessibilityRole="button"
-              style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 44, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
+              style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
             >
               <Ionicons name="add" size={18} color={c.primary} />
               <Text style={{ color: c.primary, fontWeight: '700' }}>{t('portions.add')}</Text>
@@ -386,7 +391,7 @@ export default function FoodScreen() {
               ])
             }
             accessibilityRole="button"
-            style={{ minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' }}
+            style={{ minHeight: 48, justifyContent: 'center', alignSelf: 'flex-start' }}
           >
             <Small style={{ color: c.danger }}>{t('portions.delete', { label: customPortion.label })}</Small>
           </Pressable>
@@ -539,7 +544,7 @@ function SourcePanel({ food, photo }: { food: FoodItem; photo: FoodPhotoMatch | 
         <View style={{ gap: 2 }}>
           {row(t('food.sourceRecord'), t('food.reference', { table: reference.table, id: reference.id }))}
           {reference.url ? (
-            <Pressable onPress={() => openPage(reference.url as string)} accessibilityRole="link" style={{ minHeight: 44, justifyContent: 'center' }}>
+            <Pressable onPress={() => openPage(reference.url as string)} accessibilityRole="link" style={{ minHeight: 48, justifyContent: 'center' }}>
               <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700', textDecorationLine: 'underline' }}>{t('food.sourceOpen')}</Text>
             </Pressable>
           ) : null}

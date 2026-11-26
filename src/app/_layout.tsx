@@ -16,6 +16,7 @@ import { FEATURES } from '../config';
 import { listenChatPushTaps, openLastChatPushTap } from '../lib/chatPush';
 import { useApp } from '../store/app';
 import { AppHeader } from '../components/AppHeader';
+import { useReducedMotion } from '../lib/motion';
 import { FONT_FAMILY, palettes, spacing, useColors } from '../theme';
 import { loadAppFonts } from '../theme/loadFonts';
 
@@ -31,6 +32,8 @@ export default function RootLayout() {
   const hasProfile = useApp((s) => s.profile !== null);
   // Changing the text size remounts the navigator, so every screen renders with the new font sizes.
   const textSize = useApp((s) => s.textSize);
+  // The system's «reduce motion»: screens change at once, with no slide.
+  const reducedMotion = useReducedMotion();
   const load = useApp((s) => s.load);
   const [error, setError] = useState(false);
   const [otherTab, setOtherTab] = useState(false);
@@ -114,6 +117,7 @@ export default function RootLayout() {
             headerStyle: { backgroundColor: p.background },
             headerShadowVisible: false,
             headerBackTitle: t('common.back'),
+            animation: reducedMotion ? 'none' : 'default',
             contentStyle: { backgroundColor: p.background },
           }}
         >

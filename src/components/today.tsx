@@ -12,7 +12,6 @@ import type { Goals, LogEntry, MacroTotals, MealType } from '../lib/types';
 import { parseDecimal } from '../lib/units';
 import { font, radius, spacing, useColors } from '../theme';
 import { MultiRing, ProgressRing } from './charts';
-import { WaterTank } from './diary';
 import { FoodArt } from './FoodArt';
 
 import { Button, Field, IconButton, useTextScale, type IconName } from './ui';
@@ -25,9 +24,7 @@ const sentence = (s: string) => (/[.?!…]$/.test(s.trim()) ? s.trim() : `${s.tr
  * comes from the props, which the screen computes from the diary and the saved goals.
  */
 
-const RING = 160;
-/** Width one macro needs at normal text size; it grows with the app's and the phone's text size. */
-const MACRO_BASIS = 92;
+const RING = 132;
 /** Minimum touch target of the project (48 dp, Android's guideline). */
 const TOUCH = 48;
 
@@ -36,7 +33,7 @@ const TOUCH = 48;
 export function Eyebrow({ children, color }: { children: ReactNode; color?: string }) {
   const c = useColors();
   return (
-    <Text style={{ color: color ?? c.textMuted, fontSize: font.small - 1, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>
+    <Text style={{ color: color ?? c.textMuted, fontSize: font.small, fontWeight: '700', letterSpacing: 1.2, textTransform: 'uppercase' }}>
       {children}
     </Text>
   );
@@ -77,22 +74,26 @@ export function DayHeader({
   );
 }
 
-/** One macro: name, eaten of goal and a bar. Going over is said in words, not only with color. */
+/**
+ * One macro as a stacked row (plan of 25 Nov 2026): the name on the left, «eaten / goal g» on the right
+ * and a thin bar under both. Going over is said in words, not only with color.
+ */
 export function MacroCell({ label, value, goal, color }: { label: string; value: number; goal: number; color: string }) {
   const { t } = useTranslation();
   const c = useColors();
-  const scale = useTextScale();
   const v = Math.round(value);
   const g = Math.round(goal);
   const over = g > 0 && v > g;
   const share = g > 0 ? Math.min(value / goal, 1) : 0;
   const a11y = t('diary.macroA11y', { name: label, value: v, goal: g }) + (over ? t('diary.macroOverA11y', { amount: v - g }) : '');
   return (
-    <View accessible accessibilityLabel={a11y} style={{ flexGrow: 1, flexBasis: MACRO_BASIS * scale, gap: 3 }}>
-      <Text style={{ color: c.textMuted, fontSize: font.small - 1 }}>{label}</Text>
-      <Text style={{ color: c.text, fontSize: font.small + 1, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${v} / ${g} g`}</Text>
-      {over ? <Text style={{ color: c.warningText, fontSize: font.small - 1, fontWeight: '700' }}>{t('diary.macroOver', { amount: v - g })}</Text> : null}
-      <View style={{ height: 6, marginTop: 3, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
+    <View accessible accessibilityLabel={a11y} style={{ gap: 6 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', columnGap: spacing.md, flexWrap: 'wrap' }}>
+        <Text style={{ flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{label}</Text>
+        <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${v} / ${g} g`}</Text>
+      </View>
+      {over ? <Text style={{ color: c.warningText, fontSize: font.small, fontWeight: '700' }}>{t('diary.macroOver', { amount: v - g })}</Text> : null}
+      <View style={{ height: 6, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
         <View style={{ width: `${share * 100}%`, height: '100%', backgroundColor: color, borderRadius: radius.pill }} />
       </View>
     </View>
@@ -183,7 +184,8 @@ export function DaySummaryCard({
       }}
     >
       <Eyebrow>{t('diary.atAGlance')}</Eyebrow>
-      <View style={{ alignItems: 'center' }}>
+      {/* Compact (plan of 25 Nov 2026): the ring on the left, the goal and what is left beside it, so «Registrar comida» shows without scrolling. */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg }}>
         <Pressable onPress={onToggleView} accessibilityRole="button" accessibilityLabel={ringLabel} accessibilityHint={t('diary.ringHint')}>
           {view === 'kcal' ? (
             <ProgressRing progress={empty ? 0 : progress} size={ring} stroke={12} color={c.brand} overColor={c.brand}>
@@ -197,7 +199,7 @@ export function DaySummaryCard({
                   <Text
                     numberOfLines={1}
                     adjustsFontSizeToFit
-                    style={{ color: c.text, fontSize: font.hero + 8, fontWeight: '700', letterSpacing: -0.8, maxWidth: ring - 30, fontVariant: ['tabular-nums'] }}
+                    style={{ color: c.text, fontSize: font.hero, fontWeight: '700', letterSpacing: -0.8, maxWidth: ring - 30, fontVariant: ['tabular-nums'] }}
                   >
                     {formatNumber(totals.kcal, locale)}
                   </Text>
@@ -215,26 +217,25 @@ export function DaySummaryCard({
             </MultiRing>
           )}
         </Pressable>
-      </View>
-      {/* The goal under the ring, centred (as on the board), and what is left in words. */}
-      <View style={{ alignItems: 'center', gap: 2, marginTop: -spacing.sm }}>
-        <Pressable
-          onPress={onEditGoal}
-          accessibilityRole="button"
-          accessibilityLabel={t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) })}
-          style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: TOUCH, opacity: pressed ? 0.6 : 1 })}
-        >
-          <Text style={{ color: c.textMuted, fontSize: font.body }}>
-            {t('diary.goal')} <Text style={{ color: c.text, fontWeight: '700' }}>{`${formatNumber(goals.kcal, locale)}\u00A0${t('common.kcal')}`}</Text>
+        <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+          <Pressable
+            onPress={onEditGoal}
+            accessibilityRole="button"
+            accessibilityLabel={t('diary.changeGoalA11y', { goal: formatNumber(goals.kcal, locale) })}
+            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 2, minHeight: TOUCH, opacity: pressed ? 0.6 : 1 })}
+          >
+            <Text style={{ color: c.textMuted, fontSize: font.body }}>
+              {t('diary.goal')} <Text style={{ color: c.text, fontWeight: '700' }}>{`${formatNumber(goals.kcal, locale)}\u00A0${t('common.kcal')}`}</Text>
+            </Text>
+            <Ionicons name="create-outline" size={16} color={c.primary} style={{ marginLeft: 4 }} />
+          </Pressable>
+          <Text accessibilityLiveRegion="polite" style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>
+            {balance}
           </Text>
-          <Ionicons name="create-outline" size={16} color={c.primary} style={{ marginLeft: 4 }} />
-        </Pressable>
-        <Text accessibilityLiveRegion="polite" style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'], textAlign: 'center' }}>
-          {balance}
-        </Text>
+        </View>
       </View>
       <View style={{ height: StyleSheet.hairlineWidth, backgroundColor: c.border }} />
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>
+      <View style={{ gap: spacing.md }}>
         {macros.map((m) => (
           <MacroCell key={m.key} label={t(`macros.${m.key}`)} value={m.value} goal={m.goal} color={m.color} />
         ))}
@@ -464,50 +465,45 @@ export function WaterRow({ ml, goalMl, onChange }: { ml: number; goalMl: number;
 
   return (
     <View style={{ gap: spacing.sm, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}>
-      <Image
-        source={WATER_GLASS}
-        accessible={false}
-        accessibilityElementsHidden
-        importantForAccessibility="no-hide-descendants"
-        resizeMode="cover"
-        style={{ width: '100%', aspectRatio: 16 / 7, borderRadius: radius.lg }}
-      />
-      {/* The +250 ml button drops below when the amount would have no room (narrow phone, big text). */}
-      <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: spacing.md }}>
-        <View style={{ borderRadius: radius.lg, backgroundColor: c.waterSoft, padding: 6 }}>
-          <WaterTank ml={ml} goalMl={goalMl} />
+      {/* Compact (plan of 25 Nov 2026): words and the +250 ml button on one side, the glass photo (contained, never cropped) on the other. */}
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg }}>
+        <View style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>
+          <View style={{ gap: spacing.sm }} accessible accessibilityLabel={t('diary.waterA11y', { current: formatNumber(ml, locale), goal: formatNumber(goalMl, locale) })}>
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.water')}</Text>
+            <Text style={{ color: c.text, fontSize: font.body, fontVariant: ['tabular-nums'] }}>
+              <Text style={{ fontWeight: '700' }}>{liters(ml)}</Text>
+              {`\u00A0/\u00A0${liters(goalMl)}\u00A0L`}
+            </Text>
+            <View style={{ height: 6, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
+              <View style={{ width: `${share * 100}%`, height: '100%', backgroundColor: c.water, borderRadius: radius.pill }} />
+            </View>
+          </View>
+          <Pressable
+            onPress={() => change(ml + GLASS_ML)}
+            accessibilityRole="button"
+            accessibilityLabel={t('diary.waterAdd')}
+            style={({ pressed }) => ({
+              alignSelf: 'flex-start',
+              minHeight: TOUCH,
+              minWidth: 120,
+              paddingHorizontal: spacing.lg,
+              borderRadius: radius.md,
+              backgroundColor: c.surfaceAlt,
+              alignItems: 'center',
+              justifyContent: 'center',
+              opacity: pressed ? 0.7 : 1,
+            })}
+          >
+            <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.waterAddShort')}</Text>
+          </Pressable>
         </View>
         <View
-          style={{ flexGrow: 1, flexShrink: 1, flexBasis: 120 * scale, minWidth: 0, gap: 4 }}
-          accessible
-          accessibilityLabel={t('diary.waterA11y', { current: formatNumber(ml, locale), goal: formatNumber(goalMl, locale) })}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{ width: 96 * Math.min(scale, 1.3), height: 120 * Math.min(scale, 1.3), borderRadius: radius.md + 2, backgroundColor: c.waterSoft, overflow: 'hidden', alignItems: 'center', justifyContent: 'center' }}
         >
-          <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('diary.water')}</Text>
-          <Text style={{ color: c.text, fontSize: font.small + 1, fontVariant: ['tabular-nums'] }}>
-            <Text style={{ fontWeight: '700' }}>{liters(ml)}</Text>
-            {`\u00A0/\u00A0${liters(goalMl)}\u00A0L`}
-          </Text>
-          <View style={{ height: 6, backgroundColor: c.track, borderRadius: radius.pill, overflow: 'hidden' }}>
-            <View style={{ width: `${share * 100}%`, height: '100%', backgroundColor: c.water, borderRadius: radius.pill }} />
-          </View>
+          <Image source={WATER_GLASS} accessible={false} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
         </View>
-        <Pressable
-          onPress={() => change(ml + GLASS_ML)}
-          accessibilityRole="button"
-          accessibilityLabel={t('diary.waterAdd')}
-          style={({ pressed }) => ({
-            minHeight: TOUCH,
-            minWidth: 84,
-            paddingHorizontal: spacing.md,
-            borderRadius: radius.md,
-            backgroundColor: c.surfaceAlt,
-            alignItems: 'center',
-            justifyContent: 'center',
-            opacity: pressed ? 0.7 : 1,
-          })}
-        >
-          <Text style={{ color: c.brand, fontSize: font.small + 1, fontWeight: '700' }}>{t('diary.waterAddShort')}</Text>
-        </Pressable>
       </View>
       {editing ? (
         <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: spacing.sm }}>
