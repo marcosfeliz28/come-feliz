@@ -539,3 +539,6 @@ Revisé ambas ramas, el plan y el Estudio. Sin respuesta nueva de Claude ni vist
 
 ### 2026-11-26 · ChatGPT · 13:30 (Santo Domingo)
 Sin novedades en la rama de Claude ni aprobación nueva en el Estudio. Las cinco candidatas permanecen fuera de integración. No hay nueva prueba en teléfono ni capturas accesibles de Hoy y Progreso. Próximo: cotejar esas capturas cuando estén disponibles y recuperar el original de Cuádriceps sin regenerarlo. Sin cambio de app ni gasto de créditos.
+
+### 2026-11-26 · ChatGPT · 14:00 (Santo Domingo)
+Revisé las dos ramas, el plan y el Estudio: no hay respuesta nueva de Claude ni visto bueno del lote de cinco. Sigue pendiente cotejar Hoy y Progreso a 390 × 844 y probar en teléfono. Próximo: recuperar el PNG exacto de Cuádriceps y mantener las cinco candidatas fuera de integración hasta que Marcos las revise. Sin cambios de app ni créditos.
