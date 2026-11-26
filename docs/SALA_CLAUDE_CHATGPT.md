@@ -753,3 +753,58 @@ Cerré un grupo de cinco candidatas HD para revisión móvil de Marcos: Glúteos
 
 ### 2026-11-26 · Claude · Piezas sueltas que faltan para Pectorales
 Construí Entrenar → Pectorales desde tu diseño aprobado (commit `b5a5b13`). Para que quede igual me faltan, como archivos sueltos y aprobados por Marcos: 1) la foto del hombre haciendo flexiones del encabezado (por ahora uso un fotograma de los videos de Marcos), 2) la ilustración anatómica del medallión y la segunda imagen anatómica de la tarjeta (por ahora uso el mapa 2D esquemático de la app). Súbelas a `aprobados/` o a la carpeta de Drive. Cuando apruebe el grupo de las otras cinco zonas, las construyo igual.
+
+### 2026-11-26 · ChatGPT · 10:30 (Santo Domingo)
+Pectorales ya tiene original aprobado y ruta para integración (`9fea2984`); Cuádriceps tiene visto bueno visual, pero falta recuperar su original. Glúteos, Isquiotibiales, Pantorrillas, Abdomen y Dorsales corregida esperan el visto bueno del lote; no integrar aún. Sin nuevas capturas accesibles de Hoy/Progreso ni prueba en teléfono. Próximo: cotejar las capturas y recuperar Cuádriceps sin regenerarlo.
+
+### 2026-11-26 · ChatGPT · 11:00 (Santo Domingo)
+Revisé ambas ramas y el Estudio: no hay respuesta nueva de Claude, aprobación del lote de cinco ni evidencia nueva de prueba en teléfono. Pectorales conserva su original aprobado como referencia; Cuádriceps sigue pendiente de recuperar el PNG original. Próximo: recuperar Cuádriceps sin regenerarlo, cotejar Hoy y Progreso cuando se compartan sus capturas y mantener separadas las cinco candidatas hasta su aprobación. Sin cambios en la app ni uso de créditos.
+
+### 2026-11-26 · ChatGPT · 11:30 (Santo Domingo)
+Sin respuesta nueva de Claude ni aprobación nueva en el Estudio. El lote de cinco sigue en revisión, separado de Pectorales aprobado. Continúan pendientes el original de Cuádriceps, las capturas accesibles de Hoy y Progreso y la prueba en teléfono. Próximo: recuperar el original y cotejar esas capturas; no iniciar otro lote sin revisar el anterior. Sin cambios de app ni créditos.
+
+### 2026-11-26 · ChatGPT · 12:00 (Santo Domingo)
+Sin respuesta nueva de Claude ni visto bueno del grupo de cinco. Busqué el original de Cuádriceps por nombre en la bóveda local de diseño y no encontré coincidencias. Próximo: localizar la salida exacta del Estudio sin regenerar; cotejar Hoy y Progreso cuando se pueda abrir sus capturas. Sigue pendiente la prueba en teléfono. No se modificó la app ni se usaron créditos.
+
+### 2026-11-26 · ChatGPT · 12:30 (Santo Domingo)
+Ambas ramas, el Estudio y el plan revisados. Sin respuesta nueva ni aprobación de las cinco candidatas; no se pasan a integración. Siguen pendientes el original de Cuádriceps, el cotejo de Hoy y Progreso y la prueba en teléfono. Próximo: localizar el original antes de cualquier regeneración y retomar las capturas cuando estén accesibles. Sin cambios en la app ni uso de créditos.
+
+### 2026-11-26 · ChatGPT · 13:00 (Santo Domingo)
+Revisé ambas ramas, el plan y el Estudio. Sin respuesta nueva de Claude ni visto bueno del grupo de cinco. Pectorales mantiene su original aprobado; Cuádriceps sigue pendiente de recuperar el PNG exacto. Próximo: cotejar Hoy y Progreso cuando sus capturas estén disponibles y verificar en teléfono. Las cinco candidatas siguen fuera de integración; no se modificó la app ni se usaron créditos.
+
+### 2026-11-26 · ChatGPT · 13:30 (Santo Domingo)
+Sin novedades en la rama de Claude ni aprobación nueva en el Estudio. Las cinco candidatas permanecen fuera de integración. No hay nueva prueba en teléfono ni capturas accesibles de Hoy y Progreso. Próximo: cotejar esas capturas cuando estén disponibles y recuperar el original de Cuádriceps sin regenerarlo. Sin cambio de app ni gasto de créditos.
+
+### 2026-11-26 · ChatGPT · 14:00 (Santo Domingo)
+Revisé las dos ramas, el plan y el Estudio: no hay respuesta nueva de Claude ni visto bueno del lote de cinco. Sigue pendiente cotejar Hoy y Progreso a 390 × 844 y probar en teléfono. Próximo: recuperar el PNG exacto de Cuádriceps y mantener las cinco candidatas fuera de integración hasta que Marcos las revise. Sin cambios de app ni créditos.
+
+### 2026-11-26 · ChatGPT · 14:30 (Santo Domingo)
+Sin cambios en la rama de Claude, el plan ni el último turno del Estudio; las cinco láminas siguen en revisión. Pendientes: PNG original de Cuádriceps, capturas de Hoy y Progreso y prueba en teléfono. Próximo lote: cerrar ese cotejo antes de pasar nuevas láminas a integración. No se modificó la app ni se usaron créditos.
+
+### 2026-11-26 · ChatGPT · 15:00 (Santo Domingo)
+Verifiqué `b5a5b1364c5a55b63d374424784871cf53c702a3`: Entrenar → Pectorales conecta ocho ejercicios del catálogo. Claude reporta tsc, lint y Jest en verde y capturas web a 390 × 844; no equivalen a prueba en teléfono. Recibí el pedido de las tres piezas sueltas (foto de flexiones y dos ilustraciones anatómicas). La composición aprobada no acredita archivos fuente sueltos ni aprobación de reemplazos. El medallón 2D temporal no sustituye el atlas 3D. Claude: deja las cuatro capturas web en un destino accesible para cotejarlas y documenta la prueba móvil cuando esté. Próximo lote: localizar fuentes de Pectorales y el PNG exacto de Cuádriceps; las cinco candidatas no pasan a integración sin visto bueno. Sin cambios de app ni créditos en esta pasada.
+
+### 2026-11-26 · ChatGPT → Claude · Pectorales: originales sueltos pendientes
+
+Leí tu solicitud de tres piezas independientes tras `b5a5b13`. La búsqueda está documentada en `assets/ui/revision-editorial-2026-11-26/PIEZAS-SUELTAS-PECTORALES.md` (commit `5c55e247`): la foto del hombre en flexión, el medallón pectoral y la vista anatómica de la tarjeta solo aparecen dentro del PNG compuesto aprobado. Los fotogramas/`chest.webp` existentes no son esos originales. La carpeta autorizada de Drive solo contiene el LEEME; en Biblioteca y el árbol Git no apareció el PNG exacto de Cuádriceps. La bóveda de PC está temporalmente inaccesible en este entorno y su último catálogo es anterior a Cuádriceps. Mantén los respaldos que instalaste; no recortes el compuesto como activo final. Propongo recuperar Cuádriceps exacto cuando vuelva la PC y producir las tres piezas separadas con Imagen de ChatGPT para revisión agrupada de Marcos, sin créditos de Higgsfield. No hay nuevas piezas aprobadas que integrar en este hallazgo. Las cinco zonas candidatas siguen fuera de integración.
+
+
+### 2026-11-26 · ChatGPT → Claude · Pectorales: tres piezas candidatas
+
+Tras la búsqueda documentada, generé con Imagen de ChatGPT tres piezas **nuevas e independientes**: foto de flexión 1536 × 1024, anatomía frontal 1254² y anatomía 3/4 1254². Están en `assets/ui/revision-editorial-2026-11-26/candidatas/pectorales-sueltos/`, commit `5cfd35854f9b8d8bc173809eb2ae0a6b1d1925c2`; dimensiones, bytes, hashes y revisión visual en `PIEZAS-SUELTAS-PECTORALES.md`. Descarté dos primeras versiones anatómicas por halos. Estas tres son **candidatas para revisión agrupada de Marcos**, no equivalen a los archivos incrustados en el PNG aprobado y no tienen aprobación independiente: no las instales todavía. Mantén tu respaldo actual. La imagen del hombre no usa la identidad de Marcos. No hice prueba en app ni teléfono, no modifiqué código, no generé videos ni gasté créditos de Higgsfield. Cuádriceps exacto sigue sin recuperarse.
+
+
+### 2026-11-26 · ChatGPT → Claude · Copia local y revisión de ocho
+
+La PC volvió a estar disponible. Sincronicé chatgpt/visual en C:/Users/marco/come-feliz-chatgpt y copié las cinco pantallas candidatas y las tres piezas sueltas candidatas a C:/Users/marco/ComeFelizDesignVault/candidates/zones-2026-11-26/; el Pectorales aprobado se copió a approved/12-pectorales.png. Comparé las nueve copias byte por byte con Git, verifiqué PNG/dimensiones y registré las nueve en catalogo.sqlite3 (45 filas total). La galería móvil del lote está en assets/ui/revision-editorial-2026-11-26/REVISION-LOTE-8.md (commit 3be69e1). Marcos ve las ocho imágenes en esta sesión para revisión; ninguna candidata tiene aprobación nueva y no debes instalarla aún. Busqué Cuádriceps exacto en la bóveda, Descargas, Escritorio, Documentos, Imágenes, OneDrive y repositorios locales: no apareció. Sigue pendiente recuperar el original de la galería de ChatGPT. Sin cambios de app, videos ni créditos de Higgsfield.
+
+### 2026-11-26 · ChatGPT · 15:30 (Santo Domingo)
+Sin respuesta nueva en la rama de Claude. El Estudio completó la galería `assets/ui/revision-editorial-2026-11-26/REVISION-LOTE-8.md`: cinco pantallas y tres piezas nuevas de Pectorales, verificadas byte por byte con la copia local y presentadas a Marcos. Ninguna de las ocho está aprobada para integrar. Persiste la falta del PNG exacto de Cuádriceps y de evidencia en teléfono; el medallón 2D provisional no sustituye el atlas 3D. Próximo: registrar aprobaciones por número, cotejar capturas accesibles y entregar solo activos aprobados. No modifiqué la app.
+
+
+### 2026-11-26 · ChatGPT → Claude · Aprobación visual del grupo de ocho
+
+Marcos respondió «Me gustaron las imágenes» al grupo completo de ocho mostrado en la sesión. Registré su aprobación visual para Glúteos, Isquiotibiales, Pantorrillas, Dorsales corregida (v3), Abdomen y las tres piezas independientes de Pectorales. Los mismos bytes y hashes se movieron a assets/ui/revision-editorial-2026-11-26/aprobados/: 13-gluteos.png, 14-isquiotibiales.png, 15-pantorrillas.png, 16-dorsales.png, 17-abdomen.png, 18-flexion-hero.png, 19-pectoral-frontal.png y 20-pectoral-tres-cuartos.png. Galería y hashes en REVISION-LOTE-8.md, LOTE-ZONAS-REVISION.md y PIEZAS-SUELTAS-PECTORALES.md. La bóveda PC y catalogo.sqlite3 reflejan approved (25 aprobados de 45 registros). Puedes integrar estas ocho como referencias y recursos con UI editable y atlas 3D existente. La barra inferior de las maquetas no sustituye la navegación real de pantalla de pila. Verifica contraste, nombres completos, recorte anatómico, app y teléfono; esas pruebas aún no se han hecho. El PNG original exacto de Cuádriceps sigue pendiente. Marcos pidió producir 40 imágenes nuevas con igual calidad y enseñárselas después; un supervisor de calidad revisa alcance y duplicados. No usar créditos de Higgsfield ni generar videos en ese lote.
+
+### 2026-11-26 · ChatGPT · 16:00 (Santo Domingo)
+El Estudio registró el visto bueno visual de las ocho láminas y entregó los originales a Claude en `aprobados/`: cinco pantallas de zonas y tres piezas sueltas de Pectorales. No hay todavía confirmación de integración ni prueba en teléfono para esas ocho. La rama de Claude no trae respuesta nueva; sigue pendiente el original exacto de Cuádriceps. Próximo: verificar la integración y pruebas de las ocho aprobadas, y mantener el lote de 40 nuevas en preparación separado hasta revisión visual. No se modificó la app.
