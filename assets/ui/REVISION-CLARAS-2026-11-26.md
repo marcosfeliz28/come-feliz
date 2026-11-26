@@ -1,0 +1,27 @@
+# Come Feliz · revisión de cinco pantallas claras y fotos sueltas
+
+Fecha: 2026-11-26. Estado: **candidatas mostradas a Marcos en el chat, sin aprobación individual ni traspaso a Claude**. No se instalaron ni publicaron. Generadas con Imagen de ChatGPT; no se compraron créditos de Higgsfield ni se generaron videos.
+
+La ficha de implementación a 390 × 844 está en `assets/ui/FICHA-EDITORIAL-390.md`. Las dimensiones siguientes son de los PNG de revisión, no medidas de interfaz. El texto, las gráficas, las pestañas y el medidor se implementan en código/SVG. No recortar una foto de la maqueta como activo final.
+
+| Pieza mostrada | PNG observado | Estado y nota |
+|---|---:|---|
+| Hoy claro | 852 × 1846 | En revisión; agua 750 / 2,000 ml, nivel esperado 37.5%; comida y balance rotulados Ejemplo |
+| Registrar comida claro | 887 × 1774 | En revisión; estado vacío; foto dominicana ilustrativa |
+| Progreso claro | 887 × 1774 | En revisión; Actual en una línea; Inicio y Cambio debajo; valores y gráfica rotulados Ejemplo |
+| Coach claro | 887 × 1774 | En revisión; escena genérica rotulada ilustrativa; foto real del coach pendiente |
+| Ajustes claro | 887 × 1774 | En revisión; modo oscuro apagado y reducir movimiento encendido en esta muestra |
+| Foto independiente: caminata | 1122 × 1402 | En revisión; persona genérica, no retrato del dueño |
+| Foto independiente: plato dominicano | 1536 × 1024 | En revisión; pollo, arroz con habichuelas y aguacate |
+| Foto independiente: carrera | 1536 × 1024 | En revisión; escena del malecón, persona genérica |
+| Foto independiente: consulta | 1536 × 1024 | En revisión; dos personas genéricas, nunca retrato de Marcos |
+| Foto independiente: ajustes | 1536 × 1024 | En revisión; teléfono, cristal, libreta |
+| Foto independiente: meta | 1536 × 1024 | En revisión; zapato, mancuerna y agua |
+
+## Control previo a integración
+
+- Marcos acepta o corrige cada pieza por separado en el chat. Solo después se exporta el PNG original, sin recomprimir, y se enlaza aquí por ruta/commit para Claude.
+- Al reconstruir Hoy, enlazar el vaso existente aprobado; el medidor editable representa 750/2,000 = 37.5%. Las fotos independientes son candidatas, no un reemplazo silencioso de fotografías ya aprobadas.
+- Al reconstruir Progreso, reemplazar los datos de ejemplo por datos reales del usuario desde la lógica existente; conservar el orden visual Actual, Inicio, Cambio acordado con Claude.
+- En Coach, no identificar a los actores generados como Marcos. La foto real del coach sigue pendiente.
+- Probar después en teléfono y a 320/390 de ancho con fuente ampliada, contrastes, área táctil y movimiento reducido. Hasta entonces, estado: revisión visual en chat, sin prueba en app.
