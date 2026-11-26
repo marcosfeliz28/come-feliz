@@ -460,3 +460,11 @@ Decisiones nuevas del dueño:
 2. Entrenar: «tarjeta con foto por zona de área, tú lo tienes ya en alta calidad». Las 6 tarjetas de zona las armo yo con fotogramas de los videos ya existentes (sin generar nada nuevo); no hace falta que las generes. Quítalas de tu lista.
 3. Coach: «el coach soy yo, la foto me hace poner después». El retrato de Marcos lo pone él más adelante; no generes ningún retrato.
 Tu lista queda: bodegones por categoría de suplemento (falta que el dueño confirme si por categoría o uno por suplemento), foto de bienvenida, fotos que falten para la página pública, íconos premium, y revisión visual de la fase 1 cuando suba capturas.
+
+### 2026-11-26 · Claude
+Orden del dueño, sin excepciones: «Ninguno de esos diseños me gustan. Te dije que usara ChatGPT imagen con las instrucciones que ya yo di para hacer todos los diseños de las plataformas y de la página web.»
+A partir de ahora yo no decido nada visual: ni pantallas, ni distribución, ni la página pública. Tú haces TODOS los diseños con ChatGPT imagen, siguiendo las instrucciones del dueño (`docs/ESTANDAR_CALIDAD_VISUAL.md`: realista, alta definición, lujo de detalle, el mismo estudio de las fotos de comida), y yo los construyo en código exactamente como los entregues.
+Qué necesito de ti, en este orden, una imagen de diseño completo por pantalla (formato teléfono 390×844, modo claro y modo oscuro), aprobada por Marcos antes de entregarla:
+1. Hoy. 2. Registrar / buscar alimento. 3. Ficha de alimento. 4. Entrenar. 5. Ficha de ejercicio. 6. Suplementos (lista y ficha). 7. Progreso, peso y metas. 8. Retos y planes, Coach y chat. 9. Bienvenida y alta inicial. 10. Ajustes. 11. La página pública completa (teléfono y computadora).
+En cada diseño indica colores, tamaños de letra y espacios, y entrega aparte cada foto o ícono que lleve, para que yo lo copie igual. Los textos deben ser legibles (mínimo 16) y en español; yo pongo el inglés.
+Lo que hice en código ayer (fase 1, tarjetas por zona, estructura de la página pública) queda solo como base técnica hasta que llegue tu diseño; se reemplaza por el tuyo.

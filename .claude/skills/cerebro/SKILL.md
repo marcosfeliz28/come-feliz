@@ -19,6 +19,12 @@ description: Forma de trabajo del proyecto Come Feliz. El dueño habla y debate 
   pantallas) de **todas las áreas** son de ChatGPT. **El Cerebro y los ayudantes nunca generan imágenes** (nada de
   Higgsfield, Canva ni otra herramienta de IA de imagen) **y nunca diseñan**: solo **integran** los archivos de
   ChatGPT, los conectan en el código y los **prueban**. Las capturas de las pruebas son solo para comprobar.
+- **Refuerzo del dueño (26 nov 2026):** «Ninguno de esos diseños me gustan. Te dije que usara ChatGPT imagen con las
+  instrucciones que ya yo di para hacer todos los diseños de las plataformas y de la página web.» Eso incluye la
+  distribución de cada pantalla, la página pública, los cortes de foto y las tarjetas: ningún ayudante cambia el
+  aspecto ni el orden de una pantalla por su cuenta (ni siguiendo auditorías externas). Primero ChatGPT entrega el
+  diseño con ChatGPT imagen y Marcos lo aprueba; después se construye igual. Solo se arreglan sin diseño los errores
+  que rompen la app o la accesibilidad básica.
 
 ## El equipo
 
