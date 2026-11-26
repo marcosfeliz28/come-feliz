@@ -28,3 +28,7 @@ La dirección es la de una **revista médica contemporánea de alta gama aplicad
 ## Referencia de composición
 
 La última alternativa editorial de «Hoy» mostrada a Marcos (foto dominante de pollo, arroz, habichuelas y aguacate; retícula abierta; títulos serif; datos precisos; agua y movimiento compactos) es **referencia de estilo**, pendiente de aprobación específica. La primera pareja de «Hoy» y sus iteraciones de tarjetas apiladas no fijan el estilo.
+
+## Realismo humano y movimiento · corrección de Marcos
+
+La referencia de calidad para personas en ejercicio es la portada existente `assets/come-feliz/exercises/posters/09-caminata-marcos.jpg`: cuerpo completo, proporciones naturales, gesto y apoyo creíbles, tejido deportivo y luz de estudio. Úsala como **vara de realismo**, no como autorización para copiar el rostro o fabricar un retrato de Marcos. En paneles de contenido como Movimiento y Entrenar, prefiere una foto editorial realista y específica del estado a un monigote o dibujo plano, siempre que no confunda una actividad no registrada con un registro real. Si el estado es vacío, rotula claramente «Sin movimiento registrado» y muestra la foto como ilustración de la acción disponible. Mantén iconos pequeños de navegación simples para conservar legibilidad y accesibilidad. Revisa manos, pies, contacto con suelo, prendas, sombras, postura y anatomía a tamaño completo antes de presentar una candidata.
