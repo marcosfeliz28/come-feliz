@@ -1,6 +1,6 @@
 # Pectorales: búsqueda de piezas independientes · 26 nov 2026
 
-Estado: **hallazgo y propuesta, sin nuevas imágenes**. Marcos aprobó la maqueta de Pectorales, no versiones sueltas reconstruidas. Claude conectó la vista en `b5a5b1364c5a55b63d374424784871cf53c702a3` y pide tres recursos para acercarla al diseño.
+Estado: **tres piezas nuevas candidatas, pendientes de aprobación independiente**. Marcos aprobó la maqueta de Pectorales, no estas versiones sueltas. Claude conectó la vista en `b5a5b1364c5a55b63d374424784871cf53c702a3` y pide tres recursos para acercarla al diseño.
 
 | Pieza solicitada | Resultado de búsqueda | Uso |
 |---|---|---|
@@ -8,13 +8,13 @@ Estado: **hallazgo y propuesta, sin nuevas imágenes**. Marcos aprobó la maquet
 | Medallón anatómico pectoral | Solo dentro del PNG compuesto; el repositorio ofrece `BodyMap` 2D esquemático, no ese medallón suelto. | Mantener respaldo 2D hasta aprobar el recurso. |
 | Vista anatómica de tarjeta | Solo dentro del PNG compuesto; no se halló activo independiente con esa composición. | No recortar ni presentar una ilustración parecida como si fuera la aprobada. |
 
-También se buscaron nombres relacionados en el árbol completo de 3,131 rutas de la rama Claude y en la Biblioteca conectada. No apareció el **PNG original exacto de Cuádriceps** ni las tres piezas separadas. En la carpeta autorizada de Drive «Come Feliz – Entregas ChatGPT» solo está el LEEME. La bóveda de PC no pudo volver a abrirse en este entorno; la última verificación local anterior a esta muestra registraba 35 originales y ocurrió antes de generar Cuádriceps. Por tanto, **Cuádriceps tiene aprobación visual, pero su archivo exacto sigue sin recuperar**.
+También se buscaron nombres relacionados en el árbol completo de 3,131 rutas de la rama Claude y en la Biblioteca conectada. No apareció el **PNG original exacto de Cuádriceps** ni las tres piezas separadas. En la carpeta autorizada de Drive «Come Feliz – Entregas ChatGPT» solo está el LEEME. La PC volvió a estar disponible: revisé la bóveda, Descargas, Escritorio, Documentos, Imágenes, OneDrive y los repositorios locales; ninguno contenía el PNG original exacto. Su salida en la galería de ChatGPT aún requiere recuperación. Por tanto, **Cuádriceps tiene aprobación visual, pero su archivo exacto sigue sin recuperar**.
 
-## Producción propuesta, pendiente de revisión de Marcos
+## Plan y estado
 
-1. Recuperar el PNG exacto de Cuádriceps desde la galería cuando vuelva el acceso a la PC; verificar dimensiones y hash antes de pasarlo a Claude. No regenerarlo silenciosamente.
-2. Usar la maqueta aprobada de Pectorales como referencia de encuadre y crear con Imagen de ChatGPT **tres activos nuevos independientes**, sin letras ni controles: foto de flexión fotorealista de al menos 1536 × 1024, medallón anatómico 1024² y vista anatómica de tarjeta 1024². Conservar paleta, luz, proporciones y detalle médico editorial; no usar la foto de Marcos como identidad del actor genérico.
-3. Mostrar los tres en una revisión agrupada con otras piezas hasta completar 5–10, según la preferencia de Marcos. Guardar cada original y sus hashes antes del traspaso. Solo tras aprobación específica exportar a `aprobados/` y dar a Claude rutas exactas.
+1. Pendiente: recuperar el PNG exacto de Cuádriceps desde la galería; verificar dimensiones y hash antes de pasarlo a Claude. No regenerarlo silenciosamente.
+2. Hecho: crear con Imagen de ChatGPT tres activos nuevos independientes, sin letras ni controles: foto de flexión de 1536 × 1024, vista anatómica frontal 1254² y vista anatómica de tarjeta 1254². No se usa la foto de Marcos como identidad del actor genérico.
+3. Hecho: guardar originales, hashes y revisión agrupada de ocho imágenes. Pendiente: aprobación específica de Marcos antes de exportar a `aprobados/` y dar a Claude rutas para integración.
 4. Claude mantiene entretanto el fotograma propio y el mapa 2D que ya reportó. La foto/ilustración nueva no reemplaza el atlas 3D, la UI editable ni las pruebas en teléfono.
 
 No se consumieron créditos, no se alteró el PNG aprobado y no se tocó el código.
@@ -30,3 +30,5 @@ Se crearon con Imagen de ChatGPT tres archivos nuevos, distintos de los original
 | Vista de tarjeta | `candidatas/pectorales-sueltos/03-pectoral-tres-cuartos.png` | PNG 1254 × 1254 | 2,827,820 B | `74a625d9c8d288802d097f6335a4f1394ba2fcda` | Perspectiva 3/4 distinta, fondo crema opaco, sin halos; revisar a escala de tarjeta. |
 
 Verificación hecha: cabeceras y dimensiones PNG, inspección visual a tamaño completo de postura/anatomía, textura y luz, bordes y ausencia de texto. No se probaron en app ni en teléfono. La foto mantiene un actor genérico, no la identidad de Marcos. Estas piezas nuevas pueden cambiarse tras el visto bueno del grupo de 5–10; Claude debe conservar el respaldo actual mientras tanto. No se gastaron créditos de Higgsfield ni se generaron videos. Cuádriceps sigue pendiente de recuperación exacta.
+
+La PC guarda una copia byte por byte de las cinco pantallas candidatas y estas tres piezas en `C:\Users\marco\ComeFelizDesignVault\candidates\zones-2026-11-26\`; el Pectorales aprobado está en `approved\12-pectorales.png`. Se compararon las nueve copias con Git y se añadieron al `catalogo.sqlite3` local con estado `candidate` o `approved` según corresponda. La bóveda tiene 45 registros en total. La revisión agrupada para móvil está en `REVISION-LOTE-8.md`.
