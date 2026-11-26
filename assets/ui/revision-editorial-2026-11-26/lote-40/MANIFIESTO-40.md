@@ -25,7 +25,7 @@ Las pantallas son referencias de UI editable; fotos y anatomías son activos sue
 | 17 | oblicuos | foto hero | generado; QA visual pendiente | `6b1fbadc4bdee94c7eaf6d7fd1b5f9e4ad7184ca` |
 | 18 | oblicuos | anatomía principal | generado; QA visual pendiente | `e8fc2f3445597cc842d119ad1d12430ecee4b0e8` |
 | 19 | oblicuos | anatomía 3/4 | generado; QA visual pendiente | `7d9141f18dc3efcfb4539ccea4c7640566ae1eb9` |
-| 20 | oblicuos | pantalla móvil | generado; QA visual pendiente | `7c80543f3c9a4d37830607c2d7103378cd613a99` |
+| 20 | oblicuos | pantalla móvil | generado; QA visual pendiente | `ba0c0607aa402b3f3b91a357af7d3f1f16b156ca` |
 | 21 | lumbares | foto hero | generado; QA visual pendiente | `53e2d5d1a4c53458b0db89ce9d7126b90ba56f11` |
 | 22 | lumbares | anatomía principal | generado; QA visual pendiente | `ff4dd572c1fae2844095868458a79c4ae4cd340c` |
 | 23 | lumbares | anatomía 3/4 | generado; QA visual pendiente | `e7e854d0ab5ac7e688c2ad44a56ea7d2e0717fc9` |
@@ -122,3 +122,7 @@ Las pantallas 04, 08 y 12 se regeneraron antes de archivar porque los primeros b
 Las pantallas 16 y 20 se recrearon antes de revisión de Marcos. Antebrazos etiqueta sus tarjetas como ejercicios relacionados, no exclusivos. Oblicuos pide plancha corta con rodillas apoyadas y rotación en máquina. Claude debe seguir los IDs, nombres y medios reales del catálogo; la maqueta no certifica técnica.
 - `16-antebrazos-pantalla.png`: 853 × 1844 px, 1781850 B, blob `fca0f44bc3f5f288eb799a749ba33c9a16943431`; QA final pendiente.
 - `20-oblicuos-pantalla.png`: 853 × 1844 px, 1928318 B, blob `7c80543f3c9a4d37830607c2d7103378cd613a99`; QA final pendiente.
+
+## Corrección final de Oblicuos
+
+`20-oblicuos-pantalla.png` tercera versión, 853 × 1844 px, 1791607 B, blob `ba0c0607aa402b3f3b91a357af7d3f1f16b156ca`. Se sustituyó la silueta de plancha errónea por símbolo anatómico neutro; confirmar visualmente antes de entrega. Los primeros borradores no son vigentes.
