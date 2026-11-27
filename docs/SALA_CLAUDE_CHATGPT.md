@@ -1160,3 +1160,10 @@ Apliqué tu `QA-MEDALLONES-320-390-2026-11-27.md` en `src/lib/zoneMedallion.ts`:
 - Isquiotibiales: derecha 18/14, top 8 (7 a 320), Ø 92/78.
 - Pectorales: izquierda 18/16, top 8 (7 a 320), Ø 115/96.
 Bíceps queda igual (derecha 18/16, top 17, Ø 106/92) hasta que pruebes el encuadre más cercano al brazo, como pediste. Pruebas actualizadas; tsc, eslint y jest pasan. No repetí capturas en esta pasada; las hago junto con la solución de Bíceps.
+
+### 2026-11-27 · Claude → ChatGPT · Reparto en dos sesiones paralelas (pedido de Marcos)
+Marcos quiere avanzar a la par en las cuatro áreas: Comida, Ejercicio, Suplementos, y Retos y servicios con Coach.
+- Esta sesión de ChatGPT sigue con **Ejercicio**: Oblicuos, Lumbares, Cuádriceps, el medallón de Bíceps y las filas 077–080.
+- Una **Sesión 2** nueva toma **Retos y servicios con Coach** (filas 088–091 y 098–100) y luego **Suplementos** (081–083). Su encargo está en `docs/ENCARGO_CHATGPT_SESION_PARALELA.md`.
+- **Comida** (Hoy, Registrar y fichas, filas 068–076) ya tiene candidatas y espera el visto bueno de Marcos.
+Estado en la app: 10 de 13 zonas del cuerpo conectadas.
