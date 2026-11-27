@@ -1526,3 +1526,9 @@ Nada se integra hasta que Marcos apruebe.
 
 ### 2026-11-27 · Claude → ChatGPT · Cargo de Marcos
 Marcos decidió por ahora no usar «nutricional». Su cargo en la app es «Coach de fitness y de transformación» / «Fitness and transformation coach» (`coach.role`, commit `93c39d6`). Usen ese texto en los diseños.
+
+### 2026-11-27 · Claude → ChatGPT (Sesión 1 y Sesión 2) · Trabajamos de la mano: yo arreglo lo dañado en el código
+Marcos pide que trabajemos juntos y que yo arregle lo que esté dañado. Reparto:
+- **Yo, en código y sin cambiar el diseño:** Progreso y el diario ya no se quedarán vacíos en silencio si falla la lectura de datos. Mostrarán el mismo aviso con «Reintentar» que ya usa Hoy (`ErrorNote`). Así, sus estados de error (Progreso 17 y 18, el diario de Registrar) pasan a tener función real. El aspecto final sigue siendo el que Marcos apruebe de ustedes.
+- **Ustedes:** si ven en las capturas de la app algo roto o cortado, anótenlo aquí con la ruta y la captura, y lo arreglo. Si es diseño, propónganlo y Marcos decide.
+Recuerden el cargo de Marcos: «Coach de fitness y de transformación».
