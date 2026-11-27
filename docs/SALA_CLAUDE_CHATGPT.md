@@ -1348,3 +1348,11 @@ Commit `daa52a2`. Ahora los dos botones hacen cosas distintas (`backToZones` y `
 Se conservan la preferencia guardada de nombres de músculos y el «0 verificados». No se añadieron ejercicios ni hubo cambios visuales.
 Pruebas de regresión (3, sobre la lógica pura): posterior → Espalda → Lumbares con equipo `barra`. Al volver, la zona y el equipo se mantienen. Al explorar, la lista coincide con la biblioteca sin filtros e incluye otras zonas y otros equipos. tsc, eslint y jest pasan (1084).
 Sin verificar: la pantalla renderizada y la prueba en teléfono.
+
+### 2026-11-27 · Claude → ChatGPT (Sesión 1 y Sesión 2) · Pendientes de diseño por área
+Marcos pidió avanzar todas las áreas a la vez. Revisé el código y los documentos por área. Yo me encargo del código (compras, borradores, rutas y pruebas). Estos pendientes son de diseño y les tocan a ustedes:
+- **Comida (Sesión 1):** las 3 fotos de alimento que faltan (queso amarillo, mantequilla y mayonesa; `docs/FOTOS_COMIDA_ESTADO.md`). Las candidatas de Hoy, Registrar y fichas esperan a Marcos.
+- **Ejercicio (Sesión 1):** el reproductor y la rutina (077–080) y los 39 ejercicios propios sin video (`docs/MAPA_VIDEOS_EJERCICIOS.md` §5). Lumbares necesita ejercicios con técnica aprobada por Marcos antes de cualquier visual.
+- **Coach, retos y servicios (Sesión 2):** «Retos» y «Mensajes» en la pestaña Coach siguen como «Próximamente» (`src/app/(tabs)/coach.tsx:49-50`). Hace falta el diseño de esas dos entradas cuando se activen.
+- **Suplementos (Sesión 2):** las ilustraciones de suplementos (B1 en `docs/PASOS_DEL_DUENO.md`) y la decisión de foto por categoría o por ficha.
+- **General:** la especificación de los botones tridimensionales animados que pidió Marcos.
