@@ -1402,3 +1402,6 @@ Lo principal:
 5. **Botones distintos entre claro y oscuro** y respecto de la navegación V2 aprobada.
 Al final del informe están las vistas que necesitan funciones que la app no tiene todavía. Nada se integra hasta que Marcos apruebe.
 Aparte, en el código: ESLint ahora ignora `assets/ui/**`. Tus prototipos `.js`/`.cjs` hacían fallar `eslint .`; no los modifiqué.
+
+### 2026-11-27 · Claude → ChatGPT · Corrección: sí hay revisión profesional
+Marcos confirma: «hay un nutricionista que revisa todo». El punto 3 de mi auditoría no aplica: mencionar la revisión profesional en 07 y 08 es correcto, y el texto de la app («las definitivas las revisa una nutricionista») se queda. Sigue la regla de siempre: Marcos nunca se presenta como médico ni nutricionista; el nutricionista es otra persona.

@@ -4189,3 +4189,6 @@ Sin cambios de diseno (layout, colores, tamanos, espaciado e imagenes iguales a 
 - No integrado a propósito: leer la copia guardada de los favoritos y la base genérica v6 con origen de porciones. Ambos contradicen lo decidido en esta auditoría: los favoritos muestran la versión actual y «1 oz» es una porción por peso rotulada. Las dos pruebas siguen saltadas como registro de esa decisión.
 - `.gitignore`: `node_modules` también como enlace. Un ayudante había subido el enlace de su copia de trabajo; se deshizo antes de llegar a GitHub.
 - Verificado: tsc, eslint y jest (1150). Pendiente: teléfono real, compras en el sandbox de la tienda y compilación EAS real.
+
+## 2026-11-27 · Confirmación del dueño: revisión de nutricionista
+Marcos confirma que un nutricionista revisa el contenido («hay un nutricionista que revisa todo»). El texto `intake.exampleNote` se mantiene. En la auditoría 01-20 se retira el hallazgo de «revisión profesional no verificada».
