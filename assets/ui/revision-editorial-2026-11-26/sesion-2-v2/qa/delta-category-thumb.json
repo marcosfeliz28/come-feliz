@@ -1,0 +1,16 @@
+{
+  "time": "2026-11-27T09:24:46.115641+00:00",
+  "author": "root",
+  "scope": "editorial.css .category-thumb only",
+  "change": "height:auto defeats HTML height384 so aspect-ratio square applies to category thumbnails",
+  "affectedPages": [
+    "categorias"
+  ],
+  "alreadyRenderedUnaffected": [
+    "coach",
+    "servicios",
+    "reto",
+    "plan"
+  ],
+  "traceability": "Retain real sourceHashes for previous PNG; no fabricated rerender. Catalog will render corrected CSS after A DOM retest."
+}

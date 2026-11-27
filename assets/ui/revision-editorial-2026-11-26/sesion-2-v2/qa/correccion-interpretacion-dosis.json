@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-27T10:46:51.096070+00:00",
+  "sourceRef": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+  "sourcePath": "docs/ENCARGO_CHATGPT_SESION_PARALELA.md",
+  "quote": "Las dosis que ya están en el catálogo (con su fuente oficial o la etiqueta del fabricante) se mantienen; no las quites del diseño.",
+  "finding": "La interpretación anterior sin dosis era incorrecta. Se conserva historia y se corrige alcance antes del cierre.",
+  "before": {
+    ".agents/skills/come-feliz-editorial/SKILL.md": "5af5b695cdcf686e0aa619f390daee35c6c643baff1038f4eecc4fcf3e3a5348",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md": "3341c646f4d17505ba9a091ad6c8963198fa4bc988625d34ef4c8041835229c7",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/RECUENTO-Y-ENCARGO.md": "611449036dd9e94b3f03afcdfd08b043fc87ac8336cc00780e9aebbc5518081f"
+  },
+  "after": {
+    ".agents/skills/come-feliz-editorial/SKILL.md": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md": "fb083c44a01e53e93c7216ec7d5b116c1abae45277eb4d98e7c83ca1433b6195",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/RECUENTO-Y-ENCARGO.md": "45973bb86ccaed3450300d9f7fc049b08839e4426d33c24bd206ff5c421e3136"
+  },
+  "uiStatus": "pendiente bloque exacto y revisión de dos fichas; app intacta"
+}

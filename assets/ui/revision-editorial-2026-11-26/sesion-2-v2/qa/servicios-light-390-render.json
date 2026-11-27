@@ -1,0 +1,65 @@
+{
+  "id": "servicios-light-390",
+  "spec": {
+    "id": "servicios-light-390",
+    "page": "servicios",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plans.tsx y textos ES/EN: Vista previa compacta, compra apagada, Reto/Plan distinguibles y glúteos No disponible sin enlace. Evitar tarjetas y avisos repetidos; datos y acciones priorizados."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=servicios&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T09:11:40.390Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/servicios-light-390.png",
+  "sha256": "dd4c4782487056da73c5fd2f147ab48c707e867f2dedcee76cd306b504b12131",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "06d75a0472f3219fc47b8eae28d25ab742381d47797b3150a9962d3293e910d1",
+    "modules/coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+    "modules/forms-chat.js": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Retos y planes",
+    "contentHeight": 781,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:19:04.161318+00:00",
+    "evidence": "Composición tipográfica sobria, preview compacto y productos diferenciados. Viudas de día por día y en glúteos corregidas localmente sin cambio de contenido; no compra ni falsa ruta biblioteca. A y B PASS exactos."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/servicios-light-390-independent.md",
+    "sha256": "dd4c4782487056da73c5fd2f147ab48c707e867f2dedcee76cd306b504b12131"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:19:04.161318+00:00",
+    "sha256": "dd4c4782487056da73c5fd2f147ab48c707e867f2dedcee76cd306b504b12131",
+    "evidence": "PNG reabierto tras A editorial y B producto: SHA dd4c4782…12131 verificado, frases completas y estado no disponible legible. Rechazo v1 conservado; candidato sin aprobación Marcos."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/servicios-light-390-product.md",
+    "sha256": "dd4c4782487056da73c5fd2f147ab48c707e867f2dedcee76cd306b504b12131"
+  }
+}

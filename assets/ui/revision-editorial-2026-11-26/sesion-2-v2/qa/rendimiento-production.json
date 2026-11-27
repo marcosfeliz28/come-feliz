@@ -1,0 +1,62 @@
+{
+  "id": "rendimiento",
+  "sourceGenerated": "/workspace/generated_images/exec-4429a69a-faf1-4bd0-96bb-a5c1d0c76c8b.png",
+  "time": "2026-11-27T08:46:22.901549+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "triple-check-complete-candidate",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/rendimiento-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2574496,
+      "sha256": "313b972939de302e5cfde7739b08af3206d40899b88790eac8467fbd46714644"
+    },
+    {
+      "file": "art/rendimiento-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 232770,
+      "sha256": "20847c7f154fe869d053e404c7e66308e3222028d1bf09aa10813dde31337878"
+    },
+    {
+      "file": "art/rendimiento-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 37488,
+      "sha256": "06d6beb68437d0c89b8a60a0b81b8838e6e0c8749c7fbece938a16e9e934bc69"
+    }
+  ],
+  "independentReview": "qa/rendimiento-independent.md",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Polvo, cuenco, cuchara de acero y toalla enteros; veta/material cepillado/rizo diferenciados, no geometría fundida. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.142224+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:47:45.793645+00:00",
+    "verdict": "PASS",
+    "evidence": "Original y384 reabiertos. Acero cepillado limpio y vacío, cuenco íntegro, polvo/lino/toalla con textura diferenciada, sombra física. Hash final intacto; forma genérica sin eficacia/dosis."
+  },
+  "independentProductReview": "qa/rendimiento-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}

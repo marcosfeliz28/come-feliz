@@ -1,0 +1,1661 @@
+{
+  "checkedAt": "2026-11-27T10:49:50.289Z",
+  "responsible": "/root/editorial_supplements",
+  "scope": "Cambio local de datos/HTML y prueba Chromium DOM; sin PNG, PDF, CSS, src ni integración",
+  "snapshot": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+  "module": "modules/supplements.js",
+  "oldHash": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97",
+  "newHash": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+  "reverseDeltaRestoresPreviousHash": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97",
+  "sourceCatalogPath": "src/data/supplements/batch-01.json",
+  "sourceCatalogSha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+  "sourceDoseObjects": [
+    {
+      "id": "spirulina",
+      "dose": {
+        "kind": "studied",
+        "text": {
+          "es": "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+          "en": "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months."
+        },
+        "source": "https://medlineplus.gov/druginfo/natural/923.html"
+      },
+      "reviewed": false
+    },
+    {
+      "id": "valerian",
+      "dose": {
+        "kind": "studied",
+        "text": {
+          "es": "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+          "en": "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks."
+        },
+        "source": "https://www.nccih.nih.gov/health/valerian"
+      },
+      "reviewed": false
+    }
+  ],
+  "catalog": {
+    "count": 512,
+    "minimalIndexMatchesAll13SnapshotBatches": true,
+    "unchangedBytesOutsideDoseAdditions": true
+  },
+  "protocolRead": [
+    {
+      "path": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+      "characters": 9110,
+      "readComplete": true
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+      "sha256": "fb083c44a01e53e93c7216ec7d5b116c1abae45277eb4d98e7c83ca1433b6195",
+      "characters": 2967,
+      "readComplete": true
+    },
+    {
+      "path": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+      "characters": 6887,
+      "readComplete": true
+    },
+    {
+      "path": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+      "characters": 10014,
+      "readComplete": true
+    }
+  ],
+  "officialSources": [
+    {
+      "url": "https://medlineplus.gov/druginfo/natural/923.html",
+      "tool": "search_service_web_run open",
+      "checkedOn": "2026-11-27",
+      "contentAccessible": true,
+      "amountAndDurationConfirmed": true,
+      "location": "How is it typically used? line90",
+      "note": "La fuente actual describe uso adulto de 1–10 gramos diarios hasta 6 meses; distingue contaminación y valoración por profesional. Se preserva el texto del catálogo, sin convertirlo en consejo individual."
+    },
+    {
+      "url": "https://www.nccih.nih.gov/health/valerian",
+      "tool": "search_service_web_run open",
+      "checkedOn": "2026-11-27",
+      "contentAccessible": true,
+      "amountAndDurationConfirmed": true,
+      "location": "What Do We Know About Safety? line129",
+      "note": "La fuente actual describe 300–600 miligramos diarios hasta 6 semanas como uso observado a corto plazo; desconoce seguridad a largo plazo. Se preserva el texto del catálogo, sin garantía de eficacia ni seguridad individual."
+    }
+  ],
+  "readyDOM": [
+    {
+      "page": "spirulina",
+      "width": 320,
+      "theme": "light",
+      "lang": "es",
+      "textScale": 1,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.MedlinePlus · Algas azul-verdes Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 913,
+        "headingTop": 226.765625,
+        "contentBottom": 700
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 320,
+      "theme": "light",
+      "lang": "es",
+      "textScale": 1,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.NCCIH · Valeriana Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 573,
+        "headingTop": 226.984375,
+        "contentBottom": 700
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 320,
+      "theme": "light",
+      "lang": "es",
+      "textScale": 2,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.MedlinePlus · Algas azul-verdes Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 139.21875,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2729,
+        "headingTop": -78.234375,
+        "contentBottom": 684
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 320,
+      "theme": "light",
+      "lang": "es",
+      "textScale": 2,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.NCCIH · Valeriana Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 92.8125,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2234,
+        "headingTop": -55.8125,
+        "contentBottom": 684
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 320,
+      "theme": "light",
+      "lang": "en",
+      "textScale": 1,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.The amount described in the source is not a personal recommendation. Consult your doctor.MedlinePlus · Blue-green algae Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 867,
+        "headingTop": 226.390625,
+        "contentBottom": 700
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 320,
+      "theme": "light",
+      "lang": "en",
+      "textScale": 1,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.The amount described in the source is not a personal recommendation. Consult your doctor.NCCIH · Valerian Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 573,
+        "headingTop": 226.984375,
+        "contentBottom": 700
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 320,
+      "theme": "light",
+      "lang": "en",
+      "textScale": 2,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.The amount described in the source is not a personal recommendation. Consult your doctor.MedlinePlus · Blue-green algae Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 92.8125,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2660,
+        "headingTop": -55.640625,
+        "contentBottom": 684
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 320,
+      "theme": "light",
+      "lang": "en",
+      "textScale": 2,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.The amount described in the source is not a personal recommendation. Consult your doctor.NCCIH · Valerian Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2166,
+        "headingTop": -32.625,
+        "contentBottom": 684
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 320,
+      "theme": "dark",
+      "lang": "es",
+      "textScale": 1,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.MedlinePlus · Algas azul-verdes Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 913,
+        "headingTop": 226.765625,
+        "contentBottom": 700
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 320,
+      "theme": "dark",
+      "lang": "es",
+      "textScale": 1,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.NCCIH · Valeriana Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 573,
+        "headingTop": 226.984375,
+        "contentBottom": 700
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 320,
+      "theme": "dark",
+      "lang": "es",
+      "textScale": 2,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.MedlinePlus · Algas azul-verdes Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 139.21875,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2729,
+        "headingTop": -78.234375,
+        "contentBottom": 684
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 320,
+      "theme": "dark",
+      "lang": "es",
+      "textScale": 2,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.NCCIH · Valeriana Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 92.8125,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2234,
+        "headingTop": -55.8125,
+        "contentBottom": 684
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 320,
+      "theme": "dark",
+      "lang": "en",
+      "textScale": 1,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.The amount described in the source is not a personal recommendation. Consult your doctor.MedlinePlus · Blue-green algae Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 867,
+        "headingTop": 226.390625,
+        "contentBottom": 700
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 320,
+      "theme": "dark",
+      "lang": "en",
+      "textScale": 1,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.The amount described in the source is not a personal recommendation. Consult your doctor.NCCIH · Valerian Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 573,
+        "headingTop": 226.984375,
+        "contentBottom": 700
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 320,
+      "theme": "dark",
+      "lang": "en",
+      "textScale": 2,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.The amount described in the source is not a personal recommendation. Consult your doctor.MedlinePlus · Blue-green algae Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 92.8125,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2660,
+        "headingTop": -55.640625,
+        "contentBottom": 684
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 320,
+      "theme": "dark",
+      "lang": "en",
+      "textScale": 2,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.The amount described in the source is not a personal recommendation. Consult your doctor.NCCIH · Valerian Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2166,
+        "headingTop": -32.625,
+        "contentBottom": 684
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 390,
+      "theme": "light",
+      "lang": "es",
+      "textScale": 1,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.MedlinePlus · Algas azul-verdes Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 805,
+        "headingTop": 310.421875,
+        "contentBottom": 844
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 390,
+      "theme": "light",
+      "lang": "es",
+      "textScale": 1,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.NCCIH · Valeriana Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 156,
+        "headingTop": 557.640625,
+        "contentBottom": 844
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 390,
+      "theme": "light",
+      "lang": "es",
+      "textScale": 2,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.MedlinePlus · Algas azul-verdes Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 92.8125,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2225,
+        "headingTop": 37.734375,
+        "contentBottom": 828
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 390,
+      "theme": "light",
+      "lang": "es",
+      "textScale": 2,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.NCCIH · Valeriana Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 1709,
+        "headingTop": 60.734375,
+        "contentBottom": 828
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 390,
+      "theme": "light",
+      "lang": "en",
+      "textScale": 1,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.The amount described in the source is not a personal recommendation. Consult your doctor.MedlinePlus · Blue-green algae Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 794,
+        "headingTop": 321.421875,
+        "contentBottom": 844
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 390,
+      "theme": "light",
+      "lang": "en",
+      "textScale": 1,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.The amount described in the source is not a personal recommendation. Consult your doctor.NCCIH · Valerian Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 110,
+        "headingTop": 580.453125,
+        "contentBottom": 844
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 390,
+      "theme": "light",
+      "lang": "en",
+      "textScale": 2,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.The amount described in the source is not a personal recommendation. Consult your doctor.MedlinePlus · Blue-green algae Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 92.8125,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2081,
+        "headingTop": 90.53125,
+        "contentBottom": 828
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 390,
+      "theme": "light",
+      "lang": "en",
+      "textScale": 2,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.The amount described in the source is not a personal recommendation. Consult your doctor.NCCIH · Valerian Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 1522,
+        "headingTop": 113.328125,
+        "contentBottom": 828
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 390,
+      "theme": "dark",
+      "lang": "es",
+      "textScale": 1,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.MedlinePlus · Algas azul-verdes Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 805,
+        "headingTop": 310.421875,
+        "contentBottom": 844
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 390,
+      "theme": "dark",
+      "lang": "es",
+      "textScale": 1,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.NCCIH · Valeriana Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 156,
+        "headingTop": 557.640625,
+        "contentBottom": 844
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 390,
+      "theme": "dark",
+      "lang": "es",
+      "textScale": 2,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.MedlinePlus · Algas azul-verdes Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 92.8125,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2225,
+        "headingTop": 37.734375,
+        "contentBottom": 828
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 390,
+      "theme": "dark",
+      "lang": "es",
+      "textScale": 2,
+      "text": "Cantidades estudiadasTipo: estudiadaAdultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.NCCIH · Valeriana Consultada: 27 nov 2026",
+      "paragraphs": [
+        "Tipo: estudiada",
+        "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+        "La cantidad descrita en la fuente no es una recomendación personal. Consulta con tu médico.",
+        "Consultada: 27 nov 2026"
+      ],
+      "heading": "Cantidades estudiadas",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "Qué es",
+        "Cantidades estudiadas",
+        "Precauciones"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 1709,
+        "headingTop": 60.734375,
+        "contentBottom": 828
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 390,
+      "theme": "dark",
+      "lang": "en",
+      "textScale": 1,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.The amount described in the source is not a personal recommendation. Consult your doctor.MedlinePlus · Blue-green algae Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 794,
+        "headingTop": 321.421875,
+        "contentBottom": 844
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 390,
+      "theme": "dark",
+      "lang": "en",
+      "textScale": 1,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.The amount described in the source is not a personal recommendation. Consult your doctor.NCCIH · Valerian Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        25,
+        16,
+        16,
+        16,
+        16,
+        16
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 110,
+        "headingTop": 580.453125,
+        "contentBottom": 844
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "width": 390,
+      "theme": "dark",
+      "lang": "en",
+      "textScale": 2,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.The amount described in the source is not a personal recommendation. Consult your doctor.MedlinePlus · Blue-green algae Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://medlineplus.gov/druginfo/natural/923.html",
+      "sourceTarget": "_blank",
+      "linkHeight": 92.8125,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 2081,
+        "headingTop": 90.53125,
+        "contentBottom": 828
+      },
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "width": 390,
+      "theme": "dark",
+      "lang": "en",
+      "textScale": 2,
+      "text": "Amounts studiedType: studiedAdults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.The amount described in the source is not a personal recommendation. Consult your doctor.NCCIH · Valerian Accessed: 27 Nov 2026",
+      "paragraphs": [
+        "Type: studied",
+        "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks.",
+        "The amount described in the source is not a personal recommendation. Consult your doctor.",
+        "Accessed: 27 Nov 2026"
+      ],
+      "heading": "Amounts studied",
+      "source": "https://www.nccih.nih.gov/health/valerian",
+      "sourceTarget": "_blank",
+      "linkHeight": 48,
+      "fontSizes": [
+        50,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "sectionOrder": [
+        "What it is",
+        "Amounts studied",
+        "Precautions"
+      ],
+      "overflow": false,
+      "scroll": {
+        "scrollTop": 1522,
+        "headingTop": 113.328125,
+        "contentBottom": 828
+      },
+      "errors": [],
+      "status": "PASS"
+    }
+  ],
+  "statesDOM": [
+    {
+      "page": "spirulina",
+      "state": "empty",
+      "theme": "light",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "empty",
+      "theme": "light",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "empty",
+      "theme": "dark",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "empty",
+      "theme": "dark",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "loading",
+      "theme": "light",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "loading",
+      "theme": "light",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "loading",
+      "theme": "dark",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "loading",
+      "theme": "dark",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "error",
+      "theme": "light",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "error",
+      "theme": "light",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "error",
+      "theme": "dark",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "spirulina",
+      "state": "error",
+      "theme": "dark",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "empty",
+      "theme": "light",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "empty",
+      "theme": "light",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "empty",
+      "theme": "dark",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "empty",
+      "theme": "dark",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "loading",
+      "theme": "light",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "loading",
+      "theme": "light",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "loading",
+      "theme": "dark",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "loading",
+      "theme": "dark",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "error",
+      "theme": "light",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "error",
+      "theme": "light",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "error",
+      "theme": "dark",
+      "lang": "es",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    },
+    {
+      "page": "valeriana",
+      "state": "error",
+      "theme": "dark",
+      "lang": "en",
+      "width": 320,
+      "textScale": 2,
+      "doseSections": 0,
+      "statePanel": true,
+      "overflow": false,
+      "errors": [],
+      "status": "PASS"
+    }
+  ],
+  "exportedImages": 0,
+  "result": "PASS",
+  "summary": {
+    "readyChecks": 32,
+    "readyPerDetail": 16,
+    "stateChecks": 24,
+    "allPass": true
+  }
+}

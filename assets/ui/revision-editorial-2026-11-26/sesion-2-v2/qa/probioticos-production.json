@@ -1,0 +1,62 @@
+{
+  "id": "probioticos",
+  "sourceGenerated": "/workspace/generated_images/exec-b3c1b61e-a3e1-4e14-8bb6-04095173181b.png",
+  "time": "2026-11-27T08:54:17.284437+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "triple-check-complete-candidate",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/probioticos-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2281890,
+      "sha256": "e448b4ecabcc474708fd15c6994c00883da2ff47ef003123ff4217cb971e2e5b"
+    },
+    {
+      "file": "art/probioticos-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 171686,
+      "sha256": "d85f650eecb259b9c0119073923c0183905c7203941d35f08dd56b414c688a37"
+    },
+    {
+      "file": "art/probioticos-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 26844,
+      "sha256": "42aa1bee64147697b0452207154146d95cb9413f077fba19f3973ed36a2a464d"
+    }
+  ],
+  "independentReview": "qa/probioticos-independent.md",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Cápsulas opacas con único empalme circunferencial y apoyos separados; no microbiología simulada. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.141827+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:55:29.245382+00:00",
+    "verdict": "PASS",
+    "evidence": "Original inspeccionado y384 reabierto después del dictamen independiente3/3. Cápsulas opacas con empalme único, separación y sombras coherentes; plato entero, cerámica/lino/piedra en familia. SHA final intacta. No identificación ni dosis."
+  },
+  "independentProductReview": "qa/probioticos-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}

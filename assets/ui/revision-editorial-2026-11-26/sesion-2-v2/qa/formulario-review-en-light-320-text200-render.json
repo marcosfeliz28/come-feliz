@@ -1,0 +1,70 @@
+{
+  "id": "formulario-review-en-light-320-text200",
+  "spec": {
+    "id": "formulario-review-en-light-320-text200",
+    "page": "formulario",
+    "theme": "light",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "stage": "review",
+    "params": {
+      "textScale": 2
+    },
+    "brief": "Control de resumen EN con texto al 200% en 320: las ocho respuestas y acciones corregir/confirmar deben seguir alcanzables mediante scroll, sin solapar controles, cortar letras ni perder consentimiento. Revisar tamaño de fuente real, no solo zoom de imagen; ninguna reducción para encajar."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=formulario&theme=light&lang=en&state=ready&textScale=2&stage=review",
+  "time": "2026-11-27T10:45:25.574Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/formulario-review-en-light-320-text200.png",
+  "sha256": "c5554760809a31b04f0ee73e64e2dc1f1bc6e972b491762f615410f517a40515",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Review your answers",
+    "contentHeight": 4402,
+    "viewportHeight": 571
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:46:54.888010+00:00",
+    "evidence": "Abrí exacto200: cabecera apilada y título3líneas completos, muestra/resumen legibles; filas fuera del primer visor conservadas por scroll."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/formulario-review-en-light-320-text200-independent.md",
+    "sha256": "c5554760809a31b04f0ee73e64e2dc1f1bc6e972b491762f615410f517a40515"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:46:54.888010+00:00",
+    "sha256": "c5554760809a31b04f0ee73e64e2dc1f1bc6e972b491762f615410f517a40515",
+    "evidence": "Reabrí tras A+B PASS, SHAc5554760809a31b04f0ee73e64e2dc1f1bc6e972b491762f615410f517a40515. DOM muestra8filas/acciones32pxapiladas/edición/gate; marco consentimiento583 supera panel571 por12CSS y se recorre, casilla+texto caben alcentrar. Sin prueba teléfono ni envío."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/formulario-review-en-light-320-text200-product.md",
+    "sha256": "c5554760809a31b04f0ee73e64e2dc1f1bc6e972b491762f615410f517a40515"
+  }
+}

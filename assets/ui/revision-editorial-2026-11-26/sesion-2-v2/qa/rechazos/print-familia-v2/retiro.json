@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-27T11:23:27.426484+00:00",
+  "status": "withdrawn-before-independent-review",
+  "reason": "Autor detectó márgenes anulados por resto de CSS durante sustitución de fuentes. Title y CID TrueType ya correctos, pero texto de cabecera salía del límite. Aserción lo rechazó y se corrige sin tocar UI.",
+  "records": [
+    {
+      "originPath": "print/familia-categorias-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-familia-v2/familia-categorias-prueba-vectorial.pdf",
+      "sha256": "780925cd132933fd0e31b07f6e92051bf9634ef570b639d120fd8f7b7715a82a"
+    },
+    {
+      "originPath": "qa/familia-categorias-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-familia-v2/familia-categorias-prueba-vectorial-print.json",
+      "sha256": "6a6495dc349c96acedef9ecc02604f5cc51d06fd2edd6b28177f7668e160bf61"
+    },
+    {
+      "originPath": "qa/familia-categorias-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-familia-v2/familia-categorias-prueba-vectorial-inspection.json",
+      "sha256": "267185faf20457c6148250a2991b415ebe0fb48f5e69338e9f87912e91b54013"
+    }
+  ]
+}

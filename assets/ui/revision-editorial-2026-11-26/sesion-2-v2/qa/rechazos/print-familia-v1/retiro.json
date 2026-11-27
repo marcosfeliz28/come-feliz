@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-27T11:19:41.282904+00:00",
+  "status": "withdrawn",
+  "reason": "Fuentes variables exportadas Type3 y Title heredado de URL de Coach. Composición, fotografías RGB idénticas y ppi sí pasaron; no se convierte su inspección en pase final del PDF corregido.",
+  "records": [
+    {
+      "originPath": "print/familia-categorias-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-familia-v1/familia-categorias-prueba-vectorial.pdf",
+      "sha256": "b8a485a412054d823e50d94702f3eaca3d2831763f6a0e3e041fe801c6670fa6"
+    },
+    {
+      "originPath": "qa/familia-categorias-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-familia-v1/familia-categorias-prueba-vectorial-print.json",
+      "sha256": "8458605e197a2150ec0c31ec4c7430f8dd6d187e3680fe813e63a5751def1840"
+    },
+    {
+      "originPath": "qa/familia-categorias-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-familia-v1/familia-categorias-prueba-vectorial-inspection.json",
+      "sha256": "3f926f3c490e7dad25aeb788b2f0c1e83cb27150c5d577c1cf579387ab05de86"
+    },
+    {
+      "originPath": "qa/familia-categorias-prueba-vectorial-independent.md",
+      "archivedPath": "qa/rechazos/print-familia-v1/familia-categorias-prueba-vectorial-independent.md",
+      "sha256": "0b021c58cd1d9bbeeb409c11582ec7a0df0201838656c02c2d00cb5848295481"
+    },
+    {
+      "originPath": "qa/familia-categorias-prueba-vectorial-product.md",
+      "archivedPath": "qa/rechazos/print-familia-v1/familia-categorias-prueba-vectorial-product.md",
+      "sha256": "6631d3fbad8ca1038d737bd32692fb5283f3ffe79348ec9fd0695878bbdd26d3"
+    }
+  ]
+}

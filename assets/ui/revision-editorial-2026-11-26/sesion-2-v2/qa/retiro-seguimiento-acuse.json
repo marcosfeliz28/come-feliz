@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-27T10:56:09.986426+00:00",
+  "reason": "Texto de muestra podía parecer acuse real de recepción por Marcos; se neutraliza in_review y se revisan otros estados de entrega/contacto/reembolso. Requiere dos dictámenes nuevos y reapertura.",
+  "withdrawn": [
+    {
+      "id": "seguimiento-light-390",
+      "file": "renders/seguimiento-light-390.png",
+      "sha256": "8a0dede572d77887527c3dd2bfb476add22fc9533744b71fdace84be4031369b",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Texto de muestra podía parecer acuse real de recepción por Marcos; se neutraliza in_review y se revisan otros estados de entrega/contacto/reembolso. Requiere dos dictámenes nuevos y reapertura.",
+      "status": "withdrawn-awaiting-corrected-version",
+      "displayedInChat": true
+    },
+    {
+      "id": "seguimiento-dark-390",
+      "file": "renders/seguimiento-dark-390.png",
+      "sha256": "b29a8895f4721b0dd6776be1f2a60b23a378d563935923e4f7f3dde4b1143575",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Texto de muestra podía parecer acuse real de recepción por Marcos; se neutraliza in_review y se revisan otros estados de entrega/contacto/reembolso. Requiere dos dictámenes nuevos y reapertura.",
+      "status": "withdrawn-awaiting-corrected-version",
+      "displayedInChat": true
+    }
+  ],
+  "scope": "Dos bases ES y control EN pendiente; delivered/not_viable/refunded requieren prueba DOM independiente del nuevo texto, sin nuevas capturas fuera de la cola."
+}

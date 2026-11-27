@@ -1,0 +1,162 @@
+{
+  "time": "2026-11-27T09:28:07.161720+00:00",
+  "reviewer": "/root/editorial_forms_chat · autor del módulo",
+  "scope": "web local, DOM sin capturas; corrección tipográfica, no teléfono",
+  "moduleSha256": "176699ce5119d366caac825d8f6802a0266053b711de78a9b59fed0bfb3b0f4e",
+  "delta": "Solo NBSP entre o y atracones en pregunta ES. Sin cambio visible de vocabulario, tamaño, EN, filtros o lógica.",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "width": 320,
+      "lang": "es",
+      "textScale": 1,
+      "font": "26px",
+      "headingWidth": 288,
+      "scroll": 288,
+      "client": 288,
+      "lines": [
+        "¿Tienes o has tenido un",
+        "trastorno de la",
+        "alimentación, como",
+        "anorexia, bulimia",
+        "o atracones?"
+      ],
+      "outside": false,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "es",
+      "textScale": 2,
+      "font": "52px",
+      "headingWidth": 288,
+      "scroll": 288,
+      "client": 288,
+      "lines": [
+        "¿Tienes o has",
+        "tenido un",
+        "trastorno de",
+        "la",
+        "alimentación,",
+        "como",
+        "anorexia,",
+        "bulimia",
+        "o atracones?"
+      ],
+      "outside": false,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "textScale": 1,
+      "font": "26px",
+      "headingWidth": 288,
+      "scroll": 288,
+      "client": 288,
+      "lines": [
+        "Do you have, or have you",
+        "had, an eating disorder",
+        "such as anorexia, bulimia",
+        "or binge eating?"
+      ],
+      "outside": false,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "textScale": 2,
+      "font": "52px",
+      "headingWidth": 288,
+      "scroll": 288,
+      "client": 288,
+      "lines": [
+        "Do you have,",
+        "or have you",
+        "had, an",
+        "eating",
+        "disorder such",
+        "as anorexia,",
+        "bulimia or",
+        "binge eating?"
+      ],
+      "outside": false,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "textScale": 1,
+      "font": "26px",
+      "headingWidth": 350,
+      "scroll": 350,
+      "client": 350,
+      "lines": [
+        "¿Tienes o has tenido un",
+        "trastorno de la alimentación,",
+        "como anorexia, bulimia",
+        "o atracones?"
+      ],
+      "outside": false,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "textScale": 2,
+      "font": "52px",
+      "headingWidth": 350,
+      "scroll": 350,
+      "client": 350,
+      "lines": [
+        "¿Tienes o has",
+        "tenido un",
+        "trastorno de la",
+        "alimentación,",
+        "como anorexia,",
+        "bulimia",
+        "o atracones?"
+      ],
+      "outside": false,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "textScale": 1,
+      "font": "26px",
+      "headingWidth": 350,
+      "scroll": 350,
+      "client": 350,
+      "lines": [
+        "Do you have, or have you",
+        "had, an eating disorder",
+        "such as anorexia, bulimia or",
+        "binge eating?"
+      ],
+      "outside": false,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "textScale": 2,
+      "font": "52px",
+      "headingWidth": 350,
+      "scroll": 350,
+      "client": 350,
+      "lines": [
+        "Do you have, or",
+        "have you had, an",
+        "eating disorder",
+        "such as",
+        "anorexia,",
+        "bulimia or binge",
+        "eating?"
+      ],
+      "outside": false,
+      "verdict": "PASS"
+    }
+  ]
+}

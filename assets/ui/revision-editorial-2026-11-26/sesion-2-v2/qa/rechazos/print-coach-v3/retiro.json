@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-27T11:36:30.430615+00:00",
+  "status": "withdrawn-before-independent-review",
+  "reason": "Módulo completo y encabezados juntos en p2, pero padding final del contenedor empuja CTA solo a p3. Se retira padding-bottom de impresión en Coach, sin reducir texto o botón; se añade medida previa del módulo y barra frente al alto A4 disponible.",
+  "records": [
+    {
+      "originPath": "print/coach-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-coach-v3/coach-prueba-vectorial.pdf",
+      "sha256": "bf3a1b477c70b9b21309e6736832a0de7cb3465353b0e946eafd3070f5e32e42"
+    },
+    {
+      "originPath": "qa/coach-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-coach-v3/coach-prueba-vectorial-print.json",
+      "sha256": "7160157cdb7404e3f95b7cda515fb9568febdf55fbbc0fff11f957c9b3076f11"
+    },
+    {
+      "originPath": "qa/coach-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-coach-v3/coach-prueba-vectorial-inspection.json",
+      "sha256": "5ebd3f6c057b66de2bf748310ba1a22882bab74af0a7caf8b3ba040e07e9260b"
+    }
+  ]
+}

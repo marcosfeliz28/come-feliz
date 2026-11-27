@@ -1,0 +1,19 @@
+{
+  "piece": "servicios-light-390",
+  "time": "2026-11-27T09:10:03.090313+00:00",
+  "specificBrief": "servicios; light; es; 390px; ready; . Comparar con plans.tsx y textos ES/EN: Vista previa compacta, compra apagada, Reto/Plan distinguibles y glúteos No disponible sin enlace. Evitar tarjetas y avisos repetidos; datos y acciones priorizados.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "f1fced88ed1ebb958967afaa6fec5d7cdaa1533dbeee7025130ae5728b5e7d1a",
+      "characters": 8448
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+      "sha256": "f50066b454f646e33cd666438e9c62e5135e714d051e3ebafda34eae7d7d6420",
+      "characters": 2519
+    }
+  ],
+  "method": "lectura completa automatizada + skill y prompt completos devueltos al diseñador; revisión independiente posterior separada",
+  "status": "preflight"
+}

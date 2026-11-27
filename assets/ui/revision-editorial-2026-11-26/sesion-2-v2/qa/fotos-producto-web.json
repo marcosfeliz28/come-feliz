@@ -1,0 +1,1373 @@
+{
+  "time": "2026-11-27T09:24:53.555Z",
+  "reviewer": "/root/editorial_forms_chat, producto independiente de fotografías",
+  "scope": "web local; DOM sin capturas, no teléfono",
+  "cases": [
+    {
+      "width": 320,
+      "theme": "light",
+      "lang": "es",
+      "verdict": "PASS",
+      "tiles": [
+        {
+          "id": "proteinas",
+          "src": "art/proteinas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Proteínas",
+          "label": "Filtrar Proteínas, 24 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "aminoacidos",
+          "src": "art/aminoacidos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Aminoácidos",
+          "label": "Filtrar Aminoácidos, 47 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "vitaminas",
+          "src": "art/vitaminas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Vitaminas",
+          "label": "Filtrar Vitaminas, 38 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "minerales",
+          "src": "art/minerales-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Minerales",
+          "label": "Filtrar Minerales, 54 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "acidos_grasos",
+          "src": "art/acidos-grasos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Ácidos grasos",
+          "label": "Filtrar Ácidos grasos, 22 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "rendimiento",
+          "src": "art/rendimiento-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Rendimiento",
+          "label": "Filtrar Rendimiento, 30 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "plantas",
+          "src": "art/plantas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Plantas",
+          "label": "Filtrar Plantas, 191 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "probioticos",
+          "src": "art/probioticos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Probióticos",
+          "label": "Filtrar Probióticos, 7 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "otros",
+          "src": "art/otros-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Otros",
+          "label": "Filtrar Otros, 99 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "theme": "light",
+      "lang": "en",
+      "verdict": "PASS",
+      "tiles": [
+        {
+          "id": "proteinas",
+          "src": "art/proteinas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Proteins",
+          "label": "Filter Proteins, 24 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "aminoacidos",
+          "src": "art/aminoacidos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Amino acids",
+          "label": "Filter Amino acids, 47 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "vitaminas",
+          "src": "art/vitaminas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Vitamins",
+          "label": "Filter Vitamins, 38 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "minerales",
+          "src": "art/minerales-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Minerals",
+          "label": "Filter Minerals, 54 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "acidos_grasos",
+          "src": "art/acidos-grasos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Fatty acids",
+          "label": "Filter Fatty acids, 22 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "rendimiento",
+          "src": "art/rendimiento-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Performance",
+          "label": "Filter Performance, 30 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "plantas",
+          "src": "art/plantas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Plants",
+          "label": "Filter Plants, 191 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "probioticos",
+          "src": "art/probioticos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Probiotics",
+          "label": "Filter Probiotics, 7 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "otros",
+          "src": "art/otros-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Other",
+          "label": "Filter Other, 99 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "lang": "es",
+      "verdict": "PASS",
+      "tiles": [
+        {
+          "id": "proteinas",
+          "src": "art/proteinas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Proteínas",
+          "label": "Filtrar Proteínas, 24 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "aminoacidos",
+          "src": "art/aminoacidos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Aminoácidos",
+          "label": "Filtrar Aminoácidos, 47 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "vitaminas",
+          "src": "art/vitaminas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Vitaminas",
+          "label": "Filtrar Vitaminas, 38 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "minerales",
+          "src": "art/minerales-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Minerales",
+          "label": "Filtrar Minerales, 54 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "acidos_grasos",
+          "src": "art/acidos-grasos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Ácidos grasos",
+          "label": "Filtrar Ácidos grasos, 22 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "rendimiento",
+          "src": "art/rendimiento-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Rendimiento",
+          "label": "Filtrar Rendimiento, 30 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "plantas",
+          "src": "art/plantas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Plantas",
+          "label": "Filtrar Plantas, 191 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "probioticos",
+          "src": "art/probioticos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Probióticos",
+          "label": "Filtrar Probióticos, 7 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "otros",
+          "src": "art/otros-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Otros",
+          "label": "Filtrar Otros, 99 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "theme": "dark",
+      "lang": "en",
+      "verdict": "PASS",
+      "tiles": [
+        {
+          "id": "proteinas",
+          "src": "art/proteinas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Proteins",
+          "label": "Filter Proteins, 24 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "aminoacidos",
+          "src": "art/aminoacidos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Amino acids",
+          "label": "Filter Amino acids, 47 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "vitaminas",
+          "src": "art/vitaminas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Vitamins",
+          "label": "Filter Vitamins, 38 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "minerales",
+          "src": "art/minerales-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Minerals",
+          "label": "Filter Minerals, 54 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "acidos_grasos",
+          "src": "art/acidos-grasos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Fatty acids",
+          "label": "Filter Fatty acids, 22 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "rendimiento",
+          "src": "art/rendimiento-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Performance",
+          "label": "Filter Performance, 30 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "plantas",
+          "src": "art/plantas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Plants",
+          "label": "Filter Plants, 191 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "probioticos",
+          "src": "art/probioticos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Probiotics",
+          "label": "Filter Probiotics, 7 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "otros",
+          "src": "art/otros-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            138,
+            138
+          ],
+          "name": "Other",
+          "label": "Filter Other, 99 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "lang": "es",
+      "verdict": "PASS",
+      "tiles": [
+        {
+          "id": "proteinas",
+          "src": "art/proteinas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Proteínas",
+          "label": "Filtrar Proteínas, 24 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "aminoacidos",
+          "src": "art/aminoacidos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Aminoácidos",
+          "label": "Filtrar Aminoácidos, 47 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "vitaminas",
+          "src": "art/vitaminas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Vitaminas",
+          "label": "Filtrar Vitaminas, 38 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "minerales",
+          "src": "art/minerales-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Minerales",
+          "label": "Filtrar Minerales, 54 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "acidos_grasos",
+          "src": "art/acidos-grasos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Ácidos grasos",
+          "label": "Filtrar Ácidos grasos, 22 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "rendimiento",
+          "src": "art/rendimiento-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Rendimiento",
+          "label": "Filtrar Rendimiento, 30 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "plantas",
+          "src": "art/plantas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Plantas",
+          "label": "Filtrar Plantas, 191 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "probioticos",
+          "src": "art/probioticos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Probióticos",
+          "label": "Filtrar Probióticos, 7 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "otros",
+          "src": "art/otros-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Otros",
+          "label": "Filtrar Otros, 99 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "light",
+      "lang": "en",
+      "verdict": "PASS",
+      "tiles": [
+        {
+          "id": "proteinas",
+          "src": "art/proteinas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Proteins",
+          "label": "Filter Proteins, 24 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "aminoacidos",
+          "src": "art/aminoacidos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Amino acids",
+          "label": "Filter Amino acids, 47 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "vitaminas",
+          "src": "art/vitaminas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Vitamins",
+          "label": "Filter Vitamins, 38 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "minerales",
+          "src": "art/minerales-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Minerals",
+          "label": "Filter Minerals, 54 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "acidos_grasos",
+          "src": "art/acidos-grasos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Fatty acids",
+          "label": "Filter Fatty acids, 22 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "rendimiento",
+          "src": "art/rendimiento-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Performance",
+          "label": "Filter Performance, 30 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "plantas",
+          "src": "art/plantas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Plants",
+          "label": "Filter Plants, 191 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "probioticos",
+          "src": "art/probioticos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Probiotics",
+          "label": "Filter Probiotics, 7 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "otros",
+          "src": "art/otros-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Other",
+          "label": "Filter Other, 99 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "lang": "es",
+      "verdict": "PASS",
+      "tiles": [
+        {
+          "id": "proteinas",
+          "src": "art/proteinas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Proteínas",
+          "label": "Filtrar Proteínas, 24 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "aminoacidos",
+          "src": "art/aminoacidos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Aminoácidos",
+          "label": "Filtrar Aminoácidos, 47 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "vitaminas",
+          "src": "art/vitaminas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Vitaminas",
+          "label": "Filtrar Vitaminas, 38 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "minerales",
+          "src": "art/minerales-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Minerales",
+          "label": "Filtrar Minerales, 54 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "acidos_grasos",
+          "src": "art/acidos-grasos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Ácidos grasos",
+          "label": "Filtrar Ácidos grasos, 22 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "rendimiento",
+          "src": "art/rendimiento-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Rendimiento",
+          "label": "Filtrar Rendimiento, 30 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "plantas",
+          "src": "art/plantas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Plantas",
+          "label": "Filtrar Plantas, 191 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "probioticos",
+          "src": "art/probioticos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Probióticos",
+          "label": "Filtrar Probióticos, 7 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "otros",
+          "src": "art/otros-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Otros",
+          "label": "Filtrar Otros, 99 fichas",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "theme": "dark",
+      "lang": "en",
+      "verdict": "PASS",
+      "tiles": [
+        {
+          "id": "proteinas",
+          "src": "art/proteinas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Proteins",
+          "label": "Filter Proteins, 24 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "aminoacidos",
+          "src": "art/aminoacidos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Amino acids",
+          "label": "Filter Amino acids, 47 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "vitaminas",
+          "src": "art/vitaminas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Vitamins",
+          "label": "Filter Vitamins, 38 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "minerales",
+          "src": "art/minerales-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Minerals",
+          "label": "Filter Minerals, 54 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "acidos_grasos",
+          "src": "art/acidos-grasos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Fatty acids",
+          "label": "Filter Fatty acids, 22 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "rendimiento",
+          "src": "art/rendimiento-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Performance",
+          "label": "Filter Performance, 30 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "plantas",
+          "src": "art/plantas-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Plants",
+          "label": "Filter Plants, 191 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "probioticos",
+          "src": "art/probioticos-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Probiotics",
+          "label": "Filter Probiotics, 7 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        },
+        {
+          "id": "otros",
+          "src": "art/otros-384.webp",
+          "natural": [
+            384,
+            384
+          ],
+          "imageBox": [
+            168,
+            168
+          ],
+          "name": "Other",
+          "label": "Filter Other, 99 entries",
+          "alt": "",
+          "font": 16,
+          "nameClipped": false,
+          "reachableByScroll": true
+        }
+      ]
+    }
+  ],
+  "jsErrors": [],
+  "verdict": "PASS",
+  "sourceHashes": {
+    "editorial.css": "3d306ef37eab33754d1c82e035ba74b43627736eebef8e16b96a7b1fe0347f7f",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  }
+}

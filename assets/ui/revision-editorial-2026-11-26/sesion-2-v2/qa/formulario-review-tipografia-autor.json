@@ -1,0 +1,198 @@
+{
+  "time": "2026-11-27T10:09:11.574Z",
+  "reviewer": "/root/editorial_forms_chat · autor del módulo",
+  "scope": "DOM web local sin capturas; tipografía de una pregunta del resumen",
+  "moduleSha256": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec",
+  "cssSha256": "cb0d4f2b870d4676182b2e3c2230b3166a40a65947730d4427408749d9d061a4",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "width": 320,
+      "lang": "es",
+      "textScale": 1,
+      "rows": 8,
+      "text": "¿Cuánta experiencia tienes entrenando?",
+      "lines": [
+        "¿Cuánta experiencia",
+        "tienes entrenando?"
+      ],
+      "outside": false,
+      "scroll": 200,
+      "client": 200,
+      "font": "16px",
+      "edit": [
+        80,
+        48.9375
+      ],
+      "editAria": "Editar respuesta: ¿Cuánta experiencia tienes entrenando?",
+      "initialQuestion": "¿Cuánta experiencia tienes entrenando?",
+      "returnedToReview": true,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "es",
+      "textScale": 2,
+      "rows": 8,
+      "text": "¿Cuánta experiencia tienes entrenando?",
+      "lines": [
+        "¿Cuánta",
+        "experiencia",
+        "tienes entrenando?"
+      ],
+      "outside": false,
+      "scroll": 288,
+      "client": 288,
+      "font": "32px",
+      "edit": [
+        128.90625,
+        73.90625
+      ],
+      "editAria": "Editar respuesta: ¿Cuánta experiencia tienes entrenando?",
+      "initialQuestion": "¿Cuánta experiencia tienes entrenando?",
+      "returnedToReview": true,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "textScale": 1,
+      "rows": 8,
+      "text": "How much training experience do you have?",
+      "lines": [
+        "How much training",
+        "experience do you have?"
+      ],
+      "outside": false,
+      "scroll": 200,
+      "client": 200,
+      "font": "16px",
+      "edit": [
+        80,
+        48.9375
+      ],
+      "editAria": "Edit answer: How much training experience do you have?",
+      "initialQuestion": "How much training experience do you have?",
+      "returnedToReview": true,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "textScale": 2,
+      "rows": 8,
+      "text": "How much training experience do you have?",
+      "lines": [
+        "How much training",
+        "experience do",
+        "you have?"
+      ],
+      "outside": false,
+      "scroll": 288,
+      "client": 288,
+      "font": "32px",
+      "edit": [
+        100,
+        73.90625
+      ],
+      "editAria": "Edit answer: How much training experience do you have?",
+      "initialQuestion": "How much training experience do you have?",
+      "returnedToReview": true,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "textScale": 1,
+      "rows": 8,
+      "text": "¿Cuánta experiencia tienes entrenando?",
+      "lines": [
+        "¿Cuánta experiencia",
+        "tienes entrenando?"
+      ],
+      "outside": false,
+      "scroll": 262,
+      "client": 262,
+      "font": "16px",
+      "edit": [
+        80,
+        48.9375
+      ],
+      "editAria": "Editar respuesta: ¿Cuánta experiencia tienes entrenando?",
+      "initialQuestion": "¿Cuánta experiencia tienes entrenando?",
+      "returnedToReview": true,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "textScale": 2,
+      "rows": 8,
+      "text": "¿Cuánta experiencia tienes entrenando?",
+      "lines": [
+        "¿Cuánta experiencia",
+        "tienes entrenando?"
+      ],
+      "outside": false,
+      "scroll": 350,
+      "client": 350,
+      "font": "32px",
+      "edit": [
+        128.90625,
+        73.90625
+      ],
+      "editAria": "Editar respuesta: ¿Cuánta experiencia tienes entrenando?",
+      "initialQuestion": "¿Cuánta experiencia tienes entrenando?",
+      "returnedToReview": true,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "textScale": 1,
+      "rows": 8,
+      "text": "How much training experience do you have?",
+      "lines": [
+        "How much training experience do",
+        "you have?"
+      ],
+      "outside": false,
+      "scroll": 262,
+      "client": 262,
+      "font": "16px",
+      "edit": [
+        80,
+        48.9375
+      ],
+      "editAria": "Edit answer: How much training experience do you have?",
+      "initialQuestion": "How much training experience do you have?",
+      "returnedToReview": true,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "textScale": 2,
+      "rows": 8,
+      "text": "How much training experience do you have?",
+      "lines": [
+        "How much training",
+        "experience do",
+        "you have?"
+      ],
+      "outside": false,
+      "scroll": 350,
+      "client": 350,
+      "font": "32px",
+      "edit": [
+        100,
+        73.90625
+      ],
+      "editAria": "Edit answer: How much training experience do you have?",
+      "initialQuestion": "How much training experience do you have?",
+      "returnedToReview": true,
+      "verdict": "PASS"
+    }
+  ],
+  "jsErrors": []
+}

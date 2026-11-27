@@ -1,0 +1,66 @@
+{
+  "id": "categorias-dark-390",
+  "spec": {
+    "id": "categorias-dark-390",
+    "page": "categorias",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=categorias&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T10:38:04.419Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/categorias-dark-390.png",
+  "sha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Suplementos",
+    "contentHeight": 3837,
+    "viewportHeight": 784
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:38:55.198577+00:00",
+    "evidence": "Abrí sustitución oscura: marca sin falsoAtrás, nota antesdefotos completas y conteos alineados; jerarquía y contraste conservados."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/categorias-dark-390-independent.md",
+    "sha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:38:55.198577+00:00",
+    "sha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42",
+    "evidence": "Reabrí tras nuevos A+B PASS, SHA194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42. Versión false-back anterior retirada y conservada; no hereda cierre."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/categorias-dark-390-product.md",
+    "sha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42"
+  }
+}

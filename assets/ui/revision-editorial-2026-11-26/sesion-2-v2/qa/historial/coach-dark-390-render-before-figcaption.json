@@ -1,0 +1,59 @@
+{
+  "id": "coach-dark-390",
+  "spec": {
+    "id": "coach-dark-390",
+    "page": "coach",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con foto 24 aprobada, skill y crítica editorial: pie fuera de manos/tableta; avatar MF sin retrato inventado; Planes referencia estática «Entrenamiento según tu acceso.» sin flecha/enlace; un único CTA Ver servicios; estados Pronto sin duplicación. Navegación legible y texto esencial ≥16 px."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=coach&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T09:07:07.065Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/coach-dark-390.png",
+  "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a",
+  "sourceHashes": {
+    "core.js": "2c83b1946961a59f087a213e5f5e889a7961eda1f960dad33fc0236dda449782",
+    "editorial.css": "06d75a0472f3219fc47b8eae28d25ab742381d47797b3150a9962d3293e910d1",
+    "modules/coach-services.js": "a44c14c238acde053a5641e411f56e4d6ed2a91b342539a07a128205c10ba926",
+    "modules/forms-chat.js": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Coach",
+    "contentHeight": 1380,
+    "viewportHeight": 641
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:08:12.584022+00:00",
+    "evidence": "Abierto antes de auditoría: foto24 conserva manos/tableta y coronillas; caption exterior; MF no sustituye retrato; Planes sin enlace/flecha; eje de filas sobrio; CTA mate separado de la navegación y sin texto pequeño."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/coach-dark-390-independent.md",
+    "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:08:12.584022+00:00",
+    "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a",
+    "evidence": "Reabierto tras PASS independiente A del mismo SHA. Comparados imagen, brief, original24 y defectos V1: sin rótulo sobre la foto, sin simulación de disponibilidad y separación de 12px. Mensajes continúa por desplazamiento; no es recorte horizontal."
+  },
+  "status": "candidate"
+}

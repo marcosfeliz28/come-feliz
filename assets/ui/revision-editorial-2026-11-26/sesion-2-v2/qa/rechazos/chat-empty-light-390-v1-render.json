@@ -1,0 +1,44 @@
+{
+  "id": "chat-empty-light-390",
+  "spec": {
+    "id": "chat-empty-light-390",
+    "page": "chat",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "empty",
+    "brief": "Estado vacío auténtico: texto breve, campo y acción de escribir accesibles, Enviar deshabilitado sin texto. Sin gran globo decorativo ni invitación contradictoria con la indisponibilidad actual."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=chat&theme=light&lang=es&state=empty",
+  "time": "2026-11-27T10:22:28.357Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/chat-empty-light-390.png",
+  "sha256": "dde2dcff7e52ad1207c861efa56115d0100eb4ecb31be89e33790170ff1e5fc5",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "5b999cbffc11b1303ecc1b5590dc80f059fdfcba6dc0095430f0c4851cafee36",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "74a3bdcda65267247dc31bdb0f530e55de126f3eb3cb77f1171039a56e296476",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Mensajes",
+    "contentHeight": 781,
+    "viewportHeight": 781
+  },
+  "designerPass": "awaiting-open-and-review",
+  "independentPass": "pending",
+  "finalReverification": "pending",
+  "status": "candidate"
+}

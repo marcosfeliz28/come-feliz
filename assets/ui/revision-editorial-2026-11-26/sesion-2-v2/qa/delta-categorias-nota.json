@@ -1,0 +1,175 @@
+{
+  "beforeSha256": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27",
+  "afterSha256": "9c758222e19bffce790e19f3705c789d85746195938f6d7e093c25acf946239b",
+  "scope": "Solo posición y texto de la nota de fotografías; sin CSS/core/datos/filtros/imagenes/links/exportaciones",
+  "textES": "Fotografías representativas.",
+  "textEN": "Representative photographs.",
+  "duplicateAfterGridRemoved": true,
+  "dom": {
+    "verdict": "PASS",
+    "cases": [
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "es",
+        "text": "Fotografías representativas.",
+        "fontSize": 16,
+        "note": {
+          "top": 392.9375,
+          "bottom": 416.125,
+          "left": 16,
+          "right": 304
+        },
+        "content": {
+          "top": 63,
+          "bottom": 700
+        },
+        "firstImageTop": 452.125,
+        "count": 1,
+        "scrollTop": 0
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "en",
+        "text": "Representative photographs.",
+        "fontSize": 16,
+        "note": {
+          "top": 392.9375,
+          "bottom": 416.125,
+          "left": 16,
+          "right": 304
+        },
+        "content": {
+          "top": 63,
+          "bottom": 700
+        },
+        "firstImageTop": 452.125,
+        "count": 1,
+        "scrollTop": 0
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "es",
+        "text": "Fotografías representativas.",
+        "fontSize": 16,
+        "note": {
+          "top": 392.9375,
+          "bottom": 416.125,
+          "left": 16,
+          "right": 304
+        },
+        "content": {
+          "top": 63,
+          "bottom": 700
+        },
+        "firstImageTop": 452.125,
+        "count": 1,
+        "scrollTop": 0
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "en",
+        "text": "Representative photographs.",
+        "fontSize": 16,
+        "note": {
+          "top": 392.9375,
+          "bottom": 416.125,
+          "left": 16,
+          "right": 304
+        },
+        "content": {
+          "top": 63,
+          "bottom": 700
+        },
+        "firstImageTop": 452.125,
+        "count": 1,
+        "scrollTop": 0
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "es",
+        "text": "Fotografías representativas.",
+        "fontSize": 16,
+        "note": {
+          "top": 376.15625,
+          "bottom": 399.34375,
+          "left": 20,
+          "right": 370
+        },
+        "content": {
+          "top": 63,
+          "bottom": 844
+        },
+        "firstImageTop": 435.34375,
+        "count": 1,
+        "scrollTop": 0
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "en",
+        "text": "Representative photographs.",
+        "fontSize": 16,
+        "note": {
+          "top": 376.15625,
+          "bottom": 399.34375,
+          "left": 20,
+          "right": 370
+        },
+        "content": {
+          "top": 63,
+          "bottom": 844
+        },
+        "firstImageTop": 435.34375,
+        "count": 1,
+        "scrollTop": 0
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "es",
+        "text": "Fotografías representativas.",
+        "fontSize": 16,
+        "note": {
+          "top": 376.15625,
+          "bottom": 399.34375,
+          "left": 20,
+          "right": 370
+        },
+        "content": {
+          "top": 63,
+          "bottom": 844
+        },
+        "firstImageTop": 435.34375,
+        "count": 1,
+        "scrollTop": 0
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "en",
+        "text": "Representative photographs.",
+        "fontSize": 16,
+        "note": {
+          "top": 376.15625,
+          "bottom": 399.34375,
+          "left": 20,
+          "right": 370
+        },
+        "content": {
+          "top": 63,
+          "bottom": 844
+        },
+        "firstImageTop": 435.34375,
+        "count": 1,
+        "scrollTop": 0
+      }
+    ],
+    "pageErrors": [],
+    "scope": "DOM solamente, sin exportaciones"
+  }
+}

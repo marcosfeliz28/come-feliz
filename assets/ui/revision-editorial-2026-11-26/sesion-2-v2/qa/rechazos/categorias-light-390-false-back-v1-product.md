@@ -1,0 +1,9 @@
+# Come Feliz · Catálogo claro · producto independiente
+
+**PASS para candidato de producto tras corregir la posición de la nota.** Fecha: 27 nov 2026. Responsable: auditoría independiente B, distinta del autor y la revisión editorial. Abrí `renders/categorias-light-390.png`, 780 × 1688 px, ES claro, listo, 390 × 844 CSS px. SHA-256 `3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55`.
+
+- **Archivo.** Título, advertencia, búsqueda y notas legibles. «Fotografías representativas.» aparece por encima de las primeras cuatro imágenes, con nombres y conteos completos para Proteínas y Aminoácidos. Vitaminas y Minerales continúan por desplazamiento. La corrección conserva las fotos.
+- **Web.** Chromium con movimiento reducido. Comprobé en la fuente actual `supplements.js` SHA-256 `9c758222e19bffce790e19f3705c789d85746195938f6d7e093c25acf946239b` que la nota queda completa antes de fotos y sin desplazamiento, con 16 CSS px, en los anchos 320/390, ambos temas y ES/EN. En el pase de interacción anterior al cambio de ubicación de la nota verifiqué los nueve conteos, carga de nueve WebP cuadrados de 384 y uso de 1024 con texto al 200 %. Confirmé el índice de 512, paginé desde 24 hasta 512 y solo Espirulina y Valeriana ofrecen enlaces de detalle. Busqué Valeriana por alias, comprobé filtro, vacío y limpieza y volví del detalle con consulta y categoría conservadas. La iteración anterior también llegó al final sin desborde horizontal a 320. El cambio actual solo mueve y acorta la nota.
+- **Paridad.** Extraje los 512 IDs del prototipo y cotejé igualdad con los 13 lotes de la rama Claude. El prototipo es un índice con dos fichas de muestra. Progreso es una referencia estática a ruta nativa. Archivo y web, con integración, verificación médica y teléfono pendientes.
+
+Lecturas de dirección registradas en el preflight.

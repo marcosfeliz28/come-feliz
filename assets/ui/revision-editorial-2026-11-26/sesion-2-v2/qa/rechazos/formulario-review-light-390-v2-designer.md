@@ -1,0 +1,1 @@
+REVISAR diseñador: SHA3b7698c17417df8a2da804f4a06b9d21cd96d543b620077e635a99e67bcd9e7f. Retícula segunda columna mejora flujo, pero pregunta2 queda entrenando? sola al final en390. DOM de8 filas confirma única viuda. Autor forms agrupa tienes entrenando? en resumen solamente; no enviado a revisores.

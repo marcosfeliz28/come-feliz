@@ -1,0 +1,8 @@
+{
+  "time": "2026-11-27T09:33:14.181817+00:00",
+  "page": "seguimiento",
+  "scope": "in_review action only",
+  "change": "Add stage=review to Correct the form route so it opens seeded sample answers for correction; form_pending still opens empty.",
+  "pixels": "No visible content change expected; exact new render SHA must be checked.",
+  "otherPages": "Coach, Servicios, Reto and Plan blocks untouched; their prior sourceHashes remain authentic."
+}

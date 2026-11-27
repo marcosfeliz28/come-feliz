@@ -1,0 +1,26 @@
+{
+  "scope": "Solo title/text de in_review,delivered,not_viable,refunded en progressViews; form_pending intacto",
+  "changes": {
+    "in_review": [
+      "Plan en preparación",
+      "El formulario de muestra está en revisión."
+    ],
+    "delivered": [
+      "Plan de ejemplo listo",
+      "Estado de entrega de muestra; no hay un plan personal cargado."
+    ],
+    "not_viable": [
+      "Plan no viable",
+      "El estado de muestra indica que el plan no puede continuar."
+    ],
+    "refunded": [
+      "Reembolso de ejemplo",
+      "Este estado de muestra no representa un cobro ni una devolución reales."
+    ]
+  },
+  "EN": "Traducciónfielsegún módulo; not_viable Plan cannot proceed",
+  "unaffected": "CTA,rutas,timeline,flags yform_pending intactos. Demás páginas no usanprogressViews; preservar sus sourceHashesreales.",
+  "approval": "Root autorizó corrección editorial y continuidad; no aprobación deMarcospresumida",
+  "afterModuleSHA": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+  "history": "rechazos/seguimiento-*-copy-v1.* conserva previosPNG/QA; cierres anteriores retirados por copy ambiguo de estado de muestra."
+}

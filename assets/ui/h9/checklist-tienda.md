@@ -23,7 +23,7 @@ Estado: **solo checklist**. No producir capturas, gráfico destacado ni publicar
 - [ ] Claro y oscuro, texto ampliado y movimiento reducido.
 - [ ] Sin datos de clientes, notificaciones reales ni información sensible.
 - [ ] Sin errores, indicadores de desarrollo, marcas de agua o contenido provisional.
-- [ ] Consistencia de bosque/crema/terracota, Inter, tarjetas mate y navegación.
+- [ ] Consistencia de bosque/crema/terracota, Source Serif 4 en titulares, IBM Plex Sans en interfaz, tarjetas mate y navegación.
 - [ ] Capturas nativas a resolución requerida; no estirar ni reconstruir la interfaz.
 
 ## Entregables futuros, después de aprobar

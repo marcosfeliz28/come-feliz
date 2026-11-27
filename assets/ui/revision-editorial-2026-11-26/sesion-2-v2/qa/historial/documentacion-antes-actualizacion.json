@@ -1,0 +1,28 @@
+{
+  "time": "2026-11-27T10:47:15.523002+00:00",
+  "scope": "documentation only; exact snapshots before current prose consolidation",
+  "snapshots": [
+    {
+      "source": "/workspace/editorial-forms-notes.md",
+      "archive": "qa/historial/forms-chat-notas-origen-2026-11-27.md",
+      "bytes": 17315,
+      "sha256": "017080d9a1227e997aeb46438c2388969851f71bef639a445fdde08cbc68f517",
+      "status": "historical snapshot, superseded; contains interpretations later corrected"
+    },
+    {
+      "source": "/workspace/come-feliz-visual/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/forms-chat-implementacion.md",
+      "archive": "qa/historial/forms-chat-implementacion-antes-actualizacion-2026-11-27.md",
+      "bytes": 7188,
+      "sha256": "d8a8aa94144b8cb1da55c51b481df33681eac573fca62eec02fcc4697d7800c5",
+      "status": "historical snapshot, superseded; contains interpretations later corrected"
+    },
+    {
+      "source": "/workspace/come-feliz-visual/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/matriz-solicitudes-cumplimiento.md",
+      "archive": "qa/historial/matriz-solicitudes-antes-actualizacion-2026-11-27.md",
+      "bytes": 40820,
+      "sha256": "ff4cbc8499912d35e62d1601a3baf3bf3591f45ddcfbcbc7c06b67e234875634",
+      "status": "historical snapshot, superseded; contains interpretations later corrected"
+    }
+  ],
+  "moduleSha256Before": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52"
+}

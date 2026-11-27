@@ -1,0 +1,80 @@
+{
+  "time": "2026-11-27T12:06:01.457789+00:00",
+  "status": "PASS seis pruebas digitales candidatas",
+  "proofs": [
+    {
+      "id": "familia-categorias-prueba-vectorial",
+      "file": "print/familia-categorias-prueba-vectorial.pdf",
+      "sha256": "54bee0e0844eb12540413846986b41846dc7a0829da2705a6f9922be39e5c91e",
+      "pages": 1,
+      "minTextPoints": 12.0,
+      "fontResources": 3,
+      "links": 0,
+      "ppiDescription": "9 fotos 1254²: 568–571 ppp",
+      "title": "Come Feliz · nueve categorías",
+      "status": "triple-check-complete-candidate"
+    },
+    {
+      "id": "coach-prueba-vectorial",
+      "file": "print/coach-prueba-vectorial.pdf",
+      "sha256": "40c25ba81b85c5a55748052fd417de2ff7c6094637063cd2a0bef65838e3ade5",
+      "pages": 2,
+      "minTextPoints": 12.0,
+      "fontResources": 7,
+      "links": 0,
+      "ppiDescription": "Foto 1536×1024: 461×462 ppp",
+      "title": "Come Feliz · Coach · prueba digital",
+      "status": "triple-check-complete-candidate"
+    },
+    {
+      "id": "plan-prueba-vectorial",
+      "file": "print/plan-prueba-vectorial.pdf",
+      "sha256": "71e4590bdff6b651db1aeb503771ddd068b172f06488b6a2f21497fc3e83d8fc",
+      "pages": 3,
+      "minTextPoints": 12.0,
+      "fontResources": 7,
+      "links": 0,
+      "ppiDescription": "Sin fotografía; efectos grises 300 ppp",
+      "title": "Come Feliz · Plan personalizado · prueba digital",
+      "status": "triple-check-complete-candidate"
+    },
+    {
+      "id": "spirulina-prueba-vectorial",
+      "file": "print/spirulina-prueba-vectorial.pdf",
+      "sha256": "05f471088031e683e12d870dc7367052a47aab29189669ce5d70d45fdf5fa306",
+      "pages": 2,
+      "minTextPoints": 12.0,
+      "fontResources": 6,
+      "links": 2,
+      "ppiDescription": "Foto 1024²: 384 ppp",
+      "title": "Come Feliz · Espirulina · prueba digital",
+      "status": "triple-check-complete-candidate"
+    },
+    {
+      "id": "valeriana-prueba-vectorial",
+      "file": "print/valeriana-prueba-vectorial.pdf",
+      "sha256": "32bf42ff22147e79a48231732294ce9774ddd69a34b36591a40a0c1a76c8174f",
+      "pages": 2,
+      "minTextPoints": 12.0,
+      "fontResources": 7,
+      "links": 2,
+      "ppiDescription": "Sin fotografía; efecto gris 300 ppp",
+      "title": "Come Feliz · Valeriana · prueba digital",
+      "status": "triple-check-complete-candidate"
+    },
+    {
+      "id": "formulario-review-prueba-vectorial",
+      "file": "print/formulario-review-prueba-vectorial.pdf",
+      "sha256": "4216f18b7f360c73a296f42fa90294976700e4e15180b19de4dcd60ee0f4aaa3",
+      "pages": 2,
+      "minTextPoints": 12.0,
+      "fontResources": 6,
+      "links": 0,
+      "ppiDescription": "Sin fotografías ni imágenes raster",
+      "title": "Come Feliz · Revisión de respuestas · prueba digital",
+      "status": "triple-check-complete-candidate"
+    }
+  ],
+  "physicalPrint": false,
+  "color": "RGB de Chromium; sin conversión CMYK ni PDF/X"
+}

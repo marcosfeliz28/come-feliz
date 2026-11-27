@@ -1,0 +1,66 @@
+{
+  "id": "plan-en-dark-320",
+  "spec": {
+    "id": "plan-en-dark-320",
+    "page": "plan",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con plan-product y planes.ts: cuatro duraciones 2×2, 8 semanas/285 USD de referencia por defecto; evitar repetir foto de Coach; inclusiones y límites exactos, lectura jerárquica y no promesas nuevas. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=plan&theme=dark&lang=en&state=ready",
+  "time": "2026-11-27T10:51:57.321Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/plan-en-dark-320.png",
+  "sha256": "3cc90636202d1a4327285ffd1096718970b36f4b0f68d67be24ff2147bf29e2a",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "modules/coach-services.js": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Personal plan",
+    "contentHeight": 1480,
+    "viewportHeight": 637
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:53:02.197219+00:00",
+    "evidence": "Abrí exacto: duración2×2con8semanas marcada, previewcompraoff y listaENprecisa;sinfoto redundante ni recortehorizontal."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/plan-en-dark-320-independent.md",
+    "sha256": "3cc90636202d1a4327285ffd1096718970b36f4b0f68d67be24ff2147bf29e2a"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:53:02.197219+00:00",
+    "sha256": "3cc90636202d1a4327285ffd1096718970b36f4b0f68d67be24ff2147bf29e2a",
+    "evidence": "Reabrí tras A+B PASS, SHA3cc90636202d1a4327285ffd1096718970b36f4b0f68d67be24ff2147bf29e2a. Cuatroprecios/destinos ycontenido completo por scroll, candidato sincompra."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/plan-en-dark-320-product.md",
+    "sha256": "3cc90636202d1a4327285ffd1096718970b36f4b0f68d67be24ff2147bf29e2a"
+  }
+}

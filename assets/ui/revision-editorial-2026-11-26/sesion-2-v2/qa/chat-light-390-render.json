@@ -1,0 +1,65 @@
+{
+  "id": "chat-light-390",
+  "spec": {
+    "id": "chat-light-390",
+    "page": "chat",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con chat.tsx y flags: conversación de ejemplo rotulada, chat no activado en app; checkbox/textarea personalizados sin tirador; metadatos subordinados; Enviar deshabilitado vacío y nada se envía/graba. No inventar respuesta de Marcos."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=chat&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T09:36:06.494Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/chat-light-390.png",
+  "sha256": "85056ac479dcd8a9859ee1d331b82ddec6fdfda100dcad96cf6de5d5be24311f",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "3d306ef37eab33754d1c82e035ba74b43627736eebef8e16b96a7b1fe0347f7f",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "176699ce5119d366caac825d8f6802a0266053b711de78a9b59fed0bfb3b0f4e",
+    "modules/supplements.js": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Mensajes",
+    "contentHeight": 781,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:37:34.147932+00:00",
+    "evidence": "Conversación de ejemplo inequívoca, solo mensaje propio ilustrativo, jerarquía y metadatos subordinados. Textarea propio sin tirador, enviar vacío deshabilitado y acciones mate legibles."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/chat-light-390-independent.md",
+    "sha256": "85056ac479dcd8a9859ee1d331b82ddec6fdfda100dcad96cf6de5d5be24311f"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:37:34.147932+00:00",
+    "sha256": "85056ac479dcd8a9859ee1d331b82ddec6fdfda100dcad96cf6de5d5be24311f",
+    "evidence": "Reabierto SHA85056ac4…4311f tras A/B PASS. B cotejó chat:false, acciones locales sin permisos/escritura/tráfico externo, borrador conservado y scroll320/390. Sin respuesta falsa de Marcos ni promesa de cifrado."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/chat-light-390-product.md",
+    "sha256": "85056ac479dcd8a9859ee1d331b82ddec6fdfda100dcad96cf6de5d5be24311f"
+  }
+}

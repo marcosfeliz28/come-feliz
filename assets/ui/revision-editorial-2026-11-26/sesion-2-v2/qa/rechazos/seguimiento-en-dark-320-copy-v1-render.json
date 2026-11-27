@@ -1,0 +1,44 @@
+{
+  "id": "seguimiento-en-dark-320",
+  "spec": {
+    "id": "seguimiento-en-dark-320",
+    "page": "seguimiento",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con PersonalPlanCard: badge único Ejemplo de seguimiento presente incluso en PNG aislado; estado en revisión claro, timeline compacto con check SVG; no V literal ni mensajes de servidor reales; evitar repetición del estado. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=seguimiento&theme=dark&lang=en&state=ready",
+  "time": "2026-11-27T10:54:19.086Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/seguimiento-en-dark-320.png",
+  "sha256": "ca53a329ed9dc0e0535df5a78008836f48d3e467e5e406ee1215df15790ce74c",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "modules/coach-services.js": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Plan progress",
+    "contentHeight": 637,
+    "viewportHeight": 637
+  },
+  "designerPass": "awaiting-open-and-review",
+  "independentPass": "pending",
+  "finalReverification": "pending",
+  "status": "candidate"
+}

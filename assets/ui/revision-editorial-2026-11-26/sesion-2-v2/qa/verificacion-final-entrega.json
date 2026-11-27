@@ -1,0 +1,12 @@
+{
+  "time": "2026-11-27T12:09:39.218993+00:00",
+  "status": "PASS consistencia de entrega y enlaces locales",
+  "hashedFiles": 98,
+  "screens": 42,
+  "photoFiles": 27,
+  "printProofs": 6,
+  "shownFinalScreens": 42,
+  "shownOriginalPhotos": 9,
+  "localLinkedFilesCheckedHTTP200": 171,
+  "scope": "Inventario, SHA, archivos mostrados, sustituciones y enlaces de los tres HTML. No aprobación de Marcos, clínica, app, dispositivo o impresión física."
+}

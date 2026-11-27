@@ -1,0 +1,66 @@
+{
+  "id": "formulario-dark-390",
+  "spec": {
+    "id": "formulario-dark-390",
+    "page": "formulario",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con PROVISIONAL_QUESTIONS: inicio de ocho preguntas, objetivo obligatorio con opciones exactas, sin respuestas ni consentimiento preseleccionados; no controles de navegador de escritorio; recorrido completo disponible y sin envío real."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=formulario&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T10:43:16.992Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/formulario-dark-390.png",
+  "sha256": "7a3c6ad7951bcd8842a7e9d7f0f030c0155183b5ee34e6a43b05112cdb82d2b5",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Tu formulario",
+    "contentHeight": 781,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:44:11.687603+00:00",
+    "evidence": "Abrí sustitución oscura exacta: propósito neutral y muestra claros, tres radios vacíos, tipografía y acciones intactos."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/formulario-dark-390-independent.md",
+    "sha256": "7a3c6ad7951bcd8842a7e9d7f0f030c0155183b5ee34e6a43b05112cdb82d2b5"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:44:11.687603+00:00",
+    "sha256": "7a3c6ad7951bcd8842a7e9d7f0f030c0155183b5ee34e6a43b05112cdb82d2b5",
+    "evidence": "Reabrí tras nuevos A+B PASS, SHA7a3c6ad7951bcd8842a7e9d7f0f030c0155183b5ee34e6a43b05112cdb82d2b5. Versión anterior retirada y preservada; no promesa de lectura de respuestasdemuestra ni envíos reales."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/formulario-dark-390-product.md",
+    "sha256": "7a3c6ad7951bcd8842a7e9d7f0f030c0155183b5ee34e6a43b05112cdb82d2b5"
+  }
+}

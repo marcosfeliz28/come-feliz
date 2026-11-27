@@ -1,0 +1,45 @@
+{
+  "id": "coach-light-390",
+  "spec": {
+    "id": "coach-light-390",
+    "page": "coach",
+    "theme": "light",
+    "width": 390,
+    "brief": "CORRECCIÓN CoachV1: foto completa 1.5 sin cortar dedos; actionbar separado12px de navegación y sin sombra pegada; Planes referencia Entrenamiento segúnacceso sinflecha, sin EnEntrenaruniversal. Reabrir y renovarQA."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=coach&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T08:37:06.764Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/coach-light-390.png",
+  "sha256": "7f0e9ef5005560daeb120984383487c6e864465dbb62097c214f1e94f56326d1",
+  "sourceHashes": {
+    "core.js": "be1fa852204b7d304e9982761a31f4d2abde0e35897eebe8a74cecdce87906af",
+    "editorial.css": "3459bd6d179e1289218dfcd28116ca22a0e02f9a32303a25386d612c7edc7eda",
+    "modules/coach-services.js": "9e7323fb18f20d1863174eb7d17b8fd0c232103b1847b1cc707c6c878ef69e4f",
+    "modules/forms-chat.js": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Coach",
+    "contentHeight": 751,
+    "viewportHeight": 641
+  },
+  "designerPass": "PASS: fotoentera, pies separados, ejes/contraste/tipo correctos; CTAseparado",
+  "independentPass": "qa/coach-light-390-independent.md",
+  "finalReverification": {
+    "time": "2026-11-27T08:38:32.306569+00:00",
+    "verdict": "PASS editorial candidato",
+    "evidence": "Root reabrió PNG exacto tras revisión independiente, cotejó mano/tableta completas y 12px bajo CTA; misma SHA. FilaMensajes continúa por scroll."
+  },
+  "status": "candidate"
+}

@@ -1,0 +1,15 @@
+{
+  "reviewPort": 3000,
+  "qaPort": 8765,
+  "reviewListener": "0.0.0.0:3000",
+  "reviewRoot": "/workspace/come-feliz-preview",
+  "http200": [
+    "/",
+    "/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/revision.html",
+    "/assets/fonts/IBMPlexSans-Variable.ttf",
+    "/.agents/skills/come-feliz-editorial/SKILL.md"
+  ],
+  "portal": "HTTP3000 configurado; environment_status no devolvió URL tras refresh. No se inventa URL pública ni se ofrece localhost como enlace externo.",
+  "publicDeployment": false,
+  "time": "2026-11-27T11:08:35.802919+00:00"
+}

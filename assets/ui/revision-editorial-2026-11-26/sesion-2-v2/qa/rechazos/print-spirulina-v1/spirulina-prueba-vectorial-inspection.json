@@ -1,0 +1,79 @@
+{
+  "id": "spirulina-prueba-vectorial",
+  "time": "2026-11-27T11:47:34.278951+00:00",
+  "sha256": "2ac2d164658b4df39a514c5bdf2796fe41053beaddfbc36355eeca9131fdaa61",
+  "pdfinfo": "Title:           Come Feliz · Espirulina · prueba digital\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Fri Nov 27 11:47:33 2026 UTC\nModDate:         Fri Nov 27 11:47:33 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           3\nEncrypted:       no\nPage size:       594.96 x 841.92 pts (A4)\nPage rot:        0\nFile size:       1215090 bytes\nOptimized:       no\nPDF version:     1.4\n",
+  "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+CFPrintSans-normal-W400       CID TrueType      Identity-H       yes yes yes      4  0\nBAAAAA+CFPrintSans-normal-W500       CID TrueType      Identity-H       yes yes yes      6  0\nCAAAAA+CFPrintSerif-normal-W700      CID TrueType      Identity-H       yes yes yes      7  0\nDAAAAA+CFPrintSans-normal-W550       CID TrueType      Identity-H       yes yes yes      8  0\nEAAAAA+CFPrintSerif-normal-W650      CID TrueType      Identity-H       yes yes yes      9  0\nFAAAAA+CFPrintSans-normal-W600       CID TrueType      Identity-H       yes yes yes     27  0\n",
+  "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image    1024  1024  icc     3   8  image  no        10  0   307   307 1126K  37%\n   2     1 image    1036    83  gray    1   8  jpeg   no        14  0   300   300 2979B 3.5%\n   3     2 image    1036   165  gray    1   8  jpeg   no        24  0   300   300 3754B 2.2%\n",
+  "pages": [
+    {
+      "page": 1,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Come Feliz · Prueba digital de diseño candidato ·\n27 nov 2026. Maqueta sin envío real. No es una\npublicación ni revisión clínica.\nAtrás\nCOME FELIZ\nSuplementos / Otros\nEspirulina\nAlga azul-verde · Cianobacterias\nInformación general. Consulta con\ntu médico.\nFotografía ilustrativa; no identifica la\ncomposición de un producto.\nEvidencia\nLimitada\nMedlinePlus describe un posible efecto\nsobre la presión arterial en algunas\npersonas con hipertensión. Para otros usos,\nla información fiable es insuficiente.\n",
+      "preview": "/workspace/pdf-preview/spirulina-prueba-vectorial/page-1.png",
+      "links": [],
+      "textSpans": 19,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W500",
+        "CFPrintSans-normal-W550",
+        "CFPrintSerif-normal-W650",
+        "CFPrintSerif-normal-W700"
+      ],
+      "textOutsidePage": []
+    },
+    {
+      "page": 2,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "MedlinePlus · Algas azul-verdes\n(https://medlineplus.gov/druginfo/natural/9\n23.html)\nConsultada: 27 nov 2026\nEl nivel es una clasificación informativa del\ncatálogo, no una recomendación de uso.\nQué es\nLa espirulina forma parte de un grupo de\nbacterias conocidas como algas azul-verdes.\nSe comercializa en polvo o tabletas.\nCantidades estudiadas\nTipo: estudiada\nAdultos: según la fuente, se han usado de 1\na 10 gramos al día por hasta 6 meses.\nLa cantidad descrita en la fuente no es una\nrecomendación personal. Consulta con\ntu médico.\nMedlinePlus · Algas azul-verdes\n(https://medlineplus.gov/druginfo/natural/9\n23.html)\nConsultada: 27 nov 2026\nPrecauciones\nLos productos contaminados pueden\ncausar daño al hígado.\nPuede empeorar enfermedades\nautoinmunes e interactuar con\nmedicamentos.\nLa fuente advierte sobre interacciones\ncon antidiabéticos, inmunosupresores y\nanticoagulantes.\nSi tomas medicamentos, estás embarazada\no dando pecho, consulta con tu médico.\n",
+      "preview": "/workspace/pdf-preview/spirulina-prueba-vectorial/page-2.png",
+      "links": [
+        "https://medlineplus.gov/druginfo/natural/923.html",
+        "https://medlineplus.gov/druginfo/natural/923.html"
+      ],
+      "textSpans": 32,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W550",
+        "CFPrintSerif-normal-W650"
+      ],
+      "textOutsidePage": []
+    },
+    {
+      "page": 3,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Explorar suplementos\n",
+      "preview": "/workspace/pdf-preview/spirulina-prueba-vectorial/page-3.png",
+      "links": [],
+      "textSpans": 1,
+      "fonts": [
+        "CFPrintSans-normal-W600"
+      ],
+      "textOutsidePage": []
+    }
+  ],
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "Come Feliz · Espirulina · prueba digital",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "producer": "Skia/PDF m156",
+    "creationDate": "D:20261127114733+00'00'",
+    "modDate": "D:20261127114733+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "localLinksFound": [],
+  "status": "technical-inspection-awaiting-visual-editorial-and-product"
+}

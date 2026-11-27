@@ -1,0 +1,62 @@
+{
+  "id": "vitaminas",
+  "sourceGenerated": "/workspace/generated_images/exec-1a2cbd4e-8ba6-499a-9c8f-bfa90a31be75.png",
+  "time": "2026-11-27T08:27:15.914742+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "triple-check-complete-candidate",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/vitaminas-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2343718,
+      "sha256": "369e045d1cfbf410b94bbb7127244be675e1638a6a3761e18cbe8d666bf82440"
+    },
+    {
+      "file": "art/vitaminas-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 184970,
+      "sha256": "873b2e8fb4708e7e1aee3294e5c6f269b8de008bc120c985b92cb3b6fa4b0c1a"
+    },
+    {
+      "file": "art/vitaminas-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 32046,
+      "sha256": "bb1c9dba4f4a5bab9e97f6d06c5e0f7c07221e3dd1b3b20cfa4f17a1b9526187"
+    }
+  ],
+  "independentReview": "qa/vitaminas-independent.md",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Cápsulas ocres de empalme simple y comprimidos mates separados, sin marcas, sombras suaves y cerámica físicamente plausible. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.142709+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:28:39.010978+00:00",
+    "verdict": "PASS",
+    "evidence": "Original y384 reabiertos, tabletas/cápsulas y bordes de plato completos, contraste y seam reconocibles, sin marcas, sombras físicas. Hash final intacto. No identifica ingrediente ni dosis."
+  },
+  "independentProductReview": "qa/vitaminas-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}

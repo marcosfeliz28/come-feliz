@@ -1,0 +1,19 @@
+{
+  "piece": "minerales",
+  "time": "2026-11-27T08:31:31.945483+00:00",
+  "specificBrief": "CORRECCIÓN del intento1. Auditor detectó discos excesivamente grandes y gruesos, textura/migas de galleta. Conservar set exacto y plato pero comprimidos de diámetro aprox1/6 del plato, mucho más delgados, caras prensadas compactas, bisel regular, sin poro de pan ni migas; quitar polvo suelto. No inscripciones/marcas/dosis. Rechazo1archivado; nuevaimagen debe pasar revisorde nuevo, no heredaPASS.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "f1fced88ed1ebb958967afaa6fec5d7cdaa1533dbeee7025130ae5728b5e7d1a",
+      "characters": 8448
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+      "sha256": "f50066b454f646e33cd666438e9c62e5135e714d051e3ebafda34eae7d7d6420",
+      "characters": 2519
+    }
+  ],
+  "method": "lectura completa automatizada + prompt por pieza devuelto al diseñador; revisión independiente posterior separada",
+  "status": "preflight"
+}

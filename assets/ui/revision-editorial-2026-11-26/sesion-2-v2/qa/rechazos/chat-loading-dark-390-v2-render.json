@@ -1,0 +1,44 @@
+{
+  "id": "chat-loading-dark-390",
+  "spec": {
+    "id": "chat-loading-dark-390",
+    "page": "chat",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "loading",
+    "brief": "Carga de chat: estado estático comprensible con estructura relevante de conversación, sin animación en reduced motion, sin reloj/textos repetidos y sin simular mensajes o respuesta."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=chat&theme=dark&lang=es&state=loading",
+  "time": "2026-11-27T10:25:38.880Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/chat-loading-dark-390.png",
+  "sha256": "3039d1f5a8a8703d879e9805c789c08994d53a84e3f51d99dbf4c176c6385dbd",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "34e50efe99c567e16a75f3fe026ca98f3453b9efa94a9e638b22db5a25a5ba98",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Mensajes",
+    "contentHeight": 781,
+    "viewportHeight": 781
+  },
+  "designerPass": "awaiting-open-and-review",
+  "independentPass": "pending",
+  "finalReverification": "pending",
+  "status": "candidate"
+}

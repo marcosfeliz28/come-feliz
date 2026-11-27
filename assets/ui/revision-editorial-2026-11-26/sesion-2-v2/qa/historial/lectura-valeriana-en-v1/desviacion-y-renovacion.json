@@ -1,0 +1,8 @@
+{
+  "id": "valeriana-en-dark-320",
+  "time": "2026-11-27T11:12:31.207291+00:00",
+  "deviation": "El resultado de la primera exportación quedó truncado en el contexto del diseñador; no se acredita esa salida como lectura completa anterior al render. Se releyeron completos los cuatro documentos en llamada separada y se renueva el mismo ID tras conservar imagen y registros.",
+  "originalPngSha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72",
+  "completeReadToolCall": "8deffe",
+  "action": "Reexportar el mismo ID, comparar bytes y cinco fuentes; confirmar A/B sobre bytes exactos y reabrir antes de cerrar."
+}

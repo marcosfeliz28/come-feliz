@@ -1,0 +1,44 @@
+{
+  "id": "servicios-en-dark-320",
+  "spec": {
+    "id": "servicios-en-dark-320",
+    "page": "servicios",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con plans.tsx y textos ES/EN: Vista previa compacta, compra apagada, Reto/Plan distinguibles y glúteos No disponible sin enlace. Evitar tarjetas y avisos repetidos; datos y acciones priorizados. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=servicios&theme=dark&lang=en&state=ready",
+  "time": "2026-11-27T10:46:56.164Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/servicios-en-dark-320.png",
+  "sha256": "7b120acf870dc776b4e09b8ee0d8535988da39e6b8040a4a0e49cba498f2cdde",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Challenges and plans",
+    "contentHeight": 838,
+    "viewportHeight": 637
+  },
+  "designerPass": "awaiting-open-and-review",
+  "independentPass": "pending",
+  "finalReverification": "pending",
+  "status": "candidate"
+}

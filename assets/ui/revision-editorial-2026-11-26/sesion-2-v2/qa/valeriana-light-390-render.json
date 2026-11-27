@@ -1,0 +1,66 @@
+{
+  "id": "valeriana-light-390",
+  "spec": {
+    "id": "valeriana-light-390",
+    "page": "valeriana",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; con dosis estudiadas literales del catálogo y fuente; sin promesas."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=valeriana&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T11:05:18.384Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/valeriana-light-390.png",
+  "sha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "modules/coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": true,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Valeriana",
+    "contentHeight": 1325,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T11:06:51.229935+00:00",
+    "evidence": "Abrí nuevosbytes: cursivareal delbinomio, aviso compacto, evidencia/fuente/fecha y bloqueestudiadocon300a600mghasta6semanasatribuidos; DOMnotanopersonal yconsulta leída."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/valeriana-light-390-independent.md",
+    "sha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T11:06:51.229935+00:00",
+    "sha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae",
+    "evidence": "Reabrí tras nuevos A+B PASS yDOMdosis, SHA41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae. Cambiarespectoald399anteriorhistorial; nocierreheredado. Contextoinformativo/fuente/consultay3cautelasaccesibles, noprescripción."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/valeriana-light-390-product.md",
+    "sha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae"
+  }
+}

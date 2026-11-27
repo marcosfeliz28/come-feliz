@@ -1,0 +1,9 @@
+# Come Feliz · Servicios · producto independiente
+
+**PASS para candidato de producto.** Responsable: auditoría independiente B, distinta del autor y la revisión editorial. Fecha: 27 nov 2026. Archivo: `renders/servicios-light-390.png`, 780 × 1688 px, ES claro, estado listo, 390 × 844 CSS px. SHA-256 `dd4c4782487056da73c5fd2f147ab48c707e867f2dedcee76cd306b504b12131`, cotejado con el manifiesto.
+
+- **Archivo.** Abrí el PNG exacto. «Vista previa · Compra no disponible» está visible antes de los productos. Reto y Plan tienen flechas; la fila de glúteos muestra «No disponible» sin flecha, y el recurso Biblioteca figura sin flecha. Las duraciones 4, 8, 12 y 16 semanas y el rol de Marcos coinciden con la propuesta cotejada.
+- **Web.** Chromium con movimiento reducido, texto funcional mínimo 16 CSS px, controles interactivos de al menos 61.9 × 48 en el escenario. A 390 no hay exceso de contenido vertical. A 320 permite 225 px de desplazamiento y el recurso queda alcanzable. Sin exceso horizontal a 320/390 en claro y oscuro. Abrí con clic los destinos de vista previa Reto y Plan. Glúteos tiene `aria-disabled=true` y Biblioteca es una referencia estática sin enlace.
+- **Paridad.** En la rama Claude, `plansPreview` habilita el recorrido de vista previa y `plansStore` está apagado. Biblioteca sí es ruta nativa `/exercises`; en esta muestra se conserva como referencia de un área externa. Compra, envío, app y teléfono quedan fuera del alcance.
+
+Lecturas y hashes en orden de skill, recordatorio, maestro y prompt por pieza: 5af5b695cdcf686e0aa619f390daee35c6c643baff1038f4eecc4fcf3e3a5348 · f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456 · 910322d61941f1314f017de600f774007162a4aa85b2af3a6b73f8020a88ed27 · 3341c646f4d17505ba9a091ad6c8963198fa4bc988625d34ef4c8041835229c7.

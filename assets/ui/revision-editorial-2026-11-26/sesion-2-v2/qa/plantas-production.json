@@ -1,0 +1,62 @@
+{
+  "id": "plantas",
+  "sourceGenerated": "/workspace/generated_images/exec-dac82e76-a1dc-40b4-976e-dbc22b37c736.png",
+  "time": "2026-11-27T08:49:23.655823+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "triple-check-complete-candidate",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/plantas-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2448021,
+      "sha256": "23059841d29d3f7dbb36cfba24a9c32ceede51c1691bd0e710104a9f6d708c0c"
+    },
+    {
+      "file": "art/plantas-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 201720,
+      "sha256": "5318cedbc22154e69d1f03df0eeed04ba4100f01dcdef938fcf6cf6d4da27085"
+    },
+    {
+      "file": "art/plantas-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 34984,
+      "sha256": "58adfd80b7855292ae222a5f87ff5942aad45c1adf05ac7bc956b90165fad00e"
+    }
+  ],
+  "independentReview": "qa/plantas-independent.md",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Hojas/tallos/flores separados y creíbles, plato íntegro, sin identificación botánica ni uso de la imagen como Valeriana. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.142575+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:51:11.661905+00:00",
+    "verdict": "PASS",
+    "evidence": "Original y384 reabiertos. Plantas/tallos/flores con forma íntegra y texturas, sin fusiones visibles, luz/sombra/cerámica coherentes y SHA final intacta. Exclusivo categoría, no Valeriana ni identificación botánica farmacológica."
+  },
+  "independentProductReview": "qa/plantas-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}

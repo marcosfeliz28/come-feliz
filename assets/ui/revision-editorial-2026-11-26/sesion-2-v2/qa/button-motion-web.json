@@ -1,0 +1,38 @@
+[
+  {
+    "motion": "no-preference",
+    "theme": "light",
+    "focus": {
+      "outline": "3px",
+      "height": 52
+    },
+    "pressed": "matrix(1, 0, 0, 1, 0, 2)"
+  },
+  {
+    "motion": "no-preference",
+    "theme": "dark",
+    "focus": {
+      "outline": "3px",
+      "height": 52
+    },
+    "pressed": "matrix(1, 0, 0, 1, 0, 2)"
+  },
+  {
+    "motion": "reduce",
+    "theme": "light",
+    "focus": {
+      "outline": "3px",
+      "height": 52
+    },
+    "pressed": "none"
+  },
+  {
+    "motion": "reduce",
+    "theme": "dark",
+    "focus": {
+      "outline": "3px",
+      "height": 52
+    },
+    "pressed": "none"
+  }
+]

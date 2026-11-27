@@ -1,0 +1,38 @@
+{
+  "id": "otros",
+  "sourceGenerated": "/workspace/generated_images/exec-76465baf-f8a9-4785-9ed6-49cf1ccccad0.png",
+  "time": "2026-11-27T08:56:06.805071+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "candidate-awaiting-independent-review",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/otros-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2333953,
+      "sha256": "f363dc5c2164deff793f7e59d2f94223298eeb53a5917151c20e9838acc52bd8"
+    },
+    {
+      "file": "art/otros-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 185220,
+      "sha256": "95ccbe02e87e050f95b7fb25b45102cd16a676dcc12a4de4184bb0e1eb89ec71"
+    },
+    {
+      "file": "art/otros-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 31286,
+      "sha256": "d9e94b7419d41b9bcc89ad294a77d50f69821e5c758310ec2432127c64f154be"
+    }
+  ]
+}

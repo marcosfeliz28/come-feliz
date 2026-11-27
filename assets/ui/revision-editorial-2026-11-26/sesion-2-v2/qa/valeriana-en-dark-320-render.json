@@ -1,0 +1,66 @@
+{
+  "id": "valeriana-en-dark-320",
+  "spec": {
+    "id": "valeriana-en-dark-320",
+    "page": "valeriana",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; con dosis estudiadas literales del catálogo y fuente; sin promesas. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=valeriana&theme=dark&lang=en&state=ready",
+  "time": "2026-11-27T11:12:35.074Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/valeriana-en-dark-320.png",
+  "sha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "modules/coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": true,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Valerian",
+    "contentHeight": 1458,
+    "viewportHeight": 637
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T11:14:09.814609+00:00",
+    "evidence": "Abrí la exportación renovada tras lectura separada y completa de skill, prompt, memoria y maestro. Binomio en cursiva real, complemento regular, aviso compacto, evidencia insuficiente y fuente/fecha legibles. Comprobé además DOM con cantidad estudiada literal, tipo, consulta y URL oficial; texto 16 px y sin desbordamiento."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/valeriana-en-dark-320-independent.md",
+    "sha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T11:14:09.814609+00:00",
+    "sha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72",
+    "evidence": "Reabrí después de ratificación editorial A y producto B de la renovación de 11:12:35 UTC. SHA f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72 y cinco fuentes idénticos a versión histórica por comparación de bytes y JSON. La desviación de lectura truncada anterior queda preservada en qa/historial/lectura-valeriana-en-v1/. Candidato web; cantidad adulta literal 300 a 600 mg al día hasta 6 semanas atribuida a NCCIH, sin recomendación individual; cautelas accesibles por desplazamiento. No acredita aprobación, app, teléfono ni impresión."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/valeriana-en-dark-320-product.md",
+    "sha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72"
+  }
+}

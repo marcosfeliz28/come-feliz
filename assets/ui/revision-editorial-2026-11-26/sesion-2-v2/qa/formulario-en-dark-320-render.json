@@ -1,0 +1,66 @@
+{
+  "id": "formulario-en-dark-320",
+  "spec": {
+    "id": "formulario-en-dark-320",
+    "page": "formulario",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho EN 320×700: Comparar con PROVISIONAL_QUESTIONS: inicio de ocho preguntas, objetivo obligatorio con opciones exactas, sin respuestas ni consentimiento preseleccionados; no controles de navegador de escritorio; recorrido completo disponible y sin envío real. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=formulario&theme=dark&lang=en&state=ready",
+  "time": "2026-11-27T10:41:29.233Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/formulario-en-dark-320.png",
+  "sha256": "4872376c01b2712a14595e7c830dd29ed2752dc0f32b0aa1fe5e1b8d0e5c74bb",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Your questionnaire",
+    "contentHeight": 637,
+    "viewportHeight": 637
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:42:22.480762+00:00",
+    "evidence": "Abrí corregido: propósito neutral sin promesa de lectura personal, muestra visible, pregunta1/8 y opciones vacías legibles a320."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/formulario-en-dark-320-independent.md",
+    "sha256": "4872376c01b2712a14595e7c830dd29ed2752dc0f32b0aa1fe5e1b8d0e5c74bb"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:42:22.480762+00:00",
+    "sha256": "4872376c01b2712a14595e7c830dd29ed2752dc0f32b0aa1fe5e1b8d0e5c74bb",
+    "evidence": "Reabrí tras A+B PASS, SHA4872376c01b2712a14595e7c830dd29ed2752dc0f32b0aa1fe5e1b8d0e5c74bb. Lede corregida no cambia preguntas, controles ni envío solo simulado."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/formulario-en-dark-320-product.md",
+    "sha256": "4872376c01b2712a14595e7c830dd29ed2752dc0f32b0aa1fe5e1b8d0e5c74bb"
+  }
+}

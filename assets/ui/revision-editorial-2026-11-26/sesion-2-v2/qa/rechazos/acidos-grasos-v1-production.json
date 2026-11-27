@@ -1,0 +1,38 @@
+{
+  "id": "acidos-grasos",
+  "sourceGenerated": "/workspace/generated_images/exec-cccd1b28-9749-49d5-897f-0de45b606636.png",
+  "time": "2026-11-27T08:39:58.558545+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "candidate-awaiting-independent-review",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/acidos-grasos-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2345114,
+      "sha256": "6ec97a9adf995783cfc0438eeaa351996a6fea64918a20c5bb9b12df8c6f2009"
+    },
+    {
+      "file": "art/acidos-grasos-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 191912,
+      "sha256": "9956015476a27a2a6410c2b8b938e2675705b08fc18e64826ecb8d611f69974f"
+    },
+    {
+      "file": "art/acidos-grasos-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 34530,
+      "sha256": "4f23b0adfc31ddf49f908e28257f5d5a944744061c605d2742c82de4dc719734"
+    }
+  ]
+}

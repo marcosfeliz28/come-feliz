@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-27T11:55:21.154664+00:00",
+  "status": "withdrawn",
+  "reason": "Afirmación y fuente completa separadas; URL corta923.html y control final fragmentado p2/p3. Ajuste sólo impreso de ritmos/referencias y foto a mayor tamaño que permita unir evidencia/cita; fuentes y archivo original intactos.",
+  "records": [
+    {
+      "originPath": "print/spirulina-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-spirulina-v1/spirulina-prueba-vectorial.pdf",
+      "sha256": "2ac2d164658b4df39a514c5bdf2796fe41053beaddfbc36355eeca9131fdaa61"
+    },
+    {
+      "originPath": "qa/spirulina-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-spirulina-v1/spirulina-prueba-vectorial-print.json",
+      "sha256": "572d9785d4b1959f5b9c3bf1ec005a2eba806346d57a632993522336099f6ba0"
+    },
+    {
+      "originPath": "qa/spirulina-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-spirulina-v1/spirulina-prueba-vectorial-inspection.json",
+      "sha256": "2df171cce1a78509125def143369b1cd1f20ed621052e03201476cf130613410"
+    },
+    {
+      "originPath": "qa/spirulina-prueba-vectorial-independent.md",
+      "archivedPath": "qa/rechazos/print-spirulina-v1/spirulina-prueba-vectorial-independent.md",
+      "sha256": "9e4e9a8ea7d53544fbe95e5607a01af0e36515ae8f7764e2b8f5fb0f0a1cf0e3"
+    },
+    {
+      "originPath": "qa/spirulina-prueba-vectorial-product.md",
+      "archivedPath": "qa/rechazos/print-spirulina-v1/spirulina-prueba-vectorial-product.md",
+      "sha256": "27d4ecb88996a11e6dd8ceb850c5d4215ebbaf8bcd71942a1c0c0f00f671bff1"
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "time": "2026-11-27T10:30:11.173Z",
+  "reviewer": "/root/editorial_forms_chat · autor",
+  "scope": "DOM web local sin capturas; insignia de chat off, no teléfono",
+  "moduleSha256": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+  "restoringOnlyOffBadgeReconstructs": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "width": 320,
+      "lang": "es",
+      "textScale": 1,
+      "text": "Vista de ejemplo",
+      "font": "16px",
+      "box": [
+        168.375,
+        195.171875,
+        16,
+        138.46875
+      ],
+      "visible": true,
+      "overflow": false,
+      "composerAbsent": true,
+      "notice": "Demostración\n\nEn la app, esta acción abre WhatsApp. La muestra no abre la aplicación ni envía mensajes.",
+      "actionRequests": 0,
+      "popups": 0,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "es",
+      "textScale": 2,
+      "text": "Vista de ejemplo",
+      "font": "32px",
+      "box": [
+        369.21875,
+        416.8125,
+        16,
+        260.921875
+      ],
+      "visible": true,
+      "overflow": false,
+      "composerAbsent": true,
+      "notice": "Demostración\n\nEn la app, esta acción abre WhatsApp. La muestra no abre la aplicación ni envía mensajes.",
+      "actionRequests": 0,
+      "popups": 0,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "textScale": 1,
+      "text": "Sample view",
+      "font": "16px",
+      "box": [
+        168.375,
+        195.171875,
+        16,
+        109.921875
+      ],
+      "visible": true,
+      "overflow": false,
+      "composerAbsent": true,
+      "notice": "Demonstration\n\nIn the app, this opens WhatsApp. The demonstration does not open the app or send messages.",
+      "actionRequests": 0,
+      "popups": 0,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "textScale": 2,
+      "text": "Sample view",
+      "font": "32px",
+      "box": [
+        322.8125,
+        370.40625,
+        16,
+        203.84375
+      ],
+      "visible": true,
+      "overflow": false,
+      "composerAbsent": true,
+      "notice": "Demonstration\n\nIn the app, this opens WhatsApp. The demonstration does not open the app or send messages.",
+      "actionRequests": 0,
+      "popups": 0,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "textScale": 1,
+      "text": "Vista de ejemplo",
+      "font": "16px",
+      "box": [
+        174.78125,
+        201.578125,
+        20,
+        142.46875
+      ],
+      "visible": true,
+      "overflow": false,
+      "composerAbsent": true,
+      "notice": "Demostración\n\nEn la app, esta acción abre WhatsApp. La muestra no abre la aplicación ni envía mensajes.",
+      "actionRequests": 0,
+      "popups": 0,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "textScale": 2,
+      "text": "Vista de ejemplo",
+      "font": "32px",
+      "box": [
+        284.015625,
+        331.609375,
+        20,
+        264.921875
+      ],
+      "visible": true,
+      "overflow": false,
+      "composerAbsent": true,
+      "notice": "Demostración\n\nEn la app, esta acción abre WhatsApp. La muestra no abre la aplicación ni envía mensajes.",
+      "actionRequests": 0,
+      "popups": 0,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "textScale": 1,
+      "text": "Sample view",
+      "font": "16px",
+      "box": [
+        174.78125,
+        201.578125,
+        20,
+        113.921875
+      ],
+      "visible": true,
+      "overflow": false,
+      "composerAbsent": true,
+      "notice": "Demonstration\n\nIn the app, this opens WhatsApp. The demonstration does not open the app or send messages.",
+      "actionRequests": 0,
+      "popups": 0,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "textScale": 2,
+      "text": "Sample view",
+      "font": "32px",
+      "box": [
+        284.015625,
+        331.609375,
+        20,
+        207.84375
+      ],
+      "visible": true,
+      "overflow": false,
+      "composerAbsent": true,
+      "notice": "Demonstration\n\nIn the app, this opens WhatsApp. The demonstration does not open the app or send messages.",
+      "actionRequests": 0,
+      "popups": 0,
+      "verdict": "PASS"
+    }
+  ],
+  "jsErrors": []
+}

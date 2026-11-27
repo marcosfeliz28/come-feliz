@@ -1,0 +1,66 @@
+{
+  "id": "chat-load-error-dark-390",
+  "spec": {
+    "id": "chat-load-error-dark-390",
+    "page": "chat",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "load_error",
+    "brief": "Error al cargar chat, distinto de error al enviar: no presentar conversación inventada como dato recuperado. Texto de conexión y Reintentar claros; no habilitar envío por error."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=chat&theme=dark&lang=es&state=load_error",
+  "time": "2026-11-27T10:30:30.510Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/chat-load-error-dark-390.png",
+  "sha256": "e251b73e0450661efccdb85b6044696974ea970f91f179271023e72be7dffca0",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Mensajes",
+    "contentHeight": 781,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:31:19.508915+00:00",
+    "evidence": "Abrí exacto: error de carga diferenciado de envío, muestra explícita, sin compositor ni historial y acción única nítida."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/chat-load-error-dark-390-independent.md",
+    "sha256": "e251b73e0450661efccdb85b6044696974ea970f91f179271023e72be7dffca0"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:31:19.508915+00:00",
+    "sha256": "e251b73e0450661efccdb85b6044696974ea970f91f179271023e72be7dffca0",
+    "evidence": "Reabrí tras A+B PASS y cotejé SHAe251b73e0450661efccdb85b6044696974ea970f91f179271023e72be7dffca0. Recuperación muestra sin consulta servidor, no datos reales recuperados."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/chat-load-error-dark-390-product.md",
+    "sha256": "e251b73e0450661efccdb85b6044696974ea970f91f179271023e72be7dffca0"
+  }
+}

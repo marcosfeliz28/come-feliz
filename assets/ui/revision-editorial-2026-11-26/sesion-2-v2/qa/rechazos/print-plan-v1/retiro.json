@@ -1,0 +1,38 @@
+{
+  "time": "2026-11-27T11:43:47.205711+00:00",
+  "status": "withdrawn",
+  "reason": "Selector con font shorthand original quedó Type3; sufijo () vacío al retirar mailto; tres últimas devoluciones continúan sin rótulo. Se corrigen sólo exportación y etiqueta editorial de continuación, conservando literales.",
+  "records": [
+    {
+      "originPath": "print/plan-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-plan-v1/plan-prueba-vectorial.pdf",
+      "sha256": "707d6772b2ddab7f9be9bb53203e87e867ef8e7a44865e84697f005591f0f30e"
+    },
+    {
+      "originPath": "qa/plan-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-plan-v1/plan-prueba-vectorial-print.json",
+      "sha256": "2be17bb1cd72bbed395b3d101b3dc5e1e99fafdbed9c10a96ad90f5fdd35a7bf"
+    },
+    {
+      "originPath": "qa/plan-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-plan-v1/plan-prueba-vectorial-inspection.json",
+      "sha256": "aae73e6d1624653255a2a4a395c588f454ffb5c59208f120094412818f0ca194"
+    },
+    {
+      "originPath": "qa/plan-prueba-vectorial-independent.md",
+      "archivedPath": "qa/rechazos/print-plan-v1/plan-prueba-vectorial-independent.md",
+      "sha256": "7b23ee12ec85e856b26fa070068046a9161f553c110994d4e258c1589708ce37"
+    },
+    {
+      "originPath": "qa/plan-prueba-vectorial-product.md",
+      "archivedPath": "qa/rechazos/print-plan-v1/plan-prueba-vectorial-product.md",
+      "sha256": "68ab2c86a0fd2d8f8d34c3d60c0df7f6b25454faef61c21e5dbeddb44145609d"
+    },
+    {
+      "originPath": "qa/print-proof.cjs",
+      "archivedPath": "qa/rechazos/print-plan-v1/print-proof.cjs",
+      "sha256": "b4e91ca2a8c1ec92f40ef995d501c91707e95ee17085e40d884e1b60b54e57a2"
+    }
+  ],
+  "scriptCapture": "El generador se observa y archiva después del render, sin cambios entre generación de Coach V4/Plan V1 y esta captura. No se presenta como una captura anterior."
+}

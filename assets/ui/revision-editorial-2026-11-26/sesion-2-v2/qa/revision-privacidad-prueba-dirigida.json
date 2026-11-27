@@ -1,0 +1,108 @@
+{
+  "time": "2026-11-27T09:42:54.273Z",
+  "reviewer": "/root/editorial_forms_chat · autor, no pase independiente",
+  "scope": "DOM web local, acciones de muestra sin capturas; no app/teléfono/seguridad de producción",
+  "moduleSha256": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+  "verdict": "PASS",
+  "cases": [
+    {
+      "flow": "elegibilidad lede/CTA/gate/result",
+      "lang": "es",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "elegibilidad exclusion/profile preserved",
+      "lang": "es",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "formulario error/demo/review",
+      "lang": "es",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "chat no_account/settings",
+      "lang": "es",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "chat mic_blocked/settings",
+      "lang": "es",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "chat audio_error/audio",
+      "lang": "es",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "chat privacy/push/send/draft",
+      "lang": "es",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "elegibilidad lede/CTA/gate/result",
+      "lang": "en",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "elegibilidad exclusion/profile preserved",
+      "lang": "en",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "formulario error/demo/review",
+      "lang": "en",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "chat no_account/settings",
+      "lang": "en",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "chat mic_blocked/settings",
+      "lang": "en",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "chat audio_error/audio",
+      "lang": "en",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    },
+    {
+      "flow": "chat privacy/push/send/draft",
+      "lang": "en",
+      "verdict": "PASS",
+      "actionRequests": 0,
+      "restrictedCalls": []
+    }
+  ],
+  "jsErrors": []
+}

@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-27T10:12:59.910961+00:00",
+  "scope": "comparación de bytes sin modificar el módulo",
+  "inputHash": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec",
+  "operations": [
+    "retirar exactamente una línea const reviewQuestion",
+    "restaurar la única llamada E(reviewQuestion(q)) a E(T(q.text[0], q.text[1]))"
+  ],
+  "reconstructedSha256": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+  "expectedSemanticClosureHash": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+  "verdict": "PASS",
+  "nextVersion": {
+    "time": "2026-11-27T10:15:03.997449+00:00",
+    "inputHash": "b1062b5554eab73f85d4331f6117b0a63d70f55df94b65ad50ad588e3776ef2c",
+    "operation": "Retirar únicamente · Ejemplo / · Example del título m.problem",
+    "reconstructedPriorHash": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec",
+    "verdict": "PASS"
+  },
+  "latestVersion": {
+    "time": "2026-11-27T10:17:58.072367+00:00",
+    "currentSha256": "74a3bdcda65267247dc31bdb0f530e55de126f3eb3cb77f1171039a56e296476",
+    "operation": "Restaurar únicamente CTA de error Reintentar envío/Retry sending",
+    "reconstructedPriorHash": "b1062b5554eab73f85d4331f6117b0a63d70f55df94b65ad50ad588e3776ef2c",
+    "fullReverseChain": [
+      "74a3bdcda65267247dc31bdb0f530e55de126f3eb3cb77f1171039a56e296476",
+      "b1062b5554eab73f85d4331f6117b0a63d70f55df94b65ad50ad588e3776ef2c",
+      "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec",
+      "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e"
+    ],
+    "verdict": "PASS"
+  }
+}

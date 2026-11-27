@@ -1,0 +1,65 @@
+{
+  "id": "spirulina-dark-390",
+  "spec": {
+    "id": "spirulina-dark-390",
+    "page": "spirulina",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con catálogo y fuente oficial: qué es, evidencia limitada contextualizada, precauciones, fuente/fecha de consulta próximas; sin dosis ni marcas y consulta con tu médico. Foto ilustrativa sin tapa sobre polvo o cerámica."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=spirulina&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T09:54:27.342Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/spirulina-dark-390.png",
+  "sha256": "817a154631f13a2c3cf2ae48bbce16141f822249398e951ea476b949e82e6a03",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "0fa91c7d0a935bfce92ae5c11dd9cb30cbea1e504c4fd92d3a2cc55b53bce523",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+    "modules/supplements.js": "9c758222e19bffce790e19f3705c789d85746195938f6d7e093c25acf946239b"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Espirulina",
+    "contentHeight": 1440,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:55:44.867833+00:00",
+    "evidence": "Foto completa cuadrada sobre bosque, bordes de cuenco y polvo íntegros y pie exterior. Textura/luz distingue foto de interfaz; título y evidencia limitada claros sin dosis o marca."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/spirulina-dark-390-independent.md",
+    "sha256": "817a154631f13a2c3cf2ae48bbce16141f822249398e951ea476b949e82e6a03"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:55:44.867833+00:00",
+    "sha256": "817a154631f13a2c3cf2ae48bbce16141f822249398e951ea476b949e82e6a03",
+    "evidence": "Reabierto SHA817a1546…6a03 tras A/B PASS. B midió350x350 contain, verificó fuente/fecha y3 cautelas por scroll y retorno con tema/query. MedlinePlus cotejado con alcance declarado; ningún sello o revisión clínica inventada."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/spirulina-dark-390-product.md",
+    "sha256": "817a154631f13a2c3cf2ae48bbce16141f822249398e951ea476b949e82e6a03"
+  }
+}

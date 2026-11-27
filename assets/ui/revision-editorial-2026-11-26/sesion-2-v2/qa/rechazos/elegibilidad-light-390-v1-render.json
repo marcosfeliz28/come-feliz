@@ -1,0 +1,43 @@
+{
+  "id": "elegibilidad-light-390",
+  "spec": {
+    "id": "elegibilidad-light-390",
+    "page": "elegibilidad",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar preguntas/consentimiento con código; cinco preguntas para perfil no especificado, ninguna respuesta inicial preseleccionada. Aviso provisional compacto y honesto sin alegar revisión clínica. Controles propios, etiquetas legibles y sin leyendas atravesando marcos."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=elegibilidad&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T09:25:18.661Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/elegibilidad-light-390.png",
+  "sha256": "27a5fc322374892256fa42871db8f92d4623d826582f0bd281205fb6eeb971b4",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "3d306ef37eab33754d1c82e035ba74b43627736eebef8e16b96a7b1fe0347f7f",
+    "modules/coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+    "modules/forms-chat.js": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Antes de comprar",
+    "contentHeight": 1426,
+    "viewportHeight": 781
+  },
+  "designerPass": "awaiting-open-and-review",
+  "independentPass": "pending",
+  "finalReverification": "pending",
+  "status": "candidate"
+}
