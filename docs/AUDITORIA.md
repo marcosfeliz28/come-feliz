@@ -4181,3 +4181,11 @@ Sin cambios de diseno (layout, colores, tamanos, espaciado e imagenes iguales a 
 - `docs/TIENDAS.md`: se quitó «bajar de peso» de las palabras clave (español e inglés), se quitaron «bajar o subir de peso» y los nombres de terceros (USDA, WhatsApp) de la descripción, y se cambió «WhatsApp» por «mensaje directo» en los planes. Ahora coincide con `docs/TIENDAS_PREPARACION.md`, sección 5.
 - `docs/PASOS_DEL_DUENO.md`: `docs/REVISION_PROFESIONAL.md` sí existe; se corrigió la frase que decía lo contrario.
 - `docs/PENDIENTES.md`, O11: son 3 fotos que faltan (no 60), según `docs/FOTOS_COMIDA_ESTADO.md`.
+
+## 2026-11-27 · Tanda en paralelo de ayudantes (código, sin diseño)
+- Coach: «Planes» va a «Mi plan» (`src/lib/coachRoutes.ts`). Formulario de salud con borrador local, solo en el dispositivo y fuera de los respaldos (`src/lib/intakeDraft.ts`).
+- Compras: los planes se sincronizan al abrir la app y al volver a ella; pruebas de `purchases.ts`; `purchase()` ya no falla si el SDK rechaza con `null`; aviso en la compilación si faltan los ID de banner.
+- Comida: «Arma tu plato» se conserva al cerrar la app, solo en el dispositivo y fuera de los respaldos. Pruebas de `localNutrients`.
+- No integrado a propósito: leer la copia guardada de los favoritos y la base genérica v6 con origen de porciones. Ambos contradicen lo decidido en esta auditoría: los favoritos muestran la versión actual y «1 oz» es una porción por peso rotulada. Las dos pruebas siguen saltadas como registro de esa decisión.
+- `.gitignore`: `node_modules` también como enlace. Un ayudante había subido el enlace de su copia de trabajo; se deshizo antes de llegar a GitHub.
+- Verificado: tsc, eslint y jest (1150). Pendiente: teléfono real, compras en el sandbox de la tienda y compilación EAS real.
