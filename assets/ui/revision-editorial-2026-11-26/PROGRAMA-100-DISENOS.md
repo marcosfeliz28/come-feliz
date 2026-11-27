@@ -120,3 +120,7 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 4. Generar con Imagen de ChatGPT solo fotografías o anatomías que el inventario demuestre ausentes. Mostrar originales HD aquí antes de integración. Herramientas con créditos requieren presupuesto y autorización aparte.
 
 La aprobación, la conexión y la prueba en teléfono son tres estados diferentes. Las zonas con anatomías ilustrativas no representan certificación clínica.
+
+## Primer avance nuevo sin créditos
+
+El [selector editorial de 13 zonas](REVISION-SELECTOR-13-ZONAS.md) tiene seis vistas HD claro/oscuro y 26 fuentes existentes verificadas. Es un prototipo adicional para comparar la entrada al cuerpo; no se cuenta como atlas 3D implementado ni como 13 diseños nuevos. Espera la revisión de Marcos antes de entregarlo para integración.
