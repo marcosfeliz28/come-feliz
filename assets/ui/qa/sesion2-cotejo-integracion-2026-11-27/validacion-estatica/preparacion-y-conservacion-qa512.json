@@ -1,0 +1,1665 @@
+{
+  "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "isolated": "/workspace/come-feliz-qa-9cc02a2",
+  "startedAt": "2026-11-27T21:01:17.771539+00:00",
+  "originalFilesBefore": {
+    "src/config.ts": "a97ff5feca86373dc46cea9b7c94e26a573341cd54096c5183f9c32635fd7f71",
+    "src/theme/loadFonts.ts": "02f1ed04de3fac1d18b8b803a78a03485684b36ac456b77a275ff2332ff63f48",
+    "src/theme/index.ts": "de04529c73d06ede524f7b4853641d169959dd405e98cfca4d50fc502897d118",
+    "src/theme/loadFonts.web.ts": "55827fa73a5026ec56dc684becc5b7244caa4144ea5ad3530e4f8d66950099f4",
+    "src/theme/galaxy.ts": "94370c5d80d69a80665ec7fee4b3a9ef668abba03577d658954e52f628954057",
+    "src/db/schema.ts": "825635ba11873f7bfb599a0d127b9c88617f70d555154fd43d63449bbe61ef54",
+    "src/db/index.ts": "629bee1641304521a7a9d2fd52cbbe4b70d1c26937c7cc39de27da3d04595e10",
+    "src/db/migrate.ts": "c72d2233527f2493fa01201562839460423980e7ad7234872979a9117f4c19ee",
+    "src/db/planRepo.ts": "546204a964530a4c03157a4425aeb08f99c9f77dd58368a076c85a05749ec526",
+    "src/db/integrity.ts": "de3d0d7c019f58aacae34b1022af05b726055d8cbb3bb856445a614489361bd1",
+    "src/db/repo.ts": "780ecb8462f8d56eca673569056eb24058c8b08b5534137e2a76652fbfb0a931",
+    "src/data/foods-latam.ts": "c5265807471a980d71c23cc5ca5abef4d8fa946620f8df2ca27193275f24ec11",
+    "src/data/ownExerciseStills.ts": "09277958458b36e556f4eb0e9417ff05e248bac29f2f63049a6f88a9087c7a95",
+    "src/data/foodGroups.ts": "49b842e27bdeb66249b2fd5f27f8c7f9c8e1f7f1c6ad4c3cb87d5657e362b73b",
+    "src/data/exerciseMediaBundled.ts": "108ec3317c646a1bcaf1a00a1e29406b3afef884410cd668c9e3bc269e7b1e95",
+    "src/data/foods-latam.test.ts": "d077cc98e1532fa4a3a7d3fab8bdbc1c40aa2d2cea182e96568c93a354578d35",
+    "src/data/exerciseImages.ts": "3196d6db164240b68f0478a90fd92ca7bb2d70d464c4df36b0b019d43e583079",
+    "src/data/localNutrients.ts": "4270a01a7d74034e41928fcb064c966f015c902970ac44033824ff6bbeb9dac1",
+    "src/data/exercises.json": "69ded73c0551d7ec6161778e03365143391b758c55e8b01745f2d3219379923f",
+    "src/data/coachTips.ts": "a3b578c3cfb050014a4a9320dfc9cc187db09f663d9a67e59d62e2549eb0b90f",
+    "src/data/own-exercises.json": "ca98855781624f947fa304ba66cd67c5a6fadc67e78f70100efa2e732f8dfeb8",
+    "src/components/chatView.tsx": "bb660a9e994476683f91799607cf24452b039c43f4a579fc8a1ea50ba762e04b",
+    "src/components/progresoEditorial.tsx": "fe8550bb272f8f0188ca1130d1ceb6920f112e894012a1b6a0cffea2dd23eb43",
+    "src/components/supplementImages.ts": "6d63660b1d4af4eb7a994e874001d990a836e7652c6b1575c72ca81bb2c40940",
+    "src/components/Confetti.tsx": "49ecaa1a85c5b383aa1c88d9b45d8c126d893da35987d42b9e51dc62e22e7d97",
+    "src/components/supplementsEditorial.tsx": "c132936357a804dd3fcb2a0a5f6f59e1fcc53675869f4bb8c8d8147ccde6ae4c",
+    "src/components/editorial.tsx": "0c13fdc45ec794dc36ac1b3ce224ff8089db813a9e82808aa1a3d5c123477dd3",
+    "src/components/PlateCard.tsx": "d0373b0447355b82e70a866ab4cbfa40afb628099ccdd137b56218405487b5a3",
+    "src/components/PhotoPackCard.tsx": "e659c571d9445a3b766335f650fbb7b0f7a41cf64a9e800ef790397fd1a64d91",
+    "src/components/UndoBar.tsx": "8c79d769c0c3383a26a68e473a4b1938658b8187d5f9dbecc0203e861ab6b90d",
+    "src/components/zoneDetailEditorial.tsx": "867779fbce00c2f02b8b742d3e352847ac7805cc93d057d5f4e44faf5b1e5a67",
+    "src/components/TabIcon.tsx": "f8592f865d6f000b2b3c34189ded53629940f818c04237563034fcde98003260",
+    "src/components/foodArtXml.ts": "ac6a8ed14a6bcffa59ff5972ac8a8eee78e65bcf22cce25929b3e69e645d75fc",
+    "src/components/LockedCard.tsx": "3c93fd5ee1bdf177420480666c550365c59cc43f92b2a039b515f42d8196f59e",
+    "src/components/PortionControl.tsx": "1b31503f3afd647c41f45e52b8dffff491204b82cce6a6dbf1bc461f14b2d6db",
+    "src/components/AdvancedTools.tsx": "444d5f419d4366e9b6b8385164fbe4b7aec64c3dbfd95a9877f58acaccc2e1f3",
+    "src/components/ListScreen.tsx": "4e3e80aa501df96f641e477e19ad3b691d7ac3dfe3ecdf838894f595f72ad64e",
+    "src/components/ZoneCards.tsx": "761e61834fae8b59be1f5d02eeebb3cdc00d6dff59c76c45c47af1655ebea41b",
+    "src/components/CompareCard.tsx": "9c31d767b3deb0436faae2f3095ed5acc227f536f14f03e1363fb002056db953",
+    "src/components/AdBanner.tsx": "2bb6420326e41deb760abb86a2be59d3ba18abf424467052be7a654fd359e9e3",
+    "src/components/PlansWelcome.tsx": "541c09dfed03e4ae8e35e2fdab2ed36766b0570fc0f092430d5b8aa3f0b31023",
+    "src/components/Galaxy.tsx": "9299ffe5e9705753215323ede3627e1064dc9518d8d4bdd5436c0ed083c9717e",
+    "src/components/SetLog.tsx": "bce5dbd5757b9cf9b1087e133273ed5ab74bcfd710b3e3babb42022d50dfcead",
+    "src/components/AccountCard.tsx": "aa56921d3e25e3becdf90ad04ba13585f8f5cd13a9eb6fc366b1cdadc8a0e348",
+    "src/components/diary.tsx": "91fda6ad368cd0c4a4a50cfeca9a8a8f789ee5955640efe7351d1cd6c2def610",
+    "src/components/BodyMap.tsx": "4176f6fde6e1f2d46c89a1afd5481e207e9859a47c247b3e278372fdfaeec7eb",
+    "src/components/coachServicesEditorial.tsx": "b03f04cf5c23ce9ec408e8e48b47b2c07a732d5e2018d2267cf1b963d4ca5c27",
+    "src/components/SupplementNotice.tsx": "80d3295bc0ef5e8525777cea7f9d4cc3f3bddd518dd3295d02080aed5449490e",
+    "src/components/foodPhotos.ts": "b22f9254880652afd1fead14228bab05c96d71e9de6177922a493a258e75a216",
+    "src/components/AppHeader.tsx": "06e79fa40e4bd9c7da3a5cb0e63985abfd95fbe6c458c331159f91e6e4f2db80",
+    "src/components/ExerciseDemo.tsx": "4463e61690fe192c0f046f3fff458c62f98d4908f7b6acba6e291675f066240c",
+    "src/components/LeafArt.tsx": "80822c547bb79c8bd4d4d04b6d64aa359d0378f06b7f35d9a51e7aeed64c8a03",
+    "src/components/typography.tsx": "ce59b67f0352d895f38510d6a46751d3d88319678642c25b803e97ff104df3ad",
+    "src/components/FoodRow.tsx": "60e6a623ce1822f3b9eec464e0df07d763dbee9831905abb13da62c6fdc33755",
+    "src/components/MicrosCard.tsx": "686f273be402b74918d3a9eccbcb2ae63f64b333d50ab7945cf75bb4f4f4122b",
+    "src/components/charts.tsx": "b241e0d0b56894eb1ea446c756b71e6941ce77e4416c513b4c79de09806fe51d",
+    "src/components/ajustesEditorial.tsx": "5eaa01bfb89c728c3dc359f40aa1c423a91188bfb2fe835bf6b258a19f4bc52b",
+    "src/components/WeeklySummaryCard.tsx": "c6df04e3820a08f1d82f66a0f10f472b2fd54bfeda94896c9b8d0ccd63079f64",
+    "src/components/WeightTrendNote.tsx": "e792b64051a4927cf0d17f6c6415b63af409a61ace677f9291138618982fa0e1",
+    "src/components/FoodLight.tsx": "2f7bf39b525d8098fe88a6fcb5360609f833387231b68707dd3fc8d29ee06542",
+    "src/components/PlansBanner.tsx": "80aeda2df6461494f7b26dc197e17a67de2ace1a6e4c8d2ac712e93de9e1897b",
+    "src/components/CoachCard.tsx": "4c18c28a52b52f5804c18855577ebe1b1db9b513b69a27b24af963e50a709d66",
+    "src/components/editorialPhotos.ts": "55e226e7ffc7e813ab8063f8e7d302b62999827f0e4021a53a9d3f5d74ffbf0a",
+    "src/components/today.tsx": "14adbf7b817942265f1e06ea18eeb09f3f74ee327c41a7b04df9070c386a0b5b",
+    "src/components/ProfileForm.tsx": "a1b17c0316384161b3ceb31395419b070ae89e4b922649fea59b0c3e79dc5a78",
+    "src/components/StreakCard.tsx": "1f8714ff7d2e446f7e1d06b3e9e73571fb8b87a064b3113b8621706d34a4513e",
+    "src/components/SupplementCategoryIcon.tsx": "695e05a440d1d5366ce89902cb4293b02cb7a787dedc9f6137943b8c74cd8c11",
+    "src/components/Atlas3D.tsx": "eddcfc62f4a91ce40a5f398df747a7c4ff509e246276aff4c9c41503c8b15515",
+    "src/components/ScanOverlay.tsx": "0134cba205907e05381a4a96011e0e1e15a3fdeac77250662fe3a4b5389ea67b",
+    "src/components/GalaxyParts.tsx": "64769c33b676e9ffdd865ceb815c2958c89ec567e3ab006d2e80199e4d0a896c",
+    "src/components/OwnExerciseMedia.tsx": "666b0912ea0673e14562ab390310203ea4cecccfbb2694d1bf45ee56edde49f9",
+    "src/components/illustrations.ts": "7d22b3c24dd3ed410f3db2d511f4ea0a04e6badbaa057175deff5efe406090b9",
+    "src/components/foodPhotosByFood.ts": "1ff534c40734a4e3ed78e6fa5dbc1da77d7c51e180dce7362b87369becb6bb2b",
+    "src/components/FoodArt.tsx": "24e932f8ed92fb899fcb3ec72c17691d2b42d9270983ba7883c7202c4d8f14b7",
+    "src/components/ui.tsx": "d7f3cc62d418d780878207d5fc0f2e4983c8903a450d20ab2df4aa139e3c2c68",
+    "src/components/ExerciseImage.tsx": "d1ded0ace4d064e98f77e908895126d5114b739898669d38eab8874e1c1c326a",
+    "src/components/hoyEditorial.tsx": "c65ae233e5629f4744891079544da874a5c47cbca14b6a587442a64aff251ad9",
+    "src/components/formEditorial.tsx": "3b2267260b71eedfa23d51443b21c4642a657ae92f3044102e04c0fa0d547e5a",
+    "src/components/coachEditorial.tsx": "aebaaa9c95f7dfc597dff2127dc75b3f86837a77e337140a81c43125932eef28",
+    "src/components/seguimientoEditorial.tsx": "2351f22fbab5402b9b5207f4d70f74a99ce1e102a88a3f3dc4ff14b60e04d579",
+    "src/components/EdTabBar.tsx": "6f493f6ef94c0d95ad25a4ebbe79f7d2d6c3123d980c10c832df772a38c71312",
+    "src/store/app.ts": "e7066505db332d76c032f17c36a32561fac688e7f9b37a06b393651d28c20540",
+    "src/store/recipeDraft.ts": "1c90364b2dd6aa80e4ece65d1aecc2f1a5ef85cd918ae16ded12f49f596e1ca6",
+    "src/store/plateDraft.ts": "12f6bb030108c3035b6d467ed4c2e93864ab43083cd75da12c8e9744d5154e77",
+    "src/lib/backupExclusionNative.ts": "244ccb7bf12ebd6d117ece89f566c4e82555e581f4aa77831056f3e03c2b4f24",
+    "src/lib/intakeQuestions.ts": "d776555ec673eb61bcc6eb52fa104395b3c466d1a28188483762163b6b14ec7d",
+    "src/lib/chartData.ts": "988fc23b5c363390455bcddb1f38b618201d8e7ba8b1a388c4640d93fe58127d",
+    "src/lib/intakeSend.ts": "3415373392fc041eaf808eca3800a6a30bb3eb1f6684cc871399039fc00ceea5",
+    "src/lib/session.ts": "7a31091702a40e2d7e602bf348be0b344e702633322f753035aff6e0e8c98b6c",
+    "src/lib/chatKeys.ts": "965df521eab4dffccff2bf7462d2d7d64926e8c58e8cdc595b39cd4594cf4570",
+    "src/lib/types.ts": "e2d005a93b3e2b15976af5337b5446fb08fde5fc37015c94c0b65cb63c3a554e",
+    "src/lib/atlasBridge.ts": "b4e2150ee8413ccea6c48bb65ba30013347d0d96943b223b87d13ff1158b2431",
+    "src/lib/routines.ts": "46be8221e988782b6608c28b4b3eb3318c59aa258ee0f9243dba46622162e397",
+    "src/lib/foodPhotoMatch.ts": "e03f56e1e63b88ed2f4c7ba4f807de9d178dec64e1b0ba20e978909502ab5568",
+    "src/lib/guideExample.ts": "7ccb3b7d1ea2e1d82c16c4fccd13d6cd517d449e26c8993ab16cae5eec0d0487",
+    "src/lib/dataSources.ts": "69258ab91b810713f1e55489fca7e3e5561aa1db2222846650fb94f2dae2d994",
+    "src/lib/planSync.ts": "e4bbce09a99e5951dc680e3cf5835c1d928f4ea4665203ae0618f9477eace98d",
+    "src/lib/foodArt.ts": "6437f43edda59f8ed143fc51f8d2541ec94cda564c99628b21eb601815c6d3b2",
+    "src/lib/aiReport.ts": "0fc430e8c833d3922f0b65ecfe83c6272cd0b37f17c9db11bd979bba21511eb6",
+    "src/lib/webAlert.ts": "8f1f297a9da9eb2cd995010b5a1324397553ca88f9f16ed0164d6d17763822d7",
+    "src/lib/guideTemplateSync.ts": "20a4c43d9f294c544883af6ad54af5e121837bed9708f5e43ecdc84307cd35e9",
+    "src/lib/workoutDisplay.ts": "b8e34723dae5bf9e99d25dc5ea23619b0d6d8f6df17a5b1d427b89dc58833dc8",
+    "src/lib/validate.ts": "60d18b22fc931dac8718c0756c069d63195f0ed91b476e1df7c0fd8406ec86ff",
+    "src/lib/hoyLayout.ts": "b3b87c529c299ddf56fe7afee0be4e74c6df47e948ef19a4cec3f7944971fb92",
+    "src/lib/proteinSplit.ts": "ea0b506927bfc857ac786014391476b4114fcbdd21478ea05ef83d634d5ace98",
+    "src/lib/intakeDraft.ts": "2b1a6a962129093556812693adf9745afde1470e9f4e892e852b5d1ff768a935",
+    "src/lib/plans.ts": "e93292e1ee3b244d1bb8e34c165f07913f5fe95d718e90822e8e03348c0e1b25",
+    "src/lib/photoCompress.ts": "4bbf38dc7cf3e3c1694f2050f166ffdb8988d94156f5459cbb5c1c68e9224ceb",
+    "src/lib/menuShare.ts": "cd2120b5eb6b34634abdc79a3e6ca25cda4e9ec6c8fbd2662c0c5a0b0a8e454d",
+    "src/lib/products.ts": "bcdfb788bc0717b80d7aeffed91b9a7aba16a68db62614f2d399e6b4d5c942c0",
+    "src/lib/base64.ts": "cdc515adbd6c7b0d0ec2342182d4dba8d9416c45ea02508c34093e188c6f4594",
+    "src/lib/chatClient.ts": "e5fbdd1750e0cb54506d8529969cc1af6f31117bee7f48ec1ce6a1b0985e90a7",
+    "src/lib/habits.ts": "d2acfe3576657188931904fc50d7afcec7fbd2702423e35b0989876d2508acb4",
+    "src/lib/summary.ts": "fa30309d53352915bb567dfc079feb8d3b43fdd1ab60b5118e58975215e4c017",
+    "src/lib/compareFoods.ts": "f55eda959b676a21b336dca9fad82a1f226ed29ced37aeb27117d6e302fcb9be",
+    "src/lib/workoutSelection.ts": "1c9dfe1c233c0d8e5f83df275f99db70ca3a855d7079fb98176d676382ec4243",
+    "src/lib/hideNumbers.ts": "69f1591f0e918e5264653269dc489a5aceeab36fa54e0868f058273a87b91d35",
+    "src/lib/exerciseVideos.ts": "be3fe976696f8dee8f3abef59a6fa485e5e18ac26ec3fd2eadfb5daadda65e1a",
+    "src/lib/muscles.ts": "9d2e689fc54985d02344997b4796939e5a53ba9ba62a867a947d3c80790eef58",
+    "src/lib/dates.ts": "7deddff6aba777d9dbef6e0595ce6f226aead5d9710b631c8d2f7f9ee68cbe0e",
+    "src/lib/aiConsent.ts": "de36a9cff330eae5caf05d21f052012fffd0c4f1ac6f1feb2e8fff24a79130e3",
+    "src/lib/meals.ts": "d19bf399942a7bd3852c4b103a3297aa9cc52d2b1e22222ba103eb1624845d0c",
+    "src/lib/planContent.ts": "2feb310b56009122fd30f5793e90efac96d4442a65558dbee4befe6bf7aad3eb",
+    "src/lib/backup.ts": "485bfd8ab68ccb11c849150ea1e359e9d4195bfef6212d068841d2872cf54629",
+    "src/lib/guideTemplate.ts": "8c0a2b30bf50c7542f460b1aae7a0d5a7f9133c144f0bfe9ede69294e54e1b62",
+    "src/lib/files.ts": "baa127db4361d8f8fb7fba2e02b00c3335d789fcf0c77952e751874b0ca50188",
+    "src/lib/foreground.ts": "55c5ab490bd8f3727cbd0bbfaa65bcec5d2d4451f27ea2463fd9d0cc75776285",
+    "src/lib/guideTemplateRuntime.ts": "9ff472c0a3142392b175b6d81d55096d639fa5fcedcb5d8581b889953c341d7b",
+    "src/lib/openfoodfacts.ts": "9d70952155ea02f0435674a5c3d00490d9bcbcf0fe41cb7d94ab9effad99affb",
+    "src/lib/nutrition.ts": "2424ba0974ffa8aa591da6801060af6c0528097a5296551ecb5f43af80bd215e",
+    "src/lib/decorativeSvg.ts": "09b2ecc485823fa22bfcf3d29675dadf545448f6555165f485eb79602b53da75",
+    "src/lib/photoStore.ts": "e68610a02f41be3e061a316d1666e6df7f7f3c416f5e7dbe276cbb9b333b1448",
+    "src/lib/aiRows.ts": "86cc6482babad67e86625d29cd1ee084650ebabd5145b8376527c4169fbbbcb6",
+    "src/lib/streak.ts": "37045984050b046608f5000bd592ff38a81fe4db474c81114a89f8e6e9d04416",
+    "src/lib/zoneMedallion.ts": "b3c33f84d54866d91fb1f14bbd97496223ebf4f047ef257a784c6ab930bd652b",
+    "src/lib/useNow.ts": "030424a3eeb435c0a0eb9774d201798f4f16ba509cc84925f08f27ceebffe33d",
+    "src/lib/foods.ts": "f839649496dd057547aa07c2d9f69a07cc7c3f677a4d029121257e471fe79162",
+    "src/lib/dayChange.ts": "65912b222d774804fc6434b3906cff9ded67ad63d7858884c06c58b9feb373f5",
+    "src/lib/notifications.ts": "4027d29373f0adbd8c350eee710f51a92b8e6de68b34d9c5e28197522fa7b353",
+    "src/lib/motion.ts": "b75e1773026798dfc78f968f03b3e67dc1a4e47db50e78974b96dbcf5c893da9",
+    "src/lib/search.ts": "c2b3548b0fd6d99441d355dbaf95ee30b6faaf6af50ab055c77a07bc9470cbab",
+    "src/lib/bodyFat.ts": "b5eecbb3c5c03b27c07c2ff3dc092f53c05b2bdf41cfc5ef3d53d3fcee2888e2",
+    "src/lib/wins.ts": "3a478e38ce6d23cd5e87b25f79a6064dd9974d03682e28eafbb454880184bed3",
+    "src/lib/purchases.ts": "d761dc7257c078dfdcbd66d88078be9f03b22c7d1a3534cfc84266e343263845",
+    "src/lib/deviceBinding.ts": "752fa7c44c70fc3f5494dc87b585e279cbb7e37bd5964706dc39c134f1613165",
+    "src/lib/chatPush.ts": "9187d5f8d24c3f683a6d34896305760d379423d2b32db98ffdba65c1b79a2a6d",
+    "src/lib/intakeForm.ts": "7c08d5c3e7215540fb95f903e5980e0669b253d02760c20e0ad67e801e7de3ef",
+    "src/lib/foodPhotoIds.ts": "cf3bcb339a4612c9a177ffd2feb0ac27352c5887b41ead949b29baebaf79d0ba",
+    "src/lib/chatDeps.ts": "c0a00ec3d66b873408f4b348bbe9f4458c64640aa1f66fcfec0132740709f16e",
+    "src/lib/credits.ts": "2fe359e05ba585084a828b21a9630a69496ce032d62e0d30f7f5aa7688e3f27f",
+    "src/lib/exerciseLibrary.ts": "0283be312fed9eb86c723f2aa983a42e1b88b0e306540ebfcfb8679a6a4a97d5",
+    "src/lib/account.ts": "f20df59589f68761a0549fb288751f20268bd09bb6ba005643e0ee0e144cde4e",
+    "src/lib/routineStore.ts": "c768b51540fdf578e1cc7f4e3446b2ae0eaec9ae97971948423fec46e4c90f7d",
+    "src/lib/trainingZones.ts": "2db5ca8a1e605db9efd95e0fa84ab3ccbd2bf114b3e226f6163ace66a580d220",
+    "src/lib/fasting.ts": "befdb76af12a8cff6fae2a3fcf2204f9989631b6f39d663f3b685b2aeb939298",
+    "src/lib/weighFrequency.ts": "4b7b66aa5da73918d9f66f3f256c43f57308d40cfc4c6d8067131a7c7e1e21c7",
+    "src/lib/format.ts": "6742812c982f0c0b2582b9e9e8f3d8cd040cc9f45e9f8baec9b54ed9733f497a",
+    "src/lib/genericFoods.ts": "00c3c94cc0e7d4843aa6745aac95ee387a1a20ebddfa3137d934c47e785ce86a",
+    "src/lib/webLayout.ts": "659f210c38cdf2482a8f2db95151ece29d89e7b80a5805939ec7bcc55baa4dd8",
+    "src/lib/identity.ts": "d443579a560cfc2be68f243d5b30212f50eb02bffeb18b1180f854db5f439ff6",
+    "src/lib/ownExercises.ts": "4084be92c233908c00f781105a50a7ee171728fd986bf095a573f886f3f9fc84",
+    "src/lib/pendingPhotos.ts": "611f87a7912f7c733dd22cc6a794a80b854168ef15c52a3b5ff39cc9cee4c341",
+    "src/lib/compareRecords.ts": "52a612020877249820524f09f6c8b324e6d7f25bdb02172a8104afabd28a38b7",
+    "src/lib/startup.ts": "65f892c427204c6096fab18e6a7c64625c78f0817508605f1342aadcad14e248",
+    "src/lib/shareCard.ts": "284d11d21d1f15639d8b64a309f9c6686bad1a5aa0ec3fd0c09323312872cc10",
+    "src/lib/weeklyReview.ts": "a85b91ab24f27af0bc2feaf8ca43e036bcd148a6b23ef6e070afec91d0f7ba89",
+    "src/lib/refunds.ts": "1946e5574a51aeabfeb052fa4463d293aacc316ed6994bb3d5e438861c682980",
+    "src/lib/loadGuard.ts": "b933a9fe62cc9b93455503fbe198ec3e4cc242d43c8e0733ad4024f3a83f37ef",
+    "src/lib/supplements.ts": "6fe1501a61fb2de1fc6e2dd50d49478b8b0d88dcfb59df0a6d7b200af67b9baa",
+    "src/lib/pushPrefs.ts": "8d97a2b35e6b556cd9fa697ca0802240732d6cb3cef4c7e2bb878a9909d191d8",
+    "src/lib/accountState.ts": "2ed1bccdd8d9b4f57067ee4e65728f5b8ae4d1209f0adaec825ec5ef8c779760",
+    "src/lib/units.ts": "e30efcac887c3c676601f5babd32e7a7beffde25f0f8e113b9044465ac2bb06b",
+    "src/lib/supplementCatalog.ts": "3904429a234b67aceb4723b95539ea09344a3bf51ff67d72086a9ac07f690252",
+    "src/lib/reminderPlan.ts": "5631f2df2f1283c65cbbd91d7a83c94dd177bb7a78cad955781007ac8f084ee0",
+    "src/lib/visuals.ts": "b44a63dba6e748ddcb726ff358c8ccca15344d8f45b31b7e341938051ab8bfc9",
+    "src/lib/trend.ts": "4222bfc145462a79790697ff5480d1b2d5d24cb5054912adc48bd5f6d836ec9e",
+    "src/lib/supplementDisplay.ts": "388579eccf496f0fdce4ae970a7db9491bbf5452910fc7625b46073baae4e11c",
+    "src/lib/chatPayload.ts": "67a35c9156757fa5d430176c32fa1f6f6f6b57c78d4ff744df64d58bd3285d88",
+    "src/lib/planSyncRunner.ts": "0a61a6b44fd79d9d97674c90c28544d1c672772aff0c200ca7de995a1c39d3fa",
+    "src/lib/e2e.ts": "e11322a5b1f5725513c9d853323c8f259fb472f038d02deda13c239f3ea64543",
+    "src/lib/links.ts": "bd60b069f10ac523fafc95b7089fc082086e2c2e3f4223034e5c458018ab3f00",
+    "src/lib/plateDraft.ts": "4c85d9a6d58d5cd61aa6364c18b77f4065833ba1cee8677f60611bf36dfe1060",
+    "src/lib/suggest.ts": "169533b1b0fb9020bd5b3ceeef3a63753964b84932916f443921dae19f6c65e2",
+    "src/lib/backupExclusion.ts": "9f2b56debe41881f2e0e76e9c0cd29f5444b0ffb3644ca20ed5245e129515ea0",
+    "src/lib/workoutLog.ts": "b9492fe6935e6792e9a662f1e702f130091cfc4e7387abf9aa96db3ab7277092",
+    "src/lib/voice.ts": "aba36170d728672863fef5f52aaf66aedb300077e683f5080504b2f074f3fdfd",
+    "src/lib/progressPhotos.ts": "7daf77087873fca7917295f7616b306c3417390be08e9a781e8d4595b254cc54",
+    "src/lib/checkin.ts": "98efd8ab37d807f109b274314b5dfa96e16d1c71415e2103bf3b85f51d1a0184",
+    "src/lib/coachRoutes.ts": "7b3e7b5a8d27c15da107f42110c16c2c8a6a988825a3b3a9d1d8d51fcf081c72",
+    "src/lib/consistency.ts": "bbe364b7ec93c5959da99b59d3ed62babb6a3587f6558326ea350fb9fcc1b1ca",
+    "src/lib/tiers.ts": "9a1e2aacb45a8c1417cd01e9276ed4a9a9d7971f6f32fe5c093d856fe671d4d9",
+    "src/lib/chatAudio.ts": "f67f74f696c677c12d14f7c7fe5d8082550daceb5e73a2adf48548f047cca912",
+    "src/lib/coachMessages.ts": "f9453c0a75452ad773e64b6cb59af246efbe09a6d7e1ef61558b2ce2eeee9fff",
+    "src/lib/planService.ts": "217d000158d7832a8ca7c1b623be01e9fce526ed8593131bb330c6eb82ba2900",
+    "src/lib/coachTips.ts": "78006cc7110e824b72af0fe1792b6aee2f12a9668b5c54be90cd41195d473aaf",
+    "src/lib/guideProgress.ts": "81851f0d5711ab5f631d84303aeaa4563d8df35525c4fcb78e3646f7d0670c6d",
+    "src/lib/photoAttempt.ts": "084bb2ef4ab8a424fda5ef6e4708a2cf767665c5f7a992361625c3184bd38eb4",
+    "src/lib/api.ts": "52b58c218adf4827b9dbfe828287e51002aec9bbffe8e785d896c974a398219a",
+    "src/lib/periods.ts": "659451108aaab8b5effd03965c85bec05ae6a0cd108b86619937a164f7f79cf1",
+    "src/lib/monthSummary.ts": "a1737318f3d861d076ad94d6142278f3c9de48818de4536ee47aa9e04dba8102",
+    "src/lib/ads.ts": "2237acb325b132ed228a7a24be09cbb6da4db30d5dd1a7119b2140eb6f2c41db",
+    "src/lib/diagnostics.ts": "5544950b9449e50f801cd3b94502bd636f0a2c330daf3a9d56d78f45474aac5b",
+    "src/lib/foodQuality.ts": "8c19be2e220f5a42d05489e207bc8b0da50bf276aa6d2557ff85005c796d54ab",
+    "src/lib/ads.web.ts": "0df129de5be6b709aa0f38a8fb6fa29c07f0f89f7efa919566f3daa0ea6f74e4",
+    "src/app/recipe.tsx": "af0e33b2c2b613cdedf64f116f7acc60d43c253163ce08266579b4e815dc5f20",
+    "src/app/onboarding.tsx": "e11c401b2cbffa3fec43a30fe3c128522fc1439b74c9cbf7db3237f14fc6f00e",
+    "src/app/wins.tsx": "2bc353685803ce42ee45ef424b896f4af75abe01d43f02ee993af193d5d89ea7",
+    "src/app/custom-food.tsx": "85ac0bb5b3d695f48132331fd9190fb79711ea0da49df5dccdcdb47c84ebbf40",
+    "src/app/premium.tsx": "5df581f38a2eb196a9cac3be95596d2f28237d87f1b4fc1dae654f5d87ae2b6d",
+    "src/app/redeem.tsx": "04e91b7b826390220c8116649e194b190113efd6025d5c4afd36d0a09ed47878",
+    "src/app/coach-send.tsx": "c3c20c6b4b5e5832b3504392e719e16c446ca9fffca40fd3d6501d779d52da0a",
+    "src/app/supplements.tsx": "3933921c035c437e41a83f13ff06ed25a602b4731992d0c83a17f9ce358ccfd9",
+    "src/app/save-meal.tsx": "166bfdadde77b7569abf387a13cf4e4a9f418f37f06142f5c257fa33863ab2fd",
+    "src/app/pending-photos.tsx": "0f066ed16ade732aa078324809161fa6009c937d90ccaf3bb58c1827b6a6aca2",
+    "src/app/workout.tsx": "cdf6ee3ca0549b99d1d7bea2379a88f04f6dd7b3926471d18d2ee7d1ea7f0125",
+    "src/app/routines.tsx": "1d1ee52e3fcf4d26832f3b9775047c01b80c348b64e11b79353dfd62e21db1a8",
+    "src/app/weekly-review.tsx": "2cca8e945f283b1d35170364ae02c09baa6224aff6580f8cd836d75cd67cafdd",
+    "src/app/profile.tsx": "fad99cebb9fb3babdfd7a61315f5ae29f41eec6dd1faf4375c25c665cea2c26a",
+    "src/app/my-foods.tsx": "746b1135ef680e0a942baee88325a0199ff53734a8e24e381bd8448c2d87b0fd",
+    "src/app/checkin.tsx": "6bc63a998500dbfbed8c5574a36fd37e020a7d5802aa65484565d2df9e325ea3",
+    "src/app/share.tsx": "0c92e078422b79f5441f03e1305a91edd9b7fc665c3ca8088c69fc4e76cf8d7f",
+    "src/app/consistency.tsx": "98429f30331ca57420d1b6b38171aa99ff4760331ecdd5f11765808c37d86628",
+    "src/app/voice.tsx": "25527e07d515d2c40e6c8b2dbbfe2b8df78eee762c1eb718bb36e6dfba4b54ea",
+    "src/app/reminders.tsx": "3b52200cddb36b8f752bfb821f3aeb01ba8329dd991994e12d4b1f124f9abdc1",
+    "src/app/diagnostics.tsx": "ac99fee8fe3e51b38c71c954f1357bd12ff83b1020df4f934dc43e9a57c1946c",
+    "src/app/exercises.tsx": "d54f741b8ba2e40a1c096e03d5b3eb136d352511161f04d6a635aedddaaeeaa3",
+    "src/app/fasting.tsx": "52b105bc4b9ea27f932aab2836a681d7737ab72fd3875d719d8b715c1cb56dcd",
+    "src/app/food.tsx": "9455a630b64124db3020b7134ab7a124d11056934130d3a6fbe7c2d544b9263f",
+    "src/app/meal.tsx": "94cbd10deda998f244c051e25d4199b7bc6218ef188bfb21017d2d1eada4aa49",
+    "src/app/copy-meal.tsx": "5fa97ded34f7329e3888080e54ee077ecdb19da6f13628aa5d0c481a3cb1ff15",
+    "src/app/measurements.tsx": "a6df1f42c6fdedf45abbd62beb5e92a0dfa383947fbe9ca7a80f6d7099547b10",
+    "src/app/progress-photos.tsx": "3626acaacf520386eb34f448648207fe18d5a0e6d58d9998524d8bc2b723edb9",
+    "src/app/guide.tsx": "244ef344b775c39f418f5ca502c88455f95e0944bf540015f03149c159a49bab",
+    "src/app/intake.tsx": "b7e85a43aed3861f66e0bac2f624f47c050a5c692b8c72b97d58afb0ee2c504f",
+    "src/app/privacy-info.tsx": "d97c8dd93451ab5c95731def3b9c9f60a789f863971e8762642922582e60bf42",
+    "src/app/goals.tsx": "7a5b7309ee48c41e1cc992221b758cd37aaee6b0edfa9372364c0ec733af76a5",
+    "src/app/compare.tsx": "5228bec8a508368dd7fb254907ec18f5c131f2e479c9b792290d4efede0dca21",
+    "src/app/chat.tsx": "35a42656e53f1431c9bfe0e53a38f4a7b8cd0883189fa0c58fe33d918d83313b",
+    "src/app/exercise.tsx": "fac09970724bde8bb3d5693f60953951057820a8cfba83df001adca77fcca85a",
+    "src/app/what-to-eat.tsx": "a639565201fecd392dada01744f82175e746b5536ed74d39ded314a5ea36d67e",
+    "src/app/_layout.tsx": "c9486fe94f84906c97ef0b0dd2e428f0e80c853bfba5622c02a91fa8a561a1e8",
+    "src/app/supplement.tsx": "fc9b6fb9afd145f61488c7d8b3b45c5e108f16a0b13f82626aacf74a4eaf6f3b",
+    "src/app/plan-eligibility.tsx": "bb9ca9cd979c6563bd4f1e7354c5a203fe0c0f457e59b6631184955c559578d8",
+    "src/app/photo.tsx": "d4f5f992231af2c77b0f5ad8d941ded8fe0973ef0c7544928c69ea89802e53bd",
+    "src/app/records-compare.tsx": "53000976a718c398562a6ed30fb4dc52ea05f007d6068c9c543393d068c03f8a",
+    "src/app/add.tsx": "a775dd4b4d4d6ae13448d4fe883f103ba98b5b63683b267340971a90403d5c11",
+    "src/app/routine-edit.tsx": "04841e877de81334d7d10c586907d5f9f652279584f173e301fd7ec7f790e011",
+    "src/app/plate.tsx": "0dcfd534066cacbb66f59314fa2b962b7ed4951de978e19bb437bdd4f4ba7ea7",
+    "src/app/workout-exercise.tsx": "a7ffb27a36a2ed7114884fc8d8eb8d767bca02281ca726070dfc2150ac8cfedf",
+    "src/app/month.tsx": "fe9a0b4f1ba80da6866a61400bc851e53f443e1d8a84a8250de1445a030e07af",
+    "src/app/saved-meals.tsx": "ad9b2029396b15a243fee75a249ba148e9c1c190ad195e6d5511758acb1ded7c",
+    "src/app/routine-run.tsx": "a094f35248c0eef2b9acfae1a1f72ccfeb6ace3c960fe06d8fba252b0c0c7167",
+    "src/app/habits.tsx": "f22359106ddc4b57ae8aace64168c4c03853f03c605d38d11910b741a15a4daf",
+    "src/app/scan.tsx": "af921550208de1f66524f6f63a1b3664831dd65501df7fbfe22b607d5a9a0509",
+    "src/app/plan-product.tsx": "1c4f05e69daf97823bfdb39c2bce10a4c9624af8804f123fce54bbc22ca3b21c",
+    "src/app/weight.tsx": "13b139fa69d074fed44ca8c77e5e82ff47421260f2fe416edc9a0252d5aa6632",
+    "src/app/my-plan.tsx": "4dc62277090edfe654df1a461489ecbec8ba77ccc50576549a227d1dcd96d850",
+    "src/app/plans.tsx": "410131c4f664dc6260bb29edf72b348d324ea42e2acd093e582b0ee8dbfe076b",
+    "src/app/protein-split.tsx": "6f3310170526302f64d936b80080693bbeae8378f7b59d73cf76d31dc13552bf",
+    "src/app/records.tsx": "fdd8a6acb879459a646533777944e937d91dd4d3c889ea0c3dd25f16bd3f39df",
+    "src/i18n/index.ts": "544acb1aa75e439b61b9407a0ecaf00c565957af289deb9b804ba2c8bf267793",
+    "src/i18n/en.ts": "99716bcd6b25407521788896903b44f54c50a2c74b137f049b2f8bdc0d30f2b1",
+    "src/i18n/es.ts": "4537f8dfaf6897ac9dc45eac26e4bdf3fce35ee7bb2e67e52d0ca2cb633e7b6b",
+    "src/theme/__tests__/contrast.test.ts": "71ffd16904b16a10d8b9ce8261983b6db3914d310f75878385b960c32df5da5f",
+    "src/data/supplements/batch-02.json": "40eeaa47084ecf9b36a8f8c94617a0f345f2c927c798c53a90cc13ba721700af",
+    "src/data/supplements/batch-06.json": "ef03ceea088321d2317770ab066e0f523e1036bde2526f1ac1b1d2ec5c14ae23",
+    "src/data/supplements/batch-10.json": "be5f7e1b5053492d8666ceba0f884d6bf97c7b9b091ae74620936d0fa62e4bca",
+    "src/data/supplements/batch-03.json": "299ca1f3aa7d4bb24ac4874ee1c8f6958e2fcc3bd262186a668509b5331f0a65",
+    "src/data/supplements/batch-11.json": "efcd428deac877ca1c78b6f9cb164e2481eda4d40326902c1017570e842d2926",
+    "src/data/supplements/batch-13.json": "541b66dd597f4592a3db6f947ba24dc65b400c7ae80e57235a2c5f5ed61857f7",
+    "src/data/supplements/batch-07.json": "abd49ee3677686f5d5a8bbc58ad8867365b51a7bd7458079ab0b48af60dd018d",
+    "src/data/supplements/batch-08.json": "30285b35ace3967983b170234923626630ceb8c77d74bd455365918b29594924",
+    "src/data/supplements/batch-09.json": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+    "src/data/supplements/batch-12.json": "0a8c1f0bd2832739bb18111cc317aa2728cb443df86ba384fb2e5cb6b8dfdc64",
+    "src/data/supplements/batch-04.json": "9e734cd02b664fce13e7ccbb37e14fd703967e3b3dab52987abac4b435ad779e",
+    "src/data/supplements/batch-01.json": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+    "src/data/supplements/batch-05.json": "9afc778fea78c878ce389594d047005f39856be5a59e7463664ee156c4c206f3",
+    "src/data/store-stubs/exerciseMediaBundled.ts": "9a2bca7c648caf0e8e5ae23538d711c85fa2e945e2401e511295f475929b4289",
+    "src/data/store-stubs/exerciseImages.ts": "f81e69838470bde843940d8acc81e3e5891b32c9c43f4170cba4467e2e3ad325",
+    "src/data/store-stubs/exercises.json": "fb4ec015fd8a83d8eeb293e23f8cbc4b2f3c2318959759aa417696732329396b",
+    "src/components/__tests__/hideNumbers.test.tsx": "ad00a78e3be0136deb1186c11e6ddf3111d3f1ffea7e10f7d0fe15e52682142a",
+    "src/components/__tests__/a11yPressables.test.ts": "09b0c3b3259004068684c5057afa577cb691c5975f4049c0c114ce8ce2c98364",
+    "src/components/__tests__/Atlas3D.test.tsx": "44027a3c62c6619134435d276e7a42fbacda75a348d2b296227a7a74a2f1dd85",
+    "src/components/__tests__/zoneChips.test.ts": "f1801bbc68d8e0bc8887d400f1b46cf58c59b94ba52ae0333a01838c58c640da",
+    "src/components/__tests__/seguimientoEditorial.test.tsx": "b90e83ff5dd9f2b559695d17f783b724d7f196eb76f7e0ebf394da93b918b656",
+    "src/components/__tests__/editorialA11y.test.tsx": "253d35630e87efc78f4d3e872135a4ab950eb080c611d43997034db24e9456e1",
+    "src/lib/__tests__/habits.test.ts": "449037bca93a589cbb6e9db4c4f8ea903f86710c1958af4583191b9e86af3a3d",
+    "src/lib/__tests__/workoutDisplay.test.ts": "5e6e221568b577ebdef8c1a025b4d3f262002c61a3d913b4a06ff27fbf86781b",
+    "src/lib/__tests__/intakeSend.test.ts": "90bdc172386577f6ea4c658b9d295cf9b1423dfb6f927ec2a5c9d5cd218fccb3",
+    "src/lib/__tests__/foodQuality.test.ts": "731bddc2ee23063e1922a8d59a41d7c6da4e563741cca8995de5b914d7c1c881",
+    "src/lib/__tests__/compareRecords.test.ts": "b938c9e7ac9aaff12c04a9c26636bcd03ea83ec45746397192f0dd0742206233",
+    "src/lib/__tests__/workoutSets.sqlite.test.ts": "b9c898839af5dc756fc30156f1df292e78fc0c6aace9938cf9e1d65db2626bb1",
+    "src/lib/__tests__/workoutSelection.test.ts": "689077c8f81f446edbdb9666eaec3de2c2c068eaabdf5b6bc5d56de577de0e13",
+    "src/lib/__tests__/ownExerciseMedia.test.ts": "8f99347f90813b10b8a0d18104b2f132ab1c7bc96e246647da5e60e0af731470",
+    "src/lib/__tests__/webLayout.test.ts": "c04a9f97e367011db3056b3a7b3f1cf00b72db15b0e7ae5aea0906b50be7c7a1",
+    "src/lib/__tests__/fasting.sqlite.test.ts": "468ae25be0e5b273ee33fe240882baf90fbdb29e98c1c32097c0a192fa434a85",
+    "src/lib/__tests__/muscles.test.ts": "5e377432f9b26544424abd5411549afc2abaae0668da2d01612799f37828860f",
+    "src/lib/__tests__/photoCompress.test.ts": "cc4affa38f7a5f42763ad3ede42f0bbb32b303c3e640cf5fb5bcf0de1fa7fbc9",
+    "src/lib/__tests__/planSync.sqlite.test.ts": "6c7bc6bc146620661abea739a36f8c018782e5e53ba0cc7edfc70dd6d9186cf6",
+    "src/lib/__tests__/supplementDisplay.test.ts": "513d2240f34cf767a4e2ecd2c97b2598c2eacee5a0ed1d4e4fdbf6839b4dcbb5",
+    "src/lib/__tests__/progress.sqlite.test.ts": "f65f2e11e066cdee04600d8fca98c7b03940ecd0d89934c6d2bec207a2a11425",
+    "src/lib/__tests__/backupExclusion.test.ts": "b1140a0a739cca5e3c9d7bf61753622b6f2547af2b00ff1f2936ce8b1c8ce2e0",
+    "src/lib/__tests__/chatClient.test.ts": "1d052ad728a68dc6f7a742ac3fab9042c973822f40da5bb77b9f1570dbfe91b1",
+    "src/lib/__tests__/weighFrequency.test.ts": "ad6341f810e1412a645e5218fd7f1985c0fd4b97ad8af32b279c6b66e111c378",
+    "src/lib/__tests__/intakeForm.test.ts": "1f454eb355475305f7edf3c5374017b4fdc0548ebc504b82daa45807e38dd6c1",
+    "src/lib/__tests__/wins.test.ts": "95d140654329f9ea2ec6e8bfde47c7eb37b56d49259d1a6ee4b355e866c9b3f8",
+    "src/lib/__tests__/chatPush.test.ts": "8f009ea851fb14971055c0ba242fc84753a313d0bb06dc0ef00e000536667da7",
+    "src/lib/__tests__/weeklyReview.test.ts": "b54bb52c2be89ca7adb122175d72fef873b3b22cf1a4dfaa70c191400ea8a077",
+    "src/lib/__tests__/supplements.test.ts": "59ea0148f23e4aa9faa0bb775708376232acf0758f620d5c86b494ef10c85ed8",
+    "src/lib/__tests__/guideExample.test.ts": "addba606a5edc061cf768fec8fdf93efeba920ff35fa61d737637afe0db24ecc",
+    "src/lib/__tests__/ownExercises.test.ts": "a491687549994196e934332f79e07352fe9eae65f4df9a35894135cd6bdb28d0",
+    "src/lib/__tests__/plateDraft.test.ts": "b85b78894fdc049b6b413ae12477df472296efb8d66316be9b1f6faea46d57ab",
+    "src/lib/__tests__/audit-fixes.test.ts": "c047a4fef4539a56f2a5e7659b6a944e8ad5eccabdbf25cdac702822ba5e2ee8",
+    "src/lib/__tests__/monthSummary.test.ts": "03e1f623416c1c4915832dc64d84c33adeb5acef834a892dde1042633bc58251",
+    "src/lib/__tests__/purchases.test.ts": "ffe1978be404aa26cccd4757f6a7a9bdd2b1df0f59c690e462ab8afc97f7ba60",
+    "src/lib/__tests__/bodyFatRows.test.ts": "d8082f7f1b1af7444fdaa16632caba39399f4123be54506425e669b014a934cd",
+    "src/lib/__tests__/chatPayload.test.ts": "2740500c9ca6e5d04d27588b44e137c940afa1bf49baad392e9607099992c649",
+    "src/lib/__tests__/products.test.ts": "691f6979fa2b4ad56e3ba7e8179c0ef32d40e0d7675a45053b77b8b9aa76ea34",
+    "src/lib/__tests__/hideNumbers.test.ts": "2d7096856115d53dae8509b7323001aeeaae8b679fe0b5c417549b1734925376",
+    "src/lib/__tests__/supplementCatalog.test.ts": "4d38a62becf3998c5bfa7f5790e0fb27d2c82214c175b2f78a0a4df56a3d97af",
+    "src/lib/__tests__/muscleLibrary.test.ts": "ef8bb518428b04e9bdab3bdd8a164fef0789739d25d7ccc162216c630197acbe",
+    "src/lib/__tests__/planService.test.ts": "2aacf885fc65ce39bda6ef99fcefda42200acfdecb51ae316192c168d4a542f9",
+    "src/lib/__tests__/exerciseLibrary.test.ts": "0731d5beea49e35573eb2031e94f4d7bcaef6075b55a4cf4946f6a2513a156c6",
+    "src/lib/__tests__/accessibility.test.ts": "e26ff7e44c53bb7354bf8043375f1ee527ee60f2761d6e30d0065978a3c13de8",
+    "src/lib/__tests__/guideProgress.test.ts": "fb3ef775912364cfe84d905ea6471ebdda9bff0009bcfeb63a4ccd1cc153d527",
+    "src/lib/__tests__/genericFoods.test.ts": "848b627e4cd0b8ae26372baba46c48a4e9562ce4ac1d9ab77825bc4aa8fe52c5",
+    "src/lib/__tests__/reminderPlan.test.ts": "65a54e34ed64fe2bb7b6a207620aa57b455bedb90a9a1c4a72f334f69822a889",
+    "src/lib/__tests__/dayChange.test.ts": "f3c3d4eaeed18af19ee9956fcb6e5e21b907c35fb42d4da4e335c2cf56d01395",
+    "src/lib/__tests__/voice.test.ts": "2fb7817ef260a4f04fd93a7a71e0cfab180ff78246b1fa6a0231d9848ec089ed",
+    "src/lib/__tests__/streak.test.ts": "a8243d946351a955808498347b4f06fc98f4476922ea58e18114a2892ea012ef",
+    "src/lib/__tests__/stress-app.test.ts": "86a01398c31ba4eddb8ad2b0cafd16a211bfc92fb5cfc571cf6c6e25965c8c24",
+    "src/lib/__tests__/refunds.test.ts": "e18e4228127e8e3298abfca38bc37b169108a44261ca851d53e0aecdb772a925",
+    "src/lib/__tests__/genericFoodsV21.test.ts": "183c8d76c3ea44d62c5fa1eb07c02d72a7f24ba4965b8ced09b0de19eeabad2e",
+    "src/lib/__tests__/pushPrefs.test.ts": "c61797ebd889770d01200ee6720faf1507ede0dea186ec0d2eee771d0840905e",
+    "src/lib/__tests__/sourceDisplayName.test.ts": "906df8b152cb697ed22f4284ae28b87baa5f46d0091885ef1a2cf095cd3a2abe",
+    "src/lib/__tests__/plate.test.ts": "2aa48ea261049826722639d62ad962864194c5cd9ddaf1053c7c5983c762cc47",
+    "src/lib/__tests__/workoutLog.test.ts": "9f350a1fa8e1b959b54ce04d1ac09826c7f19f94ad31af6163b1e70d16b60186",
+    "src/lib/__tests__/coachRoutes.test.ts": "98618849395a5baf79746a4ed2b1948b844849994a4e15e12445fc2ce1732ad1",
+    "src/lib/__tests__/planSyncRunner.test.ts": "c890e27c8b89bdc9a9dd0ed961629a1e9263aa78441366a4d9d0082d726e2ab6",
+    "src/lib/__tests__/loadGuard.test.ts": "39a324aff0ce3ecc990b77d8e363d4697ec146add55b6986e23f8bbdac32e58e",
+    "src/lib/__tests__/guide.sqlite.test.ts": "6f38a9bb226c40b1f44adcb1aef0cc626a1bd2eab7071d0922ac0cc3f27eee68",
+    "src/lib/__tests__/guideTemplate.test.ts": "e3c7bcb2593fab266d505e28043a0f7dae46bbc0b4b953dc5c82f03d4bac0f3e",
+    "src/lib/__tests__/easConfig.test.ts": "86840bef10906eab409b09ce6f90e9404f68abf7e44a09fbae51b5e5ccd71662",
+    "src/lib/__tests__/portions.sqlite.test.ts": "92c4b97cb1acf3c639703ab90a9be9572156889bf57b939823feebc93b637405",
+    "src/lib/__tests__/supplementWords.test.ts": "056d04fdf7db26bea522788f9a51a58088dbaf68b177d596c4467f5ac1f65558",
+    "src/lib/__tests__/zoneMedallion.test.ts": "84b67aed7efd0be6c03a851007b4b0a7171983c4af0bcbde2967089da413d9c9",
+    "src/lib/__tests__/sqlite-integrity.test.ts": "af730c77bc8fea10ad775230528bdf5816c0353d70650c0236e62a62326d1395",
+    "src/lib/__tests__/hoyLayout.test.ts": "4b7062cd42f5fb8cbdc4f14ca9562ce583ad946f3bcc612c6b478f5ec533987d",
+    "src/lib/__tests__/logic.test.ts": "163911b82e552b633e4f1c2318277b062bb90bb34b965579744910abf18f3dbd",
+    "src/lib/__tests__/bodyFat.test.ts": "f26731b0ec0c762295c68a5fc274c5ab55b8a0019af44e23e57932d36852a5f0",
+    "src/lib/__tests__/intakeQuestions.test.ts": "14e74b80dd3b9cc9c3ef6cfe51fe35e819810984f64b6e81e092ff5079a5e1ad",
+    "src/lib/__tests__/planContent.test.ts": "6a9d326e9fe1238a658a7077b25ca37145c46258881130fddcf62a6355ed39ff",
+    "src/lib/__tests__/exerciseVideos.test.ts": "8663c092f8827651027b544121a6aefae543b34650c63403282f140127beda99",
+    "src/lib/__tests__/periods.test.ts": "f5d171dddc4afe1b32cdf9176f8afd26de3de3d129d01d8b8e24d16aa83b9c78",
+    "src/lib/__tests__/foodPhotoMatch.test.ts": "09e3ba2199821305b96b3f878650440938c76a59416668357120555b4f29d2db",
+    "src/lib/__tests__/routines.test.ts": "ccef43b1518ff51e627432b2b270f08e44afd4d7cce54db6758052fe867f3e88",
+    "src/lib/__tests__/pendingPhotos.test.ts": "5bc22bb365a3a9bf19df721b10568f58044c935309cde54f1b3584560a37c036",
+    "src/lib/__tests__/consistency.test.ts": "e40cac02b5e89dd4a1ec1ef221feaa728c56ce1445d79c05f6fe038ab0a27343",
+    "src/lib/__tests__/planSync.test.ts": "d39cfd6d57e9745a6e7d84d495cc9b3aef11e343e1694fb5d86d7f6eb5a88e58",
+    "src/lib/__tests__/fasting.test.ts": "aa4e76688b7bded4f15a752fb736d3dd758aa282e294f47dee54347c4ae42dca",
+    "src/lib/__tests__/compareFoods.test.ts": "051318b41f21dbb79c9c1ade23f989c7a4e97e723116c607af516baf4e714048",
+    "src/lib/__tests__/workoutSetLimits.test.ts": "ff0f784caa8cbd33fd5f0b2e33f8cf0d1409dd11ed8b9173f2fe7028b9ad1ec4",
+    "src/lib/__tests__/meals.sqlite.test.ts": "d86fae308fbbcb2a1d72a9de6bce3686ec2b06e1da353263fcbf1bffdd4dd1ab",
+    "src/lib/__tests__/progressPhotos.test.ts": "3cd27e780fb197df858794a96eb6f5b8b89b9b755ca9153b256216fd7777682f",
+    "src/lib/__tests__/trainingZones.test.ts": "8766877f512b6ad93d8ef2996220a59a24f3e92915f0ada425ceef450c4a18ae",
+    "src/lib/__tests__/phoneBackup.test.ts": "3c2472aceab1faef889faeea7333fb9dbae08f6d64a25b5763f61a51258f3146",
+    "src/lib/__tests__/e2e.test.ts": "4c73c0584f41bcef25122d522c964503a261dc2be73fd714ba406b2b2c43ca71",
+    "src/lib/__tests__/suggest.test.ts": "be4a58ff43e5f005e111ce06508f58ccff70020914d9b47bff6155e65fac30cf",
+    "src/lib/__tests__/coachMessages.test.ts": "3b6bd6141898ff159442aee326b7fcce4295eb446724b335123cdfd2a618d3a4",
+    "src/lib/__tests__/intakeDraft.test.ts": "4a0229abe79c523fa058989a1250a1dacf505079ac27e3cbd1343a9f0d65a923",
+    "src/lib/__tests__/account.test.ts": "f29fe80337bdb1599feadd4ad791b0e92a61f2746bcfa0d08a40a388f8c36ffb",
+    "src/lib/__tests__/localNutrients.test.ts": "ef75667af19c93bc0f00c156d15f34dcfc96bd320e6fc8ea469a460f4bf0bd5e",
+    "src/lib/__tests__/checkin.test.ts": "5a80f24664fc157461679303028f22f86a551c9326150528ad43227674e610ed",
+    "src/lib/__tests__/backup.sqlite.test.ts": "2228e643369341e5e03965ba71ba36154858a1eb60949a98f447fc37bff53ff1",
+    "src/lib/__tests__/ads.test.ts": "655795f3c8428eae41bbe2757469a20fe8177986b85e14c4d11d04d74bdbe8cf",
+    "src/lib/__tests__/foodArt.test.ts": "2e78b9f3ff155e5563b80d4d277edd32fbcb9b523d0b829679e66936fe542c95",
+    "src/lib/__tests__/phase5-ui.test.ts": "05dab28795bef7170b2682828ca8e9fd9089e54c7d89d310890dfbcf094c95e3",
+    "src/lib/__tests__/auditDataFixes.test.ts": "9fa69b174ae5fcad80ddb47145abef8ea8299c63bc326fe223e8f213b84f8b9d",
+    "src/lib/__tests__/chatAudio.test.ts": "7e7b15a731575991cf7cabbba93ceaa15dabc644879925b4d231651cb0cfdbcb",
+    "src/lib/__tests__/backup.test.ts": "3e0d3341c3908efa2870963a8fd34818d711cdfc4a66212a75dc0b9f9cc39158",
+    "src/lib/__tests__/plateDraftStore.test.ts": "15494231865d4681b65184a74686df02fbcf9e9fe3dec9f11e87f80937e777df",
+    "src/lib/__tests__/micros.sqlite.test.ts": "22440f1a528e3f3ed7ca19d62c9b844d9e557bdb338101b030c7290b8f2eee94",
+    "src/lib/__tests__/recipeDraft.test.ts": "61f2262beedea2e21a7eb35c8e58db2cee63187235e2f62d7234c3e8775d748f",
+    "src/lib/__tests__/chartData.test.ts": "fe703145fcc930a7921d6abd514e2edb939556a55f9bd35c2576b58dd3217cf3",
+    "src/lib/__tests__/menuShare.test.ts": "8a0bdd100b5e4179b04838ef7c49d517f872761306162663f46019be4a0553d3",
+    "src/lib/__tests__/aiConsent.test.ts": "5904a637906f32de88a6ce297e4fe231f11b10c09060979f103203d3067c8333",
+    "src/lib/__tests__/storeStubs.test.ts": "b7630461fd36b145cfb8bd930a373db3ca906c30a52efcf53710cadf489295e4",
+    "src/lib/__tests__/auditScreens.test.ts": "bd535f7de82a951440fc02f95c34a15eecf165ea1f12bc462bae8fdaaee762ef",
+    "src/lib/__tests__/identity.test.ts": "4a6278291323b4db7408c94db8ee1749ec305d03851dad75494c08845f153cee",
+    "src/lib/__tests__/semaforoExport.test.ts": "48be146eebf93baa8b3bef94bba9805e1c76df4d97806a4e13cb06fe9d49ca32",
+    "src/lib/__tests__/plans.test.ts": "5854bba36473962d0fe387dad8d9a47daa044eb1fde4c9c0c0d6131a226e5a64",
+    "src/lib/__tests__/atlasBridge.test.ts": "223a82d3712e7f71b6b444113d4886a3e71348009b21099178621c9f8f228f7b",
+    "src/lib/__tests__/aiReport.test.ts": "77edfa81808aca6269fc9119ca786e016a955e22d4d6c6a938c6e86950d28cf8",
+    "src/lib/__tests__/startupPlans.test.tsx": "c3a6a47941af5efeef003abd58d9aa2304374e35663110ba21485263b25ebbc2",
+    "src/app/(tabs)/index.tsx": "e3ddd5968ad2a93800c8f85044fd14dd600ec85cd2c289835fefa775d126026d",
+    "src/app/(tabs)/settings.tsx": "b56dfe1966fdc9c5a908ff078d05cebc3c89e68065d9e585f6e5682d69be9c76",
+    "src/app/(tabs)/coach.tsx": "1b31336ccabcdd414bfe28a73a9e319cfb5f7e3fd608ad7e82d4be4b5e865a6c",
+    "src/app/(tabs)/_layout.tsx": "404c49ba7d924bcac363220d9ab59d2a3e2c97eed2e96c5f7f8017c123eeb3d7",
+    "src/app/(tabs)/log.tsx": "980de09373d580bb7f728793bbc7f54cebf4ef66038f1921693823c943b780e5",
+    "src/app/(tabs)/progress.tsx": "80a886f01ef15d3d58e1992dd3d5dc9d62dd51ec330564c75b9309c543f0c311",
+    "src/__tests__/screens/intake.test.tsx": "17aabc5e4642ece0c45aa5dc76d6f7a89bdf4ce64b7b631d6f27bb6970ddf390",
+    "src/__tests__/screens/supplement.test.tsx": "8be30f8d1f8f9ff5a855e73575b9de8b1fdced33fdfe0e62a790b66e2341c73a",
+    "src/__tests__/screens/noTestsInRouter.test.ts": "4e27180197686550dd03abd4b9b0d1a8d50629e9715b296fd2627cf26d06d4ba",
+    "src/__tests__/screens/supplements.test.tsx": "e329857c812652ad803ca67e67f63d4042476afb1088429aa9d5a5bfe4022a25",
+    "src/__tests__/screens/i18nKeys.test.ts": "661aaeed627ab24ff29cf23d596024aa7cbdc06da043996ad0ea9a1cd3866e32",
+    "src/i18n/__tests__/translations.test.ts": "95fbb292a1519ab073af0f73dc3a779c82ab02a42155be7e86f7c82b093711be",
+    "server/.dev.vars.example": "0e916f7cb52ec8542fc9f45a63bf25e85de8beef7a3a88257515854d6b94f0ff",
+    "server/.gitignore": "58c3984f44966f6b2d860119c238c05ca69f8edaddb7c0a811b715a7811d06d1",
+    "server/package-lock.json": "0fa87285403a4584cff8125f1e588db818ca08aff716836fdc962fcf16b4706d",
+    "server/README.md": "611aaa7e21312a81b4d7fd05bc545918d3b331dbdd4112811b54b2292da9c467",
+    "server/wrangler.jsonc": "04a3ccc0648475cbee3a839fb712b9bc1d194572344486fd80af9cd296db060d",
+    "server/vitest.config.ts": "d48f83720e2ca423171489fd31f5a66f68639d95444e61e8c41e30ce7b44ba57",
+    "server/package.json": "422b3b920b8d6b4b6afd71287ae1fd88fdc303d761a2b2e245c0fc1b05ae9683",
+    "server/tsconfig.json": "69f356fc90b99fa602a376bc8348864cad8ce751b850bbb6252769ae38f3a15f",
+    "server/src/index.ts": "46bf8a0cb6f6ee3ec7200874de131d819d0fedea1ce146c4eedcb7e6de5b47b2",
+    "server/src/env.ts": "14a3a58f054a93532095071a84ba01f97f5ad3cc787cc2eb131b4f7df41eacca",
+    "server/src/router.ts": "4e7b4f439531a490d62dcbc64e3cd99e0aba0027a46001fda7e559dec5464456",
+    "server/products/rows.ts": "a6195363da3428d70196864e2691200c8fffefe946d7e643d7b55c02fea4eafc",
+    "server/products/build.ts": "839bb5e79af8a6671c66d9416a4afb5f558687830afa6bd39af98c8c32257e12",
+    "server/products/tsconfig.json": "fffd0fbc633229a270e9804f942ec7a6e588cbb44aa4a43414df73f4ccdf151c",
+    "server/migrations-products/0001_products.sql": "a8ddde4fb2769dea1339c3cbc287a7c05147ae54f0733fc94b062d81e6b2fb5f",
+    "server/bench/dataset.ts": "b801b84ae7da99617081c54467f24de5e9b1308e55005d0c44f793a1eaabbcd9",
+    "server/bench/cli.ts": "f411502aa85c398ce220432c12079088c2abbf7c770e8e4ca603a1b318bad09b",
+    "server/bench/.gitignore": "e3f67c2aaae8e6c2ba7e19651cf9ad71fe7e8eccd4c773696ccb6e3db5d4746b",
+    "server/bench/runner.ts": "ca4ad924340745223db8ddccc64286c81050ab80be2431e2c1ffdc0ea72b9041",
+    "server/bench/report.ts": "7ad2bfbdab71be5991ea1a24f6f2ce8b8be42037a015fa476a262c16e900e371",
+    "server/bench/util.ts": "39936717603a6eea2b8a3a3f8d8f191015fb42091776f96b1c6cc0015f3cf7ea",
+    "server/bench/config.ts": "1d0fb42cd0c869d9a0e38e62034e22f7ad62e803ab41a87a3a8c4457cb86926c",
+    "server/bench/ts-hooks.mjs": "d3e3b267b8156cafed1981c4c6bbbc2516138d83c5354c130378cf30d7a98ff5",
+    "server/bench/matching.ts": "d5f2f2e4553ecd17cf39493639f0c47c94d25c57e8095ab3dfe8c2f20787a78d",
+    "server/bench/pricing.ts": "2fd0cc0f0c58fcb82f667e515745d2297a8520148572ad0ca329063f3f97d209",
+    "server/bench/aliases.json": "7e9d23277675b92e3895df3759c0506523b012632a595026061c667a1cacef20",
+    "server/bench/jpeg.ts": "675b648671c9101cca193a06c631edb01ec0ee8ce9851166a0ecd55c59649b87",
+    "server/bench/gemini-prices.example.json": "7900d4987cf330685e9dc634a74aab5cd2d9dc64207020840a5ebd9ff0a6279a",
+    "server/bench/tsconfig.json": "fa2773dcd92ea7f320fc21abe04cd688fadbe63e2b80ee721b2511f3e7247287",
+    "server/bench/scoring.ts": "a3b1faf2dc5593debcb2db9c0239e5d7e8f4f672e26c79cf8f09d4edf1c73ca3",
+    "server/migrations/0002_hardening.sql": "ea833c9a51b7a47bf5b24d8495b1468231943de218a7e0b14fe9f409de3dda91",
+    "server/migrations/0006_attempts.sql": "eea2d21cf028508570faeca69129e894bf5798497a794506fb3aec62d72f7fa4",
+    "server/migrations/0012_entitlement_invalidations.sql": "97b255d8c27cbd783cf47ea94dbc486173733c6f04b5ac930a4a223940a8e949",
+    "server/migrations/0014_ai_reports.sql": "c2a3a4809e975912063b23f327e25a2344f8aaaa0a5b19ad580f7bb3c1693c0b",
+    "server/migrations/0007_accounts.sql": "60c602e033de6a7fa63ac5280453a8ca8f28cc495ed5adcbf25c367abf376a3a",
+    "server/migrations/0008_request_hash.sql": "9c15aac7eed4041081db7c73939ce87fac6e42905524a4f4d59fef026c8ba6dd",
+    "server/migrations/0010_coach_messages.sql": "56ea3583b214c6c4c41cf8e16a975eb91643d5dfe671e8764120e8d97e49a910",
+    "server/migrations/0013_plans.sql": "9b3b78ddd0e333536246034de97b0ea9620ab605a0746e6eaa2afa1ee62d777a",
+    "server/migrations/0005_sessions.sql": "b31334b7127afeb74f71ecf66be6351752182301ead6db7982ed163bb749e667",
+    "server/migrations/0017_content.sql": "d52acef0d5a9b0bbb043067931bbc64accd82b687a94613649f292a3d753aeaa",
+    "server/migrations/0018_plan_intakes.sql": "19e961254cfcb29b5fcbe6b12a6d116025fb34b160e7134e9d1824977d1ee24a",
+    "server/migrations/0001_init.sql": "dc89a8bee4b04ce69dfc076786faabe60bbe65b160fa627b5267288daf7e095e",
+    "server/migrations/0003_credits.sql": "fcbaedf32f7b01fc78bb39325523cdcde76cae64ca99ae266f6ed01049344100",
+    "server/migrations/0015_chat.sql": "f52357c133f32eab55c3f97b7ad99fd10cfcaaa7982dede4399643a978e19150",
+    "server/migrations/0016_coach_plans.sql": "b6531dc1f09082c5588d9f0ce2ae543ddad06e3d9bc55416f5cba6140911aff8",
+    "server/migrations/0009_budgets.sql": "a31477f84ce1368e9d1fbbe03c1af8611d6feb49a79d6f2d347851e935b04002",
+    "server/migrations/0011_device_revocations.sql": "6f64d95ffd71635912ab10646fbc8ec313b2dede5174831d0d0549c34090eacb",
+    "server/migrations/0004_credit_pools.sql": "ed2d2b40c84046c47bcff19bcffde95784295454346393205d4dca5005c10436",
+    "server/test/client-care.test.ts": "b963d2125889924999e5a04df702ecde88676fa3690ebf35d1f4e34eaa055524",
+    "server/test/legacy.test.ts": "e1f846fd04756d4de11fa4208aabe8c1f2baabe05de1cb6fc5fa00ca4fbb5ecd",
+    "server/test/dates.test.ts": "d9f91fc88158174d187e4b8e0f7abe8399422fe5bbfc9a8835c96a91b9f341df",
+    "server/test/revenuecat-timeouts.test.ts": "7c3de500d5f2e46343df44856f7fa557ca5dfd9464a42727b26e855ea45fdc03",
+    "server/test/session.test.ts": "23e20b97cbb3365caae3e837429f60af6236e0320b9925841fe6e06c2a16c76c",
+    "server/test/content.test.ts": "9791ad2560c66055fadc3cd82180ff9d411911832cf0cca82ab741a6849b0855",
+    "server/test/webhook.test.ts": "628388fa3e24679b85bd77f27bdeaa02f6501e3b23827eda785f2cab89a9a2ef",
+    "server/test/injection.test.ts": "b172d699ca53b403f43f739f6633a01ef63fab898731da33b22afa40754c6281",
+    "server/test/plan-intake.test.ts": "86bf03e420bed1374b47bcfb03a3ba1ccbaf6008a81b68f2a17df17201cee8f2",
+    "server/test/products.test.ts": "c0b1a0f21e7c166e97546c5d501c889fc1468ff1a27db2d6194fb4a4f324a560",
+    "server/test/sanitize.test.ts": "708c324252601e4c295c45bc91fd98951b2c32c0d491c6f67437077d8ce1c3c6",
+    "server/test/refunds-terms.test.ts": "9842a7864a810a29154f801a64a1059762f6241ce13170c7c122f71b25887732",
+    "server/test/push.test.ts": "3c0a1a9675bd22b2172670ef63f66e3ce96b3796ee9fdb9d2b794ef4c0a59f9a",
+    "server/test/quota.test.ts": "aed43faa70a3da98522b39973125dd760fd84d8daa6079fcae9cb6ad356fae55",
+    "server/test/credits.test.ts": "c88cc6fb2637e9ee09f4604ec4220a84344717159a77e1015ee7fedc73786e48",
+    "server/test/chat.test.ts": "c5da63cff99545b4f716677516fd73d88db232e038e178dd9107cb3211b84319",
+    "server/test/oidc.test.ts": "fdf3c3c2a72836694d1ba996e667bbcb554e3fbccc82fa2ec4674f7b56698aad",
+    "server/test/ai-report.test.ts": "174ccdc7471a793a2a09b3c38ed6cee3dc2a32f9141bdd45352dfe6e6c03e6ad",
+    "server/test/token.test.ts": "2856a4648a0078aa5119cf49feb98ce545157def74f1dfa9a434291e50db3d66",
+    "server/test/validation.test.ts": "273cebcefb239f319c3b06af4d91c450ce1f51067d15245d9c31bab6c60eb44a",
+    "server/test/limits-network.test.ts": "80aafcefe87532751fa48b0aa5394405bb480a5746db87724682efc849d06fce",
+    "server/test/products-build.test.ts": "9e9d4e6bca79bf3d4b057b9117e60bafd5dd2412bdd613b1a7559a515a03b049",
+    "server/test/chat-e2e.test.ts": "eb4a2325f8b34ae1074a062f5ed4f97645091c2a7e2448c18e96a42bf798366b",
+    "server/test/account.test.ts": "fef108c304a18697a211df419322ed33f0b4dfc615892420c474b3d4001ba641",
+    "server/test/coach-messages.test.ts": "3caf2a8a79ffd87743ea34acfca551c2c37fc8e6696b785f9f73efced2be5a37",
+    "server/test/stress-server-plans.test.ts": "98a2d0101774b636c08283336dfc7f172b1de018b5cdad05d5a13887d96e8259",
+    "server/test/delete-account-page.test.ts": "ae1898843f3197befd90f42cc8dd5f015dc8a563f7d0faa54fe888d8a2ae15c9",
+    "server/test/stress-server.test.ts": "5778fca4921c4d305fa6ec884b9cceca1ab913500a99f3a91adef00be8ebd9db",
+    "server/test/analyze.test.ts": "c5c68ee1c3b3906a9e7f4ea5e186b942c7b2411e02a0fdae908a13d8b1a5dc4e",
+    "server/test/todo-plans.test.ts": "fcb791b5905491c616c7642e3e0a8f1b6f1cba68f6e906be875cdc37f9f23c88",
+    "server/test/limiter.test.ts": "a36a33c46d56ce4599d489ab557e5783011daa536b9b5f0648cd9564c5a1ba85",
+    "server/test/attempts.test.ts": "8ec2867f080eaed5b00760e9db12cf91d58bdd4997ef47678fd17055631ce961",
+    "server/test/audit-2026-10-03.test.ts": "e989b95f0bacaa5b3dbe1f4ac2de37a0a516f240845c7845337ba5af3863b108",
+    "server/test/maintenance.test.ts": "c0315095e65e7d8946cad6fde5e15626267b8ac977924c969ae60e1da368412e",
+    "server/test/codes.test.ts": "90575cbbbc58207659ce02c1bf7a760dc2fff576e29b89ce4548610cd4d9ac3c",
+    "server/test/identity.test.ts": "f0284fc56460ecc8ae1ea89f1558cd1c3db38147fc516e5915fbb34729609b21",
+    "server/test/plans.test.ts": "3fa3fa36cea82548ad6e9c6a7c8d8f78df017ca32e71f25da6d40c74e0189221",
+    "server/test/idempotency.test.ts": "91e57440f92ad09aa27387df5b1417128d87f0e4e887b9d22dfb17cfa83fdb92",
+    "server/test/budgets.test.ts": "2e60ef596586e753c8c1f8fbd206b7640f75bb3a2815100f03d1a1aa6c58aa6f",
+    "server/test/revenuecat.test.ts": "5513bc41abafba48a18704c56fb5f780ba98f2102755e8c0f9c8844c2d42142f",
+    "server/scripts/plans-signing-key.mjs": "96c30c6a98672f1abca01802bb50c6fe13f07034cb64b1cafbc1341803fbccc1",
+    "server/src/pages/layout.ts": "2808e42da7f8dfecfb1ba30c37674576b16fb86f6fb7f0cf0787abf2d2d275f5",
+    "server/src/pages/panel.ts": "2daf9b0f8f9a4eef08d6c7da8b5d7fdfca8e3d99f1fc35a6b43998491a649a09",
+    "server/src/pages/admin.ts": "3187070f872b0c74a0ceb0205f13b4be3935455b2134b79276e950c73e4f3cb3",
+    "server/src/pages/legal.ts": "3da8b395b3b2ee78332bc6e0bfa3b6f8325c00e813af62ab631177c105317503",
+    "server/src/lib/session.ts": "9e7e2501caf7d069ef43432d0830207d915afbc27f9ec9d38ae8eb90f63d0ad7",
+    "server/src/lib/http.ts": "c0e479c25946411f8a2fe1f69131732046fbe0ea456a8ed11d50adf041c5a6c6",
+    "server/src/lib/appleRevoke.ts": "f0c82e9924712aa9e4f02dce01f7535ea1cfc3c6ca1051f7722d3e2774dfe160",
+    "server/src/lib/codes.ts": "f3db827cd61654471ec2b31869d4ae1193613531e5fa69a2bef7d9d49ac0fb56",
+    "server/src/lib/plans.ts": "0e3c62af2019a650f17f17b3c605eaf81a1fbf1bc82b383a8a8124956835ed45",
+    "server/src/lib/validation.ts": "6267fd63cb2cd54f8e7d92b975479a8682cf2a5f99e795f534d5a421b9d1d2b9",
+    "server/src/lib/dates.ts": "a57e277bb861cf909dd53f8e7903080651586c98dd09f3267203da38146a8f21",
+    "server/src/lib/codeStore.ts": "5dc4489c67553512a96ca2feca78ef2f18f08ad92cedce750fd59ec12530a225",
+    "server/src/lib/crypto.ts": "5d20c5977ddc7cb68a470d6c84929545d1c6852901035132013ed6ef9b91c054",
+    "server/src/lib/maintenance.ts": "44901bbf0b9ea7cffdb4e84970cd1c28f7f1c55bbb27fe9676fc81f654be31a8",
+    "server/src/lib/token.ts": "58e643464a145cabd649f9382efdc13576b61478a2c55dff6a5d9870b4b673e0",
+    "server/src/lib/credits.ts": "402ad8e30df9081798cf5670802fdd4962c9cbb584b47374d7400ee4fb152c04",
+    "server/src/lib/planStore.ts": "c53fb4f76cd6468d50992aeb1d2fd6279d17d6135bd230feb7a1bddbdfdbb530",
+    "server/src/lib/base64url.ts": "ab49102f19a467dc381571af71892b5418cc3490299858b42e0c344897f299bf",
+    "server/src/lib/revenuecat.ts": "4a6dba4b5441d79741ababe5f5be8b20d89cdc4eb4735a4959f84be99f69f92e",
+    "server/src/lib/identity.ts": "c65d94f36196faea50e4002aa4bf6dcc16a99121a7ae63603a979a7da8c51a9b",
+    "server/src/lib/accounts.ts": "7c60124f977844ad7bce01447708c82ee44b5d9c25fcc4c0f037e5245ee1a66a",
+    "server/src/lib/barcode.ts": "80cbf03c413d5757eb58666e0eecdbfb107718756cffe1f9c28a9ba6a522e250",
+    "server/src/lib/push.ts": "5bde673ac97946317c0e36593f0d281c87b73f66bf28271f257f0fc6b50770d2",
+    "server/src/lib/usage.ts": "15b7875ef52e563c3fbc48d33917e5f0860d5d3998c1480dedb10c1214f06e94",
+    "server/src/lib/idempotency.ts": "452770ba1c0be9ff7201e488b4d504b2447951063c55bfa4f6efafd4561aa7c0",
+    "server/src/lib/oidc.ts": "6d4ce72b02099d60da09a920c29c896f5ea351be768033c28f21014a144d879f",
+    "server/src/lib/coachMessages.ts": "12f80d69cb2fe139b82f7c69a3c3b04a8fb0e13e911ab6633d0f35bd7eca5566",
+    "server/src/lib/chat.ts": "5814fc1084750763e69b730a2c564d376b2fd774e39ce1bfb42081aa3c45fb81",
+    "server/src/routes/session.ts": "8c9d2db3a3bbdd08603956e1b525f6f13a13c99753e04fbd6a1bc1d7a8d47183",
+    "server/src/routes/coach.ts": "b263a0cca708dc826d462d708667b36142fcf4f5f00d35ed04463a9d168ea174",
+    "server/src/routes/aiReport.ts": "fb7b0e7964d6984d7e18546f8646f3ad68940d04aa17f00ae700d53ccc0d86c8",
+    "server/src/routes/plans.ts": "f615b536bee077440d0b86e1960d6cbd5f0a8804d1c5470cab9fcc551a3273d8",
+    "server/src/routes/products.ts": "7211d74ddea46934c1f66667f14827dc7931a78dd3564b7140953e1ae0f9043c",
+    "server/src/routes/analyze.ts": "2c8afbf4e36cb2b716723708502a0bb2d30953708f62ee5ad6482258803a2cc3",
+    "server/src/routes/panel.ts": "a5744a08b4462bb6e3c663a426f8c72ebd93c648850fa9af9545fb7ad9b09bc7",
+    "server/src/routes/content.ts": "dcaaf00ed50e9cf0f92eaed31ccfe2fa944d2642ec52c65aef1663999cf87f41",
+    "server/src/routes/intake.ts": "9e34eb4db6e821d6347050102fa5be3f4fc1132d6ff3d335220ec6bff1b34dd7",
+    "server/src/routes/credits.ts": "66c32d91e4927b41e3cf69b7bfd5a71424fb5b12b0cc92a930feb19a0c16514c",
+    "server/src/routes/account.ts": "c3f0ce3ce619f82aed4e0c20cd59d9c18f76d541e0989ca7bd5f4df5e4c8b92a",
+    "server/src/routes/admin.ts": "ba854faff3c9ba8ad914ecd02c42e1c20b1aa193a18b7b70cb01131be7616325",
+    "server/src/routes/webhooks.ts": "7800de87598925f4af36ea2321762b82225dd91e2006c58e91feb85672d96270",
+    "server/src/routes/coachMessages.ts": "24ed8fe281d4a7c3547ec327e566bf76f2fb5503f4136498e7f658dc9570d7fd",
+    "server/src/routes/chat.ts": "8a117e87fa7844b479f71efe6b33200e63b3a7463b39986a8f4b1c79ee7ef5cc",
+    "server/src/ai/prompt.ts": "896c9e496c1615b2eba7ca24079d3b52e817c9c2435f36c4b9936c808cfd3340",
+    "server/src/ai/sanitize.ts": "7d2879667ff8433996de328a4e1d7ce0bfc544b58e66cc41e2a0f2237acaa458",
+    "server/src/ai/analyze.ts": "70c00d456f058c9d6f42f1e29c0bffaa9fbb4afefbf83bae51f56f13a1c0ddff",
+    "server/src/ai/pricing.ts": "14f3dfa79cf3d27de751af9676f22bfeb676215e1c080ce78589440f962d84f0",
+    "server/bench/dataset/labels.example.json": "d35a9b899313da8d66c6e70adbee0ca8819db7d303b54c7b7234af36d2c36008",
+    "server/bench/providers/mock.ts": "1b611ea23747f634a3b1c70a542dd06437f6dd160a3114745d21dec326f937e6",
+    "server/bench/providers/gemini.ts": "c4b0466be16e7f84ee2c9165c94c8441f4bd28608130a78983906ecb341051fe",
+    "server/bench/providers/anthropic.ts": "3a0195b4a1094b7ec71658aae5640eca85f5996e3e68156b46a2d69739e8d7ff",
+    "server/test/bench/helpers.ts": "3ea5c7b9719b6fd477d2010a0c7b31ee6639fc2b464c52baf7033d92ca6acc15",
+    "server/test/bench/anthropic.test.ts": "07415222a93d9a299796ad8efb29aa58a9948109a1c22ef71685f010fe6d133b",
+    "server/test/bench/dataset.test.ts": "7d970f3e69ce87b36065eea9e2e10578ff1a4430613e2770dfcc39b5f6b8cfef",
+    "server/test/bench/scoring.test.ts": "0f1db6d42ee953fb10f565f1f79544adb1ac6a1f670e7ffc75d046c166fbcff2",
+    "server/test/bench/gemini.test.ts": "43ebe79cde86b22b68e626b9eb4ac2c061b912b79e31d5d24ca9a6fa364d5141",
+    "server/test/bench/matching.test.ts": "bf9f5864225e60b9435a10a2219a5ad29b4e79610e8e68b630e4f69979b64503",
+    "server/test/bench/cli.test.ts": "34d55f3c05c99eaed60da2d3e195d5176eaae40defe3306ff65a57b9fc41f48d",
+    "server/test/helpers/setup.ts": "1b8e34e9b70f472073d84bbbee0c23e12b778bea04a0ee47dada38bd94db2216",
+    "server/test/helpers/d1.ts": "89163bf9dde70780a19e9aa45c6ee6dd01ddd02e06bb8db920a772a07575059f",
+    "server/test/helpers/oidc.ts": "622e38a92444b872565b72b33a36a8622fa05caa91f775913e5e190d204c1ac9",
+    "eas.json": "d3096c2f5292cc0ea25b9ad993162e8051ceda4e0cc4e2d35633b8ffc219e346",
+    "app.config.ts": "2394f2f7a567bfb8bdd7a30a59a2ffa593c17674ba29f42bb9410d95dbf2f941",
+    "metro.store-stubs.js": "aa9aac4f02d145922fe02ccd17d0f8b01304831a924ae584d6f7673b4407a5d7",
+    "AGENTS.md": "b7d381dd55800d242252e8bf89a40b026586d254e34908210931bc35582396a3",
+    ".gitignore": "112760d8a68041389870eb79f5ea15451b036b1f72c4b61961e2ff26c47d7962",
+    "package-lock.json": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4",
+    "README.md": "3ecbc1d2b01d8ed86615a52c9a6855eadcc100c3e96b67b7df8ae5c5160a3beb",
+    "CLAUDE.md": "6110455e0861908849c69ec192dd21d15761c2c7527e64739b04b2cbe22a48c9",
+    "jest.global-setup.js": "80c0366e1fcb59fce444efb93917e7512731e249902253396067462462843d68",
+    ".easignore": "2ca63409b40e1fe8575a19224b259108f3399c1d85e4037bacc85880275e3ce8",
+    "eslint.config.js": "cf07df5f824083c0d7b1f0fc36083fc5071812aa55e2de50a2f7bed4e451e77b",
+    "package.json": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+    "tsconfig.json": "d1c632f346b0df68f7818299162f78c44498ca40b430ec4a4d3422858374b6e5",
+    "metro.config.js": "e01bf7367eeef6ff76ed9ca44b458bbe651fd944bb6c0dfe13201fad16086860",
+    ".env.example": "03596f2fe8e62510022c4a5289ee7753622711a2af3372b435ed4a065ac5555c"
+  },
+  "requiredAssetsAdded": [
+    {
+      "file": "assets/supplements/category/thumbs/proteinas.webp",
+      "sha256": "d30a9b21c0cc2037beb8092fcfe15b5251d56b5ec706b3e0d00c5a0784ff768f",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/proteinas.webp",
+      "sha256": "a2fd7c19af7fbbbfe62cda86c95d159ec2f6e6108a3478f6cca4972bafd6ba37",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/thumbs/aminoacidos.webp",
+      "sha256": "23bcdb25d5fe6121d40b561f67a7b822bffc4e610c0c99bfb6f68820a7047650",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/aminoacidos.webp",
+      "sha256": "0593cd75c65ed2e20c2a78dd9ed90d5fc4843bef9adeca68407bd2f9d496257a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/thumbs/vitaminas.webp",
+      "sha256": "a251f6d73b81a83cac5a472336da293b23b223f1c4fac1009adae6ba120d5bcf",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/vitaminas.webp",
+      "sha256": "d76f2926f924b877932cc0fa95e866a40d6ec009d79d8513ab07d5cf42107013",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/thumbs/minerales.webp",
+      "sha256": "0c3713522507b2244452fd82226e65efb24efa6159203fbf89def10cb177e5d2",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/minerales.webp",
+      "sha256": "e697b68e34d6531617cbf353c6af5f2f1f490b8eed926be5f64a0d819cf5e583",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/thumbs/acidos_grasos.webp",
+      "sha256": "d842ea797fce3687dfd1215c30c25d6f63d656b6ca8b092b63a9fdb3a3e6ec30",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/acidos_grasos.webp",
+      "sha256": "9daa57d40fe7c67a5689837aeba7bb469ea6b8b1fb5c9ac7b8b36a18529cc0a1",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/thumbs/rendimiento.webp",
+      "sha256": "524c81facbc87b912c47790f83ab999cfdcad3e9b652c85388d52e603b96066a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/rendimiento.webp",
+      "sha256": "cebea91ebe7c07d8e9da5338e137b7dab54d00c3a6361ef64609f80a00bbb3ff",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/thumbs/plantas.webp",
+      "sha256": "f5d1ba5bf6bf0fb2d8e2502290e6acf41409f9cc7b1630c351ca1340bb9d49d4",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/plantas.webp",
+      "sha256": "f17bd9935f21ec9d0c296de940a95bcb1ab49a4b332953c67f0c72ba7327e509",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/thumbs/probioticos.webp",
+      "sha256": "2b32b88c11789a4ab45247a59a6df8ae1f949bf53e926ac9267620737f1db6d3",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/probioticos.webp",
+      "sha256": "5e5045f2e510828fea3e1a4551b866336988d0924b479e966d59eaef7a8d44f4",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/thumbs/otros.webp",
+      "sha256": "fef45cf22b3b9bfc91fad81c8f1001d9d4cf4bac23b73f05cc7816ca868d24e7",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/category/webp/otros.webp",
+      "sha256": "6b93dec2c8053f9039c4679a52cd5950754ea2c37c1709c52b4ee3480aa01e74",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/artichoke-leaf.webp",
+      "sha256": "e8126334814b468c22949bacbd7e87ebd150219087b87cfee89189b9a6511dc2",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/artichoke-leaf.webp",
+      "sha256": "c913744a65aac589604354aef8b7be5106ba0d165b1b4c4d217636962e412409",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/bee-pollen.webp",
+      "sha256": "005f10f4eaf49dd08a888abab730c3884c6f42f386b371f785c7b0a0f659890d",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/bee-pollen.webp",
+      "sha256": "0ff30e7ca3f183137897ebb136f879e6647bd63cdfd1f2bb54b2d70d63f084fe",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/black-pepper.webp",
+      "sha256": "a57f94d3a9820451b2ee74d71907aa3e3aa72e7a99cbc3bb4ddc01e35407e39b",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/black-pepper.webp",
+      "sha256": "d1a1905965f16f81e877a1970b2053328319f8b462363ed25d4c3f4f9e5db064",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/bromelain.webp",
+      "sha256": "50dddcdc8e60facd2f390707b152abf6670c82095880d0526bf6610241dda4b6",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/bromelain.webp",
+      "sha256": "175e8ea685dd779fbdac28ed343aad4d4bae43e405ff31f7aea8f38dd10916ed",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/citrulline.webp",
+      "sha256": "4b474b84ec724eb994ff04476dc7354feb7529221f6bf732564e83c3276e56af",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/citrulline.webp",
+      "sha256": "2d53abbaefe9203432e9f9e60fd198732e2878ba33aa2779d874f7cdc20efeab",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/dandelion.webp",
+      "sha256": "cffe66ee0319e509008fc8144cc1879d23904d7c7d7a5fe42acd643c13985864",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/dandelion.webp",
+      "sha256": "200872b75d6e6f822e4f95bf7bacccfd4eda9223feb42bbafb4abec90c325f89",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/eucalyptus.webp",
+      "sha256": "def12b98d92430382d245523837b99ed08e2e38b4795f938820043833cb2c462",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/eucalyptus.webp",
+      "sha256": "2863e08d7c1cbf8aca7e29564f0a13fcc0d471e1e418ea556353882a5ca692de",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/fennel.webp",
+      "sha256": "f45c8dd38ebc5825b91af91ac89f4b3163ab1c011d07e0721a444fea5cd2fd05",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/fennel.webp",
+      "sha256": "7cefafdeea27b9c254285c82f3133e52c31537e7403af0f6b52db0d0fa4a5601",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/fucus.webp",
+      "sha256": "39dadaa37f995645f231a2659f48d8d52fa316e010feac217a62218a1f93741b",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/fucus.webp",
+      "sha256": "e2cdcc9239a6fc4743c8b38d492169ebd54faaf3042ccae34ee38cd2a7320b81",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/ginkgo.webp",
+      "sha256": "1e2a2c4a7f40528fd10bdb6a68fded054025d44c8cd7131a58bb9cb6c0008bb3",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/ginkgo.webp",
+      "sha256": "e9da5ffcc7b85ae99ca2524727a9a460c22deadb1c96428edd460d40bf50af34",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/hops.webp",
+      "sha256": "17d3fc69f4328358fede18983cc3ee438ec4145fe6564256e0f0b9071459f300",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/hops.webp",
+      "sha256": "6adae8fe11f0f48e6d6bae303bab5d1df74635cb42e5a78b86a98499f13a73b0",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/horse-chestnut.webp",
+      "sha256": "38a7b1721ec1072751ef958e3f8dec856bca243c097950f1b242c58a7730d289",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/horse-chestnut.webp",
+      "sha256": "7f64c1b076946105c4026add90f4ed6a284eb715d2802e91119e034b6669d751",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/juniper.webp",
+      "sha256": "0997c079c4d9999878cf1ceef7495fb6ea2c2da46d89ab2eeedc487d819c9e68",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/juniper.webp",
+      "sha256": "2aa269dc17b84d013c7a98d51960d3590336c5dafed20c06e8ad75fc04864bf9",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/passionflower.webp",
+      "sha256": "cd6e7303e7ef0f73f179dbfe46d03bd03c1cdf6891677ac1f109ccafe07f4c95",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/passionflower.webp",
+      "sha256": "cb9fc2cbff641a9f3e431c4a0cf78cc713417c6b96aacaa3295c997d6853137a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/potato-protein.webp",
+      "sha256": "46f14ea23a47b42be744a9c4d69407b0a929333b3db1fa6e9a927567f11244b4",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/potato-protein.webp",
+      "sha256": "5f678c2e3d061c3b1a2b849d732d7068535131e49eefd62ec90aca7bb479ab77",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/red-clover.webp",
+      "sha256": "aea5a30c950bafb05b6fe87c1a74258a3d7baf67c0e0df5beb89848be97a4970",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/red-clover.webp",
+      "sha256": "ae2d7f0e3a5e5f3203d6461d035eba7b5cc8b6426ab04c39424f9d0f110f9076",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/rosemary.webp",
+      "sha256": "1416336139d401c808f38d00eda7f5540b27c17c6b65ad71676768ab85299cd0",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/rosemary.webp",
+      "sha256": "dd3adc54d400b674920e8d41242d15ae063fe9bab7a1214283bf58e62c5a8238",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/wheat-protein.webp",
+      "sha256": "13975a56655f7bfb5100a871de575b85f21084b22aa66daa506e614408e3f6c1",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/wheat-protein.webp",
+      "sha256": "4a73814224c596f8bfcfd49adcaa89098cbd8f25a002fee95298d4bdc44eba46",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/capsicum.webp",
+      "sha256": "f8a895a1b811cfaaa5e548ef57cb15c92e7fdb62dcdc0c2bd9480cff457a88e3",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/capsicum.webp",
+      "sha256": "6cbea6408d0bb99912fd0a661b4b06ce11c15baae2c06182a1b1f3ae045ffde1",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/carrot.webp",
+      "sha256": "a430e51cc505a065047cca081c4d2a2be0475786f3090679b0576aac37cdcd6e",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/carrot.webp",
+      "sha256": "0e0ae4ea147c526e32d9280aa40d25cc0d09b997d0de2062b9f0a91cc436d645",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/clove.webp",
+      "sha256": "90cba561aecd6c9819c6c2a41827093328f1558aaa3c719e699320fb4fa70daa",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/clove.webp",
+      "sha256": "b817440e58d9fe1bfaf2f173b7ebc7bf546417a3deb16c313675e575c09e2659",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/coconut-water.webp",
+      "sha256": "cfe4bfbe35df700fd41328961885c77ef302ba277a26fbc9b54eb5571b328973",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/coconut-water.webp",
+      "sha256": "f112e2b2da7cbcc5fd4dc9d0c7543b05940cb3d6fdf750e216968718f27ffa56",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/grape.webp",
+      "sha256": "40ffa3ae83babf7e5ec4c1ba7c80befa5b495cc685473a3e7f6442ed9d7646dd",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/grape.webp",
+      "sha256": "fc74a42d202b7c695aa3a04a113b887f53f61a97c69ba1b72655a7b7f640fe22",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/grapefruit.webp",
+      "sha256": "fe43440a6724c1a781498c55e305877d55414e9285c21da8d28398095fe66c57",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/grapefruit.webp",
+      "sha256": "b0233c0b6d5cf159f00214d16f2b00088703624794aa623118c1099ac50eadc2",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/honey.webp",
+      "sha256": "48bda4224bf64d9e7ed3f4911cf3a04964c178710ea20badc0053cee459e4d07",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/honey.webp",
+      "sha256": "47cd2ad6f12dcd50264a0ddbfdd85cd577e0dd154d40b8732d594c84cf6352a7",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/mangosteen.webp",
+      "sha256": "9957a1a99eb0bbba093a52c6ec46aaecacaf9d591813b1aefdcc1a70fed4326f",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/mangosteen.webp",
+      "sha256": "c3024b91cbb4ffd40c1600af0a899a929e5c4ca4aecfd9cb76948ae3e5b334ef",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/oats.webp",
+      "sha256": "19099e22099667d2509016d56f3eb7e66973d335a0d9c4341adc5bea2ba344d8",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/oats.webp",
+      "sha256": "1f8f710d56f2b5447f255dd72335d1085c50172d0c2f782610fd158366c3cc1b",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/papaya.webp",
+      "sha256": "65fb7f49f0a200108ac6b1b987a5383ebce8fb389d78c908326e191ae9b70165",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/papaya.webp",
+      "sha256": "bc338489252b72b66965903d0d54b95d5e7d8f0cce360b2364722bee7e702027",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/pomegranate.webp",
+      "sha256": "f04fabe7a1ff50250908db96137488faf2011b2773df20baeb24e6fee92246ef",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/pomegranate.webp",
+      "sha256": "8f169798c4e98617591d3e2120ed2ecbd6256af477ece7e169f5f087a3cf0210",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/white-kidney-bean.webp",
+      "sha256": "dacd6f403620fe22eea8f321375482746e80bd5373e8beb80c32afea8bf13d5b",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/white-kidney-bean.webp",
+      "sha256": "cb26d4aff0524c544bebb5df03452695d428c84091ea9bf311a46e74ab146ccc",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/acai.webp",
+      "sha256": "05c5bd993b40e0d69674844ed7205f9e94db6bb4e2c542a2a3bd5f5be70479ae",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/acai.webp",
+      "sha256": "3775c67404105d44b6278f4dbe395c50c81a0f47601419676487b4e7d67bb52b",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/apple-cider-vinegar.webp",
+      "sha256": "9c3bb9c7537db681d465059f178038d96153cef9fcd211e53809f350937ffed9",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/apple-cider-vinegar.webp",
+      "sha256": "5e06aebf5c83a2047449cdd38ca23d35cc36613237d1d897291d6f8faecebb0f",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/ashwagandha.webp",
+      "sha256": "6a659f7e4d1dd98b00fef26f0620ed2140cfe3fe0bb450bfd6d2beb3aa5ba8b7",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/ashwagandha.webp",
+      "sha256": "4c215a037c0d4e71234626deeb7215845e7413af556915af6ebe4449899e0a48",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/bilberry.webp",
+      "sha256": "9b5297f37b034fdb11fd51c5e9cd0559901d0e5a6aea602228e2cc601a4a0d81",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/bilberry.webp",
+      "sha256": "81596fedb5e72df1b79d776f45eeb0aea955208b60dde89e869f50422a6b320c",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/black-tea.webp",
+      "sha256": "c12e2c77a6c2fe5efc9a7ee78d87d0b8710c650421369d2c9596d276c1d7c6c5",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/black-tea.webp",
+      "sha256": "0f3f20ea69cea6564bee0a79e16c3f601c0ff79a37c3b66cbbf7ac979e486fd7",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/blueberry.webp",
+      "sha256": "9b28f3efc63abb820593cc5841d1a03c883294c0b169f13a8b26d1127b14eda6",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/blueberry.webp",
+      "sha256": "1cf3b9d74e6f018112db48215740939ef1329963edaeb9b92102f4d8be430f0a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/caffeine.webp",
+      "sha256": "ef61860406c68bc2db545ae9d7c047c372c4671ef8bcea3eff8b59b842d92e1a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/caffeine.webp",
+      "sha256": "4cb9b5a0fabb3f531ef3baf786ca8378035be195b357ef10add9c1452aca72dd",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/caffeine-anhydrous.webp",
+      "sha256": "68f16801c54c99a74de421a689100265a1ea83b34b2320e5f9f71e12c01e2994",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/caffeine-anhydrous.webp",
+      "sha256": "f5052ba6612d7092ea03a5d05a5e1bbf7b35ada54e1427fac78c78584c380ba4",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/calendula.webp",
+      "sha256": "0a58aa8cb11dcafb8097fc78681cb83841d7cd301cebb94dcd099a35d7784a68",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/calendula.webp",
+      "sha256": "357ed992886d68729739f7b7855bb2c8721080dbd4090adf4a600d7a4bd2c619",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/casein.webp",
+      "sha256": "c47b4e5593b0cea5da51e6b1a0a6fc3b0e1375785815ff3dc92833b456f441f3",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/casein.webp",
+      "sha256": "1e614a0e9e61bc5e58ef9f544230265d6921e3c624f5e190ef7333ea7f8b2482",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/chamomile.webp",
+      "sha256": "01796ecd20d2e148b9dd348cc004415c52a4a6308c5d8a6aaa0e51090ea73f86",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/chamomile.webp",
+      "sha256": "94b49765a1437273552e01b34dfc4afb6cbc6353a3a31e05d53cc7662b478dd5",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/cinnamon.webp",
+      "sha256": "4bcb2204efaf1f1f671d26faa2394e8a6fedbe1e0958cf3c22a936fa16282aff",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/cinnamon.webp",
+      "sha256": "73b3390531030e50873dbbac9483dfa56bb7a31dd1d21a813f7ae31080e1d237",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/coconut-oil.webp",
+      "sha256": "2841f2581ca8e975ba822172af2da3e300e1350161f3447a4d0fb15994b8d948",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/coconut-oil.webp",
+      "sha256": "74599825716cae67db474e958ff0c8f071028eaa5a5b5f14c461db2d6e4db8a8",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/cranberry.webp",
+      "sha256": "ce4019f14896d713acd3553cd65208ef7efb22462066e92e23c2f35e1c1b7217",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/cranberry.webp",
+      "sha256": "06147f6173172b9bbf73ffe57e80f5d310b4d4ae59547969cbbc610ceb32836b",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/creatine.webp",
+      "sha256": "38f351b13247a3123034316e60772f7bbce2019ea9b34d59b16268d25997945a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/creatine.webp",
+      "sha256": "74f796157bdc3b12eb7217e212c18e6bb7c9bca4dcd486a79e9a4de11b67b410",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/creatine-hcl.webp",
+      "sha256": "460e0e16857e56416d962ed73efa18ef46b63dfa544e00b48e8211e66e99c36e",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/creatine-hcl.webp",
+      "sha256": "a4495e31882afa9ad81245315fa40f1f4c54ce9d6b60464e02e2f6f4d1bbefbc",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/dha.webp",
+      "sha256": "d23f6ae7fbc8570d09f13a7ac009eabed06384e66f7abd5e37876397e280ba91",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/dha.webp",
+      "sha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/echinacea.webp",
+      "sha256": "ab3f4d9082274ba17750288b54a507047b1e4b39b8b2bc5c240dd0a3f6c30142",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/echinacea.webp",
+      "sha256": "b7d62643d362c315626eef217a7a3cfcff1f975a895cffc9fd2721c8ba6fe978",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/egg-protein.webp",
+      "sha256": "8fed80b2f9421f59979284f036ca0813038c73758c60802f30ab8b338e595954",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/egg-protein.webp",
+      "sha256": "736cb0d5e74da7c7d6ef7a663246b7e4bf9787140a208f8a15b3b763c9b3f544",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/elderberry.webp",
+      "sha256": "3577cd3a69ab4288e5a5ab79e717675246c011c89719cf5e13b07dd8d8702dfe",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/elderberry.webp",
+      "sha256": "0597505e74c7a220b635ef1c047ec9cc14b616ef76bab00e196c6413f5130335",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/flaxseed.webp",
+      "sha256": "b294485b896fae1d4bf28062836c9087c7108ddc397f9587f08828ca474b78c8",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/flaxseed.webp",
+      "sha256": "0b938be91bba07162f883f1f266f045cb8ca6a5fa44bebdd2749a645e2ad5f73",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/garlic.webp",
+      "sha256": "0212ed31b8c1dcc7f6261472e97cd971394258414d7f76c0adbac4edf1d1d1c5",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/garlic.webp",
+      "sha256": "43f09875cd87193e03d1fe1aa069fb189671ea73e2a345a7cc25ab0226e8b405",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/garlic-oil.webp",
+      "sha256": "cc3226958219d36ba6452ce3f3164b795824b5feb1acb7e7f2055e3a6b884681",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/garlic-oil.webp",
+      "sha256": "d8dc102d47439d8b811d4eb6f473a52b3f72e364ea05171fc49be1b2805c5f62",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/ginger.webp",
+      "sha256": "96d823a4ab8db504ce3269f28426d03b1009ec567dd0a110f5948ead3875f155",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/ginger.webp",
+      "sha256": "cc63e110dcb180c6845d3ef2f6efb724292425c5d371bfbd16bf80c3603a808c",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/green-coffee.webp",
+      "sha256": "72fb6d41a7a3695f434858b3afb8ac148990303ce142fd882699fb7e4f1874a7",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/green-coffee.webp",
+      "sha256": "ab25d271ae072bb8de6f76968bb848fabd88c5bf6de2298e06ced7a6869f3fad",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/green-tea-extract.webp",
+      "sha256": "1c3f23682052ec94aeaa513bf1cf6cd48d0241a299e6d07057719f4c4c68b9b8",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/green-tea-extract.webp",
+      "sha256": "fd1808b7e1ac599892cbdfb61bcf049334cc999d0ca4289587342f4285eb55d8",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/hemp-protein.webp",
+      "sha256": "c40aaae901cd942081d5826cc921100d200f2171f2313f7a93b77d28023f5d2c",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/hemp-protein.webp",
+      "sha256": "a658c890e27fe8bfb6466953db6989819c39bdf5346cc7c53e42864c271be84e",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/hibiscus.webp",
+      "sha256": "f09d4789ea8211cf5ae789a6fb07647014db3544807081530fff388b93cf8938",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/hibiscus.webp",
+      "sha256": "bdb449624a1ca51bdf98c37687025840e1e924f05ac05b068a27c956ec45414c",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/lavender.webp",
+      "sha256": "3c705acc7a2dc9f3b4dc7b920231491c2053336676b05bfbe27ff1ad3536293b",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/lavender.webp",
+      "sha256": "8365e0bc58ba318f14c904462b0001319ba13d5354e438e4cb04b991a2dd65cd",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/lemon-balm.webp",
+      "sha256": "7f6d0516d3460c328f2ff05986034ffeb012c4e4e7b8fa520bd522fec180e4e2",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/lemon-balm.webp",
+      "sha256": "f0d600eedadf4fd4dc7c86117b74e9b3a40ccc43f8c40750c860e43179bb7405",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/lions-mane.webp",
+      "sha256": "137e8fbfabb64c972b565af54ba3d56493738fbd2357ecde242ede96780840b6",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/lions-mane.webp",
+      "sha256": "ca27dea13d06ec73d3fb8cd65fefd110d2b0aa172b9c6205b4910d9144bdcac8",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/lycopene.webp",
+      "sha256": "69b02ac291a813c0afe48aff338e1492440b7a9bb4e29a4463fb6be108d05dc9",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/lycopene.webp",
+      "sha256": "d161212bd5656078130ebe2803bd76137255395773628de7f769b479a0829990",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/maca.webp",
+      "sha256": "0a9595b8bb204f01cc10321d2e2b6ce5f9714a4db8dbce2ae0150978bc98ee48",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/maca.webp",
+      "sha256": "ef3ba55acd18407709373bc873a326888afa8e2e493696cf7b11318f5fcf8b8d",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/maitake.webp",
+      "sha256": "558203a145a3ea893fe897a519143080e2ad4c5e123d40dd59444ee12e6b0b40",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/maitake.webp",
+      "sha256": "36a22bb42e4ff6c71d67042236e7c8c782fbf5cbcfb1cbd40d85348bd2d1f080",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/omega-3.webp",
+      "sha256": "d23f6ae7fbc8570d09f13a7ac009eabed06384e66f7abd5e37876397e280ba91",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/omega-3.webp",
+      "sha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/pea-protein.webp",
+      "sha256": "625f509296bcba1a53779e2c81e4e8f568ef22a3f1f9e0c10db6c59f1f8fa06d",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/pea-protein.webp",
+      "sha256": "8fb76c3d75cf6a9a285ac800ddc6ee89d02725599c2060c00f7e7e295a0d1e85",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/peanut-oil.webp",
+      "sha256": "4efdd566472cf895a0e0cc5f1099eb4db9d4e6ba65abc9fa800d911fff9aee2a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/peanut-oil.webp",
+      "sha256": "3c433962717cb0f8e0a416c7e413a49f38fffe35d23fbf8a3c192fb071f2f255",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/peppermint-oil.webp",
+      "sha256": "5a08d8ef7afe12c3800584c5933e2eb237f8bd06fa95f6bead292a3adf834762",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/peppermint-oil.webp",
+      "sha256": "50f5ab33630c3470a9d9c56190d8f556267ea95ab5e8d6bb0d10314a8786f4be",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/probiotics.webp",
+      "sha256": "c9381eeb75165f27052bcd4176d5a21f361b2d00857ef20d705413af9d363069",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/probiotics.webp",
+      "sha256": "d7b502d782e0b6404336c976a2e4a7af05f7020a08d1c47ae6d2bad414f83e2c",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/reishi.webp",
+      "sha256": "fa4b0f51052761d4b5aec3278cee3600486273315a10aced81ddcb5810147b97",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/reishi.webp",
+      "sha256": "662e97d18276b31d352d28cb9217941f196bc3f406b80137c337d6cd18bcea4e",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/rice-protein.webp",
+      "sha256": "5971c6d92571a31a8def4837deb315871f3f12e811e3b30645b6e6ad96a4326a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/rice-protein.webp",
+      "sha256": "2d531271ef5bfceadf7fee61301b778570803af5d238a03f5ad05a59532008bd",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/sage.webp",
+      "sha256": "9006ec269dd179c6a89d6e2ef1f21895218861a6392f06c4043e9dc92baf6b57",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/sage.webp",
+      "sha256": "0d0963b9c7b8f52ca1ce593d50cb7568c98d116bf7f63d33853eafff79ac352f",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/shiitake.webp",
+      "sha256": "ef21179d35343d661e6d7ba82f671d241fa981af62d116a3f04149aa41b535c2",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/shiitake.webp",
+      "sha256": "dc9aafdec2bf0012bb7a8c290815505b0a0b064f2b8e9cf7f40d6b774e11284c",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/soy-protein.webp",
+      "sha256": "d1f06a0f60a3bae996f7f3543484a21d95eec4826632d97c4e4f42216a98ad29",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/soy-protein.webp",
+      "sha256": "a6355644997cae0b8ea8de5ea12598a88989a28b8c85dabf6ea613190cb643a7",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/spearmint.webp",
+      "sha256": "487956488a34c81b0d9c10900a9251f333f3a25735694b67e3dc5ceefd849cf4",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/spearmint.webp",
+      "sha256": "5e1cb1565dff8ecdd1ba4962f9cf6d3b9f01ad4523b2a3eb2d23aa3764be33fc",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/spirulina.webp",
+      "sha256": "6bc6ff541a89811f8ae191a94550b2c3030a696f19feabc560973abd7be9153f",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/spirulina.webp",
+      "sha256": "981c8d5f855ef1837b3c3f0c38a3efd9f584302de269d5946834ba12c05aafb0",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/turmeric.webp",
+      "sha256": "b6bd8aaa51eeade349b966237106e7e5e5dc13be1b33dedee0a5ba8fdc07493e",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/turmeric.webp",
+      "sha256": "27cde054bf67ffa11d13351cdaa6d7a6dc62bb6b9d32ad2b65690944b7a57119",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/vitamin-c.webp",
+      "sha256": "899981b1db64fd635d4a401cbd6f4d53fb2f09ca61aafd86c475c12707c9d08a",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/vitamin-c.webp",
+      "sha256": "5e0de956ea7d8963a725a22b9670d30e797d8593aab0c726a79fc465d9d3ff68",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/whey-hydrolysate.webp",
+      "sha256": "cab96d8be2e91b91cc8383d41b0013ba47537dccba039035e0f2537bc59de4d3",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/whey-hydrolysate.webp",
+      "sha256": "dde650f631f830f6510373244d753ca3e8ff18180d4cab218573d1af0592062d",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/whey-isolate.webp",
+      "sha256": "7d75a6e5980cb522ef5bb71e03182a8a062095e2ffc6383df4ef0a48c7871fb3",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/whey-isolate.webp",
+      "sha256": "cd1d289575dd115b0f4bfb738c92a479c157e0da1addc71bd3b8f07e406e4f90",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/thumbs/whey-protein.webp",
+      "sha256": "da8435a42c5593f3427a77de50f4b7e8020ba5fce772a559146827e8435e4638",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    },
+    {
+      "file": "assets/supplements/webp/whey-protein.webp",
+      "sha256": "0eed14d672c89aa758dc3cd39f1626636618a4054f089f25bc4b6358df02a6b6",
+      "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "method": "git show exact required image; no external download"
+    }
+  ],
+  "sourceScreenSha256": "fc9b6fb9afd145f61488c7d8b3b45c5e108f16a0b13f82626aacf74a4eaf6f3b",
+  "nativeOriginalTestSha256": "8be30f8d1f8f9ff5a855e73575b9de8b1fdced33fdfe0e62a790b66e2341c73a",
+  "originalFilesChanged": [],
+  "originalFilesAfterMatch": true,
+  "assetAdditionsScope": "Only missing static require images extracted byte-for-byte from9cc Git; no existing asset/source overwritten or external resource downloaded."
+}

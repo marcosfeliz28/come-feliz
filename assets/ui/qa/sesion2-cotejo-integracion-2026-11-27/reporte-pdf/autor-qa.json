@@ -1,0 +1,43 @@
+{
+  "time": "2026-11-27T20:54:34.525200+00:00",
+  "reviewer": "ChatGPT · Sesión 2 · diseñador/exportador",
+  "scope": "archivo PDF y composición documental; no prueba de app o teléfono",
+  "verdict": "PASS autor del PDF de consulta",
+  "pdf": {
+    "file": "/workspace/entrega-visual-come-feliz/cotejo-integracion-suplementos.pdf",
+    "sha256": "fdd81cba0d41ca6e3e6a75b6e5bc1fa5a1e91db88d1159acfce25a01e0dab859",
+    "bytes": 11459943,
+    "pages": 29,
+    "images": 58
+  },
+  "metadata": {
+    "file": "metadata.json",
+    "sha256": "63636fb8e4b8c86d93be35dad0e56db9e50cea7976c3aa57156a43233b94684a"
+  },
+  "preflight": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/reporte-pdf/preflight/2026-11-27T20-52-12.304489+00-00.json",
+  "preflightSha256": "16f1fdc78f37393a7cd6863283b013f2c21d017054bdd4191c1d048efb0e1e74",
+  "nativeRgbImagesVerified": 58,
+  "overprintedText": [],
+  "offpageText": [],
+  "fontSizesPoints": [
+    12.0,
+    19.0
+  ],
+  "fullPagesInspected": [
+    1,
+    7,
+    19,
+    21,
+    23,
+    29
+  ],
+  "zoomedPages": [
+    1,
+    29
+  ],
+  "independentPackagingReviews": "Pendientes de coordinación de root; no se consideran realizados por este pase.",
+  "exportCount": 1,
+  "newPngFiles": 0,
+  "sourceImagesModified": 0,
+  "limits": "PDF A4 de consulta digital; las capturas reducen su texto en la página y se consultan con zoom, sin detalle nativo adicional. Sin dictámenes internos ni nueva aprobación. No es prueba de imprenta."
+}

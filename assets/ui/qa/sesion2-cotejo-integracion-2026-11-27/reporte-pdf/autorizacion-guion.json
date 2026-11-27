@@ -1,0 +1,8 @@
+{
+  "recordedAt": "2026-11-27T20:52:07.218951+00:00",
+  "authority": "/root",
+  "rootMessage": "Guion autorizado: un PDF A4 digital de29pares con ambas imágenes completas y tamaño CSS comparable, leyenda DPR real y límites de ampliación. Releer4docs/preflight antes del único PDF; incorporar metadatos58SHA completos. No dictámenes dentro para mantener los bytes estables. Describe con precisión que NO es prueba de imprenta; el texto de las capturas puede quedar menor en la página, se consulta con zoom y se conservan originales. Evita cualquier sobreimpresión sobre las imágenes. Puedes exportar una vez y abrir/ampliar muestras + validar62? en estePDFson58imágenes/29páginas exactas. Tras autorQA envíameSHA/rutas; A+B podrán verificar empaquetado sin repetir los29pares. No más UI/PNG nuevos.",
+  "guionSha256": "00cea77ff6413db8024a465ef07bd1840172fe65e8ace12d1acbed502a7d9069",
+  "planSha256": "b4e839189736a628f89566feb4ad2ef102f261fe3f541960102a54858fd599df",
+  "scope": "Un PDF de consulta fuera del repo; sin nuevos PNG/UI ni cambios a fuentes; dictámenes separados."
+}

@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "command": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "start": "2026-11-27T20:49:17.078402+00:00",
+  "end": "2026-11-27T20:49:28.527997+00:00",
+  "exitCode": 2,
+  "scope": "Copia aislada: src y archivos raíz exactos de Git; paquetes/lock iguales a6a, dependencias reutilizadas. Sin integrar diseño ni app/teléfono.",
+  "output": "\n> come-feliz@1.0.0 typecheck\n> tsc --noEmit\n\nsrc/data/exerciseMediaBundled.ts(2,73): error TS2307: Cannot find module '../../assets/come-feliz/exercises' or its corresponding type declarations.\nsrc/data/store-stubs/exerciseMediaBundled.ts(1,73): error TS2307: Cannot find module '../../../assets/come-feliz/exercises' or its corresponding type declarations.\nsrc/lib/__tests__/exerciseVideos.test.ts(9,31): error TS2307: Cannot find module '../../../assets/come-feliz/exercises' or its corresponding type declarations.\nsrc/lib/__tests__/planSync.test.ts(9,48): error TS2307: Cannot find module '../../../server/src/lib/plans' or its corresponding type declarations.\nsrc/lib/exerciseVideos.ts(1,73): error TS2307: Cannot find module '../../assets/come-feliz/exercises' or its corresponding type declarations.\nsrc/lib/exerciseVideos.ts(2,31): error TS2307: Cannot find module '../../assets/come-feliz/exercises/names' or its corresponding type declarations.\n"
+}

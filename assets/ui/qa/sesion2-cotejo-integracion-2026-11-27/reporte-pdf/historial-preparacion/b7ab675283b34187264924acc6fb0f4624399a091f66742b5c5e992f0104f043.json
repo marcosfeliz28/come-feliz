@@ -1,0 +1,2377 @@
+{
+  "preparedAt": "2026-11-27T20:51:28.533622+00:00",
+  "status": "prepared-no-PDF-exported",
+  "matrix": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/matriz-suplementos.json",
+  "matrixSha256AtPreparation": "78a300298095c2cf70d676fbe2b2197e82f759b4ec0ee7fde72cdfcf71bdb2a3",
+  "stableProjectionSha256": "845e9e7d5ffd2cd2a1c5eee0db2c6e658ed074597abd8bd20d268c387290549b",
+  "output": "/workspace/entrega-visual-come-feliz/cotejo-integracion-suplementos.pdf",
+  "pages": 29,
+  "imagePlacements": 58,
+  "pageSizePoints": [
+    595.2755905511812,
+    841.8897637795277
+  ],
+  "pageFormat": "A4 portrait, digital consultation",
+  "pointsPerCssPixel": 0.65,
+  "marginPoints": 32.0,
+  "gapPoints": 24.0,
+  "fontSources": [
+    {
+      "file": "assets/fonts/IBMPlexSans-Variable.ttf",
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+    },
+    {
+      "file": "assets/fonts/SourceSerif4-Variable.ttf",
+      "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b"
+    }
+  ],
+  "scriptSha256": "3d2cf9dca58d0e4e4e4bfc607f414189be53e9b5c7545949a028f2ce13521748",
+  "guionSha256": "00cea77ff6413db8024a465ef07bd1840172fe65e8ace12d1acbed502a7d9069",
+  "projection": {
+    "sourceSnapshot": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+    "approvalManifest": {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/manifiesto.json",
+      "sha256": "790b38b2628fcd4b674b5a65fa3b9440907f017274e9fbef8939318441262178"
+    },
+    "pairs": [
+      {
+        "pdfPageApproved": 1,
+        "id": "vitamin-d-light-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/01-vitamin-d-light-390.png",
+          "sha256": "2b60b064dd680af2fc90a9d4f742a7047db0e26352232b6bc7cc85b52de6bc7b",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-390-light.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-390-light.png",
+          "sha256": "894ce8670b191d6994cbab6bb3538b1d78b3dcc7f895dfe2122aed859b5e6251",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "5660d3f103c948c1aef993e2ffe820f919bc7064",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "vitamin-d-light-390",
+          "page": "vitamin-d",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 2,
+        "id": "vitamin-d-dark-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/02-vitamin-d-dark-390.png",
+          "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-390-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-390-dark.png",
+          "sha256": "4c97d89391ff9b0ae2a7ce19e28cb6fec0ca5211f2cd32c59ca3f50cbbd1e3b1",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "e8b324cc316d4d1491bf9b5dbb60856ab2a44573",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "vitamin-d-dark-390",
+          "page": "vitamin-d",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 3,
+        "id": "vitamin-d-en-dark-320-amount",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/03-vitamin-d-en-dark-320-amount.png",
+          "sha256": "a84127b38ac1febc3b84dc4776f4ecb94559c01a7d4e1125166f6fd2300c4f49",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-en-320-dark-amount.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-en-320-dark-amount.png",
+          "sha256": "96224241722785dff07a83d3a183e77c49e91472b50a004f1c9cd9c7ed2dd1ec",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "e9ee01cb07da659f2bb683e06c6cfa6dea213a23",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "vitamin-d-en-dark-320-amount",
+          "page": "vitamin-d",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#amount",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 4,
+        "id": "vitamin-d-es-light-320-cautions",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/04-vitamin-d-es-light-320-cautions.png",
+          "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-320-light-cautions.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-320-light-cautions.png",
+          "sha256": "13c622fb2c2abdf914e3859b821cbf489883689cede431ba6589814c8db05b88",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "c01c4785e5d490e086ae0372875d88d32cb9b0f6",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "vitamin-d-es-light-320-cautions",
+          "page": "vitamin-d",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 5,
+        "id": "whey-protein-light-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/05-whey-protein-light-390.png",
+          "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-390-light.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-390-light.png",
+          "sha256": "97d98c84d394fcd1117a5ad23a74d837ef1064cc22b017a75462e18cbfcd4593",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "e9e77bb1e13c9e7bfa783df8c3828b19e7a75073",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "whey-protein-light-390",
+          "page": "whey-protein",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 6,
+        "id": "whey-protein-dark-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/06-whey-protein-dark-390.png",
+          "sha256": "5240a287997ac51afa4b690cd7081a7bf768b850133008675bb80e0936a5eee8",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-390-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-390-dark.png",
+          "sha256": "f6567fb3e087a01f7df861915f74923fe0f954f0249077c69e358fec30eded14",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "04d7bc22e7c318f3b199440bcbfdaec9de2accc6",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "whey-protein-dark-390",
+          "page": "whey-protein",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 7,
+        "id": "whey-protein-en-dark-320-amount",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/07-whey-protein-en-dark-320-amount.png",
+          "sha256": "ac2a5bbb05637d0a06668190996fc8cc22fd9cbf9aa40a0e10a1ddcd8934b3a3",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-en-320-dark-amount.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-en-320-dark-amount.png",
+          "sha256": "a408b2860666bfddd549dd69d9dc1c06195b0055aff98dfef48317a86943cfe5",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "a50cb045fe84e5b6b493cd4d724e427509b8ffd2",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "whey-protein-en-dark-320-amount",
+          "page": "whey-protein",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#amount",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 8,
+        "id": "whey-protein-es-light-320-cautions",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/08-whey-protein-es-light-320-cautions.png",
+          "sha256": "79671a279bf9549fc6e60bec502074c82f6b875eeb47121f44bf541d45a2ceda",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-320-light-cautions.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-320-light-cautions.png",
+          "sha256": "4980b4c0bc9c805355bcc7cec006d1f730ac7fb677640ec08996a366be250edd",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "2af455c931e4c21f4f16cd4d6bd6db78ecd5ed76",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "whey-protein-es-light-320-cautions",
+          "page": "whey-protein",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 9,
+        "id": "shatavari-light-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/09-shatavari-light-390.png",
+          "sha256": "7a4f72072f2c68d7192d49e18f1cd4eb64afacbfcfb748654f646636fdb8476f",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-390-light.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-390-light.png",
+          "sha256": "11145f6b940373fb2e6a291e4fcc4f64ec64d496b83993e729ec43a5a119ebe1",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "4eef2cad642f3998e209ddc498b1d23c4dadfbf9",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "shatavari-light-390",
+          "page": "shatavari",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 10,
+        "id": "shatavari-dark-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/10-shatavari-dark-390.png",
+          "sha256": "efa165a9a0da5e5132e59bda3485e19354e58146f37da63f3e043d02dca97c3b",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-390-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-390-dark.png",
+          "sha256": "0d07da284edecd412e033df0de987bc5ecb5694e72a601abf31798a9116b4164",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "f5c90e5212a30bff8b3a5cf6a6f8ca3ae714c4af",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "shatavari-dark-390",
+          "page": "shatavari",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 11,
+        "id": "shatavari-en-dark-320-amount",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/11-shatavari-en-dark-320-amount.png",
+          "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-en-320-dark-amount.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-en-320-dark-amount.png",
+          "sha256": "ac5bf5e5c39ca63a27bf8ec46d6c8d6ea12fd1c698f9a194acda6e119ab82c8c",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "9459198ef8002b8dd6e0e8310fbd7d76182c8b88",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "shatavari-en-dark-320-amount",
+          "page": "shatavari",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#amount",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 12,
+        "id": "shatavari-es-light-320-cautions",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/12-shatavari-es-light-320-cautions.png",
+          "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-320-light-cautions.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-320-light-cautions.png",
+          "sha256": "3faf5b3243af7aa81edf642e465a0e9b1563030ff98ea765e29771bd8a093d56",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "486ac95861f600a0bea7ccd302cf9d0beb2a6df3",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "shatavari-es-light-320-cautions",
+          "page": "shatavari",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 13,
+        "id": "b-complex-light-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/13-b-complex-light-390.png",
+          "sha256": "10fcd34b0d4d066887804eaa3550a5aeb70ff9ad5c66d32b6f027c92c404d28d",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-390-light.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-390-light.png",
+          "sha256": "0532cd212a60275f442f90662b0a0e27080b7a3231af3c63a068ea4559c30387",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "cf31d8a1213db8e2f57171566a7b04b19064410d",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "b-complex-light-390",
+          "page": "b-complex",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 14,
+        "id": "b-complex-dark-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/14-b-complex-dark-390.png",
+          "sha256": "b1a7411754430db96ebd94d338ffaf3408105bb88126ecfd0bce3e27cebfb7ed",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-390-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-390-dark.png",
+          "sha256": "768d2a0d146b6aaf2e36c641c1966845bc577ff49aec4ba3cf8c8f19c99be2c4",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "def819efdf3d52ab0753c08d45d1ca88c5618928",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "b-complex-dark-390",
+          "page": "b-complex",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 15,
+        "id": "b-complex-en-dark-320-amount",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/15-b-complex-en-dark-320-amount.png",
+          "sha256": "44f49936b8b0c6cd4004ca3e59a2f39e4a37e97058b5488367fd03d765f4c9c4",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-en-320-dark-amount.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-en-320-dark-amount.png",
+          "sha256": "12f146d75a9601884031f02060c6dcee6c80e08f1f6fe01a03e8e06654ca0aee",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "6732895a0e45e1c0bcec7dec812fca0073063710",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "b-complex-en-dark-320-amount",
+          "page": "b-complex",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#amount",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 16,
+        "id": "b-complex-es-light-320-cautions",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/16-b-complex-es-light-320-cautions.png",
+          "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-320-light-cautions.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-320-light-cautions.png",
+          "sha256": "8bf20bc1ef2161ec4539e84fd66703b941b5a2b862ecffa3cfcf16fec69afc71",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "f4cba812e987bf8089811a137bbe0e3a0a758028",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "b-complex-es-light-320-cautions",
+          "page": "b-complex",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 17,
+        "id": "phytoceramides-light-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/17-phytoceramides-light-390.png",
+          "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-390-light.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-390-light.png",
+          "sha256": "a471ba27d354b2aa2a8807d47e118104c1e989b24b470b2a82dba3f51dc21fef",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "905783a1698eaedce0015d7f781def1364d15fb1",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "phytoceramides-light-390",
+          "page": "phytoceramides",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 18,
+        "id": "phytoceramides-dark-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/18-phytoceramides-dark-390.png",
+          "sha256": "2af1f1b0434c04cb8436f56d9ecc288cc913ad4dce4a4c77ee08f4d889ad0943",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-390-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-390-dark.png",
+          "sha256": "dfb8b2b09a1369cfe8aa68bd20d84b2674420212608cb96821641fcbd0eaa52f",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "2d5859246b1d62c3a875a803f8f33d4e3f90432e",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "phytoceramides-dark-390",
+          "page": "phytoceramides",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        }
+      },
+      {
+        "pdfPageApproved": 19,
+        "id": "phytoceramides-en-dark-320-amount",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/19-phytoceramides-en-dark-320-amount.png",
+          "sha256": "79ae0f472ed0465231f02f121b7f8198f02bfbcbedbd8fc1323bf5e3ec13c432",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-en-320-dark-amount.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-en-320-dark-amount.png",
+          "sha256": "b379aaa49c82b6c55187ef7cce2e918e473badd58134364ee30b13ab7bacdcb0",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "45083312e5812a791677b621e589ae33d22eba4b",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "phytoceramides-en-dark-320-amount",
+          "page": "phytoceramides",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#evidence",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #evidence; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 20,
+        "id": "phytoceramides-es-light-320-cautions",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/20-phytoceramides-es-light-320-cautions.png",
+          "sha256": "63dbd719d57a4971069b9ebd075edbdafd9529239a65f38981a04b1c29249040",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-320-light-cautions.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-320-light-cautions.png",
+          "sha256": "4d2eb50eb2bf88cda355283abcb4d356171b14f3c5b4d2307c58d8d7e38dd0cf",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "f893a9ff3b7beb64aaee4122a5d78180f6a95627",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "id": "phytoceramides-es-light-320-cautions",
+          "page": "phytoceramides",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        }
+      },
+      {
+        "pdfPageApproved": 37,
+        "id": "categorias-light-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/37-categorias-light-390.png",
+          "sha256": "53b7f7ec4ec5dae099bae065c03c1f0a85fa259b951d1e7293b75ace5f78728b",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-es-390-light.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-es-390-light.png",
+          "sha256": "af4184a3e8b16c5ef8650354061d331b0fac221de4a0a8a657dcd725419548e1",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "9782993fd1cc52d2fb592cc34cd796bec25a07dc",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      },
+      {
+        "pdfPageApproved": 38,
+        "id": "categorias-dark-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/38-categorias-dark-390.png",
+          "sha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-es-390-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-es-390-dark.png",
+          "sha256": "44b6bbdf4e40576c04439bd3adb3b044b126919ebfeef189f4a7f93234300a01",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "251542b79c15d70ae7d245e51ebbd807e56b1c9a",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      },
+      {
+        "pdfPageApproved": 39,
+        "id": "spirulina-light-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/39-spirulina-light-390.png",
+          "sha256": "16059480cc8f04a568b9d33435860f7c528936186ad5f701ff6167a983e13b64",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-es-390-light.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-es-390-light.png",
+          "sha256": "cc7efb763991c924d79aa9865eaf811b5898c6586c42b6a85fd0960fd7a34a9f",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "d5c0ebab5ec8b41df59318ec0dd4a5b5737ba1bc",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      },
+      {
+        "pdfPageApproved": 40,
+        "id": "spirulina-dark-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/40-spirulina-dark-390.png",
+          "sha256": "817a154631f13a2c3cf2ae48bbce16141f822249398e951ea476b949e82e6a03",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-es-390-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-es-390-dark.png",
+          "sha256": "7a8bf6af118b5265173343e744b867cde02cc9944977761166d48d7157c2f5ae",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "09cdffc59fa42c5e48d1bd90a385a7f8bac0b928",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      },
+      {
+        "pdfPageApproved": 41,
+        "id": "valeriana-light-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/41-valeriana-light-390.png",
+          "sha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-es-390-light.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-es-390-light.png",
+          "sha256": "1e05fe3779106fa416c287275270dd8d4afe2f1f9cc5330b1b746885b74616ee",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "6beb1c612830907961a849b386ad4d9b7eaba881",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      },
+      {
+        "pdfPageApproved": 42,
+        "id": "valeriana-dark-390",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/42-valeriana-dark-390.png",
+          "sha256": "4a405facbf3ef74363f13df9b7e8ae1425a871272671cd302c3468bfaa999065",
+          "dimensions": [
+            780,
+            1688
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-es-390-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-es-390-dark.png",
+          "sha256": "4a443e3d3953af970a68c65154f3d18605455ca1b08d97fc8d3d4be6e463a697",
+          "dimensions": [
+            390,
+            844
+          ],
+          "gitBlob": "dd498fea936e91f0be96abbadbdbac3efacfa093",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      },
+      {
+        "pdfPageApproved": 52,
+        "id": "categorias-en-dark-320",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/52-categorias-en-dark-320.png",
+          "sha256": "2b8651f8a89b5353277ca36ac6861d5f5e452b36a237d62a989f31943f95c161",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-en-320-dark.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-en-320-dark.png",
+          "sha256": "27e3e380ef6add2d238e48c81b70893085b5748ab971dee2b7c1e3d93f51bd82",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "4b4580553b67394a67a07cf560aeb3efab100269",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      },
+      {
+        "pdfPageApproved": 54,
+        "id": "spirulina-en-dark-320",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/54-spirulina-en-dark-320.png",
+          "sha256": "5983115116dfa74608aeb74ea3c8881734603a6cc4b0ebe17dc555f256e8f651",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-en-320-dark-amount.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-en-320-dark-amount.png",
+          "sha256": "1eb24c8f4e001be0a400e9e7f6e847a84d592f2682665604506ada149b156454",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "c70c77b75b44095ffc415ae9c97f766434f4d41c",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      },
+      {
+        "pdfPageApproved": 62,
+        "id": "valeriana-en-dark-320",
+        "approved": {
+          "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/62-valeriana-en-dark-320.png",
+          "sha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72",
+          "dimensions": [
+            640,
+            1400
+          ]
+        },
+        "integrated": {
+          "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-en-320-dark-amount.png",
+          "gitPath": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-en-320-dark-amount.png",
+          "sha256": "2fa9feded19966545911f45136d86465e63239c2221c7a71b2fc810353df11d2",
+          "dimensions": [
+            320,
+            700
+          ],
+          "gitBlob": "30fe4f92096b8c76f01413ad19204b36d1fe6d4c",
+          "firstAddedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+          "lastChangedCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74"
+        },
+        "approvedSpec": {
+          "scope": "Correspondencia con la página aprobada; comprobar tramo de scroll real."
+        }
+      }
+    ]
+  },
+  "sources": [
+    {
+      "page": 1,
+      "id": "vitamin-d-light-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/01-vitamin-d-light-390.png",
+      "sha256": "2b60b064dd680af2fc90a9d4f742a7047db0e26352232b6bc7cc85b52de6bc7b",
+      "rgbSha256": "e67a70af5aa2a8a8b22146b769322773d37be4ac25ae83cc938a7e092e6b7745",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 1,
+      "id": "vitamin-d-light-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-390-light.png",
+      "sha256": "894ce8670b191d6994cbab6bb3538b1d78b3dcc7f895dfe2122aed859b5e6251",
+      "rgbSha256": "99a1ba7349d64c6d3298dc214b30502cd2141cbf01d0a765a222e8d2ff843439",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 2,
+      "id": "vitamin-d-dark-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/02-vitamin-d-dark-390.png",
+      "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f",
+      "rgbSha256": "12554ac07a3d6246c4547582b3b5a10710655ce5d57e7aafac44a47e18f7805a",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 2,
+      "id": "vitamin-d-dark-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-390-dark.png",
+      "sha256": "4c97d89391ff9b0ae2a7ce19e28cb6fec0ca5211f2cd32c59ca3f50cbbd1e3b1",
+      "rgbSha256": "124a2ecd154cdad9723b3d398fd8f2b5b7966c57ca2b1c5f026189de08658cc2",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 3,
+      "id": "vitamin-d-en-dark-320-amount",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/03-vitamin-d-en-dark-320-amount.png",
+      "sha256": "a84127b38ac1febc3b84dc4776f4ecb94559c01a7d4e1125166f6fd2300c4f49",
+      "rgbSha256": "dc0248e0020360037c92b58db88f5906dcfbc9c6f243f417ab077af13429f48a",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 3,
+      "id": "vitamin-d-en-dark-320-amount",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-en-320-dark-amount.png",
+      "sha256": "96224241722785dff07a83d3a183e77c49e91472b50a004f1c9cd9c7ed2dd1ec",
+      "rgbSha256": "8c3a29044b41ab1053b32b95bff6e89b0c25355cd50b2be3a2ffbf88098a35df",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 4,
+      "id": "vitamin-d-es-light-320-cautions",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/04-vitamin-d-es-light-320-cautions.png",
+      "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286",
+      "rgbSha256": "a91dafbff57fe02d861f7c3e443368689c1f177a3b653bb3b66d1ff3c165889f",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 4,
+      "id": "vitamin-d-es-light-320-cautions",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-320-light-cautions.png",
+      "sha256": "13c622fb2c2abdf914e3859b821cbf489883689cede431ba6589814c8db05b88",
+      "rgbSha256": "ff602fc95599d44c8ea32321390fc61756dbc99822e1db5cfab1ee1867741047",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 5,
+      "id": "whey-protein-light-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/05-whey-protein-light-390.png",
+      "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736",
+      "rgbSha256": "a325fd4deddc7d6a7eddc66ebaa3b0659df15380a1d16629e9c7ec10c0474f9d",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 5,
+      "id": "whey-protein-light-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-390-light.png",
+      "sha256": "97d98c84d394fcd1117a5ad23a74d837ef1064cc22b017a75462e18cbfcd4593",
+      "rgbSha256": "1c72bd9d597aff1787e5fe18acf563249a789bfc1f9d99f3733d15c8325e8c0d",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 6,
+      "id": "whey-protein-dark-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/06-whey-protein-dark-390.png",
+      "sha256": "5240a287997ac51afa4b690cd7081a7bf768b850133008675bb80e0936a5eee8",
+      "rgbSha256": "7ec5ef4e4cbe5d2379e0a5b43af8ca180585e2b6e63c79e619fa4b50efd2926d",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 6,
+      "id": "whey-protein-dark-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-390-dark.png",
+      "sha256": "f6567fb3e087a01f7df861915f74923fe0f954f0249077c69e358fec30eded14",
+      "rgbSha256": "69920cb7a66311c6ec6de084e280d32f5cc1f8b76f582868fe0f10e2d1879c28",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 7,
+      "id": "whey-protein-en-dark-320-amount",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/07-whey-protein-en-dark-320-amount.png",
+      "sha256": "ac2a5bbb05637d0a06668190996fc8cc22fd9cbf9aa40a0e10a1ddcd8934b3a3",
+      "rgbSha256": "871e70c1a10dfead4218728f3065fe90a69fbbbb73df5e1f850e7f1e08372cf5",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 7,
+      "id": "whey-protein-en-dark-320-amount",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-en-320-dark-amount.png",
+      "sha256": "a408b2860666bfddd549dd69d9dc1c06195b0055aff98dfef48317a86943cfe5",
+      "rgbSha256": "c4f4f21fd69498db66b350de310d84cdc149875c5ac93414f9df5a9f4d875283",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 8,
+      "id": "whey-protein-es-light-320-cautions",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/08-whey-protein-es-light-320-cautions.png",
+      "sha256": "79671a279bf9549fc6e60bec502074c82f6b875eeb47121f44bf541d45a2ceda",
+      "rgbSha256": "6b63c148abd3703f06a7e576bb09655e394330d5d04ce5427ef8917ea07444d0",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 8,
+      "id": "whey-protein-es-light-320-cautions",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-320-light-cautions.png",
+      "sha256": "4980b4c0bc9c805355bcc7cec006d1f730ac7fb677640ec08996a366be250edd",
+      "rgbSha256": "f922740e9fddbe29b56cab4f1d3e639bae0832ea65dc61195cbfba770cb6ce4d",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 9,
+      "id": "shatavari-light-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/09-shatavari-light-390.png",
+      "sha256": "7a4f72072f2c68d7192d49e18f1cd4eb64afacbfcfb748654f646636fdb8476f",
+      "rgbSha256": "c07b8c67a62940d4579c50249fb8a0e1a36631ad2f8c99cdb23457a8d546f85a",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 9,
+      "id": "shatavari-light-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-390-light.png",
+      "sha256": "11145f6b940373fb2e6a291e4fcc4f64ec64d496b83993e729ec43a5a119ebe1",
+      "rgbSha256": "29b1bc0e84edef30033b0bf31eeff9de77a763a81932f98ca065043613f51ae1",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 10,
+      "id": "shatavari-dark-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/10-shatavari-dark-390.png",
+      "sha256": "efa165a9a0da5e5132e59bda3485e19354e58146f37da63f3e043d02dca97c3b",
+      "rgbSha256": "cdb30561d0915f20cd6af99bd1bca5565129f847e15dbe593171f3d3c9e75536",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 10,
+      "id": "shatavari-dark-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-390-dark.png",
+      "sha256": "0d07da284edecd412e033df0de987bc5ecb5694e72a601abf31798a9116b4164",
+      "rgbSha256": "a4115a9c071e3ead7c8a47cd7a931565559c0dfaff4b3011920d88242e3f58e8",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 11,
+      "id": "shatavari-en-dark-320-amount",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/11-shatavari-en-dark-320-amount.png",
+      "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6",
+      "rgbSha256": "64593ec587d8601ccb83c9bf216b908c2dab5782fa7e8c6eff92d0e75cdefdb6",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 11,
+      "id": "shatavari-en-dark-320-amount",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-en-320-dark-amount.png",
+      "sha256": "ac5bf5e5c39ca63a27bf8ec46d6c8d6ea12fd1c698f9a194acda6e119ab82c8c",
+      "rgbSha256": "995be224ffab472706b2995318a81e685685e102705bcbc9b20121d6c31fd66b",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 12,
+      "id": "shatavari-es-light-320-cautions",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/12-shatavari-es-light-320-cautions.png",
+      "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76",
+      "rgbSha256": "3dfd6b4d774d1e63f486f2ac678c843c3d3a452e6105f508cd5e9623f2016a7d",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 12,
+      "id": "shatavari-es-light-320-cautions",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-320-light-cautions.png",
+      "sha256": "3faf5b3243af7aa81edf642e465a0e9b1563030ff98ea765e29771bd8a093d56",
+      "rgbSha256": "f4caab3b8b67f2b7865c0916c721872e8631a35b2c627923a9c8045b59acfe44",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 13,
+      "id": "b-complex-light-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/13-b-complex-light-390.png",
+      "sha256": "10fcd34b0d4d066887804eaa3550a5aeb70ff9ad5c66d32b6f027c92c404d28d",
+      "rgbSha256": "533505321fe7e7335e984280fbbbf4aab83ca3c13583e1d848be158291174619",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 13,
+      "id": "b-complex-light-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-390-light.png",
+      "sha256": "0532cd212a60275f442f90662b0a0e27080b7a3231af3c63a068ea4559c30387",
+      "rgbSha256": "610c6ee17cb92f70ec52b9ed5b2803df552473b49cec9d95c15502c6812e8372",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 14,
+      "id": "b-complex-dark-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/14-b-complex-dark-390.png",
+      "sha256": "b1a7411754430db96ebd94d338ffaf3408105bb88126ecfd0bce3e27cebfb7ed",
+      "rgbSha256": "ac22a8669a6ee3012b7490b74fa9048701eddb1621d14d333a4ef94b1ff209b0",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 14,
+      "id": "b-complex-dark-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-390-dark.png",
+      "sha256": "768d2a0d146b6aaf2e36c641c1966845bc577ff49aec4ba3cf8c8f19c99be2c4",
+      "rgbSha256": "5d6f11eca9176391835ef95f690b6adb799921f31a0460f55c06684fb9a69404",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 15,
+      "id": "b-complex-en-dark-320-amount",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/15-b-complex-en-dark-320-amount.png",
+      "sha256": "44f49936b8b0c6cd4004ca3e59a2f39e4a37e97058b5488367fd03d765f4c9c4",
+      "rgbSha256": "2054223e0e9683f4feff03810cd492d7fc83792df6f82036ff134f6885988e84",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 15,
+      "id": "b-complex-en-dark-320-amount",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-en-320-dark-amount.png",
+      "sha256": "12f146d75a9601884031f02060c6dcee6c80e08f1f6fe01a03e8e06654ca0aee",
+      "rgbSha256": "5466e4c0174e8670a5d21a93cdc5b6edeac93c6a5db45ee6cadea32064e1e961",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 16,
+      "id": "b-complex-es-light-320-cautions",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/16-b-complex-es-light-320-cautions.png",
+      "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9",
+      "rgbSha256": "d89efae3ef7951f4cc4401913f293cd6edfe655aacfc86d9402e700d1a4f0994",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 16,
+      "id": "b-complex-es-light-320-cautions",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-320-light-cautions.png",
+      "sha256": "8bf20bc1ef2161ec4539e84fd66703b941b5a2b862ecffa3cfcf16fec69afc71",
+      "rgbSha256": "fa3f9c1c5b8ff0e7ceb31b8ddaceb5993a4cf6c1e7891323f65df33fbda32d92",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 17,
+      "id": "phytoceramides-light-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/17-phytoceramides-light-390.png",
+      "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12",
+      "rgbSha256": "e0f1814c17ab5d8713a13e2d6990f33af2c660e8820552933768a234d7cf1c7c",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 17,
+      "id": "phytoceramides-light-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-390-light.png",
+      "sha256": "a471ba27d354b2aa2a8807d47e118104c1e989b24b470b2a82dba3f51dc21fef",
+      "rgbSha256": "b6fecbc94f7fa87cfaec50ecb7e60bf4c9e912ee507c7cb3c31adf7b5ba5f5c0",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 18,
+      "id": "phytoceramides-dark-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/18-phytoceramides-dark-390.png",
+      "sha256": "2af1f1b0434c04cb8436f56d9ecc288cc913ad4dce4a4c77ee08f4d889ad0943",
+      "rgbSha256": "8492836b2de9e884a822cd4708db5fbe820b03ae7cb7616ffd9da9ade605d3b3",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 18,
+      "id": "phytoceramides-dark-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-390-dark.png",
+      "sha256": "dfb8b2b09a1369cfe8aa68bd20d84b2674420212608cb96821641fcbd0eaa52f",
+      "rgbSha256": "a66d1f38522be39da0a08bcdd846c0e24e2ab20ae984f0988bb441b967a7e750",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 19,
+      "id": "phytoceramides-en-dark-320-amount",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/19-phytoceramides-en-dark-320-amount.png",
+      "sha256": "79ae0f472ed0465231f02f121b7f8198f02bfbcbedbd8fc1323bf5e3ec13c432",
+      "rgbSha256": "b56e444e1bdfe735bc353f46978d6505bd72739fb5da7ee2ddbb91f5bf83cfea",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 19,
+      "id": "phytoceramides-en-dark-320-amount",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-en-320-dark-amount.png",
+      "sha256": "b379aaa49c82b6c55187ef7cce2e918e473badd58134364ee30b13ab7bacdcb0",
+      "rgbSha256": "e887501dcac5a0b6d25af5749e85639f48c7d6061b48b15470ed7241567bb419",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 20,
+      "id": "phytoceramides-es-light-320-cautions",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/20-phytoceramides-es-light-320-cautions.png",
+      "sha256": "63dbd719d57a4971069b9ebd075edbdafd9529239a65f38981a04b1c29249040",
+      "rgbSha256": "29b5e7d2bb82e7e369bf5875437b02ac7a013f70d6706b55c9b05087b864f9cc",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 20,
+      "id": "phytoceramides-es-light-320-cautions",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-320-light-cautions.png",
+      "sha256": "4d2eb50eb2bf88cda355283abcb4d356171b14f3c5b4d2307c58d8d7e38dd0cf",
+      "rgbSha256": "854692b57989ec87879432d8493c82023fcd57e402e8d86011ad29b0a1de3d03",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 21,
+      "id": "categorias-light-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/37-categorias-light-390.png",
+      "sha256": "53b7f7ec4ec5dae099bae065c03c1f0a85fa259b951d1e7293b75ace5f78728b",
+      "rgbSha256": "d45e3a2023051f5b1fa45018acf1dd2622d6a57fbeb0240349ed29d780114b5e",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 21,
+      "id": "categorias-light-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-es-390-light.png",
+      "sha256": "af4184a3e8b16c5ef8650354061d331b0fac221de4a0a8a657dcd725419548e1",
+      "rgbSha256": "da56b45f76f3257c9da31224deee84152c3485a7a801a5c788d4965c878fb00d",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 22,
+      "id": "categorias-dark-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/38-categorias-dark-390.png",
+      "sha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42",
+      "rgbSha256": "1639da2b50c673510f1f1f68b35f95dd3c29e32c1872c396ddbc1a31afdfa0c0",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 22,
+      "id": "categorias-dark-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-es-390-dark.png",
+      "sha256": "44b6bbdf4e40576c04439bd3adb3b044b126919ebfeef189f4a7f93234300a01",
+      "rgbSha256": "b8289d92de4027fc18a92e8be88a8808937a1b794e0010ab452d3ea1e6fd00cb",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 23,
+      "id": "spirulina-light-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/39-spirulina-light-390.png",
+      "sha256": "16059480cc8f04a568b9d33435860f7c528936186ad5f701ff6167a983e13b64",
+      "rgbSha256": "5ffe109b5f8966292af3699039f791e9db8cc7945b24da7b90ac300303b760bd",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 23,
+      "id": "spirulina-light-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-es-390-light.png",
+      "sha256": "cc7efb763991c924d79aa9865eaf811b5898c6586c42b6a85fd0960fd7a34a9f",
+      "rgbSha256": "571a0eea80f6e33a8321518318fc45792f4cea03a2665543246616749f14632d",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 24,
+      "id": "spirulina-dark-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/40-spirulina-dark-390.png",
+      "sha256": "817a154631f13a2c3cf2ae48bbce16141f822249398e951ea476b949e82e6a03",
+      "rgbSha256": "2143486d8fc7d0399452e7d72e6d57b036fd4b3349c3d9d9e5b79ad571a938bc",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 24,
+      "id": "spirulina-dark-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-es-390-dark.png",
+      "sha256": "7a8bf6af118b5265173343e744b867cde02cc9944977761166d48d7157c2f5ae",
+      "rgbSha256": "b4a62373b4ce8a35695ecdc70a2fa2791c9e7dd46cf7d4670f60f514a5abd656",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 25,
+      "id": "valeriana-light-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/41-valeriana-light-390.png",
+      "sha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae",
+      "rgbSha256": "a8964de70e6a2b75a96728ab5dbdfd586a477fae3196ef368bf2cca7f1442cab",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 25,
+      "id": "valeriana-light-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-es-390-light.png",
+      "sha256": "1e05fe3779106fa416c287275270dd8d4afe2f1f9cc5330b1b746885b74616ee",
+      "rgbSha256": "99f4518bf4b5750d40cd254a4f675029f3d482bf818a7c1d2603ce5c5f2d2ca5",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 26,
+      "id": "valeriana-dark-390",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/42-valeriana-dark-390.png",
+      "sha256": "4a405facbf3ef74363f13df9b7e8ae1425a871272671cd302c3468bfaa999065",
+      "rgbSha256": "52814a636c508e1799a75fc3375e0cd7591ed55fa5647ceeda9e0e1394b336a0",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        32.06889763779529,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 26,
+      "id": "valeriana-dark-390",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-es-390-dark.png",
+      "sha256": "4a443e3d3953af970a68c65154f3d18605455ca1b08d97fc8d3d4be6e463a697",
+      "rgbSha256": "e46133f756578749ce26287394d584a5c3daf7ec1051d8e9c67ace5ed09f8ac0",
+      "dimensions": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        390,
+        844
+      ],
+      "displayRectPoints": [
+        309.70669291338584,
+        139.28976377952768,
+        253.5,
+        548.6
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 27,
+      "id": "categorias-en-dark-320",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/52-categorias-en-dark-320.png",
+      "sha256": "2b8651f8a89b5353277ca36ac6861d5f5e452b36a237d62a989f31943f95c161",
+      "rgbSha256": "b34d377239c6ccf7083b80b7a98c8cf7d3d7f5cf42dbe14adc3b3100e0ba2e0f",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 27,
+      "id": "categorias-en-dark-320",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-en-320-dark.png",
+      "sha256": "27e3e380ef6add2d238e48c81b70893085b5748ab971dee2b7c1e3d93f51bd82",
+      "rgbSha256": "ccd245590c1a8a7cf390d9af805576b0f7b679627628d815c4530f87dff2a89b",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 28,
+      "id": "spirulina-en-dark-320",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/54-spirulina-en-dark-320.png",
+      "sha256": "5983115116dfa74608aeb74ea3c8881734603a6cc4b0ebe17dc555f256e8f651",
+      "rgbSha256": "e5e609657f8b6914446a164eda763401e8f726ba1859cfe17116a9718e6080a6",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 28,
+      "id": "spirulina-en-dark-320",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-en-320-dark-amount.png",
+      "sha256": "1eb24c8f4e001be0a400e9e7f6e847a84d592f2682665604506ada149b156454",
+      "rgbSha256": "2bc5704a5a3f8b62375ee8e41b4ced040a2a6d84b6e67bda14853c7f6c0fe2dc",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    },
+    {
+      "page": 29,
+      "id": "valeriana-en-dark-320",
+      "side": "approved",
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/62-valeriana-en-dark-320.png",
+      "sha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72",
+      "rgbSha256": "3b34108626c1afa72f8ee48665ed2272192c115f7a212d164907b2f50dc22a5f",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "dpr": 2,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        54.81889763779529,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 221.53846153846152
+    },
+    {
+      "page": 29,
+      "id": "valeriana-en-dark-320",
+      "side": "integrated",
+      "file": "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-en-320-dark-amount.png",
+      "sha256": "2fa9feded19966545911f45136d86465e63239c2221c7a71b2fc810353df11d2",
+      "rgbSha256": "59652a81895888ac203fbcda6c770d73dcaa9bdd90bcdb344028b1d55917c745",
+      "dimensions": [
+        320,
+        700
+      ],
+      "dpr": 1,
+      "cssDimensions": [
+        320,
+        700
+      ],
+      "displayRectPoints": [
+        332.45669291338584,
+        232.8897637795277,
+        208.0,
+        455.0
+      ],
+      "effectivePixelsPerInch": 110.76923076923076
+    }
+  ],
+  "limits": "Comparison of stored web artifacts and approved source images. No new approval, new9cccapture, native-app/device test or print proof."
+}

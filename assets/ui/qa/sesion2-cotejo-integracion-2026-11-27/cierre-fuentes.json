@@ -1,0 +1,430 @@
+{
+  "recordedAt": "2026-11-27T21:14:10.955617+00:00",
+  "testedSourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "observedLaterHead": "e91d67245754bcab5301082f2694a0cf68bd6a6a",
+  "codeChangesBetweenCuts": [],
+  "protectedPaths": [
+    "src",
+    "server",
+    "package.json",
+    "package-lock.json",
+    "app.config.ts",
+    "tsconfig.json",
+    "babel.config.js",
+    "metro.config.js",
+    "jest.config.js"
+  ],
+  "changedPathsBetweenCuts": [
+    "assets/ui/CONTINUIDAD-DISENO-COME-FELIZ.md",
+    "assets/ui/h4/QA-FLEXIONES-RODILLAS-05-MP4-27.md",
+    "assets/ui/h4/QA-GUIA-OCHO-MUJER-MP4-27.md",
+    "assets/ui/h4/QA-GUIA-SIETE-MP4-27.md",
+    "assets/ui/h4/QA-MP4-FLEXIONES-REMO-27.md",
+    "assets/ui/qa/COTEJO-SESION2-SUPLEMENTOS-RECAPTURAS-27.md",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/README.md",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-en-320-dark-amount.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-320-light-cautions.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-390-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/b-complex-es-390-light.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-en-320-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-es-390-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/catalogo-es-390-light.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-en-320-dark-amount.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-320-light-cautions.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-390-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/phytoceramides-es-390-light.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-en-320-dark-amount.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-320-light-cautions.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-390-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/shatavari-es-390-light.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-en-320-dark-amount.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-es-390-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/spirulina-es-390-light.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-en-320-dark-amount.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-es-390-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/valerian-es-390-light.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-en-320-dark-amount.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-320-light-cautions.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-390-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/vitamin-d-es-390-light.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-en-320-dark-amount.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-320-light-cautions.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-390-dark.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/integracion/whey-protein-es-390-light.png",
+    "assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/matriz-suplementos.json",
+    "docs/SALA_CLAUDE_CHATGPT.md"
+  ],
+  "artifactsComparedAtBothCommits": [
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-390-light.png",
+      "sha256": "894ce8670b191d6994cbab6bb3538b1d78b3dcc7f895dfe2122aed859b5e6251"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-390-dark.png",
+      "sha256": "4c97d89391ff9b0ae2a7ce19e28cb6fec0ca5211f2cd32c59ca3f50cbbd1e3b1"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-en-320-dark-amount.png",
+      "sha256": "96224241722785dff07a83d3a183e77c49e91472b50a004f1c9cd9c7ed2dd1ec"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-320-light-cautions.png",
+      "sha256": "13c622fb2c2abdf914e3859b821cbf489883689cede431ba6589814c8db05b88"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-390-light.png",
+      "sha256": "97d98c84d394fcd1117a5ad23a74d837ef1064cc22b017a75462e18cbfcd4593"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-390-dark.png",
+      "sha256": "f6567fb3e087a01f7df861915f74923fe0f954f0249077c69e358fec30eded14"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-en-320-dark-amount.png",
+      "sha256": "a408b2860666bfddd549dd69d9dc1c06195b0055aff98dfef48317a86943cfe5"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-320-light-cautions.png",
+      "sha256": "4980b4c0bc9c805355bcc7cec006d1f730ac7fb677640ec08996a366be250edd"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-390-light.png",
+      "sha256": "11145f6b940373fb2e6a291e4fcc4f64ec64d496b83993e729ec43a5a119ebe1"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-390-dark.png",
+      "sha256": "0d07da284edecd412e033df0de987bc5ecb5694e72a601abf31798a9116b4164"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-en-320-dark-amount.png",
+      "sha256": "ac5bf5e5c39ca63a27bf8ec46d6c8d6ea12fd1c698f9a194acda6e119ab82c8c"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-320-light-cautions.png",
+      "sha256": "3faf5b3243af7aa81edf642e465a0e9b1563030ff98ea765e29771bd8a093d56"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-390-light.png",
+      "sha256": "0532cd212a60275f442f90662b0a0e27080b7a3231af3c63a068ea4559c30387"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-390-dark.png",
+      "sha256": "768d2a0d146b6aaf2e36c641c1966845bc577ff49aec4ba3cf8c8f19c99be2c4"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-en-320-dark-amount.png",
+      "sha256": "12f146d75a9601884031f02060c6dcee6c80e08f1f6fe01a03e8e06654ca0aee"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-320-light-cautions.png",
+      "sha256": "8bf20bc1ef2161ec4539e84fd66703b941b5a2b862ecffa3cfcf16fec69afc71"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-390-light.png",
+      "sha256": "a471ba27d354b2aa2a8807d47e118104c1e989b24b470b2a82dba3f51dc21fef"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-390-dark.png",
+      "sha256": "dfb8b2b09a1369cfe8aa68bd20d84b2674420212608cb96821641fcbd0eaa52f"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-en-320-dark-amount.png",
+      "sha256": "b379aaa49c82b6c55187ef7cce2e918e473badd58134364ee30b13ab7bacdcb0"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-320-light-cautions.png",
+      "sha256": "4d2eb50eb2bf88cda355283abcb4d356171b14f3c5b4d2307c58d8d7e38dd0cf"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-es-390-light.png",
+      "sha256": "af4184a3e8b16c5ef8650354061d331b0fac221de4a0a8a657dcd725419548e1"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-es-390-dark.png",
+      "sha256": "44b6bbdf4e40576c04439bd3adb3b044b126919ebfeef189f4a7f93234300a01"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-es-390-light.png",
+      "sha256": "cc7efb763991c924d79aa9865eaf811b5898c6586c42b6a85fd0960fd7a34a9f"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-es-390-dark.png",
+      "sha256": "7a8bf6af118b5265173343e744b867cde02cc9944977761166d48d7157c2f5ae"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-es-390-light.png",
+      "sha256": "1e05fe3779106fa416c287275270dd8d4afe2f1f9cc5330b1b746885b74616ee"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-es-390-dark.png",
+      "sha256": "4a443e3d3953af970a68c65154f3d18605455ca1b08d97fc8d3d4be6e463a697"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-en-320-dark.png",
+      "sha256": "27e3e380ef6add2d238e48c81b70893085b5748ab971dee2b7c1e3d93f51bd82"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-en-320-dark-amount.png",
+      "sha256": "1eb24c8f4e001be0a400e9e7f6e847a84d592f2682665604506ada149b156454"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-en-320-dark-amount.png",
+      "sha256": "2fa9feded19966545911f45136d86465e63239c2221c7a71b2fc810353df11d2"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-light-320.png",
+      "sha256": "5070c0ca0d82b1a2bddd0f508fbb7cef8d3b026ec21863f9cd41ac7bfc79e6a3"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-light-390.png",
+      "sha256": "a4a683360605a8e086b16874b00f47a899ab560e25497a1fd4514a326db809db"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-dark-320.png",
+      "sha256": "33853df8c34332589e6dd69f643f463b0a5ee57a34cff1e739aad95a24551f38"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-dark-390.png",
+      "sha256": "a383f5c380aa58e9b317453f83bce4b3f54ccd8a257c7cff9de9f9d8edcb2eee"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-light-320.png",
+      "sha256": "f130783c8d2bede94bfea9a10fa93727b522fb58a0b6ca8a9eaa5d79ddee77f9"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-light-390.png",
+      "sha256": "7804a7c63bc11d004f910afbaa18707aee0276dbf58e4524b5dcca6096e0e7c1"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-dark-320.png",
+      "sha256": "6e8660106091fbce49c657bc23f3deda086edfa2dd35a49dbb5dcb564e8c3159"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-dark-390.png",
+      "sha256": "ad15529f12e2412dea08af8fff74f3bdb2985d0e018864d7fcb9780a191c2490"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-light-320.png",
+      "sha256": "d86d629bb5b44061cb6c6028347328c1a41a878967d68262c1e22f2ef6f2ab84"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-light-390.png",
+      "sha256": "bddbe65d22b9a80afd3eea73330bc142ce3e6c181eef259d4daeff29c8916a95"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-dark-320.png",
+      "sha256": "70f10360bd9946924c7bd065d623bf979d5b22d12d84855e5c581ea58ed494ec"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-dark-390.png",
+      "sha256": "d59e37d4c626865b6b48944521f14cfc5009bf79a88a4f34f329a834926e7fca"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/validacion-formulario-es-light-390.png",
+      "sha256": "6f608a368c063e6bbb629184debb95011befc7d5e69b3cf540433e350661d250"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/validacion-formulario-es-dark-390.png",
+      "sha256": "09783e0c4b45d5fb23219d8dae8d6794ecb0c55a61dd85b4ad84b91cf4f8f0f8"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/45-formulario-send-error-en-dark-320.png",
+      "sha256": "b7636066a50a874f6e2e271230694593a1c451365c0af8eb304ecce5898a69e6"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/45-formulario-send-error-es-dark-390.png",
+      "sha256": "474cf012c589948bccd3509a91a788a3c6ffddd4ae3a646742d7f0e3b0c7888a"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-light-320.png",
+      "sha256": "2a4c37a19e52da44d8c47d0a2bab07de05a43a584292acafb651e854bf24c737"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-light-390.png",
+      "sha256": "28732a7233599f030b329518942f5c183c667b945bdda8e54d39b528847837fa"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-dark-320.png",
+      "sha256": "ed1a10ff78e7d4c1f08b1395d5daf41a0d2a1e7cf35de8f05e7ee924ae17b8cb"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-dark-390.png",
+      "sha256": "2856eeeb88e377c879bd133cdb986e437dbabc2c031e1d0b531f12d8a7dd75b0"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-light-320.png",
+      "sha256": "68d4850baf1a9773be8c8f79314fc03fe13cce524f4be0788d9d0430b1886e9b"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-light-390.png",
+      "sha256": "5d5ea6a2f4c42d72eb1ad24bc1a57adb6021598f28fb5068482584632a14e0ba"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-dark-320.png",
+      "sha256": "a725b09ec8867223522bbc4becbd0c76bbd3f5db3eb8f08cc5a07c9662aa530b"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-dark-390.png",
+      "sha256": "7204eaec381a61d187e4eea0c8cc714e677c2cfeddc16159246421428d1dfe73"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-es-light-320.png",
+      "sha256": "3a005cae0d6f16b8cd8cd1bf249a5b2741b42670bc253f1151462cbc7c6bf768"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-es-dark-320.png",
+      "sha256": "d9376ca8146396118738c9e0bed919d0cdee3b22786f2561551e4b8be5bee796"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-en-light-320.png",
+      "sha256": "20a90105e19a0457a80dde8651e87d7ead3d2b3e5d250ce85815ae2254a1aa8d"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-en-dark-320.png",
+      "sha256": "15fe0791b8e310602a82c1f48ee5846394114c12f23888987d4b6ec0c7a3d293"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-coach-2026-11-27/coach-es-light-390.png",
+      "sha256": "f1ecef1e2554cc5e7bcbabdcf7ae028b69f04e1ff3aa82f7cad4336f22bcbd7c"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-coach-2026-11-27/coach-es-dark-390.png",
+      "sha256": "62b7f7207309b2cd9036e8700d25e4788725d11b7d59f7fc61b608b694b130fd"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/21-coach-light-390.png",
+      "sha256": "7f0e9ef5005560daeb120984383487c6e864465dbb62097c214f1e94f56326d1"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/22-coach-dark-390.png",
+      "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/31-formulario-light-390.png",
+      "sha256": "f296af55fb0b8c7c32291ab58d911bc710cdd7765dd1921c401105510c57b315"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/33-seguimiento-light-390.png",
+      "sha256": "a1a7c00c4e9d6a2078a66c14670a58e2e949f0dadad0ad1d7fdd40c48d6c97d6"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/35-chat-light-390.png",
+      "sha256": "85056ac479dcd8a9859ee1d331b82ddec6fdfda100dcad96cf6de5d5be24311f"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/45-formulario-send-error-dark-390.png",
+      "sha256": "f39717f3740e91447b7808b2ac0e318719215495346a62dafc9ac9077091b7af"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/53-formulario-en-dark-320.png",
+      "sha256": "4872376c01b2712a14595e7c830dd29ed2752dc0f32b0aa1fe5e1b8d0e5c74bb"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/55-formulario-review-en-light-320-text200.png",
+      "sha256": "c5554760809a31b04f0ee73e64e2dc1f1bc6e972b491762f615410f517a40515"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/60-seguimiento-en-dark-320.png",
+      "sha256": "ca527adc1d40846ddd19539dcb5e3bdec07d018a1cb408fc316deca903e92335"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/61-chat-en-dark-320.png",
+      "sha256": "f43e163615a2f77c22bf284107deee1f877dec0347ee3d7b86b9e8fb6ac071f7"
+    },
+    {
+      "file": "src/app/intake.tsx",
+      "sha256": "b7e85a43aed3861f66e0bac2f624f47c050a5c692b8c72b97d58afb0ee2c504f"
+    },
+    {
+      "file": "src/app/chat.tsx",
+      "sha256": "35a42656e53f1431c9bfe0e53a38f4a7b8cd0883189fa0c58fe33d918d83313b"
+    },
+    {
+      "file": "src/app/(tabs)/coach.tsx",
+      "sha256": "1b31336ccabcdd414bfe28a73a9e319cfb5f7e3fd608ad7e82d4be4b5e865a6c"
+    },
+    {
+      "file": "src/app/_layout.tsx",
+      "sha256": "c9486fe94f84906c97ef0b0dd2e428f0e80c853bfba5622c02a91fa8a561a1e8"
+    },
+    {
+      "file": "src/components/seguimientoEditorial.tsx",
+      "sha256": "2351f22fbab5402b9b5207f4d70f74a99ce1e102a88a3f3dc4ff14b60e04d579"
+    },
+    {
+      "file": "src/components/coachEditorial.tsx",
+      "sha256": "aebaaa9c95f7dfc597dff2127dc75b3f86837a77e337140a81c43125932eef28"
+    },
+    {
+      "file": "src/lib/intakeQuestions.ts",
+      "sha256": "d776555ec673eb61bcc6eb52fa104395b3c466d1a28188483762163b6b14ec7d"
+    },
+    {
+      "file": "src/lib/intakeDraft.ts",
+      "sha256": "2b1a6a962129093556812693adf9745afde1470e9f4e892e852b5d1ff768a935"
+    },
+    {
+      "file": "src/lib/decorativeSvg.ts",
+      "sha256": "09b2ecc485823fa22bfcf3d29675dadf545448f6555165f485eb79602b53da75"
+    },
+    {
+      "file": "src/components/TabIcon.tsx",
+      "sha256": "f8592f865d6f000b2b3c34189ded53629940f818c04237563034fcde98003260"
+    },
+    {
+      "file": "src/config.ts",
+      "sha256": "a97ff5feca86373dc46cea9b7c94e26a573341cd54096c5183f9c32635fd7f71"
+    },
+    {
+      "file": "src/i18n/es.ts",
+      "sha256": "4537f8dfaf6897ac9dc45eac26e4bdf3fce35ee7bb2e67e52d0ca2cb633e7b6b"
+    },
+    {
+      "file": "src/i18n/en.ts",
+      "sha256": "99716bcd6b25407521788896903b44f54c50a2c74b137f049b2f8bdc0d30f2b1"
+    },
+    {
+      "file": "src/__tests__/screens/intake.test.tsx",
+      "sha256": "17aabc5e4642ece0c45aa5dc76d6f7a89bdf4ce64b7b631d6f27bb6970ddf390"
+    },
+    {
+      "file": "src/__tests__/screens/noTestsInRouter.test.ts",
+      "sha256": "4e27180197686550dd03abd4b9b0d1a8d50629e9715b296fd2627cf26d06d4ba"
+    },
+    {
+      "file": "src/components/__tests__/seguimientoEditorial.test.tsx",
+      "sha256": "b90e83ff5dd9f2b559695d17f783b724d7f196eb76f7e0ebf394da93b918b656"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/31-formulario-es-light-390.png",
+      "sha256": "b2f7bf628da06d0938475d1fe6e1527483151e6baf4b40521624f9e98e435b12"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/32-formulario-es-dark-390.png",
+      "sha256": "9355de2ecfb01adb6caf6f512fc106649ec30875a800c556184a8383053f8c34"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/55-formulario-review-en-light-320-text200.png",
+      "sha256": "986d99e07280596de9901a58e674fa22613124677f54af0f06cb214da756aefc"
+    },
+    {
+      "file": "src/components/chatView.tsx",
+      "sha256": "bb660a9e994476683f91799607cf24452b039c43f4a579fc8a1ea50ba762e04b"
+    },
+    {
+      "file": "src/components/formEditorial.tsx",
+      "sha256": "3b2267260b71eedfa23d51443b21c4642a657ae92f3044102e04c0fa0d547e5a"
+    },
+    {
+      "file": "src/lib/__tests__/intakeQuestions.test.ts",
+      "sha256": "14e74b80dd3b9cc9c3ef6cfe51fe35e819810984f64b6e81e092ff5079a5e1ad"
+    },
+    {
+      "file": "src/components/AppHeader.tsx",
+      "sha256": "06e79fa40e4bd9c7da3a5cb0e63985abfd95fbe6c458c331159f91e6e4f2db80"
+    }
+  ],
+  "artifactCount": 92,
+  "conclusion": "PASS unchanged audited code and PNG bytes at the later documentation merge; no app tests rerun or new screenshots inferred",
+  "limits": "No automatic attribution of fresh capture source/fixture or native/device behaviour"
+}

@@ -1,0 +1,2497 @@
+{
+  "checkedAt": "2026-11-27T20:51:47.732384+00:00",
+  "responsible": "/root/editorial_supplements",
+  "scope": "Cotejo de código, datos, funciones puras y procedencia de archivos. Solo Suplementos. Sin PNG nuevos, modificación de src, ejecución DOM/app/teléfono o pase visual de 29 pares.",
+  "verdict": "REVISAR fidelidad editorial, medio, rotulación y registro tipográfico; PASS de datos y ramas en el alcance comprobado.",
+  "sourceSnapshot": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "integrationCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+  "historicalSources": [
+    "191584d23a8a4dacf452bc7c91c1018ea431641b",
+    "6a0024145335609478cd5acc7ad45521d075e993"
+  ],
+  "protocolReads": [
+    {
+      "path": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+      "readComplete": true
+    },
+    {
+      "path": "assets/AGENTS.md",
+      "sha256": "b5528cca2e36b4e004752c5a4665c6b9abd0a91458569897f5dfabfdb00406e3",
+      "readComplete": true
+    },
+    {
+      "path": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+      "readComplete": true
+    },
+    {
+      "path": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+      "readComplete": true
+    }
+  ],
+  "approvedReference": {
+    "path": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/manifiesto.json",
+    "sha256": "790b38b2628fcd4b674b5a65fa3b9440907f017274e9fbef8939318441262178",
+    "status": "approved-visually-by-Marcos",
+    "ownerQuote": "Perfecto todo",
+    "scope62": {
+      "visualScreens": 62,
+      "newSupplementScreens": 20,
+      "previousV2Screens": 42,
+      "newStandalonePhotoApproval": false,
+      "otherSessionV3V4Approval": false,
+      "appIntegration": false,
+      "nativeDeviceTest": false,
+      "physicalPrintProof": false,
+      "clinicalCertification": false
+    },
+    "selectedPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      52,
+      54,
+      62
+    ]
+  },
+  "sourceFiles": [
+    {
+      "path": "src/app/supplement.tsx",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "dd481e71f9f17c94df811b2b2bdcde79041a909a",
+      "sha256": "fc9b6fb9afd145f61488c7d8b3b45c5e108f16a0b13f82626aacf74a4eaf6f3b",
+      "lines": 199,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/app/supplements.tsx",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "047fa7582e8d1f24d8745bbccb69d016ca62ba3b",
+      "sha256": "3933921c035c437e41a83f13ff06ed25a602b4731992d0c83a17f9ce358ccfd9",
+      "lines": 251,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/components/supplementsEditorial.tsx",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "12398873714e70263c008931a0817dff1f853f53",
+      "sha256": "c132936357a804dd3fcb2a0a5f6f59e1fcc53675869f4bb8c8d8147ccde6ae4c",
+      "lines": 229,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/lib/supplementDisplay.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "f10c883b362b6e3911f5fcb6441f54d885ce450d",
+      "sha256": "388579eccf496f0fdce4ae970a7db9491bbf5452910fc7625b46073baae4e11c",
+      "lines": 53,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/lib/supplements.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "eb41dca0f784a2408739f23b7417d6528930ab87",
+      "sha256": "6fe1501a61fb2de1fc6e2dd50d49478b8b0d88dcfb59df0a6d7b200af67b9baa",
+      "lines": 479,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/lib/supplementCatalog.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "dcd1a334ad7c70334c6d48847b2ac92704dc07fd",
+      "sha256": "3904429a234b67aceb4723b95539ea09344a3bf51ff67d72086a9ac07f690252",
+      "lines": 88,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/components/supplementImages.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "bc2416e893c89949674351262430476dda44f1bf",
+      "sha256": "6d63660b1d4af4eb7a994e874001d990a836e7652c6b1575c72ca81bb2c40940",
+      "lines": 128,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/i18n/es.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "dbf58eb350810befea0d05ff5d0a90304248c5c2",
+      "sha256": "4537f8dfaf6897ac9dc45eac26e4bdf3fce35ee7bb2e67e52d0ca2cb633e7b6b",
+      "lines": 2623,
+      "identicalToIntegration91b": false,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/i18n/en.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "0492e65a21d6ee03ab2bf4e777c57e103a166a47",
+      "sha256": "99716bcd6b25407521788896903b44f54c50a2c74b137f049b2f8bdc0d30f2b1",
+      "lines": 2623,
+      "identicalToIntegration91b": false,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/lib/links.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "8dc8bd40efc5a05f9c86e2793701605d9aab79c5",
+      "sha256": "bd60b069f10ac523fafc95b7089fc082086e2c2e3f4223034e5c458018ab3f00",
+      "lines": 20,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/app/_layout.tsx",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "3c2632eb79d1426de30c0b96631cfc567b426ccf",
+      "sha256": "c9486fe94f84906c97ef0b0dd2e428f0e80c853bfba5622c02a91fa8a561a1e8",
+      "lines": 188,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/app/(tabs)/progress.tsx",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "bbfc7eac5fb05083b3010e6242d54da5c1a20c99",
+      "sha256": "80a886f01ef15d3d58e1992dd3d5dc9d62dd51ec330564c75b9309c543f0c311",
+      "lines": 398,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/__tests__/screens/supplement.test.tsx",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "13c02e98dce58e3eb9c97c176948a57feca919c0",
+      "sha256": "8be30f8d1f8f9ff5a855e73575b9de8b1fdced33fdfe0e62a790b66e2341c73a",
+      "lines": 64,
+      "identicalToIntegration91b": null,
+      "pathExistedAt91b": false
+    },
+    {
+      "path": "src/components/typography.tsx",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "4933aac88891d2dde96b708d9526ae11133900bd",
+      "sha256": "ce59b67f0352d895f38510d6a46751d3d88319678642c25b803e97ff104df3ad",
+      "lines": 17,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/theme/index.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "b7454d53b286dc11d400e55d5738762ea756e24a",
+      "sha256": "de04529c73d06ede524f7b4853641d169959dd405e98cfca4d50fc502897d118",
+      "lines": 306,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "src/theme/loadFonts.web.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "5b3198a7069280cb804925af28dd3892d42c9bb1",
+      "sha256": "55827fa73a5026ec56dc684becc5b7244caa4144ea5ad3530e4f8d66950099f4",
+      "lines": 24,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    },
+    {
+      "path": "app.config.ts",
+      "commit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+      "gitBlob": "6ca130e8b7a857d7c4cfb9336b49936ef7a50a56",
+      "sha256": "2394f2f7a567bfb8bdd7a30a59a2ffa593c17674ba29f42bb9410d95dbf2f941",
+      "lines": 249,
+      "identicalToIntegration91b": true,
+      "pathExistedAt91b": true
+    }
+  ],
+  "pureDataChecks": {
+    "method": "Código puro del snapshot, TypeScript eliminado con Node module.stripTypeScriptTypes y VM sin React/IO; no ejecuta UI ni equivale a prueba nativa",
+    "nodeVersion": "v24.22.3",
+    "snapshot": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+    "batches": [
+      {
+        "path": "src/data/supplements/batch-01.json",
+        "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+        "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+        "entryCount": 50,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-02.json",
+        "sha256": "40eeaa47084ecf9b36a8f8c94617a0f345f2c927c798c53a90cc13ba721700af",
+        "gitBlob": "2c4fd6dd6d742156971d277a5e21cba1e3cc641d",
+        "entryCount": 50,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-03.json",
+        "sha256": "299ca1f3aa7d4bb24ac4874ee1c8f6958e2fcc3bd262186a668509b5331f0a65",
+        "gitBlob": "7d528d4be08564e3edc35a4f8ca0f6ff4d7ea951",
+        "entryCount": 48,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-04.json",
+        "sha256": "9e734cd02b664fce13e7ccbb37e14fd703967e3b3dab52987abac4b435ad779e",
+        "gitBlob": "bf756915368d25b99ffcdc3a311c85d228b4cac1",
+        "entryCount": 48,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-05.json",
+        "sha256": "9afc778fea78c878ce389594d047005f39856be5a59e7463664ee156c4c206f3",
+        "gitBlob": "fceec72f36bdf4461108f7429baf81a84424337f",
+        "entryCount": 48,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-06.json",
+        "sha256": "ef03ceea088321d2317770ab066e0f523e1036bde2526f1ac1b1d2ec5c14ae23",
+        "gitBlob": "45d65cfc790464f48e43bbf687ec1f850903758b",
+        "entryCount": 45,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-07.json",
+        "sha256": "abd49ee3677686f5d5a8bbc58ad8867365b51a7bd7458079ab0b48af60dd018d",
+        "gitBlob": "631f7429990bb75b9b818c41ee3e8ac1e7990a86",
+        "entryCount": 16,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-08.json",
+        "sha256": "30285b35ace3967983b170234923626630ceb8c77d74bd455365918b29594924",
+        "gitBlob": "ce6514450cbd714d66fb4a65fa3001affe7f6c1e",
+        "entryCount": 37,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-09.json",
+        "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+        "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+        "entryCount": 43,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-10.json",
+        "sha256": "be5f7e1b5053492d8666ceba0f884d6bf97c7b9b091ae74620936d0fa62e4bca",
+        "gitBlob": "8d943ad1c3a2ffbe8ac1e581b13dcf0a5d14e358",
+        "entryCount": 48,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-11.json",
+        "sha256": "efcd428deac877ca1c78b6f9cb164e2481eda4d40326902c1017570e842d2926",
+        "gitBlob": "fcdb8294161a10ebe10a1806702c31770fd74198",
+        "entryCount": 49,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-12.json",
+        "sha256": "0a8c1f0bd2832739bb18111cc317aa2728cb443df86ba384fb2e5cb6b8dfdc64",
+        "gitBlob": "610becd9169dcadf7f49e321dca3c014d7791185",
+        "entryCount": 14,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      },
+      {
+        "path": "src/data/supplements/batch-13.json",
+        "sha256": "541b66dd597f4592a3db6f947ba24dc65b400c7ae80e57235a2c5f5ed61857f7",
+        "gitBlob": "f1629d066ffc228c571428325cd4e85f826de5d3",
+        "entryCount": 16,
+        "historicalComparisons": [
+          {
+            "ref": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+            "byteIdentical": true
+          },
+          {
+            "ref": "6a0024145335609478cd5acc7ad45521d075e993",
+            "byteIdentical": true
+          }
+        ]
+      }
+    ],
+    "total": 512,
+    "uniqueIds": 512,
+    "doseKindCounts": {
+      "studied": 66,
+      "reference": 248,
+      "none": 131,
+      "label": 52,
+      "absent": 15
+    },
+    "categoryCounts": {
+      "proteinas": 24,
+      "rendimiento": 30,
+      "vitaminas": 38,
+      "minerales": 54,
+      "acidos_grasos": 22,
+      "otros": 99,
+      "plantas": 191,
+      "probioticos": 7,
+      "aminoacidos": 47
+    },
+    "sourceTypeCounts": {
+      "label": 239,
+      "publication": 89,
+      "document": 567
+    },
+    "literalDoseChecks": 994,
+    "literalDoseChangesBeyondNBSP": 0,
+    "selectedEntries": [
+      {
+        "id": "vitamin-d",
+        "name": {
+          "es": "Vitamina D",
+          "en": "Vitamin D"
+        },
+        "category": "vitaminas",
+        "dose": {
+          "kind": "reference",
+          "text": {
+            "es": "Adultos: 600 UI (15 mcg) al día de 19 a 70 años; 800 UI (20 mcg) después de 70 según la fuente.",
+            "en": "Adults: 600 IU (15 mcg) a day ages 19 to 70; 800 IU (20 mcg) over 70 according to the source."
+          },
+          "source": "https://medlineplus.gov/ency/article/002405.htm"
+        },
+        "doseFieldPresent": true,
+        "evidence": "moderada",
+        "primarySource": {
+          "name": "MedlinePlus: Vitamin D",
+          "url": "https://medlineplus.gov/ency/article/002405.htm"
+        },
+        "manufacturerOnly": false,
+        "sourceTypes": [
+          {
+            "url": "https://medlineplus.gov/ency/article/002405.htm",
+            "kind": "oficial-default",
+            "displayType": "document"
+          },
+          {
+            "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng",
+            "kind": "oficial-default",
+            "displayType": "document"
+          },
+          {
+            "url": "https://www.bulksupplements.com/products/vitamin-d3-softgels",
+            "kind": "fabricante",
+            "displayType": "label"
+          }
+        ],
+        "cautions": {
+          "es": [
+            "Es liposoluble: el exceso casi siempre viene de suplementos y puede subir el calcio en la sangre.",
+            "El exceso puede causar náuseas, estreñimiento, debilidad y daño al riñón.",
+            "Las necesidades varían de una persona a otra.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "It is fat-soluble: excess almost always comes from supplements and can raise blood calcium.",
+            "Excess can cause nausea, constipation, weakness and kidney damage.",
+            "Needs vary from person to person.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        },
+        "reviewed": false
+      },
+      {
+        "id": "whey-protein",
+        "name": {
+          "es": "Proteína de suero de leche (whey)",
+          "en": "Whey protein"
+        },
+        "category": "proteinas",
+        "dose": {
+          "kind": "studied",
+          "text": {
+            "es": "Adultos: según la fuente, se han usado hasta 30 gramos al día por hasta 6 meses.",
+            "en": "Adults: according to the source, studies have used up to 30 grams a day for up to 6 months."
+          },
+          "source": "https://medlineplus.gov/druginfo/natural/833.html"
+        },
+        "doseFieldPresent": true,
+        "evidence": "moderada",
+        "primarySource": {
+          "name": "MedlinePlus: Whey Protein",
+          "url": "https://medlineplus.gov/druginfo/natural/833.html"
+        },
+        "manufacturerOnly": false,
+        "sourceTypes": [
+          {
+            "url": "https://medlineplus.gov/druginfo/natural/833.html",
+            "kind": "oficial-default",
+            "displayType": "document"
+          },
+          {
+            "url": "https://www.bulksupplements.com/products/whey-protein-powder-isolate-90-percent-clean",
+            "kind": "fabricante",
+            "displayType": "label"
+          }
+        ],
+        "cautions": {
+          "es": [
+            "Evítala si eres alérgico a la leche de vaca.",
+            "En cantidades altas puede causar gases, hinchazón, náuseas, acné o dolor de cabeza.",
+            "Puede reducir la absorción de algunos medicamentos, como ciertos antibióticos, la levodopa y los bisfosfonatos.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "Avoid it if you are allergic to cow's milk.",
+            "In large amounts it can cause gas, bloating, nausea, acne or headache.",
+            "It may reduce the absorption of some medicines, such as certain antibiotics, levodopa and bisphosphonates.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        },
+        "reviewed": false
+      },
+      {
+        "id": "shatavari",
+        "name": {
+          "es": "Shatavari (raíz)",
+          "en": "Shatavari (root)"
+        },
+        "category": "plantas",
+        "dose": {
+          "kind": "label",
+          "text": {
+            "es": "Según la etiqueta del fabricante: 2 cápsulas, dos veces al día (cada 2 cápsulas traen 1000 mg de raíz en polvo).",
+            "en": "Per the manufacturer's label: 2 capsules, twice a day (every 2 capsules hold 1000 mg of root powder)."
+          },
+          "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf"
+        },
+        "doseFieldPresent": true,
+        "evidence": "insuficiente",
+        "primarySource": {
+          "name": "Etiqueta del fabricante",
+          "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf",
+          "kind": "fabricante"
+        },
+        "manufacturerOnly": true,
+        "sourceTypes": [
+          {
+            "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf",
+            "kind": "fabricante",
+            "displayType": "label"
+          }
+        ],
+        "cautions": {
+          "es": [
+            "Si estás embarazada, dando pecho o tomas medicamentos, consulta con tu médico antes de usarlo, según la etiqueta.",
+            "Si aparece alguna reacción adversa, deja de usarlo y consulta con tu médico.",
+            "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
+          ],
+          "en": [
+            "If you are pregnant, breastfeeding or take medicines, talk with your doctor before using it, per the label.",
+            "If any adverse reaction appears, stop using it and talk with your doctor.",
+            "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
+          ]
+        },
+        "reviewed": false
+      },
+      {
+        "id": "b-complex",
+        "name": {
+          "es": "Complejo B",
+          "en": "B-complex"
+        },
+        "category": "vitaminas",
+        "dose": {
+          "kind": "none",
+          "text": {
+            "es": "La fuente citada no indica una cantidad para adultos.",
+            "en": "The cited source does not give an amount for adults."
+          },
+          "source": "https://medlineplus.gov/ency/article/002399.htm"
+        },
+        "doseFieldPresent": true,
+        "evidence": "limitada",
+        "primarySource": {
+          "name": "MedlinePlus: Vitamins",
+          "url": "https://medlineplus.gov/ency/article/002399.htm"
+        },
+        "manufacturerOnly": false,
+        "sourceTypes": [
+          {
+            "url": "https://medlineplus.gov/ency/article/002399.htm",
+            "kind": "oficial-default",
+            "displayType": "document"
+          }
+        ],
+        "cautions": {
+          "es": [
+            "Mejor busca vitaminas en una dieta variada; los suplementos no la reemplazan.",
+            "Algunas vitaminas B en cantidades altas pueden ser tóxicas.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "Get vitamins mainly from a varied diet; supplements do not replace it.",
+            "Some B vitamins can be toxic in large amounts.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        },
+        "reviewed": false
+      },
+      {
+        "id": "phytoceramides",
+        "name": {
+          "es": "Fitoceramidas",
+          "en": "Phytoceramides"
+        },
+        "category": "otros",
+        "dose": null,
+        "doseFieldPresent": false,
+        "evidence": "limitada",
+        "primarySource": {
+          "name": "Dietary supplements for skin moisturizing: systematic review and meta-analysis (PMC)",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/"
+        },
+        "manufacturerOnly": false,
+        "sourceTypes": [
+          {
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/",
+            "kind": "oficial-default",
+            "displayType": "publication"
+          },
+          {
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28407621/",
+            "kind": "oficial-default",
+            "displayType": "publication"
+          }
+        ],
+        "cautions": {
+          "es": [
+            "Los estudios son pequeños y cortos; no esperes cambios rápidos.",
+            "Si eres alérgica o alérgico al trigo o a otro cereal de origen, revisa la etiqueta y consulta con tu médico.",
+            "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlas."
+          ],
+          "en": [
+            "Studies are small and short; do not expect fast changes.",
+            "If you are allergic to wheat or another source grain, check the label and talk with your doctor.",
+            "If you are pregnant or breastfeeding, talk with your doctor before using them."
+          ]
+        },
+        "reviewed": false
+      },
+      {
+        "id": "spirulina",
+        "name": {
+          "es": "Espirulina (alga azul-verde)",
+          "en": "Spirulina (blue-green algae)"
+        },
+        "category": "otros",
+        "dose": {
+          "kind": "studied",
+          "text": {
+            "es": "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+            "en": "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months."
+          },
+          "source": "https://medlineplus.gov/druginfo/natural/923.html"
+        },
+        "doseFieldPresent": true,
+        "evidence": "limitada",
+        "primarySource": {
+          "name": "MedlinePlus: Blue-Green Algae",
+          "url": "https://medlineplus.gov/druginfo/natural/923.html"
+        },
+        "manufacturerOnly": false,
+        "sourceTypes": [
+          {
+            "url": "https://medlineplus.gov/druginfo/natural/923.html",
+            "kind": "oficial-default",
+            "displayType": "document"
+          },
+          {
+            "url": "https://www.bulksupplements.com/products/spirulina-capsules",
+            "kind": "fabricante",
+            "displayType": "label"
+          }
+        ],
+        "cautions": {
+          "es": [
+            "Los productos contaminados son posiblemente inseguros y se han vinculado a daño del hígado.",
+            "Evítala si tienes una enfermedad autoinmune; podría empeorarla.",
+            "Puede interactuar con medicamentos para la diabetes, inmunosupresores y anticoagulantes.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "Contaminated products are possibly unsafe and have been linked to liver damage.",
+            "Avoid it if you have an autoimmune disease; it may worsen it.",
+            "It may interact with diabetes medicines, immunosuppressants and blood thinners.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        },
+        "reviewed": false
+      },
+      {
+        "id": "valerian",
+        "name": {
+          "es": "Valeriana",
+          "en": "Valerian"
+        },
+        "category": "plantas",
+        "dose": {
+          "kind": "studied",
+          "text": {
+            "es": "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+            "en": "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks."
+          },
+          "source": "https://www.nccih.nih.gov/health/valerian"
+        },
+        "doseFieldPresent": true,
+        "evidence": "insuficiente",
+        "primarySource": {
+          "name": "NCCIH: Valerian: Usefulness and Safety",
+          "url": "https://www.nccih.nih.gov/health/valerian"
+        },
+        "manufacturerOnly": false,
+        "sourceTypes": [
+          {
+            "url": "https://www.nccih.nih.gov/health/valerian",
+            "kind": "oficial-default",
+            "displayType": "document"
+          },
+          {
+            "url": "https://www.bulksupplements.com/products/valerian-root-pills",
+            "kind": "fabricante",
+            "displayType": "label"
+          }
+        ],
+        "cautions": {
+          "es": [
+            "Puede causar dolor de cabeza, malestar de estómago, sueños vívidos o agitación.",
+            "No lo combines con alcohol ni sedantes.",
+            "Rara vez se ha reportado daño al hígado, sobre todo al mezclarla con otras hierbas.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "It can cause headache, stomach upset, vivid dreams or restlessness.",
+            "Do not combine it with alcohol or sedatives.",
+            "Liver injury has rarely been reported, mostly when mixed with other herbs.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        },
+        "reviewed": false
+      }
+    ],
+    "searches": [
+      {
+        "query": "espírulina",
+        "category": null,
+        "lang": "es",
+        "ids": [
+          "spirulina"
+        ]
+      },
+      {
+        "query": "Vitamina D",
+        "category": null,
+        "lang": "es",
+        "ids": [
+          "calcium-ascorbate",
+          "sodium-ascorbate",
+          "b-complex",
+          "vitamin-a-palmitate",
+          "vitamin-d",
+          "vitamin-d2",
+          "vitamin-d3-k2",
+          "vitamin-k",
+          "folic-acid",
+          "pantothenic-acid",
+          "methylcobalamin",
+          "niacin",
+          "niacinamide",
+          "pyridoxal-5-phosphate",
+          "antioxidants",
+          "vitamin-b6",
+          "vitamin-c",
+          "cod-liver-oil",
+          "palm-oil",
+          "benfotiamine",
+          "biotin",
+          "cyanocobalamin",
+          "mass-gainer",
+          "immune-support-blend",
+          "multivitamin",
+          "nmn",
+          "papaya",
+          "wheatgrass",
+          "riboflavin",
+          "thiamine",
+          "mixed-tocopherols",
+          "vitamin-a",
+          "vitamin-b12",
+          "vitamin-b12-sublingual",
+          "liposomal-vitamin-c",
+          "vitamin-e",
+          "carrot",
+          "zma",
+          "alfalfa",
+          "methylated-b-complex",
+          "nicotinamide-riboside",
+          "elderberry-gummies",
+          "grapefruit",
+          "beta-carotene",
+          "biotin-gummies",
+          "chlorella",
+          "choline",
+          "rose-hip",
+          "methylfolate",
+          "urinary-support-blend",
+          "hair-skin-nails-blend",
+          "nac-respiratory-blend",
+          "mens-multivitamin",
+          "womens-multivitamin",
+          "kids-multivitamin",
+          "pqq",
+          "riboflavin-5-phosphate",
+          "tocotrienols"
+        ]
+      },
+      {
+        "query": "D3",
+        "category": "vitaminas",
+        "lang": "es",
+        "ids": [
+          "vitamin-d3-k2"
+        ]
+      },
+      {
+        "query": "shatavari",
+        "category": "plantas",
+        "lang": "en",
+        "ids": [
+          "shatavari"
+        ]
+      },
+      {
+        "query": "phytoceramides",
+        "category": "otros",
+        "lang": "en",
+        "ids": [
+          "phytoceramides"
+        ]
+      }
+    ],
+    "allPass": true
+  },
+  "findings": [
+    {
+      "id": "S01",
+      "severity": "REVISAR editorial",
+      "title": "Se perdió la agrupación nominal de tu médico / your doctor",
+      "source": [
+        {
+          "path": "src/components/supplementsEditorial.tsx",
+          "line": 200
+        },
+        {
+          "path": "src/i18n/es.ts",
+          "line": 1711
+        },
+        {
+          "path": "src/i18n/en.ts",
+          "line": 1713
+        }
+      ],
+      "approvedSource": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/anexo.js",
+          "line": 31
+        },
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/anexo.css",
+          "line": 21
+        }
+      ],
+      "evidence": "El diseño aprobado agrupa esas palabras con white-space:nowrap nominal y permite reflujo al 200 %. RN pinta la cadena completa con espacios ordinarios, sin equivalente. Root observó médico aislado en01 claro 390; este auditor confirma causa en código, sin atribuir apertura visual propia.",
+      "recommendation": "Portar agrupación localizada nominal y permitir reflujo ampliado; comprobar ambos idiomas/anchos sin reducir letra."
+    },
+    {
+      "id": "S02",
+      "severity": "REVISAR fidelidad de medio",
+      "title": "Whey vuelve a mostrar la ilustración descartada para el anexo aprobado",
+      "source": [
+        {
+          "path": "src/app/supplement.tsx",
+          "line": 84
+        },
+        {
+          "path": "src/app/supplement.tsx",
+          "line": 124
+        },
+        {
+          "path": "src/components/supplementImages.ts",
+          "line": 122
+        }
+      ],
+      "approvedPages": [
+        5,
+        6,
+        7,
+        8
+      ],
+      "evidence": "SUPPLEMENT_PHOTOS contiene whey-protein y la plantilla muestra cualquier photo.large presente. Las cinco fichas nuevas aprobadas usan Sin fotografía individual; la ilustración Whey fue descartada por root y conservada sin uso en el anexo.",
+      "recommendation": "Respetar la decisión de medio para la ficha aprobada; no eliminar el original ni dar por aprobados automáticamente los 80 recursos registrados."
+    },
+    {
+      "id": "S03",
+      "severity": "REVISAR rotulación de las512 entradas",
+      "title": "Se pierde la rotulación genérica de ZMA conservada en el diseño",
+      "source": [
+        {
+          "path": "src/app/supplements.tsx",
+          "line": 132
+        },
+        {
+          "path": "src/app/supplement.tsx",
+          "line": 112
+        },
+        {
+          "path": "src/data/supplements/batch-08.json",
+          "line": 2977
+        }
+      ],
+      "approvedSource": [
+        {
+          "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+          "line": 38
+        }
+      ],
+      "evidence": "Índice y título nativos muestran s.name directamente. El registro zma contiene ZMA (zinc, magnesio y vitamina B6); el diseño aplica displayName a Zinc, magnesio y vitamina B6 y su equivalente EN, conservando ID y aliases.",
+      "recommendation": "Restituir sustitución visible genérica en título/índice y nombre accesible; mantener datos de catálogo, ID, alias y cantidades."
+    },
+    {
+      "id": "S04",
+      "severity": "DIFERENCIA de recursos; calidad visual a cotejar",
+      "title": "Las 18 fotografías de categoría se recomprimieron",
+      "source": [
+        {
+          "path": "assets/supplements/category/thumbs/*.webp",
+          "line": null
+        },
+        {
+          "path": "assets/supplements/category/webp/*.webp",
+          "line": null
+        }
+      ],
+      "evidence": "Las 18 copias nativas difieren de los WebP de diseño en bytes y píxeles, con igual resolución 384/1024. Diferencia RMS por canal entre 1,61 y 2,52 sobre 255. Esto no demuestra pérdida perceptible ni identidad visual perfecta; no son los mismos bytes.",
+      "recommendation": "No describirlas como copias exactas de los recursos. Cotejar detalle con originales y reutilizar los WebP originales si la recompresión no es necesaria; no ampliar ni generar sustitutos."
+    },
+    {
+      "id": "S05",
+      "severity": "REVISAR registro de cursiva real",
+      "title": "La cara IBM Plex Sans Italic no está registrada en web ni configuración nativa",
+      "source": [
+        {
+          "path": "src/app/supplement.tsx",
+          "line": 41
+        },
+        {
+          "path": "src/theme/loadFonts.web.ts",
+          "line": 8
+        },
+        {
+          "path": "app.config.ts",
+          "line": 124
+        }
+      ],
+      "evidence": "Los nombres científicos piden fontStyle italic, pero loadFonts.web.ts registra solo el archivo normal; app.config.ts no incluye el archivo Italic en iOS ni en fontDefinitions Android. El archivo sí existe en assets/fonts. V2 editorial.css:3 registra la cara Italic real. No se comprobó visualmente qué síntesis/fallback efectúa cada plataforma.",
+      "recommendation": "Registrar el archivo de cursiva real existente y comprobar Asparagus racemosus/Valeriana officinalis; no inferir equivalencia de una inclinación sintetizada."
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "result": "PASS datos",
+      "scope": "512 ID únicos; 13 lotes byte idénticos entre 191584d, 6a00241 y 9cc02a2. Los 994 textos de cantidad mantienen todo salvo espacios no separables.",
+      "evidence": "pureDataChecks"
+    },
+    {
+      "id": "C02",
+      "result": "PASS por código",
+      "scope": "reference/studied/label/none y dose ausente tienen ramas distintas. La fuente se busca por URL exacta del objeto dose; 15 registros ausentes no dibujan sección y 131 none conservan mensaje, sin cero inventado.",
+      "lines": "src/app/supplement.tsx:151–167"
+    },
+    {
+      "id": "C03",
+      "result": "PASS por código",
+      "scope": "Etiqueta determinada por kind fabricante antes del dominio. PMC/PubMed se tipifican como publicaciones; nombres de fabricante localizados ES/EN y PDF identificado. NIH no se presenta como aval por alojamiento.",
+      "lines": "src/lib/supplementDisplay.ts:34–52;src/app/supplement.tsx:88–96,160–165,183–190"
+    },
+    {
+      "id": "C04",
+      "result": "PASS por código",
+      "scope": "Alias bajo Términos de búsqueda, sin equiparar D3 con toda Vitamina D. Cantidades y precauciones conservadas. Aviso distingue coach de médico/nutricionista. ReviewNotice se admite por confirmación del dueño, sin certificación clínica.",
+      "lines": "src/app/supplement.tsx:112–123;src/components/supplementsEditorial.tsx:186–209;src/i18n/es.ts:1711"
+    },
+    {
+      "id": "C05",
+      "result": "REVISAR identidad de recursos, sin nuevo juicio visual",
+      "scope": "18 WebP conservan dimensiones pero no bytes ni píxeles exactos. La aprobación de los 62 se reconoce por sus PNG exactos.",
+      "evidence": "categoryAssets,approvedReference"
+    },
+    {
+      "id": "C06",
+      "result": "Ruta trazada; interacción NO VERIFICADA",
+      "scope": "Progreso abre /supplements; las 512 filas abren /supplement?id=ID. Cabecera y acción final usan canGoBack/back o replace(/supplements) como fallback. Query/categoría están en useState del catálogo. No se ejecutaron remonte, retorno, scroll o foco reales. El botón Explorar usa historial: revisar entrada profunda con pantalla previa distinta del catálogo.",
+      "lines": "src/app/(tabs)/progress.tsx:306;src/app/supplements.tsx:33,105–108;src/app/supplement.tsx:59,194"
+    }
+  ],
+  "storedCaptureProvenance": {
+    "count": 29,
+    "lastPathCommitForAll29": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+    "all29SameBytesAt91bAnd9cc": true,
+    "fresh9ccCaptureProven": false,
+    "noticeCopyChangedAfterStoredCaptures": {
+      "es": "coach de entrenamiento → coach de fitness y de transformación",
+      "en": "training coach → fitness and transformation coach",
+      "files": "src/i18n/es.ts y en.ts; la integración de pantallas/componentes permanece idéntica a91b"
+    },
+    "pairs": [
+      {
+        "approvedPage": 1,
+        "approvedId": "vitamin-d-light-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/01-vitamin-d-light-390.png",
+        "approvedSha256": "2b60b064dd680af2fc90a9d4f742a7047db0e26352232b6bc7cc85b52de6bc7b",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "vitamin-d-light-390",
+          "page": "vitamin-d",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-390-light.png",
+        "nativeStoredSha256At9cc": "894ce8670b191d6994cbab6bb3538b1d78b3dcc7f895dfe2122aed859b5e6251",
+        "nativeGitBlobAt9cc": "5660d3f103c948c1aef993e2ffe820f919bc7064",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 2,
+        "approvedId": "vitamin-d-dark-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/02-vitamin-d-dark-390.png",
+        "approvedSha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "vitamin-d-dark-390",
+          "page": "vitamin-d",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-390-dark.png",
+        "nativeStoredSha256At9cc": "4c97d89391ff9b0ae2a7ce19e28cb6fec0ca5211f2cd32c59ca3f50cbbd1e3b1",
+        "nativeGitBlobAt9cc": "e8b324cc316d4d1491bf9b5dbb60856ab2a44573",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 3,
+        "approvedId": "vitamin-d-en-dark-320-amount",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/03-vitamin-d-en-dark-320-amount.png",
+        "approvedSha256": "a84127b38ac1febc3b84dc4776f4ecb94559c01a7d4e1125166f6fd2300c4f49",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "vitamin-d-en-dark-320-amount",
+          "page": "vitamin-d",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#amount",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#amount",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-en-320-dark-amount.png",
+        "nativeStoredSha256At9cc": "96224241722785dff07a83d3a183e77c49e91472b50a004f1c9cd9c7ed2dd1ec",
+        "nativeGitBlobAt9cc": "e9ee01cb07da659f2bb683e06c6cfa6dea213a23",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 4,
+        "approvedId": "vitamin-d-es-light-320-cautions",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/04-vitamin-d-es-light-320-cautions.png",
+        "approvedSha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "vitamin-d-es-light-320-cautions",
+          "page": "vitamin-d",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#cautions",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/vitamin-d-es-320-light-cautions.png",
+        "nativeStoredSha256At9cc": "13c622fb2c2abdf914e3859b821cbf489883689cede431ba6589814c8db05b88",
+        "nativeGitBlobAt9cc": "c01c4785e5d490e086ae0372875d88d32cb9b0f6",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 5,
+        "approvedId": "whey-protein-light-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/05-whey-protein-light-390.png",
+        "approvedSha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "whey-protein-light-390",
+          "page": "whey-protein",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-390-light.png",
+        "nativeStoredSha256At9cc": "97d98c84d394fcd1117a5ad23a74d837ef1064cc22b017a75462e18cbfcd4593",
+        "nativeGitBlobAt9cc": "e9e77bb1e13c9e7bfa783df8c3828b19e7a75073",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 6,
+        "approvedId": "whey-protein-dark-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/06-whey-protein-dark-390.png",
+        "approvedSha256": "5240a287997ac51afa4b690cd7081a7bf768b850133008675bb80e0936a5eee8",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "whey-protein-dark-390",
+          "page": "whey-protein",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-390-dark.png",
+        "nativeStoredSha256At9cc": "f6567fb3e087a01f7df861915f74923fe0f954f0249077c69e358fec30eded14",
+        "nativeGitBlobAt9cc": "04d7bc22e7c318f3b199440bcbfdaec9de2accc6",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 7,
+        "approvedId": "whey-protein-en-dark-320-amount",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/07-whey-protein-en-dark-320-amount.png",
+        "approvedSha256": "ac2a5bbb05637d0a06668190996fc8cc22fd9cbf9aa40a0e10a1ddcd8934b3a3",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "whey-protein-en-dark-320-amount",
+          "page": "whey-protein",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#amount",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#amount",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-en-320-dark-amount.png",
+        "nativeStoredSha256At9cc": "a408b2860666bfddd549dd69d9dc1c06195b0055aff98dfef48317a86943cfe5",
+        "nativeGitBlobAt9cc": "a50cb045fe84e5b6b493cd4d724e427509b8ffd2",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 8,
+        "approvedId": "whey-protein-es-light-320-cautions",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/08-whey-protein-es-light-320-cautions.png",
+        "approvedSha256": "79671a279bf9549fc6e60bec502074c82f6b875eeb47121f44bf541d45a2ceda",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "whey-protein-es-light-320-cautions",
+          "page": "whey-protein",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#cautions",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/whey-protein-es-320-light-cautions.png",
+        "nativeStoredSha256At9cc": "4980b4c0bc9c805355bcc7cec006d1f730ac7fb677640ec08996a366be250edd",
+        "nativeGitBlobAt9cc": "2af455c931e4c21f4f16cd4d6bd6db78ecd5ed76",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 9,
+        "approvedId": "shatavari-light-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/09-shatavari-light-390.png",
+        "approvedSha256": "7a4f72072f2c68d7192d49e18f1cd4eb64afacbfcfb748654f646636fdb8476f",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "shatavari-light-390",
+          "page": "shatavari",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-390-light.png",
+        "nativeStoredSha256At9cc": "11145f6b940373fb2e6a291e4fcc4f64ec64d496b83993e729ec43a5a119ebe1",
+        "nativeGitBlobAt9cc": "4eef2cad642f3998e209ddc498b1d23c4dadfbf9",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 10,
+        "approvedId": "shatavari-dark-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/10-shatavari-dark-390.png",
+        "approvedSha256": "efa165a9a0da5e5132e59bda3485e19354e58146f37da63f3e043d02dca97c3b",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "shatavari-dark-390",
+          "page": "shatavari",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-390-dark.png",
+        "nativeStoredSha256At9cc": "0d07da284edecd412e033df0de987bc5ecb5694e72a601abf31798a9116b4164",
+        "nativeGitBlobAt9cc": "f5c90e5212a30bff8b3a5cf6a6f8ca3ae714c4af",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 11,
+        "approvedId": "shatavari-en-dark-320-amount",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/11-shatavari-en-dark-320-amount.png",
+        "approvedSha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "shatavari-en-dark-320-amount",
+          "page": "shatavari",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#amount",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#amount",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-en-320-dark-amount.png",
+        "nativeStoredSha256At9cc": "ac5bf5e5c39ca63a27bf8ec46d6c8d6ea12fd1c698f9a194acda6e119ab82c8c",
+        "nativeGitBlobAt9cc": "9459198ef8002b8dd6e0e8310fbd7d76182c8b88",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 12,
+        "approvedId": "shatavari-es-light-320-cautions",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/12-shatavari-es-light-320-cautions.png",
+        "approvedSha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "shatavari-es-light-320-cautions",
+          "page": "shatavari",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#cautions",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/shatavari-es-320-light-cautions.png",
+        "nativeStoredSha256At9cc": "3faf5b3243af7aa81edf642e465a0e9b1563030ff98ea765e29771bd8a093d56",
+        "nativeGitBlobAt9cc": "486ac95861f600a0bea7ccd302cf9d0beb2a6df3",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 13,
+        "approvedId": "b-complex-light-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/13-b-complex-light-390.png",
+        "approvedSha256": "10fcd34b0d4d066887804eaa3550a5aeb70ff9ad5c66d32b6f027c92c404d28d",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "b-complex-light-390",
+          "page": "b-complex",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-390-light.png",
+        "nativeStoredSha256At9cc": "0532cd212a60275f442f90662b0a0e27080b7a3231af3c63a068ea4559c30387",
+        "nativeGitBlobAt9cc": "cf31d8a1213db8e2f57171566a7b04b19064410d",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 14,
+        "approvedId": "b-complex-dark-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/14-b-complex-dark-390.png",
+        "approvedSha256": "b1a7411754430db96ebd94d338ffaf3408105bb88126ecfd0bce3e27cebfb7ed",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "b-complex-dark-390",
+          "page": "b-complex",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-390-dark.png",
+        "nativeStoredSha256At9cc": "768d2a0d146b6aaf2e36c641c1966845bc577ff49aec4ba3cf8c8f19c99be2c4",
+        "nativeGitBlobAt9cc": "def819efdf3d52ab0753c08d45d1ca88c5618928",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 15,
+        "approvedId": "b-complex-en-dark-320-amount",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/15-b-complex-en-dark-320-amount.png",
+        "approvedSha256": "44f49936b8b0c6cd4004ca3e59a2f39e4a37e97058b5488367fd03d765f4c9c4",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "b-complex-en-dark-320-amount",
+          "page": "b-complex",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#amount",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#amount",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-en-320-dark-amount.png",
+        "nativeStoredSha256At9cc": "12f146d75a9601884031f02060c6dcee6c80e08f1f6fe01a03e8e06654ca0aee",
+        "nativeGitBlobAt9cc": "6732895a0e45e1c0bcec7dec812fca0073063710",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 16,
+        "approvedId": "b-complex-es-light-320-cautions",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/16-b-complex-es-light-320-cautions.png",
+        "approvedSha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "b-complex-es-light-320-cautions",
+          "page": "b-complex",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#cautions",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/b-complex-es-320-light-cautions.png",
+        "nativeStoredSha256At9cc": "8bf20bc1ef2161ec4539e84fd66703b941b5a2b862ecffa3cfcf16fec69afc71",
+        "nativeGitBlobAt9cc": "f4cba812e987bf8089811a137bbe0e3a0a758028",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 17,
+        "approvedId": "phytoceramides-light-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/17-phytoceramides-light-390.png",
+        "approvedSha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "phytoceramides-light-390",
+          "page": "phytoceramides",
+          "theme": "light",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-390-light.png",
+        "nativeStoredSha256At9cc": "a471ba27d354b2aa2a8807d47e118104c1e989b24b470b2a82dba3f51dc21fef",
+        "nativeGitBlobAt9cc": "905783a1698eaedce0015d7f781def1364d15fb1",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 18,
+        "approvedId": "phytoceramides-dark-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/18-phytoceramides-dark-390.png",
+        "approvedSha256": "2af1f1b0434c04cb8436f56d9ecc288cc913ad4dce4a4c77ee08f4d889ad0943",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "phytoceramides-dark-390",
+          "page": "phytoceramides",
+          "theme": "dark",
+          "lang": "es",
+          "width": 390,
+          "height": 844,
+          "state": "ready",
+          "scrollSelector": null,
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-390-dark.png",
+        "nativeStoredSha256At9cc": "dfb8b2b09a1369cfe8aa68bd20d84b2674420212608cb96821641fcbd0eaa52f",
+        "nativeGitBlobAt9cc": "2d5859246b1d62c3a875a803f8f33d4e3f90432e",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 19,
+        "approvedId": "phytoceramides-en-dark-320-amount",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/19-phytoceramides-en-dark-320-amount.png",
+        "approvedSha256": "79ae0f472ed0465231f02f121b7f8198f02bfbcbedbd8fc1323bf5e3ec13c432",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "phytoceramides-en-dark-320-amount",
+          "page": "phytoceramides",
+          "theme": "dark",
+          "lang": "en",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#evidence",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #evidence; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#evidence",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-en-320-dark-amount.png",
+        "nativeStoredSha256At9cc": "b379aaa49c82b6c55187ef7cce2e918e473badd58134364ee30b13ab7bacdcb0",
+        "nativeGitBlobAt9cc": "45083312e5812a791677b621e589ae33d22eba4b",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 20,
+        "approvedId": "phytoceramides-es-light-320-cautions",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/20-phytoceramides-es-light-320-cautions.png",
+        "approvedSha256": "63dbd719d57a4971069b9ebd075edbdafd9529239a65f38981a04b1c29249040",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "phytoceramides-es-light-320-cautions",
+          "page": "phytoceramides",
+          "theme": "light",
+          "lang": "es",
+          "width": 320,
+          "height": 700,
+          "state": "ready",
+          "scrollSelector": "#cautions",
+          "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+        },
+        "approvedInitialScrollSelector": "#cautions",
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/phytoceramides-es-320-light-cautions.png",
+        "nativeStoredSha256At9cc": "4d2eb50eb2bf88cda355283abcb4d356171b14f3c5b4d2307c58d8d7e38dd0cf",
+        "nativeGitBlobAt9cc": "f893a9ff3b7beb64aaee4122a5d78180f6a95627",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 37,
+        "approvedId": "categorias-light-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/37-categorias-light-390.png",
+        "approvedSha256": "53b7f7ec4ec5dae099bae065c03c1f0a85fa259b951d1e7293b75ace5f78728b",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "categorias-light-390",
+          "page": "categorias",
+          "theme": "light",
+          "width": 390,
+          "lang": "es",
+          "state": "ready",
+          "brief": "Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-es-390-light.png",
+        "nativeStoredSha256At9cc": "af4184a3e8b16c5ef8650354061d331b0fac221de4a0a8a657dcd725419548e1",
+        "nativeGitBlobAt9cc": "9782993fd1cc52d2fb592cc34cd796bec25a07dc",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 38,
+        "approvedId": "categorias-dark-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/38-categorias-dark-390.png",
+        "approvedSha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "categorias-dark-390",
+          "page": "categorias",
+          "theme": "dark",
+          "width": 390,
+          "lang": "es",
+          "state": "ready",
+          "brief": "Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-es-390-dark.png",
+        "nativeStoredSha256At9cc": "44b6bbdf4e40576c04439bd3adb3b044b126919ebfeef189f4a7f93234300a01",
+        "nativeGitBlobAt9cc": "251542b79c15d70ae7d245e51ebbd807e56b1c9a",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 39,
+        "approvedId": "spirulina-light-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/39-spirulina-light-390.png",
+        "approvedSha256": "16059480cc8f04a568b9d33435860f7c528936186ad5f701ff6167a983e13b64",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "spirulina-light-390",
+          "page": "spirulina",
+          "theme": "light",
+          "width": 390,
+          "lang": "es",
+          "state": "ready",
+          "brief": "Comparar con catálogo y fuente oficial: qué es, evidencia limitada contextualizada, precauciones, fuente/fecha de consulta próximas; con dosis estudiadas literales del catálogo y su fuente, sin marcas y consulta con tu médico. Foto ilustrativa sin tapa sobre polvo o cerámica."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-es-390-light.png",
+        "nativeStoredSha256At9cc": "cc7efb763991c924d79aa9865eaf811b5898c6586c42b6a85fd0960fd7a34a9f",
+        "nativeGitBlobAt9cc": "d5c0ebab5ec8b41df59318ec0dd4a5b5737ba1bc",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 40,
+        "approvedId": "spirulina-dark-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/40-spirulina-dark-390.png",
+        "approvedSha256": "817a154631f13a2c3cf2ae48bbce16141f822249398e951ea476b949e82e6a03",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "spirulina-dark-390",
+          "page": "spirulina",
+          "theme": "dark",
+          "width": 390,
+          "lang": "es",
+          "state": "ready",
+          "brief": "Comparar con catálogo y fuente oficial: qué es, evidencia limitada contextualizada, precauciones, fuente/fecha de consulta próximas; con dosis estudiadas literales del catálogo y su fuente, sin marcas y consulta con tu médico. Foto ilustrativa sin tapa sobre polvo o cerámica."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-es-390-dark.png",
+        "nativeStoredSha256At9cc": "7a8bf6af118b5265173343e744b867cde02cc9944977761166d48d7157c2f5ae",
+        "nativeGitBlobAt9cc": "09cdffc59fa42c5e48d1bd90a385a7f8bac0b928",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 41,
+        "approvedId": "valeriana-light-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/41-valeriana-light-390.png",
+        "approvedSha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "valeriana-light-390",
+          "page": "valeriana",
+          "theme": "light",
+          "width": 390,
+          "lang": "es",
+          "state": "ready",
+          "brief": "Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; con dosis estudiadas literales del catálogo y fuente; sin promesas."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-es-390-light.png",
+        "nativeStoredSha256At9cc": "1e05fe3779106fa416c287275270dd8d4afe2f1f9cc5330b1b746885b74616ee",
+        "nativeGitBlobAt9cc": "6beb1c612830907961a849b386ad4d9b7eaba881",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 42,
+        "approvedId": "valeriana-dark-390",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/42-valeriana-dark-390.png",
+        "approvedSha256": "4a405facbf3ef74363f13df9b7e8ae1425a871272671cd302c3468bfaa999065",
+        "approvedDimensions": [
+          780,
+          1688
+        ],
+        "approvedCaptureSpec": {
+          "id": "valeriana-dark-390",
+          "page": "valeriana",
+          "theme": "dark",
+          "width": 390,
+          "lang": "es",
+          "state": "ready",
+          "brief": "Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; con dosis estudiadas literales del catálogo y fuente; sin promesas."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-es-390-dark.png",
+        "nativeStoredSha256At9cc": "4a443e3d3953af970a68c65154f3d18605455ca1b08d97fc8d3d4be6e463a697",
+        "nativeGitBlobAt9cc": "dd498fea936e91f0be96abbadbdbac3efacfa093",
+        "nativeDimensions": [
+          390,
+          844
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 52,
+        "approvedId": "categorias-en-dark-320",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/52-categorias-en-dark-320.png",
+        "approvedSha256": "2b8651f8a89b5353277ca36ac6861d5f5e452b36a237d62a989f31943f95c161",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "categorias-en-dark-320",
+          "page": "categorias",
+          "theme": "dark",
+          "width": 320,
+          "lang": "en",
+          "state": "ready",
+          "brief": "Control estrecho EN 320×700: Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/catalogo-en-320-dark.png",
+        "nativeStoredSha256At9cc": "27e3e380ef6add2d238e48c81b70893085b5748ab971dee2b7c1e3d93f51bd82",
+        "nativeGitBlobAt9cc": "4b4580553b67394a67a07cf560aeb3efab100269",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": null
+      },
+      {
+        "approvedPage": 54,
+        "approvedId": "spirulina-en-dark-320",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/54-spirulina-en-dark-320.png",
+        "approvedSha256": "5983115116dfa74608aeb74ea3c8881734603a6cc4b0ebe17dc555f256e8f651",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "spirulina-en-dark-320",
+          "page": "spirulina",
+          "theme": "dark",
+          "width": 320,
+          "lang": "en",
+          "state": "ready",
+          "brief": "Control estrecho EN 320×700: Comparar con catálogo y fuente oficial: qué es, evidencia limitada contextualizada, precauciones, fuente/fecha de consulta próximas; con dosis estudiadas literales del catálogo y su fuente, sin marcas y consulta con tu médico. Foto ilustrativa sin tapa sobre polvo o cerámica. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/spirulina-en-320-dark-amount.png",
+        "nativeStoredSha256At9cc": "1eb24c8f4e001be0a400e9e7f6e847a84d592f2682665604506ada149b156454",
+        "nativeGitBlobAt9cc": "c70c77b75b44095ffc415ae9c97f766434f4d41c",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": "El aprobado es inicio sin scrollSelector; el nombre nativo indica amount. El nombre no prueba por sí solo el tramo real; A/B deben cotejarlo."
+      },
+      {
+        "approvedPage": 62,
+        "approvedId": "valeriana-en-dark-320",
+        "approvedFile": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/62-valeriana-en-dark-320.png",
+        "approvedSha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72",
+        "approvedDimensions": [
+          640,
+          1400
+        ],
+        "approvedCaptureSpec": {
+          "id": "valeriana-en-dark-320",
+          "page": "valeriana",
+          "theme": "dark",
+          "width": 320,
+          "lang": "en",
+          "state": "ready",
+          "brief": "Control estrecho individual EN320 de esta vista. Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; con dosis estudiadas literales del catálogo y fuente; sin promesas. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+        },
+        "approvedInitialScrollSelector": null,
+        "nativeStoredFile": "assets/ui/qa/sesion2-suplementos-2026-11-27/valerian-en-320-dark-amount.png",
+        "nativeStoredSha256At9cc": "2fa9feded19966545911f45136d86465e63239c2221c7a71b2fc810353df11d2",
+        "nativeGitBlobAt9cc": "30fe4f92096b8c76f01413ad19204b36d1fe6d4c",
+        "nativeDimensions": [
+          320,
+          700
+        ],
+        "nativeLastPathCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+        "nativeSameBytesAs91b": true,
+        "fresh9ccCaptureProven": false,
+        "scope": "Metadatos y procedencia; no se abrieron píxeles en este pase",
+        "segmentWarning": "El aprobado es inicio sin scrollSelector; el nombre nativo indica amount. El nombre no prueba por sí solo el tramo real; A/B deben cotejarlo."
+      }
+    ]
+  },
+  "categoryAssets": [
+    {
+      "path": "assets/supplements/category/thumbs/proteinas.webp",
+      "sha256": "d30a9b21c0cc2037beb8092fcfe15b5251d56b5ec706b3e0d00c5a0784ff768f",
+      "bytes": 28696,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+      "designSha256": "db374547d91fdebea67f7b5be1d56fcc7cf3ea111edb3bac254e7f1f4df8e978",
+      "designBytes": 34144,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.223417003302106,
+        2.0307658343915342,
+        2.410957696412131
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/proteinas.webp",
+      "sha256": "a2fd7c19af7fbbbfe62cda86c95d159ec2f6e6108a3478f6cca4972bafd6ba37",
+      "bytes": 182662,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+      "designSha256": "84d84528850e61f22ded267dd123f762ea3a51c086e92310a32144bb652f17d6",
+      "designBytes": 219254,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        2.1320770448859463,
+        1.935299515917005,
+        2.305313490859257
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/thumbs/aminoacidos.webp",
+      "sha256": "23bcdb25d5fe6121d40b561f67a7b822bffc4e610c0c99bfb6f68820a7047650",
+      "bytes": 26254,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+      "designSha256": "26a3d74155855bec5250e9a4cdb4519fa1831d442ae41928624cc02c9ec088e5",
+      "designBytes": 31508,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.160603181739065,
+        1.9607282563218416,
+        2.3548147384150933
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/aminoacidos.webp",
+      "sha256": "0593cd75c65ed2e20c2a78dd9ed90d5fc4843bef9adeca68407bd2f9d496257a",
+      "bytes": 159190,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+      "designSha256": "cb9ef1b1537e76cd8d58b82045934c680b8845f8263b6669e8d5e006635fbc4c",
+      "designBytes": 183300,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        2.0122754558138407,
+        1.7849788786335732,
+        2.2154322789232617
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/thumbs/vitaminas.webp",
+      "sha256": "a251f6d73b81a83cac5a472336da293b23b223f1c4fac1009adae6ba120d5bcf",
+      "bytes": 26194,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+      "designSha256": "bb1c9dba4f4a5bab9e97f6d06c5e0f7c07221e3dd1b3b20cfa4f17a1b9526187",
+      "designBytes": 32046,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.2588605314644017,
+        2.018343410745039,
+        2.4999755858182895
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/vitaminas.webp",
+      "sha256": "d76f2926f924b877932cc0fa95e866a40d6ec009d79d8513ab07d5cf42107013",
+      "bytes": 162054,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+      "designSha256": "873b2e8fb4708e7e1aee3294e5c6f269b8de008bc120c985b92cb3b6fa4b0c1a",
+      "designBytes": 184970,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        1.9376213281851509,
+        1.7237509365508017,
+        2.140750185236666
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/thumbs/minerales.webp",
+      "sha256": "0c3713522507b2244452fd82226e65efb24efa6159203fbf89def10cb177e5d2",
+      "bytes": 22860,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+      "designSha256": "b565dc85e271ae87ad7f53902f3e90f75d902c364ea3b464502d727423bb12bf",
+      "designBytes": 27802,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.083287759918202,
+        1.8470739370437368,
+        2.266445014438299
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/minerales.webp",
+      "sha256": "e697b68e34d6531617cbf353c6af5f2f1f490b8eed926be5f64a0d819cf5e583",
+      "bytes": 127824,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+      "designSha256": "22d1add85b42c8f94c67193810d42ec06a8b4ff3da5bc9b5507300123a21bf82",
+      "designBytes": 157648,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        1.9481364515480166,
+        1.6883686796795743,
+        2.142602383138086
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/thumbs/acidos_grasos.webp",
+      "sha256": "d842ea797fce3687dfd1215c30c25d6f63d656b6ca8b092b63a9fdb3a3e6ec30",
+      "bytes": 27066,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+      "designSha256": "6cd94af9b826dacd4e6571374ac3eb21ad0e449383ec3f6cc512d8795a68b33c",
+      "designBytes": 32460,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.2752877040683717,
+        1.970874212269844,
+        2.5237572896783993
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/acidos_grasos.webp",
+      "sha256": "9daa57d40fe7c67a5689837aeba7bb469ea6b8b1fb5c9ac7b8b36a18529cc0a1",
+      "bytes": 145028,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+      "designSha256": "46264cd956bf87464c2ad5eedcc8845f2affca7539b23b2ff5fe6e699f6eb82d",
+      "designBytes": 173036,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        2.0492712074514325,
+        1.7636999928544883,
+        2.2939685935653436
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/thumbs/rendimiento.webp",
+      "sha256": "524c81facbc87b912c47790f83ab999cfdcad3e9b652c85388d52e603b96066a",
+      "bytes": 32488,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+      "designSha256": "06d6beb68437d0c89b8a60a0b81b8838e6e0c8749c7fbece938a16e9e934bc69",
+      "designBytes": 37488,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.3225560842147424,
+        2.133136803793399,
+        2.49175343442151
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/rendimiento.webp",
+      "sha256": "cebea91ebe7c07d8e9da5338e137b7dab54d00c3a6361ef64609f80a00bbb3ff",
+      "bytes": 198824,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+      "designSha256": "20847c7f154fe869d053e404c7e66308e3222028d1bf09aa10813dde31337878",
+      "designBytes": 232770,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        2.1465194740931497,
+        1.94446983623577,
+        2.3400414181165634
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/thumbs/plantas.webp",
+      "sha256": "f5d1ba5bf6bf0fb2d8e2502290e6acf41409f9cc7b1630c351ca1340bb9d49d4",
+      "bytes": 29538,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+      "designSha256": "58adfd80b7855292ae222a5f87ff5942aad45c1adf05ac7bc956b90165fad00e",
+      "designBytes": 34984,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.2903671741742024,
+        2.046034934164839,
+        2.5004923017882064
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/plantas.webp",
+      "sha256": "f17bd9935f21ec9d0c296de940a95bcb1ab49a4b332953c67f0c72ba7327e509",
+      "bytes": 178438,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+      "designSha256": "5318cedbc22154e69d1f03df0eeed04ba4100f01dcdef938fcf6cf6d4da27085",
+      "designBytes": 201720,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        2.061301143051095,
+        1.8423785265109693,
+        2.2604240968174856
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/thumbs/probioticos.webp",
+      "sha256": "2b32b88c11789a4ab45247a59a6df8ae1f949bf53e926ac9267620737f1db6d3",
+      "bytes": 21516,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+      "designSha256": "42aa1bee64147697b0452207154146d95cb9413f077fba19f3973ed36a2a464d",
+      "designBytes": 26844,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.185136371840821,
+        1.9593494565719383,
+        2.4535037083828937
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/probioticos.webp",
+      "sha256": "5e5045f2e510828fea3e1a4551b866336988d0924b479e966d59eaef7a8d44f4",
+      "bytes": 146706,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+      "designSha256": "d85f650eecb259b9c0119073923c0183905c7203941d35f08dd56b414c688a37",
+      "designBytes": 171686,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        1.9013920151980717,
+        1.7005626757051517,
+        2.0961886196442285
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/thumbs/otros.webp",
+      "sha256": "fef45cf22b3b9bfc91fad81c8f1001d9d4cf4bac23b73f05cc7816ca868d24e7",
+      "bytes": 24094,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+      "designSha256": "7cbba4716015a41cd3df40891f5a2f93c90be31081a1c054dc4c342263b91fa8",
+      "designBytes": 28300,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        384,
+        384
+      ],
+      "dimensionsDesign": [
+        384,
+        384
+      ],
+      "rmsRGB": [
+        2.106608267831782,
+        1.8459243740480977,
+        2.3243380133966816
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    },
+    {
+      "path": "assets/supplements/category/webp/otros.webp",
+      "sha256": "6b93dec2c8053f9039c4679a52cd5950754ea2c37c1709c52b4ee3480aa01e74",
+      "bytes": 136672,
+      "approvedDesignResource": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+      "designSha256": "d20874a8f9ec5b7253293ebc1696a99a755cddec389d574109c4b81fb44da73e",
+      "designBytes": 161028,
+      "byteIdenticalToDesignResource": false,
+      "dimensionsNative": [
+        1024,
+        1024
+      ],
+      "dimensionsDesign": [
+        1024,
+        1024
+      ],
+      "rmsRGB": [
+        1.8489485046412033,
+        1.6101587849855712,
+        2.050082656310491
+      ],
+      "method": "Comparación de hashes/dimensiones y diferencias de píxel en memoria; no exportación ni juicio visual de calidad"
+    }
+  ],
+  "limitations": [
+    "No se abrieron PNG ni se emitió PASS visual. A/B y root hacen el cotejo de 29 pares.",
+    "La lectura de funciones puras no acredita gesto de Atrás, estado retenido por el stack, foco, teclado, tamaño de texto nativo ni accesibilidad completa.",
+    "No se navegaron las 895 fuentes externas en esta auditoría; se compararon URLs/tipo/localización y datos idénticos a las fuentes históricas. Accesibilidad actual y contenido clínico son alcances separados.",
+    "Las pruebas 1181 reportadas en sala pertenecen a Claude; este informe no las ejecutó ni les atribuye cobertura clínica o de 512 fichas renderizadas. El test nativo leído recorre únicamente las primeras 40 entradas.",
+    "Los 29 PNG guardados fueron añadidos en 91b; verlos en árbol 9cc no prueba una captura posterior a los cambios de traducción.",
+    "Para 54/62 la pareja nativa identificable se llama amount; el aprobado es inicio. Cotejar tramo real antes de comparar."
+  ],
+  "imagesGeneratedOrExported": 0,
+  "fontSizeReview": {
+    "normalBodyDoseCautions": 16,
+    "largeBodyDoseCautions": 18,
+    "xlargeBodyDoseCautions": 21,
+    "normalBodyLineHeight": 23,
+    "sourceFormula": "round(n * font.body /16), BASE_FONT.body16; TEXT_SCALES normal1/large1.15/xlarge1.3",
+    "wrapper": "typography.Text solo aplica fontFamily; no fuerza14px",
+    "captureFontScaleFixtureFound": false,
+    "effectiveNativeFontSizeMeasured": false,
+    "DPRWarning": "Dimensiones nativas 390×844/320×700 frente a aprobados780×1688/640×1400. La razón de dos en raster no acredita un cambio de16a14. No hay medición de estilo efectivo ni registro de escala del sistema en las capturas."
+  },
+  "srcEdited": false,
+  "originalsEdited": false,
+  "sourceSnapshotRole": "Código actual auditado fijado a 9cc02a2; los PNG almacenados conservan su procedencia 91b03f0."
+}

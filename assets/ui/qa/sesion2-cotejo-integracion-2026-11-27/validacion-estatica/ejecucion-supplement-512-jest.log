@@ -1,0 +1,7 @@
+PASS __qa_tests__/supplement-512.es-en.qa.test.tsx (14.874 s)
+
+Test Suites: 1 passed, 1 total
+Tests:       1024 passed, 1024 total
+Snapshots:   0 total
+Time:        15.117 s
+Test results written to: __qa_tests__/resultado-jest.json

@@ -1,0 +1,22 @@
+{
+  "status": "PASS evidence integrity only",
+  "supplementPairs": 29,
+  "embeddedImages": 58,
+  "approvedOriginalsUnchanged": 62,
+  "consolidatedCounts": {
+    "REVISAR": 17,
+    "PASS": 10,
+    "NO_COMPARABLE": 2
+  },
+  "componentRenderCasesPassed": 1024,
+  "targetedNativeTestsPassed": 56,
+  "auditedCodeUnchangedAtLaterHead": "e91d67245754bcab5301082f2694a0cf68bd6a6a",
+  "gitPngRecordsCheckedAtBothCuts": 92,
+  "checksumEntries": 78,
+  "localLinksMissing": [],
+  "pdfSha256": "fdd81cba0d41ca6e3e6a75b6e5bc1fa5a1e91db88d1159acfce25a01e0dab859",
+  "limits": "No new visual PASS, app/device, external-source clinical audit or print certification",
+  "verifiedAt": "2026-11-27T21:15:30.219254+00:00",
+  "manifestSha256": "b4b2d294a0566a0ee76c4eafc210395239d9e0b00e39e8e5e5285e626ee4e743",
+  "verifierSha256": "15224a842cae5f9c83fb1dfb71d34abb61f12cf40f5601a25562dba97358c675"
+}

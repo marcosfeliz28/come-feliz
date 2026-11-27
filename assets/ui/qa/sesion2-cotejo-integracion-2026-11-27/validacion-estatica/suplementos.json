@@ -1,0 +1,17 @@
+{
+  "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "command": [
+    "npm",
+    "test",
+    "--",
+    "--runInBand",
+    "src/lib/__tests__/sourceDisplayName.test.ts",
+    "src/lib/__tests__/supplements.test.ts",
+    "src/lib/__tests__/supplementCatalog.test.ts"
+  ],
+  "start": "2026-11-27T20:49:17.062601+00:00",
+  "end": "2026-11-27T20:49:23.645650+00:00",
+  "exitCode": 0,
+  "scope": "Copia aislada: src y archivos raíz exactos de Git; paquetes/lock iguales a6a, dependencias reutilizadas. Sin integrar diseño ni app/teléfono.",
+  "output": "\n> come-feliz@1.0.0 test\n> jest --runInBand src/lib/__tests__/sourceDisplayName.test.ts src/lib/__tests__/supplements.test.ts src/lib/__tests__/supplementCatalog.test.ts\n\nPASS src/lib/__tests__/supplements.test.ts\nPASS src/lib/__tests__/supplementCatalog.test.ts\nPASS src/lib/__tests__/sourceDisplayName.test.ts\n\nTest Suites: 3 passed, 3 total\nTests:       56 passed, 56 total\nSnapshots:   0 total\nTime:        4.764 s\nRan all test suites matching /src\\/lib\\/__tests__\\/sourceDisplayName.test.ts|src\\/lib\\/__tests__\\/supplements.test.ts|src\\/lib\\/__tests__\\/supplementCatalog.test.ts/i.\n"
+}
