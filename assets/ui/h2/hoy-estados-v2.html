@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Come Feliz · Hoy · estados V2</title>
+  <link rel="stylesheet" href="hoy-estados-v2.css">
+</head>
+<body>
+  <div class="phone" id="phone">
+    <header class="top"><span class="brand">COME <em>FELIZ</em></span><span class="today">HOY</span></header>
+    <main id="content" tabindex="-1"></main>
+    <nav class="tabs" aria-label="Secciones">
+      <span class="tab active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3v3H7z"/></svg><span>Hoy</span></span>
+      <span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 18v-5h3v5m3 0V9h3v9m3 0V5h3v13"/></svg><span>Progreso</span></span>
+      <span class="tab center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Registrar</span></span>
+      <span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v14H9l-5 3V4z"/><circle cx="12" cy="9" r="2"/><path d="M8 15c.4-1.5 1.8-2.5 4-2.5s3.6 1 4 2.5"/></svg><span>Coach</span></span>
+      <span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.5 2 1.7.7 1.8-1 2.8 2.8-1 1.8.7 1.7 2 .5v4l-2 .5-.7 1.7 1 1.8-2.8 2.8-1.8-1-1.7.7-.5 2h-4l-.5-2-1.7-.7-1.8 1-2.8-2.8 1-1.8-.7-1.7-2-.5v-4l2-.5.7-1.7-1-1.8L6 4.7l1.8 1 1.7-.7.5-2z"/><circle cx="12" cy="13" r="3"/></svg><span>Ajustes</span></span>
+    </nav>
+  </div>
+  <script>
+    const p=new URLSearchParams(location.search),state=p.get('state')||'empty',theme=p.get('theme')||'light',w=p.get('w')==='320'?320:390;
+    const phone=document.getElementById('phone'),content=document.getElementById('content');
+    phone.classList.toggle('dark',theme==='dark');phone.classList.toggle('compact',w===320);
+    phone.style.width=w+'px';phone.style.height=(w===320?700:844)+'px';
+    const shoe='<svg class="shoe" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 31c9-1 14-8 17-16l8 6c4 3 6 7 13 10v9H8c-3 0-4-3-3-9zM8 35h35M23 24l-5 4m11-1-5 4"/></svg>';
+    const info='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9h.01"/></svg>';
+    const hero='<section class="hero"><img src="../revision-editorial-2026-11-26/aprobados/06-caminata.png" alt="Hombre caminando en el Malecón de Santo Domingo"><div class="hero-shade"></div><div class="hero-copy"><p class="eyebrow">MOVIMIENTO EN TU DÍA</p><h1>Tu día, a tu ritmo.</h1><p>Camina a tu ritmo. Registra tus series en Entrenar.</p></div></section>';
+    const badge='<span class="badge">Datos de ejemplo</span>';
+    const water=(kind)=>{
+      if(kind==='loading')return '<section class="card water"><div class="row"><h2>Agua</h2><span class="small-label">Leyendo</span></div><div class="skeleton metric-skeleton"></div><div class="skeleton bar-skeleton"></div><p>Verificando tus registros de agua.</p></section>';
+      const noGoal=kind==='no_goal';
+      return '<section class="card water"><div class="row"><h2>Agua</h2><button class="pencil" type="button" aria-label="Editar total">✎</button></div><p class="water-value">0 <span>'+ (noGoal?'ml · Sin meta':'/ 2,000 ml') +'</span></p>'+
+        (noGoal?'<p class="water-note">Puedes registrar agua sin fijar una meta.</p>':'<div class="scale"><div class="track"><i></i></div><div class="ticks"><span>0</span><span>1,000</span><span>2,000</span></div></div>')+
+        '<button class="action water-action" type="button">+ 250 ml</button><div class="water-edit"><button class="text-action" type="button" disabled>Quitar un vaso</button></div></section>';
+    };
+    const movement=(kind)=>kind==='loading'?'<section class="card movement"><h2>Movimiento</h2><div class="skeleton metric-skeleton"></div><p>Verificando actividad.</p></section>':'<section class="card movement"><div class="row"><h2>Movimiento</h2><button class="info" type="button" aria-label="Información sobre movimiento">'+info+'</button></div><div class="movement-body">'+shoe+'<p>Sin movimiento registrado</p><small>Series de Entrenar; no cuenta pasos.</small></div><button class="movement-cta" type="button" data-destination="/workout">Entrenar hoy →</button></section>';
+    const meal=(kind)=>'<section class="meal card"><div class="meal-copy"><h2>Tu comida de hoy</h2><p>'+(kind==='loading'?'Verificando comidas registradas.':'Aún no has registrado comida hoy.')+'</p><button class="meal-cta" type="button" data-destination="/add">Añadir comida →</button></div><div class="meal-photo"><img src="../revision-editorial-2026-11-26/aprobados/07-plato-dominicano.png" alt="Plato ilustrativo de pollo, arroz con habichuelas y aguacate"><span class="caption">Foto ilustrativa</span></div></section>';
+    const error=state==='update_error'?'<aside class="alert" role="alert"><strong>No pudimos actualizar</strong><p>Se muestran los últimos datos cargados: sin registros. Reintentar vuelve a leer el diario.</p><button type="button">Reintentar lectura</button></aside>':'';
+    const lead=state==='loading'?'Cargando tu día':state==='update_error'?'Tu día, última lectura':'Hoy';
+    const detail='<section class="card detail"><h2>Tu día en detalle</h2><p>Las cifras se actualizan cuando registras alimentos, agua o actividad.</p></section>';
+    content.innerHTML='<section class="intro"><p class="eyebrow">TU DÍA · RESUMEN</p><h1>'+lead+'</h1><p>Comida, agua y movimiento a tu ritmo.</p></section>'+error+hero+'<div class="twocol">'+water(state)+movement(state)+'</div>'+meal(state)+detail+badge;
+    if(p.get('review')==='bottom')window.addEventListener('load',()=>setTimeout(()=>{content.scrollTop=content.scrollHeight},60));
+  </script>
+</body>
+</html>
