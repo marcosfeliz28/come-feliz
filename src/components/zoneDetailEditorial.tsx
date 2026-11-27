@@ -12,7 +12,7 @@ import { ownExerciseVideo, DEFAULT_CHARACTER } from '../lib/exerciseVideos';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { canonicalOwnId, ownExercises, type OwnExercise, type OwnZone } from '../lib/ownExercises';
 import { type DetailZone, exercisesForDetail } from '../lib/trainingZones';
-import { medallionBox } from '../lib/zoneMedallion';
+import { MEDALLION_SPOTS, medallionBox } from '../lib/zoneMedallion';
 import { CONTENT_MAX_WIDTH, edType, font, useColors } from '../theme';
 import { BodyMap, type BodyCrop } from './BodyMap';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, EdScreen } from './editorial';
@@ -194,6 +194,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
   const spot = medallionBox(zone, column);
   const edge = spot.side === 'right' ? { right: spot.edge } : { left: spot.edge };
   const size = spot.size;
+  const crop = MEDALLION_SPOTS[zone].crop;
   return (
     <EdScreen scrollRef={scroll} contentStyle={{ paddingBottom: ED.group + insets.bottom }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 58, marginHorizontal: ED.inset, borderBottomWidth: 1, borderBottomColor: c.edBorder }}>
@@ -227,7 +228,12 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
           style={{ position: 'absolute', top: spot.top, ...edge, width: size, height: size, borderRadius: size / 2, overflow: 'hidden', borderWidth: 2, borderColor: '#F7F5F1', backgroundColor: '#F7F1E7', alignItems: 'center', justifyContent: 'center' }}
         >
           {art.medallion ? (
-            <Image source={art.medallion} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
+            <Image
+              source={art.medallion}
+              accessible={false}
+              resizeMode="cover"
+              style={crop ? { position: 'absolute', width: size * crop.scale, height: size * crop.scale, left: size * crop.left, top: size * crop.top } : { width: '100%', height: '100%' }}
+            />
           ) : art.map ? (
             <View pointerEvents="none">
               <BodyMap side={art.map.side} selected={art.map.zone} width={size} crop={art.map.crop} showControls={false} />

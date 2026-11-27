@@ -13,7 +13,14 @@ export type MedallionSpot = {
   top: number;
   /** Diameter at 390 and at 320 px of width. */
   size: readonly [at390: number, at320: number];
+  /**
+   * Layout-only crop of the image inside the circle (the circle clips it): the image is `scale` times the circle, placed at
+   * `left`/`top` as fractions of the circle's side. Never touches the image file.
+   */
+  crop?: MedallionCrop;
 };
+
+export type MedallionCrop = { scale: number; left: number; top: number };
 
 const spot = (side: 'left' | 'right', top: number, size: number): MedallionSpot => ({ side, edge: [18, 16], top, size: [size, Math.min(size, 92)] });
 
@@ -27,8 +34,9 @@ export const MEDALLION_SPOTS: Readonly<Record<DetailZone, MedallionSpot>> = {
   abs: spot('left', 8, 106),
   // preview.html: the default (right 18, top 17, 106) for these three; Deltoides moved down to clear the dumbbell (top 145, 96).
   deltoids: spot('right', 145, 96),
-  // Bíceps: ChatGPT paused the smaller size (the muscle reads too small); it keeps the preview.html default for now.
-  biceps: spot('right', 17, 106),
+  // Bíceps: ChatGPT's second framing (QA-MEDALLONES-320-390-2026-11-27.md, «Segundo encuadre de Bíceps»): right 18 / 14, top 17,
+  // 96 / 78, the image at 150% x 150%, left -70% and top -28% inside the circle.
+  biceps: { side: 'right', edge: [18, 14], top: 17, size: [96, 78], crop: { scale: 1.5, left: -0.7, top: -0.28 } },
   triceps: spot('right', 17, 106),
   forearms: spot('right', 17, 106),
 };
