@@ -1393,6 +1393,7 @@ export const es = {
     viewByMuscle: 'Ver por músculo',
     viewByZones: 'Ver por zonas',
     pickZone: 'Elige una zona',
+    zoneDetailSubtitle: "Explora los ejercicios de esta zona",
     zoneChestSub: 'Parte frontal del pecho',
     zoneGlutesSub: 'Parte posterior de la cadera',
     zoneHamstringsSub: 'Parte posterior del muslo',

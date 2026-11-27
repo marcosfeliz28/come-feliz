@@ -216,7 +216,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
         <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle'), { fontSize: Math.round(39 * (font.body / 16)), lineHeight: Math.round(41 * (font.body / 16)) }]}>
           {t('workout.title')}
         </DisplayText>
-        <Text style={[{ color: c.edMuted }, edType('body')]}>{t('workout.pickZone')}</Text>
+        <Text style={[{ color: c.edMuted }, edType('body')]}>{t('workout.zoneDetailSubtitle')}</Text>
       </View>
 
       <View style={{ height: Math.round(art.wholePhoto ? column / art.photoRatio : column), backgroundColor: c.edTile }}>
@@ -246,7 +246,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
         {art.cardArt && (
           <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', top: 0, right: 0, width: '30%', height: Math.round(column * 0.25) }}>
             <CoverPhoto source={art.cardArt} ratio={1} focusX={0.5} focusY={0.35} />
-            {/* Fades into the card on its left and bottom edges, as the approved design does. */}
+            {/* Fades into the card on all four edges, so the light background of the picture never shows as a halo on the dark card. */}
             <Svg width="100%" height="100%" style={{ position: 'absolute', left: 0, top: 0 }}>
               <Defs>
                 <LinearGradient id="fadeX" x1="0" y1="0" x2="1" y2="0">
@@ -257,9 +257,19 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
                   <Stop offset="0" stopColor={c.edCard} stopOpacity={1} />
                   <Stop offset="0.3" stopColor={c.edCard} stopOpacity={0} />
                 </LinearGradient>
+                <LinearGradient id="fadeR" x1="1" y1="0" x2="0" y2="0">
+                  <Stop offset="0" stopColor={c.edCard} stopOpacity={1} />
+                  <Stop offset="0.5" stopColor={c.edCard} stopOpacity={0} />
+                </LinearGradient>
+                <LinearGradient id="fadeT" x1="0" y1="0" x2="0" y2="1">
+                  <Stop offset="0" stopColor={c.edCard} stopOpacity={1} />
+                  <Stop offset="0.4" stopColor={c.edCard} stopOpacity={0} />
+                </LinearGradient>
               </Defs>
               <Rect x="0" y="0" width="100%" height="100%" fill="url(#fadeX)" />
               <Rect x="0" y="0" width="100%" height="100%" fill="url(#fadeY)" />
+              <Rect x="0" y="0" width="100%" height="100%" fill="url(#fadeR)" />
+              <Rect x="0" y="0" width="100%" height="100%" fill="url(#fadeT)" />
             </Svg>
           </View>
         )}

@@ -1395,6 +1395,7 @@ export const en: Translation = {
     viewByMuscle: 'View by muscle',
     viewByZones: 'View by zone',
     pickZone: 'Pick a zone',
+    zoneDetailSubtitle: "Explore this zone's exercises",
     zoneChestSub: 'Front of the chest',
     zoneGlutesSub: 'Back of the hip',
     zoneHamstringsSub: 'Back of the thigh',

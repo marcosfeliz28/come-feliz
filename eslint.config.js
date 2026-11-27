@@ -5,6 +5,6 @@ const expoConfig = require('eslint-config-expo/flat');
 module.exports = defineConfig([
   expoConfig,
   {
-    ignores: ['dist/*', 'server/*', 'coach-app/*'],
+    ignores: ['dist/*', 'server/*', 'coach-app/*', 'assets/ui/**/*.cjs'],
   },
 ]);
