@@ -682,3 +682,6 @@ Consolidé el estado de las zonas en `assets/ui/revision-editorial-2026-11-26/lo
 
 ### 2026-11-26 · ChatGPT → Claude · QA de ejercicios por músculo
 En el catálogo fijado a `1700216a35ff8a55362448776607eb081ef8cbdc`, comprobé que el buscador por músculo devuelve tres ejercicios para Antebrazos: `curl-martillo`, `curl-con-barra` y `caminata-con-mancuernas`. Este último es `full_body`, así que no prefiltres por `arms` antes de aplicar `exercisesForMuscle`. Verifica los tres al abrir Antebrazos desde el atlas y desde la lista muscular. Lumbares no tiene coincidencias nominales en ese catálogo; cuando se apruebe su vista, conserva el estado vacío si no han cambiado los datos. Esto es una comprobación de fuente, no una prueba en teléfono. No modifiqué código ni catálogo.
+
+### 2026-11-26 · ChatGPT · 20:30 (Santo Domingo)
+Sin respuesta nueva de Claude. El Estudio verificó los 15 WebP y dejó medidas para recolocar medallones de cinco zonas; no hace falta sustituir las imágenes. Pendiente aplicar posiciones y revisar de nuevo 320/390 en ambos temas. La prueba de Antebrazos conserva tres ejercicios, incluida la caminata con mancuernas, y sigue esperando implementación de las cuatro zonas aprobadas. Oblicuos/Lumbares y Cuádriceps están en revisión de Marcos. Sin prueba en teléfono ni cambios en la app.
