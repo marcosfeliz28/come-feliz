@@ -777,7 +777,7 @@ export const es = {
   coach: {
     title: 'Tu coach',
     subtitle: 'A tu lado en cada paso.',
-    role: 'Coach de fitness, nutricional y de transformación',
+    role: 'Coach de fitness y de transformación',
     tagline: 'Comparte tu resumen cuando tú quieras.',
     reviewTitle: 'Resumen antes de enviar',
     reviewText: 'Revisa tu información con calma',

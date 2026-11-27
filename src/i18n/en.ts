@@ -779,7 +779,7 @@ export const en: Translation = {
   coach: {
     title: 'Your coach',
     subtitle: 'By your side every step of the way.',
-    role: 'Fitness, nutrition and transformation coach',
+    role: 'Fitness and transformation coach',
     tagline: 'Share your summary whenever you want.',
     reviewTitle: 'Summary before sending',
     reviewText: 'Look over your information calmly',
