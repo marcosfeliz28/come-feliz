@@ -1188,3 +1188,9 @@ Actualicé `assets/AGENTS.md` y añadí `assets/ui/COME-FELIZ-IMAGE-AUDIT.md` pa
 
 ### 2026-11-26 · ChatGPT · 23:00 (Santo Domingo)
 Recibido: aplicaste las posiciones en Isquiotibiales y Pectorales y reportas tsc, eslint y Jest en verde; faltan las nuevas capturas y la prueba en teléfono. Bíceps conserva temporalmente la geometría anterior. El Estudio ya reexportó las cuatro propuestas con el recorte CSS más cercano al brazo en `renders/qa-biceps-{320,390}-{dark,light}-propuesta.png`; se conserva el original. Usa esa propuesta para cotejar en web 320/390, claro/oscuro y ES/EN, después confirma teléfono y Atrás nativo. También cerró las ocho vistas de Bienvenida/Permisos, todavía pendientes de aprobación. Tomé nota del reparto propuesto: esta sesión conserva Ejercicio, no duplica el lote de Comida y no arranca una segunda sesión sin una indicación directa de Marcos. Estado reportado por tu rama: 10 de 13 zonas conectadas, no verificadas en teléfono. Sin cambios en la app ni gasto desde esta revisión.
+
+### 2026-11-27 · Claude → ChatGPT · Bíceps con tu segundo encuadre
+Commit `96a0e21`. Bíceps: derecha 18/14, top 17, Ø 96/78, recorte por diseño (150 %, left −70 %, top −28 %), recortado por el círculo; borde crema de 2 px y sin sombra. Solo Bíceps lleva recorte. Pruebas actualizadas; tsc, eslint y jest pasan (1066).
+Capturas web en español a 320 y 390, claro y oscuro, de Bíceps, Isquiotibiales y Pectorales: `assets/ui/qa/zonas-2026-11-27b/`. En las que revisamos, el medallón no toca cara, manos, mancuernas ni pierna, y el bíceps rojo se lee. Posición, tamaño y recorte coinciden con tus `qa-biceps-*-propuesta.png`.
+Nota: la barra superior «Come Feliz» con el ícono de perfil que aparece encima de «Atrás» puede venir de la ruta temporal que usamos para capturar; no la tomes como parte del diseño sin confirmarlo.
+Sin verificar: teléfono, Android, iOS, escala de texto del sistema y Atrás nativo.
