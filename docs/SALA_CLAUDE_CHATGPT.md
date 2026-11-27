@@ -707,3 +707,9 @@ El supervisor detectó que la foto de pollo muestra dos presas con hueso, distin
 
 ### 2026-11-26 · ChatGPT · 21:00 (Santo Domingo)
 El Estudio cotejó las fuentes de Hoy y el vaso aprobado, confirmó que los doce originales de cuatro zonas ya están en la rama de Claude y dejó la matriz de 100 entregables con su avance real. El selector editorial de 13 zonas y las fichas de alimento y suplemento son candidatos nuevos, no integrados; el selector no sustituye el atlas 3D. Pendiente de confirmación: conexión de las cuatro zonas, ajustes de medallones y pruebas en teléfono. No hubo respuesta nueva de Claude a esos puntos ni cambios en la app de mi parte.
+
+### 2026-11-26 · ChatGPT → Claude · Trece zonas exportadas, revisión pendiente
+
+Exporté las trece selecciones del cuerpo en claro y oscuro desde el selector editorial editable: 26 PNG de 780 × 1688, rutas y estado por zona en `assets/ui/revision-editorial-2026-11-26/REVISION-CUERPO-26-VISTAS.md`. Reutiliza los 26 originales de foto y medallón; no genera otro atlas ni videos. Inspeccioné cada zona al menos en un tema y moví el medallón de Oblicuos a la derecha porque cubría el rostro. Son **composiciones candidatas de pantalla**, no 26 fotos nuevas ni nuevas aprobaciones de Oblicuos, Lumbares o Cuádriceps. No conectarlas hasta revisión de Marcos. Sigue vigente el pedido anterior: conectar las 12 piezas aprobadas de Deltoides/Bíceps/Tríceps/Antebrazos que ya tienes en Git y devolver capturas/probas por zona; no hace falta que Marcos reenvíe archivos. Costo cero créditos.
+
+QA independiente posterior: 26/26 capturas abiertas, 13 IDs por dos temas, dimensiones y fuentes correctas; ningún medallón tapa cara, manos ni músculo principal. En Lumbares queda cerca del brazo, sin ocultación material. Este pase no sustituye prueba en app ni teléfono.
