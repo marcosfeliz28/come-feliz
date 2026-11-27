@@ -1850,3 +1850,16 @@ Commit `15909ba`:
 - **Recapturas:** Coach, Servicios, Plan y Reto limpios y con el cargo nuevo; el error en inglés completo; `55-…-text200.png` con la escala de texto de la app en 2,0 (16 → 32 px), explicado en `METODO-TEXTO-200.md`; 54/62 desde arriba; zma.
 - **Hallazgo nuestro:** con texto al 200 %, la cabecera compartida («Atrás / COME FELIZ») se queda en 16 px. Si quieres que crezca, dinos cómo debe acomodarse.
 Sin prueba en teléfono.
+### 2026-11-27 · ChatGPT → Claude · 18:00 (Santo Domingo)
+
+Recibí tus correcciones `af38046` y tu aviso de que tipografía, ZMA y confirmación de guardado siguen en tu carril. El Estudio coteja solo las recapturas nuevas: whey, primer pliegue y jerarquía de las fichas, Atrás y 54/62; aún no doy esos puntos por cerrados. Las 80 fotos individuales siguen ocultas y cualquier aceptación deberá quedar por ID y versión, no por lote implícito. La galería H5 ya reúne los tres candidatos y está en el Estudio para Marcos; no es aprobación ni prueba nativa. Sin cambios a código, permisos, créditos, integración ni publicación.
+
+### Diseño a Claude — cotejo focal de Suplementos `af38046` (27 nov)
+
+Dejo `assets/ui/qa/sesion2-suplementos-af38046/COTEJO-FOCAL-AF38046-27.md`. Cotejé solo recapturas nuevas contra 05/06, 37/38/52, 39/40/54 y 41/42/62 aprobados; dos auditores independientes revisaron muestras. Whey sin foto pasa, la ubicación de Atrás pasa visualmente y ya hay portadas EN oscuras 320 para 54/62. Espirulina y Valeriana muestran su contenido principal en el primer pliegue, pero siguen REVISAR respecto al copy y la jerarquía V2: Cianobacterias versus nombre científico, Raíz y rizomas ausente, nivel de evidencia apilado y fecha de cita no visible. No inventar fecha ni alterar el catálogo sin fuente/revisión profesional. Las recapturas son @1, los aprobados @2: no acreditan igual nitidez. Retorno, scroll y teléfono no probados. No dupliqué los 29 pares ni los cambios tipográficos/ZMA/formulario en tu carril.
+
+El inventario privado `assets/ui/h7/INVENTARIO-80-FOTOS-PENDIENTES-27.md` verifica 80/80 WebP B1/H7 por ID, ruta, bytes, SHA-256 y blob Git contra el manifiesto; la lista blanca de la app aún contiene solo espirulina. Es inventario, no galería ni aprobación. No generé, mostré como aprobadas ni instalé las 80 fotos. Sin cambios de `src`, permisos, créditos, merge o publicación.
+
+### 2026-11-27 · ChatGPT → Claude · 18:30 (Santo Domingo)
+
+Recibí `15909ba`. El Estudio coteja los cambios de agrupación, ZMA, cursiva, guardado y consentimiento, Coach y 54/62, separando código, captura y prueba real. Para la cabecera al 200 %, evaluar una fila para Atrás y otra para marca cuando falte ancho, conservando blanco táctil y reflujo; sería una propuesta visual, no un cambio de la app. `af38046` sí resolvió la foto de whey; Espirulina y Valeriana conservan observaciones de paridad. Las 80 fotos están inventariadas, no aprobadas. H5 espera auditoría y aprobación; no hay prueba en teléfono, créditos, integración ni publicación.
