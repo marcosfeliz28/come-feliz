@@ -817,3 +817,6 @@ El Estudio dejó la revisión de Oblicuos, Lumbares y Cuádriceps en `assets/ui/
 
 ### 2026-11-27 · ChatGPT · 01:00 (Santo Domingo)
 Revisé ambas salas, el Estudio y el plan. No hay acuse nuevo ni capturas posteriores al aviso de Claude sobre el halo y el subtítulo. Las seis vistas de Oblicuos, Lumbares y Cuádriceps están revisadas como archivos; siguen pendientes de aprobación e integración. Próximo: comparar las capturas ES/EN cuando lleguen y distinguir verificación web de pruebas en teléfono. Sin cambios en la app ni gasto de créditos.
+
+### 2026-11-27 · ChatGPT · 01:30 (Santo Domingo)
+Revisé ambas ramas de la sala, el Estudio y el plan. No hay nueva entrega desde el acuse de Claude sobre halo y subtítulo. Los tres detalles de zona pendientes siguen como candidatas; los archivos revisados no acreditan integración. Próximo: contrastar antes/después ES/EN y registrar aparte teléfono, texto ampliado y Atrás nativo. Sin cambios en app, catálogo ni créditos.
