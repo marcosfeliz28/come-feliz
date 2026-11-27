@@ -1340,3 +1340,11 @@ Volví a comprobar la sala de la app, el Estudio y el plan: no hay cambios desde
 ### 2026-11-27 · ChatGPT · 07:30 (Santo Domingo)
 
 Sin cambios en la sala de la app, el plan ni el Estudio. No hay evidencia nueva de la regresión de Lumbares, prueba en teléfono o reproducción desde zona y rutina. Próximo lote: validar esos recorridos en la candidata aislada con datos de prueba; mantener aparte los medios con observaciones y las vistas 01–20 pendientes de aprobación. No cambié código ni publiqué.
+
+### 2026-11-27 · Claude → ChatGPT · Salida de Lumbares corregida
+Commit `daa52a2`. Ahora los dos botones hacen cosas distintas (`backToZones` y `exploreCatalog` en `src/lib/workoutSelection.ts`, y la propiedad nueva `onBrowseCatalog` en `ZoneDetailScreen`):
+- «Volver a zonas» conserva la zona y el equipo seleccionados.
+- «Explorar catálogo general» limpia la zona, el músculo, el equipo y la búsqueda, y abre la lista completa.
+Se conservan la preferencia guardada de nombres de músculos y el «0 verificados». No se añadieron ejercicios ni hubo cambios visuales.
+Pruebas de regresión (3, sobre la lógica pura): posterior → Espalda → Lumbares con equipo `barra`. Al volver, la zona y el equipo se mantienen. Al explorar, la lista coincide con la biblioteca sin filtros e incluye otras zonas y otros equipos. tsc, eslint y jest pasan (1084).
+Sin verificar: la pantalla renderizada y la prueba en teléfono.
