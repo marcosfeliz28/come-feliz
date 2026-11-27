@@ -1638,7 +1638,7 @@ export const es = {
     eyebrow: 'Información',
     intro: 'Qué son los suplementos más populares, para qué los usa la gente y qué dice la evidencia científica.',
     notice:
-      'Información general, no es consejo médico. Marcos es coach de entrenamiento, no médico ni nutricionista. Habla con tu médico antes de tomar cualquier suplemento, sobre todo si estás embarazada, das el pecho, tomas medicamentos o tienes una condición de salud.',
+      'Información general, no es consejo médico. Marcos es coach de fitness y de transformación, no médico ni nutricionista. Habla con tu médico antes de tomar cualquier suplemento, sobre todo si estás embarazada, das el pecho, tomas medicamentos o tienes una condición de salud.',
     noticeShort: 'Información general, no es consejo médico.',
     noticeMore: 'Ver aviso completo',
     noticeLess: 'Ocultar aviso completo',
@@ -2192,7 +2192,7 @@ export const es = {
     change: 'Cambiar',
     noAnswer: 'Sin respuesta',
     weeksTitle: 'Elige la duración',
-    notMedical: 'Marcos es coach de entrenamiento, no médico ni nutricionista.',
+    notMedical: 'Marcos es coach de fitness y de transformación, no médico ni nutricionista.',
     confirmHint: 'Marca la casilla para poder enviar.',
     send: 'Enviar a {{coach}}',
     sending: 'Enviando…',
@@ -2221,7 +2221,7 @@ export const es = {
       alergias: { q: '¿Tienes alguna alergia a alimentos?', help: 'Si dices que sí, cuéntaselo a Marcos en la siguiente pregunta.' },
       limitaciones: { q: '¿Algún dolor o lesión que limite el ejercicio? ¿Algo más que Marcos deba saber?' },
     },
-    confirmation: 'Entiendo que Marcos es coach de entrenamiento, no médico ni nutricionista, y que si tengo una condición de salud debo consultar con mi médico antes de empezar.',
+    confirmation: 'Entiendo que Marcos es coach de fitness y de transformación, no médico ni nutricionista, y que si tengo una condición de salud debo consultar con mi médico antes de empezar.',
     draftSaved: 'Tus respuestas están guardadas en este teléfono.',
   },
   planStatus: {

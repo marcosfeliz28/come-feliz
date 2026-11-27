@@ -1640,7 +1640,7 @@ export const en: Translation = {
     eyebrow: 'Information',
     intro: 'What the most popular supplements are, what people use them for, and what the scientific evidence says.',
     notice:
-      'General information, not medical advice. Marcos is a training coach, not a doctor or a dietitian. Talk with your doctor before taking any supplement, especially if you are pregnant, breastfeeding, take medicines or have a health condition.',
+      'General information, not medical advice. Marcos is a fitness and transformation coach, not a doctor or a dietitian. Talk with your doctor before taking any supplement, especially if you are pregnant, breastfeeding, take medicines or have a health condition.',
     noticeShort: 'General information, not medical advice.',
     noticeMore: 'See full notice',
     noticeLess: 'Hide full notice',
@@ -2194,7 +2194,7 @@ export const en: Translation = {
     change: 'Change',
     noAnswer: 'No answer',
     weeksTitle: 'Choose the length',
-    notMedical: 'Marcos is a training coach, not a doctor or a nutritionist.',
+    notMedical: 'Marcos is a fitness and transformation coach, not a doctor or a nutritionist.',
     confirmHint: 'Tick the box to be able to send.',
     send: 'Send to {{coach}}',
     sending: 'Sending…',
@@ -2223,7 +2223,7 @@ export const en: Translation = {
       alergias: { q: 'Do you have any food allergies?', help: 'If you answer yes, tell Marcos in the next question.' },
       limitaciones: { q: 'Any pain or injury that limits exercise? Anything else Marcos should know?' },
     },
-    confirmation: 'I understand that Marcos is a training coach, not a doctor or a nutritionist, and that if I have a health condition I must consult my doctor before starting.',
+    confirmation: 'I understand that Marcos is a fitness and transformation coach, not a doctor or a nutritionist, and that if I have a health condition I must consult my doctor before starting.',
     draftSaved: 'Your answers are saved on this device.',
   },
   planStatus: {

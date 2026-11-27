@@ -21,12 +21,12 @@ describe('provisional questions in two languages', () => {
   it('the Spanish stays word for word', () => {
     expect(es[0]).toEqual({ id: 'objetivo', pregunta: '¿Cuál es tu objetivo principal?', tipo: 'una', opciones: ['Bajar grasa', 'Ganar músculo', 'Mantenerme y sentirme mejor'], obligatoria: true });
     expect(es[6].ayuda).toBe('Si dices que sí, cuéntaselo a Marcos en la siguiente pregunta.');
-    expect(intakeConfirmation('es')).toBe('Entiendo que Marcos es coach de entrenamiento, no médico ni nutricionista, y que si tengo una condición de salud debo consultar con mi médico antes de empezar.');
+    expect(intakeConfirmation('es')).toBe('Entiendo que Marcos es coach de fitness y de transformación, no médico ni nutricionista, y que si tengo una condición de salud debo consultar con mi médico antes de empezar.');
   });
 
   it('the English has no Spanish question text', () => {
     expect(en[0].pregunta).toBe('What is your main goal?');
-    expect(intakeConfirmation('en')).toMatch(/^I understand that Marcos is a training coach/);
+    expect(intakeConfirmation('en')).toMatch(/^I understand that Marcos is a fitness and transformation coach/);
   });
 });
 
