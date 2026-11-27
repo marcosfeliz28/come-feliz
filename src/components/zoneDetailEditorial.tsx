@@ -212,7 +212,7 @@ function ExerciseTile({ exercise, locale }: { exercise: OwnExercise; locale: 'es
 }
 
 /** «Entrenar → <zona>»: header, hero with the anatomy medallion, the zone card and the exercises of the zone's muscles. */
-export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: () => void }) {
+export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: DetailZone; onBack: () => void; onBrowseCatalog: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
@@ -317,7 +317,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
         <EdButton
           tone="ink"
           title={t(empty ? 'editorial.zoneBrowseCatalog' : art.related ? 'workout.viewRelated' : 'workout.viewExercises')}
-          onPress={empty ? onBack : () => scroll.current?.scrollTo({ y: Math.max(0, listY.current - 12), animated: true })}
+          onPress={empty ? onBrowseCatalog : () => scroll.current?.scrollTo({ y: Math.max(0, listY.current - 12), animated: true })}
         />
       </EdCard>
 

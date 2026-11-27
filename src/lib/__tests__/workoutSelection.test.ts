@@ -1,7 +1,9 @@
-import { challengeExercises, type OwnExercise } from '../ownExercises';
+import { challengeExercises, filterOwnList, ownExercises, type OwnExercise } from '../ownExercises';
 import {
+  backToZones,
   changeNames,
   changeSide,
+  exploreCatalog,
   initialSelection,
   muscleChoices,
   sanitizeMuscleNames,
@@ -97,5 +99,34 @@ describe('workout selection (zones or muscles)', () => {
     const s = selectMuscle(initialSelection('muscles'), 'quads');
     const result = selectionResults(all, s, { ...filters, query: 'zzz' });
     expect(result).toEqual({ exercises: [], muscleEmpty: false });
+  });
+
+  describe('leaving the empty Lumbares detail (posterior > Espalda > Lumbares, with equipment)', () => {
+    const lumbares = () => selectMuscle(selectZone(initialSelection('muscles'), 'back'), 'lowerBack');
+    const gear = 'barra' as const;
+
+    it('is empty and still 0 verified with the selection in place', () => {
+      const r = selectionResults(ownExercises(), lumbares(), { ...filters, gear });
+      expect(r).toEqual({ exercises: [], muscleEmpty: true });
+    });
+
+    it('«Volver a zonas» keeps the zone and the equipment; only the muscle is left', () => {
+      const s = backToZones(lumbares());
+      expect(s).toEqual({ names: 'muscles', zone: 'back', muscle: null });
+      const shown = selectionResults(ownExercises(), s, { ...filters, gear }).exercises;
+      expect(shown.length).toBeGreaterThan(0);
+      expect(shown.every((e) => e.zone === 'back' && e.gear === gear)).toBe(true);
+    });
+
+    it('«Explorar catálogo general» drops zone and muscle, keeps the names preference, and lists the whole library', () => {
+      const s = exploreCatalog(lumbares());
+      expect(s).toEqual({ names: 'muscles', zone: null, muscle: null });
+      const all = ownExercises();
+      const shown = selectionResults(all, s, filters).exercises;
+      expect(shown).toEqual(filterOwnList(all, filters));
+      expect(shown.length).toBe(all.length);
+      expect(shown.some((e) => e.zone !== 'back')).toBe(true);
+      expect(shown.some((e) => e.gear !== gear)).toBe(true);
+    });
   });
 });

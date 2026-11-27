@@ -62,6 +62,19 @@ export function changeSide(s: Selection, side: BodySideName): Selection {
   return { ...s, zone, muscle };
 }
 
+/** «Volver a zonas» on a zone detail: leaves the muscle, keeps the zone (and, in the screen, the gear). */
+export function backToZones(s: Selection): Selection {
+  return { ...s, muscle: null };
+}
+
+/**
+ * «Explorar catálogo general»: no zone, no muscle. The names mode is a saved preference, so it stays; the screen also
+ * clears the gear filter and the search.
+ */
+export function exploreCatalog(s: Selection): Selection {
+  return initialSelection(s.names);
+}
+
 export type ExerciseFilters = { query: string; gear: OwnGear | null; locale: Locale };
 
 export type SelectionResults = {

@@ -15,8 +15,10 @@ import { MUSCLE_INFO } from '../lib/muscles';
 import { filterOwnList, OWN_GEAR, type OwnGear, ownExercises } from '../lib/ownExercises';
 import { DETAIL_FOR_CARD, detailForMuscle, exercisesForZone, TRAINING_ZONES, type TrainingZone } from '../lib/trainingZones';
 import {
+  backToZones,
   changeNames,
   changeSide,
+  exploreCatalog,
   initialSelection,
   MUSCLE_NAMES_KV,
   muscleChoices,
@@ -108,7 +110,15 @@ export default function WorkoutScreen() {
         <Stack.Screen options={{ title: '', headerShown: false }} />
         <ZoneDetailScreen
           zone={detail}
-          onBack={() => (view === 'zones' ? setCard(null) : setSelection((s) => ({ ...s, muscle: null })))}
+          onBack={() => (view === 'zones' ? setCard(null) : setSelection(backToZones))}
+          onBrowseCatalog={() => {
+            // The full list: no zone, muscle, equipment or search. It is the muscle view's own list, so stay there.
+            setSelection(exploreCatalog);
+            setGear(null);
+            setQuery('');
+            setCard(null);
+            setView('muscle');
+          }}
         />
       </>
     );
