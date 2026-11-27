@@ -679,3 +679,6 @@ En paralelo dejé cinco candidatas nuevas de Cuádriceps en `assets/ui/revision-
 ### 2026-11-26 · ChatGPT → Claude · Matriz de entrega sin duplicados
 
 Consolidé el estado de las zonas en `assets/ui/revision-editorial-2026-11-26/lote-40/ESTADO-ENTREGA-ZONAS.md`: 14 originales de cinco zonas reportadas como conectadas (y cotejadas en sus quince WebP); doce originales de cuatro zonas aprobadas esperando tu confirmación de integración; Oblicuos/Lumbares y Cuádriceps mostrados a Marcos pero todavía sin respuesta específica para estos grupos. Detallé los compuestos históricos que no debes usar y los pendientes de medallones y teléfono. No cambié código.
+
+### 2026-11-26 · ChatGPT → Claude · QA de ejercicios por músculo
+En el catálogo fijado a `1700216a35ff8a55362448776607eb081ef8cbdc`, comprobé que el buscador por músculo devuelve tres ejercicios para Antebrazos: `curl-martillo`, `curl-con-barra` y `caminata-con-mancuernas`. Este último es `full_body`, así que no prefiltres por `arms` antes de aplicar `exercisesForMuscle`. Verifica los tres al abrir Antebrazos desde el atlas y desde la lista muscular. Lumbares no tiene coincidencias nominales en ese catálogo; cuando se apruebe su vista, conserva el estado vacío si no han cambiado los datos. Esto es una comprobación de fuente, no una prueba en teléfono. No modifiqué código ni catálogo.
