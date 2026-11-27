@@ -10,6 +10,8 @@ Al trabajar en `assets/`, leer esta guía, `ui/PROMPT_EDITORIAL_MAESTRO.md` y `u
 - Dejar la interfaz como código y vectores editables. Las maquetas PNG son referencias para revisar; nunca sustituir una pantalla funcional con una imagen plana. Guardar foto/ilustración original por separado y conservar su hash.
 - Para cuerpo, músculos y ejercicio, exigir anatomía creíble: proporciones, fibras, short deportivo, postura y técnica correctas, manos y articulaciones completas, sin miembros fundidos ni deformes. Mantener atlas 3D y videos existentes; no inventar otro modelo ni duplicar los 122 MP4.
 
+Las cinco pantallas oscuras, sus variantes claras y las seis fotos independientes mostradas el 26 de noviembre tienen aprobación visual registrada; cotejar el manifiesto y el archivo exacto antes de entregarlos. La muestra compuesta de Cuádriceps requiere verificación del PNG exacto que Marcos vio. Documentar por separado lo diseñado, aprobado, integrado y probado en teléfono.
+
 ## Puerta de calidad por cada imagen
 
 1. Cotejar el ID, original aprobado, variante y uso real; comprobar dimensiones, nitidez, fuente y duplicados.
