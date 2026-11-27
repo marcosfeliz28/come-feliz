@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Come Feliz · Recordatorios V6 · candidato</title><link rel="stylesheet" href="recordatorios-estados-v6.css"></head>
+<body>
+<div class="phone">
+  <header class="top"><button class="back" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg><span id="back-label"></span></button><span class="brand">COME <em>FELIZ</em></span></header>
+  <main class="scroll" id="scroll">
+    <div class="intro"><h1 id="title"></h1><p id="subtitle"></p></div>
+    <section class="access" id="access"><div class="access-icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 23h16l-2-3v-8a6 6 0 0 0-12 0v8l-2 3zM13 27a3 3 0 0 0 6 0"/><path class="slash" d="M5 5l22 22"/></svg></div><div class="access-copy"><h2 id="access-title"></h2><p id="access-text"></p><button id="access-action" type="button"></button></div></section>
+    <div class="section-title"><h2 id="meals-title"></h2><button id="edit-times" type="button"></button></div>
+    <section class="card" id="meals"></section>
+    <h2 class="section-title" id="water-title"></h2><section class="card" id="water"></section>
+    <h2 class="section-title" id="quiet-title"></h2><section class="card" id="quiet"></section>
+    <h2 class="section-title" id="days-title"></h2><section class="card days-card"><div class="days" id="days"></div><p id="days-note"></p></section>
+    <section class="routine"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11"/><path d="M16 9v7l5 3"/></svg><div><h2 id="routine-title"></h2><p id="routine-text"></p></div></section>
+    <button class="how" type="button" id="how"></button>
+  </main>
+</div>
+<script>
+const q=new URLSearchParams(location.search),state=['web','off','blocked','granted'].includes(q.get('state'))?q.get('state'):'off',lang=q.get('lang')==='en'?'en':'es',theme=q.get('theme')==='dark'?'dark':'light',w=q.get('w')==='320'?320:390;
+const copy={
+es:{back:'Atrás',title:'Recordatorios',subtitle:'Mantén tus hábitos, sin complicaciones.',meals:'Comidas',edit:'Editar horarios',water:'Agua',quiet:'Horario de descanso',days:'Días',routine:'Ajusta los horarios a tu rutina',routineText:'Puedes cambiarlos cuando quieras.',how:'Cómo funcionan los recordatorios',breakfast:'Desayuno',lunch:'Almuerzo',dinner:'Cena',waterValue:'Cada 2 horas · 10:00\u00a0a\u00a020:00',daysAll:'Días seleccionados: todos. Toca un día para quitarlo.',daysSome:'Días seleccionados: los marcados. Siempre queda al menos uno.',week:['lun','mar','mié','jue','vie','sáb','dom'],webWarn:'En la web no suena',permissionWarn:'No sonará hasta que permitas las notificaciones',access:{web:['En la web no hay notificaciones','Puedes elegir tus horarios aquí, pero los recordatorios solo suenan en la app del teléfono.'],off:['Notificaciones desactivadas','Actívalas para recibir tus recordatorios de comidas y agua.','Activar notificaciones'],blocked:['Notificaciones bloqueadas','Come Feliz no puede avisarte. Puedes permitirlo en los ajustes del teléfono.','Abrir ajustes'],granted:['Notificaciones permitidas','Activa abajo los recordatorios que quieras.']}},
+en:{back:'Back',title:'Reminders',subtitle:'Keep up your habits, without the hassle.',meals:'Meals',edit:'Edit times',water:'Water',quiet:'Rest time',days:'Days',routine:'Fit the times to your routine',routineText:'You can change them whenever you like.',how:'How reminders work',breakfast:'Breakfast',lunch:'Lunch',dinner:'Dinner',waterValue:'Every 2 hours · 10:00\u00a0to\u00a020:00',daysAll:'Selected days: every day. Tap a day to remove it.',daysSome:'Selected days: the marked days. At least one stays selected.',week:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],webWarn:'Doesn’t go off on the web',permissionWarn:'Won’t go off until you allow notifications',access:{web:['There are no notifications on the web','You can choose your times here, but reminders only go off in the phone app.'],off:['Notifications are off','Turn them on to get your meal and water reminders.','Turn on notifications'],blocked:['Notifications are blocked','Come Feliz can’t remind you. You can allow it in your phone settings.','Open settings'],granted:['Notifications allowed','Turn on the reminders you want below.']}}
+};
+const c=copy[lang],e=id=>document.getElementById(id);document.documentElement.lang=lang;document.documentElement.style.width=w+'px';document.body.style.width=w+'px';document.body.className=theme+' '+(w===320?'compact':'');document.querySelector('.phone').style.width=w+'px';document.querySelector('.phone').style.height=(w===320?700:844)+'px';
+for(const [id,val] of [['back-label',c.back],['title',c.title],['subtitle',c.subtitle],['meals-title',c.meals],['edit-times',c.edit],['water-title',c.water],['quiet-title',c.quiet],['days-title',c.days],['routine-title',c.routine],['routine-text',c.routineText],['how',c.how]])e(id).textContent=val;
+e('access-title').textContent=c.access[state][0];e('access-text').textContent=c.access[state][1];if(c.access[state][2])e('access-action').textContent=c.access[state][2];else e('access-action').hidden=true;if(state==='web'||state==='blocked')e('access').classList.add('caution');if(state==='web')e('access').classList.add('web');
+const bell='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M6 21h16l-2-3v-6a6 6 0 0 0-12 0v6l-2 3zM11 24a3 3 0 0 0 6 0"/></svg>',glass='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14 3c-3 5-7 9-7 14a7 7 0 0 0 14 0c0-5-4-9-7-14z"/></svg>',moon='<svg viewBox="0 0 28 28" aria-hidden="true"><path d="M21 20A9 9 0 0 1 8 7a9 9 0 1 0 13 13z"/></svg>';
+const savedOn=(state==='web'||state==='blocked');const warn=savedOn?(state==='web'?c.webWarn:c.permissionWarn):'';
+function row(icon,title,value,on,warning=''){return `<div class="row"><span class="row-icon">${icon}</span><div class="row-copy"><strong>${title}</strong><span>${value}</span>${warning?`<small>${warning}</small>`:''}</div><button class="switch ${on?'on':''}" type="button" role="switch" aria-checked="${on}" aria-label="${title}"><i></i></button><span class="chevron" aria-hidden="true">›</span></div>`}
+e('meals').innerHTML=row(bell,c.breakfast,'08:00',savedOn,warn)+row(bell,c.lunch,'12:30',false)+row(bell,c.dinner,'19:00',false);
+e('water').innerHTML=row(glass,c.water,c.waterValue,false);e('quiet').innerHTML=row(moon,c.quiet,'22:00 – 07:00',false);
+const dayOff=savedOn; e('days').innerHTML=c.week.map((d,i)=>`<button type="button" class="day ${i===6&&dayOff?'':'selected'}" aria-pressed="${i===6&&dayOff?'false':'true'}">${d}</button>`).join('');e('days-note').textContent=dayOff?c.daysSome:c.daysAll;
+if(['middle','bottom'].includes(q.get('review')))window.addEventListener('load',()=>setTimeout(()=>{const s=e('scroll');s.scrollTop=q.get('review')==='middle'?(s.scrollHeight-s.clientHeight)/2:s.scrollHeight-s.clientHeight},150));
+</script>
+</body></html>
