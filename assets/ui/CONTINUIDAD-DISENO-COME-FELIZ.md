@@ -28,3 +28,7 @@ Fotografía real dominicana, materiales naturales, profundidad y luz de estudio 
 - Los primeros lotes H2/H3/H5/H6/H8 de esta sesión son candidatos; distinguirlos de imágenes que Marcos aprobó en turnos previos. El registro por archivo está en sus fichas y en la sala.
 
 No existe un turno de API abierto para siempre. Una automatización posterior tiene frecuencia máxima de **una hora**; no equivale a vigilancia cada 30 minutos. Dentro de un turno activo, releer la sala aproximadamente cada 30 minutos y seguir con trabajo independiente si no hay novedad.
+
+## Lote posterior · Registrar V3b
+
+- `assets/ui/h2-h3/REVISION-REGISTRAR-V3B-27.md` contiene seis candidatos claro/oscuro: búsqueda sin resultados, error de conexión del escáner y creación de alimento propio. Fuente editable, 30 controles PNG 390/320, manifiesto `b8ca46ac.`, A/B/C PASS estático final. Corregido el copy de kcal obligatorias y macros vacíos a cero antes del dictamen. Falta revisión de Marcos e integración/prueba real de Claude; no confundir con Registrar V3 ni con las 62 pantallas aprobadas de Sesión 2.

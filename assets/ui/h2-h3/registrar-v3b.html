@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Come Feliz · Registrar V3b</title>
+  <link rel="stylesheet" href="registrar-v3.css">
+  <link rel="stylesheet" href="registrar-v3b.css">
+</head>
+<body>
+  <div id="screen" class="phone stack">
+    <header><button type="button" class="back" aria-label="Volver">‹</button><span class="brand">COME <em>FELIZ</em></span><span class="header-spacer"></span></header>
+    <main id="content"></main>
+  </div>
+  <script>
+    const q=new URLSearchParams(location.search), state=['search_empty','scan_error','custom_food'].includes(q.get('state'))?q.get('state'):'search_empty';
+    const dark=q.get('theme')==='dark', compact=q.get('w')==='320';
+    const screen=document.getElementById('screen'),content=document.getElementById('content');
+    screen.classList.toggle('dark',dark);screen.classList.toggle('compact',compact);
+    screen.style.width=(compact?320:390)+'px';screen.style.height=(compact?700:844)+'px';
+    const lead=(eyebrow,title,sub)=>`<section class="lead"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p class="lede">${sub}</p></section>`;
+    const search=lead('REGISTRAR · BÚSQUEDA','Añadir a almuerzo','Busca un alimento o crea uno con los datos de su etiqueta.')+'<div class="query"><label for="query">Buscar alimento</label><div><input id="query" type="search" value="plato de prueba" aria-label="Buscar alimento"><button type="button" aria-label="Borrar búsqueda">×</button></div><small>Consulta ficticia para revisar el estado.</small></div><section class="empty-result"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="33" cy="33" r="22"/><path d="m49 49 19 19M22 33h22"/></svg><h2>Sin resultados</h2><p>Prueba otra palabra o crea el alimento con los datos de su etiqueta.</p><button class="primary" type="button">Crear el alimento</button></section><button class="secondary full" type="button">Buscar «plato de prueba» en productos de supermercado</button>';
+    const corners='<div class="scan-corners"><i></i><i></i><i></i><i></i></div>';
+    const scan=lead('REGISTRAR · ESCÁNER','No se pudo conectar','Revisa tu internet y vuelve a intentar la consulta de este código.')+'<div class="camera-stage">'+corners+'<div class="scan-overlay"><p class="eyebrow">CÓDIGO FICTICIO · EJEMPLO</p><strong>7500000000008</strong><p>No se añadió nada a tu diario.</p><button class="primary" type="button">Reintentar</button><button class="secondary" type="button">Escanear otro</button></div></div>';
+    const field=(label,placeholder,value='',type='text')=>`<label class="field"><span>${label}</span><input type="${type}" value="${value}" placeholder="${placeholder}"></label>`;
+    const custom=lead('REGISTRAR · ALIMENTO PROPIO','Crear alimento','Copia los valores de la etiqueta y revisa la porción antes de guardarlo.')+'<p class="example-tag">Código ficticio de ejemplo</p><section class="form-card"><h2>Identificación</h2>'+field('Nombre','Ej. Yogur de fresa')+field('Marca (opcional)','Si aparece en la etiqueta')+field('Código de barras (opcional)','', '7500000000008')+'</section><section class="form-card"><h2>Porción</h2>'+field('Porción','Ej. 1 envase')+field('Gramos (o ml) por porción','100','100','number')+'</section><section class="form-card"><h2>Valores por porción</h2><p>Indica las calorías de la etiqueta. Los macronutrientes en blanco se guardan como 0.</p><div class="numbers">'+field('Energía · kcal','0','','number')+field('Proteína · g','0','','number')+field('Carbohidratos · g','0','','number')+field('Grasas · g','0','','number')+'</div></section><button class="primary save" type="button">Guardar</button><p class="small-note">Guardar crea tu alimento; después revisas y agregas la porción a tu diario.</p>';
+    content.innerHTML=({search_empty:search,scan_error:scan,custom_food:custom})[state];
+    if(q.get('review')==='bottom')window.addEventListener('load',()=>setTimeout(()=>{content.scrollTop=content.scrollHeight},100));
+    if(q.get('review')==='middle')window.addEventListener('load',()=>setTimeout(()=>{content.scrollTop=Math.round((content.scrollHeight-content.clientHeight)/2)},100));
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Triple revisión · Registrar V3b · 27 noviembre 2026
+
+**Conjunto final:** seis candidatos (búsqueda vacía, error de conexión del escáner, alimento propio; claro/oscuro) y 30 PNG. [Manifiesto](SHA256SUMS-REGISTRAR-V3B.txt) SHA-256 `b8ca46acc3c8667c476f39df0b0ebbbfa05a566461ad6f4f19f175dfc7415226`; 30 nombres y 30 hashes concordantes. Playwright usó viewports 390 × 844 o 320 × 700 CSS a 2×: 780 × 1688 o 640 × 1400 píxeles. Las posiciones inferior de 390 que no requieren desplazamiento coinciden con la superior; no se cuentan como evidencia visual adicional.
+
+| Pase | Evidencia | Dictamen |
+| --- | --- | --- |
+| A · autor | Abrió búsqueda clara 390, búsqueda oscura 320 inferior, escáner oscuro 390, formulario claro 390 y oscuro 320 intermedio/inferior. Detectó y corrigió caracteres dañados en el HTML antes del render final. Recalculó 30/30 hashes, dimensiones y ausencia de caracteres de reemplazo en el archivo fuente. Corrigió encabezado de búsqueda para conservar «Añadir a almuerzo». | PASS técnico y de muestra visual final. |
+| B · editorial independiente (`h8_editorial_audit`) | Abrió individualmente 30/30 PNG finales y cotejó 30/30 hashes. Revisó los tres estados, ambos temas y cinco posiciones por estado/tema. Verificó legibilidad, jerarquía y ausencia de recortes inesperados; los bordes parciales son desplazamiento natural. | PASS visual estático, sin defecto editorial bloqueante. |
+| C · producto independiente (`h8_product_audit`) | Abrió individualmente 30/30 PNG finales, cotejó 30/30 hashes y contrastó `/add`, `/scan` y `/custom-food` en código Claude `939186b`. Detectó que el primer copy prometía dejar kcal vacías; se corrigió y se revisó el render final. Comprobó EAN-13 de ejemplo por dígito de control, dos salidas del escáner y campos/validación del alimento propio. | PASS como diseño candidato. Texto y composición del escáner son propuesta editorial, no paridad de píxeles con la app. |
+
+**Límites:** el HTML es una referencia editable cuyos controles son inertes. No se probó la búsqueda en vivo, Open Food Facts, cámara/permisos, teclado, guardado/persistencia, navegación real, lector de pantalla, tamaño de texto ampliado ni teléfono. El código ficticio solo se validó matemáticamente; no se consultó si está asignado. No hay aprobación de Marcos ni integración de V3b.
