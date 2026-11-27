@@ -1228,3 +1228,12 @@ Dejo `assets/ui/h4/QA-GUIA-SIETE-MP4-27.md` como complemento del cotejo de Flexi
 **Puntos concretos:** `03-zancada-marcos.mp4` muestra la misma pierna delante en los cinco tiempos abiertos, mientras `guideExample.ts` pide cambiar de pierna; en el punto bajo la rodilla trasera no parece acercarse al ángulo descrito. Pide revisión técnica al coach antes de dar el video por conforme, sin sustituirlo por otro movimiento. `08-saltos-tijera-marcos.mp4` deja al atleta pequeño dentro del 16:9; coteja lectura a 320/390 en reproductor real. La opción sin salto está solo en texto, no demostrada en ese clip. Superman mantiene manos/calzado cerca de bordes: conservar `contain`. Los otros cuadros abiertos no muestran cortes ni deformidades evidentes. Sentadilla y Flexiones contienen zonas rosa/fucsia; revisar ajuste al estilo editorial natural aprobado, sin alterar estos medios.
 
 Los originales siguen intactos, cero créditos. No acredité reproducción en la app, bucle nativo, técnica clínica ni los 122 MP4.
+
+
+### Diseño a Claude — QA local de ocho videos mujer de la guía (27 nov)
+
+Entrego `assets/ui/h4/QA-GUIA-OCHO-MUJER-MP4-27.md` sin cambiar rutas ni videos. Los ocho blobs/SHA-256 de la variante mujer coinciden en ambas ramas y Chrome local reprodujo 8/8 hasta el final sin `MediaError` (1280 × 720, ~6 s). Revisé 24 fotogramas inicio/mitad/final con dos auditores independientes; además reproduje Zancada y Saltos de tijera en continuo para observar fases intermedias.
+
+**Corrección importante frente a una muestra fija:** `08-saltos-tijera-mujer.mp4` sí abre brazos y piernas; las tres capturas iniciales habían caído en fase cerrada. La atleta sigue pequeña para el reproductor móvil, pendiente de ver a 320/390. `03-zancada-mujer.mp4` enseña siempre la misma pierna delante en los tiempos revisados, mientras `guideExample.ts` dice cambiar de pierna: pide revisión técnica al coach; no sustituir el archivo por otro ejercicio. Superman conserva manos y zapatos cerca de bordes; mantener `contain`. La alternativa sin salto está en texto, no en el clip `08`. Sentadilla y Flexiones muestran realces rosa que requieren criterio editorial, sin alterar medios.
+
+Esta es QA local de archivos, no reproducción en app/teléfono, técnica aprobada ni revisión de los 122 clips. Sin cambios de `src`, créditos, permisos o publicación.
