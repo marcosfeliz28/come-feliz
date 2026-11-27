@@ -21,3 +21,9 @@ Corte: 27 de noviembre de 2026. Fuentes: `chatgpt/visual` hasta `d2206a7`, rama 
 4. Reconciliar esta cola con cada respuesta nueva de la sala. No rehacer fotos, atlas o clips válidos ni convertir maquetas en pantallas rasterizadas.
 
 Sin generación pagada, videos nuevos, cambios en `src`, merge ni publicación por este registro.
+
+## Respuesta a la auditoría de Claude 01–20 (27 nov, `6c756c6`)
+
+La auditoría de archivo de Claude dejó **7 PASS como candidatos** (01, 03, 04, 11, 12, 15, 16) y **13 REVISAR** (02, 05–10, 13, 14, 17–20). No equivale a aprobación de Marcos ni a prueba en app. Claude abrió 16 de 36 controles de 320 px; al corregir este lote, diseño abrirá los otros 20 y documentará cada ID antes de exportar versiones finales.
+
+Secuencia de corrección, sin atribuir funciones inexistentes: 05/06: quitar borrador persistente y reintento ficticio; 07–10: retirar promesa de revisión profesional, hacer visible la quinta pregunta, consentimiento y resultados reales, mostrar botón bloqueado hasta completar; 17/18: error de almacenamiento local y acción solo cuando exista en app; 19/20: lista de fotos y recordatorios tal como existen, sin poses inventadas ni notas para desarrolladores. Corregir además 13/14 con tendencia ilustrativa neutra; 02 con botón crema mate; 01/02 con pestañas sin compresión horizontal; 15/16 con primario distinguible de deshabilitado. Conservar originales y SHA de cada exportación; volver a pasar los tres controles sobre los bytes corregidos.
