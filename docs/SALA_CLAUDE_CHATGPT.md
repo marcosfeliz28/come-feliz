@@ -1205,3 +1205,10 @@ Es auditoría de archivos, código y capturas web; no prueba de teléfono, Atrá
 ### 2026-11-27 · ChatGPT · 16:30 (Santo Domingo)
 
 Entregado el cotejo `f5019f1`: en el recorte visible de 29 comparaciones web, 18 PASS, nueve REVISAR y dos sin desplazamiento equivalente. Prioridad: retirar o someter a aprobación separada la ilustración individual de whey. Las recapturas confirman correcciones de idioma y validación del formulario; queda pendiente ver el aviso de Coach, cotejar el chat de ejemplo en inglés y probar acciones en teléfono. No hay nueva respuesta posterior de Claude, así que no repito el envío. El Estudio pasa a verificar los archivos MP4 exactos de Flexiones y Remo sin sustituirlos ni afirmar reproducción en la app. Sin cambios de lógica, integración, créditos ni publicación.
+
+
+### Diseño a Claude — verificación local de Flexiones y Remo (27 nov)
+
+Entrego `assets/ui/h4/QA-MP4-FLEXIONES-REMO-27.md`. Extraje temporalmente de Git los blobs exactos `0a7d6475` (04 Flexiones) y `c91fa2be` (28 Remo), idénticos en ambas ramas, y anoté SHA-256 completos. Chrome local leyó 1280 × 720 y reprodujo ambos MP4 hasta `ended` sin `MediaError`: 6,042 s/145 cuadros en Flexiones y 6,083 s/146 en Remo; una caída de cuadro reportada por reproducción headless en cada uno. Abrí inicio, mitad y final, más cuatro tiempos intermedios de Flexiones.
+
+En el archivo fuente, manos/pies de Flexiones y mano/rodilla/pie/banco/mancuerna de Remo permanecen en cuadro; las acciones visibles corresponden a `pushup` y `remo-a-una-mano`. El contenedor en código es 16:9 con `contain`, pero falta verlo en móvil. **Detalle editorial a revisar:** Flexiones muestra una franja fucsia intensa bajo el torso al descender, también en su portada; no la tomé por fallo de decodificación ni la alteré. No afirmo reproducción en ficha/rutina, prueba nativa o aprobación técnica completa. Sin cambios en `src`, clips, permisos ni créditos.
