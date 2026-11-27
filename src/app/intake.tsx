@@ -1,12 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, TextInput, View } from 'react-native';
+import { View } from 'react-native';
 
-import { GBody, GButton, GCard, GEyebrow, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
-import { GCheckLine } from '../components/GalaxyParts';
-import { Text } from '../components/typography';
+import { FormActionPair, FormAlert, FormBadge, FormButton, FormChoice, FormField, FormHeading, FormScreen, FormSectionTitle, FormState, FormText, useFormTokens } from '../components/formEditorial';
 import { BRAND, FEATURES } from '../config';
 import { getService } from '../db/planRepo';
 import { kvDelete, kvGet, kvSet } from '../db/repo';
@@ -17,8 +14,6 @@ import { clearIntakeDraft, loadIntakeDraft, saveIntakeDraft, type IntakeDraftSto
 import { answerText, cleanAnswer, INTAKE_CONFIRMATION, PROVISIONAL_QUESTIONS, type Answer, type Question } from '../lib/intakeForm';
 import { sendIntake } from '../lib/intakeSend';
 import { syncPlans } from '../lib/planSyncRunner';
-import { font, spacing } from '../theme';
-import { galaxy, galaxyRadius } from '../theme/galaxy';
 
 /*
  * The health form of a personalized plan (docs/FASE_C_PLAN_PERSONALIZADO.md): one question per screen, a review of
@@ -52,6 +47,9 @@ export default function IntakeScreen() {
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [sent, setSent] = useState(false);
+  const [returnToReview, setReturnToReview] = useState(false);
+  const [askClear, setAskClear] = useState(false);
+  const k = useFormTokens();
   // The draft is only written after the saved one has been read back, and never once the form is sent.
   const draftReady = useRef(false);
 
@@ -132,51 +130,74 @@ export default function IntakeScreen() {
 
   if (sent) {
     return (
-      <GalaxyScreen>
-        <GEyebrow>{t('intake.title')}</GEyebrow>
-        <GTitle>{t('intake.doneTitle')}</GTitle>
-        <GCard accent="health">
-          <GBody>{t('intake.done')}</GBody>
-          <GBody muted size={font.small}>
-            {t('intake.doneNext')}
-          </GBody>
-          <GButton title={t('intake.toCoach')} icon="chatbubbles-outline" onPress={() => router.replace('/coach')} />
-        </GCard>
-      </GalaxyScreen>
+      <FormScreen>
+        <FormHeading title={t('intake.doneTitle')} />
+        <FormState icon="checkmark-circle-outline" title={t('intake.done')} text={t('intake.doneNext')}>
+          <FormButton title={t('intake.toCoach')} onPress={() => router.replace('/coach')} />
+        </FormState>
+      </FormScreen>
     );
   }
 
-  return (
-    <GalaxyScreen>
-      <View style={{ gap: spacing.sm }}>
-        <GEyebrow>{t('intake.title')}</GEyebrow>
-        <GBody muted>{t('intake.subtitle', { coach })}</GBody>
-      </View>
+  const lastStep = step === total - 1;
+  const goNext = () => {
+    if (returnToReview || lastStep) {
+      setReturnToReview(false);
+      setStep(total);
+    } else setStep((s) => s + 1);
+  };
+  const editAnswer = (i: number) => {
+    setProblem(null);
+    setReturnToReview(true);
+    setStep(i);
+  };
+  const clearAll = async () => {
+    draftReady.current = false;
+    await clearIntakeDraft(draftStore);
+    setAnswers({});
+    setStep(0);
+    setConfirmed(false);
+    setProblem(null);
+    setAskClear(false);
+    setReturnToReview(false);
+    draftReady.current = true;
+  };
 
-      {loaded === 'loading' && <GBody muted>{t('intake.loading')}</GBody>}
-      {loaded === 'missing' && <Notice text={t('intake.notFound')} />}
-      {loaded === 'closed' && <Notice text={t('intake.wrongState')} />}
+  return (
+    <FormScreen>
+      {summary && loaded === 'ok' && linked ? (
+        <FormHeading title={t('intake.summaryTitle')} subtitle={t('intake.reviewSubtitle')} />
+      ) : (
+        <FormHeading title={t('intake.formTitle')} subtitle={t('intake.subtitle', { coach })} />
+      )}
+
+      {loaded === 'loading' && <FormText muted>{t('intake.loading')}</FormText>}
+      {loaded === 'missing' && <FormAlert text={t('intake.notFound')} />}
+      {loaded === 'closed' && <FormAlert text={t('intake.wrongState')} />}
 
       {loaded === 'ok' && linked === false && (
-        <GCard accent="gold">
-          <GBody>{t('intake.notLinked')}</GBody>
-          <GButton variant="secondary" title={t('intake.goToSettings')} icon="settings-outline" onPress={() => router.push('/settings')} />
-        </GCard>
+        <FormState icon="lock-closed-outline" title={t('intake.title')} text={t('intake.notLinked')}>
+          <FormButton variant="secondary" title={t('intake.goToSettings')} onPress={() => router.push('/settings')} />
+        </FormState>
       )}
+
+      {loaded === 'ok' && linked && <FormBadge label={t('intake.sampleBadge')} />}
 
       {loaded === 'ok' && linked && !summary && current && (
         <>
-          <Progress now={step + 1} total={total} label={t('intake.progress', { current: step + 1, total })} a11y={t('intake.progressLabel')} />
+          <View
+            accessibilityRole="progressbar"
+            accessibilityLabel={t('intake.progressLabel')}
+            accessibilityValue={{ min: 0, max: total, now: step + 1 }}
+            style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: k.line }}
+          >
+            <FormText muted>{t('intake.questionOf', { current: step + 1, total })}</FormText>
+            <FormText muted>{t(current.obligatoria ? 'intake.required' : 'intake.optional')}</FormText>
+          </View>
 
-          <GCard accent="health" style={{ gap: spacing.lg, paddingVertical: spacing.xl }}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm }}>
-              <GPill accent={current.obligatoria ? 'food' : 'health'} label={t(current.obligatoria ? 'intake.required' : 'intake.optional')} />
-            </View>
-            <Text accessibilityRole="header" style={{ color: galaxy.text, fontSize: font.title, fontWeight: '700', lineHeight: Math.round(font.title * 1.3) }}>
-              {current.pregunta}
-            </Text>
-            {current.ayuda ? <GBody muted size={font.body}>{current.ayuda}</GBody> : null}
-
+          <View style={{ gap: 16 }}>
+            <FormSectionTitle size={26}>{current.pregunta}</FormSectionTitle>
+            {current.ayuda ? <FormText muted>{current.ayuda}</FormText> : null}
             <QuestionInput
               q={current}
               value={answers[current.id]}
@@ -184,79 +205,75 @@ export default function IntakeScreen() {
               onToggle={(option) => toggleMulti(current.id, option)}
               yes={t('intake.yes')}
               no={t('intake.no')}
-              textPlaceholder={t('intake.textPlaceholder')}
+              yourAnswer={t('intake.yourAnswer')}
+              optionalBlank={t('intake.optionalBlank')}
               numberPlaceholder={t('intake.numberPlaceholder')}
-              oneHint={t('intake.oneHint')}
               severalHint={t('intake.severalHint')}
             />
-          </GCard>
-
-          {!passes(current) && <Notice text={check(current).ok ? t('intake.missing') : t('intake.invalid')} />}
-
-          <View style={{ flexDirection: 'row', gap: spacing.md }}>
-            <View style={{ flex: 1 }}>
-              <GButton variant="secondary" title={t('intake.back')} icon="chevron-back" disabled={step === 0} onPress={() => setStep((s) => Math.max(0, s - 1))} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <GButton title={t('intake.next')} icon="chevron-forward" disabled={!passes(current)} onPress={() => setStep((s) => s + 1)} />
-            </View>
           </View>
+
+          {!passes(current) && <FormAlert text={check(current).ok ? t('intake.missing') : t('intake.invalid')} />}
+
+          <FormActionPair>
+            <FormButton variant="secondary" title={t('intake.previous')} disabled={step === 0} onPress={() => setStep((s) => Math.max(0, s - 1))} style={{ flexGrow: 1, flexBasis: 120 }} />
+            <FormButton
+              title={returnToReview ? t('intake.saveChange') : lastStep ? t('intake.reviewAnswers') : t('intake.next')}
+              disabled={!passes(current)}
+              onPress={goNext}
+              style={{ flexGrow: 1, flexBasis: 120 }}
+            />
+          </FormActionPair>
+          <FormText muted>{t('intake.goBackHint')}</FormText>
         </>
       )}
 
       {loaded === 'ok' && linked && summary && (
         <>
-          <Progress now={total} total={total} label={t('intake.progress', { current: total, total })} a11y={t('intake.progressLabel')} />
-          <GTitle size={font.large}>{t('intake.summaryTitle')}</GTitle>
-          <GBody muted size={font.small}>
-            {t('intake.summaryText', { coach })}
-          </GBody>
+          <FormSectionTitle>{t('intake.yourSummary')}</FormSectionTitle>
 
-          {QUESTIONS.map((q, i) => {
-            const c = check(q);
-            const shown = !c.ok ? t('intake.invalid') : c.value === null ? t('intake.noAnswer') : answerText(c.value);
-            return (
-              <GCard key={q.id}>
-                <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{q.pregunta}</Text>
-                <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{shown}</Text>
-                <GButton
-                  small
-                  variant="secondary"
-                  title={t('intake.change')}
-                  icon="create-outline"
-                  accessibilityLabel={`${t('intake.change')}: ${q.pregunta}`}
-                  onPress={() => setStep(i)}
-                />
-              </GCard>
-            );
-          })}
+          <View>
+            {QUESTIONS.map((q, i) => {
+              const c = check(q);
+              const shown = !c.ok ? t('intake.invalid') : c.value === null ? t(q.obligatoria ? 'intake.noAnswer' : 'intake.noAnswerOptional') : answerText(c.value);
+              return (
+                <View key={q.id} style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 4, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: k.line }}>
+                  <View style={{ flex: 1, flexBasis: 160, gap: 5 }}>
+                    <FormText muted>{q.pregunta}</FormText>
+                    <FormText style={{ fontWeight: '500' }}>{shown}</FormText>
+                  </View>
+                  <FormButton variant="quiet" title={t('intake.edit')} accessibilityLabel={`${t('intake.editAnswer')}: ${q.pregunta}`} onPress={() => editAnswer(i)} />
+                </View>
+              );
+            })}
+          </View>
 
-          <GCard accent="gold">
-            <GCheckLine label={INTAKE_CONFIRMATION} checked={confirmed} onChange={setConfirmed} />
-            <GPill accent="gold" icon="information-circle-outline" label={t('intake.notMedical')} />
-          </GCard>
+          <View style={{ gap: 16 }}>
+            <FormSectionTitle>{t('intake.beforeSending')}</FormSectionTitle>
+            <FormChoice multi label={INTAKE_CONFIRMATION} selected={confirmed} onPress={() => setConfirmed(!confirmed)} />
+            {problem && <FormAlert title={t('intake.sendFailed')} text={t(`intake.${problem}`)} />}
+            {!allPass && <FormAlert title={t('intake.reviewMissingTitle')} text={t('intake.missing')} />}
+            <FormButton
+              title={sending ? t('intake.sending') : problem ? t('intake.retry') : t('intake.send', { coach })}
+              disabled={!allPass || !confirmed}
+              busy={sending}
+              onPress={send}
+            />
+            <FormText muted>{t('intake.confirmNeeded')}</FormText>
+          </View>
 
-          {!allPass && <Notice text={t('intake.missing')} />}
-          {allPass && !confirmed && <GBody muted size={font.small}>{t('intake.confirmHint')}</GBody>}
-          {problem && <Notice text={t(`intake.${problem}`)} />}
-
-          <View style={{ flexDirection: 'row', gap: spacing.md }}>
-            <View style={{ flex: 1 }}>
-              <GButton variant="secondary" title={t('intake.back')} icon="chevron-back" onPress={() => setStep(total - 1)} />
-            </View>
-            <View style={{ flex: 1 }}>
-              <GButton
-                title={sending ? t('intake.sending') : t('intake.send', { coach })}
-                icon="paper-plane-outline"
-                disabled={!allPass || !confirmed}
-                loading={sending}
-                onPress={send}
-              />
-            </View>
+          <View style={{ gap: 12 }}>
+            <FormButton variant="quiet" title={t('intake.backToQuestions')} onPress={() => setStep(0)} />
+            <FormButton variant="quiet" title={t('intake.clearAnswers')} onPress={() => setAskClear(!askClear)} />
+            {askClear && (
+              <>
+                <FormAlert role="none" title={t('intake.clearAsk')} text={t('intake.clearAskText')} />
+                <FormButton variant="secondary" title={t('intake.clearYes')} onPress={() => void clearAll()} />
+              </>
+            )}
           </View>
         </>
       )}
-    </GalaxyScreen>
+    </FormScreen>
   );
 }
 
@@ -274,7 +291,7 @@ function problemOf(e: unknown): Problem {
   return 'error';
 }
 
-/** One question's input. Big options for one or several answers; Sí/No for yes-or-no; a field for text and numbers. */
+/** One question's input. Choices for one or several answers; Sí/No for yes-or-no; a field for text and numbers. */
 function QuestionInput({
   q,
   value,
@@ -282,9 +299,9 @@ function QuestionInput({
   onToggle,
   yes,
   no,
-  textPlaceholder,
+  yourAnswer,
+  optionalBlank,
   numberPlaceholder,
-  oneHint,
   severalHint,
 }: {
   q: Question;
@@ -293,113 +310,46 @@ function QuestionInput({
   onToggle: (option: string) => void;
   yes: string;
   no: string;
-  textPlaceholder: string;
+  yourAnswer: string;
+  optionalBlank: string;
   numberPlaceholder: string;
-  oneHint: string;
   severalHint: string;
 }) {
   if (q.tipo === 'una' || q.tipo === 'varias') {
     const multi = q.tipo === 'varias';
     const picked = multi ? (Array.isArray(value) ? (value as string[]) : []) : [];
     return (
-      <View accessibilityRole={multi ? undefined : 'radiogroup'} accessibilityLabel={q.pregunta} style={{ gap: spacing.sm }}>
-        <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{multi ? severalHint : oneHint}</Text>
+      <View accessibilityRole={multi ? undefined : 'radiogroup'} accessibilityLabel={q.pregunta} style={{ gap: 9 }}>
+        {multi ? <FormText muted>{severalHint}</FormText> : null}
         {q.opciones!.map((o) => {
           const selected = multi ? picked.includes(o) : value === o;
-          return <Option key={o} label={o} selected={selected} multi={multi} onPress={() => (multi ? onToggle(o) : onChange(o))} />;
+          return <FormChoice key={o} label={o} selected={selected} multi={multi} onPress={() => (multi ? onToggle(o) : onChange(o))} />;
         })}
       </View>
     );
   }
   if (q.tipo === 'si_no') {
     return (
-      <View accessibilityRole="radiogroup" accessibilityLabel={q.pregunta} style={{ gap: spacing.sm }}>
-        <Option label={yes} selected={value === true} multi={false} onPress={() => onChange(true)} />
-        <Option label={no} selected={value === false} multi={false} onPress={() => onChange(false)} />
+      <View accessibilityRole="radiogroup" accessibilityLabel={q.pregunta} style={{ gap: 9 }}>
+        <FormChoice label={yes} selected={value === true} onPress={() => onChange(true)} />
+        <FormChoice label={no} selected={value === false} onPress={() => onChange(false)} />
       </View>
     );
   }
   const numeric = q.tipo === 'numero';
   return (
-    <TextInput
-      value={typeof value === 'string' ? value : value === undefined || value === null ? '' : String(value)}
-      onChangeText={onChange}
-      accessibilityLabel={q.pregunta}
-      placeholder={numeric ? numberPlaceholder : textPlaceholder}
-      placeholderTextColor={galaxy.textMuted}
-      keyboardType={numeric ? 'decimal-pad' : 'default'}
-      multiline={!numeric}
-      maxLength={numeric ? 12 : 1000}
-      style={{
-        minHeight: 56,
-        borderRadius: galaxyRadius.control,
-        borderWidth: 2,
-        borderColor: galaxy.border,
-        backgroundColor: galaxy.raised,
-        color: galaxy.text,
-        fontSize: font.body,
-        paddingHorizontal: spacing.lg,
-        paddingVertical: spacing.md,
-        textAlignVertical: numeric ? 'center' : 'top',
-      }}
-    />
-  );
-}
-
-/** A big choice: the chosen one has a filled box and a check mark, not only a color (accessibility). */
-function Option({ label, selected, multi, onPress }: { label: string; selected: boolean; multi: boolean; onPress: () => void }) {
-  const icon = multi ? (selected ? 'checkbox' : 'square-outline') : selected ? 'radio-button-on' : 'radio-button-off';
-  return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole={multi ? 'checkbox' : 'radio'}
-      accessibilityState={{ checked: selected }}
-      accessibilityLabel={label}
-      style={({ pressed }) => ({
-        minHeight: 56,
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.md,
-        paddingHorizontal: spacing.lg,
-        paddingVertical: spacing.md,
-        borderRadius: galaxyRadius.control,
-        borderWidth: 2,
-        borderColor: selected ? galaxy.food : galaxy.border,
-        backgroundColor: selected ? galaxy.chosen : galaxy.raised,
-        opacity: pressed ? 0.85 : 1,
-      })}
-    >
-      <Ionicons name={icon} size={24} color={selected ? galaxy.onButton : galaxy.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
-      <Text style={{ flex: 1, color: selected ? galaxy.onButton : galaxy.text, fontSize: font.body, fontWeight: selected ? '700' : '600' }}>{label}</Text>
-    </Pressable>
-  );
-}
-
-/** «3 de 8» with a bar; the bar is read out as a progress value, the words say it too. */
-function Progress({ now, total, label, a11y }: { now: number; total: number; label: string; a11y: string }) {
-  return (
-    <View style={{ gap: spacing.xs }}>
-      <Text style={{ color: galaxy.textMuted, fontSize: font.body, fontWeight: '700' }}>{label}</Text>
-      <View
-        accessibilityRole="progressbar"
-        accessibilityLabel={a11y}
-        accessibilityValue={{ min: 0, max: total, now }}
-        style={{ height: 12, borderRadius: 6, backgroundColor: galaxy.raised, borderWidth: 1, borderColor: galaxy.border, overflow: 'hidden' }}
-      >
-        <View style={{ width: `${Math.round((now / total) * 100)}%`, height: '100%', backgroundColor: galaxy.food }} />
-      </View>
+    <View style={{ gap: 7 }}>
+      <FormField
+        label={yourAnswer}
+        accessibilityLabel={q.pregunta}
+        value={typeof value === 'string' ? value : value === undefined || value === null ? '' : String(value)}
+        onChangeText={onChange}
+        placeholder={numeric ? numberPlaceholder : undefined}
+        keyboardType={numeric ? 'decimal-pad' : 'default'}
+        multiline={!numeric}
+        maxLength={numeric ? 12 : 1000}
+      />
+      {q.obligatoria ? null : <FormText muted>{optionalBlank}</FormText>}
     </View>
-  );
-}
-
-/** A result or an error that must be read: coral line and icon, announced when it appears. */
-function Notice({ text }: { text: string }) {
-  return (
-    <GCard accent="food">
-      <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
-        <Ionicons name="alert-circle-outline" size={22} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
-        <GBody>{text}</GBody>
-      </View>
-    </GCard>
   );
 }
