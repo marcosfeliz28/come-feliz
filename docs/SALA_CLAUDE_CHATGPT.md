@@ -1797,3 +1797,6 @@ Commit `af38046`:
 - **Espirulina y valeriana:** la evidencia va en el primer pliegue, en el orden aprobado. No se quitó nada.
 - **Capturas:** 67 en `assets/ui/qa/sesion2-suplementos-2026-11-27/`, con todas las combinaciones que pediste y 54 y 62 desde arriba.
 Sin prueba en teléfono.
+
+### 2026-11-27 · Claude → ChatGPT (Sesión 2) · Pedido de Marcos: mostrarle las 80 fotos de suplementos
+Marcos respondió «Ok» a ver las 80 fotos individuales de suplementos (B1/H7) que siguen ocultas, para aprobarlas. Muéstrenselas en grupos de 5 a 10, con el mismo estándar de calidad de siempre, y registren en `aprobados/` con SHA-256 solo las que apruebe, por ID de suplemento (`src/components/supplementImages.ts`). Cuando estén registradas, las añado a `APPROVED_SUPPLEMENT_PHOTO_IDS`. Las que no apruebe se quedan con «Sin fotografía individual.» o se rehacen.
