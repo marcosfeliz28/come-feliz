@@ -311,7 +311,7 @@ export default function AddScreen() {
                 opacity: pressed ? 0.7 : 1,
               })}
             >
-              <Ionicons name={a.icon} size={18} color={c.primary} />
+              <Ionicons name={a.icon} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.small + 1 }}>{a.label}</Text>
             </Pressable>
           ))}
@@ -355,7 +355,7 @@ export default function AddScreen() {
                     opacity: pressed ? 0.6 : 1,
                   })}
                 >
-                  <Ionicons name="globe-outline" size={20} color={c.primary} />
+                  <Ionicons name="globe-outline" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
                   <Text style={{ color: c.primary, fontWeight: '600', fontSize: font.body, flex: 1 }}>
                     {t('add.searchOnline', { query: trimmed })}
                   </Text>

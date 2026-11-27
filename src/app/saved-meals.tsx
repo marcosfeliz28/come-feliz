@@ -70,7 +70,7 @@ export default function SavedMealsScreen() {
       {meals?.map((saved) => (
         <Card key={saved.id} style={{ gap: spacing.sm }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-            <Ionicons name="bookmark" size={20} color={c.primary} />
+            <Ionicons name="bookmark" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
             <Text style={{ flex: 1, color: c.text, fontSize: font.large, fontWeight: '700' }}>{saved.name}</Text>
             {!hideNumbers && (
               <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>

@@ -292,7 +292,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
             {`${NBSP}${t('diary.remainingKcal')}`}
           </Text>
         </View>
-        <Ionicons name="sparkles-outline" size={24} color={c.onInverse} />
+        <Ionicons name="sparkles-outline" size={24} color={c.onInverse} accessibilityElementsHidden importantForAccessibility="no" />
       </View>
       <Pressable
         onPress={() => setShowMacros((v) => !v)}
@@ -301,7 +301,7 @@ function BudgetCard({ remaining }: { remaining: MacroTotals }) {
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, alignSelf: 'flex-start', opacity: pressed ? 0.7 : 1 })}
       >
         <Text style={{ color: c.onInverse, fontSize: font.small + 1, fontWeight: '700' }}>{t(showMacros ? 'whatToEat.hideMacros' : 'whatToEat.showMacros')}</Text>
-        <Ionicons name={showMacros ? 'chevron-up' : 'chevron-down'} size={16} color={c.onInverse} />
+        <Ionicons name={showMacros ? 'chevron-up' : 'chevron-down'} size={16} color={c.onInverse} accessibilityElementsHidden importantForAccessibility="no" />
       </Pressable>
       {showMacros && <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.md }}>{(['protein', 'carbs', 'fat'] as const).map(macro)}</View>}
     </View>
@@ -360,10 +360,10 @@ const IdeaCard = memo(function IdeaCard({
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{text.serving}</Text>
             {!text.hideNumbers && <Text style={{ color: c.textMuted, fontSize: font.small, fontVariant: ['tabular-nums'] }}>{`${text.kcal} · ${text.protein}`}</Text>}
           </View>
-          <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
+          <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </View>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, paddingVertical: 6, borderRadius: radius.md, backgroundColor: c.surfaceAlt }}>
-          <Ionicons name="bulb-outline" size={16} color={c.brand} />
+          <Ionicons name="bulb-outline" size={16} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
           <Text style={{ flex: 1, color: c.text, fontSize: font.small }}>
             {local ? `${t('diary.ideasEyebrow')} · ${t(`whatToEat.categories.${item.category}`)}` : t(`whatToEat.categories.${item.category}`)}
           </Text>
@@ -389,7 +389,7 @@ const IdeaCard = memo(function IdeaCard({
           opacity: pressed ? 0.7 : 1,
         })}
       >
-        <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={20} color={HEART} />
+        <Ionicons name={favorite ? 'heart' : 'heart-outline'} size={20} color={HEART} accessibilityElementsHidden importantForAccessibility="no" />
       </Pressable>
     </View>
   );

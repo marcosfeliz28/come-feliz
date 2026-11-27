@@ -369,7 +369,7 @@ function Option({ label, selected, multi, onPress }: { label: string; selected: 
         opacity: pressed ? 0.85 : 1,
       })}
     >
-      <Ionicons name={icon} size={24} color={selected ? galaxy.onButton : galaxy.textMuted} />
+      <Ionicons name={icon} size={24} color={selected ? galaxy.onButton : galaxy.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
       <Text style={{ flex: 1, color: selected ? galaxy.onButton : galaxy.text, fontSize: font.body, fontWeight: selected ? '700' : '600' }}>{label}</Text>
     </Pressable>
   );
@@ -397,7 +397,7 @@ function Notice({ text }: { text: string }) {
   return (
     <GCard accent="food">
       <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
-        <Ionicons name="alert-circle-outline" size={22} color={galaxy.food} />
+        <Ionicons name="alert-circle-outline" size={22} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
         <GBody>{text}</GBody>
       </View>
     </GCard>

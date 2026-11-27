@@ -326,7 +326,7 @@ export default function PhotoScreen() {
       {phase.kind === 'idle' && savedUri === null && (
         <Card style={{ alignItems: 'center', gap: spacing.lg }}>
           <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.lg }}>
-            <Ionicons name="camera" size={40} color={c.primary} />
+            <Ionicons name="camera" size={40} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </View>
           <Body center>{t('photo.intro')}</Body>
           <Small style={{ textAlign: 'center' }}>{t('photo.tips')}</Small>
@@ -382,7 +382,7 @@ export default function PhotoScreen() {
                       accessibilityState={{ checked: row.selected }}
                       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
                     >
-                      <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} />
+                      <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
                       <View style={{ flex: 1, gap: 2 }}>
                         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{row.name}</Text>
                         <Text style={{ color: c.textMuted, fontSize: font.small }}>{row.portion}</Text>

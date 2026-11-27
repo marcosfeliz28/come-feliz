@@ -180,7 +180,7 @@ export default function ProgressScreen() {
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', gap: spacing.sm }}>
               {hideNumbers ? <View /> : (
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-                <Ionicons name="flame" size={20} color={c.primary} />
+                <Ionicons name="flame" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('progress.avgTitle')}</Text>
               </View>
               )}
@@ -342,7 +342,7 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
             style={{ flex: 1, padding: spacing.sm + 2, gap: 4, borderRadius: radius.lg, backgroundColor: c.surface, borderWidth: StyleSheet.hairlineWidth, borderColor: c.border }}
           >
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-              <Ionicons name={k.icon} size={20} color={k.icon.startsWith('water') ? c.water : c.primary} />
+              <Ionicons name={k.icon} size={20} color={k.icon.startsWith('water') ? c.water : c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               {value}
             </View>
             <Text style={{ color: c.textMuted, fontSize: font.meta }}>{k.label}</Text>
@@ -362,7 +362,7 @@ function KpiGroup({ items }: { items: KpiItem[] }) {
               borderTopColor: c.border,
             }}
           >
-            <Ionicons name={k.icon} size={18} color={c.brand} />
+            <Ionicons name={k.icon} size={18} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
             <Text style={{ flex: 1, color: c.textMuted, fontSize: font.body }}>{k.label}</Text>
             {value}
           </View>

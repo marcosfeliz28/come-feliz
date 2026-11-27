@@ -1032,6 +1032,8 @@ export const es = {
     ads: 'Anuncios y consentimiento (esta sesión)',
     adsNote: 'Esto muestra lo que hizo la app, no lo que enviaron los SDK de Google por la red. Eso solo se ve capturando el tráfico del teléfono.',
     noAdsEvents: 'Sin pasos de anuncios en esta sesión (plan sin anuncios, o aún no se iniciaron).',
+    checkOk: 'Correcto: {{id}}',
+    checkFail: 'Falló: {{id}}',
     share: 'Compartir resultado',
   },
   foodPhoto: {

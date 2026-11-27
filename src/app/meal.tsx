@@ -248,7 +248,7 @@ export default function MealScreen() {
                       <Text style={{ fontWeight: '400', color: c.textMuted, fontSize: font.small }}>{`${NBSP}${t('common.kcal')}`}</Text>
                     </Text>
                   )}
-                  <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
+                  <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
                 </View>
               </Pressable>
             ))}

@@ -310,7 +310,7 @@ export default function FoodScreen() {
             })}
           >
             <Text style={{ color: c.primary, fontSize: font.small, fontWeight: '700' }}>{t('food.sourceButton')}</Text>
-            <Ionicons name={sourceOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} />
+            <Ionicons name={sourceOpen ? 'chevron-up' : 'chevron-down'} size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
         </View>
         {sourceOpen && <SourcePanel food={food} photo={shownPhoto} />}
@@ -371,7 +371,7 @@ export default function FoodScreen() {
               accessibilityRole="button"
               style={{ flexDirection: 'row', alignItems: 'center', gap: 4, minHeight: 48, paddingHorizontal: spacing.md, paddingVertical: spacing.sm }}
             >
-              <Ionicons name="add" size={18} color={c.primary} />
+              <Ionicons name="add" size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={{ color: c.primary, fontWeight: '700' }}>{t('portions.add')}</Text>
             </Pressable>
           )}
@@ -445,7 +445,7 @@ export default function FoodScreen() {
 
       {food.missing && food.missing.length > 0 && (
         <Card style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center', borderColor: c.warning }}>
-          <Ionicons name="warning-outline" size={22} color={c.warningText} />
+          <Ionicons name="warning-outline" size={22} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
           <Small style={{ flex: 1 }}>{t('food.incomplete', { fields: food.missing.map((m) => t(`macros.${m}`)).join(', ') })}</Small>
         </Card>
       )}

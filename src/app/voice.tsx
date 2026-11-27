@@ -178,7 +178,7 @@ export default function VoiceScreen() {
       <Card style={{ gap: spacing.md }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
           <View style={{ backgroundColor: c.primarySoft, borderRadius: radius.pill, padding: spacing.md }}>
-            <Ionicons name="mic" size={28} color={c.primary} />
+            <Ionicons name="mic" size={28} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </View>
           <Body style={{ flex: 1 }}>{t('voice.intro')}</Body>
         </View>
@@ -292,7 +292,7 @@ function VoiceCard({
     return (
       <Card style={{ gap: spacing.sm }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-          <Ionicons name="help-circle-outline" size={24} color={c.warningText} />
+          <Ionicons name="help-circle-outline" size={24} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
           <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }} accessibilityRole="header">
             {t('voice.choiceTitle', { phrase: row.phrase })}
           </Text>
@@ -323,7 +323,7 @@ function VoiceCard({
           accessibilityState={{ checked: row.selected }}
           style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}
         >
-          <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} />
+          <Ionicons name={row.selected ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{food.name}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('voice.said', { phrase: row.phrase })}</Text>
@@ -332,7 +332,7 @@ function VoiceCard({
         </Pressable>
       ) : (
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-          <Ionicons name="help-circle-outline" size={24} color={c.warningText} />
+          <Ionicons name="help-circle-outline" size={24} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
           <Body style={{ flex: 1 }}>{t('voice.notFound', { phrase: row.phrase })}</Body>
         </View>
       )}
@@ -426,7 +426,7 @@ function Chip({ label, onPress, icon }: { label: string; onPress: () => void; ic
         alignSelf: 'flex-start',
       })}
     >
-      {icon && <Ionicons name={icon} size={14} color={c.primary} />}
+      {icon && <Ionicons name={icon} size={14} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />}
       <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>
     </Pressable>
   );

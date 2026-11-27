@@ -153,7 +153,7 @@ export default function FastingScreen() {
       {!noticeOk && (
         <Card style={{ gap: spacing.md, borderWidth: 1, borderColor: c.warning }}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-            <Ionicons name="medkit-outline" size={22} color={c.warningText} />
+            <Ionicons name="medkit-outline" size={22} color={c.warningText} accessibilityElementsHidden importantForAccessibility="no" />
             <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.large, fontWeight: '700', flexShrink: 1 }}>
               {t('fasting.noticeTitle')}
             </Text>
@@ -257,7 +257,7 @@ export default function FastingScreen() {
                   importantForAccessibility="no-hide-descendants"
                   style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: s.reached ? c.success : c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}
                 >
-                  <Ionicons name={s.reached ? 'checkmark' : 'time-outline'} size={20} color={s.reached ? c.onPrimary : c.textMuted} />
+                  <Ionicons name={s.reached ? 'checkmark' : 'time-outline'} size={20} color={s.reached ? c.onPrimary : c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
                 </View>
                 <View
                   accessible

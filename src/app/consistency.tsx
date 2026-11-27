@@ -99,7 +99,7 @@ export default function ConsistencyScreen() {
         {streak.days > 0 ? (
           <>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm }}>
-              <Ionicons name="flame" size={44} color={c.onInverse} />
+              <Ionicons name="flame" size={44} color={c.onInverse} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={{ color: c.onInverse, fontSize: font.hero + 20, fontWeight: '700', letterSpacing: -1, fontVariant: ['tabular-nums'] }}>{streak.days}</Text>
             </View>
             <Text style={{ color: c.onInverse, fontSize: font.large, fontWeight: '700' }}>{t('consistency.streakLabel', { count: streak.days })}</Text>
@@ -160,9 +160,9 @@ export default function ConsistencyScreen() {
           accessibilityState={{ expanded: showDefinitions }}
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 56, paddingHorizontal: spacing.lg, opacity: pressed ? 0.7 : 1 })}
         >
-          <Ionicons name="help-circle-outline" size={22} color={c.brand} />
+          <Ionicons name="help-circle-outline" size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
           <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('consistency.definitionsTitle')}</Text>
-          <Ionicons name={showDefinitions ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} />
+          <Ionicons name={showDefinitions ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {showDefinitions && (
           <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
@@ -209,7 +209,7 @@ function Habit({ icon, title, hint, value, last }: { icon: IconName; title: stri
       }}
     >
       <View style={{ width: 36, height: 36, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={icon} size={20} color={c.success} />
+        <Ionicons name={icon} size={20} color={c.success} accessibilityElementsHidden importantForAccessibility="no" />
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '600' }}>{title}</Text>
@@ -256,7 +256,7 @@ function BadgeCard({ badge }: { badge: Badge }) {
           justifyContent: 'center',
         }}
       >
-        <Ionicons name={BADGE_ICONS[badge.id]} size={22} color={badge.earned ? c.primary : c.textMuted} />
+        <Ionicons name={BADGE_ICONS[badge.id]} size={22} color={badge.earned ? c.primary : c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
       </View>
       <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
       <Text style={{ color: c.textMuted, fontSize: font.small }}>{rule}</Text>
@@ -305,7 +305,7 @@ function Mark({ kind, size }: { kind: 'complete' | 'logged' | 'none'; size: numb
         borderStyle: kind === 'none' ? 'dashed' : 'solid',
       }}
     >
-      {kind !== 'none' && <Ionicons name={kind === 'complete' ? 'checkmark-done' : 'checkmark'} size={Math.round(size * 0.55)} color={c.surface} />}
+      {kind !== 'none' && <Ionicons name={kind === 'complete' ? 'checkmark-done' : 'checkmark'} size={Math.round(size * 0.55)} color={c.surface} accessibilityElementsHidden importantForAccessibility="no" />}
     </View>
   );
 }

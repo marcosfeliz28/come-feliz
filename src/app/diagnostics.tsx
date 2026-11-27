@@ -58,7 +58,10 @@ export default function DiagnosticsScreen() {
           <Card style={{ gap: spacing.sm }}>
             {checks.map((check) => (
               <View key={check.id} style={{ gap: 2 }}>
-                <Text style={{ color: check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '700' }}>
+                <Text
+                  accessibilityLabel={t(check.ok ? 'diagnostics.checkOk' : 'diagnostics.checkFail', { id: check.id })}
+                  style={{ color: check.ok ? c.success : c.danger, fontSize: font.body, fontWeight: '700' }}
+                >
                   {`${check.ok ? '✓' : '✗'} ${check.id}`}
                 </Text>
                 <Small>{check.detail}</Small>

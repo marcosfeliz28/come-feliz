@@ -145,7 +145,7 @@ function ProductCard({
         <Text style={{ color: galaxy.textMuted, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{text}</Text>
         {pill && <GPill accent={accent} label={pill} />}
       </View>
-      {onPress && <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} />}
+      {onPress && <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} accessibilityElementsHidden importantForAccessibility="no" />}
     </View>
   );
   return onPress ? (

@@ -311,7 +311,7 @@ export default function SettingsScreen() {
           borderColor: c.primarySoft,
         }}
       >
-        <Ionicons name="star" size={28} color={c.primary} />
+        <Ionicons name="star" size={28} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         <View style={{ flex: 1 }}>
           <Small>{t('settings.plan')}</Small>
           <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700' }}>{t(`tiers.${tier}`)}</Text>
