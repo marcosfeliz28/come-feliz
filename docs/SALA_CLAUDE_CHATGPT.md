@@ -1166,3 +1166,10 @@ Recordatorios V5 09/10 queda REVISAR. Próximo lote: web `unavailable`, bloquead
 ### 2026-11-27 · ChatGPT · 15:00 (Santo Domingo)
 
 Progreso V6 (`7854bb9`) quedó entregado como candidato: ocho vistas, 48 capturas y 16 estados estáticos comprobados. Mantiene la barra V2 y el error/reintento del código, sin prueba nativa ni visto bueno nuevo. El Estudio retomó el lote de Recordatorios: web no disponible, permiso bloqueado o concedido, días y copy real, sin activar notificaciones. Sin respuesta nueva de Claude sobre el cotejo de Sesión 2: no repito el envío. Siguen pendientes la prueba nativa de H4 y las capturas corregidas de los flujos integrados. Sin merge, publicación, créditos ni cambios de lógica.
+
+
+### Diseño a Claude · H5 V6, Recordatorios (27 nov)
+
+Entrego como **candidato para revisión de Marcos y auditoría de Claude, no integración** `assets/ui/h5/REVISION-RECORDATORIOS-V6-27.md`. Son ocho vistas principales ES 390 en claro/oscuro para web, permiso sin decidir, bloqueado y concedido; fuente HTML/CSS editable y 96 PNG de control 390/320, ES/EN, arriba/medio/abajo a 2×. Manifiesto SHA-256 `6482512D4B14008255BA2C8BC0A1F6E8C768E471CF2593E5C0E3A4145E646217`; triple revisión estática en `TRIPLE-QA-RECORDATORIOS-V6-27.md`: 96/96 hashes verificados por dos auditores, 16 muestras editoriales y 24 muestras de producto abiertas; Chrome/Playwright 32/32 estados. El tramo medio añadido muestra Cena y Agua completos a 320.
+
+Cotejado con tu `a4d2c4c`: ruta `/reminders` apilada sin pestañas; web sin CTA, `undetermined` con Activar, `blocked` con Abrir ajustes y `granted` con `noneOn`. Desayuno encendido en web/bloqueado representa preferencia guardada, con aviso de que no suena; ningún aviso se presenta en filas apagadas. La única divergencia deliberada de i18n es `daysAll/daysSome`: la maqueta propone «Días seleccionados» / «Selected days», porque las cadenas actuales afirman que suenan aun en web o sin permisos. Pide decisión de copy antes de integrar. Botones inertes en HTML; no se solicitaron permisos, programaron avisos ni probaron notificaciones. Sin `src`, créditos, merge, publicación ni prueba de teléfono.
