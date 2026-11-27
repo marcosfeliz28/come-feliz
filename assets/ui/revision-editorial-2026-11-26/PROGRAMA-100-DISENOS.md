@@ -89,8 +89,8 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 076 | Ficha de alimento | sin foto o error | Candidatos mantequilla y error en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
 | 077 | Entrenar | atlas frontal | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
 | 078 | Entrenar | atlas posterior | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
-| 079 | Entrenar | rutina a ejercicio | Muestra editable `assets/ui/h4/recorridos-video.html`; cotejar rutas reales |
-| 080 | Entrenar | reproductor y variante | Muestra editable `assets/ui/h4/recorridos-video.html`; cotejar los MP4 conectados |
+| 079 | Entrenar | rutina a ejercicio | Candidato Pectorales claro/oscuro a 390/320 en `REVISION-PECTORALES-FLUJOS.md`; ruta ilustrativa, revisar Marcos y Claude |
+| 080 | Entrenar | reproductor y variante | Candidato Pectorales claro/oscuro a 390/320; variantes reales Marcos/Mujer, MP4 existente; sin prueba de reproducción |
 | 081 | Suplementos | nueve categorías | SVG de nueve categorías existentes; revisar tamaño móvil |
 | 082 | Suplementos | detalle de ingrediente | Candidato espirulina claro/oscuro en `REVISION-FICHAS-SIN-CREDITOS.md`; espera revisión |
 | 083 | Suplementos | sin foto | Candidato valeriana con icono Plantas en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
