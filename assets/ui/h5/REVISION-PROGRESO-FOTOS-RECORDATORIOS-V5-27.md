@@ -1,0 +1,25 @@
+# H5 V5 · Progreso, Fotos y Recordatorios separados
+
+**Estado:** diez referencias candidatas de archivo, sin aprobación de Marcos ni integración. Corrige los IDs 19/20 de `AUDITORIA-CLAUDE-LOTE-A-27.md` de la rama de Claude; conserva H5 V4 sin modificar. Cero generación de imágenes o videos y cero créditos externos. La interfaz fuente es [HTML](progreso-fotos-recordatorios-v5.html) y [CSS](progreso-fotos-recordatorios-v5.css); los PNG son capturas para revisión, no la interfaz de la app.
+
+| ID | Ruta o contexto | Claro | Oscuro |
+| --- | --- | --- | --- |
+| H5-V5-01/02 | Progreso con modo Avanzado; Medidas y Fotos accesibles por desplazamiento | [390 inferior](renders-progreso-v5/h5-v5-progress-advanced-light-390-bottom.png) | [390 inferior](renders-progreso-v5/h5-v5-progress-advanced-dark-390-bottom.png) |
+| H5-V5-03/04 | Progreso sin modo Avanzado; no aparecen Medidas ni Fotos | [390](renders-progreso-v5/h5-v5-progress-standard-light-390.png) | [390](renders-progreso-v5/h5-v5-progress-standard-dark-390.png) |
+| H5-V5-05/06 | `/progress-photos` en iPhone/Android, vacío | [390](renders-progreso-v5/h5-v5-photos-native-light-390.png) | [390](renders-progreso-v5/h5-v5-photos-native-dark-390.png) |
+| H5-V5-07/08 | `/progress-photos` en web, sin guardar/leer fotos | [390](renders-progreso-v5/h5-v5-photos-web-light-390.png) | [390](renders-progreso-v5/h5-v5-photos-web-dark-390.png) |
+| H5-V5-09/10 | `/reminders`, acceso real desde Ajustes | [390](renders-progreso-v5/h5-v5-reminders-light-390.png) | [390](renders-progreso-v5/h5-v5-reminders-dark-390.png) |
+
+## Contrato y correcciones
+
+- La tarjeta de Fotos en Progreso aparece **solo** con `useAdvanced()`; la ruta propia es `/progress-photos`. La variante estándar no muestra Fotos ni Medidas. Ambos modos conservan Peso semanal, Metas, Movimiento y el selector de periodo; la muestra se concentra en el inicio y los accesos de Avanzado, y no reproduce todas las secciones inferiores de la app. El acceso real a `/reminders` ya vive en Ajustes y Hoy; no se inventa una tarjeta de Recordatorios en Progreso.
+- La ficha de Fotos móvil usa las acciones reales `Tomar foto` y `De la galería`, y el estado vacío literal. La muestra omite afirmaciones de exclusión de copias iCloud/Google/Android: esa conducta nativa no pasó prueba en teléfono. La mención de compartir refleja la acción `save` existente, sin presentarla como respaldo automático.
+- La ficha web muestra `En la web no se guardan fotos` y no dice que la persona no tenga fotos: `progress-photos.tsx` no lee las del teléfono en web. No aparecen los botones de cámara/galería en web.
+- Recordatorios es pantalla distinta. Se muestra un **estado ilustrativo de permiso desactivado que aún se puede solicitar** con el copy `reminders.access.offTitle/offText`; no afirma que el permiso real esté desactivado ni que un aviso se haya programado. Los interruptores están apagados como en `DEFAULT_REMINDERS`; las horas iniciales 08:00, 12:30 y 19:00, agua cada 2 horas, descanso 22:00–07:00 y todos los días salen del código. Los cheurones representan la expansión de filas; al implementar, Claude conserva `NotificationAccess`, estado `blocked` con «Abrir ajustes», días y edición de agua/descanso. La regla de silencio del descanso se muestra condicionada a que esté activo.
+- Botones y filas de este HTML están inertes; las capturas no prueban toque, navegación, movimiento, permisos ni avisos. Los datos de pantalla no pertenecen a una persona. Ninguna fotografía personal se inventó o copió.
+
+## Prueba de archivos y procedencia
+
+Render local con Chrome mediante [render-progreso-v5.py](render-progreso-v5.py): 50 PNG a 2×; 390 × 844 y 320 × 700, inicio/final y medio a 320. [Manifiesto SHA-256](SHA256SUMS-H5-V5.txt): `cb5a4480155067369e2059219e5318fa4fe95fdfd54f6e37835aac8654b1e543`, 50/50 hashes verificados. El autor abrió 390 Progreso estándar, Avanzado inferior, Fotos nativo, Fotos web y Recordatorios, y controles de Fotos, Avanzado y Recordatorios a 320; corrigió un icono web que no tenía glifo, el falso vacío de web, la navegación con pictogramas ajenos a la línea aprobada, los accesos inventados, los interruptores ausentes y el copy de días que sugería avisos activos. Los siete días ahora tienen controles visuales de al menos 48 px que se distribuyen en dos filas a 320. Los cinco grupos pasaron el pase B editorial y C de producto en los bytes finales; alcance preciso en [triple QA](TRIPLE-QA-H5-V5-27.md). No hay prueba de app, Android, iPhone, texto ampliado, avisos programados ni copias de seguridad.
+
+Lecturas de dirección antes de exportar, SHA-256: skill del repo `7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab`; prompt por pieza `fb083c44a01e53e93c7216ec7d5b116c1abae45277eb4d98e7c83ca1433b6195`; recordatorio `f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456`; prompt maestro `c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a`. Cotejo funcional de archivo con `src/app/(tabs)/progress.tsx`, `src/app/progress-photos.tsx`, `src/app/reminders.tsx` y `src/i18n/es.ts` en `3c0e583` de la rama de Claude. Coste de herramientas externas confirmado: **0**.
