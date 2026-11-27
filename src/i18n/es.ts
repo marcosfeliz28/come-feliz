@@ -1955,7 +1955,7 @@ export const es = {
     leaveTitle: 'Sale de tu teléfono',
     leave1: 'La foto de la comida sale solo si pides analizarla con IA. Llega a nuestro servidor con el ID anónimo de tu compra y se envía a Anthropic con las instrucciones. Nuestro servidor no guarda la foto. Si envías un reporte del análisis, nos llegan el motivo, el resultado mostrado y tu comentario si escribiste uno, pero no la foto.',
     leave2: 'Antes de la primera foto con IA, la app te pide permiso. Puedes retirarlo en Ajustes, en «Fotos con IA».',
-    leave3: 'Anuncios, solo en el plan gratis: los envía Google AdMob. En iPhone, solo si aceptas el permiso de rastreo. En Android, usa el ID de publicidad del teléfono, salvo que lo borres en sus ajustes.',
+    leave3: 'Anuncios, solo en el plan gratis: los envía Google AdMob. En iPhone, el identificador de publicidad solo se usa si aceptas el permiso de rastreo; si no lo aceptas, los anuncios no son personalizados. En Android, usa el ID de publicidad del teléfono, salvo que lo borres en sus ajustes.',
     leave4: 'Compras: Apple o Google las cobran, y RevenueCat las comprueba y las restaura con un ID anónimo de compras.',
     leave5: 'La cuenta vinculada (opcional, con Apple o Google): guardamos un ID opaco. Se borra en Ajustes con «Eliminar cuenta vinculada».',
     leave6: 'Si activas «Mensajes del coach como notificación», el identificador de tu teléfono para avisos y el texto de esos mensajes pasan por Expo y por Apple o Google para entregarlos.',

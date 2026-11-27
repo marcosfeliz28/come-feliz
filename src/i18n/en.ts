@@ -1957,7 +1957,7 @@ export const en: Translation = {
     leaveTitle: 'Leaves your phone',
     leave1: 'The food photo leaves only if you ask to analyze it with AI. Our server receives it with an anonymous purchase ID and sends it to Anthropic with the instructions. Our server does not keep the photo. If you report the analysis, we receive the reason, the result shown, and any comment you wrote, but not the photo.',
     leave2: 'Before your first AI photo, the app asks for your permission. You can withdraw it in Settings, under “AI photos”.',
-    leave3: 'Ads, only on the free plan: sent by Google AdMob. On iPhone, only if you accept the tracking permission. On Android, it uses the phone’s advertising ID, unless you delete it in the phone’s settings.',
+    leave3: 'Ads, only on the free plan: sent by Google AdMob. On iPhone, the advertising identifier is used only if you accept the tracking permission; if you don’t, ads are not personalized. On Android, it uses the phone’s advertising ID, unless you delete it in the phone’s settings.',
     leave4: 'Purchases: Apple or Google charge them, and RevenueCat checks and restores them with an anonymous purchase ID.',
     leave5: 'The linked account (optional, with Apple or Google): we keep an opaque ID. You can delete it in Settings with “Delete linked account”.',
     leave6: 'If you turn on coach message notifications, your phone’s notification identifier and the text of those messages pass through Expo and Apple or Google for delivery.',
