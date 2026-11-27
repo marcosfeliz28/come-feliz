@@ -4175,3 +4175,9 @@ Sin cambios de diseno (layout, colores, tamanos, espaciado e imagenes iguales a 
 ## 2026-11-26 · Hoy: Agua y Movimiento apilados en pantallas estrechas (diseño de ChatGPT)
 - Construido igual a `assets/ui/revision-editorial-2026-11-26/HOY-320-390-AGUA-MOVIMIENTO.md` (commit cf98ffe): se apila con ancho menor de 375 o escala de fuente mayor de 1,15. Escala del agua con tres rótulos de 16 px como mínimo y botón de 52 px como mínimo.
 - Verificado: tsc, eslint y jest (1033 pruebas) más capturas web 320/390 claro/oscuro. Pendiente: teléfono real, texto ampliado del sistema, Android, iOS y lector de pantalla.
+
+## 2026-11-27 · Corrección de documentación (contradicciones)
+- Corregido: la frase «pasos solo en español» (línea 4084) está superada en parte: los 60 ejercicios de la biblioteca propia tienen pasos en inglés (línea 4131).
+- `docs/TIENDAS.md`: se quitó «bajar de peso» de las palabras clave (español e inglés), se quitaron «bajar o subir de peso» y los nombres de terceros (USDA, WhatsApp) de la descripción, y se cambió «WhatsApp» por «mensaje directo» en los planes. Ahora coincide con `docs/TIENDAS_PREPARACION.md`, sección 5.
+- `docs/PASOS_DEL_DUENO.md`: `docs/REVISION_PROFESIONAL.md` sí existe; se corrigió la frase que decía lo contrario.
+- `docs/PENDIENTES.md`, O11: son 3 fotos que faltan (no 60), según `docs/FOTOS_COMIDA_ESTADO.md`.

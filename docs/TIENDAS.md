@@ -35,7 +35,7 @@ Come Feliz es la forma más fácil de contar calorías y macros comiendo lo que 
 Creada por el coach Marcos Feliz, con la comida dominicana y latina incluida.
 
 REGISTRA TU COMIDA EN SEGUNDOS
-• Busca entre más de 13.000 alimentos, sin internet: 187 alimentos de casa, entre ellos 90 platos dominicanos y latinos (mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado…), y los alimentos generales de USDA FoodData Central, con porciones de casa como tazas y cucharadas.
+• Busca entre más de 13.000 alimentos, sin internet: 187 alimentos de casa, entre ellos 90 platos dominicanos y latinos (mangú, moro de guandules, habichuelas guisadas, sancocho, tostones, pollo guisado…), y alimentos generales de una base nutricional estándar, con porciones de casa como tazas y cucharadas.
 • Escanea el código de barras de los productos del supermercado.
 • Por voz: dicta «un mofongo y un vaso de jugo de chinola» con el micrófono de tu teclado y revisa antes de guardar.
 • Foto con IA: toma una foto de tu plato y obtén calorías y macros de cada alimento (planes Plus y Coach).
@@ -48,7 +48,7 @@ REGISTRA TU COMIDA EN SEGUNDOS
 TU META, CALCULADA PARA TI
 • Calorías, proteína, carbohidratos y grasa según tu edad, estatura, peso, actividad y objetivo.
 • Reparto alto en proteína o equilibrado: tú eliges.
-• Bajar, mantener o subir de peso, al ritmo que elijas.
+• Mantener, cambiar o ajustar tu peso, al ritmo que elijas.
 • Libras y pies, o kilos y centímetros.
 
 TU PROGRESO
@@ -73,7 +73,7 @@ Tu diario se guarda en tu teléfono, no en nuestros servidores, y no necesitas c
 PLANES DE PAGO ÚNICO, SIN MENSUALIDADES
 • Básico: sin anuncios, historial completo, estadísticas de 30 y 90 días y comparar periodos.
 • Plus: todo lo de Básico + foto con IA, con 150 fotos incluidas (hasta 30 al día).
-• Coach: todo lo de Plus + WhatsApp directo con Marcos Feliz para enviarle tu resumen.
+• Coach: todo lo de Plus + mensaje directo con Marcos Feliz para enviarle tu resumen.
 • ¿Necesitas más fotos? Paquetes de 100 fotos con IA, de pago único.
 
 ¿Eres cliente de coaching online de Marcos Feliz? Canjea en la app el código de la tienda que te dio.
@@ -82,7 +82,7 @@ Come Feliz no sustituye la orientación de un médico o nutricionista. Los valor
 ```
 
 **Palabras clave (App Store, máx. 100, sin espacios después de las comas):**
-calorias,contador,dieta,macros,proteina,nutricion,bajar de peso,comida dominicana,fitness,agua
+calorias,contador,dieta,macros,proteina,nutricion,diario de comidas,comida dominicana,fitness,agua
 
 **Novedades de la versión 1.0:**
 ¡Primera versión de Come Feliz! Cuenta calorías y macros con comida dominicana, escáner y foto con IA.
@@ -105,7 +105,7 @@ Come Feliz is the easiest way to count calories and macros while eating the food
 Created by coach Marcos Feliz, with Dominican and Latin food built in.
 
 LOG YOUR FOOD IN SECONDS
-• Search over 13,000 foods, offline: 187 home-style foods, including 90 Dominican and Latin dishes (mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken…), plus the generic foods of USDA FoodData Central, with household portions like cups and tablespoons.
+• Search over 13,000 foods, offline: 187 home-style foods, including 90 Dominican and Latin dishes (mangú, rice with pigeon peas, stewed beans, sancocho, tostones, stewed chicken…), plus generic foods from a standard nutrition database, with household portions like cups and tablespoons.
 • Scan barcodes of grocery products.
 • By voice: dictate "a mofongo and a glass of passion fruit juice" with your keyboard's microphone and check it before saving.
 • AI photo: snap a picture of your plate and get calories and macros for each food (Plus and Coach plans).
@@ -118,7 +118,7 @@ WHAT SHOULD I EAT NOW?
 A GOAL BUILT FOR YOU
 • Calories, protein, carbs and fat based on your age, height, weight, activity and goal.
 • High-protein or balanced split: your choice.
-• Lose, maintain or gain weight at the pace you choose.
+• Maintain, change or adjust your weight, at the pace you choose.
 • Pounds and feet, or kilograms and centimeters.
 
 YOUR PROGRESS
@@ -143,7 +143,7 @@ Your diary is stored on your phone, not on our servers, and no account is needed
 ONE-TIME PLANS, NO SUBSCRIPTIONS
 • Basic: no ads, full history, 30- and 90-day stats and period comparison.
 • Plus: everything in Basic + AI photo, with 150 photos included (up to 30 a day).
-• Coach: everything in Plus + direct WhatsApp with Marcos Feliz to send him your summary.
+• Coach: everything in Plus + direct message with Marcos Feliz to send him your summary.
 • Need more photos? One-time packs of 100 AI photos.
 
 Are you one of Marcos Feliz's online coaching clients? Redeem the store code he gave you in the app.
@@ -152,7 +152,7 @@ Come Feliz is not a substitute for advice from a doctor or dietitian. Nutrition 
 ```
 
 **Keywords (max 100):**
-calorie,counter,diet,macro,protein,nutrition,weight loss,food tracker,latin food,fitness,water
+calorie,counter,diet,macro,protein,nutrition,food diary,food tracker,latin food,fitness,water
 
 **What's new in 1.0:**
 First release of Come Feliz! Track calories and macros with Latin food, a barcode scanner and AI photos.
@@ -165,7 +165,7 @@ Apple limita el nombre a 30 caracteres y la descripción a 45.
 |---|---|---|---|---|
 | `comefeliz_basic` | Plan Básico | Sin anuncios y todo tu historial | Basic Plan | No ads and your full history |
 | `comefeliz_plus` | Plan Plus | Básico + calorías desde una foto | Plus Plan | Basic + calories from a photo |
-| `comefeliz_coach` | Plan Coach | Plus + WhatsApp con Marcos Feliz | Coach Plan | Plus + WhatsApp with Marcos Feliz |
+| `comefeliz_coach` | Plan Coach | Plus + mensaje directo con Marcos Feliz | Coach Plan | Plus + direct message with Marcos Feliz |
 | `comefeliz_fotos_100` | 100 fotos con IA | 100 fotos más para la foto con IA | 100 AI Photos | 100 more photos for AI photo |
 | `comefeliz_coach_1m` | Coach: 1 mes | 30 días de Coach y 60 fotos con IA | Coach: 1 Month | 30 days of Coach and 60 AI photos |
 
