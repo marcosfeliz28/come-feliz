@@ -57,6 +57,10 @@ export type Supplement = {
 export type SupplementSourceKind = 'oficial' | 'fabricante';
 export type SupplementSource = { name: string; url: string; kind?: SupplementSourceKind };
 export const MANUFACTURER_SOURCE_NAME = 'Etiqueta del fabricante';
+/** Display name of a source: manufacturer sources are localized (stored name stays Spanish); official ones keep their real name. */
+export function sourceDisplayName(src: Pick<SupplementSource, 'name' | 'kind'>, t: (key: string) => string): string {
+  return src.kind === 'fabricante' ? t('supplements.manufacturerSourceName') : src.name;
+}
 /** 'label' = what the manufacturer's label says; its source must be a 'fabricante' source. */
 export type SupplementDoseKind = 'reference' | 'studied' | 'none' | 'label';
 export const SUPPLEMENT_DOSE_KINDS: readonly SupplementDoseKind[] = ['reference', 'studied', 'none', 'label'];

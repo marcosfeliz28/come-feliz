@@ -10,7 +10,7 @@ import { Body, Button, Card, EmptyState, PageHeader, Screen, SectionTitle } from
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
 import { supplementById } from '../lib/supplementCatalog';
-import { isManufacturerOnly } from '../lib/supplements';
+import { isManufacturerOnly, sourceDisplayName } from '../lib/supplements';
 import { font, spacing, useColors } from '../theme';
 
 /** A plain list. Each bullet is one line of text; the dot is decorative. */
@@ -55,6 +55,7 @@ export default function SupplementScreen() {
   }
 
   const otherNames = s.aka?.join(', ');
+  const doseSource = s.sources.find((x) => x.url === s.dose?.source);
   const photo = supplementPhoto(s.id, s.category);
 
   return (
@@ -103,7 +104,7 @@ export default function SupplementScreen() {
             {t(`supplements.doseKind.${s.dose.kind}`)}
           </Text>
           <Body>{s.dose.text[locale]}</Body>
-          <Body>{t('supplements.doseNote', { source: s.sources.find((x) => x.url === s.dose?.source)?.name ?? '' })}</Body>
+          <Body>{t('supplements.doseNote', { source: doseSource ? sourceDisplayName(doseSource, t) : '' })}</Body>
         </Card>
       ) : null}
 
@@ -152,10 +153,10 @@ export default function SupplementScreen() {
         {s.sources.map((src, i) => (
           <Button
             key={i}
-            title={src.name}
+            title={sourceDisplayName(src, t)}
             variant="secondary"
             icon="open-outline"
-            accessibilityLabel={t('supplements.sourceA11y', { name: src.name })}
+            accessibilityLabel={t('supplements.sourceA11y', { name: sourceDisplayName(src, t) })}
             onPress={() => void openPage(src.url)}
           />
         ))}
