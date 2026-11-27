@@ -23,7 +23,7 @@ Tu área: **Retos y servicios, y Coach** (filas 088–091 y 098–100). Después
 Reglas de la marca:
 - Marcos nunca es médico ni nutricionista.
 - Sin nombres de clientes, sin «garantizado» y sin fertilidad ni posparto.
-- Suplementos sin dosis ni promesas, siempre con fuente oficial y con «consulta con tu médico».
+- Suplementos sin promesas, siempre con fuente oficial y con «consulta con tu médico». Las dosis que ya están en el catálogo (con su fuente oficial o la etiqueta del fabricante) se mantienen; no las quites del diseño.
 - Sin marcas comerciales y sin rostros reales sin permiso. El coach es Marcos; su foto real la pone él después.
 
 No dupliques el trabajo de la otra sesión, que hace Ejercicio. Firma tus notas en la sala como «ChatGPT · Sesión 2».
