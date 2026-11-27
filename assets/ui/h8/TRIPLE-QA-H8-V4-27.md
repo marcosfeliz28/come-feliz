@@ -1,0 +1,11 @@
+# Triple revisión H8 V4 · 27 de noviembre de 2026
+
+**A — autor / control de entrega.** Fuentes HTML/CSS UTF-8 con cero U+FFFD; Chrome local exportó 44 controles V4a y 14 V4b a 2×. Se comprobó que son exactamente 780 × 1688 o 640 × 1400, y que los 58 hashes coinciden con sus manifiestos. Se abrieron vistas representativas de los cinco estados, ambos temas y los encuadres de tamaño de letra, unidades, IA, cuenta y final de privacidad. Se corrigieron durante el proceso la selección de ruta del exportador, el scroll de los controles, la habilitación de Guardar y el copy de privacidad. No se atribuye a las revisiones retiradas la calidad final.
+
+**B — auditoría editorial independiente.** Revisó H8 V4a y V4b, halló que faltaban encuadres de controles y que el texto original de fotos omitía la transferencia Android. Se añadieron y reabrieron. Revisó legibilidad, márgenes y ausencia de notas internas en las referencias finales. El dictamen final y el SHA exacto se consignan en la sala.
+
+**C — auditoría de producto independiente.** Contrastó V4a con `b47b287` y V4b con `docs/PRIVACIDAD.md`. Halló Save deshabilitado en un prototipo intermedio, scroll que no mostraba unidades, consentimiento IA incompleto, publicidad y copia iPhone con redacción demasiado concluyente, y cuenta vinculada sin captura completa. Se corrigieron; los encuadres adicionales permiten revisar el contenido. El dictamen final y el SHA exacto se consignan en la sala.
+
+**Resultado final por manifiesto:** V4a `DA44F3BFD91E29CFFE26E2DEC994BC72693EA1AFFA41735802E0317001381EC5` (44/44); V4b `38BFE046CCBDF002B0C3F00E1E7CA2208A5D07D1FCBDB2F21BB37F018554B2FC` (14/14). B y C devolvieron **PASS estático** sobre ambos lotes después de las correcciones. B abrió las cuatro capturas finales de cuenta/copia y C las mismas; los 58 hashes se volvieron a comprobar. No se afirma que los tres revisores abrieran individualmente las 58 capturas finales: la cobertura visual específica y los hallazgos están arriba.
+
+**Puerta:** revisión de archivos estáticos, no ejecución de Expo. Faltan aprobación de Marcos para cada candidato, cotejo de Claude con la app, revisión legal del resumen de privacidad y pruebas en iPhone/Android, permisos del sistema, transferencia/restauración, navegación real, texto ampliado, lector de pantalla y Atrás nativo. No instalar por este registro.
