@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import { Text } from '../../components/typography';
 
-import { CoachHero, CoachIntroCard, CoachRows, ServicesButton } from '../../components/coachEditorial';
+import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
 import { PlansBanner } from '../../components/PlansBanner';
 import { Avatar, Button, Card, SectionTitle, StatusPill, type IconName } from '../../components/ui';
@@ -38,20 +38,21 @@ export default function CoachScreen() {
   const coachFirst = BRAND.coachName.split(' ')[0];
 
   return (
+    <View style={{ flex: 1 }}>
     <EdScreen contentStyle={{ paddingTop: 0 }}>
       <CoachHero title={t('tabs.coach')} subtitle={t('editorial.coachSubtitleLight')} />
 
       {/* The approved v2 designs (26 Nov 2026). Retos and Mensajes stay «Pronto»; the chat is not in the app yet. */}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
-        <CoachIntroCard />
+        <CoachIdentity />
         <CoachRows
           rows={[
-            { icon: 'planes', title: t('editorial.coachPlansTitle'), text: t('editorial.coachPlansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
-            { icon: 'retos', title: t('editorial.coachChallenges'), text: t('editorial.coachSoonText'), onPress: null },
-            { icon: 'mensajes', title: t('editorial.coachMessages'), text: t('editorial.coachSoonText'), onPress: null },
+            { icon: 'planes', title: t('editorial.coachPlansTitle'), text: t('coachS2.plansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
+            { icon: 'retos', title: t('editorial.coachChallenges'), text: t('coachS2.challengesText'), onPress: null },
+            { icon: 'mensajes', title: t('editorial.coachMessages'), text: t('coachS2.messagesText'), onPress: null },
           ]}
         />
-        <ServicesButton onPress={() => router.push(FEATURES.plansPreview ? '/plans' : '/premium')} />
+        <RoleNote />
       </View>
 
       {/* What the app already offered on this screen (who the coach is, plans, what is shared and how), kept below the design. */}
@@ -129,7 +130,16 @@ export default function CoachScreen() {
       </View>
       </View>
     </EdScreen>
+    <ServicesButton onPress={() => router.push(FEATURES.plansPreview ? '/plans' : '/premium')} />
+    </View>
   );
+}
+
+/** What Marcos is and is not: a fitness and transformation coach, never a doctor or a dietitian. */
+function RoleNote() {
+  const { t } = useTranslation();
+  const c = useColors();
+  return <Text style={{ color: c.edMuted, fontSize: font.body, lineHeight: Math.round(font.body * 1.4) }}>{t('coachS2.roleNote')}</Text>;
 }
 
 /*
