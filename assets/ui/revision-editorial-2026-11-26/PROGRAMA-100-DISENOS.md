@@ -86,14 +86,14 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 073 | Registrar | voz | Candidato claro/oscuro y control 320 en `REVISION-REGISTRAR-ESTADOS.md`; espera revisión |
 | 074 | Ficha de alimento | foto y macros | Candidato pollo claro/oscuro en `REVISION-FICHAS-SIN-CREDITOS.md`; foto ilustrativa; espera revisión |
 | 075 | Ficha de alimento | porción editable | Candidato pollo en `REVISION-FICHAS-SIN-CREDITOS.md`; espera revisión |
-| 076 | Ficha de alimento | sin foto o error | Pendiente de cotejo y diseño; reutilizar activos |
+| 076 | Ficha de alimento | sin foto o error | Candidatos mantequilla y error en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
 | 077 | Entrenar | atlas frontal | Atlas 3D existente; diseñar sin sustituir su geometría |
 | 078 | Entrenar | atlas posterior | Atlas 3D existente; diseñar sin sustituir su geometría |
 | 079 | Entrenar | rutina a ejercicio | Pendiente de cotejo y diseño; reutilizar activos |
 | 080 | Entrenar | reproductor y variante | Pendiente de cotejo y diseño; reutilizar activos |
 | 081 | Suplementos | nueve categorías | SVG de nueve categorías existentes; revisar tamaño móvil |
 | 082 | Suplementos | detalle de ingrediente | Candidato espirulina claro/oscuro en `REVISION-FICHAS-SIN-CREDITOS.md`; espera revisión |
-| 083 | Suplementos | sin foto | Pendiente de cotejo y diseño; reutilizar activos |
+| 083 | Suplementos | sin foto | Candidato valeriana con icono Plantas en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
 | 084 | Progreso | portada clara | Referencia editorial existente; cotejar con código |
 | 085 | Progreso | portada oscura | Referencia editorial existente; cotejar con código |
 | 086 | Progreso | peso y gráfica | Muestras H5 existentes; cotejar estados reales |
