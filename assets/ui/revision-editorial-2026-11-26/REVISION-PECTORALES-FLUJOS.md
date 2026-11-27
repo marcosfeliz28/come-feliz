@@ -2,6 +2,13 @@
 
 Fuente editable: `ejercicio-pectoral-editorial.html`. Entrega para Marcos: ocho PNG a 390 × 844, cada vista en claro y oscuro: `renders/ejercicio-pectoral-{zone,detail,player,routine}-{light,dark}-390.png`. Hay ocho controles equivalentes a 320 × 700 con sufijo `-320.png`. Todos son **candidatos**, no pantallas aprobadas ni integradas.
 
+| Pantalla | Claro | Oscuro |
+| --- | --- | --- |
+| Zona y lista | [Ver imagen](renders/ejercicio-pectoral-zone-light-390.png) | [Ver imagen](renders/ejercicio-pectoral-zone-dark-390.png) |
+| Ficha del ejercicio | [Ver imagen](renders/ejercicio-pectoral-detail-light-390.png) | [Ver imagen](renders/ejercicio-pectoral-detail-dark-390.png) |
+| Reproductor | [Ver imagen](renders/ejercicio-pectoral-player-light-390.png) | [Ver imagen](renders/ejercicio-pectoral-player-dark-390.png) |
+| Rutina a ejercicio | [Ver imagen](renders/ejercicio-pectoral-routine-light-390.png) | [Ver imagen](renders/ejercicio-pectoral-routine-dark-390.png) |
+
 | Vista | Contenido y ruta propuesta |
 | --- | --- |
 | `zone` | Pectorales → lista de ocho ejercicios; se ven los tres primeros y un CTA para abrir todos. |
