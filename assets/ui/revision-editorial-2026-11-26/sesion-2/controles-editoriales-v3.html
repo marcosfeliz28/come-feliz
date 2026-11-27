@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Come Feliz · control editorial V3 candidato</title>
+  <link rel="stylesheet" href="pantallas.css">
+  <link rel="stylesheet" href="controles-editoriales-v3.css">
+</head>
+<body>
+  <div id="screen"><header id="header"></header><main id="content" tabindex="-1"></main><nav id="nav" aria-label="Secciones"></nav></div>
+  <script src="pantallas.js"></script>
+  <script>
+    const reviewParams=new URLSearchParams(location.search);
+    const reviewWidth=reviewParams.get('w')==='320'?320:390;
+    document.documentElement.style.width=reviewWidth+'px';
+    document.body.style.width=reviewWidth+'px';
+    document.body.classList.toggle('compact-review',reviewWidth===320);
+    const reviewScreen=document.getElementById('screen');
+    reviewScreen.style.width=reviewWidth+'px';
+    reviewScreen.style.height=(reviewWidth===320?700:844)+'px';
+    if(reviewParams.get('page')==='coach'){
+      const identity=document.querySelector('#content .identity');
+      const action=[...document.querySelectorAll('#content .btn')].find(el=>el.textContent.includes('Ver servicios'));
+      if(identity&&action)identity.after(action);
+
+    }
+    if(reviewParams.get('page')==='chat'){
+      const cipher=[...document.querySelectorAll('#content p')].find(el=>el.textContent.includes('Cifrado de extremo a extremo'));
+      if(cipher)cipher.remove();
+      const audio=document.getElementById('audio');if(audio){audio.disabled=true;audio.textContent='Audio no disponible'}
+      const noticeSwitch=document.querySelector('.switch');if(noticeSwitch){noticeSwitch.querySelector('span').textContent='Avisos al habilitar el chat';noticeSwitch.querySelector('input').disabled=true}
+      const switchNote=document.querySelector('#content .switch + p');if(switchNote)switchNote.textContent='Los avisos est\u00e1n desactivados en esta muestra.';
+      if(reviewParams.get('state')==='send_error'){
+        const send=document.getElementById('send');if(send){send.disabled=true;send.textContent='Reintentar al habilitarse'}
+        const error=document.querySelector('.notice[role=alert]');if(error)error.textContent='Ejemplo de error. El chat está desactivado; tu borrador permanece.';
+      }
+    }
+    if(reviewParams.get('page')==='elegibilidad'){
+      const lead=document.querySelector('#content .lede');if(lead)lead.textContent='Unas preguntas de salud para revisar antes de continuar.';
+      const note=[...document.querySelectorAll('#content .note')].find(el=>el.textContent.includes('Preguntas de ejemplo'));if(note){const p=note.querySelector('p');if(p)p.textContent='Las preguntas definitivas requieren revisi\u00f3n profesional.'}
+      const consent=document.querySelector('input[name=consent] + span');if(consent)consent.textContent='Entiendo que esta es una vista de dise\u00f1o. Antes de enviar datos reales necesito conocer su uso y privacidad.';
+    }
+    if(reviewParams.get('review')==='switch')window.addEventListener('load',()=>setTimeout(()=>{const el=document.getElementById('content'),target=document.querySelector('.switch');if(target)el.scrollTop+=target.getBoundingClientRect().top-el.getBoundingClientRect().top-25},50));
+    if(reviewParams.get('review')==='bottom')window.addEventListener('load',()=>setTimeout(()=>{const el=document.getElementById('content');el.scrollTop=el.scrollHeight},50));
+  </script>
+</body>
+</html>
