@@ -1,0 +1,27 @@
+# Piezas mostradas a Marcos
+
+27 nov 2026. Tres grupos: 1–8, 9–16 y 17–23. Candidatas, sin aprobación presumida. Las otras capturas son controles/detalles y no heredan el visto bueno del grupo.
+
+1. [renders/coach-ready-390-light.png](renders/coach-ready-390-light.png)
+2. [renders/coach-ready-390-dark.png](renders/coach-ready-390-dark.png)
+3. [renders/servicios-ready-390-light.png](renders/servicios-ready-390-light.png)
+4. [renders/servicios-ready-390-dark.png](renders/servicios-ready-390-dark.png)
+5. [renders/plan-ready-390-light.png](renders/plan-ready-390-light.png)
+6. [renders/plan-ready-390-dark.png](renders/plan-ready-390-dark.png)
+7. [renders/seguimiento-ready-390-light.png](renders/seguimiento-ready-390-light.png)
+8. [renders/seguimiento-ready-390-dark.png](renders/seguimiento-ready-390-dark.png)
+9. [renders/reto-ready-390-light.png](renders/reto-ready-390-light.png)
+10. [renders/reto-ready-390-dark.png](renders/reto-ready-390-dark.png)
+11. [renders/formulario-ready-390-light.png](renders/formulario-ready-390-light.png)
+12. [renders/formulario-ready-390-dark.png](renders/formulario-ready-390-dark.png)
+13. [renders/chat-empty-390-light.png](renders/chat-empty-390-light.png)
+14. [renders/chat-empty-390-dark.png](renders/chat-empty-390-dark.png)
+15. [renders/chat-send_error-390-light.png](renders/chat-send_error-390-light.png)
+16. [renders/chat-send_error-390-dark.png](renders/chat-send_error-390-dark.png)
+17. [renders/categorias-ready-390-light.png](renders/categorias-ready-390-light.png)
+18. [renders/categorias-ready-390-dark.png](renders/categorias-ready-390-dark.png)
+19. [renders/spirulina-ready-390-light.png](renders/spirulina-ready-390-light.png)
+20. [renders/spirulina-ready-390-dark.png](renders/spirulina-ready-390-dark.png)
+21. [renders/valeriana-ready-390-light.png](renders/valeriana-ready-390-light.png)
+22. [renders/valeriana-ready-390-dark.png](renders/valeriana-ready-390-dark.png)
+23. [candidatas/proteinas-original.png](candidatas/proteinas-original.png)

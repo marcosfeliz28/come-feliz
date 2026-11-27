@@ -1,0 +1,24 @@
+{
+  "light": {
+    "ink/bg": 10.86,
+    "ink/card": 11.56,
+    "muted/bg": 5.58,
+    "muted/card": 5.94,
+    "action/bg": 4.99,
+    "action/card": 5.3,
+    "onaction/action": 5.43,
+    "control/bg": 4.12,
+    "control/card": 4.39
+  },
+  "dark": {
+    "ink/bg": 15.5,
+    "ink/card": 13.5,
+    "muted/bg": 11.41,
+    "muted/card": 9.94,
+    "action/bg": 9.8,
+    "action/card": 8.54,
+    "onaction/action": 9.8,
+    "control/bg": 6.71,
+    "control/card": 5.85
+  }
+}

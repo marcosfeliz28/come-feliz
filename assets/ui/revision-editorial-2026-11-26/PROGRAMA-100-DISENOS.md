@@ -91,26 +91,26 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 078 | Entrenar | atlas posterior | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
 | 079 | Entrenar | rutina a ejercicio | Candidato Pectorales claro/oscuro a 390/320 en `REVISION-PECTORALES-FLUJOS.md`; ruta ilustrativa, revisar Marcos y Claude |
 | 080 | Entrenar | reproductor y variante | Candidato Pectorales claro/oscuro a 390/320; variantes reales Marcos/Mujer, MP4 existente; sin prueba de reproducción |
-| 081 | Suplementos | nueve categorías | SVG de nueve categorías existentes; revisar tamaño móvil |
-| 082 | Suplementos | detalle de ingrediente | Candidato espirulina claro/oscuro en `REVISION-FICHAS-SIN-CREDITOS.md`; espera revisión |
-| 083 | Suplementos | sin foto | Candidato valeriana con icono Plantas en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
+| 081 | Suplementos | nueve categorías | Nueve categorías y búsqueda candidatas en `sesion-2/REVISION.md`; iconos de respaldo, conteos cotejados; una muestra fotográfica de Proteínas pendiente de aprobar |
+| 082 | Suplementos | detalle de ingrediente | Ficha de espirulina ampliada y estados claro/oscuro 390/320 en `sesion-2/REVISION.md`; sin dosis, fuente oficial; candidata |
+| 083 | Suplementos | sin foto | Valeriana sin foto individual, precauciones, fuente oficial y estados en `sesion-2/REVISION.md`; candidata |
 | 084 | Progreso | portada clara | Referencia editorial existente; cotejar con código |
 | 085 | Progreso | portada oscura | Referencia editorial existente; cotejar con código |
 | 086 | Progreso | peso y gráfica | Muestras H5 existentes; cotejar estados reales |
 | 087 | Progreso | metas editables | Muestras H5 existentes; cotejar estados reales |
-| 088 | Coach y chat | portada clara | Referencia editorial existente; cotejar con código |
-| 089 | Coach y chat | portada oscura | Referencia editorial existente; cotejar con código |
-| 090 | Coach y chat | chat vacío | Muestras H6 existentes; cotejar estados reales |
-| 091 | Coach y chat | mensaje y error | Muestra editable `assets/ui/h6/servicios-chat.html`; cotejar estados reales |
+| 088 | Coach y chat | portada clara | Original V2 aprobado y conectado por Claude; extensión responsive y estados de Sesión 2 candidatos en `sesion-2/REVISION.md` |
+| 089 | Coach y chat | portada oscura | Original V2 aprobado y conectado por Claude; extensión responsive y estados de Sesión 2 candidatos en `sesion-2/REVISION.md` |
+| 090 | Coach y chat | chat vacío | Chat vacío candidato 390/320 claro/oscuro en `sesion-2/REVISION.md`; chat sigue desactivado en app |
+| 091 | Coach y chat | mensaje y error | Mensaje, error de carga y de envío con borrador conservado en `sesion-2/REVISION.md`; candidatos, sin envío real |
 | 092 | Bienvenida | portada clara | Candidata editorial en `bienvenida-editorial.html`; PNG 390/320, foto 06 aprobada; revisar Marcos |
 | 093 | Bienvenida | portada oscura | Candidata editorial en `bienvenida-editorial.html`; PNG 390, foto 06 aprobada; revisar Marcos |
 | 094 | Bienvenida | guía de permisos clara/oscura | Candidata en `bienvenida-editorial.html`; no es paso actual; revisar flujo y Marcos |
 | 095 | Ajustes | portada clara | Referencia editorial existente; cotejar con código |
 | 096 | Ajustes | portada oscura | Referencia editorial existente; cotejar con código |
 | 097 | Ajustes | privacidad y movimiento reducido | Muestra H8 existente; cotejar permisos reales |
-| 098 | Servicios y retos | servicios | Muestras H6 existentes; cotejar estados reales |
-| 099 | Servicios y retos | plan y reto | Muestras H6 existentes; cotejar estados reales |
-| 100 | Servicios y retos | seguimiento del plan | Muestras H6 existentes; cotejar estados reales |
+| 098 | Servicios y retos | servicios | Servicios editoriales candidatos en `sesion-2/REVISION.md`; rutas/flags cotejados, compras apagadas |
+| 099 | Servicios y retos | plan y reto | Plan/reto/requisitos y primera pregunta provisional del formulario en `sesion-2/REVISION.md`; candidatos, sin compra ni envío |
+| 100 | Servicios y retos | seguimiento del plan | Seguimiento y estados form_pending/in_review/delivered/not_viable/refunded en `sesion-2/REVISION.md`; candidatos de presentación, no nueva ruta implementada |
 
 ## Orden de trabajo sin créditos
 
