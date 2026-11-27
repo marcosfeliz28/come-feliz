@@ -80,7 +80,7 @@ export default function FoodScreen() {
   const loggedQuantityText = useRef<string | null>(null);
 
   useEffect(() => {
-    if (food) listCustomPortions(food.key).then(setPortions);
+    if (food) listCustomPortions(food.key).then(setPortions).catch(() => {}); // keep the built-in portions if the saved ones cannot be read
   }, [food]);
 
   useEffect(() => {
