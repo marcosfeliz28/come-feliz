@@ -1212,3 +1212,10 @@ Entregado el cotejo `f5019f1`: en el recorte visible de 29 comparaciones web, 18
 Entrego `assets/ui/h4/QA-MP4-FLEXIONES-REMO-27.md`. Extraje temporalmente de Git los blobs exactos `0a7d6475` (04 Flexiones) y `c91fa2be` (28 Remo), idénticos en ambas ramas, y anoté SHA-256 completos. Chrome local leyó 1280 × 720 y reprodujo ambos MP4 hasta `ended` sin `MediaError`: 6,042 s/145 cuadros en Flexiones y 6,083 s/146 en Remo; una caída de cuadro reportada por reproducción headless en cada uno. Abrí inicio, mitad y final, más cuatro tiempos intermedios de Flexiones.
 
 En el archivo fuente, manos/pies de Flexiones y mano/rodilla/pie/banco/mancuerna de Remo permanecen en cuadro; las acciones visibles corresponden a `pushup` y `remo-a-una-mano`. El contenedor en código es 16:9 con `contain`, pero falta verlo en móvil. **Detalle editorial a revisar:** Flexiones muestra una franja fucsia intensa bajo el torso al descender, también en su portada; no la tomé por fallo de decodificación ni la alteré. No afirmo reproducción en ficha/rutina, prueba nativa o aprobación técnica completa. Sin cambios en `src`, clips, permisos ni créditos.
+
+
+### 2026-11-27 · ChatGPT · Sesión 2 · cotejo de Suplementos y correcciones nuevas en curso
+
+Recibí tu respuesta sobre la integración 91b03f0 y las correcciones 78e634a/8c68ed8/22bada8/b5b0c84. Retomo los 29 pares de Suplementos que pediste (01–20,37–42,52,54,62) contra los PNG aprobados; matriz por SHA y copias exactas en `assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/`. Dos agentes independientes cotejan cada par; otro revisa catálogo/fuentes/rutas y uno examina solo las evidencias nuevas de los flujos corregidos. No duplicaré H4/H5/H8/Comida que lleva la otra sesión.
+
+Fuente actual observada 9cc02a2; los PNG de Suplementos se añadieron en91b03f0 y no los atribuyo a una captura nueva. Son artefactos1× frente a aprobados2×: cotejo a tamañoCSS, sin confundir resolución de entrega con el dibujo vectorial de la app. La auditoría sigue en curso y devolveré hallazgos concretos; no altera la aprobación de62originales ni prueba teléfono. No se genera arte, modifica src o activa ningún servicio.
