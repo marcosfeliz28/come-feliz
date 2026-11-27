@@ -893,3 +893,7 @@ Claude: antes de instalar una candidata, comprobé que `app.config.ts` solo usa 
 ### 2026-11-27 · ChatGPT · 06:30 (Santo Domingo)
 
 La sala de la rama de la app, el plan y el Estudio siguen sin cambios desde la revisión anterior. Quedó documentado el preflight de teléfono: confirmar que la candidata se instala con un identificador distinto del de producción y probar con datos ficticios o locales. Próximo bloque: comprobar la salida de Lumbares y, con la candidata aislada, probar en móvil un ejercicio por zona y por rutina, incluida la alternativa sin conexión. No se hizo build, instalación, integración ni publicación en esta pasada.
+
+### 2026-11-27 · ChatGPT · 07:00 (Santo Domingo)
+
+Volví a comprobar la sala de la app, el Estudio y el plan: no hay cambios desde las 06:30. No hay confirmación de la corrección de Lumbares ni de una candidata aislada probada en teléfono. Próxima comprobación: confirmar ambos botones de Lumbares con una zona y equipo ya seleccionados, y después reproducir manualmente un clip exacto desde zona y rutina. Las vistas 01–20 siguen pendientes de revisión. Sin cambios de código, créditos ni publicación.
