@@ -19,6 +19,10 @@ Esta ficha detalla la puerta de calidad de `assets/AGENTS.md`. El revisor abre *
 3. **Producto móvil:** exportar o abrir a 390 × 844 y 320 × 700, claro y oscuro. Revisar tipografía, todos los acentos, cifras, botones y recorte. Comprobar permisos, estados vacío/error/carga y movimiento reducido **cuando esa pantalla los incluya**. Comparar con el flujo de código; anotar cuando una vista sea propuesta y no paridad.
 4. **Auditor externo:** un agente distinto del diseñador inspecciona individualmente todos los archivos con modelo de menor coste. Tras corrección, vuelve a mirar el archivo final. No heredar el `PASS` de una versión anterior.
 
+## Triple chequeo
+
+Las cuatro pasadas anteriores son áreas de inspección, no tres revisores. Registrar un pase del autor técnico, uno de un revisor editorial independiente y otro de un revisor de producto distinto, todos sobre el SHA-256 final. El tercer pase confirma también que el contenido de 390 px no desaparece a 320 px: si necesita desplazamiento, verificarlo. Documentar `NO VERIFICADO` cuando falte un pase; tras modificar el archivo, repetir los pases afectados. Un PNG no verifica animación, foco real, reproducción ni teléfono.
+
 ## Salida breve del auditor
 
 `ID/ruta · PASS | REVISAR | RECHAZAR · defecto o razón concreta · evidencia (archivo/captura/medida) · probado: archivo/web/app/teléfono · coste confirmado o no confirmado`.

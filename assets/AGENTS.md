@@ -1,5 +1,7 @@
 # Come Feliz · guía obligatoria de diseño y auditoría visual
 
+Antes de **cada** pieza, releer `ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md` y el prompt maestro; no usar un PASS anterior para bytes nuevos.
+
 Al trabajar en `assets/`, leer esta guía, `ui/PROMPT_EDITORIAL_MAESTRO.md` y `ui/COME-FELIZ-IMAGE-AUDIT.md` antes de crear, revisar o entregar una imagen. Consultar `docs/SALA_CLAUDE_CHATGPT.md` y la estructura real de la rama de Claude antes de diseñar una pantalla. Aplicarla **a cada archivo**, no solo al lote. La instrucción más reciente de Marcos prevalece; su aprobación y la prueba de Claude son estados separados.
 
 ## Dirección aprobada
@@ -20,6 +22,10 @@ Las cinco pantallas oscuras, sus variantes claras y las seis fotos independiente
 4. Mostrar a Marcos las imágenes en el chat en grupos de cinco a diez, a resolución útil. Registrar qué aprobó realmente. No pasar candidatos a Claude como aprobados; Claude integra únicamente las piezas aprobadas y prueba la app.
 
 Primero reutilizar activos y trabajar sin créditos. Antes de cualquier generación pagada, confirmar inventario, prueba pequeña, coste y límite por lote; registrar gasto real. No publicar, fusionar ramas ni alterar la lógica de la app desde diseño. Informar siempre qué fue inspección de archivo, captura web, prueba en app o prueba en teléfono; no llamar «probado» a lo que solo se vio en PNG.
+
+## Triple chequeo trazable por archivo
+
+Además de las cuatro inspecciones temáticas, registrar sobre el SHA-256 final: pase del autor técnico, pase editorial de un revisor independiente y pase de producto de otro revisor distinto. Cada uno declara responsable, alcance, evidencia y `PASS`, `REVISAR`, `RECHAZAR` o `NO VERIFICADO`. Tras cambiar bytes, repetir los pases afectados. Si falta alguno, no llamar triple chequeo al trabajo. A 320 px el contenido funcional debe estar disponible por desplazamiento, no desaparecer para que quepa una captura. Un PNG no prueba animación, accesibilidad, reproducción ni teléfono.
 
 ## Cierre editorial profesional · 27 nov 2026
 

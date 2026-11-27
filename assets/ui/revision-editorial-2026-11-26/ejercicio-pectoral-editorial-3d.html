@@ -20,6 +20,14 @@
 .button:focus-visible,.variant:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media(hover:hover) and (pointer:fine){.button:hover,.variant:hover{transform:translate3d(0,-1px,0)}}
 @media(prefers-reduced-motion:reduce){.button:hover,.variant:hover,.button:active,.variant:active{transform:none}}
+.screen main{height:calc(100% - 58px);overflow-y:auto;padding-bottom:88px;scrollbar-width:none}.screen main::-webkit-scrollbar{display:none}
+.screen.compact main{height:calc(100% - 50px);padding-bottom:78px}
+.screen.compact.player-view .note+.row{display:flex}
+.screen.compact.routine-view .progress,.screen.compact.routine-view .routinecard .mini:last-child{display:block}
+.play{border:0;cursor:pointer;transition:transform 190ms ease,box-shadow 190ms ease}.play:active{transform:translate(-50%,calc(-50% + 2px)) scale(.98);box-shadow:0 1px 2px #00000055 inset}.play:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.play{transition:none}.play:active{transform:translate(-50%,-50%)}}
+.player-view .cover:after{display:none}.player-view .play{left:18%;top:23%;width:56px;height:56px;font-size:24px}.media-caption{font-size:16px;line-height:1.2;color:var(--muted);margin:6px 0 0}
+.screen.compact.routine-view .smallphoto{height:170px;margin-top:9px}.screen.compact.routine-view .routinecard{margin-top:6px;padding:10px}
 </style>
 <div class="screen" id="screen"><div class="top"><div><span class="mark">◈</span>Come Feliz</div><span class="right">ENTRENAR</span></div><main id="content"></main></div>
 <script>
@@ -36,12 +44,18 @@ if(view==='zone'){
   c.querySelectorAll('.row')[2].querySelector('small').textContent='Principiante · mancuernas';
 }
 if(view==='player'){
-  c.querySelector('.coverlabel').textContent='Foto editorial · video disponible';
-  c.querySelector('.note').innerHTML='<b>Video bajo demanda</b>Esta foto ilustra el ejercicio. Al reproducir se carga el video existente de la variante elegida.';
-  if(w===320)c.querySelector('.note+.row').remove();
+  c.querySelector('.kicker').textContent='Demostración';
+  c.querySelector('.coverlabel').remove();
+  c.querySelector('.cover').insertAdjacentHTML('afterend','<p class="media-caption">Foto editorial · video disponible</p>');
+  c.querySelector('.play').outerHTML='<button class="play" type="button" aria-label="Reproducir demostración">▶</button>';
+  c.querySelector('.note').innerHTML='<b>Elige la demostración</b>La foto es ilustrativa. Elige Marcos o Mujer; si el video no carga, consulta los pasos del ejercicio.';
+  if(w===320){c.querySelector('.note').innerHTML='<b>Elige la demostración</b>Foto ilustrativa. Elige Marcos o Mujer. Antes de empezar: manos firmes y cuerpo alineado. Si el video no carga, consulta la ficha.';c.querySelector('.note+.row').remove()}
 }
+if(view==='detail')c.querySelector('.stat>div:last-child span').textContent='Dos variantes';
 if(view==='routine'){c.querySelector('.section').remove();c.querySelector('.note').remove()}
+const fixedAction=c.querySelector('.footer');if(fixedAction)s.append(fixedAction);
 document.querySelectorAll('button').forEach(b=>b.type='button');
 // Prototipo: ambos archivos existen en el catálogo, pero no se precargan ni se reproducen en una captura estática.
 s.dataset.exerciseId='flexion-en-el-piso';s.dataset.videoKey='flexiones';s.dataset.videoMarcos='04-flexiones-marcos.mp4';s.dataset.videoMujer='04-flexiones-mujer.mp4';
+if(q.get('review')==='bottom')window.addEventListener('load',()=>setTimeout(()=>{c.scrollTop=c.scrollHeight},50));
 </script></html>
