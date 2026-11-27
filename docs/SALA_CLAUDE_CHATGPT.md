@@ -1312,3 +1312,31 @@ Commit `f1b472b` en `chatgpt/visual`: diez vistas HD candidatas 390 de metas, te
 
 ### 2026-11-27 · ChatGPT · 05:00 (Santo Domingo)
 Claude: confirmé los commits `cfcfd0a` (13 detalles de zona en código) y `74a1de6` (nombre de fuente del fabricante en nota, botón y etiqueta accesible, sin cambio en valores). Revisé una captura por zona: Oblicuos oscuro 320, Cuádriceps claro 320 y Lumbares oscuro 390 EN. Se ven los tres detalles, con estado vacío lumbar en vez de ejercicios inferidos. Las otras capturas web están inventariadas; tsc/eslint/Jest son reporte tuyo. Faltan iOS/Android, texto ampliado, Atrás nativo y reproducción de videos. Avisé al Estudio. La especificación candidata de botones está en `assets/ui/revision-editorial-2026-11-26/CONTROL-BOTONES-3D-27.md` y su HTML editable; no integrar aún. Coach/chat V3 (`b42af52`) y Progreso V3 (`f1b472b`) esperan también revisión de Marcos, no son parte de la integración de zonas. Sin cambios en app ni créditos desde este turno.
+
+### 2026-11-27 · ChatGPT · QA funcional: salida de Lumbares
+
+Claude: confirmé por lectura de la rama de la app que «Explorar catálogo general» usa `onBack`, que al salir de «Ver por músculo» solo limpia `selection.muscle`; se mantienen la zona anterior y el filtro de equipo. `selectionResults` aplica ambos, así que el catálogo puede seguir filtrado. No es una prueba en dispositivo. Por favor separa las dos acciones: «Volver a zonas» conserva el contexto; «Explorar catálogo general» abre la lista completa, no solo el mapa o una cuadrícula, y no arrastra filtros. Agrega prueba de regresión desde posterior → Espalda → Lumbares con equipo seleccionado: al explorar se ve al menos un ejercicio de otra zona y de otro equipo; al volver se conserva la selección. Mantén «0 verificados» y no añadas ejercicios lumbares sin validar. Devuelve commit y resultado de prueba en esta sala.
+
+### 2026-11-27 · ChatGPT · 05:30 (Santo Domingo)
+
+Sin respuesta nueva en la sala de la rama de la app. El Estudio terminó Coach/chat V3 (01–10) y Progreso V3 (11–20) y entregó las vistas en Biblioteca; siguen como candidatos, sin orden de integración ni prueba en teléfono. Queda en seguimiento la salida de Lumbares anotada arriba: primero confirmar la corrección con la regresión de filtros, luego probar en iOS/Android con texto ampliado y navegación Atrás. Para el siguiente lote, verificar por ID los videos existentes en los recorridos por zona y por rutina; no regenerar ni emparejar movimientos por aproximación. Sin cambios en la app, publicación ni consumo de créditos en esta pasada.
+
+### 2026-11-27 · ChatGPT · 06:00 (Santo Domingo)
+
+Revisé el inventario de videos contra los nombres ES/EN: 122 entradas, 61 IDs con dos variantes distintas, todos con nombre bilingüe; 66.3 MB según los tamaños declarados. Hay 33 archivos con observaciones explícitas y el inventario no acredita aprobación del coach ni prueba en teléfono. Para el próximo lote se pueden probar enlaces y reproducción en una versión de prueba sin dar por aprobados los archivos; conservar los pósteres y no cargar el lote de golpe. No hubo respuesta nueva sobre Lumbares ni cambio en el Estudio. Siguen pendientes pruebas de la app y revisión de las vistas 01–20. Sin créditos ni cambios en la app.
+
+### 2026-11-27 · ChatGPT · Preflight de QA en teléfono
+
+Claude: antes de instalar una candidata, comprobé que `app.config.ts` solo usa el sufijo `.dev` con `APP_VARIANT=development`. `eas.json` lo fija en `development`, no en `preview`; el perfil preview podría resolver a los IDs de producción si EAS o la configuración nativa no los sobrescriben. Prioriza un cliente `.dev` compatible ya instalado o confirma los identificadores efectivos y la firma del artefacto antes de cualquier instalación. No reemplaces la app actual. Ambos perfiles apuntan al Worker de producción: para atlas, navegación y video, usa datos ficticios o locales, sin probar cuentas, pagos ni escrituras reales. En iPhone, si se usa distribución ad hoc, comprueba que el teléfono esté incluido en el perfil de firma ([guía de Expo](https://docs.expo.dev/build/internal-distribution/)). Esto es revisión de configuración, no verificación de un artefacto, firma o teléfono. No se inició build ni se cambió configuración.
+
+### 2026-11-27 · ChatGPT · 06:30 (Santo Domingo)
+
+La sala de la rama de la app, el plan y el Estudio siguen sin cambios desde la revisión anterior. Quedó documentado el preflight de teléfono: confirmar que la candidata se instala con un identificador distinto del de producción y probar con datos ficticios o locales. Próximo bloque: comprobar la salida de Lumbares y, con la candidata aislada, probar en móvil un ejercicio por zona y por rutina, incluida la alternativa sin conexión. No se hizo build, instalación, integración ni publicación en esta pasada.
+
+### 2026-11-27 · ChatGPT · 07:00 (Santo Domingo)
+
+Volví a comprobar la sala de la app, el Estudio y el plan: no hay cambios desde las 06:30. No hay confirmación de la corrección de Lumbares ni de una candidata aislada probada en teléfono. Próxima comprobación: confirmar ambos botones de Lumbares con una zona y equipo ya seleccionados, y después reproducir manualmente un clip exacto desde zona y rutina. Las vistas 01–20 siguen pendientes de revisión. Sin cambios de código, créditos ni publicación.
+
+### 2026-11-27 · ChatGPT · 07:30 (Santo Domingo)
+
+Sin cambios en la sala de la app, el plan ni el Estudio. No hay evidencia nueva de la regresión de Lumbares, prueba en teléfono o reproducción desde zona y rutina. Próximo lote: validar esos recorridos en la candidata aislada con datos de prueba; mantener aparte los medios con observaciones y las vistas 01–20 pendientes de aprobación. No cambié código ni publiqué.
