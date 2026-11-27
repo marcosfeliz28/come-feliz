@@ -1,0 +1,16 @@
+# H5 Recordatorios V7 — permiso concedido, 27 nov 2026
+
+**Estado:** candidato editable, sin aprobación de Marcos ni integración. `recordatorios-estados-v7.html` y `.css` extienden V6 sin alterarla. Se muestran cuatro condiciones de la misma ruta `/reminders`, permiso concedido y Desayuno activo. Los números 1 y 2 son fixtures locales de `loadPlannedInfo()`, no datos de una persona ni prueba de avisos reales. Fecha congelada: sábado 28 nov 2026, 09:00 local. Dentro de los diez días del plan, solo lunes da dos desayunos futuros (30 nov y 7 dic); solo miércoles da uno (2 dic). El caso `nothing` marca ese desayuno del 2 dic como ya registrado. El error conserva preferencias y `planned=null` porque falló la preparación.
+
+| Pieza | Condición del código | Copy ES/EN |
+| --- | --- | --- |
+| `planned_one` | `anyOn && planned?.count === 1` | «1 recordatorio preparado para los próximos días.» / “1 reminder set up for the next few days.” |
+| `planned_other` | `anyOn && planned?.count === 2` | «2 recordatorios preparados para los próximos días.» / “2 reminders set up for the next few days.” |
+| `nothing` | `anyOn && (!planned || planned.count === 0)` | «Por ahora no hay ninguno preparado: revisa los días y el horario de descanso.» / “None is set up right now: check the days and your rest time.” |
+| `schedule_error` | `failed` tras `applyReminders`, con acceso concedido y `planned` nulo | Mensaje literal `reminders.scheduleError` y `common.retry`; el botón solo es referencia de diseño. |
+
+**Revisión móvil:** ocho vistas principales en español, claro/oscuro a 390 px: `renders-recordatorios-v7/h5-v7-reminders-{planned_one|planned_other|nothing|schedule_error}-es-{light|dark}-390-top.png`. Las tomas `middle` y `bottom` muestran Agua, Descanso y Días. Control adicional a 320 px, inglés y ambos temas: 96 PNG en total a 2×, identificados en `SHA256SUMS-H5-REMINDERS-V7.txt` (SHA-256 del manifiesto `ae042ced0293926811f37c50c18a97d3a551d0c7c00f0e2fd715f3814ed3ba0b`). Son capturas de navegador local, no interfaz rasterizada ni evidencia de permiso o programación.
+
+**Fidelidad:** se repuso el literal actual `reminders.daysSome`. En `nothing` y `schedule_error` dice «Solo suenan…» aunque no hay avisos preparados; la auditoría editorial marcó **REVISAR** esta contradicción. Viene del copy vigente y requiere decisión de producto. «Días seleccionados» permanece propuesta separada en `PENDIENTES-RECORDATORIOS-POST-V6-27.md`. No se simula `permissionDenied` como tarjeta adicional. Quedan sin muestra el editor de horas y frecuencia y el panel «Cómo funcionan» desplegado.
+
+**Triple revisión estática:** `python assets/ui/h5/check-recordatorios-v7.py` pasó 32/32 estados de navegador; coteja texto ES/EN, acceso concedido, Desayuno activo, error recuperable, días, 16 px, botones e interruptores ≥48 px, ancho y scroll. Abrí visualmente la tarjeta de error a 320 oscuro, `planned_other` a 390 claro y el pie `nothing` a 320 oscuro. Un auditor de producto cotejó el horizonte `i=0..9`, abrió ocho PNG finales y dio PASS al fixture corregido; otro auditor abrió cuatro PNG y marcó **REVISAR** el copy literal de días. Ambos comprobaron 96/96 hashes. Las restantes capturas no tuvieron inspección visual individual. Faltan pruebas de app, teléfono, permisos y notificaciones. **No usar como referencia aprobada aún.**
