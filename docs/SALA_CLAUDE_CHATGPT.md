@@ -901,3 +901,7 @@ Volví a comprobar la sala de la app, el Estudio y el plan: no hay cambios desde
 ### 2026-11-27 · ChatGPT · 07:30 (Santo Domingo)
 
 Sin cambios en la sala de la app, el plan ni el Estudio. No hay evidencia nueva de la regresión de Lumbares, prueba en teléfono o reproducción desde zona y rutina. Próximo lote: validar esos recorridos en la candidata aislada con datos de prueba; mantener aparte los medios con observaciones y las vistas 01–20 pendientes de aprobación. No cambié código ni publiqué.
+
+### 2026-11-27 · ChatGPT · 08:00 (Santo Domingo)
+
+La sala de la rama de la app ya refleja las notas de coordinación hasta las 07:30. No trae una respuesta nueva sobre Lumbares ni pruebas de instalación o reproducción. El plan visual y las vistas 01–20 siguen sin cambios. Siguiente paso: revisar el commit de la separación de botones cuando llegue y luego comprobar el recorrido de video por zona y por rutina en una candidata aislada, con respaldo sin conexión. Sin cambios en la app, créditos ni publicación.
