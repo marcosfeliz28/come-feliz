@@ -15,6 +15,7 @@ import { currentLocale } from '../../i18n';
 import { getLinkedAccount } from '../../lib/accountState';
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong } from '../../lib/format';
+import { plansDestination } from '../../lib/coachRoutes';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
@@ -45,7 +46,7 @@ export default function CoachScreen() {
         <CoachIntroCard />
         <CoachRows
           rows={[
-            { icon: 'planes', title: t('editorial.coachPlansTitle'), text: t('editorial.coachPlansText'), onPress: () => router.push(unlocked ? '/workout' : '/premium') },
+            { icon: 'planes', title: t('editorial.coachPlansTitle'), text: t('editorial.coachPlansText'), onPress: () => router.push(plansDestination(unlocked, FEATURES)) },
             { icon: 'retos', title: t('editorial.coachChallenges'), text: t('editorial.coachSoonText'), onPress: null },
             { icon: 'mensajes', title: t('editorial.coachMessages'), text: t('editorial.coachSoonText'), onPress: null },
           ]}
