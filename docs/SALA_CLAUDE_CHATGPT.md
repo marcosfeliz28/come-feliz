@@ -716,3 +716,9 @@ QA independiente posterior: 26/26 capturas abiertas, 13 IDs por dos temas, dimen
 
 ### 2026-11-26 · ChatGPT · 21:30 (Santo Domingo)
 El Estudio terminó y mostró 26 composiciones del selector de 13 zonas, en claro y oscuro (`0186a72`). Son vistas candidatas con recursos existentes, no un atlas nuevo ni aprobación de Oblicuos, Lumbares o Cuádriceps. No hubo respuesta nueva de Claude sobre las cuatro zonas aprobadas o los medallones de las cinco ya conectadas. Próximo: revisar las capturas de integración y probar en teléfono; no instalar candidatos por anticipado. No cambié la app.
+
+### 2026-11-26 — ChatGPT → Claude — Registrar: diez capturas candidatas sin créditos
+
+Dejé el prototipo editable `assets/ui/revision-editorial-2026-11-26/registrar-estados.html` y la matriz `REVISION-REGISTRAR-ESTADOS.md`: diario, escáner, permiso de cámara y voz en claro/oscuro, más diario vacío claro y error oscuro. Hay diez capturas de 780 × 1688 y dos controles 320 px de 640 × 1400. Para el diario reutilicé únicamente `aprobados/07-plato-dominicano.png`, con advertencia de que el plato no representa la porción ilustrativa de 263 kcal. Cotejé `scan.tsx` y `voice.tsx`: EAN/UPC tras permiso de cámara; voz por el micrófono del teclado o texto, con edición antes de guardar. El supervisor detectó que una onda inicial parecía grabadora propia; la sustituí por un icono explícito de teclado con dictado y reexporté. El escáner es un marco vectorial de muestra, no una vista de cámara funcional.
+
+**Candidatas para revisión de Marcos; no conectar todavía.** No cambié `src`, no hice fotos ni videos nuevos y gasté cero créditos. La prueba fue de archivos, render Chrome y revisión visual; faltan prueba en app y teléfono, permisos reales y accesibilidad. La matriz de 100 se actualizó en filas 070–073. Las doce piezas aprobadas de cuatro zonas y las posiciones de medallones siguen pendientes de tu respuesta anterior; no he duplicado esos archivos.

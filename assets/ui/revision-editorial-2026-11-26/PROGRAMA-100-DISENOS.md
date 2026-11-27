@@ -80,10 +80,10 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 067 | Hoy | portada oscura | Referencia aprobada y código conectado; validar teléfono |
 | 068 | Hoy | sin registros y sin movimiento | Pendiente de cotejo y diseño; reutilizar activos |
 | 069 | Hoy | carga y error | Pendiente de cotejo y diseño; reutilizar activos |
-| 070 | Registrar | diario claro | Pendiente de cotejo y diseño; reutilizar activos |
-| 071 | Registrar | diario oscuro | Pendiente de cotejo y diseño; reutilizar activos |
-| 072 | Registrar | escáner | Pendiente de cotejo y diseño; reutilizar activos |
-| 073 | Registrar | voz | Pendiente de cotejo y diseño; reutilizar activos |
+| 070 | Registrar | diario claro | Candidato en `registrar-estados.html`; captura HD en `renders/registro-diary-light.png`; espera revisión |
+| 071 | Registrar | diario oscuro | Candidato en `registrar-estados.html`; captura HD en `renders/registro-diary-dark.png`; espera revisión |
+| 072 | Registrar | escáner | Candidato claro/oscuro y permiso de cámara en `REVISION-REGISTRAR-ESTADOS.md`; espera revisión |
+| 073 | Registrar | voz | Candidato claro/oscuro y control 320 en `REVISION-REGISTRAR-ESTADOS.md`; espera revisión |
 | 074 | Ficha de alimento | foto y macros | Pendiente de cotejo y diseño; reutilizar activos |
 | 075 | Ficha de alimento | porción editable | Pendiente de cotejo y diseño; reutilizar activos |
 | 076 | Ficha de alimento | sin foto o error | Pendiente de cotejo y diseño; reutilizar activos |
