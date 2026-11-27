@@ -1,7 +1,9 @@
 import type { ChatDeps } from '../chatClient';
 import { generateBoxKeys, open, type BoxKeys, type SealedBox } from '../e2e';
-import { PROVISIONAL_QUESTIONS } from '../intakeForm';
+import { provisionalQuestions } from '../intakeQuestions';
 import { sendIntake, type IntakeSendDeps } from '../intakeSend';
+
+const PROVISIONAL_QUESTIONS = provisionalQuestions('es');
 
 const random = (n: number) => globalThis.crypto.getRandomValues(new Uint8Array(n));
 const coach: BoxKeys = generateBoxKeys(random);

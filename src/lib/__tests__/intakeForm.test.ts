@@ -1,4 +1,7 @@
-import { answerText, buildIntake, cleanAnswer, parseIntake, parseQuestions, PROVISIONAL_QUESTIONS } from '../intakeForm';
+import { answerText, buildIntake, cleanAnswer, parseIntake, parseQuestions } from '../intakeForm';
+import { provisionalQuestions } from '../intakeQuestions';
+
+const PROVISIONAL_QUESTIONS = provisionalQuestions('es');
 
 describe('intake form', () => {
   it('the provisional questions pass the same checks as the reviewed ones will', () => {

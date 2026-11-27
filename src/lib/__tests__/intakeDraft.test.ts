@@ -1,7 +1,9 @@
 /// <reference types="jest" />
 import { DEVICE_ONLY_KV } from '../backup';
 import { clearIntakeDraft, INTAKE_DRAFT_KV, loadIntakeDraft, saveIntakeDraft, type IntakeDraftStore } from '../intakeDraft';
-import { PROVISIONAL_QUESTIONS as Q } from '../intakeForm';
+import { provisionalQuestions } from '../intakeQuestions';
+
+const Q = provisionalQuestions('es');
 
 function memoryStore(): IntakeDraftStore & { data: Map<string, unknown> } {
   const data = new Map<string, unknown>();

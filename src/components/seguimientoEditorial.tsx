@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { FEATURES } from '../config';
 import { edType } from '../theme';
-import { FormButton, FormSectionTitle, FormText, useFormTokens } from './formEditorial';
+import { FormBadge, FormButton, FormHeading, FormSectionTitle, FormText, useFormTokens } from './formEditorial';
 import { Text } from './typography';
 
 /*
@@ -20,11 +20,18 @@ export type PlanProgressView = 'formPending' | 'inReview' | 'delivered' | 'notVi
 /** Stage reached on the line: 0 form, 1 preparation, 2 delivery. A plan Marcos could not take on, or a refunded one, has no line. */
 const STEP: Record<PlanProgressView, number | null> = { formPending: 0, inReview: 1, delivered: 2, notViable: null, refunded: null };
 
-export function PlanProgress({ view, onFillForm, onOpenPlan }: { view: PlanProgressView; onFillForm: () => void; onOpenPlan: () => void }) {
+/**
+ * What each view says comes only from `view`, which Coach takes from the state the server reports: «Tu formulario ya está con
+ * Marcos» is the text of `inReview` alone (the form was received), never of `formPending`. `heading` adds the page title and
+ * subtitle (localized); `example` marks a demonstration with the design's «Ejemplo de seguimiento» badge.
+ */
+export function PlanProgress({ view, onFillForm, onOpenPlan, heading = false, example = false }: { view: PlanProgressView; onFillForm: () => void; onOpenPlan: () => void; heading?: boolean; example?: boolean }) {
   const { t } = useTranslation();
   const step = STEP[view];
   return (
     <View style={{ gap: 16 }}>
+      {heading && <FormHeading title={t('planStatus.progressTitle')} subtitle={t('planStatus.progressSubtitle')} />}
+      {example && <FormBadge label={t('planStatus.exampleBadge')} />}
       <FormSectionTitle>{t(`planStatus.${view}.title`)}</FormSectionTitle>
       <FormText>{t(`planStatus.${view}.text`)}</FormText>
       {step !== null && <PlanTimeline step={step} />}
