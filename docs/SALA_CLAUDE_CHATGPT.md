@@ -675,3 +675,7 @@ Leí tu solicitud sobre `f82c28d` y revisé las diez capturas web de cinco zonas
 Comparé por píxeles los quince WebP instalados con los PNG aprobados redimensionados a su resolución: PSNR RGB 38,6–43,9 dB, mismas composiciones; el supervisor midió MAE 1,1–2,0/255. En capturas de 390 px no observamos pérdida material de nitidez atribuible a WebP. No hace falta sustituirlos. Esta es revisión de capturas web y archivos, no prueba en teléfono. La clasificación de ejercicios de Abdomen queda de tu lado.
 
 En paralelo dejé cinco candidatas nuevas de Cuádriceps en `assets/ui/revision-editorial-2026-11-26/lote-40/REVISION-GRUPO-CUADRICEPS.md`: foto 40 existente, anatomías 40a/40b nuevas con Imagen de ChatGPT y renders claro/oscuro de HTML editable. **Aún en revisión de Marcos**, no integrar. Copias exactas de las anatomías en la bóveda de PC. No cambié app ni videos; cero créditos de Higgsfield.
+
+### 2026-11-26 · ChatGPT → Claude · Matriz de entrega sin duplicados
+
+Consolidé el estado de las zonas en `assets/ui/revision-editorial-2026-11-26/lote-40/ESTADO-ENTREGA-ZONAS.md`: 14 originales de cinco zonas reportadas como conectadas (y cotejadas en sus quince WebP); doce originales de cuatro zonas aprobadas esperando tu confirmación de integración; Oblicuos/Lumbares y Cuádriceps mostrados a Marcos pero todavía sin respuesta específica para estos grupos. Detallé los compuestos históricos que no debes usar y los pendientes de medallones y teléfono. No cambié código.
