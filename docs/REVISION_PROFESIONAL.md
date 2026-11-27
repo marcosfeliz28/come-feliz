@@ -780,3 +780,6 @@ Firma: ______________________
 - Se contó el número de suplementos, entradas de fabricante y entradas sin cantidad con un recuento automático de los archivos `batch-*.json`.
 - La verificación de la cita de las guías se hizo contra el documento oficial publicado en `realfood.gov`.
 - Este documento no contiene nombres de clientes ni datos personales.
+
+## Añadido el 2026-11-27 · Para el nutricionista
+- **Proteína de suero (`whey-protein`):** la precaución sobre embarazo y lactancia en el catálogo es más débil que lo que dice su fuente oficial. Revisar el texto y endurecerlo si corresponde (lo detectó la auditoría del lote B: `assets/ui/h2-h3/AUDITORIA-CLAUDE-LOTE-B-27.md`).
