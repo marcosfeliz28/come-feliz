@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 
 import { FEATURES } from '../config';
 import { useApp, useTier } from '../store/app';
+import { restorePlateDraft } from '../store/plateDraft';
 import { initAds, refreshAdSignals } from './ads';
 import { refreshCredits } from './credits';
 import { useForeground } from './foreground';
@@ -37,6 +38,11 @@ export function useStartup(ready: boolean) {
   // «Retos y planes»: sync once at startup and again each time the app returns to the front.
   useEffect(() => {
     if (ready) syncPlansInBackground();
+  }, [ready]);
+
+  // «Arma tu plato»: the plate that was being put together when the app was closed.
+  useEffect(() => {
+    if (ready) restorePlateDraft();
   }, [ready]);
 
   // Coming back to the app: codes redeemed in the store, expired Coach months, new credits.

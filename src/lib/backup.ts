@@ -1,5 +1,6 @@
 import { runInTransaction, SCHEMA_VERSION } from '../db';
 import type { LogEntry } from './types';
+import { PLATE_DRAFT_KV_KEY } from './plateDraft';
 import { BACKUP_COLUMNS, BACKUP_TABLES, checkBackupTables, RECIPE_DRAFT_KV_PREFIX } from './validate';
 
 /** Tables included in a backup, in insert order (parents before children). */
@@ -29,8 +30,9 @@ export const DEVICE_ONLY_KV = new Set([
   'intakeDraft',
 ]);
 
-/** Unsaved recipe drafts are never exported, and a restore drops them (their recipe ids may not match). */
-const notExported = (key: unknown) => DEVICE_ONLY_KV.has(String(key)) || String(key).startsWith(RECIPE_DRAFT_KV_PREFIX);
+/** Unsaved recipe drafts and the unsaved plate are never exported, and a restore drops them (their ids and days may not match). */
+const notExported = (key: unknown) =>
+  DEVICE_ONLY_KV.has(String(key)) || String(key).startsWith(RECIPE_DRAFT_KV_PREFIX) || String(key) === PLATE_DRAFT_KV_KEY;
 
 export type BackupFile = {
   app: 'come-feliz';

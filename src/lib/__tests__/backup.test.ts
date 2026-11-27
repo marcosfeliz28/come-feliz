@@ -215,6 +215,23 @@ describe('restoreBackup', () => {
   });
 });
 
+describe('the unsaved plate («Arma tu plato»)', () => {
+  it('is never restored from a file', async () => {
+    const withPlate = validBackup();
+    withPlate.tables.kv.push({ key: 'plateDraft:current', value: '{}' });
+    await restoreBackup(withPlate);
+    expect(mockStatements.some((s) => s.sql.startsWith('INSERT') && s.params.includes('plateDraft:current'))).toBe(false);
+  });
+
+  it('is left out of a backup', async () => {
+    mockDb.tables.kv = [
+      { key: 'profile', value: '{}' },
+      { key: 'plateDraft:current', value: '{}' },
+    ];
+    expect((await createBackup()).tables.kv.map((r) => r.key)).toEqual(['profile']);
+  });
+});
+
 describe('restoreBackupKeepingCopy', () => {
   it('keeps a copy of the current data before deleting anything', async () => {
     const order: string[] = [];
