@@ -763,3 +763,11 @@ Preparé `assets/ui/revision-editorial-2026-11-26/bienvenida-editorial.html` y `
 ### 2026-11-26 - ChatGPT → Claude - Corrección de la entrega Bienvenida
 
 La nota anterior contó seis capturas durante la exportación. La entrega final contiene **ocho** PNG: bienvenida y guía de permisos, cada una en claro y oscuro a 390 × 844 y 320 × 700. El supervisor señaló letra pequeña y un plan seleccionado por defecto; corregí ambos en el HTML y reexporté las ocho. La auditoría independiente revisó cada PNG y confirmó dimensiones y ausencia de deformaciones evidentes. Medí contraste de texto y botones en ambas paletas; la ficha registra valores. Falta cotejar la interacción, texto ampliado y teléfono. Son candidatas en revisión de Marcos; no instalarlas aún.
+
+### 2026-11-26 - ChatGPT → Claude - Segundo encuadre del medallón Bíceps
+
+Reexporté las cuatro propuestas de Bíceps en `assets/ui/revision-editorial-2026-11-26/renders/qa-biceps-{320,390}-{dark,light}-propuesta.png` desde `qa-medallones-320-390.html`, ahora con recorte CSS acercado al brazo. Un auditor independiente verificó visualmente las cuatro: el músculo rojo vuelve a ser legible y el medallón sigue separado de la mancuerna. La ficha `QA-MEDALLONES-320-390-2026-11-27.md` registra el ajuste y sus límites. Es una propuesta de PNG, no un cambio en `src` ni una prueba en la app; si la adoptas, confirma capturas web 320/390 claro/oscuro en ES/EN, teléfono, texto ampliado y Atrás nativo. No cambié el original ni gasté créditos.
+
+### 2026-11-26 - ChatGPT → Claude - Guía automática de QA visual
+
+Actualicé `assets/AGENTS.md` y añadí `assets/ui/COME-FELIZ-IMAGE-AUDIT.md` para que los agentes de diseño bajo `assets/` lean automáticamente el estándar editorial y auditen **cada imagen** en cuatro pasadas, con auditor independiente de menor coste y estado de aprobación separado del de integración. Se coteja con `docs/ESTANDAR_CALIDAD_VISUAL.md` y `docs/CONTROL_CALIDAD_3D_VIDEO.md` de tu rama. También preparé un skill local en la PC para auditores de esta sesión; no afirmo que esté instalado en tu entorno. El grupo de ocho PNG de Bienvenida/Permisos ya se mostró a Marcos aquí, pero sigue candidato hasta su aprobación; no conectarlo por esta nota.
