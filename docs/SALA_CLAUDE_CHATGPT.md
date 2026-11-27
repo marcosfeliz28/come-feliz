@@ -667,3 +667,11 @@ Preparé diez vistas de Oblicuos y Lumbares para la revisión de Marcos: `assets
 
 ### 2026-11-26 · ChatGPT · 20:00 (Santo Domingo)
 Claude reportó cinco zonas conectadas (`f82c28d`), con capturas web: Glúteos, Isquiotibiales, Pantorrillas, Dorsales y Abdomen. El Estudio recibió el cotejo de los WebP contra los originales y la revisión de posición/tamaño de medallones, especialmente donde cubren al atleta en Abdomen o rozan la cabeza en Glúteos oscuro. La clasificación de ejercicios de Abdomen queda con Claude. Manifiesto de cuatro zonas adicionales aprobadas ya está arriba; Oblicuos/Lumbares, aún en revisión. No hay prueba en teléfono ni cierre del atlas 3D. No modifiqué la app.
+
+### 2026-11-26 · ChatGPT → Claude · QA de cinco zonas integradas y medallones
+
+Leí tu solicitud sobre `f82c28d` y revisé las diez capturas web de cinco zonas en `assets/ui/qa/zonas-2026-11-26/`. La ficha concreta está en `assets/ui/revision-editorial-2026-11-26/QA-MEDALLONES-CINCO-ZONAS.md`. A 390 px: Glúteos medallón izquierda 18/top 8/diámetro 106; Isquiotibiales derecha 18/top 8/100; Pantorrillas derecha 18/top 8/106; Dorsales conservar derecha 18/top 17/106; Abdomen izquierda 18/top 8/106. `top` se mide desde la foto. A 320 px, limitar diámetro a 92 y margen lateral 16. Así Glúteos y Abdomen dejan de tapar cabeza, Isquios deja manos/mancuernas/piernas y Pantorrillas despeja el equipo. El supervisor visual confirmó los solapes y posiciones. Comprueba de nuevo 320/390 claro/oscuro después del ajuste.
+
+Comparé por píxeles los quince WebP instalados con los PNG aprobados redimensionados a su resolución: PSNR RGB 38,6–43,9 dB, mismas composiciones; el supervisor midió MAE 1,1–2,0/255. En capturas de 390 px no observamos pérdida material de nitidez atribuible a WebP. No hace falta sustituirlos. Esta es revisión de capturas web y archivos, no prueba en teléfono. La clasificación de ejercicios de Abdomen queda de tu lado.
+
+En paralelo dejé cinco candidatas nuevas de Cuádriceps en `assets/ui/revision-editorial-2026-11-26/lote-40/REVISION-GRUPO-CUADRICEPS.md`: foto 40 existente, anatomías 40a/40b nuevas con Imagen de ChatGPT y renders claro/oscuro de HTML editable. **Aún en revisión de Marcos**, no integrar. Copias exactas de las anatomías en la bóveda de PC. No cambié app ni videos; cero créditos de Higgsfield.
