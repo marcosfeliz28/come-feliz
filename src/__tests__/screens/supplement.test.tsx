@@ -1,9 +1,10 @@
+import { StyleSheet } from 'react-native';
 import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
 import { APPROVED_SUPPLEMENT_PHOTO_IDS, approvedSupplementPhoto, SUPPLEMENT_PHOTOS } from '../../components/supplementImages';
 import { allSupplements } from '../../lib/supplementCatalog';
-import { isEvidenceFirst, splitTitle } from '../../lib/supplementDisplay';
+import { evidenceRow, isEvidenceFirst, splitTitle } from '../../lib/supplementDisplay';
 import SupplementScreen from '../../app/supplement';
 
 let mockId = 'vitamin-d';
@@ -38,7 +39,7 @@ test('one template serves every catalog entry: name, evidence, cautions and the 
   for (const s of allSupplements().slice(0, 40)) {
     render(s.id);
     expect(has(isEvidenceFirst(s.id) ? splitTitle(s.name.es).title : s.name.es)).toBe(true);
-    expect(has(i18n.t(`supplements.evidence.${s.evidence}`))).toBe(true);
+    expect(has(isEvidenceFirst(s.id) ? evidenceRow(s.id, s.evidence, 'es')!.level : i18n.t(`supplements.evidence.${s.evidence}`))).toBe(true);
     for (const line of s.cautions.es) expect(has(line)).toBe(true);
     expect(has(i18n.t('supplements.ed.noticeLabel'))).toBe(true);
     act(() => r.unmount());
@@ -88,12 +89,46 @@ test('spirulina and valerian: evidence comes before «Qué es», the terms and t
   for (const id of ['spirulina', 'valerian']) {
     const entry = allSupplements().find((x) => x.id === id)!;
     render(id);
-    textOrder(i18n.t('supplements.ed.noticeLabel'), i18n.t('supplements.evidenceTitle'), i18n.t('supplements.whatTitle'), i18n.t('supplements.cautionsTitle'), i18n.t('supplements.ed.noticeFullLabel'));
+    textOrder(i18n.t('supplements.ed.noticeLabel'), evidenceRow(id, entry.evidence, 'es')!.title, i18n.t('supplements.whatTitle'), i18n.t('supplements.cautionsTitle'), i18n.t('supplements.ed.noticeFullLabel'));
     expect(has(i18n.t('supplements.ed.searchTerms'))).toBe(true);
     expect(has(entry.what.es)).toBe(true);
-    expect(has(i18n.t(`supplements.evidence.${entry.evidence}`))).toBe(true);
+    expect(has(evidenceRow(id, entry.evidence, 'es')!.level)).toBe(true);
     act(() => r.unmount());
   }
+});
+
+const allText = () =>
+  r.root
+    .findAll((n) => (n.type as unknown) === 'Text')
+    .map((n) => plain(n.children.filter((c) => typeof c === 'string').join('')))
+    .join('|');
+
+describe.each([
+  ['es', 'spirulina', ['Alga azul-verde · Cianobacterias'], 'Evidencia', 'Limitada', 'MedlinePlus · Algas azul-verdes'],
+  ['en', 'spirulina', ['Blue-green algae · Cyanobacteria'], 'Evidence', 'Limited', 'MedlinePlus · Blue-green algae'],
+  ['es', 'valerian', ['Valeriana officinalis', 'Raíz y rizomas'], 'Evidencia', 'Insuficiente', 'NCCIH · Valeriana'],
+  ['en', 'valerian', ['Valeriana officinalis', 'Roots and rhizomes'], 'Evidence', 'Insufficient', 'NCCIH · Valerian'],
+] as const)('approved display overrides %s %s', (lang, id, shown, evTitle, level, citation) => {
+  beforeEach(async () => {
+    await i18n.changeLanguage(lang);
+  });
+  afterAll(() => i18n.changeLanguage('es'));
+
+  test('subtitle, evidence row and citation title follow the approved design', () => {
+    render(id);
+    for (const t of shown) expect(has(t)).toBe(true);
+    const text = allText();
+    expect(has(evTitle)).toBe(true);
+    expect(has(level)).toBe(true);
+    expect(has(citation)).toBe(true);
+    expect(text).not.toMatch(/Consultada|Accessed/);
+    // The scientific name is an italic run of its own where the design shows it (valerian's lede), and is not in spirulina's lede.
+    const lede = r.root.findAll((n) => (n.type as unknown) === 'Text' && n.children.some((ch) => plain(ch) === ' · ' || plain(ch) === shown[shown.length - 1]));
+    const ledeText = lede.map((n) => n.children.map((ch) => (typeof ch === 'string' ? plain(ch) : '')).join('')).join('');
+    expect(ledeText.includes('platensis')).toBe(false);
+    const italic = r.root.findAll((n) => (n.type as unknown) === 'Text' && StyleSheet.flatten(n.props.style)?.fontStyle === 'italic').map((n) => n.children.join(''));
+    expect(italic.includes('Valeriana officinalis')).toBe(id === 'valerian');
+  });
 });
 
 test('the other entries keep «Qué es» before the evidence (designs 01-20)', () => {

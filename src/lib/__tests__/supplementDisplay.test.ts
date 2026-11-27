@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 import { allSupplements } from '../supplementCatalog';
-import { isEvidenceFirst, isPdfUrl, keepCitationTail, keepGroups, keepQuantities, latinNames, primarySource, sourceType, splitItalic, splitTitle } from '../supplementDisplay';
+import { citationTitle, displaySubtitle, evidenceRow, isEvidenceFirst, isPdfUrl, keepCitationTail, keepGroups, keepQuantities, latinNames, primarySource, sourceType, splitItalic, splitTitle } from '../supplementDisplay';
 
 describe('supplementDisplay', () => {
   it('joins a number and its unit with a no-break space', () => {
@@ -70,5 +70,42 @@ describe('evidence-first layout helpers', () => {
   });
   test('only the two entries with an evidence-first design use it', () => {
     expect(['spirulina', 'valerian', 'whey-protein'].map(isEvidenceFirst)).toEqual([true, true, false]);
+  });
+
+  describe('approved display overrides (designs 39-42, 54, 62)', () => {
+    const entry = (id: string) => allSupplements().find((x) => x.id === id)!;
+    const fallback = (id: string) => ({ subtitle: splitTitle(entry(id).name.es).subtitle, names: latinNames(entry(id)) });
+
+    test('subtitles, es and en: spirulina drops the scientific name, valerian keeps it in italics before the subtitle', () => {
+      expect(displaySubtitle('spirulina', 'es', fallback('spirulina'))).toEqual({ subtitle: 'Alga azul-verde · Cianobacterias', names: [], namesFirst: true });
+      expect(displaySubtitle('spirulina', 'en', fallback('spirulina'))).toEqual({ subtitle: 'Blue-green algae · Cyanobacteria', names: [], namesFirst: true });
+      expect(displaySubtitle('valerian', 'es', fallback('valerian'))).toEqual({ subtitle: 'Raíz y rizomas', names: ['Valeriana officinalis'], namesFirst: true });
+      expect(displaySubtitle('valerian', 'en', fallback('valerian'))).toEqual({ subtitle: 'Roots and rhizomes', names: ['Valeriana officinalis'], namesFirst: true });
+    });
+
+    test('an entry without an override keeps its own subtitle and names', () => {
+      const f = { subtitle: 'X', names: ['Aa bb'] };
+      expect(displaySubtitle('whey-protein', 'en', f)).toEqual({ ...f, namesFirst: false });
+    });
+
+    test('evidence row and citation title, es and en; unknown ids and levels fall back', () => {
+      expect(evidenceRow('spirulina', entry('spirulina').evidence, 'es')).toEqual({ title: 'Evidencia', level: 'Limitada' });
+      expect(evidenceRow('spirulina', entry('spirulina').evidence, 'en')).toEqual({ title: 'Evidence', level: 'Limited' });
+      expect(evidenceRow('valerian', entry('valerian').evidence, 'es')).toEqual({ title: 'Evidencia', level: 'Insuficiente' });
+      expect(evidenceRow('valerian', entry('valerian').evidence, 'en')).toEqual({ title: 'Evidence', level: 'Insufficient' });
+      expect(evidenceRow('whey-protein', 'fuerte', 'es')).toBeNull();
+      const src = (id: string) => primarySource(entry(id));
+      expect(citationTitle('spirulina', src('spirulina').url, 'es', 'x')).toBe('MedlinePlus · Algas azul-verdes');
+      expect(citationTitle('spirulina', src('spirulina').url, 'en', 'x')).toBe('MedlinePlus · Blue-green algae');
+      expect(citationTitle('valerian', src('valerian').url, 'es', 'x')).toBe('NCCIH · Valeriana');
+      expect(citationTitle('valerian', src('valerian').url, 'en', 'x')).toBe('NCCIH · Valerian');
+      expect(citationTitle('valerian', 'https://other.example/', 'en', 'stored')).toBe('stored');
+    });
+
+    test('the stored data and URLs are untouched', () => {
+      expect(primarySource(entry('valerian')).url).toBe('https://www.nccih.nih.gov/health/valerian');
+      expect(primarySource(entry('valerian')).name).toBe('NCCIH: Valerian: Usefulness and Safety');
+      expect(entry('spirulina').name.es).toBe('Espirulina (alga azul-verde)');
+    });
   });
 });

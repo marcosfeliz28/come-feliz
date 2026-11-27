@@ -23,7 +23,7 @@ import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
 import { supplementById } from '../lib/supplementCatalog';
-import { isEvidenceFirst, isPdfUrl, keepCitationTail, keepGroups, latinNames, primarySource, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
+import { citationTitle, displaySubtitle, evidenceRow, isEvidenceFirst, isPdfUrl, keepCitationTail, keepGroups, latinNames, primarySource, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
 import { isManufacturerOnly, sourceDisplayName, supplementName, type SupplementSource } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, useColors } from '../theme';
 
@@ -83,12 +83,14 @@ export default function SupplementScreen() {
   const names = latinNames(s);
   const photo = approvedSupplementPhoto(s.id);
   const first = isEvidenceFirst(s.id);
-  const { title, subtitle } = splitTitle(supplementName(s, locale));
+  const { title, subtitle: nameSubtitle } = splitTitle(supplementName(s, locale));
+  const { subtitle, names: subtitleNames, namesFirst } = displaySubtitle(s.id, locale, { subtitle: nameSubtitle, names });
+  const row = evidenceRow(s.id, s.evidence, locale);
   const evidenceSource = primarySource(s);
   const doseSource = s.dose ? s.sources.find((x) => x.url === s.dose?.source) : undefined;
 
   const sourceLink = (src: SupplementSource) => {
-    const name = sourceDisplayName(src, t);
+    const name = citationTitle(s.id, src.url, locale, sourceDisplayName(src, t));
     const pdf = isPdfUrl(src.url);
     return (
       <SuppLink
@@ -125,10 +127,19 @@ export default function SupplementScreen() {
   );
 
   const evidenceSection = (
-    <SuppSection title={t('supplements.evidenceTitle')}>
-      <Text accessibilityRole="text" style={accentLine}>
-        {t(`supplements.evidence.${s.evidence}`)}
-      </Text>
+    <SuppSection title={row ? '' : t('supplements.evidenceTitle')} hideTitle={!!row}>
+      {row ? (
+        <View style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 12 }}>
+          <SuppH2 style={{ flexShrink: 1 }}>{row.title}</SuppH2>
+          <Text accessibilityRole="text" style={accentLine}>
+            {row.level}
+          </Text>
+        </View>
+      ) : (
+        <Text accessibilityRole="text" style={accentLine}>
+          {t(`supplements.evidence.${s.evidence}`)}
+        </Text>
+      )}
       <BodyText>{s.evidenceNote[locale]}</BodyText>
       {sourceLink(evidenceSource)}
       <Meta>{t('supplements.ed.levelNote')}</Meta>
@@ -208,16 +219,18 @@ export default function SupplementScreen() {
               eyebrow={`${t('supplements.title')} / ${t(`supplements.category.${s.category}`)}`}
               title={title}
               lede={
-                subtitle || names.length > 0 ? (
+                subtitle || subtitleNames.length > 0 ? (
                   <Meta>
-                    {subtitle}
-                    {subtitle && names.length > 0 ? ' · ' : ''}
-                    {names.map((n, i) => (
+                    {namesFirst ? null : subtitle}
+                    {!namesFirst && subtitle && subtitleNames.length > 0 ? ' · ' : ''}
+                    {subtitleNames.map((n, i) => (
                       <Text key={n} style={{ fontStyle: 'italic' }}>
                         {i > 0 ? ', ' : ''}
                         {n}
                       </Text>
                     ))}
+                    {namesFirst && subtitle && subtitleNames.length > 0 ? ' · ' : ''}
+                    {namesFirst ? subtitle : null}
                   </Meta>
                 ) : undefined
               }

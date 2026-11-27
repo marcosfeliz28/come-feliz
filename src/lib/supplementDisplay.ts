@@ -95,3 +95,49 @@ export function splitTitle(name: string): { title: string; subtitle: string | nu
   const sub = m[2].trim();
   return { title: m[1].trim(), subtitle: sub.charAt(0).toUpperCase() + sub.slice(1) };
 }
+
+/**
+ * Approved subtitles of the evidence-first entries (designs 39-42, 54, 62), by id. A display override only: the stored name and
+ * aliases do not change. `latin` says whether the design shows the scientific name (in italics, before the subtitle): spirulina's
+ * subtitle is the whole line and carries none; valerian's reads «Valeriana officinalis · Raíz y rizomas».
+ */
+export const DISPLAY_SUBTITLE_OVERRIDES: Readonly<Record<string, { es: string; en: string; latin: boolean }>> = {
+  spirulina: { es: 'Alga azul-verde · Cianobacterias', en: 'Blue-green algae · Cyanobacteria', latin: false },
+  valerian: { es: 'Raíz y rizomas', en: 'Roots and rhizomes', latin: true },
+};
+
+/** The subtitle line of an evidence-first entry: the approved override when there is one, else the name's parenthetical then the scientific names. `namesFirst`: the approved line puts the italic names before the subtitle. */
+export function displaySubtitle(
+  id: string,
+  locale: 'es' | 'en',
+  fallback: { subtitle: string | null; names: readonly string[] },
+): { subtitle: string | null; names: readonly string[]; namesFirst: boolean } {
+  const o = DISPLAY_SUBTITLE_OVERRIDES[id];
+  return o ? { subtitle: o[locale], names: o.latin ? fallback.names : [], namesFirst: true } : { ...fallback, namesFirst: false };
+}
+
+type Localized = { es: string; en: string };
+
+/** The approved evidence row of designs 39-42, 54, 62: the heading «Evidencia» / «Evidence» and the level alone on its right. */
+export const EVIDENCE_ROW_OVERRIDES: Readonly<Record<string, { title: Localized; levels: Readonly<Record<string, Localized>> }>> = {
+  spirulina: { title: { es: 'Evidencia', en: 'Evidence' }, levels: { limitada: { es: 'Limitada', en: 'Limited' } } },
+  valerian: { title: { es: 'Evidencia', en: 'Evidence' }, levels: { insuficiente: { es: 'Insuficiente', en: 'Insufficient' } } },
+};
+
+/** The approved heading and level text of the evidence row, or null when the entry (or this level) has none. */
+export function evidenceRow(id: string, level: string, locale: 'es' | 'en'): { title: string; level: string } | null {
+  const o = EVIDENCE_ROW_OVERRIDES[id];
+  const l = o?.levels[level];
+  return o && l ? { title: o.title[locale], level: l[locale] } : null;
+}
+
+/** Approved citation titles by entry id and source URL (the stored source name and the URL do not change). */
+export const CITATION_TITLE_OVERRIDES: Readonly<Record<string, Readonly<Record<string, Localized>>>> = {
+  spirulina: { 'https://medlineplus.gov/druginfo/natural/923.html': { es: 'MedlinePlus · Algas azul-verdes', en: 'MedlinePlus · Blue-green algae' } },
+  valerian: { 'https://www.nccih.nih.gov/health/valerian': { es: 'NCCIH · Valeriana', en: 'NCCIH · Valerian' } },
+};
+
+/** The citation title to draw for a source: the approved one when the design states it, else `fallback` (the stored name). */
+export function citationTitle(id: string, url: string, locale: 'es' | 'en', fallback: string): string {
+  return CITATION_TITLE_OVERRIDES[id]?.[url]?.[locale] ?? fallback;
+}

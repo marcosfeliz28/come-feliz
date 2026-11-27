@@ -134,7 +134,7 @@ export function SuppH2({ children, style }: { children: ReactNode; style?: Style
 }
 
 /** A section: heading and body 12 apart. `rules` draws the amount's two lines; `accent` the caution's left bar. */
-export function SuppSection({ title, children, rules, accent }: { title: string; children: ReactNode; rules?: boolean; accent?: boolean }) {
+export function SuppSection({ title, children, rules, accent, hideTitle }: { title: string; children: ReactNode; rules?: boolean; accent?: boolean; hideTitle?: boolean }) {
   const c = useColors();
   const control = useControlColor();
   const style: ViewStyle = { gap: 12, minWidth: 0 };
@@ -142,7 +142,7 @@ export function SuppSection({ title, children, rules, accent }: { title: string;
   if (accent) Object.assign(style, { borderLeftWidth: 2, borderLeftColor: c.edPeach, paddingLeft: 14 });
   return (
     <View style={style}>
-      <SuppH2>{title}</SuppH2>
+      {hideTitle ? null : <SuppH2>{title}</SuppH2>}
       {children}
     </View>
   );
