@@ -1,0 +1,122 @@
+# Programa de 100 diseños útiles para Come Feliz
+
+Este es un **registro de producción**, no una declaración de cien piezas terminadas. Cada fila representa un entregable distinto que usa la app: 65 piezas de las trece zonas (foto, medallón, tarjeta y pantalla clara/oscura) y 35 vistas o estados funcionales. Se reutiliza lo aprobado antes de crear material nuevo. Las pantallas siguen siendo código/SVG; las fotos no llevan texto incrustado. No se crean videos nuevos.
+
+## 65 piezas de las 13 zonas
+
+| ID | Zona | Entregable | Fuente o estado comprobado |
+| --- | --- | --- | --- |
+| 001 | Pectorales | Foto hero | [aprobados/18-flexion-hero.png](aprobados/18-flexion-hero.png); integrado |
+| 002 | Pectorales | Medallón anatómico | [aprobados/19-pectoral-frontal.png](aprobados/19-pectoral-frontal.png); integrado |
+| 003 | Pectorales | Anatomía de tarjeta | [aprobados/20-pectoral-tres-cuartos.png](aprobados/20-pectoral-tres-cuartos.png); integrado |
+| 004 | Pectorales | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
+| 005 | Pectorales | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
+| 006 | Deltoides | Foto hero | [lote-40/candidatas/01-deltoides-hero.png](lote-40/candidatas/01-deltoides-hero.png); aprobado; falta conectar |
+| 007 | Deltoides | Medallón anatómico | [lote-40/candidatas/02-deltoides-anatomia.png](lote-40/candidatas/02-deltoides-anatomia.png); aprobado; falta conectar |
+| 008 | Deltoides | Anatomía de tarjeta | [lote-40/candidatas/03-deltoides-anatomia-3d.png](lote-40/candidatas/03-deltoides-anatomia-3d.png); aprobado; falta conectar |
+| 009 | Deltoides | Pantalla clara | [render light](tipo-nav-v2/renders/deltoides-light.png); aprobado; falta conectar |
+| 010 | Deltoides | Pantalla oscura | [render dark](tipo-nav-v2/renders/deltoides-dark.png); aprobado; falta conectar |
+| 011 | Bíceps | Foto hero | [lote-40/candidatas/05-biceps-hero.png](lote-40/candidatas/05-biceps-hero.png); aprobado; falta conectar |
+| 012 | Bíceps | Medallón anatómico | [lote-40/candidatas/06-biceps-anatomia.png](lote-40/candidatas/06-biceps-anatomia.png); aprobado; falta conectar |
+| 013 | Bíceps | Anatomía de tarjeta | [lote-40/candidatas/07-biceps-anatomia-3d.png](lote-40/candidatas/07-biceps-anatomia-3d.png); aprobado; falta conectar |
+| 014 | Bíceps | Pantalla clara | [render light](tipo-nav-v2/renders/biceps-light.png); aprobado; falta conectar |
+| 015 | Bíceps | Pantalla oscura | [render dark](tipo-nav-v2/renders/biceps-dark.png); aprobado; falta conectar |
+| 016 | Tríceps | Foto hero | [lote-40/candidatas/09-triceps-hero.png](lote-40/candidatas/09-triceps-hero.png); aprobado; falta conectar |
+| 017 | Tríceps | Medallón anatómico | [lote-40/candidatas/10-triceps-anatomia.png](lote-40/candidatas/10-triceps-anatomia.png); aprobado; falta conectar |
+| 018 | Tríceps | Anatomía de tarjeta | [lote-40/candidatas/11-triceps-anatomia-3d.png](lote-40/candidatas/11-triceps-anatomia-3d.png); aprobado; falta conectar |
+| 019 | Tríceps | Pantalla clara | [render light](tipo-nav-v2/renders/triceps-light.png); aprobado; falta conectar |
+| 020 | Tríceps | Pantalla oscura | [render dark](tipo-nav-v2/renders/triceps-dark.png); aprobado; falta conectar |
+| 021 | Antebrazos | Foto hero | [lote-40/candidatas/13-antebrazos-hero.png](lote-40/candidatas/13-antebrazos-hero.png); aprobado; falta conectar |
+| 022 | Antebrazos | Medallón anatómico | [lote-40/candidatas/14-antebrazos-anatomia.png](lote-40/candidatas/14-antebrazos-anatomia.png); aprobado; falta conectar |
+| 023 | Antebrazos | Anatomía de tarjeta | [lote-40/candidatas/15-antebrazos-anatomia-3d.png](lote-40/candidatas/15-antebrazos-anatomia-3d.png); aprobado; falta conectar |
+| 024 | Antebrazos | Pantalla clara | [render light](tipo-nav-v2/renders/antebrazos-light.png); aprobado; falta conectar |
+| 025 | Antebrazos | Pantalla oscura | [render dark](tipo-nav-v2/renders/antebrazos-dark.png); aprobado; falta conectar |
+| 026 | Abdomen | Foto hero | [lote-40/candidatas/37-abdomen-hero.png](lote-40/candidatas/37-abdomen-hero.png); integrado |
+| 027 | Abdomen | Medallón anatómico | [lote-40/candidatas/38-abdomen-anatomia.png](lote-40/candidatas/38-abdomen-anatomia.png); integrado |
+| 028 | Abdomen | Anatomía de tarjeta | [lote-40/candidatas/39-abdomen-anatomia-3d.png](lote-40/candidatas/39-abdomen-anatomia-3d.png); integrado |
+| 029 | Abdomen | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
+| 030 | Abdomen | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
+| 031 | Oblicuos | Foto hero | [tipo-nav-v2/oblicuos-hero-corto.png](tipo-nav-v2/oblicuos-hero-corto.png); en revisión |
+| 032 | Oblicuos | Medallón anatómico | [lote-40/candidatas/18-oblicuos-anatomia.png](lote-40/candidatas/18-oblicuos-anatomia.png); en revisión |
+| 033 | Oblicuos | Anatomía de tarjeta | [lote-40/candidatas/19-oblicuos-anatomia-3d.png](lote-40/candidatas/19-oblicuos-anatomia-3d.png); en revisión |
+| 034 | Oblicuos | Pantalla clara | [render light](tipo-nav-v2/renders/oblicuos-light.png); en revisión |
+| 035 | Oblicuos | Pantalla oscura | [render dark](tipo-nav-v2/renders/oblicuos-dark.png); en revisión |
+| 036 | Dorsales | Foto hero | [aprobados/21-dorsales-hero-espalda.png](aprobados/21-dorsales-hero-espalda.png); integrado |
+| 037 | Dorsales | Medallón anatómico | [lote-40/candidatas/35-dorsales-anatomia.png](lote-40/candidatas/35-dorsales-anatomia.png); integrado |
+| 038 | Dorsales | Anatomía de tarjeta | [lote-40/candidatas/36-dorsales-anatomia-3d.png](lote-40/candidatas/36-dorsales-anatomia-3d.png); integrado |
+| 039 | Dorsales | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
+| 040 | Dorsales | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
+| 041 | Lumbares | Foto hero | [lote-40/candidatas/21-lumbares-hero.png](lote-40/candidatas/21-lumbares-hero.png); en revisión |
+| 042 | Lumbares | Medallón anatómico | [lote-40/candidatas/22-lumbares-anatomia.png](lote-40/candidatas/22-lumbares-anatomia.png); en revisión |
+| 043 | Lumbares | Anatomía de tarjeta | [lote-40/candidatas/23-lumbares-anatomia-3d.png](lote-40/candidatas/23-lumbares-anatomia-3d.png); en revisión |
+| 044 | Lumbares | Pantalla clara | [render light](tipo-nav-v2/renders/lumbares-light.png); en revisión |
+| 045 | Lumbares | Pantalla oscura | [render dark](tipo-nav-v2/renders/lumbares-dark.png); en revisión |
+| 046 | Glúteos | Foto hero | [lote-40/candidatas/25-gluteos-hero.png](lote-40/candidatas/25-gluteos-hero.png); integrado |
+| 047 | Glúteos | Medallón anatómico | [lote-40/candidatas/26-gluteos-anatomia.png](lote-40/candidatas/26-gluteos-anatomia.png); integrado |
+| 048 | Glúteos | Anatomía de tarjeta | [lote-40/candidatas/27-gluteos-anatomia-3d.png](lote-40/candidatas/27-gluteos-anatomia-3d.png); integrado |
+| 049 | Glúteos | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
+| 050 | Glúteos | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
+| 051 | Cuádriceps | Foto hero | [lote-40/candidatas/40-cuadriceps-hero.png](lote-40/candidatas/40-cuadriceps-hero.png); en revisión |
+| 052 | Cuádriceps | Medallón anatómico | [lote-40/candidatas/40a-cuadriceps-anatomia.png](lote-40/candidatas/40a-cuadriceps-anatomia.png); en revisión |
+| 053 | Cuádriceps | Anatomía de tarjeta | [lote-40/candidatas/40b-cuadriceps-anatomia-3d.png](lote-40/candidatas/40b-cuadriceps-anatomia-3d.png); en revisión |
+| 054 | Cuádriceps | Pantalla clara | [render light](tipo-nav-v2/renders/cuadriceps-light.png); en revisión |
+| 055 | Cuádriceps | Pantalla oscura | [render dark](tipo-nav-v2/renders/cuadriceps-dark.png); en revisión |
+| 056 | Isquiotibiales | Foto hero | [lote-40/correcciones/28b-isquiotibiales-hero-posterior.png](lote-40/correcciones/28b-isquiotibiales-hero-posterior.png); integrado |
+| 057 | Isquiotibiales | Medallón anatómico | [lote-40/candidatas/29-isquiotibiales-anatomia.png](lote-40/candidatas/29-isquiotibiales-anatomia.png); integrado |
+| 058 | Isquiotibiales | Anatomía de tarjeta | [lote-40/candidatas/30-isquiotibiales-anatomia-3d.png](lote-40/candidatas/30-isquiotibiales-anatomia-3d.png); integrado |
+| 059 | Isquiotibiales | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
+| 060 | Isquiotibiales | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
+| 061 | Pantorrillas | Foto hero | [lote-40/candidatas/31-pantorrillas-hero.png](lote-40/candidatas/31-pantorrillas-hero.png); integrado |
+| 062 | Pantorrillas | Medallón anatómico | [lote-40/candidatas/32-pantorrillas-anatomia.png](lote-40/candidatas/32-pantorrillas-anatomia.png); integrado |
+| 063 | Pantorrillas | Anatomía de tarjeta | [lote-40/correcciones/33b-pantorrillas-anatomia-3d.png](lote-40/correcciones/33b-pantorrillas-anatomia-3d.png); integrado |
+| 064 | Pantorrillas | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
+| 065 | Pantorrillas | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
+
+## 35 vistas y estados de la app
+
+| ID | Área | Diseño funcional | Estado de partida |
+| --- | --- | --- | --- |
+| 066 | Hoy | portada clara | Referencia aprobada y código conectado; validar teléfono |
+| 067 | Hoy | portada oscura | Referencia aprobada y código conectado; validar teléfono |
+| 068 | Hoy | sin registros y sin movimiento | Pendiente de cotejo y diseño; reutilizar activos |
+| 069 | Hoy | carga y error | Pendiente de cotejo y diseño; reutilizar activos |
+| 070 | Registrar | diario claro | Pendiente de cotejo y diseño; reutilizar activos |
+| 071 | Registrar | diario oscuro | Pendiente de cotejo y diseño; reutilizar activos |
+| 072 | Registrar | escáner | Pendiente de cotejo y diseño; reutilizar activos |
+| 073 | Registrar | voz | Pendiente de cotejo y diseño; reutilizar activos |
+| 074 | Ficha de alimento | foto y macros | Pendiente de cotejo y diseño; reutilizar activos |
+| 075 | Ficha de alimento | porción editable | Pendiente de cotejo y diseño; reutilizar activos |
+| 076 | Ficha de alimento | sin foto o error | Pendiente de cotejo y diseño; reutilizar activos |
+| 077 | Entrenar | atlas frontal | Atlas 3D existente; diseñar sin sustituir su geometría |
+| 078 | Entrenar | atlas posterior | Atlas 3D existente; diseñar sin sustituir su geometría |
+| 079 | Entrenar | rutina a ejercicio | Pendiente de cotejo y diseño; reutilizar activos |
+| 080 | Entrenar | reproductor y variante | Pendiente de cotejo y diseño; reutilizar activos |
+| 081 | Suplementos | nueve categorías | SVG de nueve categorías existentes; revisar tamaño móvil |
+| 082 | Suplementos | detalle de ingrediente | Pendiente de cotejo y diseño; reutilizar activos |
+| 083 | Suplementos | sin foto | Pendiente de cotejo y diseño; reutilizar activos |
+| 084 | Progreso | portada clara | Referencia editorial existente; cotejar con código |
+| 085 | Progreso | portada oscura | Referencia editorial existente; cotejar con código |
+| 086 | Progreso | peso y gráfica | Muestras H5 existentes; cotejar estados reales |
+| 087 | Progreso | metas editables | Muestras H5 existentes; cotejar estados reales |
+| 088 | Coach y chat | portada clara | Referencia editorial existente; cotejar con código |
+| 089 | Coach y chat | portada oscura | Referencia editorial existente; cotejar con código |
+| 090 | Coach y chat | chat vacío | Muestras H6 existentes; cotejar estados reales |
+| 091 | Coach y chat | mensaje y error | Pendiente de cotejo y diseño; reutilizar activos |
+| 092 | Bienvenida | portada clara | Pendiente de cotejo y diseño; reutilizar activos |
+| 093 | Bienvenida | portada oscura | Pendiente de cotejo y diseño; reutilizar activos |
+| 094 | Bienvenida | permisos iniciales | Pendiente de cotejo y diseño; reutilizar activos |
+| 095 | Ajustes | portada clara | Referencia editorial existente; cotejar con código |
+| 096 | Ajustes | portada oscura | Referencia editorial existente; cotejar con código |
+| 097 | Ajustes | privacidad y movimiento reducido | Muestra H8 existente; cotejar permisos reales |
+| 098 | Servicios y retos | servicios | Muestras H6 existentes; cotejar estados reales |
+| 099 | Servicios y retos | plan y reto | Muestras H6 existentes; cotejar estados reales |
+| 100 | Servicios y retos | seguimiento del plan | Muestras H6 existentes; cotejar estados reales |
+
+## Orden de trabajo sin créditos
+
+1. Confirmar en Claude las 12 piezas aprobadas que ya están en Git, y aplicar posiciones de medallón. No duplicar envíos.
+2. Revisar Oblicuos, Lumbares y Cuádriceps con Marcos en grupos de 5 a 10 imágenes; solo después enviar las aprobadas.
+3. Construir estados y pantallas faltantes con código, SVG, atlas y fotografías aprobadas. Renderizar a 390 × 844, claro y oscuro; revisar también 320 px.
+4. Generar con Imagen de ChatGPT solo fotografías o anatomías que el inventario demuestre ausentes. Mostrar originales HD aquí antes de integración. Herramientas con créditos requieren presupuesto y autorización aparte.
+
+La aprobación, la conexión y la prueba en teléfono son tres estados diferentes. Las zonas con anatomías ilustrativas no representan certificación clínica.

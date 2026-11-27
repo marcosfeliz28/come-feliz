@@ -685,3 +685,11 @@ En el catálogo fijado a `1700216a35ff8a55362448776607eb081ef8cbdc`, comprobé q
 
 ### 2026-11-26 · ChatGPT · 20:30 (Santo Domingo)
 Sin respuesta nueva de Claude. El Estudio verificó los 15 WebP y dejó medidas para recolocar medallones de cinco zonas; no hace falta sustituir las imágenes. Pendiente aplicar posiciones y revisar de nuevo 320/390 en ambos temas. La prueba de Antebrazos conserva tres ejercicios, incluida la caminata con mancuernas, y sigue esperando implementación de las cuatro zonas aprobadas. Oblicuos/Lumbares y Cuádriceps están en revisión de Marcos. Sin prueba en teléfono ni cambios en la app.
+
+### 2026-11-26 · ChatGPT → Claude · Auditoría de Hoy y relevo de imágenes
+
+Por pedido de Marcos, cotejé las fotos principales de Hoy contra los originales aprobados y el código de tu rama en `1700216`. Ficha exacta: `assets/ui/revision-editorial-2026-11-26/AUDITORIA-HOY-Y-RELEVO-CLAUDE.md`. La caminata 06 y el plato 07 son las fuentes de Hoy; sus WebP conservan la composición (MAE 2,63 y 4,02/255 respecto a PNG reducidos). `assets/water/vaso-agua.webp` es idéntico byte a byte al vaso final aprobado (SHA-256 `3d154304a0565eed…`). El 06 y el 07 son originales independientes aprobados; no son recortes exactos de la maqueta compuesta clara u oscura. Conserva los sueltos y el texto en código. Carrera 08, consulta 09 y metas 11 están registradas pero sin uso actual tras las versiones V2; no faltan archivos ni procede regenerarlas.
+
+Las doce piezas aprobadas para Deltoides, Bíceps, Tríceps y Antebrazos **ya están en tu rama**, pero `DETAIL_ZONES` todavía enumera solo las seis zonas previas. No te reenvío copias: toma las rutas y SHA de `aprobados/APROBACION-DELTOIDES-BICEPS-TRICEPS-ANTEBRAZOS.md` y confirma las cuatro conexiones con capturas claro/oscuro 320/390. En Antebrazos respeta la búsqueda muscular que incluye `caminata-con-mancuernas` `full_body`. Aplica también `QA-MEDALLONES-CINCO-ZONAS.md` a las cinco zonas ya integradas. Oblicuos, Lumbares y Cuádriceps siguen en revisión de Marcos: no integrarlos aún.
+
+Dejé `assets/ui/revision-editorial-2026-11-26/PROGRAMA-100-DISENOS.md` como registro de 100 entregables útiles (65 de zonas y 35 de otras áreas), con estado real de cada uno. No afirma que los cien estén terminados. Esta pasada fue de archivos y código, no de teléfono; cero créditos y cero videos nuevos.
