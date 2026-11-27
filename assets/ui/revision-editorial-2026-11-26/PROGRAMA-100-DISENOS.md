@@ -91,26 +91,26 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 078 | Entrenar | atlas posterior | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
 | 079 | Entrenar | rutina a ejercicio | Segunda muestra HD con controles de profundidad en `REVISION-PECTORALES-FLUJOS-3D.md`; candidata, ruta ilustrativa; revisar Marcos |
 | 080 | Entrenar | reproductor y variante | Segunda muestra HD claro/oscuro a 390/320 y scroll; candidata, variantes Marcos/Mujer y MP4 existente; sin prueba de reproducción |
-| 081 | Suplementos | nueve categorías | Nueve fotografías representativas/27 archivos en [Sesión 2 V2](sesion-2-v2/ENTREGA.md), conservadas; [anexo](sesion-2-anexo-suplementos/ENTREGA.md) con índice de 512, búsqueda ampliada y regreso con foco. Candidatos, aprobación de Marcos pendiente. |
-| 082 | Suplementos | detalle de ingrediente | Espirulina con foto/dosis en [V2](sesion-2-v2/ENTREGA.md); [anexo de cinco casos](sesion-2-anexo-suplementos/ENTREGA.md) distingue referencia, estudio, etiqueta, fuente sin cantidad y dose ausente. Siete detalles modelados, 505 referencias estáticas; candidatos, sin prescripción individual. |
-| 083 | Suplementos | sin foto | Valeriana en [V2](sesion-2-v2/ENTREGA.md) y cinco fichas nuevas sin fotografía individual en [anexo](sesion-2-anexo-suplementos/ENTREGA.md), con fuentes/precauciones y tratamiento específico de cantidad. Veinte vistas nuevas candidatas; cero fotos nuevas. |
+| 081 | Suplementos | nueve categorías | Nueve fotografías/27 archivos en [V2](sesion-2-v2/ENTREGA.md), con su estado individual conservado. Las pantallas de categorías V2 y del [anexo](sesion-2-anexo-suplementos/ENTREGA.md), índice de 512 y búsqueda/regreso tienen [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md); no acredita 512 fichas revisadas ni app. |
+| 082 | Suplementos | detalle de ingrediente | Espirulina con foto/dosis en [V2](sesion-2-v2/ENTREGA.md) y cinco casos del [anexo](sesion-2-anexo-suplementos/ENTREGA.md): referencia, estudio, etiqueta, fuente sin cantidad y dose ausente. Siete detalles modelados/505 referencias estáticas. Pantallas con [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md); sin prescripción individual. |
+| 083 | Suplementos | sin foto | Valeriana en [V2](sesion-2-v2/ENTREGA.md) y cinco fichas nuevas sin fotografía individual en [anexo](sesion-2-anexo-suplementos/ENTREGA.md), con fuentes/precauciones. Sus PNG tienen [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md); cero fotos nuevas. |
 | 084 | Progreso | portada clara | Referencia editorial existente; cotejar con código |
 | 085 | Progreso | portada oscura | Referencia editorial existente; cotejar con código |
 | 086 | Progreso | peso y gráfica | Muestras H5 existentes; cotejar estados reales |
 | 087 | Progreso | metas editables | Muestras H5 existentes; cotejar estados reales |
-| 088 | Coach y chat | portada clara | Foto original V2 aprobada conservada; composición editorial clara corregida en [Sesión 2 V2](sesion-2-v2/ENTREGA.md), candidata. La propuesta separada V3 se preserva sin presumir aprobación. |
-| 089 | Coach y chat | portada oscura | Foto original V2 aprobada conservada; composición editorial oscura corregida en [Sesión 2 V2](sesion-2-v2/ENTREGA.md), candidata. La propuesta separada V3 se preserva sin presumir aprobación. |
-| 090 | Coach y chat | chat vacío | Vacío/carga/off de chat y controles en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos con contexto de ejemplo. Chat desactivado en app. |
-| 091 | Coach y chat | mensaje y error | Conversación de ejemplo, error de carga/envío y borrador conservado en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos, sin envío real. |
+| 088 | Coach y chat | portada clara | Foto original conservada; composición clara de [Sesión 2 V2](sesion-2-v2/ENTREGA.md) con [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md). Las propuestas separadas V3/V4 conservan su estado propio; no se incluyen en esta aprobación. |
+| 089 | Coach y chat | portada oscura | Foto original conservada; composición oscura de [Sesión 2 V2](sesion-2-v2/ENTREGA.md) con [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md). Las propuestas separadas V3/V4 conservan su estado propio; no se incluyen en esta aprobación. |
+| 090 | Coach y chat | chat vacío | Vacío/carga/off y controles de [Sesión 2 V2](sesion-2-v2/ENTREGA.md) con [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md), manteniendo contexto de ejemplo. El registro visual no activa el chat. |
+| 091 | Coach y chat | mensaje y error | Conversación de ejemplo, error de carga/envío y borrador en [Sesión 2 V2](sesion-2-v2/ENTREGA.md) con [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md); sin envío real ni persistencia nativa acreditada por el PNG. |
 | 092 | Bienvenida | portada clara | Candidata editorial en `bienvenida-editorial.html`; PNG 390/320, foto 06 aprobada; revisar Marcos |
 | 093 | Bienvenida | portada oscura | Candidata editorial en `bienvenida-editorial.html`; PNG 390, foto 06 aprobada; revisar Marcos |
 | 094 | Bienvenida | guía de permisos clara/oscura | Candidata en `bienvenida-editorial.html`; no es paso actual; revisar flujo y Marcos |
 | 095 | Ajustes | portada clara | Referencia editorial existente; cotejar con código |
 | 096 | Ajustes | portada oscura | Referencia editorial existente; cotejar con código |
 | 097 | Ajustes | privacidad y movimiento reducido | Muestra H8 existente; cotejar permisos reales |
-| 098 | Servicios y retos | servicios | Servicios, recursos/referencias condicionales y flags cotejados en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos, compras apagadas. |
-| 099 | Servicios y retos | plan y reto | Plan/reto/requisitos y recorrido de ocho preguntas provisionales con resumen, edición, consentimiento y error en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos, sin compra/envío. |
-| 100 | Servicios y retos | seguimiento del plan | Seguimiento de ejemplo y estados en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); corrección abre ocho respuestas editables, referencias externas delimitadas; no nueva ruta de app integrada. |
+| 098 | Servicios y retos | servicios | Servicios, recursos/referencias condicionales y flags en [Sesión 2 V2](sesion-2-v2/ENTREGA.md), con [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md); el registro visual no activa compras. |
+| 099 | Servicios y retos | plan y reto | Plan/reto/requisitos y recorrido de ocho preguntas provisionales con resumen, edición, consentimiento y error de [Sesión 2 V2](sesion-2-v2/ENTREGA.md), con [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md); sin compra/envío ni validación clínica inferida. |
+| 100 | Servicios y retos | seguimiento del plan | Seguimiento de ejemplo y estados de [Sesión 2 V2](sesion-2-v2/ENTREGA.md), ocho respuestas editables y referencias externas delimitadas, con [aprobación visual de Marcos](aprobados/sesion-2-62-pantallas-27/APROBACION.md); sin nueva ruta de app integrada. |
 
 ## Orden de trabajo sin créditos
 
