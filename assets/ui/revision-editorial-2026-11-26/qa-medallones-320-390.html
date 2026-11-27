@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Come Feliz · separación de medallones · propuesta</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#e7e3db;font-family:Arial,sans-serif;color:#15342c}
+  .frame{position:relative;width:var(--w);height:var(--h);background:var(--bg);overflow:hidden}
+  .note{height:241px;padding:18px 20px;background:var(--bg);color:var(--fg)}
+  .brand{font-size:18px;font-weight:700}.label{margin-top:78px;color:#bb573d;font-size:14px;font-weight:700;letter-spacing:1px}
+  h1{font-family:Georgia,serif;font-size:38px;line-height:1;margin:7px 0 0}.sub{font-size:15px;margin-top:3px}
+  .hero{position:relative;width:100%;height:calc(var(--w) * .66923);overflow:hidden;background:#685f57}
+  .hero>img{display:block;width:100%;height:100%;object-fit:cover}
+  .med{position:absolute;top:var(--top);width:var(--size);height:var(--size);right:var(--edge);border:2px solid #f7f5f1;border-radius:50%;overflow:hidden;background:#f7f1e7}
+  .med.left{right:auto;left:var(--edge)}.med img{display:block;width:100%;height:100%;object-fit:cover}
+  .caption{margin:12px 20px;padding:12px 16px;border:1px solid #c8c5bc;border-radius:16px;color:var(--fg);font-size:15px;line-height:1.45}
+  .caption b{display:block;font-family:Georgia,serif;font-size:26px}
+</style>
+<div class="frame"><header class="note"><div class="brand">◔ Come Feliz</div><div class="label">PROPUESTA · ZONA CORPORAL</div><h1>Entrenar</h1><div class="sub">Elige una zona</div></header><div class="hero"><img id="hero" alt=""><div id="med" class="med"><img id="anatomy" alt=""></div></div><div class="caption"><b id="zone"></b><span id="measure"></span><br>Separación propuesta; fotos originales sin alterar.</div></div>
+<script>
+const p=new URLSearchParams(location.search), w=p.get('w')==='390'?390:320, z=p.get('z')||'hamstrings', dark=p.get('theme')==='dark';
+const base='lote-40/candidatas/',approved='aprobados/';
+const zones={
+  hamstrings:{name:'Isquiotibiales',hero:base+'28-isquiotibiales-hero.png',med:base+'29-isquiotibiales-anatomia.png',top:8,size:[92,78],edge:[18,14]},
+  biceps:{name:'Bíceps',hero:base+'05-biceps-hero.png',med:base+'06-biceps-anatomia.png',top:17,size:[96,78],edge:[18,14]},
+  pectorals:{name:'Pectorales · ajuste propuesto',hero:approved+'18-flexion-hero.png',med:approved+'19-pectoral-frontal.png',top:8,size:[115,96],edge:[18,16],left:true}
+};
+const a=zones[z]||zones.hamstrings,scale=w/390,topPx=Math.round(a.top*scale),size=w===390?a.size[0]:a.size[1],edge=w===390?a.edge[0]:a.edge[1];
+document.documentElement.style.setProperty('--w',w+'px');document.documentElement.style.setProperty('--h',(w===390?844:700)+'px');document.documentElement.style.setProperty('--top',topPx+'px');document.documentElement.style.setProperty('--size',size+'px');document.documentElement.style.setProperty('--edge',edge+'px');document.documentElement.style.setProperty('--bg',dark?'#0c231d':'#f7f5f1');document.documentElement.style.setProperty('--fg',dark?'#f7f5f1':'#15342c');
+document.getElementById('hero').src=a.hero;document.getElementById('anatomy').src=a.med;document.getElementById('zone').textContent=a.name;document.getElementById('measure').textContent=`${w} px · ${a.left?'izquierda':'derecha'} ${edge} · top ${topPx} · Ø ${size}`;if(a.left)document.getElementById('med').classList.add('left');
+</script>
+</html>
