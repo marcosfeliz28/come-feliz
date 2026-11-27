@@ -17,3 +17,7 @@ Esta hoja separa aprobación visual, conexión reportada por Claude y prueba rea
 - 17 Oblicuos: foto de plancha con piernas extendidas; no corresponde a «Plancha lateral corta» de la vista. Usar `oblicuos-hero-corto.png`.
 
 El solape de medallones de las cinco zonas ya conectadas y las posiciones de ajuste están en `../QA-MEDALLONES-CINCO-ZONAS.md`. No se generaron videos nuevos ni se modificó el atlas.
+
+## Actualización 27 nov 2026 — prevalece sobre las filas antiguas
+
+Claude reportó las cuatro zonas de brazos conectadas en `241ce8a` y Bíceps reencuadrado en `96a0e21`. Su código registra diez detalles editoriales de trece zonas. Las capturas web ES 320/390, claro/oscuro de Bíceps e Isquiotibiales se cotejaron en `../QA-CLAUDE-ZONAS-27B.md`: medallones legibles y separados, pero halo crema en la ilustración de las tarjetas oscuras. Oblicuos, Lumbares y Cuádriceps siguen sin aprobación específica de sus vistas y sin detalle conectado. Continúan pendientes teléfono, inglés, texto ampliado y Atrás nativo.
