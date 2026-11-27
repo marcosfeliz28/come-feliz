@@ -1,9 +1,9 @@
-887a876687af313aab1f82dd1167fbfcc966aa9c4221666bfb17c642d0d5b8d4  renders-entrenamiento-progreso-v1/g3-v1-compare-dark-320-bottom.png
-90b9922108c357b805399c5f71328df5a8ddda8520c6e7928d1c23fb644e3da1  renders-entrenamiento-progreso-v1/g3-v1-compare-dark-320.png
-8ae39e02f9346e2b7ad63c7f9481add012400f29e2eb30f2f386964d6636d848  renders-entrenamiento-progreso-v1/g3-v1-compare-dark-390.png
-c78ee9c8e68d3dc5708ff9b9402e68f08e7c78b4597539188bbd1ebddc3b48c9  renders-entrenamiento-progreso-v1/g3-v1-compare-light-320-bottom.png
-b76a2daa8d7d7960181ca828c5a2a3cf22a0a3330f4b896d09900e441b6d08f4  renders-entrenamiento-progreso-v1/g3-v1-compare-light-320.png
-9a9d5fdf7af863c20275081034d117636e262b00ebf4ddceb7d3ec379454f4ae  renders-entrenamiento-progreso-v1/g3-v1-compare-light-390.png
+fba1106b3123b3505ae59c387dab432ac70dbf2add06468ca41c5b28d8010945  renders-entrenamiento-progreso-v1/g3-v1-compare-dark-320-bottom.png
+9b66ee1e362cc3245f71da568c6c3760c1008c0382b2a6e7dd204fac393e226b  renders-entrenamiento-progreso-v1/g3-v1-compare-dark-320.png
+bcd61d1d6f75112878f22d269b4f931061ace9252276dce6e112e251b539a45d  renders-entrenamiento-progreso-v1/g3-v1-compare-dark-390.png
+0f96dc8747e81d2b269c7eeae15042aebf8324367ecc0d811d761c0db5bc12fa  renders-entrenamiento-progreso-v1/g3-v1-compare-light-320-bottom.png
+90787fd7385222c33b7f38f6e375b5347295e7cda88b9c8c561c75c1b31507b7  renders-entrenamiento-progreso-v1/g3-v1-compare-light-320.png
+588db6cd397b5fe8c88569e8e6cf30b5bed9e3423413221527f1df2ee10ec5a7  renders-entrenamiento-progreso-v1/g3-v1-compare-light-390.png
 5ab4da95f8feaf2910ace16e57abeacee6d6a59b06ebcc0464ce932efa06877b  renders-entrenamiento-progreso-v1/g3-v1-measurements-dark-320-bottom.png
 07da1bbebf755b561924683e26d9578c0cd97227b9795e54ebffeb44821a2c30  renders-entrenamiento-progreso-v1/g3-v1-measurements-dark-320.png
 e0f2f451249aa581e9a636a80f542ad00d51eec5beab72fcab797c994d74f289  renders-entrenamiento-progreso-v1/g3-v1-measurements-dark-390.png

@@ -1,6 +1,6 @@
 # G3 V1 — triple comprobación
 
-Cinco pantallas × dos temas × tres vistas (390 superior, 320 superior/inferior) = **30 PNG**. SHA-256 del manifiesto final: `df5c262cd53228eccf4b5fbb795363c22bfeb6d6545fc8582650089915682979`.
+Cinco pantallas × dos temas × tres vistas (390 superior, 320 superior/inferior) = **30 PNG**. SHA-256 del manifiesto final: `952eba765bbce4d1261d7c35c3ce0f671c1252e9ba22304252f12382576f9182`.
 
 | Pase | Alcance | Resultado |
 | --- | --- | --- |
@@ -10,3 +10,5 @@ Cinco pantallas × dos temas × tres vistas (390 superior, 320 superior/inferior
 
 Las vistas `320-bottom` muestran deliberadamente el área desplazada bajo la cabecera fija; el contenido superior se recupera en la captura `320`. No se verificaron interacciones, reproducción real, contraste instrumental del texto sobre foto, teléfono ni lector de pantalla. Estos son candidatos, no una instalación ni una aprobación de Marcos.
 
+
+Corrección posterior: el título de la ruta es «Comparar récords» en la app de Claude. Se reexportaron las seis capturas de comparación, se recalcularon los 30 hashes y B/C reabrieron las seis; PASS estático. Los otros 24 PNG conservan su contenido.

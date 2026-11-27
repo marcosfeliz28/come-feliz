@@ -5,7 +5,7 @@ Diez candidatos HD: cinco pantallas a 390 × 844 en claro y oscuro, exportadas a
 | Pantalla y ruta cotejada | Claro | Oscuro |
 | --- | --- | --- |
 | Mis récords `/records` | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-records-light-390.png) | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-records-dark-390.png) |
-| Comparar sesiones `/records-compare` | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-compare-light-390.png) | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-compare-dark-390.png) |
+| Comparar récords `/records-compare` | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-compare-light-390.png) | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-compare-dark-390.png) |
 | Ejecutar rutina `/routine-run` | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-routine-light-390.png) | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-routine-dark-390.png) |
 | Tu mes `/month` | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-month-light-390.png) | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-month-dark-390.png) |
 | Mis medidas `/measurements` | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-measurements-light-390.png) | [390 @2x](renders-entrenamiento-progreso-v1/g3-v1-measurements-dark-390.png) |
