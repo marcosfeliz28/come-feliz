@@ -1,13 +1,21 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
+import { FEATURES } from '../config';
 import { useApp, useTier } from '../store/app';
 import { initAds, refreshAdSignals } from './ads';
 import { refreshCredits } from './credits';
 import { useForeground } from './foreground';
 import { applyReminders, reminderTexts } from './notifications';
+import { syncPlans } from './planSyncRunner';
 import { initPurchases, refreshPurchases } from './purchases';
 import { hasFeature } from './tiers';
+
+/** Plan sync with the server: a no-op while the plans store is off; syncPlans never throws (offline is a status). */
+export function syncPlansInBackground() {
+  if (!FEATURES.plansStore) return;
+  void syncPlans();
+}
 
 /** Background work once local data is loaded: purchases, coach code refresh, ads, reminders. */
 export function useStartup(ready: boolean) {
@@ -26,10 +34,16 @@ export function useStartup(ready: boolean) {
     });
   }, [ready]);
 
+  // «Retos y planes»: sync once at startup and again each time the app returns to the front.
+  useEffect(() => {
+    if (ready) syncPlansInBackground();
+  }, [ready]);
+
   // Coming back to the app: codes redeemed in the store, expired Coach months, new credits.
   useForeground(() => {
     if (!ready) return;
     useApp.getState().tick();
+    syncPlansInBackground();
     refreshPurchases().then((state) => {
       if (state) refreshCredits();
     });

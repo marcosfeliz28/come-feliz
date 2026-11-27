@@ -19,6 +19,10 @@ const ADMOB_IOS_APP_ID = process.env.ADMOB_IOS_APP_ID ?? 'ca-app-pub-39402560999
 if (process.env.EAS_BUILD_PROFILE === 'production' && (!process.env.ADMOB_ANDROID_APP_ID || !process.env.ADMOB_IOS_APP_ID)) {
   console.warn('ADMOB_ANDROID_APP_ID / ADMOB_IOS_APP_ID are missing: this production build uses Google’s sample AdMob ids (docs/PUBLICAR.md, step 6).');
 }
+// Without banner unit ids a production build shows no banner (src/lib/ads.ts, bannerUnitId): warn, never fail.
+if (process.env.EAS_BUILD_PROFILE === 'production' && (!process.env.EXPO_PUBLIC_ADMOB_BANNER_IOS || !process.env.EXPO_PUBLIC_ADMOB_BANNER_ANDROID)) {
+  console.warn('EXPO_PUBLIC_ADMOB_BANNER_IOS / EXPO_PUBLIC_ADMOB_BANNER_ANDROID are missing: this production build shows no banner ads (docs/PUBLICAR.md, step 6).');
+}
 
 // Google Sign-In on iOS needs the reversed iOS client id as a URL scheme
 // ("123-abc.apps.googleusercontent.com" → "com.googleusercontent.apps.123-abc"). Without the id, the

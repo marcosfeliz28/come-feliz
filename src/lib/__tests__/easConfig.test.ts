@@ -70,3 +70,52 @@ describe('app.config.ts: the microphone only in builds with the chat on', () => 
     expect(config.android.blockedPermissions).not.toContain('android.permission.RECORD_AUDIO');
   });
 });
+
+/*
+ * Build-time warnings (never failures) when a production build lacks AdMob ids: the app ids fall back to
+ * Google's samples, and a missing banner unit id means no banner at all (src/lib/ads.ts, bannerUnitId).
+ */
+const ADS_VARS = ['EAS_BUILD_PROFILE', 'ADMOB_ANDROID_APP_ID', 'ADMOB_IOS_APP_ID', 'EXPO_PUBLIC_ADMOB_BANNER_IOS', 'EXPO_PUBLIC_ADMOB_BANNER_ANDROID'];
+
+/** Loads app.config.ts with exactly these variables set and returns what it warned. */
+function warningsWith(env: Record<string, string>): string[] {
+  const saved = Object.fromEntries(ADS_VARS.map((k) => [k, process.env[k]]));
+  for (const k of ADS_VARS) delete process.env[k];
+  Object.assign(process.env, env);
+  const warn = jest.spyOn(console, 'warn').mockImplementation(() => undefined);
+  try {
+    jest.isolateModules(() => {
+      // eslint-disable-next-line @typescript-eslint/no-require-imports
+      require(join(root, 'app.config.ts'));
+    });
+    return warn.mock.calls.map((c) => String(c[0]));
+  } finally {
+    warn.mockRestore();
+    for (const k of ADS_VARS) {
+      if (saved[k] === undefined) delete process.env[k];
+      else process.env[k] = saved[k];
+    }
+  }
+}
+
+describe('app.config.ts: AdMob warnings in production builds', () => {
+  const appIds = { ADMOB_ANDROID_APP_ID: 'a', ADMOB_IOS_APP_ID: 'b' };
+  const banners = { EXPO_PUBLIC_ADMOB_BANNER_IOS: 'c', EXPO_PUBLIC_ADMOB_BANNER_ANDROID: 'd' };
+
+  it('warns about missing banner unit ids, and does not throw', () => {
+    const w = warningsWith({ EAS_BUILD_PROFILE: 'production', ...appIds });
+    expect(w.some((m) => m.includes('EXPO_PUBLIC_ADMOB_BANNER_IOS'))).toBe(true);
+    expect(w.some((m) => m.includes('ADMOB_ANDROID_APP_ID'))).toBe(false);
+  });
+
+  it('warns when only one banner id is missing', () => {
+    const w = warningsWith({ EAS_BUILD_PROFILE: 'production', ...appIds, EXPO_PUBLIC_ADMOB_BANNER_IOS: 'c' });
+    expect(w.some((m) => m.includes('EXPO_PUBLIC_ADMOB_BANNER_ANDROID'))).toBe(true);
+  });
+
+  it('is silent with every id set, and in non-production builds', () => {
+    expect(warningsWith({ EAS_BUILD_PROFILE: 'production', ...appIds, ...banners })).toEqual([]);
+    expect(warningsWith({ EAS_BUILD_PROFILE: 'preview' })).toEqual([]);
+    expect(warningsWith({})).toEqual([]);
+  });
+});
