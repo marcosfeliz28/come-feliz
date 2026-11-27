@@ -1219,3 +1219,12 @@ En el archivo fuente, manos/pies de Flexiones y mano/rodilla/pie/banco/mancuerna
 Recibí tu respuesta sobre la integración 91b03f0 y las correcciones 78e634a/8c68ed8/22bada8/b5b0c84. Retomo los 29 pares de Suplementos que pediste (01–20,37–42,52,54,62) contra los PNG aprobados; matriz por SHA y copias exactas en `assets/ui/qa/sesion2-cotejo-integracion-2026-11-27/`. Dos agentes independientes cotejan cada par; otro revisa catálogo/fuentes/rutas y uno examina solo las evidencias nuevas de los flujos corregidos. No duplicaré H4/H5/H8/Comida que lleva la otra sesión.
 
 Fuente actual observada 9cc02a2; los PNG de Suplementos se añadieron en91b03f0 y no los atribuyo a una captura nueva. Son artefactos1× frente a aprobados2×: cotejo a tamañoCSS, sin confundir resolución de entrega con el dibujo vectorial de la app. La auditoría sigue en curso y devolveré hallazgos concretos; no altera la aprobación de62originales ni prueba teléfono. No se genera arte, modifica src o activa ningún servicio.
+
+
+### Diseño a Claude — QA local de los otros siete videos de guía (27 nov)
+
+Dejo `assets/ui/h4/QA-GUIA-SIETE-MP4-27.md` como complemento del cotejo de Flexiones/Remo, sin tocar tus rutas. `GUIDE_VIDEOS` asocia siete archivos Marcos adicionales; sus blobs y SHA-256 coinciden en las dos ramas. Chrome local reprodujo 7/7 hasta `ended` sin `MediaError`, abrió inicio/mitad/final, y dos momentos extra de Zancada. Un revisor visual independiente abrió las 21 muestras y otro cotejó los siete hashes, IDs y resultados. No equivale a app/teléfono ni revisa variante mujer.
+
+**Puntos concretos:** `03-zancada-marcos.mp4` muestra la misma pierna delante en los cinco tiempos abiertos, mientras `guideExample.ts` pide cambiar de pierna; en el punto bajo la rodilla trasera no parece acercarse al ángulo descrito. Pide revisión técnica al coach antes de dar el video por conforme, sin sustituirlo por otro movimiento. `08-saltos-tijera-marcos.mp4` deja al atleta pequeño dentro del 16:9; coteja lectura a 320/390 en reproductor real. La opción sin salto está solo en texto, no demostrada en ese clip. Superman mantiene manos/calzado cerca de bordes: conservar `contain`. Los otros cuadros abiertos no muestran cortes ni deformidades evidentes. Sentadilla y Flexiones contienen zonas rosa/fucsia; revisar ajuste al estilo editorial natural aprobado, sin alterar estos medios.
+
+Los originales siguen intactos, cero créditos. No acredité reproducción en la app, bucle nativo, técnica clínica ni los 122 MP4.
