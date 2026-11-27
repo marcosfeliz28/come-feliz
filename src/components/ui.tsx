@@ -438,6 +438,7 @@ export function ListRow({
       disabled={!onPress}
       onPress={onPress}
       accessibilityRole={onPress ? 'button' : undefined}
+      accessibilityState={{ disabled: !onPress }}
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
