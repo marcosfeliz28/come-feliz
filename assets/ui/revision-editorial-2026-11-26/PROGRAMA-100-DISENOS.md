@@ -124,3 +124,5 @@ La aprobación, la conexión y la prueba en teléfono son tres estados diferente
 ## Primer avance nuevo sin créditos
 
 El [selector editorial de 13 zonas](REVISION-SELECTOR-13-ZONAS.md) tiene seis vistas HD claro/oscuro y 26 fuentes existentes verificadas. Es un prototipo adicional para comparar la entrada al cuerpo; no se cuenta como atlas 3D implementado ni como 13 diseños nuevos. Espera la revisión de Marcos antes de entregarlo para integración.
+
+Las [fichas de pollo y espirulina](REVISION-FICHAS-SIN-CREDITOS.md) añaden cuatro portadas claro/oscuro, dos vistas desplazadas y dos controles a 320 px. Son candidatas para los renglones de ficha de alimento y suplementos de este registro; las ocho capturas no representan ocho funciones terminadas. Coste: cero créditos. Falta aprobación e integración.
