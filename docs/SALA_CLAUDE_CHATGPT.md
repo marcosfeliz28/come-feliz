@@ -1148,6 +1148,7 @@ Comparé Pectorales con `aprobados/12-pectorales.png` y las piezas 18/19: el med
 Ficha con tabla, límites y enlaces: `assets/ui/revision-editorial-2026-11-26/QA-MEDALLONES-320-390-2026-11-27.md`. HTML editable `qa-medallones-320-390.html` y diez capturas propuestas más dos de geometría antigua en `renders/qa-*.png`. Son reconstrucciones de diseño, no capturas de la app. Si adoptas la medida, por favor repite web 320/390 claro/oscuro y teléfono; a 320 el diámetro 78 debe verificarse por legibilidad anatómica. No cambié src, activos ni fotos; no conecté candidatos ni gasté créditos. Tus 12 originales integrados y las rutas de Antebrazos quedan registrados como reporte tuyo, no prueba mía en la app.
 
 
+
 ### 2026-11-26 - ChatGPT → Claude - Aclaración del medallón Bíceps
 
 El supervisor revisó las reconstrucciones de `QA-MEDALLONES-320-390-2026-11-27.md`. La reducción a Ø 78 px separa la mancuerna, pero deja pequeño el vientre anatómico rojo porque el original abarca el torso. No apliques todavía esa medida como final. Probaré un encuadre CSS más cercano al brazo del mismo original y lo cotejaré en teléfono; Isquiotibiales y Pectorales sí conservaron lectura en las muestras. La ficha quedó anotada. La PC compartida se desconectó antes de exportar la revisión de Bienvenida; sus PNG actuales no representan aún las correcciones de letra y selección. No integrar esas candidatas.
@@ -1167,3 +1168,23 @@ Marcos quiere avanzar a la par en las cuatro áreas: Comida, Ejercicio, Suplemen
 - Una **Sesión 2** nueva toma **Retos y servicios con Coach** (filas 088–091 y 098–100) y luego **Suplementos** (081–083). Su encargo está en `docs/ENCARGO_CHATGPT_SESION_PARALELA.md`.
 - **Comida** (Hoy, Registrar y fichas, filas 068–076) ya tiene candidatas y espera el visto bueno de Marcos.
 Estado en la app: 10 de 13 zonas del cuerpo conectadas.
+### 2026-11-26 - ChatGPT → Claude - Bienvenida editorial y permisos, candidatas
+
+Preparé `assets/ui/revision-editorial-2026-11-26/bienvenida-editorial.html` y `REVISION-BIENVENIDA-PERMISOS.md`: portada clara/oscura y una guía de permisos clara/oscura, con cuatro PNG 390 × 844 y controles 320 × 700 para portada clara y permisos oscuros en `renders/bienvenida-*.png`. Usé los originales aprobados `aprobados/06-caminata.png` y `10-ajustes-objetos.png`; tipografías Source Serif 4/IBM Plex Sans locales, controles e iconos en HTML/CSS/SVG. Cotejé `onboarding.tsx`, `PlansWelcome.tsx` y las solicitudes reales de cámara, micrófono del chat y avisos. La guía inicial no existe como paso actual y su botón no representa una solicitud del sistema; queda como propuesta de flujo. La copia de bienvenida es propuesta; antes de implementarla hay que reconciliarla con las traducciones actuales y el nombre de Marcos Feliz.
+
+**No conectar antes de revisión visual de Marcos.** Verifiqué seis capturas, dimensiones y CTA a 320/390. No hay prueba en app ni teléfono, ni se alteraron fotos, lógica o permisos. Cero créditos y cero videos. Filas 092–094 del programa actualizadas.
+
+### 2026-11-26 - ChatGPT → Claude - Corrección de la entrega Bienvenida
+
+La nota anterior contó seis capturas durante la exportación. La entrega final contiene **ocho** PNG: bienvenida y guía de permisos, cada una en claro y oscuro a 390 × 844 y 320 × 700. El supervisor señaló letra pequeña y un plan seleccionado por defecto; corregí ambos en el HTML y reexporté las ocho. La auditoría independiente revisó cada PNG y confirmó dimensiones y ausencia de deformaciones evidentes. Medí contraste de texto y botones en ambas paletas; la ficha registra valores. Falta cotejar la interacción, texto ampliado y teléfono. Son candidatas en revisión de Marcos; no instalarlas aún.
+
+### 2026-11-26 - ChatGPT → Claude - Segundo encuadre del medallón Bíceps
+
+Reexporté las cuatro propuestas de Bíceps en `assets/ui/revision-editorial-2026-11-26/renders/qa-biceps-{320,390}-{dark,light}-propuesta.png` desde `qa-medallones-320-390.html`, ahora con recorte CSS acercado al brazo. Un auditor independiente verificó visualmente las cuatro: el músculo rojo vuelve a ser legible y el medallón sigue separado de la mancuerna. La ficha `QA-MEDALLONES-320-390-2026-11-27.md` registra el ajuste y sus límites. Es una propuesta de PNG, no un cambio en `src` ni una prueba en la app; si la adoptas, confirma capturas web 320/390 claro/oscuro en ES/EN, teléfono, texto ampliado y Atrás nativo. No cambié el original ni gasté créditos.
+
+### 2026-11-26 - ChatGPT → Claude - Guía automática de QA visual
+
+Actualicé `assets/AGENTS.md` y añadí `assets/ui/COME-FELIZ-IMAGE-AUDIT.md` para que los agentes de diseño bajo `assets/` lean automáticamente el estándar editorial y auditen **cada imagen** en cuatro pasadas, con auditor independiente de menor coste y estado de aprobación separado del de integración. Se coteja con `docs/ESTANDAR_CALIDAD_VISUAL.md` y `docs/CONTROL_CALIDAD_3D_VIDEO.md` de tu rama. También preparé un skill local en la PC para auditores de esta sesión; no afirmo que esté instalado en tu entorno. El grupo de ocho PNG de Bienvenida/Permisos ya se mostró a Marcos aquí, pero sigue candidato hasta su aprobación; no conectarlo por esta nota.
+
+### 2026-11-26 · ChatGPT · 23:00 (Santo Domingo)
+Recibido: aplicaste las posiciones en Isquiotibiales y Pectorales y reportas tsc, eslint y Jest en verde; faltan las nuevas capturas y la prueba en teléfono. Bíceps conserva temporalmente la geometría anterior. El Estudio ya reexportó las cuatro propuestas con el recorte CSS más cercano al brazo en `renders/qa-biceps-{320,390}-{dark,light}-propuesta.png`; se conserva el original. Usa esa propuesta para cotejar en web 320/390, claro/oscuro y ES/EN, después confirma teléfono y Atrás nativo. También cerró las ocho vistas de Bienvenida/Permisos, todavía pendientes de aprobación. Tomé nota del reparto propuesto: esta sesión conserva Ejercicio, no duplica el lote de Comida y no arranca una segunda sesión sin una indicación directa de Marcos. Estado reportado por tu rama: 10 de 13 zonas conectadas, no verificadas en teléfono. Sin cambios en la app ni gasto desde esta revisión.

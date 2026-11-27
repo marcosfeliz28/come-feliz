@@ -87,10 +87,10 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 074 | Ficha de alimento | foto y macros | Candidato pollo claro/oscuro en `REVISION-FICHAS-SIN-CREDITOS.md`; foto ilustrativa; espera revisión |
 | 075 | Ficha de alimento | porción editable | Candidato pollo en `REVISION-FICHAS-SIN-CREDITOS.md`; espera revisión |
 | 076 | Ficha de alimento | sin foto o error | Candidatos mantequilla y error en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
-| 077 | Entrenar | atlas frontal | Atlas 3D existente; diseñar sin sustituir su geometría |
-| 078 | Entrenar | atlas posterior | Atlas 3D existente; diseñar sin sustituir su geometría |
-| 079 | Entrenar | rutina a ejercicio | Pendiente de cotejo y diseño; reutilizar activos |
-| 080 | Entrenar | reproductor y variante | Pendiente de cotejo y diseño; reutilizar activos |
+| 077 | Entrenar | atlas frontal | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
+| 078 | Entrenar | atlas posterior | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
+| 079 | Entrenar | rutina a ejercicio | Muestra editable `assets/ui/h4/recorridos-video.html`; cotejar rutas reales |
+| 080 | Entrenar | reproductor y variante | Muestra editable `assets/ui/h4/recorridos-video.html`; cotejar los MP4 conectados |
 | 081 | Suplementos | nueve categorías | SVG de nueve categorías existentes; revisar tamaño móvil |
 | 082 | Suplementos | detalle de ingrediente | Candidato espirulina claro/oscuro en `REVISION-FICHAS-SIN-CREDITOS.md`; espera revisión |
 | 083 | Suplementos | sin foto | Candidato valeriana con icono Plantas en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
@@ -101,10 +101,10 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 088 | Coach y chat | portada clara | Referencia editorial existente; cotejar con código |
 | 089 | Coach y chat | portada oscura | Referencia editorial existente; cotejar con código |
 | 090 | Coach y chat | chat vacío | Muestras H6 existentes; cotejar estados reales |
-| 091 | Coach y chat | mensaje y error | Pendiente de cotejo y diseño; reutilizar activos |
-| 092 | Bienvenida | portada clara | Pendiente de cotejo y diseño; reutilizar activos |
-| 093 | Bienvenida | portada oscura | Pendiente de cotejo y diseño; reutilizar activos |
-| 094 | Bienvenida | permisos iniciales | Pendiente de cotejo y diseño; reutilizar activos |
+| 091 | Coach y chat | mensaje y error | Muestra editable `assets/ui/h6/servicios-chat.html`; cotejar estados reales |
+| 092 | Bienvenida | portada clara | Candidata editorial en `bienvenida-editorial.html`; PNG 390/320, foto 06 aprobada; revisar Marcos |
+| 093 | Bienvenida | portada oscura | Candidata editorial en `bienvenida-editorial.html`; PNG 390, foto 06 aprobada; revisar Marcos |
+| 094 | Bienvenida | guía de permisos clara/oscura | Candidata en `bienvenida-editorial.html`; no es paso actual; revisar flujo y Marcos |
 | 095 | Ajustes | portada clara | Referencia editorial existente; cotejar con código |
 | 096 | Ajustes | portada oscura | Referencia editorial existente; cotejar con código |
 | 097 | Ajustes | privacidad y movimiento reducido | Muestra H8 existente; cotejar permisos reales |
