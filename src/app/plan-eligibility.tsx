@@ -177,7 +177,7 @@ function Notice({ title, text }: { title?: string; text: string }) {
   return (
     <GCard accent="food">
       <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
-        <Ionicons name="alert-circle-outline" size={22} color={galaxy.food} />
+        <Ionicons name="alert-circle-outline" size={22} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
         <View style={{ flex: 1, gap: spacing.xs }}>
           {title && <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>}
           <GBody muted>{text}</GBody>

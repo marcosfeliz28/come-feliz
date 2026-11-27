@@ -62,7 +62,7 @@ export default function ExercisesScreen() {
         />
         {query !== '' && (
           <Pressable onPress={() => reset(() => setQuery(''))} accessibilityRole="button" accessibilityLabel={t('plans.library.clearSearch')} hitSlop={10} style={{ minWidth: 48, minHeight: 48, alignItems: 'center', justifyContent: 'center' }}>
-            <Ionicons name="close-circle" size={20} color={galaxy.textMuted} />
+            <Ionicons name="close-circle" size={20} color={galaxy.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
         )}
       </View>
@@ -170,7 +170,7 @@ function ExerciseRow({ item }: { item: LibraryExercise }) {
         <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{name}</Text>
         <Text style={{ color: galaxy.textMuted, fontSize: font.small }}>{meta}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} />
+      <Ionicons name="chevron-forward" size={20} color={galaxy.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>
   );
 }

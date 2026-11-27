@@ -102,7 +102,7 @@ export default function ExerciseScreen() {
               <ExerciseImage id={item.id} size={big} playing={playing} radius={20} />
               {!playing && (
                 <View style={{ position: 'absolute', width: 64, height: 64, borderRadius: 32, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center', opacity: 0.92 }}>
-                  <Ionicons name="play" size={30} color={galaxy.onButton} style={{ marginLeft: 4 }} />
+                  <Ionicons name="play" size={30} color={galaxy.onButton} style={{ marginLeft: 4 }} accessibilityElementsHidden importantForAccessibility="no" />
                 </View>
               )}
             </Pressable>

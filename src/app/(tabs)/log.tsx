@@ -93,7 +93,7 @@ export default function LogScreen() {
             {summary}
           </Text>
         </View>
-        <Ionicons name="chevron-forward" size={24} color={c.text} />
+        <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
       </Pressable>
     );
   });
@@ -113,7 +113,7 @@ export default function LogScreen() {
         <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
           <EdCard style={{ gap: ED.gap }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-              <Ionicons name="search-outline" size={28} color={c.text} />
+              <Ionicons name="search-outline" size={28} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
               <CardTitle>{t('editorial.searchTitle')}</CardTitle>
             </View>
             <View style={{ flexDirection: 'row', alignItems: 'stretch', minHeight: 56, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, overflow: 'hidden' }}>
@@ -128,7 +128,7 @@ export default function LogScreen() {
                 style={[{ flex: 1, minHeight: 56, paddingHorizontal: 14, color: c.text, outlineWidth: 0 }, edType('label')] as object}
               />
               <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: c.edPeach }}>
-                <Ionicons name="search" size={28} color={c.edOnPeach} />
+                <Ionicons name="search" size={28} color={c.edOnPeach} accessibilityElementsHidden importantForAccessibility="no" />
               </Pressable>
             </View>
           </EdCard>
@@ -141,9 +141,9 @@ export default function LogScreen() {
               style={({ pressed }) => ({ opacity: pressed ? 0.8 : 1 })}
             >
               <EdCard style={{ flexDirection: 'row', alignItems: 'center', gap: 16, minHeight: 72, paddingVertical: 12 }}>
-                <Ionicons name={r.icon} size={32} color={c.text} />
+                <Ionicons name={r.icon} size={32} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
                 <CardTitle style={{ flex: 1 }}>{r.title}</CardTitle>
-                <Ionicons name="chevron-forward" size={24} color={c.text} />
+                <Ionicons name="chevron-forward" size={24} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
               </EdCard>
             </Pressable>
           ))}
@@ -173,13 +173,13 @@ export default function LogScreen() {
       <EdBrand leafFirst />
       <EdTitle title={t('editorial.logTitle')} />
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: ED.inset }}>
-        <Ionicons name="calendar-outline" size={26} color={c.edMint} />
+        <Ionicons name="calendar-outline" size={26} color={c.edMint} accessibilityElementsHidden importantForAccessibility="no" />
         <Text style={[{ color: c.text }, edType('body')]}>{`${t('common.today')}, ${formatDayMonthLong(date, locale)}`}</Text>
       </View>
 
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap, paddingTop: 4 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 14, borderRadius: ED_RADIUS.field, backgroundColor: c.edCream }}>
-          <Ionicons name="search" size={24} color={c.edOnCream} />
+          <Ionicons name="search" size={24} color={c.edOnCream} accessibilityElementsHidden importantForAccessibility="no" />
           <TextInput
             value={query}
             onChangeText={setQuery}
@@ -192,7 +192,7 @@ export default function LogScreen() {
           />
           {query.trim().length >= 2 && (
             <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: 48, height: 48, alignItems: 'center', justifyContent: 'center', marginRight: -8 }}>
-              <Ionicons name="arrow-forward-circle" size={30} color={c.edOnCream} />
+              <Ionicons name="arrow-forward-circle" size={30} color={c.edOnCream} accessibilityElementsHidden importantForAccessibility="no" />
             </Pressable>
           )}
         </View>

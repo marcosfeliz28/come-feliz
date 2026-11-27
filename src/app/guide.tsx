@@ -292,7 +292,7 @@ export default function GuideScreen() {
       {plan.message && shown <= current && (
         <GCard accent="gold">
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
-            <Ionicons name="chatbubble-ellipses-outline" size={18} color={galaxy.gold} />
+            <Ionicons name="chatbubble-ellipses-outline" size={18} color={galaxy.gold} accessibilityElementsHidden importantForAccessibility="no" />
             <Text style={{ color: galaxy.gold, fontSize: font.small, fontWeight: '700', letterSpacing: 1 }} accessibilityRole="header">
               {t('plans.guide.coachMessage', { coach: BRAND.coachName })}
             </Text>
@@ -470,7 +470,7 @@ function TotalsLine({ totals, label }: { totals: MacroTotals; label?: string }) 
 function ErrorLine({ text }: { text: string }) {
   return (
     <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'center' }}>
-      <Ionicons name="alert-circle-outline" size={20} color={galaxy.food} />
+      <Ionicons name="alert-circle-outline" size={20} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
       <Text style={{ flex: 1, color: galaxy.text, fontSize: font.small }}>{text}</Text>
     </View>
   );
@@ -479,7 +479,7 @@ function ErrorLine({ text }: { text: string }) {
 function Legend({ color, icon, text }: { color: string; icon: IconName; text: string }) {
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-      <Ionicons name={icon} size={16} color={color} />
+      <Ionicons name={icon} size={16} color={color} accessibilityElementsHidden importantForAccessibility="no" />
       <Text style={{ color: galaxy.text, fontSize: font.small, fontWeight: '600' }}>{text}</Text>
     </View>
   );
@@ -505,7 +505,7 @@ function NavButton({ icon, label, disabled, onPress }: { icon: IconName; label: 
         opacity: disabled ? 0.4 : pressed ? 0.7 : 1,
       })}
     >
-      <Ionicons name={icon} size={22} color={galaxy.food} />
+      <Ionicons name={icon} size={22} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>
   );
 }
@@ -516,7 +516,7 @@ function MealCard({ meal, locale, showMacros, done, children }: { meal: GuideMea
   return (
     <GCard accent={done ? 'health' : 'food'}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
-        <Ionicons name={MEAL_ICONS[meal.meal] ?? 'restaurant-outline'} size={18} color={galaxy.food} />
+        <Ionicons name={MEAL_ICONS[meal.meal] ?? 'restaurant-outline'} size={18} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
         <Text style={{ color: galaxy.food, fontSize: font.small, fontWeight: '700', letterSpacing: 1 }} accessibilityRole="header">
           {t(`plans.guide.meals.${meal.meal}`).toUpperCase()}
         </Text>
@@ -620,7 +620,7 @@ function ExerciseCard({
           >
             <ExerciseImage id={ex.library} size={76} radius={15} />
             <View style={{ position: 'absolute', right: 4, top: 4, width: 24, height: 24, borderRadius: 12, backgroundColor: galaxy.button, alignItems: 'center', justifyContent: 'center' }}>
-              <Ionicons name="play" size={13} color={galaxy.onButton} style={{ marginLeft: 2 }} />
+              <Ionicons name="play" size={13} color={galaxy.onButton} style={{ marginLeft: 2 }} accessibilityElementsHidden importantForAccessibility="no" />
             </View>
           </Pressable>
           <View style={{ flex: 1, gap: 4 }}>
@@ -702,7 +702,7 @@ function RestTimer({ endsAt, onExtend, onEnd }: { endsAt: number; onExtend: () =
       style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, flexWrap: 'wrap', paddingLeft: spacing.xs }}
       accessibilityLabel={ended ? t('plans.guide.restDone') : t('plans.guide.restLabel', { time })}
     >
-      <Ionicons name={ended ? 'checkmark-circle-outline' : 'timer-outline'} size={22} color={ended ? galaxy.health : galaxy.moveText} />
+      <Ionicons name={ended ? 'checkmark-circle-outline' : 'timer-outline'} size={22} color={ended ? galaxy.health : galaxy.moveText} accessibilityElementsHidden importantForAccessibility="no" />
       {ended ? (
         <Text style={{ flex: 1, color: galaxy.healthText, fontSize: font.body, fontWeight: '700' }}>{t('plans.guide.restDone')}</Text>
       ) : (
@@ -730,7 +730,7 @@ function SummaryCard({ goal, marks, finished }: { goal: GuideGoal; marks: Record
   return (
     <GCard accent="gold">
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, paddingLeft: spacing.xs }}>
-        <Ionicons name="trophy-outline" size={22} color={galaxy.gold} />
+        <Ionicons name="trophy-outline" size={22} color={galaxy.gold} accessibilityElementsHidden importantForAccessibility="no" />
         <Text accessibilityRole="header" style={{ flex: 1, color: galaxy.text, fontSize: font.large, fontWeight: '700' }}>
           {t('plans.guide.summaryTitle')}
         </Text>

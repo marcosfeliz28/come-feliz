@@ -107,12 +107,12 @@ export default function CoachScreen() {
           accessibilityHint={t('editorial.coachHowHint')}
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, padding: spacing.lg, opacity: pressed ? 0.7 : 1 })}
         >
-          <Ionicons name="barbell-outline" size={26} color={c.brand} />
+          <Ionicons name="barbell-outline" size={26} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
           <View style={{ flex: 1, gap: 2 }}>
             <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('coach.howTitle')}</Text>
             <Text style={{ color: c.textMuted, fontSize: font.small }}>{t('coach.howText')}</Text>
           </View>
-          <Ionicons name={howOpen ? 'chevron-up' : 'chevron-down'} size={20} color={c.textMuted} />
+          <Ionicons name={howOpen ? 'chevron-up' : 'chevron-down'} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {howOpen && (
           <View style={{ gap: spacing.md, paddingHorizontal: spacing.lg, paddingBottom: spacing.lg }}>
@@ -218,13 +218,13 @@ function SoftRow({ icon, title, text, href }: { icon: IconName; title: string; t
       })}
     >
       <View style={{ width: 44, height: 44, borderRadius: radius.md, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={icon} size={22} color={c.brand} />
+        <Ionicons name={icon} size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{text}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={20} color={c.textMuted} />
+      <Ionicons name="chevron-forward" size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>
   );
 }

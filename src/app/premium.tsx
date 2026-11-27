@@ -127,7 +127,7 @@ export default function PremiumScreen() {
           // As on board 5: the icon on the left; name with its status (or price) on the right, and the benefits under them.
           <Card key={plan} style={{ flexDirection: 'row', alignItems: 'flex-start', gap: spacing.md }}>
             <View style={{ width: 52, height: 52, borderRadius: radius.lg, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-              <Ionicons name={icons[plan]} size={26} color={c.brand} />
+              <Ionicons name={icons[plan]} size={26} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
             </View>
             <View style={{ flex: 1, minWidth: 0, gap: spacing.sm }}>
               <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: spacing.sm, paddingTop: spacing.xs }}>
@@ -140,7 +140,7 @@ export default function PremiumScreen() {
               <View style={{ gap: spacing.sm }}>
                 {(showAll ? list : list.slice(0, 2)).map((f) => (
                   <View key={f} style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' }}>
-                    <Ionicons name="checkmark-circle" size={20} color={c.brand} />
+                    <Ionicons name="checkmark-circle" size={20} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
                     <Text style={{ color: c.text, fontSize: font.body, flex: 1 }}>{f}</Text>
                   </View>
                 ))}

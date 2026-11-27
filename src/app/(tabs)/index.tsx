@@ -311,13 +311,13 @@ export default function TodayScreen() {
       style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 64, paddingVertical: spacing.sm, opacity: pressed ? 0.7 : 1 })}
     >
       <View style={{ width: 40, height: 40, borderRadius: radius.md, backgroundColor: c.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-        <Ionicons name={icon} size={22} color={c.brand} />
+        <Ionicons name={icon} size={22} color={c.brand} accessibilityElementsHidden importantForAccessibility="no" />
       </View>
       <View style={{ flex: 1, gap: 2 }}>
         <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
         <Text style={{ color: c.textMuted, fontSize: font.small }}>{subtitle}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
+      <Ionicons name="chevron-forward" size={18} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
     </Pressable>
   );
 

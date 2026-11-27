@@ -193,9 +193,9 @@ export default function PendingPhotosScreen() {
           accessibilityState={{ expanded: privacyOpen }}
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, minHeight: 48, opacity: pressed ? 0.6 : 1 })}
         >
-          <Ionicons name="lock-closed-outline" size={22} color={c.text} />
+          <Ionicons name="lock-closed-outline" size={22} color={c.text} accessibilityElementsHidden importantForAccessibility="no" />
           <Text style={{ flex: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{t('pending.seePrivacy')}</Text>
-          <Ionicons name={privacyOpen ? 'chevron-up' : 'chevron-forward'} size={20} color={c.textMuted} />
+          <Ionicons name={privacyOpen ? 'chevron-up' : 'chevron-forward'} size={20} color={c.textMuted} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {privacyOpen && <Small>{t('pending.privacy')}</Small>}
       </View>

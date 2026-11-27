@@ -129,7 +129,7 @@ export default function ShareScreen() {
           </View>
           <View style={{ flex: 1, padding: 24 * s, justifyContent: 'space-between' }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * s }}>
-              <Ionicons name="leaf-outline" size={22 * s} color={CARD_PEACH} />
+              <Ionicons name="leaf-outline" size={22 * s} color={CARD_PEACH} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={{ color: CARD_TEXT, fontSize: 14 * s, fontWeight: '700', letterSpacing: 2.5 * s, textTransform: 'uppercase' }}>{BRAND.appName}</Text>
             </View>
 
@@ -148,7 +148,7 @@ export default function ShareScreen() {
               )}
               {content.streakDays !== null && (
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 * s }}>
-                  <Ionicons name="flame" size={18 * s} color={CARD_PEACH} />
+                  <Ionicons name="flame" size={18 * s} color={CARD_PEACH} accessibilityElementsHidden importantForAccessibility="no" />
                   <Text style={{ color: CARD_TEXT, fontSize: 16 * s, fontWeight: '700' }}>{t('streak.days', { count: content.streakDays })}</Text>
                 </View>
               )}

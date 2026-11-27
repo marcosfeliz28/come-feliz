@@ -140,7 +140,7 @@ export default function RemindersScreen() {
             style={({ pressed }) => ({ minHeight: 48, flexDirection: 'row', alignItems: 'center', gap: 2, opacity: pressed ? 0.6 : 1 })}
           >
             <Text style={{ color: c.primary, fontSize: font.small + 1, fontWeight: '700' }}>{t('reminders.editTimes')}</Text>
-            <Ionicons name="chevron-forward" size={16} color={c.primary} />
+            <Ionicons name="chevron-forward" size={16} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           </Pressable>
         }
       >
@@ -264,9 +264,9 @@ export default function RemindersScreen() {
           accessibilityState={{ expanded: helpOpen }}
           style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 48, opacity: pressed ? 0.6 : 1 })}
         >
-          <Ionicons name="help-circle-outline" size={20} color={c.primary} />
+          <Ionicons name="help-circle-outline" size={20} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
           <Text style={{ flex: 1, color: c.primary, fontSize: font.body, fontWeight: '700' }}>{t('reminders.howTitle')}</Text>
-          <Ionicons name={helpOpen ? 'chevron-up' : 'chevron-down'} size={18} color={c.primary} />
+          <Ionicons name={helpOpen ? 'chevron-up' : 'chevron-down'} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         </Pressable>
         {helpOpen && (
           <Card style={{ gap: spacing.sm }}>
@@ -310,7 +310,7 @@ function AccessCard({
     <View style={{ gap: spacing.md, padding: spacing.lg, borderRadius: radius.xl, backgroundColor: c.primarySoft }} accessibilityLiveRegion="polite">
       <View style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'center' }}>
         <View style={{ width: 48, height: 48, borderRadius: 24, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name={blocked ? 'notifications-off-outline' : 'notifications-outline'} size={24} color={c.primary} />
+          <Ionicons name={blocked ? 'notifications-off-outline' : 'notifications-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         </View>
         <View style={{ flex: 1, gap: 2 }}>
           <Text accessibilityRole="header" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
@@ -358,13 +358,13 @@ function ReminderRow({
   return (
     <View style={{ paddingVertical: spacing.sm, gap: spacing.sm }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.sm, minHeight: 56 }}>
-        <Ionicons name={icon} size={24} color={c.primary} />
+        <Ionicons name={icon} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
         <View style={{ flex: 1, gap: 2, marginLeft: spacing.xs }}>
           <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>
           <Text style={{ color: c.textMuted, fontSize: font.small }}>{value}</Text>
           {warning && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
-              <Ionicons name="alert-circle-outline" size={14} color={c.primary} />
+              <Ionicons name="alert-circle-outline" size={14} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <Text style={{ flex: 1, color: c.primary, fontSize: font.small, fontWeight: '600' }}>{warning}</Text>
             </View>
           )}

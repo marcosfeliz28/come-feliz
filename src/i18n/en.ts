@@ -1034,6 +1034,8 @@ export const en: Translation = {
     ads: 'Ads and consent (this session)',
     adsNote: 'This shows what the app did, not what Google’s SDKs sent over the network. Only a capture of the phone’s traffic shows that.',
     noAdsEvents: 'No ads steps in this session (ad-free plan, or not started yet).',
+    checkOk: 'Passed: {{id}}',
+    checkFail: 'Failed: {{id}}',
     share: 'Share result',
   },
   foodPhoto: {

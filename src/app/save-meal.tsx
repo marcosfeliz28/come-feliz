@@ -87,7 +87,7 @@ export default function SaveMealScreen() {
               accessibilityState={{ checked: on }}
               style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md, paddingVertical: spacing.md }}
             >
-              <Ionicons name={on ? 'checkbox' : 'square-outline'} size={24} color={c.primary} />
+              <Ionicons name={on ? 'checkbox' : 'square-outline'} size={24} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1 }}>
                 <Text style={{ color: c.text, fontSize: font.body }}>{e.name}</Text>
                 <Text style={{ color: c.textMuted, fontSize: font.small }}>{e.servingLabel}</Text>

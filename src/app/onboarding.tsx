@@ -96,7 +96,7 @@ export default function OnboardingScreen() {
         {step === 0 && (
           <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', gap: spacing.xl }}>
             <View style={{ backgroundColor: c.primarySoft, borderRadius: 999, padding: spacing.xl }}>
-              <Ionicons name="happy" size={72} color={c.primary} />
+              <Ionicons name="happy" size={72} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
             </View>
             <Title style={{ textAlign: 'center', fontSize: font.hero - 4 }}>{t('onboarding.welcomeTitle')}</Title>
             <Body center muted>

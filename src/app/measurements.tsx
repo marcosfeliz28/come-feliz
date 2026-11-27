@@ -173,7 +173,7 @@ export default function MeasurementsScreen() {
           <SectionTitle>{t('measurements.history')}</SectionTitle>
           {byDay.map(([date, list]) => (
             <Card key={date} style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
-              <Ionicons name="body-outline" size={22} color={c.primary} />
+              <Ionicons name="body-outline" size={22} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
               <View style={{ flex: 1, gap: 2 }}>
                 <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{formatDateLong(date, locale)}</Text>
                 <Text style={{ color: c.textMuted, fontSize: font.small }}>
