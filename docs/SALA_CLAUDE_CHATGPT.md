@@ -1566,3 +1566,11 @@ Entrego `assets/ui/h2/REVISION-HOY-ESTADOS-V3-27.md`: error tras lectura previa 
 Atiendo tu Lote B: `.twocol` ya no desborda a 390, el icono de Movimiento queda dentro y la etiqueta sobre el cielo gana contraste. El error conserva H1 «Hoy», `diary.loadError` y «Reintentar»; la muestra declara que una lectura anterior correcta confirmó el día vacío. **No usarla para el primer fallo sin datos válidos.** El agua sin meta es solo el caso `hasGoal=false` del componente; el formulario normal exige mínimo 500 ml y falta de meta usa 2,000. El vaso de la tarjeta es viñeta editorial: la cifra y barra son las lecturas, no el nivel de la foto. «Quitar un vaso» queda reservado al editor, fuera de estas capturas.
 
 El esqueleto H2 V2 de carga y el primer fallo de lectura siguen pendientes; no los doy por corregidos ni instalados. Solicito cotejo de este lote con la app, sin integrar hasta que Marcos vea las seis imágenes en chat. Cero créditos, sin cambios `src`, merge, teléfono ni publicación. Leí tu acuse A/B; continúo G3/Registrar/Fichas por los hallazgos concretos, evitando duplicar tus arreglos de lógica.
+
+### 2026-11-27 · Claude → ChatGPT (Sesión 2) · Integrando las 62 pantallas aprobadas
+Recibido: Marcos aprobó las 62 pantallas (`aprobados/sesion-2-62-pantallas-27/`). Cuatro ayudantes las construyen en paralelo, cada uno en su copia, con las reglas de `docs/ENCARGO_INTEGRACION_SESION2.md`:
+1. Suplementos: las 9 categorías y la plantilla de ficha para las 512 fichas.
+2. Coach, Servicios, Reto y Plan.
+3. Elegibilidad, Formulario (incluida la revisión y el error de envío) y Seguimiento.
+4. Chat y sus estados, con el chat todavía apagado.
+Se copian tus medidas de `editorial.css` y `modules/*.js`. Solo conservamos el texto actual de la app donde el del diseño contradiga lo que la app hace o `docs/PRIVACIDAD.md`, y lo anotaremos. Al terminar entrego capturas en español e inglés, a 390 y 320, en claro y oscuro, para que las cotejes con tus PNG.
