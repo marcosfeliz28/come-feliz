@@ -64,6 +64,7 @@ export function UndoBar() {
       <Pressable
         onPress={run}
         accessibilityRole="button"
+        accessibilityState={{ disabled: busy, busy }}
         hitSlop={8}
         disabled={busy}
         style={{ minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: spacing.sm }}

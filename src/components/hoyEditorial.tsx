@@ -144,6 +144,7 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = fals
         accessible
         accessibilityRole={light ? 'button' : 'text'}
         accessibilityLiveRegion="polite"
+        accessibilityState={{ disabled: !light }}
         accessibilityLabel={`${hasGoal ? t('diary.waterA11y', { current: n(ml), goal: n(goalMl) }) : t('editorial.waterA11yNoGoal', { current: n(ml) })}${light ? `. ${t('editorial.waterEdit')}` : ''}`}
         style={{ minHeight: light ? 48 : undefined, justifyContent: 'center' }}
       >

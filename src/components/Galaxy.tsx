@@ -106,6 +106,7 @@ export function GalaxyHeader() {
         disabled={!back}
         accessibilityRole={back ? 'button' : 'header'}
         accessibilityLabel={back ? t('common.back') : BRAND.appName}
+        accessibilityState={{ disabled: !back }}
         style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: spacing.md, opacity: pressed ? 0.7 : 1 })}
       >
         <View style={squareButton()}>
