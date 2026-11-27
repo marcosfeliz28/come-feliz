@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, View } from 'react-native';
 import Svg, { Ellipse, G, Path } from 'react-native-svg';
 
+import { decorativeSvgProps } from '../lib/decorativeSvg';
 import type { OwnZone } from '../lib/ownExercises';
 import { useColors } from '../theme';
 import { Text } from './typography';
@@ -64,7 +65,7 @@ export function BodyMap({
   const box = crop ?? { x: 0, y: 0, w: 200, h: 440 };
   return (
     <View style={{ alignItems: 'center', gap: 8 }}>
-      <Svg width={width} height={(width * box.h) / box.w} viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} accessible={false}>
+      <Svg width={width} height={(width * box.h) / box.w} viewBox={`${box.x} ${box.y} ${box.w} ${box.h}`} {...decorativeSvgProps}>
         <G fill={c.track} stroke={c.controlBorder} strokeWidth={1.5}>
           <Ellipse cx={100} cy={47} rx={20} ry={27} />
           <Path d="M89 66 L84 77 Q59 75 49 88 Q43 99 42 120 L38 148 Q33 175 32 206 L34 221 L41 221 L46 205 L59 163 L66 134 L70 155 L73 179 L70 214 Q67 239 70 259 L75 307 L72 339 L75 391 L69 412 Q75 420 88 414 L94 389 L97 348 L100 270 L103 348 L106 389 L112 414 Q125 420 131 412 L125 391 L128 339 L125 307 L130 259 Q133 239 130 214 L127 179 L130 155 L134 134 L141 163 L154 205 L159 221 L166 221 L168 206 Q167 175 162 148 L158 120 Q157 99 151 88 Q141 75 116 77 L111 66Z" />

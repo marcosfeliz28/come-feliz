@@ -1,6 +1,8 @@
 import type { ColorValue } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
+import { decorativeSvgProps } from '../lib/decorativeSvg';
+
 /**
  * The tab bar icons, v2 (ChatGPT, approved 26 Nov 2026; assets/ui/revision-editorial-2026-11-26/tipo-nav-v2/iconos/*.svg,
  * viewBox 24, no text). One outline per tab, the same shape in both states: the active one is drawn at 2.3 and the inactive
@@ -61,7 +63,7 @@ export function TabIcon({
   focused?: boolean;
 }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 24 24" accessible={false} fill="none" stroke={color} strokeWidth={focused ? 2.3 : 1.8} strokeLinecap="round" strokeLinejoin="round">
+    <Svg width={size} height={size} viewBox="0 0 24 24" {...decorativeSvgProps} fill="none" stroke={color} strokeWidth={focused ? 2.3 : 1.8} strokeLinecap="round" strokeLinejoin="round">
       <Shape name={name} />
     </Svg>
   );
