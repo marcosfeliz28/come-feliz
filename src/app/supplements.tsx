@@ -23,7 +23,7 @@ import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { allSupplements } from '../lib/supplementCatalog';
 import { searchSupplements, SUPPLEMENT_CATEGORIES, type Supplement, type SupplementCategory } from '../lib/supplements';
-import { CONTENT_MAX_WIDTH, FONT_FAMILY, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, FONT_FAMILY, useColors, useIsLight } from '../theme';
 
 type RowProps = { id: string; title: string; meta: string; a11y: string; first: boolean };
 
@@ -62,6 +62,7 @@ type TileProps = { category: SupplementCategory; name: string; count: number; a1
 /** One category tile: its photograph (a rounded square), the name and how many entries it holds. A press filters the index. */
 const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, selected, size, large, onPress }: TileProps) {
   const c = useColors();
+  const isLight = useIsLight();
   const photo = SUPPLEMENT_CATEGORY_PHOTOS[category];
   return (
     <Pressable
@@ -71,7 +72,8 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
       accessibilityState={{ selected }}
       style={({ pressed }) => ({ width: size, opacity: pressed ? 0.8 : 1 })}
     >
-      <View style={{ width: size, height: size }}>
+      {/* The design's thumbnail: 13 radius, hairline border and the soft drop shadow (0 1 0 line, 0 3 6 shadow). */}
+      <View style={{ width: size, height: size, borderRadius: 13, boxShadow: `0 1px 0 ${c.edBorder}, 0 3px 6px ${isLight ? '#183E3320' : '#00000055'}` }}>
         <Image
           accessible={false}
           source={photo ? (large ? photo.large : photo.small) : undefined}
@@ -80,8 +82,8 @@ const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, s
         {selected ? <View pointerEvents="none" style={{ position: 'absolute', top: -6, left: -6, right: -6, bottom: -6, borderRadius: 16, borderWidth: 3, borderColor: c.edPeach }} /> : null}
       </View>
       <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 7, paddingTop: 10, minHeight: 52 }}>
-        <Text style={{ flex: 1, minWidth: 0, color: selected ? c.edPeach : c.text, fontSize: sz(16), lineHeight: sz(22), fontWeight: '600' }}>{name}</Text>
-        <Text style={{ color: c.edMuted, fontSize: sz(16), lineHeight: sz(22), fontWeight: '500', fontVariant: ['tabular-nums'] }}>{count}</Text>
+        <Text style={{ flex: 1, minWidth: 0, color: selected ? c.edPeach : c.text, fontSize: sz(16), lineHeight: Math.round(sz(16) * 1.4), fontWeight: '600' }}>{name}</Text>
+        <Text style={{ color: c.edMuted, fontSize: sz(16), lineHeight: Math.round(sz(16) * 1.4), fontWeight: '500', fontVariant: ['tabular-nums'] }}>{count}</Text>
       </View>
     </Pressable>
   );
@@ -183,13 +185,13 @@ export default function SupplementsScreen() {
             accessibilityRole="button"
             accessibilityLabel={t('supplements.ed.all')}
             accessibilityState={{ selected: category === null }}
-            style={({ pressed }) => ({ minHeight: 48, minWidth: 48, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+            style={({ pressed }) => ({ minHeight: 54, minWidth: 48, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
           >
             <Text style={{ color: c.text, fontSize: sz(17), lineHeight: sz(23), fontWeight: '600', textDecorationLine: 'underline' }}>{t('supplements.ed.all')}</Text>
           </Pressable>
         </View>
         <Meta>{t('supplements.ed.photoNote')}</Meta>
-        <View accessibilityLabel={t('supplements.ed.categoryGroupA11y')} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gapX, rowGap: gapY, marginTop: 4, marginBottom: 2 }}>
+        <View accessibilityLabel={t('supplements.ed.categoryGroupA11y')} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gapX, rowGap: gapY, marginTop: 20, marginBottom: 26 }}>
           {SUPPLEMENT_CATEGORIES.map((k) => (
             <CategoryTile
               key={k}
@@ -230,7 +232,7 @@ export default function SupplementsScreen() {
   return (
     <View style={{ flex: 1, backgroundColor: c.edBackground }}>
       <Stack.Screen options={{ headerShown: false }} />
-      <SuppHeader onBack={goBack} />
+      <SuppHeader onBack={goBack} backSide="right" />
       <FlatList
         testID="supplements-list"
         style={{ flex: 1 }}

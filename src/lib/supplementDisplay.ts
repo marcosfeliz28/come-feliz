@@ -51,3 +51,22 @@ export function sourceType(src: SupplementSource): SourceType {
     return 'document';
   }
 }
+
+/**
+ * Entries whose approved design (39-42, 54, 62) puts the evidence in the first viewport: title and subtitle, the short medical
+ * line, the photograph or its absence, then «Evidencia»; «Qué es», the amount and the cautions follow. The other entries follow
+ * the entry design 01-20, with «Qué es» before the evidence.
+ */
+export const EVIDENCE_FIRST_IDS: readonly string[] = ['spirulina', 'valerian'];
+
+export function isEvidenceFirst(id: string): boolean {
+  return EVIDENCE_FIRST_IDS.includes(id);
+}
+
+/** «Espirulina (alga azul-verde)» -> title «Espirulina» and the parenthetical «Alga azul-verde» (first letter capitalized) as subtitle. */
+export function splitTitle(name: string): { title: string; subtitle: string | null } {
+  const m = /^(.+?)\s*\(([^()]+)\)$/.exec(name.trim());
+  if (!m) return { title: name, subtitle: null };
+  const sub = m[2].trim();
+  return { title: m[1].trim(), subtitle: sub.charAt(0).toUpperCase() + sub.slice(1) };
+}

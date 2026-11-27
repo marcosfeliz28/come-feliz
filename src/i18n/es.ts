@@ -1709,6 +1709,7 @@ export const es = {
       photoCaption: 'Fotografía ilustrativa; no identifica la composición de un producto.',
       levelNote: 'El nivel es una clasificación del catálogo, no una recomendación de uso.',
       noticeLabel: 'Información general. Consulta con tu médico.',
+      noticeFullLabel: 'Aviso completo',
       doseTitleKind: { reference: 'Cantidad de referencia', studied: 'Cantidades estudiadas', label: 'Cantidad de la etiqueta', none: 'Sin cantidad en la fuente' },
       doseNoteLabel: 'Según la etiqueta del fabricante. Es información general, no una recomendación para ti: pregunta a tu médico antes de tomarlo.',
       doseLabelLinked: 'Esta cantidad corresponde a la etiqueta enlazada.',

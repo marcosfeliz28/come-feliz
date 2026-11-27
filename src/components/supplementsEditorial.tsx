@@ -40,8 +40,12 @@ export function useControlColor(): string {
   return useIsLight() ? '#827564' : '#8EAA98';
 }
 
-/** The top bar: «Atrás» on the left (when `onBack`) and COME FELIZ on the right, over a hairline. */
-export function SuppHeader({ onBack }: { onBack?: () => void }) {
+/**
+ * The top bar over a hairline. Entry: «Atrás» on the left and COME FELIZ on the right, as designs 39-42 and 54. Catalog (designs
+ * 37, 38, 52; the bar is 60 tall there, so the 48 touch row gets 11 of padding): COME FELIZ stays on the left, where the design puts it; «Atrás» (a deliberate navigation exception, the design has
+ * none there) takes the right side with the same style.
+ */
+export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void; backSide?: 'left' | 'right' }) {
   const { t } = useTranslation();
   const c = useColors();
   const insets = useSafeAreaInsets();
@@ -49,27 +53,32 @@ export function SuppHeader({ onBack }: { onBack?: () => void }) {
   const words = BRAND.appName.split(' ');
   const brandSize = sz(narrow ? 18 : 19);
   const brand: TextStyle = { fontSize: brandSize, lineHeight: Math.round(brandSize * 1.1), fontWeight: '700', letterSpacing: brandSize * 0.025, textTransform: 'uppercase' };
+  const back = onBack ? (
+    <Pressable
+      onPress={onBack}
+      accessibilityRole="button"
+      accessibilityLabel={t('common.back')}
+      hitSlop={4}
+      style={({ pressed }) => ({ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 3, opacity: pressed ? 0.6 : 1 })}
+    >
+      <Ionicons name="chevron-back" size={22} color={c.text} />
+      <Text style={{ color: c.text, fontSize: sz(16), fontWeight: '500' }}>{t('common.back')}</Text>
+    </Pressable>
+  ) : null;
+  const logo = (
+    <View accessible accessibilityLabel={BRAND.appName} style={{ flexShrink: 0 }}>
+      <DisplayText style={[{ color: c.text }, brand]}>
+        {words[0]}
+        <DisplayText style={[{ color: c.edPeach }, brand]}>{` ${words.slice(1).join(' ')}`}</DisplayText>
+      </DisplayText>
+    </View>
+  );
+  const brandFirst = backSide === 'right';
   return (
-    <View style={{ backgroundColor: c.edBackground, borderBottomWidth: 1, borderBottomColor: c.edBorder, paddingTop: insets.top + 7, paddingBottom: 7, paddingHorizontal: pad }}>
+    <View style={{ backgroundColor: c.edBackground, borderBottomWidth: 1, borderBottomColor: c.edBorder, paddingTop: insets.top + (onBack && brandFirst ? 6 : 7), paddingBottom: onBack && brandFirst ? 5 : 7, paddingHorizontal: pad }}>
       <View style={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: onBack ? 'space-between' : 'flex-start', minHeight: 46, gap: 10 }}>
-        {onBack ? (
-          <Pressable
-            onPress={onBack}
-            accessibilityRole="button"
-            accessibilityLabel={t('common.back')}
-            hitSlop={4}
-            style={({ pressed }) => ({ minHeight: 48, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 3, opacity: pressed ? 0.6 : 1 })}
-          >
-            <Ionicons name="chevron-back" size={22} color={c.text} />
-            <Text style={{ color: c.text, fontSize: sz(16), fontWeight: '500' }}>{t('common.back')}</Text>
-          </Pressable>
-        ) : null}
-        <View accessible accessibilityLabel={BRAND.appName} style={{ flexShrink: 0 }}>
-          <DisplayText style={[{ color: c.text }, brand]}>
-            {words[0]}
-            <DisplayText style={[{ color: c.edPeach }, brand]}>{` ${words.slice(1).join(' ')}`}</DisplayText>
-          </DisplayText>
-        </View>
+        {brandFirst ? logo : back}
+        {brandFirst ? back : logo}
       </View>
     </View>
   );
@@ -183,21 +192,21 @@ export function SuppButton({ title, onPress }: { title: string; onPress: () => v
  * The medical notice of the entry (design `annex-notice`): one line between two rules and a «+» that unfolds the full text.
  * The full text is the app's notice, never shortened or removed.
  */
-export function SuppNotice() {
+export function SuppNotice({ label, flush }: { label?: string; flush?: boolean } = {}) {
   const { t } = useTranslation();
   const c = useColors();
   const [open, setOpen] = useState(false);
   return (
-    <View style={{ borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.edBorder, paddingVertical: 4, marginBottom: 12 }}>
+    <View style={{ borderTopWidth: 1, borderBottomWidth: 1, borderColor: c.edBorder, paddingVertical: 4, marginBottom: flush ? 0 : 12 }}>
       <Pressable
         onPress={() => setOpen((v) => !v)}
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
-        accessibilityLabel={t('supplements.ed.noticeLabel')}
+        accessibilityLabel={label ?? t('supplements.ed.noticeLabel')}
         accessibilityHint={open ? t('supplements.noticeLessA11y') : t('supplements.noticeMoreA11y')}
         style={({ pressed }) => ({ minHeight: 52, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: pressed ? 0.7 : 1 })}
       >
-        <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{t('supplements.ed.noticeLabel')}</Text>
+        <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{label ?? t('supplements.ed.noticeLabel')}</Text>
         <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.text, fontSize: 24, lineHeight: 28, marginRight: 4 }}>
           {open ? '−' : '+'}
         </Text>

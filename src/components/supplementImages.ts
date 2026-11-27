@@ -122,7 +122,22 @@ export const SUPPLEMENT_PHOTOS: Record<string, SupplementPhotoFiles> = {
   'whey-protein': { small: require('../../assets/supplements/thumbs/whey-protein.webp'), large: require('../../assets/supplements/webp/whey-protein.webp') },
 };
 
-/** The picture for a supplement: its own, else its category's, else none (the icon is shown). */
+/*
+ * Which individual photographs the entry may show. Marcos approved 62 composed PNGs on 27 Nov 2026 (aprobados/sesion-2-62-pantallas-27/,
+ * manifiesto.json); that decision "no añade aprobación individual" of loose photographs. The only entry photograph that appears in
+ * an approved design is spirulina (39, 40, 54; its WebP is in sesion-2-v2/SHA256SUMS.txt). All the other files in SUPPLEMENT_PHOTOS
+ * came from ChatGPT deliveries (B1 and H7 batches, docs/diseno/suplementos-manifest.json lists hashes, not approval) and no approved
+ * manifest includes them, so the entry shows the approved «Sin fotografía individual.» line instead. The files stay for a later approval:
+ * to approve one, add its id here with the manifest that approves it.
+ */
+export const APPROVED_SUPPLEMENT_PHOTO_IDS: readonly string[] = ['spirulina'];
+
+/** The individual photograph an entry may show: only an approved one, else null (the approved «no individual photograph» line). */
+export function approvedSupplementPhoto(id: string): SupplementPhotoFiles | null {
+  return APPROVED_SUPPLEMENT_PHOTO_IDS.includes(id) ? (SUPPLEMENT_PHOTOS[id] ?? null) : null;
+}
+
+/** The picture for a supplement: its own approved one, else its category's, else none (the icon is shown). */
 export function supplementPhoto(id: string, category: SupplementCategory): SupplementPhotoFiles | null {
-  return SUPPLEMENT_PHOTOS[id] ?? SUPPLEMENT_CATEGORY_PHOTOS[category] ?? null;
+  return approvedSupplementPhoto(id) ?? SUPPLEMENT_CATEGORY_PHOTOS[category] ?? null;
 }

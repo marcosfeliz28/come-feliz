@@ -1711,6 +1711,7 @@ export const en: Translation = {
       photoCaption: 'Illustrative photograph; it does not identify a product’s composition.',
       levelNote: 'The level is a catalogue classification, not a recommendation for use.',
       noticeLabel: 'General information. Talk with your doctor.',
+      noticeFullLabel: 'Full notice',
       doseTitleKind: { reference: 'Reference amount', studied: 'Amounts studied', label: 'Label amount', none: 'No amount in the source' },
       doseNoteLabel: 'Per the manufacturer’s label. This is general information, not a recommendation for you: ask your doctor before taking it.',
       doseLabelLinked: 'This amount belongs to the linked product label.',

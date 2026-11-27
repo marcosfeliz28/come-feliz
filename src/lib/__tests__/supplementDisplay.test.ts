@@ -1,6 +1,6 @@
 /// <reference types="jest" />
 import { allSupplements } from '../supplementCatalog';
-import { isPdfUrl, keepQuantities, latinNames, primarySource, sourceType, splitItalic } from '../supplementDisplay';
+import { isEvidenceFirst, isPdfUrl, keepQuantities, latinNames, primarySource, sourceType, splitItalic, splitTitle } from '../supplementDisplay';
 
 describe('supplementDisplay', () => {
   it('joins a number and its unit with a no-break space', () => {
@@ -30,5 +30,16 @@ describe('supplementDisplay', () => {
 
   it('every catalog entry has a source to show as primary', () => {
     for (const s of allSupplements()) expect(primarySource(s)).toBeDefined();
+  });
+});
+
+describe('evidence-first layout helpers', () => {
+  test('splitTitle moves a closing parenthetical to the subtitle, capitalized, and leaves other names whole', () => {
+    expect(splitTitle('Espirulina (alga azul-verde)')).toEqual({ title: 'Espirulina', subtitle: 'Alga azul-verde' });
+    expect(splitTitle('Valeriana')).toEqual({ title: 'Valeriana', subtitle: null });
+    expect(splitTitle('Zinc, magnesio y vitamina B6')).toEqual({ title: 'Zinc, magnesio y vitamina B6', subtitle: null });
+  });
+  test('only the two entries with an evidence-first design use it', () => {
+    expect(['spirulina', 'valerian', 'whey-protein'].map(isEvidenceFirst)).toEqual([true, true, false]);
   });
 });
