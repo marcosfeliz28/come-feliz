@@ -29,7 +29,7 @@
     const badge='<span class="badge">Datos de ejemplo</span>';
     const water=(kind)=>{
       const noGoal=kind==='no_goal',logged=kind==='water_750',ml=logged?750:0;
-      const top=(logged||theme==='light')?'<img class="water-glass" src="../../water/vaso-agua.webp" alt="" aria-hidden="true">':'<button class="pencil" type="button" aria-label="Editar total">✎</button>';
+      const top=logged?'<img class="water-glass" src="../../water/vaso-agua.webp" alt="" aria-hidden="true">':'';
       return '<section class="card water"><div class="row"><h2>Agua</h2>'+top+'</div><p class="water-value">'+ml+' <span>'+ (noGoal?'ml · Sin meta':'/ 2,000 ml') +'</span></p>'+ 
         (noGoal?'<p class="water-note">Puedes registrar agua sin fijar una meta.</p>':'<div class="scale"><div class="track"><i style="width:'+(logged?'37.5':'0')+'%"></i></div><div class="ticks"><span>0</span><span>1,000</span><span>2,000</span></div></div>')+
         '<button class="action water-action" type="button">+ 250 ml</button></section>';
@@ -41,6 +41,7 @@
     const detail='<section class="card detail"><h2>Tu día en detalle</h2><p>Las cifras se actualizan cuando registras alimentos, agua o actividad.</p></section>';
     content.innerHTML='<section class="intro"><p class="eyebrow">TU DÍA · RESUMEN</p><h1>'+lead+'</h1><p>Comida, agua y movimiento a tu ritmo.</p></section>'+error+hero+'<div class="twocol">'+water(state)+movement(state)+'</div>'+meal(state)+detail+badge;
     if(p.get('review')==='bottom')window.addEventListener('load',()=>setTimeout(()=>{content.scrollTop=content.scrollHeight},60));
+    if(p.get('review')==='middle')window.addEventListener('load',()=>setTimeout(()=>{content.scrollTop=Math.round((content.scrollHeight-content.clientHeight)/2)},60));
   </script>
 </body>
 </html>

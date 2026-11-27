@@ -1,0 +1,19 @@
+.status-card{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--edge);border-radius:19px;padding:15px;margin:0 0 13px;box-shadow:0 3px 8px #00000007}
+.status-card h2{font-size:25px;line-height:1.1;margin:0 0 7px}
+.status-card p{font-size:16px;line-height:1.37;color:var(--muted)}
+.status-icon{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--action);font:700 22px/1 Plex,Arial,sans-serif}
+.status-card.error{border-left:4px solid var(--action)}
+.status-card.error .retry{margin-top:13px}
+.status-card.success .status-icon{background:var(--soft);color:var(--ink)}
+.neutral{min-width:0;padding:15px;min-height:170px}
+.neutral p{margin-top:15px;color:var(--muted);font-size:16px}
+.neutral .metric-skeleton{height:27px;width:72%;margin-top:20px;opacity:.38}
+.neutral .bar-skeleton{height:9px;width:100%;margin-top:15px;opacity:.38}
+.twocol + .neutral{margin-top:11px;min-height:158px}
+.status-card + .twocol{margin-top:11px}
+.compact .neutral{min-height:150px}
+.compact .status-card{padding:14px}
+.compact .status-card h2{font-size:23px}
+.compact .status-icon{width:34px;height:34px}
+.dark .neutral .skeleton{background:#708a78}
+@media(prefers-reduced-motion:reduce){.skeleton{animation:none!important}}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come Feliz · H4 · Atlas a video</title>
+  <link rel="stylesheet" href="recorrido-atlas-video-v2.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="top"><span class="brand">COME <em>FELIZ</em></span><span class="section">ENTRENAR</span></header>
+    <main id="main">
+      <button class="back"><span aria-hidden="true">‹</span> <span id="back-label">Volver a Entrenar</span></button>
+
+      <section class="screen" data-screen="atlas">
+        <p class="eyebrow">MAPA CORPORAL · ESPALDA</p>
+        <h1>Elige una zona.</h1>
+        <p class="intro">Gira el cuerpo o toca un músculo. La lista de nombres ofrece la misma selección.</p>
+        <div class="body-frame"><iframe id="atlas" title="Atlas muscular 3D existente" loading="eager"></iframe></div>
+        <div class="side-switch"><span>Frente</span><strong>Espalda</strong></div>
+        <p class="field-title">Elige un músculo</p>
+        <div class="chip-row"><button class="chip">Dorsales</button><button class="chip">Lumbares</button><button class="chip">Glúteos</button></div>
+      </section>
+
+      <section class="screen" data-screen="zone">
+        <p class="eyebrow">ZONA · ESPALDA</p>
+        <h1>Dorsales</h1>
+        <p class="intro">Explora los ejercicios de esta zona y abre cada movimiento para revisar sus pasos.</p>
+        <figure class="hero"><img src="../revision-editorial-2026-11-26/aprobados/21-dorsales-hero-espalda.png" alt="Atleta adulta vista de espalda en un estudio"></figure>
+        <div class="rule"></div>
+        <p class="eyebrow">MOVIMIENTO DE LA LISTA</p>
+        <button class="list-card"><span class="list-title">Remo a una mano con mancuerna</span><span class="list-sub">Dorsales · Demostración disponible</span><span class="arrow" aria-hidden="true">→</span></button>
+      </section>
+
+      <section class="screen" data-screen="player">
+        <p class="eyebrow">EJERCICIO · DORSALES</p>
+        <h1>Remo a una mano con mancuerna</h1>
+        <p class="intro">Consulta los pasos y reproduce la demostración cuando quieras.</p>
+        <div class="poster"><img src="../../come-feliz/exercises/posters/28-remo-unilateral-banco-marcos.jpg" alt="Portada del video de remo unilateral con apoyo en banco"></div>
+        <p class="caption">Video del catálogo · Se inicia al pulsar Ver la demostración.</p>
+        <button class="primary wide">▶&nbsp; Ver la demostración</button>
+        <div class="rule"></div>
+        <p class="eyebrow">TÉCNICA</p>
+        <h2>Cómo hacerlo</h2>
+        <ol class="steps"><li>Apoya la mano libre en una superficie firme.</li><li>Inclina el torso con la espalda estable.</li><li>Lleva el codo hacia la cadera y baja la mancuerna con calma.</li></ol>
+      </section>
+
+      <section class="screen" data-screen="error">
+        <p class="eyebrow">EJERCICIO · DORSALES</p>
+        <h1>Remo a una mano con mancuerna</h1>
+        <p class="intro">La demostración no pudo reproducirse. Los pasos siguen disponibles.</p>
+        <div class="poster"><img src="../../come-feliz/exercises/posters/28-remo-unilateral-banco-marcos.jpg" alt="Portada del video de remo unilateral con apoyo en banco"></div>
+        <div class="alert"><strong>No se pudo cargar la demostración</strong><p>Puedes reintentar o quedarte con la imagen fija.</p></div>
+        <div class="button-pair"><button class="primary">Reintentar</button><button class="secondary">Imagen fija</button></div>
+        <div class="rule"></div>
+        <p class="eyebrow">TÉCNICA</p>
+        <h2>Cómo hacerlo</h2>
+        <ol class="steps"><li>Apoya la mano libre en una superficie firme.</li><li>Inclina el torso con la espalda estable.</li><li>Lleva el codo hacia la cadera y baja la mancuerna con calma.</li></ol>
+      </section>
+    </main>
+  </div>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const state = query.get('state') || 'atlas';
+    const theme = query.get('theme') || 'light';
+    document.body.classList.toggle('dark', theme === 'dark');
+    document.querySelectorAll('.screen').forEach(el => { el.hidden = el.dataset.screen !== state; });
+    if (state === 'player' || state === 'error') document.getElementById('back-label').textContent = 'Volver a Dorsales';
+    if (state === 'atlas') document.getElementById('atlas').src = '../../atlas/atlas.html';
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Triple revisión · Registrar V3 · 27 noviembre 2026
+
+**Conjunto:** 44 PNG de `renders-registrar-v3/`, diez candidatos (diario, error tras lectura, escáner sin coincidencia, voz entrada y voz ambigua; claro/oscuro). Cada estado/tema tiene 390/320 superior e inferior; diario/error tienen además 320 intermedio. [Manifiesto](SHA256SUMS-REGISTRAR-V3.txt) SHA-256 `9057aa5845b3da6c90bac759679839ad40a18da39d5cf7ca16ba842972be5c16`: 44 archivos, 44 nombres y 44 hashes verificados. Viewport Playwright exacto 390 × 844 o 320 × 700 CSS a 2×.
+
+| Pase | Evidencia | Dictamen |
+| --- | --- | --- |
+| A autor | Exportación 44/44 y hashes 44/44; abrió muestra de diario claro 390 y 320 intermedio, error claro 320, escáner claro 390/oscuro 320 inferior, voz claro 390/oscuro 320 y voz ambigua claro 320/390. Cotejó el dígito EAN-13 ficticio `7500000000008` por cálculo. Corrigió el scroll de voz ambigua, el buscador y la cobertura 320. | PASS técnico y visual de muestra. |
+| B editorial independiente (`h8_editorial_audit`) | Abrió individualmente los 44 PNG finales, verificó 44/44 hashes y revisó los cinco grupos, ambos temas y anchos. Textos, acciones y foto ilustrativa legibles; los recortes superior/inferior son posiciones naturales de scroll. | PASS editorial estático. La conservación de datos tras error requiere prueba funcional. |
+| C producto independiente (`h8_product_audit`) | Abrió los 44 PNG finales, verificó 44/44 hashes y comparó cinco estados, copy y acciones con código Claude `939186b`. Diario/error 10 capturas cada uno; escáner/voz/ambigüedad 8 cada uno. | PASS estático de producto; reconoce la entrada manual directa en oscuro y el encuadre de cámara como propuestas. |
+
+**Límites comunes:** los botones de la maqueta no navegan ni guardan. El paso de búsqueda por teclado, el escáner real, Open Food Facts, dictado, lectura/recuperación del diario, accesibilidad nativa y teléfono están fuera de este pase. La vista de resultado de voz es el mismo scroll después de «Entender»; el extremo superior de la captura puede mostrar el final del aviso anterior. El estado de error presupone una lectura previa correcta; no usar para representar primer fallo. No hay aprobación de Marcos ni integración en la app.

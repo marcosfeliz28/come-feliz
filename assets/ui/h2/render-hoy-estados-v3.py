@@ -2,13 +2,11 @@
 from __future__ import annotations
 
 import hashlib
-import subprocess
-import tempfile
-import time
 from pathlib import Path
 from urllib.parse import urlencode
 
 from PIL import Image
+from playwright.sync_api import sync_playwright
 
 HERE = Path(__file__).resolve().parent
 HTML = HERE / "hoy-estados-v3.html"
@@ -20,25 +18,24 @@ THEMES = ("light", "dark")
 
 def render(state: str, theme: str, width: int, review: str = "top") -> None:
     height = 700 if width == 320 else 844
-    name = f"h2-v3-{state}-{theme}-{width}{'' if review == 'top' else '-bottom'}.png"
+    suffix = "" if review == "top" else f"-{review}"
+    name = f"h2-v3-{state}-{theme}-{width}{suffix}.png"
     target = OUT / name
-    target.unlink(missing_ok=True)
     q = {"state": state, "theme": theme, "w": width}
-    if review != "top":
-        q["review"] = review
-    with tempfile.TemporaryDirectory(prefix="cf-h2-v3-") as profile:
-        result = subprocess.run(
-            [str(CHROME), "--headless=new", "--disable-gpu", "--disable-extensions",
-             "--no-first-run", "--no-default-browser-check", f"--user-data-dir={profile}",
-             "--virtual-time-budget=1600", "--hide-scrollbars", "--force-device-scale-factor=2",
-             f"--window-size={width},{height}", f"--screenshot={target}", HTML.as_uri() + "?" + urlencode(q)],
-            capture_output=True, timeout=30,
-        )
-        deadline = time.monotonic() + 5
-        while not target.exists() and time.monotonic() < deadline:
-            time.sleep(.1)
-        if result.returncode or not target.exists():
-            raise RuntimeError(f"Failed to render {name}: {result.stderr[-300:]!r}")
+    with sync_playwright() as playwright:
+        browser = playwright.chromium.launch(executable_path=str(CHROME), headless=True)
+        page = browser.new_page(viewport={"width": width, "height": height}, device_scale_factor=2)
+        page.goto(HTML.as_uri() + "?" + urlencode(q), wait_until="load")
+        page.evaluate("document.fonts.ready")
+        images = page.locator("img").evaluate_all("nodes => nodes.map(el => ({src: el.src, ok: el.complete && el.naturalWidth > 0}))")
+        if not all(img["ok"] for img in images):
+            raise RuntimeError(f"Missing photo in {name}: {images}")
+        if review == "bottom":
+            page.locator("#content").evaluate("el => el.scrollTop = el.scrollHeight")
+        elif review == "middle":
+            page.locator("#content").evaluate("el => el.scrollTop = Math.round((el.scrollHeight - el.clientHeight)/2)")
+        page.screenshot(path=str(target), animations="disabled")
+        browser.close()
     with Image.open(target) as img:
         if img.size != (width * 2, height * 2):
             raise RuntimeError(f"Wrong dimensions: {name}: {img.size}")
@@ -52,15 +49,16 @@ def main() -> None:
         for theme in THEMES:
             render(state, theme, 390)
             render(state, theme, 320)
+            render(state, theme, 320, "middle")
             render(state, theme, 320, "bottom")
     files = sorted(OUT.glob("h2-v3-*.png"))
-    if len(files) != 18:
-        raise RuntimeError(f"Expected 18 PNG, got {len(files)}")
+    if len(files) != 24:
+        raise RuntimeError(f"Expected 24 PNG, got {len(files)}")
     (HERE / "SHA256SUMS-H2-V3.txt").write_text(
         "".join(f"{hashlib.sha256(path.read_bytes()).hexdigest()}  renders-v3/{path.name}\n" for path in files),
         encoding="utf-8",
     )
-    print("Rendered 18 Hoy V3 controls and SHA-256 manifest")
+    print("Rendered 24 Hoy V3 controls and SHA-256 manifest")
 
 
 if __name__ == "__main__":

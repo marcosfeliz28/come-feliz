@@ -1,0 +1,11 @@
+# Triple revisión · Hoy H2 V4 · 27 noviembre 2026
+
+**Conjunto final:** seis referencias (carga inicial, primer error y recuperación vacía; claro/oscuro) y 30 PNG en [renders-v4/](renders-v4/). [Manifiesto](SHA256SUMS-H2-V4.txt) SHA-256 `7f386f240c4f69732982fd75bdd5412c57dc6a4fcb83bd48b9bef51f386e6270`: 30 nombres, 30 archivos y 30 hashes concordantes. Dimensiones verificadas 780 × 1688 y 640 × 1400 píxeles. El exportador Playwright espera fuentes y exige que toda foto tenga `naturalWidth > 0` antes de capturar.
+
+| Pase | Evidencia | Dictamen |
+| --- | --- | --- |
+| A · autor | Abrió carga clara 390, primer error oscuro 390 y claro 320 intermedio, recuperación clara 390 y oscura 320 inferior; cotejó 30/30 hashes/dimensiones. Detectó una primera captura del vaso sin carga y sustituyó el exportador por Playwright con espera explícita. Después detectó que la foto de vaso medio lleno contradecía 0 ml; la quitó solo del estado cero, rerenderizó 30/30 y volvió a comprobar el principal. | PASS técnico y visual de muestra final. |
+| B · editorial independiente (`h8_editorial_audit`) | Revisó 30/30 iniciales y detectó contradicción entre 0 ml y vaso medio lleno en los 10 de recuperación. Tras corregirla verificó 30/30 hashes del manifiesto final, abrió los 10 de recuperación y reabrió muestra de carga/error en ambos temas. Los otros 16 de carga/error se verificaron por hash, sin reabrirlos. | PASS editorial estático final; la foto ya no contradice 0 ml. |
+| C · producto independiente (`h8_product_audit`) | Cotejó los estados con la rama Claude `939186b` y abrió 30/30 iniciales; señaló que `loaded` se activa también tras error y que la lectura fallida de series se convierte en lista vacía. Tras corregir abrió los 10 de recuperación y 12 de carga/error, y verificó 30/30 hashes. | PASS como candidato; integración exige resultado válido por fecha y lectura propia de series. |
+
+**Límites:** referencias estáticas, botones inertes. No acreditan cambios a `src`, una lectura real, reintento exitoso, prueba nativa, texto ampliado o lector de pantalla. El estado recuperado requiere lectura válida de diario, agua y series para la fecha visible; la app actual aún no distingue todos esos casos. El aviso de error posterior a una lectura ya válida se trata en H2 V3 y debe conservar los datos de la misma fecha.

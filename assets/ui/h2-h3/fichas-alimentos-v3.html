@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Come Feliz · Fichas de alimentos V3</title>
+  <link rel="stylesheet" href="fichas-alimentos-v3.css">
+</head>
+<body>
+  <div id="screen">
+    <header class="top"><button class="back" type="button">‹ Atrás</button><span class="brand">COME <em>FELIZ</em></span></header>
+    <main id="content"></main>
+    <footer id="footer"></footer>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const foods = {
+      chicken: { id:'do-pollo-horno', name:'Pollo al horno', servings:['1 presa (sin hueso) · 110 g','1/4 de pollo (sin hueso) · 200 g','100 g'], grams:110, kcal:'263', protein:'30,0', carbs:'0,0', fat:'15,0', sodium:'90', sugar:null, missing:'fibra y azúcar', ref:'171450', photo:true },
+      butter: { id:'b-mantequilla', name:'Mantequilla', servings:['1 cucharadita · 5 g','1 cucharada · 14 g','100 g'], grams:5, kcal:'36', protein:'0,0', carbs:'0,0', fat:'4,1', sodium:'32', sugar:null, missing:'fibra y azúcar', ref:'173430' },
+      mayo: { id:'b-mayonesa', name:'Mayonesa', servings:['1 cucharada · 14 g','100 g'], grams:14, kcal:'95', protein:'0,1', carbs:'0,1', fat:'10,5', sodium:'89', sugar:'0,1', missing:'fibra', ref:'171009' },
+      cheese: { id:'b-queso-amarillo', name:'Queso amarillo', subtype:'Americano, en lonjas', servings:['1 lonja · 21 g','100 g'], grams:21, kcal:'78', protein:'3,8', carbs:'0,8', fat:'6,7', sodium:'351', sugar:'0,5', missing:'fibra', ref:'171290' }
+    };
+    const state = foods[q.get('view')] ? q.get('view') : 'error';
+    const f = foods[state];
+    const theme = q.get('theme') === 'dark' ? 'dark' : 'light';
+    const width = q.get('w') === '320' ? 320 : 390;
+    document.body.className = theme + (width === 320 ? ' compact' : '');
+    document.documentElement.style.width = width + 'px';
+    document.body.style.width = width + 'px';
+    const screen = document.getElementById('screen');
+    screen.style.width = width + 'px';
+    screen.style.height = (width === 320 ? 700 : 844) + 'px';
+    const content = document.getElementById('content');
+    const sourcePanel = f ? `<div class="source-panel" id="source-panel" ${q.get('source') === '1' ? '' : 'hidden'}><div><span>Base</span><strong>Catálogo local</strong></div><div><span>Referencia</span><strong>USDA ${f.ref}</strong></div><p>Valores por 100 g del alimento indicado. Pueden variar según preparación y producto.</p><a class="source-link" href="https://fdc.nal.usda.gov/food-details/${f.ref}/nutrients" target="_blank" rel="noopener noreferrer">Abrir el registro oficial ↗</a></div>` : '';
+    const visual = f?.photo
+      ? '<div class="photo"><img src="../../food-photos/webp/do-pollo-horno.webp" alt="Dos presas de pollo al horno sobre cerámica clara"><span>Foto ilustrativa</span></div><p class="photo-note">La foto muestra dos presas con hueso. La porción seleccionada es una presa sin hueso de 110 g.</p>'
+      : '<div class="no-photo"><svg viewBox="0 0 80 80" aria-hidden="true"><rect x="15" y="17" width="50" height="46" rx="7"/><circle cx="32" cy="33" r="5"/><path d="m22 54 12-11 8 7 10-12 8 13"/><path d="M18 62 62 18"/></svg><strong>Foto no disponible</strong><span>Los datos del catálogo sí están disponibles.</span></div>';
+    const source = f ? `<button class="source-toggle" id="source-toggle" type="button" aria-expanded="${q.get('source') === '1'}">Ver fuente <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>${sourcePanel}` : '';
+    const header = f ? `<p class="eyebrow">REGISTRAR · ALIMENTO</p><h1>${f.name}</h1>${f.subtype ? `<p class="subtype">${f.subtype}</p>` : ''}<p class="lede">Ajusta la porción y la cantidad a lo que comiste.</p>` : '';
+    const portion = f ? `<section class="card"><h2>Tu porción</h2><div class="servings" role="radiogroup" aria-label="Porción">${f.servings.map((s,i)=>`<label class="serving ${i===0?'selected':''}"><input type="radio" name="serving" ${i===0?'checked':''}><span class="radio-mark" aria-hidden="true">${i===0?'✓':''}</span><span>${s}</span></label>`).join('')}</div><button class="custom-toggle" id="custom-toggle" type="button" aria-expanded="false">Mi porción +</button><div class="custom-fields" id="custom-fields" hidden><label>Nombre<input type="text" placeholder="Mi porción"></label><label>Peso en gramos<input type="number" min="1" inputmode="decimal" placeholder="g"></label><button type="button">Guardar porción</button></div><div class="quantity"><label for="quantity-input">Cantidad</label><span class="stepper"><button type="button" id="minus" aria-label="Reducir cantidad">−</button><input id="quantity-input" type="number" min="0.01" max="100" step="any" inputmode="decimal" value="1" aria-label="Cantidad"><button type="button" id="plus" aria-label="Aumentar cantidad">＋</button></span></div><h3>Comida</h3><div class="meals"><button type="button">Desayuno</button><button type="button">Almuerzo</button><button type="button">Cena</button><button class="selected" type="button" aria-pressed="true">Merienda</button></div></section>` : '';
+    const line = (label,value) => `<div class="nutrient-row"><span>${label}</span><strong>${value}</strong></div>`;
+    const nutrition = f ? `<section class="card nutrition"><div class="nutrition-head"><h2>Información nutricional</h2><span>Para ${f.grams} g</span></div><div class="energy"><strong>${f.kcal}</strong><span>kcal</span></div>${line('Proteína',f.protein+' g')}${line('Carbohidratos',f.carbs+' g')}${line('Grasas',f.fat+' g')}${f.sugar ? line('Azúcar',f.sugar+' g') : ''}${line('Sodio',f.sodium+' mg')}<div class="partial"><strong>Algunos nutrientes no tienen datos</strong><p>La fuente no trae ${f.missing}. No los contamos como cero: simplemente no se suman.</p></div></section>` : '';
+    if (f) {
+      content.innerHTML = header + visual + source + portion + nutrition + '<p class="fine">Valores aproximados para la porción y cantidad seleccionadas.</p>';
+      document.getElementById('footer').innerHTML = '<button type="button" class="primary">Agregar a merienda</button>';
+      document.getElementById('source-toggle').onclick = () => {
+        const panel = document.getElementById('source-panel');
+        panel.hidden = !panel.hidden;
+        document.getElementById('source-toggle').setAttribute('aria-expanded', String(!panel.hidden));
+      };
+    } else {
+      content.innerHTML = '<p class="eyebrow">REGISTRAR · ALIMENTO</p><h1>Este alimento ya no está disponible.</h1><p class="lede">Vuelve a la pantalla anterior y elige otra opción.</p><section class="card error-card"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="26"/><path d="M36 21v20m0 10h.1"/></svg><h2>Sin ficha para mostrar</h2><p>No mostramos una porción ni valores supuestos.</p></section>';
+      document.getElementById('footer').hidden = true;
+    }
+    if (['middle','bottom'].includes(q.get('review'))) window.addEventListener('load', () => setTimeout(() => {
+      if (q.get('source') === '1') {
+        const panel = document.getElementById('source-panel');
+        content.scrollTop += panel.getBoundingClientRect().top - content.getBoundingClientRect().top - 60;
+      } else {
+        const distance = content.scrollHeight - content.clientHeight;
+        content.scrollTop = q.get('review') === 'bottom' ? distance : Math.round(distance / 2);
+      }
+    }, 100));
+  </script>
+</body>
+</html>

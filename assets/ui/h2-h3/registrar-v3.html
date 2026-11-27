@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Come Feliz · Registrar V3</title>
+  <link rel="stylesheet" href="registrar-v3.css">
+</head>
+<body>
+  <div class="phone" id="phone">
+    <header id="header"></header>
+    <main id="main"></main>
+    <nav id="tabs" class="tabs" aria-label="Secciones"></nav>
+  </div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const state = ['diary','diary_error','scan_notfound','voice','voice_ambiguous'].includes(q.get('state')) ? q.get('state') : 'diary';
+    const dark = q.get('theme') === 'dark';
+    const compact = q.get('w') === '320';
+    const phone = document.getElementById('phone');
+    const header = document.getElementById('header');
+    const main = document.getElementById('main');
+    const tabs = document.getElementById('tabs');
+    phone.classList.toggle('dark', dark);
+    phone.classList.toggle('compact', compact);
+    phone.classList.toggle('stack', !state.startsWith('diary'));
+    phone.style.width = (compact ? 320 : 390) + 'px';
+    phone.style.height = (compact ? 700 : 844) + 'px';
+
+    const icon = (paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+    const icons = {
+      hoy: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3v3H7z"/>',
+      progreso: '<path d="M3 20h18M5 18v-5h3v5m3 0V9h3v9m3 0V5h3v13"/>',
+      coach: '<path d="M4 4h16v14H9l-5 3V4z"/><circle cx="12" cy="9" r="2"/><path d="M8 15c.4-1.5 1.8-2.5 4-2.5s3.6 1 4 2.5"/>',
+      ajustes: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M20 4l-2 2M6 18l-2 2"/>'
+    };
+    if (phone.classList.contains('stack')) {
+      header.innerHTML = '<button class="back" type="button" aria-label="Volver">‹</button><span class="brand">COME <em>FELIZ</em></span><span class="header-spacer"></span>';
+      tabs.remove();
+    } else {
+      header.innerHTML = '<span class="brand">COME <em>FELIZ</em></span><span class="header-title">REGISTRAR</span>';
+      tabs.innerHTML = `<span class="tab">${icon(icons.hoy)}<span>Hoy</span></span><span class="tab">${icon(icons.progreso)}<span>Progreso</span></span><span class="tab center active" aria-current="page">${icon('<path d="M12 4v16M4 12h16"/>')}<span>Registrar</span></span><span class="tab">${icon(icons.coach)}<span>Coach</span></span><span class="tab">${icon(icons.ajustes)}<span>Ajustes</span></span>`;
+    }
+    const lead = (eyebrow,title,sub) => `<div class="lead"><p class="eyebrow">${eyebrow}</p><h1>${title}</h1><p class="lede">${sub}</p></div>`;
+    const plate = '<div class="photo"><img src="../revision-editorial-2026-11-26/aprobados/07-plato-dominicano.png" alt="Plato dominicano ilustrativo con pollo, arroz, habichuelas y aguacate"><span>Foto ilustrativa</span></div><p class="photo-note">La foto muestra un plato completo; no representa lo registrado abajo.</p>';
+    const search = '<label class="search-label" for="food-search">Buscar alimento o plato</label><div class="search-field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg><input id="food-search" type="search" placeholder="Buscar alimento o plato" autocomplete="off"><button class="search-go" type="button" aria-label="Buscar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/></svg></button></div>';
+    const actions = '<div class="quick v3-actions"><button type="button">Escanear código</button><button type="button">Registrar con voz</button><button type="button">Añadir manualmente</button></div>';
+    const meal = (name, contents) => `<div class="meal-row"><div><strong>${name}</strong><p>${contents}</p></div><span class="meal-end" aria-hidden="true">›</span></div>`;
+    const rows = '<section class="card"><div class="section-heading"><h2>Comidas de hoy</h2><span>Ejemplo</span></div>'+meal('Desayuno','Sin alimentos registrados')+meal('Almuerzo','Pollo al horno')+meal('Cena','Sin alimentos registrados')+meal('Merienda','Sin alimentos registrados')+'</section>';
+    const diary = lead('REGISTRAR · DIARIO','Registrar comida','Busca, revisa la porción y decide qué guardar.') + search + plate + actions + rows;
+    const readError = '<aside class="read-alert" role="alert"><strong>No pudimos abrir tu diario de este día.</strong><p>No se cambió nada.</p><button type="button">Reintentar</button></aside>';
+    const scan = lead('REGISTRAR · ESCÁNER','Producto no encontrado','No está en Open Food Facts o no tiene datos de nutrición. Puedes crearlo tú con los datos de la etiqueta.') + '<div class="camera-stage"><div class="scan-corners"><i></i><i></i><i></i><i></i></div><div class="scan-overlay"><p class="eyebrow">CÓDIGO FICTICIO · EJEMPLO</p><strong>7500000000008</strong><p>El escaneo no añadió nada a tu diario.</p><button class="primary" type="button">Crear este alimento</button><button class="secondary" type="button">Escanear otro</button></div></div>';
+    const dictation = '<div class="dictation"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="5" y="15" width="54" height="36" rx="5"/><path d="M13 25h5m5 0h5m5 0h5m5 0h5M13 34h5m5 0h5m5 0h5m5 0h5M18 43h28"/></svg><p>Toca el micrófono de tu teclado y habla. El dictado de tu teclado convierte la voz en texto (según tu teléfono, puede usar los servidores de Apple o Google); Come Feliz no graba audio. El texto se interpreta aquí mismo, sin IA y sin gastar fotos.</p></div>';
+    const voice = lead('REGISTRAR · VOZ','Registrar por voz','Dime qué comiste, como se lo contarías a un amigo.')+'<div class="input-panel"><label for="meal-text">Lo que comiste</label><textarea id="meal-text" spellcheck="false">arroz con habichuelas</textarea></div>'+dictation+'<button class="primary" type="button">Entender</button>';
+    const ambiguous = voice+'<section class="result"><h2>Esto entendimos</h2><p>Revisa cada alimento y su porción antes de añadirlo. Nada se guarda sin tu confirmación.</p><div class="quote">Dijiste: «arroz con habichuelas»</div><section class="card choices"><h2>¿Cómo era «arroz con habichuelas»?</h2><p>Elige una para seguir.</p><button type="button">Moro de habichuelas rojas: el arroz cocido junto con las habichuelas</button><button type="button">Arroz blanco (con aceite) + Habichuelas rojas guisadas: arroz blanco con las habichuelas aparte</button></section></section>';
+    main.innerHTML = ({diary,diary_error:lead('REGISTRAR · DIARIO','Registrar comida','Conservamos la última lectura mientras vuelves a intentarlo.')+readError+search+plate+actions+rows,scan_notfound:scan,voice,voice_ambiguous:ambiguous})[state];
+    const searchInput = main.querySelector('#food-search');
+    if (searchInput) {
+      const searchGo = main.querySelector('.search-go');
+      const updateSearch = () => { searchGo.hidden = dark && searchInput.value.trim().length < 2; };
+      searchInput.addEventListener('input', updateSearch);
+      updateSearch();
+      if (compact) searchInput.placeholder = 'Buscar alimento';
+    }
+    if (state === 'voice_ambiguous' && q.get('review') !== 'bottom') window.addEventListener('load', () => setTimeout(() => {
+      const result = main.querySelector('.result');
+      main.scrollTop += result.getBoundingClientRect().top - main.getBoundingClientRect().top - 12;
+    }, 100));
+    if (['middle','bottom'].includes(q.get('review'))) window.addEventListener('load', () => setTimeout(() => {
+      if (q.get('review') === 'bottom') main.scrollTop = main.scrollHeight;
+      else {
+        const actions = main.querySelector('.v3-actions');
+        if (actions) main.scrollTop += actions.getBoundingClientRect().top - main.getBoundingClientRect().top - 70;
+      }
+    }, 100));
+  </script>
+</body>
+</html>
