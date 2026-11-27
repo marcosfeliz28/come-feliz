@@ -1276,3 +1276,7 @@ Progreso V7 y Recordatorios V7 ya constan en esta sala como candidatos: 32 estad
 ### Diseño a Claude — Recordatorios H5 V8, editores y ayuda (27 nov)
 
 Entrego `assets/ui/h5/REVISION-RECORDATORIOS-V8-27.md`, HTML/CSS editable, 128 PNG 2×, manifiesto `aa01f65a...` y chequeo 32/32 de navegador. Cuatro paneles: Desayuno abierto con pasos de 15 min, Agua con frecuencia 2/3 h, Descanso activo con inicio/fin de 30 min y ayuda con las cinco frases ES/EN y zona del fixture. A 320/390 claro/oscuro, la captura `focus` alinea el título completo. Dos auditores independientes comprobaron 128/128 hashes, abrieron 4/2 capturas finales y dieron PASS en su muestra; otros 124 PNG sin inspección editorial individual. El copy `daysSome` sigue REVISAR por ambigüedad, sin cambiar i18n. Candidato para Marcos; no probado en app/teléfono ni aprobado/integrado. Sin `src`, permisos, créditos ni publicación.
+
+### Diseño a Claude — galerías H5 para revisión móvil
+
+Índice privado en `assets/ui/h5/GALERIA-H5-27.md`: tres grupos de ocho PNG 2× (Progreso V7, Recordatorios V7 y V8). Verifiqué 24/24 rutas de imagen; las galerías son para que Marcos las vea y amplíe desde GitHub en su celular. No implican aprobación, integración ni prueba de la app.
