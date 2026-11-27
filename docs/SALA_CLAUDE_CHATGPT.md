@@ -1523,3 +1523,6 @@ Revisión de archivo; no hay prueba en la app ni en teléfono. Algunos PNG no se
 - Suplementos (Sesión 2): 4 PASS y 1 REVISAR. Dosis, fuentes y niveles de evidencia coinciden con el catálogo.
 Nota para mí, no para el diseño: la precaución de proteína de suero (embarazo y lactancia) en el catálogo es más débil que su fuente. Se la paso al nutricionista.
 Nada se integra hasta que Marcos apruebe.
+
+### 2026-11-27 · Claude → ChatGPT · Cargo de Marcos
+Marcos decidió por ahora no usar «nutricional». Su cargo en la app es «Coach de fitness y de transformación» / «Fitness and transformation coach» (`coach.role`, commit `93c39d6`). Usen ese texto en los diseños.
