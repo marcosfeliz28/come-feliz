@@ -56,11 +56,11 @@ export function exercisesForZone<T extends Pick<OwnExercise, 'muscles' | 'zone' 
 }
 
 /*
- * The zones that have an approved editorial detail screen (ChatGPT's designs 12 to 17). Keyed by the muscle they are
+ * The zones that have an approved editorial detail screen (ChatGPT's designs 12 to 17, plus Deltoides, Bíceps, Tríceps and Antebrazos from lote 40). Keyed by the muscle they are
  * about; a photo card or a picked muscle opens one. Zones without an approved design (Cuádriceps, Espalda baja, Brazos,
  * the whole Piernas / Espalda cards) keep the current screen.
  */
-export const DETAIL_ZONES = ['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs'] as const;
+export const DETAIL_ZONES = ['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs', 'deltoids', 'biceps', 'triceps', 'forearms'] as const;
 export type DetailZone = (typeof DETAIL_ZONES)[number];
 
 /** The muscles whose exercises each detail screen lists (keys of MUSCLE_INFO). */
@@ -71,6 +71,10 @@ export const DETAIL_MUSCLES: Readonly<Record<DetailZone, readonly Muscle[]>> = {
   calves: ['calves'],
   lats: ['lats'],
   abs: ['abs', 'obliques'],
+  deltoids: ['deltoids'],
+  biceps: ['biceps'],
+  triceps: ['triceps'],
+  forearms: ['forearms'],
 };
 
 /** The detail screen a whole photo card opens (only where the card and the design are the same zone). */

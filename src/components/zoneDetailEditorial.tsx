@@ -12,6 +12,7 @@ import { ownExerciseVideo, DEFAULT_CHARACTER } from '../lib/exerciseVideos';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { canonicalOwnId, ownExercises, type OwnExercise, type OwnZone } from '../lib/ownExercises';
 import { type DetailZone, exercisesForDetail } from '../lib/trainingZones';
+import { medallionBox } from '../lib/zoneMedallion';
 import { CONTENT_MAX_WIDTH, edType, font, useColors } from '../theme';
 import { BodyMap, type BodyCrop } from './BodyMap';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, EdScreen } from './editorial';
@@ -20,7 +21,7 @@ import { Text } from './typography';
 
 /*
  * Zone detail of «Entrenar», built to ChatGPT's approved designs 12 to 17 (aprobados/12-pectorales.png and 13 to 17 in
- * assets/ui/revision-editorial-2026-11-26/): Pectorales, Glúteos, Isquiotibiales, Pantorrillas, Dorsales and Abdomen. One
+ * assets/ui/revision-editorial-2026-11-26/): Pectorales, Glúteos, Isquiotibiales, Pantorrillas, Dorsales and Abdomen, plus Deltoides, Bíceps, Tríceps and Antebrazos (lote 40). One
  * component for all of them, keyed by muscle (DETAIL_ZONES in lib/trainingZones.ts). Texts and the controls are code. All
  * six zones now use loose approved pieces (hero, medallion, card anatomy; see aprobados/ and ART below). The 2D body map
  * and the app's own exercise frames remain only as fallback for a zone without a loose medallion or photo.
@@ -34,12 +35,12 @@ type ZoneArt = {
   /** The anatomy medallion: a loose approved image, or (fallback) the 2D map cropped to the body part. */
   medallion?: ImageSourcePropType;
   map?: { side: 'front' | 'back'; zone: OwnZone; crop: BodyCrop };
-  /** Where the medallion sits on the hero, as in the approved design (fractions of the column). */
-  medallionAt: { right?: boolean; top: number; size: number };
   /** The second anatomy of the zone card, only where a loose approved piece exists. */
   cardArt?: ImageSourcePropType;
   /** i18n key of the zone's subtitle. */
   sub: string;
+  /** The design words the button and the list title as «related» exercises (Antebrazos). */
+  related?: boolean;
 };
 
 const ART: Record<DetailZone, ZoneArt> = {
@@ -48,7 +49,6 @@ const ART: Record<DetailZone, ZoneArt> = {
     photoRatio: 3 / 2,
     wholePhoto: true,
     medallion: require('../../assets/ui/fotos/pectoral-frontal-512.webp'),
-    medallionAt: { top: 0.045, size: 0.36 },
     cardArt: require('../../assets/ui/fotos/pectoral-tres-cuartos-512.webp'),
     sub: 'workout.zoneChestSub',
   },
@@ -58,7 +58,6 @@ const ART: Record<DetailZone, ZoneArt> = {
     photoRatio: 3 / 2,
     wholePhoto: true,
     medallion: require('../../assets/ui/fotos/gluteos-anatomia-512.webp'),
-    medallionAt: { top: 0.05, size: 0.33 },
     cardArt: require('../../assets/ui/fotos/gluteos-tarjeta-512.webp'),
     sub: 'workout.zoneGlutesSub',
   },
@@ -68,7 +67,6 @@ const ART: Record<DetailZone, ZoneArt> = {
     photoRatio: 3 / 2,
     wholePhoto: true,
     medallion: require('../../assets/ui/fotos/isquiotibiales-anatomia-512.webp'),
-    medallionAt: { right: true, top: 0.3, size: 0.39 },
     cardArt: require('../../assets/ui/fotos/isquiotibiales-tarjeta-512.webp'),
     sub: 'workout.zoneHamstringsSub',
   },
@@ -78,7 +76,6 @@ const ART: Record<DetailZone, ZoneArt> = {
     photoRatio: 3 / 2,
     wholePhoto: true,
     medallion: require('../../assets/ui/fotos/pantorrillas-anatomia-512.webp'),
-    medallionAt: { right: true, top: 0.05, size: 0.33 },
     cardArt: require('../../assets/ui/fotos/pantorrillas-tarjeta-512.webp'),
     sub: 'workout.zoneCalvesSub',
   },
@@ -88,7 +85,6 @@ const ART: Record<DetailZone, ZoneArt> = {
     photoRatio: ED_PHOTOS.lats.ratio,
     wholePhoto: true,
     medallion: require('../../assets/ui/fotos/dorsales-anatomia-512.webp'),
-    medallionAt: { right: true, top: 17 / 390, size: 106 / 390 },
     cardArt: require('../../assets/ui/fotos/dorsales-tarjeta-512.webp'),
     sub: 'workout.zoneLatsSub',
   },
@@ -98,9 +94,45 @@ const ART: Record<DetailZone, ZoneArt> = {
     photoRatio: 3 / 2,
     wholePhoto: true,
     medallion: require('../../assets/ui/fotos/abdomen-anatomia-512.webp'),
-    medallionAt: { right: true, top: 0.05, size: 0.32 },
     cardArt: require('../../assets/ui/fotos/abdomen-tarjeta-512.webp'),
     sub: 'workout.zoneAbsSub',
+  },
+  deltoids: {
+    // Approved 01 (hero), 02 (medallion), 03 (card anatomy). The medallion sits low on the right, clear of the dumbbell (zoneMedallion.ts).
+    photo: require('../../assets/ui/fotos/deltoides-hero-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/deltoides-anatomia-512.webp'),
+    cardArt: require('../../assets/ui/fotos/deltoides-tarjeta-512.webp'),
+    sub: 'workout.zoneDeltoidsSub',
+  },
+  biceps: {
+    // Approved 05 (hero), 06 (medallion), 07 (card anatomy).
+    photo: require('../../assets/ui/fotos/biceps-hero-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/biceps-anatomia-512.webp'),
+    cardArt: require('../../assets/ui/fotos/biceps-tarjeta-512.webp'),
+    sub: 'workout.zoneBicepsSub',
+  },
+  triceps: {
+    // Approved 09 (hero), 10 (medallion), 11 (card anatomy).
+    photo: require('../../assets/ui/fotos/triceps-hero-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/triceps-anatomia-512.webp'),
+    cardArt: require('../../assets/ui/fotos/triceps-tarjeta-512.webp'),
+    sub: 'workout.zoneTricepsSub',
+  },
+  forearms: {
+    // Approved 13 (hero), 14 (medallion), 15 (card anatomy). The design words this one «Ver relacionados» / «Trabajan antebrazos».
+    photo: require('../../assets/ui/fotos/antebrazos-hero-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/antebrazos-anatomia-512.webp'),
+    cardArt: require('../../assets/ui/fotos/antebrazos-tarjeta-512.webp'),
+    sub: 'workout.zoneForearmsSub',
+    related: true,
   },
 };
 
@@ -159,8 +191,9 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
   const art = ART[zone];
   const exercises = exercisesForDetail(ownExercises(), zone);
   const title = zone === 'abs' ? t('workout.zone.core') : MUSCLE_INFO[zone].technical[locale];
-  const size = Math.round(column * art.medallionAt.size);
-  const edge = art.medallionAt.right ? { right: 18 } : { left: 24 };
+  const spot = medallionBox(zone, column);
+  const edge = spot.side === 'right' ? { right: spot.edge } : { left: spot.edge };
+  const size = spot.size;
   return (
     <EdScreen scrollRef={scroll} contentStyle={{ paddingBottom: ED.group + insets.bottom }}>
       <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 58, marginHorizontal: ED.inset, borderBottomWidth: 1, borderBottomColor: c.edBorder }}>
@@ -191,7 +224,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
           accessible
           accessibilityRole="image"
           accessibilityLabel={t('workout.zoneAtlas', { zone: title })}
-          style={{ position: 'absolute', top: Math.round(column * art.medallionAt.top), ...edge, width: size, height: size, borderRadius: size / 2, overflow: 'hidden', borderWidth: 2, borderColor: '#F7F5F1', backgroundColor: '#F7F1E7', alignItems: 'center', justifyContent: 'center', shadowColor: '#10201B', shadowOpacity: 0.2, shadowRadius: 13, shadowOffset: { width: 0, height: 3 }, elevation: 3 }}
+          style={{ position: 'absolute', top: spot.top, ...edge, width: size, height: size, borderRadius: size / 2, overflow: 'hidden', borderWidth: 2, borderColor: '#F7F5F1', backgroundColor: '#F7F1E7', alignItems: 'center', justifyContent: 'center' }}
         >
           {art.medallion ? (
             <Image source={art.medallion} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
@@ -230,7 +263,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
           </DisplayText>
           <Text style={[{ color: c.edMuted }, edType('body')]}>{t(art.sub)}</Text>
         </View>
-        <EdButton tone="ink" title={t('workout.viewExercises')} onPress={() => scroll.current?.scrollTo({ y: Math.max(0, listY.current - 12), animated: true })} />
+        <EdButton tone="ink" title={t(art.related ? 'workout.viewRelated' : 'workout.viewExercises')} onPress={() => scroll.current?.scrollTo({ y: Math.max(0, listY.current - 12), animated: true })} />
       </EdCard>
 
       <View
@@ -240,7 +273,7 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
         style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4, paddingHorizontal: ED.margin + 1, marginTop: 2 }}
       >
         <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('cardTitle'), { fontSize: Math.round(21 * (font.body / 16)), lineHeight: Math.round(24 * (font.body / 16)) }]}>
-          {t('editorial.zoneExercises')}
+          {t(art.related ? 'editorial.zoneRelated' : 'editorial.zoneExercises')}
         </DisplayText>
         <Text style={[{ color: c.edMuted, textTransform: 'uppercase' }, edType('label')]}>{t('editorial.zoneVerified')}</Text>
       </View>

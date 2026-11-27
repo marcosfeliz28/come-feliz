@@ -1,6 +1,7 @@
-import { MUSCLE_INFO } from '../muscles';
+import { exercisesForMuscle, MUSCLE_INFO, worksMuscle } from '../muscles';
 import { filterOwnList, ownExercises } from '../ownExercises';
 import { DETAIL_FOR_CARD, DETAIL_MUSCLES, DETAIL_ZONES, detailForMuscle, exercisesForDetail, exercisesForZone, TRAINING_ZONES, ZONE_LABEL_KEY, ZONE_MUSCLES } from '../trainingZones';
+import { initialSelection, selectionResults, selectMuscle, selectZone } from '../workoutSelection';
 import { es } from '../../i18n/es';
 import { en } from '../../i18n/en';
 
@@ -51,8 +52,8 @@ describe('Entrenar photo cards', () => {
 });
 
 describe('Entrenar editorial zone detail', () => {
-  it('lists the six approved zones, each with real exercises from the own catalog', () => {
-    expect([...DETAIL_ZONES]).toEqual(['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs']);
+  it('lists the ten approved zones, each with real exercises from the own catalog', () => {
+    expect([...DETAIL_ZONES]).toEqual(['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs', 'deltoids', 'biceps', 'triceps', 'forearms']);
     for (const z of DETAIL_ZONES) {
       for (const m of DETAIL_MUSCLES[z]) expect(MUSCLE_INFO[m]).toBeDefined();
       const list = exercisesForDetail(ownExercises(), z);
@@ -72,9 +73,53 @@ describe('Entrenar editorial zone detail', () => {
   });
 
   it.each(DETAIL_ZONES)('%s has its subtitle in both languages', (z) => {
-    const key = { pectorals: 'zoneChestSub', glutes: 'zoneGlutesSub', hamstrings: 'zoneHamstringsSub', calves: 'zoneCalvesSub', lats: 'zoneLatsSub', abs: 'zoneAbsSub' }[z] as keyof typeof es.workout;
+    const key = { pectorals: 'zoneChestSub', glutes: 'zoneGlutesSub', hamstrings: 'zoneHamstringsSub', calves: 'zoneCalvesSub', lats: 'zoneLatsSub', abs: 'zoneAbsSub', deltoids: 'zoneDeltoidsSub', biceps: 'zoneBicepsSub', triceps: 'zoneTricepsSub', forearms: 'zoneForearmsSub' }[z] as keyof typeof es.workout;
     expect(es.workout[key]).toBeTruthy();
     expect(en.workout[key]).toBeTruthy();
+  });
+
+  it('opens the four arm and shoulder zones from a picked muscle, not from the whole Brazos card', () => {
+    for (const m of ['deltoids', 'biceps', 'triceps', 'forearms'] as const) expect(detailForMuscle(m)).toBe(m);
+    expect(DETAIL_FOR_CARD.arms).toBeUndefined();
+  });
+
+  it('Antebrazos lists curl-martillo, curl-con-barra and caminata-con-mancuernas (full_body), from the detail screen and from the atlas', () => {
+    const all = ownExercises();
+    const wanted = ['curl-martillo', 'curl-con-barra', 'caminata-con-mancuernas'];
+    expect(all.find((e) => e.id === 'caminata-con-mancuernas')?.zone).toBe('full_body');
+    expect(exercisesForDetail(all, 'forearms').map((e) => e.id)).toEqual(expect.arrayContaining(wanted));
+    // The atlas / muscle list: picking the muscle, with or without the Brazos zone picked first, never narrows by zone.
+    const picked = selectMuscle(selectZone(initialSelection('muscles'), 'arms'), 'forearms');
+    const ids = selectionResults(all, picked, { query: '', gear: null, locale: 'es' }).exercises.map((e) => e.id);
+    expect(ids).toEqual(expect.arrayContaining(wanted));
+    expect([...ids].sort()).toEqual(exercisesForMuscle(all, 'forearms').map((e) => e.id).sort());
+    // Prefiltering by zone «arms» first would lose the full_body one: that is what must not happen.
+    expect(exercisesForMuscle(all.filter((e) => e.zone === 'arms'), 'forearms').map((e) => e.id)).not.toContain('caminata-con-mancuernas');
+  });
+
+  it('every detail list names its muscle in each exercise (secondary muscles included, the same rule for all zones)', () => {
+    const all = ownExercises();
+    for (const z of DETAIL_ZONES) {
+      for (const e of exercisesForDetail(all, z)) expect(DETAIL_MUSCLES[z].some((m) => worksMuscle(e, m))).toBe(true);
+    }
+  });
+
+  it('Abdomen lists the quadruped glute kick because «abdomen» is a listed muscle of it (second, after glúteos), as other zones list secondary muscles', () => {
+    const all = ownExercises();
+    const kick = all.find((e) => e.id === 'patada-de-gluteo-en-cuatro');
+    expect(kick?.zone).toBe('glutes');
+    expect(kick?.muscles).toEqual(['glúteos', 'abdomen']);
+    expect(exercisesForDetail(all, 'abs').map((e) => e.id)).toContain('patada-de-gluteo-en-cuatro');
+    // The same rule elsewhere: Bíceps lists the pulldown, whose first muscle is dorsales.
+    const pulldown = all.find((e) => e.id === 'jalon-al-pecho-en-maquina');
+    expect(pulldown?.muscles[0]).toBe('dorsales');
+    expect(exercisesForDetail(all, 'biceps').map((e) => e.id)).toContain('jalon-al-pecho-en-maquina');
+  });
+
+  it.each(['deltoides', 'biceps', 'triceps', 'antebrazos'])('has the approved %s pieces as app-size WebP', (z) => {
+    for (const f of [`${z}-hero-1280.webp`, `${z}-anatomia-512.webp`, `${z}-tarjeta-512.webp`]) {
+      expect(existsSync(join(process.cwd(), 'assets/ui/fotos', f))).toBe(true);
+    }
   });
 
   it('has the loose approved Pectorales pieces as app-size WebP', () => {
