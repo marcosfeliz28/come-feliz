@@ -1,0 +1,135 @@
+{
+  "id": "phytoceramides-light-390",
+  "spec": {
+    "id": "phytoceramides-light-390",
+    "page": "phytoceramides",
+    "theme": "light",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/index.html?page=phytoceramides&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T13:39:39.099Z",
+  "file": "renders/phytoceramides-light-390.png",
+  "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "sourceHashes": {
+    "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+    "anexo.js": "af42b9a315dc08b9b57540f6f2937a79c817faf227af62c5b9e4c2a675a0df57",
+    "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+    "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+    "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+    "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+    "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+    "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+  },
+  "frozenSources": {
+    "file": "qa/fuentes-congeladas.json",
+    "sha256": "3eac529a5080affbb5ec8f4518e3cb784048ca92b6a184562effcb03d14be624",
+    "authorizedAt": "2026-11-27T13:38:14.423Z"
+  },
+  "preflight": {
+    "file": "qa/preflight/phytoceramides-light-390-02.json",
+    "sha256": "fb01038cc62f7cab76f62c4652f821c14422d9341a0f264d404ce40671796f8b",
+    "record": {
+      "piece": "phytoceramides-light-390",
+      "time": "2026-11-27T13:39:31.626916+00:00",
+      "specificBrief": "phytoceramides; light; es; 390x844; ready; scroll=None. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía. REEXPORTACIÓN17 RFROZEN4 autorizada: corregir PMC aislado agrupando meta-analysis (PMC), y segundo enlace barrier (PubMed), sólo URLs de Fitoceramidas, literal/href intactos; nowrap nominal y reflujo200. Conservar rechazo435e y QA anterior. Dose AUSENTE sin bloque/ancla; evidencia limitada, industria y fuentes indexadas no revisión NIH. Tres cautelas. Nutricionista confirmado distinto de Marcos. Primeras16 conservan F3 real, comparación DOM/estilos/geometría PASS sin nueva imagen. Nuevos A+B y reapertura. Intento anterior de lectura falló por sparsecheckout sin.agents; root lo materializó, SHA idéntico. Esta es la lectura completa nueva antes de producción, sin atribuir lectura al intento fallido.",
+      "readBeforeProduction": [
+        {
+          "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+          "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+          "characters": 9110
+        },
+        {
+          "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA-v2.md",
+          "sha256": "284e7270084e28709881281bf8c8170418658b261cbe5cd1308e5e74ac3a1dff",
+          "characters": 4637
+        },
+        {
+          "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+          "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+          "characters": 6887
+        },
+        {
+          "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+          "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+          "characters": 10014
+        }
+      ],
+      "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+      "status": "preflight"
+    }
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "failedResources": [],
+    "title": "Come Feliz · Fitoceramidas · Diseño candidato",
+    "h1": "Fitoceramidas",
+    "actualWidth": 390,
+    "actualHeight": 844,
+    "fonts": true,
+    "italicFonts": null,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "scroll": {
+      "top": 0,
+      "height": 2072,
+      "viewportHeight": 781,
+      "selector": null,
+      "targetTop": null,
+      "targetBottom": null,
+      "panelTop": 63,
+      "panelBottom": 844,
+      "targetVisible": true
+    }
+  },
+  "designerPass": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12",
+    "time": "2026-11-27T13:40:53.311434+00:00",
+    "evidence": "PNG RF4 abierto: título fuente termina meta-analysis (PMC) unido, sin sigla aislada; datos/definición/evidencia limitada y alcance industria conservados. Sin foto individual ni bloque de cantidad ausente.",
+    "scope": "archivo + web"
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "/root/auditoria_paridad",
+    "time": "2026-11-27T13:40:09Z",
+    "scope": "archivo + web",
+    "report": "qa/phytoceramides-light-390-independent.md",
+    "reportSha256": "3d3eedca11941d46e3e28ac5f314c68803803a1817cd8ad6629a7f77a65341a0",
+    "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12"
+  },
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "/root/auditoria_imagenes_b",
+    "time": "2026-11-27T13:40:23Z",
+    "scope": "archivo + web",
+    "report": "qa/phytoceramides-light-390-product.md",
+    "reportSha256": "6ea7acbf3ba17b172eb7583bc17897741448801f62c364c1590692f956597888",
+    "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12"
+  },
+  "finalReverification": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12",
+    "time": "2026-11-27T13:40:53.311434+00:00",
+    "evidence": "Reabierto tras A+B nuevos sobre SHA7a1a, rechazo435e preservado; once fuentes RF4 y preflightv2 fresco cotejados. Primeras16 conservan RF3 con QA diferencial, sin atribuirles fuentes nuevas.",
+    "scope": "archivo"
+  },
+  "previousVersion": "qa/historial/phytoceramides-light-390-2026-11-27T13-39-39-096Z",
+  "status": "candidate"
+}

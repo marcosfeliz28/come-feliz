@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "scope": "JS de ejecución HTML del anexo F4; no integración nativa ni validación clínica.",
+  "start": "2026-11-27T13:39:28.723022+00:00",
+  "end": "2026-11-27T13:39:30.858746+00:00",
+  "command": [
+    "node",
+    "/workspace/come-feliz-qa-6a00241/node_modules/eslint/bin/eslint.js",
+    "--config",
+    "/workspace/come-feliz-qa-6a00241/eslint.config.js",
+    "--no-ignore",
+    "--global",
+    "CF",
+    "--global",
+    "ANNEX_DATA",
+    "--global",
+    "ANNEX_NOTICE",
+    "/workspace/come-feliz-visual/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/anexo.js",
+    "/workspace/come-feliz-visual/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/catalogo-base.js",
+    "/workspace/come-feliz-visual/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/datos-catalogo.js"
+  ],
+  "exitCode": 0,
+  "output": "Warning: React version was set to \"detect\" in eslint-plugin-react settings, but the \"react\" package is not installed. Assuming latest React version for linting.\n",
+  "files": [
+    {
+      "file": "anexo.js",
+      "sha256": "af42b9a315dc08b9b57540f6f2937a79c817faf227af62c5b9e4c2a675a0df57",
+      "nodeCheckExit": 0
+    },
+    {
+      "file": "catalogo-base.js",
+      "sha256": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+      "nodeCheckExit": 0
+    },
+    {
+      "file": "datos-catalogo.js",
+      "sha256": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+      "nodeCheckExit": 0
+    }
+  ]
+}

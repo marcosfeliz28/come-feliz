@@ -1,0 +1,23 @@
+{
+  "id": "phytoceramides-light-390",
+  "time": "2026-11-27T13:39:39.098Z",
+  "reason": "RFROZEN4 autorizado: REVISAR A por PMC aislado, agrupar sólo dos títulos de fuente con literal/href intactos y reflujo200. Preservar PNG435e y ambos dictámenes; nuevos bytes requieren A+B nuevos.",
+  "files": [
+    {
+      "file": "renders/phytoceramides-light-390.png",
+      "sha256": "435e19ec6ffc7d06bdd8299ed0fa50ea5f2b00d45ab978bc30e565407b771a4e"
+    },
+    {
+      "file": "qa/phytoceramides-light-390-render.json",
+      "sha256": "c8bf59826dbc50f94041573cb48da4cf4834c4a2d7db76de2490aa5a9717428a"
+    },
+    {
+      "file": "qa/phytoceramides-light-390-independent.md",
+      "sha256": "a1413a1b7a6fb0e06671d9280a77782942fad029f41b12ff83c3db36b252eef4"
+    },
+    {
+      "file": "qa/phytoceramides-light-390-product.md",
+      "sha256": "28b9b4c9e75cd93d597c9e2a68a453e954e56d84f9ef5ff75452bee985291486"
+    }
+  ]
+}

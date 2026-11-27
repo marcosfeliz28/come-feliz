@@ -1,0 +1,135 @@
+{
+  "id": "shatavari-es-light-320-cautions",
+  "spec": {
+    "id": "shatavari-es-light-320-cautions",
+    "page": "shatavari",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#cautions",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/index.html?page=shatavari&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T13:14:47.956Z",
+  "file": "renders/shatavari-es-light-320-cautions.png",
+  "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "sourceHashes": {
+    "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+    "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+    "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+    "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+    "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+    "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+    "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+    "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+  },
+  "frozenSources": {
+    "file": "qa/fuentes-congeladas.json",
+    "sha256": "dc5e606f4c607c6a0a2c7e7b59df1d039acf27e3d06a9ed3ae8f1eb97c6a4815",
+    "authorizedAt": "2026-11-27T12:53:46.715Z"
+  },
+  "preflight": {
+    "file": "qa/preflight/shatavari-es-light-320-cautions-01.json",
+    "sha256": "edf26ce8985e578ef45ae2c17db13c4d7a542f8cd52efddf6fef2b018ed7b8a9",
+    "record": {
+      "piece": "shatavari-es-light-320-cautions",
+      "time": "2026-11-27T13:14:38.454970+00:00",
+      "specificBrief": "shatavari; light; es; 320x700; ready; scroll=#cautions. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll. PRIMER PREFLIGHT CON PROMPTv2 autorizado13:13:27: reconocer nutricionista confirmado por Marcos, distinto de él. Cautelas Shatavari label literales, tres ítems, no negar rol desde reviewed:false; sin revisión oficial de fuente no niega revisión del proyecto. Control de sección identificado como Shatavari en galería, fuente real raíz en polvo/noRhizome. Datos191584d idénticos a6a002414, once fuentes F3 intactas.",
+      "readBeforeProduction": [
+        {
+          "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+          "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+          "characters": 9110
+        },
+        {
+          "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA-v2.md",
+          "sha256": "284e7270084e28709881281bf8c8170418658b261cbe5cd1308e5e74ac3a1dff",
+          "characters": 4637
+        },
+        {
+          "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+          "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+          "characters": 6887
+        },
+        {
+          "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+          "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+          "characters": 10014
+        }
+      ],
+      "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+      "status": "preflight"
+    }
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "failedResources": [],
+    "title": "Come Feliz · Shatavari (raíz) · Diseño candidato",
+    "h1": "Shatavari (raíz)",
+    "actualWidth": 320,
+    "actualHeight": 700,
+    "fonts": true,
+    "italicFonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "scroll": {
+      "top": 1232,
+      "height": 2194,
+      "viewportHeight": 637,
+      "selector": "#cautions",
+      "targetTop": 79.359375,
+      "targetBottom": 395.921875,
+      "panelTop": 63,
+      "panelBottom": 700,
+      "targetVisible": true
+    }
+  },
+  "designerPass": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76",
+    "time": "2026-11-27T13:18:37.578614+00:00",
+    "evidence": "Abierto PNG completo DPR2: tres advertencias completas, uso tradicional atribuido y modo de uso literal; composición sobria y tipografía legible. Vista desplazada identificada como Shatavari en la galería.",
+    "scope": "archivo + web"
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "/root/auditoria_paridad",
+    "time": "2026-11-27T13:17:57Z",
+    "scope": "archivo + web",
+    "report": "qa/shatavari-es-light-320-cautions-independent.md",
+    "reportSha256": "50d120bf37d637e0279ce7a738c752f1de170bc1a96df2e91f1b461852198b3f",
+    "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76"
+  },
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "/root/auditoria_imagenes_b",
+    "time": "2026-11-27T13:18:11Z",
+    "scope": "archivo + web",
+    "report": "qa/shatavari-es-light-320-cautions-product.md",
+    "reportSha256": "9cfc723f1e3412d1af6e592461ebb863d5f4ed16474ef0111d9a342f1ee893bc",
+    "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76"
+  },
+  "finalReverification": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76",
+    "time": "2026-11-27T13:18:37.578614+00:00",
+    "evidence": "Reabierto tras ambos PASS independientes, SHA exacto conservado; contexto de precauciones y tres viñetas completos, once fuentes F3 y preflight v2 verificados por guardas.",
+    "scope": "archivo"
+  },
+  "previousVersion": null,
+  "status": "candidate"
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Come Feliz · control editorial V4 candidato</title>
+  <link rel="stylesheet" href="pantallas.css">
+  <link rel="stylesheet" href="controles-editoriales-v4.css">
+</head>
+<body>
+  <div id="screen"><header id="header"></header><main id="content" tabindex="-1"></main><nav id="nav" aria-label="Secciones"></nav></div>
+  <script src="pantallas.js"></script>
+  <script>
+    const reviewParams=new URLSearchParams(location.search);
+    const reviewWidth=reviewParams.get('w')==='320'?320:390;
+    document.documentElement.style.width=reviewWidth+'px';
+    document.body.style.width=reviewWidth+'px';
+    document.body.classList.toggle('compact-review',reviewWidth===320);
+    const reviewScreen=document.getElementById('screen');
+    reviewScreen.style.width=reviewWidth+'px';
+    reviewScreen.style.height=(reviewWidth===320?700:844)+'px';
+    if(reviewParams.get('page')==='coach'){
+      const identity=document.querySelector('#content .identity');
+      const action=[...document.querySelectorAll('#content .btn')].find(el=>el.textContent.includes('Ver servicios'));
+      if(identity&&action)identity.after(action);
+
+    }
+    if(reviewParams.get('page')==='coach'){
+      const identity=document.querySelector('#content .identity p');
+      if(identity)identity.textContent='Foto de Marcos pendiente. Marcos Feliz · Coach de entrenamiento.';
+      const action=[...document.querySelectorAll('#content .btn')].find(el=>el.textContent.includes('Ver servicios'));
+      if(identity&&action)identity.closest('.identity').after(action);
+    }
+    if(reviewParams.get('page')==='chat'){
+      const cipher=[...document.querySelectorAll('#content p')].find(el=>el.textContent.includes('Cifrado de extremo a extremo'));
+      if(cipher)cipher.remove();
+      const audio=document.getElementById('audio');if(audio){audio.disabled=true;audio.textContent='Audio no disponible'}
+      const noticeSwitch=document.querySelector('.switch');if(noticeSwitch){noticeSwitch.querySelector('span').textContent='Avisos al habilitar el chat';noticeSwitch.querySelector('input').disabled=true}
+      const switchNote=document.querySelector('#content .switch + p');if(switchNote)switchNote.textContent='Los avisos están desactivados en esta muestra.';
+      if(reviewParams.get('state')==='send_error'){
+        const send=document.getElementById('send');if(send){send.disabled=true;send.textContent='Enviar no disponible'}
+        const error=document.querySelector('.notice[role=alert]');if(error)error.textContent='Ejemplo de error de envío: este mensaje no se envió. El chat de la app sigue desactivado.';
+        const note=document.querySelector('#content .note strong');if(note)note.textContent='Estado de ejemplo, aún no implementado';
+      }
+    }
+    if(reviewParams.get('page')==='elegibilidad'){
+      const lead=document.querySelector('#content .lede');if(lead)lead.textContent='Unas preguntas de salud antes de continuar. Esta revisión inicial permanece en tu teléfono.';
+      const note=[...document.querySelectorAll('#content .note')].find(el=>el.textContent.includes('Preguntas de ejemplo'));
+      if(note){const strong=note.querySelector('strong'),p=note.querySelector('p');if(strong)strong.textContent='Contenido revisado';if(p)p.textContent='Una nutricionista revisa el contenido. Marcos es coach de entrenamiento.'}
+      const submit=document.querySelector('#eligibility button[type=submit]');if(submit){submit.textContent='Ver si es para mí';submit.disabled=true;}
+      const consent=document.querySelector('input[name=consent] + span');
+      if(consent)consent.textContent=reviewParams.get('kind')==='guide'?'Entiendo que la guía es orientativa y no sustituye a mi médico ni a un nutricionista.':'Entiendo que el plan lo arma un coach, no un médico, y que mis respuestas se usarán solo para prepararlo.';
+      const form=document.getElementById('eligibility');
+      const update=()=>{if(submit&&form)submit.disabled=![...form.querySelectorAll('fieldset')].every(f=>f.querySelector('input:checked'))||!form.querySelector('input[name=consent]').checked};
+      if(form)form.addEventListener('change',update);
+      const result=reviewParams.get('state');
+      if(form&&(result==='eligible'||result==='not_eligible')){
+        form.hidden=true;
+        const card=document.createElement('section');card.className='card eligibility-result';card.setAttribute('role','status');
+        card.innerHTML=result==='eligible'?'<p class="eyebrow">REQUISITOS · EJEMPLO</p><h2>Puedes seguir</h2><p>Según tus respuestas, esto es para ti. La compra todavía no está disponible.</p><button class="btn action" type="button" disabled>Comprar · Próximamente</button>':'<p class="eyebrow">REQUISITOS · EJEMPLO</p><h2>Ahora no es para ti</h2><p>Por lo que respondiste, esto no es seguro sin un profesional. Habla con tu médico. El contador de calorías sigue disponible.</p>';
+        form.before(card);
+      }
+    }
+    if(reviewParams.get('review')==='middle')window.addEventListener('load',()=>setTimeout(()=>{const el=document.getElementById('content');el.scrollTop=Math.round((el.scrollHeight-el.clientHeight)/2)},50));
+    if(reviewParams.get('review')==='switch')window.addEventListener('load',()=>setTimeout(()=>{const el=document.getElementById('content'),target=document.querySelector('.switch');if(target)el.scrollTop+=target.getBoundingClientRect().top-el.getBoundingClientRect().top-25},50));
+    if(reviewParams.get('review')==='bottom')window.addEventListener('load',()=>setTimeout(()=>{const el=document.getElementById('content');el.scrollTop=el.scrollHeight},50));
+  </script>
+</body>
+</html>

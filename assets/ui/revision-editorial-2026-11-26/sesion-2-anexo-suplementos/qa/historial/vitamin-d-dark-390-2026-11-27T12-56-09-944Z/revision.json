@@ -1,0 +1,23 @@
+{
+  "id": "vitamin-d-dark-390",
+  "time": "2026-11-27T12:56:09.947Z",
+  "reason": "Renovación RFROZEN3 del mismo ID oscuro, comparación binaria F2 y nuevos dictámenes A+B sobre metadata actual.",
+  "files": [
+    {
+      "file": "renders/vitamin-d-dark-390.png",
+      "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f"
+    },
+    {
+      "file": "qa/vitamin-d-dark-390-render.json",
+      "sha256": "a55e58565ee253419cc505db15f52b94d87816f9af77583dafae077787e28a36"
+    },
+    {
+      "file": "qa/vitamin-d-dark-390-independent.md",
+      "sha256": "a52f0d685b7ef8a303c240e71335c10e3cba904d1e55c6772a14202b6c52e4bc"
+    },
+    {
+      "file": "qa/vitamin-d-dark-390-product.md",
+      "sha256": "c2b58a08be04afe965d2fd0f95b16bc16145daf33b10522151a20331de03d403"
+    }
+  ]
+}

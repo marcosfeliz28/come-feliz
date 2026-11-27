@@ -1,0 +1,30 @@
+{
+  "id": "whey-protein-en-dark-320-amount",
+  "time": "2026-11-27T12:49:17.752962+00:00",
+  "designerVerdict": "REVISAR",
+  "editorialVerdict": "REVISAR",
+  "productVerdict": "PASS",
+  "reason": "Rótulo Amounts used in studies repite el título y el literal; el dato y la función pasan producto pero no se cierra sin corregir el acabado editorial. Mantener título, data-dose-kind, literal, consulta y fuente.",
+  "files": [
+    {
+      "file": "renders/whey-protein-en-dark-320-amount.png",
+      "sha256": "c9ea3bfed8b6f61cf32f054ea60aad854cbf559042ed6fb6260c7613fe29a920"
+    },
+    {
+      "file": "qa/whey-protein-en-dark-320-amount-render.json",
+      "sha256": "1ab3c6a02bd8425b4b585a0f2a09df74b5af77a1147d09f269c603cba7fdc32c"
+    },
+    {
+      "file": "qa/whey-protein-en-dark-320-amount-independent.md",
+      "sha256": "1a48b7b59fbdab53042d6d244de41e72282139d78ac38996db6253ab9758d94f"
+    },
+    {
+      "file": "qa/whey-protein-en-dark-320-amount-product.md",
+      "sha256": "3a65a3c4e8f0a1c3a2a3a6c091354eae7bcee2a8b3a69fd6d3b17a3b9a871824"
+    },
+    {
+      "file": "qa/fuentes-congeladas.json",
+      "sha256": "184c214810ac02386760490486b6cec33bd8445b72c07be13725e2e1321ee5f9"
+    }
+  ]
+}

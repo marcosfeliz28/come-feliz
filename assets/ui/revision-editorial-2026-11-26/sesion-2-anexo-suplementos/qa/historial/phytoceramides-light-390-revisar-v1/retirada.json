@@ -1,0 +1,34 @@
+{
+  "time": "2026-11-27T13:25:33.675688+00:00",
+  "id": "phytoceramides-light-390",
+  "status": "REVISAR editorial / PASS producto; no cierre",
+  "reason": "Acrónimo (PMC) aislado en tercera línea del título fuente; aguarda ajuste local de agrupación por root, literal/href intactos y reflujo200.",
+  "records": [
+    {
+      "file": "renders/phytoceramides-light-390.png",
+      "archive": "qa/historial/phytoceramides-light-390-revisar-v1/phytoceramides-light-390.png",
+      "sha256": "435e19ec6ffc7d06bdd8299ed0fa50ea5f2b00d45ab978bc30e565407b771a4e"
+    },
+    {
+      "file": "qa/phytoceramides-light-390-render.json",
+      "archive": "qa/historial/phytoceramides-light-390-revisar-v1/phytoceramides-light-390-render.json",
+      "sha256": "c8bf59826dbc50f94041573cb48da4cf4834c4a2d7db76de2490aa5a9717428a"
+    },
+    {
+      "file": "qa/phytoceramides-light-390-independent.md",
+      "archive": "qa/historial/phytoceramides-light-390-revisar-v1/phytoceramides-light-390-independent.md",
+      "sha256": "a1413a1b7a6fb0e06671d9280a77782942fad029f41b12ff83c3db36b252eef4"
+    },
+    {
+      "file": "qa/phytoceramides-light-390-product.md",
+      "archive": "qa/historial/phytoceramides-light-390-revisar-v1/phytoceramides-light-390-product.md",
+      "sha256": "28b9b4c9e75cd93d597c9e2a68a453e954e56d84f9ef5ff75452bee985291486"
+    },
+    {
+      "file": "qa/fuentes-congeladas.json",
+      "archive": "qa/historial/phytoceramides-light-390-revisar-v1/fuentes-congeladas.json",
+      "sha256": "dc5e606f4c607c6a0a2c7e7b59df1d039acf27e3d06a9ed3ae8f1eb97c6a4815"
+    }
+  ],
+  "publicDisplay": "No se registró muestra pública de esta variante por el exportador."
+}

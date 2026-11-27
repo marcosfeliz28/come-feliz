@@ -1,0 +1,23 @@
+{
+  "id": "vitamin-d-light-390",
+  "time": "2026-11-27T12:54:20.878Z",
+  "reason": "Renovación autorizada RFROZEN3 del mismo ID; comparar bytes con versión F2, conservar su fuente real y repetir A+B actuales.",
+  "files": [
+    {
+      "file": "renders/vitamin-d-light-390.png",
+      "sha256": "2b60b064dd680af2fc90a9d4f742a7047db0e26352232b6bc7cc85b52de6bc7b"
+    },
+    {
+      "file": "qa/vitamin-d-light-390-render.json",
+      "sha256": "48ef9ba0915af732cde705be1992166788b27500b9105d032dc3f41bd3361415"
+    },
+    {
+      "file": "qa/vitamin-d-light-390-independent.md",
+      "sha256": "b2faf2894e44f63c1045e8d437c8fbada7540f981640ca817db944e5f7f863e5"
+    },
+    {
+      "file": "qa/vitamin-d-light-390-product.md",
+      "sha256": "3829daf286107c7ac644ddeed3f5e95faaf49cddeca7a6bcb513858f54d86094"
+    }
+  ]
+}

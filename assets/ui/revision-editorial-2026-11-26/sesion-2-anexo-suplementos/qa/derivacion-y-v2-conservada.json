@@ -1,0 +1,27 @@
+{
+  "time": "2026-11-27T12:32:18.525823+00:00",
+  "status": "PASS derivado acotado y V2 original intacta",
+  "v2ManifestSha256": "a8edf7de70da9c67333d7c1d51a0254642d38baf087ff6fca40ae77f763d117e",
+  "v2FilesChecked": 98,
+  "sourceModuleSha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+  "derivedModuleSha256": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+  "changes": [
+    {
+      "before": "Solo Espirulina y Valeriana tienen ficha modelada en esta propuesta. Las otras entradas son referencias legibles.",
+      "after": "Este derivado conserva las dos fichas V2 y enlaza cinco fichas adicionales del anexo. Las otras entradas son referencias legibles."
+    },
+    {
+      "before": "src=\"art/${category.art}",
+      "after": "src=\"../sesion-2-v2/art/${category.art}"
+    },
+    {
+      "before": "const modeled = { spirulina: 'spirulina', valerian: 'valeriana' };",
+      "after": "const modeled = { spirulina: 'spirulina', valerian: 'valeriana', ...Object.fromEntries(ANNEX_DATA.map(record => [record.id, record.id])) };"
+    },
+    {
+      "before": "    target.innerHTML = resultsMarkup();",
+      "after": "    target.innerHTML = resultsMarkup();\n    CF.applyTextScale(target); // New results must retain the selected text scale."
+    }
+  ],
+  "scope": "Ningún dato de512entradas ni de2fichas base cambiado. Sólo descripción del derivado, ruta a fotos existentes,5enlacesmodelados y reescalado del resultado dinámico."
+}

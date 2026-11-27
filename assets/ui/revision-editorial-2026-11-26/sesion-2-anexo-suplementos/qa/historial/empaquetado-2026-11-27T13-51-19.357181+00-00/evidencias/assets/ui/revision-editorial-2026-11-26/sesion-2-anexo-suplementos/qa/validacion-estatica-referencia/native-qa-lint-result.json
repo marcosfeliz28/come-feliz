@@ -1,0 +1,19 @@
+{
+  "scope": "Comprobación estática del snapshot aislado191584d; no ejecuta ni integra los diseños candidatos",
+  "sourceCommit": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "npm",
+    "run",
+    "lint"
+  ],
+  "start": "2026-11-27T12:51:27.962691+00:00",
+  "end": "2026-11-27T12:51:47.968290+00:00",
+  "exitCode": 0,
+  "packageSha256": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+  "lockSha256": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4",
+  "log": "/workspace/native-qa-lint.log",
+  "output": "\n> come-feliz@1.0.0 lint\n> expo lint\n\n"
+}

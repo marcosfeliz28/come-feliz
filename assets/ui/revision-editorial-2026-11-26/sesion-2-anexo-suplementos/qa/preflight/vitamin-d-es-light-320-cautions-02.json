@@ -1,0 +1,29 @@
+{
+  "piece": "vitamin-d-es-light-320-cautions",
+  "time": "2026-11-27T12:58:33.459623+00:00",
+  "specificBrief": "vitamin-d; light; es; 320x700; ready; scroll=#cautions. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll. Renovación F3 de precauciones Vitamina D: cuatro cautelas literales y continuidad; comparar contra d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286 sin presumir identidad. Nueva lectura completa, render y A+B actuales/reapertura; historia F2 conservada. Mantener rótulo de ingrediente en galería por ser sección desplazada.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+      "characters": 9110
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA.md",
+      "sha256": "7bb7bb4a1752dd13be908ae051c4edc415ef90567ee4f06acad1832a33959c67",
+      "characters": 4320
+    },
+    {
+      "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+      "characters": 6887
+    },
+    {
+      "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+      "characters": 10014
+    }
+  ],
+  "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+  "status": "preflight"
+}

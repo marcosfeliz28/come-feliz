@@ -1,0 +1,135 @@
+{
+  "id": "shatavari-en-dark-320-amount",
+  "spec": {
+    "id": "shatavari-en-dark-320-amount",
+    "page": "shatavari",
+    "theme": "dark",
+    "lang": "en",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#amount",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/index.html?page=shatavari&theme=dark&lang=en&state=ready",
+  "time": "2026-11-27T13:10:08.481Z",
+  "file": "renders/shatavari-en-dark-320-amount.png",
+  "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "sourceHashes": {
+    "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+    "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+    "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+    "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+    "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+    "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+    "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+    "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+  },
+  "frozenSources": {
+    "file": "qa/fuentes-congeladas.json",
+    "sha256": "dc5e606f4c607c6a0a2c7e7b59df1d039acf27e3d06a9ed3ae8f1eb97c6a4815",
+    "authorizedAt": "2026-11-27T12:53:46.715Z"
+  },
+  "preflight": {
+    "file": "qa/preflight/shatavari-en-dark-320-amount-01.json",
+    "sha256": "f324b556dc54a4cbdb5551a1c285d04dfdd95644b9dea349940dcb56f3bddf48",
+    "record": {
+      "piece": "shatavari-en-dark-320-amount",
+      "time": "2026-11-27T13:09:58.877165+00:00",
+      "specificBrief": "shatavari; dark; en; 320x700; ready; scroll=#amount. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll. Shatavari Label amount EN320: literal2capsules twice a day, cada2capsules1000mg root powder; no generalizar al ingrediente. Nota y consulta antes de Manufacturer label/PDF, alcance del producto explícito. Sin badge de tipo repetido ni marcas/promesas. Figura de sección con rótulo Shatavari en galería; cotejo de etiqueta local real ya leído.",
+      "readBeforeProduction": [
+        {
+          "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+          "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+          "characters": 9110
+        },
+        {
+          "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA.md",
+          "sha256": "7bb7bb4a1752dd13be908ae051c4edc415ef90567ee4f06acad1832a33959c67",
+          "characters": 4320
+        },
+        {
+          "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+          "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+          "characters": 6887
+        },
+        {
+          "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+          "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+          "characters": 10014
+        }
+      ],
+      "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+      "status": "preflight"
+    }
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "failedResources": [],
+    "title": "Come Feliz · Shatavari (root) · Candidate design",
+    "h1": "Shatavari (root)",
+    "actualWidth": 320,
+    "actualHeight": 700,
+    "fonts": true,
+    "italicFonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "scroll": {
+      "top": 739,
+      "height": 2078,
+      "viewportHeight": 637,
+      "selector": "#amount",
+      "targetTop": 79.421875,
+      "targetBottom": 478.796875,
+      "panelTop": 63,
+      "panelBottom": 700,
+      "targetVisible": true
+    }
+  },
+  "designerPass": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6",
+    "time": "2026-11-27T13:11:58.888068+00:00",
+    "evidence": "Abrí el control EN320 completo: Label amount y literal de dos cápsulas dos veces al día con1000mg por porción completos, consulta e información general antes del PDF, alcance de ese producto explícito. Conserva el rótulo Shatavari en galería por ser sección desplazada; no reproduce marketing de etiqueta.",
+    "scope": "archivo + web"
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "/root/auditoria_paridad",
+    "time": "2026-11-27T13:10:59Z",
+    "scope": "archivo + web",
+    "report": "qa/shatavari-en-dark-320-amount-independent.md",
+    "reportSha256": "a79cea7b9fa09ded765dd878c65e1aae80e55a370a63bc8b71936f48e134076a",
+    "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6"
+  },
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "/root/auditoria_imagenes_b",
+    "time": "2026-11-27T13:11:11Z",
+    "scope": "archivo + web",
+    "report": "qa/shatavari-en-dark-320-amount-product.md",
+    "reportSha256": "b884e889d7afeba176d0563ff4804d5232224e7557240afc4c2f8e9588487329",
+    "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6"
+  },
+  "finalReverification": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6",
+    "time": "2026-11-27T13:11:58.888068+00:00",
+    "evidence": "Reabrí tras PASS A editorial y B producto exactos del SHA d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6. Ambos cotejaron etiqueta real y literal/tipo/URL/alcance de producto; B comprobó100-200, grupos, nombre accesible inglés y tres cautelas. Se reconoce la confirmación de Marcos sobre un nutricionista distinto de él; no se infiere ausencia de ese rol desde reviewed:false ni se confunde con revisión oficial de la etiqueta o validación clínica.",
+    "scope": "archivo"
+  },
+  "previousVersion": null,
+  "status": "candidate"
+}

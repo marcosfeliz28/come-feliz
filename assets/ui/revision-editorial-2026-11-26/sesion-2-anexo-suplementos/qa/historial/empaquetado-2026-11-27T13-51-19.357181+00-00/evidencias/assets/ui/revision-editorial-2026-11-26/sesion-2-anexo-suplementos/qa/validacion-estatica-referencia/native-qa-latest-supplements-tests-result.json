@@ -1,0 +1,24 @@
+{
+  "scope": "Comprobación del commit real actual6a00241 en copia aislada; sin integración o ejecución de app",
+  "sourceCommit": "6a0024145335609478cd5acc7ad45521d075e993",
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "npm",
+    "test",
+    "--",
+    "--runInBand",
+    "src/lib/__tests__/sourceDisplayName.test.ts",
+    "src/lib/__tests__/supplements.test.ts",
+    "src/lib/__tests__/supplementCatalog.test.ts"
+  ],
+  "start": "2026-11-27T13:17:47.244569+00:00",
+  "end": "2026-11-27T13:17:52.448686+00:00",
+  "exitCode": 0,
+  "dependencyInstall": "Reutilizada instalación npm ci exacta de191584d: package.json y lockfile idénticos, node_modules enlazado solo entre las dos copias aisladas.",
+  "packageSha256": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+  "lockSha256": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4",
+  "output": "\n> come-feliz@1.0.0 test\n> jest --runInBand src/lib/__tests__/sourceDisplayName.test.ts src/lib/__tests__/supplements.test.ts src/lib/__tests__/supplementCatalog.test.ts\n\nPASS src/lib/__tests__/supplements.test.ts\nPASS src/lib/__tests__/supplementCatalog.test.ts\nPASS src/lib/__tests__/sourceDisplayName.test.ts\n\nTest Suites: 3 passed, 3 total\nTests:       56 passed, 56 total\nSnapshots:   0 total\nTime:        3.521 s\nRan all test suites matching /src\\/lib\\/__tests__\\/sourceDisplayName.test.ts|src\\/lib\\/__tests__\\/supplements.test.ts|src\\/lib\\/__tests__\\/supplementCatalog.test.ts/i.\n",
+  "log": "/workspace/native-qa-latest-supplements-tests.log"
+}

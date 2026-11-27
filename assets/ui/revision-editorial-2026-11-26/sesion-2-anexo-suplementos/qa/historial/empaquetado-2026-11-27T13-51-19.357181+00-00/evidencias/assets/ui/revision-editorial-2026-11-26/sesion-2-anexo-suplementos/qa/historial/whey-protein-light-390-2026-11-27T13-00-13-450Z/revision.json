@@ -1,0 +1,23 @@
+{
+  "id": "whey-protein-light-390",
+  "time": "2026-11-27T13:00:13.452Z",
+  "reason": "Renovación F3 de cabecera Whey clara; guardar F2, comparar PNG y actualizar A+B sobre nueva fuente real.",
+  "files": [
+    {
+      "file": "renders/whey-protein-light-390.png",
+      "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736"
+    },
+    {
+      "file": "qa/whey-protein-light-390-render.json",
+      "sha256": "75d7eb64d783cb5868fd293d8fef6a39451e8f3dc4bde59fc752c1480fe5fbe6"
+    },
+    {
+      "file": "qa/whey-protein-light-390-independent.md",
+      "sha256": "97fa47752a4d5653d4c7b738cc6b2acd2cdf27932f7ffcbe2a313a321d9a813c"
+    },
+    {
+      "file": "qa/whey-protein-light-390-product.md",
+      "sha256": "606c5fd5111b8527698e36025eae84a7828c2cd61f94fe11a50540ffd2d4f144"
+    }
+  ]
+}

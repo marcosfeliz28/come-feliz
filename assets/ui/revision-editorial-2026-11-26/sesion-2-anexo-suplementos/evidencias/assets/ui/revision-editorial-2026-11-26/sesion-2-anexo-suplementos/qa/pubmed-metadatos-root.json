@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-27T13:00:12.503947+00:00",
+  "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=pubmed&id=28407621&retmode=json",
+  "scope": "Comprobación bibliográfica de título/metadatos, no revisión clínica ni lectura del texto completo.",
+  "status": 200,
+  "metadata": {
+    "uid": "28407621",
+    "title": "Potential Applications of Phyto-Derived Ceramides in Improving Epidermal Barrier Function.",
+    "pubdate": "2017",
+    "fulljournalname": "Skin pharmacology and physiology",
+    "articleids": [
+      {
+        "idtype": "pubmed",
+        "idtypen": 1,
+        "value": "28407621"
+      },
+      {
+        "idtype": "doi",
+        "idtypen": 3,
+        "value": "10.1159/000464337"
+      },
+      {
+        "idtype": "pii",
+        "idtypen": 4,
+        "value": "000464337"
+      }
+    ]
+  },
+  "bibliographicContentRetrieved": true
+}

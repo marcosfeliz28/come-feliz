@@ -1,0 +1,29 @@
+{
+  "piece": "b-complex-dark-390",
+  "time": "2026-11-27T13:20:09.541423+00:00",
+  "specificBrief": "b-complex; dark; es; 390x844; ready; scroll=None. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía. Complejo B ES oscuro: conservar jerarquía, alias como búsqueda, advertencia general, definición y evidencia limitada sin promesa de energía. dose none presente con mensaje sin cifra para adultos y fuente MedlinePlus Vitamins, no objeto ausente ni cero. Tres cautelas por scroll. Mismo F3 once fuentes; nutricionista confirmado distinto de Marcos, sin credenciales inventadas; datos191584d iguales6a002414.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+      "characters": 9110
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA-v2.md",
+      "sha256": "284e7270084e28709881281bf8c8170418658b261cbe5cd1308e5e74ac3a1dff",
+      "characters": 4637
+    },
+    {
+      "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+      "characters": 6887
+    },
+    {
+      "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+      "characters": 10014
+    }
+  ],
+  "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+  "status": "preflight"
+}

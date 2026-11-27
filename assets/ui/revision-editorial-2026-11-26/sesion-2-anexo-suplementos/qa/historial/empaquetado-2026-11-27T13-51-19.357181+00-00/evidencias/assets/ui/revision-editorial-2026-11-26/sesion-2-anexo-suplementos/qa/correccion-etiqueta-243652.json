@@ -1,0 +1,55 @@
+{
+  "checkedAt": "2026-11-27T12:40:39.122885+00:00",
+  "responsible": "/root/editorial_supplements",
+  "finding": "La mención raíz/rizoma era falsa; la tabla de etiqueta y el catálogo coinciden en raíz en polvo.",
+  "methodBefore": "No queda acreditado que el auditor recibiera datos de imagen del screenshot web; se retira la afirmación de aquella lectura.",
+  "methodNow": "view_image sobre PNG local existente de root, con salida de imagen explícita; lectura de tabla e instrucciones. No se genera imagen ni se confunde con prueba de app.",
+  "sourcePdf": {
+    "path": "/workspace/scratch/243652-etiqueta-referencia.pdf",
+    "sha256": "1da512a852b89c1fef3f574f2eb97484182754c42b8bca0ad12ee8460db7fe75"
+  },
+  "sourceImage": {
+    "path": "/workspace/scratch/243652-etiqueta-referencia.png",
+    "sha256": "4f59a549a55668dc7512df435bafd98132315553ec61bcf39ffaa76fad3dcfbd",
+    "dimensions": [
+      2048,
+      636
+    ]
+  },
+  "beforeFiles": {
+    "procedencia-catalogo.json": {
+      "sha256": "7bd97fe4f21f09d424c91aefa1dac789dc9621d10704033930e8be2bd1bb2fbc",
+      "bytes": 64308,
+      "archive": "qa/historial/correccion-etiqueta-243652/antes/procedencia-catalogo.json"
+    },
+    "alcance-y-fuentes.md": {
+      "sha256": "9ea8cfa9b4e5fd8008d9676c2886bce3da733321a8e6da77d25c9ecf46ff67d4",
+      "bytes": 9687,
+      "archive": "qa/historial/correccion-etiqueta-243652/antes/alcance-y-fuentes.md"
+    }
+  },
+  "afterFiles": {
+    "procedencia-catalogo.json": {
+      "sha256": "b1336a0f7b881b34afe90f46adcb2262b91757c9e6a9b15cf93f52767cce9999",
+      "bytes": 66897
+    },
+    "alcance-y-fuentes.md": {
+      "sha256": "ce54eec997b889e2cd4e8604a811a5314bd480387d03dbf4fb9b5dc9d198fb16",
+      "bytes": 10209
+    }
+  },
+  "rawCatalogEntryCount": 5,
+  "rawCatalogEntriesMatchSnapshot": true,
+  "entryObjectsUnchanged": true,
+  "datosCatalogoJsSha256ReadOnly": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+  "localLabelArtReferencesInRuntimeFiles": [],
+  "sourceClassification": "fabricante; no aval NIH",
+  "uiEdited": false,
+  "dataJsEdited": false,
+  "promptEdited": false,
+  "v2Edited": false,
+  "queueEdited": false,
+  "frozenFontsEdited": false,
+  "sourceArtifactsGeneratedByThisAgent": false,
+  "unchangedOutsideSpecificSourceSemanticAndCorrectionRecord": true
+}

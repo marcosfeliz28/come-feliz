@@ -1,0 +1,23 @@
+{
+  "id": "vitamin-d-en-dark-320-amount",
+  "time": "2026-11-27T12:57:25.762Z",
+  "reason": "Renovación F3 del control de cantidad Vitamina D; preservar F2, comparar bytes y revisar fuentes actuales con A+B.",
+  "files": [
+    {
+      "file": "renders/vitamin-d-en-dark-320-amount.png",
+      "sha256": "a84127b38ac1febc3b84dc4776f4ecb94559c01a7d4e1125166f6fd2300c4f49"
+    },
+    {
+      "file": "qa/vitamin-d-en-dark-320-amount-render.json",
+      "sha256": "28a20b8480b9c569bea2879e71a054109de2209f178bbd40f6fb36ce4d2841ca"
+    },
+    {
+      "file": "qa/vitamin-d-en-dark-320-amount-independent.md",
+      "sha256": "acc08e3af503771d0f5c544ea71803471aa758be36f8814c48f21a2b044d1c79"
+    },
+    {
+      "file": "qa/vitamin-d-en-dark-320-amount-product.md",
+      "sha256": "a46b2f0695416447084f94479c245716540a9a5f97ce1fd2fc6d46b64805ed5d"
+    }
+  ]
+}

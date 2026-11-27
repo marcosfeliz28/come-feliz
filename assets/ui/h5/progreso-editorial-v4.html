@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Come Feliz | Progreso V4 candidato</title>
+  <link rel="stylesheet" href="progreso-editorial-v4.css">
+</head>
+<body>
+  <div id="screen">
+    <header class="top"><span class="brand">COME <em>FELIZ</em></span><span class="top-mark"></span></header>
+    <main id="content"></main>
+    <nav class="tabs" aria-label="Secciones">
+      <span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M7 14h3v3H7z"/></svg><span>Hoy</span></span>
+      <span class="tab active" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 18v-5h3v5m3 0V9h3v9m3 0V5h3v13"/></svg><span>Progreso</span></span>
+      <span class="tab center"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Registrar</span></span>
+      <span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v14H9l-5 3V4z"/><circle cx="12" cy="9" r="2"/><path d="M8 15c.4-1.5 1.8-2.5 4-2.5s3.6 1 4 2.5"/></svg><span>Coach</span></span>
+      <span class="tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3h4l.5 2 1.7.7 1.8-1 2.8 2.8-1 1.8.7 1.7 2 .5v4l-2 .5-.7 1.7 1 1.8-2.8 2.8-1.8-1-1.7.7-.5 2h-4l-.5-2-1.7-.7-1.8 1-2.8-2.8 1-1.8-.7-1.7-2-.5v-4l2-.5.7-1.7-1-1.8L6 4.7l1.8 1 1.7-.7.5-2z"/><circle cx="12" cy="13" r="3"/></svg><span>Ajustes</span></span>
+    </nav>
+  </div>
+  <script>
+    const q=new URLSearchParams(location.search);
+    const state=['goals','trend','empty','error','photos'].includes(q.get('state'))?q.get('state'):'goals';
+    const theme=q.get('theme')==='dark'?'dark':'light';
+    const width=q.get('w')==='320'?320:390;
+    document.body.className=theme+(width===320?' compact':'');
+    document.documentElement.style.width=width+'px';
+    document.body.style.width=width+'px';
+    const screen=document.getElementById('screen');
+    screen.style.width=width+'px';
+    screen.style.height=(width===320?700:844)+'px';
+    if(state==='goals'){const topBar=document.querySelector('.top');topBar.classList.add('stack');topBar.innerHTML='<button class="back" type="button">‹ Progreso</button><span class="brand">COME <em>FELIZ</em></span>';document.querySelector('.tabs').hidden=true;topBar.querySelector('.back').onclick=()=>{location.href='?state=empty&theme='+theme+'&w='+width}}
+    const tag='<p class="eyebrow">PROGRESO / SEGUIMIENTO</p>';
+    const note='<aside class="note"><strong>Datos ilustrativos</strong><p>Las cifras de esta muestra no pertenecen a una persona.</p></aside>';
+    const button=(label,kind='primary')=>`<button class="button ${kind}" type="button" disabled>${label}</button>`;
+    const field=(label,value,unit)=>`<label class="field"><span>${label}</span><span class="field-input"><input value="${value}" inputmode="decimal" aria-label="${label}"><b>${unit}</b></span></label>`;
+    const chart='<svg class="trend-chart" viewBox="0 0 316 184" role="img" aria-label="Cuatro registros ilustrativos: 80.0, 80.2, 79.9 y 80.1 kilogramos; variación pequeña sin conclusión sobre composición corporal"><path class="gridline" d="M32 24H306M32 70H306M32 116H306M32 162H306"/><g class="axis"><text x="0" y="28">81</text><text x="0" y="74">80</text><text x="0" y="120">79</text><text x="0" y="166">78</text><text x="50" y="181">1</text><text x="130" y="181">2</text><text x="210" y="181">3</text><text x="290" y="181">4</text></g><path class="chart-fill" d="M50 70C85 64 105 58 130 61S185 79 210 75S265 60 290 65V162H50Z"/><path class="chart-line" d="M50 70C85 64 105 58 130 61S185 79 210 75S265 60 290 65"/><g class="dots"><circle cx="50" cy="70" r="5"/><circle cx="130" cy="61" r="5"/><circle cx="210" cy="75" r="5"/><circle cx="290" cy="65" r="6"/></g></svg>';
+    const pages={
+      goals:()=>`${tag}<h1>Tus metas</h1><p class="lede">Una referencia que puedes ajustar a tu ritmo.</p>${note}<section class="card"><div class="section-heading"><span class="icon-disc">◎</span><div><h2>Referencia diaria</h2><p class="muted">Comprueba tus cifras antes de guardar.</p></div></div>${field('Energía','1,900','kcal')}${field('Proteína','120','g')}${field('Carbohidratos','220','g')}${field('Grasa','60','g')}${field('Agua','2.0','L')}<div class="sum"><span>Macros calculados</span><strong>1,900 kcal</strong></div>${button('Guardar metas')}<p class="fine">Revisa tus metas antes de guardarlas.</p></section>`,
+      trend:()=>`${tag}<h1>Tu tendencia</h1><p class="lede">Mira el recorrido, no solo un día.</p>${note}<section class="card"><div class="section-heading"><span class="icon-disc">◎</span><div><h2>Peso de ejemplo</h2><p class="muted">Cuatro registros · kg</p></div></div><div class="metric-main"><span>Actual</span><strong>80.1 <small>kg</small></strong></div><div class="metric-pair"><div><span>Inicio</span><b>80.0 kg</b></div><div><span>Cambio</span><b>+0.1 kg</b></div></div>${chart}<p class="chart-caption">Variación ilustrativa. El peso no distingue agua de grasa.</p></section><section class="card compact-card"><h2>Medidas</h2><p class="muted">Registra solo lo que quieras seguir.</p><div class="row"><span>Cintura</span><b>Sin registro</b></div>${button('Agregar medida','secondary')}</section>`,
+      empty:()=>`${tag}<h1>Progreso</h1><p class="lede">Tu seguimiento comienza cuando tú decidas.</p><section class="card empty"><svg viewBox="0 0 96 96" role="img" aria-label="Gráfica sin datos"><rect x="14" y="14" width="68" height="68" rx="18"/><path d="M29 63h38M29 59V46m12 13V37m12 22V51m12 8V30"/></svg><h2>Aún no hay registros</h2><p>Cuando registres peso al menos tres veces, podrás ver la tendencia. No mostramos ceros como resultados.</p>${button('Registrar peso')}</section><section class="card compact-card"><h2>Tu referencia</h2><p class="muted">Puedes definir metas sin registrar peso.</p></section>`,
+      error:()=>`${tag}<h1>Progreso</h1><p class="lede">Hay un problema al leer esta vista.</p><section class="card empty error"><svg viewBox="0 0 96 96" role="img" aria-label="Error al leer registros locales"><circle cx="48" cy="48" r="34"/><path d="M48 28v27m0 12h.1"/></svg><h2>No pudimos leer tus registros</h2><p>Los datos de este teléfono no están disponibles ahora. Inténtalo de nuevo; no mostraremos cifras incompletas.</p>${button('Reintentar lectura')}</section><section class="card compact-card"><h2>Mientras tanto</h2><p class="muted">Puedes volver al diario desde la navegación.</p></section>`,
+      photos:()=>`${tag}<h1>Fotos y avisos</h1><p class="lede">Elige qué registrar y qué recordatorios quieres.</p><section class="card"><h2>Fotos de progreso</h2><p class="muted">Privadas en este teléfono, salvo que decidas compartir una.</p><div class="photo-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="16" rx="3"/><circle cx="12" cy="13" r="3"/><path d="M7 5l1-2h8l1 2"/></svg><p>Todavía no tienes fotos de progreso.</p></div>${button('Tomar foto')}${button('De la galería','secondary')}</section><section class="card reminders"><h2>Recordatorios</h2><p class="muted">Tus horarios y el permiso del teléfono determinan cuáles suenan.</p><div class="reminder-list">Desayuno · Almuerzo · Cena · Agua</div>${button('Ver recordatorios','secondary')}</section>`
+    };
+    document.getElementById('content').innerHTML=pages[state]();
+    if(['bottom','middle'].includes(q.get('review')))window.addEventListener('load',()=>setTimeout(()=>{const el=document.getElementById('content');const position=q.get('review');el.scrollTop=position==='bottom'?el.scrollHeight:(state==='empty'?160:Math.round((el.scrollHeight-el.clientHeight)/2))},100));
+  </script>
+</body>
+</html>

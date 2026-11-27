@@ -1,0 +1,29 @@
+{
+  "piece": "whey-protein-en-dark-320-amount",
+  "time": "2026-11-27T13:02:41.090684+00:00",
+  "specificBrief": "whey-protein; dark; en; 320x700; ready; scroll=#amount. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll. Reemplazo F3 de C9 retirado: omitir solo rótulo redundantestudied, conservar H2/data-dose-kind/literal hasta30gramos al día hasta6meses/nota/MedlinePlus. Unidad y duración juntas nominal, reflujo200. A+B nuevos sobre los nuevos bytes; no heredar PASS de producto anterior ni revisión editorialREVISAR.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+      "characters": 9110
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA.md",
+      "sha256": "7bb7bb4a1752dd13be908ae051c4edc415ef90567ee4f06acad1832a33959c67",
+      "characters": 4320
+    },
+    {
+      "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+      "characters": 6887
+    },
+    {
+      "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+      "characters": 10014
+    }
+  ],
+  "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+  "status": "preflight"
+}

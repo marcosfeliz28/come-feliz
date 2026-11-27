@@ -1,0 +1,222 @@
+[
+  {
+    "id": "vitamin-d-light-390",
+    "page": "vitamin-d",
+    "theme": "light",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "vitamin-d-dark-390",
+    "page": "vitamin-d",
+    "theme": "dark",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "vitamin-d-en-dark-320-amount",
+    "page": "vitamin-d",
+    "theme": "dark",
+    "lang": "en",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#amount",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+  },
+  {
+    "id": "vitamin-d-es-light-320-cautions",
+    "page": "vitamin-d",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#cautions",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+  },
+  {
+    "id": "whey-protein-light-390",
+    "page": "whey-protein",
+    "theme": "light",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "whey-protein-dark-390",
+    "page": "whey-protein",
+    "theme": "dark",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "whey-protein-en-dark-320-amount",
+    "page": "whey-protein",
+    "theme": "dark",
+    "lang": "en",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#amount",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+  },
+  {
+    "id": "whey-protein-es-light-320-cautions",
+    "page": "whey-protein",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#cautions",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+  },
+  {
+    "id": "shatavari-light-390",
+    "page": "shatavari",
+    "theme": "light",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "shatavari-dark-390",
+    "page": "shatavari",
+    "theme": "dark",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "shatavari-en-dark-320-amount",
+    "page": "shatavari",
+    "theme": "dark",
+    "lang": "en",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#amount",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+  },
+  {
+    "id": "shatavari-es-light-320-cautions",
+    "page": "shatavari",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#cautions",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+  },
+  {
+    "id": "b-complex-light-390",
+    "page": "b-complex",
+    "theme": "light",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "b-complex-dark-390",
+    "page": "b-complex",
+    "theme": "dark",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "b-complex-en-dark-320-amount",
+    "page": "b-complex",
+    "theme": "dark",
+    "lang": "en",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#amount",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+  },
+  {
+    "id": "b-complex-es-light-320-cautions",
+    "page": "b-complex",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#cautions",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+  },
+  {
+    "id": "phytoceramides-light-390",
+    "page": "phytoceramides",
+    "theme": "light",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "phytoceramides-dark-390",
+    "page": "phytoceramides",
+    "theme": "dark",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  {
+    "id": "phytoceramides-en-dark-320-amount",
+    "page": "phytoceramides",
+    "theme": "dark",
+    "lang": "en",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#evidence",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #evidence; contenido completo por scroll."
+  },
+  {
+    "id": "phytoceramides-es-light-320-cautions",
+    "page": "phytoceramides",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#cautions",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+  }
+]

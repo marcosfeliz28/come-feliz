@@ -1,0 +1,46 @@
+{
+  "status": "ready-for-packaging",
+  "scope": {
+    "newDetails": 5,
+    "modeledDetails": 7,
+    "catalogueEntries": 512,
+    "staticReferences": 505,
+    "screens": 20,
+    "newPhotographs": 0,
+    "clinicalValidation": false,
+    "ownerApproval": false
+  },
+  "files": [
+    {
+      "file": "ENTREGA.md",
+      "sha256": "180a1e9ab5bf75b375f3c81d834418d7e7d0090110e7c2d96e876cb2c5d42272"
+    },
+    {
+      "file": "AUTOEVALUACION.md",
+      "sha256": "93cb50e42e47d4ad5feb0575c1c2910941de828f462827ea0eeaec11b0d15107"
+    },
+    {
+      "file": "ENCARGO-AMPLIACION.md",
+      "sha256": "c6e5edf4bc6f9212564200638802f21a76623456eef8aaa8adaa70050a76fd4f"
+    },
+    {
+      "file": "PROMPT-POR-PIEZA-v2.md",
+      "sha256": "284e7270084e28709881281bf8c8170418658b261cbe5cd1308e5e74ac3a1dff"
+    },
+    {
+      "file": "revision.html",
+      "sha256": "8de388d866037978ba75c51b1c8dcf544dd03fff0ca3ddc5e38180be88d4b60c"
+    }
+  ],
+  "recordedAt": "2026-11-27T13:43:43.924935+00:00",
+  "documentaryReview": {
+    "reviewer": "/root/editorial_supplements",
+    "verdict": "PASS documental limitado",
+    "files": [
+      "ENTREGA.md",
+      "AUTOEVALUACION.md"
+    ],
+    "meaning": "Datos, fuentes, nutricionista confirmado, alcance, impresión y comparación documental coherentes. Sin revisión nueva de PNG/DOM/app. Los tres enlaces pendientes de empaquetado deben verificarse al cierre."
+  },
+  "clinicalValidationMeaning": "El false separa las pruebas de software de una certificación clínica; reconoce el proceso del nutricionista confirmado por Marcos."
+}

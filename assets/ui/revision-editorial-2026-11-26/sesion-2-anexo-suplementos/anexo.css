@@ -1,0 +1,22 @@
+/* Annex-only layout. The closed V2 files remain unchanged. */
+.annex-section{display:grid;gap:12px;min-width:0;scroll-margin-top:16px}
+.annex-section h2{margin:0}
+.annex-section p,.annex-source>span{min-width:0;overflow-wrap:anywhere}
+.annex-source{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;min-width:48px;padding:8px 0}
+.annex-source svg{align-self:center}
+.annex-reference+.annex-reference{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.annex-amount{border-top:1px solid var(--control);border-bottom:1px solid var(--control);padding:20px 0}
+.annex-dose-kind,.annex-dose-value,.annex-evidence-level{font-weight:550}
+.annex-dose-kind,.annex-evidence-level{color:var(--action)}
+.annex-cautions{border-left:2px solid var(--action);padding-left:14px}
+.annex-notice{margin-bottom:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px 0}
+.annex-notice summary{display:flex;align-items:center;min-height:52px;min-width:48px;font-weight:500;cursor:pointer;gap:12px}
+.annex-notice summary::after{content:'+';font-size:24px;margin-left:auto;flex:none}
+.annex-notice[open] summary::after{content:'−'}
+.annex-notice p{padding:8px 0 12px}
+.annex-photo-status{margin-bottom:24px}
+.annex-manufacturer{font-weight:550;color:var(--action);margin-bottom:24px;border-left:2px solid var(--action);padding-left:14px}
+.text-large .annex-notice summary{flex-wrap:nowrap}
+.annex-alias{margin-top:-8px;margin-bottom:20px}
+.annex-quantity-unit{white-space:nowrap}.text-large .annex-quantity-unit{white-space:normal}
+.annex-notice-label{flex:1;min-width:0}

@@ -1,0 +1,41 @@
+{
+  "status": "awaiting-DOM-differential-and-typography-QA",
+  "time": "2026-11-27T13:29:55.294716+00:00",
+  "oldSourceFile": "qa/historial/fuentes-f3/anexo.js",
+  "oldSourceSha256": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+  "newSourceFile": "anexo.js",
+  "newSourceSha256": "af42b9a315dc08b9b57540f6f2937a79c817faf227af62c5b9e4c2a675a0df57",
+  "oldFreezeFile": "qa/historial/fuentes-f3/fuentes-congeladas.json",
+  "oldFreezeSha256": "dc5e606f4c607c6a0a2c7e7b59df1d039acf27e3d06a9ed3ae8f1eb97c6a4815",
+  "changedUrlLabels": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/",
+    "https://pubmed.ncbi.nlm.nih.gov/28407621/"
+  ],
+  "unchangedIds": [
+    "vitamin-d-light-390",
+    "vitamin-d-dark-390",
+    "vitamin-d-en-dark-320-amount",
+    "vitamin-d-es-light-320-cautions",
+    "whey-protein-light-390",
+    "whey-protein-dark-390",
+    "whey-protein-en-dark-320-amount",
+    "whey-protein-es-light-320-cautions",
+    "shatavari-light-390",
+    "shatavari-dark-390",
+    "shatavari-en-dark-320-amount",
+    "shatavari-es-light-320-cautions",
+    "b-complex-light-390",
+    "b-complex-dark-390",
+    "b-complex-en-dark-320-amount",
+    "b-complex-es-light-320-cautions"
+  ],
+  "changedIds": [
+    "phytoceramides-light-390",
+    "phytoceramides-dark-390",
+    "phytoceramides-en-dark-320-amount",
+    "phytoceramides-es-light-320-cautions"
+  ],
+  "literalNamesAndHrefsUnchanged": true,
+  "cssAndOtherTenInputsUnchanged": true,
+  "proofScope": "Las dos URL solo pertenecen a Fitoceramidas. Comparar DOM, geometría y estilos para los16 specs cerrados; no rehacer sus archivos ni atribuirles nuevas fuentes. Cuatro nuevas capturas Phyto con tres responsables y reapertura."
+}
