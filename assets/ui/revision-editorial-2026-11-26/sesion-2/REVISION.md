@@ -20,7 +20,7 @@ Encargo leído en `claude/expo-calorie-counter-app-8ltevm`, `docs/ENCARGO_CHATGP
 | 082 | `spirulina` | `supplement.tsx?id=spirulina`, `batch-01.json` | Ruta real singular `/supplement?id=…`, no directorio `supplement/*`. Evidencia limitada, fotografía existente, precauciones y MedlinePlus. Resumen editorial propuesto; fuente oficial enlazada. |
 | 083 | `valeriana` | `supplement.tsx?id=valerian`, `batch-01.json` | Sin foto individual aceptada: icono Plantas existente y texto explícito, evidencia insuficiente y NCCIH. No reutiliza la foto botánica rechazada. |
 
-La ficha actual de suplementos sí muestra cantidades de estudios, indicaciones de fabricante y links comerciales cuando existen. Esta propuesta los omite siguiendo el encargo de Marcos: **sin dosis ni marcas, sin promesas, con fuente oficial y «consulta con tu médico»**. No se alteró el catálogo ni se atribuyó validación clínica al contenido. Los resúmenes no sustituyen el cotejo editorial de las fichas completas antes de implementación.
+La ficha actual de suplementos sí muestra cantidades de estudios, indicaciones de fabricante y enlaces cuando existen. Claude corrigió en la sala una frase de su encargo: **«sin dosis» no es una regla de Marcos**. Las cantidades respaldadas por fuente oficial o etiqueta del fabricante permanecen cuando correspondan; la presentación debe distinguir el tipo de fuente, conservar precauciones y «consulta con tu médico», y no hacer promesas. Estas candidatas resumidas no muestran todos los campos y requieren revisión editorial antes de implementar; no se alteró el catálogo ni se atribuyó validación clínica al contenido.
 
 ## Estados y comportamiento
 

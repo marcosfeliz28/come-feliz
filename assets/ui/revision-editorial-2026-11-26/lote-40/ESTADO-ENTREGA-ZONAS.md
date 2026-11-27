@@ -21,3 +21,7 @@ El solape de medallones de las cinco zonas ya conectadas y las posiciones de aju
 ## Actualización 27 nov 2026 — prevalece sobre las filas antiguas
 
 Claude reportó las cuatro zonas de brazos conectadas en `241ce8a` y Bíceps reencuadrado en `96a0e21`. Su código registra diez detalles editoriales de trece zonas. Las capturas web ES 320/390, claro/oscuro de Bíceps e Isquiotibiales se cotejaron en `../QA-CLAUDE-ZONAS-27B.md`: medallones legibles y separados, pero halo crema en la ilustración de las tarjetas oscuras. Oblicuos, Lumbares y Cuádriceps siguen sin aprobación específica de sus vistas y sin detalle conectado. Continúan pendientes teléfono, inglés, texto ampliado y Atrás nativo.
+
+## Aprobación posterior de Marcos
+
+Marcos abrió las seis vistas finales claro/oscuro de Oblicuos, Lumbares y Cuádriceps y respondió «Me parece en perfecta, puedes proseguir». Se registra aprobación visual de esas tres composiciones y sus fuentes exactas en [el manifiesto de aprobación](../aprobados/APROBACION-OBLICUOS-LUMBARES-CUADRICEPS-27.md). **Prevalece sobre las filas antiguas de aprobación pendiente**; los diez detalles conectados por Claude siguen siendo el último estado de integración cotejado. Faltan captura de app, teléfono, texto ampliado, inglés y Atrás nativo para estas tres zonas.

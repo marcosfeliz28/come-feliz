@@ -1,5 +1,7 @@
 # Come Feliz · Producción visual y seguimiento nocturno
 
+**Aviso de vigencia (27 nov 2026):** esta planificación conserva la instrucción inicial de Inter como historial. La dirección posterior de Marcos fija Source Serif 4 para titulares e IBM Plex Sans para UI, con la memoria de `RECORDATORIO-DIRECCION-Y-CHEQUEO.md` y el prompt maestro como referencia actual. Los estados de aprobación e integración se consultan en sus manifiestos recientes, no se infieren de esta tabla histórica.
+
 **Alcance:** todas las rutas de Parte H y sus estados; B1, B2 y G1–G3 se verifican por separado. Marcos autorizó avanzar con el estilo del nuevo prompt. La captura que entregó fija el encuadre, Inter, jerarquía, acabado mate y detalle editorial. Dot y Claude cierran los colores; el bosque, crema y terracota son el punto de partida. No se vuelve a frenar el diseño de las otras áreas por el vaso. La integración valida la muestra y el lote antes de instalarlo.
 
 | Lote | Entregables que deben quedar inventariados |

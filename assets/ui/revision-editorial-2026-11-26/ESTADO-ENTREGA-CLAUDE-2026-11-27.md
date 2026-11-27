@@ -15,3 +15,7 @@ Se cotejó `chatgpt/visual` con `origin/claude/expo-calorie-counter-app-8ltevm` 
 | Coach personal | foto propia futura de Marcos | No hay foto aprobada de identidad del coach que transferir. No sustituir por actor genérico como si fuera Marcos. |
 
 Las capturas web 320/390 que Claude aportó no equivalen a teléfono. Faltan teléfono, texto ampliado y lector de pantalla para cierre visual. Los prototipos de estados de Hoy, Registrar, fichas y Bienvenida en esta carpeta son **candidatos de diseño**, no medios pendientes de copia ni cambios de lógica ya autorizados para integrar. El catálogo de videos existente se reutiliza; no se generó ninguno.
+
+## Corte posterior del 27 nov
+
+La fila histórica de Oblicuos, Lumbares y Cuádriceps queda supersedida por la aprobación visual específica registrada en [el manifiesto de seis vistas](aprobados/APROBACION-OBLICUOS-LUMBARES-CUADRICEPS-27.md). Los originales sueltos y sus SHA ya están en Git; Claude puede integrarlos sin que Marcos suba archivos. En la última rama de Claude comprobada (`9aec344`), `DETAIL_ZONES` aún tenía 10 de 13 zonas: la aprobación no es una conexión ni una prueba en teléfono. El PNG compuesto histórico exacto de Cuádriceps no se recuperó; la composición nueva aprobada es su referencia vigente. Los flujos HD de Pectorales y los botones de profundidad son candidatos distintos y no se entregan como aprobados por este corte.

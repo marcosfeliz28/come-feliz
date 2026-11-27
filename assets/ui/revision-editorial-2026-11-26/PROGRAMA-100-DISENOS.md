@@ -36,31 +36,31 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 028 | Abdomen | Anatomía de tarjeta | [lote-40/candidatas/39-abdomen-anatomia-3d.png](lote-40/candidatas/39-abdomen-anatomia-3d.png); integrado |
 | 029 | Abdomen | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
 | 030 | Abdomen | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
-| 031 | Oblicuos | Foto hero | [tipo-nav-v2/oblicuos-hero-corto.png](tipo-nav-v2/oblicuos-hero-corto.png); en revisión |
-| 032 | Oblicuos | Medallón anatómico | [lote-40/candidatas/18-oblicuos-anatomia.png](lote-40/candidatas/18-oblicuos-anatomia.png); en revisión |
-| 033 | Oblicuos | Anatomía de tarjeta | [lote-40/candidatas/19-oblicuos-anatomia-3d.png](lote-40/candidatas/19-oblicuos-anatomia-3d.png); en revisión |
-| 034 | Oblicuos | Pantalla clara | [render light](tipo-nav-v2/renders/oblicuos-light.png); en revisión |
-| 035 | Oblicuos | Pantalla oscura | [render dark](tipo-nav-v2/renders/oblicuos-dark.png); en revisión |
+| 031 | Oblicuos | Foto hero | [tipo-nav-v2/oblicuos-hero-corto.png](tipo-nav-v2/oblicuos-hero-corto.png); aprobado visual; pendiente de integración |
+| 032 | Oblicuos | Medallón anatómico | [lote-40/candidatas/18-oblicuos-anatomia.png](lote-40/candidatas/18-oblicuos-anatomia.png); aprobado visual; pendiente de integración |
+| 033 | Oblicuos | Anatomía de tarjeta | [lote-40/candidatas/19-oblicuos-anatomia-3d.png](lote-40/candidatas/19-oblicuos-anatomia-3d.png); aprobado visual; pendiente de integración |
+| 034 | Oblicuos | Pantalla clara | [render light](tipo-nav-v2/renders/oblicuos-light.png); aprobado visual; pendiente de integración |
+| 035 | Oblicuos | Pantalla oscura | [render dark](tipo-nav-v2/renders/oblicuos-dark.png); aprobado visual; pendiente de integración |
 | 036 | Dorsales | Foto hero | [aprobados/21-dorsales-hero-espalda.png](aprobados/21-dorsales-hero-espalda.png); integrado |
 | 037 | Dorsales | Medallón anatómico | [lote-40/candidatas/35-dorsales-anatomia.png](lote-40/candidatas/35-dorsales-anatomia.png); integrado |
 | 038 | Dorsales | Anatomía de tarjeta | [lote-40/candidatas/36-dorsales-anatomia-3d.png](lote-40/candidatas/36-dorsales-anatomia-3d.png); integrado |
 | 039 | Dorsales | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
 | 040 | Dorsales | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
-| 041 | Lumbares | Foto hero | [lote-40/candidatas/21-lumbares-hero.png](lote-40/candidatas/21-lumbares-hero.png); en revisión |
-| 042 | Lumbares | Medallón anatómico | [lote-40/candidatas/22-lumbares-anatomia.png](lote-40/candidatas/22-lumbares-anatomia.png); en revisión |
-| 043 | Lumbares | Anatomía de tarjeta | [lote-40/candidatas/23-lumbares-anatomia-3d.png](lote-40/candidatas/23-lumbares-anatomia-3d.png); en revisión |
-| 044 | Lumbares | Pantalla clara | [render light](tipo-nav-v2/renders/lumbares-light.png); en revisión |
-| 045 | Lumbares | Pantalla oscura | [render dark](tipo-nav-v2/renders/lumbares-dark.png); en revisión |
+| 041 | Lumbares | Foto hero | [lote-40/candidatas/21-lumbares-hero.png](lote-40/candidatas/21-lumbares-hero.png); aprobado visual; pendiente de integración |
+| 042 | Lumbares | Medallón anatómico | [lote-40/candidatas/22-lumbares-anatomia.png](lote-40/candidatas/22-lumbares-anatomia.png); aprobado visual; pendiente de integración |
+| 043 | Lumbares | Anatomía de tarjeta | [lote-40/candidatas/23-lumbares-anatomia-3d.png](lote-40/candidatas/23-lumbares-anatomia-3d.png); aprobado visual; pendiente de integración |
+| 044 | Lumbares | Pantalla clara | [render light](tipo-nav-v2/renders/lumbares-light.png); aprobado visual; pendiente de integración |
+| 045 | Lumbares | Pantalla oscura | [render dark](tipo-nav-v2/renders/lumbares-dark.png); aprobado visual; pendiente de integración |
 | 046 | Glúteos | Foto hero | [lote-40/candidatas/25-gluteos-hero.png](lote-40/candidatas/25-gluteos-hero.png); integrado |
 | 047 | Glúteos | Medallón anatómico | [lote-40/candidatas/26-gluteos-anatomia.png](lote-40/candidatas/26-gluteos-anatomia.png); integrado |
 | 048 | Glúteos | Anatomía de tarjeta | [lote-40/candidatas/27-gluteos-anatomia-3d.png](lote-40/candidatas/27-gluteos-anatomia-3d.png); integrado |
 | 049 | Glúteos | Pantalla clara | Vista conectada por Claude; capturas web en su rama; integrado |
 | 050 | Glúteos | Pantalla oscura | Vista conectada por Claude; capturas web en su rama; integrado |
-| 051 | Cuádriceps | Foto hero | [lote-40/candidatas/40-cuadriceps-hero.png](lote-40/candidatas/40-cuadriceps-hero.png); en revisión |
-| 052 | Cuádriceps | Medallón anatómico | [lote-40/candidatas/40a-cuadriceps-anatomia.png](lote-40/candidatas/40a-cuadriceps-anatomia.png); en revisión |
-| 053 | Cuádriceps | Anatomía de tarjeta | [lote-40/candidatas/40b-cuadriceps-anatomia-3d.png](lote-40/candidatas/40b-cuadriceps-anatomia-3d.png); en revisión |
-| 054 | Cuádriceps | Pantalla clara | [render light](tipo-nav-v2/renders/cuadriceps-light.png); en revisión |
-| 055 | Cuádriceps | Pantalla oscura | [render dark](tipo-nav-v2/renders/cuadriceps-dark.png); en revisión |
+| 051 | Cuádriceps | Foto hero | [lote-40/candidatas/40-cuadriceps-hero.png](lote-40/candidatas/40-cuadriceps-hero.png); aprobado visual; pendiente de integración |
+| 052 | Cuádriceps | Medallón anatómico | [lote-40/candidatas/40a-cuadriceps-anatomia.png](lote-40/candidatas/40a-cuadriceps-anatomia.png); aprobado visual; pendiente de integración |
+| 053 | Cuádriceps | Anatomía de tarjeta | [lote-40/candidatas/40b-cuadriceps-anatomia-3d.png](lote-40/candidatas/40b-cuadriceps-anatomia-3d.png); aprobado visual; pendiente de integración |
+| 054 | Cuádriceps | Pantalla clara | [render light](tipo-nav-v2/renders/cuadriceps-light.png); aprobado visual; pendiente de integración |
+| 055 | Cuádriceps | Pantalla oscura | [render dark](tipo-nav-v2/renders/cuadriceps-dark.png); aprobado visual; pendiente de integración |
 | 056 | Isquiotibiales | Foto hero | [lote-40/correcciones/28b-isquiotibiales-hero-posterior.png](lote-40/correcciones/28b-isquiotibiales-hero-posterior.png); integrado |
 | 057 | Isquiotibiales | Medallón anatómico | [lote-40/candidatas/29-isquiotibiales-anatomia.png](lote-40/candidatas/29-isquiotibiales-anatomia.png); integrado |
 | 058 | Isquiotibiales | Anatomía de tarjeta | [lote-40/candidatas/30-isquiotibiales-anatomia-3d.png](lote-40/candidatas/30-isquiotibiales-anatomia-3d.png); integrado |
@@ -89,8 +89,8 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 076 | Ficha de alimento | sin foto o error | Candidatos mantequilla y error en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
 | 077 | Entrenar | atlas frontal | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
 | 078 | Entrenar | atlas posterior | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
-| 079 | Entrenar | rutina a ejercicio | Candidato Pectorales claro/oscuro a 390/320 en `REVISION-PECTORALES-FLUJOS.md`; ruta ilustrativa, revisar Marcos y Claude |
-| 080 | Entrenar | reproductor y variante | Candidato Pectorales claro/oscuro a 390/320; variantes reales Marcos/Mujer, MP4 existente; sin prueba de reproducción |
+| 079 | Entrenar | rutina a ejercicio | Segunda muestra HD con controles de profundidad en `REVISION-PECTORALES-FLUJOS-3D.md`; candidata, ruta ilustrativa; revisar Marcos |
+| 080 | Entrenar | reproductor y variante | Segunda muestra HD claro/oscuro a 390/320 y scroll; candidata, variantes Marcos/Mujer y MP4 existente; sin prueba de reproducción |
 | 081 | Suplementos | nueve categorías | Nueve categorías y búsqueda candidatas en `sesion-2/REVISION.md`; iconos de respaldo, conteos cotejados; una muestra fotográfica de Proteínas pendiente de aprobar |
 | 082 | Suplementos | detalle de ingrediente | Ficha de espirulina ampliada y estados claro/oscuro 390/320 en `sesion-2/REVISION.md`; sin dosis, fuente oficial; candidata |
 | 083 | Suplementos | sin foto | Valeriana sin foto individual, precauciones, fuente oficial y estados en `sesion-2/REVISION.md`; candidata |
@@ -120,6 +120,8 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 4. Generar con Imagen de ChatGPT solo fotografías o anatomías que el inventario demuestre ausentes. Mostrar originales HD aquí antes de integración. Herramientas con créditos requieren presupuesto y autorización aparte.
 
 La aprobación, la conexión y la prueba en teléfono son tres estados diferentes. Las zonas con anatomías ilustrativas no representan certificación clínica.
+
+**Corte del 27 nov:** las filas 031–035, 041–045 y 051–055 registran la aprobación visual de Marcos de las seis composiciones de Oblicuos, Lumbares y Cuádriceps y sus originales exactos según `aprobados/APROBACION-OBLICUOS-LUMBARES-CUADRICEPS-27.md`. Claude aún no ha acreditado integración de esos tres detalles ni prueba en teléfono. Las filas 079–080 siguen candidatas aunque se haya reexportado su HTML. Esta tabla de alcance no cuenta capturas de control como diseños distintos.
 
 ## Primer avance nuevo sin créditos
 

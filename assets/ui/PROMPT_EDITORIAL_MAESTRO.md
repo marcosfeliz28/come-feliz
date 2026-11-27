@@ -2,6 +2,8 @@
 
 Estado: dirección visual preferida por Marcos tras revisar la pantalla «Hoy» el 25 de noviembre de 2026. No equivale a aprobar la pantalla ni los activos individuales.
 
+**Lectura por pieza:** antes de generar o retocar una imagen, releer `RECORDATORIO-DIRECCION-Y-CHEQUEO.md`, esta página y la referencia aprobada específica. Aplicar tres pases trazables por hash final; una revisión de archivo y una captura no acreditan interacción o teléfono. Los lotes de 5–10 se muestran con cada pieza identificada; la aprobación cubre solo los IDs expresamente aceptados.
+
 ## Prompt base para Imagen de ChatGPT
 
 Crea o edita **[PIEZA]** de COME FELIZ para **[ÁREA Y ESTADO]**, conservando el contenido funcional confirmado en el repositorio y la composición específica que Marcos haya aprobado para esa pieza.
@@ -14,7 +16,7 @@ La dirección es la de una **revista médica contemporánea de alta gama aplicad
 
 **Interfaz.** Para pantallas, muestra el flujo real y el texto español exacto del catálogo o del brief, con estados vacío, carga y error cuando correspondan. Navegación global: Hoy, Progreso, Registrar (central), Coach y Ajustes. Prepara una vista completa 390×844 en claro y otra en oscuro; especifica por separado tamaños, colores, espaciado y activos. La imagen generada es solo referencia visual: la interfaz final debe quedar en código y vectores. Para piezas fotográficas destinadas a la app, genera sin letras dentro de la foto; textos y controles van en código.
 
-**Entrega y control.** Produce una candidata HD por vez y muéstrala directamente en esta conversación. Marcos aprueba o pide cambios de cada imagen antes de entregarla a Claude, integrarla o publicarla. Tras aprobar, entrega foto e iconos por separado, sus tamaños 1024 y 384 cuando aplique y una ficha de medidas/colores; nunca extraigas como activo final una foto borrosa de una maqueta. Indica qué es ilustrativo, qué está integrado y qué falta probar en teléfono. Usa primero Imagen de ChatGPT; cualquier herramienta con créditos requiere cotización previa y autorización específica. Mantén los videos existentes y no generes duplicados.
+**Entrega y control.** Produce y audita cada candidata HD individualmente; presenta a Marcos grupos de cinco a diez imágenes identificadas y visibles en esta conversación, conforme a su instrucción posterior. Registra cuáles aceptó expresamente antes de entregarlas a Claude, integrarlas o publicarlas. Tras aprobar, entrega foto e iconos por separado, sus tamaños 1024 y 384 cuando aplique y una ficha de medidas/colores; nunca extraigas como activo final una foto borrosa de una maqueta. Indica qué es ilustrativo, qué está integrado y qué falta probar en teléfono. Usa primero Imagen de ChatGPT; cualquier herramienta con créditos requiere cotización previa y autorización específica. Mantén los videos existentes y no generes duplicados.
 
 **Rechazo automático de la candidata:** texto mal escrito o inventado, números alterados, foto dominicana irreconocible, material falso, vidrio plástico, anatomía defectuosa, contraste insuficiente, detalles decorativos que ocupen el lugar del contenido, nombre o retrato de Marcos sin su foto, sello de «aprobado» sin decisión suya.
 
@@ -45,3 +47,7 @@ Marcos aprobó en conjunto las cinco variantes claras y seis fotos independiente
 - Fotografías sin texto: tejido y costuras de ropa, goma y cordones de calzado, poros y cabello, esmalte y moteado de cerámica, granos de arroz, piel de habichuela, microtextura del aguacate, metal y goma de mancuernas, espesor y refracción del cristal. Luz lateral de estudio consistente y sombras de contacto que sitúen cada objeto en su plano.
 - La mayor riqueza de detalle se concentra en la imagen editorial y los objetos; la interfaz conserva retícula, texto y controles nítidos y planos. En móvil, el detalle debe seguir visible a tamaño real sin ruido ni saturación.
 - Cada nueva pieza se muestra aquí en HD y recibe su propio control de aceptación. Archivar el **original generado** al aprobarlo y registrar SHA, dimensiones y ruta; nunca regenerar silenciosamente una pieza aprobada ni extraer una foto de su maqueta. Si no se puede recuperar el original, documentar la limitación y pedir nueva aprobación de cualquier reconstrucción.
+
+## Botones tridimensionales y animación · instrucción de Marcos del 27 nov 2026
+
+Marcos aprobó las vistas de Oblicuos, Lumbares y Cuádriceps y pidió que **cada detalle y cada botón 3D animado tenga alta definición y calidad real**. Para los próximos diseños, representar profundidad física sobria en los controles: superficie mate, bisel fino, luz superior discreta y sombra corta de contacto. La respuesta al tacto desplaza el botón aproximadamente 2 px y acorta la sombra; el texto y el icono siguen siendo vectoriales y nítidos. Evitar brillo de plástico, sombras flotantes, rebotes exagerados y animación ornamental. Mantener al menos 16 px de texto y 48 px de objetivo táctil; comprobar reposo, pulsado, foco, carga, deshabilitado, claro, oscuro y movimiento reducido. El nuevo tratamiento interactivo se revisa por separado de las seis pantallas ya aprobadas y no altera sus imágenes originales.
