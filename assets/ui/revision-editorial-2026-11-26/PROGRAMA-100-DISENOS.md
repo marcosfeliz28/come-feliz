@@ -78,22 +78,22 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | --- | --- | --- | --- |
 | 066 | Hoy | portada clara | Referencia aprobada y código conectado; validar teléfono |
 | 067 | Hoy | portada oscura | Referencia aprobada y código conectado; validar teléfono |
-| 068 | Hoy | sin registros y sin movimiento | Pendiente de cotejo y diseño; reutilizar activos |
-| 069 | Hoy | carga y error | Pendiente de cotejo y diseño; reutilizar activos |
-| 070 | Registrar | diario claro | Pendiente de cotejo y diseño; reutilizar activos |
-| 071 | Registrar | diario oscuro | Pendiente de cotejo y diseño; reutilizar activos |
-| 072 | Registrar | escáner | Pendiente de cotejo y diseño; reutilizar activos |
-| 073 | Registrar | voz | Pendiente de cotejo y diseño; reutilizar activos |
-| 074 | Ficha de alimento | foto y macros | Pendiente de cotejo y diseño; reutilizar activos |
-| 075 | Ficha de alimento | porción editable | Pendiente de cotejo y diseño; reutilizar activos |
-| 076 | Ficha de alimento | sin foto o error | Pendiente de cotejo y diseño; reutilizar activos |
+| 068 | Hoy | sin registros y sin movimiento | Candidato claro/oscuro en `REVISION-HOY-ESTADOS.md`; espera revisión |
+| 069 | Hoy | carga y error | Candidatos claro/oscuro en `REVISION-HOY-ESTADOS.md`; espera revisión |
+| 070 | Registrar | diario claro | Candidato en `registrar-estados.html`; captura HD en `renders/registro-diary-light.png`; espera revisión |
+| 071 | Registrar | diario oscuro | Candidato en `registrar-estados.html`; captura HD en `renders/registro-diary-dark.png`; espera revisión |
+| 072 | Registrar | escáner | Candidato claro/oscuro y permiso de cámara en `REVISION-REGISTRAR-ESTADOS.md`; espera revisión |
+| 073 | Registrar | voz | Candidato claro/oscuro y control 320 en `REVISION-REGISTRAR-ESTADOS.md`; espera revisión |
+| 074 | Ficha de alimento | foto y macros | Candidato pollo claro/oscuro en `REVISION-FICHAS-SIN-CREDITOS.md`; foto ilustrativa; espera revisión |
+| 075 | Ficha de alimento | porción editable | Candidato pollo en `REVISION-FICHAS-SIN-CREDITOS.md`; espera revisión |
+| 076 | Ficha de alimento | sin foto o error | Candidatos mantequilla y error en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
 | 077 | Entrenar | atlas frontal | Atlas 3D existente; diseñar sin sustituir su geometría |
 | 078 | Entrenar | atlas posterior | Atlas 3D existente; diseñar sin sustituir su geometría |
 | 079 | Entrenar | rutina a ejercicio | Pendiente de cotejo y diseño; reutilizar activos |
 | 080 | Entrenar | reproductor y variante | Pendiente de cotejo y diseño; reutilizar activos |
 | 081 | Suplementos | nueve categorías | SVG de nueve categorías existentes; revisar tamaño móvil |
-| 082 | Suplementos | detalle de ingrediente | Pendiente de cotejo y diseño; reutilizar activos |
-| 083 | Suplementos | sin foto | Pendiente de cotejo y diseño; reutilizar activos |
+| 082 | Suplementos | detalle de ingrediente | Candidato espirulina claro/oscuro en `REVISION-FICHAS-SIN-CREDITOS.md`; espera revisión |
+| 083 | Suplementos | sin foto | Candidato valeriana con icono Plantas en `REVISION-FICHAS-FALLBACKS.md`; espera revisión |
 | 084 | Progreso | portada clara | Referencia editorial existente; cotejar con código |
 | 085 | Progreso | portada oscura | Referencia editorial existente; cotejar con código |
 | 086 | Progreso | peso y gráfica | Muestras H5 existentes; cotejar estados reales |
@@ -126,3 +126,5 @@ La aprobación, la conexión y la prueba en teléfono son tres estados diferente
 El [selector editorial de 13 zonas](REVISION-SELECTOR-13-ZONAS.md) tiene seis vistas HD claro/oscuro y 26 fuentes existentes verificadas. Es un prototipo adicional para comparar la entrada al cuerpo; no se cuenta como atlas 3D implementado ni como 13 diseños nuevos. Espera la revisión de Marcos antes de entregarlo para integración.
 
 Las [fichas de pollo y espirulina](REVISION-FICHAS-SIN-CREDITOS.md) añaden cuatro portadas claro/oscuro, dos vistas desplazadas y dos controles a 320 px. Son candidatas para los renglones de ficha de alimento y suplementos de este registro; las ocho capturas no representan ocho funciones terminadas. Coste: cero créditos. Falta aprobación e integración.
+
+El [catálogo del cuerpo](REVISION-CUERPO-26-VISTAS.md) ya contiene las 26 variantes de pantalla para las trece zonas, en claro y oscuro, exportadas desde un solo selector editable. Son los dos renglones de vista por zona de los 65 previstos; no se cuentan como 26 fotografías nuevas. Las fuentes de diez zonas están aprobadas, tres siguen en revisión y ninguna de estas 26 composiciones nuevas está integrada por Claude.
