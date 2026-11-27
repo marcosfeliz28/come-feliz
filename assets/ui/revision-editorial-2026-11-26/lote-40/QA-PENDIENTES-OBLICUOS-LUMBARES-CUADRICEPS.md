@@ -17,3 +17,7 @@ Fuente de app cotejada: `origin/claude/expo-calorie-counter-app-8ltevm` en `9aec
 - Los seis PNG de interfaz son referencias; foto y anatomías quedan separadas y texto, controles e iconos permanecen en HTML/CSS/SVG. No hay navegación, reproducción ni prueba en teléfono en esta ficha. No se modificó `src`, atlas ni medios de producción; cero créditos nuevos.
 
 **Próxima decisión:** mostrar a Marcos las anatomías y composiciones candidatas de estas tres zonas. No conectar `obliques`, `lowerBack` ni `quads` hasta aprobación específica de las piezas que faltan. Claude ya está corrigiendo por separado el halo de tarjeta oscura y el subtítulo de las zonas integradas; esta ficha no duplica ese trabajo.
+
+## Actualización de estado
+
+Marcos vio las seis composiciones finales y respondió «Me parece en perfecta, puedes proseguir». La aprobación visual exacta y los SHA de las fuentes usadas quedaron en [APROBACION-OBLICUOS-LUMBARES-CUADRICEPS-27.md](../aprobados/APROBACION-OBLICUOS-LUMBARES-CUADRICEPS-27.md). La tabla superior conserva el estado que tenía **durante el QA**; para integración rige la ficha de aprobación. Siguen pendientes las pruebas de app y teléfono.
