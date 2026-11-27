@@ -1,0 +1,67 @@
+{
+  "id": "formulario-review-dark-390",
+  "spec": {
+    "id": "formulario-review-dark-390",
+    "page": "formulario",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "stage": "review",
+    "brief": "Resumen de las ocho respuestas ilustrativas, comparación con preguntas reales, acciones Corregir por respuesta, consentimiento sin seleccionar y envío explícito; muestra rotulada; no datos reales. Revisión completa con desplazamiento válido y sin CTA que aparente envío confirmado."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=formulario&theme=dark&lang=es&state=ready&stage=review",
+  "time": "2026-11-27T10:10:44.984Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/formulario-review-dark-390.png",
+  "sha256": "1fe518c433771c35ec590ee40cff76d5bdd05b0f99e6870912b3568abccc9653",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "cb0d4f2b870d4676182b2e3c2230b3166a40a65947730d4427408749d9d061a4",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Revisa tus respuestas",
+    "contentHeight": 1584,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:12:00.636787+00:00",
+    "evidence": "Cinco filas completas con Editar en eje derecho asociado, muestra explícita, jerarquía clara y respuestas sin datos reales. Tema oscuro mantiene subtítulos y valores diferenciados sin palabras aisladas nuevas."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/formulario-review-dark-390-independent.md",
+    "sha256": "1fe518c433771c35ec590ee40cff76d5bdd05b0f99e6870912b3568abccc9653"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:12:00.636787+00:00",
+    "sha256": "1fe518c433771c35ec590ee40cff76d5bdd05b0f99e6870912b3568abccc9653",
+    "evidence": "Reabierto SHA1fe518c4…c9653 tras A/B PASS. Ocho respuestas y acciones llegan por scroll; DOM390nominal/320200 confirma objetivos, gate desmarcado y envío bloqueado, guardar vuelve al resumen. No petición externa ni envío real."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/formulario-review-dark-390-product.md",
+    "sha256": "1fe518c433771c35ec590ee40cff76d5bdd05b0f99e6870912b3568abccc9653"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "minerales",
+  "sourceGenerated": "/workspace/generated_images/exec-c0c72f0b-8e69-4c9e-b4e1-bcf3ba3fa3c3.png",
+  "time": "2026-11-27T08:30:26.096223+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "candidate-awaiting-independent-review",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/minerales-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2314499,
+      "sha256": "1553e259b3bc4350e854bbba4ac4e84ef96a5799e5ca4a72924e87e47945cdb5"
+    },
+    {
+      "file": "art/minerales-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 177324,
+      "sha256": "4b0db07111ab99a0bb548af3ed78e9639dd03acc31dbd0b1b51af6212d83e4ed"
+    },
+    {
+      "file": "art/minerales-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 29786,
+      "sha256": "b1f0dfc4c26b8ef98d4493cac6e0a4a7c3f32b4d5a2998ef4b29e2c2ede6a413"
+    }
+  ]
+}

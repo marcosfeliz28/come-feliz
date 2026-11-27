@@ -1,0 +1,17 @@
+{
+  "scope": "Solo rama CF.page=categorias del header en core.js",
+  "change": "Marca sola. Eliminado span.back con chevron y referencia /progress sin interacción",
+  "reason": "Evitar apariencia de Atrás que no navega dentro de prototipo de11vistas",
+  "integrationLimit": "Origen Progreso se declara fuera de la pantalla; integración app deberá conservar su navegación real",
+  "withdrawn": [
+    "3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55",
+    "6eab489772b332c622e8e29f104ba9ee681d7dcbf10fc8383e8d2f2f18f1ea65",
+    "fab6f1204c9fcbd2a42001b101e89399ccc72211a81cef96d5b2c90b74ae99ae"
+  ],
+  "replacements": [
+    "2b8651f8a89b5353277ca36ac6861d5f5e452b36a237d62a989f31943f95c161",
+    "53b7f7ec4ec5dae099bae065c03c1f0a85fa259b951d1e7293b75ace5f78728b",
+    "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42"
+  ],
+  "unchanged": "Demás vistas no usan esta rama; fuentes reales anteriores preservadas, sin atribuir nuevo core a otros renders."
+}

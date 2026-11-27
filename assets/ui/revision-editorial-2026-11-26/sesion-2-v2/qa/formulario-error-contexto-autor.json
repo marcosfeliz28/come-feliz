@@ -1,0 +1,298 @@
+{
+  "time": "2026-11-27T10:16:43.514Z",
+  "reviewer": "/root/editorial_forms_chat · autor",
+  "scope": "DOM web local scroll=end sin capturas; palabra Ejemplo/Example visible en CTA; título puede quedar fuera al200 y botón parcialmente en320ES200; conserva8respuestas; no teléfono",
+  "moduleSha256": "74a3bdcda65267247dc31bdb0f530e55de126f3eb3cb77f1171039a56e296476",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "width": 320,
+      "lang": "es",
+      "textScale": 1,
+      "text": "No se pudo enviar · Ejemplo",
+      "rows": 8,
+      "content": [
+        63,
+        700
+      ],
+      "title": [
+        278.171875,
+        298.171875,
+        30,
+        238.625
+      ],
+      "retryText": "Reintentar · Ejemplo",
+      "exampleWord": [
+        415.265625,
+        437.265625,
+        176.609375,
+        240.84375
+      ],
+      "exampleFullyVisible": true,
+      "retry": [
+        399.734375,
+        453.734375
+      ],
+      "retryFullyVisible": true,
+      "labelFullyVisible": true,
+      "labelPartlyVisible": true,
+      "titleOverflow": false,
+      "scrollTop": 1249,
+      "scrollHeight": 1886,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "es",
+      "textScale": 2,
+      "text": "No se pudo enviar · Ejemplo",
+      "rows": 8,
+      "content": [
+        112.59375,
+        684
+      ],
+      "title": [
+        -236.65625,
+        -148.25,
+        30,
+        298.328125
+      ],
+      "retryText": "Reintentar · Ejemplo",
+      "exampleWord": [
+        152.6875,
+        196.6875,
+        95.765625,
+        224.21875
+      ],
+      "exampleFullyVisible": true,
+      "retry": [
+        92.78125,
+        212.59375
+      ],
+      "retryFullyVisible": false,
+      "labelFullyVisible": false,
+      "labelPartlyVisible": false,
+      "titleOverflow": false,
+      "scrollTop": 4218,
+      "scrollHeight": 4789,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "textScale": 1,
+      "text": "Could not send · Example",
+      "rows": 8,
+      "content": [
+        63,
+        700
+      ],
+      "title": [
+        300.796875,
+        320.796875,
+        30,
+        220.953125
+      ],
+      "retryText": "Retry · Example",
+      "exampleWord": [
+        437.890625,
+        459.890625,
+        153.890625,
+        222.640625
+      ],
+      "exampleFullyVisible": true,
+      "retry": [
+        422.359375,
+        476.359375
+      ],
+      "retryFullyVisible": true,
+      "labelFullyVisible": true,
+      "labelPartlyVisible": true,
+      "titleOverflow": false,
+      "scrollTop": 1180,
+      "scrollHeight": 1817,
+      "verdict": "PASS"
+    },
+    {
+      "width": 320,
+      "lang": "en",
+      "textScale": 2,
+      "text": "Could not send · Example",
+      "rows": 8,
+      "content": [
+        112.59375,
+        684
+      ],
+      "title": [
+        -145.0625,
+        -56.65625,
+        30,
+        273.046875
+      ],
+      "retryText": "Retry · Example",
+      "exampleWord": [
+        198.375,
+        242.375,
+        147.8125,
+        285.28125
+      ],
+      "exampleFullyVisible": true,
+      "retry": [
+        184.375,
+        258.28125
+      ],
+      "retryFullyVisible": true,
+      "labelFullyVisible": false,
+      "labelPartlyVisible": false,
+      "titleOverflow": false,
+      "scrollTop": 4163,
+      "scrollHeight": 4734,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "textScale": 1,
+      "text": "No se pudo enviar · Ejemplo",
+      "rows": 8,
+      "content": [
+        63,
+        844
+      ],
+      "title": [
+        445.453125,
+        465.453125,
+        34,
+        242.625
+      ],
+      "retryText": "Reintentar · Ejemplo",
+      "exampleWord": [
+        582.546875,
+        604.546875,
+        211.609375,
+        275.84375
+      ],
+      "exampleFullyVisible": true,
+      "retry": [
+        567.015625,
+        621.015625
+      ],
+      "retryFullyVisible": true,
+      "labelFullyVisible": true,
+      "labelPartlyVisible": true,
+      "titleOverflow": false,
+      "scrollTop": 949,
+      "scrollHeight": 1730,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "es",
+      "textScale": 2,
+      "text": "No se pudo enviar · Ejemplo",
+      "rows": 8,
+      "content": [
+        63,
+        828
+      ],
+      "title": [
+        -46.5,
+        41.90625,
+        34,
+        321.34375
+      ],
+      "retryText": "Reintentar · Ejemplo",
+      "exampleWord": [
+        342.84375,
+        386.84375,
+        130.765625,
+        259.21875
+      ],
+      "exampleFullyVisible": true,
+      "retry": [
+        282.9375,
+        402.75
+      ],
+      "retryFullyVisible": true,
+      "labelFullyVisible": false,
+      "labelPartlyVisible": false,
+      "titleOverflow": false,
+      "scrollTop": 3614,
+      "scrollHeight": 4379,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "textScale": 1,
+      "text": "Could not send · Example",
+      "rows": 8,
+      "content": [
+        63,
+        844
+      ],
+      "title": [
+        445.078125,
+        465.078125,
+        34,
+        224.953125
+      ],
+      "retryText": "Retry · Example",
+      "exampleWord": [
+        582.171875,
+        604.171875,
+        188.890625,
+        257.640625
+      ],
+      "exampleFullyVisible": true,
+      "retry": [
+        566.640625,
+        620.640625
+      ],
+      "retryFullyVisible": true,
+      "labelFullyVisible": true,
+      "labelPartlyVisible": true,
+      "titleOverflow": false,
+      "scrollTop": 903,
+      "scrollHeight": 1684,
+      "verdict": "PASS"
+    },
+    {
+      "width": 390,
+      "lang": "en",
+      "textScale": 2,
+      "text": "Could not send · Example",
+      "rows": 8,
+      "content": [
+        63,
+        828
+      ],
+      "title": [
+        92.484375,
+        180.890625,
+        34,
+        277.046875
+      ],
+      "retryText": "Retry · Example",
+      "exampleWord": [
+        435.921875,
+        479.921875,
+        182.8125,
+        320.28125
+      ],
+      "exampleFullyVisible": true,
+      "retry": [
+        421.921875,
+        495.828125
+      ],
+      "retryFullyVisible": true,
+      "labelFullyVisible": true,
+      "labelPartlyVisible": true,
+      "titleOverflow": false,
+      "scrollTop": 3327,
+      "scrollHeight": 4092,
+      "verdict": "PASS"
+    }
+  ],
+  "jsErrors": []
+}

@@ -1,0 +1,29 @@
+{
+  "piece": "familia-categorias-prueba-vectorial",
+  "time": "2026-11-27T11:21:21.725891+00:00",
+  "specificBrief": "Corrección del mismo PDF A4: conservar las nueve fotos originales exactas y rejilla; Title propio de categorías; instancias estáticas temporales de fuentes OFL, originales intactos y nombres derivados propios. Texto vectorial mínimo12pt, sin Type3 en versión final; verificar pdffonts realmente. Rechazo V1 archivado íntegro. Medir resolución efectiva, fuentes Unicode incrustadas, acentos y paginación; no CMYK ni aval de revista. Después autor, B editorial, A producto y reapertura/hash antes del siguiente PDF.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+      "characters": 9110
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+      "sha256": "fb083c44a01e53e93c7216ec7d5b116c1abae45277eb4d98e7c83ca1433b6195",
+      "characters": 2967
+    },
+    {
+      "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+      "characters": 6887
+    },
+    {
+      "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+      "characters": 10014
+    }
+  ],
+  "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+  "status": "preflight"
+}

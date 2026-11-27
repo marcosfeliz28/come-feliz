@@ -1,0 +1,65 @@
+{
+  "id": "elegibilidad-light-390",
+  "spec": {
+    "id": "elegibilidad-light-390",
+    "page": "elegibilidad",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar preguntas/consentimiento con código; cinco preguntas para perfil no especificado, ninguna respuesta inicial preseleccionada. Aviso provisional compacto y honesto sin alegar revisión clínica. Controles propios, etiquetas legibles y sin leyendas atravesando marcos."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=elegibilidad&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T09:27:02.185Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/elegibilidad-light-390.png",
+  "sha256": "fc70f6a4391a0d90e931fe8adff9aa83fda230e22252fcc9d2d17c2270b95811",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "3d306ef37eab33754d1c82e035ba74b43627736eebef8e16b96a7b1fe0347f7f",
+    "modules/coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+    "modules/forms-chat.js": "176699ce5119d366caac825d8f6802a0266053b711de78a9b59fed0bfb3b0f4e",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Antes de comprar",
+    "contentHeight": 1426,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:27:58.205966+00:00",
+    "evidence": "Cuestionario sobrio con radios propios, sin selección inicial y badge ejemplo compacto. Segunda pregunta corregida localmente manteniendo o atracones como unidad; fuente y tamaño no se alteran."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/elegibilidad-light-390-independent.md",
+    "sha256": "fc70f6a4391a0d90e931fe8adff9aa83fda230e22252fcc9d2d17c2270b95811"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:27:58.205966+00:00",
+    "sha256": "fc70f6a4391a0d90e931fe8adff9aa83fda230e22252fcc9d2d17c2270b95811",
+    "evidence": "Reabierto SHA fc70f6a4…95811 después de A/B PASS sobre nuevos bytes. V1 archivado; DOM de autor8 escenarios sin overflow y producto verifica consentimiento, respuestas conservadas y ausencia de envío. Corrección tipográfica resuelta."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/elegibilidad-light-390-product.md",
+    "sha256": "fc70f6a4391a0d90e931fe8adff9aa83fda230e22252fcc9d2d17c2270b95811"
+  }
+}

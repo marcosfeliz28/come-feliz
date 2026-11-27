@@ -1,0 +1,308 @@
+{
+  "sourceCommit": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+  "scope": "DOM only, no image exports, no app/server/phone",
+  "cases": 28,
+  "errors": [],
+  "rows": [
+    {
+      "fixture": {
+        "page": "coach"
+      },
+      "lang": "es",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "access": "coach"
+      },
+      "lang": "es",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "codeRedemption": "off"
+      },
+      "lang": "es",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "chat": "on"
+      },
+      "lang": "es",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "personalPlan": "refunded"
+      },
+      "lang": "es",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "servicios"
+      },
+      "lang": "es",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "servicios",
+        "exampleGuide": "on"
+      },
+      "lang": "es",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach"
+      },
+      "lang": "es",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "access": "coach"
+      },
+      "lang": "es",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "codeRedemption": "off"
+      },
+      "lang": "es",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "chat": "on"
+      },
+      "lang": "es",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "personalPlan": "refunded"
+      },
+      "lang": "es",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "servicios"
+      },
+      "lang": "es",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "servicios",
+        "exampleGuide": "on"
+      },
+      "lang": "es",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach"
+      },
+      "lang": "en",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "access": "coach"
+      },
+      "lang": "en",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "codeRedemption": "off"
+      },
+      "lang": "en",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "chat": "on"
+      },
+      "lang": "en",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "personalPlan": "refunded"
+      },
+      "lang": "en",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "servicios"
+      },
+      "lang": "en",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "servicios",
+        "exampleGuide": "on"
+      },
+      "lang": "en",
+      "width": 390,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach"
+      },
+      "lang": "en",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "access": "coach"
+      },
+      "lang": "en",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "codeRedemption": "off"
+      },
+      "lang": "en",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "chat": "on"
+      },
+      "lang": "en",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "coach",
+        "personalPlan": "refunded"
+      },
+      "lang": "en",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "servicios"
+      },
+      "lang": "en",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    },
+    {
+      "fixture": {
+        "page": "servicios",
+        "exampleGuide": "on"
+      },
+      "lang": "en",
+      "width": 320,
+      "overflow": false,
+      "small": [],
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "Solo page-chat section[aria-busy=true] .message y .mine",
+  "change": "width80%/66% y min-width0 para contenedores antes colapsados32CSS",
+  "priorSHA": "81050657386a63ce31739266c9ee331427d341790aa342266e6093bdf10b969f",
+  "unaffected": "No modifica mensajes nominales ni estados vacío/error/off, ni otras páginas. Se preservan hashes de fuentes reales en capturas anteriores.",
+  "intermediateSHA": "3039d1f5a8a8703d879e9805c789c08994d53a84e3f51d99dbf4c176c6385dbd",
+  "candidateSHA": "43b1ba008747fb060aa787be6da6976d2247c8feeef86647abf7b5e9d14dc2f1",
+  "additionalChange": "SOLO .message.mine .skeleton en aria-busy usa --control para no desaparecer sobre --soft"
+}

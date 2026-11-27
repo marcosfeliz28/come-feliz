@@ -1,0 +1,6 @@
+{
+  "time": "2026-11-27T12:08:53.265548+00:00",
+  "file": "qa/historial/cierre-documental/revision-antes-ancho-real.html",
+  "sha256": "22c52d5910e8a484fa209047f2e59602a7dbb2d1fe242dd9419620a672e72422",
+  "reason": "El max-width del iframe encogía su viewport real en una ventana móvil; se corrige solo el visor, sin cambiar fuentes UI,PNG oPDF."
+}

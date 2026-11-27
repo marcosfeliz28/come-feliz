@@ -1,0 +1,20 @@
+{
+  "time": "2026-11-27T10:42:02.201742+00:00",
+  "scope": "comparación DOM de encabezados y reversión exacta de lede; sin capturas",
+  "moduleSha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+  "priorHashReconstructedByRestoringOnlyLede": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+  "changed": [
+    "formulario-light-390",
+    "formulario-dark-390",
+    "formulario-en-dark-320"
+  ],
+  "unchanged": [
+    "formulario-review-light-390",
+    "formulario-review-dark-390",
+    "formulario-send-error-dark-390",
+    "formulario-review-en-light-320-text200"
+  ],
+  "noReadPromiseInHeadings": true,
+  "reviewRowsRetained": 8,
+  "verdict": "PASS"
+}

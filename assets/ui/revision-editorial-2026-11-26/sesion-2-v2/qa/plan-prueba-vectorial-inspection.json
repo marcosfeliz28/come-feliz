@@ -1,0 +1,79 @@
+{
+  "id": "plan-prueba-vectorial",
+  "time": "2026-11-27T11:44:34.784241+00:00",
+  "sha256": "71e4590bdff6b651db1aeb503771ddd068b172f06488b6a2f21497fc3e83d8fc",
+  "pdfinfo": "Title:           Come Feliz · Plan personalizado · prueba digital\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Fri Nov 27 11:44:34 2026 UTC\nModDate:         Fri Nov 27 11:44:34 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           3\nEncrypted:       no\nPage size:       594.96 x 841.92 pts (A4)\nPage rot:        0\nFile size:       86630 bytes\nOptimized:       no\nPDF version:     1.4\n",
+  "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+CFPrintSans-normal-W400       CID TrueType      Identity-H       yes yes yes      4  0\nBAAAAA+CFPrintSans-normal-W500       CID TrueType      Identity-H       yes yes yes      6  0\nCAAAAA+CFPrintSerif-normal-W700      CID TrueType      Identity-H       yes yes yes      7  0\nDAAAAA+CFPrintSans-normal-W550       CID TrueType      Identity-H       yes yes yes      8  0\nEAAAAA+CFPrintSerif-normal-W650      CID TrueType      Identity-H       yes yes yes      9  0\nFAAAAA+CFPrintSerif-normal-W600      CID TrueType      Identity-H       yes yes yes     30  0\nGAAAAA+CFPrintSans-normal-W600       CID TrueType      Identity-H       yes yes yes     35  0\n",
+  "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image     520   199  gray    1   8  jpeg   no        10  0   300   300 2422B 2.3%\n   1     1 image     524   199  gray    1   8  jpeg   no        17  0   300   300 2444B 2.3%\n   1     2 image     520   198  gray    1   8  jpeg   no        20  0   300   300 2446B 2.4%\n   1     3 image     524   198  gray    1   8  jpeg   no        23  0   300   300 2472B 2.4%\n   3     4 image    1062   231  gray    1   8  jpeg   no        31  0   300   300 4407B 1.8%\n",
+  "pages": [
+    {
+      "page": 1,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Come Feliz · Prueba digital de diseño candidato ·\n27 nov 2026. Maqueta sin envío real. No es una\npublicación ni revisión clínica.\nAtrás\nCOME FELIZ\nRETOS Y PLANES\nPlan personalizado\nHecho por Marcos para ti.\nVista previa Compra no disponible\nDuración\nQué incluye\nChequeo directo con Marcos: él mismo\nrevisa cómo vas y ajusta tu plan\nDieta personalizada que arma Marcos\npara ti\nRutina personalizada, en casa o en\nel gimnasio\nSeguimiento por WhatsApp: Marcos\nresponde todos los días\nAjuste completo del plan cada 21 días\nEntrega de 24 a 48 horas después del\npago y de enviar tus datos\nUn formulario y, si el plan las\nnecesita, fotos\n4 semanas\n8 semanas\n12 semanas\n16 semanas\n",
+      "preview": "/workspace/pdf-preview/plan-prueba-vectorial/page-1.png",
+      "links": [],
+      "textSpans": 30,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W500",
+        "CFPrintSans-normal-W550",
+        "CFPrintSerif-normal-W650",
+        "CFPrintSerif-normal-W700"
+      ],
+      "textOutsidePage": []
+    },
+    {
+      "page": 2,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Qué no incluye\nNo es atención médica: no sustituye a\ntu médico\nLos resultados son individuales: no son\nuna promesa\nQué necesitas\n−\nTener 18 años o más\nResponder las preguntas de salud antes\nde pagar\nUna cuenta de Apple o Google, cuando la\ncompra esté disponible\nDevoluciones\n−\nTienes 14 días desde la compra para\ncambiar de opinión: te devolvemos todo,\npor cualquier motivo, aunque ya te hayan\nmandado el plan.\nTe devolvemos todo sin que lo pidas si\nMarcos ve que el plan no es adecuado\npara ti, o si no te lo manda en 3 días\nhábiles desde que envías el formulario.\nPasados los 14 días, si todavía no te ha\nmandado nada, te devolvemos todo si lo\npides, sin preguntas. Si ya te mandó una\nparte, te devolvemos las semanas que\nfaltan por mandar.\nSi te enfermas, viajas o te lesionas,\npuedes pausar el plan una vez, hasta\n14 días.\nPasados los 14 días, no hay devolución\npor no ver los resultados esperados:\ndependen de que sigas el plan al pie de la\nletra y son individuales.\n",
+      "preview": "/workspace/pdf-preview/plan-prueba-vectorial/page-2.png",
+      "links": [],
+      "textSpans": 34,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W550",
+        "CFPrintSerif-normal-W650"
+      ],
+      "textOutsidePage": []
+    },
+    {
+      "page": 3,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Devoluciones (continuación)\nPara pedir una devolución, mándale un\ncorreo a Marcos: cada caso se revisa de\nforma individual, fuera de la app.\nEl dinero lo devuelve la tienda donde\npagaste. En iPhone solo tú puedes\npedírselo a Apple, y Apple decide:\nMarcos te dice cómo.\nEsto no limita los derechos que te dan las\nleyes de tu país.\nCorreo para devoluciones:\nmarcos.feliz@gmail.com\nPrecio previsto · 8 semanas\n285 USD\nVerás el precio en la tienda antes de pagar.\nMarcos es coach de entrenamiento, no\nmédico ni nutricionista.\nComprobar los requisitos\n",
+      "preview": "/workspace/pdf-preview/plan-prueba-vectorial/page-3.png",
+      "links": [],
+      "textSpans": 18,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W550",
+        "CFPrintSans-normal-W600",
+        "CFPrintSerif-normal-W600"
+      ],
+      "textOutsidePage": []
+    }
+  ],
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "Come Feliz · Plan personalizado · prueba digital",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "producer": "Skia/PDF m156",
+    "creationDate": "D:20261127114434+00'00'",
+    "modDate": "D:20261127114434+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "localLinksFound": [],
+  "status": "technical-inspection-awaiting-visual-editorial-and-product"
+}

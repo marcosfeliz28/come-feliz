@@ -1,0 +1,43 @@
+{
+  "id": "spirulina-light-390",
+  "spec": {
+    "id": "spirulina-light-390",
+    "page": "spirulina",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con catálogo y fuente oficial: qué es, evidencia limitada contextualizada, precauciones, fuente/fecha de consulta próximas; sin dosis ni marcas y consulta con tu médico. Foto ilustrativa sin tapa sobre polvo o cerámica."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=spirulina&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T09:50:44.051Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/spirulina-light-390.png",
+  "sha256": "9d8195a32a8878038a771556b39c5462fd701ca870d54bdd436ef91841610969",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "3d306ef37eab33754d1c82e035ba74b43627736eebef8e16b96a7b1fe0347f7f",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+    "modules/supplements.js": "9c758222e19bffce790e19f3705c789d85746195938f6d7e093c25acf946239b"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Espirulina",
+    "contentHeight": 1302,
+    "viewportHeight": 781
+  },
+  "designerPass": "awaiting-open-and-review",
+  "independentPass": "pending",
+  "finalReverification": "pending",
+  "status": "candidate"
+}

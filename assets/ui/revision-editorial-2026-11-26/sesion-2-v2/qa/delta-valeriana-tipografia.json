@@ -1,0 +1,422 @@
+{
+  "beforeSha256": "9c758222e19bffce790e19f3705c789d85746195938f6d7e093c25acf946239b",
+  "afterSha256": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97",
+  "scope": "Solo encabezado local seguro de Valeriana y su aviso sin fotografía; CSS/core/datos/filtros/enlaces/arte/exportaciones sin cambios",
+  "changes": [
+    "Valeriana officinalis en em semántico lang=la; Raíz y rizomas / Roots and rhizomes en span regular",
+    "Aviso de Valeriana compacto en párrafo secundario sin icono",
+    "Fallback de error fotográfico de Espirulina conserva el comportamiento anterior mediante imageUnavailable() sin clave"
+  ],
+  "dom": {
+    "verdict": "PASS",
+    "cases": [
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "es",
+        "textScale": 1,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 16
+        },
+        "rest": {
+          "text": " · Raíz y rizomas",
+          "fontStyle": "normal",
+          "fontPx": 16
+        },
+        "note": {
+          "text": "Sin fotografía individual.",
+          "height": 23.1875,
+          "fontPx": 16,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "es",
+        "textScale": 2,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 32
+        },
+        "rest": {
+          "text": " · Raíz y rizomas",
+          "fontStyle": "normal",
+          "fontPx": 32
+        },
+        "note": {
+          "text": "Sin fotografía individual.",
+          "height": 92.8125,
+          "fontPx": 32,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "en",
+        "textScale": 1,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 16
+        },
+        "rest": {
+          "text": " · Roots and rhizomes",
+          "fontStyle": "normal",
+          "fontPx": 16
+        },
+        "note": {
+          "text": "No individual photograph.",
+          "height": 23.1875,
+          "fontPx": 16,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "en",
+        "textScale": 2,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 32
+        },
+        "rest": {
+          "text": " · Roots and rhizomes",
+          "fontStyle": "normal",
+          "fontPx": 32
+        },
+        "note": {
+          "text": "No individual photograph.",
+          "height": 92.8125,
+          "fontPx": 32,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "es",
+        "textScale": 1,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 16
+        },
+        "rest": {
+          "text": " · Raíz y rizomas",
+          "fontStyle": "normal",
+          "fontPx": 16
+        },
+        "note": {
+          "text": "Sin fotografía individual.",
+          "height": 23.1875,
+          "fontPx": 16,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "es",
+        "textScale": 2,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 32
+        },
+        "rest": {
+          "text": " · Raíz y rizomas",
+          "fontStyle": "normal",
+          "fontPx": 32
+        },
+        "note": {
+          "text": "Sin fotografía individual.",
+          "height": 92.8125,
+          "fontPx": 32,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "en",
+        "textScale": 1,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 16
+        },
+        "rest": {
+          "text": " · Roots and rhizomes",
+          "fontStyle": "normal",
+          "fontPx": 16
+        },
+        "note": {
+          "text": "No individual photograph.",
+          "height": 23.1875,
+          "fontPx": 16,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "en",
+        "textScale": 2,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 32
+        },
+        "rest": {
+          "text": " · Roots and rhizomes",
+          "fontStyle": "normal",
+          "fontPx": 32
+        },
+        "note": {
+          "text": "No individual photograph.",
+          "height": 92.8125,
+          "fontPx": 32,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "es",
+        "textScale": 1,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 16
+        },
+        "rest": {
+          "text": " · Raíz y rizomas",
+          "fontStyle": "normal",
+          "fontPx": 16
+        },
+        "note": {
+          "text": "Sin fotografía individual.",
+          "height": 23.1875,
+          "fontPx": 16,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "es",
+        "textScale": 2,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 32
+        },
+        "rest": {
+          "text": " · Raíz y rizomas",
+          "fontStyle": "normal",
+          "fontPx": 32
+        },
+        "note": {
+          "text": "Sin fotografía individual.",
+          "height": 46.40625,
+          "fontPx": 32,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "en",
+        "textScale": 1,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 16
+        },
+        "rest": {
+          "text": " · Roots and rhizomes",
+          "fontStyle": "normal",
+          "fontPx": 16
+        },
+        "note": {
+          "text": "No individual photograph.",
+          "height": 23.1875,
+          "fontPx": 16,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "en",
+        "textScale": 2,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 32
+        },
+        "rest": {
+          "text": " · Roots and rhizomes",
+          "fontStyle": "normal",
+          "fontPx": 32
+        },
+        "note": {
+          "text": "No individual photograph.",
+          "height": 92.8125,
+          "fontPx": 32,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "es",
+        "textScale": 1,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 16
+        },
+        "rest": {
+          "text": " · Raíz y rizomas",
+          "fontStyle": "normal",
+          "fontPx": 16
+        },
+        "note": {
+          "text": "Sin fotografía individual.",
+          "height": 23.1875,
+          "fontPx": 16,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "es",
+        "textScale": 2,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 32
+        },
+        "rest": {
+          "text": " · Raíz y rizomas",
+          "fontStyle": "normal",
+          "fontPx": 32
+        },
+        "note": {
+          "text": "Sin fotografía individual.",
+          "height": 46.40625,
+          "fontPx": 32,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "en",
+        "textScale": 1,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 16
+        },
+        "rest": {
+          "text": " · Roots and rhizomes",
+          "fontStyle": "normal",
+          "fontPx": 16
+        },
+        "note": {
+          "text": "No individual photograph.",
+          "height": 23.1875,
+          "fontPx": 16,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "en",
+        "textScale": 2,
+        "latin": {
+          "tag": "EM",
+          "text": "Valeriana officinalis",
+          "language": "la",
+          "fontStyle": "italic",
+          "fontPx": 32
+        },
+        "rest": {
+          "text": " · Roots and rhizomes",
+          "fontStyle": "normal",
+          "fontPx": 32
+        },
+        "note": {
+          "text": "No individual photograph.",
+          "height": 92.8125,
+          "fontPx": 32,
+          "icons": 0
+        },
+        "horizontalOverflow": false
+      }
+    ],
+    "pageErrors": [],
+    "spirulinaFallback": {
+      "text": "Sin fotografía individual. La información está disponible.",
+      "icons": 1,
+      "compactValerianId": 0
+    },
+    "scope": "DOM sin exportaciones"
+  }
+}

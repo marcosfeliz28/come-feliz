@@ -1,0 +1,63 @@
+{
+  "id": "acidos-grasos",
+  "sourceGenerated": "/workspace/generated_images/exec-a8538765-da85-498f-9cda-0743e6d9dc58.png",
+  "time": "2026-11-27T08:43:02.718837+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "triple-check-complete-candidate",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/acidos-grasos-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2140061,
+      "sha256": "4e53ca25fbf54970c106e4fcdb430045f6320f9e6269d80f55c9d0bd7ef1146c"
+    },
+    {
+      "file": "art/acidos-grasos-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 173036,
+      "sha256": "46264cd956bf87464c2ad5eedcc8845f2affca7539b23b2ff5fe6e699f6eb82d"
+    },
+    {
+      "file": "art/acidos-grasos-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 32460,
+      "sha256": "6cd94af9b826dacd4e6571374ac3eb21ad0e449383ec3f6cc512d8795a68b33c"
+    }
+  ],
+  "independentReview": "qa/acidos-grasos-independent.md",
+  "correctedFrom": "qa/rechazos/acidos-grasos-v1-production.json",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Líquido y vidrio con espesor/reflejo contenidos, cápsulas de única unión longitudinal y sin malla cruzada del rechazo. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.142346+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:44:35.282321+00:00",
+    "verdict": "PASS",
+    "evidence": "Original corregido y384 reabiertos; cruces en cápsulas eliminadas, unión longitudinal y materialgelatinacontinuo, menisco/reflejos/contacto coherentes. SHA final intacta. Imagen genérica sin identificarácido ni dosis."
+  },
+  "independentProductReview": "qa/acidos-grasos-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}

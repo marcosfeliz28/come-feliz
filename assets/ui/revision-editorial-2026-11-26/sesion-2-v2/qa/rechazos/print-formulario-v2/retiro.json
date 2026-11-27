@@ -1,0 +1,22 @@
+{
+  "status": "withdrawn-before-independent-review",
+  "reason": "Autor añade 24px de aire entre última respuesta y encabezado Antes de enviar; sin cambiar literales, texto o UI.",
+  "time": "2026-11-27T12:03:10.666193+00:00",
+  "records": [
+    {
+      "originPath": "print/formulario-review-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-formulario-v2/formulario-review-prueba-vectorial.pdf",
+      "sha256": "a3f3504a80d85e2e62d89ed158069aee577a3163f55ce5fd54597c5ee809df41"
+    },
+    {
+      "originPath": "qa/formulario-review-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-formulario-v2/formulario-review-prueba-vectorial-print.json",
+      "sha256": "8694d925cd35e2abd5cd2af3d0631f9dd42392ed2f0bde235c510082146e3849"
+    },
+    {
+      "originPath": "qa/formulario-review-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-formulario-v2/formulario-review-prueba-vectorial-inspection.json",
+      "sha256": "3304fc644d300213feb0923c0dfdfafe6b9e23cce91c5c6f6be0cb9fee6e3131"
+    }
+  ]
+}

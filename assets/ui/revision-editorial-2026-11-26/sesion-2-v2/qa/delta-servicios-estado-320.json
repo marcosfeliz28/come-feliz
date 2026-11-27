@@ -1,0 +1,9 @@
+{
+  "time": "2026-11-27T10:48:06.855817+00:00",
+  "file": "editorial.css",
+  "before": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+  "after": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+  "scope": "Sólo Servicios ≤350px: fila aria-disabled, badge tras texto; 390px y otras páginas sin selector nuevo.",
+  "reason": "Revisión A: Not available estrechaba encabezado y aislaba plan.",
+  "pending": "C exporta un archivo corregido y A+B repiten pase."
+}

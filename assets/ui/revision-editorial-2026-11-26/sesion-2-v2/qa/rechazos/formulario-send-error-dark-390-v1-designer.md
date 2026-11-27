@@ -1,0 +1,1 @@
+REVISAR diseñador SHA38c83d633b6cbe9277fdcc817debcd9f3ffc00cd959ae77b8614c23ab4181cc5: contextoEjemplo correcto, pero AntesdeEnviar sin margen contra divisor del resumen. Root añade margen24px solo a sección siguiente al resumen; no enviado a A/B.

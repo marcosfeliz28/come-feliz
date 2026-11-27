@@ -1,0 +1,44 @@
+{
+  "id": "formulario-en-dark-320",
+  "spec": {
+    "id": "formulario-en-dark-320",
+    "page": "formulario",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho EN 320×700: Comparar con PROVISIONAL_QUESTIONS: inicio de ocho preguntas, objetivo obligatorio con opciones exactas, sin respuestas ni consentimiento preseleccionados; no controles de navegador de escritorio; recorrido completo disponible y sin envío real. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=formulario&theme=dark&lang=en&state=ready",
+  "time": "2026-11-27T10:38:56.327Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/formulario-en-dark-320.png",
+  "sha256": "333ead2a6dc21b04223b73898e2bd61b0cacdddfdbcf1d480f0f3733533a9406",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Your questionnaire",
+    "contentHeight": 637,
+    "viewportHeight": 637
+  },
+  "designerPass": "awaiting-open-and-review",
+  "independentPass": "pending",
+  "finalReverification": "pending",
+  "status": "candidate"
+}

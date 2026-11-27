@@ -1,0 +1,19 @@
+{
+  "piece": "coach-dark-390",
+  "time": "2026-11-27T09:07:06.166754+00:00",
+  "specificBrief": "coach; dark; es; 390px; ready; . Comparar con foto 24 aprobada, skill y crítica editorial: pie fuera de manos/tableta; avatar MF sin retrato inventado; Planes referencia estática «Entrenamiento según tu acceso.» sin flecha/enlace; un único CTA Ver servicios; estados Pronto sin duplicación. Navegación legible y texto esencial ≥16 px.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "f1fced88ed1ebb958967afaa6fec5d7cdaa1533dbeee7025130ae5728b5e7d1a",
+      "characters": 8448
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+      "sha256": "f50066b454f646e33cd666438e9c62e5135e714d051e3ebafda34eae7d7d6420",
+      "characters": 2519
+    }
+  ],
+  "method": "lectura completa automatizada + skill y prompt completos devueltos al diseñador; revisión independiente posterior separada",
+  "status": "preflight"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "proteinas",
+  "origin": "reutilización exacta de sesion-2/candidatas; no regenerada",
+  "files": [
+    {
+      "file": "art/proteinas-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 219254,
+      "sha256": "84d84528850e61f22ded267dd123f762ea3a51c086e92310a32144bb652f17d6"
+    },
+    {
+      "file": "art/proteinas-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 34144,
+      "sha256": "db374547d91fdebea67f7b5be1d56fcc7cf3ea111edb3bac254e7f1f4df8e978"
+    },
+    {
+      "file": "art/proteinas-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2543215,
+      "sha256": "c40f2090732320a73ff11e74dc7bb2de6a2480cfb4ad2e77af316c3e2e338c68"
+    }
+  ],
+  "status": "triple-check-complete-candidate",
+  "independentReview": "qa/proteinas-ancla.md",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Cuenco alto, polvo y cuchara vacía enteros; lino/cerámica/piedra legibles, ancla exacta de primera entrega. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "externalCreditCalls": 0,
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.141927+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:59:04.097099+00:00",
+    "verdict": "PASS",
+    "evidence": "Original y384 reabiertos; cuenco/cuchara completos, grumos/lino/cerámica de familia, hash idéntico a primera entrega; candidata, aprobación final no presumida."
+  },
+  "independentProductReview": "qa/proteinas-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}

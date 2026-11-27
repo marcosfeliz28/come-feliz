@@ -1,0 +1,66 @@
+{
+  "id": "chat-off-light-390",
+  "spec": {
+    "id": "chat-off-light-390",
+    "page": "chat",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "off",
+    "brief": "Chat no disponible conforme a FEATURES.chat=false. Acción WhatsApp solo demostrativa y explicada al pulsar; no fingir chat habilitado ni abrir comunicación real."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=chat&theme=light&lang=es&state=off",
+  "time": "2026-11-27T10:29:36.193Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/chat-off-light-390.png",
+  "sha256": "1c3f06d34e7cdca8b3fc631616cc65f86f522f1fcb04a2203170f73efe73e80c",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Mensajes",
+    "contentHeight": 781,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:30:29.337748+00:00",
+    "evidence": "Abrí corregido: Vista de ejemplo antes del estado, indisponibilidad real del chat, CTAWhatsApp demostrativo ysincompositor."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/chat-off-light-390-independent.md",
+    "sha256": "1c3f06d34e7cdca8b3fc631616cc65f86f522f1fcb04a2203170f73efe73e80c"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:30:29.337748+00:00",
+    "sha256": "1c3f06d34e7cdca8b3fc631616cc65f86f522f1fcb04a2203170f73efe73e80c",
+    "evidence": "Reabrí tras A+B PASS y cotejé SHA1c3f06d34e7cdca8b3fc631616cc65f86f522f1fcb04a2203170f73efe73e80c. Se distingue muestra de comunicación real; flag false preservado, sin envíos."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/chat-off-light-390-product.md",
+    "sha256": "1c3f06d34e7cdca8b3fc631616cc65f86f522f1fcb04a2203170f73efe73e80c"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "time": "2026-11-27T10:37:46.704124+00:00",
+  "files": [
+    {
+      "id": "categorias-light-390",
+      "file": "renders/categorias-light-390.png",
+      "sha256": "3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Cabecera con chevrón y Progress/Progreso parecía retorno interactivo pero era estática. Se elimina en el prototipo; navegación nativa real de app se mantiene en contrato de integración.",
+      "status": "withdrawn-awaiting-corrected-version",
+      "displayedInChat": true
+    },
+    {
+      "id": "categorias-dark-390",
+      "file": "renders/categorias-dark-390.png",
+      "sha256": "6eab489772b332c622e8e29f104ba9ee681d7dcbf10fc8383e8d2f2f18f1ea65",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Cabecera con chevrón y Progress/Progreso parecía retorno interactivo pero era estática. Se elimina en el prototipo; navegación nativa real de app se mantiene en contrato de integración.",
+      "status": "withdrawn-awaiting-corrected-version",
+      "displayedInChat": true
+    }
+  ],
+  "note": "Reemplazo individual por C conA/B y nueva reapertura, sin cambiar IDs ni alterar app src."
+}

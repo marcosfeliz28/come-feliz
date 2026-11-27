@@ -1,0 +1,63 @@
+{
+  "id": "minerales",
+  "sourceGenerated": "/workspace/generated_images/exec-ec3266a2-b0e1-40e9-9d37-47f310116386.png",
+  "time": "2026-11-27T08:33:12.241939+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "triple-check-complete-candidate",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/minerales-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2173212,
+      "sha256": "0abe239c2fb96b8edc437a4a71b760568e31ec280658c216660ab5e2767d3e97"
+    },
+    {
+      "file": "art/minerales-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 157648,
+      "sha256": "22d1add85b42c8f94c67193810d42ec06a8b4ff3da5bc9b5507300123a21bf82"
+    },
+    {
+      "file": "art/minerales-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 27802,
+      "sha256": "b565dc85e271ae87ad7f53902f3e90f75d902c364ea3b464502d727423bb12bf"
+    }
+  ],
+  "independentReview": "qa/minerales-independent.md",
+  "correctedFrom": "qa/rechazos/minerales-v1-production.json",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Comprimidos delgados, bisel fino y apoyos separados; no migas ni aspecto de galleta del intento retirado. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.142088+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:34:27.694728+00:00",
+    "verdict": "PASS",
+    "evidence": "Original corregido y384 reabiertos. Menor diámetro, grosor fino, bisel industrial y superficie prensada; se eliminan migas y aspecto de galleta; material/contacto/sombras legibles. Hash final intacto."
+  },
+  "independentProductReview": "qa/minerales-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}

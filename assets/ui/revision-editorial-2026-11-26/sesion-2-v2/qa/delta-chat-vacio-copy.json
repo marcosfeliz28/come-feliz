@@ -1,0 +1,59 @@
+{
+  "time": "2026-11-27T10:23:58.319Z",
+  "reviewer": "/root/editorial_forms_chat · autor del módulo",
+  "scope": "DOM web local sin capturas, delta copyempty; no teléfono",
+  "moduleSha256": "9d97a08e2fb5c77b08814910d0cfd8b470c4815dd0fa9bfe52a014e169097966",
+  "restoringOnlyEmptyCopyReconstructs": "74a3bdcda65267247dc31bdb0f530e55de126f3eb3cb77f1171039a56e296476",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "lang": "es",
+      "state": "empty",
+      "empty": "Todavía no hay mensajes.",
+      "composer": 1,
+      "badge": "Conversación de ejemplo",
+      "verdict": "PASS"
+    },
+    {
+      "lang": "es",
+      "state": "ready",
+      "empty": null,
+      "composer": 1,
+      "badge": "Conversación de ejemplo",
+      "verdict": "PASS"
+    },
+    {
+      "lang": "es",
+      "state": "off",
+      "empty": "Próximamente\n\nEl chat todavía no está disponible. Mientras tanto, puedes escribir por WhatsApp.\n\nEscribir por WhatsApp",
+      "composer": 0,
+      "badge": null,
+      "verdict": "PASS"
+    },
+    {
+      "lang": "en",
+      "state": "empty",
+      "empty": "No messages yet.",
+      "composer": 1,
+      "badge": "Sample conversation",
+      "verdict": "PASS"
+    },
+    {
+      "lang": "en",
+      "state": "ready",
+      "empty": null,
+      "composer": 1,
+      "badge": "Sample conversation",
+      "verdict": "PASS"
+    },
+    {
+      "lang": "en",
+      "state": "off",
+      "empty": "Coming soon\n\nChat is not available yet. In the meantime, you can write on WhatsApp.\n\nWrite on WhatsApp",
+      "composer": 0,
+      "badge": null,
+      "verdict": "PASS"
+    }
+  ],
+  "jsErrors": []
+}

@@ -1,0 +1,65 @@
+{
+  "id": "categorias-light-390",
+  "spec": {
+    "id": "categorias-light-390",
+    "page": "categorias",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=categorias&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T09:47:27.321Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/categorias-light-390.png",
+  "sha256": "3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "3d306ef37eab33754d1c82e035ba74b43627736eebef8e16b96a7b1fe0347f7f",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+    "modules/supplements.js": "9c758222e19bffce790e19f3705c789d85746195938f6d7e093c25acf946239b"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Suplementos",
+    "contentHeight": 3837,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:48:49.378504+00:00",
+    "evidence": "Retícula editorial de fotografías384 cuadradas cotejadas, objetos completos y microtextura legible. Nota representativa ahora precede fotografías con16px y viaja con PNG. Nombres/conteos y buscador claros; nueve categorías siguen por scroll."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/categorias-light-390-independent.md",
+    "sha256": "3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:48:49.378504+00:00",
+    "sha256": "3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55",
+    "evidence": "Reabierto SHA3dda42d8…263a55 tras nuevos A/B PASS. A confirmó texto/objeto, B nota visible8 escenarios y512IDs/filtros/paginación de alcance anterior delimitado. V1 retirada por nota fuera del visor y conservada en rechazos; sin dosis/marcas/promesas."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/categorias-light-390-product.md",
+    "sha256": "3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55"
+  }
+}

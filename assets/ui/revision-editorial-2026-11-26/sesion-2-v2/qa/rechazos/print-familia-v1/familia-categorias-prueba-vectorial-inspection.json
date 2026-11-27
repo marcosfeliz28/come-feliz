@@ -1,0 +1,25 @@
+{
+  "id": "familia-categorias-prueba-vectorial",
+  "time": "2026-11-27T11:14:47.947146+00:00",
+  "sha256": "b8a485a412054d823e50d94702f3eaca3d2831763f6a0e3e041fe801c6670fa6",
+  "pdfinfo": "Title:           127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=coach&theme=light&lang=es\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Fri Nov 27 11:14:42 2026 UTC\nModDate:         Fri Nov 27 11:14:42 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           1\nEncrypted:       no\nPage size:       594.96 x 841.92 pts (A4)\nPage rot:        0\nFile size:       28226045 bytes\nOptimized:       no\nPDF version:     1.4\n",
+  "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+SourceSerif4Roman-Regular     Type 3            Custom           yes yes yes      4  0\nAAAAAA+SourceSerif4Roman-Regular     Type 3            Custom           yes yes yes      5  0\nBAAAAA+IBMPlexSans-Regular           Type 3            Custom           yes yes yes      6  0\nBAAAAA+IBMPlexSans-Regular           Type 3            Custom           yes yes yes      7  0\nBAAAAA+IBMPlexSans-Regular           Type 3            Custom           yes yes yes      8  0\nCAAAAA+IBMPlexSans-Regular           Type 3            Custom           yes yes yes     11  0\nCAAAAA+IBMPlexSans-Regular           Type 3            Custom           yes yes yes     12  0\nCAAAAA+IBMPlexSans-Regular           Type 3            Custom           yes yes yes     17  0\n",
+  "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image    1254  1254  icc     3   8  image  no         9  0   568   568 3237K  70%\n   1     1 image    1254  1254  icc     3   8  image  no        13  0   571   568 3037K  66%\n   1     2 image    1254  1254  icc     3   8  image  no        14  0   568   568 3146K  68%\n   1     3 image    1254  1254  icc     3   8  image  no        15  0   568   568 2939K  64%\n   1     4 image    1254  1254  icc     3   8  image  no        16  0   571   568 2912K  63%\n   1     5 image    1254  1254  icc     3   8  image  no        18  0   568   568 3261K  71%\n   1     6 image    1254  1254  icc     3   8  image  no        19  0   568   568 3181K  69%\n   1     7 image    1254  1254  icc     3   8  image  no        20  0   571   568 2955K  64%\n   1     8 image    1254  1254  icc     3   8  image  no        21  0   568   568 2827K  61%\n",
+  "pages": [
+    {
+      "page": 1,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Come Feliz · nueve categorías\nPrueba digital de fotografía y tipografía · candidatas para Marcos · 27 nov 2026.\nProteínas\nAminoácidos\nVitaminas\nMinerales\nÁcidos grasos\nRendimiento\nPlantas\nProbióticos\nOtros\nFormas de presentación representativas: su aspecto no identifica sustancias ni cantidades de\nuso. Originales de 1254 × 1254 px; hasta 10,62 cm de lado a 300 ppp. Texto vectorial, RGB\nde Chromium. Esta prueba no acredita revisión clínica, impresión física, conversión CMYK ni\naceptación por una revista.\n",
+      "preview": "/workspace/pdf-preview/familia-categorias-prueba-vectorial/page-1.png",
+      "textSpans": 137,
+      "fonts": [
+        "Unnamed-T3"
+      ],
+      "textOutsidePage": []
+    }
+  ],
+  "status": "technical-inspection-awaiting-visual-editorial-and-product"
+}

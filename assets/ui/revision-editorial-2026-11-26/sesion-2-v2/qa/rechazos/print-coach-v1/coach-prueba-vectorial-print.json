@@ -1,0 +1,149 @@
+{
+  "id": "coach-prueba-vectorial",
+  "spec": {
+    "page": "coach"
+  },
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "modules/coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+  },
+  "file": "print/coach-prueba-vectorial.pdf",
+  "sha256": "53bc80c9596369b4acf951a0408d01877bfe6f08682746a70cc048743da51abf",
+  "bytes": 3691529,
+  "preflight": {
+    "piece": "coach-prueba-vectorial",
+    "time": "2026-11-27T11:27:03.431851+00:00",
+    "specificBrief": "Prueba única PDF A4 de Coach. Referencia exacta fotografía24 aprobada1536x1024 con SHA0d13f1c177fd241b7b96b15661e55a2013d1d077de85d1ee06b62dc7083e0586: manos y tableta completas, pie exterior Escena ilustrativa, rol coach sin títulos médicos. Columna320CSSpx, tipografía editable convertida a instancias estáticas de las fuentes originales, fuentes CID Unicode incrustadas y Title Coach propio. Incluir referencias inferiores y pasos desplegados, CTA independiente sin ocultar texto. Revisar TODAS las páginas, paginación, PPI y fuentes. Root autor, B editorial, A producto y reapertura antes del próximo. RGB digital, no papel ni revisión clínica.",
+    "readBeforeProduction": [
+      {
+        "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+        "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+        "characters": 9110
+      },
+      {
+        "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+        "sha256": "fb083c44a01e53e93c7216ec7d5b116c1abae45277eb4d98e7c83ca1433b6195",
+        "characters": 2967
+      },
+      {
+        "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+        "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+        "characters": 6887
+      },
+      {
+        "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+        "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+        "characters": 10014
+      }
+    ],
+    "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+    "status": "preflight"
+  },
+  "printFonts": {
+    "cssPath": "/workspace/come-feliz-print-fonts/print-fonts.css",
+    "instances": [
+      {
+        "source": "../../../fonts/IBMPlexSans-Variable.ttf",
+        "sourceSha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSans-normal-400-3b031aa42161.ttf",
+        "family": "CFPrintSans",
+        "style": "normal",
+        "weight": 400,
+        "sha256": "2c7da6375f11f22832cc0bec28282a7844c7f9dd37df25eb89c7f668d86ad22b"
+      },
+      {
+        "source": "../../../fonts/IBMPlexSans-Variable.ttf",
+        "sourceSha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSans-normal-500-3b031aa42161.ttf",
+        "family": "CFPrintSans",
+        "style": "normal",
+        "weight": 500,
+        "sha256": "c4ffb4c4769efef96ed8eacdfff24f9f8f9f33e0e79a873da022c5916060b1b0"
+      },
+      {
+        "source": "../../../fonts/IBMPlexSans-Variable.ttf",
+        "sourceSha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSans-normal-550-3b031aa42161.ttf",
+        "family": "CFPrintSans",
+        "style": "normal",
+        "weight": 550,
+        "sha256": "7154a0d3bd6d2576fe391da778ce5319ec117763e807658c017eaf48cf2c2e7d"
+      },
+      {
+        "source": "../../../fonts/IBMPlexSans-Variable.ttf",
+        "sourceSha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSans-normal-600-3b031aa42161.ttf",
+        "family": "CFPrintSans",
+        "style": "normal",
+        "weight": 600,
+        "sha256": "b24bb4a1ff7ea02b8ddf97dcb3d2251f53cfbc5c716788aa447e6846f144af4b"
+      },
+      {
+        "source": "../../../fonts/IBMPlexSans-Variable.ttf",
+        "sourceSha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSans-normal-700-3b031aa42161.ttf",
+        "family": "CFPrintSans",
+        "style": "normal",
+        "weight": 700,
+        "sha256": "a9d2a6e9e94735f131e4583eb0c8a7891bc18f42a833d68f8312e03f5cc690a4"
+      },
+      {
+        "source": "../../../fonts/IBMPlexSans-Italic-Variable.ttf",
+        "sourceSha256": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSans-italic-400-0b94c5e98199.ttf",
+        "family": "CFPrintSans",
+        "style": "italic",
+        "weight": 400,
+        "sha256": "173ed3172cca2332e7ec33716a4cecf332e6c25864fe7132a0aba9624650084b"
+      },
+      {
+        "source": "../../../fonts/SourceSerif4-Variable.ttf",
+        "sourceSha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSerif-normal-400-97b2d4da6e3c.ttf",
+        "family": "CFPrintSerif",
+        "style": "normal",
+        "weight": 400,
+        "sha256": "a35946d825ec40f4f46c52cda0407c88973498e3ed9a8b4ddec9d484a638011e"
+      },
+      {
+        "source": "../../../fonts/SourceSerif4-Variable.ttf",
+        "sourceSha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSerif-normal-600-97b2d4da6e3c.ttf",
+        "family": "CFPrintSerif",
+        "style": "normal",
+        "weight": 600,
+        "sha256": "996fc6e58a9f37e21dd9ee9757fc09036237df53230873e10c255955b599c808"
+      },
+      {
+        "source": "../../../fonts/SourceSerif4-Variable.ttf",
+        "sourceSha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSerif-normal-650-97b2d4da6e3c.ttf",
+        "family": "CFPrintSerif",
+        "style": "normal",
+        "weight": 650,
+        "sha256": "6f2d3d97b70a51cbb8121476476edfbb4a438c7adef6d8eb0a401067e54c2195"
+      },
+      {
+        "source": "../../../fonts/SourceSerif4-Variable.ttf",
+        "sourceSha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "temporaryFile": "/workspace/come-feliz-print-fonts/CFPrintSerif-normal-700-97b2d4da6e3c.ttf",
+        "family": "CFPrintSerif",
+        "style": "normal",
+        "weight": 700,
+        "sha256": "cb7d29edf73e6dc68f7880149f32d4fa271f313a0dd07883a67bec65817909a4"
+      }
+    ],
+    "purpose": "Temporary static instances embedded only in PDF documents; UI and original fonts unchanged.",
+    "licenses": [
+      "../../../fonts/OFL-IBMPlexSans.txt",
+      "../../../fonts/OFL-SourceSerif4.txt"
+    ]
+  },
+  "mode": "prueba digital vectorial, no impresión física",
+  "sourceColumnCssPx": 320,
+  "color": "RGB de Chromium; sin conversión CMYK ni perfil de imprenta",
+  "status": "candidate-awaiting-review"
+}

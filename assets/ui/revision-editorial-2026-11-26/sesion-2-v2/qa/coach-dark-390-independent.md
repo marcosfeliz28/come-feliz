@@ -1,0 +1,10 @@
+# Auditoría editorial independiente · Coach oscuro a 390 px
+
+**PASS** · `renders/coach-dark-390.png` · 780 × 1688 · SHA-256 `a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a`. Registro `qa/coach-dark-390-render.json` de las 09:07 UTC. Inspeccioné este PNG completo con el original aprobado 24 y el informe editorial previo como referencias.
+
+- **Composición y proporciones.** La foto conserva la relación de aspecto y el protagonismo de la escena de consulta. Las dos coronillas, la mano de apoyo y la tableta quedan dentro del encuadre, con espacio visible desde esos elementos a los bordes. El crédito bajo la foto deja libre el gesto. Marco, plantas y fondo permanecen subordinados a los rostros.
+- **Objetos y materiales.** La luz lateral, las texturas de ropa y pared, el reloj y la tableta conservan el carácter del original. Los detalles visibles de dedos y muñeca no presentan recorte nuevo. Bajo la foto, el monograma y el rótulo «Coach de entrenamiento» identifican a Marcos sin atribuirle un rostro de la escena.
+- **Tipografía y retícula.** Titular, crédito, identidad y filas tienen una jerarquía clara. Los rótulos alinean en un eje vertical. El estado «Pronto» se diferencia por columna y color. «Entrenamiento según tu acceso.» ocupa una línea y se reconoce como referencia estática. El fondo bosque conserva separación entre texto claro, línea divisoria y terracota.
+- **Controles y recorte.** El CTA crema tiene volumen mate y aire alrededor. La separación respecto a la navegación fija es 12 px CSS según revalidación web, con 54 px de alto. El subrayado señala Coach. La fila Mensajes queda parcialmente visible antes del límite del área desplazable y continúa con scroll sin tapar el CTA.
+
+Releí skill y prompt por pieza, SHA-256 `f1fced88ed1ebb958967afaa6fec5d7cdaa1533dbeee7025130ae5728b5e7d1a` y `f50066b454f646e33cd666438e9c62e5135e714d051e3ebafda34eae7d7d6420`. Alcance de archivo y web. Candidata en espera de la reverificación del diseñador y posterior aprobación de Marcos. Sin prueba en app, teléfono o impresión, ni gasto adicional.

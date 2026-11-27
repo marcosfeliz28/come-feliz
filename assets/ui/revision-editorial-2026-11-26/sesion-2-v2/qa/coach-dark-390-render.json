@@ -1,0 +1,70 @@
+{
+  "id": "coach-dark-390",
+  "spec": {
+    "id": "coach-dark-390",
+    "page": "coach",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Reverificar nominal tras figcaption200% corregido y retesteado por A24casos. Foto24 completa, captionfuera, Planes entrenamiento según acceso, dock12px; comparar SHA a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a; PASS solo si bytes idénticos."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=coach&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T09:09:50.217Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/coach-dark-390.png",
+  "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "06d75a0472f3219fc47b8eae28d25ab742381d47797b3150a9962d3293e910d1",
+    "modules/coach-services.js": "a44c14c238acde053a5641e411f56e4d6ed2a91b342539a07a128205c10ba926",
+    "modules/forms-chat.js": "b6904f3fa033eace4beb26006a9afbf93ba3b77755ba4daf29ace3d3d9aa0d5d",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Coach",
+    "contentHeight": 1380,
+    "viewportHeight": 641
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:18:57.020841+00:00",
+    "evidence": "Escena foto24 completa, pie exterior, avatar MF y título adulto; Planes según acceso, estado Pronto y único CTA legibles con12px de aire. A editorial y B producto del archivo exacto."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/coach-dark-390-independent.md",
+    "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:18:57.020841+00:00",
+    "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a",
+    "evidence": "Reabierto tras ambos PASS: mismo SHA a3bdb1f2, sin cambio visual. Fuentes del render nominal preservadas; delta posterior solo Servicios no se atribuye a este PNG."
+  },
+  "status": "candidate",
+  "independentReuse": {
+    "basis": "Nominal PNG byte-identical after core figcaption textScale=2 correction; independent verdict belongs to this exact SHA.",
+    "previousRenderReport": "qa/historial/coach-dark-390-render-before-figcaption.json",
+    "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a"
+  },
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/coach-dark-390-product.md",
+    "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a"
+  }
+}

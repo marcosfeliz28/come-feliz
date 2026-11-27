@@ -1,0 +1,33 @@
+{
+  "queuedNewExports": 34,
+  "existingReusedBase": "renders/coach-light-390.png",
+  "allBasesWithExisting": 22,
+  "basePages": [
+    "coach",
+    "servicios",
+    "reto",
+    "plan",
+    "elegibilidad",
+    "formulario",
+    "seguimiento",
+    "chat",
+    "categorias",
+    "spirulina",
+    "valeriana"
+  ],
+  "basePending": 21,
+  "formReviewCases": 2,
+  "formSendError": 1,
+  "chatStates": [
+    "empty",
+    "loading",
+    "send_error",
+    "off",
+    "load_error"
+  ],
+  "english320Controls": 4,
+  "text200ReviewControl": 1,
+  "duplicates": 0,
+  "stateExtraRationale": "load_error añade cobertura de un fallo real de chat distinto de send_error; no se repite Coach claro ya existente.",
+  "executionRule": "No ejecutar en lote; una imagen, diseñador, auditor independiente y reverificación final antes de la siguiente."
+}

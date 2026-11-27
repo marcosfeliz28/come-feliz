@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-27T12:02:32.962745+00:00",
+  "status": "withdrawn-before-independent-review",
+  "reason": "Autor detectó continuación de tres respuestas sin rótulo de resumen ni contexto de muestra en p2. Se repite contexto y se fuerza sección después de cinco respuestas, sin cambiar texto ni UI.",
+  "records": [
+    {
+      "originPath": "print/formulario-review-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-formulario-v1/formulario-review-prueba-vectorial.pdf",
+      "sha256": "87df93637548a69627d3cf9c3f02297e876ca4919d3816456cbfbee5c5880334"
+    },
+    {
+      "originPath": "qa/formulario-review-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-formulario-v1/formulario-review-prueba-vectorial-print.json",
+      "sha256": "b2c14765e2133f54754fcd37819f8d471ffcb5cc176c5de949bcaa26ce2bfd7a"
+    },
+    {
+      "originPath": "qa/formulario-review-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-formulario-v1/formulario-review-prueba-vectorial-inspection.json",
+      "sha256": "21d15a35ebc95f6cf253d9c7b076bc3459c254558023e74d4f04f522ecc24c33"
+    }
+  ]
+}

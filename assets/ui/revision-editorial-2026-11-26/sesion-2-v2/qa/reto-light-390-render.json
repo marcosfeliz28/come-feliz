@@ -1,0 +1,65 @@
+{
+  "id": "reto-light-390",
+  "spec": {
+    "id": "reto-light-390",
+    "page": "reto",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plan-product y catálogo: objetivo Secado/Aumento, sin cifra 21 ornamental duplicada; inclusiones exactas, límites antes de precio/CTA, requisitos y devoluciones completos. 30 USD es previsto; no hay compra."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=reto&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T09:20:20.196Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/reto-light-390.png",
+  "sha256": "9f90b4341d248bd18bec51eba30ffcafeb0f04407a169ac0a068e122d9358a2a",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "06d75a0472f3219fc47b8eae28d25ab742381d47797b3150a9962d3293e910d1",
+    "modules/coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+    "modules/forms-chat.js": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Reto de 21 días",
+    "contentHeight": 1220,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:21:41.314772+00:00",
+    "evidence": "Titular21 factual, selector claro y mate, inclusiones4/exclusiones3 sin promesas. La tipografía sostiene una lista larga con scroll; requisitos/devoluciones agrupados y precio30 previsto sin compra."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/reto-light-390-independent.md",
+    "sha256": "9f90b4341d248bd18bec51eba30ffcafeb0f04407a169ac0a068e122d9358a2a"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:21:41.314772+00:00",
+    "sha256": "9f90b4341d248bd18bec51eba30ffcafeb0f04407a169ac0a068e122d9358a2a",
+    "evidence": "Reabierto hash9f90b434…8a2a tras A/B PASS. DOM independiente verificó3 requisitos5 devoluciones, mailto y cambio Aumento→guide_bulk; misma imagen y límites antes de CTA. Sin afirmación de app nativa ni compra."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/reto-light-390-product.md",
+    "sha256": "9f90b4341d248bd18bec51eba30ffcafeb0f04407a169ac0a068e122d9358a2a"
+  }
+}

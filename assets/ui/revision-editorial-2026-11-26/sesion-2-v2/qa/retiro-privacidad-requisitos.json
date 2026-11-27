@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-27T09:40:31.216991+00:00",
+  "files": [
+    {
+      "id": "elegibilidad-light-390",
+      "sha256": "fc70f6a4391a0d90e931fe8adff9aa83fda230e22252fcc9d2d17c2270b95811",
+      "reportRead": "qa/rechazos/elegibilidad-light-390-privacy-v1.render.json",
+      "reason": "Cabecera no acreditada «Tus respuestas no salen del teléfono»; root retira cierre y exige corrección y dos dictámenes nuevos.",
+      "status": "withdrawn-awaiting-corrected-version",
+      "displayedInChat": true
+    },
+    {
+      "id": "elegibilidad-dark-390",
+      "sha256": "03b79eb0d982013f22298a453106ad6a564e6319c13c25f1dc0c281984f4eda5",
+      "reportRead": "qa/rechazos/elegibilidad-dark-390-privacy-v1.render.json",
+      "reason": "Cabecera no acreditada «Tus respuestas no salen del teléfono»; root retira cierre y exige corrección y dos dictámenes nuevos.",
+      "status": "withdrawn-awaiting-corrected-version",
+      "displayedInChat": true
+    }
+  ],
+  "notice": "Estas dos versiones se vieron en el chat antes de que root identificara la promesa no demostrada. No son candidatas cerradas; el archivo corregido necesita sus propios SHA y revisiones. Los pases previos se conservan como historia con limitación explícita."
+}

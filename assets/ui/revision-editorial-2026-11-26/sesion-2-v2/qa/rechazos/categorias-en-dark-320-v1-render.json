@@ -1,0 +1,44 @@
+{
+  "id": "categorias-en-dark-320",
+  "spec": {
+    "id": "categorias-en-dark-320",
+    "page": "categorias",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho EN 320×700: Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=categorias&theme=dark&lang=en&state=ready",
+  "time": "2026-11-27T10:32:57.922Z",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "file": "renders/categorias-en-dark-320.png",
+  "sha256": "fab6f1204c9fcbd2a42001b101e89399ccc72211a81cef96d5b2c90b74ae99ae",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "dd0dbc23883a64e9f04983756fbb237ccf51ebd4ff596a7091fd592189fe3671",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "951c05b1f3fbc97734ba1970f42f0416dc5259cda671cbc26ed98003b81ba56a",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Supplements",
+    "contentHeight": 3797,
+    "viewportHeight": 637
+  },
+  "designerPass": "awaiting-open-and-review",
+  "independentPass": "pending",
+  "finalReverification": "pending",
+  "status": "candidate"
+}

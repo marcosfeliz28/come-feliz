@@ -1,0 +1,10 @@
+{
+  "time": "2026-11-27T10:19:24.339095+00:00",
+  "author": "root",
+  "scope": "CSS .page-formulario review rows and following section only",
+  "changes": [
+    "review100% two columns; Edit action minimum80x48, no margin;200% stack",
+    "24px margin above Before sending section after review summary"
+  ],
+  "priorScreens": "22 nominal screens do not use review rows; two closed review viewport PNG do not reach final section. Preserve actual sourceHashes."
+}

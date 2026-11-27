@@ -1,0 +1,66 @@
+{
+  "id": "valeriana-dark-390",
+  "spec": {
+    "id": "valeriana-dark-390",
+    "page": "valeriana",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; sin dosis/promesas."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=valeriana&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T10:03:27.814Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/valeriana-dark-390.png",
+  "sha256": "8437f243b3a18d6f4c2535ed7a95661a27bd6820d41a08a9ec192130e5522981",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "60f24b65358469e62b610b9673b59b914ad88c8031beb5829adae97d37d124c5",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "1132a8c03d45e958cfc642579981056a05e1a8c6a208a74d73bd53d86dfd1c1e",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": true,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Valeriana",
+    "contentHeight": 1015,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:04:35.774330+00:00",
+    "evidence": "Plex Italic real en binomio y complemento regular, aviso sin foto breve, incertidumbre y fuente presentes en jerarquía sobria del tema oscuro. Texto/cautelas sin promesas ni dosis."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/valeriana-dark-390-independent.md",
+    "sha256": "8437f243b3a18d6f4c2535ed7a95661a27bd6820d41a08a9ec192130e5522981"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:04:35.774330+00:00",
+    "sha256": "8437f243b3a18d6f4c2535ed7a95661a27bd6820d41a08a9ec192130e5522981",
+    "evidence": "Reabierto SHA8437f243…22981 tras A/B PASS. DOM390/320-200 confirma fuenteitalic HTTP200/cargada, tres cautelas por scroll, Atrás48 y retorno con filtros/tema. Ningún desborde ni dato clínico inventado."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/valeriana-dark-390-product.md",
+    "sha256": "8437f243b3a18d6f4c2535ed7a95661a27bd6820d41a08a9ec192130e5522981"
+  }
+}

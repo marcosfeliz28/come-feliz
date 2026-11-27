@@ -1,0 +1,1 @@
+REVISAR diseñador: SHA9d8195a32a8878038a771556b39c5462fd701ca870d54bdd436ef91841610969; foto suelta completa pero CSS cover/top recorta cuenco y polvo inferior. No enviada a A/B. Root corrige solo selector page-spirulina a ratio1/contain.

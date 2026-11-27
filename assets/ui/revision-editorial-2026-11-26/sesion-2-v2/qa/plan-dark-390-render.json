@@ -1,0 +1,65 @@
+{
+  "id": "plan-dark-390",
+  "spec": {
+    "id": "plan-dark-390",
+    "page": "plan",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plan-product y planes.ts: cuatro duraciones 2×2, 8 semanas/285 USD de referencia por defecto; evitar repetir foto de Coach; inclusiones y límites exactos, lectura jerárquica y no promesas nuevas."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=plan&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T09:24:07.809Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/plan-dark-390.png",
+  "sha256": "9dc3dc0de16ef94aae3c2cc281620eff3075376ef4f20b856183d32aeaab2f7a",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "06d75a0472f3219fc47b8eae28d25ab742381d47797b3150a9962d3293e910d1",
+    "modules/coach-services.js": "665f04a0906ff0b2969891ab72ac12071578b4219df94b62dea990c2e52f119b",
+    "modules/forms-chat.js": "9753c1c450a2d70499b52996da36c0b2431c25e47b468239752012c89800d761",
+    "modules/supplements.js": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Plan personalizado",
+    "contentHeight": 1393,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:25:17.416544+00:00",
+    "evidence": "Selección de ocho semanas contrastada con alternativas mate de bosque. Listas sobrias,7 inclusiones y2 límites de fuente, precio previsto y ausencia de foto repetida. Sin nuevos defectos."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/plan-dark-390-independent.md",
+    "sha256": "9dc3dc0de16ef94aae3c2cc281620eff3075376ef4f20b856183d32aeaab2f7a"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T09:25:17.416544+00:00",
+    "sha256": "9dc3dc0de16ef94aae3c2cc281620eff3075376ef4f20b856183d32aeaab2f7a",
+    "evidence": "PNG reabierto y SHA9dc3dc0d…ab2f7a confirmado tras A/B PASS. B midió171x52 y16px, probó cuatro precios y parámetros, acordeones y scroll. Delta CSS posterior solo category-thumb no se atribuye a este render."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/plan-dark-390-product.md",
+    "sha256": "9dc3dc0de16ef94aae3c2cc281620eff3075376ef4f20b856183d32aeaab2f7a"
+  }
+}

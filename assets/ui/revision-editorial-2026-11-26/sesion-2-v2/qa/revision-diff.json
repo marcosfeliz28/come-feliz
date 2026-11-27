@@ -1,0 +1,31 @@
+{
+  "time": "2026-11-27T12:11:12.689884+00:00",
+  "plainDiffCheckExit": 2,
+  "plainDiffCheckObservations": [
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/categorias-dark-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/categorias-en-dark-320-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/categorias-light-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/chat-en-dark-320-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/coach-en-dark-320-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/coach-prueba-vectorial-independent.md:9: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/formulario-dark-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/formulario-en-dark-320-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/formulario-light-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/formulario-review-dark-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/historial/dosis-v1/spirulina-en-dark-320-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/rechazos/categorias-en-dark-320-v1-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/rechazos/chat-empty-light-390-v1-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/rechazos/servicios-en-dark-320-v1-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/seguimiento-dark-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/seguimiento-en-dark-320-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/seguimiento-light-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/servicios-en-dark-320-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/spirulina-dark-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/spirulina-en-dark-320-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/spirulina-light-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/valeriana-dark-390-product.md:8: new blank line at EOF.",
+    "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/qa/valeriana-light-390-product.md:8: new blank line at EOF."
+  ],
+  "otherWhitespaceCheck": "PASS; core.whitespace=-blank-at-eof aplicado solo a este comando",
+  "decision": "Se conservan bytes de los dictámenes activos e históricos. Únicas observaciones: línea vacía extra al EOF en 23 informes Markdown; sin defectos adicionales de whitespace. No afecta medios, fuentes, interfaz ni funcionamiento."
+}

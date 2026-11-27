@@ -1,0 +1,20 @@
+{
+  "id": "valeriana-en-dark-320",
+  "time": "2026-11-27T11:12:46.008626+00:00",
+  "sha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72",
+  "identicalBytes": true,
+  "fiveSourceHashesIdentical": true,
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "modules/coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+  },
+  "previousActualRenderTime": "2026-11-27T11:08:03.488Z",
+  "renewedActualRenderTime": "2026-11-27T11:12:35.074Z",
+  "completePriorReadToolCall": "8deffe",
+  "renewedRenderToolCall": "251ba7",
+  "reason": "Renovación del mismo ID tras lectura completa en llamada separada; el primer resultado de lectura estaba truncado en contexto.",
+  "previousRecords": "qa/historial/lectura-valeriana-en-v1/"
+}

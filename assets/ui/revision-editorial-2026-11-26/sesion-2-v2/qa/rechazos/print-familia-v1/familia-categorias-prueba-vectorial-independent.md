@@ -1,0 +1,9 @@
+# Come Feliz · Familia de categorías · revisión editorial independiente
+
+**REVISAR fuentes y título de archivo.** 27 nov 2026 · auditoría editorial independiente B. Abrí e inspeccioné `print/familia-categorias-prueba-vectorial.pdf`, SHA-256 `b8a485a412054d823e50d94702f3eaca3d2831763f6a0e3e041fe801c6670fa6`, y su página 1. Alcance de prueba digital.
+
+- **Composición y lectura.** Una página A4. La retícula de tres por tres conserva jerarquía, separación y correspondencia entre cada foto y su rótulo. Las nueve fotos mantienen luz, superficie, arcilla y fondo coherentes, con la variación de objetos suficiente para identificar las categorías. Las redondeces limitan las esquinas sin afectar objetos. El pie aclara que los motivos son representativos y separa el alcance técnico. Rótulos y pie a 12 pt, título a 25 pt. La extracción de texto conserva los nueve rótulos, acentos y pie. La inspección registra cero texto fuera de página.
+- **Fotografías.** Extraje en memoria las nueve imágenes de la página y comparé sus píxeles RGB con los originales específicos de Proteínas, Aminoácidos, Vitaminas, Minerales, Ácidos grasos, Rendimiento, Plantas, Probióticos y Otros. Coincidieron los 1254 × 1254 px de cada pareja. Los nueve objetos PDF están entre 568 y 571 ppp efectivos. El máximo de 10,62 cm a 300 ppp del pie corresponde al original ampliado dentro de ese límite.
+- **Correcciones requeridas.** `pdffonts` muestra ocho subconjuntos Type 3 para Source Serif 4 y IBM Plex Sans, incrustados y con Unicode. Conviene regenerar con instancias estáticas para incrustar TrueType, luego comprobar otra vez toda la página. El metadato Title contiene la URL de localhost de la vista Coach en vez del título de la prueba. Debe reflejar la familia de categorías.
+
+El PDF es RGB y la prueba no incluye impresión física ni transformación CMYK.

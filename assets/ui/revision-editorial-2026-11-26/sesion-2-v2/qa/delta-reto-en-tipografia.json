@@ -1,0 +1,10 @@
+{
+  "scope": "Solo dos cadenas EN que se renderizan en Reto",
+  "changes": [
+    "Comillas tipográficas inglesas en I ate it, rótulo visible intacto",
+    "Agrupar day by day conNBSP enledeEN, mismo copy"
+  ],
+  "beforeModuleSHA": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+  "afterModuleSHA": "8acc7d5c6438ad07cfe9b91ae5f5d4c068eef0a401ebb9939841ff54ae459b8c",
+  "unaffected": "ES y Servicios/Coach/Plan/Seguimiento conservan texto, ramas y píxeles. No atribuir fuente nueva a renders anteriores."
+}

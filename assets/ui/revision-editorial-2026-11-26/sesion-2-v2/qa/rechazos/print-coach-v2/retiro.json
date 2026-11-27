@@ -1,0 +1,22 @@
+{
+  "time": "2026-11-27T11:34:26.461565+00:00",
+  "status": "withdrawn-before-independent-review",
+  "reason": "Autor detectó encabezados de Tu acompañamiento/Planes de ejemplo al final de p1 sin cuerpo, que comenzaba en p2. Se fuerza inicio del módulo completo en p2 y se ajusta únicamente espaciado de impresión; letras y UI intactas. Dos páginas y enlaces locales eliminados ya correctos.",
+  "records": [
+    {
+      "originPath": "print/coach-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-coach-v2/coach-prueba-vectorial.pdf",
+      "sha256": "ecafef3c53f8f2a0d1f234ef2dfb74ec6b09304836b845b2b84f3aaf3ce549f4"
+    },
+    {
+      "originPath": "qa/coach-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-coach-v2/coach-prueba-vectorial-print.json",
+      "sha256": "d6ec4118b6848eda449035841519bc4cac0dde918d3f0307d845c675ac6a80a5"
+    },
+    {
+      "originPath": "qa/coach-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-coach-v2/coach-prueba-vectorial-inspection.json",
+      "sha256": "174a675652f86142d99ec15c2a294d708636fec0f60799a1b74ce67ed712c353"
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "time": "2026-11-27T10:41:14.938Z",
+  "scope": "DOM web local sin capturas; cotejo posterior a lede neutral",
+  "moduleSha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+  "cases": [
+    {
+      "id": "formulario-light-390",
+      "params": "page=formulario&state=ready&theme=light&lang=es",
+      "heading": "Tu formulario\n\nPreguntas para preparar un plan de entrenamiento.",
+      "containsReadPromise": false,
+      "rows": 0
+    },
+    {
+      "id": "formulario-dark-390",
+      "params": "page=formulario&state=ready&theme=dark&lang=es",
+      "heading": "Tu formulario\n\nPreguntas para preparar un plan de entrenamiento.",
+      "containsReadPromise": false,
+      "rows": 0
+    },
+    {
+      "id": "formulario-review-light-390",
+      "params": "page=formulario&state=ready&theme=light&lang=es&stage=review",
+      "heading": "Revisa tus respuestas\n\nPuedes corregirlas antes de confirmar.",
+      "containsReadPromise": false,
+      "rows": 8
+    },
+    {
+      "id": "formulario-review-dark-390",
+      "params": "page=formulario&state=ready&theme=dark&lang=es&stage=review",
+      "heading": "Revisa tus respuestas\n\nPuedes corregirlas antes de confirmar.",
+      "containsReadPromise": false,
+      "rows": 8
+    },
+    {
+      "id": "formulario-send-error-dark-390",
+      "params": "page=formulario&state=send_error&theme=dark&lang=es&stage=review",
+      "heading": "Revisa tus respuestas\n\nPuedes corregirlas antes de confirmar.",
+      "containsReadPromise": false,
+      "rows": 8
+    },
+    {
+      "id": "formulario-en-dark-320",
+      "params": "page=formulario&state=ready&theme=dark&lang=en",
+      "heading": "Your questionnaire\n\nQuestions to help prepare a training plan.",
+      "containsReadPromise": false,
+      "rows": 0
+    },
+    {
+      "id": "formulario-review-en-light-320-text200",
+      "params": "textScale=2&page=formulario&state=ready&theme=light&lang=en&stage=review",
+      "heading": "Review your answers\n\nYou can edit them before confirming.",
+      "containsReadPromise": false,
+      "rows": 8
+    }
+  ],
+  "affected": [],
+  "notAffected": [
+    "formulario-light-390",
+    "formulario-dark-390",
+    "formulario-review-light-390",
+    "formulario-review-dark-390",
+    "formulario-send-error-dark-390",
+    "formulario-en-dark-320",
+    "formulario-review-en-light-320-text200"
+  ]
+}

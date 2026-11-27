@@ -1,0 +1,67 @@
+{
+  "id": "valeriana-prueba-vectorial",
+  "time": "2026-11-27T12:00:29.294996+00:00",
+  "sha256": "32bf42ff22147e79a48231732294ce9774ddd69a34b36591a40a0c1a76c8174f",
+  "pdfinfo": "Title:           Come Feliz · Valeriana · prueba digital\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Fri Nov 27 12:00:29 2026 UTC\nModDate:         Fri Nov 27 12:00:29 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           2\nEncrypted:       no\nPage size:       594.96 x 841.92 pts (A4)\nPage rot:        0\nFile size:       59834 bytes\nOptimized:       no\nPDF version:     1.4\n",
+  "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+CFPrintSans-normal-W400       CID TrueType      Identity-H       yes yes yes      4  0\nBAAAAA+CFPrintSans-normal-W500       CID TrueType      Identity-H       yes yes yes      6  0\nCAAAAA+CFPrintSerif-normal-W700      CID TrueType      Identity-H       yes yes yes      7  0\nDAAAAA+CFPrintSans-normal-W550       CID TrueType      Identity-H       yes yes yes      8  0\nEAAAAA+CFPrintSerif-normal-W650      CID TrueType      Identity-H       yes yes yes      9  0\nFAAAAA+CFPrintSans-italic-W400       CID TrueType      Identity-H       yes yes yes     10  0\nGAAAAA+CFPrintSans-normal-W600       CID TrueType      Identity-H       yes yes yes     21  0\n",
+  "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   2     0 image    1036   205  gray    1   8  jpeg   no        14  0   300   300 4085B 1.9%\n",
+  "pages": [
+    {
+      "page": 1,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Come Feliz · Prueba digital de diseño candidato ·\n27 nov 2026. Maqueta sin envío real. No es una\npublicación ni revisión clínica.\nAtrás\nCOME FELIZ\nSuplementos / Plantas\nValeriana\nValeriana officinalis · Raíz y rizomas\nInformación general. Consulta con\ntu médico.\nSin fotografía individual.\nEvidencia\nInsuficiente\nNCCIH señala que no hay evidencia\nsuficiente para establecer utilidad en alguna\ncondición de salud. Los resultados sobre\nproblemas del sueño son inconsistentes.\nNCCIH · Valeriana\n(https://www.nccih.nih.gov/health/valerian)\nConsultada: 27 nov 2026\nEl nivel es una clasificación informativa del\ncatálogo, no una recomendación de uso.\nQué es\nPlanta originaria de Europa y Asia.\nSus raíces y rizomas se utilizan en\npreparados herbales.\n",
+      "preview": "/workspace/pdf-preview/valeriana-prueba-vectorial/page-1.png",
+      "links": [
+        "https://www.nccih.nih.gov/health/valerian"
+      ],
+      "textSpans": 28,
+      "fonts": [
+        "CFPrintSans-italic-W400",
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W500",
+        "CFPrintSans-normal-W550",
+        "CFPrintSerif-normal-W650",
+        "CFPrintSerif-normal-W700"
+      ],
+      "textOutsidePage": []
+    },
+    {
+      "page": 2,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Cantidades estudiadas\nTipo: estudiada\nAdultos: según la fuente, se han usado de\n300 a 600 mg al día por hasta 6 semanas.\nLa cantidad descrita en la fuente no es una\nrecomendación personal. Consulta con\ntu médico.\nNCCIH · Valeriana\n(https://www.nccih.nih.gov/health/valerian)\nConsultada: 27 nov 2026\nPrecauciones\nNo la combines con alcohol ni sedantes.\nPuede causar dolor de cabeza, malestar\nde estómago, agitación o sueños vívidos.\nSe han comunicado casos muy raros de\ndaño al hígado, sobre todo al combinarla\ncon otras hierbas.\nSi tomas medicamentos, estás embarazada\no dando pecho, consulta con tu médico.\nExplorar suplementos\n",
+      "preview": "/workspace/pdf-preview/valeriana-prueba-vectorial/page-2.png",
+      "links": [
+        "https://www.nccih.nih.gov/health/valerian"
+      ],
+      "textSpans": 20,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W550",
+        "CFPrintSans-normal-W600",
+        "CFPrintSerif-normal-W650"
+      ],
+      "textOutsidePage": []
+    }
+  ],
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "Come Feliz · Valeriana · prueba digital",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "producer": "Skia/PDF m156",
+    "creationDate": "D:20261127120029+00'00'",
+    "modDate": "D:20261127120029+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "localLinksFound": [],
+  "status": "technical-inspection-awaiting-visual-editorial-and-product"
+}

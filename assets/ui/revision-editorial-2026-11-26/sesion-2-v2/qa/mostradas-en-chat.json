@@ -1,0 +1,953 @@
+{
+  "time": "2026-11-27T11:08:35.802919+00:00",
+  "groups": [
+    {
+      "id": "familia-fotos-1-a-9",
+      "kind": "originals",
+      "files": [
+        {
+          "id": "proteinas",
+          "file": "art/proteinas-original.png",
+          "sha256": "c40f2090732320a73ff11e74dc7bb2de6a2480cfb4ad2e77af316c3e2e338c68",
+          "pixels": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "id": "aminoacidos",
+          "file": "art/aminoacidos-original.png",
+          "sha256": "8ab6635c57bd2af7ff9888325f7d48ce00f762496efe61bcfcf1ab4cf1def91a",
+          "pixels": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "id": "vitaminas",
+          "file": "art/vitaminas-original.png",
+          "sha256": "369e045d1cfbf410b94bbb7127244be675e1638a6a3761e18cbe8d666bf82440",
+          "pixels": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "id": "minerales",
+          "file": "art/minerales-original.png",
+          "sha256": "0abe239c2fb96b8edc437a4a71b760568e31ec280658c216660ab5e2767d3e97",
+          "pixels": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "id": "acidos-grasos",
+          "file": "art/acidos-grasos-original.png",
+          "sha256": "4e53ca25fbf54970c106e4fcdb430045f6320f9e6269d80f55c9d0bd7ef1146c",
+          "pixels": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "id": "rendimiento",
+          "file": "art/rendimiento-original.png",
+          "sha256": "313b972939de302e5cfde7739b08af3206d40899b88790eac8467fbd46714644",
+          "pixels": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "id": "plantas",
+          "file": "art/plantas-original.png",
+          "sha256": "23059841d29d3f7dbb36cfba24a9c32ceede51c1691bd0e710104a9f6d708c0c",
+          "pixels": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "id": "probioticos",
+          "file": "art/probioticos-original.png",
+          "sha256": "e448b4ecabcc474708fd15c6994c00883da2ff47ef003123ff4217cb971e2e5b",
+          "pixels": [
+            1254,
+            1254
+          ]
+        },
+        {
+          "id": "otros",
+          "file": "art/otros-original.png",
+          "sha256": "1faf3ba23c1e63776161cd7d0895f8858838c2ee6250b5c0c0d13f5215b43257",
+          "pixels": [
+            1254,
+            1254
+          ]
+        }
+      ],
+      "display": "Nueve originales HD mostrados en cinco respuestas de herramienta (2+2+2+2+1). La primera respuesta omitió siete imágenes por límite de salida; se reenviaron y no se cuentan como mostradas hasta esas respuestas.",
+      "status": "candidates; no owner approval presumed"
+    },
+    {
+      "id": "pantallas-1-a-6",
+      "time": "2026-11-27T09:26:34.706624+00:00",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "coach-light-390",
+          "file": "renders/coach-light-390.png",
+          "sha256": "7f0e9ef5005560daeb120984383487c6e864465dbb62097c214f1e94f56326d1",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "coach-dark-390",
+          "file": "renders/coach-dark-390.png",
+          "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "servicios-light-390",
+          "file": "renders/servicios-light-390.png",
+          "sha256": "dd4c4782487056da73c5fd2f147ab48c707e867f2dedcee76cd306b504b12131",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "servicios-dark-390",
+          "file": "renders/servicios-dark-390.png",
+          "sha256": "779323f20c7faf8a0fdd2e39709fd91fe9f4f378c69295c9b6da8c39f035b4bd",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "reto-light-390",
+          "file": "renders/reto-light-390.png",
+          "sha256": "9f90b4341d248bd18bec51eba30ffcafeb0f04407a169ac0a068e122d9358a2a",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "reto-dark-390",
+          "file": "renders/reto-dark-390.png",
+          "sha256": "ee38a469d360621279c5c07b61717b07e76bf89712360452788e72bbc333de2e",
+          "pixels": [
+            780,
+            1688
+          ]
+        }
+      ],
+      "display": "Seis PNG HD visibles en tres respuestas de herramienta, dos imágenes por respuesta. Reapertura adicional de root: foto/manos/tableta y pie, CTA separado, familias/tipo/ejes, corrección de viudas Servicios, objetivos mate y cuerpo de Reto legibles. Contenido fuera del viewport sigue disponible por scroll validado; no equivale a ocultación funcional.",
+      "status": "candidates; no owner approval presumed"
+    },
+    {
+      "id": "pantallas-7-a-14",
+      "time": "2026-11-27T09:45:31.309763+00:00",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "plan-light-390",
+          "file": "renders/plan-light-390.png",
+          "sha256": "d9f80bbb92ac21d4c8fe6b7d4a562afd854b26e461e0a5ec99bd6480295377be",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "plan-dark-390",
+          "file": "renders/plan-dark-390.png",
+          "sha256": "9dc3dc0de16ef94aae3c2cc281620eff3075376ef4f20b856183d32aeaab2f7a",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "elegibilidad-light-390",
+          "file": "renders/elegibilidad-light-390.png",
+          "sha256": "37d91d574c878fbb228e6053a13bc4eaa0aa303450609e5478f15209db3c41d5",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "elegibilidad-dark-390",
+          "file": "renders/elegibilidad-dark-390.png",
+          "sha256": "1807d27545cbad884c202006d83a37ae747a76edfa6608e581718007e56bd5e9",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "formulario-light-390",
+          "file": "renders/formulario-light-390.png",
+          "sha256": "f296af55fb0b8c7c32291ab58d911bc710cdd7765dd1921c401105510c57b315",
+          "pixels": [
+            780,
+            1688
+          ],
+          "redisplayedAt": "2026-11-27T10:45:27.938071+00:00",
+          "rootReopen": "PASS: bytes exactos abiertos tras A+B, letra/contexto/controles y composición revisados."
+        },
+        {
+          "id": "formulario-dark-390",
+          "file": "renders/formulario-dark-390.png",
+          "sha256": "7a3c6ad7951bcd8842a7e9d7f0f030c0155183b5ee34e6a43b05112cdb82d2b5",
+          "pixels": [
+            780,
+            1688
+          ],
+          "redisplayedAt": "2026-11-27T10:45:27.938071+00:00",
+          "rootReopen": "PASS: bytes exactos abiertos tras A+B, letra/contexto/controles y composición revisados."
+        },
+        {
+          "id": "seguimiento-light-390",
+          "file": "renders/seguimiento-light-390.png",
+          "sha256": "a1a7c00c4e9d6a2078a66c14670a58e2e949f0dadad0ad1d7fdd40c48d6c97d6",
+          "pixels": [
+            780,
+            1688
+          ],
+          "redisplayedAt": "2026-11-27T11:00:46.514471+00:00",
+          "rootReopen": "PASS: muestra y texto neutral, etapas y acción, letras/ejes/control sin superposición."
+        },
+        {
+          "id": "seguimiento-dark-390",
+          "file": "renders/seguimiento-dark-390.png",
+          "sha256": "94629a05fc05ca72f5acb50bad7a750e38aba0341522881b3f3f8788874c93a3",
+          "pixels": [
+            780,
+            1688
+          ],
+          "redisplayedAt": "2026-11-27T11:00:46.514471+00:00",
+          "rootReopen": "PASS: muestra y texto neutral, etapas y acción, letras/ejes/control sin superposición."
+        }
+      ],
+      "display": "Ocho candidatas HD mostradas en pares: Plan2, Formulario2, Seguimiento2 y las2Requisitos corregidas. Las dos versiones anteriores de Requisitos mostradas se retiraron y están identificadas por su SHA en withdrawnDisplayedVersions. Root reabrió todas las finales: jerarquía, letras, controles, ejemplo y cabecera sin garantía de privacidad; enlace de corrección con ocho respuestas validado porA/B. Sustituciones finales de formulario-light-390, formulario-dark-390 mostradas de nuevo en pares el 2026-11-27T10:45:27.938071+00:00. Versiones anteriores conservadas como retiradas. Ambas sustituciones finales de Seguimiento mostradas otra vez en par, con nuevos SHA tras retiro de acuse no real.",
+      "status": "candidates; no owner approval presumed",
+      "supersededFiles": [
+        {
+          "id": "formulario-light-390",
+          "file": "renders/formulario-light-390.png",
+          "sha256": "8d551d94982fd82fa565143b45f5a279ebf1f67f1a7598d31bf7aea583e9fd6a",
+          "pixels": [
+            780,
+            1688
+          ],
+          "reason": "Lede anterior prometía lectura de respuestas de una muestra no enviada. Sustituida por propósito neutral; preguntas y lógica intactas.",
+          "status": "withdrawn-replaced",
+          "displayedInChat": true,
+          "replacementSha256": "f296af55fb0b8c7c32291ab58d911bc710cdd7765dd1921c401105510c57b315"
+        },
+        {
+          "id": "formulario-dark-390",
+          "file": "renders/formulario-dark-390.png",
+          "sha256": "94547227a5bc3d2bcc2980097a31d6c5ffdabeef70b652728fa99d5c3d8cb8ba",
+          "pixels": [
+            780,
+            1688
+          ],
+          "reason": "Lede anterior prometía lectura de respuestas de una muestra no enviada. Sustituida por propósito neutral; preguntas y lógica intactas.",
+          "status": "withdrawn-replaced",
+          "displayedInChat": true,
+          "replacementSha256": "7a3c6ad7951bcd8842a7e9d7f0f030c0155183b5ee34e6a43b05112cdb82d2b5"
+        },
+        {
+          "id": "seguimiento-light-390",
+          "file": "renders/seguimiento-light-390.png",
+          "sha256": "8a0dede572d77887527c3dd2bfb476add22fc9533744b71fdace84be4031369b",
+          "pixels": [
+            780,
+            1688
+          ],
+          "reason": "Texto de muestra podía parecer acuse real de recepción por Marcos; se neutraliza in_review y se revisan otros estados de entrega/contacto/reembolso. Requiere dos dictámenes nuevos y reapertura.",
+          "status": "withdrawn-replaced",
+          "displayedInChat": true,
+          "replacementSha256": "a1a7c00c4e9d6a2078a66c14670a58e2e949f0dadad0ad1d7fdd40c48d6c97d6"
+        },
+        {
+          "id": "seguimiento-dark-390",
+          "file": "renders/seguimiento-dark-390.png",
+          "sha256": "b29a8895f4721b0dd6776be1f2a60b23a378d563935923e4f7f3dde4b1143575",
+          "pixels": [
+            780,
+            1688
+          ],
+          "reason": "Texto de muestra podía parecer acuse real de recepción por Marcos; se neutraliza in_review y se revisan otros estados de entrega/contacto/reembolso. Requiere dos dictámenes nuevos y reapertura.",
+          "status": "withdrawn-replaced",
+          "displayedInChat": true,
+          "replacementSha256": "94629a05fc05ca72f5acb50bad7a750e38aba0341522881b3f3f8788874c93a3"
+        }
+      ],
+      "replacementPending": []
+    },
+    {
+      "id": "pantallas-15-a-22",
+      "time": "2026-11-27T10:19:25.772335+00:00",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "chat-light-390",
+          "file": "renders/chat-light-390.png",
+          "sha256": "85056ac479dcd8a9859ee1d331b82ddec6fdfda100dcad96cf6de5d5be24311f",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "chat-dark-390",
+          "file": "renders/chat-dark-390.png",
+          "sha256": "2cddf130326fba1a77524b5dc83b798d99f2262663935156fe51350c19608f79",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "spirulina-light-390",
+          "file": "renders/spirulina-light-390.png",
+          "sha256": "16059480cc8f04a568b9d33435860f7c528936186ad5f701ff6167a983e13b64",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "spirulina-dark-390",
+          "file": "renders/spirulina-dark-390.png",
+          "sha256": "817a154631f13a2c3cf2ae48bbce16141f822249398e951ea476b949e82e6a03",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "categorias-light-390",
+          "file": "renders/categorias-light-390.png",
+          "sha256": "53b7f7ec4ec5dae099bae065c03c1f0a85fa259b951d1e7293b75ace5f78728b",
+          "pixels": [
+            780,
+            1688
+          ],
+          "redisplayedAt": "2026-11-27T10:45:27.938071+00:00",
+          "rootReopen": "PASS: bytes exactos abiertos tras A+B, letra/contexto/controles y composición revisados."
+        },
+        {
+          "id": "categorias-dark-390",
+          "file": "renders/categorias-dark-390.png",
+          "sha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42",
+          "pixels": [
+            780,
+            1688
+          ],
+          "redisplayedAt": "2026-11-27T10:45:27.938071+00:00",
+          "rootReopen": "PASS: bytes exactos abiertos tras A+B, letra/contexto/controles y composición revisados."
+        },
+        {
+          "id": "valeriana-light-390",
+          "file": "renders/valeriana-light-390.png",
+          "sha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae",
+          "pixels": [
+            780,
+            1688
+          ],
+          "redisplayedAt": "2026-11-27T11:08:35.802919+00:00",
+          "rootReopen": "PASS: evidencia insuficiente y fuente antes de cantidades estudiadas literales, letra y cursiva real, sin foto inventada. Nota y cautelas siguen por scroll."
+        },
+        {
+          "id": "valeriana-dark-390",
+          "file": "renders/valeriana-dark-390.png",
+          "sha256": "4a405facbf3ef74363f13df9b7e8ae1425a871272671cd302c3468bfaa999065",
+          "pixels": [
+            780,
+            1688
+          ],
+          "redisplayedAt": "2026-11-27T11:08:35.802919+00:00",
+          "rootReopen": "PASS: evidencia insuficiente y fuente antes de cantidades estudiadas literales, letra y cursiva real, sin foto inventada. Nota y cautelas siguen por scroll."
+        }
+      ],
+      "display": "Ocho PNG HD vistos porroot y mostrados en cuatro respuestas de herramienta, dos cada una. Chat de ejemplo, catálogo con nota representativa visible, foto Espirulina cuadrada completa y pie sin superposición, Valeriana con cursiva real y aviso sinfoto compacto. Fuentes/citas/fecha de consulta y precauciones legibles; lo que queda fuera sigue por scroll validado. Sustituciones finales de categorias-light-390, categorias-dark-390 mostradas de nuevo en pares el 2026-11-27T10:45:27.938071+00:00. Versiones anteriores conservadas como retiradas. Ambas Valeriana se sustituyen y muestran otra vez por dosis documentadas; nuevos SHA y dos dictámenes. Espirulina conserva sus PNG por estar el bloque añadido debajo del primer encuadre; metadatos/revisiones de DOM renovados.",
+      "status": "candidates; no owner approval presumed",
+      "supersededFiles": [
+        {
+          "id": "categorias-light-390",
+          "file": "renders/categorias-light-390.png",
+          "sha256": "3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55",
+          "pixels": [
+            780,
+            1688
+          ],
+          "reason": "Cabecera con chevrón y Progress/Progreso parecía retorno interactivo pero era estática. Se elimina en el prototipo; navegación nativa real de app se mantiene en contrato de integración.",
+          "status": "withdrawn-replaced",
+          "displayedInChat": true,
+          "replacementSha256": "53b7f7ec4ec5dae099bae065c03c1f0a85fa259b951d1e7293b75ace5f78728b"
+        },
+        {
+          "id": "categorias-dark-390",
+          "file": "renders/categorias-dark-390.png",
+          "sha256": "6eab489772b332c622e8e29f104ba9ee681d7dcbf10fc8383e8d2f2f18f1ea65",
+          "pixels": [
+            780,
+            1688
+          ],
+          "reason": "Cabecera con chevrón y Progress/Progreso parecía retorno interactivo pero era estática. Se elimina en el prototipo; navegación nativa real de app se mantiene en contrato de integración.",
+          "status": "withdrawn-replaced",
+          "displayedInChat": true,
+          "replacementSha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42"
+        },
+        {
+          "id": "valeriana-light-390",
+          "file": "renders/valeriana-light-390.png",
+          "sha256": "d3995c1d337eebb18b21f2759060edeba8e2ba5c7085095e5e59a85776aee323",
+          "pixels": [
+            780,
+            1688
+          ],
+          "reason": "Se incorpora el bloque de cantidades estudiadas que el encargo exigía conservar. El PNG cambia, por lo que recibe dos dictámenes nuevos y reapertura.",
+          "status": "withdrawn-replaced",
+          "displayedInChat": true,
+          "replacementSha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae"
+        },
+        {
+          "id": "valeriana-dark-390",
+          "file": "renders/valeriana-dark-390.png",
+          "sha256": "8437f243b3a18d6f4c2535ed7a95661a27bd6820d41a08a9ec192130e5522981",
+          "pixels": [
+            780,
+            1688
+          ],
+          "reason": "Se incorpora el bloque de cantidades estudiadas que el encargo exigía conservar. El PNG cambia, por lo que recibe dos dictámenes nuevos y reapertura.",
+          "status": "withdrawn-replaced",
+          "displayedInChat": true,
+          "replacementSha256": "4a405facbf3ef74363f13df9b7e8ae1425a871272671cd302c3468bfaa999065"
+        }
+      ],
+      "replacementPending": []
+    },
+    {
+      "id": "pantallas-23-a-30",
+      "time": "2026-11-27T10:47:35.200903+00:00",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "formulario-review-light-390",
+          "file": "renders/formulario-review-light-390.png",
+          "sha256": "ce6af20f9542478287cb0b11cd89e61fb97c38619edb85c1b419ef4d9bdf93b3",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "formulario-review-dark-390",
+          "file": "renders/formulario-review-dark-390.png",
+          "sha256": "1fe518c433771c35ec590ee40cff76d5bdd05b0f99e6870912b3568abccc9653",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "formulario-send-error-dark-390",
+          "file": "renders/formulario-send-error-dark-390.png",
+          "sha256": "f39717f3740e91447b7808b2ac0e318719215495346a62dafc9ac9077091b7af",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "chat-empty-light-390",
+          "file": "renders/chat-empty-light-390.png",
+          "sha256": "71bd5b6392e003b90a5b0e920c8cf9028f4a5bc5918e3d3d36ea92cc8d96f507",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "chat-loading-dark-390",
+          "file": "renders/chat-loading-dark-390.png",
+          "sha256": "43b1ba008747fb060aa787be6da6976d2247c8feeef86647abf7b5e9d14dc2f1",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "chat-send-error-dark-390",
+          "file": "renders/chat-send-error-dark-390.png",
+          "sha256": "cd199b0d9616cd2a1fc818cd8e7b34708d2f57c859fa4b2ef344c6bde0556078",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "chat-off-light-390",
+          "file": "renders/chat-off-light-390.png",
+          "sha256": "1c3f06d34e7cdca8b3fc631616cc65f86f522f1fcb04a2203170f73efe73e80c",
+          "pixels": [
+            780,
+            1688
+          ]
+        },
+        {
+          "id": "chat-load-error-dark-390",
+          "file": "renders/chat-load-error-dark-390.png",
+          "sha256": "e251b73e0450661efccdb85b6044696974ea970f91f179271023e72be7dffca0",
+          "pixels": [
+            780,
+            1688
+          ]
+        }
+      ],
+      "display": "Ocho PNG finales abiertos por root y mostrados en cuatro respuestas de dos imágenes. Resúmenes de ocho respuestas disponibles por scroll; error de formulario desplazado al final con Ejemplo visible, controles y consentimiento. Chat vacío/carga/error de envío/no disponible/error de carga distinguidos y con contexto ilustrativo. No se demuestra red real ni app.",
+      "status": "candidates; no owner approval presumed"
+    },
+    {
+      "id": "controles-320-grupo-1",
+      "time": "2026-11-27T10:55:29.292599+00:00",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "coach-en-dark-320",
+          "file": "renders/coach-en-dark-320.png",
+          "sha256": "df15956722afea1b6da5640f434fb84afb6898bed7a54627261275f9b92def28",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "categorias-en-dark-320",
+          "file": "renders/categorias-en-dark-320.png",
+          "sha256": "2b8651f8a89b5353277ca36ac6861d5f5e452b36a237d62a989f31943f95c161",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "formulario-en-dark-320",
+          "file": "renders/formulario-en-dark-320.png",
+          "sha256": "4872376c01b2712a14595e7c830dd29ed2752dc0f32b0aa1fe5e1b8d0e5c74bb",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "formulario-review-en-light-320-text200",
+          "file": "renders/formulario-review-en-light-320-text200.png",
+          "sha256": "c5554760809a31b04f0ee73e64e2dc1f1bc6e972b491762f615410f517a40515",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "servicios-en-dark-320",
+          "file": "renders/servicios-en-dark-320.png",
+          "sha256": "2bcbd12b9e8f9331a16985e74c07cfb4bbd163405c3582b4029037f7b5391d10",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "reto-en-dark-320",
+          "file": "renders/reto-en-dark-320.png",
+          "sha256": "b35ced01d5e1dd3d71560b95a0f5e78efdb7ae3d0f080f66d87b5228ec3db7e1",
+          "pixels": [
+            640,
+            1400
+          ]
+        }
+      ],
+      "display": "Seis controles EN320, incluido resumen al200%, mostrados en tres respuestas de dos imágenes y reabiertos por root. Foto Coach entera, categoría cuadrada, lede neutral, ampliación sin ocultar respuestas, estado de Servicio apilado y Reto con comillas/saltos corregidos. El contenido inferior está disponible por scroll; el resumen200 no muestra las filas en su viewport inicial.",
+      "status": "candidates; no owner approval presumed"
+    },
+    {
+      "id": "controles-320-grupo-2",
+      "time": "2026-11-27T11:20:21.098752+00:00",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "plan-en-dark-320",
+          "file": "renders/plan-en-dark-320.png",
+          "sha256": "3cc90636202d1a4327285ffd1096718970b36f4b0f68d67be24ff2147bf29e2a",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "elegibilidad-en-dark-320",
+          "file": "renders/elegibilidad-en-dark-320.png",
+          "sha256": "a0f4959649441dc4fe2b83d0c1aa8e9afad198d6f5022300c68d0a54d4856114",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "seguimiento-en-dark-320",
+          "file": "renders/seguimiento-en-dark-320.png",
+          "sha256": "ca527adc1d40846ddd19539dcb5e3bdec07d018a1cb408fc316deca903e92335",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "chat-en-dark-320",
+          "file": "renders/chat-en-dark-320.png",
+          "sha256": "f43e163615a2f77c22bf284107deee1f877dec0347ee3d7b86b9e8fb6ac071f7",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "spirulina-en-dark-320",
+          "file": "renders/spirulina-en-dark-320.png",
+          "sha256": "5983115116dfa74608aeb74ea3c8881734603a6cc4b0ebe17dc555f256e8f651",
+          "pixels": [
+            640,
+            1400
+          ]
+        },
+        {
+          "id": "valeriana-en-dark-320",
+          "file": "renders/valeriana-en-dark-320.png",
+          "sha256": "f30b21d4bac677590a24c3c3e3b23561e7a8ecd19c5c70fcf8f6239b7e864c72",
+          "pixels": [
+            640,
+            1400
+          ]
+        }
+      ],
+      "display": "Seis controles EN320 restantes mostrados en tres respuestas de dos imágenes. Root reabrió Plan, Requisitos, Seguimiento neutral, Chat de ejemplo, Espirulina completa y Valeriana con cursiva/citas. Contenido fuera de viewport accesible por scroll; dosis en ambas fichas verificadas por DOM y destinadas también a prueba PDF completa.",
+      "status": "candidates; no owner approval presumed"
+    }
+  ],
+  "withdrawnDisplayedVersions": [
+    {
+      "id": "elegibilidad-light-390",
+      "sha256": "fc70f6a4391a0d90e931fe8adff9aa83fda230e22252fcc9d2d17c2270b95811",
+      "reportRead": "qa/rechazos/elegibilidad-light-390-privacy-v1.render.json",
+      "reason": "Cabecera no acreditada «Tus respuestas no salen del teléfono»; root retira cierre y exige corrección y dos dictámenes nuevos.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "37d91d574c878fbb228e6053a13bc4eaa0aa303450609e5478f15209db3c41d5"
+    },
+    {
+      "id": "elegibilidad-dark-390",
+      "sha256": "03b79eb0d982013f22298a453106ad6a564e6319c13c25f1dc0c281984f4eda5",
+      "reportRead": "qa/rechazos/elegibilidad-dark-390-privacy-v1.render.json",
+      "reason": "Cabecera no acreditada «Tus respuestas no salen del teléfono»; root retira cierre y exige corrección y dos dictámenes nuevos.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "1807d27545cbad884c202006d83a37ae747a76edfa6608e581718007e56bd5e9"
+    },
+    {
+      "id": "categorias-light-390",
+      "file": "renders/categorias-light-390.png",
+      "sha256": "3dda42d8b80838e67d740265ab73bc2b14da691bd3ffabc6e5d481d8ab263a55",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Cabecera con chevrón y Progress/Progreso parecía retorno interactivo pero era estática. Se elimina en el prototipo; navegación nativa real de app se mantiene en contrato de integración.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "53b7f7ec4ec5dae099bae065c03c1f0a85fa259b951d1e7293b75ace5f78728b"
+    },
+    {
+      "id": "categorias-dark-390",
+      "file": "renders/categorias-dark-390.png",
+      "sha256": "6eab489772b332c622e8e29f104ba9ee681d7dcbf10fc8383e8d2f2f18f1ea65",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Cabecera con chevrón y Progress/Progreso parecía retorno interactivo pero era estática. Se elimina en el prototipo; navegación nativa real de app se mantiene en contrato de integración.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "194596218931c49094c9c224bd4be6dcd4753a166836a624f1cd17a922ce8b42"
+    },
+    {
+      "id": "formulario-light-390",
+      "file": "renders/formulario-light-390.png",
+      "sha256": "8d551d94982fd82fa565143b45f5a279ebf1f67f1a7598d31bf7aea583e9fd6a",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Lede anterior prometía lectura de respuestas de una muestra no enviada. Sustituida por propósito neutral; preguntas y lógica intactas.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "f296af55fb0b8c7c32291ab58d911bc710cdd7765dd1921c401105510c57b315"
+    },
+    {
+      "id": "formulario-dark-390",
+      "file": "renders/formulario-dark-390.png",
+      "sha256": "94547227a5bc3d2bcc2980097a31d6c5ffdabeef70b652728fa99d5c3d8cb8ba",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Lede anterior prometía lectura de respuestas de una muestra no enviada. Sustituida por propósito neutral; preguntas y lógica intactas.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "7a3c6ad7951bcd8842a7e9d7f0f030c0155183b5ee34e6a43b05112cdb82d2b5"
+    },
+    {
+      "id": "seguimiento-light-390",
+      "file": "renders/seguimiento-light-390.png",
+      "sha256": "8a0dede572d77887527c3dd2bfb476add22fc9533744b71fdace84be4031369b",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Texto de muestra podía parecer acuse real de recepción por Marcos; se neutraliza in_review y se revisan otros estados de entrega/contacto/reembolso. Requiere dos dictámenes nuevos y reapertura.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "a1a7c00c4e9d6a2078a66c14670a58e2e949f0dadad0ad1d7fdd40c48d6c97d6"
+    },
+    {
+      "id": "seguimiento-dark-390",
+      "file": "renders/seguimiento-dark-390.png",
+      "sha256": "b29a8895f4721b0dd6776be1f2a60b23a378d563935923e4f7f3dde4b1143575",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Texto de muestra podía parecer acuse real de recepción por Marcos; se neutraliza in_review y se revisan otros estados de entrega/contacto/reembolso. Requiere dos dictámenes nuevos y reapertura.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "94629a05fc05ca72f5acb50bad7a750e38aba0341522881b3f3f8788874c93a3"
+    },
+    {
+      "id": "valeriana-light-390",
+      "file": "renders/valeriana-light-390.png",
+      "sha256": "d3995c1d337eebb18b21f2759060edeba8e2ba5c7085095e5e59a85776aee323",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Se incorpora el bloque de cantidades estudiadas que el encargo exigía conservar. El PNG cambia, por lo que recibe dos dictámenes nuevos y reapertura.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "41e98f926b6f001da33f0e4057c078558a3eb515779317cd422f31e74be8acae"
+    },
+    {
+      "id": "valeriana-dark-390",
+      "file": "renders/valeriana-dark-390.png",
+      "sha256": "8437f243b3a18d6f4c2535ed7a95661a27bd6820d41a08a9ec192130e5522981",
+      "pixels": [
+        780,
+        1688
+      ],
+      "reason": "Se incorpora el bloque de cantidades estudiadas que el encargo exigía conservar. El PNG cambia, por lo que recibe dos dictámenes nuevos y reapertura.",
+      "status": "withdrawn-replaced",
+      "displayedInChat": true,
+      "replacementSha256": "4a405facbf3ef74363f13df9b7e8ae1425a871272671cd302c3468bfaa999065"
+    }
+  ],
+  "printProofPreviews": [
+    {
+      "id": "familia-categorias-prueba-vectorial",
+      "pdfSha256": "b8a485a412054d823e50d94702f3eaca3d2831763f6a0e3e041fe801c6670fa6",
+      "pagesShown": [
+        1
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "previewArchive": "qa/rechazos/print-familia-v1/page-1.png",
+      "reason": "Type3 y Title ajeno; composición/fotos correctas. Se mostrará sustitución tras sus pases."
+    },
+    {
+      "id": "familia-categorias-prueba-vectorial",
+      "pdfSha256": "780925cd132933fd0e31b07f6e92051bf9634ef570b639d120fd8f7b7715a82a",
+      "pagesShown": [
+        1
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "previewArchive": "qa/rechazos/print-familia-v2/page-1.png",
+      "reason": "Márgenes anulados por error de plantilla detectado por autor/aserción. No hereda pase; fuentes CID TrueType y Title sí corregidos."
+    },
+    {
+      "id": "familia-categorias-prueba-vectorial",
+      "pdfSha256": "54bee0e0844eb12540413846986b41846dc7a0829da2705a6f9922be39e5c91e",
+      "pagesShown": [
+        1
+      ],
+      "displayedInChat": true,
+      "status": "candidate-final-reviewed",
+      "display": "Página completa mostrada antes y después de A+B; reapertura final a escala1.4, sin contar el intento deduplicado como una página nueva.",
+      "time": "2026-11-27T11:26:21.395965+00:00"
+    },
+    {
+      "id": "coach-prueba-vectorial",
+      "pdfSha256": "53bc80c9596369b4acf951a0408d01877bfe6f08682746a70cc048743da51abf",
+      "pagesShown": [
+        1,
+        2,
+        3
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "reason": "Paso4 y CTA solos en p3; se agrupa el módulo en versión corregida, con nueva revisión."
+    },
+    {
+      "id": "coach-prueba-vectorial",
+      "pdfSha256": "ecafef3c53f8f2a0d1f234ef2dfb74ec6b09304836b845b2b84f3aaf3ce549f4",
+      "pagesShown": [
+        1,
+        2
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "reason": "Encabezado del módulo inferior quedó separado de su cuerpo; corrección exclusiva de impresión."
+    },
+    {
+      "id": "coach-prueba-vectorial",
+      "pdfSha256": "bf3a1b477c70b9b21309e6736832a0de7cb3465353b0e946eafd3070f5e32e42",
+      "pagesShown": [
+        1,
+        2,
+        3
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "reason": "CTA huérfano por padding final de impresión; se corrige sin reducir letras ni botón."
+    },
+    {
+      "id": "coach-prueba-vectorial",
+      "pdfSha256": "40c25ba81b85c5a55748052fd417de2ff7c6094637063cd2a0bef65838e3ade5",
+      "pagesShown": [
+        1,
+        2
+      ],
+      "displayedInChat": true,
+      "status": "candidate-final-reviewed",
+      "display": "Ambas páginas abiertas y mostradas antes y después de A+B; reapertura final a escala1.4.",
+      "time": "2026-11-27T11:39:06.632425+00:00"
+    },
+    {
+      "id": "plan-prueba-vectorial",
+      "pdfSha256": "707d6772b2ddab7f9be9bb53203e87e867ef8e7a44865e84697f005591f0f30e",
+      "pagesShown": [
+        1,
+        2,
+        3
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "reason": "Type3 en selector, sufijo vacío del correo y continuidad sin rótulo."
+    },
+    {
+      "id": "plan-prueba-vectorial",
+      "pdfSha256": "71e4590bdff6b651db1aeb503771ddd068b172f06488b6a2f21497fc3e83d8fc",
+      "pagesShown": [
+        1,
+        2,
+        3
+      ],
+      "displayedInChat": true,
+      "status": "candidate-final-reviewed",
+      "display": "Tres páginas mostradas y abiertas antes y después de ambos pases; reapertura1.4.",
+      "time": "2026-11-27T11:47:11.683577+00:00"
+    },
+    {
+      "id": "spirulina-prueba-vectorial",
+      "pdfSha256": "2ac2d164658b4df39a514c5bdf2796fe41053beaddfbc36355eeca9131fdaa61",
+      "pagesShown": [
+        1,
+        2,
+        3
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "reason": "Cita distante, URL partida y botón final dividido."
+    },
+    {
+      "id": "spirulina-prueba-vectorial",
+      "pdfSha256": "05f471088031e683e12d870dc7367052a47aab29189669ce5d70d45fdf5fa306",
+      "pagesShown": [
+        1,
+        2
+      ],
+      "displayedInChat": true,
+      "status": "candidate-final-reviewed",
+      "display": "Dos páginas mostradas antes y después de ambos pases; reapertura 1.4.",
+      "time": "2026-11-27T12:00:18.303470+00:00"
+    },
+    {
+      "id": "valeriana-prueba-vectorial",
+      "pdfSha256": "32bf42ff22147e79a48231732294ce9774ddd69a34b36591a40a0c1a76c8174f",
+      "pagesShown": [
+        1,
+        2
+      ],
+      "displayedInChat": true,
+      "status": "candidate-final-reviewed",
+      "display": "Dos páginas abiertas y mostradas antes y después de ambos pases; reapertura1.4.",
+      "time": "2026-11-27T12:01:40.234695+00:00"
+    },
+    {
+      "id": "formulario-review-prueba-vectorial",
+      "pdfSha256": "87df93637548a69627d3cf9c3f02297e876ca4919d3816456cbfbee5c5880334",
+      "pagesShown": [
+        1,
+        2
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "reason": "P2 carecía de rótulo de continuación y muestra."
+    },
+    {
+      "id": "formulario-review-prueba-vectorial",
+      "pdfSha256": "a3f3504a80d85e2e62d89ed158069aee577a3163f55ce5fd54597c5ee809df41",
+      "pagesShown": [
+        1,
+        2
+      ],
+      "displayedInChat": true,
+      "status": "withdrawn",
+      "reason": "Faltaba aire entre última fila y Antes de enviar."
+    },
+    {
+      "id": "formulario-review-prueba-vectorial",
+      "pdfSha256": "4216f18b7f360c73a296f42fa90294976700e4e15180b19de4dcd60ee0f4aaa3",
+      "pagesShown": [
+        1,
+        2
+      ],
+      "displayedInChat": true,
+      "status": "candidate-final-reviewed",
+      "display": "Dos páginas abiertas y mostradas antes y después de ambos pases; reapertura1.4.",
+      "time": "2026-11-27T12:05:58.720712+00:00"
+    }
+  ]
+}

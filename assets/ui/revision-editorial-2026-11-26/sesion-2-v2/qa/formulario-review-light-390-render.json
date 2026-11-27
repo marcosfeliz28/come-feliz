@@ -1,0 +1,67 @@
+{
+  "id": "formulario-review-light-390",
+  "spec": {
+    "id": "formulario-review-light-390",
+    "page": "formulario",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "stage": "review",
+    "brief": "Resumen de las ocho respuestas ilustrativas, comparación con preguntas reales, acciones Corregir por respuesta, consentimiento sin seleccionar y envío explícito; muestra rotulada; no datos reales. Revisión completa con desplazamiento válido y sin CTA que aparente envío confirmado."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=formulario&theme=light&lang=es&state=ready&stage=review",
+  "time": "2026-11-27T10:09:24.109Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/formulario-review-light-390.png",
+  "sha256": "ce6af20f9542478287cb0b11cd89e61fb97c38619edb85c1b419ef4d9bdf93b3",
+  "sourceHashes": {
+    "core.js": "22c540d92d1cd81a969e0ee7282c850b6d64f80c3a06cd0ff00e0fc846176ede",
+    "editorial.css": "cb0d4f2b870d4676182b2e3c2230b3166a40a65947730d4427408749d9d061a4",
+    "modules/coach-services.js": "6df5306b214cbe641fa34529a511174b3251db2d2a8d6dbd0a5084e1d37f2ab9",
+    "modules/forms-chat.js": "e517013d7d217ec6282d12779d2cc49d4e485626a582210253531b172955abec",
+    "modules/supplements.js": "63fd17194db65279cb189adde8e9d685e20715a260d8637e90464115a5448d97"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Revisa tus respuestas",
+    "contentHeight": 1584,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:10:43.557986+00:00",
+    "evidence": "Resumen de muestra de ocho respuestas, retícula de texto y Editar asociado en segunda columna a100%; cinco filas completas en viewport y scroll restante. NBSP local evita entrenando aislado;200% apila sin reducir lectura."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/formulario-review-light-390-independent.md",
+    "sha256": "ce6af20f9542478287cb0b11cd89e61fb97c38619edb85c1b419ef4d9bdf93b3"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:10:43.557986+00:00",
+    "sha256": "ce6af20f9542478287cb0b11cd89e61fb97c38619edb85c1b419ef4d9bdf93b3",
+    "evidence": "Reabierto SHAce6af20f…93b3 tras A/B PASS nuevos. A128 controles/16 escenarios y B320/390100/200 verifican target≥48, nombres específicos, edición/gate/respuestas y ausencia de escritura. V1 e intermedia rechazadas conservadas; no éxito ni envío real inventado."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/formulario-review-light-390-product.md",
+    "sha256": "ce6af20f9542478287cb0b11cd89e61fb97c38619edb85c1b419ef4d9bdf93b3"
+  }
+}

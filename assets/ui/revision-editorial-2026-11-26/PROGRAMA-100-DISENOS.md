@@ -91,26 +91,26 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 078 | Entrenar | atlas posterior | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
 | 079 | Entrenar | rutina a ejercicio | Segunda muestra HD con controles de profundidad en `REVISION-PECTORALES-FLUJOS-3D.md`; candidata, ruta ilustrativa; revisar Marcos |
 | 080 | Entrenar | reproductor y variante | Segunda muestra HD claro/oscuro a 390/320 y scroll; candidata, variantes Marcos/Mujer y MP4 existente; sin prueba de reproducción |
-| 081 | Suplementos | nueve categorías | Nueve categorías y búsqueda candidatas en `sesion-2/REVISION.md`; iconos de respaldo, conteos cotejados; una muestra fotográfica de Proteínas pendiente de aprobar |
-| 082 | Suplementos | detalle de ingrediente | Ficha de espirulina ampliada y estados claro/oscuro 390/320 en `sesion-2/REVISION.md`; sin dosis, fuente oficial; candidata |
-| 083 | Suplementos | sin foto | Valeriana sin foto individual, precauciones, fuente oficial y estados en `sesion-2/REVISION.md`; candidata |
+| 081 | Suplementos | nueve categorías | Nueve fotografías representativas/27 archivos, índice real de 512, búsqueda/filtros en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos, aprobación de Marcos pendiente. |
+| 082 | Suplementos | detalle de ingrediente | Espirulina con foto completa, evidencia, dosis estudiadas documentadas y fuente oficial en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidata, sin prescripción individual. |
+| 083 | Suplementos | sin foto | Valeriana sin foto individual, binomio en cursiva real, dosis documentada, precauciones y fuente en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidata. |
 | 084 | Progreso | portada clara | Referencia editorial existente; cotejar con código |
 | 085 | Progreso | portada oscura | Referencia editorial existente; cotejar con código |
 | 086 | Progreso | peso y gráfica | Muestras H5 existentes; cotejar estados reales |
 | 087 | Progreso | metas editables | Muestras H5 existentes; cotejar estados reales |
-| 088 | Coach y chat | portada clara | Original V2 aprobado y conectado por Claude; extensión responsive y estados de Sesión 2 candidatos en `sesion-2/REVISION.md` |
-| 089 | Coach y chat | portada oscura | Original V2 aprobado y conectado por Claude; extensión responsive y estados de Sesión 2 candidatos en `sesion-2/REVISION.md` |
-| 090 | Coach y chat | chat vacío | Chat vacío candidato 390/320 claro/oscuro en `sesion-2/REVISION.md`; chat sigue desactivado en app |
-| 091 | Coach y chat | mensaje y error | Mensaje, error de carga y de envío con borrador conservado en `sesion-2/REVISION.md`; candidatos, sin envío real |
+| 088 | Coach y chat | portada clara | Foto original V2 aprobada conservada; composición editorial clara corregida en [Sesión 2 V2](sesion-2-v2/ENTREGA.md), candidata. La propuesta separada V3 se preserva sin presumir aprobación. |
+| 089 | Coach y chat | portada oscura | Foto original V2 aprobada conservada; composición editorial oscura corregida en [Sesión 2 V2](sesion-2-v2/ENTREGA.md), candidata. La propuesta separada V3 se preserva sin presumir aprobación. |
+| 090 | Coach y chat | chat vacío | Vacío/carga/off de chat y controles en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos con contexto de ejemplo. Chat desactivado en app. |
+| 091 | Coach y chat | mensaje y error | Conversación de ejemplo, error de carga/envío y borrador conservado en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos, sin envío real. |
 | 092 | Bienvenida | portada clara | Candidata editorial en `bienvenida-editorial.html`; PNG 390/320, foto 06 aprobada; revisar Marcos |
 | 093 | Bienvenida | portada oscura | Candidata editorial en `bienvenida-editorial.html`; PNG 390, foto 06 aprobada; revisar Marcos |
 | 094 | Bienvenida | guía de permisos clara/oscura | Candidata en `bienvenida-editorial.html`; no es paso actual; revisar flujo y Marcos |
 | 095 | Ajustes | portada clara | Referencia editorial existente; cotejar con código |
 | 096 | Ajustes | portada oscura | Referencia editorial existente; cotejar con código |
 | 097 | Ajustes | privacidad y movimiento reducido | Muestra H8 existente; cotejar permisos reales |
-| 098 | Servicios y retos | servicios | Servicios editoriales candidatos en `sesion-2/REVISION.md`; rutas/flags cotejados, compras apagadas |
-| 099 | Servicios y retos | plan y reto | Plan/reto/requisitos y primera pregunta provisional del formulario en `sesion-2/REVISION.md`; candidatos, sin compra ni envío |
-| 100 | Servicios y retos | seguimiento del plan | Seguimiento y estados form_pending/in_review/delivered/not_viable/refunded en `sesion-2/REVISION.md`; candidatos de presentación, no nueva ruta implementada |
+| 098 | Servicios y retos | servicios | Servicios, recursos/referencias condicionales y flags cotejados en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos, compras apagadas. |
+| 099 | Servicios y retos | plan y reto | Plan/reto/requisitos y recorrido de ocho preguntas provisionales con resumen, edición, consentimiento y error en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos, sin compra/envío. |
+| 100 | Servicios y retos | seguimiento del plan | Seguimiento de ejemplo y estados en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); corrección abre ocho respuestas editables, referencias externas delimitadas; no nueva ruta de app integrada. |
 
 ## Orden de trabajo sin créditos
 

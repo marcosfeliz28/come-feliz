@@ -1,0 +1,32 @@
+{
+  "time": "2026-11-27T11:31:14.943195+00:00",
+  "status": "withdrawn",
+  "reason": "Paso4 y CTA huérfanos en tercera página casi vacía. Se agrupa módulo HowItWorks y se ensancha sólo columna impresa a360CSSpx; no se reduce texto ni cambia UI. Producto detectó además anotaciones PDF hacia localhost; las acciones locales y mailto pasan a referencias visuales sin href en PDF. Se conservan enlaces oficiales externos de fuentes.",
+  "records": [
+    {
+      "originPath": "print/coach-prueba-vectorial.pdf",
+      "archivedPath": "qa/rechazos/print-coach-v1/coach-prueba-vectorial.pdf",
+      "sha256": "53bc80c9596369b4acf951a0408d01877bfe6f08682746a70cc048743da51abf"
+    },
+    {
+      "originPath": "qa/coach-prueba-vectorial-print.json",
+      "archivedPath": "qa/rechazos/print-coach-v1/coach-prueba-vectorial-print.json",
+      "sha256": "606c5e2a6094d3be59f97221c1480926f0ce8524480e100565d8350a3b2e5a48"
+    },
+    {
+      "originPath": "qa/coach-prueba-vectorial-inspection.json",
+      "archivedPath": "qa/rechazos/print-coach-v1/coach-prueba-vectorial-inspection.json",
+      "sha256": "f953aa5dd9c9661b252b4a41a923b860f26da6aaf3a16e1879088f0e59cb866b"
+    },
+    {
+      "originPath": "qa/coach-prueba-vectorial-independent.md",
+      "archivedPath": "qa/rechazos/print-coach-v1/coach-prueba-vectorial-independent.md",
+      "sha256": "a281639d7b60c1bde42aba2e6b5fe2c1fb630a04204ae2b984fc050d4d37330c"
+    },
+    {
+      "originPath": "qa/coach-prueba-vectorial-product.md",
+      "archivedPath": "qa/rechazos/print-coach-v1/coach-prueba-vectorial-product.md",
+      "sha256": "886397f4fc72c834f64276e038585f5ca00fdf97767cea9a6d8f822f0c063000"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "time": "2026-11-27T09:51:41.512160+00:00",
+  "author": "root",
+  "scope": "CSS .page-spirulina .supplement-photo .photo-media img only",
+  "change": "aspect-ratio:1;object-fit:contain preserves square source and complete bowl/powder, caption outside",
+  "previousPagesUnaffected": [
+    "coach",
+    "servicios",
+    "reto",
+    "plan",
+    "elegibilidad",
+    "formulario",
+    "seguimiento",
+    "chat",
+    "categorias"
+  ],
+  "sourceHashes": "Keep exact recorded source hashes of previous renders; no false renewal."
+}

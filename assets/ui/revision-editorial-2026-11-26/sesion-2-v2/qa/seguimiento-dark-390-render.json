@@ -1,0 +1,66 @@
+{
+  "id": "seguimiento-dark-390",
+  "spec": {
+    "id": "seguimiento-dark-390",
+    "page": "seguimiento",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con PersonalPlanCard: badge único Ejemplo de seguimiento presente incluso en PNG aislado; estado en revisión claro, timeline compacto con check SVG; no V literal ni mensajes de servidor reales; evitar repetición del estado."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/index.html?page=seguimiento&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T10:58:47.844Z",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "file": "renders/seguimiento-dark-390.png",
+  "sha256": "94629a05fc05ca72f5acb50bad7a750e38aba0341522881b3f3f8788874c93a3",
+  "sourceHashes": {
+    "core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "modules/coach-services.js": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2",
+    "modules/forms-chat.js": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52",
+    "modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "italicFonts": null,
+    "fonts": true,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "h1": "Seguimiento",
+    "contentHeight": 781,
+    "viewportHeight": 781
+  },
+  "designerPass": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:59:48.196891+00:00",
+    "evidence": "Abrí sustitución exacta oscura: muestra explícita sinacuserecibopersonal, estadoneutral/timeline/CTA/rolclaros."
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "ChatGPT · auditoría independiente A",
+    "report": "qa/seguimiento-dark-390-independent.md",
+    "sha256": "94629a05fc05ca72f5acb50bad7a750e38aba0341522881b3f3f8788874c93a3"
+  },
+  "finalReverification": {
+    "verdict": "PASS editorial candidato",
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "time": "2026-11-27T10:59:48.196891+00:00",
+    "sha256": "94629a05fc05ca72f5acb50bad7a750e38aba0341522881b3f3f8788874c93a3",
+    "evidence": "Reabrí tras nuevos A+B PASS, SHA94629a05fc05ca72f5acb50bad7a750e38aba0341522881b3f3f8788874c93a3. Anteriorcopyretirado conservado; rutasdemuestra yconsentimientointactos."
+  },
+  "status": "candidate",
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "ChatGPT · auditoría independiente B",
+    "report": "qa/seguimiento-dark-390-product.md",
+    "sha256": "94629a05fc05ca72f5acb50bad7a750e38aba0341522881b3f3f8788874c93a3"
+  }
+}

@@ -1,0 +1,379 @@
+[
+  {
+    "id": "coach-dark-390",
+    "page": "coach",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con foto 24 aprobada, skill y crítica editorial: pie fuera de manos/tableta; avatar MF sin retrato inventado; Planes referencia estática «Entrenamiento según tu acceso.» sin flecha/enlace; un único CTA Ver servicios; estados Pronto sin duplicación. Navegación legible y texto esencial ≥16 px."
+  },
+  {
+    "id": "servicios-light-390",
+    "page": "servicios",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plans.tsx y textos ES/EN: Vista previa compacta, compra apagada, Reto/Plan distinguibles y glúteos No disponible sin enlace. Evitar tarjetas y avisos repetidos; datos y acciones priorizados."
+  },
+  {
+    "id": "servicios-dark-390",
+    "page": "servicios",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plans.tsx y textos ES/EN: Vista previa compacta, compra apagada, Reto/Plan distinguibles y glúteos No disponible sin enlace. Evitar tarjetas y avisos repetidos; datos y acciones priorizados."
+  },
+  {
+    "id": "reto-light-390",
+    "page": "reto",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plan-product y catálogo: objetivo Secado/Aumento, sin cifra 21 ornamental duplicada; inclusiones exactas, límites antes de precio/CTA, requisitos y devoluciones completos. 30 USD es previsto; no hay compra."
+  },
+  {
+    "id": "reto-dark-390",
+    "page": "reto",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plan-product y catálogo: objetivo Secado/Aumento, sin cifra 21 ornamental duplicada; inclusiones exactas, límites antes de precio/CTA, requisitos y devoluciones completos. 30 USD es previsto; no hay compra."
+  },
+  {
+    "id": "plan-light-390",
+    "page": "plan",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plan-product y planes.ts: cuatro duraciones 2×2, 8 semanas/285 USD de referencia por defecto; evitar repetir foto de Coach; inclusiones y límites exactos, lectura jerárquica y no promesas nuevas."
+  },
+  {
+    "id": "plan-dark-390",
+    "page": "plan",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con plan-product y planes.ts: cuatro duraciones 2×2, 8 semanas/285 USD de referencia por defecto; evitar repetir foto de Coach; inclusiones y límites exactos, lectura jerárquica y no promesas nuevas."
+  },
+  {
+    "id": "elegibilidad-light-390",
+    "page": "elegibilidad",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar preguntas/consentimiento con código; cinco preguntas para perfil no especificado, ninguna respuesta inicial preseleccionada. Aviso provisional compacto y honesto sin alegar revisión clínica. Controles propios, etiquetas legibles y sin leyendas atravesando marcos."
+  },
+  {
+    "id": "elegibilidad-dark-390",
+    "page": "elegibilidad",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar preguntas/consentimiento con código; cinco preguntas para perfil no especificado, ninguna respuesta inicial preseleccionada. Aviso provisional compacto y honesto sin alegar revisión clínica. Controles propios, etiquetas legibles y sin leyendas atravesando marcos."
+  },
+  {
+    "id": "formulario-light-390",
+    "page": "formulario",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con PROVISIONAL_QUESTIONS: inicio de ocho preguntas, objetivo obligatorio con opciones exactas, sin respuestas ni consentimiento preseleccionados; no controles de navegador de escritorio; recorrido completo disponible y sin envío real."
+  },
+  {
+    "id": "formulario-dark-390",
+    "page": "formulario",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con PROVISIONAL_QUESTIONS: inicio de ocho preguntas, objetivo obligatorio con opciones exactas, sin respuestas ni consentimiento preseleccionados; no controles de navegador de escritorio; recorrido completo disponible y sin envío real."
+  },
+  {
+    "id": "seguimiento-light-390",
+    "page": "seguimiento",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con PersonalPlanCard: badge único Ejemplo de seguimiento presente incluso en PNG aislado; estado en revisión claro, timeline compacto con check SVG; no V literal ni mensajes de servidor reales; evitar repetición del estado."
+  },
+  {
+    "id": "seguimiento-dark-390",
+    "page": "seguimiento",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con PersonalPlanCard: badge único Ejemplo de seguimiento presente incluso en PNG aislado; estado en revisión claro, timeline compacto con check SVG; no V literal ni mensajes de servidor reales; evitar repetición del estado."
+  },
+  {
+    "id": "chat-light-390",
+    "page": "chat",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con chat.tsx y flags: conversación de ejemplo rotulada, chat no activado en app; checkbox/textarea personalizados sin tirador; metadatos subordinados; Enviar deshabilitado vacío y nada se envía/graba. No inventar respuesta de Marcos."
+  },
+  {
+    "id": "chat-dark-390",
+    "page": "chat",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con chat.tsx y flags: conversación de ejemplo rotulada, chat no activado en app; checkbox/textarea personalizados sin tirador; metadatos subordinados; Enviar deshabilitado vacío y nada se envía/graba. No inventar respuesta de Marcos."
+  },
+  {
+    "id": "categorias-light-390",
+    "page": "categorias",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada."
+  },
+  {
+    "id": "categorias-dark-390",
+    "page": "categorias",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada."
+  },
+  {
+    "id": "spirulina-light-390",
+    "page": "spirulina",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con catálogo y fuente oficial: qué es, evidencia limitada contextualizada, precauciones, fuente/fecha de consulta próximas; con dosis estudiadas literales del catálogo y su fuente, sin marcas y consulta con tu médico. Foto ilustrativa sin tapa sobre polvo o cerámica."
+  },
+  {
+    "id": "spirulina-dark-390",
+    "page": "spirulina",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con catálogo y fuente oficial: qué es, evidencia limitada contextualizada, precauciones, fuente/fecha de consulta próximas; con dosis estudiadas literales del catálogo y su fuente, sin marcas y consulta con tu médico. Foto ilustrativa sin tapa sobre polvo o cerámica."
+  },
+  {
+    "id": "valeriana-light-390",
+    "page": "valeriana",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; con dosis estudiadas literales del catálogo y fuente; sin promesas."
+  },
+  {
+    "id": "valeriana-dark-390",
+    "page": "valeriana",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "brief": "Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; con dosis estudiadas literales del catálogo y fuente; sin promesas."
+  },
+  {
+    "id": "formulario-review-light-390",
+    "page": "formulario",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "stage": "review",
+    "brief": "Resumen de las ocho respuestas ilustrativas, comparación con preguntas reales, acciones Corregir por respuesta, consentimiento sin seleccionar y envío explícito; muestra rotulada; no datos reales. Revisión completa con desplazamiento válido y sin CTA que aparente envío confirmado."
+  },
+  {
+    "id": "formulario-review-dark-390",
+    "page": "formulario",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "ready",
+    "stage": "review",
+    "brief": "Resumen de las ocho respuestas ilustrativas, comparación con preguntas reales, acciones Corregir por respuesta, consentimiento sin seleccionar y envío explícito; muestra rotulada; no datos reales. Revisión completa con desplazamiento válido y sin CTA que aparente envío confirmado."
+  },
+  {
+    "id": "formulario-send-error-dark-390",
+    "page": "formulario",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "send_error",
+    "stage": "review",
+    "brief": "Fallo de envío del formulario: conservar las ocho respuestas y permitir revisión/corrección sin inventar éxito ni llamada de servidor. Comparar alerta/espaciado/etiqueta de reintento y consentimiento. Captura desplazada al final para mostrar Antes de enviar, alerta y reintento; ocho respuestas conservadas arriba.",
+    "scroll": "end"
+  },
+  {
+    "id": "chat-empty-light-390",
+    "page": "chat",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "empty",
+    "brief": "Estado vacío auténtico: texto breve, campo y acción de escribir accesibles, Enviar deshabilitado sin texto. Sin gran globo decorativo ni invitación contradictoria con la indisponibilidad actual."
+  },
+  {
+    "id": "chat-loading-dark-390",
+    "page": "chat",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "loading",
+    "brief": "Carga de chat: estado estático comprensible con estructura relevante de conversación, sin animación en reduced motion, sin reloj/textos repetidos y sin simular mensajes o respuesta."
+  },
+  {
+    "id": "chat-send-error-dark-390",
+    "page": "chat",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "send_error",
+    "brief": "Fallo de envío: mensaje previo distinto del borrador, texto fallido conservado, alerta con aire suficiente y recuperación clara; sin pérdida de texto ni falsa confirmación."
+  },
+  {
+    "id": "chat-off-light-390",
+    "page": "chat",
+    "theme": "light",
+    "width": 390,
+    "lang": "es",
+    "state": "off",
+    "brief": "Chat no disponible conforme a FEATURES.chat=false. Acción WhatsApp solo demostrativa y explicada al pulsar; no fingir chat habilitado ni abrir comunicación real."
+  },
+  {
+    "id": "chat-load-error-dark-390",
+    "page": "chat",
+    "theme": "dark",
+    "width": 390,
+    "lang": "es",
+    "state": "load_error",
+    "brief": "Error al cargar chat, distinto de error al enviar: no presentar conversación inventada como dato recuperado. Texto de conexión y Reintentar claros; no habilitar envío por error."
+  },
+  {
+    "id": "coach-en-dark-320",
+    "page": "coach",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho EN 320×700: Comparar con foto 24 aprobada, skill y crítica editorial: pie fuera de manos/tableta; avatar MF sin retrato inventado; Planes referencia estática «Entrenamiento según tu acceso.» sin flecha/enlace; un único CTA Ver servicios; estados Pronto sin duplicación. Navegación legible y texto esencial ≥16 px. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+  },
+  {
+    "id": "categorias-en-dark-320",
+    "page": "categorias",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho EN 320×700: Comparar nueve categorías y conteos reales (512 total); fotos nuevas de categoría ya revisadas una a una; no discos de pictogramas de respaldo; ejes de nombre/conteo alineados; aviso y buscador compactos; muestra de dos fichas delimitada. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+  },
+  {
+    "id": "formulario-en-dark-320",
+    "page": "formulario",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho EN 320×700: Comparar con PROVISIONAL_QUESTIONS: inicio de ocho preguntas, objetivo obligatorio con opciones exactas, sin respuestas ni consentimiento preseleccionados; no controles de navegador de escritorio; recorrido completo disponible y sin envío real. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+  },
+  {
+    "id": "spirulina-en-dark-320",
+    "page": "spirulina",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho EN 320×700: Comparar con catálogo y fuente oficial: qué es, evidencia limitada contextualizada, precauciones, fuente/fecha de consulta próximas; con dosis estudiadas literales del catálogo y su fuente, sin marcas y consulta con tu médico. Foto ilustrativa sin tapa sobre polvo o cerámica. Comparar traducción fiel, acentos/glyphs, recorte horizontal, nombres y fuentes; no bajar texto ni objetivos táctiles para encajar."
+  },
+  {
+    "id": "formulario-review-en-light-320-text200",
+    "page": "formulario",
+    "theme": "light",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "stage": "review",
+    "params": {
+      "textScale": 2
+    },
+    "brief": "Control de resumen EN con texto al 200% en 320: las ocho respuestas y acciones corregir/confirmar deben seguir alcanzables mediante scroll, sin solapar controles, cortar letras ni perder consentimiento. Revisar tamaño de fuente real, no solo zoom de imagen; ninguna reducción para encajar."
+  },
+  {
+    "id": "servicios-en-dark-320",
+    "page": "servicios",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con plans.tsx y textos ES/EN: Vista previa compacta, compra apagada, Reto/Plan distinguibles y glúteos No disponible sin enlace. Evitar tarjetas y avisos repetidos; datos y acciones priorizados. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  {
+    "id": "reto-en-dark-320",
+    "page": "reto",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con plan-product y catálogo: objetivo Secado/Aumento, sin cifra 21 ornamental duplicada; inclusiones exactas, límites antes de precio/CTA, requisitos y devoluciones completos. 30 USD es previsto; no hay compra. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  {
+    "id": "plan-en-dark-320",
+    "page": "plan",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con plan-product y planes.ts: cuatro duraciones 2×2, 8 semanas/285 USD de referencia por defecto; evitar repetir foto de Coach; inclusiones y límites exactos, lectura jerárquica y no promesas nuevas. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  {
+    "id": "elegibilidad-en-dark-320",
+    "page": "elegibilidad",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar preguntas/consentimiento con código; cinco preguntas para perfil no especificado, ninguna respuesta inicial preseleccionada. Aviso provisional compacto y honesto sin alegar revisión clínica. Controles propios, etiquetas legibles y sin leyendas atravesando marcos. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  {
+    "id": "seguimiento-en-dark-320",
+    "page": "seguimiento",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con PersonalPlanCard: badge único Ejemplo de seguimiento presente incluso en PNG aislado; estado en revisión claro, timeline compacto con check SVG; no V literal ni mensajes de servidor reales; evitar repetición del estado. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  {
+    "id": "chat-en-dark-320",
+    "page": "chat",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con chat.tsx y flags: conversación de ejemplo rotulada, chat no activado en app; checkbox/textarea personalizados sin tirador; metadatos subordinados; Enviar deshabilitado vacío y nada se envía/graba. No inventar respuesta de Marcos. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  },
+  {
+    "id": "valeriana-en-dark-320",
+    "page": "valeriana",
+    "theme": "dark",
+    "width": 320,
+    "lang": "en",
+    "state": "ready",
+    "brief": "Control estrecho individual EN320 de esta vista. Comparar con NCCIH y catálogo: sin fotografía individual resuelta de forma discreta, sin gran bloque de producción; evidencia insuficiente, riesgos de alcohol/sedantes, fuente y consulta con tu médico; con dosis estudiadas literales del catálogo y fuente; sin promesas. Comprobar traducción fiel, controles y scroll sin reducción de letra."
+  }
+]

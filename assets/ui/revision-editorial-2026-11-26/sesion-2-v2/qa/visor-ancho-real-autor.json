@@ -1,0 +1,53 @@
+{
+  "status": "PASS web del visor, sin nuevas imágenes",
+  "cases": [
+    {
+      "windowWidth": 320,
+      "target": 320,
+      "width": 320,
+      "height": 700,
+      "overflow": false,
+      "readout": "Vista real: 320 × 700 px · escala de visualización: 92 %. El marco se reduce visualmente para caber; su ancho de contenido se conserva."
+    },
+    {
+      "windowWidth": 320,
+      "target": 390,
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "readout": "Vista real: 390 × 844 px · escala de visualización: 76 %. El marco se reduce visualmente para caber; su ancho de contenido se conserva."
+    },
+    {
+      "windowWidth": 390,
+      "target": 320,
+      "width": 320,
+      "height": 700,
+      "overflow": false,
+      "readout": "Vista real: 320 × 700 px · escala de visualización: 100 %. El marco se reduce visualmente para caber; su ancho de contenido se conserva."
+    },
+    {
+      "windowWidth": 390,
+      "target": 390,
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "readout": "Vista real: 390 × 844 px · escala de visualización: 93 %. El marco se reduce visualmente para caber; su ancho de contenido se conserva."
+    },
+    {
+      "windowWidth": 1440,
+      "target": 320,
+      "width": 320,
+      "height": 700,
+      "overflow": false,
+      "readout": "Vista real: 320 × 700 px · escala de visualización: 100 %. El marco se reduce visualmente para caber; su ancho de contenido se conserva."
+    },
+    {
+      "windowWidth": 1440,
+      "target": 390,
+      "width": 390,
+      "height": 844,
+      "overflow": false,
+      "readout": "Vista real: 390 × 844 px · escala de visualización: 100 %. El marco se reduce visualmente para caber; su ancho de contenido se conserva."
+    }
+  ]
+}

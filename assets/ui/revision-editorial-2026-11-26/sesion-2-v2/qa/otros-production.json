@@ -1,0 +1,62 @@
+{
+  "id": "otros",
+  "sourceGenerated": "/workspace/generated_images/exec-f1970c44-1441-41f6-a797-23da3dfe4847.png",
+  "time": "2026-11-27T08:58:29.904978+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "triple-check-complete-candidate",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/otros-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2118475,
+      "sha256": "1faf3ba23c1e63776161cd7d0895f8858838c2ee6250b5c0c0d13f5215b43257"
+    },
+    {
+      "file": "art/otros-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 161028,
+      "sha256": "d20874a8f9ec5b7253293ebc1696a99a755cddec389d574109c4b81fb44da73e"
+    },
+    {
+      "file": "art/otros-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 28300,
+      "sha256": "7cbba4716015a41cd3df40891f5a2f93c90be31081a1c054dc4c342263b91fa8"
+    }
+  ],
+  "independentReview": "qa/otros-independent.md",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Cápsulas lisas de una unión, sin trama artificial, cuenco/polvo/cuchara/plato completos; no identifica composición. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.141634+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:59:49.970975+00:00",
+    "verdict": "PASS",
+    "evidence": "Original corregido inspeccionado y384 reabierto tras nuevaQA3/3. Eliminadas líneas artificiales: una unión por cápsula, extremos lisos y sombra coherente; cuenco/cuchara/plato enteros y materiales plausibles. SHA intacta, no atribución química ni dosis."
+  },
+  "independentProductReview": "qa/otros-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}

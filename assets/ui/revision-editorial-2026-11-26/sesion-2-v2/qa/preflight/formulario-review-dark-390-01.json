@@ -1,0 +1,29 @@
+{
+  "piece": "formulario-review-dark-390",
+  "time": "2026-11-27T10:10:44.161093+00:00",
+  "specificBrief": "formulario; dark; es; 390px; ready; review. Resumen de las ocho respuestas ilustrativas, comparación con preguntas reales, acciones Corregir por respuesta, consentimiento sin seleccionar y envío explícito; muestra rotulada; no datos reales. Revisión completa con desplazamiento válido y sin CTA que aparente envío confirmado.",
+  "readBeforeProduction": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "5af5b695cdcf686e0aa619f390daee35c6c643baff1038f4eecc4fcf3e3a5348",
+      "characters": 8987
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+      "sha256": "3341c646f4d17505ba9a091ad6c8963198fa4bc988625d34ef4c8041835229c7",
+      "characters": 2849
+    },
+    {
+      "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+      "characters": 6887
+    },
+    {
+      "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+      "characters": 10014
+    }
+  ],
+  "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+  "status": "preflight"
+}

@@ -1,0 +1,21 @@
+{
+  "scope": "Comandos requeridos del repositorio. No se instalaron dependencias ni se modificó src; fallos del entorno no se presentan como PASS de app.",
+  "checks": [
+    {
+      "name": "lint",
+      "chunk_id": "2b7c7b",
+      "wall_time_seconds": 0.00005303,
+      "exit_code": 127,
+      "original_token_count": 16,
+      "output": "\n> come-feliz@1.0.0 lint\n> expo lint\n\nsh: 1: expo: not found\n"
+    },
+    {
+      "name": "typecheck",
+      "chunk_id": "f5f0ce",
+      "wall_time_seconds": 0.000031889,
+      "exit_code": 127,
+      "original_token_count": 17,
+      "output": "\n> come-feliz@1.0.0 typecheck\n> tsc --noEmit\n\nsh: 1: tsc: not found\n"
+    }
+  ]
+}

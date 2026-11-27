@@ -1,0 +1,64 @@
+{
+  "id": "formulario-review-prueba-vectorial",
+  "time": "2026-11-27T12:02:43.797444+00:00",
+  "sha256": "a3f3504a80d85e2e62d89ed158069aee577a3163f55ce5fd54597c5ee809df41",
+  "pdfinfo": "Title:           Come Feliz · Revisión de respuestas · prueba digital\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Fri Nov 27 12:02:43 2026 UTC\nModDate:         Fri Nov 27 12:02:43 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           2\nEncrypted:       no\nPage size:       594.96 x 841.92 pts (A4)\nPage rot:        0\nFile size:       47769 bytes\nOptimized:       no\nPDF version:     1.4\n",
+  "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+CFPrintSans-normal-W400       CID TrueType      Identity-H       yes yes yes      4  0\nBAAAAA+CFPrintSans-normal-W500       CID TrueType      Identity-H       yes yes yes      6  0\nCAAAAA+CFPrintSerif-normal-W700      CID TrueType      Identity-H       yes yes yes      7  0\nDAAAAA+CFPrintSerif-normal-W650      CID TrueType      Identity-H       yes yes yes      8  0\nEAAAAA+CFPrintSans-normal-W550       CID TrueType      Identity-H       yes yes yes      9  0\nFAAAAA+CFPrintSans-normal-W600       CID TrueType      Identity-H       yes yes yes     10  0\n",
+  "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n",
+  "pages": [
+    {
+      "page": 1,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Come Feliz · Prueba digital de diseño candidato ·\n27 nov 2026. Maqueta sin envío real. No es una\npublicación ni revisión clínica.\nAtrás\nCOME FELIZ\nRevisa tus\nrespuestas\nPuedes corregirlas antes de confirmar.\nCuestionario de muestra\nTu resumen\n¿Cuál es tu objetivo principal?\nMantenerme y sentirme mejor\n¿Cuánta experiencia\ntienes entrenando?\nNinguna\n¿Cuántos días a la semana\npuedes entrenar?\n3\n¿Dónde vas a entrenar?\nEn casa sin equipo\n¿Cuántas comidas haces al día?\n3\nEditar\nEditar\nEditar\nEditar\nEditar\n",
+      "preview": "/workspace/pdf-preview/formulario-review-prueba-vectorial/page-1.png",
+      "links": [],
+      "textSpans": 28,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W500",
+        "CFPrintSans-normal-W550",
+        "CFPrintSans-normal-W600",
+        "CFPrintSerif-normal-W650",
+        "CFPrintSerif-normal-W700"
+      ],
+      "textOutsidePage": []
+    },
+    {
+      "page": 2,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Cuestionario de muestra\nTu resumen (continuación)\n¿Qué alimentos no comes o no\nte gustan?\nSin respuesta · opcional\n¿Tienes alguna alergia a\nalimentos?\nNo\n¿Algún dolor o lesión que limite\nel ejercicio? ¿Algo más que\nMarcos deba saber?\nSin respuesta · opcional\nAntes de enviar\nEntiendo que Marcos es coach de\nentrenamiento, no médico ni\nnutricionista, y que si tengo una\ncondición de salud debo consultar\ncon mi médico antes de empezar.\nLa confirmación es necesaria para continuar.\nEditar\nEditar\nEditar\nEnviar a Marcos\nVolver a las preguntas\nBorrar respuestas\n",
+      "preview": "/workspace/pdf-preview/formulario-review-prueba-vectorial/page-2.png",
+      "links": [],
+      "textSpans": 25,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W500",
+        "CFPrintSans-normal-W550",
+        "CFPrintSans-normal-W600",
+        "CFPrintSerif-normal-W650"
+      ],
+      "textOutsidePage": []
+    }
+  ],
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "Come Feliz · Revisión de respuestas · prueba digital",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "producer": "Skia/PDF m156",
+    "creationDate": "D:20261127120243+00'00'",
+    "modDate": "D:20261127120243+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "localLinksFound": [],
+  "status": "technical-inspection-awaiting-visual-editorial-and-product"
+}

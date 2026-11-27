@@ -1,0 +1,1628 @@
+{
+  "timestampUTC": "2026-11-27T09:34:01.357660+00:00",
+  "author": "editorial_supplements",
+  "scope": "Solo categoryTiles de modules/supplements.js; sin CSS, datos, filtros, enlaces ni archivos de imagen modificados; sin exportaciones",
+  "readings": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "5af5b695cdcf686e0aa619f390daee35c6c643baff1038f4eecc4fcf3e3a5348",
+      "characters": 8987
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/PROMPT-POR-PIEZA.md",
+      "sha256": "3341c646f4d17505ba9a091ad6c8963198fa4bc988625d34ef4c8041835229c7",
+      "characters": 2849
+    }
+  ],
+  "previousSha256": "de00de9c4b8f544bea6d07ec124bb0405a2ca5e0a767130cd1f36ed0c193cbbf",
+  "currentSha256": "10f4312f9a2e47aa45f087020ecbaf1032d0b49000e096b22c785cb95db9ad27",
+  "exactReverseDeltaMatchesPrior": true,
+  "change": "textScale > 1 usa art/*-1024.webp; nominal mantiene art/*-384.webp; ambos recursos existentes",
+  "domVerification": {
+    "scope": "Chromium HTTP local, sin capturas ni PDF",
+    "cases": [
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "es",
+        "textScale": 1,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 384,
+        "images": [
+          {
+            "src": "art/proteinas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/aminoacidos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/vitaminas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/minerales-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/acidos-grasos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/rendimiento-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/plantas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/probioticos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/otros-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "es",
+        "textScale": 2,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 1024,
+        "images": [
+          {
+            "src": "art/proteinas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/aminoacidos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/vitaminas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/minerales-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/acidos-grasos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/rendimiento-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/plantas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/probioticos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/otros-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "en",
+        "textScale": 1,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 384,
+        "images": [
+          {
+            "src": "art/proteinas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/aminoacidos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/vitaminas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/minerales-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/acidos-grasos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/rendimiento-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/plantas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/probioticos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/otros-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "theme": "light",
+        "lang": "en",
+        "textScale": 2,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 1024,
+        "images": [
+          {
+            "src": "art/proteinas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/aminoacidos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/vitaminas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/minerales-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/acidos-grasos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/rendimiento-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/plantas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/probioticos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/otros-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "es",
+        "textScale": 1,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 384,
+        "images": [
+          {
+            "src": "art/proteinas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/aminoacidos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/vitaminas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/minerales-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/acidos-grasos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/rendimiento-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/plantas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/probioticos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/otros-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "es",
+        "textScale": 2,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 1024,
+        "images": [
+          {
+            "src": "art/proteinas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/aminoacidos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/vitaminas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/minerales-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/acidos-grasos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/rendimiento-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/plantas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/probioticos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/otros-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "en",
+        "textScale": 1,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 384,
+        "images": [
+          {
+            "src": "art/proteinas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/aminoacidos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/vitaminas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/minerales-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/acidos-grasos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/rendimiento-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/plantas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/probioticos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          },
+          {
+            "src": "art/otros-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 138,
+            "height": 138,
+            "requiredPixelsAtDPR2": 276
+          }
+        ]
+      },
+      {
+        "width": 320,
+        "theme": "dark",
+        "lang": "en",
+        "textScale": 2,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 1024,
+        "images": [
+          {
+            "src": "art/proteinas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/aminoacidos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/vitaminas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/minerales-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/acidos-grasos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/rendimiento-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/plantas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/probioticos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          },
+          {
+            "src": "art/otros-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 288,
+            "height": 288,
+            "requiredPixelsAtDPR2": 576
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "es",
+        "textScale": 1,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 384,
+        "images": [
+          {
+            "src": "art/proteinas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/aminoacidos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/vitaminas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/minerales-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/acidos-grasos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/rendimiento-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/plantas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/probioticos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/otros-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "es",
+        "textScale": 2,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 1024,
+        "images": [
+          {
+            "src": "art/proteinas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/aminoacidos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/vitaminas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/minerales-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/acidos-grasos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/rendimiento-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/plantas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/probioticos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/otros-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "en",
+        "textScale": 1,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 384,
+        "images": [
+          {
+            "src": "art/proteinas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/aminoacidos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/vitaminas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/minerales-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/acidos-grasos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/rendimiento-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/plantas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/probioticos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/otros-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "theme": "light",
+        "lang": "en",
+        "textScale": 2,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 1024,
+        "images": [
+          {
+            "src": "art/proteinas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/aminoacidos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/vitaminas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/minerales-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/acidos-grasos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/rendimiento-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/plantas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/probioticos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/otros-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "es",
+        "textScale": 1,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 384,
+        "images": [
+          {
+            "src": "art/proteinas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/aminoacidos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/vitaminas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/minerales-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/acidos-grasos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/rendimiento-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/plantas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/probioticos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/otros-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "es",
+        "textScale": 2,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 1024,
+        "images": [
+          {
+            "src": "art/proteinas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/aminoacidos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/vitaminas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/minerales-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/acidos-grasos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/rendimiento-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/plantas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/probioticos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/otros-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "en",
+        "textScale": 1,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 384,
+        "images": [
+          {
+            "src": "art/proteinas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/aminoacidos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/vitaminas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/minerales-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/acidos-grasos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/rendimiento-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/plantas-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/probioticos-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          },
+          {
+            "src": "art/otros-384.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-384.webp",
+            "complete": true,
+            "naturalWidth": 384,
+            "naturalHeight": 384,
+            "width": 168,
+            "height": 168,
+            "requiredPixelsAtDPR2": 336
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "theme": "dark",
+        "lang": "en",
+        "textScale": 2,
+        "deviceScaleFactor": 2,
+        "expectedSourcePixels": 1024,
+        "images": [
+          {
+            "src": "art/proteinas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/aminoacidos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/aminoacidos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/vitaminas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/vitaminas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/minerales-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/minerales-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/acidos-grasos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/acidos-grasos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/rendimiento-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/rendimiento-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/plantas-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/probioticos-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/probioticos-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          },
+          {
+            "src": "art/otros-1024.webp",
+            "currentSrc": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/otros-1024.webp",
+            "complete": true,
+            "naturalWidth": 1024,
+            "naturalHeight": 1024,
+            "width": 350,
+            "height": 350,
+            "requiredPixelsAtDPR2": 700
+          }
+        ]
+      }
+    ],
+    "pageErrors": [],
+    "verdict": "PASS"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "coach-prueba-vectorial",
+  "time": "2026-11-27T11:34:50.004480+00:00",
+  "sha256": "bf3a1b477c70b9b21309e6736832a0de7cb3465353b0e946eafd3070f5e32e42",
+  "pdfinfo": "Title:           Come Feliz · Coach · prueba digital\nCreator:         Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36\nProducer:        Skia/PDF m156\nCreationDate:    Fri Nov 27 11:34:49 2026 UTC\nModDate:         Fri Nov 27 11:34:49 2026 UTC\nCustom Metadata: no\nMetadata Stream: no\nTagged:          no\nUserProperties:  no\nSuspects:        no\nForm:            none\nJavaScript:      no\nPages:           3\nEncrypted:       no\nPage size:       594.96 x 841.92 pts (A4)\nPage rot:        0\nFile size:       3691004 bytes\nOptimized:       no\nPDF version:     1.4\n",
+  "pdffonts": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nAAAAAA+CFPrintSans-normal-W400       CID TrueType      Identity-H       yes yes yes      4  0\nBAAAAA+CFPrintSerif-normal-W700      CID TrueType      Identity-H       yes yes yes      5  0\nCAAAAA+CFPrintSerif-normal-W650      CID TrueType      Identity-H       yes yes yes      6  0\nDAAAAA+CFPrintSerif-normal-W600      CID TrueType      Identity-H       yes yes yes     10  0\nEAAAAA+CFPrintSans-normal-W700       CID TrueType      Identity-H       yes yes yes     12  0\nFAAAAA+CFPrintSans-normal-W550       CID TrueType      Identity-H       yes yes yes     13  0\nGAAAAA+CFPrintSans-normal-W600       CID TrueType      Identity-H       yes yes yes     22  0\n",
+  "pdfimages": "page   num  type   width height color comp bpc  enc interp  object ID x-ppi y-ppi size ratio\n--------------------------------------------------------------------------------------------\n   1     0 image    1536  1024  icc     3   8  image  no         7  0   461   462 3544K  77%\n   2     1 image    1036   204  gray    1   8  jpeg   no        16  0   300   300 4066B 1.9%\n",
+  "pages": [
+    {
+      "page": 1,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Come Feliz · Prueba digital de diseño candidato ·\n27 nov 2026. Maqueta sin envío real. No es una\npublicación ni revisión clínica.\nCOME FELIZ\nCoach\nAcompañamiento a tu ritmo.\nEscena ilustrativa\nMF\nMarcos Feliz\nCoach de entrenamiento\nPlanes\nEntrenamiento según tu acceso.\nRetos\nComida y entrenamiento.\nPronto\nMensajes\nConversación con tu coach.\nPronto\nMarcos es coach de entrenamiento, no\nmédico ni nutricionista.\n",
+      "preview": "/workspace/pdf-preview/coach-prueba-vectorial/page-1.png",
+      "links": [],
+      "textSpans": 21,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W550",
+        "CFPrintSans-normal-W700",
+        "CFPrintSerif-normal-W600",
+        "CFPrintSerif-normal-W650",
+        "CFPrintSerif-normal-W700"
+      ],
+      "textOutsidePage": []
+    },
+    {
+      "page": 2,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Tu acompañamiento\nTus planes personalizados\nEjemplo\nExplora las etapas del seguimiento sin\ndatos personales.\nResumen antes de enviar\nRevisa tu información con calma\nTú eliges qué compartir\nSolo compartes lo que tú decidas\nVer planes\nTengo un código\nConoce cómo funciona\n−\nCómo te acompaña tu coach y qué\npuedes compartir\n1. Eliges qué mandar (un saludo, tu\nresumen de hoy o el de 7 días) y qué\ndatos lleva.\n2. Lees el mensaje exacto antes de enviarlo.\nEl peso va apagado si no lo activas.\n3. Se abre WhatsApp con el mensaje\nescrito: tú decides si lo envías. Come\nFeliz no manda nada por su cuenta.\n4. Marcos Feliz te responde por WhatsApp.\nCome Feliz no ve esa conversación.\nVer seguimiento\n",
+      "preview": "/workspace/pdf-preview/coach-prueba-vectorial/page-2.png",
+      "links": [],
+      "textSpans": 26,
+      "fonts": [
+        "CFPrintSans-normal-W400",
+        "CFPrintSans-normal-W550",
+        "CFPrintSans-normal-W600",
+        "CFPrintSans-normal-W700",
+        "CFPrintSerif-normal-W650"
+      ],
+      "textOutsidePage": []
+    },
+    {
+      "page": 3,
+      "sizePoints": [
+        594.9599609375,
+        841.9199829101562
+      ],
+      "text": "Ver servicios\n",
+      "preview": "/workspace/pdf-preview/coach-prueba-vectorial/page-3.png",
+      "links": [],
+      "textSpans": 1,
+      "fonts": [
+        "CFPrintSans-normal-W600"
+      ],
+      "textOutsidePage": []
+    }
+  ],
+  "metadata": {
+    "format": "PDF 1.4",
+    "title": "Come Feliz · Coach · prueba digital",
+    "author": "",
+    "subject": "",
+    "keywords": "",
+    "creator": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/156.0.0.0 Safari/537.36",
+    "producer": "Skia/PDF m156",
+    "creationDate": "D:20261127113449+00'00'",
+    "modDate": "D:20261127113449+00'00'",
+    "trapped": "",
+    "encryption": null
+  },
+  "localLinksFound": [],
+  "status": "technical-inspection-awaiting-visual-editorial-and-product"
+}

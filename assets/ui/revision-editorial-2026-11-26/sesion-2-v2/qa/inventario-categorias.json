@@ -1,0 +1,83 @@
+[
+  {
+    "id": "proteinas",
+    "source": "assets/supplements/category/webp/proteinas.webp",
+    "sha256": "729431f6a807c2e979dbdcc089f4edacbe2df2376c0183aecb47f5b0f117bd5b",
+    "status": "no reutilizar como foto final",
+    "evidence": "ilustración plana de leche/hojas, no fotografía",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  },
+  {
+    "id": "aminoacidos",
+    "source": "assets/supplements/category/webp/aminoacidos.webp",
+    "sha256": "866f95aec0f043bc0198d5ae607365813c7bb2751deef604e186c8eec041bb7d",
+    "status": "no reutilizar como foto final",
+    "evidence": "huevos/semillas dibujados, no forma real de suplemento",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  },
+  {
+    "id": "vitaminas",
+    "source": "assets/supplements/category/webp/vitaminas.webp",
+    "sha256": "5a2eea9caa13d8cf771c39fc9ddaddf2c0d8f83b7fb18f7b585f171465baafe9",
+    "status": "no reutilizar como foto final",
+    "evidence": "naranjas ilustradas, sin textura real",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  },
+  {
+    "id": "minerales",
+    "source": "assets/supplements/category/webp/minerales.webp",
+    "sha256": "5dcf7b97b476ab81d06ae3c054936ae7b951781de3525dc7b3eeb667916a3fee",
+    "status": "no reutilizar como foto final",
+    "evidence": "cristales geométricos que no representan una forma ingerible de suplemento",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  },
+  {
+    "id": "acidos_grasos",
+    "source": "assets/supplements/category/webp/acidos_grasos.webp",
+    "sha256": "2f8a3d9adc252e376ea7d50f65d9a02526107b430dcaf8ad77422def1724d336",
+    "status": "no reutilizar como foto final",
+    "evidence": "gotas suspendidas y aceite dibujados, física/material no fotográficos",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  },
+  {
+    "id": "rendimiento",
+    "source": "assets/supplements/category/webp/rendimiento.webp",
+    "sha256": "97a9cd41670addba84b4641f009df634736a96d92b34824b06151afaca8758de",
+    "status": "no reutilizar como foto final",
+    "evidence": "polvo/semillas con dibujo plano sin microtextura",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  },
+  {
+    "id": "plantas",
+    "source": "assets/supplements/category/webp/plantas.webp",
+    "sha256": "cdc94c6254df45c29cd0611dc6edd9f57e391d9fb54d1cdd1fa172cd9e98bac7",
+    "status": "no reutilizar como foto final",
+    "evidence": "hojas planas geométricas sin textura",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  },
+  {
+    "id": "probioticos",
+    "source": "assets/supplements/category/webp/probioticos.webp",
+    "sha256": "be0f82eda73dc0b6432fc4f9b9328f6f1e51bd51dc9085b068a102a353551479",
+    "status": "no reutilizar como foto final",
+    "evidence": "círculos tipo microbios dibujados sobre plato; sin realismo",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  },
+  {
+    "id": "otros",
+    "source": "assets/supplements/category/webp/otros.webp",
+    "sha256": "bf64b0e6e346a6f91787679ae10346cb0215befa690c6fad8f56ff82682a03dd",
+    "status": "no reutilizar como foto final",
+    "evidence": "hojas/figuras planas, sin fotografía de forma real",
+    "ownerRejectionSource": "docs/ESTANDAR_CALIDAD_VISUAL.md §2 de rama Claude",
+    "inspected": "original de catálogo y miniatura disponibles; diseñador abrió los nueve thumbnails; fuente estándar exige sustituirlos"
+  }
+]

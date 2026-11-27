@@ -1,0 +1,62 @@
+{
+  "id": "aminoacidos",
+  "sourceGenerated": "/workspace/generated_images/exec-c43444ac-4cf8-4c41-8fc8-355784cf780a.png",
+  "time": "2026-11-27T08:22:02.545483+00:00",
+  "tool": "Imagen de ChatGPT",
+  "externalCreditCalls": 0,
+  "status": "triple-check-complete-candidate",
+  "firstDesignerPass": "composición, objetos, material/luz y ausencia de texto/marca inspeccionados por el diseñador en original; original archivado intacto",
+  "files": [
+    {
+      "file": "art/aminoacidos-original.png",
+      "pixels": [
+        1254,
+        1254
+      ],
+      "bytes": 2349486,
+      "sha256": "8ab6635c57bd2af7ff9888325f7d48ce00f762496efe61bcfcf1ab4cf1def91a"
+    },
+    {
+      "file": "art/aminoacidos-1024.webp",
+      "pixels": [
+        1024,
+        1024
+      ],
+      "bytes": 183300,
+      "sha256": "cb9ef1b1537e76cd8d58b82045934c680b8845f8263b6669e8d5e006635fbc4c"
+    },
+    {
+      "file": "art/aminoacidos-384.webp",
+      "pixels": [
+        384,
+        384
+      ],
+      "bytes": 31508,
+      "sha256": "26a3d74155855bec5250e9a4cdb4519fa1831d442ae41928624cc02c9ec088e5"
+    }
+  ],
+  "independentReview": "qa/aminoacidos-independent.md",
+  "designerFinalCheck": {
+    "time": "2026-11-27T09:23:42.407389+00:00",
+    "verdict": "PASS",
+    "evidence": "Original reabierto en HD después de ambos revisores independientes; hashes de original/1024/384 cotejados. Polvo más blanco/cristalino en cuenco bajo y madera completa; semejanza con Proteínas declarada, identificación depende del rótulo. Sin nueva aprobación de Marcos ni prueba física."
+  },
+  "priorCycleStatus": "triple-check-complete-candidate",
+  "protocolUpgrade": {
+    "time": "2026-11-27T09:14:53.142880+00:00",
+    "source": "assets/AGENTS.md + RECORDATORIO, sincronizados de0ab8fe6",
+    "reason": "Se amplía diseñador/revisor/reverificación a autor+editorial+producto independientes; no se hereda el pase de producto."
+  },
+  "priorDesignerFinalCheck": {
+    "time": "2026-11-27T08:23:16.985352+00:00",
+    "verdict": "PASS",
+    "evidence": "Original y versión384 abiertos por diseñador; cuenco y pala completos, microtextura y silueta legibles, hashes finales coinciden. Polvo genérico no identifica aminoácido ni dosis."
+  },
+  "independentProductReview": "qa/aminoacidos-product-independent.md",
+  "qualityProtocol": {
+    "author": "/root",
+    "editorial": "/root/auditoria_imagenes_b",
+    "product": "/root/editorial_forms_chat",
+    "ownerApproval": "pending"
+  }
+}
