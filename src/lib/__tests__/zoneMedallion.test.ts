@@ -8,7 +8,8 @@ describe('zone medallion positions (QA-MEDALLONES-CINCO-ZONAS.md and tipo-nav-v2
 
   it.each([
     ['glutes', 'left', 18, 8, 106],
-    ['hamstrings', 'right', 18, 8, 100],
+    ['hamstrings', 'right', 18, 8, 92],
+    ['pectorals', 'left', 18, 8, 115],
     ['calves', 'right', 18, 8, 106],
     ['lats', 'right', 18, 17, 106],
     ['abs', 'left', 18, 8, 106],
@@ -20,11 +21,15 @@ describe('zone medallion positions (QA-MEDALLONES-CINCO-ZONAS.md and tipo-nav-v2
     expect(medallionBox(zone, 390)).toEqual({ side, edge, top, size });
   });
 
-  it.each(DETAIL_ZONES)('%s keeps a diameter of at most 92 and a 16 px margin at 320 px, except Pectorales', (zone) => {
+  it.each(DETAIL_ZONES.filter((z) => z !== 'pectorals' && z !== 'hamstrings'))('%s keeps a diameter of at most 92 and a 16 px margin at 320 px', (zone) => {
     const b = medallionBox(zone, 320);
-    if (zone === 'pectorals') return;
     expect(b.size).toBeLessThanOrEqual(92);
     expect(b.edge).toBe(16);
+  });
+
+  it('applies the 320 px clearances of QA-MEDALLONES-320-390-2026-11-27.md', () => {
+    expect(medallionBox('hamstrings', 320)).toMatchObject({ side: 'right', edge: 14, size: 78, top: 7 });
+    expect(medallionBox('pectorals', 320)).toMatchObject({ side: 'left', edge: 16, size: 96, top: 7 });
   });
 
   it('interpolates between 320 and 390 and clamps outside', () => {

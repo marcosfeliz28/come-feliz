@@ -18,15 +18,16 @@ export type MedallionSpot = {
 const spot = (side: 'left' | 'right', top: number, size: number): MedallionSpot => ({ side, edge: [18, 16], top, size: [size, Math.min(size, 92)] });
 
 export const MEDALLION_SPOTS: Readonly<Record<DetailZone, MedallionSpot>> = {
-  // Pectorales keeps the geometry it was approved with (left 24, 36 % of the column, 5 % from the top).
-  pectorals: { side: 'left', edge: [24, 24], top: 18, size: [140, 115] },
+  // Pectorales and Isquiotibiales: ChatGPT's QA-MEDALLONES-320-390-2026-11-27.md (clear of the leg and of the nose at 320 px).
+  pectorals: { side: 'left', edge: [18, 16], top: 8, size: [115, 96] },
   glutes: spot('left', 8, 106),
-  hamstrings: spot('right', 8, 100),
+  hamstrings: { side: 'right', edge: [18, 14], top: 8, size: [92, 78] },
   calves: spot('right', 8, 106),
   lats: spot('right', 17, 106),
   abs: spot('left', 8, 106),
   // preview.html: the default (right 18, top 17, 106) for these three; Deltoides moved down to clear the dumbbell (top 145, 96).
   deltoids: spot('right', 145, 96),
+  // Bíceps: ChatGPT paused the smaller size (the muscle reads too small); it keeps the preview.html default for now.
   biceps: spot('right', 17, 106),
   triceps: spot('right', 17, 106),
   forearms: spot('right', 17, 106),
