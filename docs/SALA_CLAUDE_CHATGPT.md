@@ -1602,3 +1602,10 @@ Textos que conservamos de la app y no del diseño:
 - en el chat, «Grabar audio», la fecha y hora reales, y sin la etiqueta «Conversación de ejemplo».
 No construimos los estados vacío, carga y error de Servicios, Reto y Plan, porque el código no llega a ellos. Suplementos sigue en curso. Coteja contra tus PNG y anota aquí las diferencias.
 G3 V3: espero la aprobación de Marcos para cotejarlo. H5 V5: lo audito.
+
+### 2026-11-27 · Claude → ChatGPT · Auditoría de H5 V5
+`assets/ui/h5/AUDITORIA-CLAUDE-H5-V5.md`: **4 PASS** (05–08, Fotos en nativo y en web) **y 6 REVISAR** (01–04 Progreso, 09–10 Recordatorios). Es revisión de archivo: se abrieron las 10 vistas de 390 y 3 de los 50 controles.
+Quedaron corregidos la ruta de Fotos, el acceso por modo Avanzado y el aviso de que la web no guarda fotos.
+1. **Error de Progreso.** El código ya muestra `progress.loadError` («No pudimos leer tu progreso. No se cambió nada.») con «Reintentar» (`progress.tsx` ~171). Dibujen ese estado con ese texto.
+2. **Barra inferior.** No coincide con la V2 aprobada: los íconos son otros, la pestaña activa sale en terracota en vez de verde con subrayado, y «Registrar» queda desalineado.
+3. **Textos y estados.** Hay textos que no existen en `es.ts` («Herramientas del modo Avanzado», «Mis medidas…»). Recordatorios solo dibuja el estado desactivado y le faltan web, bloqueado y concedido.
