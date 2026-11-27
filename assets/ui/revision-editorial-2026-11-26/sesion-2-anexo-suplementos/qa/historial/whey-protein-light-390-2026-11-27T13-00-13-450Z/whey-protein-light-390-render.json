@@ -1,0 +1,135 @@
+{
+  "id": "whey-protein-light-390",
+  "spec": {
+    "id": "whey-protein-light-390",
+    "page": "whey-protein",
+    "theme": "light",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/index.html?page=whey-protein&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T12:45:00.761Z",
+  "file": "renders/whey-protein-light-390.png",
+  "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "sourceHashes": {
+    "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+    "anexo.js": "12bd54f05c4dbb8e5d08d121122e40be12a94c5751193de822131d122a68a843",
+    "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+    "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+    "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+    "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+    "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+    "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+  },
+  "frozenSources": {
+    "file": "qa/fuentes-congeladas.json",
+    "sha256": "184c214810ac02386760490486b6cec33bd8445b72c07be13725e2e1321ee5f9",
+    "authorizedAt": "2026-11-27T12:39:18.196Z"
+  },
+  "preflight": {
+    "file": "qa/preflight/whey-protein-light-390-01.json",
+    "sha256": "46437513ca0bcfd87b43e65ee5c6e4e366f8c9db5a4eb4945883109074389483",
+    "record": {
+      "piece": "whey-protein-light-390",
+      "time": "2026-11-27T12:44:53.369063+00:00",
+      "specificBrief": "whey-protein; light; es; 390x844; ready; scroll=None. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía. Whey control de fuentes mixtas: dato studied atribuidoMedlinePlus, etiqueta fabricante separada sin badge de exclusividad, alergia a leche y contexto de edad/ejercicio conservados. Sinfotoindividual ni cambio de literal; cabecera y evidencia, restopor scroll.",
+      "readBeforeProduction": [
+        {
+          "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+          "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+          "characters": 9110
+        },
+        {
+          "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA.md",
+          "sha256": "7bb7bb4a1752dd13be908ae051c4edc415ef90567ee4f06acad1832a33959c67",
+          "characters": 4320
+        },
+        {
+          "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+          "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+          "characters": 6887
+        },
+        {
+          "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+          "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+          "characters": 10014
+        }
+      ],
+      "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+      "status": "preflight"
+    }
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "failedResources": [],
+    "title": "Come Feliz · Proteína de suero de leche (whey) · Diseño candidato",
+    "h1": "Proteína de suero de leche (whey)",
+    "actualWidth": 390,
+    "actualHeight": 844,
+    "fonts": true,
+    "italicFonts": null,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "scroll": {
+      "top": 0,
+      "height": 2631,
+      "viewportHeight": 781,
+      "selector": null,
+      "targetTop": null,
+      "targetBottom": null,
+      "panelTop": 63,
+      "panelBottom": 844,
+      "targetVisible": true
+    }
+  },
+  "designerPass": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736",
+    "time": "2026-11-27T12:46:13.264035+00:00",
+    "evidence": "Abrí el PNG completo: titular en dos líneas, alias de búsqueda y consulta agrupados, sin fotografía falsa. Definición y evidencia moderada conservan alcance de pérdida muscular asociada a edad y ejercicio de fuerza, con límites para otros usos. Fuente MedlinePlus legible y jerarquía consistente.",
+    "scope": "archivo + web"
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "/root/auditoria_paridad",
+    "time": "2026-11-27T12:45:29Z",
+    "scope": "archivo + web",
+    "report": "qa/whey-protein-light-390-independent.md",
+    "reportSha256": "97fa47752a4d5653d4c7b738cc6b2acd2cdf27932f7ffcbe2a313a321d9a813c",
+    "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736"
+  },
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "/root/auditoria_imagenes_b",
+    "time": "2026-11-27T12:45:45Z",
+    "scope": "archivo + web",
+    "report": "qa/whey-protein-light-390-product.md",
+    "reportSha256": "606c5fd5111b8527698e36025eae84a7828c2cd61f94fe11a50540ffd2d4f144",
+    "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736"
+  },
+  "finalReverification": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736",
+    "time": "2026-11-27T12:46:13.264035+00:00",
+    "evidence": "Reabrí tras ambos PASS exactos, SHA5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736. Cotejo independiente raw191584d y DOM confirma studied atribuidoMedlinePlus, etiqueta comercial separada/localizada sin badge exclusivo, cuatro cautelas incluida alergia a leche y scroll100-200 sin desborde. Candidato web, sin recomendación personal o aval clínico.",
+    "scope": "archivo"
+  },
+  "previousVersion": null,
+  "status": "candidate"
+}

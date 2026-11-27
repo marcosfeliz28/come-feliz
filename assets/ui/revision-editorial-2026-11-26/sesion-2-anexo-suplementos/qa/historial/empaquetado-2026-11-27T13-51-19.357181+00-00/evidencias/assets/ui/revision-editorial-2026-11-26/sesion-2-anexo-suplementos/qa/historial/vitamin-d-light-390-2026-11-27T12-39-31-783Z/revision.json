@@ -1,0 +1,23 @@
+{
+  "id": "vitamin-d-light-390",
+  "time": "2026-11-27T12:39:31.785Z",
+  "reason": "REVISAR A+B del SHA6a890: alias no taxonómico y aviso sin médico aislado; RFROZEN2, nueva lectura completa y ciclo de revisión.",
+  "files": [
+    {
+      "file": "renders/vitamin-d-light-390.png",
+      "sha256": "6a890c7de38667d000fe327a7b27bf5cf52bb2c4858c945bc2aae00e8671f1cd"
+    },
+    {
+      "file": "qa/vitamin-d-light-390-render.json",
+      "sha256": "418cd835462d6e23fe5b73dd19f37f1a3e402142b20e2cb91a0732d1ebd77713"
+    },
+    {
+      "file": "qa/vitamin-d-light-390-independent.md",
+      "sha256": "71932fc109404239a28271ce880b108c63da7bc504592f0d38b67e162ab8bf24"
+    },
+    {
+      "file": "qa/vitamin-d-light-390-product.md",
+      "sha256": "1f6d82c8b9d4eb5fc5fa162346c969e5f5456999e0f6d2e84999ef83128a5fe9"
+    }
+  ]
+}

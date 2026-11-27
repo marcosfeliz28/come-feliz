@@ -1,0 +1,23 @@
+{
+  "id": "vitamin-d-es-light-320-cautions",
+  "time": "2026-11-27T12:58:49.708Z",
+  "reason": "Renovación F3 de precauciones Vitamina D, nuevo preflight y comparación F2/baseline antes de A+B actuales.",
+  "files": [
+    {
+      "file": "renders/vitamin-d-es-light-320-cautions.png",
+      "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286"
+    },
+    {
+      "file": "qa/vitamin-d-es-light-320-cautions-render.json",
+      "sha256": "3370f1bd91cddbb22d04e68c8de417e0b2960c6c675e92f926cc0803fd29d8da"
+    },
+    {
+      "file": "qa/vitamin-d-es-light-320-cautions-independent.md",
+      "sha256": "22a7d2b587d3830f004c3046e2eac28293998b3be7b2d82dc823c13a7ed5fc10"
+    },
+    {
+      "file": "qa/vitamin-d-es-light-320-cautions-product.md",
+      "sha256": "d4452dc8680623ffcc2a691d95e5d3f98aef09a83498e25ce40d369fdea5f573"
+    }
+  ]
+}

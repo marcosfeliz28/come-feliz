@@ -1,0 +1,119 @@
+{
+  "time": "2026-11-27T13:13:27.114583+00:00",
+  "designSnapshot": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+  "latestSourceCommit": "6a0024145335609478cd5acc7ad45521d075e993",
+  "confirmationCommit": "6c42bbf6f27c63dc88569e08f5488410c1447cff",
+  "sourceBranch": "claude/expo-calorie-counter-app-8ltevm",
+  "professionalReviewOwnerConfirmed": true,
+  "ownerStatement": "hay un nutricionista que revisa todo",
+  "reviewerIsMarcos": false,
+  "interpretation": "La revisión por nutricionista está confirmada por el dueño; reviewed:false no niega ese proceso. Los chequeos de diseño no certifican validación clínica ni credenciales no declaradas.",
+  "fiveEntriesIdentical": true,
+  "catalogueEntries": 512,
+  "identicalFiles": [
+    {
+      "file": "src/data/supplements/batch-01.json",
+      "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-02.json",
+      "sha256": "40eeaa47084ecf9b36a8f8c94617a0f345f2c927c798c53a90cc13ba721700af",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-03.json",
+      "sha256": "299ca1f3aa7d4bb24ac4874ee1c8f6958e2fcc3bd262186a668509b5331f0a65",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-04.json",
+      "sha256": "9e734cd02b664fce13e7ccbb37e14fd703967e3b3dab52987abac4b435ad779e",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-05.json",
+      "sha256": "9afc778fea78c878ce389594d047005f39856be5a59e7463664ee156c4c206f3",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-06.json",
+      "sha256": "ef03ceea088321d2317770ab066e0f523e1036bde2526f1ac1b1d2ec5c14ae23",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-07.json",
+      "sha256": "abd49ee3677686f5d5a8bbc58ad8867365b51a7bd7458079ab0b48af60dd018d",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-08.json",
+      "sha256": "30285b35ace3967983b170234923626630ceb8c77d74bd455365918b29594924",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-09.json",
+      "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-10.json",
+      "sha256": "be5f7e1b5053492d8666ceba0f884d6bf97c7b9b091ae74620936d0fa62e4bca",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-11.json",
+      "sha256": "efcd428deac877ca1c78b6f9cb164e2481eda4d40326902c1017570e842d2926",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-12.json",
+      "sha256": "0a8c1f0bd2832739bb18111cc317aa2728cb443df86ba384fb2e5cb6b8dfdc64",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/data/supplements/batch-13.json",
+      "sha256": "541b66dd597f4592a3db6f947ba24dc65b400c7ae80e57235a2c5f5ed61857f7",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/app/supplement.tsx",
+      "sha256": "eb776371b4f43d9624ed7ab0cda91a33ba9556f87e2d2f651cbffd2f6f95130f",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/components/SupplementNotice.tsx",
+      "sha256": "80d3295bc0ef5e8525777cea7f9d4cc3f3bddd518dd3295d02080aed5449490e",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/lib/supplements.ts",
+      "sha256": "6fe1501a61fb2de1fc6e2dd50d49478b8b0d88dcfb59df0a6d7b200af67b9baa",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/lib/supplementCatalog.ts",
+      "sha256": "3904429a234b67aceb4723b95539ea09344a3bf51ff67d72086a9ac07f690252",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "src/components/supplementImages.ts",
+      "sha256": "6d63660b1d4af4eb7a994e874001d990a836e7652c6b1575c72ca81bb2c40940",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "package.json",
+      "sha256": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+      "identicalToDesignSnapshot": true
+    },
+    {
+      "file": "package-lock.json",
+      "sha256": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4",
+      "identicalToDesignSnapshot": true
+    }
+  ],
+  "translationDelta": "diff --git a/src/i18n/en.ts b/src/i18n/en.ts\nindex b2478f8..d3c273e 100644\n--- a/src/i18n/en.ts\n+++ b/src/i18n/en.ts\n@@ -1034,6 +1034,8 @@ export const en: Translation = {\n     ads: 'Ads and consent (this session)',\n     adsNote: 'This shows what the app did, not what Google’s SDKs sent over the network. Only a capture of the phone’s traffic shows that.',\n     noAdsEvents: 'No ads steps in this session (ad-free plan, or not started yet).',\n+    checkOk: 'Passed: {{id}}',\n+    checkFail: 'Failed: {{id}}',\n     share: 'Share result',\n   },\n   foodPhoto: {\ndiff --git a/src/i18n/es.ts b/src/i18n/es.ts\nindex 1291b76..9443d7a 100644\n--- a/src/i18n/es.ts\n+++ b/src/i18n/es.ts\n@@ -1032,6 +1032,8 @@ export const es = {\n     ads: 'Anuncios y consentimiento (esta sesión)',\n     adsNote: 'Esto muestra lo que hizo la app, no lo que enviaron los SDK de Google por la red. Eso solo se ve capturando el tráfico del teléfono.',\n     noAdsEvents: 'Sin pasos de anuncios en esta sesión (plan sin anuncios, o aún no se iniciaron).',\n+    checkOk: 'Correcto: {{id}}',\n+    checkFail: 'Falló: {{id}}',\n     share: 'Compartir resultado',\n   },\n   foodPhoto: {\n",
+  "localRefProblem": "fetch con nombres explícitos descargó FETCH_HEAD sin avanzar el tracking de Claude; corregido con refspec origen:destino explícito.",
+  "visualSourceChangeRequired": false,
+  "uiPixelChangeRequired": false
+}

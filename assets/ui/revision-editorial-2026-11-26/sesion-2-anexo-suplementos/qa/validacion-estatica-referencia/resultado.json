@@ -1,0 +1,88 @@
+{
+  "time": "2026-11-27T12:56:53.548933+00:00",
+  "sourceCommit": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+  "scope": "Copia aislada exportada desde Git para reproducir lint, tipos y tres suites existentes; no se integra diseño, no prueba app o dispositivo.",
+  "sourceFilesVerifiedAgainstGitBlobs": 388,
+  "differences": [],
+  "node": "v24.22.3",
+  "npm": "11.19.1",
+  "results": [
+    {
+      "scope": "Copia aislada de191584d; instalación para reproducir validaciones estáticas, sin integración de candidatas",
+      "sourceCommit": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "npm",
+        "ci",
+        "--no-audit",
+        "--no-fund",
+        "--cache",
+        "/workspace/npm-cache-qa"
+      ],
+      "start": "2026-11-27T12:47:29.143514+00:00",
+      "end": "2026-11-27T12:47:48.108654+00:00",
+      "exitCode": 0,
+      "packageSha256": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+      "lockSha256": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4",
+      "log": "/workspace/native-qa-install.log"
+    },
+    {
+      "scope": "Comprobación estática del snapshot aislado191584d; no ejecuta ni integra los diseños candidatos",
+      "sourceCommit": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "npm",
+        "run",
+        "lint"
+      ],
+      "start": "2026-11-27T12:51:27.962691+00:00",
+      "end": "2026-11-27T12:51:47.968290+00:00",
+      "exitCode": 0,
+      "packageSha256": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+      "lockSha256": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4",
+      "log": "/workspace/native-qa-lint.log",
+      "output": "\n> come-feliz@1.0.0 lint\n> expo lint\n\n"
+    },
+    {
+      "scope": "Comprobación estática del snapshot aislado191584d; no ejecuta ni integra los diseños candidatos",
+      "sourceCommit": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+      "command": [
+        "nice",
+        "-n",
+        "10",
+        "npm",
+        "run",
+        "typecheck"
+      ],
+      "start": "2026-11-27T12:51:27.974079+00:00",
+      "end": "2026-11-27T12:51:36.862519+00:00",
+      "exitCode": 0,
+      "packageSha256": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+      "lockSha256": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4",
+      "log": "/workspace/native-qa-typecheck.log",
+      "output": "\n> come-feliz@1.0.0 typecheck\n> tsc --noEmit\n\n"
+    }
+  ],
+  "targetedJest": {
+    "command": "npm test -- --runInBand src/lib/__tests__/sourceDisplayName.test.ts src/lib/__tests__/supplements.test.ts src/lib/__tests__/supplementCatalog.test.ts",
+    "exitCode": 0,
+    "suitesPassed": 3,
+    "testsPassed": 56,
+    "scope": "Contratos de datos, validación y nombres visibles de fuentes; no validación médica."
+  },
+  "browserRuntimeLint": {
+    "exitCode": 0,
+    "files": [
+      "anexo.js",
+      "catalogo-base.js",
+      "datos-catalogo.js"
+    ],
+    "configuration": "eslint-config-expo de la copia, globals CF/ANNEX_DATA/ANNEX_NOTICE declarados por CLI, correspondientes a los scripts HTML.",
+    "warning": "React detect no encuentra node_modules en la rama visual; el anexo es HTML/JS sin React. La validación estática del snapshot aislado sí usó sus dependencias instaladas."
+  },
+  "status": "PASS validación estática reproducida, sin cambios de fuente"
+}

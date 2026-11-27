@@ -33,3 +33,10 @@ Secuencia de corrección, sin atribuir funciones inexistentes: 05/06: quitar bor
 ### Cierre candidato 01–20 V4 (27 nov)
 
 Las correcciones visuales de 11–20 están en [Progreso V4](../h5/REVISION-PROGRESO-V4-27.md) y las de 01–10 en [Coach/chat/requisitos V4](sesion-2/REVISION-CONTROLES-V4-27.md). Se preservaron V3. Cada lote tiene HTML/CSS editable, capturas HD y manifiesto SHA-256 con pases A/B/C de archivos. Esto actualiza la producción de diseño, no el estado de aprobación, integración ni teléfono. Claude recibió las rutas para auditoría; Marcos revisa las vistas por chat.
+
+
+## Sesión 2 · ampliación 081–083 y comparación documental
+
+La [entrega del anexo de Suplementos](sesion-2-anexo-suplementos/ENTREGA.md) añade cinco casos reales y veinte PNG con cuatro lecturas, autor/dos revisores/reapertura por SHA. Siete detalles modelados en el índice de 512; 505 referencias estáticas. Sin fotos, vídeos o PDF nuevos; V2 y sus 98 archivos permanecen idénticos. El anexo corrige búsqueda ampliada y regreso con foco en su derivado, conserva cantidades/tipos/fuentes y reconoce al nutricionista confirmado por Marcos. Los veinte se mostraron; siguen candidatos pendientes de su revisión, integración y dispositivo separados.
+
+La [comparación documental V2/V3](COMPARACION-SESION2-V2-V3-27.md) fija rutas, estados y pares de cuatro capturas existentes; no agrega un PASS visual ni selecciona propuesta. Corrige la premisa de ausencia de text/sendError en chat.tsx y la interpretación de la revisión profesional, conservando los dictámenes originales y su alcance. H5 V4/H8 V3 y los controles abiertos por la otra sesión permanecen atribuidos a sus autores. No se duplica su siguiente bloque Hoy/Registrar/fichas/H8/G3. La validación estática posterior de `6a00241` pasó lint/tipos/56 pruebas en copia aislada; no acredita app o teléfono.

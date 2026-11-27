@@ -91,9 +91,9 @@ Este es un **registro de producción**, no una declaración de cien piezas termi
 | 078 | Entrenar | atlas posterior | Atlas 3D existente y muestra editable `assets/ui/h4/control-seleccion.html`; cotejar en app |
 | 079 | Entrenar | rutina a ejercicio | Segunda muestra HD con controles de profundidad en `REVISION-PECTORALES-FLUJOS-3D.md`; candidata, ruta ilustrativa; revisar Marcos |
 | 080 | Entrenar | reproductor y variante | Segunda muestra HD claro/oscuro a 390/320 y scroll; candidata, variantes Marcos/Mujer y MP4 existente; sin prueba de reproducción |
-| 081 | Suplementos | nueve categorías | Nueve fotografías representativas/27 archivos, índice real de 512, búsqueda/filtros en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidatos, aprobación de Marcos pendiente. |
-| 082 | Suplementos | detalle de ingrediente | Espirulina con foto completa, evidencia, dosis estudiadas documentadas y fuente oficial en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidata, sin prescripción individual. |
-| 083 | Suplementos | sin foto | Valeriana sin foto individual, binomio en cursiva real, dosis documentada, precauciones y fuente en [Sesión 2 V2](sesion-2-v2/ENTREGA.md); candidata. |
+| 081 | Suplementos | nueve categorías | Nueve fotografías representativas/27 archivos en [Sesión 2 V2](sesion-2-v2/ENTREGA.md), conservadas; [anexo](sesion-2-anexo-suplementos/ENTREGA.md) con índice de 512, búsqueda ampliada y regreso con foco. Candidatos, aprobación de Marcos pendiente. |
+| 082 | Suplementos | detalle de ingrediente | Espirulina con foto/dosis en [V2](sesion-2-v2/ENTREGA.md); [anexo de cinco casos](sesion-2-anexo-suplementos/ENTREGA.md) distingue referencia, estudio, etiqueta, fuente sin cantidad y dose ausente. Siete detalles modelados, 505 referencias estáticas; candidatos, sin prescripción individual. |
+| 083 | Suplementos | sin foto | Valeriana en [V2](sesion-2-v2/ENTREGA.md) y cinco fichas nuevas sin fotografía individual en [anexo](sesion-2-anexo-suplementos/ENTREGA.md), con fuentes/precauciones y tratamiento específico de cantidad. Veinte vistas nuevas candidatas; cero fotos nuevas. |
 | 084 | Progreso | portada clara | Referencia editorial existente; cotejar con código |
 | 085 | Progreso | portada oscura | Referencia editorial existente; cotejar con código |
 | 086 | Progreso | peso y gráfica | Muestras H5 existentes; cotejar estados reales |

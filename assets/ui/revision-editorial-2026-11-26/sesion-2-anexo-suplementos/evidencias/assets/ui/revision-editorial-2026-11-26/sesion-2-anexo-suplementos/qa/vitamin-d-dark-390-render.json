@@ -1,0 +1,136 @@
+{
+  "id": "vitamin-d-dark-390",
+  "spec": {
+    "id": "vitamin-d-dark-390",
+    "page": "vitamin-d",
+    "theme": "dark",
+    "lang": "es",
+    "width": 390,
+    "height": 844,
+    "state": "ready",
+    "scrollSelector": null,
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/index.html?page=vitamin-d&theme=dark&lang=es&state=ready",
+  "time": "2026-11-27T12:56:09.947Z",
+  "file": "renders/vitamin-d-dark-390.png",
+  "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f",
+  "dimensions": [
+    780,
+    1688
+  ],
+  "sourceHashes": {
+    "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+    "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+    "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+    "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+    "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+    "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+    "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+    "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+  },
+  "frozenSources": {
+    "file": "qa/fuentes-congeladas.json",
+    "sha256": "dc5e606f4c607c6a0a2c7e7b59df1d039acf27e3d06a9ed3ae8f1eb97c6a4815",
+    "authorizedAt": "2026-11-27T12:53:46.715Z"
+  },
+  "preflight": {
+    "file": "qa/preflight/vitamin-d-dark-390-02.json",
+    "sha256": "ed868083c6e7aa845f489ea7bf87d72e9f6869ab89ec0905f63b77165c24fb56",
+    "record": {
+      "piece": "vitamin-d-dark-390",
+      "time": "2026-11-27T12:55:54.597521+00:00",
+      "specificBrief": "vitamin-d; dark; es; 390x844; ready; scroll=None. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía. RenovaciónF3 del mismo control oscuro. Cambio común solo omite rótulo studied, esta rama reference mantiene contenido. Comparar bytes contra7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f; no presumir identidad, archivarF2, exigir A+B actuales y reabrir.",
+      "readBeforeProduction": [
+        {
+          "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+          "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+          "characters": 9110
+        },
+        {
+          "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA.md",
+          "sha256": "7bb7bb4a1752dd13be908ae051c4edc415ef90567ee4f06acad1832a33959c67",
+          "characters": 4320
+        },
+        {
+          "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+          "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+          "characters": 6887
+        },
+        {
+          "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+          "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+          "characters": 10014
+        }
+      ],
+      "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+      "status": "preflight"
+    }
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "failedResources": [],
+    "title": "Come Feliz · Vitamina D · Diseño candidato",
+    "h1": "Vitamina D",
+    "actualWidth": 390,
+    "actualHeight": 844,
+    "fonts": true,
+    "italicFonts": null,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "scroll": {
+      "top": 0,
+      "height": 2996,
+      "viewportHeight": 781,
+      "selector": null,
+      "targetTop": null,
+      "targetBottom": null,
+      "panelTop": 63,
+      "panelBottom": 844,
+      "targetVisible": true
+    }
+  },
+  "designerPass": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f",
+    "time": "2026-11-27T12:57:00.872786+00:00",
+    "evidence": "Abrí la nueva exportación F3 oscura completa. Tipo de referencia, alias de búsqueda, aviso agrupado, fuente y evidencia conservan jerarquía y contraste. Comparé bytes contra F2 archivada y baseline: imagen idéntica; el registro corresponde a un render nuevo con las fuentes actuales.",
+    "scope": "archivo + web"
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "/root/auditoria_paridad",
+    "time": "2026-11-27T12:56:43Z",
+    "scope": "archivo + web",
+    "report": "qa/vitamin-d-dark-390-independent.md",
+    "reportSha256": "d9a73c57cd6c192941c438c154aafdeece3b743f3d8b27aeb36f8ba4e7e7d9b4",
+    "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f"
+  },
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "/root/auditoria_imagenes_b",
+    "time": "2026-11-27T12:56:46.073Z",
+    "scope": "archivo + web",
+    "report": "qa/vitamin-d-dark-390-product.md",
+    "reportSha256": "f4f8395065055d43e5741a4ba9aad4abf4a25fb86cda1330e6de9b5a4ba1e112",
+    "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f"
+  },
+  "finalReverification": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f",
+    "time": "2026-11-27T12:57:00.872786+00:00",
+    "evidence": "Reabrí tras nuevos PASS A editorial y B producto de F3, SHA 7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f. Ambos comprobaron DOM reference actual, literal y URL; B comparó bytes y once hashes independientemente. Renovación2de6 cerrada sin borrar historia ni asumir aprobación, clínica, integración o impresión.",
+    "scope": "archivo"
+  },
+  "previousVersion": "qa/historial/vitamin-d-dark-390-2026-11-27T12-56-09-944Z",
+  "status": "candidate",
+  "renewalComparison": "qa/vitamin-d-dark-390-comparison-f3.json"
+}

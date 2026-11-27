@@ -1,0 +1,1415 @@
+{
+  "auditAt": "2026-11-27T12:18:17.829685+00:00",
+  "responsible": "/root/editorial_supplements",
+  "scope": "Solo lectura de snapshot y GET de fuentes; evidencia temporal fuera de repo. Sin UI, src, V2, generación ni exportación de candidato.",
+  "snapshot": {
+    "ref": "origin/claude/expo-calorie-counter-app-8ltevm",
+    "commit": "191584d23a8a4dacf452bc7c91c1018ea431641b",
+    "sourceFiles": [
+      {
+        "path": "docs/SALA_CLAUDE_CHATGPT.md",
+        "gitBlob": "202340345a090a9e820215e7d421ec95d82409f1",
+        "sha256": "1614cb8eff0ef319da3c9c1d57083d96d6d77e111de3bfbd593be692031e345c",
+        "bytes": 245542
+      },
+      {
+        "path": "docs/ENCARGO_CHATGPT_SESION_PARALELA.md",
+        "gitBlob": "68fd7728842ded36eae1d2cd0048d34ec89da6a9",
+        "sha256": "c4c7be951e45e715170647a26483f61e3d7ff857f4f22420c4c501ccb0999463",
+        "bytes": 2328
+      },
+      {
+        "path": "src/app/supplement.tsx",
+        "gitBlob": "531adac91598a74f234755b51ceb0bfdf4d5afbf",
+        "sha256": "eb776371b4f43d9624ed7ab0cda91a33ba9556f87e2d2f651cbffd2f6f95130f",
+        "bytes": 6874
+      },
+      {
+        "path": "src/components/SupplementNotice.tsx",
+        "gitBlob": "fd1fa685b1f7a4d8cdf3829b72f0763f42bb27f9",
+        "sha256": "80d3295bc0ef5e8525777cea7f9d4cc3f3bddd518dd3295d02080aed5449490e",
+        "bytes": 2586
+      },
+      {
+        "path": "src/components/supplementImages.ts",
+        "gitBlob": "bc2416e893c89949674351262430476dda44f1bf",
+        "sha256": "6d63660b1d4af4eb7a994e874001d990a836e7652c6b1575c72ca81bb2c40940",
+        "bytes": 15438
+      },
+      {
+        "path": "src/lib/supplements.ts",
+        "gitBlob": "eb41dca0f784a2408739f23b7417d6528930ab87",
+        "sha256": "6fe1501a61fb2de1fc6e2dd50d49478b8b0d88dcfb59df0a6d7b200af67b9baa",
+        "bytes": 21817
+      },
+      {
+        "path": "src/lib/supplementCatalog.ts",
+        "gitBlob": "dcd1a334ad7c70334c6d48847b2ac92704dc07fd",
+        "sha256": "3904429a234b67aceb4723b95539ea09344a3bf51ff67d72086a9ac07f690252",
+        "bytes": 3225
+      },
+      {
+        "path": "src/i18n/es.ts",
+        "gitBlob": "1291b76a382883f7deb3e87b01020d579883cc2b",
+        "sha256": "4167ef172afe30992b9fe3c600fccf2f3d02609a2d246f66a62414f4f271a587",
+        "bytes": 128457
+      },
+      {
+        "path": "src/i18n/en.ts",
+        "gitBlob": "b2478f8444e13f4c79005c594b6bcd113f136248",
+        "sha256": "c0d1457041ad971cb444decd98258c778044099e73c70c8c0238f471837d9330",
+        "bytes": 123120
+      }
+    ],
+    "catalogFiles": [
+      {
+        "path": "src/data/supplements/batch-01.json",
+        "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+        "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+        "bytes": 194736
+      },
+      {
+        "path": "src/data/supplements/batch-02.json",
+        "gitBlob": "2c4fd6dd6d742156971d277a5e21cba1e3cc641d",
+        "sha256": "40eeaa47084ecf9b36a8f8c94617a0f345f2c927c798c53a90cc13ba721700af",
+        "bytes": 198653
+      },
+      {
+        "path": "src/data/supplements/batch-03.json",
+        "gitBlob": "7d528d4be08564e3edc35a4f8ca0f6ff4d7ea951",
+        "sha256": "299ca1f3aa7d4bb24ac4874ee1c8f6958e2fcc3bd262186a668509b5331f0a65",
+        "bytes": 194655
+      },
+      {
+        "path": "src/data/supplements/batch-04.json",
+        "gitBlob": "bf756915368d25b99ffcdc3a311c85d228b4cac1",
+        "sha256": "9e734cd02b664fce13e7ccbb37e14fd703967e3b3dab52987abac4b435ad779e",
+        "bytes": 163081
+      },
+      {
+        "path": "src/data/supplements/batch-05.json",
+        "gitBlob": "fceec72f36bdf4461108f7429baf81a84424337f",
+        "sha256": "9afc778fea78c878ce389594d047005f39856be5a59e7463664ee156c4c206f3",
+        "bytes": 162727
+      },
+      {
+        "path": "src/data/supplements/batch-06.json",
+        "gitBlob": "45d65cfc790464f48e43bbf687ec1f850903758b",
+        "sha256": "ef03ceea088321d2317770ab066e0f523e1036bde2526f1ac1b1d2ec5c14ae23",
+        "bytes": 146627
+      },
+      {
+        "path": "src/data/supplements/batch-07.json",
+        "gitBlob": "631f7429990bb75b9b818c41ee3e8ac1e7990a86",
+        "sha256": "abd49ee3677686f5d5a8bbc58ad8867365b51a7bd7458079ab0b48af60dd018d",
+        "bytes": 57120
+      },
+      {
+        "path": "src/data/supplements/batch-08.json",
+        "gitBlob": "ce6514450cbd714d66fb4a65fa3001affe7f6c1e",
+        "sha256": "30285b35ace3967983b170234923626630ceb8c77d74bd455365918b29594924",
+        "bytes": 146383
+      },
+      {
+        "path": "src/data/supplements/batch-09.json",
+        "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+        "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+        "bytes": 127421
+      },
+      {
+        "path": "src/data/supplements/batch-10.json",
+        "gitBlob": "8d943ad1c3a2ffbe8ac1e581b13dcf0a5d14e358",
+        "sha256": "be5f7e1b5053492d8666ceba0f884d6bf97c7b9b091ae74620936d0fa62e4bca",
+        "bytes": 179734
+      },
+      {
+        "path": "src/data/supplements/batch-11.json",
+        "gitBlob": "fcdb8294161a10ebe10a1806702c31770fd74198",
+        "sha256": "efcd428deac877ca1c78b6f9cb164e2481eda4d40326902c1017570e842d2926",
+        "bytes": 169180
+      },
+      {
+        "path": "src/data/supplements/batch-12.json",
+        "gitBlob": "610becd9169dcadf7f49e321dca3c014d7791185",
+        "sha256": "0a8c1f0bd2832739bb18111cc317aa2728cb443df86ba384fb2e5cb6b8dfdc64",
+        "bytes": 45327
+      },
+      {
+        "path": "src/data/supplements/batch-13.json",
+        "gitBlob": "f1629d066ffc228c571428325cd4e85f826de5d3",
+        "sha256": "541b66dd597f4592a3db6f947ba24dc65b400c7ae80e57235a2c5f5ed61857f7",
+        "bytes": 58445
+      }
+    ]
+  },
+  "roomMatrix": [
+    {
+      "line": 1246,
+      "text": "Cotejé `src/app/supplement.tsx`: el nombre almacenado de la fuente del fabricante se usa sin localizar en la nota de dosis, botón y etiqueta accesible; en EN aparecería «Etiqueta del fabricante» con el resto de la interfaz en inglés. Al revisar la ficha, localiza solo el texto visible y accesible a partir de `kind: fabricante` (ES «Etiqueta del fabricante», EN «Manufacturer label»); conserva el nombre, URL y valores guardados. Matriz de presentación ES/EN con datos existentes: `vitamin-d` (referencia oficial), `whey-protein` (estudiada), `shatavari` (etiqueta), `b-complex` (la fuente no especifica cantidad) y `phytoceramides` (sin tarjeta de dosis). En los dos últimos casos no inferir valores; conservar la distinción. Es una revisión de código y de estados, no una validación de dosis ni una prueba en teléfono. Mantener la consulta con el médico y no integrar diseños no aprobados. No se cambió `src` ni catálogo."
+    }
+  ],
+  "globalMedicalDisclaimer": {
+    "component": "src/components/SupplementNotice.tsx",
+    "alwaysVisibleKey": "supplements.noticeShort",
+    "expandedKeys": [
+      "supplements.notice",
+      "supplements.reviewNotice"
+    ],
+    "i18nExact": {
+      "es": {
+        "notice": "Información general, no es consejo médico. Marcos es coach de entrenamiento, no médico ni nutricionista. Habla con tu médico antes de tomar cualquier suplemento, sobre todo si estás embarazada, das el pecho, tomas medicamentos o tienes una condición de salud.",
+        "noticeShort": "Información general, no es consejo médico.",
+        "noticeMore": "Ver aviso completo",
+        "noticeLess": "Ocultar aviso completo",
+        "reviewNotice": "Contenido en revisión por un profesional.",
+        "doseTitle": "Cantidad de referencia",
+        "doseKind": {
+          "reference": "Referencia oficial para adultos",
+          "studied": "Cantidades usadas en estudios",
+          "none": "La fuente no da una cantidad",
+          "label": "Según la etiqueta del fabricante"
+        },
+        "doseNote": "Según {{source}}. Es información general, no una recomendación para ti: pregunta a tu médico antes de tomarlo.",
+        "manufacturerSourceName": "Etiqueta del fabricante",
+        "manufacturerBadge": "Información del fabricante, sin revisión oficial",
+        "sourceA11y": "Abrir fuente: {{name}}",
+        "category": {
+          "proteinas": "Proteínas",
+          "aminoacidos": "Aminoácidos",
+          "vitaminas": "Vitaminas",
+          "minerales": "Minerales",
+          "acidos_grasos": "Ácidos grasos",
+          "rendimiento": "Rendimiento",
+          "plantas": "Plantas",
+          "probioticos": "Probióticos",
+          "otros": "Otros"
+        },
+        "evidence": {
+          "fuerte": "Evidencia fuerte",
+          "moderada": "Evidencia moderada",
+          "limitada": "Evidencia limitada",
+          "insuficiente": "Evidencia insuficiente"
+        }
+      },
+      "en": {
+        "notice": "General information, not medical advice. Marcos is a training coach, not a doctor or a dietitian. Talk with your doctor before taking any supplement, especially if you are pregnant, breastfeeding, take medicines or have a health condition.",
+        "noticeShort": "General information, not medical advice.",
+        "noticeMore": "See full notice",
+        "noticeLess": "Hide full notice",
+        "reviewNotice": "Content under review by a health professional.",
+        "doseTitle": "Reference amount",
+        "doseKind": {
+          "reference": "Official reference for adults",
+          "studied": "Amounts used in studies",
+          "none": "The source gives no amount",
+          "label": "Per the manufacturer's label"
+        },
+        "doseNote": "Per {{source}}. This is general information, not a recommendation for you: ask your doctor before taking it.",
+        "manufacturerSourceName": "Manufacturer label",
+        "manufacturerBadge": "Manufacturer information, no official review",
+        "sourceA11y": "Open source: {{name}}",
+        "category": {
+          "proteinas": "Proteins",
+          "aminoacidos": "Amino acids",
+          "vitaminas": "Vitamins",
+          "minerales": "Minerals",
+          "acidos_grasos": "Fatty acids",
+          "rendimiento": "Performance",
+          "plantas": "Plants",
+          "probioticos": "Probiotics",
+          "otros": "Other"
+        },
+        "evidence": {
+          "fuerte": "Strong evidence",
+          "moderada": "Moderate evidence",
+          "limitada": "Limited evidence",
+          "insuficiente": "Insufficient evidence"
+        }
+      }
+    },
+    "reviewNoticeVerifiedAsTrue": false,
+    "risk": "El texto de revisión profesional existe en la app; reviewed:false no prueba quién revisa actualmente. Extraer no equivale a acreditar ni copiar la afirmación al candidato."
+  },
+  "catalogPatternCounts": {
+    "studied": 66,
+    "reference": 248,
+    "none": 131,
+    "label": 52,
+    "absent": 15
+  },
+  "coverage": {
+    "v2ModeledIds": [
+      "spirulina",
+      "valerian"
+    ],
+    "v2DoseKinds": [
+      "studied"
+    ],
+    "matrixIds": [
+      "vitamin-d",
+      "whey-protein",
+      "shatavari",
+      "b-complex",
+      "phytoceramides"
+    ],
+    "matrixPresentationKinds": [
+      "reference",
+      "studied",
+      "label",
+      "none",
+      "absent"
+    ],
+    "newPresentationKinds": [
+      "reference",
+      "label",
+      "none",
+      "absent"
+    ],
+    "unmodeledPatternCount": 4,
+    "unmodeledRequestedEntryCount": 5,
+    "noneVsAbsent": "none conserva tarjeta y texto literal de fuente sin cantidad; absent omite bloque. No son cantidad0 ni pauta inventada."
+  },
+  "entries": [
+    {
+      "sourceCatalogFile": "src/data/supplements/batch-01.json",
+      "rawCatalogEntry": {
+        "id": "vitamin-d",
+        "name": {
+          "es": "Vitamina D",
+          "en": "Vitamin D"
+        },
+        "aka": [
+          "colecalciferol",
+          "vitamina del sol"
+        ],
+        "category": "vitaminas",
+        "what": {
+          "es": "Vitamina liposoluble que ayuda al cuerpo a absorber el calcio para formar huesos normales. El cuerpo la fabrica con el sol y hay pocos alimentos que la tengan.",
+          "en": "A fat-soluble vitamin that helps the body absorb calcium to build normal bone. The body makes it with sunlight and few foods contain it."
+        },
+        "usedFor": {
+          "es": [
+            "Cubrir lo que el sol y la comida no aportan",
+            "Cuidar la salud de los huesos"
+          ],
+          "en": [
+            "Covering what sun and food do not provide",
+            "Supporting bone health"
+          ]
+        },
+        "evidence": "moderada",
+        "evidenceNote": {
+          "es": "MedlinePlus explica su papel en los huesos y que su falta los debilita; no evalúa estudios de suplementos para otros usos.",
+          "en": "MedlinePlus explains its role in bone and that a lack of it weakens bones; it does not review supplement studies for other uses."
+        },
+        "cautions": {
+          "es": [
+            "Es liposoluble: el exceso casi siempre viene de suplementos y puede subir el calcio en la sangre.",
+            "El exceso puede causar náuseas, estreñimiento, debilidad y daño al riñón.",
+            "Las necesidades varían de una persona a otra.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "It is fat-soluble: excess almost always comes from supplements and can raise blood calcium.",
+            "Excess can cause nausea, constipation, weakness and kidney damage.",
+            "Needs vary from person to person.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        },
+        "sources": [
+          {
+            "name": "MedlinePlus: Vitamin D",
+            "url": "https://medlineplus.gov/ency/article/002405.htm"
+          },
+          {
+            "name": "Health Canada: monografía de vitamina D (concentración alta)",
+            "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng"
+          },
+          {
+            "name": "Etiqueta del fabricante",
+            "url": "https://www.bulksupplements.com/products/vitamin-d3-softgels",
+            "kind": "fabricante"
+          }
+        ],
+        "dose": {
+          "kind": "reference",
+          "text": {
+            "es": "Adultos: 600 UI (15 mcg) al día de 19 a 70 años; 800 UI (20 mcg) después de 70 según la fuente.",
+            "en": "Adults: 600 IU (15 mcg) a day ages 19 to 70; 800 IU (20 mcg) over 70 according to the source."
+          },
+          "source": "https://medlineplus.gov/ency/article/002405.htm"
+        },
+        "reviewed": false,
+        "howToTake": {
+          "es": "Se toma por vía oral. Para productos de concentración alta, Health Canada indica tomarlo junto con suficiente calcio, y con comida y unas horas aparte de otros medicamentos si el producto trae calcio o zinc. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+          "en": "Taken by mouth. For high-strength products, Health Canada says to take it with enough calcium, and with food and a few hours apart from other medicines if the product also contains calcium or zinc. The manufacturer says to take it with a glass of water, or as your health professional directs."
+        },
+        "sideEffects": {
+          "es": [
+            "Náuseas, estreñimiento o debilidad en exceso",
+            "En exceso puede dañar el riñón y subir el calcio en la sangre"
+          ],
+          "en": [
+            "Nausea, constipation or weakness when taken in excess",
+            "Excess can damage the kidneys and raise blood calcium"
+          ]
+        },
+        "interactions": {
+          "es": [
+            "Una enfermedad que reduce su absorción puede requerir más",
+            "Pregunta antes de usarlo si tomas antiácidos, anticonvulsivos, digoxina, colestiramina, colestipol, aceite mineral, esteroides, estatinas o diuréticos tiazídicos",
+            "Pregunta antes si tienes enfermedad del riñón o si tomas otros productos con vitamina D",
+            "Si el producto incluye vitamina K de tipo menaquinona, consulta antes si tomas anticoagulantes"
+          ],
+          "en": [
+            "A disease that reduces its absorption may require more",
+            "Ask before using it if you take antacids, anticonvulsants, digoxin, cholestyramine, colestipol, mineral oil, steroids, statins or thiazide diuretics",
+            "Ask first if you have kidney disease or take other products with vitamin D",
+            "If the product includes vitamin K as menaquinone, ask first if you take blood thinners"
+          ]
+        },
+        "foods": {
+          "es": "Pescado graso como atún, salmón y caballa; también hígado de res, queso, yemas de huevo y hongos.",
+          "en": "Fatty fish such as tuna, salmon and mackerel; also beef liver, cheese, egg yolks and mushrooms."
+        },
+        "forms": {
+          "es": "Suplementos de ergocalciferol o de colecalciferol; el fabricante los vende en cápsulas blandas y en polvo.",
+          "en": "Supplements of ergocalciferol or cholecalciferol; the manufacturer sells them as softgels and powder."
+        }
+      },
+      "id": "vitamin-d",
+      "name": {
+        "es": "Vitamina D",
+        "en": "Vitamin D"
+      },
+      "category": "vitaminas",
+      "categoryDisplay": {
+        "es": "Vitaminas",
+        "en": "Vitamins"
+      },
+      "descriptionField": "what",
+      "description": {
+        "es": "Vitamina liposoluble que ayuda al cuerpo a absorber el calcio para formar huesos normales. El cuerpo la fabrica con el sol y hay pocos alimentos que la tengan.",
+        "en": "A fat-soluble vitamin that helps the body absorb calcium to build normal bone. The body makes it with sunlight and few foods contain it."
+      },
+      "doseFieldPresent": true,
+      "dose": {
+        "kind": "reference",
+        "text": {
+          "es": "Adultos: 600 UI (15 mcg) al día de 19 a 70 años; 800 UI (20 mcg) después de 70 según la fuente.",
+          "en": "Adults: 600 IU (15 mcg) a day ages 19 to 70; 800 IU (20 mcg) over 70 according to the source."
+        },
+        "source": "https://medlineplus.gov/ency/article/002405.htm"
+      },
+      "doseFieldKeys": [
+        "kind",
+        "text",
+        "source"
+      ],
+      "sourceUrlFieldPresent": false,
+      "resolvedDoseSource": {
+        "name": "MedlinePlus: Vitamin D",
+        "url": "https://medlineplus.gov/ency/article/002405.htm"
+      },
+      "cautions": {
+        "es": [
+          "Es liposoluble: el exceso casi siempre viene de suplementos y puede subir el calcio en la sangre.",
+          "El exceso puede causar náuseas, estreñimiento, debilidad y daño al riñón.",
+          "Las necesidades varían de una persona a otra.",
+          "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+        ],
+        "en": [
+          "It is fat-soluble: excess almost always comes from supplements and can raise blood calcium.",
+          "Excess can cause nausea, constipation, weakness and kidney damage.",
+          "Needs vary from person to person.",
+          "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        ]
+      },
+      "medicalDisclaimerFieldPresent": false,
+      "medicalDisclaimer": null,
+      "medicalDisclaimerLocation": "global SupplementNotice; no existe campo medicalDisclaimer en el registro ni en src",
+      "photo": {
+        "individualRegistered": false,
+        "individualPaths": null,
+        "categoryFallbackPaths": {
+          "small": "assets/supplements/category/thumbs/vitaminas.webp",
+          "large": "assets/supplements/category/webp/vitaminas.webp"
+        },
+        "resolvedAppPaths": {
+          "small": "assets/supplements/category/thumbs/vitaminas.webp",
+          "large": "assets/supplements/category/webp/vitaminas.webp"
+        },
+        "resolvedAppKind": "category",
+        "resolvedAssets": {
+          "small": {
+            "path": "assets/supplements/category/thumbs/vitaminas.webp",
+            "gitBlob": "0b31ace2064ce8ff22971e3405f3294df0f7c195",
+            "sha256": "1958b538b880bd34cf27bae5b80a6d13f72d417b05f04f7f56738572a5e8a5dd",
+            "bytes": 6370,
+            "format": "WEBP",
+            "width": 384,
+            "height": 384,
+            "visualReviewPerformed": false
+          },
+          "large": {
+            "path": "assets/supplements/category/webp/vitaminas.webp",
+            "gitBlob": "0e6a903f518610761b1d1073f372d9862051635b",
+            "sha256": "5a2eea9caa13d8cf771c39fc9ddaddf2c0d8f83b7fb18f7b585f171465baafe9",
+            "bytes": 26924,
+            "format": "WEBP",
+            "width": 1024,
+            "height": 1024,
+            "visualReviewPerformed": false
+          }
+        },
+        "categoryIcon": "sunny-outline"
+      },
+      "sourceCatalogMetadata": {
+        "path": "src/data/supplements/batch-01.json",
+        "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+        "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+        "bytes": 194736
+      },
+      "rawCatalogEntryCanonicalSha256": "9dfccbc836f2eb3d46d9594acc90fb6176ea0f30a79d8b42102c5d0fc85a902f",
+      "proposedAnnexPhoto": {
+        "state": "Sin fotografía individual. / No individual photograph.",
+        "useImage": false,
+        "reason": "Decisión de root para este anexo: el recurso individual whey existente fue inspeccionado por root y rechazado por acabado plano; las otras cuatro entradas solo tienen respaldo de categoría. No generar fotos ni modificar las existentes.",
+        "reviewedByThisAgent": false
+      },
+      "reviewedFieldVerifiedFalse": true
+    },
+    {
+      "sourceCatalogFile": "src/data/supplements/batch-01.json",
+      "rawCatalogEntry": {
+        "id": "whey-protein",
+        "name": {
+          "es": "Proteína de suero de leche (whey)",
+          "en": "Whey protein"
+        },
+        "aka": [
+          "whey",
+          "proteína de suero",
+          "suero de leche"
+        ],
+        "category": "proteinas",
+        "what": {
+          "es": "Proteína que sale del suero, el líquido que queda cuando la leche se separa al hacer queso. Se vende sobre todo en polvo.",
+          "en": "Protein taken from whey, the liquid left when milk separates during cheese making. It is sold mostly as a powder."
+        },
+        "usedFor": {
+          "es": [
+            "Sumar proteína a lo que comes",
+            "Apoyar la masa muscular junto con ejercicio de fuerza"
+          ],
+          "en": [
+            "Adding protein to your diet",
+            "Supporting muscle mass together with resistance exercise"
+          ]
+        },
+        "evidence": "moderada",
+        "evidenceNote": {
+          "es": "MedlinePlus la califica como posiblemente eficaz contra la pérdida de músculo y fuerza por la edad, junto con ejercicio de fuerza. Para otros usos no hay evidencia suficiente.",
+          "en": "MedlinePlus rates it as possibly effective for age-related loss of muscle and strength, together with resistance exercise. For other uses the evidence is not enough."
+        },
+        "cautions": {
+          "es": [
+            "Evítala si eres alérgico a la leche de vaca.",
+            "En cantidades altas puede causar gases, hinchazón, náuseas, acné o dolor de cabeza.",
+            "Puede reducir la absorción de algunos medicamentos, como ciertos antibióticos, la levodopa y los bisfosfonatos.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "Avoid it if you are allergic to cow's milk.",
+            "In large amounts it can cause gas, bloating, nausea, acne or headache.",
+            "It may reduce the absorption of some medicines, such as certain antibiotics, levodopa and bisphosphonates.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        },
+        "sources": [
+          {
+            "name": "MedlinePlus: Whey Protein",
+            "url": "https://medlineplus.gov/druginfo/natural/833.html"
+          },
+          {
+            "name": "Etiqueta del fabricante",
+            "url": "https://www.bulksupplements.com/products/whey-protein-powder-isolate-90-percent-clean",
+            "kind": "fabricante"
+          }
+        ],
+        "dose": {
+          "kind": "studied",
+          "text": {
+            "es": "Adultos: según la fuente, se han usado hasta 30 gramos al día por hasta 6 meses.",
+            "en": "Adults: according to the source, studies have used up to 30 grams a day for up to 6 months."
+          },
+          "source": "https://medlineplus.gov/druginfo/natural/833.html"
+        },
+        "reviewed": false,
+        "howToTake": {
+          "es": "Se toma por vía oral como suplemento de proteína. El fabricante indica tomarlo con un vaso de agua, o como te indique tu profesional de salud.",
+          "en": "Taken by mouth as a protein supplement. The manufacturer says to take it with a glass of water, or as your health professional directs."
+        },
+        "sideEffects": {
+          "es": [
+            "Más evacuaciones, hinchazón o gases",
+            "Náuseas, acné o dolor de cabeza",
+            "Sed, poco apetito o cansancio"
+          ],
+          "en": [
+            "More bowel movements, bloating or gas",
+            "Nausea, acne or headache",
+            "Thirst, reduced appetite or tiredness"
+          ]
+        },
+        "interactions": {
+          "es": [
+            "Puede reducir la absorción de la levodopa; no la tomes al mismo tiempo",
+            "Puede reducir el efecto de algunos antibióticos y de los bisfosfonatos",
+            "Evítala si eres alérgico a la leche de vaca"
+          ],
+          "en": [
+            "May reduce how much levodopa is absorbed; do not take them at the same time",
+            "May reduce the effect of some antibiotics and of bisphosphonates",
+            "Avoid it if you are allergic to cow's milk"
+          ]
+        },
+        "foods": {
+          "es": "Se obtiene del suero: la parte acuosa de la leche que se separa de la cuajada al hacer queso.",
+          "en": "It comes from whey: the watery part of milk that separates from the curds when cheese is made."
+        },
+        "forms": {
+          "es": "Polvo, en tipos como aislado, concentrado e hidrolizado.",
+          "en": "Powder, in types such as isolate, concentrate and hydrolyzed."
+        }
+      },
+      "id": "whey-protein",
+      "name": {
+        "es": "Proteína de suero de leche (whey)",
+        "en": "Whey protein"
+      },
+      "category": "proteinas",
+      "categoryDisplay": {
+        "es": "Proteínas",
+        "en": "Proteins"
+      },
+      "descriptionField": "what",
+      "description": {
+        "es": "Proteína que sale del suero, el líquido que queda cuando la leche se separa al hacer queso. Se vende sobre todo en polvo.",
+        "en": "Protein taken from whey, the liquid left when milk separates during cheese making. It is sold mostly as a powder."
+      },
+      "doseFieldPresent": true,
+      "dose": {
+        "kind": "studied",
+        "text": {
+          "es": "Adultos: según la fuente, se han usado hasta 30 gramos al día por hasta 6 meses.",
+          "en": "Adults: according to the source, studies have used up to 30 grams a day for up to 6 months."
+        },
+        "source": "https://medlineplus.gov/druginfo/natural/833.html"
+      },
+      "doseFieldKeys": [
+        "kind",
+        "text",
+        "source"
+      ],
+      "sourceUrlFieldPresent": false,
+      "resolvedDoseSource": {
+        "name": "MedlinePlus: Whey Protein",
+        "url": "https://medlineplus.gov/druginfo/natural/833.html"
+      },
+      "cautions": {
+        "es": [
+          "Evítala si eres alérgico a la leche de vaca.",
+          "En cantidades altas puede causar gases, hinchazón, náuseas, acné o dolor de cabeza.",
+          "Puede reducir la absorción de algunos medicamentos, como ciertos antibióticos, la levodopa y los bisfosfonatos.",
+          "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+        ],
+        "en": [
+          "Avoid it if you are allergic to cow's milk.",
+          "In large amounts it can cause gas, bloating, nausea, acne or headache.",
+          "It may reduce the absorption of some medicines, such as certain antibiotics, levodopa and bisphosphonates.",
+          "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        ]
+      },
+      "medicalDisclaimerFieldPresent": false,
+      "medicalDisclaimer": null,
+      "medicalDisclaimerLocation": "global SupplementNotice; no existe campo medicalDisclaimer en el registro ni en src",
+      "photo": {
+        "individualRegistered": true,
+        "individualPaths": {
+          "small": "assets/supplements/thumbs/whey-protein.webp",
+          "large": "assets/supplements/webp/whey-protein.webp"
+        },
+        "categoryFallbackPaths": {
+          "small": "assets/supplements/category/thumbs/proteinas.webp",
+          "large": "assets/supplements/category/webp/proteinas.webp"
+        },
+        "resolvedAppPaths": {
+          "small": "assets/supplements/thumbs/whey-protein.webp",
+          "large": "assets/supplements/webp/whey-protein.webp"
+        },
+        "resolvedAppKind": "individual",
+        "resolvedAssets": {
+          "small": {
+            "path": "assets/supplements/thumbs/whey-protein.webp",
+            "gitBlob": "c10bcd09748257190f042c263c38157caae3b410",
+            "sha256": "da8435a42c5593f3427a77de50f4b7e8020ba5fce772a559146827e8435e4638",
+            "bytes": 2770,
+            "format": "WEBP",
+            "width": 384,
+            "height": 384,
+            "visualReviewPerformed": false
+          },
+          "large": {
+            "path": "assets/supplements/webp/whey-protein.webp",
+            "gitBlob": "17485f23a3f150ee4452f7afec154b243db48c30",
+            "sha256": "0eed14d672c89aa758dc3cd39f1626636618a4054f089f25bc4b6358df02a6b6",
+            "bytes": 11870,
+            "format": "WEBP",
+            "width": 1024,
+            "height": 1024,
+            "visualReviewPerformed": false
+          }
+        },
+        "categoryIcon": "barbell-outline"
+      },
+      "sourceCatalogMetadata": {
+        "path": "src/data/supplements/batch-01.json",
+        "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+        "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+        "bytes": 194736
+      },
+      "rawCatalogEntryCanonicalSha256": "512b1e68c92415a638118affe01dcddc066b6e5ec424c1e47600b83a2aeffd84",
+      "proposedAnnexPhoto": {
+        "state": "Sin fotografía individual. / No individual photograph.",
+        "useImage": false,
+        "reason": "Decisión de root para este anexo: el recurso individual whey existente fue inspeccionado por root y rechazado por acabado plano; las otras cuatro entradas solo tienen respaldo de categoría. No generar fotos ni modificar las existentes.",
+        "reviewedByThisAgent": false
+      },
+      "reviewedFieldVerifiedFalse": true
+    },
+    {
+      "sourceCatalogFile": "src/data/supplements/batch-09.json",
+      "rawCatalogEntry": {
+        "id": "shatavari",
+        "name": {
+          "es": "Shatavari (raíz)",
+          "en": "Shatavari (root)"
+        },
+        "aka": [
+          "Asparagus racemosus"
+        ],
+        "category": "plantas",
+        "what": {
+          "es": "Raíz en polvo de Asparagus racemosus, una hierba de la medicina ayurvédica. Se vende en cápsulas como suplemento.",
+          "en": "Root powder of Asparagus racemosus, an herb from Ayurvedic medicine. It is sold in capsules as a supplement."
+        },
+        "usedFor": {
+          "es": [
+            "El fabricante dice que es una hierba ayurvédica de uso tradicional"
+          ],
+          "en": [
+            "The manufacturer says it is an Ayurvedic herb of traditional use"
+          ]
+        },
+        "evidence": "insuficiente",
+        "evidenceNote": {
+          "es": "No hay una revisión oficial; esta información viene de la etiqueta del fabricante.",
+          "en": "There is no official review; this information comes from the manufacturer's label."
+        },
+        "cautions": {
+          "es": [
+            "Si estás embarazada, dando pecho o tomas medicamentos, consulta con tu médico antes de usarlo, según la etiqueta.",
+            "Si aparece alguna reacción adversa, deja de usarlo y consulta con tu médico.",
+            "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
+          ],
+          "en": [
+            "If you are pregnant, breastfeeding or take medicines, talk with your doctor before using it, per the label.",
+            "If any adverse reaction appears, stop using it and talk with your doctor.",
+            "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Etiqueta del fabricante",
+            "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf",
+            "kind": "fabricante"
+          }
+        ],
+        "howToTake": {
+          "es": "Cápsulas, repartidas durante el día según la etiqueta, o como indique tu médico.",
+          "en": "Capsules, spread over the day per the label, or as your doctor directs."
+        },
+        "forms": {
+          "es": "Cápsulas de polvo de raíz orgánica; también se vende en polvo y en extracto líquido.",
+          "en": "Capsules of organic root powder; it is also sold as a powder and as a liquid extract."
+        },
+        "dose": {
+          "kind": "label",
+          "text": {
+            "es": "Según la etiqueta del fabricante: 2 cápsulas, dos veces al día (cada 2 cápsulas traen 1000 mg de raíz en polvo).",
+            "en": "Per the manufacturer's label: 2 capsules, twice a day (every 2 capsules hold 1000 mg of root powder)."
+          },
+          "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf"
+        },
+        "reviewed": false
+      },
+      "id": "shatavari",
+      "name": {
+        "es": "Shatavari (raíz)",
+        "en": "Shatavari (root)"
+      },
+      "category": "plantas",
+      "categoryDisplay": {
+        "es": "Plantas",
+        "en": "Plants"
+      },
+      "descriptionField": "what",
+      "description": {
+        "es": "Raíz en polvo de Asparagus racemosus, una hierba de la medicina ayurvédica. Se vende en cápsulas como suplemento.",
+        "en": "Root powder of Asparagus racemosus, an herb from Ayurvedic medicine. It is sold in capsules as a supplement."
+      },
+      "doseFieldPresent": true,
+      "dose": {
+        "kind": "label",
+        "text": {
+          "es": "Según la etiqueta del fabricante: 2 cápsulas, dos veces al día (cada 2 cápsulas traen 1000 mg de raíz en polvo).",
+          "en": "Per the manufacturer's label: 2 capsules, twice a day (every 2 capsules hold 1000 mg of root powder)."
+        },
+        "source": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf"
+      },
+      "doseFieldKeys": [
+        "kind",
+        "text",
+        "source"
+      ],
+      "sourceUrlFieldPresent": false,
+      "resolvedDoseSource": {
+        "name": "Etiqueta del fabricante",
+        "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf",
+        "kind": "fabricante"
+      },
+      "cautions": {
+        "es": [
+          "Si estás embarazada, dando pecho o tomas medicamentos, consulta con tu médico antes de usarlo, según la etiqueta.",
+          "Si aparece alguna reacción adversa, deja de usarlo y consulta con tu médico.",
+          "Consulta con tu médico antes de usarlo, sobre todo si tomas medicamentos o tienes una enfermedad."
+        ],
+        "en": [
+          "If you are pregnant, breastfeeding or take medicines, talk with your doctor before using it, per the label.",
+          "If any adverse reaction appears, stop using it and talk with your doctor.",
+          "Talk with your doctor before using it, especially if you take medicines or have a medical condition."
+        ]
+      },
+      "medicalDisclaimerFieldPresent": false,
+      "medicalDisclaimer": null,
+      "medicalDisclaimerLocation": "global SupplementNotice; no existe campo medicalDisclaimer en el registro ni en src",
+      "photo": {
+        "individualRegistered": false,
+        "individualPaths": null,
+        "categoryFallbackPaths": {
+          "small": "assets/supplements/category/thumbs/plantas.webp",
+          "large": "assets/supplements/category/webp/plantas.webp"
+        },
+        "resolvedAppPaths": {
+          "small": "assets/supplements/category/thumbs/plantas.webp",
+          "large": "assets/supplements/category/webp/plantas.webp"
+        },
+        "resolvedAppKind": "category",
+        "resolvedAssets": {
+          "small": {
+            "path": "assets/supplements/category/thumbs/plantas.webp",
+            "gitBlob": "4a75fe5dbedf8230580d56eee5d30cfbc853f44d",
+            "sha256": "c0caeb36388210b593502ffad752fa614be3f4bc1a064c62ab52f3627bfca740",
+            "bytes": 5484,
+            "format": "WEBP",
+            "width": 384,
+            "height": 384,
+            "visualReviewPerformed": false
+          },
+          "large": {
+            "path": "assets/supplements/category/webp/plantas.webp",
+            "gitBlob": "bf0e66795ce36ac3b2c2a1a7832cf7f5ab962546",
+            "sha256": "cdc94c6254df45c29cd0611dc6edd9f57e391d9fb54d1cdd1fa172cd9e98bac7",
+            "bytes": 22412,
+            "format": "WEBP",
+            "width": 1024,
+            "height": 1024,
+            "visualReviewPerformed": false
+          }
+        },
+        "categoryIcon": "leaf-outline"
+      },
+      "sourceCatalogMetadata": {
+        "path": "src/data/supplements/batch-09.json",
+        "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+        "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+        "bytes": 127421
+      },
+      "rawCatalogEntryCanonicalSha256": "26b657f91f2a839365bfac842a6ce78493c6b1bc0eeac798d83c6f69d8b7a244",
+      "proposedAnnexPhoto": {
+        "state": "Sin fotografía individual. / No individual photograph.",
+        "useImage": false,
+        "reason": "Decisión de root para este anexo: el recurso individual whey existente fue inspeccionado por root y rechazado por acabado plano; las otras cuatro entradas solo tienen respaldo de categoría. No generar fotos ni modificar las existentes.",
+        "reviewedByThisAgent": false
+      },
+      "reviewedFieldVerifiedFalse": true
+    },
+    {
+      "sourceCatalogFile": "src/data/supplements/batch-01.json",
+      "rawCatalogEntry": {
+        "id": "b-complex",
+        "name": {
+          "es": "Complejo B",
+          "en": "B-complex"
+        },
+        "aka": [
+          "vitaminas del complejo B",
+          "vitaminas B"
+        ],
+        "category": "vitaminas",
+        "what": {
+          "es": "Combinación de varias vitaminas B (como B1, B2, B3, B6, B12 y ácido fólico) que ayudan al cuerpo a usar los alimentos como energía y a formar glóbulos rojos.",
+          "en": "A combination of several B vitamins (such as B1, B2, B3, B6, B12 and folic acid) that help the body use food as energy and form red blood cells."
+        },
+        "usedFor": {
+          "es": [
+            "Cubrir lo que la comida no aporta",
+            "Buscar más energía"
+          ],
+          "en": [
+            "Covering what food does not provide",
+            "Looking for more energy"
+          ]
+        },
+        "evidence": "limitada",
+        "evidenceNote": {
+          "es": "MedlinePlus describe qué hace cada vitamina B y dice que los suplementos ayudan si la comida no aporta lo suficiente; no apoya el uso para tener más energía.",
+          "en": "MedlinePlus describes what each B vitamin does and says supplements can help if food does not provide enough; it does not back their use for more energy."
+        },
+        "cautions": {
+          "es": [
+            "Mejor busca vitaminas en una dieta variada; los suplementos no la reemplazan.",
+            "Algunas vitaminas B en cantidades altas pueden ser tóxicas.",
+            "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+          ],
+          "en": [
+            "Get vitamins mainly from a varied diet; supplements do not replace it.",
+            "Some B vitamins can be toxic in large amounts.",
+            "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+          ]
+        },
+        "sources": [
+          {
+            "name": "MedlinePlus: Vitamins",
+            "url": "https://medlineplus.gov/ency/article/002399.htm"
+          }
+        ],
+        "dose": {
+          "kind": "none",
+          "text": {
+            "es": "La fuente citada no indica una cantidad para adultos.",
+            "en": "The cited source does not give an amount for adults."
+          },
+          "source": "https://medlineplus.gov/ency/article/002399.htm"
+        },
+        "reviewed": false,
+        "sideEffects": {
+          "es": [
+            "Algunas vitaminas B pueden ser tóxicas en cantidades altas"
+          ],
+          "en": [
+            "Some B vitamins can be toxic in large amounts"
+          ]
+        },
+        "foods": {
+          "es": "Varía según la vitamina; por ejemplo, verduras de hoja verde, pescado graso, hígado, huevos, legumbres y nueces.",
+          "en": "It varies by vitamin; for example, dark leafy vegetables, fatty fish, liver, eggs, legumes and nuts."
+        },
+        "forms": {
+          "es": "Pastillas, líquido, gomitas o polvo; también en cereales y leche enriquecidos.",
+          "en": "Pills, liquid, gummies or powder; also in fortified cereals and milk."
+        },
+        "howToTake": {
+          "es": "Se toma por boca en pastilla, líquido, gomita o polvo. Revisa en la etiqueta qué vitaminas trae y cuánto, y no pases de la cantidad diaria recomendada sin la guía de un profesional.",
+          "en": "Taken by mouth as a pill, liquid, gummy or powder. Check the label for which vitamins it has and how much, and do not go above the recommended daily amount without a health professional's guidance."
+        },
+        "interactions": {
+          "es": [
+            "Medicinas con receta o sin receta: pregunta a tu médico o farmacéutico antes de combinarlas."
+          ],
+          "en": [
+            "Prescription or over-the-counter medicines: ask your doctor or pharmacist before combining them."
+          ]
+        }
+      },
+      "id": "b-complex",
+      "name": {
+        "es": "Complejo B",
+        "en": "B-complex"
+      },
+      "category": "vitaminas",
+      "categoryDisplay": {
+        "es": "Vitaminas",
+        "en": "Vitamins"
+      },
+      "descriptionField": "what",
+      "description": {
+        "es": "Combinación de varias vitaminas B (como B1, B2, B3, B6, B12 y ácido fólico) que ayudan al cuerpo a usar los alimentos como energía y a formar glóbulos rojos.",
+        "en": "A combination of several B vitamins (such as B1, B2, B3, B6, B12 and folic acid) that help the body use food as energy and form red blood cells."
+      },
+      "doseFieldPresent": true,
+      "dose": {
+        "kind": "none",
+        "text": {
+          "es": "La fuente citada no indica una cantidad para adultos.",
+          "en": "The cited source does not give an amount for adults."
+        },
+        "source": "https://medlineplus.gov/ency/article/002399.htm"
+      },
+      "doseFieldKeys": [
+        "kind",
+        "text",
+        "source"
+      ],
+      "sourceUrlFieldPresent": false,
+      "resolvedDoseSource": {
+        "name": "MedlinePlus: Vitamins",
+        "url": "https://medlineplus.gov/ency/article/002399.htm"
+      },
+      "cautions": {
+        "es": [
+          "Mejor busca vitaminas en una dieta variada; los suplementos no la reemplazan.",
+          "Algunas vitaminas B en cantidades altas pueden ser tóxicas.",
+          "Si tomas medicamentos, estás embarazada o dando pecho, consulta con tu médico."
+        ],
+        "en": [
+          "Get vitamins mainly from a varied diet; supplements do not replace it.",
+          "Some B vitamins can be toxic in large amounts.",
+          "If you take medicines, are pregnant or are breastfeeding, talk with your doctor."
+        ]
+      },
+      "medicalDisclaimerFieldPresent": false,
+      "medicalDisclaimer": null,
+      "medicalDisclaimerLocation": "global SupplementNotice; no existe campo medicalDisclaimer en el registro ni en src",
+      "photo": {
+        "individualRegistered": false,
+        "individualPaths": null,
+        "categoryFallbackPaths": {
+          "small": "assets/supplements/category/thumbs/vitaminas.webp",
+          "large": "assets/supplements/category/webp/vitaminas.webp"
+        },
+        "resolvedAppPaths": {
+          "small": "assets/supplements/category/thumbs/vitaminas.webp",
+          "large": "assets/supplements/category/webp/vitaminas.webp"
+        },
+        "resolvedAppKind": "category",
+        "resolvedAssets": {
+          "small": {
+            "path": "assets/supplements/category/thumbs/vitaminas.webp",
+            "gitBlob": "0b31ace2064ce8ff22971e3405f3294df0f7c195",
+            "sha256": "1958b538b880bd34cf27bae5b80a6d13f72d417b05f04f7f56738572a5e8a5dd",
+            "bytes": 6370,
+            "format": "WEBP",
+            "width": 384,
+            "height": 384,
+            "visualReviewPerformed": false
+          },
+          "large": {
+            "path": "assets/supplements/category/webp/vitaminas.webp",
+            "gitBlob": "0e6a903f518610761b1d1073f372d9862051635b",
+            "sha256": "5a2eea9caa13d8cf771c39fc9ddaddf2c0d8f83b7fb18f7b585f171465baafe9",
+            "bytes": 26924,
+            "format": "WEBP",
+            "width": 1024,
+            "height": 1024,
+            "visualReviewPerformed": false
+          }
+        },
+        "categoryIcon": "sunny-outline"
+      },
+      "sourceCatalogMetadata": {
+        "path": "src/data/supplements/batch-01.json",
+        "gitBlob": "6a30afe1c4f4da7addfa6f5374fd8dcea0c5a7db",
+        "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425",
+        "bytes": 194736
+      },
+      "rawCatalogEntryCanonicalSha256": "1b3492e6d0b8bb959bdee66b808e2394dad0df17484f4b6fa0fa4f4bb44b52ec",
+      "proposedAnnexPhoto": {
+        "state": "Sin fotografía individual. / No individual photograph.",
+        "useImage": false,
+        "reason": "Decisión de root para este anexo: el recurso individual whey existente fue inspeccionado por root y rechazado por acabado plano; las otras cuatro entradas solo tienen respaldo de categoría. No generar fotos ni modificar las existentes.",
+        "reviewedByThisAgent": false
+      },
+      "reviewedFieldVerifiedFalse": true
+    },
+    {
+      "sourceCatalogFile": "src/data/supplements/batch-09.json",
+      "rawCatalogEntry": {
+        "id": "phytoceramides",
+        "name": {
+          "es": "Fitoceramidas",
+          "en": "Phytoceramides"
+        },
+        "aka": [
+          "ceramidas vegetales",
+          "plant ceramides"
+        ],
+        "category": "otros",
+        "what": {
+          "es": "Lípidos de plantas como el trigo, el arroz o la papa que se parecen a los de la barrera de la piel. Se venden en cápsulas como apoyo para la piel.",
+          "en": "Plant lipids from sources such as wheat, rice or potato that resemble those of the skin barrier. Sold in capsules for skin support."
+        },
+        "usedFor": {
+          "es": [
+            "Hidratación y barrera de la piel, según estudios"
+          ],
+          "en": [
+            "Skin hydration and barrier, according to studies"
+          ]
+        },
+        "evidence": "limitada",
+        "evidenceNote": {
+          "es": "No hay página oficial. Un metaanálisis de estudios sobre hidratar la piel encontró menos pérdida de agua con ceramidas orales, pero los estudios son pequeños y a menudo de la industria.",
+          "en": "There is no official page. A meta-analysis on skin moisturizing found less water loss with oral ceramides, but studies are small and often industry-linked."
+        },
+        "cautions": {
+          "es": [
+            "Los estudios son pequeños y cortos; no esperes cambios rápidos.",
+            "Si eres alérgica o alérgico al trigo o a otro cereal de origen, revisa la etiqueta y consulta con tu médico.",
+            "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlas."
+          ],
+          "en": [
+            "Studies are small and short; do not expect fast changes.",
+            "If you are allergic to wheat or another source grain, check the label and talk with your doctor.",
+            "If you are pregnant or breastfeeding, talk with your doctor before using them."
+          ]
+        },
+        "sources": [
+          {
+            "name": "Dietary supplements for skin moisturizing: systematic review and meta-analysis (PMC)",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/"
+          },
+          {
+            "name": "Potential applications of phyto-derived ceramides for the epidermal barrier (PubMed)",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/28407621/"
+          }
+        ],
+        "howToTake": {
+          "es": "Se toma por la boca, en cápsula, con agua. Sigue la etiqueta del producto y la indicación de tu médico.",
+          "en": "Taken by mouth as a capsule, with water. Follow the product label and your doctor's advice."
+        },
+        "sideEffects": {
+          "es": [
+            "Molestias leves de estómago",
+            "Reacción alérgica si viene de un cereal al que eres alérgica o alérgico"
+          ],
+          "en": [
+            "Mild stomach discomfort",
+            "Allergic reaction if it comes from a grain you are allergic to"
+          ]
+        },
+        "foods": {
+          "es": "Trigo, arroz, maíz, papa y otras plantas contienen ceramidas en pequeña cantidad.",
+          "en": "Wheat, rice, corn, potato and other plants contain small amounts of ceramides."
+        },
+        "forms": {
+          "es": "Cápsulas blandas o duras.",
+          "en": "Soft or hard capsules."
+        },
+        "reviewed": false
+      },
+      "id": "phytoceramides",
+      "name": {
+        "es": "Fitoceramidas",
+        "en": "Phytoceramides"
+      },
+      "category": "otros",
+      "categoryDisplay": {
+        "es": "Otros",
+        "en": "Other"
+      },
+      "descriptionField": "what",
+      "description": {
+        "es": "Lípidos de plantas como el trigo, el arroz o la papa que se parecen a los de la barrera de la piel. Se venden en cápsulas como apoyo para la piel.",
+        "en": "Plant lipids from sources such as wheat, rice or potato that resemble those of the skin barrier. Sold in capsules for skin support."
+      },
+      "doseFieldPresent": false,
+      "dose": null,
+      "doseFieldKeys": [],
+      "sourceUrlFieldPresent": false,
+      "resolvedDoseSource": null,
+      "cautions": {
+        "es": [
+          "Los estudios son pequeños y cortos; no esperes cambios rápidos.",
+          "Si eres alérgica o alérgico al trigo o a otro cereal de origen, revisa la etiqueta y consulta con tu médico.",
+          "Si estás embarazada o dando pecho, consulta con tu médico antes de usarlas."
+        ],
+        "en": [
+          "Studies are small and short; do not expect fast changes.",
+          "If you are allergic to wheat or another source grain, check the label and talk with your doctor.",
+          "If you are pregnant or breastfeeding, talk with your doctor before using them."
+        ]
+      },
+      "medicalDisclaimerFieldPresent": false,
+      "medicalDisclaimer": null,
+      "medicalDisclaimerLocation": "global SupplementNotice; no existe campo medicalDisclaimer en el registro ni en src",
+      "photo": {
+        "individualRegistered": false,
+        "individualPaths": null,
+        "categoryFallbackPaths": {
+          "small": "assets/supplements/category/thumbs/otros.webp",
+          "large": "assets/supplements/category/webp/otros.webp"
+        },
+        "resolvedAppPaths": {
+          "small": "assets/supplements/category/thumbs/otros.webp",
+          "large": "assets/supplements/category/webp/otros.webp"
+        },
+        "resolvedAppKind": "category",
+        "resolvedAssets": {
+          "small": {
+            "path": "assets/supplements/category/thumbs/otros.webp",
+            "gitBlob": "7c1a4f16a26ffe9fa994bdbfcd9e18a5f9315575",
+            "sha256": "7b8565a347d03b1672082cc41d6989eb2847c78e91d821a2b7b3f65926809eb0",
+            "bytes": 4118,
+            "format": "WEBP",
+            "width": 384,
+            "height": 384,
+            "visualReviewPerformed": false
+          },
+          "large": {
+            "path": "assets/supplements/category/webp/otros.webp",
+            "gitBlob": "69b682e1564fbbf8127d6c245a5371d2c511d97f",
+            "sha256": "bf64b0e6e346a6f91787679ae10346cb0215befa690c6fad8f56ff82682a03dd",
+            "bytes": 17558,
+            "format": "WEBP",
+            "width": 1024,
+            "height": 1024,
+            "visualReviewPerformed": false
+          }
+        },
+        "categoryIcon": "ellipse-outline"
+      },
+      "sourceCatalogMetadata": {
+        "path": "src/data/supplements/batch-09.json",
+        "gitBlob": "7a9d853c3b150b9aed4cffea45f126c46002ac7e",
+        "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c",
+        "bytes": 127421
+      },
+      "rawCatalogEntryCanonicalSha256": "75e884fe42faf9f985754b0820ba7e12c265dfb73cc0a9ebaa2ea307d6457cb4",
+      "proposedAnnexPhoto": {
+        "state": "Sin fotografía individual. / No individual photograph.",
+        "useImage": false,
+        "reason": "Decisión de root para este anexo: el recurso individual whey existente fue inspeccionado por root y rechazado por acabado plano; las otras cuatro entradas solo tienen respaldo de categoría. No generar fotos ni modificar las existentes.",
+        "reviewedByThisAgent": false
+      },
+      "reviewedFieldVerifiedFalse": true
+    }
+  ],
+  "links": [
+    {
+      "url": "https://medlineplus.gov/druginfo/natural/833.html",
+      "finalUrl": "https://medlineplus.gov/druginfo/natural/833.html",
+      "status": 200,
+      "contentType": "text/html",
+      "bytesRead": 188810,
+      "sha256OfReadBytes": "8711c045e40a38d1eef5712599a01ca61a55ad146087c3e0e3338f2d036de841",
+      "truncatedAt6MB": false,
+      "checkedAt": "2026-11-27T12:16:35.814096+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": true,
+        "contentConfirmed": "La sección de uso describe hasta 30 g al día por hasta 6 meses en adultos.",
+        "doseValuesConfirmed": true
+      }
+    },
+    {
+      "url": "https://www.bulksupplements.com/products/whey-protein-powder-isolate-90-percent-clean",
+      "finalUrl": "https://www.bulksupplements.com/products/whey-protein-powder-isolate-90-percent-clean",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 3147462,
+      "sha256OfReadBytes": "58a177b16659c5c8f92a6dcddc165e10148688bc4ae217ef646b869dc578dd07",
+      "truncatedAt6MB": false,
+      "checkedAt": "2026-11-27T12:16:35.427432+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": true,
+        "contentConfirmed": "Página comercial de whey isolate 90%, con variaciones de presentación y nota de que tamaños de porción pueden cambiar.",
+        "doseValuesConfirmed": null,
+        "importantLimit": "Es fuente secundaria de forma/uso en snapshot, no fuente de la cantidad studied ni recomendación de producto."
+      }
+    },
+    {
+      "url": "https://medlineplus.gov/ency/article/002405.htm",
+      "finalUrl": "https://medlineplus.gov/ency/article/002405.htm",
+      "status": 200,
+      "contentType": "text/html",
+      "bytesRead": 32707,
+      "sha256OfReadBytes": "39974ba6a52932139145527e806eddb34add04192940b99b441a30ee528b9212",
+      "truncatedAt6MB": false,
+      "checkedAt": "2026-11-27T12:16:35.770370+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": true,
+        "contentConfirmed": "Referencia adulta de 600 IU / 15 mcg de 19–70 años y 800 IU / 20 mcg después de 70 años, no prescripción de suplemento individual.",
+        "doseValuesConfirmed": true
+      }
+    },
+    {
+      "url": "https://webprod.hc-sc.gc.ca/nhpid-bdipsn/atReq?atid=vitamin.d.hd&lang=eng",
+      "error": "HTTP Error 503: Service Unavailable",
+      "checkedAt": "2026-11-27T12:16:34.931497+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": true,
+        "directGetAccessible": false,
+        "contentConfirmed": "Herramienta web leyó monografía fechada 26 jun 2026 para >1000–2500 IU, dirigida a industria para solicitudes/licencias y etiquetas, no revisión exhaustiva. GET directo 503 en esta sesión.",
+        "doseValuesConfirmed": null,
+        "importantLimit": "No mezclar esa monografía de concentración alta con la referencia poblacional de MedlinePlus."
+      }
+    },
+    {
+      "url": "https://www.bulksupplements.com/products/vitamin-d3-softgels",
+      "finalUrl": "https://www.bulksupplements.com/products/vitamin-d3-softgels",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 3437477,
+      "sha256OfReadBytes": "101e5438354c0ed9f1b8dab0dc3b597e6274fcd9554967ece0d6f09f90587ccf",
+      "truncatedAt6MB": false,
+      "checkedAt": "2026-11-27T12:16:35.456600+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": true,
+        "contentConfirmed": "Página comercial multivariante, imágenes/etiquetas de concentraciones distintas.",
+        "doseValuesConfirmed": null,
+        "importantLimit": "No tomar concentración comercial como cantidad individual ni sustituir la referencia oficial del catálogo."
+      }
+    },
+    {
+      "url": "https://medlineplus.gov/ency/article/002399.htm",
+      "finalUrl": "https://medlineplus.gov/ency/article/002399.htm",
+      "status": 200,
+      "contentType": "text/html",
+      "bytesRead": 37824,
+      "sha256OfReadBytes": "236911eba16ee662f57b1acfd7cca5474baf46ce9081259f336673065889eff4",
+      "truncatedAt6MB": false,
+      "checkedAt": "2026-11-27T12:16:35.891911+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": true,
+        "contentConfirmed": "Artículo general de vitaminas con enlaces a vitaminas concretas; no define una cantidad única de complejo B. No se infieren cantidades desde enlaces.",
+        "doseValuesConfirmed": null
+      }
+    },
+    {
+      "url": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf",
+      "finalUrl": "https://api.ods.od.nih.gov/dsld/s3/pdf/243652.pdf",
+      "status": 200,
+      "contentType": "application/pdf",
+      "bytesRead": 109145,
+      "sha256OfReadBytes": "1da512a852b89c1fef3f574f2eb97484182754c42b8bca0ad12ee8460db7fe75",
+      "truncatedAt6MB": false,
+      "checkedAt": "2026-11-27T12:16:36.346798+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": false,
+        "pdfPageVisuallyRead": true,
+        "sourcePages": 1,
+        "sourceClassification": "fabricante",
+        "contentConfirmed": "Etiqueta escaneada, Serving Size 2 Capsules; root/rhizome 1000 mg por 2 cápsulas; suggested use: 2 cápsulas 2 veces al día. Advertencias de embarazo/lactancia/medicamentos y reacciones.",
+        "doseValuesConfirmed": true,
+        "importantLimit": "Alojamiento en NIH/DSLD no convierte la etiqueta comercial en revisión oficial ni aval. No se reutiliza imagen con marca en UI."
+      }
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/",
+      "finalUrl": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9201759/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 277626,
+      "sha256OfReadBytes": "13f6d92d561e1fdd8a06966e64e6db3a2a403ef534619854f9207e2496aacc03",
+      "truncatedAt6MB": false,
+      "checkedAt": "2026-11-27T12:16:36.313864+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": true,
+        "contentConfirmed": "Artículo 2022 de revisión sistemática/metaanálisis sobre hidratación en adultos, incluye ceramidas y heterogeneidad/riesgos de sesgo.",
+        "doseValuesConfirmed": null,
+        "importantLimit": "Es literatura alojada en PMC, no página de recomendación NIH; aunque el artículo menciona cantidades de estudios, el registro no tiene dose y no se añaden."
+      }
+    },
+    {
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28407621/",
+      "finalUrl": "https://pubmed.ncbi.nlm.nih.gov/28407621/",
+      "status": 203,
+      "contentType": "text/html; charset=utf-8",
+      "bytesRead": 5590,
+      "sha256OfReadBytes": "ba41d19a39c0e55108a84feba835d1445b254b7f5ad9f2cdfd436b35f5eef2d6",
+      "truncatedAt6MB": false,
+      "checkedAt": "2026-11-27T12:16:36.875136+00:00",
+      "semanticCheck": {
+        "tool": "search_service_web_run; open, y páginaPDF para etiqueta",
+        "checkedOn": "2026-11-27",
+        "webContentReadable": false,
+        "contentConfirmed": null,
+        "doseValuesConfirmed": null,
+        "importantLimit": "La herramienta web devolvió solo enlace HHS; GET 203 de 5590 bytes, no se confirmó el artículo ni se confunde con contenido útil."
+      }
+    }
+  ],
+  "sourceLocalization": {
+    "currentSnapshotUsesSourceDisplayName": true,
+    "manufacturerLabelDisplay": {
+      "es": "Etiqueta del fabricante",
+      "en": "Manufacturer label"
+    },
+    "savedSourceNamesAndUrlsPreserved": true,
+    "previousRoomFindingAlreadyFixedInSnapshot": true
+  },
+  "unchangedV2SupplementModuleSha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+  "repositoryWorkingTreeStatusBefore": "clean",
+  "candidateExportsProduced": 0,
+  "proposedAnnex": {
+    "directoryName": "sesion-2-anexo-suplementos",
+    "status": "Propuesta de alcance autorizada a root; no creado por este auditor",
+    "entryCount": 5,
+    "candidatePNGCount": 20,
+    "queue": [
+      {
+        "count": 10,
+        "widthCSS": 390,
+        "language": "es",
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "scope": "Una vista nominal por ficha y tema"
+      },
+      {
+        "count": 5,
+        "widthCSS": 320,
+        "language": "en",
+        "scope": "Control centrado en cantidad o ausencia; tema según cola de root"
+      },
+      {
+        "count": 5,
+        "widthCSS": 320,
+        "language": "es",
+        "scope": "Control centrado en precauciones; tema según cola de root"
+      }
+    ],
+    "sequence": "Cada archivo por separado: autor, editorial independiente, producto independiente y reverificación con SHA final.",
+    "resources": "Fuentes locales V2 por referencia inmutable; ninguna foto nueva y ningún cambio de V2. Guía, prompt y manifiesto propios.",
+    "exactDataRule": "rawCatalogEntry literal, dose.kind y fuentes por origen real. No añadir sourceUrl inexistente ni cantidades para none/ausente.",
+    "reviewNoticeRule": "No afirmar revisión profesional no acreditada; conservar en evidencia el texto original de app sin presentarlo como verdad del anexo."
+  }
+}

@@ -1,0 +1,13 @@
+
+> come-feliz@1.0.0 test
+> jest --runInBand src/lib/__tests__/sourceDisplayName.test.ts src/lib/__tests__/supplements.test.ts src/lib/__tests__/supplementCatalog.test.ts
+
+PASS src/lib/__tests__/supplements.test.ts
+PASS src/lib/__tests__/supplementCatalog.test.ts
+PASS src/lib/__tests__/sourceDisplayName.test.ts
+
+Test Suites: 3 passed, 3 total
+Tests:       56 passed, 56 total
+Snapshots:   0 total
+Time:        2.431 s
+Ran all test suites matching /src\/lib\/__tests__\/sourceDisplayName.test.ts|src\/lib\/__tests__\/supplements.test.ts|src\/lib\/__tests__\/supplementCatalog.test.ts/i.

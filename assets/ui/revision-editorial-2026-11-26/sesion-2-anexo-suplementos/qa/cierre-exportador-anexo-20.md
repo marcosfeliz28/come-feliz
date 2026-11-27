@@ -1,0 +1,17 @@
+# Cierre del exportador · anexo de suplementos
+
+20/20 candidatos web cerrados el 2026-11-27T13:46:24.288321+00:00. Cada PNG fue producido individualmente tras cuatro lecturas completas en una llamada separada, abierto por el diseñador, evaluado por editorial A y producto B distintos, y reabierto antes del cierre por SHA. No se inició la pieza siguiente antes de cerrar la anterior.
+
+La comprobación documental cotejó los veinte PNG decodificados, dimensiones DPR2, hashes del archivo/render/índice, cuarenta dictámenes con token único y fecha posterior al render, veinte reaperturas, recursos y medidas técnicas, fuentes y cronología. Resultado: veinte cerrados; cero pendientes, en revisión o con hash inválido. Diez cabeceras de 780×1688 y diez controles desplazados de 640×1400.
+
+Se conservan dieciséis renders RFROZEN3 con sus once fuentes, tiempos y dictámenes originales. Los cuatro de Fitoceramidas usan RFROZEN4, que sólo agrupa los nombres de dos citas. La comparación independiente de DOM, estilos y geometría confirmó que las dieciséis vistas anteriores no cambiaban; no se les atribuyó retrospectivamente la fuente nueva. El registro `versiones-fuentes.json` resuelve el freeze histórico exacto de esas dieciséis sin modificar sus reportes.
+
+Las primeras once lecturas finales usaron el prompt v1; las nueve restantes, el prompt v2 que recoge la confirmación de Marcos sobre un nutricionista distinto de él. Son cuatro documentos por render y cinco versiones documentales en la unión. No se infiere ausencia de revisión profesional a partir de `reviewed:false`, ni se inventan identidad, firma, credenciales o fechas por ficha.
+
+Se preservaron tres variantes observadas: Vitamina D por etiqueta de alias/viuda, Whey por rótulos repetidos y Fitoceramidas por PMC aislado. Las seis renovaciones F2→F3 tienen comparación binaria idéntica y dictámenes nuevos. La primera Vitamina D fue mostrada por root como REVISAR y queda retirada del conjunto activo. El intento de preflight17 fallido por sparsecheckout sin `.agents` no produjo lectura ni imagen; root materializó el skill con el mismo hash y se repitieron las cuatro lecturas completas antes de exportar. Evidencia en `incidencia-sparse-skill-preflight17.json`.
+
+En la galería, identificar ingrediente y estado de cada vista desplazada. El ID `phytoceramides-en-dark-320-amount` es histórico: su selector real es `#evidence` y debe rotularse evidencia/sin bloque de cantidad. Complejo B conserva `dose.kind=none`, mensaje sin cifra y fuente; Fitoceramidas carece de objeto `dose` y omite todo el bloque. PMC/PubMed son publicaciones indexadas. El acceso HTTP203 de PubMed queda delimitado; no acredita corroboración remota de su contenido.
+
+Estos pases cubren archivo y prototipo web. Quedan separados la aprobación de Marcos, la integración de Claude, la prueba física de teléfono y la validación de imprenta. La auditoría de diseño tampoco equivale a validación clínica. No se produjeron nuevas fotografías, vídeos o PDF, ni se modificó la app o el paquete V2.
+
+Detalle de las veinte filas, SHA y registros: [cierre-exportador-anexo-20.json](cierre-exportador-anexo-20.json), SHA256 `2670cde2b8a33e85809206373eeff6908ea5afe112045f081c09c6f2133b6f7f`. Índice cotejado: [indice-exportacion.json](indice-exportacion.json). Fuentes: [versiones-fuentes.json](versiones-fuentes.json). Lecturas: [versiones-lectura.json](versiones-lectura.json).

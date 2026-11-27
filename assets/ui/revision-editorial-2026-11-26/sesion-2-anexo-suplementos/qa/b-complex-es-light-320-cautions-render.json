@@ -1,0 +1,135 @@
+{
+  "id": "b-complex-es-light-320-cautions",
+  "spec": {
+    "id": "b-complex-es-light-320-cautions",
+    "page": "b-complex",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#cautions",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/index.html?page=b-complex&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T13:22:48.336Z",
+  "file": "renders/b-complex-es-light-320-cautions.png",
+  "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "sourceHashes": {
+    "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+    "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+    "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+    "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+    "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+    "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+    "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+    "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+  },
+  "frozenSources": {
+    "file": "qa/fuentes-congeladas.json",
+    "sha256": "dc5e606f4c607c6a0a2c7e7b59df1d039acf27e3d06a9ed3ae8f1eb97c6a4815",
+    "authorizedAt": "2026-11-27T12:53:46.715Z"
+  },
+  "preflight": {
+    "file": "qa/preflight/b-complex-es-light-320-cautions-01.json",
+    "sha256": "98398ecc9c6d03734e80403739f9a652e9a7e470b30b3412bec283a9225a088c",
+    "record": {
+      "piece": "b-complex-es-light-320-cautions",
+      "time": "2026-11-27T13:22:42.515755+00:00",
+      "specificBrief": "b-complex; light; es; 320x700; ready; scroll=#cautions. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll. Complejo B ES320 precauciones: tres viñetas literales, dieta variada no reemplazada, toxicidad cantidades altas, medicamentos/embarazo/lactancia y médico. Usos describe búsqueda de energía pero evidencia limitada ya niega aval; no cambiar literal ni convertir uso popular en eficacia. Tipo none conserva bloque previo sin cifra/fuente. Identificar ingrediente en galería por scroll. F3 once fuentes, v2 nutricionista confirmado distinto de Marcos, datos6a iguales191584d.",
+      "readBeforeProduction": [
+        {
+          "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+          "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+          "characters": 9110
+        },
+        {
+          "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA-v2.md",
+          "sha256": "284e7270084e28709881281bf8c8170418658b261cbe5cd1308e5e74ac3a1dff",
+          "characters": 4637
+        },
+        {
+          "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+          "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+          "characters": 6887
+        },
+        {
+          "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+          "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+          "characters": 10014
+        }
+      ],
+      "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+      "status": "preflight"
+    }
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "failedResources": [],
+    "title": "Come Feliz · Complejo B · Diseño candidato",
+    "h1": "Complejo B",
+    "actualWidth": 320,
+    "actualHeight": 700,
+    "fonts": true,
+    "italicFonts": null,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "scroll": {
+      "top": 1127,
+      "height": 2457,
+      "viewportHeight": 637,
+      "selector": "#cautions",
+      "targetTop": 78.796875,
+      "targetBottom": 325.796875,
+      "panelTop": 63,
+      "panelBottom": 700,
+      "targetVisible": true
+    }
+  },
+  "designerPass": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9",
+    "time": "2026-11-27T13:23:52.273770+00:00",
+    "evidence": "PNG ES claro320 abierto: tres cautelas literales y modo de uso completos, eje/espaciado nítidos; usos populares bajo título propio, evidencia previa limita energía. Identificación Complejo B en galería.",
+    "scope": "archivo + web"
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "/root/auditoria_paridad",
+    "time": "2026-11-27T13:23:12Z",
+    "scope": "archivo + web",
+    "report": "qa/b-complex-es-light-320-cautions-independent.md",
+    "reportSha256": "d640c1504cd3605e7a73bd4cd07d9caf614d05b2f9495c865326c5ec14d6b136",
+    "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9"
+  },
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "/root/auditoria_imagenes_b",
+    "time": "2026-11-27T13:23:24Z",
+    "scope": "archivo + web",
+    "report": "qa/b-complex-es-light-320-cautions-product.md",
+    "reportSha256": "7cd5f8ed9fab2a968c49de3282f81d790b864055076e119ed923b5aee061aa91",
+    "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9"
+  },
+  "finalReverification": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9",
+    "time": "2026-11-27T13:23:52.273770+00:00",
+    "evidence": "Reabierto tras PASS A editorial y B producto, SHA exacto cotejado con once fuentes F3; texto16/32 y scroll probados por QA, none previo conservado sin cifra inventada.",
+    "scope": "archivo"
+  },
+  "previousVersion": null,
+  "status": "candidate"
+}

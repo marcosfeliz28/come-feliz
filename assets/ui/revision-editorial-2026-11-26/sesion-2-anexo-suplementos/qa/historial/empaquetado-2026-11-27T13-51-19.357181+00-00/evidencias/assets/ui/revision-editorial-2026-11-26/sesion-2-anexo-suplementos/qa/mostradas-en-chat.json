@@ -1,0 +1,144 @@
+{
+  "recordedAt": "2026-11-27T13:47:07.266370+00:00",
+  "status": "20final-candidates-shown",
+  "displayedBy": "/root",
+  "method": "Imágenes locales abiertas y emitidas explícitamente en el chat; máximo2porllamada;4grupos5, archivos sin recortar ni reexportar.",
+  "groups": [
+    {
+      "id": "final-1",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "vitamin-d-light-390",
+          "file": "renders/vitamin-d-light-390.png",
+          "sha256": "2b60b064dd680af2fc90a9d4f742a7047db0e26352232b6bc7cc85b52de6bc7b"
+        },
+        {
+          "id": "vitamin-d-dark-390",
+          "file": "renders/vitamin-d-dark-390.png",
+          "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f"
+        },
+        {
+          "id": "vitamin-d-en-dark-320-amount",
+          "file": "renders/vitamin-d-en-dark-320-amount.png",
+          "sha256": "a84127b38ac1febc3b84dc4776f4ecb94559c01a7d4e1125166f6fd2300c4f49"
+        },
+        {
+          "id": "vitamin-d-es-light-320-cautions",
+          "file": "renders/vitamin-d-es-light-320-cautions.png",
+          "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286"
+        },
+        {
+          "id": "whey-protein-light-390",
+          "file": "renders/whey-protein-light-390.png",
+          "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736"
+        }
+      ]
+    },
+    {
+      "id": "final-2",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "whey-protein-dark-390",
+          "file": "renders/whey-protein-dark-390.png",
+          "sha256": "5240a287997ac51afa4b690cd7081a7bf768b850133008675bb80e0936a5eee8"
+        },
+        {
+          "id": "whey-protein-en-dark-320-amount",
+          "file": "renders/whey-protein-en-dark-320-amount.png",
+          "sha256": "ac2a5bbb05637d0a06668190996fc8cc22fd9cbf9aa40a0e10a1ddcd8934b3a3"
+        },
+        {
+          "id": "whey-protein-es-light-320-cautions",
+          "file": "renders/whey-protein-es-light-320-cautions.png",
+          "sha256": "79671a279bf9549fc6e60bec502074c82f6b875eeb47121f44bf541d45a2ceda"
+        },
+        {
+          "id": "shatavari-light-390",
+          "file": "renders/shatavari-light-390.png",
+          "sha256": "7a4f72072f2c68d7192d49e18f1cd4eb64afacbfcfb748654f646636fdb8476f"
+        },
+        {
+          "id": "shatavari-dark-390",
+          "file": "renders/shatavari-dark-390.png",
+          "sha256": "efa165a9a0da5e5132e59bda3485e19354e58146f37da63f3e043d02dca97c3b"
+        }
+      ]
+    },
+    {
+      "id": "final-3",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "shatavari-en-dark-320-amount",
+          "file": "renders/shatavari-en-dark-320-amount.png",
+          "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6"
+        },
+        {
+          "id": "shatavari-es-light-320-cautions",
+          "file": "renders/shatavari-es-light-320-cautions.png",
+          "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76"
+        },
+        {
+          "id": "b-complex-light-390",
+          "file": "renders/b-complex-light-390.png",
+          "sha256": "10fcd34b0d4d066887804eaa3550a5aeb70ff9ad5c66d32b6f027c92c404d28d"
+        },
+        {
+          "id": "b-complex-dark-390",
+          "file": "renders/b-complex-dark-390.png",
+          "sha256": "b1a7411754430db96ebd94d338ffaf3408105bb88126ecfd0bce3e27cebfb7ed"
+        },
+        {
+          "id": "b-complex-en-dark-320-amount",
+          "file": "renders/b-complex-en-dark-320-amount.png",
+          "sha256": "44f49936b8b0c6cd4004ca3e59a2f39e4a37e97058b5488367fd03d765f4c9c4"
+        }
+      ]
+    },
+    {
+      "id": "final-4",
+      "kind": "screens",
+      "files": [
+        {
+          "id": "b-complex-es-light-320-cautions",
+          "file": "renders/b-complex-es-light-320-cautions.png",
+          "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9"
+        },
+        {
+          "id": "phytoceramides-light-390",
+          "file": "renders/phytoceramides-light-390.png",
+          "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12"
+        },
+        {
+          "id": "phytoceramides-dark-390",
+          "file": "renders/phytoceramides-dark-390.png",
+          "sha256": "2af1f1b0434c04cb8436f56d9ecc288cc913ad4dce4a4c77ee08f4d889ad0943"
+        },
+        {
+          "id": "phytoceramides-en-dark-320-amount",
+          "file": "renders/phytoceramides-en-dark-320-amount.png",
+          "sha256": "79ae0f472ed0465231f02f121b7f8198f02bfbcbedbd8fc1323bf5e3ec13c432"
+        },
+        {
+          "id": "phytoceramides-es-light-320-cautions",
+          "file": "renders/phytoceramides-es-light-320-cautions.png",
+          "sha256": "63dbd719d57a4971069b9ebd075edbdafd9529239a65f38981a04b1c29249040"
+        }
+      ]
+    }
+  ],
+  "withdrawnDisplayedVersions": [
+    {
+      "id": "vitamin-d-light-390",
+      "file": "qa/historial/vitamin-d-light-390-revisar-v1/vitamin-d-light-390.png",
+      "sha256": "6a890c7de38667d000fe327a7b27bf5cf52bb2c4858c945bc2aae00e8671f1cd",
+      "status": "REVISAR-retirado",
+      "shownEarlierInChat": true,
+      "reason": "AliasD3yfinaldeaviso; sustituida por versión final con revisiones nuevas."
+    }
+  ],
+  "scope": "20PNGfinalesdelanexo. LasreferenciasdeauditoríadefotoWheyanterioryetiquetaPDFShatavarisonreferenciasexistentes,no20candidatosniartedelanexo.",
+  "ownerApproval": false
+}

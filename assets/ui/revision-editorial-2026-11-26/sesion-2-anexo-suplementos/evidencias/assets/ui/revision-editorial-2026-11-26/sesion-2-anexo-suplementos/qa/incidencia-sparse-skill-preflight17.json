@@ -1,0 +1,11 @@
+{
+  "recordedAt": "2026-11-27T13:39:22.353048+00:00",
+  "piece": "phytoceramides-light-390",
+  "attempt": "preflight RF4 antes de reexportación17",
+  "result": "FAILED FileNotFoundError; ninguna lectura registrada ni nueva exportación",
+  "causeConfirmedByRoot": "FF reaplicó sparsecheckout sin .agents; Git mantenía skip-worktree, no borrado en Git.",
+  "rootCorrection": "git sparse-checkout add .agents; materializado desde HEAD exacto",
+  "skillSha256After": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+  "action": "Repetir cuatro lecturas completas en nueva llamada separada antes del render; no atribuir lectura al intento fallido.",
+  "sourcesFrozenChanged": false
+}

@@ -1,0 +1,760 @@
+{
+  "time": "2026-11-27T13:45:11.010742+00:00",
+  "status": "candidates-awaiting-Marcos",
+  "expected": 20,
+  "counts": {
+    "pending": 0,
+    "awaiting-reviews": 0,
+    "requires-revision": 0,
+    "invalid-hash": 0,
+    "closed-candidate": 20
+  },
+  "queueSha256": "73d657dc3841481f4f7fc2837a1e339caa7a73749a98a97e6dc508360382eb36",
+  "files": [
+    {
+      "id": "vitamin-d-light-390",
+      "spec": {
+        "id": "vitamin-d-light-390",
+        "page": "vitamin-d",
+        "theme": "light",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/vitamin-d-light-390.png",
+      "sha256": "2b60b064dd680af2fc90a9d4f742a7047db0e26352232b6bc7cc85b52de6bc7b",
+      "renderReport": "qa/vitamin-d-light-390-render.json",
+      "renderReportSha256": "48a5d6162cd4f31bd7833c1771a77e85c9c42b7c64e7dedd0595c70be8cb76bf",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T12:55:46.569735+00:00"
+    },
+    {
+      "id": "vitamin-d-dark-390",
+      "spec": {
+        "id": "vitamin-d-dark-390",
+        "page": "vitamin-d",
+        "theme": "dark",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/vitamin-d-dark-390.png",
+      "sha256": "7fbec8f25a2b13684a7dc9cc4dcb2035de4da57ed43530bba75eb5faf8d4895f",
+      "renderReport": "qa/vitamin-d-dark-390-render.json",
+      "renderReportSha256": "57fab6dca037c6df7d09b33fbc44527e52aa89c717d1041f1c9b259c1ae21d29",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T12:57:00.872786+00:00"
+    },
+    {
+      "id": "vitamin-d-en-dark-320-amount",
+      "spec": {
+        "id": "vitamin-d-en-dark-320-amount",
+        "page": "vitamin-d",
+        "theme": "dark",
+        "lang": "en",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#amount",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/vitamin-d-en-dark-320-amount.png",
+      "sha256": "a84127b38ac1febc3b84dc4776f4ecb94559c01a7d4e1125166f6fd2300c4f49",
+      "renderReport": "qa/vitamin-d-en-dark-320-amount-render.json",
+      "renderReportSha256": "cea37b6c4fd77924c340409a156f5b1772fb5c6c3a076fe30a4d7ad695ca0a6a",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T12:58:20.370884+00:00"
+    },
+    {
+      "id": "vitamin-d-es-light-320-cautions",
+      "spec": {
+        "id": "vitamin-d-es-light-320-cautions",
+        "page": "vitamin-d",
+        "theme": "light",
+        "lang": "es",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#cautions",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/vitamin-d-es-light-320-cautions.png",
+      "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286",
+      "renderReport": "qa/vitamin-d-es-light-320-cautions-render.json",
+      "renderReportSha256": "d62088648f171c35847cc4700a25e415c4dda88766009ed1c5677f7aa86fe89b",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T12:59:40.587920+00:00"
+    },
+    {
+      "id": "whey-protein-light-390",
+      "spec": {
+        "id": "whey-protein-light-390",
+        "page": "whey-protein",
+        "theme": "light",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/whey-protein-light-390.png",
+      "sha256": "5168f00769133b0061fa61c67926dc672c3aa7377511682d080a719902212736",
+      "renderReport": "qa/whey-protein-light-390-render.json",
+      "renderReportSha256": "a53637511cba76bc6f7a89afa100cc9891a586743889a4bdfba0b1cdb5068615",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:01:04.366412+00:00"
+    },
+    {
+      "id": "whey-protein-dark-390",
+      "spec": {
+        "id": "whey-protein-dark-390",
+        "page": "whey-protein",
+        "theme": "dark",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/whey-protein-dark-390.png",
+      "sha256": "5240a287997ac51afa4b690cd7081a7bf768b850133008675bb80e0936a5eee8",
+      "renderReport": "qa/whey-protein-dark-390-render.json",
+      "renderReportSha256": "7b4efc3f936838e92a4612641605c10e9441ced18c0c03a9ee9f4a1099e18373",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:02:22.970642+00:00"
+    },
+    {
+      "id": "whey-protein-en-dark-320-amount",
+      "spec": {
+        "id": "whey-protein-en-dark-320-amount",
+        "page": "whey-protein",
+        "theme": "dark",
+        "lang": "en",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#amount",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/whey-protein-en-dark-320-amount.png",
+      "sha256": "ac2a5bbb05637d0a06668190996fc8cc22fd9cbf9aa40a0e10a1ddcd8934b3a3",
+      "renderReport": "qa/whey-protein-en-dark-320-amount-render.json",
+      "renderReportSha256": "c92effa6c4e8eecba04dbc460924b92fc7e9251c30d3949066dbe3a5bb62bbb0",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:03:59.744148+00:00"
+    },
+    {
+      "id": "whey-protein-es-light-320-cautions",
+      "spec": {
+        "id": "whey-protein-es-light-320-cautions",
+        "page": "whey-protein",
+        "theme": "light",
+        "lang": "es",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#cautions",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/whey-protein-es-light-320-cautions.png",
+      "sha256": "79671a279bf9549fc6e60bec502074c82f6b875eeb47121f44bf541d45a2ceda",
+      "renderReport": "qa/whey-protein-es-light-320-cautions-render.json",
+      "renderReportSha256": "a4f09642ac499d9e326ed53bc66cfe3f48f5934bb38968799dc52f301c2038fd",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:05:27.220130+00:00"
+    },
+    {
+      "id": "shatavari-light-390",
+      "spec": {
+        "id": "shatavari-light-390",
+        "page": "shatavari",
+        "theme": "light",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/shatavari-light-390.png",
+      "sha256": "7a4f72072f2c68d7192d49e18f1cd4eb64afacbfcfb748654f646636fdb8476f",
+      "renderReport": "qa/shatavari-light-390-render.json",
+      "renderReportSha256": "0cd77cf71404a239f09ef2a4f911b1e1a4b2fdab0f7cdde61b5c48e6fee5d068",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:08:02.898258+00:00"
+    },
+    {
+      "id": "shatavari-dark-390",
+      "spec": {
+        "id": "shatavari-dark-390",
+        "page": "shatavari",
+        "theme": "dark",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/shatavari-dark-390.png",
+      "sha256": "efa165a9a0da5e5132e59bda3485e19354e58146f37da63f3e043d02dca97c3b",
+      "renderReport": "qa/shatavari-dark-390-render.json",
+      "renderReportSha256": "d75073ca754420726e624eea1559109caa426146b6574168c7ef565b7a2b7db7",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:09:38.440715+00:00"
+    },
+    {
+      "id": "shatavari-en-dark-320-amount",
+      "spec": {
+        "id": "shatavari-en-dark-320-amount",
+        "page": "shatavari",
+        "theme": "dark",
+        "lang": "en",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#amount",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/shatavari-en-dark-320-amount.png",
+      "sha256": "d6e614c0afe9bdd2740894773c173b1afbed4c28f5ef5b17a9a2cc5a481e7ff6",
+      "renderReport": "qa/shatavari-en-dark-320-amount-render.json",
+      "renderReportSha256": "f36624b27ee634d11edd5b7008607792d958fb838ca67daa2b508789582c058c",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:11:58.888068+00:00"
+    },
+    {
+      "id": "shatavari-es-light-320-cautions",
+      "spec": {
+        "id": "shatavari-es-light-320-cautions",
+        "page": "shatavari",
+        "theme": "light",
+        "lang": "es",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#cautions",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/shatavari-es-light-320-cautions.png",
+      "sha256": "0a7ed609c0619e67450795284ecc30fe066f5879e7966228989c0caff780da76",
+      "renderReport": "qa/shatavari-es-light-320-cautions-render.json",
+      "renderReportSha256": "1065d05b033c191bc037a16fa3e8c0263223626021beed1f4134f13c5429a674",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:18:37.578614+00:00"
+    },
+    {
+      "id": "b-complex-light-390",
+      "spec": {
+        "id": "b-complex-light-390",
+        "page": "b-complex",
+        "theme": "light",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/b-complex-light-390.png",
+      "sha256": "10fcd34b0d4d066887804eaa3550a5aeb70ff9ad5c66d32b6f027c92c404d28d",
+      "renderReport": "qa/b-complex-light-390-render.json",
+      "renderReportSha256": "099fcd405c7bc4648acb568b627353730c5153ece2a9cec097dba828f0b60fe4",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:20:00.567525+00:00"
+    },
+    {
+      "id": "b-complex-dark-390",
+      "spec": {
+        "id": "b-complex-dark-390",
+        "page": "b-complex",
+        "theme": "dark",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/b-complex-dark-390.png",
+      "sha256": "b1a7411754430db96ebd94d338ffaf3408105bb88126ecfd0bce3e27cebfb7ed",
+      "renderReport": "qa/b-complex-dark-390-render.json",
+      "renderReportSha256": "97306bc5da27f39cf46ef15fed622d88613bc93cc3cc07b2d40d313ca17ed60e",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:21:14.500966+00:00"
+    },
+    {
+      "id": "b-complex-en-dark-320-amount",
+      "spec": {
+        "id": "b-complex-en-dark-320-amount",
+        "page": "b-complex",
+        "theme": "dark",
+        "lang": "en",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#amount",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #amount; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/b-complex-en-dark-320-amount.png",
+      "sha256": "44f49936b8b0c6cd4004ca3e59a2f39e4a37e97058b5488367fd03d765f4c9c4",
+      "renderReport": "qa/b-complex-en-dark-320-amount-render.json",
+      "renderReportSha256": "33ca771bb0cc300d7948dce0a97a5242385210f81bb125628350c8cc7661711f",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:22:34.290954+00:00"
+    },
+    {
+      "id": "b-complex-es-light-320-cautions",
+      "spec": {
+        "id": "b-complex-es-light-320-cautions",
+        "page": "b-complex",
+        "theme": "light",
+        "lang": "es",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#cautions",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/b-complex-es-light-320-cautions.png",
+      "sha256": "19b519db543c70a04cfcc1c9325d1335007ec829afc68747871056df61427ef9",
+      "renderReport": "qa/b-complex-es-light-320-cautions-render.json",
+      "renderReportSha256": "36fa4a4df62482ed985a4aa8bb95b8ca04db332a77dc073b028187b048b58cca",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:23:52.273770+00:00"
+    },
+    {
+      "id": "phytoceramides-light-390",
+      "spec": {
+        "id": "phytoceramides-light-390",
+        "page": "phytoceramides",
+        "theme": "light",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/phytoceramides-light-390.png",
+      "sha256": "7a1a9c4bb831b9b062a83b464fddd0a50b5aad26007dd03f489c3a5b4ea88e12",
+      "renderReport": "qa/phytoceramides-light-390-render.json",
+      "renderReportSha256": "3828f35674678f98b98150fdea7a72cd5598cc5336156b501a282f0205e4c59a",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "af42b9a315dc08b9b57540f6f2937a79c817faf227af62c5b9e4c2a675a0df57",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:40:53.311434+00:00"
+    },
+    {
+      "id": "phytoceramides-dark-390",
+      "spec": {
+        "id": "phytoceramides-dark-390",
+        "page": "phytoceramides",
+        "theme": "dark",
+        "lang": "es",
+        "width": 390,
+        "height": 844,
+        "state": "ready",
+        "scrollSelector": null,
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Cabecera y jerarquía."
+      },
+      "status": "closed-candidate",
+      "file": "renders/phytoceramides-dark-390.png",
+      "sha256": "2af1f1b0434c04cb8436f56d9ecc288cc913ad4dce4a4c77ee08f4d889ad0943",
+      "renderReport": "qa/phytoceramides-dark-390-render.json",
+      "renderReportSha256": "983393f802d219a6d0010da6381684f1d52679cb25fb203b3b5a375b939a54b5",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "af42b9a315dc08b9b57540f6f2937a79c817faf227af62c5b9e4c2a675a0df57",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:42:17.198338+00:00"
+    },
+    {
+      "id": "phytoceramides-en-dark-320-amount",
+      "spec": {
+        "id": "phytoceramides-en-dark-320-amount",
+        "page": "phytoceramides",
+        "theme": "dark",
+        "lang": "en",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#evidence",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #evidence; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/phytoceramides-en-dark-320-amount.png",
+      "sha256": "79ae0f472ed0465231f02f121b7f8198f02bfbcbedbd8fc1323bf5e3ec13c432",
+      "renderReport": "qa/phytoceramides-en-dark-320-amount-render.json",
+      "renderReportSha256": "661bc00bccf57895f1d3b25b55f8b7a09bb7c25e2caf324e3b66194068dca837",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "af42b9a315dc08b9b57540f6f2937a79c817faf227af62c5b9e4c2a675a0df57",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:43:46.009810+00:00"
+    },
+    {
+      "id": "phytoceramides-es-light-320-cautions",
+      "spec": {
+        "id": "phytoceramides-es-light-320-cautions",
+        "page": "phytoceramides",
+        "theme": "light",
+        "lang": "es",
+        "width": 320,
+        "height": 700,
+        "state": "ready",
+        "scrollSelector": "#cautions",
+        "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+      },
+      "status": "closed-candidate",
+      "file": "renders/phytoceramides-es-light-320-cautions.png",
+      "sha256": "63dbd719d57a4971069b9ebd075edbdafd9529239a65f38981a04b1c29249040",
+      "renderReport": "qa/phytoceramides-es-light-320-cautions-render.json",
+      "renderReportSha256": "e0a8f6f13897abc5b51ed7ca37276b27616976a3e4f2e52b753d3447ef3149b5",
+      "sourceHashes": {
+        "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+        "anexo.js": "af42b9a315dc08b9b57540f6f2937a79c817faf227af62c5b9e4c2a675a0df57",
+        "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+        "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+        "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+        "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+        "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+        "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+        "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+        "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+        "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+      },
+      "reviewVerdicts": {
+        "independent": "PASS",
+        "product": "PASS"
+      },
+      "closedAt": "2026-11-27T13:45:11.002390+00:00"
+    }
+  ],
+  "limits": "Web PNG candidates. No clinical validation, app integration, physical device, print certification or owner approval claimed.",
+  "frozenSources": {
+    "file": "qa/fuentes-congeladas.json",
+    "sha256": "3eac529a5080affbb5ec8f4518e3cb784048ca92b6a184562effcb03d14be624"
+  }
+}

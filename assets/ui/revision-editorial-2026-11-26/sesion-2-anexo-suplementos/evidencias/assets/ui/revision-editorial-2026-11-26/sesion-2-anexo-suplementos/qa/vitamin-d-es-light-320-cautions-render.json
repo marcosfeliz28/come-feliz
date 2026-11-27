@@ -1,0 +1,136 @@
+{
+  "id": "vitamin-d-es-light-320-cautions",
+  "spec": {
+    "id": "vitamin-d-es-light-320-cautions",
+    "page": "vitamin-d",
+    "theme": "light",
+    "lang": "es",
+    "width": 320,
+    "height": 700,
+    "state": "ready",
+    "scrollSelector": "#cautions",
+    "brief": "Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll."
+  },
+  "url": "http://127.0.0.1:8765/assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/index.html?page=vitamin-d&theme=light&lang=es&state=ready",
+  "time": "2026-11-27T12:58:49.709Z",
+  "file": "renders/vitamin-d-es-light-320-cautions.png",
+  "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286",
+  "dimensions": [
+    640,
+    1400
+  ],
+  "sourceHashes": {
+    "index.html": "a4b4efefba8ab77ab510cd1233cd999602d0aadf078332c42e3d261e5b15d14c",
+    "anexo.js": "7f3954603e8950f5f23b98ea376564506b897a323beccad10cf273eaf0add0b5",
+    "anexo.css": "25fd323f2f3235aa4e31d2742ce431502f6095d792393606c9be824e406d7f18",
+    "datos-catalogo.js": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877",
+    "catalogo-base.js": "16cc3e12b38af161d052695b1d32c14412ec60e47dd9ca9579c9eb097559caca",
+    "../sesion-2-v2/editorial.css": "4c99deffb5d5fe8d0bf1c0578ce20cae34fda6af58ce458f741f5870dd016f4e",
+    "../sesion-2-v2/core.js": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507",
+    "../sesion-2-v2/modules/supplements.js": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b",
+    "../../../fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "../../../fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3",
+    "../../../fonts/IBMPlexSans-Italic-Variable.ttf": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+  },
+  "frozenSources": {
+    "file": "qa/fuentes-congeladas.json",
+    "sha256": "dc5e606f4c607c6a0a2c7e7b59df1d039acf27e3d06a9ed3ae8f1eb97c6a4815",
+    "authorizedAt": "2026-11-27T12:53:46.715Z"
+  },
+  "preflight": {
+    "file": "qa/preflight/vitamin-d-es-light-320-cautions-02.json",
+    "sha256": "bbebf42488e9268d1227601b31ff0faa154d0f3ffe6d9c6dace6418216fb87c5",
+    "record": {
+      "piece": "vitamin-d-es-light-320-cautions",
+      "time": "2026-11-27T12:58:33.459623+00:00",
+      "specificBrief": "vitamin-d; light; es; 320x700; ready; scroll=#cautions. Ficha literal del catálogo191584d; tipo/fuente/no recomendación personal, sin aval clínico. Control desplazado de #cautions; contenido completo por scroll. Renovación F3 de precauciones Vitamina D: cuatro cautelas literales y continuidad; comparar contra d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286 sin presumir identidad. Nueva lectura completa, render y A+B actuales/reapertura; historia F2 conservada. Mantener rótulo de ingrediente en galería por ser sección desplazada.",
+      "readBeforeProduction": [
+        {
+          "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+          "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+          "characters": 9110
+        },
+        {
+          "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA.md",
+          "sha256": "7bb7bb4a1752dd13be908ae051c4edc415ef90567ee4f06acad1832a33959c67",
+          "characters": 4320
+        },
+        {
+          "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+          "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+          "characters": 6887
+        },
+        {
+          "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+          "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+          "characters": 10014
+        }
+      ],
+      "method": "lectura completa automatizada + skill, prompt, recordatorio compartido y maestro completos devueltos al diseñador; dos revisores independientes posteriores",
+      "status": "preflight"
+    }
+  },
+  "technical": {
+    "verdict": "PASS web render",
+    "errors": [],
+    "failedResources": [],
+    "title": "Come Feliz · Vitamina D · Diseño candidato",
+    "h1": "Vitamina D",
+    "actualWidth": 320,
+    "actualHeight": 700,
+    "fonts": true,
+    "italicFonts": null,
+    "overflow": false,
+    "lowType": [],
+    "smallControls": [],
+    "missingImages": [],
+    "scroll": {
+      "top": 1162,
+      "height": 3221,
+      "viewportHeight": 637,
+      "selector": "#cautions",
+      "targetTop": 78.984375,
+      "targetBottom": 405.546875,
+      "panelTop": 63,
+      "panelBottom": 700,
+      "targetVisible": true
+    }
+  },
+  "designerPass": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286",
+    "time": "2026-11-27T12:59:40.587920+00:00",
+    "evidence": "Abrí la nueva exportación F3 del control de precauciones ES320. Cuatro cautelas completas con eje y filete consistentes; usos y modo de toma continúan. Comparación binaria con F2 archivada y baseline idéntica. Es vista de sección identificada como Vitamina D en galería, no portada autónoma.",
+    "scope": "archivo + web"
+  },
+  "independentPass": {
+    "verdict": "PASS editorial candidato",
+    "reviewer": "/root/auditoria_paridad",
+    "time": "2026-11-27T12:59:10Z",
+    "scope": "archivo + web",
+    "report": "qa/vitamin-d-es-light-320-cautions-independent.md",
+    "reportSha256": "1b4dc7a49d4819ff7b8d700a9080cca55391c4a0fbc39365f679c8ba58ba7d5b",
+    "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286"
+  },
+  "independentProductPass": {
+    "verdict": "PASS producto candidato",
+    "reviewer": "/root/auditoria_imagenes_b",
+    "time": "2026-11-27T12:59:25.933Z",
+    "scope": "archivo + web",
+    "report": "qa/vitamin-d-es-light-320-cautions-product.md",
+    "reportSha256": "075a3a2991ddafe9f14c2b6d67d4d9129ad1b8f28b0b9bc322beefc87c0c1897",
+    "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286"
+  },
+  "finalReverification": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "verdict": "PASS editorial candidato",
+    "sha256": "d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286",
+    "time": "2026-11-27T12:59:40.587920+00:00",
+    "evidence": "Reabrí tras nuevos PASS A editorial y B producto actuales, SHA d085db5f0cec5975d6fc0a524288d734f98897a79656ce6249c29f2c3ffcc286. A cotejó cuatro viñetas con Git y B comprobó bytes, once fuentes F3, literales de cautelas/usos y tres URL sin ancho desbordado. Renovación4de6 cerrada conservando fuentes reales F2 en historia; candidato web.",
+    "scope": "archivo"
+  },
+  "previousVersion": "qa/historial/vitamin-d-es-light-320-cautions-2026-11-27T12-58-49-705Z",
+  "status": "candidate",
+  "renewalComparison": "qa/vitamin-d-es-light-320-cautions-comparison-f3.json"
+}

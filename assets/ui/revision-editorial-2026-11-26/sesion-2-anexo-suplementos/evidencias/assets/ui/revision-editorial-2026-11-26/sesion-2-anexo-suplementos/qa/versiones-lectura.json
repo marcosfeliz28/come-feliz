@@ -1,0 +1,37 @@
+{
+  "status": "versioned",
+  "time": "2026-11-27T13:13:27.117962+00:00",
+  "globalDocuments": [
+    {
+      "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+      "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab"
+    },
+    {
+      "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+      "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456"
+    },
+    {
+      "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+      "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a"
+    }
+  ],
+  "prompts": [
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA.md",
+      "sha256": "7bb7bb4a1752dd13be908ae051c4edc415ef90567ee4f06acad1832a33959c67",
+      "availableFrom": "2026-11-27T12:33:56.444032+00:00",
+      "status": "historical-production",
+      "availabilityEvidence": "Existencia confirmada en la primera lectura registrada, no hora inventada de creación."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/PROMPT-POR-PIEZA-v2.md",
+      "sha256": "284e7270084e28709881281bf8c8170418658b261cbe5cd1308e5e74ac3a1dff",
+      "availableFrom": "2026-11-27T13:13:27.117962+00:00",
+      "status": "current",
+      "availabilityEvidence": "Registro posterior a escritura del nuevo archivo, antes de autorizar el siguiente preflight."
+    }
+  ],
+  "fourReadingsPerImage": true,
+  "uniqueDocumentVersions": 5,
+  "reason": "Confirmación del dueño sobre nutricionista y actualización de punta real, sin cambio de datos ni píxeles."
+}
