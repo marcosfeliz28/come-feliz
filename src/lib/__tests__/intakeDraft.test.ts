@@ -58,9 +58,19 @@ describe('intake draft', () => {
     expect(await loadIntakeDraft(s, 'svc1', Q)).toEqual({ answers: { objetivo: 'Bajar grasa' }, step: Q.length });
   });
 
+  it('says whether the draft was saved: true after a confirmed write or removal, false when the storage fails', async () => {
+    const s = memoryStore();
+    await expect(saveIntakeDraft(s, 'svc1', Q, answers, 1)).resolves.toBe(true);
+    await expect(saveIntakeDraft(s, 'svc1', Q, {}, 0)).resolves.toBe(true);
+    const failingSet: IntakeDraftStore = { ...s, set: async () => { throw new Error('disk full'); } };
+    await expect(saveIntakeDraft(failingSet, 'svc1', Q, answers, 1)).resolves.toBe(false);
+    const failingRemove: IntakeDraftStore = { ...s, remove: async () => { throw new Error('locked'); } };
+    await expect(saveIntakeDraft(failingRemove, 'svc1', Q, {}, 0)).resolves.toBe(false);
+  });
+
   it('never throws when the storage fails', async () => {
     const boom: IntakeDraftStore = { get: async () => { throw new Error('x'); }, set: async () => { throw new Error('x'); }, remove: async () => { throw new Error('x'); } };
-    await expect(saveIntakeDraft(boom, 'svc1', Q, answers, 1)).resolves.toBeUndefined();
+    await expect(saveIntakeDraft(boom, 'svc1', Q, answers, 1)).resolves.toBe(false);
     await expect(loadIntakeDraft(boom, 'svc1', Q)).resolves.toBeNull();
     await expect(clearIntakeDraft(boom)).resolves.toBeUndefined();
   });

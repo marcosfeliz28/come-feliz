@@ -51,6 +51,8 @@ export default function IntakeScreen() {
   const [sent, setSent] = useState(false);
   const [returnToReview, setReturnToReview] = useState(false);
   const [askClear, setAskClear] = useState(false);
+  // True only once the storage confirmed the last write of the draft: «saved on this phone» is never said without it.
+  const [draftOk, setDraftOk] = useState(false);
   // The validation notice waits for the person to touch the answer or to try to continue.
   const [tried, setTried] = useState(false);
   const k = useFormTokens();
@@ -80,7 +82,13 @@ export default function IntakeScreen() {
 
   useEffect(() => {
     if (!draftReady.current || sent || !serviceId) return;
-    void saveIntakeDraft(draftStore, serviceId, QUESTIONS, answers, step);
+    let live = true;
+    void saveIntakeDraft(draftStore, serviceId, QUESTIONS, answers, step).then((ok) => {
+      if (live) setDraftOk(ok);
+    });
+    return () => {
+      live = false;
+    };
   }, [answers, step, sent, serviceId, QUESTIONS]);
 
   if (!(FEATURES.plansStore || FEATURES.plansPreview)) return null;
@@ -263,7 +271,7 @@ export default function IntakeScreen() {
           <View style={{ gap: 16 }}>
             <FormSectionTitle>{t('intake.beforeSending')}</FormSectionTitle>
             <FormChoice multi label={intakeConfirmation(locale)} selected={confirmed} onPress={() => setConfirmed(!confirmed)} />
-            {problem && <FormAlert title={t('intake.sendFailed')} text={`${t(`intake.${problem}`)} ${t('intake.draftSaved')}`} />}
+            {problem && <FormAlert title={t('intake.sendFailed')} text={draftOk ? `${t(`intake.${problem}`)} ${t('intake.draftSaved')}` : t(`intake.${problem}`)} />}
             {!allPass && <FormAlert title={t('intake.reviewMissingTitle')} text={t('intake.missing')} />}
             <FormButton
               title={sending ? t('intake.sending') : problem ? t('intake.retry') : t('intake.send', { coach })}
@@ -271,7 +279,7 @@ export default function IntakeScreen() {
               busy={sending}
               onPress={send}
             />
-            <FormText muted>{t('intake.confirmNeeded')}</FormText>
+            {!confirmed && <FormText muted>{t('intake.confirmNeeded')}</FormText>}
           </View>
 
           <View style={{ gap: 12 }}>

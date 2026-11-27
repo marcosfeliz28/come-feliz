@@ -440,6 +440,20 @@ function norm(s: string): string {
 }
 
 /**
+ * Approved visible names that differ from the stored one, by id (Marcos's approved annex, 27 Nov 2026): «ZMA» is a brand-like
+ * label, so the screens show the generic composition. The stored name stays (the record, the ids and the amounts do not change)
+ * and still takes part in the search, so «ZMA» finds it.
+ */
+export const DISPLAY_NAME_OVERRIDES: Readonly<Record<string, { es: string; en: string }>> = {
+  zma: { es: 'Zinc, magnesio y vitamina B6', en: 'Zinc, magnesium and vitamin B6' },
+};
+
+/** The name the screens show (and read aloud) for an entry. */
+export function supplementName(s: Pick<Supplement, 'id' | 'name'>, locale: 'es' | 'en'): string {
+  return DISPLAY_NAME_OVERRIDES[s.id]?.[locale] ?? s.name[locale];
+}
+
+/**
  * Finds supplements by name, other names, or what they are used for, with no accents or case.
  * Every word of the query must appear. `category` null/undefined = all. Name matches come first.
  */
@@ -451,13 +465,13 @@ export function searchSupplements(
 ): Supplement[] {
   const words = norm(query).split(' ').filter(Boolean);
   const pool = category ? list.filter((s) => s.category === category) : list.slice();
-  const sortKey = (s: Supplement) => norm(s.name[locale]);
+  const sortKey = (s: Supplement) => norm(supplementName(s, locale));
   if (words.length === 0) {
     return pool.sort((a, b) => sortKey(a).localeCompare(sortKey(b), locale));
   }
   const scored: { s: Supplement; score: number }[] = [];
   for (const s of pool) {
-    const names = norm([s.name[locale], ...(s.aka ?? [])].join(' '));
+    const names = norm([s.name[locale], supplementName(s, locale), ...(s.aka ?? [])].join(' '));
     const other = norm(
       [s.name[locale === 'es' ? 'en' : 'es'], s.what[locale], ...s.usedFor[locale]].join(' '),
     );

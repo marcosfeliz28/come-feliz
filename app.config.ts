@@ -123,6 +123,8 @@ const config: ExpoConfig = {
         ios: {
           fonts: [
             './assets/fonts/IBMPlexSans-Variable.ttf',
+            // The real italic face (scientific names of the supplement entries), same family name: fontStyle 'italic' selects it.
+            './assets/fonts/IBMPlexSans-Italic-Variable.ttf',
             './assets/fonts/SourceSerif4-Variable.ttf',
             './assets/fonts/DMSerifDisplay-Regular.ttf',
           ],
@@ -136,6 +138,10 @@ const config: ExpoConfig = {
                 { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 500 },
                 { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 600 },
                 { path: './assets/fonts/IBMPlexSans-Variable.ttf', weight: 700 },
+                { path: './assets/fonts/IBMPlexSans-Italic-Variable.ttf', weight: 400, style: 'italic' },
+                { path: './assets/fonts/IBMPlexSans-Italic-Variable.ttf', weight: 500, style: 'italic' },
+                { path: './assets/fonts/IBMPlexSans-Italic-Variable.ttf', weight: 600, style: 'italic' },
+                { path: './assets/fonts/IBMPlexSans-Italic-Variable.ttf', weight: 700, style: 'italic' },
               ],
             },
             {

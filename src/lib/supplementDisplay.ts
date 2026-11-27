@@ -5,14 +5,39 @@ import type { Supplement, SupplementSource } from './supplements';
  * every entry; nothing here is specific to one supplement.
  */
 
-const NBSP = ' ';
+const NBSP = '\u00A0';
 const UNIT = '(?:mg|mcg|µg|ug|g|kg|ml|l|UI|IU|iu|ui|CFU|UFC|gramos?|miligramos?|microgramos?|grams?|milligrams?|micrograms?|cápsulas?|capsulas?|capsules?|tabletas?|tablets?|semanas?|weeks?|meses|months?|años|years?)';
-const QUANTITY = new RegExp(`(\\d[\\d.,]*) (${UNIT})\\b`, 'g');
-const RANGE = /\b(de|from|ages|aged|over|después de|after) (\d)/g;
+const FREQUENCY = '(?:a|per|each|every|al|por|cada) (?:day|week|día|dia|semana)';
+const NUM = '\\d[\\d.,]*';
+/** «30 grams a day», «600 UI», «6 meses»: a number, its unit and, when it follows, how often. */
+const QUANTITY = new RegExp(`(${NUM}) (${UNIT})\\b(?: (${FREQUENCY}))?`, 'g');
+/** «ages 19 to 70», «de 19 a 70», «after 6 months»: the word that opens the range, its number and the closing number. */
+const RANGE = new RegExp(`\\b(de|from|ages|aged|over|después de|after|entre|between) (${NUM})(?: (a|y|to|and|-|–) (${NUM}))?`, 'gi');
+/** «a day», «al día» on its own (the amount came before it, apart from the number). */
+const FREQUENCY_ALONE = new RegExp(`\\b(a|per|al|por) (day|week|día|dia|semana)\\b`, 'g');
+/** The localized group «tu médico» / «your doctor»: the possessive and the noun, so the noun never sits alone at a line end. */
+const DOCTOR = /\b(tu|tus|your|su) (médico|medico|doctor|médica|doctora)\b/gi;
 
-/** Keeps a number and its unit on one line («600 UI», «6 meses») by joining them with a no-break space. */
+/** Joins every space of a short matched group with a no-break space. */
+const glue = (m: string): string => m.replace(/ /g, NBSP);
+
+/** Keeps a number and its unit on one line («600 UI», «6 meses», «30 grams a day») by joining them with a no-break space. */
 export function keepQuantities(text: string): string {
-  return text.replace(QUANTITY, `$1${NBSP}$2`).replace(RANGE, `$1${NBSP}$2`);
+  return text.replace(RANGE, glue).replace(QUANTITY, glue);
+}
+
+/**
+ * Display-time grouping of the short groups that must not be split across lines: a number with its unit and frequency,
+ * an age range, and «tu médico» / «your doctor». It joins only those few words with U+00A0, never a whole sentence, so a
+ * larger text size still reflows. The stored data is never changed; use it on what is drawn, not on accessibility labels.
+ */
+export function keepGroups(text: string): string {
+  return keepQuantities(text).replace(FREQUENCY_ALONE, glue).replace(DOCTOR, glue);
+}
+
+/** The last two words of a citation joined («revisión oficial», «root powder», «meta-analysis (PMC)»); a single word is left alone. */
+export function keepCitationTail(text: string): string {
+  return text.replace(/(\S+) (\S+)$/, `$1${NBSP}$2`);
 }
 
 const BINOMIAL = /^[A-Z][a-z]+ [a-z]+(?: [a-z]+)?$/;

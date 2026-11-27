@@ -29,7 +29,10 @@ const render = (id: string) => {
 afterEach(() => act(() => r.unmount()));
 beforeAll(() => i18n.changeLanguage('es'));
 
-const has = (text: string) => r.root.findAll((n) => n.children.includes(text)).length > 0;
+// The screen joins short groups with no-break spaces (display only); the comparison reads them as the plain spaces of the data.
+const plain = (v: unknown) => (typeof v === 'string' ? v.replace(/\u00A0/g, ' ') : v);
+const hasText = (n: { children: unknown[] }, text: string) => n.children.some((ch) => plain(ch) === text);
+const has = (text: string) => r.root.findAll((n) => hasText(n, text)).length > 0;
 
 test('one template serves every catalog entry: name, evidence, cautions and the doctor line', () => {
   for (const s of allSupplements().slice(0, 40)) {
@@ -73,7 +76,7 @@ test('the files of unapproved photographs stay registered but are never offered 
 
 const textOrder = (...texts: string[]) => {
   const pos = (text: string) => {
-    const all = r.root.findAll((n) => n.children.includes(text) && typeof n.type === 'string');
+    const all = r.root.findAll((n) => hasText(n, text) && typeof n.type === 'string');
     return all.length ? r.root.findAll(() => true).indexOf(all[0]) : -1;
   };
   const p = texts.map(pos);
@@ -101,4 +104,25 @@ test('the other entries keep «Qué es» before the evidence (designs 01-20)', (
 test('an unknown id shows the not-found state', () => {
   render('no-existe');
   expect(has(i18n.t('supplements.notFound'))).toBe(true);
+});
+
+test('the displayed text keeps «tu médico» together while every accessibility label keeps normal spaces', () => {
+  render('creatine');
+  const texts = r.root.findAll((n) => typeof n.type === 'string' && n.children.some((c) => typeof c === 'string'));
+  const all = texts.flatMap((n) => n.children.filter((c): c is string => typeof c === 'string'));
+  expect(all.some((x) => x.includes('tu\u00A0médico'))).toBe(true);
+  expect(all.some((x) => /tu médico/.test(x))).toBe(false);
+  for (const n of r.root.findAll(() => true)) {
+    for (const key of ['accessibilityLabel', 'accessibilityHint'] as const) {
+      const v = n.props[key];
+      if (typeof v === 'string') expect(v).not.toContain('\u00A0');
+    }
+  }
+});
+
+test('zma shows the generic approved name in the entry, its accessibility label and the data keeps ZMA', () => {
+  render('zma');
+  expect(has('Zinc, magnesio y vitamina B6')).toBe(true);
+  expect(has('ZMA (zinc, magnesio y vitamina B6)')).toBe(false);
+  expect(allSupplements().find((x) => x.id === 'zma')!.name.es).toBe('ZMA (zinc, magnesio y vitamina B6)');
 });

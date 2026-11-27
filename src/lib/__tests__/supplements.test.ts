@@ -1,11 +1,13 @@
 /// <reference types="jest" />
 import batch01 from '../../data/supplements/batch-01.json';
+import { allSupplements } from '../supplementCatalog';
 import batch02 from '../../data/supplements/batch-02.json';
 import {
   FORBIDDEN,
   isAllowedSourceUrl,
   parseSupplements,
   searchSupplements,
+  supplementName,
   type Supplement,
 } from '../supplements';
 
@@ -233,5 +235,21 @@ describe('batch-02.json', () => {
     expect(riskText('red-yeast-rice')).toMatch(/riesgo serio/i);
     expect(riskText('yohimbe')).toMatch(/riesgo serio/i);
     expect(riskText('kava')).toMatch(/riesgo serio/i);
+  });
+});
+
+describe('approved display names', () => {
+  const zma = allSupplements().find((x) => x.id === 'zma')!;
+  it('shows the generic name for zma in both languages and keeps the stored record', () => {
+    expect(supplementName(zma, 'es')).toBe('Zinc, magnesio y vitamina B6');
+    expect(supplementName(zma, 'en')).toBe('Zinc, magnesium and vitamin B6');
+    expect(zma.name.es).toBe('ZMA (zinc, magnesio y vitamina B6)');
+    expect(zma.dose).toBeDefined();
+  });
+  it('others keep their stored name, and «ZMA» still finds zma', () => {
+    const vitD = allSupplements().find((x) => x.id === 'vitamin-d')!;
+    expect(supplementName(vitD, 'en')).toBe(vitD.name.en);
+    expect(searchSupplements(allSupplements(), 'ZMA', null, 'es').map((x) => x.id)).toContain('zma');
+    expect(searchSupplements(allSupplements(), 'ZMA', null, 'en').map((x) => x.id)[0]).toBe('zma');
   });
 });

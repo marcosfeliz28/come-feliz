@@ -1,10 +1,11 @@
 import { Ionicons } from '@expo/vector-icons';
-import { useState, type ReactNode } from 'react';
+import { Children, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Image, Pressable, useWindowDimensions, View, type ImageSourcePropType, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BRAND } from '../config';
+import { keepGroups } from '../lib/supplementDisplay';
 import { CONTENT_MAX_WIDTH, font, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
 import { Text } from './typography';
@@ -102,16 +103,24 @@ export function SuppHeading({ eyebrow, title, lede }: { eyebrow?: string; title:
   );
 }
 
+/**
+ * The drawn text with its short groups («600 UI», «30 grams a day», «tu médico») joined by no-break spaces. Only the strings
+ * among the children are touched; accessibility labels are built apart from them and keep their normal spaces.
+ */
+function grouped(children: ReactNode): ReactNode {
+  return Children.map(children, (ch) => (typeof ch === 'string' ? keepGroups(ch) : ch));
+}
+
 /** Secondary text: 16/1.45 in the muted ink. */
 export function Meta({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.edMuted, fontSize: sz(16), lineHeight: sz(23) }, style]}>{children}</Text>;
+  return <Text style={[{ color: c.edMuted, fontSize: sz(16), lineHeight: sz(23) }, style]}>{grouped(children)}</Text>;
 }
 
 /** Body text: 16/1.45 in the ink. */
 export function BodyText({ children, style }: { children: ReactNode; style?: StyleProp<TextStyle> }) {
   const c = useColors();
-  return <Text style={[{ color: c.text, fontSize: sz(16), lineHeight: sz(23) }, style]}>{children}</Text>;
+  return <Text style={[{ color: c.text, fontSize: sz(16), lineHeight: sz(23) }, style]}>{grouped(children)}</Text>;
 }
 
 /** Heading of a section: the display serif, 25/1.18. */
@@ -206,7 +215,7 @@ export function SuppNotice({ label, flush }: { label?: string; flush?: boolean }
         accessibilityHint={open ? t('supplements.noticeLessA11y') : t('supplements.noticeMoreA11y')}
         style={({ pressed }) => ({ minHeight: 52, minWidth: 48, flexDirection: 'row', alignItems: 'center', gap: 12, opacity: pressed ? 0.7 : 1 })}
       >
-        <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{label ?? t('supplements.ed.noticeLabel')}</Text>
+        <Text style={{ flex: 1, minWidth: 0, color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{keepGroups(label ?? t('supplements.ed.noticeLabel'))}</Text>
         <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.text, fontSize: 24, lineHeight: 28, marginRight: 4 }}>
           {open ? '−' : '+'}
         </Text>

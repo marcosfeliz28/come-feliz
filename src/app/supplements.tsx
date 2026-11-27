@@ -22,7 +22,7 @@ import { DisplayText } from '../components/editorial';
 import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { allSupplements } from '../lib/supplementCatalog';
-import { searchSupplements, SUPPLEMENT_CATEGORIES, type Supplement, type SupplementCategory } from '../lib/supplements';
+import { searchSupplements, SUPPLEMENT_CATEGORIES, supplementName, type Supplement, type SupplementCategory } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, FONT_FAMILY, useColors, useIsLight } from '../theme';
 
 type RowProps = { id: string; title: string; meta: string; a11y: string; first: boolean };
@@ -131,9 +131,9 @@ export default function SupplementsScreen() {
     ({ item: s, index }: { item: Supplement; index: number }) => (
       <IndexRow
         id={s.id}
-        title={s.name[locale]}
+        title={supplementName(s, locale)}
         meta={`${t(`supplements.category.${s.category}`)} · ${t(`supplements.evidence.${s.evidence}`)}`}
-        a11y={t('supplements.ed.openEntry', { name: s.name[locale] })}
+        a11y={t('supplements.ed.openEntry', { name: supplementName(s, locale) })}
         first={index === 0}
       />
     ),

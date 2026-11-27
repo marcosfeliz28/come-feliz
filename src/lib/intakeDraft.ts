@@ -67,18 +67,20 @@ function keepAnswers(questions: Question[], raw: unknown, others: Question[][] =
   return out;
 }
 
-/** Saves the draft of this service; nothing is kept while there is nothing to keep. Never throws. */
-export async function saveIntakeDraft(store: IntakeDraftStore, serviceId: string, questions: Question[], answers: Record<string, unknown>, step: number): Promise<void> {
+/** Saves the draft of this service; nothing is kept while there is nothing to keep. Never throws. Resolves true only when the storage confirmed the write (or the removal), false when it failed. */
+export async function saveIntakeDraft(store: IntakeDraftStore, serviceId: string, questions: Question[], answers: Record<string, unknown>, step: number): Promise<boolean> {
   try {
     const kept = keepAnswers(questions, answers);
     if (Object.keys(kept).length === 0) {
       await store.remove(INTAKE_DRAFT_KV);
-      return;
+      return true;
     }
     const stored: Stored = { v: 1, serviceId, step: Math.max(0, Math.min(questions.length, Math.trunc(step) || 0)), answers: kept };
     await store.set(INTAKE_DRAFT_KV, stored);
+    return true;
   } catch {
-    // The draft is a convenience: a failed save must not disturb the form.
+    // The draft is a convenience: a failed save must not disturb the form; the caller learns it did not save.
+    return false;
   }
 }
 

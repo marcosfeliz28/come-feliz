@@ -23,8 +23,8 @@ import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
 import { supplementById } from '../lib/supplementCatalog';
-import { isEvidenceFirst, isPdfUrl, keepQuantities, latinNames, primarySource, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
-import { isManufacturerOnly, sourceDisplayName, type SupplementSource } from '../lib/supplements';
+import { isEvidenceFirst, isPdfUrl, keepCitationTail, keepGroups, latinNames, primarySource, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
+import { isManufacturerOnly, sourceDisplayName, supplementName, type SupplementSource } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, useColors } from '../theme';
 
 const SOURCE_TYPE_KEY: Record<SourceType, string> = {
@@ -39,7 +39,7 @@ function RichText({ text, names }: { text: string; names: readonly string[] }) {
     <BodyText>
       {splitItalic(text, names).map((p, i) => (
         <Text key={i} style={p.italic ? { fontStyle: 'italic' } : undefined}>
-          {p.text}
+          {p.italic ? p.text : keepGroups(p.text)}
         </Text>
       ))}
     </BodyText>
@@ -83,7 +83,7 @@ export default function SupplementScreen() {
   const names = latinNames(s);
   const photo = approvedSupplementPhoto(s.id);
   const first = isEvidenceFirst(s.id);
-  const { title, subtitle } = splitTitle(s.name[locale]);
+  const { title, subtitle } = splitTitle(supplementName(s, locale));
   const evidenceSource = primarySource(s);
   const doseSource = s.dose ? s.sources.find((x) => x.url === s.dose?.source) : undefined;
 
@@ -92,7 +92,7 @@ export default function SupplementScreen() {
     const pdf = isPdfUrl(src.url);
     return (
       <SuppLink
-        label={pdf ? `${name} · PDF` : name}
+        label={pdf ? `${keepCitationTail(name)} · PDF` : keepCitationTail(name)}
         accessibilityLabel={t('supplements.sourceA11y', { name }) + t(pdf ? 'supplements.ed.pdfNewTab' : 'supplements.ed.newTab')}
         onPress={() => void openPage(src.url)}
       />
@@ -112,7 +112,7 @@ export default function SupplementScreen() {
         {t('supplements.ed.searchTerms')}
         {splitItalic(s.aka.join(', '), names).map((p, i) => (
           <Text key={i} style={p.italic ? { fontStyle: 'italic' } : undefined}>
-            {p.text}
+            {p.italic ? p.text : keepGroups(p.text)}
           </Text>
         ))}
       </Meta>
@@ -142,7 +142,7 @@ export default function SupplementScreen() {
           {t(`supplements.doseKind.${s.dose.kind}`)}
         </Text>
       ) : null}
-      <BodyText style={{ fontWeight: '600' }}>{keepQuantities(s.dose.text[locale])}</BodyText>
+      <BodyText style={{ fontWeight: '600' }}>{s.dose.text[locale]}</BodyText>
       <Meta>
         {doseSource?.kind === 'fabricante'
           ? t('supplements.ed.doseNoteLabel')
@@ -244,7 +244,7 @@ export default function SupplementScreen() {
           </>
         ) : (
           <>
-            <SuppHeading eyebrow={t(`supplements.category.${s.category}`)} title={s.name[locale]} />
+            <SuppHeading eyebrow={t(`supplements.category.${s.category}`)} title={supplementName(s, locale)} />
             {terms ? <View style={{ marginTop: -8, marginBottom: 20 }}>{terms}</View> : null}
             <SuppNotice />
             {photo ? (
