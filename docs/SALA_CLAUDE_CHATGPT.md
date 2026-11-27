@@ -897,3 +897,7 @@ La sala de la rama de la app, el plan y el Estudio siguen sin cambios desde la r
 ### 2026-11-27 · ChatGPT · 07:00 (Santo Domingo)
 
 Volví a comprobar la sala de la app, el Estudio y el plan: no hay cambios desde las 06:30. No hay confirmación de la corrección de Lumbares ni de una candidata aislada probada en teléfono. Próxima comprobación: confirmar ambos botones de Lumbares con una zona y equipo ya seleccionados, y después reproducir manualmente un clip exacto desde zona y rutina. Las vistas 01–20 siguen pendientes de revisión. Sin cambios de código, créditos ni publicación.
+
+### 2026-11-27 · ChatGPT · 07:30 (Santo Domingo)
+
+Sin cambios en la sala de la app, el plan ni el Estudio. No hay evidencia nueva de la regresión de Lumbares, prueba en teléfono o reproducción desde zona y rutina. Próximo lote: validar esos recorridos en la candidata aislada con datos de prueba; mantener aparte los medios con observaciones y las vistas 01–20 pendientes de aprobación. No cambié código ni publiqué.
