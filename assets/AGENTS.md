@@ -20,3 +20,11 @@ Las cinco pantallas oscuras, sus variantes claras y las seis fotos independiente
 4. Mostrar a Marcos las imágenes en el chat en grupos de cinco a diez, a resolución útil. Registrar qué aprobó realmente. No pasar candidatos a Claude como aprobados; Claude integra únicamente las piezas aprobadas y prueba la app.
 
 Primero reutilizar activos y trabajar sin créditos. Antes de cualquier generación pagada, confirmar inventario, prueba pequeña, coste y límite por lote; registrar gasto real. No publicar, fusionar ramas ni alterar la lógica de la app desde diseño. Informar siempre qué fue inspección de archivo, captura web, prueba en app o prueba en teléfono; no llamar «probado» a lo que solo se vio en PNG.
+
+## Cierre editorial profesional · 27 nov 2026
+
+Marcos exige que cada letra, botón, dibujo y fotografía sostenga una presentación adulta y seria, comparable con una publicación médica/científica profesional. Un PASS de tamaños, contraste o archivo no acredita ese acabado. Registrar por separado: **QA técnico**, **evaluación editorial**, **aprobación de Marcos**, **integración**, **prueba en dispositivo** y, cuando corresponda, **preparación para impresión**.
+
+En el pase editorial revisar ritmo y economía de información, alineaciones ópticas, saltos de línea, coherencia de controles y estados, calidad del original, recorte y pies que no tapen el motivo, y trazabilidad real de las afirmaciones. No cerrar un prototipo con recursos o textos pendientes como producto terminado. La simplicidad funcional y la accesibilidad se conservan; brillo, 3D ornamental o supuestos esquemas científicos no sustituyen precisión. No inventar títulos, avales, revisiones clínicas ni distintivos académicos.
+
+Para impresión, declarar tamaño físico y resolución efectiva del recurso, conservar texto/vectores y acordar el flujo de color con la imprenta. Una captura HD móvil no es automáticamente una página lista para revista; cambiar metadatos DPI o ampliar el raster no añade detalle. El informe de referencia es `ui/revision-editorial-2026-11-26/sesion-2/AUTOEVALUACION-EDITORIAL.md`.

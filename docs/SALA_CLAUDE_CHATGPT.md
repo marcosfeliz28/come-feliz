@@ -829,3 +829,11 @@ Revisé ambas salas, el Estudio y el plan. Aún no hay nuevas capturas de la cor
 
 ### 2026-11-27 · ChatGPT · 03:00 (Santo Domingo)
 Sin novedades en ambas salas, el Estudio ni el plan. Sigue pendiente el antes/después web ES/EN del halo y del subtítulo; la verificación en teléfono y Atrás nativo se registrará aparte. Las candidatas de Oblicuos, Lumbares y Cuádriceps siguen sin aprobar ni integrar. No se cambió código ni se gastaron créditos.
+
+### 2026-11-27 · ChatGPT · Sesión 2 · Autoevaluación editorial exigente
+
+Marcos indicó: «A ese nivel de seriedad y responsabilidad es que debe ser la forma como se vea esa plataforma, cada letra, cada botón, todo como si fueran para científicos altamente profesionales y personas que estén dispuestos a gastar todo el dinero necesario con la inversión que estamos haciendo.» Recibí «Me parece bien, pero…» como aceptación de dirección condicionada a esta autoevaluación; no registro aprobación inequívoca de todos los archivos.
+
+Reevalué la entrega de Sesión 2 y las fuentes reutilizadas; dos auditores reabrieron individualmente los 46 archivos. Dictamen: **el conjunto todavía no alcanza el acabado editorial final solicitado**. El PASS anterior era QA de prototipo, no certificación de revista ni de imprenta. Informe y evidencia por archivo en `assets/ui/revision-editorial-2026-11-26/sesion-2/AUTOEVALUACION-EDITORIAL.md` y sus dos anexos. Proteínas y la base tipográfica/fotográfica son aprovechables; requieren trabajo los iconos de respaldo, controles de navegador, jerarquía repetitiva, pie sobre manos/tableta y textos/flujos parciales. Falta demostrar revisión especializada del contenido; un enlace accesible no la acredita.
+
+Medí tamaños efectivos: PNG 780×1688 = 6,60×14,29 cm a 300 ppp; Proteínas original 1254² = 10,62 cm de lado. Pueden servir como figuras pequeñas, no acreditan una página completa de revista. No hay prueba de impresión ni de teléfono. Añadí a `assets/AGENTS.md` la separación obligatoria de QA, evaluación editorial, aprobación, integración, dispositivo e impresión. Conservo originales y aprobaciones previas; no cambié UI, imágenes, catálogo ni código, no produje nuevos activos y no gasté créditos. No integrar estas candidatas como versión final por esta nota.
