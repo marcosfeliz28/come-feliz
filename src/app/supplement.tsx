@@ -1,167 +1,199 @@
 import { router, Stack, useLocalSearchParams } from 'expo-router';
 import { useTranslation } from 'react-i18next';
-import { Image, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SupplementCategoryIcon } from '../components/SupplementCategoryIcon';
-import { supplementPhoto } from '../components/supplementImages';
-import { SupplementNotice } from '../components/SupplementNotice';
+import { SUPPLEMENT_PHOTOS } from '../components/supplementImages';
+import {
+  BodyText,
+  Meta,
+  SuppButton,
+  SuppH2,
+  SuppHeader,
+  SuppHeading,
+  SuppLink,
+  SuppList,
+  SuppNotice,
+  SuppPhoto,
+  SuppSection,
+  sz,
+  useSuppMetrics,
+} from '../components/supplementsEditorial';
 import { Text } from '../components/typography';
-import { Body, Button, Card, EmptyState, PageHeader, Screen, SectionTitle } from '../components/ui';
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
 import { supplementById } from '../lib/supplementCatalog';
-import { isManufacturerOnly, sourceDisplayName } from '../lib/supplements';
-import { font, spacing, useColors } from '../theme';
+import { isPdfUrl, keepQuantities, latinNames, primarySource, sourceType, splitItalic, type SourceType } from '../lib/supplementDisplay';
+import { isManufacturerOnly, sourceDisplayName, type SupplementSource } from '../lib/supplements';
+import { CONTENT_MAX_WIDTH, useColors } from '../theme';
 
-/** A plain list. Each bullet is one line of text; the dot is decorative. */
-function Bullets({ items }: { items: string[] }) {
-  const c = useColors();
+const SOURCE_TYPE_KEY: Record<SourceType, string> = {
+  label: 'supplements.ed.sourceTypeLabel',
+  publication: 'supplements.ed.sourceTypePublication',
+  document: 'supplements.ed.sourceTypeDocument',
+};
+
+/** Text with the entry's scientific names in italics. */
+function RichText({ text, names }: { text: string; names: readonly string[] }) {
   return (
-    <View style={{ gap: spacing.sm }}>
-      {items.map((item, i) => (
-        <View key={i} style={{ flexDirection: 'row', gap: spacing.sm, alignItems: 'flex-start' }}>
-          <Text accessibilityElementsHidden importantForAccessibility="no" style={{ color: c.primary, fontSize: font.body, lineHeight: Math.round(font.body * 1.5) }}>
-            •
-          </Text>
-          <Text style={{ flex: 1, color: c.text, fontSize: font.body, lineHeight: Math.round(font.body * 1.5) }}>{item}</Text>
-        </View>
+    <BodyText>
+      {splitItalic(text, names).map((p, i) => (
+        <Text key={i} style={p.italic ? { fontStyle: 'italic' } : undefined}>
+          {p.text}
+        </Text>
       ))}
-    </View>
+    </BodyText>
   );
 }
 
-/**
- * One supplement: what it is, what people use it for, what the evidence says, precautions and the
- * official sources. The reference amount, when the entry has one, always says its source and that it is not personal advice.
- */
+/** One entry: the design's template (approved 27 Nov 2026), filled from the catalog. The same screen serves every supplement. */
 export default function SupplementScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  const insets = useSafeAreaInsets();
+  const { pad, narrow } = useSuppMetrics();
   const locale = currentLocale();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const s = typeof id === 'string' ? supplementById(id) : undefined;
 
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/supplements'));
+  const content = {
+    width: '100%' as const,
+    maxWidth: CONTENT_MAX_WIDTH,
+    alignSelf: 'center' as const,
+    paddingHorizontal: pad,
+    paddingTop: narrow ? 18 : 20,
+    paddingBottom: 32 + insets.bottom,
+  };
+  const accentLine = { color: c.edPeach, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' as const };
+
   if (!s) {
     return (
-      <Screen>
-        <Stack.Screen options={{ title: '' }} />
-        <EmptyState
-          icon="help-circle-outline"
-          text={t('supplements.notFound')}
-          action={{ title: t('supplements.backToList'), onPress: () => router.replace('/supplements'), icon: 'arrow-back-outline' }}
-        />
-      </Screen>
+      <View style={{ flex: 1, backgroundColor: c.edBackground }}>
+        <Stack.Screen options={{ headerShown: false }} />
+        <SuppHeader onBack={goBack} />
+        <ScrollView contentContainerStyle={[content, { gap: 16 }]}>
+          <SuppH2>{t('supplements.notFound')}</SuppH2>
+          <SuppButton title={t('supplements.backToList')} onPress={() => router.replace('/supplements')} />
+        </ScrollView>
+      </View>
     );
   }
 
-  const otherNames = s.aka?.join(', ');
-  const doseSource = s.sources.find((x) => x.url === s.dose?.source);
-  const photo = supplementPhoto(s.id, s.category);
+  const names = latinNames(s);
+  const photo = SUPPLEMENT_PHOTOS[s.id];
+  const evidenceSource = primarySource(s);
+  const doseSource = s.dose ? s.sources.find((x) => x.url === s.dose?.source) : undefined;
+
+  const sourceLink = (src: SupplementSource) => {
+    const name = sourceDisplayName(src, t);
+    const pdf = isPdfUrl(src.url);
+    return (
+      <SuppLink
+        label={pdf ? `${name} · PDF` : name}
+        accessibilityLabel={t('supplements.sourceA11y', { name }) + t(pdf ? 'supplements.ed.pdfNewTab' : 'supplements.ed.newTab')}
+        onPress={() => void openPage(src.url)}
+      />
+    );
+  };
+
+  const optional: { key: string; title: string; items?: readonly string[]; text?: string }[] = [];
+  if (s.howToTake) optional.push({ key: 'how', title: t('supplements.howToTakeTitle'), text: s.howToTake[locale] });
+  if (s.sideEffects) optional.push({ key: 'side', title: t('supplements.sideEffectsTitle'), items: s.sideEffects[locale] });
+  if (s.interactions) optional.push({ key: 'inter', title: t('supplements.interactionsTitle'), items: s.interactions[locale] });
+  if (s.foods) optional.push({ key: 'foods', title: t('supplements.foodsTitle'), text: s.foods[locale] });
+  if (s.forms) optional.push({ key: 'forms', title: t('supplements.formsTitle'), text: s.forms[locale] });
 
   return (
-    <Screen>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t(`supplements.category.${s.category}`)} title={s.name[locale]} subtitle={otherNames ? t('supplements.otherNames', { names: otherNames }) : undefined} />
-      {/* Decorative: the name is already the title. A generic illustration when delivered, else the category icon. */}
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ padding: spacing.md, borderRadius: 20, backgroundColor: c.surfaceAlt, alignItems: 'center' }}>
+    <View style={{ flex: 1, backgroundColor: c.edBackground }}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <SuppHeader onBack={goBack} />
+      <ScrollView testID="supplement-scroll" contentContainerStyle={content}>
+        <SuppHeading eyebrow={t(`supplements.category.${s.category}`)} title={s.name[locale]} />
+        {s.aka && s.aka.length > 0 ? (
+          <Meta style={{ marginTop: -8, marginBottom: 20 }}>
+            {t('supplements.ed.searchTerms')}
+            {splitItalic(s.aka.join(', '), names).map((p, i) => (
+              <Text key={i} style={p.italic ? { fontStyle: 'italic' } : undefined}>
+                {p.text}
+              </Text>
+            ))}
+          </Meta>
+        ) : null}
+        <SuppNotice />
         {photo ? (
-          <Image accessible={false} source={photo.large} resizeMode="cover" style={{ width: '100%', aspectRatio: 1, maxWidth: 360, borderRadius: 16 }} />
-        ) : (
-          <View style={{ width: 96, height: 96, borderRadius: 48, backgroundColor: c.surface, alignItems: 'center', justifyContent: 'center' }}>
-            <SupplementCategoryIcon category={s.category} size={72} />
+          <View style={{ marginTop: 8 }}>
+            <SuppPhoto source={photo.large} caption={t('supplements.ed.photoCaption')} />
           </View>
+        ) : (
+          <Meta style={{ marginBottom: 24 }}>{t('supplements.ed.noPhoto')}</Meta>
         )}
-      </View>
-      <SupplementNotice />
-      {isManufacturerOnly(s) ? (
-        <Card style={{ borderColor: c.primary, borderWidth: 1 }}>
-          <Text accessibilityRole="text" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>{t('supplements.manufacturerBadge')}</Text>
-        </Card>
-      ) : null}
-
-      <Card style={{ gap: spacing.md }}>
-        <SectionTitle>{t('supplements.whatTitle')}</SectionTitle>
-        <Body>{s.what[locale]}</Body>
-      </Card>
-
-      <Card style={{ gap: spacing.md }}>
-        <SectionTitle>{t('supplements.usedForTitle')}</SectionTitle>
-        <Bullets items={s.usedFor[locale]} />
-      </Card>
-
-      <Card style={{ gap: spacing.md }}>
-        <SectionTitle>{t('supplements.evidenceTitle')}</SectionTitle>
-        <Text accessibilityRole="text" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
-          {t(`supplements.evidence.${s.evidence}`)}
-        </Text>
-        <Body>{s.evidenceNote[locale]}</Body>
-      </Card>
-
-      {s.dose ? (
-        <Card style={{ backgroundColor: c.surfaceAlt, gap: spacing.md }}>
-          <SectionTitle>{t('supplements.doseTitle')}</SectionTitle>
-          <Text accessibilityRole="text" style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
-            {t(`supplements.doseKind.${s.dose.kind}`)}
+        {isManufacturerOnly(s) ? (
+          <Text accessibilityRole="text" style={[accentLine, { borderLeftWidth: 2, borderLeftColor: c.edPeach, paddingLeft: 14, marginBottom: 24 }]}>
+            {t('supplements.manufacturerBadge')}
           </Text>
-          <Body>{s.dose.text[locale]}</Body>
-          <Body>{t('supplements.doseNote', { source: doseSource ? sourceDisplayName(doseSource, t) : '' })}</Body>
-        </Card>
-      ) : null}
+        ) : null}
 
-      {s.howToTake ? (
-        <Card style={{ gap: spacing.md }}>
-          <SectionTitle>{t('supplements.howToTakeTitle')}</SectionTitle>
-          <Body>{s.howToTake[locale]}</Body>
-        </Card>
-      ) : null}
+        <View style={{ gap: 24 }}>
+          <SuppSection title={t('supplements.whatTitle')}>
+            <RichText text={s.what[locale]} names={names} />
+          </SuppSection>
 
-      {s.sideEffects ? (
-        <Card style={{ gap: spacing.md }}>
-          <SectionTitle>{t('supplements.sideEffectsTitle')}</SectionTitle>
-          <Bullets items={s.sideEffects[locale]} />
-        </Card>
-      ) : null}
+          <SuppSection title={t('supplements.evidenceTitle')}>
+            <Text accessibilityRole="text" style={accentLine}>
+              {t(`supplements.evidence.${s.evidence}`)}
+            </Text>
+            <BodyText>{s.evidenceNote[locale]}</BodyText>
+            {sourceLink(evidenceSource)}
+            <Meta>{t('supplements.ed.levelNote')}</Meta>
+          </SuppSection>
 
-      {s.interactions ? (
-        <Card style={{ gap: spacing.md }}>
-          <SectionTitle>{t('supplements.interactionsTitle')}</SectionTitle>
-          <Bullets items={s.interactions[locale]} />
-        </Card>
-      ) : null}
+          {s.dose ? (
+            <SuppSection title={t(`supplements.ed.doseTitleKind.${s.dose.kind}`)} rules>
+              {s.dose.kind === 'reference' ? (
+                <Text accessibilityRole="text" style={accentLine}>
+                  {t(`supplements.doseKind.${s.dose.kind}`)}
+                </Text>
+              ) : null}
+              <BodyText style={{ fontWeight: '600' }}>{keepQuantities(s.dose.text[locale])}</BodyText>
+              <Meta>
+                {doseSource?.kind === 'fabricante'
+                  ? t('supplements.ed.doseNoteLabel')
+                  : t('supplements.doseNote', { source: doseSource ? sourceDisplayName(doseSource, t) : '' })}
+              </Meta>
+              {s.dose.kind === 'label' ? <Meta>{t('supplements.ed.doseLabelLinked')}</Meta> : null}
+              {doseSource ? sourceLink(doseSource) : null}
+            </SuppSection>
+          ) : null}
 
-      {s.foods ? (
-        <Card style={{ gap: spacing.md }}>
-          <SectionTitle>{t('supplements.foodsTitle')}</SectionTitle>
-          <Body>{s.foods[locale]}</Body>
-        </Card>
-      ) : null}
+          <SuppSection title={t('supplements.cautionsTitle')} accent>
+            <SuppList items={s.cautions[locale]} />
+          </SuppSection>
 
-      {s.forms ? (
-        <Card style={{ gap: spacing.md }}>
-          <SectionTitle>{t('supplements.formsTitle')}</SectionTitle>
-          <Body>{s.forms[locale]}</Body>
-        </Card>
-      ) : null}
+          <SuppSection title={t('supplements.usedForTitle')}>
+            <SuppList items={s.usedFor[locale]} />
+          </SuppSection>
 
-      <Card style={{ backgroundColor: c.primarySoft, borderColor: c.primary, gap: spacing.md }}>
-        <SectionTitle>{t('supplements.cautionsTitle')}</SectionTitle>
-        <Bullets items={s.cautions[locale]} />
-      </Card>
+          {optional.map((o) => (
+            <SuppSection key={o.key} title={o.title}>
+              {o.items ? <SuppList items={o.items} /> : <RichText text={o.text ?? ''} names={names} />}
+            </SuppSection>
+          ))}
 
-      <Card style={{ gap: spacing.md }}>
-        <SectionTitle>{t('supplements.sourcesTitle')}</SectionTitle>
-        {s.sources.map((src, i) => (
-          <Button
-            key={i}
-            title={sourceDisplayName(src, t)}
-            variant="secondary"
-            icon="open-outline"
-            accessibilityLabel={t('supplements.sourceA11y', { name: sourceDisplayName(src, t) })}
-            onPress={() => void openPage(src.url)}
-          />
-        ))}
-      </Card>
+          <SuppSection title={t('supplements.sourcesTitle')}>
+            <View>
+              {s.sources.map((src, i) => (
+                <View key={i} style={i > 0 ? { marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: c.edBorder } : undefined}>
+                  <Meta>{t(SOURCE_TYPE_KEY[sourceType(src)])}</Meta>
+                  {sourceLink(src)}
+                </View>
+              ))}
+            </View>
+          </SuppSection>
 
-    </Screen>
+          <SuppButton title={t('supplements.ed.exploreMore')} onPress={goBack} />
+        </View>
+      </ScrollView>
+    </View>
   );
 }

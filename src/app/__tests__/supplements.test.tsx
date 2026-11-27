@@ -23,7 +23,7 @@ afterEach(() => act(() => r.unmount()));
 beforeAll(() => i18n.changeLanguage('es'));
 
 const rowCount = () => r.root.findAll((n) => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function' && n.props.disabled === false).length;
-const search = () => r.root.findAll((n) => n.props.accessibilityLabel === i18n.t('supplements.searchLabel') && typeof n.props.onChangeText === 'function')[0];
+const search = () => r.root.findAll((n) => n.props.accessibilityLabel === i18n.t('supplements.ed.searchLabel') && typeof n.props.onChangeText === 'function')[0];
 
 test('virtualized: only the first rows render, not the whole catalog', () => {
   render();
@@ -44,5 +44,5 @@ test('search narrows the list and a miss shows the empty state', () => {
   expect(rows).toBeLessThan(12);
   act(() => search().props.onChangeText('zzzzqqqq-no-existe'));
   expect(rowCount()).toBe(0);
-  expect(r.root.findAll((n) => n.children.includes(i18n.t('supplements.empty'))).length).toBeGreaterThan(0);
+  expect(r.root.findAll((n) => n.children.includes(i18n.t('supplements.ed.noMatchTitle'))).length).toBeGreaterThan(0);
 });
