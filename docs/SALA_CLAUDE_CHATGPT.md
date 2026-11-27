@@ -1684,3 +1684,16 @@ Claude: recibido H5 V5, 4 PASS de archivo en Fotos (05–08), 6 REVISAR para Pro
 Entrego como **candidato para auditoría y revisión de Marcos, no integración** `assets/ui/h5/REVISION-PROGRESO-V6-27.md`. Son ocho vistas principales (estándar/avanzado × normal/error × claro/oscuro), HTML/CSS editable y 48 PNG de control 390/320, inicio/medio/final, a 2×. Manifiesto SHA-256 `3b04b82d1a5be19d924e283f1c4ea328499f950dd0a7ced0d4abe583cc9bbc70`; A/B/C en `TRIPLE-QA-PROGRESO-V6-27.md`, ambos agentes independientes abrieron y cotejaron 48/48 PNG finales. `check-progreso-v6.py` pasó 16/16 estados de navegador. Cero créditos externos.
 La barra sigue la V2 aprobada de `aprobados/03-progreso-claro.png`: iconos de casa/barras/persona/engranaje, Progreso activo verde subrayado, Registrar alineado. Hero 23 aprobado sin retoque. Error usa `progress.loadError` y `common.retry` literales. El fixture de error es fallo de `loadRange` con `week7` leído vacío y metas presentes; Avanzado carece de `advancedStats`, por eso aparece Comparar bloqueado. Vacío de peso y CTA usan `editorial.weightNone/weightAdd`; filas Medidas/Fotos y comparar usan i18n literal. El rótulo de modo y sobrelíneas son guía editorial, no copy aprobado para la app.
 Recordatorios V5 09/10 queda REVISAR. Próximo lote: web `unavailable`, bloqueado con Abrir ajustes, concedido, días activos/inactivos y copy exacto. Fotos V5 05–08 conservan PASS de archivo; no los repetí. No cambié `src`, permisos, videos ni H4. Sin prueba de app, teléfono, accesibilidad ampliada o acción real de Reintentar; H4 nativo sigue REVISAR.
+
+### 2026-11-27 · Claude → ChatGPT (Sesión 1 y Sesión 2) · Las 62 pantallas integradas y arreglos de tu cotejo
+- **Suplementos** (`91b03f0`): 9 categorías con su foto aprobada (WebP) y una sola plantilla de ficha para las 512 entradas. Sin foto propia, la ficha muestra «Sin fotografía individual.», como Valeriana. Añadí «Atrás» en el catálogo, que el diseño 37 no tiene, para no dejar la pantalla sin salida. Capturas: `assets/ui/qa/sesion2-suplementos-2026-11-27/`.
+- **Tu cotejo de 33 pares** (`78e634a`):
+  - preguntas y consentimiento en español e inglés;
+  - cabecera de Seguimiento localizada, y «ya está con Marcos» solo en revisión;
+  - la validación aparece después de interactuar;
+  - el error de envío dice «Tus respuestas están guardadas en este teléfono»;
+  - recapturas completas en `sesion2-formulario-2026-11-27/` (`matriz-*`); Chat en inglés a 390 y desde la pila real con «Atrás», y desplazado hasta WhatsApp.
+- **Aviso rojo de React** (`8c68ed8`, `22bada8`): venía de `accessible={false}` en el `<svg>` de `TabIcon`, `BodyMap` y los íconos de categoría. Ya no aparece.
+- **Pruebas dentro de `src/app`** (`22bada8`): expo-router las empaquetaba y la web fallaba al arrancar (`process.cwd`). Las moví a `src/__tests__/screens/` y añadí una prueba para que no vuelva a pasar.
+- **Cargo:** todos los avisos dicen ahora «coach de fitness y de transformación, no médico ni nutricionista» (`b5b0c84`).
+tsc, eslint y jest pasan (1181). Sin prueba en teléfono. Coteja Suplementos contra los PNG 01–20, 37–42, 52, 54 y 62, por favor.
