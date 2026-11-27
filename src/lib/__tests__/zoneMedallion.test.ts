@@ -17,6 +17,9 @@ describe('zone medallion positions (QA-MEDALLONES-CINCO-ZONAS.md and tipo-nav-v2
     ['biceps', 'right', 18, 17, 96],
     ['triceps', 'right', 18, 17, 106],
     ['forearms', 'right', 18, 17, 106],
+    ['obliques', 'right', 18, 17, 106],
+    ['lowerBack', 'right', 18, 17, 106],
+    ['quads', 'left', 18, 8, 106],
   ] as const)('%s at 390 px: %s %i, top %i, diameter %i', (zone, side, edge, top, size) => {
     expect(medallionBox(zone, 390)).toEqual({ side, edge, top, size });
   });

@@ -21,7 +21,7 @@ import { Text } from './typography';
 
 /*
  * Zone detail of «Entrenar», built to ChatGPT's approved designs 12 to 17 (aprobados/12-pectorales.png and 13 to 17 in
- * assets/ui/revision-editorial-2026-11-26/): Pectorales, Glúteos, Isquiotibiales, Pantorrillas, Dorsales and Abdomen, plus Deltoides, Bíceps, Tríceps and Antebrazos (lote 40). One
+ * assets/ui/revision-editorial-2026-11-26/): Pectorales, Glúteos, Isquiotibiales, Pantorrillas, Dorsales and Abdomen, plus Deltoides, Bíceps, Tríceps, Antebrazos, Oblicuos, Lumbares and Cuádriceps (lote 40). One
  * component for all of them, keyed by muscle (DETAIL_ZONES in lib/trainingZones.ts). Texts and the controls are code. All
  * six zones now use loose approved pieces (hero, medallion, card anatomy; see aprobados/ and ART below). The 2D body map
  * and the app's own exercise frames remain only as fallback for a zone without a loose medallion or photo.
@@ -32,6 +32,10 @@ type ZoneArt = {
   photoRatio: number;
   /** The hero shows the whole loose photo at its own proportions (the approved composition); the app's own frames fill a square. */
   wholePhoto?: boolean;
+  /** The hero box's proportions when the photo is cropped to it at render time (Lumbares, a portrait photo): 3 / 2 like the others. */
+  boxRatio?: number;
+  /** Vertical focus of that crop, 0 to 1 (preview.html: `object-position: center 43%`). */
+  focusY?: number;
   /** The anatomy medallion: a loose approved image, or (fallback) the 2D map cropped to the body part. */
   medallion?: ImageSourcePropType;
   map?: { side: 'front' | 'back'; zone: OwnZone; crop: BodyCrop };
@@ -134,6 +138,35 @@ const ART: Record<DetailZone, ZoneArt> = {
     sub: 'workout.zoneForearmsSub',
     related: true,
   },
+  obliques: {
+    // Approved 22 (hero, short side plank; never the extended-leg 17), 18 (medallion), 19 (card anatomy). Medallion on the right, clear of the face.
+    photo: require('../../assets/ui/fotos/oblicuos-hero-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/oblicuos-anatomia-512.webp'),
+    cardArt: require('../../assets/ui/fotos/oblicuos-tarjeta-512.webp'),
+    sub: 'workout.zoneObliquesSub',
+  },
+  lowerBack: {
+    // Approved 21 (portrait hero 1024 x 1536, cropped at render time to the 3:2 box at 43%, as preview.html does), 22 (medallion), 23 (card anatomy).
+    photo: require('../../assets/ui/fotos/lumbares-hero-1280.webp'),
+    photoRatio: 2 / 3,
+    wholePhoto: true,
+    boxRatio: 3 / 2,
+    focusY: 0.43,
+    medallion: require('../../assets/ui/fotos/lumbares-anatomia-512.webp'),
+    cardArt: require('../../assets/ui/fotos/lumbares-tarjeta-512.webp'),
+    sub: 'workout.zoneLowerBackSub',
+  },
+  quads: {
+    // Approved 40 (hero), 40a (medallion), 40b (card anatomy).
+    photo: require('../../assets/ui/fotos/cuadriceps-hero-1280.webp'),
+    photoRatio: 3 / 2,
+    wholePhoto: true,
+    medallion: require('../../assets/ui/fotos/cuadriceps-anatomia-512.webp'),
+    cardArt: require('../../assets/ui/fotos/cuadriceps-tarjeta-512.webp'),
+    sub: 'workout.zoneQuadsSub',
+  },
 };
 
 /** The thumbnail of an own exercise: its video's poster, or its own still; nothing (a tinted box) if it has neither. */
@@ -190,6 +223,8 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
   const column = Math.min(width, CONTENT_MAX_WIDTH);
   const art = ART[zone];
   const exercises = exercisesForDetail(ownExercises(), zone);
+  // A zone with no verified specific exercise (Lumbares) shows the catalog status instead of an empty list; nothing is invented.
+  const empty = exercises.length === 0;
   const title = zone === 'abs' ? t('workout.zone.core') : MUSCLE_INFO[zone].technical[locale];
   const spot = medallionBox(zone, column);
   const edge = spot.side === 'right' ? { right: spot.edge } : { left: spot.edge };
@@ -219,8 +254,8 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
         <Text style={[{ color: c.edMuted }, edType('body')]}>{t('workout.zoneDetailSubtitle')}</Text>
       </View>
 
-      <View style={{ height: Math.round(art.wholePhoto ? column / art.photoRatio : column), backgroundColor: c.edTile }}>
-        <CoverPhoto source={art.photo} ratio={art.photoRatio} focusX={0.5} focusY={0.5} />
+      <View style={{ height: Math.round(art.wholePhoto ? column / (art.boxRatio ?? art.photoRatio) : column), backgroundColor: c.edTile }}>
+        <CoverPhoto source={art.photo} ratio={art.photoRatio} focusX={0.5} focusY={art.focusY ?? 0.5} />
         <View
           accessible
           accessibilityRole="image"
@@ -279,7 +314,11 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
           </DisplayText>
           <Text style={[{ color: c.edMuted }, edType('body')]}>{t(art.sub)}</Text>
         </View>
-        <EdButton tone="ink" title={t(art.related ? 'workout.viewRelated' : 'workout.viewExercises')} onPress={() => scroll.current?.scrollTo({ y: Math.max(0, listY.current - 12), animated: true })} />
+        <EdButton
+          tone="ink"
+          title={t(empty ? 'editorial.zoneBrowseCatalog' : art.related ? 'workout.viewRelated' : 'workout.viewExercises')}
+          onPress={empty ? onBack : () => scroll.current?.scrollTo({ y: Math.max(0, listY.current - 12), animated: true })}
+        />
       </EdCard>
 
       <View
@@ -289,18 +328,31 @@ export function ZoneDetailScreen({ zone, onBack }: { zone: DetailZone; onBack: (
         style={{ flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4, paddingHorizontal: ED.margin + 1, marginTop: 2 }}
       >
         <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('cardTitle'), { fontSize: Math.round(21 * (font.body / 16)), lineHeight: Math.round(24 * (font.body / 16)) }]}>
-          {t(art.related ? 'editorial.zoneRelated' : 'editorial.zoneExercises')}
+          {t(empty ? 'editorial.zoneCatalogStatus' : art.related ? 'editorial.zoneRelated' : 'editorial.zoneExercises')}
         </DisplayText>
-        <Text style={[{ color: c.edMuted, textTransform: 'uppercase' }, edType('label')]}>{t('editorial.zoneVerified')}</Text>
+        <Text style={[{ color: c.edMuted, textTransform: 'uppercase' }, edType('label')]}>{t(empty ? 'editorial.zoneZeroVerified' : 'editorial.zoneVerified')}</Text>
       </View>
-      <View
-        accessibilityRole="list"
-        style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: ED.margin }}
-      >
-        {exercises.map((e) => (
-          <ExerciseTile key={e.id} exercise={e} locale={locale} />
-        ))}
-      </View>
+      {empty ? (
+        <View
+          style={{ marginHorizontal: ED.margin, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 98, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 16, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edCard }}
+        >
+          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 31, height: 31, borderRadius: 16, borderWidth: 1.7, borderColor: c.edPeach, alignItems: 'center', justifyContent: 'center' }}>
+            <Ionicons name="information" size={20} color={c.edPeach} />
+          </View>
+          <View style={{ flex: 1, flexShrink: 1 }}>
+            <Text style={[{ color: c.text }, edType('label')]}>{t('editorial.zoneNoSpecific')}</Text>
+            <Pressable onPress={onBack} accessibilityRole="link" accessibilityLabel={t('editorial.zoneBackToZones')} style={{ minHeight: 44, justifyContent: 'center' }}>
+              <Text style={[{ color: c.edPeach, textDecorationLine: 'underline' }, edType('label')]}>{t('editorial.zoneBackToZones')}</Text>
+            </Pressable>
+          </View>
+        </View>
+      ) : (
+        <View accessibilityRole="list" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: ED.margin }}>
+          {exercises.map((e) => (
+            <ExerciseTile key={e.id} exercise={e} locale={locale} />
+          ))}
+        </View>
+      )}
     </EdScreen>
   );
 }

@@ -39,6 +39,11 @@ export const MEDALLION_SPOTS: Readonly<Record<DetailZone, MedallionSpot>> = {
   biceps: { side: 'right', edge: [18, 14], top: 17, size: [96, 78], crop: { scale: 1.5, left: -0.7, top: -0.28 } },
   triceps: spot('right', 17, 106),
   forearms: spot('right', 17, 106),
+  // preview.html: Oblicuos and Lumbares keep the default (right 18, top 17, 106; Oblicuos is on the right because on the left it covered the face,
+  // REVISION-CUERPO-26-VISTAS.md); Cuádriceps sits on the left (left 18, top 8, 106).
+  obliques: spot('right', 17, 106),
+  lowerBack: spot('right', 17, 106),
+  quads: spot('left', 8, 106),
 };
 
 export const MEDALLION_NARROW = 320;

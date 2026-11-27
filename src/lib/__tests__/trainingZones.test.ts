@@ -1,5 +1,5 @@
 import { exercisesForMuscle, MUSCLE_INFO, worksMuscle } from '../muscles';
-import { filterOwnList, ownExercises } from '../ownExercises';
+import { canonicalOwnId, filterOwnList, ownExercises } from '../ownExercises';
 import { DETAIL_FOR_CARD, DETAIL_MUSCLES, DETAIL_ZONES, detailForMuscle, exercisesForDetail, exercisesForZone, TRAINING_ZONES, ZONE_LABEL_KEY, ZONE_MUSCLES } from '../trainingZones';
 import { initialSelection, selectionResults, selectMuscle, selectZone } from '../workoutSelection';
 import { es } from '../../i18n/es';
@@ -52,28 +52,49 @@ describe('Entrenar photo cards', () => {
 });
 
 describe('Entrenar editorial zone detail', () => {
-  it('lists the ten approved zones, each with real exercises from the own catalog', () => {
-    expect([...DETAIL_ZONES]).toEqual(['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs', 'deltoids', 'biceps', 'triceps', 'forearms']);
+  it('lists the thirteen approved zones, each with real exercises from the own catalog (Lumbares has none verified: it shows the empty state)', () => {
+    expect([...DETAIL_ZONES]).toEqual(['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs', 'deltoids', 'biceps', 'triceps', 'forearms', 'obliques', 'lowerBack', 'quads']);
     for (const z of DETAIL_ZONES) {
       for (const m of DETAIL_MUSCLES[z]) expect(MUSCLE_INFO[m]).toBeDefined();
       const list = exercisesForDetail(ownExercises(), z);
-      expect(list.length).toBeGreaterThan(0);
+      if (z === 'lowerBack') expect(list).toEqual([]);
+      else expect(list.length).toBeGreaterThan(0);
       expect(new Set(list.map((e) => e.id)).size).toBe(list.length);
     }
   });
 
-  it('opens from the cards of the same zone and from a picked muscle; Cuádriceps and Espalda baja keep the plain list', () => {
+  it('Oblicuos lists the bent-knee side plank with its exact Spanish label and an English one; Cuádriceps lists seven', () => {
+    const all = ownExercises();
+    const obl = exercisesForDetail(all, 'obliques');
+    const plank = obl.find((e) => e.id === 'plancha-lateral-corta');
+    expect(plank?.name).toEqual({ es: 'Plancha lateral con rodillas apoyadas', en: 'Bent-knee side plank' });
+    expect(obl.map((e) => e.id)).toContain('rotacion-de-torso-en-maquina');
+    expect(obl).toHaveLength(4);
+    const quads = exercisesForDetail(all, 'quads').map((e) => e.id);
+    expect(quads).toHaveLength(7);
+    expect(quads).toEqual(expect.arrayContaining([canonicalOwnId('sentadilla-al-aire'), 'prensa-de-piernas']));
+    expect(exercisesForDetail(all, 'lowerBack')).toEqual([]);
+  });
+
+  it.each(['oblicuos', 'lumbares', 'cuadriceps'])('has the approved %s pieces as app-size WebP', (z) => {
+    for (const f of [`${z}-hero-1280.webp`, `${z}-anatomia-512.webp`, `${z}-tarjeta-512.webp`]) {
+      expect(existsSync(join(process.cwd(), 'assets/ui/fotos', f))).toBe(true);
+    }
+  });
+
+  it('opens from the cards of the same zone and from a picked muscle; the Brazos card keeps the plain list', () => {
     expect(DETAIL_FOR_CARD).toEqual({ chest: 'pectorals', glutes: 'glutes', core: 'abs' });
     expect(detailForMuscle('hamstrings')).toBe('hamstrings');
     expect(detailForMuscle('calves')).toBe('calves');
     expect(detailForMuscle('lats')).toBe('lats');
-    expect(detailForMuscle('quads')).toBeNull();
-    expect(detailForMuscle('lowerBack')).toBeNull();
+    expect(detailForMuscle('quads')).toBe('quads');
+    expect(detailForMuscle('lowerBack')).toBe('lowerBack');
+    expect(detailForMuscle('obliques')).toBe('obliques');
     expect(detailForMuscle(null)).toBeNull();
   });
 
   it.each(DETAIL_ZONES)('%s has its subtitle in both languages', (z) => {
-    const key = { pectorals: 'zoneChestSub', glutes: 'zoneGlutesSub', hamstrings: 'zoneHamstringsSub', calves: 'zoneCalvesSub', lats: 'zoneLatsSub', abs: 'zoneAbsSub', deltoids: 'zoneDeltoidsSub', biceps: 'zoneBicepsSub', triceps: 'zoneTricepsSub', forearms: 'zoneForearmsSub' }[z] as keyof typeof es.workout;
+    const key = { pectorals: 'zoneChestSub', glutes: 'zoneGlutesSub', hamstrings: 'zoneHamstringsSub', calves: 'zoneCalvesSub', lats: 'zoneLatsSub', abs: 'zoneAbsSub', deltoids: 'zoneDeltoidsSub', biceps: 'zoneBicepsSub', triceps: 'zoneTricepsSub', forearms: 'zoneForearmsSub', obliques: 'zoneObliquesSub', lowerBack: 'zoneLowerBackSub', quads: 'zoneQuadsSub' }[z] as keyof typeof es.workout;
     expect(es.workout[key]).toBeTruthy();
     expect(en.workout[key]).toBeTruthy();
   });

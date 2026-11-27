@@ -1,5 +1,6 @@
 import { exercisesForMuscle, type Muscle } from './muscles';
 import type { OwnExercise, OwnZone } from './ownExercises';
+import { normalizeText } from './search';
 
 /*
  * The six photo cards of «Entrenar». Each card is a body zone shown with a still taken from one of the app's own
@@ -56,11 +57,11 @@ export function exercisesForZone<T extends Pick<OwnExercise, 'muscles' | 'zone' 
 }
 
 /*
- * The zones that have an approved editorial detail screen (ChatGPT's designs 12 to 17, plus Deltoides, Bíceps, Tríceps and Antebrazos from lote 40). Keyed by the muscle they are
- * about; a photo card or a picked muscle opens one. Zones without an approved design (Cuádriceps, Espalda baja, Brazos,
- * the whole Piernas / Espalda cards) keep the current screen.
+ * The zones that have an approved editorial detail screen (ChatGPT's designs 12 to 17, plus Deltoides, Bíceps, Tríceps, Antebrazos, Oblicuos, Lumbares and Cuádriceps from lote 40). Keyed by the muscle they are
+ * about; a photo card or a picked muscle opens one. Zones without an approved design (Brazos, the whole Piernas / Espalda
+ * cards) keep the current screen. Lumbares has no verified specific exercise: its screen shows the empty state.
  */
-export const DETAIL_ZONES = ['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs', 'deltoids', 'biceps', 'triceps', 'forearms'] as const;
+export const DETAIL_ZONES = ['pectorals', 'glutes', 'hamstrings', 'calves', 'lats', 'abs', 'deltoids', 'biceps', 'triceps', 'forearms', 'obliques', 'lowerBack', 'quads'] as const;
 export type DetailZone = (typeof DETAIL_ZONES)[number];
 
 /** The muscles whose exercises each detail screen lists (keys of MUSCLE_INFO). */
@@ -75,6 +76,9 @@ export const DETAIL_MUSCLES: Readonly<Record<DetailZone, readonly Muscle[]>> = {
   biceps: ['biceps'],
   triceps: ['triceps'],
   forearms: ['forearms'],
+  obliques: ['obliques'],
+  lowerBack: ['lowerBack'],
+  quads: ['quads'],
 };
 
 /** The detail screen a whole photo card opens (only where the card and the design are the same zone). */
@@ -95,6 +99,8 @@ export function exercisesForDetail<T extends Pick<OwnExercise, 'muscles' | 'zone
   const out: T[] = [];
   for (const muscle of DETAIL_MUSCLES[zone]) {
     for (const e of exercisesForMuscle(all, muscle)) {
+      // Cuádriceps lists only exercises that name it (QA-PENDIENTES: seven), not those that say a generic «piernas» (a row machine).
+      if (zone === 'quads' && !e.muscles.some((m) => normalizeText(m).includes('cuadriceps'))) continue;
       if (!seen.has(e.id)) {
         seen.add(e.id);
         out.push(e);
