@@ -1,13 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { randomUUID } from 'expo-crypto';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
-import { GBody, GButton, GCard, GChip, GPill, GTitle, GalaxyScreen } from '../components/Galaxy';
-import { GCheckLine } from '../components/GalaxyParts';
-import { Text } from '../components/typography';
+import { FormAlert, FormBadge, FormButton, FormChoice, FormHeading, FormScreen, FormSectionTitle, FormState, FormText, useFormTokens } from '../components/formEditorial';
 import { FEATURES, PLAN_STORE_PRODUCTS } from '../config';
 import { createExampleService, listBoughtServices } from '../db/planRepo';
 import { getLinkedAccount } from '../lib/accountState';
@@ -16,8 +13,6 @@ import { syncPlans } from '../lib/planSyncRunner';
 import { evaluateEligibility, isProductId, productKind, questionsFor, type Answers } from '../lib/plans';
 import { loadPlanProduct, purchase } from '../lib/purchases';
 import { useApp } from '../store/app';
-import { font, spacing } from '../theme';
-import { galaxy } from '../theme/galaxy';
 
 /**
  * The health requirements, answered BEFORE the purchase button (audit E01), in the area's style. The
@@ -30,6 +25,7 @@ export default function PlanEligibilityScreen() {
   const product = isProductId(params.product) ? params.product : 'guide_cut';
   const kind = productKind(product);
   const profile = useApp((s) => s.profile);
+  const k = useFormTokens();
   const [answers, setAnswers] = useState<Answers>({});
   const [consent, setConsent] = useState(false);
   const [shown, setShown] = useState(false);
@@ -106,83 +102,52 @@ export default function PlanEligibilityScreen() {
     }
   };
 
+  const missing = result === 'incomplete';
   return (
-    <GalaxyScreen>
-      <View style={{ gap: spacing.sm }}>
-        <GTitle>{t('plans.eligibility.title')}</GTitle>
-        <GBody muted>{t('plans.eligibility.intro')}</GBody>
+    <FormScreen>
+      <FormHeading title={t('plans.eligibility.title')} subtitle={t('plans.eligibility.subtitle')} />
+      <View style={{ gap: 8 }}>
+        <FormBadge label={t('plans.eligibility.exampleNote')} />
+        <FormText muted>{t('plans.eligibility.intro')}</FormText>
       </View>
-      <GPill accent="gold" icon="flask-outline" label={t('plans.eligibility.exampleNote')} />
 
-      {questions.map((q) => {
+      {questions.map((q, index) => {
         const text = t(`plans.eligibility.questions.${q.id}`);
         return (
-          <GCard key={q.id}>
-            <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '600', lineHeight: Math.round(font.body * 1.4) }}>{text}</Text>
-            <View style={{ flexDirection: 'row', gap: spacing.sm }}>
-              <GChip
-                grow
-                label={t('plans.eligibility.yes')}
-                accessibilityLabel={`${text} ${t('plans.eligibility.yes')}`}
-                selected={answers[q.id] === true}
-                onPress={() => answer(q.id, true)}
-              />
-              <GChip
-                grow
-                label={t('plans.eligibility.no')}
-                accessibilityLabel={`${text} ${t('plans.eligibility.no')}`}
-                selected={answers[q.id] === false}
-                onPress={() => answer(q.id, false)}
-              />
+          <View key={q.id} style={{ gap: 16, paddingBottom: 21, borderBottomWidth: 1, borderBottomColor: k.line }}>
+            <FormSectionTitle size={26}>{text}</FormSectionTitle>
+            <View accessibilityRole="radiogroup" accessibilityLabel={`${text} (${index + 1}/${questions.length})`} style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 9 }}>
+              <FormChoice grow label={t('plans.eligibility.yes')} accessibilityLabel={`${text} ${t('plans.eligibility.yes')}`} selected={answers[q.id] === true} onPress={() => answer(q.id, true)} />
+              <FormChoice grow label={t('plans.eligibility.no')} accessibilityLabel={`${text} ${t('plans.eligibility.no')}`} selected={answers[q.id] === false} onPress={() => answer(q.id, false)} />
             </View>
-          </GCard>
+          </View>
         );
       })}
 
-      <GCheckLine label={t(kind === 'guide' ? 'plans.eligibility.consentGuide' : 'plans.eligibility.consentPlan')} checked={consent} onChange={setConsent} />
-      <GButton title={t('plans.eligibility.check')} icon="shield-checkmark-outline" disabled={result === 'incomplete'} onPress={() => setShown(true)} />
+      <View style={{ gap: 16 }}>
+        <FormChoice multi label={t(kind === 'guide' ? 'plans.eligibility.consentGuide' : 'plans.eligibility.consentPlan')} selected={consent} onPress={() => setConsent(!consent)} />
+        <FormButton title={t('plans.eligibility.submit')} accessibilityLabel={t('plans.eligibility.check')} disabled={missing} onPress={() => setShown(true)} />
+        <FormText muted>{t('plans.eligibility.notMedical')}</FormText>
+      </View>
 
       {shown && result === 'eligible' && (
-        <GCard accent="health">
-          <GPill accent="health" icon="checkmark-circle-outline" label={t('plans.eligibility.eligibleTitle')} />
-          <GBody>{t('plans.eligibility.eligibleText')}</GBody>
-          {canBuy ? (
-            <GButton title={t('plans.eligibility.buy')} icon="card-outline" loading={buying} onPress={buy} />
-          ) : (
-            <GButton title={t('plans.eligibility.buySoon')} icon="lock-closed-outline" disabled />
-          )}
-          {buyProblem && <Notice text={t(`plans.eligibility.buyProblem.${buyProblem}`)} />}
-          {buyProblem === 'account' && <GButton variant="secondary" title={t('plans.eligibility.goToSettings')} icon="settings-outline" onPress={() => router.push('/settings')} />}
+        <FormState icon="checkmark-circle-outline" title={t('plans.eligibility.eligibleTitle')} text={t('plans.eligibility.eligibleText')}>
+          {canBuy ? <FormButton title={t('plans.eligibility.buy')} busy={buying} onPress={buy} /> : <FormButton title={t('plans.eligibility.buySoon')} disabled />}
+          {buyProblem && <FormAlert text={t(`plans.eligibility.buyProblem.${buyProblem}`)} />}
+          {buyProblem === 'account' && <FormButton variant="secondary" title={t('plans.eligibility.goToSettings')} onPress={() => router.push('/settings')} />}
           {kind === 'guide' && (
             <>
-              <GBody muted size={font.small}>
-                {t('plans.eligibility.tryExampleHint')}
-              </GBody>
-              <GButton title={t('plans.eligibility.tryExample')} icon="flask-outline" variant="secondary" loading={opening} onPress={openExample} />
-              {openFailed && <Notice text={t('plans.guide.error')} />}
+              <FormText muted>{t('plans.eligibility.tryExampleHint')}</FormText>
+              <FormButton title={t('plans.eligibility.tryExample')} variant="secondary" busy={opening} onPress={openExample} />
+              {openFailed && <FormAlert text={t('plans.guide.error')} />}
             </>
           )}
-        </GCard>
+        </FormState>
       )}
-      {shown && result === 'not_eligible' && <Notice title={t('plans.eligibility.notEligibleTitle')} text={t('plans.eligibility.notEligibleText')} />}
-      {shown && result === 'needs_review' && <Notice title={t('plans.eligibility.reviewTitle')} text={t('plans.eligibility.reviewText')} />}
-    </GalaxyScreen>
+      {shown && result === 'not_eligible' && <FormState tone="warning" icon="alert-circle-outline" title={t('plans.eligibility.notEligibleTitle')} text={t('plans.eligibility.notEligibleText')} />}
+      {shown && result === 'needs_review' && <FormState tone="warning" icon="alert-circle-outline" title={t('plans.eligibility.reviewTitle')} text={t('plans.eligibility.reviewText')} />}
+    </FormScreen>
   );
 }
 
 type BuyProblem = 'account' | 'store' | 'pending' | 'network' | 'later';
-
-/** A result or an error that must be read: coral line and icon, announced when it appears. */
-function Notice({ title, text }: { title?: string; text: string }) {
-  return (
-    <GCard accent="food">
-      <View accessibilityLiveRegion="polite" style={{ flexDirection: 'row', gap: spacing.md, alignItems: 'flex-start' }}>
-        <Ionicons name="alert-circle-outline" size={22} color={galaxy.food} accessibilityElementsHidden importantForAccessibility="no" />
-        <View style={{ flex: 1, gap: spacing.xs }}>
-          {title && <Text style={{ color: galaxy.text, fontSize: font.body, fontWeight: '700' }}>{title}</Text>}
-          <GBody muted>{text}</GBody>
-        </View>
-      </View>
-    </GCard>
-  );
-}
