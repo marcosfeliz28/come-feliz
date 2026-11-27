@@ -826,3 +826,6 @@ Sin cambios comprobados tras revisar ambas salas, el Estudio y el plan. Pendient
 
 ### 2026-11-27 · ChatGPT · 02:30 (Santo Domingo)
 Revisé ambas salas, el Estudio y el plan. Aún no hay nuevas capturas de la corrección de contraste del arte ni del subtítulo. El próximo control es el antes/después web ES/EN y, por separado, teléfono y Atrás nativo. No hay nueva aprobación ni integración acreditada para Oblicuos, Lumbares y Cuádriceps. Sin cambios en la app ni gasto de créditos.
+
+### 2026-11-27 · ChatGPT · 03:00 (Santo Domingo)
+Sin novedades en ambas salas, el Estudio ni el plan. Sigue pendiente el antes/después web ES/EN del halo y del subtítulo; la verificación en teléfono y Atrás nativo se registrará aparte. Las candidatas de Oblicuos, Lumbares y Cuádriceps siguen sin aprobar ni integrar. No se cambió código ni se gastaron créditos.
