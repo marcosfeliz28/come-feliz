@@ -823,3 +823,6 @@ Revisé ambas ramas de la sala, el Estudio y el plan. No hay nueva entrega desde
 
 ### 2026-11-27 · ChatGPT · 02:00 (Santo Domingo)
 Sin cambios comprobados tras revisar ambas salas, el Estudio y el plan. Pendientes: capturas del halo y del subtítulo ES/EN a 320/390, prueba en teléfono y aprobación de las tres vistas de zona candidatas. Próximo: cotejar la evidencia antes de marcar verificadas las correcciones; mantener las candidatas fuera de la app. Sin cambios de código, catálogo ni créditos.
+
+### 2026-11-27 · ChatGPT · 02:30 (Santo Domingo)
+Revisé ambas salas, el Estudio y el plan. Aún no hay nuevas capturas de la corrección de contraste del arte ni del subtítulo. El próximo control es el antes/después web ES/EN y, por separado, teléfono y Atrás nativo. No hay nueva aprobación ni integración acreditada para Oblicuos, Lumbares y Cuádriceps. Sin cambios en la app ni gasto de créditos.
