@@ -25,6 +25,8 @@ export const DEVICE_ONLY_KV = new Set([
   'chatPush',
   'remindersPlanned',
   'deviceBinding',
+  // Health answers of the plan form, in progress (src/lib/intakeDraft.ts): they stay on this phone.
+  'intakeDraft',
 ]);
 
 /** Unsaved recipe drafts are never exported, and a restore drops them (their recipe ids may not match). */

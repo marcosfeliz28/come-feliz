@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, TextInput, View } from 'react-native';
 
@@ -9,9 +9,11 @@ import { GCheckLine } from '../components/GalaxyParts';
 import { Text } from '../components/typography';
 import { BRAND, FEATURES } from '../config';
 import { getService } from '../db/planRepo';
+import { kvDelete, kvGet, kvSet } from '../db/repo';
 import { getLinkedAccount } from '../lib/accountState';
 import { ApiError, plansIntake } from '../lib/api';
 import { chatDeps } from '../lib/chatDeps';
+import { clearIntakeDraft, loadIntakeDraft, saveIntakeDraft, type IntakeDraftStore } from '../lib/intakeDraft';
 import { answerText, cleanAnswer, INTAKE_CONFIRMATION, PROVISIONAL_QUESTIONS, type Answer, type Question } from '../lib/intakeForm';
 import { sendIntake } from '../lib/intakeSend';
 import { syncPlans } from '../lib/planSyncRunner';
@@ -29,6 +31,8 @@ import { galaxy, galaxyRadius } from '../theme/galaxy';
  */
 
 const QUESTIONS: Question[] = PROVISIONAL_QUESTIONS;
+/** The draft stays in the local kv table, device-only (src/lib/backup.ts). */
+const draftStore: IntakeDraftStore = { get: kvGet, set: kvSet, remove: kvDelete };
 /** The states in which the form can still be sent (server: a plan in form_pending or in_review). */
 const FORM_STATES: readonly string[] = ['form_pending', 'in_review'];
 
@@ -48,12 +52,19 @@ export default function IntakeScreen() {
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<Problem | null>(null);
   const [sent, setSent] = useState(false);
+  // The draft is only written after the saved one has been read back, and never once the form is sent.
+  const draftReady = useRef(false);
 
   useEffect(() => {
     let live = true;
-    Promise.all([getLinkedAccount(), serviceId ? getService(serviceId) : Promise.resolve(null)])
-      .then(([account, service]) => {
+    Promise.all([getLinkedAccount(), serviceId ? getService(serviceId) : Promise.resolve(null), serviceId ? loadIntakeDraft(draftStore, serviceId, QUESTIONS) : Promise.resolve(null)])
+      .then(([account, service, draft]) => {
         if (!live) return;
+        if (draft) {
+          setAnswers(draft.answers);
+          setStep(draft.step);
+        }
+        draftReady.current = true;
         setLinked(!!account);
         setLoaded(!service ? 'missing' : FORM_STATES.includes(service.state) ? 'ok' : 'closed');
       })
@@ -64,6 +75,11 @@ export default function IntakeScreen() {
       live = false;
     };
   }, [serviceId]);
+
+  useEffect(() => {
+    if (!draftReady.current || sent || !serviceId) return;
+    void saveIntakeDraft(draftStore, serviceId, QUESTIONS, answers, step);
+  }, [answers, step, sent, serviceId]);
 
   if (!(FEATURES.plansStore || FEATURES.plansPreview)) return null;
 
@@ -102,6 +118,8 @@ export default function IntakeScreen() {
     setProblem(null);
     try {
       await sendIntake({ chat: chatDeps, plansIntake }, serviceId, QUESTIONS, answers, Date.now());
+      draftReady.current = false;
+      await clearIntakeDraft(draftStore);
       setSent(true);
       // The service is «in_review» on the server now: the phone's copy follows, so Coach shows it right away.
       void syncPlans();
