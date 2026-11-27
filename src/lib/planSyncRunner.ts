@@ -56,9 +56,9 @@ export function verifiedServices(account: string, raw: readonly unknown[], publi
 export async function runPlanSync(deps: PlanSyncDeps): Promise<PlanSyncOutcome> {
   const at = deps.now();
   if (!deps.enabled || !deps.publicKey) return { status: 'off', at };
-  const account = await deps.account();
-  if (!account) return { status: 'no_account', at };
   try {
+    const account = await deps.account();
+    if (!account) return { status: 'no_account', at };
     for (const group of chunks(await deps.pending(account))) {
       const res = await deps.sendEvents(group.map((e) => ({ id: e.id, serviceId: e.serviceId, target: e.target, done: e.done, epoch: e.epoch, at: e.createdAt })));
       await deps.confirm(res.accepted, deps.now());

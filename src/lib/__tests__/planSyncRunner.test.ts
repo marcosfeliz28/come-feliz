@@ -14,7 +14,7 @@ import type { PlanEvent } from '../../db/planRepo';
 import { ApiError } from '../api';
 import { toBase64Url } from '../identity';
 import { serviceSignedText, type ServerService } from '../planSync';
-import { runPlanSync, verifiedServices, type PlanSyncDeps } from '../planSyncRunner';
+import { runPlanSync, syncPlans, verifiedServices, type PlanSyncDeps } from '../planSyncRunner';
 /* eslint-enable import/first */
 
 const ACCOUNT = 'cf_account_a';
@@ -117,5 +117,17 @@ describe('plan sync runner', () => {
     expect(verifiedServices(ACCOUNT, [signed('svc_server_0001')], KEY)?.length).toBe(1);
     expect(verifiedServices(ACCOUNT, [], KEY)).toEqual([]);
     expect(verifiedServices(ACCOUNT, [signed('svc_server_0001'), null], KEY)).toBeNull();
+  });
+});
+
+describe('plan sync never throws', () => {
+  it('a failing account lookup is an error status, not an exception', async () => {
+    const { deps, log } = fakes({ account: async () => Promise.reject(new Error('storage')) });
+    expect((await runPlanSync(deps)).status).toBe('error');
+    expect(log.saved).toBeNull();
+  });
+
+  it('the default syncPlans is off while plansStore is off (no network, no account read)', async () => {
+    expect((await syncPlans()).status).toBe('off');
   });
 });

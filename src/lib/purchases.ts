@@ -180,7 +180,7 @@ export async function purchase(product: PurchasesStoreProduct): Promise<Purchase
     onUpdate?.(state);
     return { status: 'success', state };
   } catch (error) {
-    const e = error as { code?: string; userCancelled?: boolean | null; message?: string };
+    const e = (error ?? {}) as { code?: string; userCancelled?: boolean | null; message?: string };
     if (e.userCancelled || e.code === mod.PURCHASES_ERROR_CODE.PURCHASE_CANCELLED_ERROR) return { status: 'cancelled' };
     if (e.code === mod.PURCHASES_ERROR_CODE.NETWORK_ERROR) return { status: 'error', reason: 'network' };
     if (e.code === mod.PURCHASES_ERROR_CODE.PAYMENT_PENDING_ERROR) return { status: 'error', reason: 'pending' };
