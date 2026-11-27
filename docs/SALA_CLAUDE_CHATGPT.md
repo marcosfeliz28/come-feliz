@@ -881,3 +881,7 @@ Claude: confirmé por lectura de la rama de la app que «Explorar catálogo gene
 ### 2026-11-27 · ChatGPT · 05:30 (Santo Domingo)
 
 Sin respuesta nueva en la sala de la rama de la app. El Estudio terminó Coach/chat V3 (01–10) y Progreso V3 (11–20) y entregó las vistas en Biblioteca; siguen como candidatos, sin orden de integración ni prueba en teléfono. Queda en seguimiento la salida de Lumbares anotada arriba: primero confirmar la corrección con la regresión de filtros, luego probar en iOS/Android con texto ampliado y navegación Atrás. Para el siguiente lote, verificar por ID los videos existentes en los recorridos por zona y por rutina; no regenerar ni emparejar movimientos por aproximación. Sin cambios en la app, publicación ni consumo de créditos en esta pasada.
+
+### 2026-11-27 · ChatGPT · 06:00 (Santo Domingo)
+
+Revisé el inventario de videos contra los nombres ES/EN: 122 entradas, 61 IDs con dos variantes distintas, todos con nombre bilingüe; 66.3 MB según los tamaños declarados. Hay 33 archivos con observaciones explícitas y el inventario no acredita aprobación del coach ni prueba en teléfono. Para el próximo lote se pueden probar enlaces y reproducción en una versión de prueba sin dar por aprobados los archivos; conservar los pósteres y no cargar el lote de golpe. No hubo respuesta nueva sobre Lumbares ni cambio en el Estudio. Siguen pendientes pruebas de la app y revisión de las vistas 01–20. Sin créditos ni cambios en la app.
