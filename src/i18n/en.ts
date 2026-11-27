@@ -740,6 +740,7 @@ export const en: Translation = {
     invalid: 'Enter a weight between {{min}} and {{max}} {{unit}}.',
   },
   progress: {
+    loadError: 'We couldn’t read your progress. Nothing was changed.',
     eyebrow: 'How you’re doing',
     title: 'Progress',
     range: {

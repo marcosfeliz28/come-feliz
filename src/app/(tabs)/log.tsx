@@ -7,10 +7,12 @@ import { Pressable, View } from 'react-native';
 import { CardTitle, CoverPhoto, ED, EdBrand, EdButton, EdCard, EdScreen, EdSectionTitle, EdTitle } from '../../components/editorial';
 import { ED_PHOTOS } from '../../components/editorialPhotos';
 import { Text, TextInput } from '../../components/typography';
+import { ErrorNote } from '../../components/ui';
 import { getEntriesForDate } from '../../db/repo';
 import { currentLocale } from '../../i18n';
 import { todayKey } from '../../lib/dates';
 import { formatDayMonthLong } from '../../lib/format';
+import { loadKeepingData } from '../../lib/loadGuard';
 import { suggestedMeal } from '../../lib/meals';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../../lib/types';
 import { useApp } from '../../store/app';
@@ -36,12 +38,14 @@ export default function LogScreen() {
   const locale = currentLocale();
   const dataVersion = useApp((s) => s.dataVersion);
   const [entries, setEntries] = useState<LogEntry[]>([]);
+  /** Reading the diary failed: say so, keep what is on screen and offer to try again. */
+  const [loadError, setLoadError] = useState(false);
   const [query, setQuery] = useState('');
   const date = todayKey();
   const meal = suggestedMeal();
 
   const reload = useCallback(() => {
-    getEntriesForDate(todayKey()).then(setEntries, () => setEntries([]));
+    void loadKeepingData(() => getEntriesForDate(todayKey()), setEntries, setLoadError);
   }, []);
   const reloadRef = useRef(reload);
   useEffect(() => {
@@ -97,6 +101,11 @@ export default function LogScreen() {
       </Pressable>
     );
   });
+  const loadErrorNote = loadError ? (
+    <View style={{ paddingHorizontal: ED.margin }}>
+      <ErrorNote text={t('diary.loadError')} retryLabel={t('common.retry')} onRetry={reload} />
+    </View>
+  ) : null;
   const open = (pathname: '/scan' | '/voice' | '/custom-food') => router.push({ pathname, params: { meal, date } });
 
   if (light) {
@@ -110,6 +119,7 @@ export default function LogScreen() {
       <EdScreen>
         <EdTitle title={t('editorial.logTitle')} subtitle={t('editorial.logSubtitle')} />
         {photo}
+        {loadErrorNote}
         <View style={{ paddingHorizontal: ED.margin, gap: ED.gap }}>
           <EdCard style={{ gap: ED.gap }}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
@@ -177,6 +187,7 @@ export default function LogScreen() {
         <Text style={[{ color: c.text }, edType('body')]}>{`${t('common.today')}, ${formatDayMonthLong(date, locale)}`}</Text>
       </View>
 
+      {loadErrorNote}
       <View style={{ paddingHorizontal: ED.margin, gap: ED.gap, paddingTop: 4 }}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 56, paddingHorizontal: 14, borderRadius: ED_RADIUS.field, backgroundColor: c.edCream }}>
           <Ionicons name="search" size={24} color={c.edOnCream} accessibilityElementsHidden importantForAccessibility="no" />

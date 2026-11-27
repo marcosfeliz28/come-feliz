@@ -738,6 +738,7 @@ export const es = {
     invalid: 'Escribe un peso entre {{min}} y {{max}} {{unit}}.',
   },
   progress: {
+    loadError: 'No pudimos leer tu progreso. No se cambió nada.',
     eyebrow: 'Cómo vas',
     title: 'Progreso',
     range: {
