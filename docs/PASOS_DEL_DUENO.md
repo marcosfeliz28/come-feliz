@@ -271,8 +271,8 @@ Son las preguntas de salud y de plan que la app hace antes de vender un plan. Ho
 ### 6.3 Revisión profesional
 
 - **Qué:** que un profesional revise el contenido antes de publicar.
-- **Archivo de guía:** `docs/REVISION_PROFESIONAL.md`. **Todavía no existe en el repositorio**; se está escribiendo ahora.
-  Cuando esté, este paso se actualiza con sus puntos.
+- **Archivo de guía:** `docs/REVISION_PROFESIONAL.md`. **Ya existe en el repositorio.**
+  Este paso se actualiza con sus puntos.
 - **Qué pide hoy el proyecto:**
   - Nutricionista: la base de alimentos (87 platos caseros), la fórmula de proteína al 50 %, el semáforo, el plato y los menús
     de los retos (`docs/PENDIENTES.md:46`, O5).

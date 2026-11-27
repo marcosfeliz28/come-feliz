@@ -49,7 +49,7 @@ archivo y la línea que se citan.
 | O8 | Marcos: revisar los 24 videos de glúteos y los 80 nuevos (todos sin aprobar); escribir la rutina del plan de glúteos; revisar la técnica y los textos en español de RepDB; las preguntas de salud definitivas | Retos |
 | O9 | Abogado de Open Food Facts (licencia ODbL) antes de encender la base de productos de marca. Es aparte del abogado de las devoluciones | Solo esa base |
 | O10 | Guardar en el proyecto el informe del abogado de las devoluciones (o su fecha y nombre) | No |
-| O11 | Las 60 fotos de comida que faltan (tanda 5 y tandas 6 a 8): mientras tanto salen dibujos | No |
+| O11 | Las 3 fotos de comida que faltan (queso amarillo, mantequilla y mayonesa, tanda 6; ver `docs/FOTOS_COMIDA_ESTADO.md`): mientras tanto salen dibujos | No |
 | O12 | El informe de la segunda auditoría (N5 a N7) nunca llegó | No |
 
 ## 4. Lo que necesita teléfonos, tiendas o servicios reales
