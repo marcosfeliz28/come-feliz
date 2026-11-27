@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come Feliz · botones editoriales con profundidad</title>
+  <style>
+    @font-face{font-family:Source;src:url('../../fonts/SourceSerif4-Variable.ttf') format('truetype');font-weight:400 900;font-display:swap}
+    @font-face{font-family:Plex;src:url('../../fonts/IBMPlexSans-Variable.ttf') format('truetype');font-weight:300 800;font-display:swap}
+    *{box-sizing:border-box}
+    html,body{margin:0;min-height:100%;font-family:Plex,Arial,sans-serif}body{width:min(100vw,390px)}
+    body{--page:#f7f5f1;--card:#fffcf7;--ink:#183e33;--muted:#52675c;--line:#d7ccbd;--primary:#183e33;--primary-hi:#214a3d;--primary-lo:#14382e;--on-primary:#fffdf8;--secondary:#b74426;--secondary-hi:#bd4e30;--secondary-lo:#a63d20;--on-secondary:#fffdf8;--disabled-bg:#d7ccbd;--disabled-ink:#3d5448;--rest-shadow:0 1px 0 #ffffff55 inset,0 -1px 0 #00000026 inset,0 2px 3px #10201b18,0 4px 8px #10201b13;--press-shadow:0 1px 2px #00000033 inset,0 1px 0 #ffffff33 inset;--focus:#b74426;background:var(--page);color:var(--ink);-webkit-font-smoothing:antialiased}
+    body.dark{--page:#10201b;--card:#192c25;--ink:#f7f5f1;--muted:#c9d8ce;--line:#63776a;--primary:#295444;--primary-hi:#305b4b;--primary-lo:#234c3c;--on-primary:#fffdf8;--secondary:#ffb39f;--secondary-hi:#ffbba8;--secondary-lo:#eda28f;--on-secondary:#10201b;--disabled-bg:#52675c;--disabled-ink:#f7f5f1;--rest-shadow:0 1px 0 #ffffff22 inset,0 -1px 0 #00000042 inset,0 2px 3px #00000032,0 4px 8px #0000003b;--press-shadow:0 1px 2px #00000064 inset,0 1px 0 #ffffff1a inset;--focus:#ffb39f}
+    main{width:100%;min-height:844px;margin:0;padding:18px 20px 18px}
+    header{display:flex;align-items:center;justify-content:space-between;min-height:38px;border-bottom:1px solid var(--line);padding-bottom:12px}
+    .brand{font:700 19px/1 Source,Georgia,serif;letter-spacing:.035em}
+    .mode{font:600 16px/1 Plex,sans-serif;color:var(--muted)}
+    .eyebrow{font:700 16px/1.2 Plex,sans-serif;color:var(--secondary);letter-spacing:.07em;text-transform:uppercase;margin:18px 0 5px}
+    h1{font:660 37px/1.02 Source,Georgia,serif;letter-spacing:-.036em;margin:0 0 7px}
+    .intro{font:450 16px/1.35 Plex,sans-serif;color:var(--muted);margin:0 0 11px}
+    .panel{border:1px solid var(--line);border-radius:20px;background:var(--card);padding:12px 14px 13px;margin-top:10px}
+    .label{font:650 16px/1.2 Plex,sans-serif;margin:0 0 8px}
+    .hint{font:450 16px/1.28 Plex,sans-serif;color:var(--muted);margin:8px 0 0}
+    .row{display:flex;align-items:center;gap:13px}
+    button{font:650 17px/1 Plex,sans-serif;letter-spacing:-.015em;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+    .solid{position:relative;isolation:isolate;min-height:54px;width:100%;border-radius:15px;border:1px solid var(--primary-lo);color:var(--on-primary);background:linear-gradient(170deg,var(--primary-hi) 0%,var(--primary) 24%,var(--primary) 90%,var(--primary-lo) 100%);box-shadow:var(--rest-shadow);transform:translate3d(0,0,0);transition:transform 190ms cubic-bezier(.2,.8,.2,1),box-shadow 190ms ease,filter 190ms ease}
+    .solid::before{content:"";position:absolute;inset:1px 2px auto;height:7px;border-radius:13px 13px 50% 50%;background:linear-gradient(#ffffff0e,#ffffff00);pointer-events:none;z-index:-1}
+    .solid:active,.solid.pressed{transform:translate3d(0,2px,0) scale(.994);box-shadow:var(--press-shadow);filter:brightness(.96)}
+    .solid.secondary{border-color:var(--secondary-lo);color:var(--on-secondary);background:linear-gradient(170deg,var(--secondary-hi) 0%,var(--secondary) 24%,var(--secondary) 90%,var(--secondary-lo) 100%)}
+    .solid:focus-visible,.icon-button:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+    .icon-button{height:54px;width:54px;flex:none;display:grid;place-items:center;border-radius:17px;border:1px solid var(--primary-lo);background:linear-gradient(170deg,var(--primary-hi),var(--primary) 24%,var(--primary) 90%,var(--primary-lo));color:var(--on-primary);box-shadow:var(--rest-shadow);transition:transform 190ms cubic-bezier(.2,.8,.2,1),box-shadow 190ms ease}
+    .icon-button:active{transform:translate3d(0,2px,0) scale(.985);box-shadow:var(--press-shadow)}
+    .icon-button svg{width:24px;height:24px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .outline{height:54px;width:100%;border:1px solid var(--line);border-radius:15px;color:var(--ink);background:var(--card);box-shadow:0 1px 0 #ffffff85 inset,0 3px 7px #10201b16;transition:transform 190ms ease,box-shadow 190ms ease}
+    .dark .outline{box-shadow:0 1px 0 #ffffff1c inset,0 3px 7px #00000040}
+    .outline:active{transform:translate3d(0,1px,0);box-shadow:0 1px 3px #00000022 inset}
+    .outline:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
+    .state-panel{display:none}body.states .standard{display:none}body.states .state-panel{display:block}
+    .focus-demo{outline:3px solid var(--focus);outline-offset:3px}
+    .spinner{display:inline-block;width:18px;height:18px;margin-right:9px;vertical-align:-3px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:spin 900ms linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+    .solid:disabled{cursor:not-allowed;transform:none;filter:none;background:var(--disabled-bg);border-color:var(--line);color:var(--disabled-ink);box-shadow:none}
+    .solid.loading:disabled{cursor:progress;background:var(--primary);border-color:var(--primary-lo);color:var(--on-primary);box-shadow:var(--press-shadow)}
+    .meta{font:450 16px/1.3 Plex,sans-serif;color:var(--muted);margin:11px 1px 0}
+    body.narrow main{padding:18px 16px 24px}body.narrow h1{font-size:35px}body.narrow .panel{padding:11px 12px}
+    @media(hover:hover) and (pointer:fine){.solid:hover{transform:translate3d(0,-1px,0);filter:brightness(1.035)}.icon-button:hover,.outline:hover{transform:translate3d(0,-1px,0)}}
+    @media(prefers-reduced-motion:reduce){.solid,.icon-button,.outline{transition:none!important}.solid:hover,.icon-button:hover,.outline:hover{transform:none}.solid:active,.solid.pressed,.icon-button:active,.outline:active{transform:none}.spinner{animation:none;border-right-color:currentColor}}
+  </style>
+</head>
+<body>
+  <main>
+    <header><div class="brand">COME FELIZ</div><div class="mode" id="mode"></div></header>
+    <div class="eyebrow">Sistema de interacción</div>
+    <h1>Profundidad<br>con intención.</h1>
+    <p class="intro">Acabado mate, borde preciso y sombra de contacto. El texto permanece nítido.</p>
+    <section class="panel standard"><p class="label">Acción principal · reposo</p><button class="solid" type="button">Ver ejercicios</button><p class="hint">La luz superior define el bisel sin brillo plástico.</p></section>
+    <section class="panel standard"><p class="label">Respuesta al tacto · presionado</p><button class="solid pressed" type="button">Ver ejercicios</button><p class="hint">Desciende 2 px y acorta la sombra.</p></section>
+    <section class="panel standard"><p class="label">Acción destacada</p><div class="row"><button class="solid secondary" type="button">Registrar actividad</button><button class="icon-button" type="button" aria-label="Añadir actividad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></button></div></section>
+    <section class="panel standard"><p class="label">Acción secundaria</p><button class="outline" type="button">Volver a zonas</button></section>
+    <section class="panel state-panel"><p class="label">Foco de teclado</p><button class="solid focus-demo" type="button">Ver ejercicios</button><p class="hint">Anillo externo de 3 px, sin cambiar el texto.</p></section>
+    <section class="panel state-panel"><p class="label">Carga</p><button class="solid loading" type="button" aria-busy="true" disabled><span class="spinner" aria-hidden="true"></span>Guardando cambios</button><p class="hint">La acción espera una respuesta; no se duplica el envío.</p></section>
+    <section class="panel state-panel"><p class="label">No disponible</p><button class="solid" type="button" disabled>Ver ejercicios</button><p class="hint">El estado se entiende por texto, forma y color.</p></section>
+  </main>
+  <script>
+    const p=new URLSearchParams(location.search),dark=p.get('theme')==='dark';
+    if(p.get('width')==='320'){document.body.style.width='320px';document.body.classList.add('narrow')}
+    if(p.get('panel')==='states'){document.body.classList.add('states');document.querySelector('h1').innerHTML='Estados<br>con precisión.';document.querySelector('.intro').textContent='Foco, carga y disponibilidad con la misma profundidad sobria.'}
+    document.body.classList.toggle('dark',dark);
+    document.getElementById('mode').textContent=dark?'Oscuro':'Claro';
+  </script>
+</body>
+</html>
