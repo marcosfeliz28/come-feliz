@@ -2,7 +2,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 
 import i18n from '../../i18n';
 import { allSupplements } from '../../lib/supplementCatalog';
-import SupplementsScreen from '../supplements';
+import SupplementsScreen from '../../app/supplements';
 
 const mockPush = jest.fn();
 jest.mock('expo-router', () => ({ router: { push: (...a: unknown[]) => mockPush(...a) }, Stack: { Screen: () => null } }));

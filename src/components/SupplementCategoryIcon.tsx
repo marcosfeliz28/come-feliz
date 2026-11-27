@@ -1,6 +1,7 @@
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import type { SupplementCategory } from '../lib/supplements';
+import { decorativeSvgProps } from '../lib/decorativeSvg';
 
 /*
  * The nine category icons of H7 (ChatGPT, 25 November 2026; assets/ui/h7/icons/*.svg, viewBox 64, no text,
@@ -86,7 +87,7 @@ function Glyph({ category }: { category: SupplementCategory }) {
 
 export function SupplementCategoryIcon({ category, size = 32 }: { category: SupplementCategory; size?: number }) {
   return (
-    <Svg width={size} height={size} viewBox="0 0 64 64" fill="none" accessible={false}>
+    <Svg width={size} height={size} viewBox="0 0 64 64" fill="none" {...decorativeSvgProps}>
       <Circle cx={32} cy={32} r={29} fill={CREAM} />
       <Circle cx={32} cy={32} r={28} stroke={FOREST} strokeWidth={2} />
       <Glyph category={category} />

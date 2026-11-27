@@ -3,7 +3,7 @@ import { act, create, type ReactTestRenderer } from 'react-test-renderer';
 import i18n from '../../i18n';
 import { SUPPLEMENT_PHOTOS } from '../../components/supplementImages';
 import { allSupplements } from '../../lib/supplementCatalog';
-import SupplementScreen from '../supplement';
+import SupplementScreen from '../../app/supplement';
 
 let mockId = 'vitamin-d';
 jest.mock('expo-router', () => ({

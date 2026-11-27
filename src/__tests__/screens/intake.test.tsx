@@ -4,7 +4,7 @@ import i18n from '../../i18n';
 import { ApiError } from '../../lib/api';
 import { INTAKE_DRAFT_KV } from '../../lib/intakeDraft';
 import { provisionalQuestions } from '../../lib/intakeQuestions';
-import IntakeScreen from '../intake';
+import IntakeScreen from '../../app/intake';
 
 const mockStore = new Map<string, unknown>();
 const mockSend = jest.fn();
