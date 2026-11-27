@@ -1,0 +1,88 @@
+{
+  "status": "PASS component render/data contract only",
+  "responsible": "ChatGPT · Sesión 2 · /root/editorial_forms_chat",
+  "recordedAt": "2026-11-27T21:04:07.051658+00:00",
+  "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "isolatedDirectory": "/workspace/come-feliz-qa-9cc02a2",
+  "command": "./node_modules/.bin/jest --runInBand --no-cache --silent --runTestsByPath __qa_tests__/supplement-512.es-en.qa.test.tsx --json --outputFile __qa_tests__/resultado-jest.json",
+  "exitCode": 0,
+  "environment": {
+    "node": "v24.22.3",
+    "jest": "29.7.0",
+    "react": "19.2.3",
+    "reactTestRenderer": "19.2.3",
+    "packageHashes": {
+      "package.json": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+      "package-lock.json": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4"
+    }
+  },
+  "driver": {
+    "file": "driver-supplement-512.es-en.qa.test.tsx.txt",
+    "sha256": "79f4aa4f65d619c88d35c67f3075bbbb068ff855b1592e67b04856d42bab0235",
+    "executedPath": "/workspace/come-feliz-qa-9cc02a2/__qa_tests__/supplement-512.es-en.qa.test.tsx",
+    "distinctFromNativeOriginal": true,
+    "nativeOriginalFile": "src/__tests__/screens/supplement.test.tsx",
+    "nativeOriginalSha256": "8be30f8d1f8f9ff5a855e73575b9de8b1fdced33fdfe0e62a790b66e2341c73a",
+    "nativeOriginalUnchanged": true,
+    "screenMocked": false,
+    "mockedOnly": [
+      "expo-router (including query ID)",
+      "react-native-safe-area-context",
+      "@expo/vector-icons"
+    ]
+  },
+  "coverage": {
+    "catalogueIds": 512,
+    "locales": [
+      "es",
+      "en"
+    ],
+    "renders": 1024,
+    "noticeExpansions": 1024,
+    "perLocale": {
+      "es": 512,
+      "en": 512
+    },
+    "testsPassed": 1024,
+    "testsFailed": 0,
+    "testsSkipped": 0,
+    "suites": 1,
+    "snapshots": 0,
+    "doseKindEntriesPerLocale": {
+      "studied": 66,
+      "reference": 248,
+      "none": 131,
+      "label": 52,
+      "absent": 15
+    },
+    "otherNativeSuitesRerun": 0,
+    "newPng": 0
+  },
+  "assertions": [
+    "Actual SupplementScreen title equals localized catalogue name",
+    "Localized evidence label and literal evidence note present",
+    "Every localized caution from catalogue rendered",
+    "Doctor consultation collapsed label present and real notice expands with its full localized text",
+    "Exactly the expected amount heading for reference/studied/label/none, or no amount heading when dose absent",
+    "Literal amount text matches catalogue after replacing NBSP/NARROW NBSP with ordinary spaces",
+    "Personal doctor consultation note accompanies the amount"
+  ],
+  "integrity": {
+    "originalSourceServerAndRootFilesChecked": 571,
+    "originalFilesChanged": [],
+    "requiredMissingImagesAddedFromExactGit": 180,
+    "existingFilesOverwritten": 0,
+    "externalResourcesDownloaded": 0
+  },
+  "results": {
+    "file": "resultado-supplement-512-jest.json",
+    "sha256": "ffc8a9332da5bd6318c4521c9de8576f22844362668b8914a251facbf1156f37",
+    "durationMs": 14874
+  },
+  "limits": [
+    "React test renderer with the original three mock groups; no device or app-start/navigation/network test",
+    "No 512 screenshots or visual/geometry/contrast/typography/photo inspection",
+    "No clinical correctness, dosage recommendation, source-medical review or approval of 512 monographs",
+    "Does not expand the current approval status or replace the 29 supplement image pairs assigned to root"
+  ]
+}

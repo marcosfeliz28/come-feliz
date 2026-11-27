@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "command": [
+    "npm",
+    "run",
+    "typecheck"
+  ],
+  "start": "2026-11-27T20:52:24.360138+00:00",
+  "end": "2026-11-27T20:52:32.954693+00:00",
+  "exitCode": 0,
+  "scope": "Copia aislada de src, server, assets/come-feliz/exercises y archivos raíz exactos de Git; dependencias idénticas reutilizadas. No integra diseño ni prueba app o teléfono.",
+  "output": "\n> come-feliz@1.0.0 typecheck\n> tsc --noEmit\n\n"
+}

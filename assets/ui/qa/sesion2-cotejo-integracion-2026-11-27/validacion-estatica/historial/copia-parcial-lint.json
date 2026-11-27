@@ -1,0 +1,13 @@
+{
+  "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "command": [
+    "npm",
+    "run",
+    "lint"
+  ],
+  "start": "2026-11-27T20:49:17.100851+00:00",
+  "end": "2026-11-27T20:49:39.362852+00:00",
+  "exitCode": 1,
+  "scope": "Copia aislada: src y archivos raíz exactos de Git; paquetes/lock iguales a6a, dependencias reutilizadas. Sin integrar diseño ni app/teléfono.",
+  "output": "\n> come-feliz@1.0.0 lint\n> expo lint\n\n\n/workspace/come-feliz-qa-9cc02a2/src/lib/__tests__/exerciseVideos.test.ts\n  9:31  error  Unable to resolve path to module '../../../assets/come-feliz/exercises'  import/no-unresolved\n\n/workspace/come-feliz-qa-9cc02a2/src/lib/__tests__/planSync.test.ts\n  9:48  error  Unable to resolve path to module '../../../server/src/lib/plans'  import/no-unresolved\n\n/workspace/come-feliz-qa-9cc02a2/src/lib/exerciseVideos.ts\n  2:31  error  Unable to resolve path to module '../../assets/come-feliz/exercises/names'  import/no-unresolved\n\n✖ 3 problems (3 errors, 0 warnings)\n\n"
+}

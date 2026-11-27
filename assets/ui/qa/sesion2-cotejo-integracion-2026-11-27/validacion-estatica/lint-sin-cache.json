@@ -1,0 +1,15 @@
+{
+  "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "command": [
+    "npm",
+    "run",
+    "lint",
+    "--",
+    "--no-cache"
+  ],
+  "start": "2026-11-27T20:57:22.598847+00:00",
+  "end": "2026-11-27T20:57:44.145131+00:00",
+  "exitCode": 0,
+  "scope": "Lint sin caché en copia aislada después de añadir archivos de dependencia faltantes. Los resultados anteriores permanecen archivados. No app ni teléfono.",
+  "output": "\n> come-feliz@1.0.0 lint\n> expo lint --no-cache\n\n"
+}

@@ -1,0 +1,14 @@
+# H5 Recordatorios V8 — editores y ayuda, 27 nov 2026
+
+**Estado:** candidato visual editable, pendiente de Marcos y de Claude. `recordatorios-estados-v8.html` y `.css` extienden V7 sin alterar los originales. Conserva permiso concedido, el fixture congelado de V7 (sábado 28 nov 2026, 09:00; miércoles seleccionado, un desayuno futuro) y una sola sección abierta por toma. Los botones de estas maquetas no cambian la hora ni programan notificaciones.
+
+| Panel | Ruta y condición real | Contenido comprobado en `9cc02a2` |
+| --- | --- | --- |
+| `breakfast` | `/reminders`, `open === 'breakfast'`; también lo abre «Editar horarios» | `TimeStepper`: «Hora»/“Time”, 08:00, pasos de 15 min. Aparece debajo de Desayuno, antes de Almuerzo. |
+| `water` | `open === 'water'` | `reminders.frequency`, chips «Cada 2 horas» y «Cada 3 horas» / “Every 2/3 hours”, y `waterStops`. Agua puede editarse aunque su interruptor esté apagado. |
+| `quiet` | `open === 'quiet'` y descanso activo | «Empieza»/“Starts” 22:00, «Termina»/“Ends” 07:00, pasos de 30 min y `quietHint`. El interruptor activo respalda la afirmación del aviso. |
+| `help` | `helpOpen === true` | Las cinco líneas reales de `reminders.how` en ES/EN. Zona horaria del fixture `America/Santo_Domingo`, presentada como `America/Santo Domingo` conforme al reemplazo del código. |
+
+**Revisión móvil:** ocho vistas ES a 390 px (cuatro paneles × claro/oscuro) en `renders-recordatorios-v8/h5-v8-reminders-{breakfast|water|quiet|help}-es-{light|dark}-390-focus.png`. La toma `focus` muestra el control y el título de su sección; `top`, `middle` y `bottom` documentan el desplazamiento. Hay control a 320 px e inglés en ambos temas: 128 PNG 2× con hashes en `SHA256SUMS-H5-REMINDERS-V8.txt`; SHA-256 del manifiesto `aa01f65ab6ba9553ce4150add772fda5cccec48c6583ba66d5560f18b9ad3119`.
+
+**Triple revisión estática:** `python assets/ui/h5/check-recordatorios-v8.py` pasó 32/32 combinaciones de navegador, comprobando fuente literal, panel único, controles ≥48 px, texto ≥16 px, ancho y alcance de scroll. Abrí visualmente los focos de Desayuno y Descanso a 320, Agua a 320, Ayuda a 320 y Descanso a 390 tras el nuevo encuadre. Tras las primeras auditorías se activó el interruptor de Descanso en su ejemplo, se giraron las flechas de panel abierto hacia arriba y se igualaron los nombres accesibles de pasos de 15/30 min al i18n. Dos auditores independientes reabrieron 4 y 2 capturas finales respectivamente, confirmaron 128/128 hashes y dieron PASS al encuadre y contenido de su muestra; las otras 124 no tuvieron inspección editorial individual en estos bytes. Faltan pruebas de navegación real, pasos efectivos, permisos y teléfono. El copy literal `daysSome` de V7 sigue **REVISAR** por afirmar que suenan avisos en estados sin programación; V8 no lo modifica. **No aprobado ni integrado.**

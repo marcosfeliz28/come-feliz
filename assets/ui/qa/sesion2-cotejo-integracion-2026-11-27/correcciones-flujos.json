@@ -1,0 +1,1111 @@
+{
+  "recordedAt": "2026-11-27T20:53:22.028311+00:00",
+  "responsible": "ChatGPT · Sesión 2 · /root/editorial_forms_chat",
+  "sourceCommit": "9cc02a2ad0ab477c29135f91bab68a40567f523d",
+  "scope": "Read-only review of new correction artifacts for Formulario/Seguimiento/Chat/Coach; 29 supplement pairs explicitly excluded. Existing PNGs opened, current source fragments/tests read; no rendering, app/DOM execution, device, server, source-medical validation, or new test run.",
+  "authorshipDisclosure": "Authored original Forms/Chat V2 prototype; not author of Claude native integration or these QA recaptures. This report does not claim an independent new visual review of the original own prototype.",
+  "status": "REVISAR acotado: localización y visibilidad corregidas; evidencia/condiciones pendientes detalladas",
+  "captureProvenance": {
+    "meaning": "Source current is 9cc02a2. PNG lastBlobChangeCommit identifies the commit publishing/replacing the bytes, not independently known capture-time source/fixture.",
+    "newCorrectionCaptureCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+    "coachOldCaptureCommit": "226b5e7ab4ec3ea8d290485858fb74ba1b9a8cb7",
+    "approvedReferenceCommit": "49fa915",
+    "currentRoleCorrectionCommit": "b5b0c84ae301855af2fef8e89092e7694e929dc5"
+  },
+  "coverage": {
+    "openedPngFiles": 43,
+    "newOrCurrentWebCaptures": 33,
+    "approvedReferences": 10,
+    "enMatrixFiles": 12,
+    "esValidationFiles": 2,
+    "appTestsRun": 0,
+    "pngsGenerated": 0,
+    "devicesTested": 0
+  },
+  "instructionHashes": {
+    ".agents/skills/come-feliz-editorial/SKILL.md": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+    "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+    "assets/ui/PROMPT_EDITORIAL_MAESTRO.md": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a"
+  },
+  "findings": [
+    {
+      "id": "F01",
+      "status": "RESUELTO_EN_ARCHIVO_Y_FUENTE",
+      "area": "Localización Formulario/resumen",
+      "evidence": "Doce matrices EN abiertas: cuatro de formulario, cuatro de revisión y cuatro de seguimiento. Ocho preguntas, opciones, respuestas de elección y consentimiento visibles en inglés.",
+      "source": "src/lib/intakeQuestions.ts:16–52; src/app/intake.tsx:39–40,243–265; src/lib/intakeDraft.ts:30–68",
+      "limit": "No se probó en ejecución el cambio de idioma ni cada paso; los tests existentes se leyeron, no se ejecutaron."
+    },
+    {
+      "id": "F02",
+      "status": "RESUELTO_EN_ARCHIVO_Y_FUENTE",
+      "area": "Validación después de interacción",
+      "evidence": "31/32 ES muestran entrada limpia; validacion-formulario-es-{light,dark}-390 muestra el aviso. tried inicia false; setAnswer/goNext lo activa; navegación/edición lo reinician.",
+      "source": "src/app/intake.tsx:54–55,105–109,148–165,226; src/__tests__/screens/intake.test.tsx:50–67",
+      "limit": "PNG no demuestra la secuencia de pulsación; fuente y definición del test son coherentes, sin nuevo test ejecutado."
+    },
+    {
+      "id": "F03",
+      "status": "RESUELTO_EN_ARCHIVO_Y_FUENTE",
+      "area": "Seguimiento: idioma, ejemplo y estado real",
+      "evidence": "Las cuatro matrices EN llevan Plan progress/Personal plan/Example plan progress. PlanProgress heading/example son explícitos; texto ya recibido solo corresponde a inReview y el mapeo de Coach procede de service.state.",
+      "source": "src/components/seguimientoEditorial.tsx:25–43; src/app/(tabs)/coach.tsx:183–202; src/components/__tests__/seguimientoEditorial.test.tsx",
+      "limit": "Las capturas son demostraciones, no prueba de recepción real por Marcos ni de respuesta de servidor."
+    },
+    {
+      "id": "F04",
+      "status": "PENDIENTE_EVIDENCIA_EN",
+      "area": "Error de formulario: aviso completo y reintento EN320",
+      "evidence": "45-formulario-send-error-en-dark-320.png,320 × 1500, termina dentro del aviso; el ES390 muestra borrador y Reintentar.",
+      "source": "src/app/intake.tsx:265–274",
+      "next": "Aportar un tramo EN320 que incluya final del aviso y CTA, sin presentarlo como envío real."
+    },
+    {
+      "id": "F05",
+      "status": "REVISAR_CONDICION_DEL_COPY",
+      "area": "Afirmación de borrador guardado",
+      "evidence": "El mensaje concatena draftSaved en todo problem. saveIntakeDraft se ejecuta sin acuse en efecto y absorbe errores de KV; el test usa almacenamiento simulado exitoso.",
+      "source": "src/app/intake.tsx:80–84,119–132,266; src/lib/intakeDraft.ts:71–87",
+      "next": "Condicionar el aviso a éxito de guardado o describir solo las respuestas conservadas en la sesión; no se afirma aquí un fallo real de almacenamiento."
+    },
+    {
+      "id": "F06",
+      "status": "REVISAR_COPY_MENOR",
+      "area": "Confirmación ya marcada",
+      "evidence": "ES error tiene casilla marcada y Reintentar activo, pero aún dice La confirmación es necesaria para continuar. El helper es incondicional.",
+      "source": "src/app/intake.tsx:265–274",
+      "next": "Ajustar visibilidad del helper al estado de confirmación o usar una instrucción que no contradiga el estado mostrado."
+    },
+    {
+      "id": "F07",
+      "status": "PENDIENTE_EVIDENCIA_200",
+      "area": "Control 55 nombrado text200",
+      "evidence": "PNG 55 actual de 320 × 2600 y matriz-revision-en-light-320 320 × 1900 tienen prefijo RGBA idéntico de 1900 filas, SHA 6cdfcd493d699a10a0b2f247587e052c1925af978444859376c9478d58ccf196. Aprobado 55 muestra texto mayor.",
+      "next": "Registrar tamaño de texto/parámetros efectivos y una captura realmente ampliada. Esto no demuestra que la app no soporte ampliación."
+    },
+    {
+      "id": "F08",
+      "status": "RESUELTO_VISIBILIDAD_PENDIENTE_ACCION",
+      "area": "Chat desde Stack y WhatsApp por scroll",
+      "evidence": "Ocho convo ES/EN 320/390 muestran flecha Atrás; cuatro scroll ES/EN 320 muestran WhatsApp y revisión semanal. _layout registra Chat en Stack; AppHeader llama router.back.",
+      "source": "src/app/_layout.tsx:109–130; src/components/AppHeader.tsx:33–45; src/components/chatView.tsx:440–456",
+      "limit": "No se pulsó Atrás, no se comprobó destino/gesto nativo ni se abrió WhatsApp. FEATURES.chat sigue false; no son datos reales acreditados."
+    },
+    {
+      "id": "F09",
+      "status": "PENDIENTE_RECAPTURA_COACH",
+      "area": "Aviso rojo",
+      "evidence": "Ambos Coach ES 390 abiertos conservan toast Received false… y proceden de 226b5e7. decorativeSvgProps/TabIcon corrigen fuente en 8c68ed8; 22bada8 mueve pruebas fuera de src/app. No hay recaptura Coach posterior en 9cc02a2.",
+      "source": "src/lib/decorativeSvg.ts; src/components/TabIcon.tsx; src/__tests__/screens/noTestsInRouter.test.ts",
+      "next": "Recapturar limpio desde la fuente corregida; no se diagnostica un fallo runtime actual a partir del PNG anterior."
+    },
+    {
+      "id": "F10",
+      "status": "PENDIENTE_ACTUALIDAD_DE_CAPTURA",
+      "area": "Cargo aprobado por dueño en b5b0c84",
+      "evidence": "Fuente actual dice coach de fitness y de transformación. Consentimiento/pie de formulario y seguimiento de 78e634a aún muestran training coach/coach de entrenamiento.",
+      "source": "src/i18n/es.ts,src/i18n/en.ts, commit b5b0c84",
+      "next": "Cuando se actualice evidencia, atribuir cada captura a su fuente real y revisar los nuevos saltos de línea; no se renombra una captura de 78 como 9cc."
+    }
+  ],
+  "text200PixelEvidence": {
+    "method": "Read/decode existing bitmaps and compare RGBA prefixes in memory; no crop/image written",
+    "file55": "assets/ui/qa/sesion2-formulario-2026-11-27/55-formulario-review-en-light-320-text200.png",
+    "matrix": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-light-320.png",
+    "file55Dimensions": [
+      320,
+      2600
+    ],
+    "matrixDimensions": [
+      320,
+      1900
+    ],
+    "commonTopRows": 1900,
+    "exactEqual": true,
+    "commonRgbaSha256": "6cdfcd493d699a10a0b2f247587e052c1925af978444859376c9478d58ccf196"
+  },
+  "artifacts": [
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-light-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-light-320.png",
+      "sha256": "5070c0ca0d82b1a2bddd0f508fbb7cef8d3b026ec21863f9cd41ac7bfc79e6a3",
+      "gitBlobAtCurrent": "2e184fd2c589fe06782cb087fa8aa55a7d59f6a7",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-light-390.png",
+      "sha256": "a4a683360605a8e086b16874b00f47a899ab560e25497a1fd4514a326db809db",
+      "gitBlobAtCurrent": "dee36cd29be3f44fbc20d059becc6bdf8aa87ffa",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-dark-320.png",
+      "sha256": "33853df8c34332589e6dd69f643f463b0a5ee57a34cff1e739aad95a24551f38",
+      "gitBlobAtCurrent": "dbb85c37018e30dc1b0797282ddb4508e636b409",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-formulario-en-dark-390.png",
+      "sha256": "a383f5c380aa58e9b317453f83bce4b3f54ccd8a257c7cff9de9f9d8edcb2eee",
+      "gitBlobAtCurrent": "606b2407544d1c08d77f7d69dcb72cf7e8650b55",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-light-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-light-320.png",
+      "sha256": "f130783c8d2bede94bfea9a10fa93727b522fb58a0b6ca8a9eaa5d79ddee77f9",
+      "gitBlobAtCurrent": "49eccd657c58f8cbba3677e8b091c11393e58bd4",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        1900
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-light-390.png",
+      "sha256": "7804a7c63bc11d004f910afbaa18707aee0276dbf58e4524b5dcca6096e0e7c1",
+      "gitBlobAtCurrent": "2e6acdf3efb32bda1d130050c1382d95ae8df8de",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        1500
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-dark-320.png",
+      "sha256": "6e8660106091fbce49c657bc23f3deda086edfa2dd35a49dbb5dcb564e8c3159",
+      "gitBlobAtCurrent": "4477873f85d80381699f531f09055979eea361f7",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        1900
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-revision-en-dark-390.png",
+      "sha256": "ad15529f12e2412dea08af8fff74f3bdb2985d0e018864d7fcb9780a191c2490",
+      "gitBlobAtCurrent": "29f2bb719b9b5bb53d88c94a971bb50fda44ed77",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        1500
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-light-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-light-320.png",
+      "sha256": "d86d629bb5b44061cb6c6028347328c1a41a878967d68262c1e22f2ef6f2ab84",
+      "gitBlobAtCurrent": "93e4a118ec523e8ab3b7b4725d345dd7fd183d3e",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-light-390.png",
+      "sha256": "bddbe65d22b9a80afd3eea73330bc142ce3e6c181eef259d4daeff29c8916a95",
+      "gitBlobAtCurrent": "eb111b3fdd85b780405acf811c86d2bac48d0047",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-dark-320.png",
+      "sha256": "70f10360bd9946924c7bd065d623bf979d5b22d12d84855e5c581ea58ed494ec",
+      "gitBlobAtCurrent": "868d2e444e85d36f46adeb7ea960ed7b274b15f5",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/matriz-seguimiento-en-dark-390.png",
+      "sha256": "d59e37d4c626865b6b48944521f14cfc5009bf79a88a4f34f329a834926e7fca",
+      "gitBlobAtCurrent": "e7f7f3521af8df6e081a7c7daba97d4de8bcbdd6",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_LOCALIZACION_VISIBLE",
+      "observation": "UI inglesa legible en el bitmap; resumen y consentimiento EN; badge de ejemplo visible en Seguimiento. No acredita interacción ni todos los estados."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/validacion-formulario-es-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/validacion-formulario-es-light-390.png",
+      "sha256": "6f608a368c063e6bbb629184debb95011befc7d5e69b3cf540433e350661d250",
+      "gitBlobAtCurrent": "df61f84eea415b32fa5231e9fd4eb343db565ff5",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_AVISO_VISIBLE",
+      "observation": "Aviso de validación español visible después de la pregunta sin contestar; el instante/acción no se demuestra con el PNG solo."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/validacion-formulario-es-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/validacion-formulario-es-dark-390.png",
+      "sha256": "09783e0c4b45d5fb23219d8dae8d6794ecb0c55a61dd85b4ad84b91cf4f8f0f8",
+      "gitBlobAtCurrent": "1526a5e0375c7e07fcc8f8951a110c5b780ad100",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_AVISO_VISIBLE",
+      "observation": "Aviso de validación español visible después de la pregunta sin contestar; el instante/acción no se demuestra con el PNG solo."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/45-formulario-send-error-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/45-formulario-send-error-en-dark-320.png",
+      "sha256": "b7636066a50a874f6e2e271230694593a1c451365c0af8eb304ecce5898a69e6",
+      "gitBlobAtCurrent": "e69d199e0d30d9106be9f0025ea48c2ae5a00a2a",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        1500
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REVISAR_RECORTE",
+      "observation": "El bitmap termina dentro del mensaje de fallo; no muestra el final del aviso ni Reintentar."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/45-formulario-send-error-es-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/45-formulario-send-error-es-dark-390.png",
+      "sha256": "474cf012c589948bccd3509a91a788a3c6ffddd4ae3a646742d7f0e3b0c7888a",
+      "gitBlobAtCurrent": "8ca1fcd3d695253dcd8c65f9ad93ea20e862b5ff",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        1300
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "PARCIAL",
+      "observation": "Respuestas, casilla marcada, aviso de guardado y Reintentar visibles. Helper confirmNeeded aparece aunque la casilla está marcada; garantía de guardado requiere condición de éxito."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-light-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-light-320.png",
+      "sha256": "2a4c37a19e52da44d8c47d0a2bab07de05a43a584292acafb651e854bf24c737",
+      "gitBlobAtCurrent": "011240298bbb6eda6d5f29cb229286d7989a5646",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_CABECERA_VISIBLE",
+      "observation": "Flecha Atrás y cabecera de Stack visibles; UI ES/EN y fechas localizadas. Mensajes en español son contenido/fixture, no claves de interfaz sin traducir. No prueba pulsar Atrás ni servidor."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-light-390.png",
+      "sha256": "28732a7233599f030b329518942f5c183c667b945bdda8e54d39b528847837fa",
+      "gitBlobAtCurrent": "7d28006532e8721c4c558affb6950021febea357",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_CABECERA_VISIBLE",
+      "observation": "Flecha Atrás y cabecera de Stack visibles; UI ES/EN y fechas localizadas. Mensajes en español son contenido/fixture, no claves de interfaz sin traducir. No prueba pulsar Atrás ni servidor."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-dark-320.png",
+      "sha256": "ed1a10ff78e7d4c1f08b1395d5daf41a0d2a1e7cf35de8f05e7ee924ae17b8cb",
+      "gitBlobAtCurrent": "50e7e97c1b1cd61dbb00a6585504ad67252225d2",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_CABECERA_VISIBLE",
+      "observation": "Flecha Atrás y cabecera de Stack visibles; UI ES/EN y fechas localizadas. Mensajes en español son contenido/fixture, no claves de interfaz sin traducir. No prueba pulsar Atrás ni servidor."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-es-dark-390.png",
+      "sha256": "2856eeeb88e377c879bd133cdb986e437dbabc2c031e1d0b531f12d8a7dd75b0",
+      "gitBlobAtCurrent": "48bfbc0f859172598c31c7ac77cf988a16581685",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_CABECERA_VISIBLE",
+      "observation": "Flecha Atrás y cabecera de Stack visibles; UI ES/EN y fechas localizadas. Mensajes en español son contenido/fixture, no claves de interfaz sin traducir. No prueba pulsar Atrás ni servidor."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-light-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-light-320.png",
+      "sha256": "68d4850baf1a9773be8c8f79314fc03fe13cce524f4be0788d9d0430b1886e9b",
+      "gitBlobAtCurrent": "d0dc7a3953e79a14d819dcfb506a67acb50f08c1",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_CABECERA_VISIBLE",
+      "observation": "Flecha Atrás y cabecera de Stack visibles; UI ES/EN y fechas localizadas. Mensajes en español son contenido/fixture, no claves de interfaz sin traducir. No prueba pulsar Atrás ni servidor."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-light-390.png",
+      "sha256": "5d5ea6a2f4c42d72eb1ad24bc1a57adb6021598f28fb5068482584632a14e0ba",
+      "gitBlobAtCurrent": "11485a90c4bbbe15ebe333dd647709332c03fe90",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_CABECERA_VISIBLE",
+      "observation": "Flecha Atrás y cabecera de Stack visibles; UI ES/EN y fechas localizadas. Mensajes en español son contenido/fixture, no claves de interfaz sin traducir. No prueba pulsar Atrás ni servidor."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-dark-320.png",
+      "sha256": "a725b09ec8867223522bbc4becbd0c76bbd3f5db3eb8f08cc5a07c9662aa530b",
+      "gitBlobAtCurrent": "1c158e4b001ea72276bd70090e165867f99bae90",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_CABECERA_VISIBLE",
+      "observation": "Flecha Atrás y cabecera de Stack visibles; UI ES/EN y fechas localizadas. Mensajes en español son contenido/fixture, no claves de interfaz sin traducir. No prueba pulsar Atrás ni servidor."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-convo-en-dark-390.png",
+      "sha256": "7204eaec381a61d187e4eea0c8cc714e677c2cfeddc16159246421428d1dfe73",
+      "gitBlobAtCurrent": "bd5eb64131c627dfed146dcb1f8bc1f636c5d137",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_CABECERA_VISIBLE",
+      "observation": "Flecha Atrás y cabecera de Stack visibles; UI ES/EN y fechas localizadas. Mensajes en español son contenido/fixture, no claves de interfaz sin traducir. No prueba pulsar Atrás ni servidor."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-es-light-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-es-light-320.png",
+      "sha256": "3a005cae0d6f16b8cd8cd1bf249a5b2741b42670bc253f1151462cbc7c6bf768",
+      "gitBlobAtCurrent": "e97b2e3445294cf55f3cae20a8fb23451715a165",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_TRAMO_VISIBLE",
+      "observation": "WhatsApp y Revisión semanal/Weekly check-in completos en el tramo desplazado. No se activó la acción."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-es-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-es-dark-320.png",
+      "sha256": "d9376ca8146396118738c9e0bed919d0cdee3b22786f2561551e4b8be5bee796",
+      "gitBlobAtCurrent": "35990e48e2f47b1f07cebbd244be5725a8194c3a",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_TRAMO_VISIBLE",
+      "observation": "WhatsApp y Revisión semanal/Weekly check-in completos en el tramo desplazado. No se activó la acción."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-en-light-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-en-light-320.png",
+      "sha256": "20a90105e19a0457a80dde8651e87d7ead3d2b3e5d250ce85815ae2254a1aa8d",
+      "gitBlobAtCurrent": "453c5600a21862df3b91ed4e4ed15ddc109f0985",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_TRAMO_VISIBLE",
+      "observation": "WhatsApp y Revisión semanal/Weekly check-in completos en el tramo desplazado. No se activó la acción."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-chat-2026-11-27/chat-whatsapp-scrolled-en-dark-320.png",
+      "sha256": "15fe0791b8e310602a82c1f48ee5846394114c12f23888987d4b6ec0c7a3d293",
+      "gitBlobAtCurrent": "a3da478b2543b876162dc58a73d80192bba20313",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        860
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_TRAMO_VISIBLE",
+      "observation": "WhatsApp y Revisión semanal/Weekly check-in completos en el tramo desplazado. No se activó la acción."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-coach-2026-11-27/coach-es-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-coach-2026-11-27/coach-es-light-390.png",
+      "sha256": "f1ecef1e2554cc5e7bcbabdcf7ae028b69f04e1ff3aa82f7cad4336f22bcbd7c",
+      "gitBlobAtCurrent": "9f1fa828334e8a16d05c3eeee673cf951767aa10",
+      "lastBlobChangeCommit": "226b5e7ab4ec3ea8d290485858fb74ba1b9a8cb7",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "PENDIENTE_RECAPTURA",
+      "observation": "PNG Coach histórico 226b5e7 con toast rojo sobre navegación; no es evidencia nueva de las correcciones posteriores."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-coach-2026-11-27/coach-es-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-coach-2026-11-27/coach-es-dark-390.png",
+      "sha256": "62b7f7207309b2cd9036e8700d25e4788725d11b7d59f7fc61b608b694b130fd",
+      "gitBlobAtCurrent": "c537de742b0842f0ca632ba66d9e54edf19ed785",
+      "lastBlobChangeCommit": "226b5e7ab4ec3ea8d290485858fb74ba1b9a8cb7",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "PENDIENTE_RECAPTURA",
+      "observation": "PNG Coach histórico 226b5e7 con toast rojo sobre navegación; no es evidencia nueva de las correcciones posteriores."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/21-coach-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/21-coach-light-390.png",
+      "sha256": "7f0e9ef5005560daeb120984383487c6e864465dbb62097c214f1e94f56326d1",
+      "gitBlobAtCurrent": "65c2a0c44d9286dd54d1e91778df2b333d7fb32c",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/22-coach-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/22-coach-dark-390.png",
+      "sha256": "a3bdb1f26f111da7973fdce7450c6f491d4d9cfb9c709c043b70068f02943f6a",
+      "gitBlobAtCurrent": "512d2c6a1dda9e9dcd5dbaefbe8bdd809f7d0c3a",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/31-formulario-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/31-formulario-light-390.png",
+      "sha256": "f296af55fb0b8c7c32291ab58d911bc710cdd7765dd1921c401105510c57b315",
+      "gitBlobAtCurrent": "edffe0c5a3460a43a7f0b737be2c25daea571a63",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/33-seguimiento-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/33-seguimiento-light-390.png",
+      "sha256": "a1a7c00c4e9d6a2078a66c14670a58e2e949f0dadad0ad1d7fdd40c48d6c97d6",
+      "gitBlobAtCurrent": "0cf405069c9035645f7b97cc51cf7b97415c5edf",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/35-chat-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/35-chat-light-390.png",
+      "sha256": "85056ac479dcd8a9859ee1d331b82ddec6fdfda100dcad96cf6de5d5be24311f",
+      "gitBlobAtCurrent": "ec28256c67562f6bbdedc9c1606427d11421f874",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/45-formulario-send-error-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/45-formulario-send-error-dark-390.png",
+      "sha256": "f39717f3740e91447b7808b2ac0e318719215495346a62dafc9ac9077091b7af",
+      "gitBlobAtCurrent": "2d98282e2be2579912edc696dcc2d3044f18fb50",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        780,
+        1688
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/53-formulario-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/53-formulario-en-dark-320.png",
+      "sha256": "4872376c01b2712a14595e7c830dd29ed2752dc0f32b0aa1fe5e1b8d0e5c74bb",
+      "gitBlobAtCurrent": "244ac21183f43a55767730163ebb3c65b46466f7",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/55-formulario-review-en-light-320-text200.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/55-formulario-review-en-light-320-text200.png",
+      "sha256": "c5554760809a31b04f0ee73e64e2dc1f1bc6e972b491762f615410f517a40515",
+      "gitBlobAtCurrent": "704be31a732ee474b69c02e52df7bd621bd4a71a",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/60-seguimiento-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/60-seguimiento-en-dark-320.png",
+      "sha256": "ca527adc1d40846ddd19539dcb5e3bdec07d018a1cb408fc316deca903e92335",
+      "gitBlobAtCurrent": "cd44fce5d225195a5fa541887fdfc434d0b994aa",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/61-chat-en-dark-320.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/revision-editorial-2026-11-26/aprobados/sesion-2-62-pantallas-27/61-chat-en-dark-320.png",
+      "sha256": "f43e163615a2f77c22bf284107deee1f877dec0347ee3d7b86b9e8fb6ac071f7",
+      "gitBlobAtCurrent": "23a9b50bf05a0255ea3d358583f231efaa30bcd7",
+      "lastBlobChangeCommit": "49fa91560048da612457da982bbd85233b9b838c",
+      "opened": true,
+      "kind": "approved-reference",
+      "dimensions": [
+        640,
+        1400
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REFERENCE_OPENED",
+      "observation": "Referencia aprobada preservada; no se modifica ni se vuelve a aprobar."
+    },
+    {
+      "file": "src/app/intake.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/app/intake.tsx",
+      "sha256": "b7e85a43aed3861f66e0bac2f624f47c050a5c692b8c72b97d58afb0ee2c504f",
+      "gitBlobAtCurrent": "6068668ca1ba262e7f3dccd39493fa7326a8ae65",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/app/chat.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/app/chat.tsx",
+      "sha256": "35a42656e53f1431c9bfe0e53a38f4a7b8cd0883189fa0c58fe33d918d83313b",
+      "gitBlobAtCurrent": "4c91b9ee5290d329527959661a711dc208a1d948",
+      "lastBlobChangeCommit": "82e230682c7590546da4fad218f8167d1d9db119",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/app/(tabs)/coach.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/app/(tabs)/coach.tsx",
+      "sha256": "1b31336ccabcdd414bfe28a73a9e319cfb5f7e3fd608ad7e82d4be4b5e865a6c",
+      "gitBlobAtCurrent": "4d0c67725ccb3fa7c68a74ef4191e01c2acabfc4",
+      "lastBlobChangeCommit": "3cdc428f58be6747c0bc011c391d7bb8643e5943",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/app/_layout.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/app/_layout.tsx",
+      "sha256": "c9486fe94f84906c97ef0b0dd2e428f0e80c853bfba5622c02a91fa8a561a1e8",
+      "gitBlobAtCurrent": "3c2632eb79d1426de30c0b96631cfc567b426ccf",
+      "lastBlobChangeCommit": "91b03f08944c2c5a5d3bc6910ae254551b37bc74",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/components/seguimientoEditorial.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/components/seguimientoEditorial.tsx",
+      "sha256": "2351f22fbab5402b9b5207f4d70f74a99ce1e102a88a3f3dc4ff14b60e04d579",
+      "gitBlobAtCurrent": "62dc6a61e4e84061eee0987e4aa1e1f27e7252f0",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/components/coachEditorial.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/components/coachEditorial.tsx",
+      "sha256": "aebaaa9c95f7dfc597dff2127dc75b3f86837a77e337140a81c43125932eef28",
+      "gitBlobAtCurrent": "0e840618a79764f067f7fdb09b5dd5ec831a4908",
+      "lastBlobChangeCommit": "226b5e7ab4ec3ea8d290485858fb74ba1b9a8cb7",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/lib/intakeQuestions.ts",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/lib/intakeQuestions.ts",
+      "sha256": "d776555ec673eb61bcc6eb52fa104395b3c466d1a28188483762163b6b14ec7d",
+      "gitBlobAtCurrent": "253cf6af5fcc46c477489d7fb6d3348ea704e359",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/lib/intakeDraft.ts",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/lib/intakeDraft.ts",
+      "sha256": "2b1a6a962129093556812693adf9745afde1470e9f4e892e852b5d1ff768a935",
+      "gitBlobAtCurrent": "98385a9b8be8581722dd3a2056719fc55bc834f0",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/lib/decorativeSvg.ts",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/lib/decorativeSvg.ts",
+      "sha256": "09b2ecc485823fa22bfcf3d29675dadf545448f6555165f485eb79602b53da75",
+      "gitBlobAtCurrent": "ecd434b927c1f55aa144fec3c73f3f52c181b847",
+      "lastBlobChangeCommit": "8c68ed8caf9cdcdaf2f8bbbae9d99abd577030e3",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/components/TabIcon.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/components/TabIcon.tsx",
+      "sha256": "f8592f865d6f000b2b3c34189ded53629940f818c04237563034fcde98003260",
+      "gitBlobAtCurrent": "8b78479852a81ce17701f1d439dd6b73691fa49c",
+      "lastBlobChangeCommit": "8c68ed8caf9cdcdaf2f8bbbae9d99abd577030e3",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/config.ts",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/config.ts",
+      "sha256": "a97ff5feca86373dc46cea9b7c94e26a573341cd54096c5183f9c32635fd7f71",
+      "gitBlobAtCurrent": "713c356bfc762b0eb61ecaad8a097f639f0cb4cc",
+      "lastBlobChangeCommit": "b30103f7e32cdd9995348ca47d776b4d8347ca53",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/i18n/es.ts",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/i18n/es.ts",
+      "sha256": "4537f8dfaf6897ac9dc45eac26e4bdf3fce35ee7bb2e67e52d0ca2cb633e7b6b",
+      "gitBlobAtCurrent": "dbf58eb350810befea0d05ff5d0a90304248c5c2",
+      "lastBlobChangeCommit": "b5b0c84ae301855af2fef8e89092e7694e929dc5",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/i18n/en.ts",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/i18n/en.ts",
+      "sha256": "99716bcd6b25407521788896903b44f54c50a2c74b137f049b2f8bdc0d30f2b1",
+      "gitBlobAtCurrent": "0492e65a21d6ee03ab2bf4e777c57e103a166a47",
+      "lastBlobChangeCommit": "b5b0c84ae301855af2fef8e89092e7694e929dc5",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/__tests__/screens/intake.test.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/__tests__/screens/intake.test.tsx",
+      "sha256": "17aabc5e4642ece0c45aa5dc76d6f7a89bdf4ce64b7b631d6f27bb6970ddf390",
+      "gitBlobAtCurrent": "7a7e210e4941285223c7fec5401c4b6ffa9751b8",
+      "lastBlobChangeCommit": "22bada89c54d03a568a09be6d39e3468a95dc459",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/__tests__/screens/noTestsInRouter.test.ts",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/__tests__/screens/noTestsInRouter.test.ts",
+      "sha256": "4e27180197686550dd03abd4b9b0d1a8d50629e9715b296fd2627cf26d06d4ba",
+      "gitBlobAtCurrent": "3baace99dc194fde350781bb944c44c65ff9da10",
+      "lastBlobChangeCommit": "22bada89c54d03a568a09be6d39e3468a95dc459",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/components/__tests__/seguimientoEditorial.test.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/components/__tests__/seguimientoEditorial.test.tsx",
+      "sha256": "b90e83ff5dd9f2b559695d17f783b724d7f196eb76f7e0ebf394da93b918b656",
+      "gitBlobAtCurrent": "f44c8ad395faab68d3a19f0fec059724215699a6",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/31-formulario-es-light-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/31-formulario-es-light-390.png",
+      "sha256": "b2f7bf628da06d0938475d1fe6e1527483151e6baf4b40521624f9e98e435b12",
+      "gitBlobAtCurrent": "a41c0c7e2e8f722f5e0d5e0ea528a79d13b6a782",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_ENTRADA_LIMPIA",
+      "observation": "Primera pregunta ES sin aviso de validación inicial, en contraste con las dos capturas validacion-*."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/32-formulario-es-dark-390.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/32-formulario-es-dark-390.png",
+      "sha256": "9355de2ecfb01adb6caf6f512fc106649ec30875a800c556184a8383053f8c34",
+      "gitBlobAtCurrent": "df905f9f854c831ee4ec8c56de73a6431a333faf",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        390,
+        844
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "RESUELTO_ENTRADA_LIMPIA",
+      "observation": "Primera pregunta ES sin aviso de validación inicial, en contraste con las dos capturas validacion-*."
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/55-formulario-review-en-light-320-text200.png",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/assets/ui/qa/sesion2-formulario-2026-11-27/55-formulario-review-en-light-320-text200.png",
+      "sha256": "986d99e07280596de9901a58e674fa22613124677f54af0f06cb214da756aefc",
+      "gitBlobAtCurrent": "6845b0b95f68f4d93b7afcba5296e8fb8dd175ea",
+      "lastBlobChangeCommit": "78e634a9655c9a3a8974f499aab5694006d74f3b",
+      "opened": true,
+      "kind": "web-capture",
+      "dimensions": [
+        320,
+        2600
+      ],
+      "inspectionMethod": "view_image, original existing file, full bitmap; no regenerated or composite image",
+      "captureSourceCommit": null,
+      "commitMeaning": "Git commit that last added/replaced this PNG blob; source commit/fixture used at capture is not independently recorded per artifact.",
+      "scopeVerdict": "REVISAR_EVIDENCIA_200",
+      "observation": "Primeras 1900 filas RGBA idénticas a la matriz nominal EN320; el nombre text200 no acredita ampliación."
+    },
+    {
+      "file": "src/components/chatView.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/components/chatView.tsx",
+      "sha256": "bb660a9e994476683f91799607cf24452b039c43f4a579fc8a1ea50ba762e04b",
+      "gitBlobAtCurrent": "54b674acf128f04547a3b057673c28965b3d2807",
+      "lastBlobChangeCommit": "82e230682c7590546da4fad218f8167d1d9db119",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/components/formEditorial.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/components/formEditorial.tsx",
+      "sha256": "3b2267260b71eedfa23d51443b21c4642a657ae92f3044102e04c0fa0d547e5a",
+      "gitBlobAtCurrent": "b408f6d2a606a739902f33213ddc01c3f425b64f",
+      "lastBlobChangeCommit": "9e0a088d26ac726c1d7300112d069fb7c4bb7e7c",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/lib/__tests__/intakeQuestions.test.ts",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/lib/__tests__/intakeQuestions.test.ts",
+      "sha256": "14e74b80dd3b9cc9c3ef6cfe51fe35e819810984f64b6e81e092ff5079a5e1ad",
+      "gitBlobAtCurrent": "b5911274447e90b8f46ae8a22de5b5096a82f750",
+      "lastBlobChangeCommit": "b5b0c84ae301855af2fef8e89092e7694e929dc5",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    },
+    {
+      "file": "src/components/AppHeader.tsx",
+      "localPath": "/workspace/cotejo-sesion2-fuente-9cc02a2/src/components/AppHeader.tsx",
+      "sha256": "06e79fa40e4bd9c7da3a5cb0e63985abfd95fbe6c458c331159f91e6e4f2db80",
+      "gitBlobAtCurrent": "01e96833b5e3b00abf9595efdb60c6ddca0cb175",
+      "lastBlobChangeCommit": "b30103f7e32cdd9995348ca47d776b4d8347ca53",
+      "opened": false,
+      "kind": "current-source",
+      "inspectionMethod": "Read-only source excerpts/diffs; no code execution"
+    }
+  ],
+  "sourceInspection": "Current source excerpts and correction/test definitions inspected; test existence is not a rerun result. Claude reports 1181 passing tests in room; this reviewer does not reattribute them as own execution.",
+  "limits": [
+    "PNG shows UI state, not the action sequence, real server receipt, successful durable write, or native navigation.",
+    "Spanish chat message bodies are user/fixture content; English UI labels/localized dates do not require translating stored messages.",
+    "Ready/Seguimiento PNG 320 × 844, long summaries 1900/1500/2600 high, and approved 2× PNGs have different framing; no pixel-identical layout or 320 × 700 coverage asserted.",
+    "No full font-size/contrast instrumental check from raster; observed typography/layout differences are not a new accessibility certification.",
+    "Does not reopen or revoke approval of 62 design PNGs, change src/approved/shared docs, or close 29 supplement comparisons assigned to root."
+  ]
+}
