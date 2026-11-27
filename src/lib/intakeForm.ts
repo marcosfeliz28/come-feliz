@@ -2,7 +2,7 @@
  * The health form and the plan questionnaire a client fills before Marcos prepares a personalized plan
  * (docs/FASE_C_PLAN_PERSONALIZADO.md). Shared by the app (it draws the form and encrypts the answers) and by
  * Marcos's program (it opens and shows them). The questions come from a JSON reviewed by Marcos (package D of
- * docs/INSTRUCTIVO_CHATGPT_2026-11-24.md); until then, the PROVISIONAL questions below. No diagnoses or medicines.
+ * docs/INSTRUCTIVO_CHATGPT_2026-11-24.md); until then, the PROVISIONAL ones of src/lib/intakeQuestions.ts. No diagnoses or medicines.
  */
 
 export const QUESTION_TYPES = ['una', 'varias', 'texto', 'numero', 'si_no'] as const;
@@ -112,18 +112,3 @@ export function answerText(a: Answer | null): string {
   if (typeof a === 'boolean') return a ? 'Sí' : 'No';
   return String(a);
 }
-
-/** PROVISIONAL questions until Marcos approves the reviewed ones (package D1 of the ChatGPT instructions). */
-export const PROVISIONAL_QUESTIONS: Question[] = [
-  { id: 'objetivo', pregunta: '¿Cuál es tu objetivo principal?', tipo: 'una', opciones: ['Bajar grasa', 'Ganar músculo', 'Mantenerme y sentirme mejor'], obligatoria: true },
-  { id: 'experiencia', pregunta: '¿Cuánta experiencia tienes entrenando?', tipo: 'una', opciones: ['Ninguna', 'Algo (menos de 6 meses)', 'Bastante (más de 6 meses)'], obligatoria: true },
-  { id: 'dias', pregunta: '¿Cuántos días a la semana puedes entrenar?', tipo: 'una', opciones: ['2', '3', '4', '5 o más'], obligatoria: true },
-  { id: 'lugar', pregunta: '¿Dónde vas a entrenar?', tipo: 'una', opciones: ['En casa sin equipo', 'En casa con algo de equipo', 'En el gimnasio'], obligatoria: true },
-  { id: 'comidas', pregunta: '¿Cuántas comidas haces al día?', tipo: 'una', opciones: ['3', '4', '5'], obligatoria: true },
-  { id: 'no_come', pregunta: '¿Qué alimentos no comes o no te gustan?', tipo: 'texto', obligatoria: false },
-  { id: 'alergias', pregunta: '¿Tienes alguna alergia a alimentos?', tipo: 'si_no', obligatoria: true, ayuda: 'Si dices que sí, cuéntaselo a Marcos en la siguiente pregunta.' },
-  { id: 'limitaciones', pregunta: '¿Algún dolor o lesión que limite el ejercicio? ¿Algo más que Marcos deba saber?', tipo: 'texto', obligatoria: false },
-];
-
-export const INTAKE_CONFIRMATION =
-  'Entiendo que Marcos es coach de entrenamiento, no médico ni nutricionista, y que si tengo una condición de salud debo consultar con mi médico antes de empezar.';

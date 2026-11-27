@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 
@@ -11,7 +11,8 @@ import { getLinkedAccount } from '../lib/accountState';
 import { ApiError, plansIntake } from '../lib/api';
 import { chatDeps } from '../lib/chatDeps';
 import { clearIntakeDraft, loadIntakeDraft, saveIntakeDraft, type IntakeDraftStore } from '../lib/intakeDraft';
-import { answerText, cleanAnswer, INTAKE_CONFIRMATION, PROVISIONAL_QUESTIONS, type Answer, type Question } from '../lib/intakeForm';
+import { answerText, cleanAnswer, type Answer, type Question } from '../lib/intakeForm';
+import { allProvisionalQuestions, intakeConfirmation, provisionalQuestions } from '../lib/intakeQuestions';
 import { sendIntake } from '../lib/intakeSend';
 import { syncPlans } from '../lib/planSyncRunner';
 
@@ -20,12 +21,11 @@ import { syncPlans } from '../lib/planSyncRunner';
  * the answers, the confirmation that Marcos is not a doctor or a nutritionist, and «Enviar». The answers are sealed
  * on this phone (src/lib/intakeSend.ts); the server only stores the box. Behind FEATURES.plansStore or plansPreview.
  *
- * TODO(Fase C): PROVISIONAL_QUESTIONS are placeholders. When Marcos approves the reviewed questionnaire
- * (formulario-salud.json and cuestionario-plan.json, package D of docs/INSTRUCTIVO_CHATGPT_2026-11-24.md), load
- * them from there with parseQuestions(). Their texts are Spanish for now, like INTAKE_CONFIRMATION.
+ * TODO(Fase C): the questions (src/lib/intakeQuestions.ts, texts in the translations) are provisional. When Marcos approves
+ * the reviewed questionnaire (formulario-salud.json and cuestionario-plan.json, package D of docs/INSTRUCTIVO_CHATGPT_2026-11-24.md),
+ * load them from there with parseQuestions().
  */
 
-const QUESTIONS: Question[] = PROVISIONAL_QUESTIONS;
 /** The draft stays in the local kv table, device-only (src/lib/backup.ts). */
 const draftStore: IntakeDraftStore = { get: kvGet, set: kvSet, remove: kvDelete };
 /** The states in which the form can still be sent (server: a plan in form_pending or in_review). */
@@ -35,7 +35,9 @@ type Problem = 'keyRequired' | 'chatOff' | 'wrongState' | 'notFound' | 'rateLimi
 type Loaded = 'loading' | 'missing' | 'closed' | 'ok';
 
 export default function IntakeScreen() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const locale = i18n.language === 'en' ? 'en' : 'es';
+  const QUESTIONS = useMemo(() => provisionalQuestions(locale), [locale]);
   const params = useLocalSearchParams<{ serviceId?: string }>();
   const serviceId = typeof params.serviceId === 'string' ? params.serviceId : '';
   const coach = BRAND.coachName.split(' ')[0];
@@ -49,13 +51,15 @@ export default function IntakeScreen() {
   const [sent, setSent] = useState(false);
   const [returnToReview, setReturnToReview] = useState(false);
   const [askClear, setAskClear] = useState(false);
+  // The validation notice waits for the person to touch the answer or to try to continue.
+  const [tried, setTried] = useState(false);
   const k = useFormTokens();
   // The draft is only written after the saved one has been read back, and never once the form is sent.
   const draftReady = useRef(false);
 
   useEffect(() => {
     let live = true;
-    Promise.all([getLinkedAccount(), serviceId ? getService(serviceId) : Promise.resolve(null), serviceId ? loadIntakeDraft(draftStore, serviceId, QUESTIONS) : Promise.resolve(null)])
+    Promise.all([getLinkedAccount(), serviceId ? getService(serviceId) : Promise.resolve(null), serviceId ? loadIntakeDraft(draftStore, serviceId, QUESTIONS, allProvisionalQuestions()) : Promise.resolve(null)])
       .then(([account, service, draft]) => {
         if (!live) return;
         if (draft) {
@@ -72,12 +76,12 @@ export default function IntakeScreen() {
     return () => {
       live = false;
     };
-  }, [serviceId]);
+  }, [serviceId, QUESTIONS]);
 
   useEffect(() => {
     if (!draftReady.current || sent || !serviceId) return;
     void saveIntakeDraft(draftStore, serviceId, QUESTIONS, answers, step);
-  }, [answers, step, sent, serviceId]);
+  }, [answers, step, sent, serviceId, QUESTIONS]);
 
   if (!(FEATURES.plansStore || FEATURES.plansPreview)) return null;
 
@@ -103,6 +107,7 @@ export default function IntakeScreen() {
   const setAnswer = (id: string, value: unknown) => {
     setAnswers((a) => ({ ...a, [id]: value }));
     setProblem(null);
+    setTried(true);
   };
 
   const toggleMulti = (id: string, option: string) => {
@@ -141,6 +146,11 @@ export default function IntakeScreen() {
 
   const lastStep = step === total - 1;
   const goNext = () => {
+    if (!passes(current)) {
+      setTried(true);
+      return;
+    }
+    setTried(false);
     if (returnToReview || lastStep) {
       setReturnToReview(false);
       setStep(total);
@@ -148,6 +158,7 @@ export default function IntakeScreen() {
   };
   const editAnswer = (i: number) => {
     setProblem(null);
+    setTried(false);
     setReturnToReview(true);
     setStep(i);
   };
@@ -212,13 +223,15 @@ export default function IntakeScreen() {
             />
           </View>
 
-          {!passes(current) && <FormAlert text={check(current).ok ? t('intake.missing') : t('intake.invalid')} />}
+          {tried && !passes(current) && <FormAlert text={check(current).ok ? t('intake.missing') : t('intake.invalid')} />}
 
           <FormActionPair>
-            <FormButton variant="secondary" title={t('intake.previous')} disabled={step === 0} onPress={() => setStep((s) => Math.max(0, s - 1))} style={{ flexGrow: 1, flexBasis: 120 }} />
+            <FormButton variant="secondary" title={t('intake.previous')} disabled={step === 0} onPress={() => {
+                setTried(false);
+                setStep((s) => Math.max(0, s - 1));
+              }} style={{ flexGrow: 1, flexBasis: 120 }} />
             <FormButton
               title={returnToReview ? t('intake.saveChange') : lastStep ? t('intake.reviewAnswers') : t('intake.next')}
-              disabled={!passes(current)}
               onPress={goNext}
               style={{ flexGrow: 1, flexBasis: 120 }}
             />
@@ -234,7 +247,7 @@ export default function IntakeScreen() {
           <View>
             {QUESTIONS.map((q, i) => {
               const c = check(q);
-              const shown = !c.ok ? t('intake.invalid') : c.value === null ? t(q.obligatoria ? 'intake.noAnswer' : 'intake.noAnswerOptional') : answerText(c.value);
+              const shown = !c.ok ? t('intake.invalid') : c.value === null ? t(q.obligatoria ? 'intake.noAnswer' : 'intake.noAnswerOptional') : typeof c.value === 'boolean' ? t(c.value ? 'intake.yes' : 'intake.no') : answerText(c.value);
               return (
                 <View key={q.id} style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 4, paddingVertical: 16, borderBottomWidth: 1, borderBottomColor: k.line }}>
                   <View style={{ flex: 1, flexBasis: 160, gap: 5 }}>
@@ -249,8 +262,8 @@ export default function IntakeScreen() {
 
           <View style={{ gap: 16 }}>
             <FormSectionTitle>{t('intake.beforeSending')}</FormSectionTitle>
-            <FormChoice multi label={INTAKE_CONFIRMATION} selected={confirmed} onPress={() => setConfirmed(!confirmed)} />
-            {problem && <FormAlert title={t('intake.sendFailed')} text={t(`intake.${problem}`)} />}
+            <FormChoice multi label={intakeConfirmation(locale)} selected={confirmed} onPress={() => setConfirmed(!confirmed)} />
+            {problem && <FormAlert title={t('intake.sendFailed')} text={`${t(`intake.${problem}`)} ${t('intake.draftSaved')}`} />}
             {!allPass && <FormAlert title={t('intake.reviewMissingTitle')} text={t('intake.missing')} />}
             <FormButton
               title={sending ? t('intake.sending') : problem ? t('intake.retry') : t('intake.send', { coach })}

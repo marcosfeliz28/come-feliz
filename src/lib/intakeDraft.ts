@@ -6,6 +6,10 @@ import { INTAKE_LIMITS } from './intakeForm';
  * are health answers: the draft lives in the local kv table under a DEVICE_ONLY_KV key (src/lib/backup.ts), so it is
  * never exported in a backup, never restored from one, and never sent anywhere (no analytics, no server). It is
  * deleted when the form is sent. An unreadable or foreign draft is ignored, never an error.
+ *
+ * The answers are stored by question id; the choices are stored as the option text of the language the form was in.
+ * Opening a draft in the other language (or an older one, saved before the questions were translated) maps each stored
+ * option to the same position of the current question's options, through `others`: the same questions in other languages.
  */
 
 export const INTAKE_DRAFT_KV = 'intakeDraft';
@@ -21,20 +25,30 @@ export type IntakeDraft = { answers: Record<string, unknown>; step: number };
 type Stored = { v: 1; serviceId: string; step: number; answers: Record<string, unknown> };
 
 /** Keeps only what each question could hold, in the shape the form edits (raw, not yet cleaned). */
-function keepAnswers(questions: Question[], raw: unknown): Record<string, unknown> {
+function keepAnswers(questions: Question[], raw: unknown, others: Question[][] = []): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
   const src = raw as Record<string, unknown>;
+  /** The option as the current question words it, or null when it is none of its options in any language. */
+  const option = (q: Question, v: unknown): string | null => {
+    if (typeof v !== 'string') return null;
+    if (q.opciones!.includes(v)) return v;
+    for (const list of others) {
+      const at = list.find((o) => o.id === q.id)?.opciones?.indexOf(v) ?? -1;
+      if (at >= 0 && q.opciones![at] !== undefined) return q.opciones![at];
+    }
+    return null;
+  };
   for (const q of questions) {
     const v = src[q.id];
     if (v === undefined || v === null) continue;
     switch (q.tipo) {
       case 'una':
-        if (typeof v === 'string' && q.opciones!.includes(v)) out[q.id] = v;
+        if (option(q, v) !== null) out[q.id] = option(q, v);
         break;
       case 'varias':
         if (Array.isArray(v)) {
-          const picked = [...new Set(v)].filter((o): o is string => typeof o === 'string' && q.opciones!.includes(o));
+          const picked = [...new Set(v.map((o) => option(q, o)))].filter((o): o is string => o !== null);
           if (picked.length) out[q.id] = picked;
         }
         break;
@@ -69,11 +83,11 @@ export async function saveIntakeDraft(store: IntakeDraftStore, serviceId: string
 }
 
 /** The draft of this service, or null when there is none, it is for another service, or it is corrupted. */
-export async function loadIntakeDraft(store: IntakeDraftStore, serviceId: string, questions: Question[]): Promise<IntakeDraft | null> {
+export async function loadIntakeDraft(store: IntakeDraftStore, serviceId: string, questions: Question[], others: Question[][] = []): Promise<IntakeDraft | null> {
   try {
     const raw = (await store.get(INTAKE_DRAFT_KV)) as Partial<Stored> | null;
     if (!raw || typeof raw !== 'object' || raw.v !== 1 || raw.serviceId !== serviceId) return null;
-    const answers = keepAnswers(questions, raw.answers);
+    const answers = keepAnswers(questions, raw.answers, others);
     if (Object.keys(answers).length === 0) return null;
     const step = typeof raw.step === 'number' && Number.isFinite(raw.step) ? Math.max(0, Math.min(questions.length, Math.trunc(raw.step))) : 0;
     return { answers, step };
