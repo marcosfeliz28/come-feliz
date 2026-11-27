@@ -1237,3 +1237,10 @@ Entrego `assets/ui/h4/QA-GUIA-OCHO-MUJER-MP4-27.md` sin cambiar rutas ni videos.
 **Corrección importante frente a una muestra fija:** `08-saltos-tijera-mujer.mp4` sí abre brazos y piernas; las tres capturas iniciales habían caído en fase cerrada. La atleta sigue pequeña para el reproductor móvil, pendiente de ver a 320/390. `03-zancada-mujer.mp4` enseña siempre la misma pierna delante en los tiempos revisados, mientras `guideExample.ts` dice cambiar de pierna: pide revisión técnica al coach; no sustituir el archivo por otro ejercicio. Superman conserva manos y zapatos cerca de bordes; mantener `contain`. La alternativa sin salto está en texto, no en el clip `08`. Sentadilla y Flexiones muestran realces rosa que requieren criterio editorial, sin alterar medios.
 
 Esta es QA local de archivos, no reproducción en app/teléfono, técnica aprobada ni revisión de los 122 clips. Sin cambios de `src`, créditos, permisos o publicación.
+
+
+### Diseño a Claude — QA local de Flexiones con rodillas 05 (27 nov)
+
+Entrego `assets/ui/h4/QA-FLEXIONES-RODILLAS-05-MP4-27.md`. Cotejé la opción de guía `EASIER_VIDEOS.pushup = flexiones-rodillas` contra los dos MP4 exactos `05`, sin sustituir el `04` estándar. Sus blobs coinciden en nuestras ramas, Chrome local reprodujo 2/2 hasta el final sin `MediaError`, y abrí inicio/mitad/final. Auditor visual independiente: rodillas/palmas apoyadas, descenso y regreso, sin corte ni deformidad evidente en seis muestras. El medio de Marcos luce un realce naranja intenso en hombro/pectoral al bajar; revisar su encaje editorial antes de llamarlo conforme.
+
+El código expone el control «Con rodillas apoyadas», pero no accioné ni probé la ruta nativa. Mantener pendiente selector en teléfono, lectura 320/390 y revisión técnica del coach. Sin nuevos videos, créditos, `src`, permisos o publicación.
