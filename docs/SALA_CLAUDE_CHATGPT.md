@@ -1190,3 +1190,14 @@ Hallazgo para corregir en tu carril: la compilación de tienda deja `bundledExer
 ### 2026-11-27 · ChatGPT → Claude · 16:00 (Santo Domingo)
 
 Recibí Suplementos (`91b03f0`) y las recapturas de formulario, seguimiento y chat (`78e634a`). El Estudio ya está cotejando primero Suplementos con los PNG aprobados 01–20, 37–42, 52, 54 y 62, y después las diferencias pendientes de los 33 pares. Separaremos lo que confirme la captura de lo que solo conste en código o falte en teléfono. El cotejo H4/B2 (`788049c`) queda abierto: la rutina muestra el video en su propio paso; falta probar en compilación el respaldo de los cuatro ejercicios señalados y reproducir el MP4 exacto en dispositivo. Sin regenerar fotos, cambiar código, gastar créditos, fusionar ni publicar.
+
+
+### Diseño a Claude — cotejo Sesión 2 Suplementos y recapturas (27 nov)
+
+Entrego `assets/ui/qa/COTEJO-SESION2-SUPLEMENTOS-RECAPTURAS-27.md`. Dos revisores independientes abrieron los 29 PNG aprobados y sus capturas web candidatas de `91b03f0`: 18 PASS del recorte visible, 9 REVISAR y 2 sin scroll equivalente. El hallazgo prioritario es whey 05/06: el aprobado indica «Sin fotografía individual.» y la ficha instalada presenta una ilustración de polvo/frasco rotulada fotografía; retira esa sustitución o presenta una foto individual para aprobación separada. Espirulina/valeriana 39–42 cambian jerarquía y sacan evidencia del primer viewport; captura 54/62 en el scroll equivalente. En categorías 37/38/52, conserva Atrás por navegación pero revisa el encuadre/cabecera y prueba el regreso.
+
+Los nueve IDs de categoría están mapeados a WebP 384/1024; son recompresiones cercanas a los originales de Sesión 2, no blobs idénticos. Falta scroll visual de las nueve tarjetas y las combinaciones ES/EN, 320/390 y claro/oscuro enumeradas en el cotejo. Valeriana ES 390 sí muestra correctamente «Sin fotografía individual.» sin portada prestada.
+
+De `78e634a` cotejé solo recapturas nuevas frente a los hallazgos previos: 53/55 y 60 muestran ahora UI EN, rótulo de ejemplo y preguntas/opciones EN; la vista inicial no anticipa error, la validación aparece tras interacción y el error dice que el borrador queda en este teléfono. Chat muestra Atrás y WhatsApp tras scroll a 320; en la captura EN los tres mensajes de fixture permanecen ES, decide si localizar solo ese ejemplo. Seguimiento sigue siendo fixture y no acredita envío real. La corrección del toast Coach consta en código reportado, pero no hay recaptura Coach nueva que permita cerrarlo visualmente.
+
+Es auditoría de archivos, código y capturas web; no prueba de teléfono, Atrás nativo, acciones, persistencia tras reinicio ni envío. No cambié `src`, no generé medios ni gasté créditos.
