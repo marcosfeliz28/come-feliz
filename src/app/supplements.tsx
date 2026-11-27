@@ -1,122 +1,251 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router, Stack } from 'expo-router';
 import { memo, useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, Platform, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { FlatList, Image, Platform, Pressable, TextInput, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { SupplementCategoryIcon } from '../components/SupplementCategoryIcon';
-import { SupplementNotice } from '../components/SupplementNotice';
-import { Card, Chip, Divider, EmptyState, Field, ListRow, PageHeader, SectionTitle } from '../components/ui';
+import { SUPPLEMENT_CATEGORY_PHOTOS } from '../components/supplementImages';
+import {
+  BodyText,
+  Meta,
+  SuppButton,
+  SuppH2,
+  SuppHeader,
+  SuppHeading,
+  sz,
+  useControlColor,
+  useLargeText,
+  useSuppMetrics,
+} from '../components/supplementsEditorial';
+import { DisplayText } from '../components/editorial';
+import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { allSupplements } from '../lib/supplementCatalog';
 import { searchSupplements, SUPPLEMENT_CATEGORIES, type Supplement, type SupplementCategory } from '../lib/supplements';
-import { CONTENT_MAX_WIDTH, radius, screenPadding, spacing, useColors } from '../theme';
+import { CONTENT_MAX_WIDTH, FONT_FAMILY, useColors } from '../theme';
 
-type RowProps = { id: string; title: string; subtitle: string; category: SupplementCategory; first: boolean; last: boolean };
+type RowProps = { id: string; title: string; meta: string; a11y: string; first: boolean };
 
-/** One catalog row. It draws its slice of the list «card» (side borders, rounded ends) so the look matches a single Card. */
-const SupplementRow = memo(function SupplementRow({ id, title, subtitle, category, first, last }: RowProps) {
+/** One row of the ingredient index: name, «category · evidence» and an arrow, between hairlines. */
+const IndexRow = memo(function IndexRow({ id, title, meta, a11y, first }: RowProps) {
   const c = useColors();
   const onPress = useCallback(() => router.push({ pathname: '/supplement', params: { id } }), [id]);
   return (
-    <View
-      style={{
-        backgroundColor: c.surface,
-        borderColor: c.border,
-        borderLeftWidth: StyleSheet.hairlineWidth,
-        borderRightWidth: StyleSheet.hairlineWidth,
-        borderTopWidth: first ? StyleSheet.hairlineWidth : 0,
-        borderBottomWidth: last ? StyleSheet.hairlineWidth : 0,
-        borderTopLeftRadius: first ? radius.xl : 0,
-        borderTopRightRadius: first ? radius.xl : 0,
-        borderBottomLeftRadius: last ? radius.xl : 0,
-        borderBottomRightRadius: last ? radius.xl : 0,
-        paddingHorizontal: spacing.lg + 4,
-        paddingTop: first ? spacing.xs : 0,
-        paddingBottom: last ? spacing.xs : 0,
-      }}
+    <Pressable
+      onPress={onPress}
+      disabled={false}
+      accessibilityRole="button"
+      accessibilityLabel={a11y}
+      style={({ pressed }) => ({
+        minHeight: 77,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 13,
+        paddingVertical: 15,
+        borderTopWidth: first ? 0 : 1,
+        borderTopColor: c.edBorder,
+        opacity: pressed ? 0.7 : 1,
+      })}
     >
-      {!first && <Divider />}
-      <ListRow title={title} iconNode={<SupplementCategoryIcon category={category} size={32} />} subtitle={subtitle} chevron onPress={onPress} />
-    </View>
+      <View style={{ flex: 1, minWidth: 0 }}>
+        <DisplayText style={{ color: c.text, fontSize: sz(21), lineHeight: Math.round(sz(21) * 1.2), fontWeight: '600', letterSpacing: -sz(21) * 0.025 }}>{title}</DisplayText>
+        <Meta style={{ marginTop: 4 }}>{meta}</Meta>
+      </View>
+      <Ionicons name="arrow-forward" size={22} color={c.edPeach} accessibilityElementsHidden importantForAccessibility="no" />
+    </Pressable>
+  );
+});
+
+type TileProps = { category: SupplementCategory; name: string; count: number; a11y: string; selected: boolean; size: number; large: boolean; onPress: (c: SupplementCategory) => void };
+
+/** One category tile: its photograph (a rounded square), the name and how many entries it holds. A press filters the index. */
+const CategoryTile = memo(function CategoryTile({ category, name, count, a11y, selected, size, large, onPress }: TileProps) {
+  const c = useColors();
+  const photo = SUPPLEMENT_CATEGORY_PHOTOS[category];
+  return (
+    <Pressable
+      onPress={() => onPress(category)}
+      accessibilityRole="button"
+      accessibilityLabel={a11y}
+      accessibilityState={{ selected }}
+      style={({ pressed }) => ({ width: size, opacity: pressed ? 0.8 : 1 })}
+    >
+      <View style={{ width: size, height: size }}>
+        <Image
+          accessible={false}
+          source={photo ? (large ? photo.large : photo.small) : undefined}
+          style={{ width: size, height: size, borderRadius: 13, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edChart }}
+        />
+        {selected ? <View pointerEvents="none" style={{ position: 'absolute', top: -6, left: -6, right: -6, bottom: -6, borderRadius: 16, borderWidth: 3, borderColor: c.edPeach }} /> : null}
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 7, paddingTop: 10, minHeight: 52 }}>
+        <Text style={{ flex: 1, minWidth: 0, color: selected ? c.edPeach : c.text, fontSize: sz(16), lineHeight: sz(22), fontWeight: '600' }}>{name}</Text>
+        <Text style={{ color: c.edMuted, fontSize: sz(16), lineHeight: sz(22), fontWeight: '500', fontVariant: ['tabular-nums'] }}>{count}</Text>
+      </View>
+    </Pressable>
   );
 });
 
 /**
- * «Suplementos»: a neutral, sourced list of popular supplements. Search (no accents or case),
- * category chips, and each row says its evidence level in words. The medical notice stays on top.
- * The ~500 rows are virtualized (FlatList); the notice, search and filters are the list header.
+ * «Suplementos»: the catalog, built to the approved designs 37, 38 and 52. Search (no accents or case), the nine categories as
+ * photographed tiles, and the index of ingredients, each row saying its category and evidence level in words. The medical
+ * line stays on top. The ~500 rows are virtualized (FlatList); everything above them is the list header.
  */
 export default function SupplementsScreen() {
   const { t } = useTranslation();
   const locale = currentLocale();
   const c = useColors();
+  const control = useControlColor();
+  const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const pad = screenPadding(width);
+  const { pad, narrow } = useSuppMetrics();
+  const large = useLargeText();
   const all = allSupplements();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<SupplementCategory | null>(null);
+  const [focused, setFocused] = useState(false);
   const list = useMemo(() => searchSupplements(all, query, category, locale), [all, query, category, locale]);
+  const counts = useMemo(() => {
+    const m: Record<string, number> = {};
+    for (const s of all) m[s.category] = (m[s.category] ?? 0) + 1;
+    return m;
+  }, [all]);
+
+  const goBack = () => (router.canGoBack() ? router.back() : router.replace('/'));
+  const toggle = useCallback((k: SupplementCategory) => setCategory((cur) => (cur === k ? null : k)), []);
+  const clear = () => {
+    setQuery('');
+    setCategory(null);
+  };
+
+  const column = Math.min(width, CONTENT_MAX_WIDTH) - pad * 2;
+  const gapX = narrow ? 12 : 14;
+  const gapY = narrow ? 18 : 20;
+  const tile = large ? column : Math.floor((column - gapX) / 2);
 
   const keyExtractor = useCallback((s: Supplement) => s.id, []);
   const renderItem = useCallback(
     ({ item: s, index }: { item: Supplement; index: number }) => (
-      <SupplementRow
+      <IndexRow
         id={s.id}
         title={s.name[locale]}
-        category={s.category}
-        subtitle={`${t(`supplements.category.${s.category}`)} · ${t(`supplements.evidence.${s.evidence}`)}`}
+        meta={`${t(`supplements.category.${s.category}`)} · ${t(`supplements.evidence.${s.evidence}`)}`}
+        a11y={t('supplements.ed.openEntry', { name: s.name[locale] })}
         first={index === 0}
-        last={index === list.length - 1}
       />
     ),
-    [locale, t, list.length],
+    [locale, t],
   );
 
   const header = (
-    <View style={{ gap: spacing.xl, marginBottom: spacing.xl }}>
-      <Stack.Screen options={{ title: '' }} />
-      <PageHeader eyebrow={t('supplements.eyebrow')} title={t('supplements.title')} subtitle={t('supplements.intro')} />
+    <View style={{ gap: 24 }}>
+      <View>
+        <SuppHeading title={t('supplements.title')} lede={<Meta>{t('supplements.ed.catalogLede')}</Meta>} />
+        <Meta>{t('supplements.ed.generalInfo')}</Meta>
+        <View style={{ gap: 7 }}>
+          <Text style={{ color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{t('supplements.ed.searchLabel')}</Text>
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            placeholder={t('supplements.ed.searchPlaceholder')}
+            placeholderTextColor={c.edMuted}
+            accessibilityLabel={t('supplements.ed.searchLabel')}
+            autoCapitalize="none"
+            autoCorrect={false}
+            returnKeyType="search"
+            style={[
+              {
+                minHeight: 54,
+                borderWidth: focused ? 2 : 1,
+                borderColor: focused ? c.edPeach : control,
+                borderRadius: 11,
+                backgroundColor: c.edCard,
+                paddingVertical: 13,
+                paddingHorizontal: focused ? 13 : 14,
+                color: c.text,
+                fontSize: sz(16),
+                fontFamily: FONT_FAMILY,
+              },
+              Platform.OS === 'web' ? ({ outlineStyle: 'none' } as object) : null,
+            ]}
+          />
+        </View>
+      </View>
 
-      <SupplementNotice />
-
-      <Field
-        icon="search-outline"
-        value={query}
-        onChangeText={setQuery}
-        placeholder={t('supplements.searchPlaceholder')}
-        accessibilityLabel={t('supplements.searchLabel')}
-        autoCapitalize="none"
-        autoCorrect={false}
-        returnKeyType="search"
-      />
-
-      <Card style={{ borderTopWidth: 4, borderTopColor: c.brand, gap: spacing.md }}>
-        <SectionTitle>{t('supplements.count', { count: list.length })}</SectionTitle>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
-          <Chip label={t('supplements.allCategories')} accessibilityLabel={t('supplements.allCategories')} selected={category === null} icon={category === null ? 'checkmark' : undefined} onPress={() => setCategory(null)} />
+      <View style={{ gap: 16 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <SuppH2 style={{ flex: 1, minWidth: 0 }}>{t('supplements.ed.exploreCategories')}</SuppH2>
+          <Pressable
+            onPress={() => setCategory(null)}
+            accessibilityRole="button"
+            accessibilityLabel={t('supplements.ed.all')}
+            accessibilityState={{ selected: category === null }}
+            style={({ pressed }) => ({ minHeight: 48, minWidth: 48, paddingHorizontal: 6, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
+          >
+            <Text style={{ color: c.text, fontSize: sz(17), lineHeight: sz(23), fontWeight: '600', textDecorationLine: 'underline' }}>{t('supplements.ed.all')}</Text>
+          </Pressable>
+        </View>
+        <Meta>{t('supplements.ed.photoNote')}</Meta>
+        <View accessibilityLabel={t('supplements.ed.categoryGroupA11y')} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: gapX, rowGap: gapY, marginTop: 4, marginBottom: 2 }}>
           {SUPPLEMENT_CATEGORIES.map((k) => (
-            <Chip key={k} label={t(`supplements.category.${k}`)} accessibilityLabel={t(`supplements.category.${k}`)} selected={category === k} icon={category === k ? 'checkmark' : undefined} onPress={() => setCategory(k)} />
+            <CategoryTile
+              key={k}
+              category={k}
+              name={t(`supplements.category.${k}`)}
+              count={counts[k] ?? 0}
+              a11y={t('supplements.ed.categoryA11y', { name: t(`supplements.category.${k}`), count: counts[k] ?? 0 })}
+              selected={category === k}
+              size={tile}
+              large={large}
+              onPress={toggle}
+            />
           ))}
         </View>
-      </Card>
+      </View>
+
+      <View style={{ gap: 16, marginBottom: 4 }}>
+        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+          <SuppH2 style={{ flex: 1, minWidth: 0 }}>{t('supplements.ed.index')}</SuppH2>
+          <Text accessibilityLiveRegion="polite" accessibilityLabel={t('supplements.count', { count: list.length })} style={{ color: c.edMuted, fontSize: sz(16), lineHeight: sz(23), fontVariant: ['tabular-nums'] }}>
+            {list.length}
+          </Text>
+        </View>
+        <Meta>{t('supplements.ed.indexNote')}</Meta>
+      </View>
+    </View>
+  );
+
+  const empty = (
+    <View style={{ gap: 12, paddingTop: 8 }}>
+      <Ionicons name="search-outline" size={28} color={c.edMuted} accessibilityElementsHidden importantForAccessibility="no" />
+      <SuppH2 style={{ fontSize: sz(21), lineHeight: Math.round(sz(21) * 1.2) }}>{t('supplements.ed.noMatchTitle')}</SuppH2>
+      <BodyText>{t('supplements.ed.noMatchText')}</BodyText>
+      <SuppButton title={t('supplements.ed.clear')} onPress={clear} />
     </View>
   );
 
   return (
-    <FlatList
-      testID="supplements-list"
-      style={{ flex: 1, backgroundColor: c.background }}
-      contentContainerStyle={{ padding: pad, paddingBottom: spacing.xxl * 2, width: '100%', maxWidth: CONTENT_MAX_WIDTH + pad * 2, alignSelf: 'center' }}
-      keyboardShouldPersistTaps="handled"
-      data={list}
-      keyExtractor={keyExtractor}
-      renderItem={renderItem}
-      ListHeaderComponent={header}
-      ListEmptyComponent={<EmptyState icon="search-outline" text={t('supplements.empty')} />}
-      initialNumToRender={12}
-      maxToRenderPerBatch={12}
-      windowSize={7}
-      removeClippedSubviews={Platform.OS === 'android'}
-    />
+    <View style={{ flex: 1, backgroundColor: c.edBackground }}>
+      <Stack.Screen options={{ headerShown: false }} />
+      <SuppHeader onBack={goBack} />
+      <FlatList
+        testID="supplements-list"
+        style={{ flex: 1 }}
+        contentContainerStyle={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: pad, paddingTop: narrow ? 18 : 20, paddingBottom: 32 + insets.bottom }}
+        keyboardShouldPersistTaps="handled"
+        data={list}
+        keyExtractor={keyExtractor}
+        renderItem={renderItem}
+        ListHeaderComponent={header}
+        ListEmptyComponent={empty}
+        initialNumToRender={12}
+        maxToRenderPerBatch={12}
+        windowSize={7}
+        removeClippedSubviews={Platform.OS === 'android'}
+      />
+    </View>
   );
 }

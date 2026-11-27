@@ -144,8 +144,8 @@ export default function RootLayout() {
             <Stack.Screen name="plate" options={{ title: '' }} />
             <Stack.Screen name="compare" options={{ title: '' }} />
             <Stack.Screen name="wins" options={{ title: '' }} />
-            <Stack.Screen name="supplements" options={{ title: '' }} />
-            <Stack.Screen name="supplement" options={{ title: '' }} />
+            <Stack.Screen name="supplements" options={{ headerShown: false }} />
+            <Stack.Screen name="supplement" options={{ headerShown: false }} />
             <Stack.Screen name="habits" options={{ title: '' }} />
             <Stack.Screen name="workout" options={{ title: '' }} />
             <Stack.Screen name="workout-exercise" options={{ title: '' }} />
