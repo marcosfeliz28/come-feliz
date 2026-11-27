@@ -1,9 +1,19 @@
-# Instrucciones automáticas para diseño de Come Feliz
+# Come Feliz · guía obligatoria de diseño y auditoría visual
 
-Antes de crear, editar, evaluar o entregar cualquier activo bajo `assets/`, lee completo `assets/ui/PROMPT_EDITORIAL_MAESTRO.md`. Aplícalo a pantallas, fotos, iconos, anuncios, 3D y recursos de la página pública. Si un brief concreto de Marcos cambia algún detalle, prevalece su instrucción más reciente.
+Al trabajar en `assets/`, leer esta guía, `ui/PROMPT_EDITORIAL_MAESTRO.md` y `ui/COME-FELIZ-IMAGE-AUDIT.md` antes de crear, revisar o entregar una imagen. Consultar `docs/SALA_CLAUDE_CHATGPT.md` y la estructura real de la rama de Claude antes de diseñar una pantalla. Aplicarla **a cada archivo**, no solo al lote. La instrucción más reciente de Marcos prevalece; su aprobación y la prueba de Claude son estados separados.
 
-Antes de generar una pantalla, verifica su estructura y textos en la rama de Claude y en `docs/SALA_CLAUDE_CHATGPT.md`. Conserva la aprobación individual: muestra cada imagen HD aquí a Marcos; no transfieras una candidata a Claude, no la instales ni la publiques sin su visto bueno explícito. Una preferencia por la dirección editorial no equivale a aprobar cada pantalla.
+## Dirección aprobada
 
-Las cinco pantallas oscuras ya entregadas y las cinco variantes claras más seis fotos independientes mostradas el 26 de noviembre de 2026 tienen aprobación visual de Marcos; comprobar el manifiesto antes de tratar cualquier archivo como entregado. La muestra de Piernas/cuádriceps requiere visto bueno específico. Documenta separado lo diseñado, lo aprobado, lo integrado y lo probado en teléfono. La UI funcional permanece en código y vectores; las imágenes generadas no sustituyen los controles.
+- Mantener una revista de salud profesional, fotográfica y dominicana: personas adultas atléticas y naturales, platos y lugares reales de RD, lujo de detalle, materiales físicos y luz de estudio coherente. Tomar las fotos de comida aceptadas y el vaso de agua final como vara mínima. No reutilizar el agua rechazada.
+- Usar verde bosque, crema y terracota, superficies mate, profundidad sobria. Source Serif 4 para titulares e IBM Plex Sans para interfaz. Texto funcional mínimo 16 px y controles táctiles mínimo 48 px en pantallas móviles; comprobar 320 y 390 px, claro y oscuro, además de movimiento reducido.
+- Dejar la interfaz como código y vectores editables. Las maquetas PNG son referencias para revisar; nunca sustituir una pantalla funcional con una imagen plana. Guardar foto/ilustración original por separado y conservar su hash.
+- Para cuerpo, músculos y ejercicio, exigir anatomía creíble: proporciones, fibras, short deportivo, postura y técnica correctas, manos y articulaciones completas, sin miembros fundidos ni deformes. Mantener atlas 3D y videos existentes; no inventar otro modelo ni duplicar los 122 MP4.
 
-Para próximos diseños, Marcos pidió personas un poco más tonificadas, anatomía natural y mayor calidad y microdetalle en toda fotografía. El estándar concreto está en el prompt maestro. Al aprobar una imagen, conservar su binario original y SHA antes de perder la sesión de generación; si el archivo no está disponible, no reconstruirlo silenciosamente ni declararlo entregado.
+## Puerta de calidad por cada imagen
+
+1. Cotejar el ID, original aprobado, variante y uso real; comprobar dimensiones, nitidez, fuente y duplicados.
+2. Abrir la imagen completa y ampliarla. Revisar cuatro veces: composición/encuadre; anatomía y objetos; materiales/luz/texturas; letra, contraste, controles y recorte móvil. Inspeccionar inicio, cuartos, mitad y final si es video.
+3. Pedir auditoría independiente a un agente de menor coste por **cada archivo**. Debe devolver `PASS`, `REVISAR` o `RECHAZAR`, defecto concreto y evidencia. Corregir y repetir el pase cuando falle. Un video con una sola deformación se rechaza.
+4. Mostrar a Marcos las imágenes en el chat en grupos de cinco a diez, a resolución útil. Registrar qué aprobó realmente. No pasar candidatos a Claude como aprobados; Claude integra únicamente las piezas aprobadas y prueba la app.
+
+Primero reutilizar activos y trabajar sin créditos. Antes de cualquier generación pagada, confirmar inventario, prueba pequeña, coste y límite por lote; registrar gasto real. No publicar, fusionar ramas ni alterar la lógica de la app desde diseño. Informar siempre qué fue inspección de archivo, captura web, prueba en app o prueba en teléfono; no llamar «probado» a lo que solo se vio en PNG.
