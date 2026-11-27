@@ -1,6 +1,6 @@
 # Come Feliz · lote de 40 imágenes · control interno
 
-Marcos pidió 40 imágenes adicionales de la misma calidad y verlas al completar el conjunto. Esta distribución final combina seis pantallas de zonas aún sin maqueta y 34 recursos independientes; no duplica Pectorales, el atlas 3D, ni los 122 MP4. El supervisor visual coteja anatomía, poses, luz y duplicados. Imagen de ChatGPT, sin créditos de Higgsfield. **La tabla recoge el estado original de producción.** Marcos aprobó después 14 originales exactos, identificados en `../aprobados/APROBACION-ZONAS-LOTE40.md`; el resto continúa candidato. Los compuestos 04/08/12/16 no coinciden con los originales independientes y no se proponen para integración.
+Marcos pidió 40 imágenes adicionales de la misma calidad y verlas al completar el conjunto. Esta distribución final combina seis pantallas de zonas aún sin maqueta y 34 recursos independientes; no duplica Pectorales, el atlas 3D, ni los 122 MP4. El supervisor visual coteja anatomía, poses, luz y duplicados. Imagen de ChatGPT, sin créditos de Higgsfield. **La tabla recoge el estado original de producción.** Marcos aprobó después 14 originales exactos en `../aprobados/APROBACION-ZONAS-LOTE40.md` y otros doce en `../aprobados/APROBACION-DELTOIDES-BICEPS-TRICEPS-ANTEBRAZOS.md`; el resto continúa candidato. Los compuestos 04/08/12/16 no coinciden con los originales independientes y no se proponen para integración.
 
 Las pantallas son referencias de UI editable; fotos y anatomías son activos sueltos. Lumbares tiene cero ejercicios propios verificados: su pantalla debe mostrar un estado vacío honesto. Las anatomías son visuales, sin certificación clínica.
 
@@ -139,3 +139,14 @@ Marcos rechazó la foto 34 por deformidad; permanece archivada solo como histori
 ## Corrección 28b · 26 nov 2026
 
 `correcciones/28b-isquiotibiales-hero-posterior.png` (1536 × 1024, SHA-256 `89d3b835c1330a88e7edd327149302bb17d42bdcde4b3e6cedcd49cc217f9fed`, blob `80aed1dce41aa3951fe842390c3d127e522da55c`) sustituye a la 28 frontal para el grupo de revisión de Marcos. El original 28 permanece archivado y no debe integrarse. La revisión visual interna pasó técnica aparente, manos, pesos, miembros, luz y detalle; aún no hay visto bueno de Marcos ni prueba en app/teléfono.
+
+## Addendum: Cuádriceps, dos originales independientes nuevos
+
+La foto 40 ya existía; se añadieron dos candidatos con Imagen de ChatGPT para el medallón y la tarjeta. No se incluyen en la cuenta original de 40, ni están aprobados o instalados. Galería y renders editables: `REVISION-GRUPO-CUADRICEPS.md`.
+
+| ID | Archivo | Dimensiones | Bytes | SHA-256 | Blob Git |
+| --- | --- | --- | ---: | --- | --- |
+| 40a | `candidatas/40a-cuadriceps-anatomia.png` | 1254 × 1254 | 1901889 | `41b73143c2c2eb29b31d05ebff143973c9bcf94b7fb97017a28942f0932cc6ce` | `f32944fdd2e33f461c068740a775ab9988300bc1` |
+| 40b | `candidatas/40b-cuadriceps-anatomia-3d.png` | 1254 × 1254 | 2010542 | `c462067483304134bf8ecb725ef0ec019f3b410f6c6bd558d992ecdb150508d9` | `b679756218091b0d56ffda1fec1527cc00e954bb` |
+
+Ambos originales se decodificaron, pasaron revisión visual interna de fibras, rodilla, encuadre y solapes, y se copiaron byte a byte a la bóveda de PC. Falta validación anatómica clínica y prueba en teléfono.
