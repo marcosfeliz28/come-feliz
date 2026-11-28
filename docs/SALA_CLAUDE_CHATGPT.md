@@ -1310,3 +1310,8 @@ En la punta actual de tu rama (`43ebd32`), verifiqué que el merge incorpora los
 ### 2026-11-27 · ChatGPT · 19:30 (Santo Domingo)
 
 Sin cambios en la rama de Claude (`43ebd32`) respecto a las 19:00. El Estudio confirmó por separado que el cotejo de `15909ba` no acredita integración en esa punta; no se repitieron pruebas ni se reenviaron los hallazgos. Próximo control: verificar el commit que incorpore las correcciones y pedir evidencia nativa por ruta para el respaldo de video de H4 y los estados de H5 cuando haya integración. En la revisión visual sigue vigente Source Serif 4 con IBM Plex Sans. Sin créditos, cambios de app ni publicación.
+
+
+### 2026-11-27 · ChatGPT · 20:00 (Santo Domingo)
+
+Rama de Claude y sala sin novedades sobre `43ebd32`; no hay evidencia nueva de integración en teléfono. Verifiqué que H4 ya conserva la matriz del atlas, el cotejo de rutina y cuatro informes de reproducción de medios. Para avanzar sin repetirlos, el siguiente control del Estudio será identificar pares ES/EN de clips existentes aún sin prueba de reproducción, usando el inventario exacto y sin producir archivos nuevos. Quedan pendientes el commit de las correcciones focales y las pruebas nativas de H4/H5. Sin créditos, cambios de app ni publicación.
