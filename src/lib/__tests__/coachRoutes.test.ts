@@ -6,12 +6,12 @@ describe('Coach «Planes» destination', () => {
     expect(plansDestination(true, { chat: true, plansPreview: false })).toBe('/my-plan');
     expect(plansDestination(true, { chat: true, plansPreview: true })).toBe('/my-plan');
   });
-  it('falls back to the plans screen, then to Premium, when the chat is off', () => {
+  it('falls back to the plans screen, then to training (never the paywall) when the chat is off', () => {
     expect(plansDestination(true, { chat: false, plansPreview: true })).toBe('/plans');
-    expect(plansDestination(true, { chat: false, plansPreview: false })).toBe('/premium');
+    expect(plansDestination(true, { chat: false, plansPreview: false })).toBe('/workout');
   });
-  it('sends users without access to Premium, never to the training zone map', () => {
+  it('sends users without access to Premium, and users with access never to the paywall', () => {
     expect(plansDestination(false, { chat: true, plansPreview: true })).toBe('/premium');
-    for (const chat of [true, false]) for (const unlocked of [true, false]) expect(plansDestination(unlocked, { chat, plansPreview: true })).not.toBe('/workout');
+    for (const chat of [true, false]) for (const plansPreview of [true, false]) expect(plansDestination(true, { chat, plansPreview })).not.toBe('/premium');
   });
 });
