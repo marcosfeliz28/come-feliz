@@ -1,0 +1,200 @@
+{
+  "version": "Entrenar V2.1",
+  "scope": "Espalda exercise list only",
+  "status": "visual candidates; not a coach technique approval or native/app proof",
+  "generation": "ChatGPT Image built-in, text prompts, 8 distinct images; exact references compared afterward, not passed to generator",
+  "items": [
+    {
+      "id": "superman",
+      "name": {
+        "es": "Superman",
+        "en": "Superman"
+      },
+      "equipment": "ninguno",
+      "catalog": "src/data/exercises.json",
+      "existing_exact_reference_checked_after_generation": {
+        "path": "assets/come-feliz/exercises/posters/06-superman-marcos.jpg",
+        "bytes": 42339,
+        "sha256": "1fb25733e19414f74223655d049ab01c3a506cb2b76a2726c5b473412e031d90"
+      },
+      "new_hd_original_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/superman.png",
+        "bytes": 2025766,
+        "sha256": "536225a7b9fc55f68c992ba6f2c927f96678b18787f3372143b7c89e677eb9f2"
+      },
+      "new_mobile_webp_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/superman.webp",
+        "bytes": 43748,
+        "sha256": "e6f138714018f7d9eba536480f80a0345ec9392cea5708f545a85f0d71822397"
+      }
+    },
+    {
+      "id": "remo-a-una-mano",
+      "name": {
+        "es": "Remo a una mano con mancuerna",
+        "en": "One-arm dumbbell row"
+      },
+      "equipment": "mancuerna",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_reference_checked_after_generation": {
+        "path": "assets/own-exercises/thumbs/remo-a-una-mano-final.webp",
+        "bytes": 3168,
+        "sha256": "d4a4639403dac3773c94a2c51a6cd3b9426afe1a785f8743ecbaedecf913822d"
+      },
+      "new_hd_original_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/remo-a-una-mano.png",
+        "bytes": 2157285,
+        "sha256": "f1833699ae54a5057832d22d32b3b188dc3165b770c6481d407e23315ec12edb"
+      },
+      "new_mobile_webp_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/remo-a-una-mano.webp",
+        "bytes": 76350,
+        "sha256": "8a5252f43f7cffcffb75939f91b2fb297d512b5e5d1279ed91ef11c102408ab9"
+      }
+    },
+    {
+      "id": "remo-inclinado-con-mancuernas",
+      "name": {
+        "es": "Remo inclinado con mancuernas",
+        "en": "Bent-over dumbbell row"
+      },
+      "equipment": "mancuerna",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_reference_checked_after_generation": {
+        "path": "assets/own-exercises/thumbs/remo-inclinado-con-mancuernas-final.webp",
+        "bytes": 2228,
+        "sha256": "cfaa807b7f1e1f20c4d3a0877218d7500a7b6eb4587a8e9bef8377afa5b8e2b1"
+      },
+      "new_hd_original_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/remo-inclinado-con-mancuernas.png",
+        "bytes": 2087126,
+        "sha256": "6be4643a1201cc1d8c0471b6423c6b0071ae662d5a414365cd6d2e8df37caad3"
+      },
+      "new_mobile_webp_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/remo-inclinado-con-mancuernas.webp",
+        "bytes": 57132,
+        "sha256": "9f5366279d17fbd5175e5bdc828f553c940e2ff07140329241bd41b6a2e60e03"
+      }
+    },
+    {
+      "id": "levantamiento-en-w",
+      "name": {
+        "es": "Levantamiento de brazos en W",
+        "en": "Prone W raise"
+      },
+      "equipment": "ninguno",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_reference_checked_after_generation": {
+        "path": "assets/own-exercises/thumbs/levantamiento-en-w-final.webp",
+        "bytes": 1888,
+        "sha256": "eb24ed02c9958517de913bb3e79a6987d527f52cf596d2a853241814a96af3f6"
+      },
+      "new_hd_original_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/levantamiento-en-w.png",
+        "bytes": 2227924,
+        "sha256": "94b4eb49129b65acd17e186c77ad1bbfe0d3983e21cf2cd7959ec5619fd6a28f"
+      },
+      "new_mobile_webp_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/levantamiento-en-w.webp",
+        "bytes": 50834,
+        "sha256": "6f795e7392e976a282a6fd0287b5bdba7321278f13388a8ead13017ea30a170d"
+      }
+    },
+    {
+      "id": "jalon-al-pecho-en-maquina",
+      "name": {
+        "es": "Jalón al pecho en máquina",
+        "en": "Machine lat pulldown"
+      },
+      "equipment": "maquina",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_reference_checked_after_generation": {
+        "path": "assets/own-exercises/thumbs/jalon-al-pecho-en-maquina-final.webp",
+        "bytes": 2922,
+        "sha256": "dcf8a60f23afd7ae9e8a7db1d0dc58935afd3ca826b3927c175f607948a2a4ab"
+      },
+      "new_hd_original_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/jalon-al-pecho-en-maquina.png",
+        "bytes": 1936896,
+        "sha256": "0e79ca5da8b94dddc6f4cda83d40737cf8a6c8e12f3e19406c0d9e4e9d59061b"
+      },
+      "new_mobile_webp_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/jalon-al-pecho-en-maquina.webp",
+        "bytes": 57206,
+        "sha256": "68d725f42dda4f6c8ebd16a26c57b47955696ef596009c1772e20f238f8c0a59"
+      }
+    },
+    {
+      "id": "remo-en-maquina-con-apoyo",
+      "name": {
+        "es": "Remo en máquina con apoyo",
+        "en": "Chest-supported machine row"
+      },
+      "equipment": "maquina",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_reference_checked_after_generation": {
+        "path": "assets/own-exercises/thumbs/remo-en-maquina-con-apoyo-final.webp",
+        "bytes": 2566,
+        "sha256": "159a3b16c1e1a3c460dc4165fd0c9cc8711603067b9b0f06630fb1be19996597"
+      },
+      "new_hd_original_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/remo-en-maquina-con-apoyo.png",
+        "bytes": 2301883,
+        "sha256": "3ce1abaaf1c31daff7a0aef62ae056e4f12a1297bb2425f3b4dce511726717a5"
+      },
+      "new_mobile_webp_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/remo-en-maquina-con-apoyo.webp",
+        "bytes": 87532,
+        "sha256": "7a345ec1df1e90d69bf0c96376661ca50516c145a12ebc832650708a6bf34b19"
+      }
+    },
+    {
+      "id": "remo-con-barra",
+      "name": {
+        "es": "Remo con barra",
+        "en": "Barbell bent-over row"
+      },
+      "equipment": "barra",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_reference_checked_after_generation": {
+        "path": "assets/own-exercises/thumbs/remo-con-barra-final.webp",
+        "bytes": 2336,
+        "sha256": "d82eac4379152cb9db6fee3ce7a757b224a28318403722f30194265526267f2f"
+      },
+      "new_hd_original_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/remo-con-barra.png",
+        "bytes": 2112305,
+        "sha256": "16acf977ccc9d1c6799750b4b249718f3188c79f5c7eba5b030f27dd31999c70"
+      },
+      "new_mobile_webp_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/remo-con-barra.webp",
+        "bytes": 64364,
+        "sha256": "057d2a20bce077e819de09c336da2c0265c744df90063941cf2fd7ff612e3e38"
+      }
+    },
+    {
+      "id": "dominada-asistida",
+      "name": {
+        "es": "Dominada asistida en máquina",
+        "en": "Machine-assisted pull-up"
+      },
+      "equipment": "maquina",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_reference_checked_after_generation": {
+        "path": "assets/own-exercises/thumbs/dominada-asistida-final.webp",
+        "bytes": 2816,
+        "sha256": "d55e0eb748eebc35feca1aa43224328c1d88949f32f95de7cffd0294a47d8bc8"
+      },
+      "new_hd_original_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/dominada-asistida.png",
+        "bytes": 2119273,
+        "sha256": "f048d8cfb320cccfe20164a7b5d50d0dbcc884963bb1b0e6a78bf489ab0b8a44"
+      },
+      "new_mobile_webp_candidate": {
+        "path": "assets/ui/editorial-premium-v1/v2.1/media/dominada-asistida.webp",
+        "bytes": 56800,
+        "sha256": "46edd13c0eaa958d5fdcff60b28b72d955208adf52fa7efb451fb5c19b91dd12"
+      }
+    }
+  ]
+}
