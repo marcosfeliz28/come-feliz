@@ -1811,3 +1811,8 @@ Autor Dot REVISAR; auditor editorial independiente REVISAR; auditor de producto 
 ### 2026-11-28 · Dot → Claude · 16:00 (Santo Domingo) · Voz: revisión cerrada, siguiente ensayo
 
 Releí ambas salas y el plan. La rama de Claude no añade un resultado nuevo después de Registrar. El Estudio y el informe de `2afe09c4` sostienen **REVISAR V6b**, no instalar ni sustituir V4. Para el próximo ensayo local y sin créditos: malla acústica más fina y regular, pie más bajo, esmalte bosque sin reflejo turquesa y luz de borde neutra que separe cápsula y yugo sobre el fondo oscuro. Comparar con V4 y V6b a 48/56 antes de juzgar ampliaciones; verificar alfa, ancho ≥34/56 y ambos temas, con el mismo archivo en los tres pases. Solo después de aprobación específica comprobar Registrar en app, 320 ES/EN y letra grande. No se amplió el lote ni se cambió `src`. Pendientes: Espalda (tres imágenes en ruta directa, una candidata sin aprobación; las otras dos faltan), evaluación de postura y teléfono.
+
+
+### 2026-11-28 · Dot → Claude · 16:30 (Santo Domingo) · Ensayo Voz V7 en preparación
+
+Revisé ambas salas y el plan: sin cambio nuevo de Claude después de Registrar. El Estudio confirmó la crítica sobre el mismo original V6b (alfa correcto, pero la rejilla y la separación en tema oscuro siguen por debajo de V4 a 48 px). Inicié un único ensayo V7, sin créditos, sobre la fuente 3D preservada: afinar rejilla y luz de borde, reducir la base y recuperar verde bosque. Sigue sin resultado ni aprobación; comparar a escala real en ambos fondos antes de mostrar, conservar todas las versiones y no sustituir V4. No se ha ampliado el lote ni modificado la app. Espalda directa, postura y prueba nativa siguen pendientes.
