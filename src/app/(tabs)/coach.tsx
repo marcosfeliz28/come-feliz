@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useFocusEffect, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, View } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 import { Text } from '../../components/typography';
 
 import { CoachHero, CoachIdentity, CoachRows, ServicesButton } from '../../components/coachEditorial';
@@ -13,6 +13,7 @@ import { BRAND, FEATURES } from '../../config';
 import { listBoughtServices, type PlanService } from '../../db/planRepo';
 import { currentLocale } from '../../i18n';
 import { getLinkedAccount } from '../../lib/accountState';
+import { cardTextColumn, shouldStackCard } from '../../lib/coachLayout';
 import { toDateKey } from '../../lib/dates';
 import { formatDateLong } from '../../lib/format';
 import { plansDestination } from '../../lib/coachRoutes';
@@ -20,7 +21,7 @@ import { PlanProgress } from '../../components/seguimientoEditorial';
 import { productKind } from '../../lib/plans';
 import { coachTimeActive, hasFeature } from '../../lib/tiers';
 import { useApp, useTier } from '../../store/app';
-import { font, radius, spacing, useColors } from '../../theme';
+import { CONTENT_MAX_WIDTH, font, radius, spacing, useColors } from '../../theme';
 
 /**
  * The coach (redesign of 2 October 2026, COA01 and COA02): who the coach is (initials until there
@@ -37,6 +38,14 @@ export default function CoachScreen() {
   const unlocked = hasFeature(tier, 'coachAccess');
   const codeActive = !!coachUntil && coachTimeActive(coachUntil);
   const coachFirst = BRAND.coachName.split(' ')[0];
+  // The role is in capitals: at narrow widths the avatar goes above the text so no word breaks in the middle («TRANSFORMACI/ÓN»).
+  const { width, fontScale } = useWindowDimensions();
+  const roleTracking = 1.4;
+  const stackCoach = shouldStackCard(
+    cardTextColumn(Math.min(width, CONTENT_MAX_WIDTH), ED.margin, spacing.xl, 72, spacing.lg),
+    [{ text: t('coach.role'), size: font.meta, tracking: roleTracking }],
+    fontScale,
+  );
 
   return (
     <View style={{ flex: 1 }}>
@@ -62,11 +71,11 @@ export default function CoachScreen() {
         {t('editorial.coachMore')}
       </EdSectionTitle>
 
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
+      <View style={{ flexDirection: stackCoach ? 'column' : 'row', alignItems: stackCoach ? 'flex-start' : 'center', gap: spacing.lg, padding: spacing.xl, borderRadius: radius.xl, backgroundColor: c.inverse }}>
         <Avatar initials={BRAND.coachInitials} size={72} onDark />
-        <View style={{ flex: 1, gap: spacing.xs }}>
+        <View style={stackCoach ? { alignSelf: 'stretch', gap: spacing.xs } : { flex: 1, gap: spacing.xs }}>
           <Text style={{ color: c.onInverse, fontSize: font.title, fontWeight: '700' }}>{BRAND.coachName}</Text>
-          <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: 1.4, textTransform: 'uppercase' }}>{t('coach.role')}</Text>
+          <Text style={{ color: c.onInverseMuted, fontSize: font.meta, fontWeight: '700', letterSpacing: roleTracking, textTransform: 'uppercase' }}>{t('coach.role')}</Text>
           <View style={{ marginTop: spacing.xs, paddingLeft: spacing.md, borderLeftWidth: 2, borderLeftColor: c.onInverseMuted }}>
             <Text style={{ color: c.onInverse, fontSize: font.body }}>{t('coach.tagline')}</Text>
           </View>
