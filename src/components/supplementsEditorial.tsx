@@ -8,6 +8,7 @@ import { BRAND } from '../config';
 import { keepGroups } from '../lib/supplementDisplay';
 import { CONTENT_MAX_WIDTH, font, useColors, useIsLight } from '../theme';
 import { DisplayText } from './editorial';
+import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
 
 /*
@@ -51,6 +52,8 @@ export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void;
   const c = useColors();
   const insets = useSafeAreaInsets();
   const { pad, narrow } = useSuppMetrics();
+  // Without a back link there is nothing to stack the brand under.
+  const stacked = useStackedHeader() && !!onBack;
   const words = BRAND.appName.split(' ');
   const brandSize = sz(narrow ? 18 : 19);
   const brand: TextStyle = { fontSize: brandSize, lineHeight: Math.round(brandSize * 1.1), fontWeight: '700', letterSpacing: brandSize * 0.025, textTransform: 'uppercase' };
@@ -67,7 +70,7 @@ export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void;
     </Pressable>
   ) : null;
   const logo = (
-    <View accessible accessibilityLabel={BRAND.appName} style={{ flexShrink: 0 }}>
+    <View accessible accessibilityLabel={BRAND.appName} style={stacked ? { flexShrink: 1, minHeight: 48, justifyContent: 'center', marginTop: 8 } : { flexShrink: 0 }}>
       <DisplayText style={[{ color: c.text }, brand]}>
         {words[0]}
         <DisplayText style={[{ color: c.edPeach }, brand]}>{` ${words.slice(1).join(' ')}`}</DisplayText>
@@ -77,10 +80,18 @@ export function SuppHeader({ onBack, backSide = 'left' }: { onBack?: () => void;
   const brandFirst = backSide === 'right';
   return (
     <View style={{ backgroundColor: c.edBackground, borderBottomWidth: 1, borderBottomColor: c.edBorder, paddingTop: insets.top + (onBack && brandFirst ? 6 : 7), paddingBottom: onBack && brandFirst ? 5 : 7, paddingHorizontal: pad }}>
-      <View style={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: onBack ? 'space-between' : 'flex-start', minHeight: 46, gap: 10 }}>
-        {brandFirst ? logo : back}
-        {brandFirst ? back : logo}
-      </View>
+      {stacked ? (
+        // Large text: «Atrás» on top, the brand on a second row, both flush left.
+        <View style={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', alignItems: 'flex-start' }}>
+          {back}
+          {logo}
+        </View>
+      ) : (
+        <View style={{ width: '100%', maxWidth: CONTENT_MAX_WIDTH, alignSelf: 'center', flexDirection: 'row', alignItems: 'center', justifyContent: onBack ? 'space-between' : 'flex-start', minHeight: 46, gap: 10 }}>
+          {brandFirst ? logo : back}
+          {brandFirst ? back : logo}
+        </View>
+      )}
     </View>
   );
 }

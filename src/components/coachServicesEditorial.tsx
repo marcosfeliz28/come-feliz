@@ -8,6 +8,7 @@ import Svg, { Path } from 'react-native-svg';
 
 import { edType, useColors } from '../theme';
 import { DisplayText, ED, EdBrand, EdScreen } from './editorial';
+import { useStackedHeader } from './useStackedHeader';
 import { Text } from './typography';
 
 /**
@@ -20,8 +21,15 @@ import { Text } from './typography';
 export function ServiceBackBar() {
   const { t } = useTranslation();
   const c = useColors();
+  const stacked = useStackedHeader();
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 56, borderBottomWidth: 1, borderBottomColor: c.edBorder }}>
+    <View
+      style={
+        stacked
+          ? { alignItems: 'flex-start', borderBottomWidth: 1, borderBottomColor: c.edBorder }
+          : { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: 56, borderBottomWidth: 1, borderBottomColor: c.edBorder }
+      }
+    >
       <Pressable
         onPress={() => (router.canGoBack() ? router.back() : router.replace('/coach'))}
         accessibilityRole="button"
@@ -31,7 +39,14 @@ export function ServiceBackBar() {
         <MaterialCommunityIcons name="chevron-left" size={28} color={c.text} />
         <Text style={[{ color: c.text }, edType('label')]}>{t('common.back')}</Text>
       </Pressable>
-      <EdBrand look="split" />
+      {stacked ? (
+        // Large text: the brand goes on a second row under «Atrás».
+        <View style={{ minHeight: 48, justifyContent: 'center', marginTop: 8 }}>
+          <EdBrand look="split" />
+        </View>
+      ) : (
+        <EdBrand look="split" />
+      )}
     </View>
   );
 }

@@ -16,6 +16,7 @@ import { MEDALLION_SPOTS, medallionBox } from '../lib/zoneMedallion';
 import { CONTENT_MAX_WIDTH, edType, font, useColors } from '../theme';
 import { BodyMap, type BodyCrop } from './BodyMap';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, EdScreen } from './editorial';
+import { useStackedHeader } from './useStackedHeader';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 
@@ -226,13 +227,20 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
   // A zone with no verified specific exercise (Lumbares) shows the catalog status instead of an empty list; nothing is invented.
   const empty = exercises.length === 0;
   const title = zone === 'abs' ? t('workout.zone.core') : MUSCLE_INFO[zone].technical[locale];
+  const stacked = useStackedHeader('centered');
   const spot = medallionBox(zone, column);
   const edge = spot.side === 'right' ? { right: spot.edge } : { left: spot.edge };
   const size = spot.size;
   const crop = MEDALLION_SPOTS[zone].crop;
   return (
     <EdScreen scrollRef={scroll} contentStyle={{ paddingBottom: ED.group + insets.bottom }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', minHeight: 58, marginHorizontal: ED.inset, borderBottomWidth: 1, borderBottomColor: c.edBorder }}>
+      <View
+        style={
+          stacked
+            ? { alignItems: 'flex-start', marginHorizontal: ED.inset, borderBottomWidth: 1, borderBottomColor: c.edBorder }
+            : { flexDirection: 'row', alignItems: 'center', minHeight: 58, marginHorizontal: ED.inset, borderBottomWidth: 1, borderBottomColor: c.edBorder }
+        }
+      >
         <Pressable
           onPress={onBack}
           accessibilityRole="button"
@@ -242,9 +250,16 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
           <Ionicons name="arrow-back" size={24} color={c.text} />
           <Text style={[{ color: c.text }, edType('label'), { fontWeight: '600' }]}>{t('common.back')}</Text>
         </Pressable>
-        <View style={{ position: 'absolute', left: 0, right: 0, alignItems: 'center' }} pointerEvents="none">
-          <EdBrand look="caps" />
-        </View>
+        {stacked ? (
+          // Large text: the brand goes on a second row, flush left with «Atrás» (the brand's own side padding is taken back).
+          <View style={{ minHeight: 48, justifyContent: 'center', marginTop: 8, marginHorizontal: -ED.inset }}>
+            <EdBrand look="caps" />
+          </View>
+        ) : (
+          <View style={{ position: 'absolute', left: 0, right: 0, alignItems: 'center' }} pointerEvents="none">
+            <EdBrand look="caps" />
+          </View>
+        )}
       </View>
       <View style={{ paddingHorizontal: ED.inset + 2, gap: 2, paddingBottom: 2 }}>
         <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{t('editorial.zoneKicker')}</Text>
