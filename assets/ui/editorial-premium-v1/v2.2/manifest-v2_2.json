@@ -1,0 +1,187 @@
+{
+  "version": "Entrenar V2.2",
+  "scope": "Pectorales exercise list candidate only",
+  "status": "candidate for Marcos review; no coach, app or phone proof",
+  "generation": "Five new photos via built-in ChatGPT Image and one exact approved photo reused; textual prompts, existing schematic stills compared afterward",
+  "items": [
+    {
+      "id": "flexion-en-el-piso",
+      "name": {
+        "es": "Flexión en el piso",
+        "en": "Push-up"
+      },
+      "equipment": "ninguno",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_still_checked": {
+        "path": "assets/own-exercises/thumbs/flexion-en-el-piso-final.webp",
+        "bytes": 2432,
+        "sha256": "54aad9ce7b114dc58cd60c205e2b65b0536f5a06589533c2ba56d1d0e2742cb1"
+      },
+      "hd_original": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/flexion-en-el-piso.png",
+        "bytes": 2021041,
+        "sha256": "9b9836d179987dc1fdad1d816366a54342ca2e61bd1667c65bdd222b720c4d40",
+        "pixels": [
+          1536,
+          1024
+        ]
+      },
+      "mobile_webp": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/flexion-en-el-piso.webp",
+        "bytes": 42360,
+        "sha256": "dcfc89056091a17c53b42aa339004f0a5d825a3ebe9e7aa17504e88689832559"
+      },
+      "reuse_approved_photo": true,
+      "approved_source_exact": {
+        "path": "assets/ui/revision-editorial-2026-11-26/aprobados/18-flexion-hero.png",
+        "bytes": 2021041,
+        "sha256": "9b9836d179987dc1fdad1d816366a54342ca2e61bd1667c65bdd222b720c4d40"
+      }
+    },
+    {
+      "id": "flexion-inclinada",
+      "name": {
+        "es": "Flexión inclinada",
+        "en": "Incline push-up"
+      },
+      "equipment": "ninguno",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_still_checked": {
+        "path": "assets/own-exercises/thumbs/flexion-inclinada-final.webp",
+        "bytes": 2706,
+        "sha256": "d51d4ae97b082c67816fb9958387ab271bfe445e7b9faf96e909ea040eba7528"
+      },
+      "hd_original": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/flexion-inclinada.png",
+        "bytes": 2231521,
+        "sha256": "e36100163b75ceb20b8e84f8505ef86f1920e7df91f6d0dcdcf03ba40effc7cd",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "mobile_webp": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/flexion-inclinada.webp",
+        "bytes": 71852,
+        "sha256": "5948ed014fb28092747cb8b90b9128f60dd8322caf7d05eee5f0e16dd9c82227"
+      },
+      "reuse_approved_photo": false
+    },
+    {
+      "id": "press-de-pecho-en-el-piso",
+      "name": {
+        "es": "Press de pecho en el piso",
+        "en": "Dumbbell floor press"
+      },
+      "equipment": "mancuerna",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_still_checked": {
+        "path": "assets/own-exercises/thumbs/press-de-pecho-en-el-piso-final.webp",
+        "bytes": 2390,
+        "sha256": "c2a5d6f2d83359cc672532b027e021d3f820327cff0e58c65aec42fd6dc3486c"
+      },
+      "hd_original": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/press-de-pecho-en-el-piso.png",
+        "bytes": 2593745,
+        "sha256": "1c031bfe8a90c86244c5b487dd18541e3011178f1ea618da0dc80c6d3b333798",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "mobile_webp": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/press-de-pecho-en-el-piso.webp",
+        "bytes": 86214,
+        "sha256": "d3c4010ad8a2d6345535e62431f8fd187e7a8476aa65b5296b53a1a792254a1e"
+      },
+      "reuse_approved_photo": false
+    },
+    {
+      "id": "press-de-pecho-en-maquina",
+      "name": {
+        "es": "Press de pecho en máquina",
+        "en": "Machine chest press"
+      },
+      "equipment": "maquina",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_still_checked": {
+        "path": "assets/own-exercises/thumbs/press-de-pecho-en-maquina-final.webp",
+        "bytes": 2360,
+        "sha256": "8bf662f678359492d93b5d27fd2f3e71bc0d6b21930620257b2692a74a58f112"
+      },
+      "hd_original": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/press-de-pecho-en-maquina.png",
+        "bytes": 2048532,
+        "sha256": "5cec605e39335639b863e351df0afbbe3115eca830aeb003b53a4da23d6a6884",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "mobile_webp": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/press-de-pecho-en-maquina.webp",
+        "bytes": 42980,
+        "sha256": "673900514ca048b81bb3b1d018d28298db0e87a4ebdf980351e1182a54bdc581"
+      },
+      "reuse_approved_photo": false
+    },
+    {
+      "id": "press-plano-con-barra",
+      "name": {
+        "es": "Press plano con barra",
+        "en": "Barbell bench press"
+      },
+      "equipment": "barra",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_still_checked": {
+        "path": "assets/own-exercises/thumbs/press-plano-con-barra-final.webp",
+        "bytes": 3416,
+        "sha256": "675ab29458feaf2c61bd505a44a3b2bfbf63fffbe4ebf95e9d46a5e72b96597a"
+      },
+      "hd_original": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/press-plano-con-barra.png",
+        "bytes": 2402107,
+        "sha256": "523a1fcbe0cabb89c4b59faa25d702d99069d24fa370a3f8119de38173b1bb04",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "mobile_webp": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/press-plano-con-barra.webp",
+        "bytes": 75410,
+        "sha256": "8a24b1f45235451cf82bd1897a4b8ed696e389481132f7148c2f2babfb80659c"
+      },
+      "reuse_approved_photo": false
+    },
+    {
+      "id": "apertura-en-maquina",
+      "name": {
+        "es": "Apertura de pecho en máquina",
+        "en": "Machine chest fly"
+      },
+      "equipment": "maquina",
+      "catalog": "src/data/own-exercises.json",
+      "existing_exact_still_checked": {
+        "path": "assets/own-exercises/thumbs/apertura-en-maquina-final.webp",
+        "bytes": 2588,
+        "sha256": "03dca081759b7d00e9b303547b0f7f782874b8fc1093033d52a6983a2a0ad76c"
+      },
+      "hd_original": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/apertura-en-maquina.png",
+        "bytes": 2200106,
+        "sha256": "4302befa575e2c515a1b916f9314650826e425eba19030c0b6fcb3318e576701",
+        "pixels": [
+          1448,
+          1086
+        ]
+      },
+      "mobile_webp": {
+        "path": "assets/ui/editorial-premium-v1/v2.2/media/apertura-en-maquina.webp",
+        "bytes": 60246,
+        "sha256": "1d28295dcc487cd5ff04d48b726f4655ba0b08f00ab3c4b2b2982e7740b540c1"
+      },
+      "reuse_approved_photo": false
+    }
+  ]
+}
