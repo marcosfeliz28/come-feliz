@@ -11,7 +11,7 @@ import { CompareCard } from '../../components/CompareCard';
 import { LockedCard } from '../../components/LockedCard';
 import { WeeklySummaryCard } from '../../components/WeeklySummaryCard';
 import { ED, EdScreen, EdSectionTitle } from '../../components/editorial';
-import { GoalsCard, NoRecordsCard, ProgressHero, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
+import { GoalsCard, NoRecordsCard, ProgressHero, useProgressLayout, WeekMovementCard, WeekWeightCard, type WeekWeight } from '../../components/progresoEditorial';
 import { Card, Chip, Divider, EmptyState, ErrorNote, InfoNote, ListRow, SectionTitle, Segmented, Small, useTextScale, type IconName } from '../../components/ui';
 import { getDailyTotals, getWaterRange, listCompleteDays, listWeights, listWorkoutSetsForDate, type DayTotals, type WeightRow } from '../../db/repo';
 import { currentLocale } from '../../i18n';
@@ -50,6 +50,7 @@ export default function ProgressScreen() {
   /** The last 7 days (the design's first cards): real weigh-ins and exercise sets, never example data. */
   const [week7, setWeek7] = useState<{ weights: WeekWeight[]; sets: number; activeDays: number } | null>(null);
   const days7 = lastNDays(todayKey(), 7);
+  const { margin } = useProgressLayout();
 
   const locked = range > 7 && !hasFeature(tier, 'advancedStats');
 
@@ -167,7 +168,7 @@ export default function ProgressScreen() {
       <ProgressHero title={t('progress.title')} subtitle={t('editorial.progressSubtitleLight')} />
 
       {/* The approved design (26 Nov 2026) with real data only: weight and movement of the last 7 days. */}
-      <View style={{ paddingHorizontal: ED.margin, gap: ED.gap, marginTop: 4 }}>
+      <View style={{ paddingHorizontal: margin, gap: 11, marginTop: 2 }}>
         {loadError && <ErrorNote text={t('progress.loadError')} retryLabel={t('common.retry')} onRetry={retry} />}
         {week7 && (
           <>
@@ -180,7 +181,7 @@ export default function ProgressScreen() {
       </View>
 
       {/* What the app already showed on this screen, kept below the design. */}
-      <View style={{ paddingHorizontal: ED.margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
+      <View style={{ paddingHorizontal: margin, paddingTop: ED.group - ED.gap, gap: spacing.xl }}>
       <EdSectionTitle>
         {t('editorial.moreProgress')}
       </EdSectionTitle>

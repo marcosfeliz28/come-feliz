@@ -99,9 +99,12 @@ describe.each(['dark', 'light'] as const)('editorial a11y (%s)', (mode) => {
   test('week weight card: no weights and non-numeric weights have an accessible chart label', () => {
     const days = ['2026-11-20', '2026-11-21', '2026-11-22', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26'];
     const none = render(<WeekWeightCard days={days} weights={[]} unit="kg" locale="es" onLog={noop} />);
-    expect(labels(none)).toContain(es.editorial.weightChartA11yNone);
+    // Premium V1 empty state: no empty chart; the sentence and the action carry the meaning.
+    expect(labels(none)).not.toContain(es.editorial.weightChartA11yNone);
+    expect(labels(none)).toContain(es.editorial.weightAdd);
     const bad = render(<WeekWeightCard days={days} weights={[{ date: '2026-11-26', value: Number.NaN }]} unit="kg" locale="es" onLog={noop} />);
-    expect(labels(bad)).toContain(es.editorial.weightChartA11yNone);
+    expect(labels(bad)).not.toContain(es.editorial.weightChartA11yNone);
+    expect(labels(bad)).toContain(es.editorial.weightAdd);
   });
 
   test('coach rows: «Pronto» rows are read as one item, with the full «Próximamente»', () => {

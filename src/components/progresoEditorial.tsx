@@ -1,14 +1,16 @@
-import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { useWindowDimensions, View, type TextStyle, type ViewStyle } from 'react-native';
 import Svg, { Circle, Line, Path, Polygon, Polyline, Text as SvgText } from 'react-native-svg';
+
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { currentLocale } from '../i18n';
 import { formatNumber, formatWeekdayShort } from '../lib/format';
 import type { Locale } from '../lib/types';
-import { edType, font, FONT_FAMILY, useColors } from '../theme';
-import { CardTitle, DisplayText, ED, EdButton, EdCard, EdPhotoHero } from './editorial';
+import { BRAND } from '../config';
+import { ED_TYPE, edType, font, FONT_FAMILY, useColors, useIsLight } from '../theme';
+import { CoverPhoto, DisplayText, ED, EdButton, EdCard } from './editorial';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 
@@ -18,12 +20,88 @@ const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 export type WeekWeight = { date: string; value: number };
 
 /**
- * The top of «Progreso» (v2, approved 26 Nov 2026; designs 25/26): brand (COME in ink, FELIZ in the action color), the title,
- * «Cada paso cuenta.» in the secondary ink and ChatGPT's approved jogger photo (23) in a rounded card with the
- * «Escena ilustrativa» label. Light and dark share this layout; only the tokens change.
+ * Premium V1 layout of «Progreso» (assets/ui/editorial-premium-v1/progreso.css, approved by Marcos 28 Nov 2026 for the standard
+ * empty state only): side margin 22 (16 on a narrow phone, below 360), cards of 21 radius with a 2 px contact edge and a soft shadow,
+ * 12/16 padding (16 all round when narrow) and card titles of 27 px (a size of the specimen, not of `ED_TYPE.cardTitle`).
+ */
+export function useProgressLayout() {
+  const { width } = useWindowDimensions();
+  const light = useIsLight();
+  const compact = width < 360;
+  const margin = compact ? 16 : 22;
+  const card: ViewStyle = {
+    paddingVertical: compact ? 16 : 12,
+    paddingHorizontal: 16,
+    boxShadow: light ? '0 2px 0 #D8D8CF, 0 9px 18px rgba(24,62,51,0.043)' : '0 2px 0 #0A1511, 0 9px 18px rgba(0,0,0,0.2)',
+  };
+  return { compact, margin, card, cardRadius: 21 };
+}
+
+/** The 27/28.6 card title of the Progreso specimen (Source Serif 4, 630 shown as 600), scaled with the text size setting. */
+function specimenTitle(): TextStyle {
+  const base = edType('cardTitle');
+  const k = Number(base.fontSize) / ED_TYPE.cardTitle.size;
+  return { ...base, fontSize: Math.round(27 * k), lineHeight: Math.round(28.6 * k), letterSpacing: Math.round(27 * k * -0.025 * 100) / 100 };
+}
+
+function SpecimenTitle({ children }: { children: string }) {
+  const c = useColors();
+  return (
+    <DisplayText accessibilityRole="header" style={[{ color: c.text }, specimenTitle()]}>
+      {children}
+    </DisplayText>
+  );
+}
+
+/**
+ * The top of «Progreso» (premium V1): brand (COME in ink, FELIZ in the action color) over a hairline, the 47 px title,
+ * «Cada paso cuenta.» in the secondary ink and ChatGPT's approved jogger photo (23) in a 22 radius card with the
+ * «Escena ilustrativa» pill. Light and dark share this layout; only the tokens change.
  */
 export function ProgressHero({ title, subtitle }: { title: string; subtitle: string }) {
-  return <EdPhotoHero title={title} subtitle={subtitle} photo={ED_PHOTOS.progressHero} height={190} focusY={0.11} />;
+  const { t } = useTranslation();
+  const c = useColors();
+  const light = useIsLight();
+  const insets = useSafeAreaInsets();
+  const { compact, margin } = useProgressLayout();
+  const brand = edType('brand');
+  const titleStyle = edType('screenTitle');
+  const k = Number(titleStyle.fontSize) / ED_TYPE.screenTitle.size;
+  const size = Math.round((compact ? 46 : 47) * k);
+  const [first, ...rest] = BRAND.appName.split(' ');
+  return (
+    <View>
+      <View accessible accessibilityLabel={BRAND.appName} style={{ marginHorizontal: margin, paddingTop: insets.top + 31, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: light ? '#C9D0C8' : '#3E574B' }}>
+        <DisplayText style={{ color: c.text, ...brand, lineHeight: Math.round(25 * (Number(brand.fontSize) / 25)), textTransform: 'uppercase' }}>
+          {first}
+          <DisplayText style={{ color: c.edPeach, ...brand, textTransform: 'uppercase' }}>{` ${rest.join(' ')}`}</DisplayText>
+        </DisplayText>
+      </View>
+      <View style={{ marginHorizontal: margin, marginTop: 10, marginBottom: 12 }}>
+        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, titleStyle, { fontSize: size, lineHeight: Math.round(size * 0.97), letterSpacing: Math.round(size * -0.045 * 100) / 100 }]}>
+          {title}
+        </DisplayText>
+        <Text style={[{ color: c.edMuted, marginTop: 5 }, edType('body'), { lineHeight: Math.round(Number(edType('body').fontSize) * (23 / 17)) }]}>{subtitle}</Text>
+      </View>
+      <View
+        accessibilityElementsHidden
+        importantForAccessibility="no-hide-descendants"
+        style={{
+          height: compact ? 179 : 226,
+          marginHorizontal: margin,
+          borderRadius: 22,
+          overflow: 'hidden',
+          backgroundColor: c.edTile,
+          boxShadow: '0 8px 22px rgba(24,62,51,0.10)',
+        }}
+      >
+        <CoverPhoto source={ED_PHOTOS.progressHero.large} ratio={ED_PHOTOS.progressHero.ratio} focusX={0.5} focusY={0.5} />
+        <View style={{ position: 'absolute', left: 12, bottom: 11, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(255,255,255,0.6)', paddingVertical: 6, paddingHorizontal: 11, backgroundColor: 'rgba(247,245,241,0.92)' }}>
+          <Text style={[{ color: '#183E33' }, edType('button'), { lineHeight: 21 }]}>{t('editorial.coachScene')}</Text>
+        </View>
+      </View>
+    </View>
+  );
 }
 
 /**
@@ -45,6 +123,7 @@ export function WeekWeightCard({
 }) {
   const { t } = useTranslation();
   const c = useColors();
+  const { card, cardRadius } = useProgressLayout();
   const [width, setWidth] = useState(0);
   const n1 = (v: number) => formatNumber(v, locale, 1);
   // A weigh-in that is not a number never reaches the chart (it would break the scale and the lines).
@@ -104,10 +183,15 @@ export function WeekWeightCard({
         )}
       </View>
   );
+  // Nothing logged this week (premium V1, approved): the title, then a soft panel with the plain sentence and the action. No empty chart.
   const noWeights = (
-    <View style={{ gap: 8 }}>
-      <Text style={[{ color: c.text }, edType('body')]}>{t('editorial.weightNone')}</Text>
-      <EdButton title={t('editorial.weightAdd')} tone="peach" onPress={onLog} />
+    <View style={{ gap: 11 }}>
+      <SpecimenTitle>{`${t('editorial.weightTitle')} (${unit})`}</SpecimenTitle>
+      <View style={{ gap: 10, alignItems: 'flex-start', borderRadius: 15, backgroundColor: c.edChart, padding: 13 }}>
+        <Text style={[{ color: c.text }, edType('body'), { lineHeight: 23 }]}>{t('editorial.weightNone')}</Text>
+        {/* The button's 3 px lip is not layout in the specimen (its shadow is): the negative margin gives it back. */}
+        <EdButton title={t('editorial.weightAdd')} tone="peach" onPress={onLog} style={{ marginBottom: -3 }} />
+      </View>
     </View>
   );
 
@@ -117,7 +201,7 @@ export function WeekWeightCard({
   return (
     <>
       {weights.length > 0 && (
-        <EdCard style={{ gap: ED.gap }}>
+        <EdCard radiusValue={cardRadius} style={[card, { gap: ED.gap }]}>
           <View accessible accessibilityLabel={`${t('editorial.weightNow')}: ${n1(last.value)} ${unit}. ${t('editorial.weightStart')}: ${n1(first.value)} ${unit}. ${t('editorial.weightChange')}: ${weights.length > 1 ? changeText : '—'}`} style={{ gap: ED.gap }}>
             <View style={{ gap: 6 }}>
               <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{t('editorial.weightNowOverline')}</Text>
@@ -141,10 +225,15 @@ export function WeekWeightCard({
           </View>
         </EdCard>
       )}
-      <EdCard style={{ gap: ED.gap }}>
-        <Text style={[{ color: c.text }, edType('label'), { fontWeight: '700' }]}>{`${t('editorial.weightTitle')} (${unit})`}</Text>
-        {chart}
-        {weights.length === 0 && noWeights}
+      <EdCard radiusValue={cardRadius} style={[card, { gap: ED.gap }]}>
+        {weights.length === 0 ? (
+          noWeights
+        ) : (
+          <>
+            <Text style={[{ color: c.text }, edType('label'), { fontWeight: '700' }]}>{`${t('editorial.weightTitle')} (${unit})`}</Text>
+            {chart}
+          </>
+        )}
       </EdCard>
     </>
   );
@@ -155,13 +244,20 @@ export function WeekMovementCard({ sets, activeDays }: { sets: number; activeDay
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const { card, cardRadius } = useProgressLayout();
+  const metric = edType('dataSecondary');
+  const mk = Number(metric.fontSize) / ED_TYPE.dataSecondary.size;
   return (
-    <EdCard style={{ gap: ED.gap }}>
+    <EdCard radiusValue={cardRadius} style={[card, { gap: 17 }]}>
       <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-        <View style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.edMint, alignItems: 'center', justifyContent: 'center' }}>
-          <MaterialCommunityIcons name="run-fast" size={28} color={c.edOnMint} />
+        <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 44, height: 44, borderRadius: 12, backgroundColor: c.edChart, alignItems: 'center', justifyContent: 'center' }}>
+          {/* The runner of the premium V1 specimen (24 grid, 2 stroke), drawn at 29. */}
+          <Svg width={29} height={29} viewBox="0 0 24 24">
+            <Circle cx={14} cy={4} r={2} stroke={c.edMint} strokeWidth={2} fill="none" />
+            <Path d="m11 8 4 2-2 4 4 3m-6-9-3 4-4 1m9 1-3 5-4 2m7-7 5-1" stroke={c.edMint} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          </Svg>
         </View>
-        <CardTitle>{t('editorial.movementWeekTitle')}</CardTitle>
+        <SpecimenTitle>{t('editorial.movementWeekTitle')}</SpecimenTitle>
       </View>
       <View style={{ flexDirection: 'row' }}>
         {[
@@ -169,8 +265,8 @@ export function WeekMovementCard({ sets, activeDays }: { sets: number; activeDay
           { v: formatNumber(activeDays, locale), l: t('editorial.movementWeekDays') },
         ].map((s, i) => (
           <View key={s.l} accessible accessibilityLabel={`${s.l}: ${s.v}`} style={{ flex: 1, paddingLeft: i === 0 ? 0 : ED.padCompact, borderLeftWidth: i === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}>
-            <Text style={[{ color: c.text }, edType('dataSecondary')]}>{s.v}</Text>
-            <Text style={[{ color: c.text }, edType('label')]}>{s.l}</Text>
+            <Text style={[{ color: c.text }, metric, { fontSize: Math.round(26 * mk), lineHeight: Math.round(29 * mk) }]}>{s.v}</Text>
+            <Text style={[{ color: c.text }, edType('note'), { lineHeight: Math.round(Number(edType('note').fontSize) * 1.3) }]}>{s.l}</Text>
           </View>
         ))}
       </View>
@@ -182,34 +278,34 @@ export function WeekMovementCard({ sets, activeDays }: { sets: number; activeDay
 export function NoRecordsCard() {
   const { t } = useTranslation();
   const c = useColors();
+  const { card, cardRadius } = useProgressLayout();
   return (
-    <EdCard style={{ gap: 8 }}>
-      <CardTitle>{t('editorial.emptyTitle')}</CardTitle>
-      <Text style={[{ color: c.text }, edType('body')]}>{t('editorial.emptyText')}</Text>
+    <EdCard radiusValue={cardRadius} style={[card, { gap: 8 }]}>
+      <SpecimenTitle>{t('editorial.emptyTitle')}</SpecimenTitle>
+      <Text style={[{ color: c.edMuted }, edType('note'), { lineHeight: Math.round(Number(edType('note').fontSize) * 1.4) }]}>{t('editorial.emptyText')}</Text>
     </EdCard>
   );
 }
 
 /**
  * «Metas» (v2, designs 25/26): the title, «Define tu próxima meta.», «Crear meta» (opens the goals screen) and, on the right,
- * ChatGPT's line drawing of a summit with a flag point (drawn in code from tipo-nav-v2/pantallas-v2.html, in the ink color).
+ * ChatGPT's premium V1 line drawing of a summit with a flag point (drawn in code from editorial-premium-v1/progreso.html, in the ink color).
  */
 export function GoalsCard({ onPress }: { onPress: () => void }) {
   const { t } = useTranslation();
   const c = useColors();
+  const { card, cardRadius } = useProgressLayout();
   return (
-    <EdCard style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingVertical: 14, paddingHorizontal: ED.padCompact }}>
-      <View style={{ flex: 1, gap: 4, alignItems: 'flex-start' }}>
-        <DisplayText accessibilityRole="header" style={[{ color: c.text }, edType('sectionTitle'), { fontSize: Math.round(25 * (font.body / 16)), lineHeight: Math.round(30 * (font.body / 16)) }]}>
-          {t('editorial.goalsTitle')}
-        </DisplayText>
-        <Text style={[{ color: c.edMuted }, edType('body')]}>{t('editorial.goalsText')}</Text>
-        <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} accessibilityHint={t('editorial.goalsHint')} style={{ marginTop: 6, paddingHorizontal: 14, borderRadius: 10 }} />
+    <EdCard radiusValue={cardRadius} style={[card, { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 7 }]}>
+      <View style={{ flex: 1, alignItems: 'flex-start' }}>
+        <SpecimenTitle>{t('editorial.goalsTitle')}</SpecimenTitle>
+        <Text style={[{ color: c.edMuted, marginTop: 3 }, edType('body'), { lineHeight: 23 }]}>{t('editorial.goalsText')}</Text>
+        <EdButton title={t('editorial.goalsAction')} tone="peach" onPress={onPress} accessibilityHint={t('editorial.goalsHint')} style={{ marginTop: 12, marginBottom: -3 }} />
       </View>
-      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 91, height: 74 }}>
-        <Svg width={91} height={74} viewBox="0 0 91 74">
-          <Path d="M7 53h74M10 48l10-22 13 11 14-26 15 27 13-9 8 19M12 61h66" stroke={c.text} strokeWidth={2} fill="none" strokeLinecap="round" strokeLinejoin="round" />
-          <Circle cx={47} cy={11} r={4} stroke={c.text} strokeWidth={2} fill="none" />
+      <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 54, height: 54 }}>
+        <Svg width={54} height={54} viewBox="0 0 64 64">
+          <Path d="M5 53h54M9 44l11-25 11 14 12-23 13 34" stroke={c.text} strokeWidth={1.6} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+          <Circle cx={43} cy={10} r={3} stroke={c.text} strokeWidth={1.6} fill="none" />
         </Svg>
       </View>
     </EdCard>
