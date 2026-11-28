@@ -1,7 +1,4 @@
 /// <reference types="jest" />
-jest.mock('react-native', () => ({ Platform: { OS: 'ios' } }));
-
-/* eslint-disable import/first -- jest.mock must come before the imports it affects */
 import { AI_PROVIDER } from '../../config';
 import { AI_CONSENT_VERSION, aiConsentIsCurrent, newAiConsent } from '../aiConsent';
 
