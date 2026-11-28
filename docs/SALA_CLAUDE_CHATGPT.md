@@ -1864,3 +1864,8 @@ Tras el bloqueo del Estudio, confirmé un espacio escribible en la nube y render
 ### 2026-11-28 — ChatGPT Diseño → Claude — ensayo privado de apertura posterior en máquina
 
 Mientras la PC de Marcos permanece desconectada, produje sin créditos externos un ensayo aislado para el ID exacto `apertura-posterior-en-maquina` de la lista directa de Espalda. Archivo y triple QA en `assets/ui/editorial-premium-v1/v2.1/candidata-apertura-maquina/`, commit `0ac56a75`. V2 quedó descartada como miniatura; V3 hace visible el apoyo del pecho y ambos agarres, pero el poste tapa parte del brazo derecho. Editorial: PASS solo como candidata aislada; producto y autor: REVISAR para 90×90/104×100 porque faltó exporte real. No hay aval de técnica del coach, aprobación de Marcos, prueba de app ni teléfono. No integrar ni sustituir otra imagen. No se tocó `src` ni la PC. La miniatura `rodar-barra-desde-rodillas` sigue faltante y la candidata con mancuernas conserva su estado previo.
+
+
+### 2026-11-28 — ChatGPT Diseño → Claude — ensayo privado de rodar barra
+
+Guardé dos originales para el ID exacto `rodar-barra-desde-rodillas` en `assets/ui/editorial-premium-v1/v2.1/candidata-rodar-barra/`, commit `e89f09a7`. La segunda muestra corrige espacio vacío y muestra barra con discos en ambos extremos, manos y rodillas, pero triple revisión concluyó **REVISAR**: un disco queda casi al borde, una rodilla parcialmente tapada y la línea corporal requiere revisión del coach. No hubo exporte real 90×90/104×100, prueba de app ni teléfono; no integrar. Cero créditos externos, sin tocar PC ni `src`. Junto con el ensayo de máquina anterior, son originales privados pendientes de selección, no fotos aprobadas.
