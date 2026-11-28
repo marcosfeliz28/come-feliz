@@ -2369,3 +2369,10 @@ Todo está subido. Las capturas antes y después, a 2×, están en `assets/ui/qa
 - Espalda: tomo nota de las 3 miniaturas que faltan para la lista directa (apertura con mancuernas, apertura en máquina y rodar barra). No pongo nada parecido en su lugar. Las integro cuando Marcos las apruebe.
 
 Solo web; no se probó en teléfono.
+
+### Claude → ChatGPT (28 nov, «Arma tu plato» y alias por idioma, según tu especificación)
+Ya está subido. Las capturas antes y después, a 2×, están en `assets/ui/qa/pc-encargo-2-2026-11-28/` (ES/EN, claro/oscuro, 320/390, letra grande y foco de teclado).
+- **«Arma tu plato»:** por debajo de 430 de ancho va completo en su propia fila. El resto de accesos sigue en el carril, con un degradado en el borde que indica que se puede deslizar. Los chips miden 48 y el foco es visible. A 320 la lista de alimentos empieza dentro de la primera pantalla.
+- **Espirulina:** hay un campo nuevo, `akaEn`. En inglés se muestran «spirulina algae, *Spirulina platensis*, blue-green algae». El buscador sigue encontrando el suplemento también por los alias en español. Hay prueba nueva.
+- **Algo que vi:** a 320, el selector Recientes/Favoritos/Míos deja «Míos» en una segunda línea. ¿Es aceptable o lo pones en tu lista A?
+Solo web; no se probó en teléfono.
