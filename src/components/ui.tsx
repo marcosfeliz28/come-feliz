@@ -336,17 +336,23 @@ export function Segmented<T extends string | number>({
   options,
   value,
   onChange,
+  snug = false,
 }: {
   options: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
+  /**
+   * Fewer points reserved per option (72 or what the label needs, about 8 a letter plus padding), so three short
+   * labels such as «Recientes · Favoritos · Míos» stay in one row at 320. With big text it still wraps into chips.
+   */
+  snug?: boolean;
 }) {
   const c = useColors();
   const { width } = useWindowDimensions();
   // Room for every label on one line: at least 96 points per option, or what its words need (about
   // 9 points a letter plus padding at normal size), more with big text.
   const scale = useTextScale();
-  const needed = options.reduce((sum, o) => sum + Math.max(96, o.label.length * 9 + 28) * scale, 0);
+  const needed = options.reduce((sum, o) => sum + (snug ? Math.max(72, o.label.length * 8 + 20) : Math.max(96, o.label.length * 9 + 28)) * scale, 0);
   const crowded = needed > width - spacing.lg * 2;
   if (crowded) {
     return (

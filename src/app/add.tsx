@@ -350,6 +350,7 @@ export default function AddScreen() {
           <Segmented<Tab>
             value={tab === 'search' ? 'recent' : tab}
             onChange={setTab}
+            snug
             options={[
               { value: 'recent', label: t('add.tabs.recent') },
               { value: 'favorites', label: t('add.tabs.favorites') },

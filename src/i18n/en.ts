@@ -91,6 +91,7 @@ export const en: Translation = {
     logTitle: 'Log food',
     searchPlaceholder: 'Search a food or dish',
     searchLabel: 'Search a food or dish',
+    searchHint: 'Search food',
     searchGo: 'Search',
     scan: 'Scan',
     dictate: 'Dictate',
