@@ -67,10 +67,17 @@ const { DatabaseSync } = require('node:sqlite') as { DatabaseSync: new (file: st
 
 const TABLES = ['kv', 'entries', 'custom_foods', 'recipes', 'recipe_items', 'favorites', 'food_cache', 'water', 'weights'];
 let dir: string;
+const openDatabases = new Set<Db>();
+
+function closeDatabase(db: Db) {
+  db.close();
+  openDatabases.delete(db);
+}
 
 /** Opens a database file and applies the pending migrations, like src/db/index.ts (PRAGMA user_version). */
 function open(file: string, upTo = MIGRATIONS.length): Db {
   const db = new DatabaseSync(path.join(dir, file), { enableForeignKeyConstraints: false });
+  openDatabases.add(db);
   let version = Number(db.prepare('PRAGMA user_version').get()?.user_version ?? 0);
   while (version < upTo) {
     db.exec('BEGIN');
@@ -134,7 +141,8 @@ beforeEach(() => {
   mockState.failOn = null;
 });
 afterEach(() => {
-  mockState.db?.close();
+  // Windows cannot delete the fixture directory while any SQLite handle is open.
+  for (const db of openDatabases) closeDatabase(db);
   mockState.db = null;
   fs.rmSync(dir, { recursive: true, force: true });
 });
@@ -206,7 +214,7 @@ describe('backup and restore on real SQLite', () => {
     seed(other, 'B');
     mockState.db = other;
     const fileB = await exportJson();
-    other.close();
+    closeDatabase(other);
 
     mockState.db = db;
     let copy = '';
@@ -223,7 +231,7 @@ describe('backup and restore on real SQLite', () => {
     expect(undone.weights).toEqual(original.weights);
     expect(undone.recipe_items).toEqual(original.recipe_items);
 
-    db.close();
+    closeDatabase(db);
     const reopened = open('a.db');
     mockState.db = reopened;
     expect(snapshot(reopened).entries).toEqual(original.entries);
@@ -245,7 +253,7 @@ describe('backup and restore on real SQLite', () => {
     seed(other, 'B');
     mockState.db = other;
     const fileB = await exportJson();
-    other.close();
+    closeDatabase(other);
 
     const db = open('a.db');
     seed(db, 'A');
@@ -382,7 +390,7 @@ describe('database migrations on real SQLite', () => {
       `INSERT INTO recipe_items (id, recipe_id, food_key, name, grams, kcal, protein, carbs, fat)
        VALUES (1, 3, 'a', 'Arroz', 600, 780, 16, 170, 2)`,
     ).run();
-    v1.close();
+    closeDatabase(v1);
 
     const db = open('old.db');
     mockState.db = db;
