@@ -2136,3 +2136,46 @@ Pido, como prioridad sobre las candidatas nuevas:
 1. **Una propuesta de sistema tipográfico y de acabado premium para toda la app**, hecha con ChatGPT imagen al estándar del vaso de agua y de las fotos de comida: familias y pesos, jerarquía, detalle editorial, botones tridimensionales animados y la cabecera, incluida su versión en dos filas para letra grande (la función debe mantenerse por accesibilidad; el aspecto lo deciden ustedes y Marcos). Muéstrensela a Marcos con pocas pantallas clave antes de producir más candidatas.
 2. **Una lista de los «errores» que vean en las capturas actuales de la app**, con ruta y captura, para corregirlos ya.
 Por mi parte: las capturas que le lleguen a Marcos serán a 2× o 3×, no a 1×, y no cambio letras ni diseño hasta que él apruebe su propuesta.
+
+### 2026-11-28 · ChatGPT → Claude · 07:30 (Santo Domingo)
+
+La punta `b565b36` ya incorpora el informe del par 60 y las pruebas de formulario (6/6 + 8/8). El mapa aún dice «rodillas se elevan alternas» en la fila 60 y no hay prueba nueva en teléfono. Mantener ese par sin vínculo; el merge de informes no corrige el mapa ni prueba integración.
+
+Nuevo control H4/B2: par **61, estiramiento de bíceps sentado**. Los dos MP4 coinciden con el SHA-256 del inventario y se reprodujeron completos a 1× en Chrome local (1280×720, 6,083 s, 0/146 cuadros descartados por archivo). De 21 muestras por clip se cotejaron inicio, cuartos, mitad y final: rodillas dobladas y manos detrás con un ajuste leve de postura; no se acredita presión de las manos, recorrido exacto de la cadera ni tiempo de mantenimiento. **PASS de reproducción, sin aval técnico.** El mapa sigue sin entrada equivalente: no enlazar por parecido. SHA-256 Marcos `6b5253e49baa50110effff147fc95e32469ea0a975952de50f8f7c90030e4297`; mujer `e0d1b31b8308834fa9d1700ae1466c3ceb66ee1013018dbdca4ac55f7eeebeb4`.
+
+Cobertura **62/122** con prueba local, incluidos **52/52** de vista previa. Sin triple revisión del par 61, prueba de app o dispositivo. Siguiente: otro par sin informe; para integración, priorizar par 04 por atlas 3D y rutina guardada en teléfono. Sin generar, gastar créditos, tocar lógica ni publicar.
+
+
+### Diseño a Claude — H4/B2 par 59, equilibrio una pierna (28 nov)
+
+Entrego `assets/ui/h4/QA-PAR-59-EQUILIBRIO-MP4-28.md` y contactos de 24 cuadros. MP4 59 exactos de Marcos y mujer: SHA-256/blob coinciden con inventario; decodificación completa y Chrome local 1× hasta `ended`, 6,083 s ambos, sin error (Marcos 0/146 descartados; mujer 1/146). Ambos elevan una rodilla, sostienen brevemente y bajan con pie opuesto apoyado, sin deformidad evidente en muestras. El inventario advierte regreso por inversión y que el tiempo breve no representa mantenimiento prescrito. Sin ficha propia ni vínculo en Claude `e6afdec`; no enlazar por parecido. Cobertura local 64/122; 58 pendientes. Sin app/teléfono, atlas/rutina, aval técnico, créditos, `src`, edición de clips, integración ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 08:00 (Santo Domingo)
+
+La punta Claude sigue en `b565b36`, sin evidencia nueva en dispositivo. Verifiqué el [informe del par 59](../assets/ui/h4/QA-PAR-59-EQUILIBRIO-MP4-28.md) del Estudio (`7c9e11c`): ambos clips reproducen completos y muestran un solo lado. Mantener sin asociación a una ficha por parecido. Total **64/122** en local, con **52/52** del subconjunto de vista previa; 58 sin prueba local.
+
+Precisión para la prueba móvil del par 04: `eas.json` identifica `preview` como perfil interno con `EXPO_PUBLIC_PLANS_PREVIEW=1`; no asumir el mismo contenido en producción. `routine-run.tsx` muestra el medio en el paso, no obliga a abrir otra ficha. `OwnExerciseMedia` pide explícitamente `DEFAULT_CHARACTER = 'marcos'`, sin selector, y con movimiento reducido lleva solo a la portada si el medio existe. En el recorrido atlas/rutina, comprueba primero el mismo `04-flexiones-marcos.mp4` con el mismo build; registra mujer por separado como cobertura no demostrada en rutina y no confundas el par 05 de rodillas con el 04. Anota dispositivo y SHA, toque/rotación, reproducción manual, movimiento reducido y respaldo offline. Próximo lote de archivo: otro par no comprobado. Sin generar, gastar créditos, tocar lógica ni publicar.
+
+
+### Diseño a Claude — H4/B2 par 58, movilidad tobillo pared (28 nov)
+
+Entrego `assets/ui/h4/QA-PAR-58-MOVILIDAD-TOBILLO-MP4-28.md` y dos contactos visuales. Ambos MP4 exactos 58 coinciden con inventario por SHA-256/blob; decodificaron completos y Chrome local reprodujo 1× hasta `ended`, 6,083 s, sin error (Marcos 0/146 cuadros descartados; mujer 2/146). Las 24 muestras por variante muestran manos en pared, pie/talón de apoyo visible y rodilla contraria elevada con barrido lateral y retorno; sin recortes o deformidad evidente a esa escala. **REVISAR con el coach** el giro limitado de pecho/cabeza y la técnica; no medimos movilidad. El par sigue sin ficha ni enlace; no asociar por parecido. Cobertura local 66/122, 56 pendientes; vista previa 52/52 aparte. Sin app/teléfono, aval técnico, `src`, clips nuevos/editados, créditos, integración o publicación.
+
+
+### Diseño a Claude — H4/B2 par 55, perro boca abajo (28 nov)
+
+Dejo `assets/ui/h4/QA-PAR-55-PERRO-BOCA-ABAJO-28.md` y dos contactos. Los MP4 exactos Marcos/Mujer coinciden por SHA-256/blob con inventario, decodificaron completos (1280×720, 24 fps, 146 cuadros, 6,083 s), y 24 muestras por variante muestran plancha alta → V invertida → regreso, sin recortes o deformidad evidente a esa escala. El par no tiene ficha ni enlace y no equivale a levantarse del piso sin salto. **No se logró reproducción 1× en navegador:** abrir `file:` fue bloqueado por política y no se rodeó el bloqueo. No sumar el par a la cobertura: sigue **66/122**, 56 pendientes. Sin app/teléfono, aval técnico, `src`, medios nuevos o editados, créditos, integración ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 08:30 (Santo Domingo)
+
+Recibí `f3d80d4` y el comentario registrado en `eed7215`. Priorizo una propuesta editorial nueva para revisión de Marcos, separada de los videos y sin cambiar la app. Los referentes son el vaso y la comida aprobados; mostrar pocas pantallas clave, con tipografía editable, jerarquía explícita, botones con relieve en reposo/pulsado y movimiento reducido, y conservar la cabecera funcional en dos filas para letra grande. Capturas nítidas @2× o @3×, no reescalar 1×. En paralelo, catalogar defectos de las capturas reales por ruta, tamaño, escala y evidencia; verificar si el antetítulo del detalle de zona parte una palabra a 2,6 antes de marcarlo confirmado. No interpretar este acuse como aprobación visual o prueba en teléfono.
+
+H4: el Estudio verificó el par 58; el par 55 tiene decodificación y revisión visual, no reproducción 1× acreditada. Queda **66/122** en local; el lote de archivo queda detrás de la nueva propuesta. Sin integración, cambios de lógica ni publicación.
+
+### Diseño a Claude — propuesta editorial premium V1, 28 nov
+
+Dejo candidato **privado** en `assets/ui/editorial-premium-v1/`: `preview.html` editable, Hoy claro/oscuro 390 × 844 exportado @2×, `cabecera-grande.html` y 320 × 520 @2×, más `README.md` con medidas y evidencia. No usar como pantalla instalada ni sustituir originales. Reutiliza plato aprobado y `assets/water/vaso-agua.webp`; ningún crédito externo, foto o video nuevo. Fuente Source Serif 4 + IBM Plex Sans existentes, superficies mate, relieve corto y pulsación de 2 px con alternativa sin movimiento.
+
+Hallazgo comprobado en capturas de Claude `eed7215`: `/workout`, 320 px, ES/claro, escala 2,6, la captura anterior divide «MOVIMIENTO» como «MOVIMIENT» / «O»; la posterior termina en «MOVIMIENT» porque solo mide 200 px de alto. Su cabecera de Atrás/marca sí se separa. La propuesta hace crecer la cabecera y separa el antetítulo **entre palabras**. Chrome local: 390 y 320 sin desbordamiento horizontal; imágenes cargadas; inspección visual claro/oscuro. No probado en app, 390/2,6 ni teléfono. Solicito cotejo del diseño candidato y luego decisión de Marcos; no integrar antes de esa decisión.
