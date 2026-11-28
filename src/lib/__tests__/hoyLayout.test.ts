@@ -1,4 +1,4 @@
-import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, shouldStackBalance, shouldStackHoyCards, waterScaleMarks, waterScalePlan } from '../hoyLayout';
+import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, shouldStackBalance, shouldStackHoyCards, shouldStackMeals, waterScaleMarks, waterScalePlan } from '../hoyLayout';
 
 describe('shouldStackHoyCards', () => {
   it('stacks below 375 wide', () => {
@@ -67,5 +67,23 @@ describe('shouldStackBalance', () => {
     expect(shouldStackBalance(1, 1.15)).toBe(false);
     expect(shouldStackBalance(1, 1.3)).toBe(true);
     expect(shouldStackBalance(1.3, 1)).toBe(true);
+  });
+});
+
+describe('shouldStackMeals', () => {
+  it('stacks below 375 dp (320) so «Desayuno» and «Almuerzo» stay whole', () => {
+    expect(shouldStackMeals(320, 1, 1)).toBe(true);
+    expect(shouldStackMeals(360, 1, 1)).toBe(true);
+  });
+  it('keeps three tiles at 390 with normal text', () => {
+    expect(shouldStackMeals(390, 1, 1)).toBe(false);
+    expect(shouldStackMeals(390, 1.15, 1)).toBe(false);
+  });
+  it('stacks at 390 with enlarged text', () => {
+    expect(shouldStackMeals(390, 1.3, 1)).toBe(true);
+    expect(shouldStackMeals(390, 1, 1.3)).toBe(true);
+  });
+  it('tolerates bad numbers', () => {
+    expect(shouldStackMeals(NaN, NaN, NaN)).toBe(false);
   });
 });

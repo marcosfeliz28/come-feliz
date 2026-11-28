@@ -56,3 +56,11 @@ export function waterScalePlan(box: number, w: [number, number, number], gap: nu
   const showHalf = halfLeft >= w[0] + gap && halfLeft + w[1] + gap <= box - w[2];
   return { ready, showHalf, halfLeft };
 }
+
+/**
+ * True when the «Nutrición» meal tiles must go one under the other, each as a row with its whole label: the three side-by-side
+ * tiles are too narrow for «Desayuno» / «Almuerzo» below 375 dp or with enlarged text (same rule as the Agua / Movimiento cards).
+ */
+export function shouldStackMeals(width: number, fontScale: number, textScale: number): boolean {
+  return shouldStackHoyCards(width, fontScale) || shouldStackBalance(fontScale, textScale);
+}

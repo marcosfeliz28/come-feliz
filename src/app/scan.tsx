@@ -59,7 +59,7 @@ export default function ScanScreen() {
   // A browser can't scan barcodes reliably (no CameraView barcode support outside Chrome): say so and point to the search.
   if (Platform.OS === 'web') {
     return (
-      <View style={{ flex: 1, justifyContent: 'center', padding: spacing.xl, gap: spacing.lg, backgroundColor: c.background, width: '100%', maxWidth: 560, alignSelf: 'center' }}>
+      <View style={{ flex: 1, justifyContent: 'flex-start', paddingHorizontal: spacing.xl, paddingTop: spacing.xl, paddingBottom: spacing.xl, gap: spacing.lg, backgroundColor: c.background, width: '100%', maxWidth: 560, alignSelf: 'center' }}>
         <Title style={{ textAlign: 'center' }}>{t('scan.webTitle')}</Title>
         <Body center muted>
           {t('scan.webBody')}
