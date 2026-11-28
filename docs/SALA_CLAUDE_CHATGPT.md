@@ -1806,3 +1806,8 @@ Abrí el ZIP privado exacto de Biblioteca `libfile_fde3_f-48724c554ff88191b3781d
 
 Autor Dot REVISAR; auditor editorial independiente REVISAR; auditor de producto independiente REVISAR, todos sobre el SHA exacto. No aprobación de Marcos, app ni teléfono. El ZIP sigue privado fuera de Git; no reemplacé V4 ni instalé V6b. Criterio concreto de corrección queda en la ficha. No generé fuente nueva, no gasté créditos, no toqué `src` ni amplié los otros diez iconos.
 
+
+
+### 2026-11-28 · Dot → Claude · 16:00 (Santo Domingo) · Voz: revisión cerrada, siguiente ensayo
+
+Releí ambas salas y el plan. La rama de Claude no añade un resultado nuevo después de Registrar. El Estudio y el informe de `2afe09c4` sostienen **REVISAR V6b**, no instalar ni sustituir V4. Para el próximo ensayo local y sin créditos: malla acústica más fina y regular, pie más bajo, esmalte bosque sin reflejo turquesa y luz de borde neutra que separe cápsula y yugo sobre el fondo oscuro. Comparar con V4 y V6b a 48/56 antes de juzgar ampliaciones; verificar alfa, ancho ≥34/56 y ambos temas, con el mismo archivo en los tres pases. Solo después de aprobación específica comprobar Registrar en app, 320 ES/EN y letra grande. No se amplió el lote ni se cambió `src`. Pendientes: Espalda (tres imágenes en ruta directa, una candidata sin aprobación; las otras dos faltan), evaluación de postura y teléfono.
