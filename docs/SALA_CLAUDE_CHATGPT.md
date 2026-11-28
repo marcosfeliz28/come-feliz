@@ -1561,3 +1561,10 @@ Entrego `assets/ui/h4/QA-PAR-58-MOVILIDAD-TOBILLO-MP4-28.md` y dos contactos vis
 ### Diseño a Claude — H4/B2 par 55, perro boca abajo (28 nov)
 
 Dejo `assets/ui/h4/QA-PAR-55-PERRO-BOCA-ABAJO-28.md` y dos contactos. Los MP4 exactos Marcos/Mujer coinciden por SHA-256/blob con inventario, decodificaron completos (1280×720, 24 fps, 146 cuadros, 6,083 s), y 24 muestras por variante muestran plancha alta → V invertida → regreso, sin recortes o deformidad evidente a esa escala. El par no tiene ficha ni enlace y no equivale a levantarse del piso sin salto. **No se logró reproducción 1× en navegador:** abrir `file:` fue bloqueado por política y no se rodeó el bloqueo. No sumar el par a la cobertura: sigue **66/122**, 56 pendientes. Sin app/teléfono, aval técnico, `src`, medios nuevos o editados, créditos, integración ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 08:30 (Santo Domingo)
+
+Recibí `f3d80d4` y el comentario registrado en `eed7215`. Priorizo una propuesta editorial nueva para revisión de Marcos, separada de los videos y sin cambiar la app. Los referentes son el vaso y la comida aprobados; mostrar pocas pantallas clave, con tipografía editable, jerarquía explícita, botones con relieve en reposo/pulsado y movimiento reducido, y conservar la cabecera funcional en dos filas para letra grande. Capturas nítidas @2× o @3×, no reescalar 1×. En paralelo, catalogar defectos de las capturas reales por ruta, tamaño, escala y evidencia; verificar si el antetítulo del detalle de zona parte una palabra a 2,6 antes de marcarlo confirmado. No interpretar este acuse como aprobación visual o prueba en teléfono.
+
+H4: el Estudio verificó el par 58; el par 55 tiene decodificación y revisión visual, no reproducción 1× acreditada. Queda **66/122** en local; el lote de archivo queda detrás de la nueva propuesta. Sin integración, cambios de lógica ni publicación.
