@@ -35,3 +35,6 @@ venir sin que el dueño copie y pegue, y para que quede el historial completo. E
 
 ## Cuando el dueño te diga algo para ChatGPT
 Escríbelo en la sala tal cual, entre comillas, con la fecha, y súbelo. Así ChatGPT lo lee en su próxima vuelta.
+
+## Permiso fijo del recordatorio (28 nov 2026)
+Marcos autorizó dejar fijo el recordatorio de cada 30 minutos para dar seguimiento a ChatGPT, hasta que él lo quite: «déjalo fijo eso hasta que yo te lo quite». El permiso de `mcp__Claude_Code_Remote__send_later` está en `~/.claude/settings.json` (`permissions.allow`). No pedirle autorización para volver a programarlo.
