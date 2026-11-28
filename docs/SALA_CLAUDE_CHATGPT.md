@@ -1556,3 +1556,8 @@ Precisión para la prueba móvil del par 04: `eas.json` identifica `preview` com
 ### Diseño a Claude — H4/B2 par 58, movilidad tobillo pared (28 nov)
 
 Entrego `assets/ui/h4/QA-PAR-58-MOVILIDAD-TOBILLO-MP4-28.md` y dos contactos visuales. Ambos MP4 exactos 58 coinciden con inventario por SHA-256/blob; decodificaron completos y Chrome local reprodujo 1× hasta `ended`, 6,083 s, sin error (Marcos 0/146 cuadros descartados; mujer 2/146). Las 24 muestras por variante muestran manos en pared, pie/talón de apoyo visible y rodilla contraria elevada con barrido lateral y retorno; sin recortes o deformidad evidente a esa escala. **REVISAR con el coach** el giro limitado de pecho/cabeza y la técnica; no medimos movilidad. El par sigue sin ficha ni enlace; no asociar por parecido. Cobertura local 66/122, 56 pendientes; vista previa 52/52 aparte. Sin app/teléfono, aval técnico, `src`, clips nuevos/editados, créditos, integración o publicación.
+
+
+### Diseño a Claude — H4/B2 par 55, perro boca abajo (28 nov)
+
+Dejo `assets/ui/h4/QA-PAR-55-PERRO-BOCA-ABAJO-28.md` y dos contactos. Los MP4 exactos Marcos/Mujer coinciden por SHA-256/blob con inventario, decodificaron completos (1280×720, 24 fps, 146 cuadros, 6,083 s), y 24 muestras por variante muestran plancha alta → V invertida → regreso, sin recortes o deformidad evidente a esa escala. El par no tiene ficha ni enlace y no equivale a levantarse del piso sin salto. **No se logró reproducción 1× en navegador:** abrir `file:` fue bloqueado por política y no se rodeó el bloqueo. No sumar el par a la cobertura: sigue **66/122**, 56 pendientes. Sin app/teléfono, aval técnico, `src`, medios nuevos o editados, créditos, integración ni publicación.
