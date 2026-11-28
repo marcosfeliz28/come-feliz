@@ -268,16 +268,27 @@ export const font = { ...BASE_FONT, display: DISPLAY_FONT };
  * height at text size 1x. Serif = Source Serif 4, sans = IBM Plex Sans. Read it with `edType`, which follows the text size setting.
  */
 export const ED_TYPE = {
-  screenTitle: { serif: true, weight: '700', size: 42, line: 46, track: -0.04 },
+  /*
+   * ChatGPT's editorial premium V1 (assets/ui/editorial-premium-v1/README.md, approved by Marcos 28 Nov 2026): the sizes, line
+   * heights and tracking below are the README table. Its weights 650 (brand, titles, metric, button) and 630 (card title) do not
+   * exist in React Native, which takes steps of 100: 650 is mapped to '700' and 630 to '600', the nearest step. ChatGPT may
+   * change that mapping. Native weights are not verified on a phone.
+   */
+  /** Screen title: Source Serif 4, 51/49, 650 (here 700). */
+  screenTitle: { serif: true, weight: '700', size: 51, line: 49, track: -0.045 },
   sectionTitle: { serif: true, weight: '600', size: 28, line: 33, track: -0.02 },
-  cardTitle: { serif: true, weight: '600', size: 22, line: 27, track: -0.02 },
-  /** Brand «COME FELIZ» (v2): serif 700 17, +0.025em. */
-  brand: { serif: true, weight: '700', size: 17, line: 20, track: 0.025 },
+  /** Card title: Source Serif 4, 24-26/26 (25 here), 630 (here 600). */
+  cardTitle: { serif: true, weight: '600', size: 25, line: 26, track: -0.025 },
+  /** Brand «COME FELIZ»: Source Serif 4, 25/25, 650 (here 700), tracking -0.035em. */
+  brand: { serif: true, weight: '700', size: 25, line: 25, track: -0.035 },
   /** Small capitals above a title («PESO ACTUAL», v2): sans 650 16, +0.04em. */
   overline: { serif: false, weight: '700', size: 16, line: 20, track: 0.04 },
+  /** Metric of a card («750 / 2,000 ml»): IBM Plex Sans 17/21, 650 (here 700), tabular figures. */
+  metric: { serif: false, weight: '700', size: 17, line: 21, tnum: true, track: -0.025 },
   dataMain: { serif: false, weight: '700', size: 34, line: 40, tnum: true, track: -0.045 },
   dataSecondary: { serif: false, weight: '600', size: 24, line: 30, tnum: true },
-  body: { serif: false, weight: '400', size: 16, line: 24 },
+  /** Body: IBM Plex Sans 17/23. */
+  body: { serif: false, weight: '400', size: 17, line: 23 },
   label: { serif: false, weight: '500', size: 16, line: 22 },
   button: { serif: false, weight: '600', size: 16, line: 22 },
   tab: { serif: false, weight: '500', size: 16, line: 20, track: -0.03 },
@@ -297,6 +308,9 @@ export function edType(key: EdTypeKey): TextStyle {
     lineHeight: Math.round(t.line * k),
     ...('tnum' in t ? { fontVariant: ['tabular-nums'] as TextStyle['fontVariant'] } : null),
     ...('track' in t ? { letterSpacing: Math.round(t.size * k * t.track * 100) / 100 } : null),
+    // The 51/49 title has a line shorter than its glyphs: a title clamped to some lines clips the descender of «Hoy» on the web.
+    // Padding below the line keeps it whole, and the same negative margin leaves the layout where it was.
+    ...(key === 'screenTitle' ? { paddingBottom: Math.round(t.size * k * 0.16), marginBottom: -Math.round(t.size * k * 0.16) } : null),
   };
 }
 

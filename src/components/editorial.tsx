@@ -6,7 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { BRAND } from '../config';
-import { CONTENT_MAX_WIDTH, ED_RADIUS, edType, font, useColors } from '../theme';
+import { useReducedMotion } from '../lib/motion';
+import { CONTENT_MAX_WIDTH, ED_RADIUS, edType, font, useColors, useIsLight } from '../theme';
 import { Text } from './typography';
 
 /**
@@ -61,30 +62,24 @@ export function EdScreen({ children, contentStyle, scrollRef, ...rest }: ScrollV
  * «COME FELIZ» in the display serif. `default`: capitals with the leaf (before or after the name). `plain`: «Come Feliz» as
  * written (light «Hoy»). `split`: COME in ink and FELIZ in terracotta (light «Progreso»). An optional button goes on the right.
  */
-export function EdBrand({ leafFirst = false, right, spaced = false, look = 'default' }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean; look?: 'default' | 'plain' | 'split' | 'caps' }) {
+export function EdBrand({ leafFirst = false, right, spaced = false, look = 'default', maxFontMultiplier }: { leafFirst?: boolean; right?: ReactNode; spaced?: boolean; look?: 'default' | 'plain' | 'split' | 'caps'; maxFontMultiplier?: number }) {
   const c = useColors();
   const leaf = <Ionicons name="leaf" size={24} color={c.edMint} />;
-  // v2 brand (tipo-nav-v2): serif 700 17 with +0.025em; `caps` (zone detail) is 19 in one ink.
-  const brandStyle = edType('brand');
-  const base =
-    look === 'split'
-      ? brandStyle
-      : look === 'caps'
-        ? { ...brandStyle, fontSize: Math.round(Number(brandStyle.fontSize) * (19 / 17)), letterSpacing: Number(brandStyle.letterSpacing) * (19 / 17) }
-        : { ...edType('cardTitle'), fontSize: look === 'default' ? edType('cardTitle').fontSize : Math.round(Number(edType('cardTitle').fontSize) * 1.25) };
+  // Premium V1 brand: Source Serif 4 25/25, tracking -0.035em, the same in every look (only the case and the color change).
+  const base = edType('brand');
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: look === 'split' ? 22 : 48, paddingHorizontal: ED.inset }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', minHeight: look === 'split' ? 28 : 48, paddingHorizontal: ED.inset }}>
       <View accessible accessibilityLabel={BRAND.appName} style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         {look === 'default' && leafFirst && leaf}
         {look === 'caps' ? (
-          <DisplayText style={{ color: c.text, ...base, textTransform: 'uppercase' }}>{BRAND.appName}</DisplayText>
+          <DisplayText maxFontSizeMultiplier={maxFontMultiplier} style={{ color: c.text, ...base, textTransform: 'uppercase' }}>{BRAND.appName}</DisplayText>
         ) : look === 'split' ? (
           <DisplayText style={{ color: c.text, ...base, textTransform: 'uppercase' }}>
             {BRAND.appName.split(' ')[0]}
             <DisplayText style={{ color: c.edPeach, ...base, textTransform: 'uppercase' }}>{` ${BRAND.appName.split(' ').slice(1).join(' ')}`}</DisplayText>
           </DisplayText>
         ) : (
-          <DisplayText style={{ color: c.text, ...base, letterSpacing: look === 'plain' ? 0 : spaced ? 3 : 0.5, textTransform: look === 'plain' ? 'none' : 'uppercase' }}>{BRAND.appName}</DisplayText>
+          <DisplayText style={{ color: c.text, ...base, ...(spaced ? { letterSpacing: 3 } : null), textTransform: look === 'plain' ? 'none' : 'uppercase' }}>{BRAND.appName}</DisplayText>
         )}
         {look === 'default' && !leafFirst && leaf}
       </View>
@@ -192,7 +187,36 @@ export function EdCard({ children, style, radiusValue = ED.cardRadius, ...a11y }
   );
 }
 
-/** A button at least 52 tall (ficha editorial 390), radius 16, label 16/22 semibold (mint, peach, cream or outlined). */
+/**
+ * Relief of the primary (terracotta / peach) button, from ChatGPT's editorial premium V1 specimen
+ * (assets/ui/editorial-premium-v1/preview.html): a 1 px bevel, an inner light along the top edge and a short contact shadow
+ * (a 3 px lip under the face plus a soft blur). Pressed, the face moves down 2 px so the lip shortens to 1 px.
+ */
+const RELIEF = {
+  light: { edge: '#953A25', lip: '#87331E', shine: 'rgba(255,255,255,0.28)', blur: 'rgba(110,47,35,0.17)', focus: '#296D58' },
+  dark: { edge: '#E99880', lip: '#B97C68', shine: 'rgba(255,255,255,0.55)', blur: 'rgba(0,0,0,0.33)', focus: '#F7F5F1' },
+} as const;
+const LIP = 3;
+const PRESS = 2;
+
+/** True when a focus event came from the keyboard (web: `:focus-visible`); elsewhere every focus counts. */
+function focusIsVisible(e: { target?: unknown }): boolean {
+  const el = e.target as { matches?: (q: string) => boolean } | null | undefined;
+  if (el && typeof el.matches === 'function') {
+    try {
+      return el.matches(':focus-visible');
+    } catch {
+      return true;
+    }
+  }
+  return true;
+}
+
+/**
+ * A button at least 52 tall (ficha editorial 390), radius 16, label 16/22 semibold (mint, peach, cream or outlined).
+ * The peach tone (the action color) has the relief of the premium V1 specimen: bevel, inner light, contact shadow, a 2 px
+ * press, a visible focus ring and a flat disabled state. With reduced motion nothing moves: pressed shows an inner shadow only.
+ */
 export function EdButton({
   title,
   onPress,
@@ -202,6 +226,7 @@ export function EdButton({
   accessibilityHint,
   style,
   height = 52,
+  disabled = false,
 }: {
   title: string;
   onPress: () => void;
@@ -211,35 +236,97 @@ export function EdButton({
   accessibilityHint?: string;
   style?: StyleProp<ViewStyle>;
   height?: number;
+  disabled?: boolean;
 }) {
   const c = useColors();
+  const light = useIsLight();
+  const reduced = useReducedMotion();
+  const [focused, setFocused] = useState(false);
   const bg = tone === 'mint' ? c.edMint : tone === 'peach' ? c.edPeach : tone === 'cream' ? c.edCream : tone === 'ink' ? c.text : 'transparent';
   const fg = tone === 'mint' ? c.edOnMint : tone === 'peach' ? c.edOnPeach : tone === 'cream' ? c.edOnCream : tone === 'ink' ? c.edBackground : c.text;
+  const minHeight = Math.max(height, 52);
+  const content = (color: string) => (
+    <>
+      {icon && <Ionicons name={icon} size={24} color={color} />}
+      <Text style={[{ color, textAlign: 'center', flexShrink: 1 }, edType('button')]}>{title}</Text>
+    </>
+  );
+  const a11y = {
+    accessibilityHint,
+    accessibilityState: { disabled },
+    disabled,
+  };
+
+  if (tone !== 'peach') {
+    return (
+      <Pressable
+        onPress={onPress}
+        accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel ?? title}
+        {...a11y}
+        style={({ pressed }) => [
+          {
+            minHeight,
+            paddingHorizontal: 16,
+            borderRadius: ED_RADIUS.button,
+            backgroundColor: bg,
+            borderWidth: tone === 'outline' ? 1.5 : 0,
+            borderColor: c.edMint,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 10,
+            opacity: disabled ? 0.45 : pressed ? 0.8 : 1,
+          },
+          style,
+        ]}
+      >
+        {content(fg)}
+      </Pressable>
+    );
+  }
+
+  const r = light ? RELIEF.light : RELIEF.dark;
+  const radiusValue = ED_RADIUS.button;
   return (
     <Pressable
       onPress={onPress}
+      onFocus={(e) => setFocused(focusIsVisible(e))}
+      onBlur={() => setFocused(false)}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? title}
-      accessibilityHint={accessibilityHint}
-      style={({ pressed }) => [
-        {
-          minHeight: Math.max(height, 52),
-          paddingHorizontal: 16,
-          borderRadius: ED_RADIUS.button,
-          backgroundColor: bg,
-          borderWidth: tone === 'outline' ? 1.5 : 0,
-          borderColor: c.edMint,
-          flexDirection: 'row',
-          alignItems: 'center',
-          justifyContent: 'center',
-          gap: 10,
-          opacity: pressed ? 0.8 : 1,
-        },
-        style,
-      ]}
+      {...a11y}
+      style={[{ paddingBottom: disabled ? 0 : LIP, outlineWidth: 0 }, style]}
     >
-      {icon && <Ionicons name={icon} size={24} color={fg} />}
-      <Text style={[{ color: fg, textAlign: 'center', flexShrink: 1 }, edType('button')]}>{title}</Text>
+      {({ pressed }) => {
+        const down = pressed && !disabled;
+        const moves = down && !reduced;
+        return (
+          <>
+            {!disabled && <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: LIP, bottom: 0, borderRadius: radiusValue, backgroundColor: r.lip, boxShadow: `0 7px 12px ${r.blur}` }} />}
+            <View
+              style={{
+                minHeight,
+                paddingHorizontal: 16,
+                borderRadius: radiusValue,
+                backgroundColor: disabled ? c.edTile : bg,
+                borderWidth: 1,
+                borderColor: disabled ? c.edBorder : r.edge,
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'center',
+                gap: 10,
+                transform: moves ? [{ translateY: PRESS }] : undefined,
+              }}
+            >
+              {!disabled && <View pointerEvents="none" style={{ position: 'absolute', left: 6, right: 6, top: 0, height: 1, backgroundColor: r.shine }} />}
+              {down && reduced && <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: radiusValue - 1, boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.3)' }} />}
+              {content(disabled ? c.edMuted : fg)}
+            </View>
+            {focused && !disabled && <View pointerEvents="none" style={{ position: 'absolute', left: -5, right: -5, top: -5, bottom: LIP - 5, borderRadius: radiusValue + 5, borderWidth: 3, borderColor: r.focus }} />}
+          </>
+        );
+      }}
     </Pressable>
   );
 }

@@ -1,7 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Alert, Image, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
+import { Alert, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { currentLocale } from '../i18n';
@@ -80,11 +80,20 @@ export function HoyHeroLight({ title, subtitle }: { title: string; subtitle: str
   );
 }
 
-/** «Agua»: the day's amount against the goal, a live scale, +250 ml and an editor for the total (and taking a glass back). */
+/** Size and place of the glass photo in «Agua»: ChatGPT's premium V1 specimen (preview.html, `.card .water`): 115 × 151, flush bottom right. */
+const GLASS = { width: 115, height: 151, focusX: 0.69, focusY: 0.66, ratio: 896 / 1120 } as const;
+
+/**
+ * «Agua»: the day's amount against the goal, a live scale, +250 ml and an editor for the total (and taking a glass back).
+ * Premium V1 treatment (assets/ui/editorial-premium-v1): the card is a full row with the glass photo at its original quality
+ * on the right, the amount as a 17/21 metric, a plain bar and the relief button. With enlarged text the glass moves under the
+ * button as a strip so the words keep the whole width. The photo is decoration; the amount and the scale stay live text.
+ */
 export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = false }: { ml: number; goalMl: number; onChange: (ml: number) => Promise<void> | void; stacked?: boolean }) {
   const { t } = useTranslation();
   const c = useColors();
   const light = useIsLight();
+  const { fontScale } = useWindowDimensions();
   const locale = currentLocale();
   // Bad or missing numbers (no data yet, a goal of 0) never break the card: an unusable goal reads as «no goal».
   const ml = Number.isFinite(rawMl) ? Math.max(0, rawMl) : 0;
@@ -97,6 +106,7 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = fals
   const typed = parseDecimal(text);
   const typedValid = Number.isFinite(typed) && typed >= 0 && typed <= MAX_WATER_ML;
   const n = (v: number) => formatNumber(v, locale);
+  const bigText = fontScale > HOY_STACK_FONT_SCALE;
 
   const change = async (next: number) => {
     if (busy.current) return;
@@ -108,7 +118,6 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = fals
     }
   };
 
-  const SCALE_H = 112;
   // Three labelled marks (goal on top, half, 0 at the bottom); the rest of the scale is unlabeled strokes.
   const [markZero, markHalf, markGoal] = waterScaleMarks(goalMl);
 
@@ -117,118 +126,83 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = fals
     setEditing(true);
   };
 
+  const glass = (box: { width: number | '100%'; height: number }) => (
+    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none" style={box}>
+      <CoverPhoto source={WATER_GLASS} ratio={GLASS.ratio} focusX={GLASS.focusX} focusY={GLASS.focusY} />
+      {/* Dark: the specimen dims the photo (brightness .86) so it sits on the dark card. */}
+      {!light && <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(16,32,27,0.14)' }]} />}
+    </View>
+  );
+  const showGlass = !editing;
+  const glassBeside = showGlass && !bigText;
+
   const card = (
-    <EdCard style={[{ padding: ED.padCompact, gap: 8 }, light && !stacked ? { flex: 1 } : null]}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+    <EdCard style={[{ padding: ED.padCompact, gap: 8, minHeight: GLASS.height + 2 }, light && !stacked ? { flex: 1 } : null]}>
+      {glassBeside && <View style={{ position: 'absolute', right: 0, bottom: 0, width: GLASS.width, height: GLASS.height }}>{glass({ width: GLASS.width, height: GLASS.height })}</View>}
+      <View style={glassBeside ? { paddingRight: GLASS.width + 6, gap: 8 } : { gap: 8 }}>
         <CardTitle>{t('editorial.waterTitle')}</CardTitle>
-        {light ? (
-          // The light design shows the glass here; the total is edited by tapping the amount.
-          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ width: 40, height: 60, marginTop: -4, borderRadius: 8, overflow: 'hidden', backgroundColor: c.waterSoft }}>
-            <Image source={WATER_GLASS} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
+        <Pressable
+          onPress={startEdit}
+          accessible
+          accessibilityRole="button"
+          accessibilityLiveRegion="polite"
+          accessibilityLabel={`${hasGoal ? t('diary.waterA11y', { current: n(ml), goal: n(goalMl) }) : t('editorial.waterA11yNoGoal', { current: n(ml) })}. ${t('editorial.waterEdit')}`}
+          style={{ minHeight: 48, justifyContent: 'center' }}
+        >
+          <Text style={[{ color: c.text }, edType('metric')]}>{hasGoal ? `${n(ml)} / ${n(goalMl)} ml` : `${n(ml)} ml`}</Text>
+        </Pressable>
+
+        {editing ? (
+          <View style={{ gap: 8 }}>
+            <Field
+              label={t('diary.waterEditLabel')}
+              value={text}
+              onChangeText={setText}
+              keyboardType="number-pad"
+              suffix="ml"
+              autoFocus
+              error={text !== '' && !typedValid ? t('diary.waterInvalid', { max: n(MAX_WATER_ML) }) : null}
+            />
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Button
+                title={t('common.save')}
+                small
+                disabled={!typedValid}
+                onPress={async () => {
+                  await change(typed);
+                  setEditing(false);
+                }}
+              />
+              <IconButton icon="close" label={t('common.cancel')} color={c.textMuted} onPress={() => setEditing(false)} />
+            </View>
+            <Pressable
+              onPress={() => change(ml - GLASS_ML)}
+              disabled={ml <= 0}
+              accessibilityRole="button"
+              accessibilityLabel={t('diary.waterRemove')}
+              accessibilityState={{ disabled: ml <= 0 }}
+              style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: ml <= 0 ? 0.45 : pressed ? 0.6 : 1 })}
+            >
+              <Text style={[{ color: c.edMint }, edType('button')]}>{t('diary.waterRemoveShort')}</Text>
+            </Pressable>
           </View>
         ) : (
-          <Pressable
-            onPress={startEdit}
-            accessibilityRole="button"
-            accessibilityLabel={t('editorial.waterEdit')}
-            accessibilityState={{ expanded: editing }}
-            style={({ pressed }) => ({ width: 48, height: 48, marginRight: -14, marginTop: -12, alignItems: 'center', justifyContent: 'center', opacity: pressed ? 0.6 : 1 })}
-          >
-            <Ionicons name="pencil-outline" size={22} color={c.text} />
-          </Pressable>
+          <>
+            {/* A plain bar: its deep green part is today's real level. */}
+            <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 4 }}>
+              <View style={{ height: 8, borderRadius: 4, backgroundColor: light ? c.edBorder : c.edChart, overflow: 'hidden' }}>
+                <View style={{ width: `${share * 100}%`, height: 8, borderRadius: 4, backgroundColor: c.edMint }} />
+              </View>
+              {hasGoal && <WaterScaleLabels marks={[markZero, markHalf, markGoal]} format={n} />}
+            </View>
+            <EdButton title={t('diary.waterAddShort')} tone="peach" accessibilityLabel={t('diary.waterAdd')} onPress={() => change(ml + GLASS_ML)} disabled={ml >= MAX_WATER_ML} style={{ alignSelf: 'flex-start', minWidth: 120 }} />
+          </>
         )}
       </View>
-      <Pressable
-        onPress={light ? startEdit : undefined}
-        disabled={!light}
-        accessible
-        accessibilityRole={light ? 'button' : 'text'}
-        accessibilityLiveRegion="polite"
-        accessibilityState={{ disabled: !light }}
-        accessibilityLabel={`${hasGoal ? t('diary.waterA11y', { current: n(ml), goal: n(goalMl) }) : t('editorial.waterA11yNoGoal', { current: n(ml) })}${light ? `. ${t('editorial.waterEdit')}` : ''}`}
-        style={{ minHeight: light ? 48 : undefined, justifyContent: 'center' }}
-      >
-        <Text style={[{ color: c.text }, edType('note'), { fontVariant: ['tabular-nums'] }]}>
-          <Text style={[{ color: c.edMint }, edType('dataSecondary')]}>{n(ml)}</Text>
-          {hasGoal ? ` / ${n(goalMl)} ml` : ' ml'}
-        </Text>
-      </Pressable>
-
-      {editing ? (
-        <View style={{ gap: 8 }}>
-          <Field
-            label={t('diary.waterEditLabel')}
-            value={text}
-            onChangeText={setText}
-            keyboardType="number-pad"
-            suffix="ml"
-            autoFocus
-            error={text !== '' && !typedValid ? t('diary.waterInvalid', { max: n(MAX_WATER_ML) }) : null}
-          />
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-            <Button
-              title={t('common.save')}
-              small
-              disabled={!typedValid}
-              onPress={async () => {
-                await change(typed);
-                setEditing(false);
-              }}
-            />
-            <IconButton icon="close" label={t('common.cancel')} color={c.textMuted} onPress={() => setEditing(false)} />
-          </View>
-          <Pressable
-            onPress={() => change(ml - GLASS_ML)}
-            disabled={ml <= 0}
-            accessibilityRole="button"
-            accessibilityLabel={t('diary.waterRemove')}
-            accessibilityState={{ disabled: ml <= 0 }}
-            style={({ pressed }) => ({ minHeight: 48, justifyContent: 'center', opacity: ml <= 0 ? 0.45 : pressed ? 0.6 : 1 })}
-          >
-            <Text style={[{ color: c.edMint }, edType('button')]}>{t('diary.waterRemoveShort')}</Text>
-          </Pressable>
-        </View>
-      ) : light ? (
-        <>
-          {/* A plain bar: its deep green part is today's real level. */}
-          <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ gap: 4 }}>
-            <View style={{ height: 10, borderRadius: 5, backgroundColor: c.edBorder, overflow: 'hidden' }}>
-              <View style={{ width: `${share * 100}%`, height: 10, borderRadius: 5, backgroundColor: c.edMint }} />
-            </View>
-            {hasGoal && <WaterScaleLabels marks={[markZero, markHalf, markGoal]} format={n} />}
-          </View>
-          <EdButton title={t('diary.waterAddShort')} tone="peach" accessibilityLabel={t('diary.waterAdd')} onPress={() => change(ml + GLASS_ML)} />
-        </>
-      ) : (
-        <>
-          <View accessible={hasGoal} accessibilityLabel={hasGoal ? t('editorial.waterScale', { goal: n(goalMl) }) : undefined} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: SCALE_H }}>
-            <View
-              accessibilityElementsHidden
-              importantForAccessibility="no-hide-descendants"
-              style={{ width: 72, height: 90, borderRadius: 8, overflow: 'hidden', backgroundColor: c.waterSoft }}
-            >
-              <Image source={WATER_GLASS} accessible={false} resizeMode="cover" style={{ width: '100%', height: '100%' }} />
-            </View>
-            <View importantForAccessibility="no-hide-descendants" accessibilityElementsHidden style={{ flex: 1, minHeight: SCALE_H, flexDirection: 'row' }}>
-              {/* The bracket: its mint part is today's real level. */}
-              <View style={{ width: 4, marginVertical: 8, borderRadius: 2, backgroundColor: c.edBorder, justifyContent: 'flex-end' }}>
-                <View style={{ height: `${share * 100}%`, borderRadius: 2, backgroundColor: c.edMint }} />
-              </View>
-              <View style={{ flex: 1, justifyContent: 'space-between' }}>
-                {(hasGoal ? [markGoal, markHalf, markZero] : []).map((v, i) => (
-                  <Text key={i} style={{ marginLeft: 6, color: c.textMuted, ...edType('note'), fontVariant: ['tabular-nums'] }}>
-                    {n(v)}
-                  </Text>
-                ))}
-              </View>
-            </View>
-          </View>
-          <EdButton title={t('diary.waterAddShort')} accessibilityLabel={t('diary.waterAdd')} onPress={() => change(ml + GLASS_ML)} />
-        </>
-      )}
+      {showGlass && bigText && <View style={{ height: 120, borderRadius: 14, overflow: 'hidden' }}>{glass({ width: '100%', height: 120 })}</View>}
     </EdCard>
   );
-  // Light: an equal half of the row (a wrapper without padding, so the two halves are the same width).
+  // Light: an equal half of the row on tablets (a wrapper without padding, so the two halves are the same width).
   return light ? <View style={stacked ? { width: '100%' } : { flex: 1, flexBasis: 0, minWidth: 0 }}>{card}</View> : card;
 }
 
@@ -346,42 +320,45 @@ export function MealPhotoCard({ entries, onOpen, onAdd }: { entries: LogEntry[];
   const c = useColors();
   const light = useIsLight();
   const [width, setWidth] = useState(0);
-  const [contentH, setContentH] = useState(0);
+  const [captionH, setCaptionH] = useState(0);
   const last = latestMeal(entries);
-  const veil = light ? c.edCard : '#16120D';
-  const ink = light ? c.text : '#FFFFFF';
-  // 156 at the normal text size; it grows only when the text (large text setting, long names) would not fit.
-  const H = Math.max(156, contentH - 8);
-  const photoW = Math.round(width * 0.54);
+  // Premium V1 food card (assets/ui/editorial-premium-v1/preview.html, `.hero`): the dish photo fills a 232 tall card with radius 22,
+  // a soft shadow and a cream caption pill on the bottom left. The card grows only when the caption (large text, long names) needs it.
+  const H = Math.max(232, captionH + 24);
   const text = last ? last.items.map((e) => e.name).join(', ') : t('editorial.mealCardEmpty');
   const title = t(light ? 'editorial.mealCardTitleLight' : 'editorial.mealCardTitle');
+  const RADIUS = 22;
   return (
     <Pressable
       onPress={() => (last ? onOpen(last.meal) : onAdd())}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       accessibilityRole="button"
       accessibilityLabel={last ? t('editorial.mealCardA11y', { text }) : `${title}. ${text}. ${t('editorial.mealCardEmptyAction')}`}
-      style={({ pressed }) => ({ height: H, borderRadius: ED.photoRadius, overflow: 'hidden', borderWidth: 1, borderColor: c.edBorder, backgroundColor: light ? c.edCard : c.inverse, opacity: pressed ? 0.9 : 1 })}
+      style={({ pressed }) => ({ opacity: pressed ? 0.9 : 1 })}
       accessibilityHint={last ? undefined : t('editorial.mealCardEmptyAction')}
     >
-      {width > 0 && (
-        <View style={{ position: 'absolute', right: 0, top: 0, width: photoW, height: H }}>
-          {last ? (
-            <FoodArt kind={mealArtFor(last.items)} photo={mealPhotoFor(last.items)} width={photoW} height={H} rounded={0} />
-          ) : (
-            <CoverPhoto source={ED_PHOTOS.plate.small} ratio={ED_PHOTOS.plate.ratio} focusX={0.5} />
+      <View style={{ height: H, borderRadius: RADIUS, boxShadow: light ? '0 8px 22px rgba(24,62,51,0.10)' : '0 8px 22px rgba(0,0,0,0.35)' }}>
+        <View style={{ flex: 1, borderRadius: RADIUS, overflow: 'hidden', backgroundColor: c.edTile, justifyContent: 'flex-end' }}>
+          {width > 0 && (
+            <View pointerEvents="none" style={{ position: 'absolute', left: 0, top: 0, width, height: H }}>
+              {last ? (
+                <FoodArt kind={mealArtFor(last.items)} photo={mealPhotoFor(last.items)} width={width} height={H} rounded={0} />
+              ) : (
+                <CoverPhoto source={ED_PHOTOS.plate.large} ratio={ED_PHOTOS.plate.ratio} focusX={0.5} focusY={0.53} />
+              )}
+            </View>
           )}
-        </View>
-      )}
-      <Fade color={veil} from={0.97} to={0} direction="right" style={{ width: '66%' }} />
-      <View style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: '46%', padding: ED.pad, justifyContent: 'center' }}>
-        <View onLayout={(e) => setContentH(Math.ceil(e.nativeEvent.layout.height))} style={{ gap: 8 }}>
-          <Text accessibilityRole="header" style={[{ color: ink }, edType('cardTitle')]}>
-            {title}
-          </Text>
-          <Text numberOfLines={4} style={[{ color: ink }, edType('body')]}>
-            {text}
-          </Text>
+          <View
+            onLayout={(e) => setCaptionH(Math.ceil(e.nativeEvent.layout.height))}
+            style={{ alignSelf: 'flex-start', maxWidth: '88%', margin: 12, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 18, backgroundColor: 'rgba(247,245,241,0.93)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.6)', gap: 2 }}
+          >
+            <Text accessibilityRole="header" style={[{ color: '#183E33' }, edType('label'), { fontWeight: '700' }]}>
+              {title}
+            </Text>
+            <Text numberOfLines={3} style={[{ color: '#183E33' }, edType('note')]}>
+              {text}
+            </Text>
+          </View>
         </View>
       </View>
     </Pressable>

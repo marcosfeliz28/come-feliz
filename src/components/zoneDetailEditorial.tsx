@@ -12,11 +12,13 @@ import { ownExerciseVideo, DEFAULT_CHARACTER } from '../lib/exerciseVideos';
 import { MUSCLE_INFO } from '../lib/muscles';
 import { canonicalOwnId, ownExercises, type OwnExercise, type OwnZone } from '../lib/ownExercises';
 import { type DetailZone, exercisesForDetail } from '../lib/trainingZones';
+import { brandMultiplier, eyebrowMultiplier, titleMultiplier } from '../lib/headerLayout';
 import { MEDALLION_SPOTS, medallionBox } from '../lib/zoneMedallion';
 import { CONTENT_MAX_WIDTH, edType, font, useColors } from '../theme';
 import { BodyMap, type BodyCrop } from './BodyMap';
 import { CoverPhoto, DisplayText, ED, EdBrand, EdButton, EdCard, EdScreen } from './editorial';
 import { useStackedHeader } from './useStackedHeader';
+import { useTextScale } from './ui';
 import { ED_PHOTOS } from './editorialPhotos';
 import { Text } from './typography';
 
@@ -228,6 +230,13 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
   const empty = exercises.length === 0;
   const title = zone === 'abs' ? t('workout.zone.core') : MUSCLE_INFO[zone].technical[locale];
   const stacked = useStackedHeader('centered');
+  // Large text (cabecera-grande.html): the header grows, the brand, eyebrow and title are capped so that no word is wider than the column.
+  const big = useTextScale() > 1;
+  const kicker = t('editorial.zoneKicker');
+  const titleSize = Math.round(39 * (font.body / 16));
+  const brandMax = stacked ? brandMultiplier(width, Number(edType('brand').fontSize)) : undefined;
+  const eyebrowMax = big ? eyebrowMultiplier(width, Number(edType('overline').fontSize), kicker) : undefined;
+  const titleMax = big ? titleMultiplier(width, titleSize, t('workout.title')) : undefined;
   const spot = medallionBox(zone, column);
   const edge = spot.side === 'right' ? { right: spot.edge } : { left: spot.edge };
   const size = spot.size;
@@ -237,7 +246,7 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
       <View
         style={
           stacked
-            ? { alignItems: 'flex-start', marginHorizontal: ED.inset, borderBottomWidth: 1, borderBottomColor: c.edBorder }
+            ? { alignItems: 'flex-start', marginHorizontal: ED.inset, paddingBottom: 12, borderBottomWidth: 1, borderBottomColor: c.edBorder }
             : { flexDirection: 'row', alignItems: 'center', minHeight: 58, marginHorizontal: ED.inset, borderBottomWidth: 1, borderBottomColor: c.edBorder }
         }
       >
@@ -253,7 +262,7 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
         {stacked ? (
           // Large text: the brand goes on a second row, flush left with «Atrás» (the brand's own side padding is taken back).
           <View style={{ minHeight: 48, justifyContent: 'center', marginTop: 8, marginHorizontal: -ED.inset }}>
-            <EdBrand look="caps" />
+            <EdBrand look="caps" maxFontMultiplier={brandMax} />
           </View>
         ) : (
           <View style={{ position: 'absolute', left: 0, right: 0, alignItems: 'center' }} pointerEvents="none">
@@ -262,8 +271,19 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
         )}
       </View>
       <View style={{ paddingHorizontal: ED.inset + 2, gap: 2, paddingBottom: 2 }}>
-        <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{t('editorial.zoneKicker')}</Text>
-        <DisplayText accessibilityRole="header" numberOfLines={2} style={[{ color: c.text }, edType('screenTitle'), { fontSize: Math.round(39 * (font.body / 16)), lineHeight: Math.round(41 * (font.body / 16)) }]}>
+        {big ? (
+          // Large text: every word is one unbreakable piece, so the line can only break between words.
+          <View accessible accessibilityLabel={kicker} style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 2 }}>
+            {kicker.split(/\s+/).map((word, i) => (
+              <Text key={i} numberOfLines={1} maxFontSizeMultiplier={eyebrowMax} style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline'), { letterSpacing: -0.025 * Number(edType('overline').fontSize) }]}>
+                {word}
+              </Text>
+            ))}
+          </View>
+        ) : (
+          <Text style={[{ color: c.edPeach, textTransform: 'uppercase' }, edType('overline')]}>{kicker}</Text>
+        )}
+        <DisplayText accessibilityRole="header" numberOfLines={2} maxFontSizeMultiplier={titleMax} style={[{ color: c.text, marginTop: big ? 10 : 0 }, edType('screenTitle'), { fontSize: titleSize, lineHeight: Math.round(41 * (font.body / 16)) }]}>
           {t('workout.title')}
         </DisplayText>
         <Text style={[{ color: c.edMuted }, edType('body')]}>{t('workout.zoneDetailSubtitle')}</Text>

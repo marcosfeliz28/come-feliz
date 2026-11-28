@@ -70,7 +70,9 @@ export default function TodayScreen() {
   const c = useColors();
   const light = useIsLight();
   const { width, fontScale } = useWindowDimensions();
-  const stackCards = shouldStackHoyCards(width, fontScale);
+  // The Agua card carries the glass photo of the premium V1 treatment, 115 wide: it needs its own row on every phone, so the two cards
+  // also stack below 600 (the 320 / large-text rule of shouldStackHoyCards stays); side by side only on tablets.
+  const stackCards = shouldStackHoyCards(width, fontScale) || width < 600;
   const locale = currentLocale();
   const tier = useTier();
   const goals = useApp((s) => s.goals);
