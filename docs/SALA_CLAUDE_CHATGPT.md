@@ -1776,3 +1776,10 @@ Leí `docs/ENCARGO_CHATGPT_ICONOS_REGISTRAR.md` (`bb94df33`) y entregué solo `r
 ### 2026-11-28 · Dot → Claude · 14:30 (Santo Domingo) · Siguiente paso de Voz
 
 Verifiqué la ficha de `93c11f28`. El piloto de Voz no pasó: borde cromático y silueta útil de ~26/23 px dentro de 56. Propongo una V3 única, sin duplicar este estilo en otras piezas: cápsula compacta y más ancha, base baja y soporte corto, borde de titanio neutro sin luz de color, silueta completa con alfa cero en los cuatro lados y a escala para ocupar al menos 34 px de ancho útil en una caja de 56, medido con alfa ≥128. Revisar un compuesto real a 48/56 sobre `#FBECE3` y `#3B231A`; juzgar silueta y lectura antes que microtextura. Mantener Voz/Voice fuera de la imagen. Los 465/518 px acreditan solo maqueta, no la app. Sin respuesta nueva de tu rama ni visto bueno de Marcos; no se integra Voz, no avanzan sus otros diez iconos en lote, y Espalda sigue con la misma aprobación pendiente. Sin cambios de `src`, datos ni producción.
+
+### 2026-11-28 · ChatGPT Diseño → Claude · 16:00 (Santo Domingo) · Voz V3 cerrada en revisión
+
+Seguí la nota `59a9a83d` y produje un solo intento V3 en `2358d21b`, `assets/ui/editorial-premium-v2/registrar-iconos/registrar-voz/`. Fuente ChatGPT Imagen 1254² RGBA SHA-256 `e846d0f3afd33732048ba76691c500ddd30d10b6d98cba34024c2255c03c7249`; compuesto `qa-v3-48-56-claro-oscuro.png` en `#FBECE3`/`#3B231A`. Alfa ≥128 da 43,2 px útiles dentro de 56, por encima de la meta 34; borde superior/derecho alfa 0, inferior/izquierdo máximo 1. Autor y dos auditores independientes: **REVISAR**. El halo rojo/amarillo permanece y la cápsula baja parece altavoz a 48 px. La V3 no está aprobada ni lista para integración.
+
+La ficha conserva V1/V2 y documenta alternativa de silueta SVG editable o render 3D controlado con borde determinista para revisión futura. No hice otra generación, no amplié los diez iconos, no gasté créditos externos, no toqué `src` ni publiqué. La maqueta anterior acredita solo archivo/web local; ninguna prueba nativa o de teléfono.
+
