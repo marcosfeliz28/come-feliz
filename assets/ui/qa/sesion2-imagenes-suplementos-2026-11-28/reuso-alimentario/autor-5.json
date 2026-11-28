@@ -1,0 +1,142 @@
+{
+  "reviewer": "ChatGPT · Sesión 2 · root",
+  "timeUtc": "2026-11-28T02:59:57.383846+00:00",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "scope": "five unchanged food resource candidates, not new generations or approvals",
+  "images": [
+    {
+      "id": "honey",
+      "file": "assets/food-photos/webp/b-miel.webp",
+      "sha256": "f72b6bf8f711592588f5248fe3cf55a19fba61d6199a67ebb946feecbbab3364",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "inspection": "Four passes: composition/support; food/object; material/light; no labels/packaging and intended use",
+      "visualVerdict": "PASS de archivo como imagen alimentaria candidata",
+      "useVerdict": "REVISAR parte/forma/catalogue and explicit owner acceptance; no app mapping",
+      "observation": "Cuenco cerámico abierto completo sobre piedra/fondo bosque; líquido ámbar con menisco, reflejos y burbujas pequeñas, sin tarro, marca o letras. Tratamiento fotográfico pertinente para representar miel alimentaria; su composición/origen no se certifica por imagen.",
+      "approvalForSupplementUse": "PENDIENTE",
+      "originalGenerationProvenance": "Sin registro individual de generación o maestro recuperado en la búsqueda documentada; imagen existente de tratamiento fotográfico, no nueva fotografía de cámara."
+    },
+    {
+      "id": "carrot",
+      "file": "assets/food-photos/webp/b-zanahoria.webp",
+      "sha256": "5fe352663e1e927d6c5ef8d0e275a9152a42d43b6ca143201b0923a8916eaeb5",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "inspection": "Four passes: composition/support; food/object; material/light; no labels/packaging and intended use",
+      "visualVerdict": "PASS de archivo como imagen alimentaria candidata",
+      "useVerdict": "REVISAR parte/forma/catalogue and explicit owner acceptance; no app mapping",
+      "observation": "Tres zanahorias y rodajas sobre plato completo, piel/fibras/corte legibles con irregularidad y luz coherente; sin marcas o texto. Puede representar materia prima, nunca extracto ni potencia.",
+      "approvalForSupplementUse": "PENDIENTE",
+      "originalGenerationProvenance": "Sin registro individual de generación o maestro recuperado en la búsqueda documentada; imagen existente de tratamiento fotográfico, no nueva fotografía de cámara."
+    },
+    {
+      "id": "coconut-water",
+      "file": "assets/food-photos/webp/dr-agua-coco.webp",
+      "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "inspection": "Four passes: composition/support; food/object; material/light; no labels/packaging and intended use",
+      "visualVerdict": "REVISAR coherencia de set",
+      "useVerdict": "REVISAR parte/forma/catalogue and explicit owner acceptance; no app mapping",
+      "observation": "Vaso con grosor/reflejos contenidos y medio coco de fibras visibles; composición completa, sin paquete. Mesa de madera clara y fondo luminoso difieren del set bosque/piedra: REVISAR coherencia de familia antes de proponer uso.",
+      "approvalForSupplementUse": "PENDIENTE",
+      "originalGenerationProvenance": "Registro de generación documentado para este recurso; maestro no recuperado. No fotografía de cámara ni nueva generación en esta sesión.",
+      "generationEvidence": [
+        {
+          "document": "docs/fotos-comida/tanda-04-manifest.json",
+          "documentSha256": "299f6dba8185cf570143250155119d0eb7ed89e6d79fc0b22155fbe590a38458",
+          "record": {
+            "index": 62,
+            "file": "dr-agua-coco.png",
+            "food": "Agua de coco",
+            "description": "un vaso de agua de coco, transparente, junto a medio coco seco abierto, visto un poco de lado",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "size_bytes": 1793973,
+            "sha256": "752b1f764378a8bfa1983145f80211f178ec635b7447b8a56d640c72701ed48c",
+            "origin": "Higgsfield",
+            "generated_date": "2026-10-02",
+            "model": "gpt_image_2_5",
+            "job_id": "38243fa1-62b8-4a01-b1cc-79849e604ee9",
+            "quality_requested": "max",
+            "resolution_requested": "1k",
+            "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un vaso de agua de coco, transparente, junto a medio coco seco abierto, visto un poco de lado. Composition and details: Vista un poco de lado. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+            "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+            "illustrative": true,
+            "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+            "original_bytes_preserved": true,
+            "repeated_for_visual_correction": false,
+            "correction_reason": null,
+            "previous_sha256": null,
+            "original_request_params": null,
+            "key": "dr-agua-coco",
+            "variants": {
+              "webp": {
+                "path": "assets/food-photos/webp/dr-agua-coco.webp",
+                "dimensions": [
+                  1024,
+                  1024
+                ],
+                "bytes": 259352,
+                "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19"
+              },
+              "thumbs": {
+                "path": "assets/food-photos/thumbs/dr-agua-coco.webp",
+                "dimensions": [
+                  384,
+                  384
+                ],
+                "bytes": 32404,
+                "sha256": "2c5ffe4dad0098146199b73bf7a60846411eacf3fee1b1b4500ed2e307c7aa1c"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "papaya",
+      "file": "assets/food-photos/webp/fr-lechosa.webp",
+      "sha256": "de05f0404c208521779108297d19bac5f02a14b55be8bd2cd8ad172307dfedf2",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "inspection": "Four passes: composition/support; food/object; material/light; no labels/packaging and intended use",
+      "visualVerdict": "PASS de archivo como imagen alimentaria candidata",
+      "useVerdict": "REVISAR parte/forma/catalogue and explicit owner acceptance; no app mapping",
+      "observation": "Media lechosa y gajos en plato completo; pulpa, semillas y cáscara con detalle natural, bosque/terracota/piedra coherentes. Alimento/fruta únicamente; no extracto enzimático u hoja.",
+      "approvalForSupplementUse": "PENDIENTE",
+      "originalGenerationProvenance": "Sin registro individual de generación o maestro recuperado en la búsqueda documentada; imagen existente de tratamiento fotográfico, no nueva fotografía de cámara."
+    },
+    {
+      "id": "grape",
+      "file": "assets/food-photos/webp/fr-uvas.webp",
+      "sha256": "0be1d5fb872e552fce032bfda94d078682672f3498f196495e07ccff4481d516",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "openedIndividually": true,
+      "inspection": "Four passes: composition/support; food/object; material/light; no labels/packaging and intended use",
+      "visualVerdict": "PASS de archivo como imagen alimentaria candidata",
+      "useVerdict": "REVISAR parte/forma/catalogue and explicit owner acceptance; no app mapping",
+      "observation": "Racimo y bayas sueltas sobre cerámica/piedra y bosque; piel con pruina y variación, tallos visibles, sin marcas. Alimento/fruta, no extracto de semilla ni cantidad de compuestos.",
+      "approvalForSupplementUse": "PENDIENTE",
+      "originalGenerationProvenance": "Sin registro individual de generación o maestro recuperado en la búsqueda documentada; imagen existente de tratamiento fotográfico, no nueva fotografía de cámara."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Formulario: confirmación de borrador después de editar
 
-**REVISAR: el defecto continúa en `e2832b5d855a60692af14e2f948c78b3bc53d36d`.** El componente real `IntakeScreen` afirma «Tus respuestas están guardadas en este teléfono.» para B mientras sus escrituras siguen pendientes y el almacenamiento aún conserva A. Es una reproducción funcional nueva y acotada, sin capturas ni cambios de implementación.
+**Hallazgo histórico reproducido en e2832b5d855a60692af14e2f948c78b3bc53d36d; CORREGIDO y retesteado en e6afdec.** El componente real `IntakeScreen` afirmaba «Tus respuestas están guardadas en este teléfono.» para B mientras sus escrituras seguían pendientes y el almacenamiento conservaba A. El control original falló en esa punta; el [retest con el mismo driver](retest-e6afdec/README.md) pasó 6/6, y la suite nativa modificada pasó 8/8. No se modificó el código desde Sesión 2; el fix está en Claude `817e659`.
 
 Responsable: ChatGPT · Sesión 2 · `/root/editorial_forms_chat`. Ejecución: 28 de noviembre de 2026, UTC. Copia aislada nueva: `/workspace/come-feliz-qa-e2832b5`. Este informe se remite a Claude mediante la coordinación de la sala; no constituye aprobación visual, médica o de dispositivo.
 

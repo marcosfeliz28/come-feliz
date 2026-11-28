@@ -1,0 +1,50 @@
+{
+  "originals": {
+    "driver-supplement-512-e283.es-en.qa.test.tsx.txt": "8afda9c72f1e3fd42e132a7c118c094f392e556bf40c9805d5fc0c6755f48750",
+    "driver-1024-jest.json": "ff64cf30309ea2b2321e4d2a3f1b12b467be19bee99a3d23123825d9af3c4b35",
+    "driver-1024-jest.log": "1091a028a3e8f40a00b917420a0d45df7340ab7f23846bc8599c8820c814a744"
+  },
+  "result": "Primer run conservado:1020 PASS/4 FAIL por las expectativas previas de nombre/evidencia de Espirulina/Valeriana ES/EN; no se califican como fallos de app.",
+  "adaptedSha256": "464e7dfd097f3b69c69589e08c1dd3d3c77a0104f4605af9e51cabe14eba0415",
+  "exceptions": {
+    "zma": {
+      "es": "Zinc, magnesio y vitamina B6",
+      "en": "Zinc, magnesium and vitamin B6"
+    },
+    "spirulina": {
+      "es": {
+        "title": "Espirulina",
+        "subtitle": "Alga azul-verde · Cianobacterias",
+        "evidence": "Limitada"
+      },
+      "en": {
+        "title": "Spirulina",
+        "subtitle": "Blue-green algae · Cyanobacteria",
+        "evidence": "Limited"
+      }
+    },
+    "valerian": {
+      "es": {
+        "title": "Valeriana",
+        "subtitle": "Valeriana officinalis · Raíz y rizomas",
+        "evidence": "Insuficiente"
+      },
+      "en": {
+        "title": "Valerian",
+        "subtitle": "Valeriana officinalis · Roots and rhizomes",
+        "evidence": "Insufficient"
+      }
+    }
+  },
+  "unchangedChecks": [
+    "512IDs únicos ×ES/EN",
+    "evidenceNote literal de catálogo",
+    "precauciones completas",
+    "consulta visible",
+    "expansión del aviso íntegro de la app",
+    "kind y texto literal de dose",
+    "sin sección de cantidad cuando falta dose",
+    "nota no recomendación + consultar médico"
+  ],
+  "scopeLimit": "Las diferencias de párrafo entre catálogo e implementación de V2 permanecen REVISAR contenido; los literales aprobados añadidos se limitan a nombre/subtítulo/evidencia y rótulo de botón. No se importa ningún helper de presentación para obtener expectativas."
+}

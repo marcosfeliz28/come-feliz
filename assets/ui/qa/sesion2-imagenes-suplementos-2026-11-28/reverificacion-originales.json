@@ -1,0 +1,502 @@
+{
+  "recordedAtUtc": "2026-11-28T02:56:35.541158+00:00",
+  "responsible": "ChatGPT · Sesión 2 · root",
+  "scope": "All80 reopened/decoded/hashed after independent reports; earlier optical root inspection80 records individual observations in autor-80.json. No changed bytes or new visual PASS.",
+  "count": 80,
+  "reports": [
+    {
+      "file": "autor-80.json",
+      "sha256": "f0e302e7cff89fc341ede2eb0e11779e755e3bb8ed6cad212e9ca3b65023d9f2"
+    },
+    {
+      "file": "editorial-80.json",
+      "sha256": "cb7b5b95bb9bdd3b343a8445b8a799a3f581a4391f6173f9a09b8a8cd95e9025"
+    },
+    {
+      "file": "producto-80.json",
+      "sha256": "5236975133cfebc520cfe875ded4df284bc5b6c81c9ba0e97c9a08fedf2ea85a"
+    }
+  ],
+  "images": [
+    {
+      "id": "acai",
+      "sha256": "3775c67404105d44b6278f4dbe395c50c81a0f47601419676487b4e7d67bb52b",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "apple-cider-vinegar",
+      "sha256": "5e06aebf5c83a2047449cdd38ca23d35cc36613237d1d897291d6f8faecebb0f",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "artichoke-leaf",
+      "sha256": "c913744a65aac589604354aef8b7be5106ba0d165b1b4c4d217636962e412409",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "ashwagandha",
+      "sha256": "4c215a037c0d4e71234626deeb7215845e7413af556915af6ebe4449899e0a48",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "bee-pollen",
+      "sha256": "0ff30e7ca3f183137897ebb136f879e6647bd63cdfd1f2bb54b2d70d63f084fe",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "bilberry",
+      "sha256": "81596fedb5e72df1b79d776f45eeb0aea955208b60dde89e869f50422a6b320c",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "black-pepper",
+      "sha256": "d1a1905965f16f81e877a1970b2053328319f8b462363ed25d4c3f4f9e5db064",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "black-tea",
+      "sha256": "0f3f20ea69cea6564bee0a79e16c3f601c0ff79a37c3b66cbbf7ac979e486fd7",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "blueberry",
+      "sha256": "1cf3b9d74e6f018112db48215740939ef1329963edaeb9b92102f4d8be430f0a",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "bromelain",
+      "sha256": "175e8ea685dd779fbdac28ed343aad4d4bae43e405ff31f7aea8f38dd10916ed",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "caffeine",
+      "sha256": "4cb9b5a0fabb3f531ef3baf786ca8378035be195b357ef10add9c1452aca72dd",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "caffeine-anhydrous",
+      "sha256": "f5052ba6612d7092ea03a5d05a5e1bbf7b35ada54e1427fac78c78584c380ba4",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "calendula",
+      "sha256": "357ed992886d68729739f7b7855bb2c8721080dbd4090adf4a600d7a4bd2c619",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "capsicum",
+      "sha256": "6cbea6408d0bb99912fd0a661b4b06ce11c15baae2c06182a1b1f3ae045ffde1",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "carrot",
+      "sha256": "0e0ae4ea147c526e32d9280aa40d25cc0d09b997d0de2062b9f0a91cc436d645",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "casein",
+      "sha256": "1e614a0e9e61bc5e58ef9f544230265d6921e3c624f5e190ef7333ea7f8b2482",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "chamomile",
+      "sha256": "94b49765a1437273552e01b34dfc4afb6cbc6353a3a31e05d53cc7662b478dd5",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "cinnamon",
+      "sha256": "73b3390531030e50873dbbac9483dfa56bb7a31dd1d21a813f7ae31080e1d237",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "citrulline",
+      "sha256": "2d53abbaefe9203432e9f9e60fd198732e2878ba33aa2779d874f7cdc20efeab",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "clove",
+      "sha256": "b817440e58d9fe1bfaf2f173b7ebc7bf546417a3deb16c313675e575c09e2659",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "coconut-oil",
+      "sha256": "74599825716cae67db474e958ff0c8f071028eaa5a5b5f14c461db2d6e4db8a8",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "coconut-water",
+      "sha256": "f112e2b2da7cbcc5fd4dc9d0c7543b05940cb3d6fdf750e216968718f27ffa56",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "cranberry",
+      "sha256": "06147f6173172b9bbf73ffe57e80f5d310b4d4ae59547969cbbc610ceb32836b",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "creatine",
+      "sha256": "74f796157bdc3b12eb7217e212c18e6bb7c9bca4dcd486a79e9a4de11b67b410",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "creatine-hcl",
+      "sha256": "a4495e31882afa9ad81245315fa40f1f4c54ce9d6b60464e02e2f6f4d1bbefbc",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "dandelion",
+      "sha256": "200872b75d6e6f822e4f95bf7bacccfd4eda9223feb42bbafb4abec90c325f89",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "dha",
+      "sha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "echinacea",
+      "sha256": "b7d62643d362c315626eef217a7a3cfcff1f975a895cffc9fd2721c8ba6fe978",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "egg-protein",
+      "sha256": "736cb0d5e74da7c7d6ef7a663246b7e4bf9787140a208f8a15b3b763c9b3f544",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "elderberry",
+      "sha256": "0597505e74c7a220b635ef1c047ec9cc14b616ef76bab00e196c6413f5130335",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "eucalyptus",
+      "sha256": "2863e08d7c1cbf8aca7e29564f0a13fcc0d471e1e418ea556353882a5ca692de",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "fennel",
+      "sha256": "7cefafdeea27b9c254285c82f3133e52c31537e7403af0f6b52db0d0fa4a5601",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "flaxseed",
+      "sha256": "0b938be91bba07162f883f1f266f045cb8ca6a5fa44bebdd2749a645e2ad5f73",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "fucus",
+      "sha256": "e2cdcc9239a6fc4743c8b38d492169ebd54faaf3042ccae34ee38cd2a7320b81",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "garlic",
+      "sha256": "43f09875cd87193e03d1fe1aa069fb189671ea73e2a345a7cc25ab0226e8b405",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "garlic-oil",
+      "sha256": "d8dc102d47439d8b811d4eb6f473a52b3f72e364ea05171fc49be1b2805c5f62",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "ginger",
+      "sha256": "cc63e110dcb180c6845d3ef2f6efb724292425c5d371bfbd16bf80c3603a808c",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "ginkgo",
+      "sha256": "e9da5ffcc7b85ae99ca2524727a9a460c22deadb1c96428edd460d40bf50af34",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "grape",
+      "sha256": "fc74a42d202b7c695aa3a04a113b887f53f61a97c69ba1b72655a7b7f640fe22",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "grapefruit",
+      "sha256": "b0233c0b6d5cf159f00214d16f2b00088703624794aa623118c1099ac50eadc2",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "green-coffee",
+      "sha256": "ab25d271ae072bb8de6f76968bb848fabd88c5bf6de2298e06ced7a6869f3fad",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "green-tea-extract",
+      "sha256": "fd1808b7e1ac599892cbdfb61bcf049334cc999d0ca4289587342f4285eb55d8",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "hemp-protein",
+      "sha256": "a658c890e27fe8bfb6466953db6989819c39bdf5346cc7c53e42864c271be84e",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "hibiscus",
+      "sha256": "bdb449624a1ca51bdf98c37687025840e1e924f05ac05b068a27c956ec45414c",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "honey",
+      "sha256": "47cd2ad6f12dcd50264a0ddbfdd85cd577e0dd154d40b8732d594c84cf6352a7",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "hops",
+      "sha256": "6adae8fe11f0f48e6d6bae303bab5d1df74635cb42e5a78b86a98499f13a73b0",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "horse-chestnut",
+      "sha256": "7f64c1b076946105c4026add90f4ed6a284eb715d2802e91119e034b6669d751",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "juniper",
+      "sha256": "2aa269dc17b84d013c7a98d51960d3590336c5dafed20c06e8ad75fc04864bf9",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "lavender",
+      "sha256": "8365e0bc58ba318f14c904462b0001319ba13d5354e438e4cb04b991a2dd65cd",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "lemon-balm",
+      "sha256": "f0d600eedadf4fd4dc7c86117b74e9b3a40ccc43f8c40750c860e43179bb7405",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "lions-mane",
+      "sha256": "ca27dea13d06ec73d3fb8cd65fefd110d2b0aa172b9c6205b4910d9144bdcac8",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "lycopene",
+      "sha256": "d161212bd5656078130ebe2803bd76137255395773628de7f769b479a0829990",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "maca",
+      "sha256": "ef3ba55acd18407709373bc873a326888afa8e2e493696cf7b11318f5fcf8b8d",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "maitake",
+      "sha256": "36a22bb42e4ff6c71d67042236e7c8c782fbf5cbcfb1cbd40d85348bd2d1f080",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "mangosteen",
+      "sha256": "c3024b91cbb4ffd40c1600af0a899a929e5c4ca4aecfd9cb76948ae3e5b334ef",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "oats",
+      "sha256": "1f8f710d56f2b5447f255dd72335d1085c50172d0c2f782610fd158366c3cc1b",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "omega-3",
+      "sha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "papaya",
+      "sha256": "bc338489252b72b66965903d0d54b95d5e7d8f0cce360b2364722bee7e702027",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "passionflower",
+      "sha256": "cb9fc2cbff641a9f3e431c4a0cf78cc713417c6b96aacaa3295c997d6853137a",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "pea-protein",
+      "sha256": "8fb76c3d75cf6a9a285ac800ddc6ee89d02725599c2060c00f7e7e295a0d1e85",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "peanut-oil",
+      "sha256": "3c433962717cb0f8e0a416c7e413a49f38fffe35d23fbf8a3c192fb071f2f255",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "peppermint-oil",
+      "sha256": "50f5ab33630c3470a9d9c56190d8f556267ea95ab5e8d6bb0d10314a8786f4be",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "pomegranate",
+      "sha256": "8f169798c4e98617591d3e2120ed2ecbd6256af477ece7e169f5f087a3cf0210",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "potato-protein",
+      "sha256": "5f678c2e3d061c3b1a2b849d732d7068535131e49eefd62ec90aca7bb479ab77",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "probiotics",
+      "sha256": "d7b502d782e0b6404336c976a2e4a7af05f7020a08d1c47ae6d2bad414f83e2c",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "red-clover",
+      "sha256": "ae2d7f0e3a5e5f3203d6461d035eba7b5cc8b6426ab04c39424f9d0f110f9076",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "reishi",
+      "sha256": "662e97d18276b31d352d28cb9217941f196bc3f406b80137c337d6cd18bcea4e",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "rice-protein",
+      "sha256": "2d531271ef5bfceadf7fee61301b778570803af5d238a03f5ad05a59532008bd",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "rosemary",
+      "sha256": "dd3adc54d400b674920e8d41242d15ae063fe9bab7a1214283bf58e62c5a8238",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "sage",
+      "sha256": "0d0963b9c7b8f52ca1ce593d50cb7568c98d116bf7f63d33853eafff79ac352f",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "shiitake",
+      "sha256": "dc9aafdec2bf0012bb7a8c290815505b0a0b064f2b8e9cf7f40d6b774e11284c",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "soy-protein",
+      "sha256": "a6355644997cae0b8ea8de5ea12598a88989a28b8c85dabf6ea613190cb643a7",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "spearmint",
+      "sha256": "5e1cb1565dff8ecdd1ba4962f9cf6d3b9f01ad4523b2a3eb2d23aa3764be33fc",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "turmeric",
+      "sha256": "27cde054bf67ffa11d13351cdaa6d7a6dc62bb6b9d32ad2b65690944b7a57119",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "vitamin-c",
+      "sha256": "5e0de956ea7d8963a725a22b9670d30e797d8593aab0c726a79fc465d9d3ff68",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "wheat-protein",
+      "sha256": "4a73814224c596f8bfcfd49adcaa89098cbd8f25a002fee95298d4bdc44eba46",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "whey-hydrolysate",
+      "sha256": "dde650f631f830f6510373244d753ca3e8ff18180d4cab218573d1af0592062d",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "whey-isolate",
+      "sha256": "cd1d289575dd115b0f4bfb738c92a479c157e0da1addc71bd3b8f07e406e4f90",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "whey-protein",
+      "sha256": "0eed14d672c89aa758dc3cd39f1626636618a4054f089f25bc4b6358df02a6b6",
+      "decoded": true,
+      "changedAfterReviews": false
+    },
+    {
+      "id": "white-kidney-bean",
+      "sha256": "cb26d4aff0524c544bebb5df03452695d428c84091ea9bf311a46e74ab146ccc",
+      "decoded": true,
+      "changedAfterReviews": false
+    }
+  ]
+}

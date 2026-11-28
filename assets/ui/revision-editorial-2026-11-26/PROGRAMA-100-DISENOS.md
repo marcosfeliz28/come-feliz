@@ -130,3 +130,17 @@ El [selector editorial de 13 zonas](REVISION-SELECTOR-13-ZONAS.md) tiene seis vi
 Las [fichas de pollo y espirulina](REVISION-FICHAS-SIN-CREDITOS.md) añaden cuatro portadas claro/oscuro, dos vistas desplazadas y dos controles a 320 px. Son candidatas para los renglones de ficha de alimento y suplementos de este registro; las ocho capturas no representan ocho funciones terminadas. Coste: cero créditos. Falta aprobación e integración.
 
 El [catálogo del cuerpo](REVISION-CUERPO-26-VISTAS.md) ya contiene las 26 variantes de pantalla para las trece zonas, en claro y oscuro, exportadas desde un solo selector editable. Son los dos renglones de vista por zona de los 65 previstos; no se cuentan como 26 fotografías nuevas. Las fuentes de diez zonas están aprobadas, tres siguen en revisión y ninguna de estas 26 composiciones nuevas está integrada por Claude.
+
+
+### Sesión 2 · recursos individuales de Suplementos · 28 nov
+
+La [auditoría completa de 80 recursos heredados](../qa/sesion2-imagenes-suplementos-2026-11-28/INFORME-SESION2.md) abrió cada original con autor y dos revisores; ninguno cumple el uso fotográfico pedido. Los 80 siguen ocultos y ninguna decisión amplía las 62 composiciones aprobadas. Cinco imágenes alimentarias existentes se examinan como propuesta de reutilización: tres aptas como alimento candidato, dos REVISAR por parte/preparación/set. No representan extractos ni se mapearon a las fichas. Tipos/lint, 27 pruebas nativas de formulario y 90 de Suplementos PASS; la regresión adicional demuestra el acuse de borrador obsoleto y sigue FAIL. El driver 512 × ES/EN de Suplementos pasó, sin prueba óptica o clínica. No hay fotos nuevas ni cambios en la app.
+
+### Cierre documental Sesión 2 · 28 nov
+
+[Auditoría visual/funcional de continuidad](../qa/sesion2-imagenes-suplementos-2026-11-28/INFORME-SESION2.md). Se cerró el PDF de 80 recursos y el de cinco alternativas alimentarias con sus pases y readback privado. Los originales de suplementos siguen ocultos: 0/80 aptos como fotografía. Los cinco recursos de comida no cambian la lista blanca ni el mapping. El defecto de borrador permanece pendiente de corrección de Claude. No se modificó src, catálogo, aprobados o dispositivos.
+
+
+### Actualización técnica Sesión 2 · 28 nov
+
+La nueva punta Claude `e6afdec` contiene el arreglo `817e659` de la confirmación de borrador. Driver aislado 6/6 y suite nativa Intake 8/8; es un cierre limitado de esa regresión lógica, no prueba de dispositivo, persistencia física, EN o copy. Se conserva la secuencia anterior 5/1 sobre e283. Continúan los pendientes de cabecera/Suplementos al 200 %, revisión con nutricionista y verificación móvil.

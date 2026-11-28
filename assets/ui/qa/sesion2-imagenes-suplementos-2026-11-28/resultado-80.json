@@ -1,0 +1,1485 @@
+{
+  "recordedAtUtc": "2026-11-28T03:03:12.899164+00:00",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "intendedUse": "Individual editorial photographs, not generic symbols or clinical diagrams",
+  "photographicCounts": {
+    "PASS": 0,
+    "RECHAZAR": 80
+  },
+  "independentCounts": {
+    "editorialPhotographic": {
+      "RECHAZAR": 80
+    },
+    "productGeneralIllustration": {
+      "PASS": 0,
+      "REVISAR": 52,
+      "RECHAZAR": 28
+    }
+  },
+  "independenceExplanation": "B evaluates possible general illustration use; its52 REVISAR do not approve photographic use. Its own verdicts are preserved. Author and A reject all80 for the requested photographic brief.",
+  "reports": [
+    {
+      "file": "autor-80.json",
+      "sha256": "f0e302e7cff89fc341ede2eb0e11779e755e3bb8ed6cad212e9ca3b65023d9f2"
+    },
+    {
+      "file": "editorial-80.json",
+      "sha256": "cb7b5b95bb9bdd3b343a8445b8a799a3f581a4391f6173f9a09b8a8cd95e9025"
+    },
+    {
+      "file": "producto-80.json",
+      "sha256": "5236975133cfebc520cfe875ded4df284bc5b6c81c9ba0e97c9a08fedf2ea85a"
+    },
+    {
+      "file": "procedencia-80.json",
+      "sha256": "492f0503f0022016cf5b919a4da5f0402ce5602d173b827d79a2bc2cfdac018d"
+    },
+    {
+      "file": "reverificacion-originales.json",
+      "sha256": "36ec3689b592d1bede5f6d4c4f32816b5b11fb787263cbfbcc465ae260bf54b8"
+    }
+  ],
+  "images": [
+    {
+      "number": 1,
+      "id": "acai",
+      "name": {
+        "es": "Açaí",
+        "en": "Açaí"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/acai.webp",
+      "sha256": "3775c67404105d44b6278f4dbe395c50c81a0f47601419676487b4e7d67bb52b",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 2,
+      "id": "apple-cider-vinegar",
+      "name": {
+        "es": "Vinagre de manzana (cápsulas)",
+        "en": "Apple cider vinegar (capsules)"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/apple-cider-vinegar.webp",
+      "sha256": "5e06aebf5c83a2047449cdd38ca23d35cc36613237d1d897291d6f8faecebb0f",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 3,
+      "id": "artichoke-leaf",
+      "name": {
+        "es": "Hoja de alcachofa",
+        "en": "Artichoke leaf"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/artichoke-leaf.webp",
+      "sha256": "c913744a65aac589604354aef8b7be5106ba0d165b1b4c4d217636962e412409",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 4,
+      "id": "ashwagandha",
+      "name": {
+        "es": "Ashwagandha",
+        "en": "Ashwagandha"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/ashwagandha.webp",
+      "sha256": "4c215a037c0d4e71234626deeb7215845e7413af556915af6ebe4449899e0a48",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 5,
+      "id": "bee-pollen",
+      "name": {
+        "es": "Polen de abeja",
+        "en": "Bee pollen"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/bee-pollen.webp",
+      "sha256": "0ff30e7ca3f183137897ebb136f879e6647bd63cdfd1f2bb54b2d70d63f084fe",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 6,
+      "id": "bilberry",
+      "name": {
+        "es": "Arándano europeo (mirtilo)",
+        "en": "Bilberry"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/bilberry.webp",
+      "sha256": "81596fedb5e72df1b79d776f45eeb0aea955208b60dde89e869f50422a6b320c",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 7,
+      "id": "black-pepper",
+      "name": {
+        "es": "Pimienta negra",
+        "en": "Black pepper"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/black-pepper.webp",
+      "sha256": "d1a1905965f16f81e877a1970b2053328319f8b462363ed25d4c3f4f9e5db064",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 8,
+      "id": "black-tea",
+      "name": {
+        "es": "Té negro",
+        "en": "Black tea"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/black-tea.webp",
+      "sha256": "0f3f20ea69cea6564bee0a79e16c3f601c0ff79a37c3b66cbbf7ac979e486fd7",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 9,
+      "id": "blueberry",
+      "name": {
+        "es": "Arándano azul en polvo",
+        "en": "Blueberry powder"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/blueberry.webp",
+      "sha256": "1cf3b9d74e6f018112db48215740939ef1329963edaeb9b92102f4d8be430f0a",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 10,
+      "id": "bromelain",
+      "name": {
+        "es": "Bromelina",
+        "en": "Bromelain"
+      },
+      "group": 1,
+      "file": "assets/supplements/webp/bromelain.webp",
+      "sha256": "175e8ea685dd779fbdac28ed343aad4d4bae43e405ff31f7aea8f38dd10916ed",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 11,
+      "id": "caffeine",
+      "name": {
+        "es": "Cafeína",
+        "en": "Caffeine"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/caffeine.webp",
+      "sha256": "4cb9b5a0fabb3f531ef3baf786ca8378035be195b357ef10add9c1452aca72dd",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 12,
+      "id": "caffeine-anhydrous",
+      "name": {
+        "es": "Cafeína anhidra (polvo puro)",
+        "en": "Anhydrous caffeine (pure powder)"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/caffeine-anhydrous.webp",
+      "sha256": "f5052ba6612d7092ea03a5d05a5e1bbf7b35ada54e1427fac78c78584c380ba4",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 13,
+      "id": "calendula",
+      "name": {
+        "es": "Caléndula",
+        "en": "Calendula"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/calendula.webp",
+      "sha256": "357ed992886d68729739f7b7855bb2c8721080dbd4090adf4a600d7a4bd2c619",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 14,
+      "id": "capsicum",
+      "name": {
+        "es": "Chile (capsicum)",
+        "en": "Capsicum (chili pepper)"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/capsicum.webp",
+      "sha256": "6cbea6408d0bb99912fd0a661b4b06ce11c15baae2c06182a1b1f3ae045ffde1",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 15,
+      "id": "carrot",
+      "name": {
+        "es": "Zanahoria (extracto de raíz)",
+        "en": "Carrot (root extract)"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/carrot.webp",
+      "sha256": "0e0ae4ea147c526e32d9280aa40d25cc0d09b997d0de2062b9f0a91cc436d645",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 16,
+      "id": "casein",
+      "name": {
+        "es": "Caseína",
+        "en": "Casein"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/casein.webp",
+      "sha256": "1e614a0e9e61bc5e58ef9f544230265d6921e3c624f5e190ef7333ea7f8b2482",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 17,
+      "id": "chamomile",
+      "name": {
+        "es": "Manzanilla",
+        "en": "Chamomile"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/chamomile.webp",
+      "sha256": "94b49765a1437273552e01b34dfc4afb6cbc6353a3a31e05d53cc7662b478dd5",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 18,
+      "id": "cinnamon",
+      "name": {
+        "es": "Canela (suplemento)",
+        "en": "Cinnamon (supplement)"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/cinnamon.webp",
+      "sha256": "73b3390531030e50873dbbac9483dfa56bb7a31dd1d21a813f7ae31080e1d237",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 19,
+      "id": "citrulline",
+      "name": {
+        "es": "Citrulina (L-citrulina)",
+        "en": "Citrulline (L-citrulline)"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/citrulline.webp",
+      "sha256": "2d53abbaefe9203432e9f9e60fd198732e2878ba33aa2779d874f7cdc20efeab",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 20,
+      "id": "clove",
+      "name": {
+        "es": "Clavo de olor",
+        "en": "Clove"
+      },
+      "group": 2,
+      "file": "assets/supplements/webp/clove.webp",
+      "sha256": "b817440e58d9fe1bfaf2f173b7ebc7bf546417a3deb16c313675e575c09e2659",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 21,
+      "id": "coconut-oil",
+      "name": {
+        "es": "Aceite de coco",
+        "en": "Coconut oil"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/coconut-oil.webp",
+      "sha256": "74599825716cae67db474e958ff0c8f071028eaa5a5b5f14c461db2d6e4db8a8",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 22,
+      "id": "coconut-water",
+      "name": {
+        "es": "Agua de coco",
+        "en": "Coconut water"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/coconut-water.webp",
+      "sha256": "f112e2b2da7cbcc5fd4dc9d0c7543b05940cb3d6fdf750e216968718f27ffa56",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 23,
+      "id": "cranberry",
+      "name": {
+        "es": "Arándano rojo (cranberry)",
+        "en": "Cranberry"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/cranberry.webp",
+      "sha256": "06147f6173172b9bbf73ffe57e80f5d310b4d4ae59547969cbbc610ceb32836b",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 24,
+      "id": "creatine",
+      "name": {
+        "es": "Creatina monohidrato",
+        "en": "Creatine monohydrate"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/creatine.webp",
+      "sha256": "74f796157bdc3b12eb7217e212c18e6bb7c9bca4dcd486a79e9a4de11b67b410",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 25,
+      "id": "creatine-hcl",
+      "name": {
+        "es": "Creatina HCl (clorhidrato)",
+        "en": "Creatine HCl (hydrochloride)"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/creatine-hcl.webp",
+      "sha256": "a4495e31882afa9ad81245315fa40f1f4c54ce9d6b60464e02e2f6f4d1bbefbc",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 26,
+      "id": "dandelion",
+      "name": {
+        "es": "Diente de león",
+        "en": "Dandelion"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/dandelion.webp",
+      "sha256": "200872b75d6e6f822e4f95bf7bacccfd4eda9223feb42bbafb4abec90c325f89",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 27,
+      "id": "dha",
+      "name": {
+        "es": "DHA (ácido docosahexaenoico)",
+        "en": "DHA (docosahexaenoic acid)"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/dha.webp",
+      "sha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 28,
+      "id": "echinacea",
+      "name": {
+        "es": "Equinácea",
+        "en": "Echinacea"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/echinacea.webp",
+      "sha256": "b7d62643d362c315626eef217a7a3cfcff1f975a895cffc9fd2721c8ba6fe978",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 29,
+      "id": "egg-protein",
+      "name": {
+        "es": "Proteína de huevo",
+        "en": "Egg protein"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/egg-protein.webp",
+      "sha256": "736cb0d5e74da7c7d6ef7a663246b7e4bf9787140a208f8a15b3b763c9b3f544",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 30,
+      "id": "elderberry",
+      "name": {
+        "es": "Saúco (elderberry)",
+        "en": "Elderberry"
+      },
+      "group": 3,
+      "file": "assets/supplements/webp/elderberry.webp",
+      "sha256": "0597505e74c7a220b635ef1c047ec9cc14b616ef76bab00e196c6413f5130335",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 31,
+      "id": "eucalyptus",
+      "name": {
+        "es": "Eucalipto",
+        "en": "Eucalyptus"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/eucalyptus.webp",
+      "sha256": "2863e08d7c1cbf8aca7e29564f0a13fcc0d471e1e418ea556353882a5ca692de",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 32,
+      "id": "fennel",
+      "name": {
+        "es": "Hinojo",
+        "en": "Fennel"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/fennel.webp",
+      "sha256": "7cefafdeea27b9c254285c82f3133e52c31537e7403af0f6b52db0d0fa4a5601",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 33,
+      "id": "flaxseed",
+      "name": {
+        "es": "Linaza y aceite de linaza",
+        "en": "Flaxseed and flaxseed oil"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/flaxseed.webp",
+      "sha256": "0b938be91bba07162f883f1f266f045cb8ca6a5fa44bebdd2749a645e2ad5f73",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 34,
+      "id": "fucus",
+      "name": {
+        "es": "Fucus (alga parda, bladderwrack)",
+        "en": "Bladderwrack (Fucus vesiculosus)"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/fucus.webp",
+      "sha256": "e2cdcc9239a6fc4743c8b38d492169ebd54faaf3042ccae34ee38cd2a7320b81",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 35,
+      "id": "garlic",
+      "name": {
+        "es": "Ajo (suplemento)",
+        "en": "Garlic (supplement)"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/garlic.webp",
+      "sha256": "43f09875cd87193e03d1fe1aa069fb189671ea73e2a345a7cc25ab0226e8b405",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 36,
+      "id": "garlic-oil",
+      "name": {
+        "es": "Aceite de ajo",
+        "en": "Garlic oil"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/garlic-oil.webp",
+      "sha256": "d8dc102d47439d8b811d4eb6f473a52b3f72e364ea05171fc49be1b2805c5f62",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 37,
+      "id": "ginger",
+      "name": {
+        "es": "Jengibre",
+        "en": "Ginger"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/ginger.webp",
+      "sha256": "cc63e110dcb180c6845d3ef2f6efb724292425c5d371bfbd16bf80c3603a808c",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 38,
+      "id": "ginkgo",
+      "name": {
+        "es": "Ginkgo biloba",
+        "en": "Ginkgo biloba"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/ginkgo.webp",
+      "sha256": "e9da5ffcc7b85ae99ca2524727a9a460c22deadb1c96428edd460d40bf50af34",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 39,
+      "id": "grape",
+      "name": {
+        "es": "Uva",
+        "en": "Grape"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/grape.webp",
+      "sha256": "fc74a42d202b7c695aa3a04a113b887f53f61a97c69ba1b72655a7b7f640fe22",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 40,
+      "id": "grapefruit",
+      "name": {
+        "es": "Toronja (pomelo)",
+        "en": "Grapefruit"
+      },
+      "group": 4,
+      "file": "assets/supplements/webp/grapefruit.webp",
+      "sha256": "b0233c0b6d5cf159f00214d16f2b00088703624794aa623118c1099ac50eadc2",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 41,
+      "id": "green-coffee",
+      "name": {
+        "es": "Café verde",
+        "en": "Green coffee"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/green-coffee.webp",
+      "sha256": "ab25d271ae072bb8de6f76968bb848fabd88c5bf6de2298e06ced7a6869f3fad",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 42,
+      "id": "green-tea-extract",
+      "name": {
+        "es": "Té verde (extracto)",
+        "en": "Green tea (extract)"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/green-tea-extract.webp",
+      "sha256": "fd1808b7e1ac599892cbdfb61bcf049334cc999d0ca4289587342f4285eb55d8",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 43,
+      "id": "hemp-protein",
+      "name": {
+        "es": "Proteína de cáñamo",
+        "en": "Hemp protein"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/hemp-protein.webp",
+      "sha256": "a658c890e27fe8bfb6466953db6989819c39bdf5346cc7c53e42864c271be84e",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 44,
+      "id": "hibiscus",
+      "name": {
+        "es": "Hibisco (flor de Jamaica)",
+        "en": "Hibiscus (roselle)"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/hibiscus.webp",
+      "sha256": "bdb449624a1ca51bdf98c37687025840e1e924f05ac05b068a27c956ec45414c",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 45,
+      "id": "honey",
+      "name": {
+        "es": "Miel de abeja",
+        "en": "Honey"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/honey.webp",
+      "sha256": "47cd2ad6f12dcd50264a0ddbfdd85cd577e0dd154d40b8732d594c84cf6352a7",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 46,
+      "id": "hops",
+      "name": {
+        "es": "Lúpulo",
+        "en": "Hops"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/hops.webp",
+      "sha256": "6adae8fe11f0f48e6d6bae303bab5d1df74635cb42e5a78b86a98499f13a73b0",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 47,
+      "id": "horse-chestnut",
+      "name": {
+        "es": "Castaño de Indias",
+        "en": "Horse chestnut"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/horse-chestnut.webp",
+      "sha256": "7f64c1b076946105c4026add90f4ed6a284eb715d2802e91119e034b6669d751",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 48,
+      "id": "juniper",
+      "name": {
+        "es": "Enebro",
+        "en": "Juniper"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/juniper.webp",
+      "sha256": "2aa269dc17b84d013c7a98d51960d3590336c5dafed20c06e8ad75fc04864bf9",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 49,
+      "id": "lavender",
+      "name": {
+        "es": "Lavanda",
+        "en": "Lavender"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/lavender.webp",
+      "sha256": "8365e0bc58ba318f14c904462b0001319ba13d5354e438e4cb04b991a2dd65cd",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 50,
+      "id": "lemon-balm",
+      "name": {
+        "es": "Melisa (toronjil)",
+        "en": "Lemon balm"
+      },
+      "group": 5,
+      "file": "assets/supplements/webp/lemon-balm.webp",
+      "sha256": "f0d600eedadf4fd4dc7c86117b74e9b3a40ccc43f8c40750c860e43179bb7405",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 51,
+      "id": "lions-mane",
+      "name": {
+        "es": "Melena de león (Hericium)",
+        "en": "Lion's mane (Hericium)"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/lions-mane.webp",
+      "sha256": "ca27dea13d06ec73d3fb8cd65fefd110d2b0aa172b9c6205b4910d9144bdcac8",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 52,
+      "id": "lycopene",
+      "name": {
+        "es": "Licopeno",
+        "en": "Lycopene"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/lycopene.webp",
+      "sha256": "d161212bd5656078130ebe2803bd76137255395773628de7f769b479a0829990",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 53,
+      "id": "maca",
+      "name": {
+        "es": "Maca",
+        "en": "Maca"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/maca.webp",
+      "sha256": "ef3ba55acd18407709373bc873a326888afa8e2e493696cf7b11318f5fcf8b8d",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 54,
+      "id": "maitake",
+      "name": {
+        "es": "Maitake",
+        "en": "Maitake"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/maitake.webp",
+      "sha256": "36a22bb42e4ff6c71d67042236e7c8c782fbf5cbcfb1cbd40d85348bd2d1f080",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 55,
+      "id": "mangosteen",
+      "name": {
+        "es": "Mangostán",
+        "en": "Mangosteen"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/mangosteen.webp",
+      "sha256": "c3024b91cbb4ffd40c1600af0a899a929e5c4ca4aecfd9cb76948ae3e5b334ef",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 56,
+      "id": "oats",
+      "name": {
+        "es": "Avena",
+        "en": "Oats"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/oats.webp",
+      "sha256": "1f8f710d56f2b5447f255dd72335d1085c50172d0c2f782610fd158366c3cc1b",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 57,
+      "id": "omega-3",
+      "name": {
+        "es": "Omega-3 (aceite de pescado)",
+        "en": "Omega-3 (fish oil)"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/omega-3.webp",
+      "sha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 58,
+      "id": "papaya",
+      "name": {
+        "es": "Papaya",
+        "en": "Papaya"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/papaya.webp",
+      "sha256": "bc338489252b72b66965903d0d54b95d5e7d8f0cce360b2364722bee7e702027",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 59,
+      "id": "passionflower",
+      "name": {
+        "es": "Pasiflora",
+        "en": "Passionflower"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/passionflower.webp",
+      "sha256": "cb9fc2cbff641a9f3e431c4a0cf78cc713417c6b96aacaa3295c997d6853137a",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 60,
+      "id": "pea-protein",
+      "name": {
+        "es": "Proteína de chícharo (guisante)",
+        "en": "Pea protein"
+      },
+      "group": 6,
+      "file": "assets/supplements/webp/pea-protein.webp",
+      "sha256": "8fb76c3d75cf6a9a285ac800ddc6ee89d02725599c2060c00f7e7e295a0d1e85",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 61,
+      "id": "peanut-oil",
+      "name": {
+        "es": "Aceite de cacahuate (maní)",
+        "en": "Peanut oil"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/peanut-oil.webp",
+      "sha256": "3c433962717cb0f8e0a416c7e413a49f38fffe35d23fbf8a3c192fb071f2f255",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 62,
+      "id": "peppermint-oil",
+      "name": {
+        "es": "Aceite de menta piperita",
+        "en": "Peppermint oil"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/peppermint-oil.webp",
+      "sha256": "50f5ab33630c3470a9d9c56190d8f556267ea95ab5e8d6bb0d10314a8786f4be",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 63,
+      "id": "pomegranate",
+      "name": {
+        "es": "Granada",
+        "en": "Pomegranate"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/pomegranate.webp",
+      "sha256": "8f169798c4e98617591d3e2120ed2ecbd6256af477ece7e169f5f087a3cf0210",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 64,
+      "id": "potato-protein",
+      "name": {
+        "es": "Proteína de papa (patata)",
+        "en": "Potato protein"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/potato-protein.webp",
+      "sha256": "5f678c2e3d061c3b1a2b849d732d7068535131e49eefd62ec90aca7bb479ab77",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 65,
+      "id": "probiotics",
+      "name": {
+        "es": "Probióticos",
+        "en": "Probiotics"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/probiotics.webp",
+      "sha256": "d7b502d782e0b6404336c976a2e4a7af05f7020a08d1c47ae6d2bad414f83e2c",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 66,
+      "id": "red-clover",
+      "name": {
+        "es": "Trébol rojo",
+        "en": "Red clover"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/red-clover.webp",
+      "sha256": "ae2d7f0e3a5e5f3203d6461d035eba7b5cc8b6426ab04c39424f9d0f110f9076",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 67,
+      "id": "reishi",
+      "name": {
+        "es": "Hongo reishi",
+        "en": "Reishi mushroom"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/reishi.webp",
+      "sha256": "662e97d18276b31d352d28cb9217941f196bc3f406b80137c337d6cd18bcea4e",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 68,
+      "id": "rice-protein",
+      "name": {
+        "es": "Proteína de arroz",
+        "en": "Rice protein"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/rice-protein.webp",
+      "sha256": "2d531271ef5bfceadf7fee61301b778570803af5d238a03f5ad05a59532008bd",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 69,
+      "id": "rosemary",
+      "name": {
+        "es": "Romero (Rosmarinus officinalis)",
+        "en": "Rosemary (Rosmarinus officinalis)"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/rosemary.webp",
+      "sha256": "dd3adc54d400b674920e8d41242d15ae063fe9bab7a1214283bf58e62c5a8238",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 70,
+      "id": "sage",
+      "name": {
+        "es": "Salvia",
+        "en": "Sage"
+      },
+      "group": 7,
+      "file": "assets/supplements/webp/sage.webp",
+      "sha256": "0d0963b9c7b8f52ca1ce593d50cb7568c98d116bf7f63d33853eafff79ac352f",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 71,
+      "id": "shiitake",
+      "name": {
+        "es": "Shiitake",
+        "en": "Shiitake"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/shiitake.webp",
+      "sha256": "dc9aafdec2bf0012bb7a8c290815505b0a0b064f2b8e9cf7f40d6b774e11284c",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 72,
+      "id": "soy-protein",
+      "name": {
+        "es": "Proteína de soya (aislado o concentrado)",
+        "en": "Soy protein (isolate or concentrate)"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/soy-protein.webp",
+      "sha256": "a6355644997cae0b8ea8de5ea12598a88989a28b8c85dabf6ea613190cb643a7",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 73,
+      "id": "spearmint",
+      "name": {
+        "es": "Menta verde (hierbabuena)",
+        "en": "Spearmint"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/spearmint.webp",
+      "sha256": "5e1cb1565dff8ecdd1ba4962f9cf6d3b9f01ad4523b2a3eb2d23aa3764be33fc",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 74,
+      "id": "turmeric",
+      "name": {
+        "es": "Cúrcuma (curcumina)",
+        "en": "Turmeric (curcumin)"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/turmeric.webp",
+      "sha256": "27cde054bf67ffa11d13351cdaa6d7a6dc62bb6b9d32ad2b65690944b7a57119",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 75,
+      "id": "vitamin-c",
+      "name": {
+        "es": "Vitamina C",
+        "en": "Vitamin C"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/vitamin-c.webp",
+      "sha256": "5e0de956ea7d8963a725a22b9670d30e797d8593aab0c726a79fc465d9d3ff68",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 76,
+      "id": "wheat-protein",
+      "name": {
+        "es": "Proteína de trigo (gluten)",
+        "en": "Wheat protein (gluten)"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/wheat-protein.webp",
+      "sha256": "4a73814224c596f8bfcfd49adcaa89098cbd8f25a002fee95298d4bdc44eba46",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 77,
+      "id": "whey-hydrolysate",
+      "name": {
+        "es": "Proteína de suero hidrolizada",
+        "en": "Hydrolyzed whey protein"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/whey-hydrolysate.webp",
+      "sha256": "dde650f631f830f6510373244d753ca3e8ff18180d4cab218573d1af0592062d",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 78,
+      "id": "whey-isolate",
+      "name": {
+        "es": "Aislado de proteína de suero (whey isolate)",
+        "en": "Whey protein isolate"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/whey-isolate.webp",
+      "sha256": "cd1d289575dd115b0f4bfb738c92a479c157e0da1addc71bd3b8f07e406e4f90",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 79,
+      "id": "whey-protein",
+      "name": {
+        "es": "Proteína de suero de leche (whey)",
+        "en": "Whey protein"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/whey-protein.webp",
+      "sha256": "0eed14d672c89aa758dc3cd39f1626636618a4054f089f25bc4b6358df02a6b6",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "REVISAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    },
+    {
+      "number": 80,
+      "id": "white-kidney-bean",
+      "name": {
+        "es": "Frijol blanco (extracto de Phaseolus vulgaris)",
+        "en": "White kidney bean extract"
+      },
+      "group": 8,
+      "file": "assets/supplements/webp/white-kidney-bean.webp",
+      "sha256": "cb26d4aff0524c544bebb5df03452695d428c84091ea9bf311a46e74ab146ccc",
+      "authorPhotographicVerdict": "RECHAZAR para uso como fotografía editorial individual",
+      "editorialPhotographicVerdict": "RECHAZAR",
+      "productGeneralIllustrationVerdict": "RECHAZAR",
+      "photographicFit": false,
+      "consolidatedPhotographicVerdict": "RECHAZAR para uso fotográfico solicitado",
+      "marcosApproval": "PENDIENTE",
+      "appVisible": false
+    }
+  ],
+  "approvalBoundary": "62 approved composed PNG unchanged; none of these80 promoted or enabled. No app/device/clinical/print approval."
+}

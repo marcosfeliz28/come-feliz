@@ -1,0 +1,31 @@
+{
+  "recordedAt": "2026-11-28T03:07:21.839190+00:00",
+  "authority": "/root",
+  "allowExport": true,
+  "rootMessage": "A/B5 cerraron. Para PDF5 títulos de ALIMENTOS: Miel, Zanahoria, Agua de coco, Lechosa/papaya madura, Uvas. Notas externas exactas y encabezado Propuestas de reutilización · Sin aprobación confirmados por root. Mantener procedencia individual, registro de generación de coco y maestro no recuperado. Tras reapertura80 y registro puedes iniciar preflight separado y única exportación PDF5. Mantén cinco candidatos condicionales, tres pasan uso alimentario y dos REVISAR; luego A/B empaquetado y reapertura. Ningún original editable.",
+  "rootMessageTranscription": "Síntesis fiel de las autorizaciones consecutivas de root, sin convertir dictámenes en aprobación.",
+  "planSha256": "ef721928b1719445d56324f55292a682b0a8a2c5bba46d064031e82f24caf2a2",
+  "guionSha256": "e86aa93306d9d6ade601b11e5f0bb7aab1494d893275a741bacc63ade33529cd",
+  "pdf80Prerequisite": {
+    "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/reporte-pdf/reapertura-final.json",
+    "sha256": "a2723af494b1d968efee40bd5bddfa07c24fcb762e09301183bb2d6c8ad61d76",
+    "pdfSha256": "88c3bf97df8e5d9f151e6ed01a712b2178244eab7f267e61eef321a8fd07bf14"
+  },
+  "originalReviewReports": [
+    {
+      "role": "editorial",
+      "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/reuso-alimentario/editorial-5.json",
+      "sha256": "c0bb80edec52a502fec53f95d650c91b408ee45aa6c9eb87704aa335d7f3b770",
+      "originalsReviewed": 5,
+      "scope": "Propuesta de alimento/materia prima; no aprobación de uso como extracto."
+    },
+    {
+      "role": "product",
+      "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/reuso-alimentario/producto-5.json",
+      "sha256": "e7c90c0cf5db5214811531bb0617439fd0d7fd6f58c15f52a102e09ac861b053",
+      "originalsReviewed": 5,
+      "scope": "Propuesta de alimento/materia prima; no aprobación de uso como extracto."
+    }
+  ],
+  "limits": "Autoriza sólo una composición de recursos existentes como alimento/materia prima, no imagen de extracto ni nueva aprobación."
+}

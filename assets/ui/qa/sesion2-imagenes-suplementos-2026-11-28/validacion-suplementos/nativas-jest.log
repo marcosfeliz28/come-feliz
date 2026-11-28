@@ -1,0 +1,14 @@
+PASS src/lib/__tests__/supplements.test.ts
+PASS src/__tests__/screens/supplement.test.tsx
+PASS src/lib/__tests__/supplementDisplay.test.ts
+PASS src/__tests__/screens/supplements.test.tsx
+PASS src/lib/__tests__/supplementCatalog.test.ts
+PASS src/theme/__tests__/italicFont.test.ts
+PASS src/lib/__tests__/sourceDisplayName.test.ts
+
+Test Suites: 7 passed, 7 total
+Tests:       90 passed, 90 total
+Snapshots:   0 total
+Time:        4.642 s
+Ran all test suites within paths "src/lib/__tests__/supplements.test.ts", "src/lib/__tests__/supplementCatalog.test.ts", "src/lib/__tests__/supplementDisplay.test.ts", "src/lib/__tests__/sourceDisplayName.test.ts", "src/__tests__/screens/supplement.test.tsx", "src/__tests__/screens/supplements.test.tsx", "src/theme/__tests__/italicFont.test.ts".
+Test results written to: ../come-feliz-visual/assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/validacion-suplementos/nativas-jest.json

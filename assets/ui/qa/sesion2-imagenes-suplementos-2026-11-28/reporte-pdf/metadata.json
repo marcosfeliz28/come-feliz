@@ -1,0 +1,3691 @@
+{
+  "startedAt": "2026-11-28T02:58:03.386814+00:00",
+  "completedAt": "2026-11-28T02:58:13.513061+00:00",
+  "file": "/workspace/entrega-visual-come-feliz/Revision-80-recursos-suplementos.pdf",
+  "sha256": "88c3bf97df8e5d9f151e6ed01a712b2178244eab7f267e61eef321a8fd07bf14",
+  "bytes": 13215767,
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "matrixSha256AtExport": "c83c18954ebb33bac20d0a35ecfa4f80db7025e3946e66640aea91b8d67acdd8",
+  "namesSha256AtExport": "cfa7a3c8debddd81888c454b99bc6770c6a3704245f01ba30b6352c6a83055fb",
+  "sourceProjectionSha256": "c88e46e370d755b65cdcf675e6c269bf5b60e1440f157183a9dd12453e58f004",
+  "nameProjectionSha256": "fcf799a4825aa7207ee4d670ff6d4f34b41184fff840304394f16a04286b0433",
+  "planSha256": "7909410a614419b8e91b2bc403789b74144ec3717238d5bd866ad02b3bac84ce",
+  "scriptSha256": "d5795ec770c8d96c8b57ee2e560a921572758b095be4c0eb2dd2283f8a60f1e8",
+  "guionSha256": "66c1cd21eb525a1b00c5d83c4ff2856d30632862163533b6ecf380eb49c2abb9",
+  "fontSources": [
+    {
+      "file": "assets/fonts/IBMPlexSans-Variable.ttf",
+      "sha256": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+    },
+    {
+      "file": "assets/fonts/IBMPlexSans-Italic-Variable.ttf",
+      "sha256": "0b94c5e981993764db32bf9c610ecc60cbd34ad77ec2f10ba03c64ab75124d8e"
+    },
+    {
+      "file": "assets/fonts/SourceSerif4-Variable.ttf",
+      "sha256": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b"
+    }
+  ],
+  "comparisonReferencesNotInPdf": [
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/proteinas-1024.webp",
+      "sha256": "84d84528850e61f22ded267dd123f762ea3a51c086e92310a32144bb652f17d6",
+      "role": "V2 category photographic standard, not an individual ingredient image"
+    },
+    {
+      "file": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/art/plantas-1024.webp",
+      "sha256": "5318cedbc22154e69d1f03df0eeed04ba4100f01dcdef938fcf6cf6d4da27085",
+      "role": "V2 category photographic standard, not an individual ingredient image"
+    }
+  ],
+  "authorization": {
+    "recordedAt": "2026-11-28T02:57:41.125049+00:00",
+    "authority": "/root",
+    "allowExport": true,
+    "rootMessage": "Root abrió los 80 y los dos agentes terminaron. A: 80 RECHAZAR para uso fotográfico; B: 52 REVISAR como ilustración condicional y 28 RECHAZAR, 0 fotográfico PASS; dictámenes propios se conservan. Plan que describiste está bien: 80 páginas sin veredictos internos, rótulo recursos existentes · Sin aprobación, nombres literales+ID, 8 marcadores grupos10, RGB exacto512pt (144ppi efectivos solo consulta). Ya puedes terminar plan/script y exportar UNA vez después de preflight4docs. Guarda autorización de esta coordinación explícita en su registro. No deben decir fotos nuevas ni listos para impresión. Avisa planSHA antes de export y resultado PDFhash+QAautor al terminar; luego A/B empaquetado y reapertura tuya.",
+    "rootMessageTranscription": "Espaciado normalizado; contenido de la autorización conservado.",
+    "planSha256": "7909410a614419b8e91b2bc403789b74144ec3717238d5bd866ad02b3bac84ce",
+    "guionSha256": "66c1cd21eb525a1b00c5d83c4ff2856d30632862163533b6ecf380eb49c2abb9",
+    "confirmedNameProjectionSha256": "fcf799a4825aa7207ee4d670ff6d4f34b41184fff840304394f16a04286b0433",
+    "originalReviewReports": [
+      {
+        "role": "editorial",
+        "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/editorial-80.json",
+        "sha256": "cb7b5b95bb9bdd3b343a8445b8a799a3f581a4391f6173f9a09b8a8cd95e9025",
+        "originalsReviewed": 80,
+        "scope": "Dictamen de los originales; no aprobación ni pase fotográfico."
+      },
+      {
+        "role": "product",
+        "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/producto-80.json",
+        "sha256": "5236975133cfebc520cfe875ded4df284bc5b6c81c9ba0e97c9a08fedf2ea85a",
+        "originalsReviewed": 80,
+        "scope": "Dictamen de los originales; no aprobación ni pase fotográfico."
+      }
+    ],
+    "limits": "Autoriza sólo empaquetar originales existentes sin aprobación, no su uso fotográfico ni arte nuevo."
+  },
+  "preflight": {
+    "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/reporte-pdf/preflight/2026-11-28T02-57-57.666749+00-00.json",
+    "sha256": "865d9e71109a63a91c1c1dfd76dc7d35f3442b4002bebdf2e31597f0dfd9c076",
+    "record": {
+      "id": "Revision-80-recursos-suplementos-pdf",
+      "time": "2026-11-28T02:57:57.666749+00:00",
+      "specificBrief": "Una exportación A4 digital con 80 WebP originales, una imagen completa por página y ocho grupos de diez. Encabezado Sin aprobación, RGB nativo sin remuestreo ni Interpolate true, etiquetas vectoriales externas. Nombres literales, fuente e2832b5. No fotografías nuevas ni prueba de imprenta.",
+      "readBeforeProduction": [
+        {
+          "file": ".agents/skills/come-feliz-editorial/SKILL.md",
+          "sha256": "7b6b94e93618bb39418f50075d05e41ec3722463bedd81669ae7e7b57e985cab",
+          "characters": 9110
+        },
+        {
+          "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/reporte-pdf/PROMPT-POR-PIEZA.md",
+          "sha256": "d5ce4d0306a005133852605ac726c401f8702a018851a7bb4bdc608563e359da",
+          "characters": 2547
+        },
+        {
+          "file": "assets/ui/RECORDATORIO-DIRECCION-Y-CHEQUEO.md",
+          "sha256": "f49e0ed8f34392449c7c4f9eba13aa482003d4d8489a69552d1e267e728e0456",
+          "characters": 6887
+        },
+        {
+          "file": "assets/ui/PROMPT_EDITORIAL_MAESTRO.md",
+          "sha256": "c358f09f31067112df9093ad9132f8e30033f04538be0b4d33b107ea2967666a",
+          "characters": 10014
+        }
+      ],
+      "planSha256": "7909410a614419b8e91b2bc403789b74144ec3717238d5bd866ad02b3bac84ce",
+      "scriptSha256": "d5795ec770c8d96c8b57ee2e560a921572758b095be4c0eb2dd2283f8a60f1e8",
+      "guionSha256": "66c1cd21eb525a1b00c5d83c4ff2856d30632862163533b6ecf380eb49c2abb9",
+      "authorizationSha256": "a1ce7c5020d0e0dbc5750da9359fda3163105a19f81903535d00d788a8315de6",
+      "method": "Cuatro textos completos devueltos al diseñador en llamada separada antes de exportar; el registro no sustituye leer la salida completa."
+    }
+  },
+  "images": [
+    {
+      "number": 1,
+      "id": "acai",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/acai.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/acai.webp",
+      "sha256": "3775c67404105d44b6278f4dbe395c50c81a0f47601419676487b4e7d67bb52b",
+      "bytes": 15914,
+      "gitBlob": "3ffd7b6c8200954aad0f08d6c5ccef49bcba1520",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Açaí",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "2ac0ccabedf36b8c001d67068879c15ce9db4f86eb1f4b7e0156b53626e81045",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 2,
+      "id": "apple-cider-vinegar",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/apple-cider-vinegar.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/apple-cider-vinegar.webp",
+      "sha256": "5e06aebf5c83a2047449cdd38ca23d35cc36613237d1d897291d6f8faecebb0f",
+      "bytes": 13462,
+      "gitBlob": "6bc7447440d4b03c69608cdc35a9030874375b98",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Vinagre de manzana (cápsulas)",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "348439e23837fe0256a8ce86f2cd48569795992f0ff284fa81155a22b607bd5a",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 3,
+      "id": "artichoke-leaf",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/artichoke-leaf.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/artichoke-leaf.webp",
+      "sha256": "c913744a65aac589604354aef8b7be5106ba0d165b1b4c4d217636962e412409",
+      "bytes": 13766,
+      "gitBlob": "0327de329f8278143639643ad8dded7899b38960",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Hoja de alcachofa",
+      "catalogBatch": "src/data/supplements/batch-05.json",
+      "rgbSha256": "91a9829da16a7dbb555ca6686a53a5f4d63ce8f70323c9514d0735c54876508b",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 4,
+      "id": "ashwagandha",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/ashwagandha.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/ashwagandha.webp",
+      "sha256": "4c215a037c0d4e71234626deeb7215845e7413af556915af6ebe4449899e0a48",
+      "bytes": 17612,
+      "gitBlob": "862df95dae32e292fd4780d386e129837f1e5f55",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Ashwagandha",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "eed8dc394f9a473d800248359a70332ced7e534d537b3aa42b4b63e880879aa9",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 5,
+      "id": "bee-pollen",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/bee-pollen.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/bee-pollen.webp",
+      "sha256": "0ff30e7ca3f183137897ebb136f879e6647bd63cdfd1f2bb54b2d70d63f084fe",
+      "bytes": 13296,
+      "gitBlob": "4b160e7e7a017075d50af9a5ee3590997f1c6d0c",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Polen de abeja",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "f8ef7ce3ceb3fcc7eec1a3bc348c85b3e3b6e8e7af7acb42ae42dd58a59cbc11",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 6,
+      "id": "bilberry",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/bilberry.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/bilberry.webp",
+      "sha256": "81596fedb5e72df1b79d776f45eeb0aea955208b60dde89e869f50422a6b320c",
+      "bytes": 15004,
+      "gitBlob": "d7cfcff6958402d87479a5292a19cb13e31a2bed",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Arándano europeo (mirtilo)",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "c19b17115858b487bce47703fa2559b52160922d10256ec7a5bec086e7bee562",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 7,
+      "id": "black-pepper",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/black-pepper.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/black-pepper.webp",
+      "sha256": "d1a1905965f16f81e877a1970b2053328319f8b462363ed25d4c3f4f9e5db064",
+      "bytes": 10028,
+      "gitBlob": "7755aa36cf68e47fea45b6e3598b415827f96300",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Pimienta negra",
+      "catalogBatch": "src/data/supplements/batch-07.json",
+      "rgbSha256": "d27de6d218823a787c25ddaec3d558b5e5be99412a7dd167e3c1fbf67f339267",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 8,
+      "id": "black-tea",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/black-tea.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/black-tea.webp",
+      "sha256": "0f3f20ea69cea6564bee0a79e16c3f601c0ff79a37c3b66cbbf7ac979e486fd7",
+      "bytes": 18568,
+      "gitBlob": "dc41c679c989992100b8f542f76dc06107b224a9",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Té negro",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "e7293e8bb3d615df751f72790451758b0682d0315a50ce1e43949dc29f5bfbf9",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 9,
+      "id": "blueberry",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/blueberry.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/blueberry.webp",
+      "sha256": "1cf3b9d74e6f018112db48215740939ef1329963edaeb9b92102f4d8be430f0a",
+      "bytes": 16390,
+      "gitBlob": "b8dcceae15178dd7514a97297065761f41bb8287",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Arándano azul en polvo",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "766b2caf15af8b8e239cad68f8c0057ff7bc912ee409fb74b2a89629b1802599",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 10,
+      "id": "bromelain",
+      "group": 1,
+      "gitPath": "assets/supplements/webp/bromelain.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/bromelain.webp",
+      "sha256": "175e8ea685dd779fbdac28ed343aad4d4bae43e405ff31f7aea8f38dd10916ed",
+      "bytes": 13154,
+      "gitBlob": "7a46a3c66b142d1defe09cb1a14aa98cf0502b37",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Bromelina",
+      "catalogBatch": "src/data/supplements/batch-05.json",
+      "rgbSha256": "2c4629b9aa8eab27e3d9e013dc9c261ebe8e8d792d6ec605e45f70b1591de690",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 11,
+      "id": "caffeine",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/caffeine.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/caffeine.webp",
+      "sha256": "4cb9b5a0fabb3f531ef3baf786ca8378035be195b357ef10add9c1452aca72dd",
+      "bytes": 19262,
+      "gitBlob": "cf7206984d8ca660efdcefd8846c57310bd9ecb5",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Cafeína",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "6fa5ad72080d88c6b93480f564d151803a6d191ba71448acdc49ea6602e5c0a9",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 12,
+      "id": "caffeine-anhydrous",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/caffeine-anhydrous.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/caffeine-anhydrous.webp",
+      "sha256": "f5052ba6612d7092ea03a5d05a5e1bbf7b35ada54e1427fac78c78584c380ba4",
+      "bytes": 11264,
+      "gitBlob": "52764377e87b74bce5b6e352185e4130afd80548",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Cafeína anhidra (polvo puro)",
+      "catalogBatch": "src/data/supplements/batch-08.json",
+      "rgbSha256": "6b04ff3401beda07d899d391ec73c8a9ebf0443a22a4b96f8f088f9662bbb9bf",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 13,
+      "id": "calendula",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/calendula.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/calendula.webp",
+      "sha256": "357ed992886d68729739f7b7855bb2c8721080dbd4090adf4a600d7a4bd2c619",
+      "bytes": 14824,
+      "gitBlob": "0224f0cfe74e4d60187d5fded0025fd812d2710b",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Caléndula",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "4af2da93f44dcafc22f67b70ce951b74f9c5a5c097db0f6f51296f5a506ac26f",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 14,
+      "id": "capsicum",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/capsicum.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/capsicum.webp",
+      "sha256": "6cbea6408d0bb99912fd0a661b4b06ce11c15baae2c06182a1b1f3ae045ffde1",
+      "bytes": 10620,
+      "gitBlob": "098a2b2a09b0e33cc0854b51c8265395377e050b",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Chile (capsicum)",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "20284b05e32c0e05fdaa4cf802411dbcb9e3ef60424eb5e8800d40b9ecbec471",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 15,
+      "id": "carrot",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/carrot.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/carrot.webp",
+      "sha256": "0e0ae4ea147c526e32d9280aa40d25cc0d09b997d0de2062b9f0a91cc436d645",
+      "bytes": 14242,
+      "gitBlob": "97e4e0b19dbe569b508ba2f82e873f87d9f0c603",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Zanahoria (extracto de raíz)",
+      "catalogBatch": "src/data/supplements/batch-05.json",
+      "rgbSha256": "b929070de26e7d1c1ed570d04e62aab274a92cb9d37d1776cb7a868440fbc3a0",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 16,
+      "id": "casein",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/casein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/casein.webp",
+      "sha256": "1e614a0e9e61bc5e58ef9f544230265d6921e3c624f5e190ef7333ea7f8b2482",
+      "bytes": 11708,
+      "gitBlob": "1ea9fcc8d3621960b78c106630480ba7ef01d1ff",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Caseína",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "975618936d015c0c7ecbe33769a387450f4e5dc74915be2ed6607dec3558f95c",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 17,
+      "id": "chamomile",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/chamomile.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/chamomile.webp",
+      "sha256": "94b49765a1437273552e01b34dfc4afb6cbc6353a3a31e05d53cc7662b478dd5",
+      "bytes": 13244,
+      "gitBlob": "5c5834233bb0081e77bc5c2dfc729b2689b26da2",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Manzanilla",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "33c80ea62335368d1af8b6bcd4d27b04420c7c1966520898769c65f1deaeb0b6",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 18,
+      "id": "cinnamon",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/cinnamon.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/cinnamon.webp",
+      "sha256": "73b3390531030e50873dbbac9483dfa56bb7a31dd1d21a813f7ae31080e1d237",
+      "bytes": 16688,
+      "gitBlob": "166f219b63b12db988352f09fdeef00610d66758",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Canela (suplemento)",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "dac876bcb233bea0dc9cdd358ba38840778b9e357ce74b3f8afa1882a2b2020d",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 19,
+      "id": "citrulline",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/citrulline.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/citrulline.webp",
+      "sha256": "2d53abbaefe9203432e9f9e60fd198732e2878ba33aa2779d874f7cdc20efeab",
+      "bytes": 9902,
+      "gitBlob": "7154893838b9289b351592c46a1dfaa3632ccad3",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Citrulina (L-citrulina)",
+      "catalogBatch": "src/data/supplements/batch-04.json",
+      "rgbSha256": "e0d2e2bad2293e3f52f358281b8b77e3d53f841ff788659c3392cc7145cd9a64",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 20,
+      "id": "clove",
+      "group": 2,
+      "gitPath": "assets/supplements/webp/clove.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/clove.webp",
+      "sha256": "b817440e58d9fe1bfaf2f173b7ebc7bf546417a3deb16c313675e575c09e2659",
+      "bytes": 9972,
+      "gitBlob": "010f9963bf82abbc78727a640171e2dd7f653ba4",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Clavo de olor",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "8eddc856b895e20d8497ee937ffa04298157ad09864af635e7a96a6745fc1ecb",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 21,
+      "id": "coconut-oil",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/coconut-oil.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/coconut-oil.webp",
+      "sha256": "74599825716cae67db474e958ff0c8f071028eaa5a5b5f14c461db2d6e4db8a8",
+      "bytes": 13796,
+      "gitBlob": "1699fa266b91a7a06dbfca93ae9d2e7247cb3141",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Aceite de coco",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "9cd802b940408bd17d016865a2762e6a062d0a99eb21e50ddca8dd0859adee9a",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 22,
+      "id": "coconut-water",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/coconut-water.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/coconut-water.webp",
+      "sha256": "f112e2b2da7cbcc5fd4dc9d0c7543b05940cb3d6fdf750e216968718f27ffa56",
+      "bytes": 8178,
+      "gitBlob": "7d24fc34bac656a593a8750b83892538d1d87549",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Agua de coco",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "c387ebe16cf40378b847c28dedf5f6879f1e6b1c9722a3ddb1e956ac1db2eff0",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 23,
+      "id": "cranberry",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/cranberry.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/cranberry.webp",
+      "sha256": "06147f6173172b9bbf73ffe57e80f5d310b4d4ae59547969cbbc610ceb32836b",
+      "bytes": 16124,
+      "gitBlob": "ef445912fce3264693ebdad2cb61c3a527cb9e9c",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Arándano rojo (cranberry)",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "c5d2cb00e813d41d9d602927a9b48255c17faba8418d58805da9e875bea9c64e",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 24,
+      "id": "creatine",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/creatine.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/creatine.webp",
+      "sha256": "74f796157bdc3b12eb7217e212c18e6bb7c9bca4dcd486a79e9a4de11b67b410",
+      "bytes": 11190,
+      "gitBlob": "5004b41f945180407272b13c3b334bf920e9c96d",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Creatina monohidrato",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "739cad4e08e037dbe6cfa4dd04c8547065888bc9e5a97d82fa08cb45524d4339",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 25,
+      "id": "creatine-hcl",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/creatine-hcl.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/creatine-hcl.webp",
+      "sha256": "a4495e31882afa9ad81245315fa40f1f4c54ce9d6b60464e02e2f6f4d1bbefbc",
+      "bytes": 11210,
+      "gitBlob": "0e978c75575be97981b21d88240d324ba38c8de1",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Creatina HCl (clorhidrato)",
+      "catalogBatch": "src/data/supplements/batch-08.json",
+      "rgbSha256": "33a0449f53bd7404c1aa16a85d3a7d28a2e91210d211757f7f3b993b79e5bee2",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 26,
+      "id": "dandelion",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/dandelion.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/dandelion.webp",
+      "sha256": "200872b75d6e6f822e4f95bf7bacccfd4eda9223feb42bbafb4abec90c325f89",
+      "bytes": 14584,
+      "gitBlob": "9bbbd8ae13c8d4fac7d502235eff382f4c63a53a",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Diente de león",
+      "catalogBatch": "src/data/supplements/batch-04.json",
+      "rgbSha256": "ef3a27c9aa668a171ecddacda85fa37c0c9a2b6ed8bf165f5a35bdb6582672a1",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 27,
+      "id": "dha",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/dha.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/dha.webp",
+      "sha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "bytes": 13094,
+      "gitBlob": "9fa013c2c0e129e5d5fcffe9f6019e4378d92223",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "DHA (ácido docosahexaenoico)",
+      "catalogBatch": "src/data/supplements/batch-08.json",
+      "rgbSha256": "ec7720326b93e767378dd491fab5675faa7070bfdf948a1c6dc049ac553a638f",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 28,
+      "id": "echinacea",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/echinacea.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/echinacea.webp",
+      "sha256": "b7d62643d362c315626eef217a7a3cfcff1f975a895cffc9fd2721c8ba6fe978",
+      "bytes": 14196,
+      "gitBlob": "f9752924d8dd9ac33ef9766f1eafe5c718723340",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Equinácea",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "8112f433dbb51bfa4a7fb98096ee8b0f5dd2e03144a6c9c9426a15b48c09dd66",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 29,
+      "id": "egg-protein",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/egg-protein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/egg-protein.webp",
+      "sha256": "736cb0d5e74da7c7d6ef7a663246b7e4bf9787140a208f8a15b3b763c9b3f544",
+      "bytes": 10622,
+      "gitBlob": "7504602dff7221791d2ea47e687ae54adddb84ab",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de huevo",
+      "catalogBatch": "src/data/supplements/batch-08.json",
+      "rgbSha256": "3c132683bd8062d0fc6f7a8081110907401fcca66b699e536c95efc73791bcf2",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 30,
+      "id": "elderberry",
+      "group": 3,
+      "gitPath": "assets/supplements/webp/elderberry.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/elderberry.webp",
+      "sha256": "0597505e74c7a220b635ef1c047ec9cc14b616ef76bab00e196c6413f5130335",
+      "bytes": 16288,
+      "gitBlob": "8f0156c1813250dc63d532026ee6ec9e858444d5",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Saúco (elderberry)",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "b2d42ba7aa4343c77171715cb512912688c80b3745ea4da691e986e14fd4d899",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 31,
+      "id": "eucalyptus",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/eucalyptus.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/eucalyptus.webp",
+      "sha256": "2863e08d7c1cbf8aca7e29564f0a13fcc0d471e1e418ea556353882a5ca692de",
+      "bytes": 12170,
+      "gitBlob": "e1476f6d33fe0e490342862c06d2e733afa57c4f",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Eucalipto",
+      "catalogBatch": "src/data/supplements/batch-07.json",
+      "rgbSha256": "30cfa2f9c88cb0abd269b5a02d356d06f6730c1dbcecaa85f433ad96019777ce",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 32,
+      "id": "fennel",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/fennel.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/fennel.webp",
+      "sha256": "7cefafdeea27b9c254285c82f3133e52c31537e7403af0f6b52db0d0fa4a5601",
+      "bytes": 20788,
+      "gitBlob": "428d038d481996ea1f2e2a498c63623fe377954d",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Hinojo",
+      "catalogBatch": "src/data/supplements/batch-05.json",
+      "rgbSha256": "fceb7e575e6ab6a960c6206b1c15690495011d3e5a23ea74b23a380fabdb950f",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 33,
+      "id": "flaxseed",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/flaxseed.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/flaxseed.webp",
+      "sha256": "0b938be91bba07162f883f1f266f045cb8ca6a5fa44bebdd2749a645e2ad5f73",
+      "bytes": 21368,
+      "gitBlob": "8de67d14ed237578209a7810be916bf3c9288dfd",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Linaza y aceite de linaza",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "e94610f38ee2b9d205a68c818b9bc29660d6a3f97d6b549e491dda56bd20ac9f",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 34,
+      "id": "fucus",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/fucus.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/fucus.webp",
+      "sha256": "e2cdcc9239a6fc4743c8b38d492169ebd54faaf3042ccae34ee38cd2a7320b81",
+      "bytes": 28816,
+      "gitBlob": "4de633627ecb0e2634e0487d3b2e3f46d9e17b22",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Fucus (alga parda, bladderwrack)",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "893bee704cd41158fff6b761974ff26c13d468ca06b2508e698f3f3e1d8a4b35",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 35,
+      "id": "garlic",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/garlic.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/garlic.webp",
+      "sha256": "43f09875cd87193e03d1fe1aa069fb189671ea73e2a345a7cc25ab0226e8b405",
+      "bytes": 9884,
+      "gitBlob": "3869ba2b4f36fbd71449d4c76af2b2608bacfae7",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Ajo (suplemento)",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "6c006c00f2c03ab457cb04564a3fd984be7748a085635b2f0864bd7860900cae",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 36,
+      "id": "garlic-oil",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/garlic-oil.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/garlic-oil.webp",
+      "sha256": "d8dc102d47439d8b811d4eb6f473a52b3f72e364ea05171fc49be1b2805c5f62",
+      "bytes": 12636,
+      "gitBlob": "ff527fe195891a2c83ef6f257d35f258636c46b9",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Aceite de ajo",
+      "catalogBatch": "src/data/supplements/batch-08.json",
+      "rgbSha256": "a815bbec9fa9ae75aa1c50d8e5f6bff3325a574e35190f8eeef2f171044d2a66",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 37,
+      "id": "ginger",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/ginger.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/ginger.webp",
+      "sha256": "cc63e110dcb180c6845d3ef2f6efb724292425c5d371bfbd16bf80c3603a808c",
+      "bytes": 17902,
+      "gitBlob": "353bbd6eeae0654fcc216fd2a197bdbf31932144",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Jengibre",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "4cffc5091b63b348500f04fc7a56c7447badd493b0d1ae6b54f8815745e591fe",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 38,
+      "id": "ginkgo",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/ginkgo.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/ginkgo.webp",
+      "sha256": "e9da5ffcc7b85ae99ca2524727a9a460c22deadb1c96428edd460d40bf50af34",
+      "bytes": 11018,
+      "gitBlob": "b884b3222e3701dfa52f73927444f67f48b68403",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Ginkgo biloba",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "e67f8552a17ffd686bb72c99a51db32bfac8c3675e0986a9958d484a4da9fbd4",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 39,
+      "id": "grape",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/grape.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/grape.webp",
+      "sha256": "fc74a42d202b7c695aa3a04a113b887f53f61a97c69ba1b72655a7b7f640fe22",
+      "bytes": 10848,
+      "gitBlob": "02ccaa59607d8fe1a453a7fd43a85e74e371d893",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Uva",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "f97b3e31e0f87473409ce72088e3a494f25ea14e229acd4d130e4235832871e7",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 40,
+      "id": "grapefruit",
+      "group": 4,
+      "gitPath": "assets/supplements/webp/grapefruit.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/grapefruit.webp",
+      "sha256": "b0233c0b6d5cf159f00214d16f2b00088703624794aa623118c1099ac50eadc2",
+      "bytes": 13778,
+      "gitBlob": "15891eb15f5550c397c3bacf058f0db57348f6ee",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Toronja (pomelo)",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "9eaa2e60bfb8e7e7b925434ab4022d1ce87e8d6f77082320db3698b816872a15",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 41,
+      "id": "green-coffee",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/green-coffee.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/green-coffee.webp",
+      "sha256": "ab25d271ae072bb8de6f76968bb848fabd88c5bf6de2298e06ced7a6869f3fad",
+      "bytes": 19176,
+      "gitBlob": "965da4999c363df2eaf7fb9c035035f4f2003d67",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Café verde",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "b27fe39f40c24c2c2775b31874ddaaa0028206691a8d65330435baa8a59f4d27",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 42,
+      "id": "green-tea-extract",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/green-tea-extract.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/green-tea-extract.webp",
+      "sha256": "fd1808b7e1ac599892cbdfb61bcf049334cc999d0ca4289587342f4285eb55d8",
+      "bytes": 18224,
+      "gitBlob": "2d364b32b041b570010517d79f38d7550c567a29",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Té verde (extracto)",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "95305de41e705666788a7e0630ede3cbe9c5dad0dbe4e7dba5b859fcb108e6de",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 43,
+      "id": "hemp-protein",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/hemp-protein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/hemp-protein.webp",
+      "sha256": "a658c890e27fe8bfb6466953db6989819c39bdf5346cc7c53e42864c271be84e",
+      "bytes": 20190,
+      "gitBlob": "63103ab5f35027fdba26d749e29b00fab5a720d7",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de cáñamo",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "4974095e49c8ce35392d0c6ce734bf597ee2031cffbbd24216efaa3950761176",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 44,
+      "id": "hibiscus",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/hibiscus.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/hibiscus.webp",
+      "sha256": "bdb449624a1ca51bdf98c37687025840e1e924f05ac05b068a27c956ec45414c",
+      "bytes": 14392,
+      "gitBlob": "4af8b0278a6874c662d59f1f7b91c3c17c22b1b2",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Hibisco (flor de Jamaica)",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "36e726aed60d1e212797f98248ce93606615cc88e7481aebcb09b78695fd8b94",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 45,
+      "id": "honey",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/honey.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/honey.webp",
+      "sha256": "47cd2ad6f12dcd50264a0ddbfdd85cd577e0dd154d40b8732d594c84cf6352a7",
+      "bytes": 5834,
+      "gitBlob": "fd03f995acf8969c0ed5d57f0e0a79a8a5f757cd",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Miel de abeja",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "30fe0c729460ab7ed401e8b93879ed12d43c3ec11d5e4f3d5ce9d4646f70d713",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 46,
+      "id": "hops",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/hops.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/hops.webp",
+      "sha256": "6adae8fe11f0f48e6d6bae303bab5d1df74635cb42e5a78b86a98499f13a73b0",
+      "bytes": 11156,
+      "gitBlob": "a4c35a466274bff82bf4480cf27f0ddbc3c58f7a",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Lúpulo",
+      "catalogBatch": "src/data/supplements/batch-04.json",
+      "rgbSha256": "0e04bd57846c0c09857ae1a7f14dacf30d162f592e52572e74f585b8621ad6d1",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 47,
+      "id": "horse-chestnut",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/horse-chestnut.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/horse-chestnut.webp",
+      "sha256": "7f64c1b076946105c4026add90f4ed6a284eb715d2802e91119e034b6669d751",
+      "bytes": 12736,
+      "gitBlob": "f9f2ab06d6bae2812dc562e13d3c71d2385cbf05",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Castaño de Indias",
+      "catalogBatch": "src/data/supplements/batch-05.json",
+      "rgbSha256": "7ea9a0a9a71b4e084c61e78fcd59304789d21b260c52d08ffb28669bcdeccaf9",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 48,
+      "id": "juniper",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/juniper.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/juniper.webp",
+      "sha256": "2aa269dc17b84d013c7a98d51960d3590336c5dafed20c06e8ad75fc04864bf9",
+      "bytes": 13994,
+      "gitBlob": "f9db15671c6a3d691af942d38708206966e59a38",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Enebro",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "fdf764cd57e735b37f3f0f1291b8eb7009eda9e148e90fba395e5ec41a7a6423",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 49,
+      "id": "lavender",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/lavender.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/lavender.webp",
+      "sha256": "8365e0bc58ba318f14c904462b0001319ba13d5354e438e4cb04b991a2dd65cd",
+      "bytes": 14182,
+      "gitBlob": "80259190ae8bf7f59f531a955a5f08ec46f40fbd",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Lavanda",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "3e07fbccff7fbdd6c41e482f2f39a47cecba9cdd219f2420f0dcf9f258599c03",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 50,
+      "id": "lemon-balm",
+      "group": 5,
+      "gitPath": "assets/supplements/webp/lemon-balm.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/lemon-balm.webp",
+      "sha256": "f0d600eedadf4fd4dc7c86117b74e9b3a40ccc43f8c40750c860e43179bb7405",
+      "bytes": 21774,
+      "gitBlob": "47509b2bc382b9a46a62fffc535fdcff5e2a91fe",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Melisa (toronjil)",
+      "catalogBatch": "src/data/supplements/batch-07.json",
+      "rgbSha256": "93d6b4755eec7bd00befab871a96866c96d0ba05f91c472298a71bea07ab69da",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 51,
+      "id": "lions-mane",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/lions-mane.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/lions-mane.webp",
+      "sha256": "ca27dea13d06ec73d3fb8cd65fefd110d2b0aa172b9c6205b4910d9144bdcac8",
+      "bytes": 9804,
+      "gitBlob": "65e9b547821e8611941cabaa7d45d19403adc8a1",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Melena de león (Hericium)",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "5d23c770128e73e87758fee88017177b4138b16c24a48a213d2e6d8371718dc1",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 52,
+      "id": "lycopene",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/lycopene.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/lycopene.webp",
+      "sha256": "d161212bd5656078130ebe2803bd76137255395773628de7f769b479a0829990",
+      "bytes": 12376,
+      "gitBlob": "c77e8a9cc83597c8a554815c658ff9997b1aa449",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Licopeno",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "0172ef33b79584045c2c2132dbf8cffd51f3630bcb226e74bb73d3b04b437515",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 53,
+      "id": "maca",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/maca.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/maca.webp",
+      "sha256": "ef3ba55acd18407709373bc873a326888afa8e2e493696cf7b11318f5fcf8b8d",
+      "bytes": 17634,
+      "gitBlob": "34c2ea0e5c12308a26f5603db2013cd34e3016ee",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Maca",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "723f6517165fa950281ef9b55e3292baafad1141ff36a77e463f1efcae6a1bdf",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 54,
+      "id": "maitake",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/maitake.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/maitake.webp",
+      "sha256": "36a22bb42e4ff6c71d67042236e7c8c782fbf5cbcfb1cbd40d85348bd2d1f080",
+      "bytes": 10530,
+      "gitBlob": "bdfb2bed82d731ee184dc4bb7b1c836c67853e06",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Maitake",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "b88452679f576d824efcce3363e21faf13cefa78f4b4a95f1453c3ab5490470e",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 55,
+      "id": "mangosteen",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/mangosteen.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/mangosteen.webp",
+      "sha256": "c3024b91cbb4ffd40c1600af0a899a929e5c4ca4aecfd9cb76948ae3e5b334ef",
+      "bytes": 16184,
+      "gitBlob": "1128dab6ef59be2e72cbace49c4ad448d46a438c",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Mangostán",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "774c913e85bc2609e5b811b1c1e45ebf7313e3107f5ea2dc72b727e4002774cd",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 56,
+      "id": "oats",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/oats.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/oats.webp",
+      "sha256": "1f8f710d56f2b5447f255dd72335d1085c50172d0c2f782610fd158366c3cc1b",
+      "bytes": 19692,
+      "gitBlob": "1c0be41e565624ee1f367f67aaa3a717bea988cd",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Avena",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "8225ca2513e586d197d58dedb65d9e9ddb98d30477090da15c695d9b161cab83",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 57,
+      "id": "omega-3",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/omega-3.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/omega-3.webp",
+      "sha256": "23ec64c194f93c087e2f45d40d694e2663640a00a61ae2126c16bb5fb1cf3413",
+      "bytes": 13094,
+      "gitBlob": "9fa013c2c0e129e5d5fcffe9f6019e4378d92223",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Omega-3 (aceite de pescado)",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "ec7720326b93e767378dd491fab5675faa7070bfdf948a1c6dc049ac553a638f",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 58,
+      "id": "papaya",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/papaya.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/papaya.webp",
+      "sha256": "bc338489252b72b66965903d0d54b95d5e7d8f0cce360b2364722bee7e702027",
+      "bytes": 17816,
+      "gitBlob": "a3120dc6d1b9f1ad67aab206320da30c441367a3",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Papaya",
+      "catalogBatch": "src/data/supplements/batch-05.json",
+      "rgbSha256": "1a876f99d616e2fe54dc5db3bcb7a5b5566a820ae6f86193f18898d0586c8eaf",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 59,
+      "id": "passionflower",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/passionflower.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/passionflower.webp",
+      "sha256": "cb9fc2cbff641a9f3e431c4a0cf78cc713417c6b96aacaa3295c997d6853137a",
+      "bytes": 22936,
+      "gitBlob": "06c7b0bbada8e007292a8a89a10bf245249e6554",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Pasiflora",
+      "catalogBatch": "src/data/supplements/batch-04.json",
+      "rgbSha256": "6382a93c47647f398018f4ad7fa4afaefde1ad89a69c4d320a2c9ac564d729d0",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 60,
+      "id": "pea-protein",
+      "group": 6,
+      "gitPath": "assets/supplements/webp/pea-protein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/pea-protein.webp",
+      "sha256": "8fb76c3d75cf6a9a285ac800ddc6ee89d02725599c2060c00f7e7e295a0d1e85",
+      "bytes": 16102,
+      "gitBlob": "b1528c914c8ddfac48249e97f21de6086d2a52a0",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de chícharo (guisante)",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "cca9d516dc157ca0e2a10aaa36b77fe2fedaaa3a6f85a0ca1e2f30d479867bcc",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 61,
+      "id": "peanut-oil",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/peanut-oil.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/peanut-oil.webp",
+      "sha256": "3c433962717cb0f8e0a416c7e413a49f38fffe35d23fbf8a3c192fb071f2f255",
+      "bytes": 12952,
+      "gitBlob": "542dc82ad77e2da1da05187fb08da14d5e137d1e",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Aceite de cacahuate (maní)",
+      "catalogBatch": "src/data/supplements/batch-05.json",
+      "rgbSha256": "c3a7236715e46488f724b57eac4581b9668be519248d8500fe14f52518831758",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 62,
+      "id": "peppermint-oil",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/peppermint-oil.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/peppermint-oil.webp",
+      "sha256": "50f5ab33630c3470a9d9c56190d8f556267ea95ab5e8d6bb0d10314a8786f4be",
+      "bytes": 12414,
+      "gitBlob": "5cc57c4dc2ec2c1ef2fd15781d3715fb6d1a484a",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Aceite de menta piperita",
+      "catalogBatch": "src/data/supplements/batch-05.json",
+      "rgbSha256": "941cbdd2d4394fc68e3b176b82910241702c83d9ec3a6b828cbc7bf027e95da0",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 63,
+      "id": "pomegranate",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/pomegranate.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/pomegranate.webp",
+      "sha256": "8f169798c4e98617591d3e2120ed2ecbd6256af477ece7e169f5f087a3cf0210",
+      "bytes": 25170,
+      "gitBlob": "53e936d93f06b5fc544505dcc3bc66413e529c6b",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Granada",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "6ee751b27ff5e216c59dc34ccbb0ecd6ff9eb00b7f3b3546747ca5c24c5e8faf",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 64,
+      "id": "potato-protein",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/potato-protein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/potato-protein.webp",
+      "sha256": "5f678c2e3d061c3b1a2b849d732d7068535131e49eefd62ec90aca7bb479ab77",
+      "bytes": 9992,
+      "gitBlob": "01c3606a39ad388a665918d489797de7ed7ef7da",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de papa (patata)",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "74512bc8011089744fad8d3ee66f11a80ba00fbded7c5487f42daa0dcf2dc765",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 65,
+      "id": "probiotics",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/probiotics.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/probiotics.webp",
+      "sha256": "d7b502d782e0b6404336c976a2e4a7af05f7020a08d1c47ae6d2bad414f83e2c",
+      "bytes": 10276,
+      "gitBlob": "f39215e8e02ba76d06028dd8e03650224fe3d760",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Probióticos",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "309d0b98d9081def1f3358beb4f4b9a3d44a6dd991a6cb443e2ee0cd27221b50",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 66,
+      "id": "red-clover",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/red-clover.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/red-clover.webp",
+      "sha256": "ae2d7f0e3a5e5f3203d6461d035eba7b5cc8b6426ab04c39424f9d0f110f9076",
+      "bytes": 14866,
+      "gitBlob": "7935904668ef3e0dbfbe9c514ed24a4103e9e40f",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Trébol rojo",
+      "catalogBatch": "src/data/supplements/batch-04.json",
+      "rgbSha256": "56a87e337aaa9ed57e69a691212c8f217f32c114fd9dda6dd7d5d6bc989bf7d0",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 67,
+      "id": "reishi",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/reishi.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/reishi.webp",
+      "sha256": "662e97d18276b31d352d28cb9217941f196bc3f406b80137c337d6cd18bcea4e",
+      "bytes": 11338,
+      "gitBlob": "48ca075c6363280006cded11bbd3cee312df6a43",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Hongo reishi",
+      "catalogBatch": "src/data/supplements/batch-02.json",
+      "rgbSha256": "b9e83e1e07d763141f2ec9c79e4efc1eaf80d93291dfe13c263d4b0a5663b942",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 68,
+      "id": "rice-protein",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/rice-protein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/rice-protein.webp",
+      "sha256": "2d531271ef5bfceadf7fee61301b778570803af5d238a03f5ad05a59532008bd",
+      "bytes": 18022,
+      "gitBlob": "6162067a742cc3166d0425eb7a36a1f8a6ab6dc3",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de arroz",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "527ba25c52937e1f3f500f4fd9d233cda7f2f6d91a5297f8fed2cc8ec0bb20f2",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 69,
+      "id": "rosemary",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/rosemary.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/rosemary.webp",
+      "sha256": "dd3adc54d400b674920e8d41242d15ae063fe9bab7a1214283bf58e62c5a8238",
+      "bytes": 30018,
+      "gitBlob": "1ccbd59532e1362d1340f32ae42049aa1118d908",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Romero (Rosmarinus officinalis)",
+      "catalogBatch": "src/data/supplements/batch-07.json",
+      "rgbSha256": "fcfe7eaa7d59ac7cef9483e98ffbd5a18b61b8f232be9edefbc8b3aa56b6b98b",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 70,
+      "id": "sage",
+      "group": 7,
+      "gitPath": "assets/supplements/webp/sage.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/sage.webp",
+      "sha256": "0d0963b9c7b8f52ca1ce593d50cb7568c98d116bf7f63d33853eafff79ac352f",
+      "bytes": 20184,
+      "gitBlob": "1e5e6439521c1bf43858cb780b1630fc961c1dc9",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Salvia",
+      "catalogBatch": "src/data/supplements/batch-04.json",
+      "rgbSha256": "8f7ed5442c50d511d7fb67fb9cd67f6b5fb3b186dc98fea7883d605414a52150",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 71,
+      "id": "shiitake",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/shiitake.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/shiitake.webp",
+      "sha256": "dc9aafdec2bf0012bb7a8c290815505b0a0b064f2b8e9cf7f40d6b774e11284c",
+      "bytes": 10866,
+      "gitBlob": "2c7629b97b7f33641467708d7426f50519d2718b",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Shiitake",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "80d7cd830b944da5eb316a17b4ab0e682edc3d28a9999c8ae02ef6068c3a24e4",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 72,
+      "id": "soy-protein",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/soy-protein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/soy-protein.webp",
+      "sha256": "a6355644997cae0b8ea8de5ea12598a88989a28b8c85dabf6ea613190cb643a7",
+      "bytes": 20894,
+      "gitBlob": "d9d92f20032de9cf8f4f8c0ce08b28c324c33863",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de soya (aislado o concentrado)",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "4f840f3e0676ab7d3177244901cd2f177a5c89fb1b62cc690c0dd195f540b7bd",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 73,
+      "id": "spearmint",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/spearmint.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/spearmint.webp",
+      "sha256": "5e1cb1565dff8ecdd1ba4962f9cf6d3b9f01ad4523b2a3eb2d23aa3764be33fc",
+      "bytes": 21696,
+      "gitBlob": "80cefbf492ac27bf9e3daf29bf9ac6a1d179c055",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Menta verde (hierbabuena)",
+      "catalogBatch": "src/data/supplements/batch-06.json",
+      "rgbSha256": "ecb0a412e279af59437a37ce0c72cc88c5b3d2e1af60b7270afca77b7b0937c9",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 74,
+      "id": "turmeric",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/turmeric.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/turmeric.webp",
+      "sha256": "27cde054bf67ffa11d13351cdaa6d7a6dc62bb6b9d32ad2b65690944b7a57119",
+      "bytes": 18274,
+      "gitBlob": "36e54d8d7d2de0ba6d9f28515675e0b508eb4055",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Cúrcuma (curcumina)",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "e3b7d4c3129f6d0338792dbf465baadd9c5ce84c55b96b5d460db8c49f0c4031",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 75,
+      "id": "vitamin-c",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/vitamin-c.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/vitamin-c.webp",
+      "sha256": "5e0de956ea7d8963a725a22b9670d30e797d8593aab0c726a79fc465d9d3ff68",
+      "bytes": 23308,
+      "gitBlob": "9741c2e58426435182f2cd3c082d3376dd9652f7",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Vitamina C",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "e236fe0da9d78b737e71802b31d7914e7a4013727ddbfe30b3308039940b7e5c",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 76,
+      "id": "wheat-protein",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/wheat-protein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/wheat-protein.webp",
+      "sha256": "4a73814224c596f8bfcfd49adcaa89098cbd8f25a002fee95298d4bdc44eba46",
+      "bytes": 16612,
+      "gitBlob": "6987442c2ee6d815dab656c965739be83d687008",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de trigo (gluten)",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "5027cc9feb8d1b26951b2238e6a9cc24560180ef29edf8b0ea994b770f5960e6",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 77,
+      "id": "whey-hydrolysate",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/whey-hydrolysate.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/whey-hydrolysate.webp",
+      "sha256": "dde650f631f830f6510373244d753ca3e8ff18180d4cab218573d1af0592062d",
+      "bytes": 11952,
+      "gitBlob": "7d9996a7af20eea3e1a6ff1542ed7ae409be47b0",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de suero hidrolizada",
+      "catalogBatch": "src/data/supplements/batch-08.json",
+      "rgbSha256": "5350b8e51c7f5950fb3717ae9400ee8426cbec860da9ef11decd13801bef527d",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 78,
+      "id": "whey-isolate",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/whey-isolate.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/whey-isolate.webp",
+      "sha256": "cd1d289575dd115b0f4bfb738c92a479c157e0da1addc71bd3b8f07e406e4f90",
+      "bytes": 11422,
+      "gitBlob": "8126e78dbc5a8160d6ffae9b68008b5a6d4ef3e9",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Aislado de proteína de suero (whey isolate)",
+      "catalogBatch": "src/data/supplements/batch-03.json",
+      "rgbSha256": "9c2c6a4a1b99a8904d0cb3bc9cbd699e859a1e2e0f2733b18be4f18f28f46c60",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 79,
+      "id": "whey-protein",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/whey-protein.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/whey-protein.webp",
+      "sha256": "0eed14d672c89aa758dc3cd39f1626636618a4054f089f25bc4b6358df02a6b6",
+      "bytes": 11870,
+      "gitBlob": "17485f23a3f150ee4452f7afec154b243db48c30",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Proteína de suero de leche (whey)",
+      "catalogBatch": "src/data/supplements/batch-01.json",
+      "rgbSha256": "cf8baff7674d30768c33ba05fde68f666c6cead5cf5d525a598be482b69fd520",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    },
+    {
+      "number": 80,
+      "id": "white-kidney-bean",
+      "group": 8,
+      "gitPath": "assets/supplements/webp/white-kidney-bean.webp",
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/supplements/webp/white-kidney-bean.webp",
+      "sha256": "cb26d4aff0524c544bebb5df03452695d428c84091ea9bf311a46e74ab146ccc",
+      "bytes": 22730,
+      "gitBlob": "e0622326c220e1bbfedd3a360035038eee44d03a",
+      "dimensions": [
+        1024,
+        1024
+      ],
+      "mode": "RGB",
+      "nameEs": "Frijol blanco (extracto de Phaseolus vulgaris)",
+      "catalogBatch": "src/data/supplements/batch-07.json",
+      "rgbSha256": "71dd48d881b3b46982bd4f44671752ca40e7b1b8c8f3aa7dc3005b0eeebe1b22",
+      "displayRectPoints": [
+        41.63779527559058,
+        171.8897637795277,
+        512.0,
+        512.0
+      ]
+    }
+  ],
+  "verification": {
+    "status": "PASS technical packaging only",
+    "pages": 80,
+    "imagePlacements": 80,
+    "nativeRgbVerified": 80,
+    "bookmarks": 88,
+    "groupBookmarks": 8,
+    "resourceBookmarks": 80,
+    "minimumVectorTextPoints": 12,
+    "overprint": 0,
+    "textOutsidePage": 0,
+    "usedFonts": [
+      "IBMPlexSans-Italic",
+      "IBMPlexSans-Regular",
+      "SourceSerif4Roman-Regula"
+    ],
+    "fontReport": "name                                 type              encoding         emb sub uni object ID\n------------------------------------ ----------------- ---------------- --- --- --- ---------\nHelvetica                            Type 1            WinAnsi          no  no  no       2  0\nAAAAAA+IBMPlexSans-Regular           TrueType          WinAnsi          yes yes yes    165  0\nAAAAAA+SourceSerif4Roman-Regular     TrueType          WinAnsi          yes yes yes    169  0\nAAAAAA+IBMPlexSans-Italic            TrueType          WinAnsi          yes yes yes    173  0\n",
+    "images": [
+      {
+        "number": 1,
+        "id": "acai",
+        "xref": 3,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 2,
+        "id": "apple-cider-vinegar",
+        "xref": 5,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 3,
+        "id": "artichoke-leaf",
+        "xref": 7,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 4,
+        "id": "ashwagandha",
+        "xref": 9,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 5,
+        "id": "bee-pollen",
+        "xref": 11,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 6,
+        "id": "bilberry",
+        "xref": 13,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 7,
+        "id": "black-pepper",
+        "xref": 15,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 8,
+        "id": "black-tea",
+        "xref": 17,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 9,
+        "id": "blueberry",
+        "xref": 19,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 10,
+        "id": "bromelain",
+        "xref": 21,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 11,
+        "id": "caffeine",
+        "xref": 23,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 12,
+        "id": "caffeine-anhydrous",
+        "xref": 25,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 13,
+        "id": "calendula",
+        "xref": 27,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 14,
+        "id": "capsicum",
+        "xref": 29,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 15,
+        "id": "carrot",
+        "xref": 31,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 16,
+        "id": "casein",
+        "xref": 33,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 17,
+        "id": "chamomile",
+        "xref": 35,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 18,
+        "id": "cinnamon",
+        "xref": 37,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 19,
+        "id": "citrulline",
+        "xref": 39,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 20,
+        "id": "clove",
+        "xref": 41,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 21,
+        "id": "coconut-oil",
+        "xref": 43,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 22,
+        "id": "coconut-water",
+        "xref": 45,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 23,
+        "id": "cranberry",
+        "xref": 47,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 24,
+        "id": "creatine",
+        "xref": 49,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 25,
+        "id": "creatine-hcl",
+        "xref": 51,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 26,
+        "id": "dandelion",
+        "xref": 53,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 27,
+        "id": "dha",
+        "xref": 55,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 28,
+        "id": "echinacea",
+        "xref": 57,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 29,
+        "id": "egg-protein",
+        "xref": 59,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 30,
+        "id": "elderberry",
+        "xref": 61,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 31,
+        "id": "eucalyptus",
+        "xref": 63,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 32,
+        "id": "fennel",
+        "xref": 65,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 33,
+        "id": "flaxseed",
+        "xref": 67,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 34,
+        "id": "fucus",
+        "xref": 69,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 35,
+        "id": "garlic",
+        "xref": 71,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 36,
+        "id": "garlic-oil",
+        "xref": 73,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 37,
+        "id": "ginger",
+        "xref": 75,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 38,
+        "id": "ginkgo",
+        "xref": 77,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 39,
+        "id": "grape",
+        "xref": 79,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 40,
+        "id": "grapefruit",
+        "xref": 81,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 41,
+        "id": "green-coffee",
+        "xref": 83,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 42,
+        "id": "green-tea-extract",
+        "xref": 85,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 43,
+        "id": "hemp-protein",
+        "xref": 87,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 44,
+        "id": "hibiscus",
+        "xref": 89,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 45,
+        "id": "honey",
+        "xref": 91,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 46,
+        "id": "hops",
+        "xref": 93,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 47,
+        "id": "horse-chestnut",
+        "xref": 95,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 48,
+        "id": "juniper",
+        "xref": 97,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 49,
+        "id": "lavender",
+        "xref": 99,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 50,
+        "id": "lemon-balm",
+        "xref": 101,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 51,
+        "id": "lions-mane",
+        "xref": 103,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 52,
+        "id": "lycopene",
+        "xref": 105,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 53,
+        "id": "maca",
+        "xref": 107,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 54,
+        "id": "maitake",
+        "xref": 109,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 55,
+        "id": "mangosteen",
+        "xref": 111,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 56,
+        "id": "oats",
+        "xref": 113,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 57,
+        "id": "omega-3",
+        "xref": 55,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 58,
+        "id": "papaya",
+        "xref": 116,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 59,
+        "id": "passionflower",
+        "xref": 118,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 60,
+        "id": "pea-protein",
+        "xref": 120,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 61,
+        "id": "peanut-oil",
+        "xref": 122,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 62,
+        "id": "peppermint-oil",
+        "xref": 124,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 63,
+        "id": "pomegranate",
+        "xref": 126,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 64,
+        "id": "potato-protein",
+        "xref": 128,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 65,
+        "id": "probiotics",
+        "xref": 130,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 66,
+        "id": "red-clover",
+        "xref": 132,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 67,
+        "id": "reishi",
+        "xref": 134,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 68,
+        "id": "rice-protein",
+        "xref": 136,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 69,
+        "id": "rosemary",
+        "xref": 138,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 70,
+        "id": "sage",
+        "xref": 140,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 71,
+        "id": "shiitake",
+        "xref": 142,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 72,
+        "id": "soy-protein",
+        "xref": 144,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 73,
+        "id": "spearmint",
+        "xref": 146,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 74,
+        "id": "turmeric",
+        "xref": 148,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 75,
+        "id": "vitamin-c",
+        "xref": 150,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 76,
+        "id": "wheat-protein",
+        "xref": 152,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 77,
+        "id": "whey-hydrolysate",
+        "xref": 154,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 78,
+        "id": "whey-isolate",
+        "xref": 156,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 79,
+        "id": "whey-protein",
+        "xref": 158,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      },
+      {
+        "number": 80,
+        "id": "white-kidney-bean",
+        "xref": 160,
+        "rgbIdentical": true,
+        "nativeDimensions": [
+          1024,
+          1024
+        ],
+        "bboxPoints": [
+          41.63779830932617,
+          158.0,
+          553.6378173828125,
+          670.0
+        ],
+        "interpolate": [
+          "null",
+          "null"
+        ]
+      }
+    ],
+    "namesFoundExact": 80,
+    "uniqueOriginalFileHashes": 79,
+    "uniqueEmbeddedImageXrefs": 79,
+    "visibleFontSizesPoints": [
+      12.0,
+      17.0,
+      22.0
+    ],
+    "usedVisibleFonts": [
+      "IBMPlexSans-Italic",
+      "IBMPlexSans-Regular",
+      "SourceSerif4Roman-Regula"
+    ],
+    "unusedFontResourceNote": "Helvetica figura como recurso predeterminado de ReportLab sin uso en ningún tramo visible. Todo el texto utilizado está en las tres caras TrueType incrustadas de IBM Plex Sans y Source Serif 4. No se afirma certificación de imprenta."
+  },
+  "visualInspection": {
+    "by": "ChatGPT · Sesión 2 · diseñador/exportador",
+    "timeUtc": "2026-11-28T03:00:38.413476+00:00",
+    "verdict": "PASS autor del empaquetado del PDF, sin aprobación de los originales",
+    "sha256": "88c3bf97df8e5d9f151e6ed01a712b2178244eab7f267e61eef321a8fd07bf14",
+    "fullPagesOpened": [
+      1,
+      11,
+      21,
+      31,
+      41,
+      51,
+      61,
+      71,
+      78,
+      80
+    ],
+    "zoomedPages": [
+      80
+    ],
+    "method": "Previsualizaciones temporales JPEG del PDF en memoria; ningún archivo PNG ni otra exportación.",
+    "observations": [
+      "Encabezado Sin aprobación, nombre ES, ID, numeración, grupo, fuente y hash legibles fuera de cada imagen.",
+      "Muestras de cada grupo conservan la imagen cuadrada completa sin recorte ni distorsión; la ilustración plana sigue visible como tal.",
+      "Nombre largo de whey isolate y nombre latino Phaseolus vulgaris caben íntegros; cursiva Plex real en términos latinos literales.",
+      "No se hallaron defectos nuevos de composición del PDF. Los dictámenes ópticos negativos de los originales permanecen separados y sin alteración."
+    ]
+  },
+  "editorialPackagingReview": "pending",
+  "productPackagingReview": "pending",
+  "limits": "Existing resources; no new photographs or approval. PDF is for digital consultation, not print proof, app or device validation, clinical validation or chemical identification. Zoom adds no native detail."
+}

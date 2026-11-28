@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "reviewedAtUtc": "2026-11-28T03:08:23.121684+00:00",
+  "reviewer": "ChatGPT · Sesión 2 · /root/editorial_forms_chat",
+  "role": "Independent documentary consistency review; author of the Forms regression reproduction and V2 Forms module, not an independent optical reviewer of those works.",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "verdict": "PASS documental limitado tras dos aclaraciones; sin aprobación visual/de uso",
+  "scope": "Read and cross-check existing documents, JSON records and hashes only. No new tests, image/PDF inspection, exports or source edits.",
+  "filesRead": [
+    {
+      "file": "INFORME-SESION2.md",
+      "sha256": "00dc5c9b88e03c756fd564cf625766d2d188490ba1cfe215d93f95e86533a4e8"
+    },
+    {
+      "file": "resultado-80.json",
+      "sha256": "e72d5c9680e6c394799b9d44bb7931269d092603d917c225029368d674c5e0bf"
+    },
+    {
+      "file": "reuso-alimentario/matriz-5.json",
+      "sha256": "0224ce136f8f59ac2e62cdf4e85ea24c92cdd3f35a4bc675afb823e73564fe8c"
+    },
+    {
+      "file": "reuso-alimentario/autor-5.json",
+      "sha256": "0448bf4338ca7f315eead289e9784c4b76ddbe0ac6f6b02f66cc2d4110098aac"
+    },
+    {
+      "file": "reuso-alimentario/editorial-5.json",
+      "sha256": "c0bb80edec52a502fec53f95d650c91b408ee45aa6c9eb87704aa335d7f3b770"
+    },
+    {
+      "file": "reuso-alimentario/producto-5.json",
+      "sha256": "e7c90c0cf5db5214811531bb0617439fd0d7fd6f58c15f52a102e09ac861b053"
+    },
+    {
+      "file": "validacion-formulario/resultado.json",
+      "sha256": "68a62fa727c684d26ca4206e49f9dcf6acffe35975dd66918f5e7cf9d45b30f1"
+    },
+    {
+      "file": "validacion-formulario/nativas-jest.json",
+      "sha256": "fb344e6c16c4d29ba2fe47b38654a98e542bd6bc0eb064fbe061f328e4b37ace"
+    },
+    {
+      "file": "validacion-formulario/regresion-jest.json",
+      "sha256": "84148fcf3da12b3e0c9d8d07911b419a0993c8f57c64ebb31d28ab9ac4c3c376"
+    },
+    {
+      "file": "validacion-formulario/integridad-final.json",
+      "sha256": "e61a58b1a5620dac23e0a8a39abc62fee14249d6cb8c7b3797cd743552e1e667"
+    },
+    {
+      "file": "validacion-formulario/observaciones-draft-ok.json",
+      "sha256": "5f797207d75082b46f13f0c79787c202c9265d96d82f070fa78038bec4986c71"
+    },
+    {
+      "file": "reporte-pdf/reapertura-final.json",
+      "sha256": "a2723af494b1d968efee40bd5bddfa07c24fcb762e09301183bb2d6c8ad61d76"
+    },
+    {
+      "file": "reporte-pdf/autor-qa.json",
+      "sha256": "e541aacf3f6664a51efaf3409e683f234452013d45ff753325eecf96ab39b98a"
+    },
+    {
+      "file": "reporte-pdf/editorial-pdf.json",
+      "sha256": "28cb19f0de5e722ac372811fc7ec0a254acb1444f34b5c167936fc9e43e7dd1e"
+    },
+    {
+      "file": "reporte-pdf/producto-pdf.json",
+      "sha256": "07a7e3b76b7cf03459eed6a9a29318fd9c6e2480a596a5ddce24a3decd751bba"
+    },
+    {
+      "file": "reuso-alimentario/reporte-pdf/GUION.md",
+      "sha256": "e86aa93306d9d6ade601b11e5f0bb7aab1494d893275a741bacc63ade33529cd"
+    },
+    {
+      "file": "validacion-suplementos/resultado.json",
+      "sha256": "37fae1d32ea4da405a82a153774cd90f3442cc101c2273503d093b92723cffa1"
+    },
+    {
+      "file": "validacion-suplementos/README.md",
+      "sha256": "895c3aff51a6a5307a4eeb1a42872b1b625d4cbabd9e61f4400925411c15fad9"
+    },
+    {
+      "file": "reuso-alimentario/README.md",
+      "sha256": "c6b5cae408ce23682e0d8874aa15feb2a1d23aecd7878e44de63f38cf2aa7c37"
+    }
+  ],
+  "checks": [
+    {
+      "id": "C01",
+      "status": "PASS documental",
+      "subject": "80 resources",
+      "evidence": "80 unique IDs; all photographicFit=false, appVisible=false and Marcos approval=PENDIENTE; 0 photographic PASS/80 reject. Product 52 REVISAR and 28 RECHAZAR are preserved without turning them into photographic approval."
+    },
+    {
+      "id": "C02",
+      "status": "PASS documental",
+      "subject": "Five food candidates",
+      "evidence": "Five image hashes match author/editorial/product records and all five owner approvals remain pending. Author/editorial file fit is kept separate from product-use fit; editorial 4 PASS/1 REVISAR and product 3 PASS/2 REVISAR are not forced into unanimity. D01 was resolved through an explicit historical clarification in the new README and current report; matrix bytes preserved."
+    },
+    {
+      "id": "C03",
+      "status": "PASS documental",
+      "subject": "Food versus extract identity",
+      "evidence": "Carrot is limited to a separately labelled food/root context, not the root extract; papaya is ripe fruit, not leaf/papain; grapes are fruit, not seed extract. Coconut water retains young-versus-mature origin and family warnings. Honey does not certify composition or therapeutic product."
+    },
+    {
+      "id": "C04",
+      "status": "PASS documental",
+      "subject": "Form regression summary",
+      "evidence": "INFORME lines 35–37 match raw records: five native suites/27 PASS; driver five controls PASS/one correct-behavior regression FAIL; 820 originals unchanged; synthetic ES fixtures, mocked limits, no real send/device/appearance claim. Confirmed-false and confirmed-true controls remain distinguished from the pending-write defect."
+    },
+    {
+      "id": "C05",
+      "status": "PASS documental",
+      "subject": "PDF80 packaging scope",
+      "evidence": "Author, editorial, product and final reopening refer to the same PDF SHA 88c3bf97df8e5d9f151e6ed01a712b2178244eab7f267e61eef321a8fd07bf14. This is packaging of existing resources, not approval of those resources or print certification. Drive completion is attributed to root; this pass does not access Drive."
+    },
+    {
+      "id": "C06",
+      "status": "EN CURSO",
+      "subject": "PDF5",
+      "evidence": "Final report now explicitly says preparation is in progress; no closure inherited from PDF80. No export/reviews/reopening of PDF5 observed at the final read cutoff."
+    },
+    {
+      "id": "C07",
+      "status": "PASS documental limitado",
+      "subject": "Updated Supplements checks",
+      "evidence": "The additional run completed during this review: final 1024 PASS, seven native suites/90 PASS; first 1020 PASS/4 FAIL remains archived as expectation mismatch for the two V2 special cases. Report expressly excludes optical/medical/device approval and distinguishes 994 dose texts from numeric amounts."
+    }
+  ],
+  "issues": [
+    {
+      "id": "D01",
+      "status": "RESUELTO POR ACLARACIÓN DOCUMENTAL",
+      "severity": "documentary-consistency",
+      "file": "reuso-alimentario/matriz-5.json",
+      "lines": [
+        37,
+        166,
+        204,
+        242
+      ],
+      "ids": [
+        "honey",
+        "coconut-water",
+        "papaya",
+        "grape"
+      ],
+      "quote": "Candidato de origen alimentario; no se ha verificado visualmente ni aprobado específicamente para la ficha de suplemento.",
+      "finding": "The visual-review clause is obsolete against author/editorial/product reports on the same hashes. The approval-pending clause remains accurate.",
+      "suggestedAction": "Preserve the hashed initial matrix; add an explicitly dated current-state clarification linking the three later reviews, or version the matrix rather than silently changing its historical bytes. Keep approval for supplement use pending.",
+      "initialStatus": "REVISAR",
+      "resolvedAtReviewUtc": "2026-11-28T03:08:23.121684+00:00",
+      "resolution": "INFORME-SESION2 explicitly names the initial matrix and the pre-visual notes; new reuso-alimentario/README.md links the three later reports and leaves supplement approval pending. The original matrix SHA remains unchanged."
+    },
+    {
+      "id": "D02",
+      "status": "RESUELTO POR ACLARACIÓN DOCUMENTAL",
+      "severity": "delivery-status-clarity",
+      "file": "INFORME-SESION2.md",
+      "lines": [
+        31
+      ],
+      "quote": "El PDF pequeño conserva cada condición fuera de las imágenes y se entrega como propuesta separada.",
+      "finding": "At this review only the five-page plan/guion/preflight exist, not a final export with its author/two independent reviews/reopening. Present tense can be read as a completed delivery.",
+      "suggestedAction": "State explicitly that PDF5 is in preparation pending its own export, two reviews and final reopening. Do not present the PDF80 packaging PASS as its closure.",
+      "initialStatus": "REVISAR",
+      "resolvedAtReviewUtc": "2026-11-28T03:08:23.121684+00:00",
+      "resolution": "INFORME-SESION2 now says the small PDF is being prepared and its closure/delivery will be recorded after packaging reviews. It is not presented as already delivered."
+    }
+  ],
+  "counts": {
+    "resources80": 80,
+    "uniqueResourceContentHashes": 79,
+    "photographicPass": 0,
+    "photographicRejected": 80,
+    "productGeneral": {
+      "REVISAR": 52,
+      "RECHAZAR": 28
+    },
+    "foodCandidates": 5,
+    "foodCandidateApprovalPending": 5,
+    "formNativePassed": 27,
+    "formAdditionalControlsPassed": 5,
+    "formAdditionalRegressionFailed": 1,
+    "formOriginalFilesIntact": 820,
+    "supplementFinalCasesPassed": 1024,
+    "supplementNativePassed": 90
+  },
+  "activity": {
+    "newTestsExecuted": 0,
+    "imagesOpened": 0,
+    "pdfsOpened": 0,
+    "exports": 0,
+    "otherReportsEdited": 0,
+    "appSourceEdited": false
+  },
+  "limits": [
+    "This is not a third optical audit and does not replace any image/PDF reviewer.",
+    "Root confirmed PDF80 Drive delivery; no external Drive link or bytes were independently accessed here.",
+    "The food matrix is a historical hash referenced by later reports; its correction should preserve chronology.",
+    "Approval by Marcos remains pending for all 80/5 resources in this scope.",
+    "Later delivery or source changes require updating the documentary cutoff; no automatic PASS is inherited."
+  ],
+  "initialReviewAtUtc": "2026-11-28T03:07:28.221678+00:00",
+  "initialReviewInputs": [
+    {
+      "file": "INFORME-SESION2.md",
+      "sha256": "00dc5c9b88e03c756fd564cf625766d2d188490ba1cfe215d93f95e86533a4e8"
+    },
+    {
+      "file": "resultado-80.json",
+      "sha256": "e72d5c9680e6c394799b9d44bb7931269d092603d917c225029368d674c5e0bf"
+    },
+    {
+      "file": "reuso-alimentario/matriz-5.json",
+      "sha256": "0224ce136f8f59ac2e62cdf4e85ea24c92cdd3f35a4bc675afb823e73564fe8c"
+    },
+    {
+      "file": "reuso-alimentario/autor-5.json",
+      "sha256": "0448bf4338ca7f315eead289e9784c4b76ddbe0ac6f6b02f66cc2d4110098aac"
+    },
+    {
+      "file": "reuso-alimentario/editorial-5.json",
+      "sha256": "c0bb80edec52a502fec53f95d650c91b408ee45aa6c9eb87704aa335d7f3b770"
+    },
+    {
+      "file": "reuso-alimentario/producto-5.json",
+      "sha256": "e7c90c0cf5db5214811531bb0617439fd0d7fd6f58c15f52a102e09ac861b053"
+    },
+    {
+      "file": "validacion-formulario/resultado.json",
+      "sha256": "68a62fa727c684d26ca4206e49f9dcf6acffe35975dd66918f5e7cf9d45b30f1"
+    },
+    {
+      "file": "validacion-formulario/nativas-jest.json",
+      "sha256": "fb344e6c16c4d29ba2fe47b38654a98e542bd6bc0eb064fbe061f328e4b37ace"
+    },
+    {
+      "file": "validacion-formulario/regresion-jest.json",
+      "sha256": "84148fcf3da12b3e0c9d8d07911b419a0993c8f57c64ebb31d28ab9ac4c3c376"
+    },
+    {
+      "file": "validacion-formulario/integridad-final.json",
+      "sha256": "e61a58b1a5620dac23e0a8a39abc62fee14249d6cb8c7b3797cd743552e1e667"
+    },
+    {
+      "file": "validacion-formulario/observaciones-draft-ok.json",
+      "sha256": "5f797207d75082b46f13f0c79787c202c9265d96d82f070fa78038bec4986c71"
+    },
+    {
+      "file": "reporte-pdf/reapertura-final.json",
+      "sha256": "a2723af494b1d968efee40bd5bddfa07c24fcb762e09301183bb2d6c8ad61d76"
+    },
+    {
+      "file": "reporte-pdf/autor-qa.json",
+      "sha256": "e541aacf3f6664a51efaf3409e683f234452013d45ff753325eecf96ab39b98a"
+    },
+    {
+      "file": "reporte-pdf/editorial-pdf.json",
+      "sha256": "28cb19f0de5e722ac372811fc7ec0a254acb1444f34b5c167936fc9e43e7dd1e"
+    },
+    {
+      "file": "reporte-pdf/producto-pdf.json",
+      "sha256": "07a7e3b76b7cf03459eed6a9a29318fd9c6e2480a596a5ddce24a3decd751bba"
+    },
+    {
+      "file": "reuso-alimentario/reporte-pdf/GUION.md",
+      "sha256": "e86aa93306d9d6ade601b11e5f0bb7aab1494d893275a741bacc63ade33529cd"
+    },
+    {
+      "file": "validacion-suplementos/resultado.json",
+      "sha256": "37fae1d32ea4da405a82a153774cd90f3442cc101c2273503d093b92723cffa1"
+    },
+    {
+      "file": "validacion-suplementos/README.md",
+      "sha256": "895c3aff51a6a5307a4eeb1a42872b1b625d4cbabd9e61f4400925411c15fad9"
+    }
+  ],
+  "initialChecklistJsonSha256": "5271628d3ee232d90ec8b0aec4dda7aafc4fff78d5139f41e05c23c96da2a96f",
+  "openDocumentaryIssues": 0,
+  "reverification": {
+    "atUtc": "2026-11-28T03:08:23.121684+00:00",
+    "by": "/root/editorial_forms_chat",
+    "documents": [
+      "INFORME-SESION2.md",
+      "reuso-alimentario/README.md"
+    ],
+    "content": "Both text issues resolved without modifying the historical matrix. New Supplements section exactly distinguishes 1024 final cases and 90 native tests; first 1020/4 driver expectation mismatch; 994 dose texts=732 amount checks+262 none; 1001 unchanged=820 original+181 recovered resources. Form regression remains FAIL. PDF5 remains in progress.",
+    "matrixSha256Unchanged": "0224ce136f8f59ac2e62cdf4e85ea24c92cdd3f35a4bc675afb823e73564fe8c"
+  },
+  "supplementAfterHistoricalCutoff": {
+    "recordedAtUtc": "2026-11-28T10:44:24.692171+00:00",
+    "nature": "Documentary status addendum only; no new images or PDF pages opened in this pass.",
+    "currentMainReportSha256": "64d5137df4f1874dfd377863f24adf59ba21920c1553933dc3016aef0dd372f2",
+    "pdf5": {
+      "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+      "bytes": 8460815,
+      "pages": 5,
+      "status": "closed; independent packaging PASS conditional; acceptance for Supplement use remains pending"
+    },
+    "qaRecords": {
+      "author": "reuso-alimentario/reporte-pdf/autor-qa.json",
+      "editorialSession2": "reuso-alimentario/reporte-pdf/editorial-pdf.json",
+      "product": "reuso-alimentario/reporte-pdf/producto-pdf.json",
+      "independentPackaging": "reuso-alimentario/reporte-pdf/revision-independiente.json",
+      "finalReopen": "reuso-alimentario/reporte-pdf/reapertura-final.json"
+    },
+    "driveReadback": {
+      "record": "reuso-alimentario/entrega-drive-5.json",
+      "recordSha256": "b8c02127882c0d1a2e18f34228ca574becd4ed71b40ca5e70b967b76a00cea7e",
+      "pdfSha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+      "readbackSha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+      "owner": "marcos.feliz@gmail.com",
+      "shared": false,
+      "openedPages": [
+        1,
+        2,
+        3,
+        5
+      ]
+    },
+    "verificationScope": "Cross-checked existing QA/reopen/Drive records and current report SHA only; no visual reinspection or new export.",
+    "limits": [
+      "This addendum does not change the 03:08 UTC historical cut, its 19 input hashes, or the original EN CURSO state at that time.",
+      "All five approvals for use in Supplements remain pending.",
+      "Drive readback proves byte identity as recorded; it does not replace complete visual packaging QA."
+    ]
+  },
+  "sourceFixAfterPriorSupplement": {
+    "recordedAtUtc": "2026-11-28T10:55:22.729312+00:00",
+    "nature": "Supplemental code/test status; does not change the historical 03:08 or PDF5 documentary/visual reviews.",
+    "sourceCommit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+    "fixCommit": "817e65932d6436c60b5206f520609d3a83fbfe9d",
+    "mainReportSha256": "e503e97fb5e643f3affe6de8cff7a3bcfc0a89a7741aa7f24ad83e9ceda8f05c",
+    "retestResultSha256": "b0bfda1a8af268bfeb461f8d238d2e556494825feed573a57ef57663862e5d8c",
+    "driver": "6 passed / 0 failed",
+    "nativeIntakeSuite": "8 passed / 0 failed",
+    "scope": "Fix diff independently reviewed; isolated retest, no phone/device/storage integration."
+  }
+}

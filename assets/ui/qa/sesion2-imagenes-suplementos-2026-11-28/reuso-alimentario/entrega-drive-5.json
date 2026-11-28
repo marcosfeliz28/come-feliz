@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUtc": "2026-11-28T10:44:24.692171+00:00",
+  "fileId": "1L_cl1HVusTDiLIO5RNfGoIdRUM45LF9w",
+  "title": "Come Feliz · Propuestas de reutilización alimentaria · Sin aprobación.pdf",
+  "url": "https://drive.google.com/file/d/1L_cl1HVusTDiLIO5RNfGoIdRUM45LF9w/view?usp=drivesdk",
+  "mimeType": "application/pdf",
+  "sizeBytes": 8460815,
+  "owner": "marcos.feliz@gmail.com",
+  "shared": false,
+  "localReadbackPath": "/workspace/attachments/68443af5-4b57-4474-97c3-5fbed38235a6/Come Feliz · Propuestas de reutilización alimentaria · Sin aprobación.pdf",
+  "sha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+  "readbackSha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+  "pages": 5,
+  "readbackOpenedPages": [
+    1,
+    2,
+    3,
+    5
+  ],
+  "embeddedImagePlacements": [
+    1,
+    1,
+    1,
+    1,
+    1
+  ],
+  "result": "Drive download byte-identical with source PDF; raw signed URL intentionally not recorded."
+}

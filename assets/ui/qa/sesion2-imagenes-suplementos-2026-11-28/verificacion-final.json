@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "verifiedAtUtc": "2026-11-28T10:59:50.761045+00:00",
+  "verifier": "verificar-paquete.py",
+  "scope": "Integrity of fixed evidence files; source-code regression test results come from isolated e6afdec run. No app/UI/network actions in this package verification.",
+  "result": {
+    "integrity": "PASS evidence package only",
+    "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+    "originalsInspected": 80,
+    "photographicPass": 0,
+    "foodCandidates": 5,
+    "foodReuseLimitedPass": 3,
+    "foodReuseReview": 2,
+    "approved62Unchanged": true,
+    "pdfPages": [
+      80,
+      5
+    ],
+    "embeddedRgbPlacementsVerified": 85,
+    "draftRegression": {
+      "historicalSource": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+      "historicalControlsPassed": 5,
+      "historicalCorrectBehaviourRegressionFailed": 1,
+      "historicalNativeTestsPassed": 27,
+      "currentSource": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "fixCommit": "817e65932d6436c60b5206f520609d3a83fbfe9d",
+      "currentDriverPassed": 6,
+      "currentDriverFailed": 0,
+      "currentIntakeSuitePassed": 8,
+      "currentIntakeSuiteFailed": 0
+    },
+    "supplements": {
+      "screenCasesPassed": 1024,
+      "nativeTestsPassed": 90
+    },
+    "checksumFiles": 93,
+    "localLinksMissing": [],
+    "limits": "No clinical, owner, device or print approval. Draft acknowledgement fix is verified only by the isolated e6afdec logical regression; physical persistence and mobile device remain unverified."
+  },
+  "sha256Manifest": "02bb1e813e9a6308c4d1acc3b83afc5dd8d5e54a85f0dbf1ccc31ee08f08f2dc",
+  "sha256ManifestEntries": 93,
+  "exclusions": [
+    "SHA256SUMS.txt",
+    "verificacion-final.json"
+  ]
+}

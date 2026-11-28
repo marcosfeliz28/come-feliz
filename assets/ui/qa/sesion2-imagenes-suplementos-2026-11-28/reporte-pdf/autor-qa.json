@@ -1,0 +1,66 @@
+{
+  "timeUtc": "2026-11-28T03:00:38.450185+00:00",
+  "reviewer": "ChatGPT · Sesión 2 · diseñador/exportador",
+  "scope": "Empaquetado del PDF digital de consulta, no evaluación fotográfica ni aprobación de los 80 recursos",
+  "verdict": "PASS autor del PDF de consulta",
+  "pdf": {
+    "file": "/workspace/entrega-visual-come-feliz/Revision-80-recursos-suplementos.pdf",
+    "sha256": "88c3bf97df8e5d9f151e6ed01a712b2178244eab7f267e61eef321a8fd07bf14",
+    "bytes": 13215767,
+    "pages": 80,
+    "imagePlacements": 80,
+    "uniqueSourceFileHashes": 79
+  },
+  "metadata": {
+    "file": "metadata.json",
+    "sha256": "de980e5682e5975fed72a0e8d5e76c800733c28a497a4d874772b06fe44e9beb"
+  },
+  "preflight": {
+    "file": "assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/reporte-pdf/preflight/2026-11-28T02-57-57.666749+00-00.json",
+    "sha256": "865d9e71109a63a91c1c1dfd76dc7d35f3442b4002bebdf2e31597f0dfd9c076"
+  },
+  "checks": {
+    "originalFileSha256Verified": 80,
+    "nativeRgbSamplesVerified": 80,
+    "sourceDimensions": [
+      1024,
+      1024
+    ],
+    "imagePoints": [
+      512,
+      512
+    ],
+    "interpolateTrue": 0,
+    "namesFoundExact": 80,
+    "groupBookmarks": 8,
+    "resourceBookmarks": 80,
+    "minimumVectorTypePoints": 12,
+    "textOverImages": 0,
+    "textOffPage": 0,
+    "pdfExports": 1,
+    "newPngFiles": 0,
+    "originalFilesChanged": 0
+  },
+  "fullPagesInspected": [
+    1,
+    11,
+    21,
+    31,
+    41,
+    51,
+    61,
+    71,
+    78,
+    80
+  ],
+  "zoomedPages": [
+    80
+  ],
+  "independentPackagingReviews": "Pendientes; se revisa el mismo PDF sin repetir el pase óptico de los 80 originales.",
+  "limits": [
+    "Sin aprobación; no fotografías nuevas ni nueva nitidez nativa.",
+    "PDF de consulta digital, no prueba de imprenta.",
+    "Los 80 recursos existentes incluyen un duplicado exacto: se muestran 80 colocaciones y 79 hashes únicos, conservando la matriz.",
+    "Las fotos V2 son referencias comparativas, no se incrustan como imágenes individuales."
+  ]
+}

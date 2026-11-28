@@ -1,0 +1,103 @@
+{
+  "reviewer": "ChatGPT · Sesión 2 · auditor verificador independiente",
+  "reviewedAtUtc": "2026-11-28T03:18:00Z",
+  "pdf": "/workspace/entrega-visual-come-feliz/Propuestas-reutilizacion-alimentaria.pdf",
+  "pdfSha256": "2572eb0e85f037fe48fc5ebd2748a434c1bdab03a4c9db4b2ac9acbc2bd579cd",
+  "pdfBytes": 8460815,
+  "pageCount": 5,
+  "pages": [
+    {
+      "page": 1,
+      "foodId": "b-miel",
+      "sourcePath": "assets/food-photos/webp/b-miel.webp",
+      "sourceSha256": "f72b6bf8f711592588f5248fe3cf55a19fba61d6199a67ebb946feecbbab3364",
+      "sourceHashMatches": true,
+      "embeddedRGBExact": true,
+      "oneImage": true,
+      "imageRectPt": [
+        41.64,
+        170.0,
+        553.64,
+        682.0
+      ],
+      "pageTextHasHeader": true,
+      "pageTextHasStatus": true,
+      "pageTextHasProposedNote": true
+    },
+    {
+      "page": 2,
+      "foodId": "b-zanahoria",
+      "sourcePath": "assets/food-photos/webp/b-zanahoria.webp",
+      "sourceSha256": "5fe352663e1e927d6c5ef8d0e275a9152a42d43b6ca143201b0923a8916eaeb5",
+      "sourceHashMatches": true,
+      "embeddedRGBExact": true,
+      "oneImage": true,
+      "imageRectPt": [
+        41.64,
+        170.0,
+        553.64,
+        682.0
+      ],
+      "pageTextHasHeader": true,
+      "pageTextHasStatus": true,
+      "pageTextHasProposedNote": true
+    },
+    {
+      "page": 3,
+      "foodId": "dr-agua-coco",
+      "sourcePath": "assets/food-photos/webp/dr-agua-coco.webp",
+      "sourceSha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19",
+      "sourceHashMatches": true,
+      "embeddedRGBExact": true,
+      "oneImage": true,
+      "imageRectPt": [
+        41.64,
+        170.0,
+        553.64,
+        682.0
+      ],
+      "pageTextHasHeader": true,
+      "pageTextHasStatus": true,
+      "pageTextHasProposedNote": true
+    },
+    {
+      "page": 4,
+      "foodId": "fr-lechosa",
+      "sourcePath": "assets/food-photos/webp/fr-lechosa.webp",
+      "sourceSha256": "de05f0404c208521779108297d19bac5f02a14b55be8bd2cd8ad172307dfedf2",
+      "sourceHashMatches": true,
+      "embeddedRGBExact": true,
+      "oneImage": true,
+      "imageRectPt": [
+        41.64,
+        170.0,
+        553.64,
+        682.0
+      ],
+      "pageTextHasHeader": true,
+      "pageTextHasStatus": true,
+      "pageTextHasProposedNote": true
+    },
+    {
+      "page": 5,
+      "foodId": "fr-uvas",
+      "sourcePath": "assets/food-photos/webp/fr-uvas.webp",
+      "sourceSha256": "0be1d5fb872e552fce032bfda94d078682672f3498f196495e07ccff4481d516",
+      "sourceHashMatches": true,
+      "embeddedRGBExact": true,
+      "oneImage": true,
+      "imageRectPt": [
+        41.64,
+        170.0,
+        553.64,
+        682.0
+      ],
+      "pageTextHasHeader": true,
+      "pageTextHasStatus": true,
+      "pageTextHasProposedNote": true
+    }
+  ],
+  "verdict": "PASS limitado de empaquetado visual y fidelidad de recursos; no es aprobación de uso por Marcos ni aprobación clínica/editorial de cada foto.",
+  "finding": "En un primer resultado de emisión de PNGs, el visor no mostró dos líneas en páginas 2–3; la extracción textual no era suficiente para aceptar. Repetí el render directamente desde el mismo SHA y abrí páginas completas y recortes superiores nuevos a 1.25×: los encabezados se ven claramente en las cinco páginas. El primer resultado fue un falso positivo de la visualización/emisión, no un defecto reproducible del PDF.",
+  "scope": "Inspección óptica independiente, cinco páginas una por una, render a 1.25×; comprobación de hashes Git y píxeles RGB embebidos exactos. No modifica PDF, imágenes, app o registros de aprobación."
+}

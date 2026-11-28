@@ -1,0 +1,249 @@
+{
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "scope": "Five existing food image candidates, no source mutation or inferred supplement photo approval",
+  "images": [
+    {
+      "supplementId": "honey",
+      "foodId": "b-miel",
+      "asset": {
+        "path": "assets/food-photos/webp/b-miel.webp",
+        "sha256": "f72b6bf8f711592588f5248fe3cf55a19fba61d6199a67ebb946feecbbab3364",
+        "gitBlob": "49d496e6b2a6be094fadf9923a97c0f41b8281e9",
+        "bytes": 81878,
+        "format": "WEBP",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "frames": 1,
+        "riffChunks": [
+          {
+            "tag": "VP8 ",
+            "bytes": 81858
+          }
+        ],
+        "embeddedICC": false,
+        "embeddedExif": false,
+        "embeddedXMP": false,
+        "decodedPixelSha256RGB": "bd6ae11fbd55b668866167b28a79178fdba9f4d68f55992c1ac1c44014438859",
+        "metadataDoesNotProvePhotographicOrigin": true
+      },
+      "documentaryRecords": [],
+      "photorealisticOriginDocumented": false,
+      "individualSupplementApprovalVerified": false,
+      "originalMasterFileRecovered": false,
+      "status": "CANDIDATO DE REUSO, NO VALIDADO PARA ESTE USO",
+      "note": "Candidato de origen alimentario; no se ha verificado visualmente ni aprobado específicamente para la ficha de suplemento.",
+      "number": 1,
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/b-miel.webp",
+      "proposedScope": "Representación de alimento o materia prima, NO extracto/compuesto ni identidad o potencia certificada",
+      "ownerApprovalForSupplementUse": "PENDIENTE"
+    },
+    {
+      "supplementId": "carrot",
+      "foodId": "b-zanahoria",
+      "asset": {
+        "path": "assets/food-photos/webp/b-zanahoria.webp",
+        "sha256": "5fe352663e1e927d6c5ef8d0e275a9152a42d43b6ca143201b0923a8916eaeb5",
+        "gitBlob": "976c9a59504feb8d018b84cbbde7f4a4fa0e072e",
+        "bytes": 129882,
+        "format": "WEBP",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "frames": 1,
+        "riffChunks": [
+          {
+            "tag": "VP8 ",
+            "bytes": 129862
+          }
+        ],
+        "embeddedICC": false,
+        "embeddedExif": false,
+        "embeddedXMP": false,
+        "decodedPixelSha256RGB": "4b4eb7dbbcf5283629a8218cb6e3fed50fe5b59c3a91b66c1288777c39287701",
+        "metadataDoesNotProvePhotographicOrigin": true
+      },
+      "documentaryRecords": [],
+      "photorealisticOriginDocumented": false,
+      "individualSupplementApprovalVerified": false,
+      "originalMasterFileRecovered": false,
+      "status": "CANDIDATO DE REUSO, NO VALIDADO PARA ESTE USO",
+      "note": "Zanahoria alimentaria: solo ilustraría origen, no identifica el extracto de raíz del registro.",
+      "number": 2,
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/b-zanahoria.webp",
+      "proposedScope": "Representación de alimento o materia prima, NO extracto/compuesto ni identidad o potencia certificada",
+      "ownerApprovalForSupplementUse": "PENDIENTE"
+    },
+    {
+      "supplementId": "coconut-water",
+      "foodId": "dr-agua-coco",
+      "asset": {
+        "path": "assets/food-photos/webp/dr-agua-coco.webp",
+        "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19",
+        "gitBlob": "3f97f941374bebba986b1d0f8f079f3a82acb134",
+        "bytes": 259352,
+        "format": "WEBP",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "frames": 1,
+        "riffChunks": [
+          {
+            "tag": "VP8 ",
+            "bytes": 259332
+          }
+        ],
+        "embeddedICC": false,
+        "embeddedExif": false,
+        "embeddedXMP": false,
+        "decodedPixelSha256RGB": "e5b7ed4e264ee3f918dd2d2c7523bdac1695c4eb709e9435c1acde8bc97cace1",
+        "metadataDoesNotProvePhotographicOrigin": true
+      },
+      "documentaryRecords": [
+        {
+          "document": "docs/fotos-comida/tanda-04-manifest.json",
+          "documentSha256": "299f6dba8185cf570143250155119d0eb7ed89e6d79fc0b22155fbe590a38458",
+          "record": {
+            "index": 62,
+            "file": "dr-agua-coco.png",
+            "food": "Agua de coco",
+            "description": "un vaso de agua de coco, transparente, junto a medio coco seco abierto, visto un poco de lado",
+            "dimensions": [
+              1024,
+              1024
+            ],
+            "size_bytes": 1793973,
+            "sha256": "752b1f764378a8bfa1983145f80211f178ec635b7447b8a56d640c72701ed48c",
+            "origin": "Higgsfield",
+            "generated_date": "2026-10-02",
+            "model": "gpt_image_2_5",
+            "job_id": "38243fa1-62b8-4a01-b1cc-79849e604ee9",
+            "quality_requested": "max",
+            "resolution_requested": "1k",
+            "prompt": "Use case: photorealistic-natural. Asset type: standalone food photograph for Come Feliz nutrition app. Una sola fotografía, cuadrada, 1024 × 1024 píxeles; nunca collage, panel, mockup o interfaz. Fotografía realista de comida casera dominicana, porción normal, recién servida, apetitosa, con textura natural de cada ingrediente. Vajilla de cerámica blanca sobre mesa de madera clara y mantel de lino color crema visible a un lado, estilo idéntico de catálogo en toda la colección. Encuadre centrado, recipiente ocupando unas dos terceras partes de la imagen, borde completo visible y un poco de mesa alrededor. Luz natural suave de ventana desde arriba a la izquierda, sombras suaves, balance de blancos cálido neutro, colores naturales y acabado editorial cuidado; sin filtros fuertes, sin saturación exagerada. Sin texto, letras, logos, marcas de agua, manos, personas, cubiertos, vasos o platos adicionales ni objetos decorativos. Solo los objetos exigidos por el sujeto; las excepciones de recipiente y ángulo de cada sujeto prevalecen. No añadir ingredientes no solicitados. Subject: un vaso de agua de coco, transparente, junto a medio coco seco abierto, visto un poco de lado. Composition and details: Vista un poco de lado. Exactamente el alimento descrito; las excepciones explícitas de utensilios, hojas, vasos, recipientes y acompañantes prevalecen sobre el estilo común. No añadir ningún otro ingrediente. Imagen independiente, nunca collage. Preserve only the lighting, pale wooden tabletop and cream linen styling of the reference. Use ONLY the plate, bowl, glass, board, leaf or utensil specifically required by this subject. For descriptions saying 'sin plato', OMIT the plate entirely. For beverages use the requested glass or cup, not a white food plate. Replace the reference food entirely with the requested subject.",
+            "source_reference_job": "94ebbcfa-678b-45d7-971d-e76d59cf61c4",
+            "illustrative": true,
+            "visual_review": "Revisada visualmente; sujeto y estilo acordes al pedido",
+            "original_bytes_preserved": true,
+            "repeated_for_visual_correction": false,
+            "correction_reason": null,
+            "previous_sha256": null,
+            "original_request_params": null,
+            "key": "dr-agua-coco",
+            "variants": {
+              "webp": {
+                "path": "assets/food-photos/webp/dr-agua-coco.webp",
+                "dimensions": [
+                  1024,
+                  1024
+                ],
+                "bytes": 259352,
+                "sha256": "cec5e382e3e6d555851ab3441d5a3ae29b64db59886e94f6a6aadda0125efe19"
+              },
+              "thumbs": {
+                "path": "assets/food-photos/thumbs/dr-agua-coco.webp",
+                "dimensions": [
+                  384,
+                  384
+                ],
+                "bytes": 32404,
+                "sha256": "2c5ffe4dad0098146199b73bf7a60846411eacf3fee1b1b4500ed2e307c7aa1c"
+              }
+            }
+          }
+        }
+      ],
+      "photorealisticOriginDocumented": true,
+      "individualSupplementApprovalVerified": false,
+      "originalMasterFileRecovered": false,
+      "status": "CANDIDATO DE REUSO, NO VALIDADO PARA ESTE USO",
+      "note": "Candidato de origen alimentario; no se ha verificado visualmente ni aprobado específicamente para la ficha de suplemento.",
+      "number": 3,
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/dr-agua-coco.webp",
+      "proposedScope": "Representación de alimento o materia prima, NO extracto/compuesto ni identidad o potencia certificada",
+      "ownerApprovalForSupplementUse": "PENDIENTE"
+    },
+    {
+      "supplementId": "papaya",
+      "foodId": "fr-lechosa",
+      "asset": {
+        "path": "assets/food-photos/webp/fr-lechosa.webp",
+        "sha256": "de05f0404c208521779108297d19bac5f02a14b55be8bd2cd8ad172307dfedf2",
+        "gitBlob": "e9730901c070406e04bc6db25e50963fdb20f3b0",
+        "bytes": 180452,
+        "format": "WEBP",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "frames": 1,
+        "riffChunks": [
+          {
+            "tag": "VP8 ",
+            "bytes": 180432
+          }
+        ],
+        "embeddedICC": false,
+        "embeddedExif": false,
+        "embeddedXMP": false,
+        "decodedPixelSha256RGB": "a22751c7c010f6eebe3bdbd632f33c92573e2465d0b19dfba14b423b5ff44e04",
+        "metadataDoesNotProvePhotographicOrigin": true
+      },
+      "documentaryRecords": [],
+      "photorealisticOriginDocumented": false,
+      "individualSupplementApprovalVerified": false,
+      "originalMasterFileRecovered": false,
+      "status": "CANDIDATO DE REUSO, NO VALIDADO PARA ESTE USO",
+      "note": "Candidato de origen alimentario; no se ha verificado visualmente ni aprobado específicamente para la ficha de suplemento.",
+      "number": 4,
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/fr-lechosa.webp",
+      "proposedScope": "Representación de alimento o materia prima, NO extracto/compuesto ni identidad o potencia certificada",
+      "ownerApprovalForSupplementUse": "PENDIENTE"
+    },
+    {
+      "supplementId": "grape",
+      "foodId": "fr-uvas",
+      "asset": {
+        "path": "assets/food-photos/webp/fr-uvas.webp",
+        "sha256": "0be1d5fb872e552fce032bfda94d078682672f3498f196495e07ccff4481d516",
+        "gitBlob": "d16e98a0efb5db4b1df98afe40d428415833f966",
+        "bytes": 123796,
+        "format": "WEBP",
+        "dimensions": [
+          1024,
+          1024
+        ],
+        "mode": "RGB",
+        "frames": 1,
+        "riffChunks": [
+          {
+            "tag": "VP8 ",
+            "bytes": 123776
+          }
+        ],
+        "embeddedICC": false,
+        "embeddedExif": false,
+        "embeddedXMP": false,
+        "decodedPixelSha256RGB": "f8b483286d46c7c8d1767c42ce837fa45988fabae73eb4216bd55b11a7e1e791",
+        "metadataDoesNotProvePhotographicOrigin": true
+      },
+      "documentaryRecords": [],
+      "photorealisticOriginDocumented": false,
+      "individualSupplementApprovalVerified": false,
+      "originalMasterFileRecovered": false,
+      "status": "CANDIDATO DE REUSO, NO VALIDADO PARA ESTE USO",
+      "note": "Candidato de origen alimentario; no se ha verificado visualmente ni aprobado específicamente para la ficha de suplemento.",
+      "number": 5,
+      "localPath": "/workspace/revision-suplementos-e2832b5/assets/food-photos/webp/fr-uvas.webp",
+      "proposedScope": "Representación de alimento o materia prima, NO extracto/compuesto ni identidad o potencia certificada",
+      "ownerApprovalForSupplementUse": "PENDIENTE"
+    }
+  ]
+}
