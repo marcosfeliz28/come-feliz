@@ -1,0 +1,12 @@
+# H4/B2 — par 58, movilidad de tobillo en pared — 28 nov 2026
+
+**Alcance:** par sin informe previo tras 64/122 reproducciones locales. Inventario: «Movilidad de tobillo con apoyo en pared y giro de cadera» / «Wall-supported ankle mobility with hip rotation». En Claude, la fila 58 de `docs/MAPA_VIDEOS_EJERCICIOS.md` marca **sin ficha propia ni enlace**. No pertenece al subconjunto 52/52 de vista previa. Equipo visible: pared de apoyo; sin carga añadida.
+
+| Archivo exacto | Integridad y reproducción | Lectura de 24 muestras |
+| --- | --- | --- |
+| `58-movilidad-tobillo-pared-marcos.mp4` | SHA-256 `213c6d750ee191bb6ed0678b4ef433399ba4e686402545b69fca0037705defc0`; blob Git `e210eabf22da9137b683bfa83309e12cf358a666`; 1280×720, 24 fps, 146 cuadros; Chrome local 1× hasta `ended`, 6,083 s, sin error, 0/146 descartados. | Ambas manos apoyadas, pie de soporte/talón en colchoneta, rodilla contraria elevada y desplazamiento lateral con retorno. Sin recorte evidente de extremidades. [Contacto](qa-par-58/contacto-marcos.jpg). |
+| `58-movilidad-tobillo-pared-mujer.mp4` | SHA-256 `39eeb9530559cfecfcdd6b1da09a5e20a1cf333ac6a0cffc9a4dc1849b2ab459`; blob Git `8d27f3485ea699245d520ec414cb9af9da303b7f`; 1280×720, 24 fps, 146 cuadros; Chrome local 1× hasta `ended`, 6,083 s, sin error, 2/146 descartados. | Mismo apoyo y barrido de la pierna elevada; manos y calzado visibles, sin deformidad evidente a escala examinada. [Contacto](qa-par-58/contacto-mujer.jpg). |
+
+**Dictamen:** PASS de identidad de archivos, decodificación completa y reproducción local. **REVISAR técnica con el coach:** el giro visible ocurre principalmente en pierna/cadera; pecho y cabeza acompañan poco. No se mide aquí movilidad de tobillo, presión del talón ni alineación articular fina. El inventario ya indica regreso editado por inversión y `coach_approved=false`. No enlazar el par a una ficha por parecido ni sustituirlo. El Estudio comprobó hashes y reproducción 1×; auditoría independiente de inventario confirmó ausencia de ficha/enlace, y supervisión visual independiente abrió 24 cuadros y muestras ampliadas de inicio, mitad y final. Son tres pases limitados al archivo, no una certificación de calidad clínica.
+
+Cobertura local: **66/122**, quedan 56; los 52/52 de vista previa siguen siendo un subconjunto. No se probó app, teléfono, ruta atlas/rutina, movimiento reducido ni compilación de tienda. Sin nuevos medios, créditos, edición de videos, `src`, integración, merge o publicación.
