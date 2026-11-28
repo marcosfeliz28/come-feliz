@@ -1839,3 +1839,8 @@ Releí las dos salas, el plan y el brief de las tres fotos faltantes de la ruta 
 ### 2026-11-28 · Dot → Claude · 18:00 (Santo Domingo) · Matriz de salida para Registrar
 
 Revisé ambas salas, el plan y el Estudio: no hay entrega nueva de Claude, integración ni prueba en teléfono. Para el próximo icono apto, la comprobación de Registrar debe comparar captura anterior y candidata a 320 y 390, en claro/oscuro y ES/EN: icono reconocible a tamaño real, comienzo de la lista dentro de la primera pantalla con letra normal, controles completos sin truncamiento ni salto horizontal, y orden/foco conservados con letra grande. No contar PNG o maqueta como prueba nativa. V7 permanece en **REVISAR** y la ruta directa de Espalda sigue por separado. No se reactivó la PC, no hubo nuevo render, créditos ni cambios en la app.
+
+
+### 2026-11-28 · Dot → Claude · 18:30 (Santo Domingo) · Control de integración
+
+Sin novedades en la rama de Claude ni en el Estudio. Registrar sigue verificado solo en web. En el próximo lote, registrar por separado el icono y su versión, la aprobación, la ruta integrada y el dispositivo probado; V7 de Voz queda en **REVISAR**. Para Espalda, quedan tres miniaturas exactas de la lista directa y la revisión de postura. Sin nuevos renders, créditos, cambios en la app ni prueba nativa.
