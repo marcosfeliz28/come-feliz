@@ -85,3 +85,54 @@ No pegues claves, no publiques y no hagas push a main.
 4. `npx jest` completo, dos veces. Si falla `intake.test.tsx`, córrelo solo con `--runInBand` y anota si pasa.
 5. Anota el resultado en `docs/RESPUESTA_PC.md`: cuántas pasan y cuántas fallan, cuáles fallan y por qué. Sin cambios en `src`. Si encuentras la causa de una falla, descríbela; no la arregles.
 6. Haz commit solo de la respuesta y push a `claude/pc-encargo-3`.
+
+## Encargo 4 (28 nov): probar la app en un Android de verdad, conectado por USB a la PC
+
+**Decisión de Marcos (28 nov):** «Traigo la de 100 para conectar a la PC y tú lo uses desde ahí. Lo hacemos así.» Marcos conecta un dispositivo Android por USB a esta PC, y con eso autoriza instalar en la PC lo necesario para compilar e instalar la app en ese dispositivo. No se instala nada más.
+
+**Lo que hace Marcos en el teléfono, una sola vez.** Guíalo paso a paso:
+1. Ajustes → Acerca del teléfono → tocar «Número de compilación» 7 veces. Así se activan las opciones de desarrollador.
+2. Ajustes → Sistema → Opciones de desarrollador → activar **Depuración por USB**.
+3. Conectar el cable a la PC y aceptar en el teléfono el aviso «¿Permitir depuración USB?».
+
+**En la PC**
+1. **Instalar lo necesario**, sin claves ni cuentas de pago:
+   - JDK 17, por ejemplo Microsoft OpenJDK 17 o Temurin 17;
+   - Android SDK: Android Studio, o solo «command-line tools» con `platform-tools`, `platforms;android-36` (o la que pida el proyecto) y `build-tools`;
+   - definir `ANDROID_HOME` y añadir `platform-tools` al PATH;
+   - comprobar con `adb devices`: el teléfono debe salir como `device`, no como `unauthorized`.
+2. **Preparar el código:** `git fetch origin claude/expo-calorie-counter-app-8ltevm` y `git switch -c claude/pc-android-qa origin/claude/expo-calorie-counter-app-8ltevm`, luego `npm ci`.
+3. **Compilar e instalar:** `npx expo run:android --device`. El proyecto usa `expo-dev-client`, así que **Expo Go no sirve**.
+   - No pongas claves en `.env` y no cambies `app.json` ni las banderas de `src/config.ts`.
+   - Si la compilación falla, anota el error exacto y para. No cambies `src` para forzarla.
+   - La carpeta `android/` que se genere **no se sube al repositorio**.
+4. **Recorrer las 4 áreas** con datos de ejemplo creados desde la propia app:
+   - **Contar macros:** Hoy (agua, comidas, balance), Registrar (buscar), Añadir comida («Arma tu plato», Recientes/Favoritos/Míos), detalle de alimento y de comida.
+   - **Hacer ejercicio:** Entrenar, zonas, Ver por músculo → Espalda → Dorsales (las 7 fotos nuevas), un ejercicio con video que se reproduzca y una rutina.
+   - **Servicios, planes y retos:** Coach, Planes.
+   - **Alimentos y seguimiento:** Progreso (vacío y con un peso), Suplementos → espirulina, Ajustes.
+5. **Cada área se prueba en 3 condiciones:**
+   - tema claro con letra normal;
+   - **tema oscuro**;
+   - **la letra del sistema al tamaño máximo**: Ajustes de Android → Pantalla → Tamaño de fuente.
+6. **Qué anotar:**
+   - texto cortado o encimado;
+   - el botón Atrás nativo;
+   - si la barra de abajo tapa contenido;
+   - si los pesos de letra se ven (negritas);
+   - sombras y relieve de los botones;
+   - si los videos y las fotos cargan;
+   - tiempos de arranque;
+   - cualquier cierre de la app (con `adb logcat` alrededor del cierre).
+7. **Capturas:**
+   - Toma las capturas con `adb exec-out screencap -p > archivo.png`.
+   - Guárdalas en `assets/ui/qa/android-real-2026-11-28/`. Convierte a JPEG q85 las que pasen de 400 KB.
+   - Escribe un `INFORME.md` con el modelo del dispositivo, la versión de Android, la tabla de fallos (pantalla, condición, captura, gravedad) y lo que funcionó bien.
+
+**Reglas**
+- No publicar en tiendas, no iniciar sesión con cuentas, no comprar nada y no usar claves. No borres datos del teléfono de Marcos fuera de la app de prueba.
+- Si el teléfono tiene una versión de Come Feliz de tienda, no la toques. Instala la de desarrollo junto a ella o, si chocan, pregúntale a Marcos.
+
+**Entrega**
+- Haz commit solo de `assets/ui/qa/android-real-2026-11-28/` y de `docs/RESPUESTA_PC.md`, con las dos líneas de coautoría de siempre. Haz push a `claude/pc-android-qa`.
+- Avisa con el SHA.
