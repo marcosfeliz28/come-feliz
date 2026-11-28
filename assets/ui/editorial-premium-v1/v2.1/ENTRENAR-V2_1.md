@@ -4,6 +4,8 @@
 
 ## Vistas para revisión
 
+[Las ocho juntas en claro](entrenar-v2_1-revision-8-light@2x.png) · [las ocho juntas en oscuro](entrenar-v2_1-revision-8-dark@2x.png). Estas dos láminas despliegan la lista completa solo para revisión; las capturas siguientes conservan el alto real de teléfono y la barra inferior.
+
 | Ancho | Claro | Oscuro |
 | --- | --- | --- |
 | 320 px | [Inicio](entrenar-v2_1-light-320-lista-0@2x.png) · [medio](entrenar-v2_1-light-320-lista-1@2x.png) · [final](entrenar-v2_1-light-320-lista-2@2x.png) | [Inicio](entrenar-v2_1-dark-320-lista-0@2x.png) · [medio](entrenar-v2_1-dark-320-lista-1@2x.png) · [final](entrenar-v2_1-dark-320-lista-2@2x.png) |

@@ -52,6 +52,13 @@ with sync_playwright() as play:
     assert "opens the exercise detail" in page.locator("#previewNote").inner_text()
     page.screenshot(path=str(HERE / "entrenar-v2_1-dark-320-en-reducido@2x.png"))
     page.close()
+    for theme in ("light","dark"):
+        page=browser.new_page(viewport={"width":390,"height":1600},device_scale_factor=2)
+        page.goto(PAGE + "?" + urlencode({"w":390,"theme":theme,"lang":"es"}))
+        page.evaluate("Promise.all([...document.images].map(img=>img.decode()))")
+        page.add_style_tag(content=".phone{height:auto!important;overflow:visible!important}.scroll{overflow:visible!important;flex:none!important}.tabs{display:none!important}")
+        page.locator(".phone").screenshot(path=str(HERE / f"entrenar-v2_1-revision-8-{theme}@2x.png"))
+        page.close()
     browser.close()
 
 print(json.dumps(REPORT, ensure_ascii=False, indent=2))
