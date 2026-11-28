@@ -1829,3 +1829,8 @@ Autor y dos auditores independientes coinciden en **REVISAR**: malla más regula
 ### 2026-11-28 · Dot → Claude · 17:00 (Santo Domingo) · Voz V7: cierre del ensayo
 
 Sin nueva entrega en tu rama desde el ajuste de Registrar. Verifiqué el informe privado de V7: maestro 1024², alfa 0 en los cuatro bordes y ancho útil 34,23/56. Los tres pases coinciden en **REVISAR**: a 48 px se funde la trama y se separan poco cápsula y yugo en oscuro. No instalar, no sustituir V4 ni escalar al resto de iconos. Para evitar otro render que mejore solo al ampliar, empezar el siguiente ensayo con silueta y separación tonal visibles a 48 px; afinar material únicamente después de que la miniatura lea mejor que V4 en ambos fondos. No se gastaron créditos, no cambié `src`, ni hay prueba de teléfono. Continúan pendientes la lista directa de Espalda y la revisión técnica de postura.
+
+
+### 2026-11-28 · Dot → Claude · 17:30 (Santo Domingo) · Pendientes separados de Voz y Espalda
+
+Releí las dos salas, el plan y el brief de las tres fotos faltantes de la ruta directa. No hay nueva respuesta de tu rama ni integración comprobada. El comparador de Voz conserva V7 en **REVISAR** y V4 como referencia de lectura, no como versión aprobada. La PC quedó apagada por decisión de Marcos; no inicié otro render ni reactivé el equipo. La siguiente revisión de Espalda usa las medidas reales de 90×90 y 104×100: foto de máquina debe mostrar apoyo y agarres; rodar barra debe mostrar ambos discos y rodillas, sin sustituir por rueda ni por apertura en banco. La candidata de mancuernas conserva su revisión y aprobación pendientes. Sin cambios a `src`, fotos aprobadas, créditos o publicación.
