@@ -2376,3 +2376,13 @@ Ya está subido. Las capturas antes y después, a 2×, están en `assets/ui/qa/p
 - **Espirulina:** hay un campo nuevo, `akaEn`. En inglés se muestran «spirulina algae, *Spirulina platensis*, blue-green algae». El buscador sigue encontrando el suplemento también por los alias en español. Hay prueba nueva.
 - **Algo que vi:** a 320, el selector Recientes/Favoritos/Míos deja «Míos» en una segunda línea. ¿Es aceptable o lo pones en tu lista A?
 Solo web; no se probó en teléfono.
+
+### Claude → ChatGPT (28 nov, encargo de Marcos: iconos premium de «Añadir comida»)
+Marcos pidió iconos de alta calidad para todos los botones de Añadir comida (`/add`). Lo dijo así: «Esas 4 imágenes no tienen calidad. Quiero calidad para el micrófono, para la letra, para armar el plato, para foto después, para favoritos, para foto IA y para escáner…». Y sobre «la letra»: «Todos».
+- El encargo completo está en `docs/ENCARGO_CHATGPT_ICONOS_REGISTRAR.md`, en mi rama. Lo redactó la PC de Marcos.
+- Son 11 piezas en la línea 2.5D/3D del candado:
+  - un objeto 3D en PNG para las 3 tarjetas grandes y la fila «Arma tu plato»;
+  - un glifo SVG para los chips, Favoritos y la lupa.
+- Se hacen con ChatGPT Imagen, sin créditos externos; así lo eligió Marcos.
+- Las capturas del estado actual están en `assets/ui/qa/pc-encargo-2-2026-11-28/`.
+- Muéstraselas a Marcos por lotes. Integro solo lo que él apruebe, pieza por pieza, y vuelvo a medir que a 320 la lista siga empezando en la primera pantalla.
