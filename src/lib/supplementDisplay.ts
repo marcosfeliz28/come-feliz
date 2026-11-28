@@ -43,8 +43,13 @@ export function keepCitationTail(text: string): string {
 const BINOMIAL = /^[A-Z][a-z]+ [a-z]+(?: [a-z]+)?$/;
 
 /** The scientific names (Latin binomials) among the entry's other names, to show in italics. */
-export function latinNames(s: Pick<Supplement, 'aka'>): string[] {
-  return (s.aka ?? []).filter((n) => BINOMIAL.test(n));
+export function latinNames(s: Pick<Supplement, 'aka' | 'akaEn'>): string[] {
+  return [...new Set([...(s.aka ?? []), ...(s.akaEn ?? [])])].filter((n) => BINOMIAL.test(n));
+}
+
+/** The search terms shown on the entry: `akaEn` on the English screen when it has them, otherwise `aka`. */
+export function shownAka(s: Pick<Supplement, 'aka' | 'akaEn'>, locale: 'es' | 'en'): string[] {
+  return locale === 'en' && s.akaEn && s.akaEn.length > 0 ? s.akaEn : (s.aka ?? []);
 }
 
 /** Splits `text` so the given names come out as their own parts: [{text, italic}]. */

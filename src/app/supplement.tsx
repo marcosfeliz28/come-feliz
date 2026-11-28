@@ -23,7 +23,7 @@ import { Text } from '../components/typography';
 import { currentLocale } from '../i18n';
 import { openPage } from '../lib/links';
 import { supplementById } from '../lib/supplementCatalog';
-import { citationTitle, displaySubtitle, evidenceRow, isEvidenceFirst, isPdfUrl, keepCitationTail, keepGroups, latinNames, primarySource, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
+import { citationTitle, displaySubtitle, evidenceRow, isEvidenceFirst, isPdfUrl, keepCitationTail, keepGroups, latinNames, primarySource, shownAka, sourceType, splitItalic, splitTitle, type SourceType } from '../lib/supplementDisplay';
 import { isManufacturerOnly, sourceDisplayName, supplementName, type SupplementSource } from '../lib/supplements';
 import { CONTENT_MAX_WIDTH, useColors } from '../theme';
 
@@ -108,11 +108,12 @@ export default function SupplementScreen() {
   if (s.foods) optional.push({ key: 'foods', title: t('supplements.foodsTitle'), text: s.foods[locale] });
   if (s.forms) optional.push({ key: 'forms', title: t('supplements.formsTitle'), text: s.forms[locale] });
 
+  const aka = shownAka(s, locale);
   const terms =
-    s.aka && s.aka.length > 0 ? (
+    aka.length > 0 ? (
       <Meta>
         {t('supplements.ed.searchTerms')}
-        {splitItalic(s.aka.join(', '), names).map((p, i) => (
+        {splitItalic(aka.join(', '), names).map((p, i) => (
           <Text key={i} style={p.italic ? { fontStyle: 'italic' } : undefined}>
             {p.italic ? p.text : keepGroups(p.text)}
           </Text>

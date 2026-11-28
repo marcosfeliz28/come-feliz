@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, useWindowDimensions, View, type ListRenderItemInfo } from 'react-native';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { Text } from '../components/typography';
 
 import { FoodRow } from '../components/FoodRow';
@@ -37,9 +38,15 @@ const keyExtractor = (row: Row) => row.key;
 const foodRows = (section: string, items: FoodItem[]): Row[] =>
   items.map((item, i) => ({ kind: 'food', key: `${section}:${item.key}`, item, divider: i > 0, last: i === items.length - 1 }));
 
+/** Below this width «Arma tu plato» leaves the lane for a row of its own. */
+const NARROW_MAX = 430;
+/** Width of the fade at the right edge of the shortcut lane. */
+const LANE_FADE = 32;
+
 export default function AddScreen() {
   const { t } = useTranslation();
   const c = useColors();
+  const { width } = useWindowDimensions();
   const locale = currentLocale();
   // `photo`: a photo saved to log later (improvement 28), shown as a reminder of what was eaten.
   // `pending`: the id of a photo saved to log later; its file is looked up on this phone (never taken from the link).
@@ -235,6 +242,33 @@ export default function AddScreen() {
     .map((icon) => actions.find((a) => a.icon === icon))
     .filter((a): a is (typeof actions)[number] => !!a);
   const more = actions.filter((a) => !TILE_ICONS.has(a.icon));
+  // Narrow phones (ChatGPT, sala 28 Nov 12:30): «Arma tu plato» gets a whole row of its own, the rest stays in the lane.
+  const plateAction = width < NARROW_MAX ? more.find((a) => a.icon === 'restaurant-outline') : undefined;
+  const lane = plateAction ? more.filter((a) => a !== plateAction) : more;
+  const chip = (a: (typeof actions)[number], full = false) => (
+    <Pressable
+      key={a.label}
+      onPress={a.onPress}
+      accessibilityRole="button"
+      style={({ pressed, focused }: { pressed: boolean; focused?: boolean }) => ({
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: full ? 'center' : undefined,
+        gap: 6,
+        minHeight: 48,
+        paddingHorizontal: spacing.lg,
+        borderRadius: radius.md,
+        backgroundColor: c.primarySoft,
+        // Visible keyboard focus on the web; the transparent border keeps the size the same without it.
+        borderWidth: 2,
+        borderColor: focused ? c.primary : 'transparent',
+        opacity: pressed ? 0.7 : 1,
+      })}
+    >
+      <Ionicons name={a.icon} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
+      <Text style={{ flexShrink: 1, color: c.primary, fontWeight: '700', fontSize: font.small + 1 }}>{a.label}</Text>
+    </Pressable>
+  );
 
   const empty =
     shown === 'favorites' ? (
@@ -294,28 +328,24 @@ export default function AddScreen() {
           }
         />
         <QuickTiles quick={tiles} />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
-          {more.map((a) => (
-            <Pressable
-              key={a.label}
-              onPress={a.onPress}
-              accessibilityRole="button"
-              style={({ pressed }) => ({
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 6,
-                minHeight: 48,
-                paddingHorizontal: spacing.lg,
-                borderRadius: radius.md,
-                backgroundColor: c.primarySoft,
-                opacity: pressed ? 0.7 : 1,
-              })}
-            >
-              <Ionicons name={a.icon} size={18} color={c.primary} accessibilityElementsHidden importantForAccessibility="no" />
-              <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.small + 1 }}>{a.label}</Text>
-            </Pressable>
-          ))}
-        </ScrollView>
+        {plateAction ? chip(plateAction, true) : null}
+        {lane.length > 0 && (
+          <View>
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm, paddingRight: LANE_FADE }}>
+              {lane.map((a) => chip(a))}
+            </ScrollView>
+            {/* The lane fades out at the right edge: a visible sign that it slides. */}
+            <Svg pointerEvents="none" width={LANE_FADE} height="100%" style={{ position: 'absolute', right: 0, top: 0, bottom: 0 }}>
+              <Defs>
+                <LinearGradient id="laneFade" x1="0" y1="0" x2="1" y2="0">
+                  <Stop offset="0" stopColor={c.background} stopOpacity={0} />
+                  <Stop offset="1" stopColor={c.background} stopOpacity={1} />
+                </LinearGradient>
+              </Defs>
+              <Rect width="100%" height="100%" fill="url(#laneFade)" />
+            </Svg>
+          </View>
+        )}
         {!searching && (
           <Segmented<Tab>
             value={tab === 'search' ? 'recent' : tab}

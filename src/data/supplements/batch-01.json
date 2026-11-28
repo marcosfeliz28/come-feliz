@@ -2694,7 +2694,8 @@
       "es": "Espirulina (alga azul-verde)",
       "en": "Spirulina (blue-green algae)"
     },
-    "aka": ["alga espirulina", "Spirulina platensis", "algas verdeazules", "spirulina algae", "blue-green algae"],
+    "aka": ["alga espirulina", "Spirulina platensis", "algas verdeazules"],
+    "akaEn": ["spirulina algae", "Spirulina platensis", "blue-green algae"],
     "category": "otros",
     "what": {
       "es": "Grupo de bacterias (cianobacterias) conocidas como algas azul-verdes. La espirulina es una de ellas y se vende en polvo o tabletas.",

@@ -27,6 +27,8 @@ export type Supplement = {
   id: string;
   name: { es: string; en: string };
   aka?: string[];
+  /** Search terms shown on the English screen instead of `aka`, when present. Search still uses both lists. */
+  akaEn?: string[];
   category: SupplementCategory;
   what: { es: string; en: string };
   usedFor: { es: string[]; en: string[] };
@@ -148,6 +150,7 @@ const ENTRY_KEYS = [
   'id',
   'name',
   'aka',
+  'akaEn',
   'category',
   'what',
   'usedFor',
@@ -295,6 +298,8 @@ function parseOne(raw: unknown, index: number): Supplement {
 
   let aka: string[] | undefined;
   if (raw.aka !== undefined) aka = list(raw.aka, `${at}.aka`, 1, 8, 2, 60);
+  let akaEn: string[] | undefined;
+  if (raw.akaEn !== undefined) akaEn = list(raw.akaEn, `${at}.akaEn`, 1, 8, 2, 60);
 
   const category = raw.category;
   if (typeof category !== 'string' || !SUPPLEMENT_CATEGORIES.includes(category as SupplementCategory)) {
@@ -402,6 +407,7 @@ function parseOne(raw: unknown, index: number): Supplement {
     reviewed: false,
   };
   if (aka) out.aka = aka;
+  if (akaEn) out.akaEn = akaEn;
   if (howToTake) out.howToTake = howToTake;
   if (sideEffects) out.sideEffects = sideEffects;
   if (interactions) out.interactions = interactions;
@@ -471,7 +477,7 @@ export function searchSupplements(
   }
   const scored: { s: Supplement; score: number }[] = [];
   for (const s of pool) {
-    const names = norm([s.name[locale], supplementName(s, locale), ...(s.aka ?? [])].join(' '));
+    const names = norm([s.name[locale], supplementName(s, locale), ...(s.aka ?? []), ...(s.akaEn ?? [])].join(' '));
     const other = norm(
       [s.name[locale === 'es' ? 'en' : 'es'], s.what[locale], ...s.usedFor[locale]].join(' '),
     );
