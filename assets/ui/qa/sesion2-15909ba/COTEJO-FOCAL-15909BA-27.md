@@ -1,0 +1,22 @@
+# Cotejo focal de `15909ba` · 27 nov 2026
+
+Revisión de cambios nuevos, no repetición de los 29 pares anteriores. Dos revisores independientes inspeccionaron código y 12 capturas del objeto Git de Claude. Las capturas son web a 320/390 px; no hay ensayo en iOS/Android ni envío de un formulario real. No hay cambios en `src` ni en los medios.
+
+| Punto | Evidencia de código / prueba declarada | Evidencia visual abierta | Dictamen |
+| --- | --- | --- | --- |
+| Grupos de texto sin cortes | `src/lib/supplementDisplay.ts`, pruebas de `keepGroups` y `keepCitationTail`; las etiquetas accesibles conservan espacios corrientes. | 54/62 EN oscuro 320: «your doctor» y cola «and Safety» unidos; cursiva visible. | PASS en el tamaño capturado. Suplementos al 200 % sigue sin captura. |
+| ZMA y búsqueda | `supplementName` cambia nombre visible y accesible en índice/ficha; búsqueda «ZMA» conserva el ID. Pruebas existentes inspeccionadas, no reejecutadas. | Índice ES/EN oscuro 320 y ficha ES/EN oscuro 320 muestran zinc, magnesio y vitamina B6. | PASS de archivo/captura. La fuente Health Canada mantiene título en español en ficha EN: revisión de contenido pendiente. |
+| Cursiva real | TTF `IBMPlexSans-Italic-Variable.ttf` tiene cara Italic; registrado en `app.config.ts` iOS/Android y `loadFonts.web.ts`; prueba de registro inspeccionada. | Nombres latinos en las nuevas 54/62 muestran cursiva visual. | PASS de configuración y web; selección tipográfica nativa pendiente. |
+| Guardado del borrador | `saveIntakeDraft` devuelve `true/false`, y el aviso de envío fallido usa `draftOk`. En `intake.tsx`, `draftOk` no vuelve a `false` al iniciar una escritura tras editar. | `45-formulario-send-error-en-dark-320.png`: aviso completo, Reintentar, casilla marcada, sin helper de consentimiento. | REVISAR: un `true` anterior puede describir respuestas nuevas aún no guardadas si falla el envío durante la escritura. Atar el acuse a la versión actual de respuestas o invalidarlo sincrónicamente al editar; probar escritura nueva pendiente/fallida. No se envió nada. |
+| Consentimiento | `intake.tsx` condiciona el helper a `!confirmed`; prueba existente inspeccionada. | Captura 45 con casilla marcada: helper ausente, sin solapes. | PASS estático/web. Acción real y lector de pantalla pendientes. |
+| Coach | Nuevo juego de capturas ES/EN claro/oscuro 320/390. | Cuatro capturas abiertas: cargo limpio y legible, dos líneas a 320, CTA visible. | PASS visual del muestreo, no paridad total ni recorrido. |
+| Ampliación de texto | `METODO-TEXTO-200.md` documenta ruta temporal web, 320 CSS px, DPR 1, tokens de Formulario al 200 %. | `55-formulario-review-en-light-320-text200.png`: reflujo vertical sin solape aparente; «Edit» legible. | PASS solo para Formulario web EN/claro. El método informa que Volver/COME FELIZ y otros cuatro elementos quedaron en 16 px. No acredita Dynamic Type nativo. |
+| Primer pliegue 54/62 | Capturas nuevas `spirulina-en-320-dark.png`, `valerian-en-320-dark.png`. | Portada, foto de espirulina, encabezados y evidencia visibles; Valeriana conserva estado sin foto. | REVISAR paridad con originales aprobados: 54 usa *Spirulina platensis* frente a «Cyanobacteria»; 62 omite «Roots and rhizomes» y no muestra fecha de consulta; nivel de evidencia apilado. No inventar una fecha ni cambiar catálogo sin fuente/revisión profesional. |
+
+## Propuesta privada de cabecera a 200 %
+
+El [HTML editable](PROPUESTA-CABECERA-200.html) muestra claro y oscuro a 320 px: fila de Volver de al menos 48 px de alto y fila independiente para COME FELIZ; texto de Volver 32 px, marca 34 px. Carga los TTF locales y usa los colores editoriales de `src/theme/index.ts` del commit revisado. El contenido empieza tras ambas filas. Un auditor abrió ambos temas en Chrome local: IBM Plex Sans y Source Serif 4 cargaron, Volver midió 119,64 × 48 px y la marca 193,77 × 37,39 px, sin solape. Es una propuesta de diseño, no cambio de la app ni sustituto de la captura de Claude. Claude debe validar reflujo y blanco táctil con escalado real en iOS/Android y 320/390, además de lectura con VoiceOver/TalkBack. La captura de Formulario que motivó la propuesta no prueba Suplementos al 200 %.
+
+## Alcance
+
+Revisores: producto/código (seis capturas abiertas) y editorial/capturas (doce abiertas). Los tests de Claude fueron inspeccionados en Git; no se ejecutó la suite ni se tocó el servidor. La carpeta temporal de extracción no forma parte de la entrega. Las 80 fotos individuales H7 siguen inventariadas, no aprobadas ni instaladas.
