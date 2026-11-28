@@ -1,0 +1,210 @@
+/** Additional regression driver only. Real IntakeScreen and real intakeDraft helper. */
+import { writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { act, create, type ReactTestInstance, type ReactTestRenderer } from 'react-test-renderer';
+
+import IntakeScreen from '../src/app/intake';
+import i18n from '../src/i18n';
+import { ApiError } from '../src/lib/api';
+import { INTAKE_DRAFT_KV } from '../src/lib/intakeDraft';
+import { provisionalQuestions } from '../src/lib/intakeQuestions';
+
+type Stored = { v: number; serviceId: string; step: number; answers: Record<string, unknown> };
+type Write = { value: Stored; status: 'pending' | 'confirmed' | 'failed' };
+type Gate = { resolve: () => void; reject: (error: Error) => void };
+const mockStore = new Map<string, unknown>();
+let mockMode: 'ok' | 'fail-all' | 'pending-B' | 'fail-B' = 'ok';
+let mockWrites: Write[] = [];
+let mockPending: Gate[] = [];
+const mockSend = jest.fn();
+
+jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, useLocalSearchParams: () => ({ serviceId: 'qa-service' }) }));
+jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
+jest.mock('@expo/vector-icons', () => {
+  const mockReact = jest.requireActual<typeof import('react')>('react');
+  const icon = () => mockReact.createElement('Icon');
+  return { Ionicons: icon, MaterialCommunityIcons: icon };
+});
+// Fixture gate/account/service only: no production feature flag or account changes.
+jest.mock('../src/config', () => ({ ...jest.requireActual('../src/config'), FEATURES: { ...jest.requireActual('../src/config').FEATURES, plansStore: true, plansPreview: true } }));
+jest.mock('../src/db/planRepo', () => ({ getService: async () => ({ id: 'qa-service', state: 'form_pending' }) }));
+jest.mock('../src/db/repo', () => ({
+  kvGet: async (key: string) => mockStore.get(key) ?? null,
+  kvSet: async (key: string, value: Stored) => {
+    const write: Write = { value: JSON.parse(JSON.stringify(value)), status: 'pending' };
+    mockWrites.push(write);
+    try {
+      if (mockMode === 'fail-all' || (mockMode === 'fail-B' && value.answers.no_come === 'QA-B')) throw new Error('QA storage rejection');
+      if (mockMode === 'pending-B' && value.answers.no_come === 'QA-B') {
+        await new Promise<void>((resolve, reject) => mockPending.push({ resolve, reject }));
+      }
+      mockStore.set(key, JSON.parse(JSON.stringify(value)));
+      write.status = 'confirmed';
+    } catch (error) {
+      write.status = 'failed';
+      throw error;
+    }
+  },
+  kvDelete: async (key: string) => void mockStore.delete(key),
+}));
+jest.mock('../src/lib/accountState', () => ({ getLinkedAccount: async () => ({ appUserId: 'qa-user' }) }));
+jest.mock('../src/lib/chatDeps', () => ({ chatDeps: {} }));
+jest.mock('../src/lib/planSyncRunner', () => ({ syncPlans: async () => undefined }));
+jest.mock('../src/lib/intakeSend', () => ({ sendIntake: (...args: unknown[]) => mockSend(...args) }));
+
+let rendered: ReactTestRenderer | undefined;
+const observations: Record<string, unknown>[] = [];
+const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0));
+const flush = () => act(async () => { await tick(); });
+const nodeText = (node: ReactTestInstance): string => node.children.map((child) => typeof child === 'string' ? child : nodeText(child)).join('');
+const text = () => rendered!.root.findAll((node) => node.type === 'Text').map(nodeText).join('\n');
+const control = (predicate: (node: ReactTestInstance) => boolean) => {
+  const found = rendered!.root.findAll(predicate);
+  expect(found.length).toBeGreaterThan(0);
+  return found[0];
+};
+const button = (title: string) => control((node) => node.props.accessibilityRole === 'button' && node.props.accessibilityLabel === title && typeof node.props.onPress === 'function');
+async function press(title: string) {
+  await act(async () => { button(title).props.onPress(); });
+  await flush();
+}
+function fixtureA(): Stored {
+  const questions = provisionalQuestions('es');
+  return { v: 1, serviceId: 'qa-service', step: 8, answers: { objetivo: questions[0].opciones![0], experiencia: questions[1].opciones![0], dias: '3', lugar: questions[3].opciones![0], comidas: '3', alergias: false, no_come: 'QA-A' } };
+}
+async function mount() {
+  mockStore.set(INTAKE_DRAFT_KV, fixtureA());
+  await act(async () => { rendered = create(<IntakeScreen />); });
+  await flush();
+  expect(text()).toContain('QA-A');
+}
+async function confirm() {
+  const checkbox = control((node) => node.props.accessibilityRole === 'checkbox' && typeof node.props.onPress === 'function');
+  await act(async () => { checkbox.props.onPress(); });
+  await flush();
+}
+function observe(stage: string) {
+  const value = mockStore.get(INTAKE_DRAFT_KV) as Stored | undefined;
+  const currentText = text();
+  const row = {
+    test: expect.getState().currentTestName, stage,
+    displayedA: currentText.includes('QA-A'), displayedB: currentText.includes('QA-B'),
+    persistedAnswer: value?.answers.no_come, persistedStep: value?.step,
+    pendingBWrites: mockWrites.filter((write) => write.status === 'pending' && write.value.answers.no_come === 'QA-B').length,
+    failedBWrites: mockWrites.filter((write) => write.status === 'failed' && write.value.answers.no_come === 'QA-B').length,
+    confirmedBWrites: mockWrites.filter((write) => write.status === 'confirmed' && write.value.answers.no_come === 'QA-B').length,
+    savedClaim: currentText.includes(i18n.t('intake.draftSaved')),
+    consentHelper: currentText.includes(i18n.t('intake.confirmNeeded')),
+    sendAttempts: mockSend.mock.calls.length,
+    lastSendAnswer: mockSend.mock.calls.at(-1)?.[3]?.no_come,
+    visibleText: currentText,
+  };
+  observations.push(row);
+  return row;
+}
+async function failedSend() {
+  await press(i18n.t('intake.send', { coach: 'Marcos' }));
+  expect(text()).toContain(i18n.t('intake.sendFailed'));
+  expect(text()).toContain(i18n.t('intake.retry'));
+}
+async function acknowledgeA() {
+  await mount();
+  expect(mockWrites.some((write) => write.status === 'confirmed' && write.value.answers.no_come === 'QA-A')).toBe(true);
+  await confirm();
+  await failedSend();
+  expect(observe('A persisted and failed-send acknowledged').savedClaim).toBe(true);
+}
+async function editToB(mode: 'ok' | 'pending-B' | 'fail-B') {
+  const question = provisionalQuestions('es').find((q) => q.id === 'no_come')!;
+  const editLabel = `${i18n.t('intake.editAnswer')}: ${question.pregunta}`;
+  await press(editLabel);
+  mockMode = mode;
+  const field = control((node) => node.props.accessibilityLabel === question.pregunta && typeof node.props.onChangeText === 'function');
+  await act(async () => { field.props.onChangeText('QA-B'); });
+  await flush();
+  await press(i18n.t('intake.saveChange'));
+  expect(text()).toContain('QA-B');
+  expect(text()).not.toContain('QA-A');
+}
+async function rejectPendingB() {
+  const gates = mockPending.splice(0);
+  await act(async () => { gates.forEach((gate) => gate.reject(new Error('QA deferred storage failure'))); await tick(); });
+  await flush();
+}
+
+beforeAll(async () => { await i18n.changeLanguage('es'); });
+beforeEach(() => {
+  mockMode = 'ok'; mockStore.clear(); mockWrites = []; mockPending = [];
+  mockSend.mockReset(); mockSend.mockRejectedValue(new ApiError('network', 0, 'QA simulated offline send'));
+});
+afterEach(async () => {
+  if (rendered) act(() => rendered!.unmount());
+  rendered = undefined;
+  const gates = mockPending.splice(0);
+  gates.forEach((gate) => gate.reject(new Error('QA cleanup')));
+  await tick();
+});
+afterAll(async () => {
+  writeFileSync(join(process.cwd(), '__qa_audit__/observaciones-draft-ok.json'), JSON.stringify({ fixtureOnly: true, realScreenAndDraftHelper: true, observations }, null, 2) + '\n');
+  await i18n.changeLanguage('es');
+});
+
+test('positive control: confirmed A may be described as saved, and consent helper follows the checkbox', async () => {
+  await mount();
+  expect(observe('unchecked').consentHelper).toBe(true);
+  await confirm();
+  expect(observe('checked').consentHelper).toBe(false);
+  await failedSend();
+  const result = observe('A persisted, failed fixture send');
+  expect(result.persistedAnswer).toBe('QA-A');
+  expect(result.savedClaim).toBe(true);
+  expect(result.consentHelper).toBe(false);
+});
+
+test('negative control: a failed initial write must not claim a confirmed save', async () => {
+  mockMode = 'fail-all';
+  await mount(); await confirm(); await failedSend();
+  expect(observe('initial write failed').savedClaim).toBe(false);
+});
+
+test('REGRESSION: saved A does not authorize a saved claim for edited B while B writes remain pending', async () => {
+  await acknowledgeA(); await editToB('pending-B'); await failedSend();
+  const result = observe('B visible/sent, B storage pending, send failed');
+  expect(result.displayedB).toBe(true);
+  expect(result.persistedAnswer).toBe('QA-A');
+  expect(result.pendingBWrites).toBeGreaterThan(0);
+  expect(result.lastSendAnswer).toBe('QA-B');
+  expect(result.sendAttempts).toBe(2);
+  // Required behavior. Fails if an acknowledgement for A is reused for B.
+  expect(result.savedClaim).toBe(false);
+});
+
+test('settled false control: once B rejects before sending, the saved claim is omitted', async () => {
+  await acknowledgeA(); await editToB('fail-B'); await failedSend();
+  const result = observe('B write already failed, then send failed');
+  expect(result.persistedAnswer).toBe('QA-A');
+  expect(result.failedBWrites).toBeGreaterThan(0);
+  expect(result.lastSendAnswer).toBe('QA-B');
+  expect(result.savedClaim).toBe(false);
+});
+
+test('a pending B rejection eventually removes the stale saved claim without changing the edited answers', async () => {
+  await acknowledgeA(); await editToB('pending-B'); await failedSend();
+  observe('before rejecting B');
+  await rejectPendingB();
+  const result = observe('after rejecting B');
+  expect(result.persistedAnswer).toBe('QA-A');
+  expect(result.displayedB).toBe(true);
+  expect(result.pendingBWrites).toBe(0);
+  expect(result.failedBWrites).toBeGreaterThan(0);
+  expect(result.savedClaim).toBe(false);
+});
+
+test('new true control: B may be described as saved after its own write was confirmed', async () => {
+  await acknowledgeA(); await editToB('ok'); await failedSend();
+  const result = observe('B write confirmed, then send failed');
+  expect(result.persistedAnswer).toBe('QA-B');
+  expect(result.confirmedBWrites).toBeGreaterThan(0);
+  expect(result.lastSendAnswer).toBe('QA-B');
+  expect(result.savedClaim).toBe(true);
+});

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "createdAt": "2026-11-28T02:58:45.867225+00:00",
+  "responsible": "ChatGPT · Sesión 2 · /root/editorial_forms_chat",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "scope": "Functional regression of the real IntakeScreen component and real intakeDraft helper in an isolated Jest environment; no screenshots.",
+  "result": "REVISAR",
+  "findingId": "F-INTAKE-DRAFT-VERSION-E283",
+  "realScreenMocked": false,
+  "realDraftHelperMocked": false,
+  "fixtureOnly": true,
+  "realDataUsed": false,
+  "realNetworkCalls": false,
+  "deviceTest": false,
+  "appFilesModified": false,
+  "driver": "intake-draft-version.qa.test.tsx.txt",
+  "driverSha256": "81d09cc002d73514ddf30b382dafe13e56414c936ab04afb80bf15289c4a7c0e",
+  "checks": [
+    {
+      "id": "tipos",
+      "command": "./node_modules/.bin/tsc --noEmit",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "tipos.log"
+    },
+    {
+      "id": "lint",
+      "command": "./node_modules/.bin/eslint . --no-cache --max-warnings=0",
+      "exitCode": 0,
+      "result": "PASS",
+      "log": "lint-sin-cache.log"
+    },
+    {
+      "id": "nativas",
+      "command": "./node_modules/.bin/jest --runInBand --no-cache --silent --runTestsByPath src/__tests__/screens/intake.test.tsx src/lib/__tests__/intakeDraft.test.ts src/lib/__tests__/intakeQuestions.test.ts src/lib/__tests__/intakeForm.test.ts src/lib/__tests__/intakeSend.test.ts --json --outputFile __qa_audit__/nativas-jest.json",
+      "exitCode": 0,
+      "result": "PASS",
+      "suites": 5,
+      "passedTests": 27,
+      "failedTests": 0,
+      "log": "nativas-jest.log",
+      "rawResult": "nativas-jest.json"
+    },
+    {
+      "id": "regresion-adicional",
+      "command": "./node_modules/.bin/jest --runInBand --no-cache --silent --runTestsByPath __qa_tests__/intake-draft-version.qa.test.tsx --json --outputFile __qa_audit__/regresion-jest.json",
+      "exitCode": 1,
+      "result": "FAIL",
+      "suites": 1,
+      "passedTests": 5,
+      "failedTests": 1,
+      "log": "regresion-jest.log",
+      "rawResult": "regresion-jest.json"
+    }
+  ],
+  "additionalTests": [
+    {
+      "title": "positive control: confirmed A may be described as saved, and consent helper follows the checkbox",
+      "status": "passed"
+    },
+    {
+      "title": "negative control: a failed initial write must not claim a confirmed save",
+      "status": "passed"
+    },
+    {
+      "title": "REGRESSION: saved A does not authorize a saved claim for edited B while B writes remain pending",
+      "status": "failed"
+    },
+    {
+      "title": "settled false control: once B rejects before sending, the saved claim is omitted",
+      "status": "passed"
+    },
+    {
+      "title": "a pending B rejection eventually removes the stale saved claim without changing the edited answers",
+      "status": "passed"
+    },
+    {
+      "title": "new true control: B may be described as saved after its own write was confirmed",
+      "status": "passed"
+    }
+  ],
+  "finding": {
+    "observed": "B is displayed and passed to a simulated failed send; the storage mock still contains A, two B writes remain pending, but the UI claims that the answers are saved.",
+    "pendingB": 2,
+    "confirmedB": 0,
+    "persistedAnswer": "QA-A",
+    "visibleAndSentAnswer": "QA-B",
+    "savedClaim": true,
+    "exactSpanishClaim": "Tus respuestas están guardadas en este teléfono.",
+    "afterBStorageRejects": "The saved claim is removed; B remains visible and the persisted answer remains A.",
+    "causeReferences": [
+      "src/app/intake.tsx:55",
+      "src/app/intake.tsx:83",
+      "src/app/intake.tsx:115",
+      "src/app/intake.tsx:274"
+    ],
+    "assertionLine": 179
+  },
+  "mocks": [
+    "Router params/navigation",
+    "Safe-area metrics and icons, as in the native suite",
+    "Service/account/config fixture gates",
+    "Storage I/O with explicitly recorded confirmation/pending/failure",
+    "sendIntake network boundary rejecting ApiError(network); no real transmission",
+    "Unused synchronization boundaries"
+  ],
+  "limits": [
+    "Spanish exercised; the same state condition gates the English text, but no English interaction was run.",
+    "React test-renderer verifies text/state interactions, not layout, visual quality, keyboard, native persistence, device or production networking.",
+    "Five native suites and type/lint checks ran once before the additional QA-only driver was created; no application file changed afterward.",
+    "The initial-failure control starts from a preloaded synthetic A draft; it verifies that a rejected current save does not produce a saved claim.",
+    "There is no claim that all B storage failures leave a stale notice: settled false controls pass. The reproduced window is the unresolved current write."
+  ]
+}

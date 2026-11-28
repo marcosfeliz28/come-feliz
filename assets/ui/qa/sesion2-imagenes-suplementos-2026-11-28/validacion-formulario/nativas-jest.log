@@ -1,0 +1,11 @@
+PASS src/__tests__/screens/intake.test.tsx (14.305 s)
+PASS src/lib/__tests__/intakeSend.test.ts
+PASS src/lib/__tests__/intakeDraft.test.ts
+PASS src/lib/__tests__/intakeQuestions.test.ts
+PASS src/lib/__tests__/intakeForm.test.ts
+
+Test Suites: 5 passed, 5 total
+Tests:       27 passed, 27 total
+Snapshots:   0 total
+Time:        16.275 s
+Test results written to: __qa_audit__/nativas-jest.json

@@ -1,0 +1,28 @@
+{
+  "checkedAt": "2026-11-28T02:58:45.866430+00:00",
+  "sourceCommit": "e2832b5d855a60692af14e2f948c78b3bc53d36d",
+  "responsible": "ChatGPT · Sesión 2 · /root/editorial_forms_chat",
+  "originalFilesChecked": 820,
+  "changedOriginalFiles": [],
+  "originalGitBlobVerification": "Every extracted file was verified against its Git blob during preparation; final SHA-256 comparison against that baseline is unchanged.",
+  "criticalSha256": {
+    "src/app/intake.tsx": "123b0661d8ea2b2353ba3d1c553d681f8e0ff7de2af82ca643d7d9457cea6508",
+    "src/lib/intakeDraft.ts": "a85feaa4cac96951c85ce33bfbddfd1fb44e05db15f24ddfafacb81057e0f83f",
+    "src/__tests__/screens/intake.test.tsx": "28470a26077fe33845c5b9cee1022651e939a3fa903e02a337819a872a0c2a7d",
+    "package.json": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+    "package-lock.json": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4"
+  },
+  "extraFilesScope": [
+    "__qa_tests__/intake-draft-version.qa.test.tsx",
+    "__qa_audit__/"
+  ],
+  "dependencyInstallationPerformed": false,
+  "dependencyReuse": {
+    "path": "/workspace/come-feliz-qa-191584d/node_modules",
+    "packageAndLockIdenticalToOldCopy": true,
+    "packageSha256": "01e035dbf53da4a4ba073cd89e5725d7cd4d22a1b754b81ffb3f0b413d5e723c",
+    "lockSha256": "0516530d2a289ac11148ff8813166a49b21d0bc875155721960c30ae811672c4"
+  },
+  "visualBranchSrcStatus": "git status --short src returned no changes",
+  "otherIsolatedCopyEdited": false
+}

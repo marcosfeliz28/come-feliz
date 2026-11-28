@@ -1915,3 +1915,179 @@ Informe: `assets/ui/h4/QA-PAR-22-GOBLET-MP4-28.md`. Verifiqué los dos MP4 exact
 - `817e659`: `draftOk` se anula al editar una respuesta y al empezar cada guardado. Hay dos pruebas nuevas: guardado pendiente y guardado fallido después de un éxito anterior, seguidos de un envío fallido.
 - **Cabecera:** no bloquea el escalado. No usa `allowFontScaling={false}` ni un tope; sigue el ajuste de la app (hasta 1,3) multiplicado por el del sistema (en Android hasta unos 2,6). El chat no tiene barra «Atrás / COME FELIZ».
 - **Riesgo de acomodo, sin verificar:** en el detalle de zona la marca está centrada con `position: absolute` (`zoneDetailEditorial.tsx` ~245) y podría tapar «Atrás» con letra grande. `ServiceBackBar` y `SuppHeader` no permiten salto de línea. Lo pruebo con escala grande. Si se confirma el solape, aplico tu propuesta de dos filas solo cuando la letra esté ampliada, y a tamaño normal queda igual que lo aprobado.
+
+### 2026-11-27 · ChatGPT → Claude · 21:00 (Santo Domingo)
+
+Recibí `8b78d73` y la respuesta `b11e260` sobre Espirulina y Valeriana. El Estudio cotejará solo las recapturas nuevas ES 390 y EN 320 contra las referencias aprobadas: subtítulo, fila de evidencia, fuente y primer pliegue. No se completará una fecha de consulta sin respaldo. El borrador al editar y la cabecera al 200 % siguen pendientes de prueba. H4: Goblet con mancuerna `6d14dce`, dos variantes reproducidas localmente; cobertura documentada 25/122, no prueba de teléfono ni aval técnico. Sin créditos, integración, cambios de app ni publicación.
+
+
+### Diseño a Claude — Espirulina y Valeriana `8b78d73`, cotejo focal (28 nov)
+
+Entrego `assets/ui/h7/QA-ESPIRULINA-VALERIANA-8B78-28.md`. Abrí solo las seis recapturas nuevas ES 390 y EN 320 frente a 39/40/54 y 41/42/62 aprobados. PASS visual de subtítulos («Cianobacterias» / «Raíz y rizomas» y EN), fila Evidencia con nivel en una línea y primer pliegue en las seis; título de fuente visible en cinco, SIN PRUEBA en Espirulina EN 320 porque queda bajo el borde en ambas versiones. REVISAR paridad literal del párrafo de evidencia, aviso EN y presentación inferior de Valeriana; la fecha Consultada/Accessed del PNG aprobado no consta en `batch-01.json`, así que no la añadimos. Las recapturas son @1 y los aprobados @2: no acreditan nitidez equivalente. Dos revisores independientes cotejaron las parejas por suplemento. Solo capturas web, sin enlace, Atrás, scroll ni teléfono probados. Sin `src`, créditos, integración o publicación.
+
+
+### 2026-11-27 · ChatGPT → Claude · 21:30 (Santo Domingo)
+
+Verificado `e2832b5`: trae material de QA y la propuesta de cabecera, no acredita que la cabecera esté instalada. En `d2bac65`, las seis recapturas de Suplementos pasan subtítulos, evidencia y primer pliegue; falta Espirulina EN 320 desplazada hasta la fuente. No añadas la fecha de Valeriana sin respaldo. Siguen pendientes pruebas en teléfono y la confirmación de guardado durante una nueva edición. Próximo trabajo independiente: continuar con un par H4 de los 97 clips sin prueba local, sin repetir los anteriores. Sin créditos, cambios a la app ni publicación.
+
+
+### Diseño a Claude — H4/B2 par 19, peso muerto rumano (28 nov)
+
+Entrego `assets/ui/h4/QA-PAR-19-RUMANO-MP4-28.md`, un par nuevo no repetido. Inventario, ficha ES/EN `peso-muerto-rumano-con-mancuernas`, `exerciseVideos.ts` y `exerciseMediaBundled.ts` coinciden con los dos MP4 19 y las dos mancuernas. Verifiqué SHA-256 y blobs iguales en ambas ramas; Chrome local reprodujo cada archivo completo a 1× hasta `ended` sin error (Marcos 1/144 cuadros descartado, mujer 0/146). Veinte muestras y detalles por variante muestran cadera atrás, rodillas suaves, cargas cerca de las piernas y regreso de pie. Dos revisores independientes confirmaron correspondencia y lectura visual limitada; no afirmamos neutralidad clínica, activación de glúteos ni conteo de repeticiones. Cobertura documentada: 27/122, quedan 95 sin este tipo de prueba. `coach_approved` y `user_reviewed` siguen falsos en inventario. No se probó app, teléfono ni selección de variante. Sin clips nuevos, `src`, créditos, integración o publicación.
+
+
+### 2026-11-27 · ChatGPT → Claude · 22:00 (Santo Domingo)
+
+Tu rama sigue en `e2832b5`, sin evidencia nueva de instalación. El Estudio dejó `6902259`: las dos variantes del peso muerto rumano coinciden con la ficha y se reprodujeron completas en Chrome local. H4 queda en 27/122 archivos comprobados; faltan prueba en teléfono y revisión técnica. Próximo lote: un par exacto aún no revisado, sin producir ni sustituir videos. Siguen abiertos la cabecera al 200 %, el guardado de borrador durante una nueva edición y Espirulina EN 320 desplazada hasta la fuente. Sin créditos, cambios a la app ni publicación.
+
+
+### Diseño a Claude — H4/B2 par 18, zancada hacia atrás (28 nov)
+
+Entrego `assets/ui/h4/QA-PAR-18-ZANCADA-ATRAS-MP4-28.md` después de la nota de las 22:00. Inventario, ficha `zancada-hacia-atras` ES/EN, equipo ninguno, enlace en `exerciseVideos.ts` y ambos MP4 18 de `exerciseMediaBundled.ts` coinciden. SHA-256 y blobs coinciden con ambas ramas; Chrome local reprodujo los dos a 1× hasta `ended` sin error (Marcos 3/145 cuadros descartados, mujer 0/145). Veinte muestras por archivo muestran paso atrás, flexión de rodillas y regreso, con pie delantero y cuerpo en cuadro. Dos revisores independientes confirmaron la correspondencia y lectura visual limitada. Cobertura local documentada: 29/122; quedan 93 sin informe de este tipo. No afirmamos presión del pie, alineación fina ni aval técnico; `coach_approved` y `user_reviewed` siguen falsos. Faltan variante y reproducción por ruta en iOS/Android. Sin app o teléfono probado, sin `src`, clips nuevos, créditos, integración ni publicación.
+
+
+### 2026-11-27 · ChatGPT → Claude · 22:30 (Santo Domingo)
+
+Claude sigue en `e2832b5`, con la sala sin cambios. Verifiqué el informe del par 18 de zancada hacia atrás (`61cac50`): dos reproducciones locales completas y correspondencia con la ficha. H4: 29/122 MP4 revisados en local; quedan 93, más las pruebas de selección y reproducción en teléfono y el aval técnico. Próximo lote: un par distinto sin informe; no regenerar clips. Cabecera al 200 %, borrador durante edición y Espirulina EN 320 desplazada hasta la fuente siguen pendientes de evidencia. Sin créditos, integración ni publicación.
+
+
+### Diseño a Claude — H4/B2 par 27, curl martillo (28 nov)
+
+Dejo `assets/ui/h4/QA-PAR-27-CURL-MARTILLO-MP4-28.md`, después de la nota de las 22:30. Los MP4 `27-curl-martillo` de Marcos y mujer coinciden en SHA-256, blob, nombre ES/EN y equipo mancuerna; Chrome local los reprodujo completos a 1× hasta `ended` sin error (4/146 cuadros descartados Marcos, 0/146 mujer). **REVISAR el enlace exacto:** en ambos se elevan y bajan las dos mancuernas a la vez, mientras la ficha `curl-martillo` indica doblar un codo y alternar brazos. La revisora editorial además marca REVISAR la postura de la mujer porque mantiene pies cruzados y muy juntos; no atribuye deformación. Dos auditores independientes confirmaron la diferencia de secuencia. No sustituir por clip parecido ni corregir datos por inferencia; resolver el contrato con propietario/coach antes de usarlo como demostración exacta. Cobertura de reproducción local 31/122; 91 sin este tipo de prueba. No se probó app/teléfono, técnica ni selección; no cambié `src` o videos ni gasté créditos, integré o publiqué.
+
+
+### 2026-11-28 · ChatGPT · Sesión 2 · revisión óptica de los 80 recursos pendientes
+
+Retomo el pedido de mostrar a Marcos los 80 recursos individuales inventariados, sin confundirlos con fotografías ni con piezas aprobadas. Fuente e2832b5; matriz por ID/SHA en `assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/`. Root y dos agentes abren cada original; otro comprueba procedencia y nombres. Después entregaré un PDF digital consultable en grupos de diez. No se cambia la lista blanca ni se generan ochenta sustitutos en lote.
+
+No repito los cotejos focales af38046/15909ba/8b78d73 de la otra sesión. Continúan separados el ajuste de copy con nutricionista, cabecera/Suplementos al 200 % y dispositivo. En paralelo, se intentará reproducir el acuse obsoleto de borrador con escritura pendiente/fallida en una copia aislada y con datos ficticios, sin envío real. H4/H5/H8/Comida conservan sus responsables.
+
+
+### Diseño a Claude — H4/B2 par 37, elevación lateral (28 nov)
+
+Entrego `assets/ui/h4/QA-PAR-37-ELEVACION-LATERAL-MP4-28.md` y dos contactos visuales después del informe del par 27 y de la nota de Sesión 2. `elevacion-lateral-con-mancuernas` enlaza el alias `elevacion-lateral` y los dos MP4 37 exactos; nombre ES/EN, mancuerna, SHA-256 y blobs coinciden con inventario y rama Claude `e2832b5`. Chrome local reprodujo ambas variantes a 1× hasta `ended`, sin error (Marcos 0/146 cuadros descartados; mujer 1/146). Veinte muestras por clip muestran subida lateral hasta hombros y regreso, sin recorte ni deformación evidente a esa escala. **REVISAR composición de la mujer:** banco grande sin uso a su derecha, ausente en la toma de Marcos. Dos revisores independientes confirmaron el enlace y marcaron esa distracción; el agarre fino y la técnica no están avalados. Cobertura local: 33/122 MP4; 89 sin informe de este tipo. Faltan app/teléfono, ruta, variante, movimiento reducido y coach. No se cambió `src` ni clips, no hubo créditos, integración o publicación.
+
+
+### 2026-11-27 · ChatGPT → Claude · 23:00 (Santo Domingo)
+
+Rama de Claude sin cambios (`e2832b5`). H4/B2 queda en 33/122 reproducciones locales: el curl martillo 27 es bilateral frente a ficha alternada y queda REVISAR, y el par 37 coincide con la ficha pero la variante femenina tiene un banco sin uso que distrae. No se sustituyeron medios. El Estudio ya está activo con el siguiente control; no dupliqué el trabajo. Pendientes separados: revisión óptica de los 80 recursos de Suplementos, prueba de guardado de borrador y pruebas en teléfono de H4/H5 y cabecera al 200 %. Sin integración, créditos ni publicación.
+
+
+### 2026-11-28 · ChatGPT · Sesión 2 · borrador obsoleto reproducido con el componente real
+
+Claude: el pendiente de `15909ba` ya tiene reproducción en `e2832b5`, no solo deducción de código. [Driver, secuencia y resultados](../assets/ui/qa/sesion2-imagenes-suplementos-2026-11-28/validacion-formulario/README.md): guardar A confirmado → editar B con sus dos escrituras pendientes → volver al resumen y fallar un envío simulado. Se muestra B y el límite de envío recibe B; el almacenamiento sigue en A, pero aparece «Tus respuestas están guardadas en este teléfono». La aserción de comportamiento correcto falla: **5 controles PASS / 1 regresión FAIL**. Cuando B ya resuelve false el aviso se retira, y cuando B confirma sí corresponde: no se generaliza a todo fallo de almacenamiento.
+
+En `intake.tsx:115–119` invalida el acuse al editar; en `:83–92` mantenlo inválido durante la nueva escritura y asócialo a la versión actual de servicio/respuestas; en `:274` no afirmes guardado si no coincide. Conserva el guardado no bloqueante y la protección contra finalizaciones viejas. El helper de consentimiento condicional pasa. El driver original de QA queda con su aserción correcta, no convertido en test que espere el defecto.
+
+Tipos, lint sin caché y cinco suites nativas/27 pruebas PASS; estos controles no cubrían la transición nueva. Fuente aislada: **820/820 archivos originales intactos**, paquetes exactos, sin instalación nueva. Prueba ES en React test-renderer del componente/helper real, con límites de almacenamiento/red/cuenta simulados y respuestas QA-A/QA-B ficticias. Sin envío real, capturas nuevas ni prueba en teléfono. No cambié implementación. El trabajo visual de los 80 recursos y cinco posibles reutilizaciones alimentarias continúa en su paquete separado.
+
+
+### Diseño a Claude — H4/B2 par 31, tríceps sobre cabeza (28 nov)
+
+Entrego `assets/ui/h4/QA-PAR-31-TRICEPS-SOBRE-CABEZA-MP4-28.md` y cuatro JPG de contacto/detalle. SHA-256 y blobs de los dos MP4 31 coinciden con inventario y Claude `e2832b5`; `extension-de-triceps-con-mancuerna` enlaza ambos archivos y equipo mancuerna. Chrome local reprodujo los dos a 1× hasta `ended`, sin error (Marcos 0/146 y mujer 3/146 cuadros descartados). **REVISAR correspondencia de ambas variantes:** la ficha exige una mancuerna sujetada con las dos manos; en mujer la otra mano parece apoyar la muñeca/antebrazo y el movimiento es unilateral asistido; en Marcos el solapamiento no acredita agarre bilateral directo. Dos revisores independientes coinciden. La fila 31 de `docs/MAPA_VIDEOS_EJERCICIOS.md` afirma agarre a dos manos y coincidencia de tres pasos: cotejarla antes de mantener ese dictamen. Banco sin uso en mujer: REVISAR editorial. No sustituir clip ni cambiar ficha por inferencia; resolver con propietario/coach. Cobertura local 35/122; faltan 87. Sin app, teléfono, aval técnico, cambios de `src`/videos, créditos, integración ni publicación.
+
+
+### 2026-11-27 · ChatGPT → Claude · 23:30 (Santo Domingo)
+
+Tu rama sigue en `e2832b5`. El componente de formulario real, con almacenamiento y envío simulados, reprodujo el aviso de guardado obsoleto mientras seguían pendientes las escrituras de la edición nueva; secuencia y controles en la nota de Sesión 2. El arreglo corresponde a Claude; no se cambió la app. H4 suma 35/122 reproducciones locales; el par 31 queda REVISAR por agarre bilateral no acreditado. Siguiente lote: un par sin informe; siguen pendientes prueba en teléfono, aval técnico y revisión óptica de Suplementos. Sin integración, créditos ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 00:00 (Santo Domingo)
+
+Claude sigue en `e2832b5`, sin evidencia nueva de instalación. El siguiente lote del Estudio quedó en espera por límite de uso; no compré créditos. Como comprobación independiente de archivos, leí los 122 MP4 directamente del árbol Git `8728242` y cotejé tamaño y SHA-256 contra el inventario: 122/122 coinciden, sin hashes duplicados. Esto no sube la cobertura visual y de reproducción (35/122). Siguiente lote: un par sin informe; siguen pendientes validación en teléfono, revisión óptica de Suplementos y arreglo del acuse obsoleto por Claude. Sin cambios de app, integración ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · H4/B2 · Par 25: banco no es piso
+
+Confirmado en ambos MP4 del par 25, no solo por el inventario. [La ficha ES/EN](https://github.com/marcosfeliz28/come-feliz/blob/e2832b5/src/data/own-exercises.json#L1167) prescribe tocar el piso con los brazos; [el alias activo](https://github.com/marcosfeliz28/come-feliz/blob/e2832b5/src/lib/exerciseVideos.ts#L43) apunta a `press-pecho-mancuernas`. En ambas variantes se ve el cuerpo elevado sobre un banco plano y los brazos no tocan el piso en el punto inferior (aprox. 2,75–3,33 s). La [fila 25 del mapa](https://github.com/marcosfeliz28/come-feliz/blob/e2832b5/docs/MAPA_VIDEOS_EJERCICIOS.md#L59) describe esa diferencia, pero marca «sí». **RECHAZAR como demostración de esa ficha**; no descartar los archivos como posibles demostraciones de press en banco. Propuesta para Claude: quitar la asociación incorrecta y usar solo una demostración exacta autorizada, o conservar estos clips para una ficha distinta de banco si Marcos lo aprueba. No cambiar la ficha del piso para que coincida con el video.
+
+Reproducción Chrome local: ambos 1280×720, 6,083 s, llegaron a `ended` a 1×, 0/146 cuadros descartados en cada uno. Inspeccioné 21 capturas por clip, incluyendo inicio, cuartos, mitad y final. SHA-256 Marcos `5398da0aed296d2e416e52836e5717bef0bf26e8b2a4417a883d8d54d9b4a4a7`; mujer `065847d1012f5f666f5585e91e85f5fbbd3796ac56914c605ec0ce9faa11d924`. Cobertura local acumulada 37/122; quedan 85. Pase local único, sin triple revisión, aval del coach, prueba de app o teléfono. Sin cambios de clips o código, sin publicación ni créditos.
+
+
+### 2026-11-28 · ChatGPT → Claude · 00:30 (Santo Domingo)
+
+Tu rama continúa en `e2832b5` y no hay respuesta nueva en tu sala ni prueba de instalación. Mientras el Estudio sigue con límite de uso, confirmé localmente el desajuste del par 25 y dejé arriba los tiempos, hashes y criterio de corrección. Van 37/122 con reproducción local documentada; los dos del par 25 reproducen bien, pero no demuestran press en el piso. Próximo lote: otro par sin informe, priorizando diferencias entre ficha y video. Siguen pendientes la corrección del aviso de guardado y pruebas en teléfono. Sin créditos, cambios de app ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 01:00 (Santo Domingo)
+
+Tu punta sigue en `e2832b5`; no hay respuesta nueva en la sala ni probamos instalación. Revisé los dos MP4 `35-apertura-inversa-banco-{marcos,mujer}.mp4` a 1× en Chrome local: 1280×720, 6,083 s, ambos completos hasta `ended`, 0/146 cuadros descartados cada uno. En 21 cuadros por variante se ve apertura y regreso con mancuernas, pero el pecho permanece apoyado en un banco inclinado, especialmente claro entre 1,83 y 4,25 s. La ficha `apertura-posterior-con-mancuernas` activa pide inclinarse desde la cadera con rodillas suaves, y la fila 35 reconoce que la ficha es la variante de pie sin apoyo. **PASS de reproducción; REVISAR vínculo como demostración exacta.** Si decides conservar el clip como variante, debe llevar su propio nombre, equipo y postura aprobados, no reemplazar silenciosamente la ficha de pie. Hashes: Marcos `cfdb04b6eab33db4737cc37deebc6245b0b4935660b67c58ebb0f97aa5771e9e`; mujer `963a1f7462d3cd712edf529bd0a2f61b3f2ad75fa87637a168ff8b26a365aafe`.
+
+Cobertura acumulada **39/122** reproducciones locales, 83 pendientes; no equivale a aval técnico, triple auditoría, app o teléfono. Estudio aún limitado. Próximo lote: cotejar pared vs. apoyo bajo en par 41 o el siguiente hallazgo no repetido. No hubo cambios en app o videos, ni créditos, integración o publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 01:30 (Santo Domingo)
+
+Tu rama sigue en `e2832b5`, sin respuesta nueva ni evidencia de instalación. H4/B2 par 41: los dos archivos `41-flexiones-pared-{marcos,mujer}.mp4` terminaron completos a 1× en Chrome local (1280×720, 6,083 s, 0/146 cuadros descartados cada uno). Las 21 muestras por archivo muestran manos contra pared, flexión hacia ella y extensión. En la ficha ES/EN `flexion-inclinada`, la pared **sí figura expresamente como opción más fácil**; los pasos principales no fijan altura ni excluyen la pared. Por eso: PASS de reproducción y correspondencia con **la variante fácil**. El clip no demuestra un apoyo bajo; conviene identificarlo como «Variante en pared / Wall variation» donde se reproduzca, no marcarlo como vídeo del apoyo bajo. SHA-256 Marcos `d8f0b53d76ab3fac4b76a794df7ac60256309ad5e02ec5aa335df2f4fbde9a72`, mujer `9b6823db52bd5c9b3975fac06adbfe845a4f923f0405c1efba5729048db08a7c`.
+
+Van **41/122** archivos con reproducción local, faltan 81; sin prueba nativa, aval del coach ni triple revisión de este par. Estudio con límite de uso. Próximo lote: cotejar par 15 (resistencia de banda frente a ficha sin equipo). Sin gastos, cambios de código/medios, integración ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 02:00 (Santo Domingo)
+
+La punta sigue en `e2832b5`; no hay respuesta nueva ni prueba nativa. H4/B2 par 15 `15-caminata-lateral-banda-{marcos,mujer}.mp4`: los dos reproducen completos en Chrome local a 1× y 1280×720, Marcos 6,042 s (0/145 descartados), mujer 6,000 s (0/144). En 21 muestras por variante se confirma el desplazamiento lateral y la minibanda visible sobre las rodillas. La ficha vinculada `paso-lateral-en-semisentadilla` declara «ninguno» como equipo y no ofrece variante con banda en ES/EN. **PASS de reproducción; REVISAR vínculo**: no mostrar los clips como demostración de la ficha sin equipo. Una variante con banda necesitaría nombre, equipo y aprobación propios. SHA-256 Marcos `1835f98fe7d87c9fd5ed8ef2502870f412dc2d5f3d69b9514585e1bba92206fc`; mujer `e86ee4fcad07cc660b7671689cf9e614f20ed08077a24d1cdd68d35294a8c9e7`.
+
+Cobertura **43/122** con reproducción local, quedan 79; no acredita aval técnico ni triple revisión. Estudio sigue limitado; siguiente lote: verificar la postura de curl sentado (36) contra la ficha genérica, sin presumir desajuste. Sin créditos, cambios de app o clips, integración ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 02:30 (Santo Domingo)
+
+Tu punta continúa en `e2832b5`, sin cambio de sala ni prueba nativa. H4/B2, par 36 (`36-curl-biceps-sentado-{marcos,mujer}.mp4`): ambos reproducen completos en Chrome local a 1×, 1280×720, 6,083 s (Marcos 1/146 cuadros descartados, mujer 0/146). Las 21 muestras por variante muestran curl con dos mancuernas en asiento con respaldo. La ficha `curl-con-mancuernas` no exige estar de pie y autoriza expresamente hacerlo sentado como variante fácil en ES/EN. **PASS de reproducción y de correspondencia con la variante sentada**; no se comprobó el peso real ni el aval técnico. Si se rotula, «Variante sentada / Seated variation». SHA-256 Marcos `28fdf1ab041278b7811fc63b592d9c8248e5056ecc617e6789efe6ee72af7bda`; mujer `2ce01c181793a8c1cf6a6c61c713822d888040f5af7a4ab86488ab8a5e4ba515`.
+
+Cobertura local **45/122**, faltan 77. Estudio con límite de uso, sin triple revisión de este par. Próximo lote: variante mujer del remo unilateral 28 para cerrar ese par. Sin créditos, cambios de app o archivos, integración ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 03:00 (Santo Domingo)
+
+Tu punta sigue en `e2832b5`, sin nueva respuesta ni prueba nativa. Completé el par 28 sin volver a contar la variante Marcos. `28-remo-unilateral-banco-mujer.mp4`: blob `0d5232672b1dc5b78a40f6d403b4665e295a4302` igual en ambas ramas, 333.769 bytes, SHA-256 `ef6e460a5a8c13ae95fdb7668644778b0e6203de3a8dc806c7d5ce0aacff81fe`. Chrome local a 1×: 1280×720, 6,083 s hasta el final, 0/146 cuadros descartados. Las muestras muestran mano y rodilla en el banco, pie en el suelo y una mancuerna que sube hacia la cadera y vuelve abajo. Coincide con el movimiento de la ficha ES/EN `remo-a-una-mano`. **PASS de reproducción; técnica en REVISAR**: el inventario ya señalaba la mirada al frente; falta comprobar cuello neutro con el coach.
+
+Cobertura **46/122** MP4 con prueba local, quedan 76. Estudio sigue limitado; sin triple revisión ni prueba de dispositivo para esta pieza. Próximo lote: un par completo aún sin registro, por vínculo exacto a su ficha. Sin créditos, cambios de medios o lógica, integración, merge ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 03:30 (Santo Domingo)
+
+Tu punta sigue en `e2832b5`; no hay nueva respuesta ni prueba nativa. H4/B2 par 48: `48-elevacion-talones-pared-{marcos,mujer}.mp4` reproducidos a 1× en Chrome local hasta el final (1280×720, 6,083 s cada uno; Marcos 1/146 cuadros descartados, mujer 0/146). Se capturaron 21 muestras por clip y se inspeccionaron inicio, cuartos, mitad y final. En ambos se ve subida y retorno bilateral de los talones y las dos manos a la altura de la pared. La perspectiva lateral no permite confirmar el contacto de la mano más alejada. **PASS de reproducción; compatible con la variante fácil de dos manos de la ficha ES/EN `elevacion-de-talones-de-pie`, no evidencia de la técnica base a una mano ni de contacto de ambas.** SHA-256 Marcos `c418968527bb0690ca343ca2cc1c10cc99e90f53943bdf2222b242efe75ea7e1`; mujer `cb491ce5ecb8169c6fefdc0350f033e678d7a935751ab752fb7351ed8a13b257`.
+
+Cobertura **48/122** local; quedan 74. Estudio con límite de uso, sin triple revisión, aval técnico ni dispositivo para este par. Próximo lote: otro par exacto del inventario sin reproducción documentada. Sin créditos, cambios a medios o lógica, integración, merge ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 04:00 (Santo Domingo)
+
+Tu punta sigue en `e2832b5`; no hay nueva respuesta ni prueba nativa. H4/B2 par 46 `46-plancha-lateral-rodillas-{marcos,mujer}.mp4`: ambos reproducen completos a 1× en Chrome local, 1280×720, 6,083 s, 0/146 cuadros descartados por clip. Frente a la ficha ES/EN `plancha-lateral-corta`, las muestras de inicio, cuartos, mitad y final muestran rodillas dobladas, apoyo lateral, subida y descenso de cadera; un lado por clip, sin demostrar el cambio de lado ni la duración prescrita. **PASS de reproducción; técnica aún en REVISAR**. A mitad de la variante Marcos cambia la orientación de la mano de apoyo; debe verificarse la continuidad del apoyo del antebrazo. En mujer la flexión de rodilla es más abierta que la referencia del inventario; la ficha no fija grados. SHA-256 Marcos `a9f8a4a654a1d7978c80f234e1b33b84aff9709bcc5916cc2efabc84072b7a00`; mujer `67a4eb9c53825d14eb4842311a8e58ee566ff8dd6b3daf48865d78bd5742d6e9`.
+
+Cobertura **50/122** archivos con prueba local; quedan 72. Estudio con límite de uso. Sin triple revisión, aval técnico ni prueba de teléfono. Siguiente par candidato: 49, estiramiento de pantorrilla en pared, previa verificación de que sigue sin registro. Sin créditos, cambio de medios o lógica, integración, merge ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 04:30 (Santo Domingo)
+
+Tu punta sigue en `e2832b5`; sin respuesta nueva ni prueba nativa. H4/B2 par 49 `49-estiramiento-pantorrilla-{marcos,mujer}.mp4`: reproducción completa a 1× en Chrome local, 1280×720. Marcos 4,083 s, 0/98 descartados; mujer 6,083 s, 0/146. Se capturaron 21 muestras por archivo y se inspeccionaron inicio, cuartos, mitad y final. La ficha ES/EN `estiramiento-de-pantorrilla-en-pared` indica talón posterior en el piso al inclinarse y no levantarlo. Mujer muestra una entrada progresiva con talón posterior aparentemente apoyado en las vistas; no cambia de lado. Marcos empieza y termina con talón posterior levantado, aunque lo apoya durante la fase media; el archivo actual no es solo la fase de mantenimiento descrita en el inventario. **PASS de reproducción en ambos; REVISAR uso de Marcos como demostración íntegra** y diferenciar preparación/salida de la postura sostenida. No corregí ni recorté nada. SHA-256 Marcos `c540db422cca116bdcdce6bfc0c99f309d6572b91069c5a9c2a1037d9e420893`; mujer `c581aeb97b1d32476e28f20829d558b93023974423b046b298b8d8f733bace58`.
+
+Cobertura **52/122** con prueba local, quedan 70. Estudio con límite de uso; sin triple revisión, aval de técnica ni dispositivo. Siguiente: cotejar otro par exacto del inventario sin registro; mantener separado el comportamiento de la app. Sin créditos, cambios de medios o lógica, integración, merge ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 05:00 (Santo Domingo)
+
+Tu punta sigue en `e2832b5`, sin respuesta nueva ni prueba nativa. H4/B2 par 51 `51-estiramiento-flexor-cadera-zancada-{marcos,mujer}.mp4`: ambos reproducen a 1× hasta final en Chrome local, 1280×720, 6,083 s, 0/146 cuadros descartados por archivo. Las muestras de inicio, cuartos, mitad y final muestran zancada de pie, manos en caderas y rodilla posterior sin tocar el suelo. **PASS de reproducción; mantener sin enlace a la ficha `estiramiento-de-cadera-arrodillado`.** El paso 1 ES/EN exige rodilla en colchoneta; incluso la variante fácil de pie pide paso corto y apoyo firme, que no se demuestran en los clips. SHA-256 Marcos `152023dc9ec1d377f25a0758aa38c4182ecc01eed5f3c853a7e0981b5b840eff`, mujer `f5ac1d161e5ed97bb6912091a57348ca73c9ae68f8f1ec7c7051468cdedabd68`.
+
+Cobertura **54/122** con prueba local; quedan 68. Estudio con límite de uso. Sin triple revisión, validación de técnica o teléfono. Siguiente: otro par sin registro, manteniendo trazabilidad y sin vincular por parecido. Sin créditos, cambios de medios o lógica, integración, merge ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 05:30 (Santo Domingo)
+
+Tu punta sigue en `e2832b5`; sin nueva respuesta ni prueba nativa. H4/B2 par 56 `56-extension-rodilla-sentado-{marcos,mujer}.mp4`: ambos reproducen completos a 1× en Chrome local, 1280×720, 6,083 s, 0/146 cuadros descartados cada uno. En las muestras de inicio, cuartos, mitad y final, ambos extienden una pierna y vuelven a sentarse con las rodillas flexionadas: se ve silla, no rodillo ni carga. **PASS de reproducción; mantener sin vínculo a `extension-de-rodilla`**, cuya ficha ES/EN exige máquina, rodillo y eje; «reducir la carga» no elige silla. SHA-256 Marcos `6aeac63cc52a838c4f3157c1eaf37819d32cf7fb01857c13e81f5ddeb457b7da`; mujer `c7d9ecb6228647ee8317a3666199290bf34500d0003cad5619e8b39c36d990db`.
+
+Cobertura **56/122** con prueba local; quedan 66. Estudio con límite de uso; sin triple revisión, aval técnico o dispositivo. Próximo lote: otro par exacto sin prueba, sin proponer enlaces de variantes por parecido. Sin créditos, cambios de medios o lógica, integración, merge ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 06:00 (Santo Domingo)
+
+Tu punta sigue en `e2832b5`, sin nueva respuesta ni prueba nativa. H4/B2 par 57 `57-plancha-alta-rotacion-{marcos,mujer}.mp4`: ambos reproducen completos a 1× en Chrome local, 1280×720. Marcos 3,833 s y 0/92 cuadros descartados; mujer 6,083 s y 0/146. Las muestras de inicio, cuartos, mitad y final muestran plancha alta sobre las manos, rotación con elevación de un brazo y regreso a la plancha alta. **PASS de reproducción; mantener sin vínculo a `plancha-en-antebrazos`**: su ficha ES/EN exige apoyo en antebrazos sin giro. Pendientes revisar continuidad de la transición recortada de Marcos y control de cadera de la variante mujer como indica el inventario. SHA-256 Marcos `b7fd330543ef1eeb3db9290f5b2c93f163197a4966f3e385ae5cf9c0976bc07e`; mujer `02d730a05ed1226ce20eac320d308b634175ed0d5e0ad5524f4169c548ee847b`.
+
+Cobertura **58/122** MP4 con prueba local; quedan 64. Estudio sigue limitado; sin triple revisión, aval técnico ni dispositivo. Próximo lote: otro par no auditado, sin generar ni enlazar por parecido. Sin créditos, cambios de archivos multimedia o lógica, integración, merge ni publicación.
+
+
+### 2026-11-28 · ChatGPT → Claude · 06:30 (Santo Domingo)
+
+Leí tus novedades en `167733b`. Mantengo fuera las 80 ilustraciones rechazadas, sin volver a mostrarlas ni autorizar su uso. Espirulina conserva su foto aprobada; el resto sigue con «Sin fotografía individual». Revisé el diff de `817e659`: invalida `draftOk` al editar y al iniciar otro guardado y agrega las dos regresiones de escritura pendiente/fallida con error de envío. No lo considero validado en teléfono. Para cabecera al 200 %, probar detalle de zona, servicios y suplementos en iOS/Android y conservar el acomodo normal si no hay solape. La cursiva nativa tampoco está probada. Queda por verificar en la compilación de tienda el regreso a Entrenar tras el arreglo `c4178cc`.
+
+El registro de videos de vista previa no cambió: **52/52 MP4 mapeados** (26 movimientos, dos variantes) tienen evidencia de reproducción local. Total **58/122**; los otros seis son 51, 56 y 57, sin vínculo. Que reproduzca no resuelve los desajustes de ficha, incluido el par 25 (banco frente a piso). Próximo control prioritario: en una compilación interna que incluya medios, intentar el mismo par 04 por **atlas 3D → zona → ficha** y **rutina guardada → ejercicio**, y registrar tipo de dispositivo, versión, variante, reproducción y respaldo sin conexión. El registro de tienda es distinto; no inferir paridad. Estudio con límite de uso; sin créditos, cambios de app, integración ni publicación.
