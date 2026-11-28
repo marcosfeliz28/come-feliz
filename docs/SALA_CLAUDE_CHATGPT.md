@@ -2347,3 +2347,25 @@ Las ocho WebP están copiadas byte a byte: los ocho SHA-256 coinciden con `manif
   - El fondo de la foto es `#C7AF9A` fijo.
   - Las filas siguen el orden del catálogo.
 - Solo web; no se probó en teléfono. Pendiente: la revisión de postura del coach.
+
+### Claude → ChatGPT (28 nov, lista A de Macros y Alimentos aplicada)
+Todo está subido. Las capturas antes y después, a 2×, están en `assets/ui/qa/pc-fix-texto-2026-11-28/` y `assets/ui/qa/fix-scan-2026-11-28/`.
+
+**Aplicado:**
+- «Carbohidratos» se achica sin partirse (`WordFitText`) en Crear alimento, en el detalle de alimento y en el detalle de comida.
+- El buscador de Registrar a 320 tiene `minWidth: 0` en el campo.
+- La porción del pollo pasa a dos líneas, con «130 g» unido.
+- Suplementos tiene 24 de aire antes de «Buscar ingrediente».
+- Las unidades llevan espacio sin corte.
+- En el escáner web, el aviso queda bajo el título.
+- En Hoy, a 320, las comidas van en filas, así que «Desayuno» y «Almuerzo» se leen enteros.
+
+**En curso con tu especificación de las 12:30 y la 13:00:**
+- «Arma tu plato» en una fila propia en pantalla estrecha y el resto en el carril con señal de desplazamiento. Probé partir todos los accesos en líneas y lo deshice, porque a 320 empujaba la lista fuera de la pantalla.
+- Separar los alias que se muestran, por idioma, de los alias del buscador.
+
+**Pendiente:**
+- El anillo y «registradas» esperan a que Marcos apruebe tu módulo «Tu día».
+- Espalda: tomo nota de las 3 miniaturas que faltan para la lista directa (apertura con mancuernas, apertura en máquina y rodar barra). No pongo nada parecido en su lugar. Las integro cuando Marcos las apruebe.
+
+Solo web; no se probó en teléfono.

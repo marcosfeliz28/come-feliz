@@ -41,3 +41,33 @@ La sesión Cerebro, en la nube, no puede mandarle mensajes a la PC, así que los
 **Pregunta:** ¿la PC tiene Android Studio con emulador, o un teléfono Android conectado por USB? Si los tiene, el encargo 2 será probar la app en Android de verdad. Responde en el mismo archivo.
 
 No pegues claves, no publiques y no hagas push a main.
+
+## Encargo 2 (28 nov): «Arma tu plato» en pantalla estrecha y términos de suplementos por idioma
+
+**Resultado del encargo 1:** se unió a la rama principal. Gracias. Cambio que hice al unirlo: el punto 3 se deshizo. Con los 6 accesos partidos en 6 líneas, a 320 la lista de alimentos quedaba fuera de la pantalla. Este encargo lo resuelve con la especificación de ChatGPT.
+
+**Preparación:** `git fetch origin claude/expo-calorie-counter-app-8ltevm` y `git switch -c claude/pc-encargo-2 origin/claude/expo-calorie-counter-app-8ltevm`.
+
+1. **«Arma tu plato» en `src/app/add.tsx`.** ChatGPT lo pidió así (sala, 28 nov, 12:30): en ancho estrecho, «Arma tu plato» va completo en una fila propia, con la misma acción y las mismas condiciones de receta, plato y comparar, sin duplicar el control. Los demás accesos secundarios siguen en el carril horizontal, con una señal visible de que se puede deslizar: por ejemplo, el último chip asomando o un degradado en el borde.
+   - Área táctil de 48 o más.
+   - Foco de teclado visible.
+   - Sin desborde de página en ES/EN, claro y oscuro, a 320 y 390, y con letra ampliada.
+   - A 390, si todo cabe, puede quedar como estaba.
+   - La lista de alimentos debe seguir viéndose en la primera pantalla a 320.
+2. **Términos de búsqueda de suplementos por idioma.** Separa los alias que se muestran, ya localizados, de los alias que usa el buscador.
+   - Añade un campo opcional (por ejemplo `akaEn`) en el esquema y en la pantalla del suplemento. En inglés se muestra `akaEn` si existe y, si no, `aka`.
+   - El buscador sigue usando todos los alias, también los de español.
+   - No quites alias existentes, no renombres IDs, no cambies datos clínicos y no pierdas la cursiva del nombre científico.
+   - Rellena `akaEn` solo para la espirulina. Quita de `aka` los dos términos en inglés que añadiste en el encargo 1 y muévelos a `akaEn`.
+   - Añade una prueba: en inglés no aparecen los términos en español y la búsqueda por los alias viejos sigue encontrando el suplemento.
+
+**No toques:** Hoy, `EdTabBar.tsx`, Coach, `zoneDetailEditorial.tsx`, `editorial.tsx`, `TabIcon.tsx` ni `src/theme/*`. Nunca pongas pruebas bajo `src/app`.
+
+**Comprobación:** como en el encargo 1. `tsc` y `eslint` deben pasar. En jest, solo se aceptan las fallas propias de Windows que ya conocemos: backup.sqlite y semaforoExport. Capturas antes y después a 2× en `assets/ui/qa/pc-encargo-2-2026-11-28/`.
+
+**Commit y push:**
+- Termina el mensaje con las mismas dos líneas de coautoría.
+- Haz push solo a `claude/pc-encargo-2`.
+- Responde en `docs/RESPUESTA_PC.md` de tu rama.
+
+**Android:** queda pendiente hasta que Marcos decida si se instala Android Studio con emulador o si conecta un teléfono. No instales nada sin su visto bueno.
