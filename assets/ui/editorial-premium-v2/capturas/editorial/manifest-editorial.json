@@ -1,0 +1,5793 @@
+{
+  "scope": "Captura de HTML estático en Chromium/DPR1. Ocho inicios y ocho controles de scroll máximo. 844 de alto corresponde a la altura fija de la maqueta. La ventana estándar 320×700 se midió aparte sin guardar otra captura.",
+  "htmlSha256": "d92b2a2aa19ca06a958d1dd38d39d328de7443c81c357f5a5a2cb39770fc34dc",
+  "assets": {
+    "fotos/ajustes-12-telefono-premium-v2.png": "3aa743efc0b35786d8d995d5bc2d1a895358bde26124f95d7a692c3214c0f7c0",
+    "fotos/perfil-01-retrato-ilustrativo.png": "be42c07437d339740dc1e5061c5ae5d6dbe8051c7ff3e863e3bde845c64c9dcb",
+    "iconos/privacidad-candado-premium-v1.png": "c83a41b9d1fd7f8d76192c5fdfcb1b5257bbc17a36f95fd299312138476588d6"
+  },
+  "fonts": {
+    "assets/fonts/SourceSerif4-Variable.ttf": "97b2d4da6e3cb494b5a1e66ae176914d852ccabef49e0c02c0df25f3e39aca0b",
+    "assets/fonts/IBMPlexSans-Variable.ttf": "3b031aa4216174205bd8471f88a49b91f093169e9e87bd5262242bc5967fe2e3"
+  },
+  "cases": [
+    {
+      "width": 320,
+      "height": 844,
+      "lang": "en",
+      "theme": "light",
+      "captures": [
+        {
+          "state": "inicio",
+          "filename": "ajustes-premium-v2-en-light-320-inicio.png",
+          "sha256": "2134739c548305fa8830cafdb907f4159d15be1b75a3d3efab89996b2c776521",
+          "dimensions": [
+            320,
+            844
+          ],
+          "dom": {
+            "dims": [
+              320,
+              844,
+              320,
+              844
+            ],
+            "lang": "en",
+            "theme": "light",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              801,
+              0
+            ],
+            "foot": [
+              0,
+              762,
+              320,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                320,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                50,
+                50,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                56,
+                56,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  180.3125,
+                  230,
+                  304,
+                  250
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Settings",
+                "px": "42px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  16,
+                  264,
+                  304,
+                  305.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Your experience, under your control.",
+                "px": "16px",
+                "lines": [
+                  "Your experience, under your control."
+                ],
+                "rect": [
+                  16,
+                  310.15625,
+                  304,
+                  332.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Account",
+                "px": "20px",
+                "lines": [
+                  "Account"
+                ],
+                "rect": [
+                  16,
+                  357.546875,
+                  304,
+                  381.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Profile",
+                "px": "18px",
+                "lines": [
+                  "Profile"
+                ],
+                "rect": [
+                  99,
+                  417.5,
+                  251,
+                  440
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Sample portrait",
+                "px": "16px",
+                "lines": [
+                  "Sample portrait"
+                ],
+                "rect": [
+                  99,
+                  443,
+                  251,
+                  464.59375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacy",
+                "px": "18px",
+                "lines": [
+                  "Privacy"
+                ],
+                "rect": [
+                  99,
+                  504,
+                  251,
+                  526.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Summary and policy.",
+                "px": "16px",
+                "lines": [
+                  "Summary and policy."
+                ],
+                "rect": [
+                  99,
+                  529.5,
+                  251,
+                  551.09375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferences",
+                "px": "20px",
+                "lines": [
+                  "Preferences"
+                ],
+                "rect": [
+                  16,
+                  602.546875,
+                  304,
+                  626.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Dark mode",
+                "px": "16px",
+                "lines": [
+                  "Dark mode"
+                ],
+                "rect": [
+                  88,
+                  651.546875,
+                  168.78125,
+                  671.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Off in your phone settings.",
+                "px": "16px",
+                "lines": [
+                  "Off in your phone",
+                  "settings."
+                ],
+                "rect": [
+                  88,
+                  675.34375,
+                  222,
+                  716.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reduce motion",
+                "px": "16px",
+                "lines": [
+                  "Reduce motion"
+                ],
+                "rect": [
+                  88,
+                  737.9375,
+                  199.109375,
+                  757.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limits animations and transitions.",
+                "px": "16px",
+                "lines": [
+                  "Limits animations",
+                  "and transitions."
+                ],
+                "rect": [
+                  88,
+                  761.734375,
+                  222,
+                  803.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are",
+                  "changed."
+                ],
+                "rect": [
+                  16,
+                  834.328125,
+                  304,
+                  891.109375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Today",
+                "px": "16px",
+                "lines": [
+                  "Today"
+                ],
+                "rect": [
+                  12.609375,
+                  810.203125,
+                  54.578125,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progress",
+                "px": "16px",
+                "lines": [
+                  "Progress"
+                ],
+                "rect": [
+                  65.984375,
+                  810.203125,
+                  127.578125,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Log",
+                "px": "16px",
+                "lines": [
+                  "Log"
+                ],
+                "rect": [
+                  147.640625,
+                  812.703125,
+                  172.34375,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  201.3125,
+                  810.203125,
+                  245.0625,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Settings",
+                "px": "16px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  256.875,
+                  810.203125,
+                  315.921875,
+                  827.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        },
+        {
+          "state": "fin",
+          "filename": "ajustes-premium-v2-en-light-320-fin.png",
+          "sha256": "6cd89c8fb4af81a99e80ae28cd359e20ab413b6b33287262a4ed2b967a3e9f10",
+          "dimensions": [
+            320,
+            844
+          ],
+          "dom": {
+            "dims": [
+              320,
+              844,
+              320,
+              844
+            ],
+            "lang": "en",
+            "theme": "light",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              801,
+              171
+            ],
+            "foot": [
+              0,
+              762,
+              320,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                320,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                50,
+                50,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                56,
+                56,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  180.3125,
+                  59,
+                  304,
+                  79
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Settings",
+                "px": "42px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  16,
+                  93,
+                  304,
+                  134.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Your experience, under your control.",
+                "px": "16px",
+                "lines": [
+                  "Your experience, under your control."
+                ],
+                "rect": [
+                  16,
+                  139.15625,
+                  304,
+                  161.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Account",
+                "px": "20px",
+                "lines": [
+                  "Account"
+                ],
+                "rect": [
+                  16,
+                  186.546875,
+                  304,
+                  210.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Profile",
+                "px": "18px",
+                "lines": [
+                  "Profile"
+                ],
+                "rect": [
+                  99,
+                  246.5,
+                  251,
+                  269
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Sample portrait",
+                "px": "16px",
+                "lines": [
+                  "Sample portrait"
+                ],
+                "rect": [
+                  99,
+                  272,
+                  251,
+                  293.59375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacy",
+                "px": "18px",
+                "lines": [
+                  "Privacy"
+                ],
+                "rect": [
+                  99,
+                  333,
+                  251,
+                  355.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Summary and policy.",
+                "px": "16px",
+                "lines": [
+                  "Summary and policy."
+                ],
+                "rect": [
+                  99,
+                  358.5,
+                  251,
+                  380.09375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferences",
+                "px": "20px",
+                "lines": [
+                  "Preferences"
+                ],
+                "rect": [
+                  16,
+                  431.546875,
+                  304,
+                  455.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Dark mode",
+                "px": "16px",
+                "lines": [
+                  "Dark mode"
+                ],
+                "rect": [
+                  88,
+                  480.546875,
+                  168.78125,
+                  500.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Off in your phone settings.",
+                "px": "16px",
+                "lines": [
+                  "Off in your phone",
+                  "settings."
+                ],
+                "rect": [
+                  88,
+                  504.34375,
+                  222,
+                  545.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reduce motion",
+                "px": "16px",
+                "lines": [
+                  "Reduce motion"
+                ],
+                "rect": [
+                  88,
+                  566.9375,
+                  199.109375,
+                  586.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limits animations and transitions.",
+                "px": "16px",
+                "lines": [
+                  "Limits animations",
+                  "and transitions."
+                ],
+                "rect": [
+                  88,
+                  590.734375,
+                  222,
+                  632.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are",
+                  "changed."
+                ],
+                "rect": [
+                  16,
+                  663.328125,
+                  304,
+                  720.109375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Today",
+                "px": "16px",
+                "lines": [
+                  "Today"
+                ],
+                "rect": [
+                  12.609375,
+                  810.203125,
+                  54.578125,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progress",
+                "px": "16px",
+                "lines": [
+                  "Progress"
+                ],
+                "rect": [
+                  65.984375,
+                  810.203125,
+                  127.578125,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Log",
+                "px": "16px",
+                "lines": [
+                  "Log"
+                ],
+                "rect": [
+                  147.640625,
+                  812.703125,
+                  172.34375,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  201.3125,
+                  810.203125,
+                  245.0625,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Settings",
+                "px": "16px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  256.875,
+                  810.203125,
+                  315.921875,
+                  827.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "lang": "en",
+      "theme": "dark",
+      "captures": [
+        {
+          "state": "inicio",
+          "filename": "ajustes-premium-v2-en-dark-320-inicio.png",
+          "sha256": "101e3ebeeef14539dc56b94322ab613697bd7ff3af26bb3b6e20e3175f628100",
+          "dimensions": [
+            320,
+            844
+          ],
+          "dom": {
+            "dims": [
+              320,
+              844,
+              320,
+              844
+            ],
+            "lang": "en",
+            "theme": "dark",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              801,
+              0
+            ],
+            "foot": [
+              0,
+              762,
+              320,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                320,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                50,
+                50,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                56,
+                56,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  180.3125,
+                  230,
+                  304,
+                  250
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Settings",
+                "px": "42px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  16,
+                  264,
+                  304,
+                  305.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Your experience, under your control.",
+                "px": "16px",
+                "lines": [
+                  "Your experience, under your control."
+                ],
+                "rect": [
+                  16,
+                  310.15625,
+                  304,
+                  332.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Account",
+                "px": "20px",
+                "lines": [
+                  "Account"
+                ],
+                "rect": [
+                  16,
+                  357.546875,
+                  304,
+                  381.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Profile",
+                "px": "18px",
+                "lines": [
+                  "Profile"
+                ],
+                "rect": [
+                  99,
+                  417.5,
+                  251,
+                  440
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Sample portrait",
+                "px": "16px",
+                "lines": [
+                  "Sample portrait"
+                ],
+                "rect": [
+                  99,
+                  443,
+                  251,
+                  464.59375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacy",
+                "px": "18px",
+                "lines": [
+                  "Privacy"
+                ],
+                "rect": [
+                  99,
+                  504,
+                  251,
+                  526.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Summary and policy.",
+                "px": "16px",
+                "lines": [
+                  "Summary and policy."
+                ],
+                "rect": [
+                  99,
+                  529.5,
+                  251,
+                  551.09375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferences",
+                "px": "20px",
+                "lines": [
+                  "Preferences"
+                ],
+                "rect": [
+                  16,
+                  602.546875,
+                  304,
+                  626.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Dark mode",
+                "px": "16px",
+                "lines": [
+                  "Dark mode"
+                ],
+                "rect": [
+                  88,
+                  651.546875,
+                  168.78125,
+                  671.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Off in your phone settings.",
+                "px": "16px",
+                "lines": [
+                  "Off in your phone",
+                  "settings."
+                ],
+                "rect": [
+                  88,
+                  675.34375,
+                  222,
+                  716.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reduce motion",
+                "px": "16px",
+                "lines": [
+                  "Reduce motion"
+                ],
+                "rect": [
+                  88,
+                  737.9375,
+                  199.109375,
+                  757.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limits animations and transitions.",
+                "px": "16px",
+                "lines": [
+                  "Limits animations",
+                  "and transitions."
+                ],
+                "rect": [
+                  88,
+                  761.734375,
+                  222,
+                  803.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are",
+                  "changed."
+                ],
+                "rect": [
+                  16,
+                  834.328125,
+                  304,
+                  891.109375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Today",
+                "px": "16px",
+                "lines": [
+                  "Today"
+                ],
+                "rect": [
+                  12.609375,
+                  810.203125,
+                  54.578125,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progress",
+                "px": "16px",
+                "lines": [
+                  "Progress"
+                ],
+                "rect": [
+                  65.984375,
+                  810.203125,
+                  127.578125,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Log",
+                "px": "16px",
+                "lines": [
+                  "Log"
+                ],
+                "rect": [
+                  147.640625,
+                  812.703125,
+                  172.34375,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  201.3125,
+                  810.203125,
+                  245.0625,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Settings",
+                "px": "16px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  256.875,
+                  810.203125,
+                  315.921875,
+                  827.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        },
+        {
+          "state": "fin",
+          "filename": "ajustes-premium-v2-en-dark-320-fin.png",
+          "sha256": "d5115b7c37f0d7b1dca1bdac30f156b209fc52a2aeaa01290fa6a436bae85bd7",
+          "dimensions": [
+            320,
+            844
+          ],
+          "dom": {
+            "dims": [
+              320,
+              844,
+              320,
+              844
+            ],
+            "lang": "en",
+            "theme": "dark",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              801,
+              171
+            ],
+            "foot": [
+              0,
+              762,
+              320,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                320,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                50,
+                50,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                56,
+                56,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  180.3125,
+                  59,
+                  304,
+                  79
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Settings",
+                "px": "42px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  16,
+                  93,
+                  304,
+                  134.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Your experience, under your control.",
+                "px": "16px",
+                "lines": [
+                  "Your experience, under your control."
+                ],
+                "rect": [
+                  16,
+                  139.15625,
+                  304,
+                  161.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Account",
+                "px": "20px",
+                "lines": [
+                  "Account"
+                ],
+                "rect": [
+                  16,
+                  186.546875,
+                  304,
+                  210.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Profile",
+                "px": "18px",
+                "lines": [
+                  "Profile"
+                ],
+                "rect": [
+                  99,
+                  246.5,
+                  251,
+                  269
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Sample portrait",
+                "px": "16px",
+                "lines": [
+                  "Sample portrait"
+                ],
+                "rect": [
+                  99,
+                  272,
+                  251,
+                  293.59375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacy",
+                "px": "18px",
+                "lines": [
+                  "Privacy"
+                ],
+                "rect": [
+                  99,
+                  333,
+                  251,
+                  355.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Summary and policy.",
+                "px": "16px",
+                "lines": [
+                  "Summary and policy."
+                ],
+                "rect": [
+                  99,
+                  358.5,
+                  251,
+                  380.09375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferences",
+                "px": "20px",
+                "lines": [
+                  "Preferences"
+                ],
+                "rect": [
+                  16,
+                  431.546875,
+                  304,
+                  455.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Dark mode",
+                "px": "16px",
+                "lines": [
+                  "Dark mode"
+                ],
+                "rect": [
+                  88,
+                  480.546875,
+                  168.78125,
+                  500.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Off in your phone settings.",
+                "px": "16px",
+                "lines": [
+                  "Off in your phone",
+                  "settings."
+                ],
+                "rect": [
+                  88,
+                  504.34375,
+                  222,
+                  545.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reduce motion",
+                "px": "16px",
+                "lines": [
+                  "Reduce motion"
+                ],
+                "rect": [
+                  88,
+                  566.9375,
+                  199.109375,
+                  586.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limits animations and transitions.",
+                "px": "16px",
+                "lines": [
+                  "Limits animations",
+                  "and transitions."
+                ],
+                "rect": [
+                  88,
+                  590.734375,
+                  222,
+                  632.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are",
+                  "changed."
+                ],
+                "rect": [
+                  16,
+                  663.328125,
+                  304,
+                  720.109375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Today",
+                "px": "16px",
+                "lines": [
+                  "Today"
+                ],
+                "rect": [
+                  12.609375,
+                  810.203125,
+                  54.578125,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progress",
+                "px": "16px",
+                "lines": [
+                  "Progress"
+                ],
+                "rect": [
+                  65.984375,
+                  810.203125,
+                  127.578125,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Log",
+                "px": "16px",
+                "lines": [
+                  "Log"
+                ],
+                "rect": [
+                  147.640625,
+                  812.703125,
+                  172.34375,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  201.3125,
+                  810.203125,
+                  245.0625,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Settings",
+                "px": "16px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  256.875,
+                  810.203125,
+                  315.921875,
+                  827.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "lang": "es",
+      "theme": "light",
+      "captures": [
+        {
+          "state": "inicio",
+          "filename": "ajustes-premium-v2-es-light-320-inicio.png",
+          "sha256": "d5a8b5995874905cb484d6091ef2be338ffd3dca1fbf466da37866599b54014e",
+          "dimensions": [
+            320,
+            844
+          ],
+          "dom": {
+            "dims": [
+              320,
+              844,
+              320,
+              844
+            ],
+            "lang": "es",
+            "theme": "light",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              864,
+              0
+            ],
+            "foot": [
+              0,
+              762,
+              320,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                320,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                50,
+                50,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                56,
+                56,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  180.3125,
+                  230,
+                  304,
+                  250
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Ajustes",
+                "px": "42px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  16,
+                  264,
+                  304,
+                  305.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Tu experiencia, bajo tu control.",
+                "px": "16px",
+                "lines": [
+                  "Tu experiencia, bajo tu control."
+                ],
+                "rect": [
+                  16,
+                  310.15625,
+                  304,
+                  332.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Cuenta",
+                "px": "20px",
+                "lines": [
+                  "Cuenta"
+                ],
+                "rect": [
+                  16,
+                  357.546875,
+                  304,
+                  381.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Perfil",
+                "px": "18px",
+                "lines": [
+                  "Perfil"
+                ],
+                "rect": [
+                  99,
+                  417.5,
+                  251,
+                  440
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Retrato de muestra",
+                "px": "16px",
+                "lines": [
+                  "Retrato de muestra"
+                ],
+                "rect": [
+                  99,
+                  443,
+                  251,
+                  464.59375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacidad",
+                "px": "18px",
+                "lines": [
+                  "Privacidad"
+                ],
+                "rect": [
+                  99,
+                  504,
+                  251,
+                  526.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Resumen y política.",
+                "px": "16px",
+                "lines": [
+                  "Resumen y política."
+                ],
+                "rect": [
+                  99,
+                  529.5,
+                  251,
+                  551.09375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferencias",
+                "px": "20px",
+                "lines": [
+                  "Preferencias"
+                ],
+                "rect": [
+                  16,
+                  602.546875,
+                  304,
+                  626.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Modo oscuro",
+                "px": "16px",
+                "lines": [
+                  "Modo oscuro"
+                ],
+                "rect": [
+                  88,
+                  651.546875,
+                  182.296875,
+                  671.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Desactivado en los ajustes del teléfono.",
+                "px": "16px",
+                "lines": [
+                  "Desactivado en",
+                  "los ajustes del",
+                  "teléfono."
+                ],
+                "rect": [
+                  88,
+                  675.34375,
+                  222,
+                  737.734375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reducir movimiento",
+                "px": "16px",
+                "lines": [
+                  "Reducir",
+                  "movimiento"
+                ],
+                "rect": [
+                  88,
+                  758.734375,
+                  175.75,
+                  799.53125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limita animaciones y transiciones.",
+                "px": "16px",
+                "lines": [
+                  "Limita",
+                  "animaciones y",
+                  "transiciones."
+                ],
+                "rect": [
+                  88,
+                  803.328125,
+                  222,
+                  865.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are",
+                  "changed."
+                ],
+                "rect": [
+                  16,
+                  896.71875,
+                  304,
+                  953.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Hoy",
+                "px": "16px",
+                "lines": [
+                  "Hoy"
+                ],
+                "rect": [
+                  19.796875,
+                  810.203125,
+                  47.375,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progreso",
+                "px": "16px",
+                "lines": [
+                  "Progreso"
+                ],
+                "rect": [
+                  65.390625,
+                  810.203125,
+                  128.1875,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Registrar",
+                "px": "16px",
+                "lines": [
+                  "Registrar"
+                ],
+                "rect": [
+                  128.1875,
+                  812.703125,
+                  191.8125,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  201.3125,
+                  810.203125,
+                  245.0625,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Ajustes",
+                "px": "16px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  259.671875,
+                  810.203125,
+                  313.125,
+                  827.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        },
+        {
+          "state": "fin",
+          "filename": "ajustes-premium-v2-es-light-320-fin.png",
+          "sha256": "606e3a469a4fa78d1edb74fbb1657d95426b5e9fe3c42e5254ae54f5ef8d995e",
+          "dimensions": [
+            320,
+            844
+          ],
+          "dom": {
+            "dims": [
+              320,
+              844,
+              320,
+              844
+            ],
+            "lang": "es",
+            "theme": "light",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              864,
+              234
+            ],
+            "foot": [
+              0,
+              762,
+              320,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                320,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                50,
+                50,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                56,
+                56,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  180.3125,
+                  -4,
+                  304,
+                  16
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Ajustes",
+                "px": "42px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  16,
+                  30,
+                  304,
+                  71.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Tu experiencia, bajo tu control.",
+                "px": "16px",
+                "lines": [
+                  "Tu experiencia, bajo tu control."
+                ],
+                "rect": [
+                  16,
+                  76.15625,
+                  304,
+                  98.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Cuenta",
+                "px": "20px",
+                "lines": [
+                  "Cuenta"
+                ],
+                "rect": [
+                  16,
+                  123.546875,
+                  304,
+                  147.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Perfil",
+                "px": "18px",
+                "lines": [
+                  "Perfil"
+                ],
+                "rect": [
+                  99,
+                  183.5,
+                  251,
+                  206
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Retrato de muestra",
+                "px": "16px",
+                "lines": [
+                  "Retrato de muestra"
+                ],
+                "rect": [
+                  99,
+                  209,
+                  251,
+                  230.59375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacidad",
+                "px": "18px",
+                "lines": [
+                  "Privacidad"
+                ],
+                "rect": [
+                  99,
+                  270,
+                  251,
+                  292.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Resumen y política.",
+                "px": "16px",
+                "lines": [
+                  "Resumen y política."
+                ],
+                "rect": [
+                  99,
+                  295.5,
+                  251,
+                  317.09375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferencias",
+                "px": "20px",
+                "lines": [
+                  "Preferencias"
+                ],
+                "rect": [
+                  16,
+                  368.546875,
+                  304,
+                  392.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Modo oscuro",
+                "px": "16px",
+                "lines": [
+                  "Modo oscuro"
+                ],
+                "rect": [
+                  88,
+                  417.546875,
+                  182.296875,
+                  437.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Desactivado en los ajustes del teléfono.",
+                "px": "16px",
+                "lines": [
+                  "Desactivado en",
+                  "los ajustes del",
+                  "teléfono."
+                ],
+                "rect": [
+                  88,
+                  441.34375,
+                  222,
+                  503.734375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reducir movimiento",
+                "px": "16px",
+                "lines": [
+                  "Reducir",
+                  "movimiento"
+                ],
+                "rect": [
+                  88,
+                  524.734375,
+                  175.75,
+                  565.53125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limita animaciones y transiciones.",
+                "px": "16px",
+                "lines": [
+                  "Limita",
+                  "animaciones y",
+                  "transiciones."
+                ],
+                "rect": [
+                  88,
+                  569.328125,
+                  222,
+                  631.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are",
+                  "changed."
+                ],
+                "rect": [
+                  16,
+                  662.71875,
+                  304,
+                  719.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Hoy",
+                "px": "16px",
+                "lines": [
+                  "Hoy"
+                ],
+                "rect": [
+                  19.796875,
+                  810.203125,
+                  47.375,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progreso",
+                "px": "16px",
+                "lines": [
+                  "Progreso"
+                ],
+                "rect": [
+                  65.390625,
+                  810.203125,
+                  128.1875,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Registrar",
+                "px": "16px",
+                "lines": [
+                  "Registrar"
+                ],
+                "rect": [
+                  128.1875,
+                  812.703125,
+                  191.8125,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  201.3125,
+                  810.203125,
+                  245.0625,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Ajustes",
+                "px": "16px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  259.671875,
+                  810.203125,
+                  313.125,
+                  827.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 320,
+      "height": 844,
+      "lang": "es",
+      "theme": "dark",
+      "captures": [
+        {
+          "state": "inicio",
+          "filename": "ajustes-premium-v2-es-dark-320-inicio.png",
+          "sha256": "f66d6daf69e791a91ccfe264681dd3991e781393b94adbbc3e97da5fae119765",
+          "dimensions": [
+            320,
+            844
+          ],
+          "dom": {
+            "dims": [
+              320,
+              844,
+              320,
+              844
+            ],
+            "lang": "es",
+            "theme": "dark",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              864,
+              0
+            ],
+            "foot": [
+              0,
+              762,
+              320,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                320,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                50,
+                50,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                56,
+                56,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  180.3125,
+                  230,
+                  304,
+                  250
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Ajustes",
+                "px": "42px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  16,
+                  264,
+                  304,
+                  305.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Tu experiencia, bajo tu control.",
+                "px": "16px",
+                "lines": [
+                  "Tu experiencia, bajo tu control."
+                ],
+                "rect": [
+                  16,
+                  310.15625,
+                  304,
+                  332.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Cuenta",
+                "px": "20px",
+                "lines": [
+                  "Cuenta"
+                ],
+                "rect": [
+                  16,
+                  357.546875,
+                  304,
+                  381.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Perfil",
+                "px": "18px",
+                "lines": [
+                  "Perfil"
+                ],
+                "rect": [
+                  99,
+                  417.5,
+                  251,
+                  440
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Retrato de muestra",
+                "px": "16px",
+                "lines": [
+                  "Retrato de muestra"
+                ],
+                "rect": [
+                  99,
+                  443,
+                  251,
+                  464.59375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacidad",
+                "px": "18px",
+                "lines": [
+                  "Privacidad"
+                ],
+                "rect": [
+                  99,
+                  504,
+                  251,
+                  526.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Resumen y política.",
+                "px": "16px",
+                "lines": [
+                  "Resumen y política."
+                ],
+                "rect": [
+                  99,
+                  529.5,
+                  251,
+                  551.09375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferencias",
+                "px": "20px",
+                "lines": [
+                  "Preferencias"
+                ],
+                "rect": [
+                  16,
+                  602.546875,
+                  304,
+                  626.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Modo oscuro",
+                "px": "16px",
+                "lines": [
+                  "Modo oscuro"
+                ],
+                "rect": [
+                  88,
+                  651.546875,
+                  182.296875,
+                  671.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Desactivado en los ajustes del teléfono.",
+                "px": "16px",
+                "lines": [
+                  "Desactivado en",
+                  "los ajustes del",
+                  "teléfono."
+                ],
+                "rect": [
+                  88,
+                  675.34375,
+                  222,
+                  737.734375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reducir movimiento",
+                "px": "16px",
+                "lines": [
+                  "Reducir",
+                  "movimiento"
+                ],
+                "rect": [
+                  88,
+                  758.734375,
+                  175.75,
+                  799.53125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limita animaciones y transiciones.",
+                "px": "16px",
+                "lines": [
+                  "Limita",
+                  "animaciones y",
+                  "transiciones."
+                ],
+                "rect": [
+                  88,
+                  803.328125,
+                  222,
+                  865.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are",
+                  "changed."
+                ],
+                "rect": [
+                  16,
+                  896.71875,
+                  304,
+                  953.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Hoy",
+                "px": "16px",
+                "lines": [
+                  "Hoy"
+                ],
+                "rect": [
+                  19.796875,
+                  810.203125,
+                  47.375,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progreso",
+                "px": "16px",
+                "lines": [
+                  "Progreso"
+                ],
+                "rect": [
+                  65.390625,
+                  810.203125,
+                  128.1875,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Registrar",
+                "px": "16px",
+                "lines": [
+                  "Registrar"
+                ],
+                "rect": [
+                  128.1875,
+                  812.703125,
+                  191.8125,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  201.3125,
+                  810.203125,
+                  245.0625,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Ajustes",
+                "px": "16px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  259.671875,
+                  810.203125,
+                  313.125,
+                  827.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        },
+        {
+          "state": "fin",
+          "filename": "ajustes-premium-v2-es-dark-320-fin.png",
+          "sha256": "65191198cdc68477b73505123c26c10ef7ac4f0c8ea48afd3eecdd827616a376",
+          "dimensions": [
+            320,
+            844
+          ],
+          "dom": {
+            "dims": [
+              320,
+              844,
+              320,
+              844
+            ],
+            "lang": "es",
+            "theme": "dark",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              864,
+              234
+            ],
+            "foot": [
+              0,
+              762,
+              320,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                320,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                50,
+                50,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                56,
+                56,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  180.3125,
+                  -4,
+                  304,
+                  16
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Ajustes",
+                "px": "42px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  16,
+                  30,
+                  304,
+                  71.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Tu experiencia, bajo tu control.",
+                "px": "16px",
+                "lines": [
+                  "Tu experiencia, bajo tu control."
+                ],
+                "rect": [
+                  16,
+                  76.15625,
+                  304,
+                  98.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Cuenta",
+                "px": "20px",
+                "lines": [
+                  "Cuenta"
+                ],
+                "rect": [
+                  16,
+                  123.546875,
+                  304,
+                  147.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Perfil",
+                "px": "18px",
+                "lines": [
+                  "Perfil"
+                ],
+                "rect": [
+                  99,
+                  183.5,
+                  251,
+                  206
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Retrato de muestra",
+                "px": "16px",
+                "lines": [
+                  "Retrato de muestra"
+                ],
+                "rect": [
+                  99,
+                  209,
+                  251,
+                  230.59375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacidad",
+                "px": "18px",
+                "lines": [
+                  "Privacidad"
+                ],
+                "rect": [
+                  99,
+                  270,
+                  251,
+                  292.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Resumen y política.",
+                "px": "16px",
+                "lines": [
+                  "Resumen y política."
+                ],
+                "rect": [
+                  99,
+                  295.5,
+                  251,
+                  317.09375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferencias",
+                "px": "20px",
+                "lines": [
+                  "Preferencias"
+                ],
+                "rect": [
+                  16,
+                  368.546875,
+                  304,
+                  392.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Modo oscuro",
+                "px": "16px",
+                "lines": [
+                  "Modo oscuro"
+                ],
+                "rect": [
+                  88,
+                  417.546875,
+                  182.296875,
+                  437.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Desactivado en los ajustes del teléfono.",
+                "px": "16px",
+                "lines": [
+                  "Desactivado en",
+                  "los ajustes del",
+                  "teléfono."
+                ],
+                "rect": [
+                  88,
+                  441.34375,
+                  222,
+                  503.734375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reducir movimiento",
+                "px": "16px",
+                "lines": [
+                  "Reducir",
+                  "movimiento"
+                ],
+                "rect": [
+                  88,
+                  524.734375,
+                  175.75,
+                  565.53125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limita animaciones y transiciones.",
+                "px": "16px",
+                "lines": [
+                  "Limita",
+                  "animaciones y",
+                  "transiciones."
+                ],
+                "rect": [
+                  88,
+                  569.328125,
+                  222,
+                  631.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are",
+                  "changed."
+                ],
+                "rect": [
+                  16,
+                  662.71875,
+                  304,
+                  719.5
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Hoy",
+                "px": "16px",
+                "lines": [
+                  "Hoy"
+                ],
+                "rect": [
+                  19.796875,
+                  810.203125,
+                  47.375,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progreso",
+                "px": "16px",
+                "lines": [
+                  "Progreso"
+                ],
+                "rect": [
+                  65.390625,
+                  810.203125,
+                  128.1875,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Registrar",
+                "px": "16px",
+                "lines": [
+                  "Registrar"
+                ],
+                "rect": [
+                  128.1875,
+                  812.703125,
+                  191.8125,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  201.3125,
+                  810.203125,
+                  245.0625,
+                  827.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Ajustes",
+                "px": "16px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  259.671875,
+                  810.203125,
+                  313.125,
+                  827.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "theme": "light",
+      "captures": [
+        {
+          "state": "inicio",
+          "filename": "ajustes-premium-v2-en-light-390-inicio.png",
+          "sha256": "1879c356da2ad33f224e7b4ed7e2ff1eb8f076f8ce70aac7aed7305e390b1635",
+          "dimensions": [
+            390,
+            844
+          ],
+          "dom": {
+            "dims": [
+              390,
+              844,
+              390,
+              844
+            ],
+            "lang": "en",
+            "theme": "light",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              786,
+              0
+            ],
+            "foot": [
+              0,
+              762,
+              390,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                390,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                58,
+                58,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                62,
+                62,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  246.3125,
+                  230,
+                  370,
+                  250
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Settings",
+                "px": "42px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  20,
+                  264,
+                  370,
+                  305.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Your experience, under your control.",
+                "px": "16px",
+                "lines": [
+                  "Your experience, under your control."
+                ],
+                "rect": [
+                  20,
+                  310.15625,
+                  370,
+                  332.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Account",
+                "px": "20px",
+                "lines": [
+                  "Account"
+                ],
+                "rect": [
+                  20,
+                  357.546875,
+                  370,
+                  381.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Profile",
+                "px": "19px",
+                "lines": [
+                  "Profile"
+                ],
+                "rect": [
+                  118,
+                  421.875,
+                  306,
+                  445.625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Sample portrait",
+                "px": "16px",
+                "lines": [
+                  "Sample portrait"
+                ],
+                "rect": [
+                  118,
+                  448.625,
+                  306,
+                  470.21875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacy",
+                "px": "19px",
+                "lines": [
+                  "Privacy"
+                ],
+                "rect": [
+                  118,
+                  514.375,
+                  306,
+                  538.125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Summary and policy.",
+                "px": "16px",
+                "lines": [
+                  "Summary and policy."
+                ],
+                "rect": [
+                  118,
+                  541.125,
+                  306,
+                  562.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferences",
+                "px": "20px",
+                "lines": [
+                  "Preferences"
+                ],
+                "rect": [
+                  20,
+                  618.546875,
+                  370,
+                  642.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Dark mode",
+                "px": "16px",
+                "lines": [
+                  "Dark mode"
+                ],
+                "rect": [
+                  92,
+                  673.75,
+                  172.78125,
+                  693.75
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Off in your phone settings.",
+                "px": "16px",
+                "lines": [
+                  "Off in your phone settings."
+                ],
+                "rect": [
+                  92,
+                  697.546875,
+                  288,
+                  718.34375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reduce motion",
+                "px": "16px",
+                "lines": [
+                  "Reduce motion"
+                ],
+                "rect": [
+                  92,
+                  745.546875,
+                  203.109375,
+                  765.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limits animations and transitions.",
+                "px": "16px",
+                "lines": [
+                  "Limits animations and",
+                  "transitions."
+                ],
+                "rect": [
+                  92,
+                  769.34375,
+                  288,
+                  810.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are changed."
+                ],
+                "rect": [
+                  20,
+                  841.9375,
+                  370,
+                  876.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Today",
+                "px": "16px",
+                "lines": [
+                  "Today"
+                ],
+                "rect": [
+                  19.609375,
+                  811.203125,
+                  61.578125,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progress",
+                "px": "16px",
+                "lines": [
+                  "Progress"
+                ],
+                "rect": [
+                  86.984375,
+                  811.203125,
+                  148.578125,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Log",
+                "px": "16px",
+                "lines": [
+                  "Log"
+                ],
+                "rect": [
+                  182.640625,
+                  812.703125,
+                  207.34375,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  250.3125,
+                  811.203125,
+                  294.0625,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Settings",
+                "px": "16px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  319.859375,
+                  811.203125,
+                  378.90625,
+                  828.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        },
+        {
+          "state": "fin",
+          "filename": "ajustes-premium-v2-en-light-390-fin.png",
+          "sha256": "093947c6ad74c6c59ded5667ead320e3eff85b1df659d4acec90d51f6aa4be72",
+          "dimensions": [
+            390,
+            844
+          ],
+          "dom": {
+            "dims": [
+              390,
+              844,
+              390,
+              844
+            ],
+            "lang": "en",
+            "theme": "light",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              786,
+              156
+            ],
+            "foot": [
+              0,
+              762,
+              390,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                390,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                58,
+                58,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                62,
+                62,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  246.3125,
+                  74,
+                  370,
+                  94
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Settings",
+                "px": "42px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  20,
+                  108,
+                  370,
+                  149.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Your experience, under your control.",
+                "px": "16px",
+                "lines": [
+                  "Your experience, under your control."
+                ],
+                "rect": [
+                  20,
+                  154.15625,
+                  370,
+                  176.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Account",
+                "px": "20px",
+                "lines": [
+                  "Account"
+                ],
+                "rect": [
+                  20,
+                  201.546875,
+                  370,
+                  225.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Profile",
+                "px": "19px",
+                "lines": [
+                  "Profile"
+                ],
+                "rect": [
+                  118,
+                  265.875,
+                  306,
+                  289.625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Sample portrait",
+                "px": "16px",
+                "lines": [
+                  "Sample portrait"
+                ],
+                "rect": [
+                  118,
+                  292.625,
+                  306,
+                  314.21875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacy",
+                "px": "19px",
+                "lines": [
+                  "Privacy"
+                ],
+                "rect": [
+                  118,
+                  358.375,
+                  306,
+                  382.125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Summary and policy.",
+                "px": "16px",
+                "lines": [
+                  "Summary and policy."
+                ],
+                "rect": [
+                  118,
+                  385.125,
+                  306,
+                  406.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferences",
+                "px": "20px",
+                "lines": [
+                  "Preferences"
+                ],
+                "rect": [
+                  20,
+                  462.546875,
+                  370,
+                  486.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Dark mode",
+                "px": "16px",
+                "lines": [
+                  "Dark mode"
+                ],
+                "rect": [
+                  92,
+                  517.75,
+                  172.78125,
+                  537.75
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Off in your phone settings.",
+                "px": "16px",
+                "lines": [
+                  "Off in your phone settings."
+                ],
+                "rect": [
+                  92,
+                  541.546875,
+                  288,
+                  562.34375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reduce motion",
+                "px": "16px",
+                "lines": [
+                  "Reduce motion"
+                ],
+                "rect": [
+                  92,
+                  589.546875,
+                  203.109375,
+                  609.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limits animations and transitions.",
+                "px": "16px",
+                "lines": [
+                  "Limits animations and",
+                  "transitions."
+                ],
+                "rect": [
+                  92,
+                  613.34375,
+                  288,
+                  654.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are changed."
+                ],
+                "rect": [
+                  20,
+                  685.9375,
+                  370,
+                  720.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Today",
+                "px": "16px",
+                "lines": [
+                  "Today"
+                ],
+                "rect": [
+                  19.609375,
+                  811.203125,
+                  61.578125,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progress",
+                "px": "16px",
+                "lines": [
+                  "Progress"
+                ],
+                "rect": [
+                  86.984375,
+                  811.203125,
+                  148.578125,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Log",
+                "px": "16px",
+                "lines": [
+                  "Log"
+                ],
+                "rect": [
+                  182.640625,
+                  812.703125,
+                  207.34375,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  250.3125,
+                  811.203125,
+                  294.0625,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Settings",
+                "px": "16px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  319.859375,
+                  811.203125,
+                  378.90625,
+                  828.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "en",
+      "theme": "dark",
+      "captures": [
+        {
+          "state": "inicio",
+          "filename": "ajustes-premium-v2-en-dark-390-inicio.png",
+          "sha256": "ddee04809e08f9f92077fa78117ba82a5ba23e0dca2ca4da8e8ab69349a08cee",
+          "dimensions": [
+            390,
+            844
+          ],
+          "dom": {
+            "dims": [
+              390,
+              844,
+              390,
+              844
+            ],
+            "lang": "en",
+            "theme": "dark",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              786,
+              0
+            ],
+            "foot": [
+              0,
+              762,
+              390,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                390,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                58,
+                58,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                62,
+                62,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  246.3125,
+                  230,
+                  370,
+                  250
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Settings",
+                "px": "42px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  20,
+                  264,
+                  370,
+                  305.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Your experience, under your control.",
+                "px": "16px",
+                "lines": [
+                  "Your experience, under your control."
+                ],
+                "rect": [
+                  20,
+                  310.15625,
+                  370,
+                  332.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Account",
+                "px": "20px",
+                "lines": [
+                  "Account"
+                ],
+                "rect": [
+                  20,
+                  357.546875,
+                  370,
+                  381.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Profile",
+                "px": "19px",
+                "lines": [
+                  "Profile"
+                ],
+                "rect": [
+                  118,
+                  421.875,
+                  306,
+                  445.625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Sample portrait",
+                "px": "16px",
+                "lines": [
+                  "Sample portrait"
+                ],
+                "rect": [
+                  118,
+                  448.625,
+                  306,
+                  470.21875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacy",
+                "px": "19px",
+                "lines": [
+                  "Privacy"
+                ],
+                "rect": [
+                  118,
+                  514.375,
+                  306,
+                  538.125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Summary and policy.",
+                "px": "16px",
+                "lines": [
+                  "Summary and policy."
+                ],
+                "rect": [
+                  118,
+                  541.125,
+                  306,
+                  562.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferences",
+                "px": "20px",
+                "lines": [
+                  "Preferences"
+                ],
+                "rect": [
+                  20,
+                  618.546875,
+                  370,
+                  642.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Dark mode",
+                "px": "16px",
+                "lines": [
+                  "Dark mode"
+                ],
+                "rect": [
+                  92,
+                  673.75,
+                  172.78125,
+                  693.75
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Off in your phone settings.",
+                "px": "16px",
+                "lines": [
+                  "Off in your phone settings."
+                ],
+                "rect": [
+                  92,
+                  697.546875,
+                  288,
+                  718.34375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reduce motion",
+                "px": "16px",
+                "lines": [
+                  "Reduce motion"
+                ],
+                "rect": [
+                  92,
+                  745.546875,
+                  203.109375,
+                  765.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limits animations and transitions.",
+                "px": "16px",
+                "lines": [
+                  "Limits animations and",
+                  "transitions."
+                ],
+                "rect": [
+                  92,
+                  769.34375,
+                  288,
+                  810.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are changed."
+                ],
+                "rect": [
+                  20,
+                  841.9375,
+                  370,
+                  876.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Today",
+                "px": "16px",
+                "lines": [
+                  "Today"
+                ],
+                "rect": [
+                  19.609375,
+                  811.203125,
+                  61.578125,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progress",
+                "px": "16px",
+                "lines": [
+                  "Progress"
+                ],
+                "rect": [
+                  86.984375,
+                  811.203125,
+                  148.578125,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Log",
+                "px": "16px",
+                "lines": [
+                  "Log"
+                ],
+                "rect": [
+                  182.640625,
+                  812.703125,
+                  207.34375,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  250.3125,
+                  811.203125,
+                  294.0625,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Settings",
+                "px": "16px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  319.859375,
+                  811.203125,
+                  378.90625,
+                  828.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        },
+        {
+          "state": "fin",
+          "filename": "ajustes-premium-v2-en-dark-390-fin.png",
+          "sha256": "171dda331b88ec2c4bb94181c6954fe87c19579e2331f5a04d154099e7f5ff74",
+          "dimensions": [
+            390,
+            844
+          ],
+          "dom": {
+            "dims": [
+              390,
+              844,
+              390,
+              844
+            ],
+            "lang": "en",
+            "theme": "dark",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              786,
+              156
+            ],
+            "foot": [
+              0,
+              762,
+              390,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                390,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                58,
+                58,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                62,
+                62,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  246.3125,
+                  74,
+                  370,
+                  94
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Settings",
+                "px": "42px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  20,
+                  108,
+                  370,
+                  149.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Your experience, under your control.",
+                "px": "16px",
+                "lines": [
+                  "Your experience, under your control."
+                ],
+                "rect": [
+                  20,
+                  154.15625,
+                  370,
+                  176.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Account",
+                "px": "20px",
+                "lines": [
+                  "Account"
+                ],
+                "rect": [
+                  20,
+                  201.546875,
+                  370,
+                  225.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Profile",
+                "px": "19px",
+                "lines": [
+                  "Profile"
+                ],
+                "rect": [
+                  118,
+                  265.875,
+                  306,
+                  289.625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Sample portrait",
+                "px": "16px",
+                "lines": [
+                  "Sample portrait"
+                ],
+                "rect": [
+                  118,
+                  292.625,
+                  306,
+                  314.21875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacy",
+                "px": "19px",
+                "lines": [
+                  "Privacy"
+                ],
+                "rect": [
+                  118,
+                  358.375,
+                  306,
+                  382.125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Summary and policy.",
+                "px": "16px",
+                "lines": [
+                  "Summary and policy."
+                ],
+                "rect": [
+                  118,
+                  385.125,
+                  306,
+                  406.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferences",
+                "px": "20px",
+                "lines": [
+                  "Preferences"
+                ],
+                "rect": [
+                  20,
+                  462.546875,
+                  370,
+                  486.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Dark mode",
+                "px": "16px",
+                "lines": [
+                  "Dark mode"
+                ],
+                "rect": [
+                  92,
+                  517.75,
+                  172.78125,
+                  537.75
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Off in your phone settings.",
+                "px": "16px",
+                "lines": [
+                  "Off in your phone settings."
+                ],
+                "rect": [
+                  92,
+                  541.546875,
+                  288,
+                  562.34375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reduce motion",
+                "px": "16px",
+                "lines": [
+                  "Reduce motion"
+                ],
+                "rect": [
+                  92,
+                  589.546875,
+                  203.109375,
+                  609.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limits animations and transitions.",
+                "px": "16px",
+                "lines": [
+                  "Limits animations and",
+                  "transitions."
+                ],
+                "rect": [
+                  92,
+                  613.34375,
+                  288,
+                  654.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are changed."
+                ],
+                "rect": [
+                  20,
+                  685.9375,
+                  370,
+                  720.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Today",
+                "px": "16px",
+                "lines": [
+                  "Today"
+                ],
+                "rect": [
+                  19.609375,
+                  811.203125,
+                  61.578125,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progress",
+                "px": "16px",
+                "lines": [
+                  "Progress"
+                ],
+                "rect": [
+                  86.984375,
+                  811.203125,
+                  148.578125,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Log",
+                "px": "16px",
+                "lines": [
+                  "Log"
+                ],
+                "rect": [
+                  182.640625,
+                  812.703125,
+                  207.34375,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  250.3125,
+                  811.203125,
+                  294.0625,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Settings",
+                "px": "16px",
+                "lines": [
+                  "Settings"
+                ],
+                "rect": [
+                  319.859375,
+                  811.203125,
+                  378.90625,
+                  828.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "es",
+      "theme": "light",
+      "captures": [
+        {
+          "state": "inicio",
+          "filename": "ajustes-premium-v2-es-light-390-inicio.png",
+          "sha256": "9a97c5bf731131c71da5a0d27a8e1114c9e27eacc2c3e68157570f5ce6cb08f7",
+          "dimensions": [
+            390,
+            844
+          ],
+          "dom": {
+            "dims": [
+              390,
+              844,
+              390,
+              844
+            ],
+            "lang": "es",
+            "theme": "light",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              795,
+              0
+            ],
+            "foot": [
+              0,
+              762,
+              390,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                390,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                58,
+                58,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                62,
+                62,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  246.3125,
+                  230,
+                  370,
+                  250
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Ajustes",
+                "px": "42px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  20,
+                  264,
+                  370,
+                  305.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Tu experiencia, bajo tu control.",
+                "px": "16px",
+                "lines": [
+                  "Tu experiencia, bajo tu control."
+                ],
+                "rect": [
+                  20,
+                  310.15625,
+                  370,
+                  332.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Cuenta",
+                "px": "20px",
+                "lines": [
+                  "Cuenta"
+                ],
+                "rect": [
+                  20,
+                  357.546875,
+                  370,
+                  381.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Perfil",
+                "px": "19px",
+                "lines": [
+                  "Perfil"
+                ],
+                "rect": [
+                  118,
+                  421.875,
+                  306,
+                  445.625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Retrato de muestra",
+                "px": "16px",
+                "lines": [
+                  "Retrato de muestra"
+                ],
+                "rect": [
+                  118,
+                  448.625,
+                  306,
+                  470.21875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacidad",
+                "px": "19px",
+                "lines": [
+                  "Privacidad"
+                ],
+                "rect": [
+                  118,
+                  514.375,
+                  306,
+                  538.125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Resumen y política.",
+                "px": "16px",
+                "lines": [
+                  "Resumen y política."
+                ],
+                "rect": [
+                  118,
+                  541.125,
+                  306,
+                  562.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferencias",
+                "px": "20px",
+                "lines": [
+                  "Preferencias"
+                ],
+                "rect": [
+                  20,
+                  618.546875,
+                  370,
+                  642.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Modo oscuro",
+                "px": "16px",
+                "lines": [
+                  "Modo oscuro"
+                ],
+                "rect": [
+                  92,
+                  667.546875,
+                  186.296875,
+                  687.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Desactivado en los ajustes del teléfono.",
+                "px": "16px",
+                "lines": [
+                  "Desactivado en los ajustes",
+                  "del teléfono."
+                ],
+                "rect": [
+                  92,
+                  691.34375,
+                  288,
+                  732.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reducir movimiento",
+                "px": "16px",
+                "lines": [
+                  "Reducir movimiento"
+                ],
+                "rect": [
+                  92,
+                  753.9375,
+                  240.75,
+                  773.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limita animaciones y transiciones.",
+                "px": "16px",
+                "lines": [
+                  "Limita animaciones y",
+                  "transiciones."
+                ],
+                "rect": [
+                  92,
+                  777.734375,
+                  288,
+                  819.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are changed."
+                ],
+                "rect": [
+                  20,
+                  850.328125,
+                  370,
+                  884.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Hoy",
+                "px": "16px",
+                "lines": [
+                  "Hoy"
+                ],
+                "rect": [
+                  26.796875,
+                  811.203125,
+                  54.375,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progreso",
+                "px": "16px",
+                "lines": [
+                  "Progreso"
+                ],
+                "rect": [
+                  86.390625,
+                  811.203125,
+                  149.1875,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Registrar",
+                "px": "16px",
+                "lines": [
+                  "Registrar"
+                ],
+                "rect": [
+                  163.171875,
+                  812.703125,
+                  226.796875,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  250.3125,
+                  811.203125,
+                  294.0625,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Ajustes",
+                "px": "16px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  322.65625,
+                  811.203125,
+                  376.109375,
+                  828.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        },
+        {
+          "state": "fin",
+          "filename": "ajustes-premium-v2-es-light-390-fin.png",
+          "sha256": "e63a66435165824fa217b42ae3e6390641e093cbf5f75eb016066be98f25123a",
+          "dimensions": [
+            390,
+            844
+          ],
+          "dom": {
+            "dims": [
+              390,
+              844,
+              390,
+              844
+            ],
+            "lang": "es",
+            "theme": "light",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              795,
+              165
+            ],
+            "foot": [
+              0,
+              762,
+              390,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                390,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                58,
+                58,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                62,
+                62,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  246.3125,
+                  65,
+                  370,
+                  85
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Ajustes",
+                "px": "42px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  20,
+                  99,
+                  370,
+                  140.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Tu experiencia, bajo tu control.",
+                "px": "16px",
+                "lines": [
+                  "Tu experiencia, bajo tu control."
+                ],
+                "rect": [
+                  20,
+                  145.15625,
+                  370,
+                  167.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Cuenta",
+                "px": "20px",
+                "lines": [
+                  "Cuenta"
+                ],
+                "rect": [
+                  20,
+                  192.546875,
+                  370,
+                  216.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Perfil",
+                "px": "19px",
+                "lines": [
+                  "Perfil"
+                ],
+                "rect": [
+                  118,
+                  256.875,
+                  306,
+                  280.625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Retrato de muestra",
+                "px": "16px",
+                "lines": [
+                  "Retrato de muestra"
+                ],
+                "rect": [
+                  118,
+                  283.625,
+                  306,
+                  305.21875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacidad",
+                "px": "19px",
+                "lines": [
+                  "Privacidad"
+                ],
+                "rect": [
+                  118,
+                  349.375,
+                  306,
+                  373.125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Resumen y política.",
+                "px": "16px",
+                "lines": [
+                  "Resumen y política."
+                ],
+                "rect": [
+                  118,
+                  376.125,
+                  306,
+                  397.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferencias",
+                "px": "20px",
+                "lines": [
+                  "Preferencias"
+                ],
+                "rect": [
+                  20,
+                  453.546875,
+                  370,
+                  477.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Modo oscuro",
+                "px": "16px",
+                "lines": [
+                  "Modo oscuro"
+                ],
+                "rect": [
+                  92,
+                  502.546875,
+                  186.296875,
+                  522.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Desactivado en los ajustes del teléfono.",
+                "px": "16px",
+                "lines": [
+                  "Desactivado en los ajustes",
+                  "del teléfono."
+                ],
+                "rect": [
+                  92,
+                  526.34375,
+                  288,
+                  567.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reducir movimiento",
+                "px": "16px",
+                "lines": [
+                  "Reducir movimiento"
+                ],
+                "rect": [
+                  92,
+                  588.9375,
+                  240.75,
+                  608.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limita animaciones y transiciones.",
+                "px": "16px",
+                "lines": [
+                  "Limita animaciones y",
+                  "transiciones."
+                ],
+                "rect": [
+                  92,
+                  612.734375,
+                  288,
+                  654.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are changed."
+                ],
+                "rect": [
+                  20,
+                  685.328125,
+                  370,
+                  719.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Hoy",
+                "px": "16px",
+                "lines": [
+                  "Hoy"
+                ],
+                "rect": [
+                  26.796875,
+                  811.203125,
+                  54.375,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progreso",
+                "px": "16px",
+                "lines": [
+                  "Progreso"
+                ],
+                "rect": [
+                  86.390625,
+                  811.203125,
+                  149.1875,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Registrar",
+                "px": "16px",
+                "lines": [
+                  "Registrar"
+                ],
+                "rect": [
+                  163.171875,
+                  812.703125,
+                  226.796875,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  250.3125,
+                  811.203125,
+                  294.0625,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Ajustes",
+                "px": "16px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  322.65625,
+                  811.203125,
+                  376.109375,
+                  828.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "lang": "es",
+      "theme": "dark",
+      "captures": [
+        {
+          "state": "inicio",
+          "filename": "ajustes-premium-v2-es-dark-390-inicio.png",
+          "sha256": "a3a531bdba00434e2a1fc12875131c12038fbfaaebc3e5c8deb3d7af46907ab0",
+          "dimensions": [
+            390,
+            844
+          ],
+          "dom": {
+            "dims": [
+              390,
+              844,
+              390,
+              844
+            ],
+            "lang": "es",
+            "theme": "dark",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              795,
+              0
+            ],
+            "foot": [
+              0,
+              762,
+              390,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                390,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                58,
+                58,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                62,
+                62,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  246.3125,
+                  230,
+                  370,
+                  250
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Ajustes",
+                "px": "42px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  20,
+                  264,
+                  370,
+                  305.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Tu experiencia, bajo tu control.",
+                "px": "16px",
+                "lines": [
+                  "Tu experiencia, bajo tu control."
+                ],
+                "rect": [
+                  20,
+                  310.15625,
+                  370,
+                  332.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Cuenta",
+                "px": "20px",
+                "lines": [
+                  "Cuenta"
+                ],
+                "rect": [
+                  20,
+                  357.546875,
+                  370,
+                  381.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Perfil",
+                "px": "19px",
+                "lines": [
+                  "Perfil"
+                ],
+                "rect": [
+                  118,
+                  421.875,
+                  306,
+                  445.625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Retrato de muestra",
+                "px": "16px",
+                "lines": [
+                  "Retrato de muestra"
+                ],
+                "rect": [
+                  118,
+                  448.625,
+                  306,
+                  470.21875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacidad",
+                "px": "19px",
+                "lines": [
+                  "Privacidad"
+                ],
+                "rect": [
+                  118,
+                  514.375,
+                  306,
+                  538.125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Resumen y política.",
+                "px": "16px",
+                "lines": [
+                  "Resumen y política."
+                ],
+                "rect": [
+                  118,
+                  541.125,
+                  306,
+                  562.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferencias",
+                "px": "20px",
+                "lines": [
+                  "Preferencias"
+                ],
+                "rect": [
+                  20,
+                  618.546875,
+                  370,
+                  642.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Modo oscuro",
+                "px": "16px",
+                "lines": [
+                  "Modo oscuro"
+                ],
+                "rect": [
+                  92,
+                  667.546875,
+                  186.296875,
+                  687.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Desactivado en los ajustes del teléfono.",
+                "px": "16px",
+                "lines": [
+                  "Desactivado en los ajustes",
+                  "del teléfono."
+                ],
+                "rect": [
+                  92,
+                  691.34375,
+                  288,
+                  732.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reducir movimiento",
+                "px": "16px",
+                "lines": [
+                  "Reducir movimiento"
+                ],
+                "rect": [
+                  92,
+                  753.9375,
+                  240.75,
+                  773.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limita animaciones y transiciones.",
+                "px": "16px",
+                "lines": [
+                  "Limita animaciones y",
+                  "transiciones."
+                ],
+                "rect": [
+                  92,
+                  777.734375,
+                  288,
+                  819.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are changed."
+                ],
+                "rect": [
+                  20,
+                  850.328125,
+                  370,
+                  884.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Hoy",
+                "px": "16px",
+                "lines": [
+                  "Hoy"
+                ],
+                "rect": [
+                  26.796875,
+                  811.203125,
+                  54.375,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progreso",
+                "px": "16px",
+                "lines": [
+                  "Progreso"
+                ],
+                "rect": [
+                  86.390625,
+                  811.203125,
+                  149.1875,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Registrar",
+                "px": "16px",
+                "lines": [
+                  "Registrar"
+                ],
+                "rect": [
+                  163.171875,
+                  812.703125,
+                  226.796875,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  250.3125,
+                  811.203125,
+                  294.0625,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Ajustes",
+                "px": "16px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  322.65625,
+                  811.203125,
+                  376.109375,
+                  828.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        },
+        {
+          "state": "fin",
+          "filename": "ajustes-premium-v2-es-dark-390-fin.png",
+          "sha256": "0b42dc0ae1eccfc263b3507d82b03ac2c2d7e02e5dfdf5dda45c4ba0b2ddd4b1",
+          "dimensions": [
+            390,
+            844
+          ],
+          "dom": {
+            "dims": [
+              390,
+              844,
+              390,
+              844
+            ],
+            "lang": "es",
+            "theme": "dark",
+            "font": [
+              true,
+              true
+            ],
+            "sc": [
+              630,
+              795,
+              165
+            ],
+            "foot": [
+              0,
+              762,
+              390,
+              844
+            ],
+            "images": [
+              [
+                "fotos/ajustes-12-telefono-premium-v2.png",
+                true,
+                1586,
+                992,
+                390,
+                214,
+                "50% 30%"
+              ],
+              [
+                "fotos/perfil-01-retrato-ilustrativo.png",
+                true,
+                1254,
+                1254,
+                58,
+                58,
+                "50% 44%"
+              ],
+              [
+                "iconos/privacidad-candado-premium-v1.png",
+                true,
+                1312,
+                1199,
+                62,
+                62,
+                "50% 50%"
+              ]
+            ],
+            "text": [
+              {
+                "id": "eyebrow",
+                "text": "DESIGN STUDY",
+                "px": "16px",
+                "lines": [
+                  "DESIGN STUDY"
+                ],
+                "rect": [
+                  246.3125,
+                  65,
+                  370,
+                  85
+                ],
+                "overflow": false
+              },
+              {
+                "id": "title",
+                "text": "Ajustes",
+                "px": "42px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  20,
+                  99,
+                  370,
+                  140.15625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "sub",
+                "text": "Tu experiencia, bajo tu control.",
+                "px": "16px",
+                "lines": [
+                  "Tu experiencia, bajo tu control."
+                ],
+                "rect": [
+                  20,
+                  145.15625,
+                  370,
+                  167.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "account-heading",
+                "text": "Cuenta",
+                "px": "20px",
+                "lines": [
+                  "Cuenta"
+                ],
+                "rect": [
+                  20,
+                  192.546875,
+                  370,
+                  216.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-title",
+                "text": "Perfil",
+                "px": "19px",
+                "lines": [
+                  "Perfil"
+                ],
+                "rect": [
+                  118,
+                  256.875,
+                  306,
+                  280.625
+                ],
+                "overflow": false
+              },
+              {
+                "id": "profile-hint",
+                "text": "Retrato de muestra",
+                "px": "16px",
+                "lines": [
+                  "Retrato de muestra"
+                ],
+                "rect": [
+                  118,
+                  283.625,
+                  306,
+                  305.21875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-title",
+                "text": "Privacidad",
+                "px": "19px",
+                "lines": [
+                  "Privacidad"
+                ],
+                "rect": [
+                  118,
+                  349.375,
+                  306,
+                  373.125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "privacy-hint",
+                "text": "Resumen y política.",
+                "px": "16px",
+                "lines": [
+                  "Resumen y política."
+                ],
+                "rect": [
+                  118,
+                  376.125,
+                  306,
+                  397.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "pref-heading",
+                "text": "Preferencias",
+                "px": "20px",
+                "lines": [
+                  "Preferencias"
+                ],
+                "rect": [
+                  20,
+                  453.546875,
+                  370,
+                  477.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-title",
+                "text": "Modo oscuro",
+                "px": "16px",
+                "lines": [
+                  "Modo oscuro"
+                ],
+                "rect": [
+                  92,
+                  502.546875,
+                  186.296875,
+                  522.546875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "dark-hint",
+                "text": "Desactivado en los ajustes del teléfono.",
+                "px": "16px",
+                "lines": [
+                  "Desactivado en los ajustes",
+                  "del teléfono."
+                ],
+                "rect": [
+                  92,
+                  526.34375,
+                  288,
+                  567.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-title",
+                "text": "Reducir movimiento",
+                "px": "16px",
+                "lines": [
+                  "Reducir movimiento"
+                ],
+                "rect": [
+                  92,
+                  588.9375,
+                  240.75,
+                  608.9375
+                ],
+                "overflow": false
+              },
+              {
+                "id": "motion-hint",
+                "text": "Limita animaciones y transiciones.",
+                "px": "16px",
+                "lines": [
+                  "Limita animaciones y",
+                  "transiciones."
+                ],
+                "rect": [
+                  92,
+                  612.734375,
+                  288,
+                  654.328125
+                ],
+                "overflow": false
+              },
+              {
+                "id": "safety",
+                "text": "A static visual study. No settings are changed.",
+                "px": "16px",
+                "lines": [
+                  "A static visual study. No settings are changed."
+                ],
+                "rect": [
+                  20,
+                  685.328125,
+                  370,
+                  719.71875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-today",
+                "text": "Hoy",
+                "px": "16px",
+                "lines": [
+                  "Hoy"
+                ],
+                "rect": [
+                  26.796875,
+                  811.203125,
+                  54.375,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-progress",
+                "text": "Progreso",
+                "px": "16px",
+                "lines": [
+                  "Progreso"
+                ],
+                "rect": [
+                  86.390625,
+                  811.203125,
+                  149.1875,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-log",
+                "text": "Registrar",
+                "px": "16px",
+                "lines": [
+                  "Registrar"
+                ],
+                "rect": [
+                  163.171875,
+                  812.703125,
+                  226.796875,
+                  830.296875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-coach",
+                "text": "Coach",
+                "px": "16px",
+                "lines": [
+                  "Coach"
+                ],
+                "rect": [
+                  250.3125,
+                  811.203125,
+                  294.0625,
+                  828.796875
+                ],
+                "overflow": false
+              },
+              {
+                "id": "nav-settings",
+                "text": "Ajustes",
+                "px": "16px",
+                "lines": [
+                  "Ajustes"
+                ],
+                "rect": [
+                  322.65625,
+                  811.203125,
+                  376.109375,
+                  828.796875
+                ],
+                "overflow": false
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "viewport320x700": [
+    {
+      "lang": "en",
+      "theme": "light",
+      "viewport": [
+        320,
+        700,
+        320,
+        844
+      ],
+      "dock": [
+        0,
+        762,
+        320,
+        844
+      ]
+    },
+    {
+      "lang": "en",
+      "theme": "dark",
+      "viewport": [
+        320,
+        700,
+        320,
+        844
+      ],
+      "dock": [
+        0,
+        762,
+        320,
+        844
+      ]
+    },
+    {
+      "lang": "es",
+      "theme": "light",
+      "viewport": [
+        320,
+        700,
+        320,
+        844
+      ],
+      "dock": [
+        0,
+        762,
+        320,
+        844
+      ]
+    },
+    {
+      "lang": "es",
+      "theme": "dark",
+      "viewport": [
+        320,
+        700,
+        320,
+        844
+      ],
+      "dock": [
+        0,
+        762,
+        320,
+        844
+      ]
+    }
+  ]
+}

@@ -29,3 +29,17 @@ Cada pase registra responsable, fecha, ruta, SHA-256 de los bytes revisados, evi
 ## Salida a Marcos y Claude
 
 Mostrar al dueño cada imagen revisable en el chat, identificada por ID; reunir 5–10 en un lote cuando la instrucción vigente lo permita. Registrar la aprobación **solo** de los IDs que Marcos acepte. Después enviar a Claude originales sueltos y especificaciones de código, no recortes de una maqueta. El diseño puede estar aprobado y seguir sin prueba de teléfono. No publicar ni decir «final» si faltan evaluación editorial, contenido científico verificable o un destino de impresión definido.
+
+## Actualización de dirección de Marcos · profundidad premium global · 28 nov 2026
+
+Marcos pidió que el conjunto deje de verse plano: llevar el acabado visual a 2–2,5D o 3D, con inversión perceptible en cada borde, esquina, objeto e icono, y más calidad en el teléfono, el candado y la cara de Perfil. Esta dirección rige las próximas propuestas de todas las pantallas y piezas, manteniendo la responsabilidad editorial y la legibilidad.
+
+- **Capas y volumen en toda la interfaz:** superficies separadas con sombra corta de contacto, cambios de plano, bordes precisos, bisel fino, material mate y luz coherente. Controles y tarjetas tienen relieve táctil, no paneles planos. Profundidad clara incluso sin animación.
+- **Iconos clave:** abandonar la línea genérica plana en los protagonistas (perfil, privacidad, teléfono y acciones centrales). Usar volumen 2,5D/3D con escala realista, materiales definidos y silueta reconocible al tamaño de destino. Para accesibilidad, acompañar el relieve visual con texto, contraste y etiqueta semántica; no incorporar texto dentro del icono.
+- **Retratos:** cuando sea la foto de cuenta, usar una foto elegida por su titular. Para mockups, el rostro generado debe indicarse como retrato ilustrativo y no debe pasar por Marcos, cliente ni testimonio. La cara tiene que conservar proporciones, expresión y textura humanas, sin apariencia de muñeco.
+- **Foto de producto:** cámaras, cristal, metal, goma, cerámica, papel y tela deben mostrar geometría y espesor reales al ampliar. Sin logos ni rasgos que hagan pasar un producto genérico por una marca concreta. Recorte validado en los tamaños de destino.
+- **Tipografía y jerarquía:** no usar extrusión, bisel ni sombra en los glifos pequeños; la tipografía sigue nítida y vectorial. El nombre del rol en el espécimen inglés se escribe **Fitness and Transformation Coach** en Title Case. El idioma español conserva su capitalización editorial natural.
+- **Criterio de lujo:** se expresa en precisión, microtextura, proporción, materiales y ejecución; no mediante dorado excesivo, reflejos de plástico, halos, ruido visual o volumen que parezca juego.
+- **Estados y accesibilidad:** el volumen no puede reducir contraste, lectura de 16 px ni blancos táctiles de 48 px. Preparar reposo, pulsado, foco, carga, error y deshabilitado; respetar movimiento reducido.
+
+Esta actualización ajusta la dirección futura; no reabre automáticamente los originales aceptados ni autoriza integraciones. Cada cambio de píxeles vuelve a requerir los tres pases sobre la versión final.

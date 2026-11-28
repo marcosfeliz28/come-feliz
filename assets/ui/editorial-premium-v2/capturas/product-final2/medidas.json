@@ -1,0 +1,5165 @@
+{
+  "source": "assets/ui/editorial-premium-v2/ajustes-premium-v2.html",
+  "sourceSha256": "47eacf1842a979a38398203a04287462095aed5400dbf830362ec995c35e011d",
+  "chromiumVersion": "156.0.8078.79",
+  "scope": "Prototipo estático, navegador local DPR 1, movimiento reducido; sin pruebas en app ni dispositivo. Capturas de inicio por variante, medidas de scroll hasta el final.",
+  "cases": [
+    {
+      "viewport": [
+        320,
+        700
+      ],
+      "requestedLang": "es",
+      "theme": "light",
+      "params": "theme=light&lang=es",
+      "dpr": 1,
+      "documentWidth": 320,
+      "documentHeight": 700,
+      "screen": [
+        0,
+        0,
+        320,
+        700
+      ],
+      "scroll": [
+        0,
+        214,
+        320,
+        486
+      ],
+      "scrollWidth": 320,
+      "scrollHeight": 800,
+      "clientHeight": 486,
+      "foot": [
+        0,
+        618,
+        320,
+        82
+      ],
+      "centerPlus": [
+        137,
+        619,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(255, 253, 248)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        320,
+        214
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        29,
+        411.05,
+        60,
+        60
+      ],
+      "portrait": [
+        33,
+        415.05,
+        52,
+        52
+      ],
+      "plate": [
+        29,
+        497.55,
+        60,
+        60
+      ],
+      "lock": [
+        31,
+        499.55,
+        56,
+        56
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "es",
+      "rules": [
+        [
+          96.47,
+          369.05,
+          207.53,
+          1
+        ],
+        [
+          149.84,
+          614.05,
+          154.16,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Ajustes",
+          "style": "42px",
+          "lines": [
+            "Ajustes"
+          ],
+          "box": [
+            16,
+            264,
+            288,
+            41.16
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#sub": {
+          "copy": "Tu experiencia, bajo tu control.",
+          "style": "16px",
+          "lines": [
+            "Tu experiencia, bajo tu control."
+          ],
+          "box": [
+            16,
+            310.16,
+            288,
+            22.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#profile-hint": {
+          "copy": "Retrato de muestra",
+          "style": "16px",
+          "lines": [
+            "Retrato de muestra"
+          ],
+          "box": [
+            99,
+            443,
+            152,
+            21.59
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#privacy-title": {
+          "copy": "Privacidad",
+          "style": "18px",
+          "lines": [
+            "Privacidad"
+          ],
+          "box": [
+            99,
+            516.3,
+            152,
+            22.5
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#dark-title": {
+          "copy": "Modo oscuro",
+          "style": "16px",
+          "lines": [
+            "Modo oscuro"
+          ],
+          "box": [
+            78,
+            651.55,
+            94.3,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Desactivado enajustes del teléfono.",
+          "style": "16px",
+          "lines": [
+            "Desactivado en",
+            "ajustes del teléfono."
+          ],
+          "box": [
+            78,
+            675.34,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        "#motion-title": {
+          "copy": "Reducir movimiento",
+          "style": "16px",
+          "lines": [
+            "Reducir",
+            "movimiento"
+          ],
+          "box": [
+            78,
+            737.94,
+            87.75,
+            40.8
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limita animacionesy transiciones.",
+          "style": "16px",
+          "lines": [
+            "Limita animaciones",
+            "y transiciones."
+          ],
+          "box": [
+            78,
+            782.53,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        ".eyebrow": {
+          "copy": "ESTUDIO DE DISEÑO",
+          "style": "16px",
+          "lines": [
+            "ESTUDIO DE DISEÑO"
+          ],
+          "box": [
+            133.61,
+            230,
+            170.39,
+            20
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        ".safety": {
+          "copy": "Estudio visual estático.",
+          "style": "16px",
+          "lines": [
+            "Estudio visual estático."
+          ],
+          "box": [
+            16,
+            855.13,
+            288,
+            34.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        }
+      },
+      "tabs": [
+        {
+          "text": "Hoy",
+          "box": [
+            2,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            19.69,
+            670.41,
+            26.61,
+            17.59
+          ],
+          "lines": [
+            "Hoy"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progreso",
+          "box": [
+            64,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            64.88,
+            670.41,
+            60.23,
+            17.59
+          ],
+          "lines": [
+            "Progreso"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Registrar",
+          "box": [
+            126,
+            625,
+            68,
+            68
+          ],
+          "label": [
+            129.63,
+            670.41,
+            60.75,
+            17.59
+          ],
+          "lines": [
+            "Registrar"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            194,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            203.92,
+            670.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Ajustes",
+          "box": [
+            256,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            261.39,
+            670.41,
+            51.2,
+            17.59
+          ],
+          "lines": [
+            "Ajustes"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            32,
+            641.55,
+            256,
+            86.39
+          ],
+          "copy": [
+            78,
+            651.55,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            669.23,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        },
+        {
+          "row": [
+            32,
+            727.94,
+            256,
+            106.19
+          ],
+          "copy": [
+            78,
+            737.94,
+            148,
+            86.19
+          ],
+          "toggle": [
+            236,
+            766.03,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Ajustes de cuenta",
+        "nav": "Navegación principal",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        51.32,
+        0.0,
+        1534.68,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-es-light-320x700-dpr1.png",
+      "captureSha256": "edc3a63b5d63b753daf6c907888115754db50d8fa6e91e6cb5327b8121115ee5",
+      "tabLabelGaps": [
+        18.58,
+        4.52,
+        13.54,
+        15.31
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 314,
+        "max": 314,
+        "footTop": 618,
+        "lastTop": 541.125,
+        "lastBottom": 575.515625,
+        "motionBottom": 520.125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.48
+    },
+    {
+      "viewport": [
+        320,
+        700
+      ],
+      "requestedLang": "es",
+      "theme": "dark",
+      "params": "theme=dark&lang=es",
+      "dpr": 1,
+      "documentWidth": 320,
+      "documentHeight": 700,
+      "screen": [
+        0,
+        0,
+        320,
+        700
+      ],
+      "scroll": [
+        0,
+        214,
+        320,
+        486
+      ],
+      "scrollWidth": 320,
+      "scrollHeight": 800,
+      "clientHeight": 486,
+      "foot": [
+        0,
+        618,
+        320,
+        82
+      ],
+      "centerPlus": [
+        137,
+        619,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(25, 44, 37)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        320,
+        214
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        29,
+        411.05,
+        60,
+        60
+      ],
+      "portrait": [
+        33,
+        415.05,
+        52,
+        52
+      ],
+      "plate": [
+        29,
+        497.55,
+        60,
+        60
+      ],
+      "lock": [
+        31,
+        499.55,
+        56,
+        56
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "es",
+      "rules": [
+        [
+          96.47,
+          369.05,
+          207.53,
+          1
+        ],
+        [
+          149.84,
+          614.05,
+          154.16,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Ajustes",
+          "style": "42px",
+          "lines": [
+            "Ajustes"
+          ],
+          "box": [
+            16,
+            264,
+            288,
+            41.16
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#sub": {
+          "copy": "Tu experiencia, bajo tu control.",
+          "style": "16px",
+          "lines": [
+            "Tu experiencia, bajo tu control."
+          ],
+          "box": [
+            16,
+            310.16,
+            288,
+            22.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#profile-hint": {
+          "copy": "Retrato de muestra",
+          "style": "16px",
+          "lines": [
+            "Retrato de muestra"
+          ],
+          "box": [
+            99,
+            443,
+            152,
+            21.59
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#privacy-title": {
+          "copy": "Privacidad",
+          "style": "18px",
+          "lines": [
+            "Privacidad"
+          ],
+          "box": [
+            99,
+            516.3,
+            152,
+            22.5
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#dark-title": {
+          "copy": "Modo oscuro",
+          "style": "16px",
+          "lines": [
+            "Modo oscuro"
+          ],
+          "box": [
+            78,
+            651.55,
+            94.3,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Activado enajustes del teléfono.",
+          "style": "16px",
+          "lines": [
+            "Activado en",
+            "ajustes del teléfono."
+          ],
+          "box": [
+            78,
+            675.34,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        "#motion-title": {
+          "copy": "Reducir movimiento",
+          "style": "16px",
+          "lines": [
+            "Reducir",
+            "movimiento"
+          ],
+          "box": [
+            78,
+            737.94,
+            87.75,
+            40.8
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limita animacionesy transiciones.",
+          "style": "16px",
+          "lines": [
+            "Limita animaciones",
+            "y transiciones."
+          ],
+          "box": [
+            78,
+            782.53,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        ".eyebrow": {
+          "copy": "ESTUDIO DE DISEÑO",
+          "style": "16px",
+          "lines": [
+            "ESTUDIO DE DISEÑO"
+          ],
+          "box": [
+            133.61,
+            230,
+            170.39,
+            20
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        ".safety": {
+          "copy": "Estudio visual estático.",
+          "style": "16px",
+          "lines": [
+            "Estudio visual estático."
+          ],
+          "box": [
+            16,
+            855.13,
+            288,
+            34.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        }
+      },
+      "tabs": [
+        {
+          "text": "Hoy",
+          "box": [
+            2,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            19.69,
+            670.41,
+            26.61,
+            17.59
+          ],
+          "lines": [
+            "Hoy"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progreso",
+          "box": [
+            64,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            64.88,
+            670.41,
+            60.23,
+            17.59
+          ],
+          "lines": [
+            "Progreso"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Registrar",
+          "box": [
+            126,
+            625,
+            68,
+            68
+          ],
+          "label": [
+            129.63,
+            670.41,
+            60.75,
+            17.59
+          ],
+          "lines": [
+            "Registrar"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            194,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            203.92,
+            670.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Ajustes",
+          "box": [
+            256,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            261.39,
+            670.41,
+            51.2,
+            17.59
+          ],
+          "lines": [
+            "Ajustes"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            32,
+            641.55,
+            256,
+            86.39
+          ],
+          "copy": [
+            78,
+            651.55,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            669.23,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": true
+        },
+        {
+          "row": [
+            32,
+            727.94,
+            256,
+            106.19
+          ],
+          "copy": [
+            78,
+            737.94,
+            148,
+            86.19
+          ],
+          "toggle": [
+            236,
+            766.03,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Ajustes de cuenta",
+        "nav": "Navegación principal",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        51.32,
+        0.0,
+        1534.68,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-es-dark-320x700-dpr1.png",
+      "captureSha256": "81f72096571b744e33b68965c2f13323c8acb0062899823b4de09ff12e4817ac",
+      "tabLabelGaps": [
+        18.58,
+        4.52,
+        13.54,
+        15.31
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 314,
+        "max": 314,
+        "footTop": 618,
+        "lastTop": 541.125,
+        "lastBottom": 575.515625,
+        "motionBottom": 520.125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.48
+    },
+    {
+      "viewport": [
+        320,
+        700
+      ],
+      "requestedLang": "en",
+      "theme": "light",
+      "params": "theme=light&lang=en",
+      "dpr": 1,
+      "documentWidth": 320,
+      "documentHeight": 700,
+      "screen": [
+        0,
+        0,
+        320,
+        700
+      ],
+      "scroll": [
+        0,
+        214,
+        320,
+        486
+      ],
+      "scrollWidth": 320,
+      "scrollHeight": 779,
+      "clientHeight": 486,
+      "foot": [
+        0,
+        618,
+        320,
+        82
+      ],
+      "centerPlus": [
+        137,
+        619,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(255, 253, 248)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        320,
+        214
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        29,
+        411.05,
+        60,
+        60
+      ],
+      "portrait": [
+        33,
+        415.05,
+        52,
+        52
+      ],
+      "plate": [
+        29,
+        497.55,
+        60,
+        60
+      ],
+      "lock": [
+        31,
+        499.55,
+        56,
+        56
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "en",
+      "rules": [
+        [
+          106.58,
+          369.05,
+          197.42,
+          1
+        ],
+        [
+          143.75,
+          614.05,
+          160.25,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Settings",
+          "style": "42px",
+          "lines": [
+            "Settings"
+          ],
+          "box": [
+            16,
+            264,
+            288,
+            41.16
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#sub": {
+          "copy": "Your experience, under your control.",
+          "style": "16px",
+          "lines": [
+            "Your experience, under your control."
+          ],
+          "box": [
+            16,
+            310.16,
+            288,
+            22.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#profile-hint": {
+          "copy": "Sample portrait",
+          "style": "16px",
+          "lines": [
+            "Sample portrait"
+          ],
+          "box": [
+            99,
+            443,
+            152,
+            21.59
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#privacy-title": {
+          "copy": "Privacy",
+          "style": "18px",
+          "lines": [
+            "Privacy"
+          ],
+          "box": [
+            99,
+            516.3,
+            152,
+            22.5
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#dark-title": {
+          "copy": "Dark mode",
+          "style": "16px",
+          "lines": [
+            "Dark mode"
+          ],
+          "box": [
+            78,
+            651.55,
+            80.78,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Off in yourphone settings.",
+          "style": "16px",
+          "lines": [
+            "Off in your",
+            "phone settings."
+          ],
+          "box": [
+            78,
+            675.34,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        "#motion-title": {
+          "copy": "Reduce motion",
+          "style": "16px",
+          "lines": [
+            "Reduce motion"
+          ],
+          "box": [
+            78,
+            737.94,
+            111.11,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limits animationsand transitions.",
+          "style": "16px",
+          "lines": [
+            "Limits animations",
+            "and transitions."
+          ],
+          "box": [
+            78,
+            761.73,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        ".eyebrow": {
+          "copy": "DESIGN STUDY",
+          "style": "16px",
+          "lines": [
+            "DESIGN STUDY"
+          ],
+          "box": [
+            180.31,
+            230,
+            123.69,
+            20
+          ],
+          "scrollWidth": 124,
+          "clientWidth": 124
+        },
+        ".safety": {
+          "copy": "Static visual study.",
+          "style": "16px",
+          "lines": [
+            "Static visual study."
+          ],
+          "box": [
+            16,
+            834.33,
+            288,
+            34.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        }
+      },
+      "tabs": [
+        {
+          "text": "Today",
+          "box": [
+            2,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            12.81,
+            670.41,
+            40.36,
+            17.59
+          ],
+          "lines": [
+            "Today"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progress",
+          "box": [
+            64,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            65.47,
+            670.41,
+            59.05,
+            17.59
+          ],
+          "lines": [
+            "Progress"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Log",
+          "box": [
+            126,
+            625,
+            68,
+            68
+          ],
+          "label": [
+            148.13,
+            670.41,
+            23.73,
+            17.59
+          ],
+          "lines": [
+            "Log"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            194,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            203.92,
+            670.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Settings",
+          "box": [
+            256,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            258.75,
+            670.41,
+            56.5,
+            17.59
+          ],
+          "lines": [
+            "Settings"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            32,
+            641.55,
+            256,
+            86.39
+          ],
+          "copy": [
+            78,
+            651.55,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            669.23,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        },
+        {
+          "row": [
+            32,
+            727.94,
+            256,
+            85.39
+          ],
+          "copy": [
+            78,
+            737.94,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            755.63,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Account settings",
+        "nav": "Main navigation",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        51.32,
+        0.0,
+        1534.68,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-en-light-320x700-dpr1.png",
+      "captureSha256": "7cc844439533970a4adef8cca610dca5f1b1f482d040fd758590ee88094122d8",
+      "tabLabelGaps": [
+        12.3,
+        23.61,
+        32.06,
+        12.67
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 293,
+        "max": 293,
+        "footTop": 618,
+        "lastTop": 541.328125,
+        "lastBottom": 575.71875,
+        "motionBottom": 520.328125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.28
+    },
+    {
+      "viewport": [
+        320,
+        700
+      ],
+      "requestedLang": "en",
+      "theme": "dark",
+      "params": "theme=dark&lang=en",
+      "dpr": 1,
+      "documentWidth": 320,
+      "documentHeight": 700,
+      "screen": [
+        0,
+        0,
+        320,
+        700
+      ],
+      "scroll": [
+        0,
+        214,
+        320,
+        486
+      ],
+      "scrollWidth": 320,
+      "scrollHeight": 779,
+      "clientHeight": 486,
+      "foot": [
+        0,
+        618,
+        320,
+        82
+      ],
+      "centerPlus": [
+        137,
+        619,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(25, 44, 37)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        320,
+        214
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        29,
+        411.05,
+        60,
+        60
+      ],
+      "portrait": [
+        33,
+        415.05,
+        52,
+        52
+      ],
+      "plate": [
+        29,
+        497.55,
+        60,
+        60
+      ],
+      "lock": [
+        31,
+        499.55,
+        56,
+        56
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "en",
+      "rules": [
+        [
+          106.58,
+          369.05,
+          197.42,
+          1
+        ],
+        [
+          143.75,
+          614.05,
+          160.25,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Settings",
+          "style": "42px",
+          "lines": [
+            "Settings"
+          ],
+          "box": [
+            16,
+            264,
+            288,
+            41.16
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#sub": {
+          "copy": "Your experience, under your control.",
+          "style": "16px",
+          "lines": [
+            "Your experience, under your control."
+          ],
+          "box": [
+            16,
+            310.16,
+            288,
+            22.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#profile-hint": {
+          "copy": "Sample portrait",
+          "style": "16px",
+          "lines": [
+            "Sample portrait"
+          ],
+          "box": [
+            99,
+            443,
+            152,
+            21.59
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#privacy-title": {
+          "copy": "Privacy",
+          "style": "18px",
+          "lines": [
+            "Privacy"
+          ],
+          "box": [
+            99,
+            516.3,
+            152,
+            22.5
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#dark-title": {
+          "copy": "Dark mode",
+          "style": "16px",
+          "lines": [
+            "Dark mode"
+          ],
+          "box": [
+            78,
+            651.55,
+            80.78,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "On in yourphone settings.",
+          "style": "16px",
+          "lines": [
+            "On in your",
+            "phone settings."
+          ],
+          "box": [
+            78,
+            675.34,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        "#motion-title": {
+          "copy": "Reduce motion",
+          "style": "16px",
+          "lines": [
+            "Reduce motion"
+          ],
+          "box": [
+            78,
+            737.94,
+            111.11,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limits animationsand transitions.",
+          "style": "16px",
+          "lines": [
+            "Limits animations",
+            "and transitions."
+          ],
+          "box": [
+            78,
+            761.73,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        ".eyebrow": {
+          "copy": "DESIGN STUDY",
+          "style": "16px",
+          "lines": [
+            "DESIGN STUDY"
+          ],
+          "box": [
+            180.31,
+            230,
+            123.69,
+            20
+          ],
+          "scrollWidth": 124,
+          "clientWidth": 124
+        },
+        ".safety": {
+          "copy": "Static visual study.",
+          "style": "16px",
+          "lines": [
+            "Static visual study."
+          ],
+          "box": [
+            16,
+            834.33,
+            288,
+            34.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        }
+      },
+      "tabs": [
+        {
+          "text": "Today",
+          "box": [
+            2,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            12.81,
+            670.41,
+            40.36,
+            17.59
+          ],
+          "lines": [
+            "Today"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progress",
+          "box": [
+            64,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            65.47,
+            670.41,
+            59.05,
+            17.59
+          ],
+          "lines": [
+            "Progress"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Log",
+          "box": [
+            126,
+            625,
+            68,
+            68
+          ],
+          "label": [
+            148.13,
+            670.41,
+            23.73,
+            17.59
+          ],
+          "lines": [
+            "Log"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            194,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            203.92,
+            670.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Settings",
+          "box": [
+            256,
+            625,
+            62,
+            68
+          ],
+          "label": [
+            258.75,
+            670.41,
+            56.5,
+            17.59
+          ],
+          "lines": [
+            "Settings"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            32,
+            641.55,
+            256,
+            86.39
+          ],
+          "copy": [
+            78,
+            651.55,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            669.23,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": true
+        },
+        {
+          "row": [
+            32,
+            727.94,
+            256,
+            85.39
+          ],
+          "copy": [
+            78,
+            737.94,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            755.63,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Account settings",
+        "nav": "Main navigation",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        51.32,
+        0.0,
+        1534.68,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-en-dark-320x700-dpr1.png",
+      "captureSha256": "9042ead3d13bacdb73dcdeaa7f95b28a018d864aa8a3db5a7718db675a4695e7",
+      "tabLabelGaps": [
+        12.3,
+        23.61,
+        32.06,
+        12.67
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 293,
+        "max": 293,
+        "footTop": 618,
+        "lastTop": 541.328125,
+        "lastBottom": 575.71875,
+        "motionBottom": 520.328125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.28
+    },
+    {
+      "viewport": [
+        320,
+        844
+      ],
+      "requestedLang": "es",
+      "theme": "light",
+      "params": "theme=light&lang=es",
+      "dpr": 1,
+      "documentWidth": 320,
+      "documentHeight": 844,
+      "screen": [
+        0,
+        0,
+        320,
+        844
+      ],
+      "scroll": [
+        0,
+        214,
+        320,
+        630
+      ],
+      "scrollWidth": 320,
+      "scrollHeight": 800,
+      "clientHeight": 630,
+      "foot": [
+        0,
+        762,
+        320,
+        82
+      ],
+      "centerPlus": [
+        137,
+        763,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(255, 253, 248)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        320,
+        214
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        29,
+        411.05,
+        60,
+        60
+      ],
+      "portrait": [
+        33,
+        415.05,
+        52,
+        52
+      ],
+      "plate": [
+        29,
+        497.55,
+        60,
+        60
+      ],
+      "lock": [
+        31,
+        499.55,
+        56,
+        56
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "es",
+      "rules": [
+        [
+          96.47,
+          369.05,
+          207.53,
+          1
+        ],
+        [
+          149.84,
+          614.05,
+          154.16,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Ajustes",
+          "style": "42px",
+          "lines": [
+            "Ajustes"
+          ],
+          "box": [
+            16,
+            264,
+            288,
+            41.16
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#sub": {
+          "copy": "Tu experiencia, bajo tu control.",
+          "style": "16px",
+          "lines": [
+            "Tu experiencia, bajo tu control."
+          ],
+          "box": [
+            16,
+            310.16,
+            288,
+            22.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#profile-hint": {
+          "copy": "Retrato de muestra",
+          "style": "16px",
+          "lines": [
+            "Retrato de muestra"
+          ],
+          "box": [
+            99,
+            443,
+            152,
+            21.59
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#privacy-title": {
+          "copy": "Privacidad",
+          "style": "18px",
+          "lines": [
+            "Privacidad"
+          ],
+          "box": [
+            99,
+            516.3,
+            152,
+            22.5
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#dark-title": {
+          "copy": "Modo oscuro",
+          "style": "16px",
+          "lines": [
+            "Modo oscuro"
+          ],
+          "box": [
+            78,
+            651.55,
+            94.3,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Desactivado enajustes del teléfono.",
+          "style": "16px",
+          "lines": [
+            "Desactivado en",
+            "ajustes del teléfono."
+          ],
+          "box": [
+            78,
+            675.34,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        "#motion-title": {
+          "copy": "Reducir movimiento",
+          "style": "16px",
+          "lines": [
+            "Reducir",
+            "movimiento"
+          ],
+          "box": [
+            78,
+            737.94,
+            87.75,
+            40.8
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limita animacionesy transiciones.",
+          "style": "16px",
+          "lines": [
+            "Limita animaciones",
+            "y transiciones."
+          ],
+          "box": [
+            78,
+            782.53,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        ".eyebrow": {
+          "copy": "ESTUDIO DE DISEÑO",
+          "style": "16px",
+          "lines": [
+            "ESTUDIO DE DISEÑO"
+          ],
+          "box": [
+            133.61,
+            230,
+            170.39,
+            20
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        ".safety": {
+          "copy": "Estudio visual estático.",
+          "style": "16px",
+          "lines": [
+            "Estudio visual estático."
+          ],
+          "box": [
+            16,
+            855.13,
+            288,
+            34.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        }
+      },
+      "tabs": [
+        {
+          "text": "Hoy",
+          "box": [
+            2,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            19.69,
+            814.41,
+            26.61,
+            17.59
+          ],
+          "lines": [
+            "Hoy"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progreso",
+          "box": [
+            64,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            64.88,
+            814.41,
+            60.23,
+            17.59
+          ],
+          "lines": [
+            "Progreso"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Registrar",
+          "box": [
+            126,
+            769,
+            68,
+            68
+          ],
+          "label": [
+            129.63,
+            814.41,
+            60.75,
+            17.59
+          ],
+          "lines": [
+            "Registrar"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            194,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            203.92,
+            814.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Ajustes",
+          "box": [
+            256,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            261.39,
+            814.41,
+            51.2,
+            17.59
+          ],
+          "lines": [
+            "Ajustes"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            32,
+            641.55,
+            256,
+            86.39
+          ],
+          "copy": [
+            78,
+            651.55,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            669.23,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        },
+        {
+          "row": [
+            32,
+            727.94,
+            256,
+            106.19
+          ],
+          "copy": [
+            78,
+            737.94,
+            148,
+            86.19
+          ],
+          "toggle": [
+            236,
+            766.03,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Ajustes de cuenta",
+        "nav": "Navegación principal",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        51.32,
+        0.0,
+        1534.68,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-es-light-320x844-dpr1.png",
+      "captureSha256": "a0b087af33dc035b32b95ad6fef9158c0385bd0a28d752af86d872a534b3b0b4",
+      "tabLabelGaps": [
+        18.58,
+        4.52,
+        13.54,
+        15.31
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 170,
+        "max": 170,
+        "footTop": 762,
+        "lastTop": 685.125,
+        "lastBottom": 719.515625,
+        "motionBottom": 664.125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.48
+    },
+    {
+      "viewport": [
+        320,
+        844
+      ],
+      "requestedLang": "es",
+      "theme": "dark",
+      "params": "theme=dark&lang=es",
+      "dpr": 1,
+      "documentWidth": 320,
+      "documentHeight": 844,
+      "screen": [
+        0,
+        0,
+        320,
+        844
+      ],
+      "scroll": [
+        0,
+        214,
+        320,
+        630
+      ],
+      "scrollWidth": 320,
+      "scrollHeight": 800,
+      "clientHeight": 630,
+      "foot": [
+        0,
+        762,
+        320,
+        82
+      ],
+      "centerPlus": [
+        137,
+        763,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(25, 44, 37)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        320,
+        214
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        29,
+        411.05,
+        60,
+        60
+      ],
+      "portrait": [
+        33,
+        415.05,
+        52,
+        52
+      ],
+      "plate": [
+        29,
+        497.55,
+        60,
+        60
+      ],
+      "lock": [
+        31,
+        499.55,
+        56,
+        56
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "es",
+      "rules": [
+        [
+          96.47,
+          369.05,
+          207.53,
+          1
+        ],
+        [
+          149.84,
+          614.05,
+          154.16,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Ajustes",
+          "style": "42px",
+          "lines": [
+            "Ajustes"
+          ],
+          "box": [
+            16,
+            264,
+            288,
+            41.16
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#sub": {
+          "copy": "Tu experiencia, bajo tu control.",
+          "style": "16px",
+          "lines": [
+            "Tu experiencia, bajo tu control."
+          ],
+          "box": [
+            16,
+            310.16,
+            288,
+            22.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#profile-hint": {
+          "copy": "Retrato de muestra",
+          "style": "16px",
+          "lines": [
+            "Retrato de muestra"
+          ],
+          "box": [
+            99,
+            443,
+            152,
+            21.59
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#privacy-title": {
+          "copy": "Privacidad",
+          "style": "18px",
+          "lines": [
+            "Privacidad"
+          ],
+          "box": [
+            99,
+            516.3,
+            152,
+            22.5
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#dark-title": {
+          "copy": "Modo oscuro",
+          "style": "16px",
+          "lines": [
+            "Modo oscuro"
+          ],
+          "box": [
+            78,
+            651.55,
+            94.3,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Activado enajustes del teléfono.",
+          "style": "16px",
+          "lines": [
+            "Activado en",
+            "ajustes del teléfono."
+          ],
+          "box": [
+            78,
+            675.34,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        "#motion-title": {
+          "copy": "Reducir movimiento",
+          "style": "16px",
+          "lines": [
+            "Reducir",
+            "movimiento"
+          ],
+          "box": [
+            78,
+            737.94,
+            87.75,
+            40.8
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limita animacionesy transiciones.",
+          "style": "16px",
+          "lines": [
+            "Limita animaciones",
+            "y transiciones."
+          ],
+          "box": [
+            78,
+            782.53,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        ".eyebrow": {
+          "copy": "ESTUDIO DE DISEÑO",
+          "style": "16px",
+          "lines": [
+            "ESTUDIO DE DISEÑO"
+          ],
+          "box": [
+            133.61,
+            230,
+            170.39,
+            20
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        ".safety": {
+          "copy": "Estudio visual estático.",
+          "style": "16px",
+          "lines": [
+            "Estudio visual estático."
+          ],
+          "box": [
+            16,
+            855.13,
+            288,
+            34.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        }
+      },
+      "tabs": [
+        {
+          "text": "Hoy",
+          "box": [
+            2,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            19.69,
+            814.41,
+            26.61,
+            17.59
+          ],
+          "lines": [
+            "Hoy"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progreso",
+          "box": [
+            64,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            64.88,
+            814.41,
+            60.23,
+            17.59
+          ],
+          "lines": [
+            "Progreso"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Registrar",
+          "box": [
+            126,
+            769,
+            68,
+            68
+          ],
+          "label": [
+            129.63,
+            814.41,
+            60.75,
+            17.59
+          ],
+          "lines": [
+            "Registrar"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            194,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            203.92,
+            814.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Ajustes",
+          "box": [
+            256,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            261.39,
+            814.41,
+            51.2,
+            17.59
+          ],
+          "lines": [
+            "Ajustes"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            32,
+            641.55,
+            256,
+            86.39
+          ],
+          "copy": [
+            78,
+            651.55,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            669.23,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": true
+        },
+        {
+          "row": [
+            32,
+            727.94,
+            256,
+            106.19
+          ],
+          "copy": [
+            78,
+            737.94,
+            148,
+            86.19
+          ],
+          "toggle": [
+            236,
+            766.03,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Ajustes de cuenta",
+        "nav": "Navegación principal",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        51.32,
+        0.0,
+        1534.68,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-es-dark-320x844-dpr1.png",
+      "captureSha256": "afff61c4629d540d57df94775b583a7efcd83fad05cf37fd3816ba3e6ca62eaa",
+      "tabLabelGaps": [
+        18.58,
+        4.52,
+        13.54,
+        15.31
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 170,
+        "max": 170,
+        "footTop": 762,
+        "lastTop": 685.125,
+        "lastBottom": 719.515625,
+        "motionBottom": 664.125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.48
+    },
+    {
+      "viewport": [
+        320,
+        844
+      ],
+      "requestedLang": "en",
+      "theme": "light",
+      "params": "theme=light&lang=en",
+      "dpr": 1,
+      "documentWidth": 320,
+      "documentHeight": 844,
+      "screen": [
+        0,
+        0,
+        320,
+        844
+      ],
+      "scroll": [
+        0,
+        214,
+        320,
+        630
+      ],
+      "scrollWidth": 320,
+      "scrollHeight": 779,
+      "clientHeight": 630,
+      "foot": [
+        0,
+        762,
+        320,
+        82
+      ],
+      "centerPlus": [
+        137,
+        763,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(255, 253, 248)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        320,
+        214
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        29,
+        411.05,
+        60,
+        60
+      ],
+      "portrait": [
+        33,
+        415.05,
+        52,
+        52
+      ],
+      "plate": [
+        29,
+        497.55,
+        60,
+        60
+      ],
+      "lock": [
+        31,
+        499.55,
+        56,
+        56
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "en",
+      "rules": [
+        [
+          106.58,
+          369.05,
+          197.42,
+          1
+        ],
+        [
+          143.75,
+          614.05,
+          160.25,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Settings",
+          "style": "42px",
+          "lines": [
+            "Settings"
+          ],
+          "box": [
+            16,
+            264,
+            288,
+            41.16
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#sub": {
+          "copy": "Your experience, under your control.",
+          "style": "16px",
+          "lines": [
+            "Your experience, under your control."
+          ],
+          "box": [
+            16,
+            310.16,
+            288,
+            22.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#profile-hint": {
+          "copy": "Sample portrait",
+          "style": "16px",
+          "lines": [
+            "Sample portrait"
+          ],
+          "box": [
+            99,
+            443,
+            152,
+            21.59
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#privacy-title": {
+          "copy": "Privacy",
+          "style": "18px",
+          "lines": [
+            "Privacy"
+          ],
+          "box": [
+            99,
+            516.3,
+            152,
+            22.5
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#dark-title": {
+          "copy": "Dark mode",
+          "style": "16px",
+          "lines": [
+            "Dark mode"
+          ],
+          "box": [
+            78,
+            651.55,
+            80.78,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Off in yourphone settings.",
+          "style": "16px",
+          "lines": [
+            "Off in your",
+            "phone settings."
+          ],
+          "box": [
+            78,
+            675.34,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        "#motion-title": {
+          "copy": "Reduce motion",
+          "style": "16px",
+          "lines": [
+            "Reduce motion"
+          ],
+          "box": [
+            78,
+            737.94,
+            111.11,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limits animationsand transitions.",
+          "style": "16px",
+          "lines": [
+            "Limits animations",
+            "and transitions."
+          ],
+          "box": [
+            78,
+            761.73,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        ".eyebrow": {
+          "copy": "DESIGN STUDY",
+          "style": "16px",
+          "lines": [
+            "DESIGN STUDY"
+          ],
+          "box": [
+            180.31,
+            230,
+            123.69,
+            20
+          ],
+          "scrollWidth": 124,
+          "clientWidth": 124
+        },
+        ".safety": {
+          "copy": "Static visual study.",
+          "style": "16px",
+          "lines": [
+            "Static visual study."
+          ],
+          "box": [
+            16,
+            834.33,
+            288,
+            34.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        }
+      },
+      "tabs": [
+        {
+          "text": "Today",
+          "box": [
+            2,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            12.81,
+            814.41,
+            40.36,
+            17.59
+          ],
+          "lines": [
+            "Today"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progress",
+          "box": [
+            64,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            65.47,
+            814.41,
+            59.05,
+            17.59
+          ],
+          "lines": [
+            "Progress"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Log",
+          "box": [
+            126,
+            769,
+            68,
+            68
+          ],
+          "label": [
+            148.13,
+            814.41,
+            23.73,
+            17.59
+          ],
+          "lines": [
+            "Log"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            194,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            203.92,
+            814.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Settings",
+          "box": [
+            256,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            258.75,
+            814.41,
+            56.5,
+            17.59
+          ],
+          "lines": [
+            "Settings"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            32,
+            641.55,
+            256,
+            86.39
+          ],
+          "copy": [
+            78,
+            651.55,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            669.23,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        },
+        {
+          "row": [
+            32,
+            727.94,
+            256,
+            85.39
+          ],
+          "copy": [
+            78,
+            737.94,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            755.63,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Account settings",
+        "nav": "Main navigation",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        51.32,
+        0.0,
+        1534.68,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-en-light-320x844-dpr1.png",
+      "captureSha256": "8469fe16f36d41ae058ec42cb5eadf98d1f6ebd86beb64c8be1c85e3f5fe2258",
+      "tabLabelGaps": [
+        12.3,
+        23.61,
+        32.06,
+        12.67
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 149,
+        "max": 149,
+        "footTop": 762,
+        "lastTop": 685.328125,
+        "lastBottom": 719.71875,
+        "motionBottom": 664.328125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.28
+    },
+    {
+      "viewport": [
+        320,
+        844
+      ],
+      "requestedLang": "en",
+      "theme": "dark",
+      "params": "theme=dark&lang=en",
+      "dpr": 1,
+      "documentWidth": 320,
+      "documentHeight": 844,
+      "screen": [
+        0,
+        0,
+        320,
+        844
+      ],
+      "scroll": [
+        0,
+        214,
+        320,
+        630
+      ],
+      "scrollWidth": 320,
+      "scrollHeight": 779,
+      "clientHeight": 630,
+      "foot": [
+        0,
+        762,
+        320,
+        82
+      ],
+      "centerPlus": [
+        137,
+        763,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(25, 44, 37)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        320,
+        214
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        29,
+        411.05,
+        60,
+        60
+      ],
+      "portrait": [
+        33,
+        415.05,
+        52,
+        52
+      ],
+      "plate": [
+        29,
+        497.55,
+        60,
+        60
+      ],
+      "lock": [
+        31,
+        499.55,
+        56,
+        56
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "en",
+      "rules": [
+        [
+          106.58,
+          369.05,
+          197.42,
+          1
+        ],
+        [
+          143.75,
+          614.05,
+          160.25,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Settings",
+          "style": "42px",
+          "lines": [
+            "Settings"
+          ],
+          "box": [
+            16,
+            264,
+            288,
+            41.16
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#sub": {
+          "copy": "Your experience, under your control.",
+          "style": "16px",
+          "lines": [
+            "Your experience, under your control."
+          ],
+          "box": [
+            16,
+            310.16,
+            288,
+            22.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        },
+        "#profile-hint": {
+          "copy": "Sample portrait",
+          "style": "16px",
+          "lines": [
+            "Sample portrait"
+          ],
+          "box": [
+            99,
+            443,
+            152,
+            21.59
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#privacy-title": {
+          "copy": "Privacy",
+          "style": "18px",
+          "lines": [
+            "Privacy"
+          ],
+          "box": [
+            99,
+            516.3,
+            152,
+            22.5
+          ],
+          "scrollWidth": 152,
+          "clientWidth": 152
+        },
+        "#dark-title": {
+          "copy": "Dark mode",
+          "style": "16px",
+          "lines": [
+            "Dark mode"
+          ],
+          "box": [
+            78,
+            651.55,
+            80.78,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "On in yourphone settings.",
+          "style": "16px",
+          "lines": [
+            "On in your",
+            "phone settings."
+          ],
+          "box": [
+            78,
+            675.34,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        "#motion-title": {
+          "copy": "Reduce motion",
+          "style": "16px",
+          "lines": [
+            "Reduce motion"
+          ],
+          "box": [
+            78,
+            737.94,
+            111.11,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limits animationsand transitions.",
+          "style": "16px",
+          "lines": [
+            "Limits animations",
+            "and transitions."
+          ],
+          "box": [
+            78,
+            761.73,
+            148,
+            41.59
+          ],
+          "scrollWidth": 148,
+          "clientWidth": 148
+        },
+        ".eyebrow": {
+          "copy": "DESIGN STUDY",
+          "style": "16px",
+          "lines": [
+            "DESIGN STUDY"
+          ],
+          "box": [
+            180.31,
+            230,
+            123.69,
+            20
+          ],
+          "scrollWidth": 124,
+          "clientWidth": 124
+        },
+        ".safety": {
+          "copy": "Static visual study.",
+          "style": "16px",
+          "lines": [
+            "Static visual study."
+          ],
+          "box": [
+            16,
+            834.33,
+            288,
+            34.39
+          ],
+          "scrollWidth": 288,
+          "clientWidth": 288
+        }
+      },
+      "tabs": [
+        {
+          "text": "Today",
+          "box": [
+            2,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            12.81,
+            814.41,
+            40.36,
+            17.59
+          ],
+          "lines": [
+            "Today"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progress",
+          "box": [
+            64,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            65.47,
+            814.41,
+            59.05,
+            17.59
+          ],
+          "lines": [
+            "Progress"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Log",
+          "box": [
+            126,
+            769,
+            68,
+            68
+          ],
+          "label": [
+            148.13,
+            814.41,
+            23.73,
+            17.59
+          ],
+          "lines": [
+            "Log"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            194,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            203.92,
+            814.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Settings",
+          "box": [
+            256,
+            769,
+            62,
+            68
+          ],
+          "label": [
+            258.75,
+            814.41,
+            56.5,
+            17.59
+          ],
+          "lines": [
+            "Settings"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            32,
+            641.55,
+            256,
+            86.39
+          ],
+          "copy": [
+            78,
+            651.55,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            669.23,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": true
+        },
+        {
+          "row": [
+            32,
+            727.94,
+            256,
+            85.39
+          ],
+          "copy": [
+            78,
+            737.94,
+            148,
+            65.39
+          ],
+          "toggle": [
+            236,
+            755.63,
+            52,
+            30
+          ],
+          "copyScroll": 148,
+          "copyWidth": 148,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Account settings",
+        "nav": "Main navigation",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        51.32,
+        0.0,
+        1534.68,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-en-dark-320x844-dpr1.png",
+      "captureSha256": "a040bb5cd20e3f8b7ba9fccfa80d5effa99f7d5117d7b5b67ee3edf97276f2cf",
+      "tabLabelGaps": [
+        12.3,
+        23.61,
+        32.06,
+        12.67
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 149,
+        "max": 149,
+        "footTop": 762,
+        "lastTop": 685.328125,
+        "lastBottom": 719.71875,
+        "motionBottom": 664.328125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.28
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "requestedLang": "es",
+      "theme": "light",
+      "params": "theme=light&lang=es",
+      "dpr": 1,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "screen": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "scroll": [
+        0,
+        244,
+        390,
+        600
+      ],
+      "scrollWidth": 390,
+      "scrollHeight": 795,
+      "clientHeight": 600,
+      "foot": [
+        0,
+        762,
+        390,
+        82
+      ],
+      "centerPlus": [
+        172,
+        763,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(255, 253, 248)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        390,
+        244
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        37,
+        442.05,
+        68,
+        68
+      ],
+      "portrait": [
+        41,
+        446.05,
+        60,
+        60
+      ],
+      "plate": [
+        37,
+        534.55,
+        68,
+        68
+      ],
+      "lock": [
+        40,
+        537.55,
+        62,
+        62
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "es",
+      "rules": [
+        [
+          100.47,
+          399.05,
+          269.53,
+          1
+        ],
+        [
+          153.84,
+          660.05,
+          216.16,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Ajustes",
+          "style": "42px",
+          "lines": [
+            "Ajustes"
+          ],
+          "box": [
+            20,
+            294,
+            350,
+            41.16
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "#sub": {
+          "copy": "Tu experiencia, bajo tu control.",
+          "style": "16px",
+          "lines": [
+            "Tu experiencia, bajo tu control."
+          ],
+          "box": [
+            20,
+            340.16,
+            350,
+            22.39
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "#profile-hint": {
+          "copy": "Retrato de muestra",
+          "style": "16px",
+          "lines": [
+            "Retrato de muestra"
+          ],
+          "box": [
+            118,
+            478.63,
+            188,
+            21.59
+          ],
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "#privacy-title": {
+          "copy": "Privacidad",
+          "style": "19px",
+          "lines": [
+            "Privacidad"
+          ],
+          "box": [
+            118,
+            556.67,
+            188,
+            23.75
+          ],
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "#dark-title": {
+          "copy": "Modo oscuro",
+          "style": "16px",
+          "lines": [
+            "Modo oscuro"
+          ],
+          "box": [
+            82,
+            697.55,
+            94.3,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Desactivado enajustes del teléfono.",
+          "style": "16px",
+          "lines": [
+            "Desactivado en",
+            "ajustes del teléfono."
+          ],
+          "box": [
+            82,
+            721.34,
+            210,
+            41.59
+          ],
+          "scrollWidth": 210,
+          "clientWidth": 210
+        },
+        "#motion-title": {
+          "copy": "Reducir movimiento",
+          "style": "16px",
+          "lines": [
+            "Reducir movimiento"
+          ],
+          "box": [
+            82,
+            783.94,
+            148.75,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limita animacionesy transiciones.",
+          "style": "16px",
+          "lines": [
+            "Limita animaciones",
+            "y transiciones."
+          ],
+          "box": [
+            82,
+            807.73,
+            210,
+            41.59
+          ],
+          "scrollWidth": 210,
+          "clientWidth": 210
+        },
+        ".eyebrow": {
+          "copy": "ESTUDIO DE DISEÑO",
+          "style": "16px",
+          "lines": [
+            "ESTUDIO DE DISEÑO"
+          ],
+          "box": [
+            199.61,
+            260,
+            170.39,
+            20
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        ".safety": {
+          "copy": "Estudio visual estático.",
+          "style": "16px",
+          "lines": [
+            "Estudio visual estático."
+          ],
+          "box": [
+            20,
+            880.33,
+            350,
+            34.39
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        }
+      },
+      "tabs": [
+        {
+          "text": "Hoy",
+          "box": [
+            2,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            28.44,
+            814.41,
+            26.61,
+            17.59
+          ],
+          "lines": [
+            "Hoy"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progreso",
+          "box": [
+            81.5,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            91.13,
+            814.41,
+            60.23,
+            17.59
+          ],
+          "lines": [
+            "Progreso"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Registrar",
+          "box": [
+            161,
+            769,
+            68,
+            68
+          ],
+          "label": [
+            164.63,
+            814.41,
+            60.75,
+            17.59
+          ],
+          "lines": [
+            "Registrar"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            229,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            247.67,
+            814.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Ajustes",
+          "box": [
+            308.5,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            322.64,
+            814.41,
+            51.2,
+            17.59
+          ],
+          "lines": [
+            "Ajustes"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            36,
+            687.55,
+            318,
+            86.39
+          ],
+          "copy": [
+            82,
+            697.55,
+            210,
+            65.39
+          ],
+          "toggle": [
+            302,
+            715.23,
+            52,
+            30
+          ],
+          "copyScroll": 210,
+          "copyWidth": 210,
+          "on": false
+        },
+        {
+          "row": [
+            36,
+            773.94,
+            318,
+            85.39
+          ],
+          "copy": [
+            82,
+            783.94,
+            210,
+            65.39
+          ],
+          "toggle": [
+            302,
+            801.63,
+            52,
+            30
+          ],
+          "copyScroll": 210,
+          "copyWidth": 210,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Ajustes de cuenta",
+        "nav": "Navegación principal",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        0.21,
+        0.0,
+        1585.79,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-es-light-390x844-dpr1.png",
+      "captureSha256": "3380afed548d7443bfe58297863622461f9015bb4168ba4f8ec850f86a7a1104",
+      "tabLabelGaps": [
+        36.08,
+        13.27,
+        22.29,
+        32.81
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 195,
+        "max": 195,
+        "footTop": 762,
+        "lastTop": 685.328125,
+        "lastBottom": 719.71875,
+        "motionBottom": 664.328125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.28
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "requestedLang": "es",
+      "theme": "dark",
+      "params": "theme=dark&lang=es",
+      "dpr": 1,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "screen": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "scroll": [
+        0,
+        244,
+        390,
+        600
+      ],
+      "scrollWidth": 390,
+      "scrollHeight": 795,
+      "clientHeight": 600,
+      "foot": [
+        0,
+        762,
+        390,
+        82
+      ],
+      "centerPlus": [
+        172,
+        763,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(25, 44, 37)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        390,
+        244
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        37,
+        442.05,
+        68,
+        68
+      ],
+      "portrait": [
+        41,
+        446.05,
+        60,
+        60
+      ],
+      "plate": [
+        37,
+        534.55,
+        68,
+        68
+      ],
+      "lock": [
+        40,
+        537.55,
+        62,
+        62
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "es",
+      "rules": [
+        [
+          100.47,
+          399.05,
+          269.53,
+          1
+        ],
+        [
+          153.84,
+          660.05,
+          216.16,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Ajustes",
+          "style": "42px",
+          "lines": [
+            "Ajustes"
+          ],
+          "box": [
+            20,
+            294,
+            350,
+            41.16
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "#sub": {
+          "copy": "Tu experiencia, bajo tu control.",
+          "style": "16px",
+          "lines": [
+            "Tu experiencia, bajo tu control."
+          ],
+          "box": [
+            20,
+            340.16,
+            350,
+            22.39
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "#profile-hint": {
+          "copy": "Retrato de muestra",
+          "style": "16px",
+          "lines": [
+            "Retrato de muestra"
+          ],
+          "box": [
+            118,
+            478.63,
+            188,
+            21.59
+          ],
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "#privacy-title": {
+          "copy": "Privacidad",
+          "style": "19px",
+          "lines": [
+            "Privacidad"
+          ],
+          "box": [
+            118,
+            556.67,
+            188,
+            23.75
+          ],
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "#dark-title": {
+          "copy": "Modo oscuro",
+          "style": "16px",
+          "lines": [
+            "Modo oscuro"
+          ],
+          "box": [
+            82,
+            697.55,
+            94.3,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Activado enajustes del teléfono.",
+          "style": "16px",
+          "lines": [
+            "Activado en",
+            "ajustes del teléfono."
+          ],
+          "box": [
+            82,
+            721.34,
+            210,
+            41.59
+          ],
+          "scrollWidth": 210,
+          "clientWidth": 210
+        },
+        "#motion-title": {
+          "copy": "Reducir movimiento",
+          "style": "16px",
+          "lines": [
+            "Reducir movimiento"
+          ],
+          "box": [
+            82,
+            783.94,
+            148.75,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limita animacionesy transiciones.",
+          "style": "16px",
+          "lines": [
+            "Limita animaciones",
+            "y transiciones."
+          ],
+          "box": [
+            82,
+            807.73,
+            210,
+            41.59
+          ],
+          "scrollWidth": 210,
+          "clientWidth": 210
+        },
+        ".eyebrow": {
+          "copy": "ESTUDIO DE DISEÑO",
+          "style": "16px",
+          "lines": [
+            "ESTUDIO DE DISEÑO"
+          ],
+          "box": [
+            199.61,
+            260,
+            170.39,
+            20
+          ],
+          "scrollWidth": 170,
+          "clientWidth": 170
+        },
+        ".safety": {
+          "copy": "Estudio visual estático.",
+          "style": "16px",
+          "lines": [
+            "Estudio visual estático."
+          ],
+          "box": [
+            20,
+            880.33,
+            350,
+            34.39
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        }
+      },
+      "tabs": [
+        {
+          "text": "Hoy",
+          "box": [
+            2,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            28.44,
+            814.41,
+            26.61,
+            17.59
+          ],
+          "lines": [
+            "Hoy"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progreso",
+          "box": [
+            81.5,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            91.13,
+            814.41,
+            60.23,
+            17.59
+          ],
+          "lines": [
+            "Progreso"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Registrar",
+          "box": [
+            161,
+            769,
+            68,
+            68
+          ],
+          "label": [
+            164.63,
+            814.41,
+            60.75,
+            17.59
+          ],
+          "lines": [
+            "Registrar"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            229,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            247.67,
+            814.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Ajustes",
+          "box": [
+            308.5,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            322.64,
+            814.41,
+            51.2,
+            17.59
+          ],
+          "lines": [
+            "Ajustes"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            36,
+            687.55,
+            318,
+            86.39
+          ],
+          "copy": [
+            82,
+            697.55,
+            210,
+            65.39
+          ],
+          "toggle": [
+            302,
+            715.23,
+            52,
+            30
+          ],
+          "copyScroll": 210,
+          "copyWidth": 210,
+          "on": true
+        },
+        {
+          "row": [
+            36,
+            773.94,
+            318,
+            85.39
+          ],
+          "copy": [
+            82,
+            783.94,
+            210,
+            65.39
+          ],
+          "toggle": [
+            302,
+            801.63,
+            52,
+            30
+          ],
+          "copyScroll": 210,
+          "copyWidth": 210,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Ajustes de cuenta",
+        "nav": "Navegación principal",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        0.21,
+        0.0,
+        1585.79,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-es-dark-390x844-dpr1.png",
+      "captureSha256": "45886a16e615a98a4c6e1f7e5e0eb4bb40bb205677f516ed0c1bc42a0f2e102a",
+      "tabLabelGaps": [
+        36.08,
+        13.27,
+        22.29,
+        32.81
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 195,
+        "max": 195,
+        "footTop": 762,
+        "lastTop": 685.328125,
+        "lastBottom": 719.71875,
+        "motionBottom": 664.328125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.28
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "requestedLang": "en",
+      "theme": "light",
+      "params": "theme=light&lang=en",
+      "dpr": 1,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "screen": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "scroll": [
+        0,
+        244,
+        390,
+        600
+      ],
+      "scrollWidth": 390,
+      "scrollHeight": 795,
+      "clientHeight": 600,
+      "foot": [
+        0,
+        762,
+        390,
+        82
+      ],
+      "centerPlus": [
+        172,
+        763,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(255, 253, 248)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        390,
+        244
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        37,
+        442.05,
+        68,
+        68
+      ],
+      "portrait": [
+        41,
+        446.05,
+        60,
+        60
+      ],
+      "plate": [
+        37,
+        534.55,
+        68,
+        68
+      ],
+      "lock": [
+        40,
+        537.55,
+        62,
+        62
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "en",
+      "rules": [
+        [
+          110.58,
+          399.05,
+          259.42,
+          1
+        ],
+        [
+          147.75,
+          660.05,
+          222.25,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Settings",
+          "style": "42px",
+          "lines": [
+            "Settings"
+          ],
+          "box": [
+            20,
+            294,
+            350,
+            41.16
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "#sub": {
+          "copy": "Your experience, under your control.",
+          "style": "16px",
+          "lines": [
+            "Your experience, under your control."
+          ],
+          "box": [
+            20,
+            340.16,
+            350,
+            22.39
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "#profile-hint": {
+          "copy": "Sample portrait",
+          "style": "16px",
+          "lines": [
+            "Sample portrait"
+          ],
+          "box": [
+            118,
+            478.63,
+            188,
+            21.59
+          ],
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "#privacy-title": {
+          "copy": "Privacy",
+          "style": "19px",
+          "lines": [
+            "Privacy"
+          ],
+          "box": [
+            118,
+            556.67,
+            188,
+            23.75
+          ],
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "#dark-title": {
+          "copy": "Dark mode",
+          "style": "16px",
+          "lines": [
+            "Dark mode"
+          ],
+          "box": [
+            82,
+            697.55,
+            80.78,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "Off in yourphone settings.",
+          "style": "16px",
+          "lines": [
+            "Off in your",
+            "phone settings."
+          ],
+          "box": [
+            82,
+            721.34,
+            210,
+            41.59
+          ],
+          "scrollWidth": 210,
+          "clientWidth": 210
+        },
+        "#motion-title": {
+          "copy": "Reduce motion",
+          "style": "16px",
+          "lines": [
+            "Reduce motion"
+          ],
+          "box": [
+            82,
+            783.94,
+            111.11,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limits animationsand transitions.",
+          "style": "16px",
+          "lines": [
+            "Limits animations",
+            "and transitions."
+          ],
+          "box": [
+            82,
+            807.73,
+            210,
+            41.59
+          ],
+          "scrollWidth": 210,
+          "clientWidth": 210
+        },
+        ".eyebrow": {
+          "copy": "DESIGN STUDY",
+          "style": "16px",
+          "lines": [
+            "DESIGN STUDY"
+          ],
+          "box": [
+            246.31,
+            260,
+            123.69,
+            20
+          ],
+          "scrollWidth": 124,
+          "clientWidth": 124
+        },
+        ".safety": {
+          "copy": "Static visual study.",
+          "style": "16px",
+          "lines": [
+            "Static visual study."
+          ],
+          "box": [
+            20,
+            880.33,
+            350,
+            34.39
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        }
+      },
+      "tabs": [
+        {
+          "text": "Today",
+          "box": [
+            2,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            21.56,
+            814.41,
+            40.36,
+            17.59
+          ],
+          "lines": [
+            "Today"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progress",
+          "box": [
+            81.5,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            91.72,
+            814.41,
+            59.05,
+            17.59
+          ],
+          "lines": [
+            "Progress"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Log",
+          "box": [
+            161,
+            769,
+            68,
+            68
+          ],
+          "label": [
+            183.13,
+            814.41,
+            23.73,
+            17.59
+          ],
+          "lines": [
+            "Log"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            229,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            247.67,
+            814.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Settings",
+          "box": [
+            308.5,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            320,
+            814.41,
+            56.5,
+            17.59
+          ],
+          "lines": [
+            "Settings"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            36,
+            687.55,
+            318,
+            86.39
+          ],
+          "copy": [
+            82,
+            697.55,
+            210,
+            65.39
+          ],
+          "toggle": [
+            302,
+            715.23,
+            52,
+            30
+          ],
+          "copyScroll": 210,
+          "copyWidth": 210,
+          "on": false
+        },
+        {
+          "row": [
+            36,
+            773.94,
+            318,
+            85.39
+          ],
+          "copy": [
+            82,
+            783.94,
+            210,
+            65.39
+          ],
+          "toggle": [
+            302,
+            801.63,
+            52,
+            30
+          ],
+          "copyScroll": 210,
+          "copyWidth": 210,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Account settings",
+        "nav": "Main navigation",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        0.21,
+        0.0,
+        1585.79,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-en-light-390x844-dpr1.png",
+      "captureSha256": "221086cefa5ba4c062cee2028f64b1ca8bcf18c5eda562c141ef0efff2c9c58d",
+      "tabLabelGaps": [
+        29.8,
+        32.36,
+        40.81,
+        30.17
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 195,
+        "max": 195,
+        "footTop": 762,
+        "lastTop": 685.328125,
+        "lastBottom": 719.71875,
+        "motionBottom": 664.328125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.28
+    },
+    {
+      "viewport": [
+        390,
+        844
+      ],
+      "requestedLang": "en",
+      "theme": "dark",
+      "params": "theme=dark&lang=en",
+      "dpr": 1,
+      "documentWidth": 390,
+      "documentHeight": 844,
+      "screen": [
+        0,
+        0,
+        390,
+        844
+      ],
+      "scroll": [
+        0,
+        244,
+        390,
+        600
+      ],
+      "scrollWidth": 390,
+      "scrollHeight": 795,
+      "clientHeight": 600,
+      "foot": [
+        0,
+        762,
+        390,
+        82
+      ],
+      "centerPlus": [
+        172,
+        763,
+        46,
+        46
+      ],
+      "centerPlusShadow": "rgba(255, 255, 255, 0.22) 0px 1px 0px 0px inset, rgb(128, 46, 28) 0px 2px 0px 0px, rgba(120, 48, 34, 0.173) 0px 5px 9px 0px",
+      "footColor": "rgb(25, 44, 37)",
+      "footBackgroundImage": "none",
+      "hero": [
+        0,
+        0,
+        390,
+        244
+      ],
+      "heroNatural": [
+        1586,
+        992
+      ],
+      "heroPosition": "50% 30%",
+      "avatar": [
+        37,
+        442.05,
+        68,
+        68
+      ],
+      "portrait": [
+        41,
+        446.05,
+        60,
+        60
+      ],
+      "plate": [
+        37,
+        534.55,
+        68,
+        68
+      ],
+      "lock": [
+        40,
+        537.55,
+        62,
+        62
+      ],
+      "readyFonts": [
+        true,
+        true
+      ],
+      "lang": "en",
+      "rules": [
+        [
+          110.58,
+          399.05,
+          259.42,
+          1
+        ],
+        [
+          147.75,
+          660.05,
+          222.25,
+          1
+        ]
+      ],
+      "labels": {
+        "#title": {
+          "copy": "Settings",
+          "style": "42px",
+          "lines": [
+            "Settings"
+          ],
+          "box": [
+            20,
+            294,
+            350,
+            41.16
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "#sub": {
+          "copy": "Your experience, under your control.",
+          "style": "16px",
+          "lines": [
+            "Your experience, under your control."
+          ],
+          "box": [
+            20,
+            340.16,
+            350,
+            22.39
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        },
+        "#profile-hint": {
+          "copy": "Sample portrait",
+          "style": "16px",
+          "lines": [
+            "Sample portrait"
+          ],
+          "box": [
+            118,
+            478.63,
+            188,
+            21.59
+          ],
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "#privacy-title": {
+          "copy": "Privacy",
+          "style": "19px",
+          "lines": [
+            "Privacy"
+          ],
+          "box": [
+            118,
+            556.67,
+            188,
+            23.75
+          ],
+          "scrollWidth": 188,
+          "clientWidth": 188
+        },
+        "#dark-title": {
+          "copy": "Dark mode",
+          "style": "16px",
+          "lines": [
+            "Dark mode"
+          ],
+          "box": [
+            82,
+            697.55,
+            80.78,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#dark-hint": {
+          "copy": "On in yourphone settings.",
+          "style": "16px",
+          "lines": [
+            "On in your",
+            "phone settings."
+          ],
+          "box": [
+            82,
+            721.34,
+            210,
+            41.59
+          ],
+          "scrollWidth": 210,
+          "clientWidth": 210
+        },
+        "#motion-title": {
+          "copy": "Reduce motion",
+          "style": "16px",
+          "lines": [
+            "Reduce motion"
+          ],
+          "box": [
+            82,
+            783.94,
+            111.11,
+            20
+          ],
+          "scrollWidth": 0,
+          "clientWidth": 0
+        },
+        "#motion-hint": {
+          "copy": "Limits animationsand transitions.",
+          "style": "16px",
+          "lines": [
+            "Limits animations",
+            "and transitions."
+          ],
+          "box": [
+            82,
+            807.73,
+            210,
+            41.59
+          ],
+          "scrollWidth": 210,
+          "clientWidth": 210
+        },
+        ".eyebrow": {
+          "copy": "DESIGN STUDY",
+          "style": "16px",
+          "lines": [
+            "DESIGN STUDY"
+          ],
+          "box": [
+            246.31,
+            260,
+            123.69,
+            20
+          ],
+          "scrollWidth": 124,
+          "clientWidth": 124
+        },
+        ".safety": {
+          "copy": "Static visual study.",
+          "style": "16px",
+          "lines": [
+            "Static visual study."
+          ],
+          "box": [
+            20,
+            880.33,
+            350,
+            34.39
+          ],
+          "scrollWidth": 350,
+          "clientWidth": 350
+        }
+      },
+      "tabs": [
+        {
+          "text": "Today",
+          "box": [
+            2,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            21.56,
+            814.41,
+            40.36,
+            17.59
+          ],
+          "lines": [
+            "Today"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Progress",
+          "box": [
+            81.5,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            91.72,
+            814.41,
+            59.05,
+            17.59
+          ],
+          "lines": [
+            "Progress"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Log",
+          "box": [
+            161,
+            769,
+            68,
+            68
+          ],
+          "label": [
+            183.13,
+            814.41,
+            23.73,
+            17.59
+          ],
+          "lines": [
+            "Log"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Coach",
+          "box": [
+            229,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            247.67,
+            814.41,
+            42.16,
+            17.59
+          ],
+          "lines": [
+            "Coach"
+          ],
+          "style": "16px"
+        },
+        {
+          "text": "Settings",
+          "box": [
+            308.5,
+            769,
+            79.5,
+            68
+          ],
+          "label": [
+            320,
+            814.41,
+            56.5,
+            17.59
+          ],
+          "lines": [
+            "Settings"
+          ],
+          "style": "16px"
+        }
+      ],
+      "prefs": [
+        {
+          "row": [
+            36,
+            687.55,
+            318,
+            86.39
+          ],
+          "copy": [
+            82,
+            697.55,
+            210,
+            65.39
+          ],
+          "toggle": [
+            302,
+            715.23,
+            52,
+            30
+          ],
+          "copyScroll": 210,
+          "copyWidth": 210,
+          "on": true
+        },
+        {
+          "row": [
+            36,
+            773.94,
+            318,
+            85.39
+          ],
+          "copy": [
+            82,
+            783.94,
+            210,
+            65.39
+          ],
+          "toggle": [
+            302,
+            801.63,
+            52,
+            30
+          ],
+          "copyScroll": 210,
+          "copyWidth": 210,
+          "on": false
+        }
+      ],
+      "accessibility": {
+        "account": "Account settings",
+        "nav": "Main navigation",
+        "actionCount": 0
+      },
+      "pageErrors": [],
+      "heroSourceVisibleBox": [
+        0.21,
+        0.0,
+        1585.79,
+        992.0
+      ],
+      "capture": "assets/ui/editorial-premium-v2/capturas/product-final2/ajustes-premium-final2-en-dark-390x844-dpr1.png",
+      "captureSha256": "67ca34ba984517feb3201868fb7017053537c156b673444a3e55be3babdd9870",
+      "tabLabelGaps": [
+        29.8,
+        32.36,
+        40.81,
+        30.17
+      ],
+      "tabLabelBaselineDelta": 0.0,
+      "end": {
+        "scrollTop": 195,
+        "max": 195,
+        "footTop": 762,
+        "lastTop": 685.328125,
+        "lastBottom": 719.71875,
+        "motionBottom": 664.328125
+      },
+      "productVerdict": "PASS",
+      "visuallyReviewed": true,
+      "plusTopInset": 1,
+      "plusToCenterLabelGap": 5.41,
+      "lastLineToFootGap": 42.28
+    }
+  ],
+  "productVerdict": "PASS",
+  "visualChecks": {
+    "openedCaptures": 12,
+    "finding": "El botón + queda dentro del pie y deja legibles los textos inmediatamente superiores. Teléfono, vaso, rostro y candado se ven completos. A 700 px comienza a asomar la siguiente sección, accesible mediante desplazamiento."
+  }
+}
