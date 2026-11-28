@@ -1,5 +1,69 @@
 # Respuestas de la PC de Marcos («PC lista para Come feliz app»)
 
+## Encargo 2 (28 nov): «Arma tu plato» en pantalla estrecha y términos de suplementos por idioma
+
+**Commit del arreglo:** `4ccc2ee8c5527d66b62cf900115e4aff4766f4f1`, en la rama `claude/pc-encargo-2`. La base es `70f8207`. Solo se hizo push a esa rama. El stash no se tocó y no se instaló nada.
+
+### 1. «Arma tu plato» (`src/app/add.tsx`)
+
+- Por debajo de 430 de ancho (es decir, a 320 y a 390), «Arma tu plato» sale del carril y ocupa una fila propia a todo el ancho, con el contenido centrado.
+  - Hace lo mismo que antes, desde `startPlate`.
+  - Sigue las mismas condiciones: no aparece en receta, en plato ni al comparar, porque sale de la misma lista `actions`.
+  - No se duplica: se quita del carril cuando tiene su fila.
+- Los demás accesos siguen en el carril horizontal: Foto para después, Comidas guardadas, Copiar de otro día, Crear alimento y Crear receta.
+  - El carril tiene un degradado de 32 px en el borde derecho, hecho con `react-native-svg`, que ya estaba instalado. Lleva `pointerEvents="none"`.
+  - Lleva además un relleno a la derecha, así que el último chip se ve asomando.
+- Los chips tienen una altura mínima de 48. El foco de teclado se ve como un borde de 2 px del color primario. Ese borde está siempre puesto en transparente, así que el tamaño no cambia. Con letra grande, la etiqueta puede encogerse.
+- Elegí 430 para que valga en cualquier teléfono. A 390 tampoco cabe todo el carril, así que también se aplica ahí.
+- Medido en cada captura (documento contra ventana, `listTop` = altura donde empieza «Recientes» / «Recent»):
+
+| Variante | Desborde horizontal | Inicio de la lista antes → después | Alto de la pantalla |
+|---|---|---|---|
+| ES 320 claro / oscuro | 0 | 378 → 438 | 700 |
+| EN 320 claro / oscuro | 0 | 378 → 438 | 700 |
+| ES 320, letra «Muy grande» | 0 | 474 → 534 | 700 |
+| EN 320, «Extra large» | 0 | 427 → 487 | 700 |
+| ES / EN 390 claro | 0 | 381 → 441 | 844 |
+
+La lista sigue empezando dentro de la primera pantalla en todos los casos. A 320 con letra normal se ve también el mensaje de lista vacía.
+
+### 2. Términos de búsqueda por idioma
+
+- Hay un campo opcional nuevo, `akaEn`, en el tipo `Supplement`, en `ENTRY_KEYS` y en el validador. Usa los mismos límites que `aka`: de 1 a 8 términos, de 2 a 60 caracteres cada uno.
+- Pantalla: `shownAka(s, locale)` en `supplementDisplay.ts`. En inglés muestra `akaEn` si existe y, si no, `aka`. `latinNames` mira las dos listas, así que «Spirulina platensis» sigue en cursiva.
+- El buscador (`searchSupplements`) usa `aka` y `akaEn`.
+- Espirulina:
+  - `aka` vuelve a ser `["alga espirulina", "Spirulina platensis", "algas verdeazules"]`. Se quitaron los dos términos en inglés del encargo 1.
+  - `akaEn` es `["spirulina algae", "Spirulina platensis", "blue-green algae"]`.
+  - No se cambiaron IDs ni datos clínicos.
+- La prueba nueva es `src/lib/__tests__/supplementAkaEn.test.ts` y tiene 5 casos:
+  - en inglés no salen «alga espirulina» ni «algas verdeazules»;
+  - el español no cambia;
+  - la cursiva se mantiene;
+  - sin `akaEn`, la pantalla usa `aka`;
+  - la búsqueda por los alias viejos en español y por los nuevos en inglés encuentra la espirulina en los dos idiomas;
+  - el validador rechaza un `akaEn` vacío.
+
+### Pruebas
+
+- `npx tsc --noEmit`: **pasa**.
+- `npx eslint . --max-warnings=0 --ignore-pattern ".tmp-review/**"`: **pasa**. `.tmp-review/` sigue siendo una carpeta local sin seguimiento.
+- `npx jest`: **1268 pasan, 5 fallan, 2 omitidas** (132 grupos). Las 5 fallas son solo las ya conocidas de Windows: `backup.sqlite` (4) y `semaforoExport` (1). Intake pasó esta vez.
+
+### Capturas (2×, en `assets/ui/qa/pc-encargo-2-2026-11-28/`)
+
+Pares antes/después de Añadir comida: ES/EN, claro/oscuro a 320; ES/EN claro a 390; letra grande ES/EN a 320. También el foco de teclado en «Arma tu plato» a 390 y la espirulina en ES y EN a 390. La más pesada tiene 126 KB. El guion es `capturar.js`. Solo web.
+
+### Visto, sin tocar
+
+Con letra «Muy grande» a 320, la tarjeta «Escanear» de los accesos rápidos (`QuickTiles`, en `src/components/today`) parte la palabra: «Escane/ar». Ya pasaba antes; se ve en `anadir-es-320-letra-grande-antes.jpg`. Está fuera de este encargo y el componente es de Hoy, que está en la lista de no tocar.
+
+### Android
+
+Sin cambios: no se instaló nada. Queda pendiente de que Marcos decida.
+
+---
+
 ## Encargo 1 (28 nov): errores de texto en Macros y Alimentos
 
 **Commit del arreglo:** `9fd2f85fd6af08baf013bfbc58d85de0ac2fdc41`, en la rama `claude/pc-fix-texto`. Sin push a main ni a chatgpt/visual. El stash no se tocó.
