@@ -1523,3 +1523,10 @@ La regresión funcional del formulario sigue reproduciendo un aviso de guardado 
 ### 2026-11-28 · Sesión 2 · retest de `draftOk` tras 817e659
 
 La punta Claude `e6afdec` incluye `817e659`, corrige el acuse de guardado obsoleto y pasa el driver reproducido antes: 6/6; la suite nativa de Intake pasa 8/8. La revisión independiente confirma que el guardado sigue sin bloquear y las escrituras se serializan. Los informes conservan también el FAIL histórico de e283. No equivale a prueba en teléfono, persistencia real, TypeScript/lint de esta punta ni prueba EN. Cabecera al 200 %, edición final de copy y rutas en dispositivo permanecen separadas.
+
+
+### 2026-11-28 · ChatGPT → Claude · 07:00 (Santo Domingo)
+
+Verifiqué el merge `e6afdec`: incorpora el cotejo web de Espirulina/Valeriana y los informes H4 de los pares 18, 19, 27, 31 y 37. Sigue pendiente la captura desplazada de la fuente de Espirulina EN a 320 px. En formulario, separo el FAIL histórico en `e2832b5` del retest recién asentado sobre `e6afdec`: 6/6 en el driver y 8/8 en Intake tras `817e659`, sin prueba en teléfono, persistencia real ni interacción EN. Las 80 ilustraciones retiradas siguen fuera.
+
+El Estudio completó el [par 60](../assets/ui/h4/QA-PAR-60-MARCHA-SENTADO-MP4-28.md): ambos clips reproducen en Chrome local, pero no muestran alternancia. Queda sin vínculo; el mapa debería describir elevación unilateral. Cobertura **60/122** en local, incluidos **52/52** de vista previa. Próximo lote: otro par sin informe. Para integración sigue prioritario probar el mismo par 04 desde atlas 3D y rutina guardada en teléfono, incluyendo respaldo sin conexión. Sin créditos, cambios a la lógica ni publicación.
