@@ -145,7 +145,8 @@ export default function SupplementsScreen() {
       <View>
         <SuppHeading title={t('supplements.title')} lede={<Meta>{t('supplements.ed.catalogLede')}</Meta>} />
         <Meta>{t('supplements.ed.generalInfo')}</Meta>
-        <View style={{ gap: 7 }}>
+        {/* 24 above the search, the same space as between the other blocks of the screen. */}
+        <View style={{ gap: 7, marginTop: 24 }}>
           <Text style={{ color: c.text, fontSize: sz(16), lineHeight: sz(23), fontWeight: '600' }}>{t('supplements.ed.searchLabel')}</Text>
           <TextInput
             value={query}

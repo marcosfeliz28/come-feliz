@@ -438,7 +438,7 @@ export const en: Translation = {
     deleteEntryConfirm: 'Remove this food from your diary?',
     addToRecipe: 'Add to recipe',
     nutrition: 'Nutrition facts',
-    forAmount: 'For {{grams}} g',
+    forAmount: 'For {{grams}}\u00A0g',
     favorite: 'Favorite',
     notFound: 'This food is no longer available.',
     servingLabel: '1 serving',

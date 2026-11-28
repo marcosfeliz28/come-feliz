@@ -18,6 +18,7 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { fitWordSize } from '../lib/textFit';
 import { CONTENT_MAX_WIDTH, font, radius, screenPadding, spacing, useColors } from '../theme';
 import { Text, TextInput } from './typography';
 
@@ -261,6 +262,21 @@ type FieldProps = TextInputProps & {
   row?: boolean;
 };
 
+/**
+ * A short label (a field or macro name) that never breaks inside a word: when its longest word is wider than the box,
+ * the font shrinks just enough for it to fit (`lib/textFit.ts`). It must sit where it gets the full width of its column.
+ */
+export function WordFitText({ text, style }: { text: string; style: TextStyle }) {
+  const { fontScale } = useWindowDimensions();
+  const [width, setWidth] = useState(0);
+  const size = style.fontSize ?? font.body;
+  return (
+    <Text style={[style, { fontSize: fitWordSize(text, size, width, Math.max(1, fontScale)) }]} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+      {text}
+    </Text>
+  );
+}
+
 export function Field({ label, error, suffix, containerStyle, style, icon, right, row, ...input }: FieldProps) {
   const c = useColors();
   // The whole box shows the focus (a thicker terracotta border), instead of the browser's own ring
@@ -268,7 +284,7 @@ export function Field({ label, error, suffix, containerStyle, style, icon, right
   const [focused, setFocused] = useState(false);
   return (
     <View style={[{ gap: spacing.xs }, containerStyle]}>
-      {label && !row && <Text style={{ color: c.text, fontSize: font.small, fontWeight: '600' }}>{label}</Text>}
+      {label && !row && <WordFitText text={label} style={{ color: c.text, fontSize: font.small, fontWeight: '600' }} />}
       <View style={row ? { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md } : undefined}>
       {label && row && <Text style={{ flex: 1, flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: '600' }}>{label}</Text>}
       <View

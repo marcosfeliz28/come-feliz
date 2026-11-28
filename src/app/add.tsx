@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ActivityIndicator, Image, Pressable, ScrollView, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, Image, Pressable, StyleSheet, View, type ListRenderItemInfo } from 'react-native';
 import { Text } from '../components/typography';
 
 import { FoodRow } from '../components/FoodRow';
@@ -294,7 +294,8 @@ export default function AddScreen() {
           }
         />
         <QuickTiles quick={tiles} />
-        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: spacing.sm }}>
+        {/* Wraps to a second line instead of scrolling sideways, so «Arma tu plato» is never cut at the edge. */}
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm }}>
           {more.map((a) => (
             <Pressable
               key={a.label}
@@ -315,7 +316,7 @@ export default function AddScreen() {
               <Text style={{ color: c.primary, fontWeight: '700', fontSize: font.small + 1 }}>{a.label}</Text>
             </Pressable>
           ))}
-        </ScrollView>
+        </View>
         {!searching && (
           <Segmented<Tab>
             value={tab === 'search' ? 'recent' : tab}

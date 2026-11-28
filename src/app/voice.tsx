@@ -363,7 +363,7 @@ function VoiceCard({
           {totals && !hideNumbers && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: spacing.md }}>
               <Small style={{ flex: 1 }}>
-                {`${t('macros.protein')} ${formatNumber(totals.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(totals.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(totals.fat, locale, 1)} g`}
+                {`${t('macros.protein')} ${formatNumber(totals.protein, locale, 1)} g · ${t('macros.carbs')} ${formatNumber(totals.carbs, locale, 1)} g · ${t('macros.fat')} ${formatNumber(totals.fat, locale, 1)} g`}
               </Small>
               <Text style={{ color: c.text, fontSize: font.body, fontWeight: '700' }}>
                 {formatNumber(totals.kcal, locale)} {t('common.kcal')}

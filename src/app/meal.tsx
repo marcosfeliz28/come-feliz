@@ -10,7 +10,7 @@ import { FoodArt } from '../components/FoodArt';
 import { LightDot, lightWords } from '../components/FoodLight';
 import { MicrosCard } from '../components/MicrosCard';
 import { PlateCard } from '../components/PlateCard';
-import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale } from '../components/ui';
+import { Button, Card, EmptyState, Loading, PageHeader, Screen, SectionTitle, Small, useTextScale, WordFitText } from '../components/ui';
 import { getEntriesForDate, getRecipe } from '../db/repo';
 import { currentLocale } from '../i18n';
 import { dateParam } from '../lib/dates';
@@ -168,7 +168,7 @@ export default function MealScreen() {
               ).map(([key, value, color]) => (
                 // The name on its own line (so «Carbohidratos» never runs into «Grasa»), the colour by the amount.
                 <View key={key} style={{ flexGrow: 1, flexBasis: Math.round(84 * scale), minWidth: 0, gap: 2 }}>
-                  <Text style={{ color: c.textMuted, fontSize: font.meta }}>{t(`macros.${key}`)}</Text>
+                  <WordFitText text={t(`macros.${key}`)} style={{ color: c.textMuted, fontSize: font.meta }} />
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
                     <View style={{ width: 10, height: 10, borderRadius: 3, backgroundColor: color }} />
                     <Text style={{ color: c.text, fontSize: font.large, fontWeight: '700', fontVariant: ['tabular-nums'] }}>{`${n(value)}${NBSP}g`}</Text>

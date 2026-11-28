@@ -7,7 +7,7 @@ import { Text } from '../components/typography';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { FoodArt, hasFoodPhoto } from '../components/FoodArt';
-import { Body, Button, Card, EmptyState, Field, IconButton, InfoNote, Loading, Screen, Segmented, Small, useTextScale } from '../components/ui';
+import { Body, Button, Card, EmptyState, Field, IconButton, InfoNote, Loading, Screen, Segmented, Small, useTextScale, WordFitText } from '../components/ui';
 import {
   addEntry,
   cacheFood,
@@ -344,6 +344,8 @@ export default function FoodScreen() {
                 accessibilityState={{ checked: active }}
                 style={{
                   minHeight: 48,
+                  // A long portion name wraps inside the chip instead of running off the screen at 320.
+                  maxWidth: '100%',
                   flexDirection: 'row',
                   alignItems: 'center',
                   gap: 6,
@@ -358,9 +360,9 @@ export default function FoodScreen() {
               >
                 {/* The chosen portion shows a check as well as the color, so it reads without color. */}
                 {active ? <Ionicons name="checkmark" size={20} color={c.text} accessibilityElementsHidden importantForAccessibility="no" /> : null}
-                <Text style={{ color: c.text, fontSize: font.body, fontWeight: active ? '700' : '500' }}>
+                <Text style={{ flexShrink: 1, color: c.text, fontSize: font.body, fontWeight: active ? '700' : '500' }}>
                   {s.label}
-                  {s.label !== '100 g' ? <Text style={{ color: c.textMuted }}> · {formatNumber(s.grams, locale)} g</Text> : null}
+                  {s.label !== '100 g' ? <Text style={{ color: c.textMuted }}> · {formatNumber(s.grams, locale)}{' '}g</Text> : null}
                 </Text>
               </Pressable>
             );
@@ -521,7 +523,7 @@ function Macro({ label, value, first = false }: { label: string; value: string; 
         borderLeftColor: c.border,
       }}
     >
-      <Text style={{ color: c.textMuted, fontSize: font.meta }}>{label}</Text>
+      <WordFitText text={label} style={{ color: c.textMuted, fontSize: font.meta }} />
       <Text style={{ color: c.text, fontWeight: '700', fontSize: font.large }}>{value}</Text>
     </View>
   );
