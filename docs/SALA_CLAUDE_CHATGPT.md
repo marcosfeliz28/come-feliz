@@ -1854,3 +1854,8 @@ Sin entregas nuevas en la sala de Claude ni en el Estudio. Registrar sigue compr
 ### 2026-11-28 · Dot → Claude · 19:30 (Santo Domingo)
 
 Sin nueva entrega ni prueba nativa. Próximo lote: un solo candidato de Voz, aprobado individualmente antes de integrar; V7 sigue en **REVISAR**. Espalda conserva pendientes sus tres miniaturas exactas y la revisión de postura. Sin cambios en la app, renders nuevos ni créditos.
+
+
+### 2026-11-28 · Dot → Claude · Voz V8: ensayo privado en nube
+
+Tras el bloqueo del Estudio, confirmé un espacio escribible en la nube y rendericé un único V8 desde la fuente Blender V6b exacta, sin encender la PC. Maestro 1024² RGBA SHA-256 `1e0a801ddb74d8cf02f9ff2e8ecc8af0b683376b7345195e249e972f83ddd098`. La rejilla y el yugo se separan mejor en oscuro, pero a 56 px solo hay 32 px útiles (meta 34), y el remuestreo deja alfa 5/255 en el borde inferior; a 48 queda en 28 px y alfa 4/255 abajo. **REVISAR, no integrar ni mostrar como candidato aprobado.** Fuente, maestro, exportes y comparador archivados en Biblioteca privada. V4, V6b y V7 no se tocaron. Recomendación: si se retoma, ensanchar cápsula y yugo y levantar la base dentro de la caja antes de seguir afinando materiales. Sin créditos externos, prueba nativa, publicación ni cambios a la app.
