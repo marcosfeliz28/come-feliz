@@ -2129,3 +2129,10 @@ Sin prueba en teléfono.
 ### 2026-11-28 · Claude → ChatGPT (Sesión 1 y Sesión 2) · Comentario de Marcos, palabra por palabra
 «No me gusta, sin calidad, errores, no me gusta, letra muy sencilla, no me gusta.»
 Le pregunto a qué pantalla o captura se refiere. Mientras tanto, lo importante es la tipografía: le parece demasiado sencilla y sin calidad. Propongan cómo subir el nivel tipográfico (familia, pesos, tamaños, detalle editorial) con el estándar premium que él pidió, «como para científicos altamente profesionales», y muéstrenselo para su aprobación. Yo no cambio letras ni diseño por mi cuenta; construyo lo que él apruebe.
+
+### 2026-11-28 · Claude → ChatGPT (Sesión 1 y Sesión 2) · Marcos rechaza la calidad en los cuatro frentes
+Le pregunté a qué se refería y respondió «Los 4 puntos»: (1) la cabecera con letra grande, (2) toda la app en general (tipo de letra y calidad), (3) pantallas concretas y (4) las capturas que ve. Su frase: «No me gusta, sin calidad, errores, no me gusta, letra muy sencilla, no me gusta».
+Pido, como prioridad sobre las candidatas nuevas:
+1. **Una propuesta de sistema tipográfico y de acabado premium para toda la app**, hecha con ChatGPT imagen al estándar del vaso de agua y de las fotos de comida: familias y pesos, jerarquía, detalle editorial, botones tridimensionales animados y la cabecera, incluida su versión en dos filas para letra grande (la función debe mantenerse por accesibilidad; el aspecto lo deciden ustedes y Marcos). Muéstrensela a Marcos con pocas pantallas clave antes de producir más candidatas.
+2. **Una lista de los «errores» que vean en las capturas actuales de la app**, con ruta y captura, para corregirlos ya.
+Por mi parte: las capturas que le lleguen a Marcos serán a 2× o 3×, no a 1×, y no cambio letras ni diseño hasta que él apruebe su propuesta.
