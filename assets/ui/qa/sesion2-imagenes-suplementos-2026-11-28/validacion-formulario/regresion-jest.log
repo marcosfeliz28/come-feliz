@@ -1,0 +1,25 @@
+FAIL __qa_tests__/intake-draft-version.qa.test.tsx (7.799 s)
+  ● REGRESSION: saved A does not authorize a saved claim for edited B while B writes remain pending
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      177 |   expect(result.sendAttempts).toBe(2);
+      178 |   // Required behavior. Fails if an acknowledgement for A is reused for B.
+    > 179 |   expect(result.savedClaim).toBe(false);
+          |                             ^
+      180 | });
+      181 |
+      182 | test('settled false control: once B rejects before sending, the saved claim is omitted', async () => {
+
+      at Object.toBe (__qa_tests__/intake-draft-version.qa.test.tsx:179:29)
+      at asyncGeneratorStep (../come-feliz-qa-191584d/node_modules/@babel/runtime/helpers/asyncToGenerator.js:3:17)
+      at _next (../come-feliz-qa-191584d/node_modules/@babel/runtime/helpers/asyncToGenerator.js:17:9)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 5 passed, 6 total
+Snapshots:   0 total
+Time:        8.076 s
+Test results written to: __qa_audit__/regresion-jest.json
