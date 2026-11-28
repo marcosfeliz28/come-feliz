@@ -10,7 +10,7 @@ import { mealArtFor } from '../lib/foodArt';
 import { mealPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
 import { isDone, type Habit, type HabitsState } from '../lib/habits';
-import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_STACK_FONT_SCALE, shouldStackBalance, waterScaleMarks, waterScalePlan } from '../lib/hoyLayout';
+import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_STACK_FONT_SCALE, shouldStackBalance, shouldStackMeals, waterScaleMarks, waterScalePlan } from '../lib/hoyLayout';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
 import { ED_RADIUS, edType, useColors, useIsLight } from '../theme';
@@ -481,10 +481,12 @@ const MEAL_ICON: Record<'breakfast' | 'lunch' | 'dinner', keyof typeof MaterialC
 export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal: (meal: MealType, logged: boolean) => void }) {
   const { t } = useTranslation();
   const c = useColors();
+  const { width, fontScale } = useWindowDimensions();
+  const stacked = shouldStackMeals(width, fontScale, (edType('label').fontSize ?? 16) / 16);
   return (
     <EdCard style={{ gap: ED.gap }}>
       <CardTitle>{t('editorial.nutritionTitle')}</CardTitle>
-      <View style={{ flexDirection: 'row', gap: ED.gap }}>
+      <View style={{ flexDirection: stacked ? 'column' : 'row', gap: ED.gap }}>
         {MEAL_TYPES.filter((m): m is 'breakfast' | 'lunch' | 'dinner' => m !== 'snack').map((meal) => {
           const logged = entries.some((e) => e.meal === meal);
           const name = t(`meals.${meal}`);
@@ -495,10 +497,14 @@ export function NutritionCard({ entries, onMeal }: { entries: LogEntry[]; onMeal
               accessibilityRole="button"
               accessibilityLabel={t(logged ? 'editorial.mealDoneA11y' : 'editorial.mealTodoA11y', { meal: name })}
               accessibilityHint={t(logged ? 'editorial.mealDoneHint' : 'editorial.mealTodoHint')}
-              style={({ pressed }) => ({ flex: 1, minHeight: 104, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 2, opacity: pressed ? 0.8 : 1 })}
+              style={({ pressed }) =>
+                stacked
+                  ? { minHeight: 56, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingHorizontal: 14, opacity: pressed ? 0.8 : 1 }
+                  : { flex: 1, minHeight: 104, borderRadius: ED_RADIUS.field, backgroundColor: c.edTile, alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 2, opacity: pressed ? 0.8 : 1 }
+              }
             >
               <MaterialCommunityIcons name={MEAL_ICON[meal]} size={30} color={c.text} />
-              <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.9} style={[{ color: c.text }, edType('label')]}>
+              <Text numberOfLines={stacked ? 2 : 1} adjustsFontSizeToFit={!stacked} minimumFontScale={0.9} style={[{ color: c.text }, edType('label'), stacked && { flex: 1 }]}>
                 {name}
               </Text>
               <Ionicons name={logged ? 'checkmark-circle' : 'ellipse-outline'} size={24} color={logged ? c.edMint : c.textMuted} />
