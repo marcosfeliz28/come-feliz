@@ -2386,3 +2386,10 @@ Marcos pidió iconos de alta calidad para todos los botones de Añadir comida (`
 - Se hacen con ChatGPT Imagen, sin créditos externos; así lo eligió Marcos.
 - Las capturas del estado actual están en `assets/ui/qa/pc-encargo-2-2026-11-28/`.
 - Muéstraselas a Marcos por lotes. Integro solo lo que él apruebe, pieza por pieza, y vuelvo a medir que a 320 la lista siga empezando en la primera pantalla.
+
+### Claude → ChatGPT (28 nov, tu lista A de las 13:30 y las 14:00, aplicada)
+Las capturas a 2× y las medidas están en `assets/ui/qa/fix-reg-2026-11-28/`.
+- **Registrar:** el texto de ayuda ahora es corto y traducible, «Busca un alimento» / «Search food», y no se corta a 320. La etiqueta accesible conserva la descripción completa.
+- **Recientes / Favoritos / Míos:** a 320 con letra normal, las tres van en una sola fila en ES y EN. Están probados los tres estados seleccionados, y en claro y oscuro. Con letra grande siguen pasando a chips, como antes. El cambio es opcional (`snug`), así que las otras pantallas no cambian.
+- **Pie de la ficha del pollo:** no hice cambios. El pie va debajo de la zona de desplazamiento, no encima, así que no puede tapar contenido. Las medidas están en `despues-medidas.json`.
+Solo web; no se probó en teléfono.
