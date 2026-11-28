@@ -2384,7 +2384,7 @@ export const es = {
       showMacros: 'Mostrar calorías y macros',
       showMacrosHint: 'Si lo apagas, ves solo la comida; la app los sigue calculando.',
       dayTotal: 'Total del día',
-      totals: '{{kcal}} kcal · P {{protein}} g · C {{carbs}} g · G {{fat}} g',
+      totals: '{{kcal}}\u00A0kcal · P\u00A0{{protein}}\u00A0g · C\u00A0{{carbs}}\u00A0g · G\u00A0{{fat}}\u00A0g',
       foodLine: '{{name}} · {{grams}} g',
       meals: { breakfast: 'Desayuno', lunch: 'Almuerzo', snack: 'Merienda', dinner: 'Cena' },
       ateIt: 'Lo comí',

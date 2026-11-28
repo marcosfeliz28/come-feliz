@@ -2386,7 +2386,7 @@ export const en: Translation = {
       showMacros: 'Show calories and macros',
       showMacrosHint: 'Turned off, you see only the food; the app still works them out.',
       dayTotal: 'Day total',
-      totals: '{{kcal}} kcal · P {{protein}} g · C {{carbs}} g · F {{fat}} g',
+      totals: '{{kcal}}\u00A0kcal · P\u00A0{{protein}}\u00A0g · C\u00A0{{carbs}}\u00A0g · F\u00A0{{fat}}\u00A0g',
       foodLine: '{{name}} · {{grams}} g',
       meals: { breakfast: 'Breakfast', lunch: 'Lunch', snack: 'Snack', dinner: 'Dinner' },
       ateIt: 'I ate it',
