@@ -173,6 +173,7 @@ describe('the review workbook uses the app’s engine', () => {
     const scenarioText = scenarios.map((sc) => `  ${JSON.stringify(sc)}`).join(',\n');
     const text = `${JSON.stringify(head, null, 1).replace(/\n}$/, ',\n "scenarios": [')}\n${scenarioText}\n ],\n "rows": [\n${rows.map((r) => `  ${JSON.stringify(r)}`).join(',\n')}\n ]\n}\n`;
     if (process.env.SEMAFORO_EXPORT === '1') fs.writeFileSync(`${DIR}/motor.json`, text);
-    expect(fs.readFileSync(`${DIR}/motor.json`, 'utf8')).toBe(text);
+    // Git can check this fixture out with CRLF on Windows. Preserve the content comparison.
+    expect(fs.readFileSync(`${DIR}/motor.json`, 'utf8').replace(/\r\n/g, '\n')).toBe(text);
   });
 });
