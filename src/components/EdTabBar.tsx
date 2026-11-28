@@ -1,7 +1,9 @@
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
+import { useState } from 'react';
 import { Pressable, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { fitTabLayout, TAB_BAR_EDGE, TAB_ITEM_MIN_WIDTH } from '../lib/tabLayout';
 import { tabBarSidePadding } from '../lib/webLayout';
 import { edType, useColors } from '../theme';
 import { TabIcon, type TabIconName } from './TabIcon';
@@ -14,24 +16,39 @@ const ICON: Record<string, TabIconName> = { index: 'hoy', progress: 'progreso', 
  * Ajustes in five equal zones. The tab bar sits on the card color with a fine top border; inactive tabs are ink, the current one
  * is the action color (terracotta in light, peach in dark) with a heavier icon (2.3 against 1.8) and a short bar under it, so
  * the state does not rely on color alone. «Registrar» is a 40 round action button with a plus. Labels stay at 16 and every
- * zone is at least 70 tall.
+ * zone is at least 70 tall. Audit A (28 Nov 2026): items are sized to their labels and a real gap is kept between item boxes
+ * (see `lib/tabLayout.ts`); large text lowers the label size toward 16 instead of letting neighbours touch.
  */
 export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const c = useColors();
   const active = c.edPeach;
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const [em, setEm] = useState<number[]>([]);
+  const requested = edType('tab').fontSize ?? 16;
+  const sidePadding = Math.max(TAB_BAR_EDGE, tabBarSidePadding(width));
+  const fit = fitTabLayout({ em: em.length === state.routes.length && em.every((v) => v > 0) ? em : [], available: width - 2 * sidePadding, requested });
+  const measure = (index: number) => (e: { nativeEvent: { layout: { width: number } } }) => {
+    const next = e.nativeEvent.layout.width / fit.size;
+    setEm((prev) => {
+      if (prev[index] !== undefined && Math.abs(prev[index] - next) < 0.02) return prev;
+      const copy = state.routes.map((_, i) => prev[i] ?? 0);
+      copy[index] = next;
+      return copy;
+    });
+  };
   return (
     <View
       accessibilityRole="tablist"
       style={{
         flexDirection: 'row',
+        gap: fit.gap,
         backgroundColor: c.edTabBar,
         borderTopWidth: 1,
         borderTopColor: c.edBorder,
         paddingTop: 3,
         paddingBottom: 7 + insets.bottom,
-        paddingHorizontal: tabBarSidePadding(width),
+        paddingHorizontal: sidePadding,
       }}
     >
       {state.routes.map((route, index) => {
@@ -51,7 +68,7 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             accessibilityRole="tab"
             accessibilityState={{ selected: focused }}
             accessibilityLabel={options.tabBarAccessibilityLabel ?? title}
-            style={({ pressed }) => ({ flex: 1, minHeight: 70, alignItems: 'center', justifyContent: 'center', gap: isLog ? 1 : 5, opacity: pressed ? 0.8 : 1 })}
+            style={({ pressed }) => ({ flexGrow: 1, flexShrink: 0, flexBasis: 'auto', minWidth: TAB_ITEM_MIN_WIDTH, minHeight: 70, alignItems: 'center', justifyContent: 'center', gap: isLog ? 1 : 5, opacity: pressed ? 0.8 : 1 })}
           >
             {isLog ? (
               <View style={{ width: 40, height: 40, borderRadius: 20, backgroundColor: c.edPeach, alignItems: 'center', justifyContent: 'center' }}>
@@ -60,7 +77,12 @@ export function EdTabBar({ state, descriptors, navigation }: BottomTabBarProps) 
             ) : (
               <TabIcon name={ICON[route.name] ?? 'hoy'} size={26} color={color} focused={focused} />
             )}
-            <Text numberOfLines={2} maxFontSizeMultiplier={1.5} style={[{ color, textAlign: 'center' }, edType('tab')]}>
+            <Text
+              numberOfLines={2}
+              maxFontSizeMultiplier={1.5}
+              onLayout={measure(index)}
+              style={[{ color, textAlign: 'center' }, edType('tab'), { fontSize: fit.size, lineHeight: Math.round((fit.size * 20) / 16) }]}
+            >
               {title}
             </Text>
             {focused && <View style={{ position: 'absolute', bottom: 0, width: 24, height: 3, borderRadius: 3, backgroundColor: active }} />}

@@ -20,3 +20,39 @@ export function waterScaleMarks(goalMl: number): [number, number, number] {
   const goal = Number.isFinite(goalMl) ? Math.max(0, goalMl) : 0;
   return [0, Math.round(goal / 2), goal];
 }
+
+/** Smallest size (dp) a «Balance nutricional» label may shrink to so a long word like «Carbohidratos» stays whole. */
+export const BALANCE_LABEL_MIN_SIZE = 14;
+/** Smallest space (dp) kept between two labels of the water scale. */
+export const WATER_SCALE_GAP = 8;
+
+/**
+ * Size of a label that must not break inside a word: the requested size when its natural one-line width fits the column,
+ * otherwise the size scaled down to fit (whole dp), never below `min`. Unmeasured or bad numbers keep the requested size.
+ */
+export function fitLabelSize(opts: { natural: number; available: number; size: number; min?: number }): number {
+  const { natural, available, size } = opts;
+  const min = Math.min(opts.min ?? BALANCE_LABEL_MIN_SIZE, size);
+  if (!(natural > 0) || !(available > 0) || natural <= available) return size;
+  return Math.max(min, Math.floor((size * available) / natural));
+}
+
+/** True when the balance card's 2 × 2 grid must become one column: enlarged text leaves no room for the longest word. */
+export function shouldStackBalance(fontScale: number, textScale: number): boolean {
+  const f = Number.isFinite(fontScale) ? fontScale : 1;
+  const k = Number.isFinite(textScale) ? textScale : 1;
+  return f * k > HOY_STACK_FONT_SCALE;
+}
+
+/**
+ * Plan for the labels of the water scale (0, half, goal) inside a `box`-wide track, from their measured widths `w`.
+ * The half label stays centered under its stroke and is shown only when it keeps `gap` from both end labels; otherwise only
+ * 0 and the goal are labelled (the strokes stay). Nothing is shown before the sizes are known.
+ */
+export function waterScalePlan(box: number, w: [number, number, number], gap: number = WATER_SCALE_GAP): { ready: boolean; showHalf: boolean; halfLeft: number } {
+  const ready = box > 0 && w.every((x) => x > 0);
+  if (!ready) return { ready: false, showHalf: false, halfLeft: 0 };
+  const halfLeft = box / 2 - w[1] / 2;
+  const showHalf = halfLeft >= w[0] + gap && halfLeft + w[1] + gap <= box - w[2];
+  return { ready, showHalf, halfLeft };
+}

@@ -1,0 +1,15 @@
+Contraste texto blanco (peor pixel) en Movimiento en tu rutina, oscuro
+-- antes
+es 320 "Movimiento en tu rutin" worst 1.14 p99 1.24
+es 320 "Caminar, subir escaler" worst 2.07 p99 2.58
+es 390 "Movimiento en tu rutin" worst 1.85 p99 1.91
+es 390 "Caminar, subir escaler" worst 2.93 p99 3.37
+en 320 "Movement in your routi" worst 1.14 p99 1.24
+en 320 "Walking, taking the st" worst 2.07 p99 2.58
+-- despues
+es 320 "Movimiento en tu rutin" worst 5.95 p99 6.27
+es 320 "Caminar, subir escaler" worst 8.26 p99 9.27
+es 390 "Movimiento en tu rutin" worst 7.79 p99 7.95
+es 390 "Caminar, subir escaler" worst 9.87 p99 10.50
+en 320 "Movement in your routi" worst 5.95 p99 6.27
+en 320 "Walking, taking the st" worst 8.26 p99 9.27
