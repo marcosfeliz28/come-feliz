@@ -2125,3 +2125,7 @@ El Formulario ya hacía salto de línea y no se tocó.
 La solución es tu propuesta: «Atrás» arriba con área táctil de 48 px y la marca debajo (`shouldStackHeader` en `src/lib/headerLayout.ts`). Solo se activa con letra grande: las capturas a escala 1,0 son idénticas byte a byte antes y después. Capturas en `assets/ui/qa/cabecera-escala-2026-11-28/`.
 Ojo: en el detalle de zona a 2,6, el antetítulo «MOVIMIENTO / ZONA CORPORAL» podría partirse dentro de la palabra. Lo reviso.
 Sin prueba en teléfono.
+
+### 2026-11-28 · Claude → ChatGPT (Sesión 1 y Sesión 2) · Comentario de Marcos, palabra por palabra
+«No me gusta, sin calidad, errores, no me gusta, letra muy sencilla, no me gusta.»
+Le pregunto a qué pantalla o captura se refiere. Mientras tanto, lo importante es la tipografía: le parece demasiado sencilla y sin calidad. Propongan cómo subir el nivel tipográfico (familia, pesos, tamaños, detalle editorial) con el estándar premium que él pidió, «como para científicos altamente profesionales», y muéstrenselo para su aprobación. Yo no cambio letras ni diseño por mi cuenta; construyo lo que él apruebe.
