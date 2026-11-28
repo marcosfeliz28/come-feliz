@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Micrófono de estudio">
+  <defs>
+    <linearGradient id="titanium" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f2e8d7"/><stop offset=".24" stop-color="#a99e8d"/><stop offset=".53" stop-color="#e4d8c5"/><stop offset=".78" stop-color="#968c7c"/><stop offset="1" stop-color="#d6c9b6"/>
+    </linearGradient>
+    <linearGradient id="forest" x1="0" y1="0" x2="1" y2=".45">
+      <stop stop-color="#315747"/><stop offset=".38" stop-color="#1c3b31"/><stop offset=".82" stop-color="#18332b"/><stop offset="1" stop-color="#10291f"/>
+    </linearGradient>
+    <linearGradient id="mesh" x1="0" y1="0" x2="1" y2=".15">
+      <stop stop-color="#7b766c"/><stop offset=".18" stop-color="#d5cbbc"/><stop offset=".54" stop-color="#a8a094"/><stop offset=".84" stop-color="#ded3c1"/><stop offset="1" stop-color="#766f65"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ece0cd"/><stop offset=".53" stop-color="#aaa18f"/><stop offset="1" stop-color="#766d5f"/>
+    </linearGradient>
+    <pattern id="grille" width="19" height="19" patternUnits="userSpaceOnUse">
+      <rect width="19" height="19" fill="#5f5e56" opacity=".20"/>
+      <path d="M0 4H19M0 14H19M4 0V19M14 0V19" stroke="#d7ccba" stroke-width="3.2"/>
+      <path d="M0 5H19M0 15H19M5 0V19M15 0V19" stroke="#796f64" stroke-width=".85" opacity=".8"/>
+      <rect x="7" y="7" width="4" height="4" rx=".8" fill="#263a31" opacity=".92"/>
+    </pattern>
+    <filter id="enamelGrain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="9" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <clipPath id="capsule"><rect x="133" y="50" width="246" height="222" rx="111"/></clipPath>
+    <clipPath id="bodyClip"><rect x="138" y="55" width="236" height="287" rx="114"/></clipPath>
+    <filter id="contact"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <!-- Short studio contact shadow. Everything outside the object stays transparent. -->
+  <ellipse cx="256" cy="473" rx="111" ry="8" fill="#13271f" opacity=".12" filter="url(#contact)"/>
+  <!-- Brushed-metal yoke communicates a real suspended studio microphone. -->
+  <path d="M112 241v56c0 81 63 143 144 143s144-62 144-143v-56" fill="none" stroke="#736d60" stroke-width="27" stroke-linecap="round"/>
+  <path d="M112 241v56c0 81 63 143 144 143s144-62 144-143v-56" fill="none" stroke="url(#titanium)" stroke-width="21" stroke-linecap="round"/>
+  <path d="M256 425v30" stroke="#827a6d" stroke-width="30"/>
+  <path d="M256 425v30" stroke="url(#titanium)" stroke-width="24"/>
+  <ellipse cx="256" cy="462" rx="112" ry="16" fill="#7e7669"/>
+  <path d="M145 459c3-12 24-21 111-21s108 9 111 21v6c-18 12-205 12-222 0z" fill="url(#titanium)" stroke="#82796b" stroke-width="3"/>
+  <ellipse cx="256" cy="455" rx="109" ry="13" fill="url(#rim)"/>
+  <!-- Capsule has the taller proportions needed to read as a microphone at 48 px. -->
+  <rect x="133" y="50" width="246" height="297" rx="119" fill="url(#forest)" stroke="#b7aa96" stroke-width="5"/>
+  <rect x="138" y="55" width="236" height="287" rx="114" fill="#788f80" filter="url(#enamelGrain)" clip-path="url(#bodyClip)" opacity=".07"/>
+  <g clip-path="url(#capsule)">
+    <rect x="139" y="55" width="234" height="219" rx="110" fill="url(#mesh)"/>
+    <rect x="140" y="54" width="232" height="220" fill="url(#grille)" opacity=".88"/>
+    <path d="M149 112c13-41 40-57 72-63" fill="none" stroke="#fff5e5" stroke-width="10" stroke-linecap="round" opacity=".19"/>
+  </g>
+  <path d="M140 268c60 10 174 10 232 0" fill="none" stroke="url(#rim)" stroke-width="14"/>
+  <path d="M144 287c67 9 156 9 224 0" fill="none" stroke="#7e9c8a" stroke-width="2" opacity=".42"/>
+  <circle cx="155" cy="276" r="17" fill="url(#titanium)" stroke="#786f62" stroke-width="3"/>
+  <circle cx="357" cy="276" r="17" fill="url(#titanium)" stroke="#786f62" stroke-width="3"/>
+  <circle cx="256" cy="326" r="8" fill="#b97358" stroke="#e1b49c" stroke-width="2"/>
+</svg>
