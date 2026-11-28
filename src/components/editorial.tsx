@@ -319,7 +319,7 @@ export function EdButton({
                 transform: moves ? [{ translateY: PRESS }] : undefined,
               }}
             >
-              {!disabled && <View pointerEvents="none" style={{ position: 'absolute', left: 6, right: 6, top: 0, height: 1, backgroundColor: r.shine }} />}
+              {!disabled && <View pointerEvents="none" style={{ position: 'absolute', left: radiusValue, right: radiusValue, top: 0, height: 1, backgroundColor: r.shine }} />}
               {down && reduced && <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, borderRadius: radiusValue - 1, boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.3)' }} />}
               {content(disabled ? c.edMuted : fg)}
             </View>
