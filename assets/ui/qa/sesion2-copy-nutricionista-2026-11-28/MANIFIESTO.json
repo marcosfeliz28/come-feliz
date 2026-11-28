@@ -1,0 +1,81 @@
+{
+  "status": "Borrador preparado para revisión; no visto bueno clínico",
+  "closedAt": "2026-11-28T12:37:44.993608+00:00",
+  "sourceCommit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+  "scope": "22 unidades de salud,8 generales;62 referencias aprobadas visualmente; siete fichas de contexto literal. Revisión profesional pendiente de textos exactos.",
+  "professionalReviewConfirmedByOwner": true,
+  "professionalDistinctFromMarcos": true,
+  "reviewDecisionsApproved": 0,
+  "appOrCatalogueChanges": 0,
+  "newImagesOrPDF": 0,
+  "thirdPartyMessagesSent": 0,
+  "coreFiles": [
+    {
+      "path": "README.md",
+      "bytes": 7783,
+      "sha256": "1d847f001bb1c0ef120851e9d2e07d3615e415bcd9248b2406e77d7fe714a9dc"
+    },
+    {
+      "path": "REVISION-SALUD.md",
+      "bytes": 41746,
+      "sha256": "a4c5ee8161a183d4360ab16272994e6ea399c530e1a8642d67f11a65ac42e3ea"
+    },
+    {
+      "path": "REVISION-GENERAL.md",
+      "bytes": 12583,
+      "sha256": "6e31183d5454b1b83842a0c70b45a22f0c60683ffc28dad3b47b497582299f6c"
+    },
+    {
+      "path": "ANEXO-SIETE-FICHAS.md",
+      "bytes": 15233,
+      "sha256": "854228ad4efa547a08d4e725b2044650e5d021f5ecca8a3783d6196a7f850eed"
+    },
+    {
+      "path": "FUENTES-Y-CITAS.md",
+      "bytes": 4495,
+      "sha256": "dc1a22c2262012f48b12964a3003b1ade2f14b695a4765951f120b2db4a12560"
+    },
+    {
+      "path": "HOJA-DE-RESPUESTAS.csv",
+      "bytes": 7984,
+      "sha256": "f6d6e3461a447d2bf9ab854b419b75171f6ea3d3406f73d0babe0fed09e1383b"
+    },
+    {
+      "path": "matriz-copy.json",
+      "bytes": 102261,
+      "sha256": "3aba3eb1bee5b7cabfee09ba72849bcb28595d6f96f9fcff9160bfdb33815f48"
+    },
+    {
+      "path": "referencias-62.json",
+      "bytes": 58526,
+      "sha256": "96bdaf17a2a0d63964f638cc7040fee67f69ef63b74782a8d4e80758ea42f3c7"
+    },
+    {
+      "path": "qa-formulario.md",
+      "bytes": 10209,
+      "sha256": "9a675fada54286e6d0258396edc2be0eca6932b16e76dcd9eb41446233ae149f"
+    },
+    {
+      "path": "qa-coach-servicios.md",
+      "bytes": 10353,
+      "sha256": "4f2e8b01d3aa1df0727249c9154f533c76e4b5256c5834914f5824b545eb81a0"
+    },
+    {
+      "path": "qa-delta-responsables.json",
+      "bytes": 3184,
+      "sha256": "164d99ae5021a6501b9638d75d874816fee11458e872ea3d81ad116aa04b61c6"
+    },
+    {
+      "path": "COMPROBACION-PAQUETE.json",
+      "bytes": 9049,
+      "sha256": "7a0eb3b3d2eb28491cf7693720b018f885cd02c084400fdedcba2ca44f488f41"
+    },
+    {
+      "path": "TRAZABILIDAD.md",
+      "bytes": 2024,
+      "sha256": "cf1cc82ef01f44370ccc00abff70e063d0351792be8a38b8cb61b4ed1ff75af6"
+    }
+  ],
+  "reviewerScope": "QA de agentes documental; no son dictámenes del nutricionista ni prueba visual/nativa.",
+  "history": "La aclaración final de responsables conserva be22 y delta a3aba; las decisiones continúan vacías."
+}

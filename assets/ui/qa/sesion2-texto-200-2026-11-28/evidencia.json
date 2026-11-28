@@ -1,0 +1,227 @@
+{
+  "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+  "reviewer": "/root/auditoria_paridad",
+  "timeUtc": "2026-11-28T12:24:45.678737+00:00",
+  "verdict": "REVISAR",
+  "scope": "Lectura estática del código y seis suites Jest existentes. Sin capturas nuevas, arranque de la aplicación, medición de interfaz, teléfono o certificación.",
+  "sourceFiles": [
+    {
+      "file": "src/theme/index.ts",
+      "sha256": "de04529c73d06ede524f7b4853641d169959dd405e98cfca4d50fc502897d118",
+      "gitBlob": "b7454d53b286dc11d400e55d5738762ea756e24a"
+    },
+    {
+      "file": "src/store/app.ts",
+      "sha256": "e7066505db332d76c032f17c36a32561fac688e7f9b37a06b393651d28c20540",
+      "gitBlob": "59fa9bbf37900fcdf1dbe41efe5b87c3a936c42b"
+    },
+    {
+      "file": "src/app/_layout.tsx",
+      "sha256": "c9486fe94f84906c97ef0b0dd2e428f0e80c853bfba5622c02a91fa8a561a1e8",
+      "gitBlob": "3c2632eb79d1426de30c0b96631cfc567b426ccf"
+    },
+    {
+      "file": "src/app/(tabs)/_layout.tsx",
+      "sha256": "404c49ba7d924bcac363220d9ab59d2a3e2c97eed2e96c5f7f8017c123eeb3d7",
+      "gitBlob": "469d14992f0810789329380a4511409ac42804ac"
+    },
+    {
+      "file": "src/app/(tabs)/settings.tsx",
+      "sha256": "b56dfe1966fdc9c5a908ff078d05cebc3c89e68065d9e585f6e5682d69be9c76",
+      "gitBlob": "43024e4ccc100e8c677a9b9d326775bbab64de47"
+    },
+    {
+      "file": "src/app/(tabs)/coach.tsx",
+      "sha256": "1b31336ccabcdd414bfe28a73a9e319cfb5f7e3fd608ad7e82d4be4b5e865a6c",
+      "gitBlob": "4d0c67725ccb3fa7c68a74ef4191e01c2acabfc4"
+    },
+    {
+      "file": "src/app/plans.tsx",
+      "sha256": "410131c4f664dc6260bb29edf72b348d324ea42e2acd093e582b0ee8dbfe076b",
+      "gitBlob": "d19b4c3f69c94ac59353162f645395604325f472"
+    },
+    {
+      "file": "src/app/plan-product.tsx",
+      "sha256": "1c4f05e69daf97823bfdb39c2bce10a4c9624af8804f123fce54bbc22ca3b21c",
+      "gitBlob": "5c62465c7826f704f9bd9be13cb539049cfda971"
+    },
+    {
+      "file": "src/app/plan-eligibility.tsx",
+      "sha256": "bb9ca9cd979c6563bd4f1e7354c5a203fe0c0f457e59b6631184955c559578d8",
+      "gitBlob": "f4814aa0c083f9afa31d553cb37c7997e4f3079d"
+    },
+    {
+      "file": "src/app/supplements.tsx",
+      "sha256": "12045ea786be0269302d90c05d480e3612a69d5d25e290ac24a8a40e34211021",
+      "gitBlob": "391e88ac7f0229731c7851b314216bcde716669f"
+    },
+    {
+      "file": "src/app/supplement.tsx",
+      "sha256": "c01b8e3fbcda02bbfb3461769b761eac95d1d31d4b647e01a6ddca2f90072ec4",
+      "gitBlob": "35f7754aecb661e7662f90926f9576912212db1f"
+    },
+    {
+      "file": "src/app/intake.tsx",
+      "sha256": "d17dd0a1e46ac78d121bca2e0d6c190e5091d94cd518c562ce4cd21a451eda48",
+      "gitBlob": "59d83691b13d689f22cb0d8aec0335a11bd83049"
+    },
+    {
+      "file": "src/components/typography.tsx",
+      "sha256": "ce59b67f0352d895f38510d6a46751d3d88319678642c25b803e97ff104df3ad",
+      "gitBlob": "4933aac88891d2dde96b708d9526ae11133900bd"
+    },
+    {
+      "file": "src/components/editorial.tsx",
+      "sha256": "0c13fdc45ec794dc36ac1b3ce224ff8089db813a9e82808aa1a3d5c123477dd3",
+      "gitBlob": "1952a139c28aa64b6cb2abcbd6147b49ebfced8d"
+    },
+    {
+      "file": "src/components/AppHeader.tsx",
+      "sha256": "06e79fa40e4bd9c7da3a5cb0e63985abfd95fbe6c458c331159f91e6e4f2db80",
+      "gitBlob": "01e96833b5e3b00abf9595efdb60c6ddca0cb175"
+    },
+    {
+      "file": "src/components/EdTabBar.tsx",
+      "sha256": "6f493f6ef94c0d95ad25a4ebbe79f7d2d6c3123d980c10c832df772a38c71312",
+      "gitBlob": "df1e7a9e74e159c352af9cefbed4bdc1c183d6a1"
+    },
+    {
+      "file": "src/components/ajustesEditorial.tsx",
+      "sha256": "5eaa01bfb89c728c3dc359f40aa1c423a91188bfb2fe835bf6b258a19f4bc52b",
+      "gitBlob": "a62bae692063c1c2660b129877f3dacb880cc015"
+    },
+    {
+      "file": "src/components/coachEditorial.tsx",
+      "sha256": "aebaaa9c95f7dfc597dff2127dc75b3f86837a77e337140a81c43125932eef28",
+      "gitBlob": "0e840618a79764f067f7fdb09b5dd5ec831a4908"
+    },
+    {
+      "file": "src/components/coachServicesEditorial.tsx",
+      "sha256": "b03f04cf5c23ce9ec408e8e48b47b2c07a732d5e2018d2267cf1b963d4ca5c27",
+      "gitBlob": "240c4c99b428ec54363b4717329364faf7086fd6"
+    },
+    {
+      "file": "src/components/supplementsEditorial.tsx",
+      "sha256": "928b05971b0e01cf4736b733aaf085db48019f7506920a125200c00822925727",
+      "gitBlob": "37ba182c67aaf489cf8ac410207837275623fc22"
+    },
+    {
+      "file": "src/components/ui.tsx",
+      "sha256": "d7f3cc62d418d780878207d5fc0f2e4983c8903a450d20ab2df4aa139e3c2c68",
+      "gitBlob": "5007b9d03d785d7200aaaba47168b2a11b94854a"
+    },
+    {
+      "file": "src/components/formEditorial.tsx",
+      "sha256": "3b2267260b71eedfa23d51443b21c4642a657ae92f3044102e04c0fa0d547e5a",
+      "gitBlob": "b408f6d2a606a739902f33213ddc01c3f425b64f"
+    },
+    {
+      "file": "src/lib/supplementDisplay.ts",
+      "sha256": "2a46ce0a0612ea4abeca8e2806266e09f8a24aa896eb66808e8d7afffb9d8467",
+      "gitBlob": "615bb1ebe45958a6b766dc365491bd534c64d210"
+    },
+    {
+      "file": "src/i18n/es.ts",
+      "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9",
+      "gitBlob": "eaa9d5a5959ece3a8f30b3c2796b74949fa4037b"
+    },
+    {
+      "file": "src/i18n/en.ts",
+      "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d",
+      "gitBlob": "a2cc7c71c902a7c5a053668d13a673daaba581e0"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-formulario-2026-11-27/METODO-TEXTO-200.md",
+      "sha256": "0f1f83a5a55b3cef0a3903b7e77251148362d46b1ba9ca8575b3a7eb5ea92b22",
+      "gitBlob": "16617cade1715b76330bc14c601d408b45c6d3f6"
+    },
+    {
+      "file": "assets/ui/qa/sesion2-15909ba/PROPUESTA-CABECERA-200.html",
+      "sha256": "582a7270bafc0823444ecf2ab3f024bda67913b9523452a8d6ba0794fd61f16b",
+      "gitBlob": "012335a7d9a45c66c2fda398ca92e110f8822a8f"
+    },
+    {
+      "file": "src/__tests__/screens/intake.test.tsx",
+      "sha256": "76554e4f4e47ff8359720839fed9b4a15c08661b3b98589612b2bba80bb81f95",
+      "gitBlob": "2ae803870b8b8c9fdac71693fe4c626d3cd6224a"
+    },
+    {
+      "file": "src/__tests__/screens/supplement.test.tsx",
+      "sha256": "9f08ecd6ab16eb1196d590014c86e43520a76afb265f78b9b371be01a690c6e2",
+      "gitBlob": "cb540936444bb2ff100949bf76cc7d7302c093c0"
+    },
+    {
+      "file": "src/components/__tests__/editorialA11y.test.tsx",
+      "sha256": "253d35630e87efc78f4d3e872135a4ab950eb080c611d43997034db24e9456e1",
+      "gitBlob": "4e8e1e16bdf7be29f7bad768413ecc7943f2fc0e"
+    },
+    {
+      "file": "src/lib/__tests__/supplementDisplay.test.ts",
+      "sha256": "309943d466fa4054bc879663cfda311c8b5d3c404e594616e5ada776d7094b64",
+      "gitBlob": "576ea3d9874bf9d668d7321bb0c4f045cc12439b"
+    },
+    {
+      "file": "src/lib/__tests__/accessibility.test.ts",
+      "sha256": "e26ff7e44c53bb7354bf8043375f1ee527ee60f2761d6e30d0065978a3c13de8",
+      "gitBlob": "d787834cf62cf636c419e8c010cad780c61ce18c"
+    },
+    {
+      "file": "src/__tests__/screens/supplements.test.tsx",
+      "sha256": "198cac6ecc49c9dc8558803f7a5f68dc7c2b73dd7df66786c169f0eb19dd7660",
+      "gitBlob": "78f185e8fb21a1087d1afd9de78df064c744c5a7"
+    }
+  ],
+  "jest": {
+    "workspace": "/workspace/scratch/texto200-qa-e6afdec",
+    "options": [
+      "--runInBand",
+      "--no-cache",
+      "--runTestsByPath"
+    ],
+    "existingSuites": [
+      {
+        "file": "src/__tests__/screens/intake.test.tsx",
+        "passed": 8,
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/screens/supplement.test.tsx",
+        "passed": 13,
+        "status": "passed"
+      },
+      {
+        "file": "src/components/__tests__/editorialA11y.test.tsx",
+        "passed": 22,
+        "status": "passed"
+      },
+      {
+        "file": "src/lib/__tests__/supplementDisplay.test.ts",
+        "passed": 13,
+        "status": "passed"
+      },
+      {
+        "file": "src/lib/__tests__/accessibility.test.ts",
+        "passed": 9,
+        "status": "passed"
+      },
+      {
+        "file": "src/__tests__/screens/supplements.test.tsx",
+        "passed": 3,
+        "status": "passed"
+      }
+    ],
+    "passed": 68,
+    "failed": 0,
+    "gitBlobsCompared": 794,
+    "modifiedBlobs": 0,
+    "exitCode": 0,
+    "rawJson": "/workspace/scratch/texto200-e6/result-final.json",
+    "rawJsonSha256": "c2cee01b87d671e9a1870653d59019055f9d8de05a88a6e44fd89d74e01ce5b2",
+    "setupNotes": "Dos intentos quedaron incompletos por WebP ausentes en la copia parcial. Se extrajeron de Git assets/ui/fotos, assets/supplements y assets/water en la copia de auditoría. La ejecución final de seis suites concluyó sin error. No se tocaron app, código fuente ni dependencias originales."
+  },
+  "unverified": [
+    "Escala nativa efectiva al 200 % en Android/iOS",
+    "Reflujo, ausencia de recorte o solape nativo, scroll, edición con teclado, foco y áreas seguras",
+    "Regreso y persistencia de cambio desde Ajustes en teléfono"
+  ]
+}

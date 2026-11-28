@@ -1,0 +1,13 @@
+# Pase independiente de producto · texto al 200 %
+
+**REVISAR.** Cotejo de lectura de `e6afdec242768716d3714ae90ee2314f1d277e5b` por `/root/auditoria_imagenes_b`. Verificados SHA-256 y blob Git de las 33 rutas del registro. El artefacto Jest coincide con el SHA del registro y declara 68 pruebas aprobadas en seis suites. Se comprobó el artefacto de ejecución existente.
+
+- **Ajuste y SO.** `src/theme/index.ts:247–305` fija 1,00 / 1,15 / 1,30 nominales y redondea el cuerpo a 16 / 18 / 21. `src/app/_layout.tsx:104–105` remonta el Stack al cambiar la preferencia. `src/components/ui.tsx:26–30,332–337` incorpora `fontScale` al decidir el reflujo del selector común.
+- **Límite real en la barra de pestañas.** `src/components/EdTabBar.tsx:63` fija `maxFontSizeMultiplier={1.5}` y dos líneas. Está limitado por código el aporte del SO a ese texto.
+- **Tamaños propios sin ampliación desde Ajustes.** `src/components/coachEditorial.tsx:51–55` fija el círculo en 60 × 60 y aplica tamaño/interlineado fijos a iniciales y nombre después de `edType`. `src/components/coachServicesEditorial.tsx:58,82,205–206` aplica sobreescrituras a títulos e interlineado. Esas sobreescrituras afectan los tokens propios. Los wrappers de texto revisados siguen usando React Native e inherencia de sus props.
+- **Retícula de Suplementos.** `src/components/supplementsEditorial.tsx:23–36` toma la decisión de columnas solo con `font.body`. `src/app/supplements.tsx:105,127` conserva dos columnas con app Normal aunque el SO esté al 200 %. La fila de cabecera carece de wrap y la marca tiene `flexShrink: 0` en `supplementsEditorial.tsx:69–83`. Es un riesgo de reflujo. El informe no declara recorte observado.
+- **Servicios y formularios.** La cabecera de Servicios no envuelve y el selector usa base del 45 % con wrap general. El código del formulario sí declara ScrollView a través de `EdScreen`, cabecera propia con wrap y tamaños por token, acciones y resumen con bases flexibles. El comportamiento de los controles a escala y anchura reales queda pendiente.
+- **Enlace histórico.** El enlace relativo del README no resuelve en este checkout. El método sí existe en `15909ba:assets/ui/qa/sesion2-formulario-2026-11-27/METODO-TEXTO-200.md`, SHA-256 `0f1f83a5a55b3cef0a3903b7e77251148362d46b1ba9ca8575b3a7eb5ea92b22`. Documenta un único resumen EN/claro a 320 CSS en Chrome con modificación temporal del token, cabecera a 16 px y reflujo de cuerpo. Su alcance es web histórico.
+- **Pendiente físico.** Medición al 200 % nativo en Android/iOS, recorte o solape, acceso por desplazamiento, teclado, foco, navegación, áreas seguras y persistencia del ajuste. El README y el registro acotan correctamente estos pendientes.
+
+[README auditado](README.md) · [Registro de ejecución](evidencia.json)

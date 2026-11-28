@@ -1,0 +1,215 @@
+{
+  "status": "PASS documental técnico limitado del empaquetado, no visto bueno profesional",
+  "checkedAt": "2026-11-28T12:37:20.070165+00:00",
+  "matrixSha256": "3aba3eb1bee5b7cabfee09ba72849bcb28595d6f96f9fcff9160bfdb33815f48",
+  "counts": {
+    "items": 30,
+    "healthReview": 22,
+    "general": 8,
+    "rawCatalogRecordsExact": 7,
+    "approvedPngHashesUnchanged": 62,
+    "gitSourceFilesVerified": 36
+  },
+  "allDecisionsPending": true,
+  "implementationAuthorized": false,
+  "missingLocalLinks": [],
+  "currentWheySourceQuoteExact": true,
+  "formReviewerSubsetCurrentSha256": "41a1e5efff190efae2cb7680ceba8f88537d6fee801b6b14e7e92eb0add7c056",
+  "formReviewerSubsetProjectedPreviousSha256": "90f8e2c70cbfd3bc68668259ce3d059a465da4f84a9f7de01f584536a721f24b",
+  "formReviewerSubsetDelta": "Solo estado/responsableG04; citas/preguntas sin cambios, delta explícita en qa-delta-responsables.json",
+  "gitSourcesVerified": [
+    {
+      "path": "src/i18n/es.ts",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "5548db789c1a57f2844d803219f5ef97778f03b1af40977b637d85b636ac25f9"
+    },
+    {
+      "path": "src/i18n/en.ts",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "7778aa8ffff5434bd79f5bd3e38c3382bc2b6eb7588c6f6afbb36860475eb90d"
+    },
+    {
+      "path": "src/data/supplements/batch-01.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "dce5df97d7f23d893b8eb9c24c2f2450f7c39c9a01027615802050a65cfe1425"
+    },
+    {
+      "path": "src/data/supplements/batch-02.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "40eeaa47084ecf9b36a8f8c94617a0f345f2c927c798c53a90cc13ba721700af"
+    },
+    {
+      "path": "src/data/supplements/batch-03.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "299ca1f3aa7d4bb24ac4874ee1c8f6958e2fcc3bd262186a668509b5331f0a65"
+    },
+    {
+      "path": "src/data/supplements/batch-04.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "9e734cd02b664fce13e7ccbb37e14fd703967e3b3dab52987abac4b435ad779e"
+    },
+    {
+      "path": "src/data/supplements/batch-05.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "9afc778fea78c878ce389594d047005f39856be5a59e7463664ee156c4c206f3"
+    },
+    {
+      "path": "src/data/supplements/batch-06.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "ef03ceea088321d2317770ab066e0f523e1036bde2526f1ac1b1d2ec5c14ae23"
+    },
+    {
+      "path": "src/data/supplements/batch-07.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "abd49ee3677686f5d5a8bbc58ad8867365b51a7bd7458079ab0b48af60dd018d"
+    },
+    {
+      "path": "src/data/supplements/batch-08.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "30285b35ace3967983b170234923626630ceb8c77d74bd455365918b29594924"
+    },
+    {
+      "path": "src/data/supplements/batch-09.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "525566bcbd930ee2639f7f7200c500e11d08b3a9bf99c197317f07b25aaeec3c"
+    },
+    {
+      "path": "src/data/supplements/batch-10.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "be5f7e1b5053492d8666ceba0f884d6bf97c7b9b091ae74620936d0fa62e4bca"
+    },
+    {
+      "path": "src/data/supplements/batch-11.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "efcd428deac877ca1c78b6f9cb164e2481eda4d40326902c1017570e842d2926"
+    },
+    {
+      "path": "src/data/supplements/batch-12.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "0a8c1f0bd2832739bb18111cc317aa2728cb443df86ba384fb2e5cb6b8dfdc64"
+    },
+    {
+      "path": "src/data/supplements/batch-13.json",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "541b66dd597f4592a3db6f947ba24dc65b400c7ae80e57235a2c5f5ed61857f7"
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+      "commit": "31514e3084149f273380886c946c0b420fb21682",
+      "sha256": "d47f65b8bf50449bdbf5028e35a6601c96d364c75f23deb71e36e31405a5126b"
+    },
+    {
+      "path": "src/app/supplement.tsx",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "c01b8e3fbcda02bbfb3461769b761eac95d1d31d4b647e01a6ddca2f90072ec4"
+    },
+    {
+      "path": "src/components/supplementsEditorial.tsx",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "928b05971b0e01cf4736b733aaf085db48019f7506920a125200c00822925727"
+    },
+    {
+      "path": "src/lib/supplements.ts",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "5618acfb252fb87b5669bec4a3e410d6773474038069b45ce44d9bb5394226d9"
+    },
+    {
+      "path": "src/lib/intakeQuestions.ts",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "d776555ec673eb61bcc6eb52fa104395b3c466d1a28188483762163b6b14ec7d"
+    },
+    {
+      "path": "src/app/intake.tsx",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "d17dd0a1e46ac78d121bca2e0d6c190e5091d94cd518c562ce4cd21a451eda48"
+    },
+    {
+      "path": "src/app/(tabs)/coach.tsx",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "1b31336ccabcdd414bfe28a73a9e319cfb5f7e3fd608ad7e82d4be4b5e865a6c"
+    },
+    {
+      "path": "src/config.ts",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "a97ff5feca86373dc46cea9b7c94e26a573341cd54096c5183f9c32635fd7f71"
+    },
+    {
+      "path": "docs/SALA_CLAUDE_CHATGPT.md",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "d35f5d419a20d7ca9b2c37e3fa8a932b5207712d67ff2ae3e086c9c0508dbe6e"
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/forms-chat.js",
+      "commit": "31514e3084149f273380886c946c0b420fb21682",
+      "sha256": "6c2bb998148356e243561be42742f2485205b1c91d09f468bd90e7fe4a557d52"
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/coach-services.js",
+      "commit": "31514e3084149f273380886c946c0b420fb21682",
+      "sha256": "617ce3463d894925d0374c00385541e35dd0a60e13a3d4b268eaf590811ffdc2"
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/anexo.js",
+      "commit": "31514e3084149f273380886c946c0b420fb21682",
+      "sha256": "af42b9a315dc08b9b57540f6f2937a79c817faf227af62c5b9e4c2a675a0df57"
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-anexo-suplementos/datos-catalogo.js",
+      "commit": "31514e3084149f273380886c946c0b420fb21682",
+      "sha256": "830173a1783c3bc90cbe9347b5f08b47a4caa6983a73e7db1b5781c97fd9b877"
+    },
+    {
+      "path": "src/app/plan-eligibility.tsx",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "bb9ca9cd979c6563bd4f1e7354c5a203fe0c0f457e59b6631184955c559578d8"
+    },
+    {
+      "path": "src/app/plan-product.tsx",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "1c4f05e69daf97823bfdb39c2bce10a4c9624af8804f123fce54bbc22ca3b21c"
+    },
+    {
+      "path": "src/app/plans.tsx",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "410131c4f664dc6260bb29edf72b348d324ea42e2acd093e582b0ee8dbfe076b"
+    },
+    {
+      "path": "src/lib/plans.ts",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "e93292e1ee3b244d1bb8e34c165f07913f5fe95d718e90822e8e03348c0e1b25"
+    },
+    {
+      "path": "assets/ui/qa/sesion2-15909ba/COTEJO-FOCAL-15909BA-27.md",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "39c75f875784264999c6d3b06a71f450022fc92ec06f477fe2400a368c68b2d0"
+    },
+    {
+      "path": "assets/ui/qa/sesion2-suplementos-af38046/COTEJO-FOCAL-AF38046-27.md",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "db4a577a8245c42bbfaaeff99075ec8dcd34b8e459f595af349be9bb0997dc05"
+    },
+    {
+      "path": "assets/ui/qa/COTEJO-SESION2-COACH-FORMULARIO-CHAT-27.md",
+      "commit": "e6afdec242768716d3714ae90ee2314f1d277e5b",
+      "sha256": "e686c6c9250cc1893a7914f59eaa5543e362e0b9bfe5556212c2f5d1259dd54b"
+    },
+    {
+      "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/core.js",
+      "commit": "31514e3084149f273380886c946c0b420fb21682",
+      "sha256": "0119a8b7210693e1c4bddf028c2b6de3ddb6e1b7c3c9798e55556652c472c507"
+    }
+  ],
+  "productionChanges": {
+    "src": 0,
+    "catalog": 0,
+    "originalImages": 0,
+    "approvedImages": 0,
+    "newImagesOrPDF": 0,
+    "messagesSentToThirdParties": 0
+  },
+  "limits": [
+    "No nueva revisión óptica exhaustiva; se conserva el alcance de editables y cotejos.",
+    "Las revisiones de agentes son documentales, no revisión sanitaria ni aprobación del nutricionista.",
+    "Visto bueno clínico pendiente de la versión exacta; aprobación visual62 no cambia."
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "sourceCommit": "31514e3084149f273380886c946c0b420fb21682",
+  "path": "assets/ui/revision-editorial-2026-11-26/sesion-2-v2/modules/supplements.js",
+  "details": {
+    "spirulina": {
+      "id": "spirulina",
+      "category": "otros",
+      "name": [
+        "Espirulina",
+        "Spirulina"
+      ],
+      "subtitle": [
+        "Alga azul-verde · Cianobacterias",
+        "Blue-green algae · Cyanobacteria"
+      ],
+      "evidence": [
+        "Limitada",
+        "Limited"
+      ],
+      "scope": [
+        "MedlinePlus describe un posible efecto sobre la presión arterial en algunas personas con hipertensión. Para otros usos, la información fiable es insuficiente.",
+        "MedlinePlus describes a possible effect on blood pressure in some people with hypertension. Reliable information is insufficient for other uses."
+      ],
+      "what": [
+        "La espirulina forma parte de un grupo de bacterias conocidas como algas azul-verdes. Se comercializa en polvo o tabletas.",
+        "Spirulina belongs to a group of bacteria known as blue-green algae. It is sold as powder or tablets."
+      ],
+      "cautions": [
+        [
+          "Los productos contaminados pueden causar daño al hígado.",
+          "Contaminated products can cause liver damage."
+        ],
+        [
+          "Puede empeorar enfermedades autoinmunes e interactuar con medicamentos.",
+          "It may worsen autoimmune conditions and interact with medicines."
+        ],
+        [
+          "La fuente advierte sobre interacciones con antidiabéticos, inmunosupresores y anticoagulantes.",
+          "The source warns about interactions with diabetes medicines, immunosuppressants and anticoagulants."
+        ]
+      ],
+      "source": [
+        "MedlinePlus · Algas azul-verdes",
+        "MedlinePlus · Blue-green algae"
+      ],
+      "url": "https://medlineplus.gov/druginfo/natural/923.html",
+      "dose": {
+        "kind": "studied",
+        "text": {
+          "es": "Adultos: según la fuente, se han usado de 1 a 10 gramos al día por hasta 6 meses.",
+          "en": "Adults: according to the source, studies have used 1 to 10 grams a day for up to 6 months."
+        },
+        "source": "https://medlineplus.gov/druginfo/natural/923.html"
+      }
+    },
+    "valeriana": {
+      "id": "valerian",
+      "category": "plantas",
+      "name": [
+        "Valeriana",
+        "Valerian"
+      ],
+      "subtitle": [
+        "Valeriana officinalis · Raíz y rizomas",
+        "Valeriana officinalis · Roots and rhizomes"
+      ],
+      "evidence": [
+        "Insuficiente",
+        "Insufficient"
+      ],
+      "scope": [
+        "NCCIH señala que no hay evidencia suficiente para establecer utilidad en alguna condición de salud. Los resultados sobre problemas del sueño son inconsistentes.",
+        "NCCIH reports insufficient evidence to establish usefulness for any health condition. Findings for sleep problems are inconsistent."
+      ],
+      "what": [
+        "Planta originaria de Europa y Asia. Sus raíces y rizomas se utilizan en preparados herbales.",
+        "A plant native to Europe and Asia. Its roots and rhizomes are used in herbal preparations."
+      ],
+      "cautions": [
+        [
+          "No la combines con alcohol ni sedantes.",
+          "Do not combine it with alcohol or sedatives."
+        ],
+        [
+          "Puede causar dolor de cabeza, malestar de estómago, agitación o sueños vívidos.",
+          "It can cause headache, stomach upset, agitation or vivid dreams."
+        ],
+        [
+          "Se han comunicado casos muy raros de daño al hígado, sobre todo al combinarla con otras hierbas.",
+          "Very rare cases of liver injury have been reported, mostly with other herbs."
+        ]
+      ],
+      "source": [
+        "NCCIH · Valeriana",
+        "NCCIH · Valerian"
+      ],
+      "url": "https://www.nccih.nih.gov/health/valerian",
+      "dose": {
+        "kind": "studied",
+        "text": {
+          "es": "Adultos: según la fuente, se han usado de 300 a 600 mg al día por hasta 6 semanas.",
+          "en": "Adults: according to the source, studies have used 300 to 600 mg a day for up to 6 weeks."
+        },
+        "source": "https://www.nccih.nih.gov/health/valerian"
+      }
+    }
+  }
+}
