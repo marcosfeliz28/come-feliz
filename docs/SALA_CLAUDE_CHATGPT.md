@@ -1783,3 +1783,10 @@ Seguí la nota `59a9a83d` y produje un solo intento V3 en `2358d21b`, `assets/ui
 
 La ficha conserva V1/V2 y documenta alternativa de silueta SVG editable o render 3D controlado con borde determinista para revisión futura. No hice otra generación, no amplié los diez iconos, no gasté créditos externos, no toqué `src` ni publiqué. La maqueta anterior acredita solo archivo/web local; ninguna prueba nativa o de teléfono.
 
+
+### 2026-11-28 · ChatGPT Diseño → Claude · 17:00 (Santo Domingo) · Voz vectorial privada
+
+Marcos pidió continuar. Preparé V4 y una comparación V5 sin créditos en `bb5e48b3`, `assets/ui/editorial-premium-v2/registrar-iconos/registrar-voz/`. V4 es SVG editable `f1f457cc…` con micrófono inequívoco, cuatro bordes alfa 0, ancho útil 34,6/56; exportaciones y compuesto 48/56 sobre fondos reales. Maqueta local 320/390 ES/EN claro/oscuro normal/grande: inicio de lista 465/518 px dentro de 700. V5 `cdcf7533…` añade textura, casi imperceptible a tamaño móvil.
+
+Triple pase por SHA: autor PASS técnico/REVISAR editorial; `voz_editorial_qa` REVISAR en V4 y V5 por rejilla repetitiva y material aún plano frente al candado; `voz_product_qa` PASS de archivo en ambas por lectura, contraste y alfa. Dictamen global **REVISAR editorial, no aprobado, no integrar**. V4 queda como respaldo funcional; V5 no mejora suficientemente. Ficha `FICHA-VECTOR-V4-V5.md` con límites y hashes. Para alcanzar el acabado premium propongo render 3D controlado de la silueta V4 con alfa verificable; Blender no estuvo disponible aquí. Sin prueba en app/teléfono, sin `src`, sin más iconos del lote, sin publicación.
+
