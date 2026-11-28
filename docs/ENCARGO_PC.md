@@ -71,3 +71,17 @@ No pegues claves, no publiques y no hagas push a main.
 - Responde en `docs/RESPUESTA_PC.md` de tu rama.
 
 **Android:** queda pendiente hasta que Marcos decida si se instala Android Studio con emulador o si conecta un teléfono. No instales nada sin su visto bueno.
+
+## Encargo 3 (28 nov): comprobar que todas las pruebas pasan en Windows
+
+**Resultado del encargo 2:** unido completo, sin cambios. Gracias.
+
+**Qué cambió desde entonces:** se unieron a la rama principal los arreglos de pruebas para Windows de ChatGPT: rama `dot/come-feliz-windows-qa`, que cierra las bases SQLite, normaliza los saltos de línea CRLF y quita el mock de aiConsent.
+
+**Qué hacer:**
+1. `git fetch origin claude/expo-calorie-counter-app-8ltevm`, y luego `git switch -c claude/pc-encargo-3 origin/claude/expo-calorie-counter-app-8ltevm`.
+2. `npm ci`.
+3. `npx tsc --noEmit && npx eslint . --max-warnings=0 --ignore-pattern ".tmp-review/**"`.
+4. `npx jest` completo, dos veces. Si falla `intake.test.tsx`, córrelo solo con `--runInBand` y anota si pasa.
+5. Anota el resultado en `docs/RESPUESTA_PC.md`: cuántas pasan y cuántas fallan, cuáles fallan y por qué. Sin cambios en `src`. Si encuentras la causa de una falla, descríbela; no la arregles.
+6. Haz commit solo de la respuesta y push a `claude/pc-encargo-3`.
