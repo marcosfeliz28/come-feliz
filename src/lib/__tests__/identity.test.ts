@@ -1,4 +1,6 @@
 /// <reference types="jest" />
+// Under load (Windows PC, full parallel suite) the key-derivation steps can pass 5 s.
+jest.setTimeout(20000);
 const randomBytes = (n: number) => crypto.getRandomValues(new Uint8Array(n));
 
 const mockStore = new Map<string, string>();

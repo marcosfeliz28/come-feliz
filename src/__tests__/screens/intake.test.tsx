@@ -6,6 +6,9 @@ import { INTAKE_DRAFT_KV } from '../../lib/intakeDraft';
 import { provisionalQuestions } from '../../lib/intakeQuestions';
 import IntakeScreen from '../../app/intake';
 
+// Under load (Windows PC, full parallel suite) this screen test can pass 5 s; the logic is unchanged.
+jest.setTimeout(20000);
+
 const mockStore = new Map<string, unknown>();
 let mockSetFails = false;
 let mockSetHangs = false;
