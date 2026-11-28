@@ -436,7 +436,7 @@ export const es = {
     deleteEntryConfirm: '¿Eliminar este alimento del diario?',
     addToRecipe: 'Añadir a la receta',
     nutrition: 'Información nutricional',
-    forAmount: 'Para {{grams}} g',
+    forAmount: 'Para {{grams}}\u00A0g',
     favorite: 'Favorito',
     notFound: 'Este alimento ya no está disponible.',
     servingLabel: '1 porción',

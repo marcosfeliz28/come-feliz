@@ -135,7 +135,8 @@ export default function LogScreen() {
                 placeholder={t('editorial.searchPlaceholder')}
                 placeholderTextColor={c.edOnCreamMuted}
                 accessibilityLabel={t('editorial.searchLabel')}
-                style={[{ flex: 1, minHeight: 56, paddingHorizontal: 14, color: c.text, outlineWidth: 0 }, edType('label')] as object}
+                // minWidth 0: on the web an input keeps its default ~20-character width, pushing the button off at 320.
+                style={[{ flex: 1, minWidth: 0, minHeight: 56, paddingHorizontal: 14, color: c.text, outlineWidth: 0 }, edType('label')] as object}
               />
               <Pressable onPress={search} accessibilityRole="button" accessibilityLabel={t('editorial.searchGo')} style={{ width: 64, alignItems: 'center', justifyContent: 'center', backgroundColor: c.edPeach }}>
                 <Ionicons name="search" size={28} color={c.edOnPeach} accessibilityElementsHidden importantForAccessibility="no" />
