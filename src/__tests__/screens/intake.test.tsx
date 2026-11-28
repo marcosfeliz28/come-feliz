@@ -8,6 +8,7 @@ import IntakeScreen from '../../app/intake';
 
 const mockStore = new Map<string, unknown>();
 let mockSetFails = false;
+let mockSetHangs = false;
 const mockSend = jest.fn();
 jest.mock('expo-router', () => ({ router: { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }, useLocalSearchParams: () => ({ serviceId: 'svc1' }) }));
 jest.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
@@ -21,6 +22,7 @@ jest.mock('../../db/planRepo', () => ({ getService: async () => ({ id: 'svc1', s
 jest.mock('../../db/repo', () => ({
   kvGet: async (k: string) => mockStore.get(k) ?? null,
   kvSet: async (k: string, v: unknown) => {
+    if (mockSetHangs) return new Promise<void>(() => undefined);
     if (mockSetFails) throw new Error('storage full');
     mockStore.set(k, JSON.parse(JSON.stringify(v)));
   },
@@ -54,6 +56,7 @@ afterEach(() => {
   mockStore.clear();
   mockSend.mockReset();
   mockSetFails = false;
+  mockSetHangs = false;
 });
 afterAll(() => i18n.changeLanguage('es'));
 
@@ -125,6 +128,30 @@ describe('a failed send', () => {
     expect(out).toContain('No se pudo enviar');
     expect(out).not.toContain('guardadas en este teléfono');
     expect(textOf()).toContain('Reintentar');
+  });
+
+  it.each([
+    ['is still pending', 'hang'],
+    ['fails', 'fail'],
+  ])('does not say the answers are saved when the new save %s after an earlier one succeeded', async (_name, mode) => {
+    const q = provisionalQuestions('es');
+    const answers = { objetivo: q[0].opciones![0], experiencia: q[1].opciones![0], dias: '3', lugar: q[3].opciones![0], comidas: '3', alergias: false };
+    mockStore.set(INTAKE_DRAFT_KV, { v: 1, serviceId: 'svc1', step: 8, answers });
+    mockSend.mockRejectedValue(new ApiError('network', 0, 'offline'));
+    await mount();
+    // The first save worked. Now the person changes an answer and the storage stops confirming.
+    if (mode === 'hang') mockSetHangs = true;
+    else mockSetFails = true;
+    await act(async () => r.root.find((n) => n.props.accessibilityLabel === `Editar respuesta: ${q[0].pregunta}` && typeof n.props.onPress === 'function').props.onPress());
+    await act(async () => r.root.find((n) => typeof n.props.onPress === 'function' && n.findAll((m) => [m.props.children].flat().join('') === q[0].opciones![1]).length > 0).props.onPress());
+    await press('Guardar cambio');
+    const confirmation = r.root.find((n) => n.props.accessibilityRole === 'checkbox' && typeof n.props.onPress === 'function');
+    await act(async () => confirmation.props.onPress());
+    await press('Enviar a Marcos');
+    const out = textOf().join(' ');
+    expect(mockSend).toHaveBeenCalledTimes(1);
+    expect(out).toContain('No se pudo enviar');
+    expect(out).not.toContain('guardadas en este teléfono');
   });
 
   it('shows the consent helper only while the box is unchecked', async () => {

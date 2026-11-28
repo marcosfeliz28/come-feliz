@@ -51,7 +51,8 @@ export default function IntakeScreen() {
   const [sent, setSent] = useState(false);
   const [returnToReview, setReturnToReview] = useState(false);
   const [askClear, setAskClear] = useState(false);
-  // True only once the storage confirmed the last write of the draft: «saved on this phone» is never said without it.
+  // True only once the storage confirmed the write of the LATEST answers: every edit clears it, and only the save that
+  // belongs to the current answers can set it again. «Saved on this phone» is never said without it.
   const [draftOk, setDraftOk] = useState(false);
   // The validation notice waits for the person to touch the answer or to try to continue.
   const [tried, setTried] = useState(false);
@@ -83,6 +84,8 @@ export default function IntakeScreen() {
   useEffect(() => {
     if (!draftReady.current || sent || !serviceId) return;
     let live = true;
+    // A new version of the answers is being saved: an earlier confirmation says nothing about it.
+    setDraftOk(false);
     void saveIntakeDraft(draftStore, serviceId, QUESTIONS, answers, step).then((ok) => {
       if (live) setDraftOk(ok);
     });
@@ -114,6 +117,7 @@ export default function IntakeScreen() {
 
   const setAnswer = (id: string, value: unknown) => {
     setAnswers((a) => ({ ...a, [id]: value }));
+    setDraftOk(false);
     setProblem(null);
     setTried(true);
   };
