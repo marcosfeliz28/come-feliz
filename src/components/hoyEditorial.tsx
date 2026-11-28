@@ -1,15 +1,16 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Alert, Pressable, StyleSheet, useWindowDimensions, View, type ImageSourcePropType, type TextStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { currentLocale } from '../i18n';
 import { mealArtFor } from '../lib/foodArt';
 import { mealPhotoFor } from '../lib/foodPhotoMatch';
 import { formatNumber } from '../lib/format';
 import { isDone, type Habit, type HabitsState } from '../lib/habits';
-import { HOY_STACK_FONT_SCALE, waterScaleMarks } from '../lib/hoyLayout';
+import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, HOY_STACK_FONT_SCALE, shouldStackBalance, waterScaleMarks, waterScalePlan } from '../lib/hoyLayout';
 import { parseDecimal } from '../lib/units';
 import { MEAL_TYPES, type LogEntry, type MealType } from '../lib/types';
 import { ED_RADIUS, edType, useColors, useIsLight } from '../theme';
@@ -23,6 +24,36 @@ const GLASS_ML = 250;
 const MAX_WATER_ML = 10000;
 /** Final glass-of-water photo (ChatGPT H0, 25 Nov 2026); the number and the scale stay live. */
 const WATER_GLASS = require('../../assets/water/vaso-agua.webp') as ImageSourcePropType;
+
+/** Deep forest of the dark page (`edBackground`, dark): the scrim fades the photo into it, so it reads as part of the card. */
+const SCRIM_COLOR = '#0B1713';
+
+/**
+ * A soft dark gradient behind the white text of «Movimiento en tu rutina» only (audit A, 28 Nov 2026): at 320 the title crossed
+ * the light grey sky of the approved photo with weak contrast. It starts clear above the text block, reaches `TEXT_SCRIM_ALPHA`
+ * just above the title and stays there; the photo itself is untouched. Decorative, never reachable.
+ */
+const TEXT_SCRIM_ALPHA = 0.64;
+/** Height of the soft edge that reaches above the text block; the block itself sits on the full alpha. */
+const TEXT_SCRIM_RISE = 76;
+function TextScrim() {
+  const id = useId().replace(/[^a-zA-Z0-9]/g, '');
+  return (
+    <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, top: -TEXT_SCRIM_RISE }}>
+      <Svg width="100%" height={TEXT_SCRIM_RISE} preserveAspectRatio="none">
+        <Defs>
+          <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={SCRIM_COLOR} stopOpacity={0} />
+            <Stop offset="0.55" stopColor={SCRIM_COLOR} stopOpacity={TEXT_SCRIM_ALPHA * 0.28} />
+            <Stop offset="1" stopColor={SCRIM_COLOR} stopOpacity={TEXT_SCRIM_ALPHA} />
+          </LinearGradient>
+        </Defs>
+        <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${id})`} />
+      </Svg>
+      <View style={{ flex: 1, backgroundColor: SCRIM_COLOR, opacity: TEXT_SCRIM_ALPHA }} />
+    </View>
+  );
+}
 
 /**
  * «Movimiento en tu rutina»: the big card on the left of the dark design, with ChatGPT's approved walking photo (06). It opens
@@ -42,6 +73,7 @@ export function MoveRoutineCard({ onPress }: { onPress: () => void }) {
       <CoverPhoto source={ED_PHOTOS.walk.large} ratio={ED_PHOTOS.walk.ratio} focusX={0.62} focusY={0.4} />
       <Fade color={c.edBackground} from={0} to={0.92} style={{ top: '38%' }} />
       <View style={{ padding: ED.padCompact, gap: 8 }}>
+        <TextScrim />
         <Text accessibilityRole="header" style={[{ color: '#FFFFFF' }, edType('cardTitle')]}>
           {t('editorial.moveCardTitle')}
         </Text>
@@ -127,7 +159,7 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = fals
   };
 
   const glass = (box: { width: number | '100%'; height: number }) => (
-    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none" style={box}>
+    <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants" pointerEvents="none" style={[box, { overflow: 'hidden', borderTopLeftRadius: ED.cardRadius }]}>
       <CoverPhoto source={WATER_GLASS} ratio={GLASS.ratio} focusX={GLASS.focusX} focusY={GLASS.focusY} />
       {/* Dark: the specimen dims the photo (brightness .86) so it sits on the dark card. */}
       {!light && <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(16,32,27,0.14)' }]} />}
@@ -207,16 +239,16 @@ export function WaterCard({ ml: rawMl, goalMl: rawGoal, onChange, stacked = fals
 }
 
 /**
- * The three labelled marks under the light water bar: 0, half of the goal, the goal. The half label is centered under the
- * 50 % stroke and, when the text is wide, is pushed aside so it never overlaps the end labels. Strokes at 25 and 75 % stay unlabeled.
+ * The three labelled marks under the water bar: 0, half of the goal, the goal. The half label is centered under the 50 % stroke
+ * and, when there is no room to keep a gap from the end labels (a 320 column beside the glass), it is left out: only 0 and the
+ * goal stay labelled. Strokes at 25, 50 and 75 % stay.
  */
 function WaterScaleLabels({ marks, format }: { marks: [number, number, number]; format: (v: number) => string }) {
   const c = useColors();
   const [box, setBox] = useState(0);
   const [w, setW] = useState<[number, number, number]>([0, 0, 0]);
-  const GAP = 6;
   const line = edType('note').lineHeight ?? 22;
-  const midLeft = box > 0 ? Math.max(w[0] + GAP, Math.min(box / 2 - w[1] / 2, box - w[2] - GAP - w[1])) : 0;
+  const plan = waterScalePlan(box, w);
   const side = (i: 0 | 1 | 2) => (e: { nativeEvent: { layout: { width: number } } }) => {
     const width = Math.ceil(e.nativeEvent.layout.width);
     setW((p) => (p[i] === width ? p : (p.map((x, j) => (j === i ? width : x)) as [number, number, number])));
@@ -231,7 +263,8 @@ function WaterScaleLabels({ marks, format }: { marks: [number, number, number]; 
       </View>
       <View style={{ height: line }}>
         <Text onLayout={side(0)} style={[textStyle, { left: 0 }]}>{format(marks[0])}</Text>
-        <Text onLayout={side(1)} style={[textStyle, { left: midLeft }]}>{format(marks[1])}</Text>
+        {/* Measured always, drawn only when it keeps its distance from both ends (no room at 320: then only 0 and the goal). */}
+        <Text onLayout={side(1)} style={[textStyle, { left: plan.halfLeft, opacity: plan.showHalf ? 1 : 0 }]}>{format(marks[1])}</Text>
         <Text onLayout={side(2)} style={[textStyle, { right: 0 }]}>{format(marks[2])}</Text>
       </View>
     </View>
@@ -366,6 +399,31 @@ export function MealPhotoCard({ entries, onOpen, onAdd }: { entries: LogEntry[];
 }
 
 /**
+ * A label that never breaks inside a word: it is measured on one line (a hidden copy in a row wide enough for any word) and,
+ * when the column is narrower, drawn a little smaller (down to `BALANCE_LABEL_MIN_SIZE`). The web ignores
+ * `adjustsFontSizeToFit`, so the size is computed (`fitLabelSize`). Last resort at the floor: one line, ellipsis.
+ */
+function WholeWordLabel({ children, style }: { children: string; style: TextStyle }) {
+  const [available, setAvailable] = useState(0);
+  const [natural, setNatural] = useState(0);
+  const size = style.fontSize ?? 16;
+  const px = fitLabelSize({ natural, available, size });
+  const line = style.lineHeight ? Math.round((style.lineHeight * px) / size) : undefined;
+  return (
+    <View onLayout={(e) => setAvailable(e.nativeEvent.layout.width)}>
+      <View pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ position: 'absolute', left: 0, top: 0, width: 2000, flexDirection: 'row', opacity: 0 }}>
+        <Text onLayout={(e) => setNatural(e.nativeEvent.layout.width)} style={[style, { flexShrink: 0 }]}>
+          {children}
+        </Text>
+      </View>
+      <Text numberOfLines={px <= BALANCE_LABEL_MIN_SIZE ? 1 : 2} style={[style, { fontSize: px, lineHeight: line }]}>
+        {children}
+      </Text>
+    </View>
+  );
+}
+
+/**
  * «Balance nutricional» (light «Hoy»): the day's real energy and macros against the person's goals, each with its bar.
  * Nothing here is example data; with nothing logged the numbers are zero.
  */
@@ -373,6 +431,8 @@ export function BalanceCard({ totals, goals }: { totals: { kcal: number; protein
   const { t } = useTranslation();
   const c = useColors();
   const locale = currentLocale();
+  const { fontScale } = useWindowDimensions();
+  const oneColumn = shouldStackBalance(fontScale, (edType('label').fontSize ?? 16) / 16);
   const items = [
     { key: 'kcal', label: t('editorial.balanceEnergy'), unit: t('common.kcal'), value: totals.kcal, goal: goals.kcal },
     { key: 'protein', label: t('editorial.balanceProtein'), unit: 'g', value: totals.protein, goal: goals.protein },
@@ -392,9 +452,13 @@ export function BalanceCard({ totals, goals }: { totals: { kcal: number; protein
               key={it.key}
               accessible
               accessibilityLabel={`${it.label}: ${text}`}
-              style={{ width: '50%', paddingLeft: i % 2 === 0 ? 0 : ED.padCompact, paddingRight: i % 2 === 0 ? ED.padCompact : 0, borderLeftWidth: i % 2 === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }}
+              style={
+                oneColumn
+                  ? { width: '100%', gap: 2 }
+                  : { width: '50%', paddingLeft: i % 2 === 0 ? 0 : ED.padCompact, paddingRight: i % 2 === 0 ? ED.padCompact : 0, borderLeftWidth: i % 2 === 0 ? 0 : 1, borderLeftColor: c.edBorder, gap: 2 }
+              }
             >
-              <Text style={[{ color: c.text }, edType('label')]}>{it.label}</Text>
+              <WholeWordLabel style={{ color: c.text, ...edType('label') }}>{it.label}</WholeWordLabel>
               <Text style={[{ color: c.text }, edType('dataSecondary')]}>{text}</Text>
               <View style={{ height: 8, borderRadius: 4, backgroundColor: c.edBorder, overflow: 'hidden', marginTop: 4 }}>
                 <View style={{ width: `${share * 100}%`, height: 8, borderRadius: 4, backgroundColor: c.edMint }} />

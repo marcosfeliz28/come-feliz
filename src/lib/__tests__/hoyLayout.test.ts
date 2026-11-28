@@ -1,4 +1,4 @@
-import { shouldStackHoyCards, waterScaleMarks } from '../hoyLayout';
+import { BALANCE_LABEL_MIN_SIZE, fitLabelSize, shouldStackBalance, shouldStackHoyCards, waterScaleMarks, waterScalePlan } from '../hoyLayout';
 
 describe('shouldStackHoyCards', () => {
   it('stacks below 375 wide', () => {
@@ -28,5 +28,44 @@ describe('waterScaleMarks', () => {
   it('never breaks on a missing goal', () => {
     expect(waterScaleMarks(NaN)).toEqual([0, 0, 0]);
     expect(waterScaleMarks(-5)).toEqual([0, 0, 0]);
+  });
+});
+
+describe('waterScalePlan', () => {
+  it('shows nothing before the labels are measured', () => {
+    expect(waterScalePlan(0, [0, 0, 0]).ready).toBe(false);
+    expect(waterScalePlan(125, [10, 0, 44]).showHalf).toBe(false);
+  });
+  it('drops the half label in the crowded 320 column (0, 1,150, 2,300 in 125 dp)', () => {
+    expect(waterScalePlan(125, [10, 44, 44]).showHalf).toBe(false);
+  });
+  it('keeps it, centered, where it keeps its gap from both ends (390)', () => {
+    const p = waterScalePlan(209, [10, 44, 44]);
+    expect(p.showHalf).toBe(true);
+    expect(p.halfLeft).toBe(209 / 2 - 22);
+  });
+});
+
+describe('fitLabelSize', () => {
+  it('keeps the size when the word fits or is unmeasured', () => {
+    expect(fitLabelSize({ natural: 100, available: 102, size: 16 })).toBe(16);
+    expect(fitLabelSize({ natural: 0, available: 90, size: 16 })).toBe(16);
+  });
+  it('shrinks slightly so «Carbohidratos» (104) fits a 100 column', () => {
+    const s = fitLabelSize({ natural: 104, available: 100, size: 16 });
+    expect(s).toBe(15);
+    expect(s).toBeGreaterThanOrEqual(BALANCE_LABEL_MIN_SIZE);
+  });
+  it('never goes under the floor', () => {
+    expect(fitLabelSize({ natural: 300, available: 100, size: 16 })).toBe(BALANCE_LABEL_MIN_SIZE);
+  });
+});
+
+describe('shouldStackBalance', () => {
+  it('goes one column only with enlarged text', () => {
+    expect(shouldStackBalance(1, 1)).toBe(false);
+    expect(shouldStackBalance(1, 1.15)).toBe(false);
+    expect(shouldStackBalance(1, 1.3)).toBe(true);
+    expect(shouldStackBalance(1.3, 1)).toBe(true);
   });
 });
