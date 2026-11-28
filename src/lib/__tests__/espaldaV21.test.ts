@@ -1,0 +1,56 @@
+/// <reference types="jest" />
+/*
+ * Entrenar V2.1 (Espalda): the eight approved photos map by id, the files exist, and Superman (exercises.json, lumbar emphasis)
+ * is never listed as a Dorsales (lats) exercise.
+ */
+import { ESPALDA_V21_IDS, ESPALDA_V21_THUMBS } from '../../data/espaldaV21Thumbs';
+import { en } from '../../i18n/en';
+import { es } from '../../i18n/es';
+import { ownExercises } from '../ownExercises';
+import { exercisesForDetail } from '../trainingZones';
+
+/* eslint-disable @typescript-eslint/no-require-imports -- Node built-ins; the app's tsconfig has no Node types */
+const fs = require('node:fs') as { existsSync(p: string): boolean; readFileSync(p: string): unknown };
+const crypto = require('node:crypto') as { createHash(a: string): { update(b: unknown): { digest(f: string): string } } };
+/* eslint-enable @typescript-eslint/no-require-imports */
+
+const EXPECTED = ['superman', 'remo-a-una-mano', 'remo-inclinado-con-mancuernas', 'levantamiento-en-w', 'jalon-al-pecho-en-maquina', 'remo-en-maquina-con-apoyo', 'remo-con-barra', 'dominada-asistida'];
+const SHA: Record<string, string> = {
+  'superman': 'e6f138714018',
+  'remo-a-una-mano': '8a5252f43f7c',
+  'remo-inclinado-con-mancuernas': '9f5366279d17',
+  'levantamiento-en-w': '6f795e7392e9',
+  'jalon-al-pecho-en-maquina': '68d725f42dda',
+  'remo-en-maquina-con-apoyo': '7a345ec1df1e',
+  'remo-con-barra': '057d2a20bce0',
+  'dominada-asistida': '46edd13c0eaa',
+};
+
+describe('Espalda V2.1 photos', () => {
+  it('maps exactly the eight approved ids', () => {
+    expect([...ESPALDA_V21_IDS].sort()).toEqual([...EXPECTED].sort());
+    for (const id of ESPALDA_V21_IDS) expect(ESPALDA_V21_THUMBS[id]).toBeDefined();
+  });
+
+  it('every mapped file exists with the manifest bytes (SHA-256 prefix) and no PNG is bundled', () => {
+    for (const id of EXPECTED) {
+      const file = `assets/own-exercises/thumbs/${id}-v2_1.webp`;
+      expect(fs.existsSync(file)).toBe(true);
+      expect(crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').startsWith(SHA[id]!)).toBe(true);
+      expect(fs.existsSync(`assets/own-exercises/thumbs/${id}-v2_1.png`)).toBe(false);
+    }
+  });
+
+  it('every mapped id except superman is an own Dorsales exercise; superman is never listed under lats', () => {
+    const lats = exercisesForDetail(ownExercises(), 'lats').map((e) => e.id);
+    expect(lats).not.toContain('superman');
+    for (const id of EXPECTED.filter((x) => x !== 'superman')) expect(lats).toContain(id);
+  });
+
+  it('has an accessible pose description in both languages for each id', () => {
+    for (const id of EXPECTED) {
+      expect((es.editorial.backPose as Record<string, string>)[id]).toBeTruthy();
+      expect((en.editorial.backPose as Record<string, string>)[id]).toBeTruthy();
+    }
+  });
+});

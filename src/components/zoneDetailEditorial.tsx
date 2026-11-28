@@ -1,11 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Image, Pressable, ScrollView, View, useWindowDimensions, type ImageSourcePropType } from 'react-native';
+import { Image, Pressable, ScrollView, View, useWindowDimensions, type ImageSourcePropType, type TextStyle } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { ESPALDA_V21_THUMBS, ESPALDA_V21_ZONES } from '../data/espaldaV21Thumbs';
 import { OWN_EXERCISE_STILLS } from '../data/ownExerciseStills';
 import { currentLocale } from '../i18n';
 import { ownExerciseVideo, DEFAULT_CHARACTER } from '../lib/exerciseVideos';
@@ -216,6 +217,63 @@ function ExerciseTile({ exercise, locale }: { exercise: OwnExercise; locale: 'es
   );
 }
 
+/**
+ * Entrenar V2.1 (Espalda): a one-column row with the approved photo beside the name and the gear (entrenar-lista-v2_1.css).
+ * Photo 104 x 100 (90 x 90 at 320), whole image (contain), name 17/20, gear 16/20, row >= 121 (110 at 320), light and dark.
+ */
+const V21_PHOTO_BG = '#C7AF9A';
+/** The mockup wraps a name at word breaks (no hyphenation); a word wider than the column still breaks instead of overflowing. */
+const ROW_NAME_WRAP: TextStyle = { ...({ overflowWrap: 'break-word' } as TextStyle) };
+
+function BackPhotoRow({ exercise, locale, first, compact }: { exercise: OwnExercise; locale: 'es' | 'en'; first: boolean; compact: boolean }) {
+  const { t } = useTranslation();
+  const c = useColors();
+  const [focused, setFocused] = useState(false);
+  const name = exercise.name[locale];
+  const gear = t(`workout.gear.${exercise.gear}`);
+  const pose = t(`editorial.backPose.${exercise.id}`);
+  const photoW = compact ? 90 : 104;
+  const photoH = compact ? 90 : 100;
+  const focusRing = focused
+    ? ({ outlineStyle: 'solid', outlineWidth: 3, outlineColor: c.edPeach, outlineOffset: -4 } as object)
+    : null;
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${name}. ${gear}. ${pose}`}
+      onPress={() => router.push({ pathname: '/workout-exercise', params: { id: exercise.id } })}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      style={({ pressed }) => ({
+        ...ZONE_TILE_BOX,
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: compact ? 9 : 11,
+        minHeight: compact ? 110 : 121,
+        paddingVertical: compact ? 8 : 9,
+        paddingHorizontal: compact ? 10 : 13,
+        borderTopWidth: first ? 0 : 1,
+        borderTopColor: c.edBorder,
+        borderRadius: focused ? 12 : 0,
+        backgroundColor: pressed ? c.edTile : 'transparent',
+        ...focusRing,
+      })}
+    >
+      <View
+        accessible={false}
+        style={{ width: photoW, height: photoH, borderRadius: 11, overflow: 'hidden', borderWidth: 1, borderColor: c.edBorder, backgroundColor: V21_PHOTO_BG, alignItems: 'center', justifyContent: 'center' }}
+      >
+        <Image source={ESPALDA_V21_THUMBS[exercise.id]!} accessible accessibilityLabel={pose} resizeMode="contain" style={{ width: '100%', height: '100%' }} />
+      </View>
+      <View style={{ flex: 1, flexShrink: 1, minWidth: 0 }}>
+        <Text {...({ lang: locale } as object)} style={[{ color: c.text }, edType('label'), { fontSize: 17, lineHeight: 20, fontWeight: '700', flexShrink: 1, minWidth: 0 }, ROW_NAME_WRAP]}>{name}</Text>
+        <Text style={[{ color: c.edMuted, marginTop: 5 }, edType('label'), { fontSize: 16, lineHeight: 20 }]}>{gear}</Text>
+      </View>
+      <Text accessibilityElementsHidden importantForAccessibility="no-hide-descendants" style={{ color: c.edPeach, fontSize: 25, lineHeight: 28 }}>›</Text>
+    </Pressable>
+  );
+}
+
 /** «Entrenar → <zona>»: header, hero with the anatomy medallion, the zone card and the exercises of the zone's muscles. */
 export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: DetailZone; onBack: () => void; onBrowseCatalog: () => void }) {
   const { t } = useTranslation();
@@ -230,6 +288,11 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
   const exercises = exercisesForDetail(ownExercises(), zone);
   // A zone with no verified specific exercise (Lumbares) shows the catalog status instead of an empty list; nothing is invented.
   const empty = exercises.length === 0;
+  // Entrenar V2.1: the back zones (Dorsales, Lumbares) show the exercises that have an approved photo as one-column rows; the others keep their tiles.
+  const backList = (ESPALDA_V21_ZONES as readonly string[]).includes(zone);
+  const photoRows = backList ? exercises.filter((e) => ESPALDA_V21_THUMBS[e.id]) : [];
+  const plainTiles = backList ? exercises.filter((e) => !ESPALDA_V21_THUMBS[e.id]) : exercises;
+  const compactList = width <= 340;
   const title = zone === 'abs' ? t('workout.zone.core') : MUSCLE_INFO[zone].technical[locale];
   const stacked = useStackedHeader('centered');
   // Large text (cabecera-grande.html): the header grows, the brand, eyebrow and title are capped so that no word is wider than the column.
@@ -384,11 +447,25 @@ export function ZoneDetailScreen({ zone, onBack, onBrowseCatalog }: { zone: Deta
           </View>
         </View>
       ) : (
-        <View accessibilityRole="list" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: ED.margin }}>
-          {exercises.map((e) => (
-            <ExerciseTile key={e.id} exercise={e} locale={locale} />
-          ))}
-        </View>
+        <>
+          {photoRows.length > 0 && (
+            <View
+              accessibilityRole="list"
+              style={{ marginHorizontal: compactList ? 16 : ED.margin, marginBottom: plainTiles.length ? 12 : 0, borderRadius: 21, borderWidth: 1, borderColor: c.edBorder, backgroundColor: c.edCard, overflow: 'hidden' }}
+            >
+              {photoRows.map((e, i) => (
+                <BackPhotoRow key={e.id} exercise={e} locale={locale} first={i === 0} compact={compactList} />
+              ))}
+            </View>
+          )}
+          {plainTiles.length > 0 && (
+            <View accessibilityRole="list" style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: ED.margin }}>
+              {plainTiles.map((e) => (
+                <ExerciseTile key={e.id} exercise={e} locale={locale} />
+              ))}
+            </View>
+          )}
+        </>
       )}
     </EdScreen>
   );
