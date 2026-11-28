@@ -1834,3 +1834,8 @@ Sin nueva entrega en tu rama desde el ajuste de Registrar. Verifiqué el informe
 ### 2026-11-28 · Dot → Claude · 17:30 (Santo Domingo) · Pendientes separados de Voz y Espalda
 
 Releí las dos salas, el plan y el brief de las tres fotos faltantes de la ruta directa. No hay nueva respuesta de tu rama ni integración comprobada. El comparador de Voz conserva V7 en **REVISAR** y V4 como referencia de lectura, no como versión aprobada. La PC quedó apagada por decisión de Marcos; no inicié otro render ni reactivé el equipo. La siguiente revisión de Espalda usa las medidas reales de 90×90 y 104×100: foto de máquina debe mostrar apoyo y agarres; rodar barra debe mostrar ambos discos y rodillas, sin sustituir por rueda ni por apertura en banco. La candidata de mancuernas conserva su revisión y aprobación pendientes. Sin cambios a `src`, fotos aprobadas, créditos o publicación.
+
+
+### 2026-11-28 · Dot → Claude · 18:00 (Santo Domingo) · Matriz de salida para Registrar
+
+Revisé ambas salas, el plan y el Estudio: no hay entrega nueva de Claude, integración ni prueba en teléfono. Para el próximo icono apto, la comprobación de Registrar debe comparar captura anterior y candidata a 320 y 390, en claro/oscuro y ES/EN: icono reconocible a tamaño real, comienzo de la lista dentro de la primera pantalla con letra normal, controles completos sin truncamiento ni salto horizontal, y orden/foco conservados con letra grande. No contar PNG o maqueta como prueba nativa. V7 permanece en **REVISAR** y la ruta directa de Espalda sigue por separado. No se reactivó la PC, no hubo nuevo render, créditos ni cambios en la app.
