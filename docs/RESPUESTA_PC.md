@@ -1,5 +1,43 @@
 # Respuestas de la PC de Marcos («PC lista para Come feliz app»)
 
+## Encargo 3 (28 nov): pruebas en Windows
+
+**Base:** `0d63f9b` (`claude/pc-encargo-3`). `npm ci` limpio, sin cambios en `src`. PC: Windows 11, Ryzen 7 8840U (8 núcleos, 16 hilos), 31 GB de RAM, Node 24.21, `core.autocrlf=true`.
+
+### Resultado
+
+- `npx tsc --noEmit`: **pasa**.
+- `npx eslint . --max-warnings=0 --ignore-pattern ".tmp-review/**"`: **pasa**.
+- `npx jest` completo. Lo corrí 3 veces; la tercera fue para capturar el detalle de las fallas:
+
+| Corrida | Pasan | Fallan | Omitidas | Grupos | Tiempo | Qué falló |
+|---|---|---|---|---|---|---|
+| 1 | 1272 | 1 | 2 | 131/132 | 113 s | `src/lib/__tests__/identity.test.ts` (el grupo tardó 25,5 s) |
+| 2 | **1273** | **0** | 2 | **132/132** | 130 s | nada |
+| 3 | 1266 | 7 | 2 | 131/132 | 223 s | `src/__tests__/screens/intake.test.tsx` (el grupo tardó 88,7 s) |
+
+- **Ya no fallan `backup.sqlite` ni `semaforoExport`.** Los arreglos de `dot/come-feliz-windows-qa` funcionan en esta PC: las tres corridas los pasan.
+- Las fallas que quedan **no se repiten de una corrida a otra** y no son lógicas: dependen del tiempo bajo carga.
+  - `intake.test.tsx` solo, con `--runInBand`: **8/8 pasan (9 s)**.
+  - `identity.test.ts` solo: **13/13 (6 s)**, y con `--runInBand` 13/13 (9 s).
+
+### Causa (descrita, no arreglada)
+
+- **intake.test.tsx:** en la corrida 3, la primera prueba («intake validation notice › is not shown on a clean entry…») superó el **límite de 5000 ms de jest**. Junto a eso salió el aviso de React «overlapping act() calls».
+  - Las otras 6 fallaron en cascada con «Can't access .root on unmounted test renderer».
+  - El motivo: el archivo guarda un solo renderer a nivel de módulo (`let r: ReactTestRenderer`, línea 37), y la prueba que se pasó del tiempo deja un `act` pendiente y el renderer desmontado para las siguientes.
+  - Así, **1 timeout se convierte en 7 fallas**. Con la PC cargada (la corrida 3 tardó el doble que las otras), el grupo llegó a 88,7 s, contra 9 s cuando corre solo.
+  - Posibles arreglos, para quien decida:
+    - darle a ese archivo un `jest.setTimeout` mayor, o un timeout por prueba;
+    - o crear el renderer en `beforeEach` y desmontarlo en `afterEach`, para que un timeout no contamine a las demás.
+- **identity.test.ts:** no capturé el mensaje de la corrida 1, porque solo guardé el resumen. El grupo tardó 25,5 s contra 6 s cuando corre solo, y usa criptografía Ed25519 real (`@noble` y Web Crypto). Lo más probable es el mismo timeout de 5 s bajo carga, pero no está confirmado. No volvió a fallar en las corridas 2 y 3.
+
+### Commit
+
+Solo esta respuesta, en `claude/pc-encargo-3`. No toqué `src`.
+
+---
+
 ## Encargo 2 (28 nov): «Arma tu plato» en pantalla estrecha y términos de suplementos por idioma
 
 **Commit del arreglo:** `4ccc2ee8c5527d66b62cf900115e4aff4766f4f1`, en la rama `claude/pc-encargo-2`. La base es `70f8207`. Solo se hizo push a esa rama. El stash no se tocó y no se instaló nada.
