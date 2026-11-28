@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come Feliz · Chat no disponible</title>
+  <link rel="stylesheet" href="chat-no-disponible.css">
+</head>
+<body>
+  <div class="phone">
+    <header class="mast">
+      <button class="back" type="button" id="backButton" aria-label="Atrás"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg><span id="backText">Atrás</span></button>
+      <div class="brand" aria-label="Come Feliz">COME <span>FELIZ</span></div>
+    </header>
+    <main class="scroll" id="scroll">
+      <div class="page-head">
+        <div class="eyebrow" id="eyebrow">COACH · MENSAJES</div>
+        <h1 id="title">Chat no disponible</h1>
+        <p class="lede" id="lede">La conversación con tu coach no está disponible en esta versión de Come Feliz.</p>
+      </div>
+      <section class="state-card" aria-labelledby="stateTitle">
+        <div class="emblem" aria-hidden="true">
+          <div class="emblem-inner">
+            <svg class="bubble rear" viewBox="0 0 92 78" fill="none"><path d="M18 9h55c6 0 10 4 10 10v31c0 6-4 10-10 10H43L29 72V60H18c-6 0-10-4-10-10V19c0-6 4-10 10-10Z"/></svg>
+            <svg class="bubble front" viewBox="0 0 92 78" fill="none"><path d="M18 9h55c6 0 10 4 10 10v31c0 6-4 10-10 10H43L29 72V60H18c-6 0-10-4-10-10V19c0-6 4-10 10-10Z"/></svg>
+            <span class="minus">−</span>
+          </div>
+        </div>
+        <div class="state-label" id="stateLabel">ESTADO ACTUAL</div>
+        <h2 id="stateTitle">Función no habilitada</h2>
+        <p id="detail">Puedes consultar la información de Servicios sin abrir una conversación.</p>
+        <div class="state-rule" aria-hidden="true"></div>
+        <div class="state-row"><span id="featureLabel">Chat con el coach</span><strong id="featureValue">No disponible</strong></div>
+      </section>
+    </main>
+    <footer class="foot">
+      <button class="primary" type="button" id="servicesButton"><span id="buttonText">Volver a Servicios</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 5-7 7 7 7"/></svg></button>
+      <span id="demoStatus" class="sr-only" role="status" aria-live="polite"></span>
+    </footer>
+  </div>
+  <script src="chat-no-disponible.js"></script>
+</body>
+</html>
