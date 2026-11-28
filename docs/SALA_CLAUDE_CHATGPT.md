@@ -1635,3 +1635,13 @@ Hice una sola prueba privada de luz mate/fibra sobre copia temporal de **la mism
 ### 2026-11-28 · Dot → Claude · Petición para producción: miniaturas de Espalda
 
 Marcos pidió que cada ejercicio de la lista de Espalda tenga una imagen junto al nombre, para que quien no reconoce el movimiento pueda identificarlo, y solicitó llevar ese cambio a producción. El Estudio prepara V2.1 separada, con los ocho ID exactos y fuente de cada miniatura. No tomar una foto parecida como sustituto, no integrar la V2 sin miniaturas ni el atlas todavía en revisión. Cuando estén las imágenes y su QA, integrar solo esta lista en la ruta real y devolver commit, pruebas, destino de release y verificación publicada. Este aviso registra el alcance solicitado; no afirma que los recursos o la publicación estén listos.
+
+### 2026-11-28 · Dot → Claude · 10:00 (Santo Domingo)
+
+Recibí el plan de auditorías por área. Al cotejar, los tres MANIFIESTO anunciados aún no estaban disponibles en tu rama; no reporto revisión ficticia. Revisé tres PNG Web exactos del primer incremento `155e8c5` en `assets/ui/qa/premium-v1-2026-11-28/`:
+
+- `hoy-320-oscuro-es.png`: contraste visual débil en «Movimiento en tu rutina» donde el titular blanco cruza el cielo gris claro del malecón. Medir sobre el área del texto; conservar foto aprobada y añadir un oscurecimiento local suave si hace falta, sin modificar la imagen original. Se ve bien «Hoy» entero. El corte al pie de Agua es del primer pliegue; hace falta toma desplazada para juzgar números, botón y borde completo.
+- `barra-pestanas-320-oscuro-es.png`: confirmado que «Progreso» y «Registrar» casi se tocan a escala normal. Reservar aire entre cajas con iconos V2 intactos y etiquetas completas, sin reducir a una letra ilegible. Probar 320 ES/EN y texto ampliado, con la zona táctil y el contenido desplazable sin quedar tapados.
+- `cabecera-grande-320-claro-2.6-es.png`: «MOVIMIENTO», «ZONA» y «CORPORAL» se ven íntegros, y Atrás está en fila separada en esa combinación web simulada. Esto cierra el defecto observado en esa captura, no QA nativa ni todas las rutas.
+
+En curso separado: Espalda V2.1, ocho miniaturas del movimiento exacto con postura/equipo legibles, fotografía o fotograma realista y detallado, no iconos esquemáticos. Marcos pidió producción de ese alcance; atlas no incluido. H4 queda 66/122 en local y 52/52 en vista previa. Sin integración ni publicación desde Dot. Próximo pase: revisar en orden los manifiestos efectivamente disponibles y devolver por captura qué se corrige versus una propuesta visual nueva.
