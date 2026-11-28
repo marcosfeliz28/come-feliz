@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Come Feliz · Tu día, de un vistazo</title>
+  <link rel="stylesheet" href="tu-dia.css">
+</head>
+<body>
+  <main class="canvas">
+    <section class="module" aria-labelledby="moduleTitle">
+      <div class="module-head">
+        <h1 id="moduleTitle">Tu día, de un vistazo</h1>
+        <span class="fixture" id="fixture">DATOS DE EJEMPLO</span>
+      </div>
+      <div class="summary" id="summary">
+        <div class="ring-block">
+          <button class="ring-button" type="button" id="ringButton" aria-label="Ver macros">
+            <svg class="ring" viewBox="0 0 148 148" aria-hidden="true">
+              <circle class="ring-track" cx="74" cy="74" r="59"/>
+              <circle class="ring-progress" cx="74" cy="74" r="59"/>
+              <g class="macro-rings">
+                <circle class="macro-track" cx="74" cy="74" r="59"/><circle class="macro-progress protein" cx="74" cy="74" r="59"/>
+                <circle class="macro-track" cx="74" cy="74" r="47"/><circle class="macro-progress carbs" cx="74" cy="74" r="47"/>
+                <circle class="macro-track" cx="74" cy="74" r="35"/><circle class="macro-progress fat" cx="74" cy="74" r="35"/>
+              </g>
+            </svg>
+            <span class="ring-center" id="ringCenter"><span class="ring-number" id="ringNumber">1,120</span><span class="ring-unit" id="ringUnit">kcal</span></span>
+            <span class="macro-center" id="macroCenter"><span id="pctProtein">P 52%</span><span id="pctCarbs">C 52%</span><span id="pctFat">G 53%</span></span>
+          </button>
+          <span class="registered" id="registered">registradas</span>
+        </div>
+        <div class="summary-copy" id="summaryCopy">
+          <button class="goal" id="goalButton" type="button" aria-label="Cambiar meta">
+            <span class="goal-label" id="goalLabel">Meta</span>
+            <strong id="goalValue">2,000&nbsp;kcal</strong>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 17 1 3 3-1 10-10-4-4L5 17Z"/><path d="m13 7 4 4"/></svg>
+          </button>
+          <div class="remaining-label" id="remainingLabel">Te quedan</div>
+          <div class="remaining"><strong id="remainingValue">880&nbsp;kcal</strong></div>
+        </div>
+      </div>
+      <div class="empty-message" id="emptyMessage" hidden><span id="emptyDetail">Aún no has registrado nada</span></div>
+      <div class="words-message" id="wordsMessage" hidden><div class="words-ring"><span class="words-icon" aria-hidden="true">✦</span><strong id="wordsTitle">2 comidas anotadas hoy</strong></div><span id="wordsDetail">Proteína, vegetales y una grasa en tu plato. Sin cifras, a tu ritmo.</span></div>
+      <div class="macro-section" id="macroSection">
+        <div class="divider" aria-hidden="true"></div>
+        <div class="macro-list" id="macroList"></div>
+      </div>
+      <span class="sr-only" role="status" aria-live="polite" id="demoStatus"></span>
+    </section>
+  </main>
+  <script src="tu-dia.js"></script>
+</body>
+</html>
